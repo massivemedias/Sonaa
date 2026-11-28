@@ -170,8 +170,11 @@ chaque fiche club/salle.
 - La tâche relance les moissons labels, sorties et artistes, puis `scripts/refresh-ia.ts`
   (Claude avec recherche web) : prochaine édition de 30 festivals posée dans
   `lieux-et-festivals.ts` (source vérifiée joignable), festivals, lieux et styles absents
-  seulement proposés dans `docs/refresh/AAAA-MM-JJ.md`. Tout arrive dans une PR, jamais sur `main`.
-- À poser par Mika : `wrangler deploy` du Worker, `wrangler secret put GITHUB_REFRESH_TOKEN`,
+  seulement proposés dans `docs/refresh/AAAA-MM-JJ.md` et `.json`. Tout arrive dans une PR, jamais sur `main`.
+- Onglet **Nouveautés** (`src/atlas/NouveautesAdmin.tsx`, route Worker `api/refresh/propositions`) :
+  Mika garde ou écarte chaque proposition, le choix est écrit dans le `.json` de la PR. Une
+  proposition `garde: true` est à monter en fiche complète par la session suivante.
+- À poser par Mika : `wrangler deploy` du Worker, `wrangler secret put GITHUB_REFRESH_TOKEN` (Actions et Contents en écriture, Pull requests en lecture),
   secret de dépôt `ANTHROPIC_API_KEY`, réglage « Allow GitHub Actions to create pull requests ».
 
 ---
@@ -205,7 +208,7 @@ Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a cha
 est la publication.
 
 - 28 nov 2026, Claude Code : bouton REFRESH dans l'admin (onglet, route Worker `api/refresh`,
-  tâche `refresh.yml`, recherche `refresh-ia.ts`). Sur `claude/project-thread-caucvz`, non publié.
+  tâche `refresh.yml`, recherche `refresh-ia.ts`, onglet Nouveautés). Sur `claude/project-thread-caucvz`, non publié.
 - 28 nov 2026, Claude Code : recherche web festivals et labels, 14 festivals ajoutés, dates de
   prochaine édition pour 65 festivals, sorties Bandcamp vérifiées pour 11 labels. PR #3 publiée depuis une session cloud
   par `npm run publier`, à la demande de Mika.

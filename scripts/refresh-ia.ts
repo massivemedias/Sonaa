@@ -10,11 +10,13 @@
  * d'un lot de festivals connus, ligne par ligne (scripts/lib/prochaine-
  * edition.ts). Rien d'autre n'est touche dans les donnees.
  *
- * CE QUI EST SEULEMENT PROPOSE, dans docs/refresh/AAAA-MM-JJ.md : les
+ * CE QUI EST SEULEMENT PROPOSE, dans docs/refresh/AAAA-MM-JJ.md et .json : les
  * festivals absents de l'atlas, les styles absents, les clubs et espaces de
  * Montreal absents. Un style demande des cours, des motifs et cinq morceaux
  * verifies, un festival une capacite et une description bilingue : ce n'est
- * pas a une recherche automatique de les inventer. Mika coche dans la PR.
+ * pas a une recherche automatique de les inventer. Mika coche dans l'onglet
+ * Nouveautes de l'admin ; ce qu'il garde est la liste de travail de la
+ * session suivante.
  *
  * Usage : npm run refresh:ia -- [--parties=festivals,styles,lieux] [--combien=30]
  * Attend ANTHROPIC_API_KEY. Sans elle, le script le dit et sort sans erreur,
@@ -95,6 +97,24 @@ async function sourceVivante(adresse: string): Promise<boolean> {
   }
 }
 
+/* LES PROPOSITIONS, LUES ET COCHEES DANS L'ONGLET NOUVEAUTES DE L'ADMIN
+   (src/atlas/NouveautesAdmin.tsx). garde vaut null tant que Mika n'a pas
+   tranche ; le Worker ne reecrit que ce champ. */
+type Categorie = 'festival' | 'lieu' | 'style';
+interface Proposition {
+  readonly id: string;
+  readonly categorie: Categorie;
+  readonly nom: string;
+  readonly ville: string | null;
+  readonly pays: string | null;
+  readonly pourquoi: string;
+  readonly source: string;
+  readonly garde: boolean | null;
+}
+const propositions: Proposition[] = [];
+const ident = (categorie: Categorie, nom: string): string =>
+  `${categorie}-${nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
 const rapport: string[] = [`# Refresh du ${AUJOURDHUI}`, '', 'Produit par `scripts/refresh-ia.ts`. Les dates de festivals sont posées dans les données ; le reste est à cocher avant tout ajout.', ''];
 
 async function festivals(): Promise<void> {
@@ -146,7 +166,7 @@ async function festivals(): Promise<void> {
   rapport.push('');
 }
 
-async function proposer(titre: string, consigne: string): Promise<void> {
+async function proposer(categorie: Categorie, titre: string, consigne: string): Promise<void> {
   rapport.push(`## ${titre}`, '');
   const lu = Propositions.safeParse(await demander(consigne));
   if (!lu.success || lu.data.propositions.length === 0) {
@@ -157,6 +177,10 @@ async function proposer(titre: string, consigne: string): Promise<void> {
     if (!/^https:\/\//.test(p.source)) continue;
     const ou = [p.ville, p.pays].filter(Boolean).join(', ');
     rapport.push(`- [ ] **${p.nom}**${ou ? ` (${ou})` : ''} : ${p.pourquoi} [source](${p.source})`);
+    const id = ident(categorie, p.nom);
+    if (!propositions.some((x) => x.id === id)) {
+      propositions.push({ id, categorie, nom: p.nom, ville: p.ville ?? null, pays: p.pays ?? null, pourquoi: p.pourquoi, source: p.source, garde: null });
+    }
   }
   rapport.push('');
 }
@@ -176,6 +200,7 @@ async function principal(): Promise<void> {
       'nouveaux festivals',
       () =>
         proposer(
+          'festival',
           'Festivals électroniques absents de l\'atlas',
           `Aujourd'hui : ${AUJOURDHUI}. Voici les festivals deja dans l'atlas : ${noms('festival')}.\n\nTrouve jusqu'a 15 festivals de musique electronique ACTIFS (une edition annoncee ou tenue depuis un an) qui n'y sont pas, de preference nouveaux ou en forte croissance. Reponds par {"propositions": [{"nom": "...", "ville": "...", "pays": "...", "pourquoi": "une phrase en francais", "source": "https://..."}]}.`,
         ),
@@ -186,6 +211,7 @@ async function principal(): Promise<void> {
       'lieux',
       () =>
         proposer(
+          'lieu',
           'Clubs et espaces de Montréal absents de l\'atlas',
           `Aujourd'hui : ${AUJOURDHUI}. Voici les clubs deja dans l'atlas : ${noms('club')}.\n\nTrouve jusqu'a 10 clubs, bars ou espaces (lofts, entrepots, galeries loues pour des soirees) de Montreal ou de Quebec qui accueillent des soirees electroniques en ce moment et qui n'y sont pas, ou qui ont ouvert recemment. Signale aussi un lieu de la liste qui a ferme. Reponds par {"propositions": [{"nom": "...", "ville": "...", "pays": "Canada", "pourquoi": "une phrase en francais (ouverture, fermeture, type de lieu)", "source": "https://..."}]}.`,
         ),
@@ -197,6 +223,7 @@ async function principal(): Promise<void> {
       'styles',
       () =>
         proposer(
+          'style',
           'Styles absents de l\'atlas',
           `Aujourd'hui : ${AUJOURDHUI}. L'atlas compte ces styles de musique electronique : ${corpus.genres.map((g) => g.label).join(' ; ')}.\n\nTrouve jusqu'a 8 styles ou micro-genres electroniques reels, nommes par la presse ou les plateformes (Beatport, Bandcamp, Resident Advisor, Discogs), qui n'y sont pas. Pas de synonyme d'un style deja present. Reponds par {"propositions": [{"nom": "...", "pourquoi": "une phrase en francais : d'ou il vient, son tempo, un artiste cle", "source": "https://..."}]}.`,
         ),
@@ -215,7 +242,8 @@ async function principal(): Promise<void> {
   }
   mkdirSync(`${RACINE}docs/refresh`, { recursive: true });
   writeFileSync(`${RACINE}docs/refresh/${AUJOURDHUI}.md`, `${rapport.join('\n')}\n`);
-  console.log(`Rapport : docs/refresh/${AUJOURDHUI}.md`);
+  writeFileSync(`${RACINE}docs/refresh/${AUJOURDHUI}.json`, `${JSON.stringify({ date: AUJOURDHUI, propositions }, null, 2)}\n`);
+  console.log(`Rapport : docs/refresh/${AUJOURDHUI}.md (${propositions.length} propositions)`);
 }
 
 await principal();

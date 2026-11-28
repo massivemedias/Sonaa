@@ -991,6 +991,18 @@ interface Dictionnaire {
   readonly refreshPasses: string;
   readonly refreshStatut: (etat: string, issue: string | null) => string;
   readonly refreshJournal: string;
+  readonly adminNouveautes: string;
+  readonly nouveautesTitre: string;
+  readonly nouveautesExplication: string;
+  readonly nouveautesAucunePr: string;
+  readonly nouveautesQuellePr: string;
+  readonly nouveautesRien: string;
+  readonly nouveautesCategorie: (c: 'festival' | 'lieu' | 'style', n: number) => string;
+  readonly nouveautesSource: string;
+  readonly nouveautesGarder: string;
+  readonly nouveautesEcarter: string;
+  readonly nouveautesEnregistrer: string;
+  readonly nouveautesEnregistre: (n: number) => string;
   readonly adminReel: string;
   readonly reelDuJeudi: (jeudi: string) => string;
   readonly reelChapeau: (ville: string, dates: string) => string;
@@ -2202,6 +2214,19 @@ const FR: Dictionnaire = {
   refreshStatut: (etat, issue) =>
     etat === 'queued' ? 'En file' : etat !== 'completed' ? 'En cours' : issue === 'success' ? 'Terminée' : issue === 'cancelled' ? 'Annulée' : 'Échouée',
   refreshJournal: 'Journal',
+  adminNouveautes: 'Nouveautés',
+  nouveautesTitre: 'Ce que le refresh propose',
+  nouveautesExplication:
+    'Festivals, clubs et espaces, styles trouvés par la recherche et absents de l’atlas. Garde ou écarte chacun : tes choix sont écrits dans la PR du refresh, et ce que tu gardes sera monté en fiche complète à la session suivante.',
+  nouveautesAucunePr: 'Aucune PR de refresh ouverte. Lance un refresh depuis l’onglet Refresh.',
+  nouveautesQuellePr: 'PR',
+  nouveautesRien: 'Cette PR ne contient aucune proposition.',
+  nouveautesCategorie: (c, n) => `${{ festival: 'Festivals', lieu: 'Clubs et espaces', style: 'Styles' }[c]} (${n})`,
+  nouveautesSource: 'Source',
+  nouveautesGarder: 'Garder',
+  nouveautesEcarter: 'Écarter',
+  nouveautesEnregistrer: 'Enregistrer mes choix',
+  nouveautesEnregistre: (n) => `Enregistré dans la PR : ${n} proposition${n > 1 ? 's' : ''} gardée${n > 1 ? 's' : ''}.`,
   adminReel: 'Reel du jeudi',
   reelDuJeudi: (jeudi) => `Le reel du jeudi ${jeudi}`,
   reelChapeau: (ville, dates) =>
@@ -3413,6 +3438,19 @@ const EN: Dictionnaire = {
   refreshStatut: (etat, issue) =>
     etat === 'queued' ? 'Queued' : etat !== 'completed' ? 'Running' : issue === 'success' ? 'Done' : issue === 'cancelled' ? 'Cancelled' : 'Failed',
   refreshJournal: 'Log',
+  adminNouveautes: 'New finds',
+  nouveautesTitre: 'What the refresh suggests',
+  nouveautesExplication:
+    'Festivals, clubs and spaces, styles found by the search and missing from the atlas. Keep or drop each one: your choices are written into the refresh PR, and what you keep gets a full entry in the next session.',
+  nouveautesAucunePr: 'No refresh PR open. Start a refresh from the Refresh tab.',
+  nouveautesQuellePr: 'PR',
+  nouveautesRien: 'This PR has no suggestion.',
+  nouveautesCategorie: (c, n) => `${{ festival: 'Festivals', lieu: 'Clubs and spaces', style: 'Styles' }[c]} (${n})`,
+  nouveautesSource: 'Source',
+  nouveautesGarder: 'Keep',
+  nouveautesEcarter: 'Drop',
+  nouveautesEnregistrer: 'Save my choices',
+  nouveautesEnregistre: (n) => `Saved to the PR: ${n} suggestion${n === 1 ? '' : 's'} kept.`,
   adminReel: 'Thursday reel',
   reelDuJeudi: (jeudi) => `The reel for Thursday ${jeudi}`,
   reelChapeau: (ville, dates) =>

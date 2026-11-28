@@ -92,7 +92,9 @@ export function RefreshAdmin() {
               </li>
             ))}
           </ul>
-          <p className="sp-aide">{t.refreshPublier}</p>
+          <p className="sp-aide">
+            <a href="#/admin/nouveautes">{t.adminNouveautes}</a> · {t.refreshPublier}
+          </p>
         </>
       )}
 

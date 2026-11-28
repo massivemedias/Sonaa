@@ -312,3 +312,20 @@
   margin: var(--espace-8) 0;
   padding-left: var(--espace-16);
 }
+.admin-nouveautes-pr {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  margin: var(--espace-8) 0;
+}
+.admin-nouveautes-choix {
+  white-space: nowrap;
+}
+.admin-nouveautes-choix label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: 2.75rem;
+  margin-right: var(--espace-16);
+  cursor: pointer;
+}

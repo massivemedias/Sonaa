@@ -88,9 +88,10 @@ interface Env {
   readonly STATS_SECRET?: string;
   /* LE JETON GITHUB DU BOUTON REFRESH (28 novembre 2026), pose par
      `wrangler secret put GITHUB_REFRESH_TOKEN`. Un jeton a grain fin limite
-     au depot massivemedias/Sonaa : Actions en lecture et ecriture, Pull
-     requests en lecture. Il ne sert qu'a lancer refresh.yml et a lire ses
-     passes. Absent, api/refresh repond 503. */
+     au depot massivemedias/Sonaa : Actions et Contents en lecture et
+     ecriture, Pull requests en lecture. Il lance refresh.yml, lit ses passes,
+     et ecrit les choix de l'onglet Nouveautes sur les branches refresh/*.
+     Absent, api/refresh repond 503. */
   readonly GITHUB_REFRESH_TOKEN?: string;
   /* LA CLE SECRETE STRIPE DE MIKA, pour la mise en avant payante d'une
      soiree (27 octobre 2026), posee par Mika lui-meme avec `wrangler secret
@@ -1485,6 +1486,77 @@ export default {
        refresh.yml du depot ; GET rend ses dernieres passes et les PR
        qu'elles ont ouvertes. Reserve a la moderation : le jeton GitHub ne
        quitte jamais le Worker. Voir .github/workflows/refresh.yml. */
+    /* L'ONGLET NOUVEAUTES (28 novembre 2026) : les propositions d'une PR de
+       refresh (docs/refresh/AAAA-MM-JJ.json sur sa branche), lues puis
+       cochees. Le Worker ne touche qu'aux branches refresh/*, qu'aux fichiers
+       docs/refresh/*.json, et qu'au champ garde des propositions qui y sont
+       deja : il ne peut rien ajouter d'autre au depot. */
+    if (chemin === 'api/refresh/propositions' && (req.method === 'GET' || req.method === 'POST')) {
+      if (!(await estModerateur(req, env))) return refus(req, env, 403, 'reserve a la moderation');
+      if (!env.GITHUB_REFRESH_TOKEN) return refus(req, env, 503, 'refresh non configure');
+      const gh = (route: string, init: RequestInit = {}): Promise<Response> =>
+        fetch(`https://api.github.com/repos/massivemedias/Sonaa/${route}`, {
+          ...init,
+          headers: {
+            Authorization: `Bearer ${env.GITHUB_REFRESH_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'sonaa-refresh',
+            ...(init.body ? { 'content-type': 'application/json' } : {}),
+          },
+        });
+      const json = (corps: unknown, statut = 200): Response =>
+        new Response(JSON.stringify(corps), { status: statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
+      const brancheValable = (b: unknown): b is string => typeof b === 'string' && /^refresh\/[A-Za-z0-9._-]+$/.test(b);
+      const cheminValable = (c: unknown): c is string => typeof c === 'string' && /^docs\/refresh\/[0-9-]+\.json$/.test(c);
+      const lireFichier = async (branche: string, fichier: string): Promise<{ sha: string; contenu: { date?: string; propositions?: { id: string; garde: boolean | null }[] } } | null> => {
+        const r = await gh(`contents/${fichier}?ref=${encodeURIComponent(branche)}`);
+        if (!r.ok) return null;
+        const f = (await r.json()) as { sha: string; content: string };
+        const octets = Uint8Array.from(atob(f.content.replace(/\n/g, '')), (c) => c.charCodeAt(0));
+        return { sha: f.sha, contenu: JSON.parse(new TextDecoder().decode(octets)) as { propositions?: { id: string; garde: boolean | null }[] } };
+      };
+
+      if (req.method === 'GET') {
+        const branche = url.searchParams.get('branche');
+        if (!brancheValable(branche)) return refus(req, env, 400, 'branche refusee');
+        const r = await gh(`contents/docs/refresh?ref=${encodeURIComponent(branche)}`);
+        if (!r.ok) return json({ branche, chemin: null, sha: null, propositions: [] });
+        const fichiers = ((await r.json()) as { name: string; path: string }[]).filter((f) => cheminValable(f.path)).sort((a, b) => b.name.localeCompare(a.name));
+        const dernier = fichiers[0];
+        if (!dernier) return json({ branche, chemin: null, sha: null, propositions: [] });
+        const lu = await lireFichier(branche, dernier.path);
+        if (!lu) return refus(req, env, 502, 'propositions illisibles');
+        return json({ branche, chemin: dernier.path, sha: lu.sha, propositions: lu.contenu.propositions ?? [] });
+      }
+
+      let demande: { branche?: unknown; chemin?: unknown; garde?: unknown } = {};
+      try {
+        demande = (await req.json()) as typeof demande;
+      } catch {
+        return refus(req, env, 400, 'corps illisible');
+      }
+      const { branche, chemin: fichier, garde } = demande;
+      if (!brancheValable(branche) || !cheminValable(fichier) || typeof garde !== 'object' || garde === null) return refus(req, env, 400, 'demande refusee');
+      const lu = await lireFichier(branche, fichier);
+      if (!lu) return refus(req, env, 404, 'propositions introuvables');
+      const choix = garde as Record<string, unknown>;
+      for (const p of lu.contenu.propositions ?? []) {
+        const v = choix[p.id];
+        if (v === true || v === false || v === null) p.garde = v;
+      }
+      const texte = `${JSON.stringify(lu.contenu, null, 2)}\n`;
+      let binaire = '';
+      for (const o of new TextEncoder().encode(texte)) binaire += String.fromCharCode(o);
+      const gardees = (lu.contenu.propositions ?? []).filter((p) => p.garde === true).length;
+      const ecrit = await gh(`contents/${fichier}`, {
+        method: 'PUT',
+        body: JSON.stringify({ message: `Nouveautes : ${gardees} proposition(s) gardee(s)`, content: btoa(binaire), sha: lu.sha, branch: branche }),
+      });
+      if (!ecrit.ok) return refus(req, env, 502, `GitHub a refuse (${ecrit.status})`);
+      return json({ enregistre: true, gardees });
+    }
+
     if (chemin === 'api/refresh' && (req.method === 'GET' || req.method === 'POST')) {
       if (!(await estModerateur(req, env))) return refus(req, env, 403, 'reserve a la moderation');
       if (!env.GITHUB_REFRESH_TOKEN) return refus(req, env, 503, 'refresh non configure');
@@ -1526,7 +1598,7 @@ export default {
       ]);
       return json({
         passes: (passes.workflow_runs ?? []).map((p) => ({ id: p.id, etat: p.status, issue: p.conclusion, debut: p.created_at, fin: p.updated_at, adresse: p.html_url })),
-        prs: prs.filter((p) => p.head.ref.startsWith('refresh/')).map((p) => ({ numero: p.number, titre: p.title, adresse: p.html_url })),
+        prs: prs.filter((p) => p.head.ref.startsWith('refresh/')).map((p) => ({ numero: p.number, titre: p.title, adresse: p.html_url, branche: p.head.ref })),
       });
     }
 

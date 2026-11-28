@@ -25,7 +25,7 @@ export interface PasseRefresh {
 
 export interface EtatRefresh {
   readonly passes: readonly PasseRefresh[];
-  readonly prs: readonly { readonly numero: number; readonly titre: string; readonly adresse: string }[];
+  readonly prs: readonly { readonly numero: number; readonly titre: string; readonly adresse: string; readonly branche: string }[];
 }
 
 async function entetes(): Promise<Record<string, string>> {
@@ -52,4 +52,40 @@ export async function etatRefresh(): Promise<EtatRefresh> {
 export async function lancerRefresh(parties: readonly PartieRefresh[]): Promise<void> {
   const r = await fetch(`${PASSERELLE}/api/refresh`, { method: 'POST', headers: await entetes(), body: JSON.stringify({ parties }) });
   if (!r.ok) throw await lireErreur(r);
+}
+
+/* L'ONGLET NOUVEAUTES : les propositions de la recherche (festivals, lieux,
+   styles) d'une PR de refresh, et ce que Mika en garde. Voir
+   scripts/refresh-ia.ts pour leur forme. */
+export interface Proposition {
+  readonly id: string;
+  readonly categorie: 'festival' | 'lieu' | 'style';
+  readonly nom: string;
+  readonly ville: string | null;
+  readonly pays: string | null;
+  readonly pourquoi: string;
+  readonly source: string;
+  readonly garde: boolean | null;
+}
+
+export interface Propositions {
+  readonly branche: string;
+  readonly chemin: string | null;
+  readonly propositions: readonly Proposition[];
+}
+
+export async function lirePropositions(branche: string): Promise<Propositions> {
+  const r = await fetch(`${PASSERELLE}/api/refresh/propositions?branche=${encodeURIComponent(branche)}`, { headers: await entetes() });
+  if (!r.ok) throw await lireErreur(r);
+  return (await r.json()) as Propositions;
+}
+
+export async function garderPropositions(branche: string, chemin: string, garde: Readonly<Record<string, boolean | null>>): Promise<number> {
+  const r = await fetch(`${PASSERELLE}/api/refresh/propositions`, {
+    method: 'POST',
+    headers: await entetes(),
+    body: JSON.stringify({ branche, chemin, garde }),
+  });
+  if (!r.ok) throw await lireErreur(r);
+  return ((await r.json()) as { gardees: number }).gardees;
 }
