@@ -86,6 +86,12 @@ interface Env {
      STATS_SECRET`. Seule son empreinte est en base (table mesure_cle) : la
      fonction mesurer n'ecrit que pour qui le presente. Voir api/mesure. */
   readonly STATS_SECRET?: string;
+  /* LE JETON GITHUB DU BOUTON REFRESH (28 novembre 2026), pose par
+     `wrangler secret put GITHUB_REFRESH_TOKEN`. Un jeton a grain fin limite
+     au depot massivemedias/Sonaa : Actions en lecture et ecriture, Pull
+     requests en lecture. Il ne sert qu'a lancer refresh.yml et a lire ses
+     passes. Absent, api/refresh repond 503. */
+  readonly GITHUB_REFRESH_TOKEN?: string;
   /* LA CLE SECRETE STRIPE DE MIKA, pour la mise en avant payante d'une
      soiree (27 octobre 2026), posee par Mika lui-meme avec `wrangler secret
      put STRIPE_SECRET_KEY`. Absente, les demandes arrivent par courriel et
@@ -1473,6 +1479,55 @@ export default {
       } catch {
         return refus(req, env, 502, 'image injoignable');
       }
+    }
+
+    /* LE BOUTON REFRESH DE L'ADMIN (28 novembre 2026). POST lance la tache
+       refresh.yml du depot ; GET rend ses dernieres passes et les PR
+       qu'elles ont ouvertes. Reserve a la moderation : le jeton GitHub ne
+       quitte jamais le Worker. Voir .github/workflows/refresh.yml. */
+    if (chemin === 'api/refresh' && (req.method === 'GET' || req.method === 'POST')) {
+      if (!(await estModerateur(req, env))) return refus(req, env, 403, 'reserve a la moderation');
+      if (!env.GITHUB_REFRESH_TOKEN) return refus(req, env, 503, 'refresh non configure');
+      const gh = (route: string, init: RequestInit = {}): Promise<Response> =>
+        fetch(`https://api.github.com/repos/massivemedias/Sonaa/${route}`, {
+          ...init,
+          headers: {
+            Authorization: `Bearer ${env.GITHUB_REFRESH_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'sonaa-refresh',
+            ...(init.body ? { 'content-type': 'application/json' } : {}),
+          },
+        });
+      const json = (corps: unknown, statut = 200): Response =>
+        new Response(JSON.stringify(corps), { status: statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
+      if (req.method === 'POST') {
+        const PERMISES = ['labels', 'artistes', 'festivals', 'lieux', 'styles'];
+        let demande: { parties?: unknown } = {};
+        try {
+          demande = (await req.json()) as { parties?: unknown };
+        } catch {
+          /* Un corps vide veut dire : tout. */
+        }
+        const parties = Array.isArray(demande.parties) ? demande.parties.filter((p): p is string => typeof p === 'string' && PERMISES.includes(p)) : PERMISES;
+        if (parties.length === 0) return refus(req, env, 400, 'rien a rafraichir');
+        const r = await gh('actions/workflows/refresh.yml/dispatches', {
+          method: 'POST',
+          body: JSON.stringify({ ref: 'main', inputs: { parties: parties.join(',') } }),
+        });
+        if (!r.ok) return refus(req, env, 502, `GitHub a refuse (${r.status})`);
+        return json({ lance: true, parties }, 202);
+      }
+      const [passes, prs] = await Promise.all([
+        gh('actions/workflows/refresh.yml/runs?per_page=5').then((r) => (r.ok ? r.json() : { workflow_runs: [] })) as Promise<{
+          workflow_runs?: { id: number; status: string; conclusion: string | null; created_at: string; updated_at: string; html_url: string }[];
+        }>,
+        gh('pulls?state=open&per_page=20').then((r) => (r.ok ? r.json() : [])) as Promise<{ number: number; title: string; html_url: string; head: { ref: string } }[]>,
+      ]);
+      return json({
+        passes: (passes.workflow_runs ?? []).map((p) => ({ id: p.id, etat: p.status, issue: p.conclusion, debut: p.created_at, fin: p.updated_at, adresse: p.html_url })),
+        prs: prs.filter((p) => p.head.ref.startsWith('refresh/')).map((p) => ({ numero: p.number, titre: p.title, adresse: p.html_url })),
+      });
     }
 
     if (req.method === 'GET' && chemin === 'api/artistes-demandes') {

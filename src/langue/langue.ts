@@ -977,6 +977,20 @@ interface Dictionnaire {
   readonly misePayee: string;
   readonly miseAttente: string;
   readonly adminMises: string;
+  readonly adminRefresh: string;
+  readonly refreshTitre: string;
+  readonly refreshExplication: string;
+  readonly refreshQuoi: string;
+  readonly refreshPartie: (p: 'labels' | 'artistes' | 'festivals' | 'lieux' | 'styles') => string;
+  readonly refreshBouton: string;
+  readonly refreshEnCours: string;
+  readonly refreshLance: string;
+  readonly refreshErreur: (raison: string) => string;
+  readonly refreshAValider: string;
+  readonly refreshPublier: string;
+  readonly refreshPasses: string;
+  readonly refreshStatut: (etat: string, issue: string | null) => string;
+  readonly refreshJournal: string;
   readonly adminReel: string;
   readonly reelDuJeudi: (jeudi: string) => string;
   readonly reelChapeau: (ville: string, dates: string) => string;
@@ -2171,6 +2185,23 @@ const FR: Dictionnaire = {
   misePayee: 'Paiement reçu. Votre soirée est maintenant en tête du calendrier. Merci.',
   miseAttente: 'Stripe n’a pas encore confirmé le paiement. Si vous avez payé, la soirée passera en tête sous peu.',
   adminMises: 'Mises en avant',
+  adminRefresh: 'Refresh',
+  refreshTitre: 'Aller chercher les nouveautés',
+  refreshExplication:
+    'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
+  refreshQuoi: 'Quoi rafraîchir',
+  refreshPartie: (p) =>
+    ({ labels: 'Labels et sorties', artistes: 'Artistes', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
+  refreshBouton: 'REFRESH',
+  refreshEnCours: 'Refresh en cours',
+  refreshLance: 'Lancé. La passe apparaît ici dans quelques secondes, et dure de 10 à 40 minutes.',
+  refreshErreur: (raison) => `Impossible de joindre le refresh : ${raison}.`,
+  refreshAValider: 'À valider',
+  refreshPublier: 'Fusionner la PR, puis lancer npm run publier depuis le Mac.',
+  refreshPasses: 'Dernières passes',
+  refreshStatut: (etat, issue) =>
+    etat === 'queued' ? 'En file' : etat !== 'completed' ? 'En cours' : issue === 'success' ? 'Terminée' : issue === 'cancelled' ? 'Annulée' : 'Échouée',
+  refreshJournal: 'Journal',
   adminReel: 'Reel du jeudi',
   reelDuJeudi: (jeudi) => `Le reel du jeudi ${jeudi}`,
   reelChapeau: (ville, dates) =>
@@ -3365,6 +3396,23 @@ const EN: Dictionnaire = {
   misePayee: 'Payment received. Your night is now at the top of the calendar. Thank you.',
   miseAttente: 'Stripe has not confirmed the payment yet. If you paid, the night will move to the top shortly.',
   adminMises: 'Promotions',
+  adminRefresh: 'Refresh',
+  refreshTitre: 'Fetch what is new',
+  refreshExplication:
+    'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
+  refreshQuoi: 'What to refresh',
+  refreshPartie: (p) =>
+    ({ labels: 'Labels and releases', artistes: 'Artists', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
+  refreshBouton: 'REFRESH',
+  refreshEnCours: 'Refresh running',
+  refreshLance: 'Started. The run shows up here in a few seconds and takes 10 to 40 minutes.',
+  refreshErreur: (raison) => `Could not reach the refresh: ${raison}.`,
+  refreshAValider: 'To review',
+  refreshPublier: 'Merge the PR, then run npm run publier from the Mac.',
+  refreshPasses: 'Latest runs',
+  refreshStatut: (etat, issue) =>
+    etat === 'queued' ? 'Queued' : etat !== 'completed' ? 'Running' : issue === 'success' ? 'Done' : issue === 'cancelled' ? 'Cancelled' : 'Failed',
+  refreshJournal: 'Log',
   adminReel: 'Thursday reel',
   reelDuJeudi: (jeudi) => `The reel for Thursday ${jeudi}`,
   reelChapeau: (ville, dates) =>

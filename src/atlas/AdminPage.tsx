@@ -18,6 +18,7 @@ import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { SoireesAdmin } from './SoireesAdmin.tsx';
 import { MisesAdmin } from './MisesAdmin.tsx';
+import { RefreshAdmin } from './RefreshAdmin.tsx';
 import { CommentsModeration } from './CommentsModeration.tsx';
 import { useSession } from '../lib/useSession.ts';
 import { suisJeModerateur } from '../lib/proposals.ts';
@@ -36,7 +37,7 @@ import './admin.css';
    des affiches de rythme et l'index des labels. */
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
-type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'scans';
+type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'scans' | 'refresh';
 
 const lireOnglet = (): Onglet => {
   const h = window.location.hash;
@@ -48,11 +49,14 @@ const lireOnglet = (): Onglet => {
   if (h.startsWith('#/admin/artistes')) return 'artistes';
   if (h.startsWith('#/admin/scans')) return 'scans';
   if (h.startsWith('#/admin/stats')) return 'stats';
+  if (h.startsWith('#/admin/refresh')) return 'refresh';
   return 'membres';
 };
 
 const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   { id: 'membres', label: () => t.adminMembres },
+  /* LE BOUTON REFRESH, depuis le 28 novembre 2026 : voir RefreshAdmin.tsx. */
+  { id: 'refresh', label: () => t.adminRefresh },
   /* LES STATISTIQUES DU SITE, depuis le 27 octobre 2026 : voir
      Statistiques.tsx et lib/mesure.ts. */
   { id: 'stats', label: () => t.adminStats },
@@ -135,6 +139,7 @@ export function AdminPage() {
             <div className="admin-contenu">
               {onglet === 'membres' && <Membres />}
               {onglet === 'stats' && <StatsSite />}
+              {onglet === 'refresh' && <RefreshAdmin />}
               {onglet === 'sets' && <Sets />}
               {onglet === 'soirees' && <SoireesAdmin />}
               {onglet === 'mises' && <MisesAdmin />}

@@ -160,6 +160,22 @@ chaque fiche club/salle.
 
 ---
 
+## BOUTON REFRESH DE L'ADMIN (28 nov 2026, branche `claude/project-thread-caucvz`, non publié)
+
+- Onglet **Refresh** de `#/admin` (`src/atlas/RefreshAdmin.tsx`, `src/lib/refresh.ts`) : cases
+  labels, artistes, festivals, lieux, styles, et un bouton REFRESH.
+- Le bouton appelle `api/refresh` du Worker `sonaa-sets` (réservé aux modérateurs), qui lance
+  `.github/workflows/refresh.yml` avec le secret Worker `GITHUB_REFRESH_TOKEN` et rend les cinq
+  dernières passes et les PR `refresh/*` ouvertes.
+- La tâche relance les moissons labels, sorties et artistes, puis `scripts/refresh-ia.ts`
+  (Claude avec recherche web) : prochaine édition de 30 festivals posée dans
+  `lieux-et-festivals.ts` (source vérifiée joignable), festivals, lieux et styles absents
+  seulement proposés dans `docs/refresh/AAAA-MM-JJ.md`. Tout arrive dans une PR, jamais sur `main`.
+- À poser par Mika : `wrangler deploy` du Worker, `wrangler secret put GITHUB_REFRESH_TOKEN`,
+  secret de dépôt `ANTHROPIC_API_KEY`, réglage « Allow GitHub Actions to create pull requests ».
+
+---
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -188,6 +204,8 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 28 nov 2026, Claude Code : bouton REFRESH dans l'admin (onglet, route Worker `api/refresh`,
+  tâche `refresh.yml`, recherche `refresh-ia.ts`). Sur `claude/project-thread-caucvz`, non publié.
 - 28 nov 2026, Claude Code : recherche web festivals et labels, 14 festivals ajoutés, dates de
   prochaine édition pour 65 festivals, sorties Bandcamp vérifiées pour 11 labels. PR #3 publiée depuis une session cloud
   par `npm run publier`, à la demande de Mika.
