@@ -14,6 +14,7 @@ import {
   cleDuJour,
   estSansFuseau,
   fenetreDe,
+  fenetrePassees,
   grilleDuMois,
   heureAuMur,
   jourDemandable,
@@ -252,5 +253,15 @@ describe('jourDemandable', () => {
   it('accepte le dernier jour propose et refuse le suivant', () => {
     expect(jourDemandable(new Date(2026, 10, 2), JEUDI)).toBe(true);
     expect(jourDemandable(new Date(2026, 10, 3), JEUDI)).toBe(false);
+  });
+});
+
+describe('fenetrePassees', () => {
+  it('va de deux mois en arriere jusqu a hier soir, sans aujourd hui', () => {
+    const { du, au } = fenetrePassees(JEUDI);
+    expect(jour(au)).toBe('2026-09-02');
+    expect(au.getHours()).toBe(23);
+    expect(jour(du)).toBe('2026-07-05');
+    expect(du.getHours()).toBe(0);
   });
 });

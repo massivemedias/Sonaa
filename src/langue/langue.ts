@@ -933,6 +933,9 @@ interface Dictionnaire {
   readonly voirLAfficheEnGrand: string;
   readonly carteBouton: string;
   readonly carteVoirLaCarte: string;
+  readonly passeesBouton: string;
+  readonly passeesVoir: string;
+  readonly quandPassees: string;
   readonly carteDesSoireesA: (ville: string) => string;
   readonly carteSalleEtNombre: (salle: string, n: number) => string;
   readonly carteSansLieu: (n: number) => string;
@@ -2124,6 +2127,9 @@ const FR: Dictionnaire = {
   voirLAfficheEnGrand: 'Voir l’affiche en grand',
   carteBouton: 'Carte',
   carteVoirLaCarte: 'Voir les soirées sur une carte',
+  passeesBouton: 'Passées',
+  passeesVoir: 'Voir les soirées des deux derniers mois',
+  quandPassees: 'ces deux derniers mois',
   carteDesSoireesA: (ville) => `Carte des soirées à ${ville}`,
   carteSalleEtNombre: (salle, n) => `${salle}, ${n} soirée${n > 1 ? 's' : ''}`,
   carteSansLieu: (n) => (n > 1 ? `${n} soirées sans adresse connue ne sont pas sur la carte.` : 'Une soirée sans adresse connue n’est pas sur la carte.'),
@@ -3318,6 +3324,9 @@ const EN: Dictionnaire = {
   voirLAfficheEnGrand: 'View the poster full size',
   carteBouton: 'Map',
   carteVoirLaCarte: 'See the events on a map',
+  passeesBouton: 'Past',
+  passeesVoir: 'See the events of the last two months',
+  quandPassees: 'over the last two months',
   carteDesSoireesA: (ville) => `Map of events in ${ville}`,
   carteSalleEtNombre: (salle, n) => `${salle}, ${n} event${n > 1 ? 's' : ''}`,
   carteSansLieu: (n) => (n > 1 ? `${n} events without a known address are not on the map.` : 'One event without a known address is not on the map.'),

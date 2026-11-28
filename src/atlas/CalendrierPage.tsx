@@ -80,6 +80,7 @@ import {
 import {
   cleDuJour,
   fenetreDe,
+  fenetrePassees,
   type Vue,
 } from '../lib/fenetre-agenda.ts';
 import './credits.css';
@@ -185,6 +186,14 @@ const NOM_DE_SOURCE: Record<Origine, string> = {
    quatre-vingt-dix jours sont charges une fois ; changer de jour ne demande
    plus rien a personne. */
 const JOURS_DANS_LA_BANDE = 61;
+
+/* Ce que rend une lecture de l'agenda, a venir ou passe. `soirees` vaut null
+   quand rien n'est affichable. */
+interface Lecture {
+  readonly soirees: Soiree[] | null;
+  readonly total: number;
+  readonly panne: boolean;
+}
 
 /* Le jour se lit AUSSI dans le fuseau du lieu : une soiree berlinoise du
    samedi a 1 h du matin est un vendredi soir a Montreal, et la ranger sous
@@ -496,6 +505,10 @@ export function CalendrierPage() {
   const [dateChoisie, setDateChoisie] = useState<string | null>(null);
 
   const [soirees, setSoirees] = useState<Soiree[] | null>(null);
+  /* Le bouton « Passees » : voir l'effet qui les lit, sous `charger`. */
+  const [voirPassees, setVoirPassees] = useState(false);
+  const [passees, setPassees] = useState<Soiree[] | null>(null);
+  const [chargementPassees, setChargementPassees] = useState(false);
   /* UNE SEULE A LA FOIS, ET C'EST UN CHOIX. Plusieurs panneaux ouverts dans
      une grille de quatre colonnes poussent les cartes suivantes de plusieurs
      ecrans, et on perd l'endroit ou l'on etait. Ouvrir la suivante ferme la
@@ -606,15 +619,13 @@ export function CalendrierPage() {
    * efface le terme : la recherche ne les remplace pas, elle les suspend. */
   const enRecherche = rechercheRetardee !== '';
 
-  const charger = useCallback(() => {
-    if (zoneRa == null) return;
-    setChargement(true);
-    setPanne(false);
-    /* TOUJOURS LES QUATRE-VINGT-DIX JOURS. La tranche regardee (ce soir, un
-       jour, la fin de semaine) se decoupe ensuite dans ce qui est charge :
-       c'est ce qui permet a la bande d'afficher les nombres par jour et aux
-       clics d'etre instantanes. La passerelle garde les pages une heure. */
-    const { du, au } = fenetreDe('suite', null, new Date());
+  /* LIRE UNE FENETRE, LES DEUX SOURCES FUSIONNEES. Le calendrier a venir et
+     le bouton « Passees » demandent la meme chose sur deux tranches : une
+     seule facon de lire, pour qu'une soiree passee se presente exactement
+     comme une soiree a venir. Rend null quand RA ne repond pas et que rien
+     n'a ete saisi. */
+  const lire = useCallback((du: Date, au: Date): Promise<Lecture> => {
+    if (zoneRa == null) return Promise.resolve({ soirees: null, total: 0, panne: false });
     const deRa = agenda({
       zone: zoneRa,
       du,
@@ -643,7 +654,7 @@ export function CalendrierPage() {
       ? soireesManuelles(ville.id, du, au)
       : Promise.resolve([] as SoireeManuelle[]);
 
-    void Promise.all([deRa, laMain]).then(([r, mains]) => {
+    return Promise.all([deRa, laMain]).then(([r, mains]) => {
       const ajoutees: Soiree[] = mains.map((m) => ({
         id: `main:${m.id}`,
         titre: m.titre,
@@ -677,23 +688,61 @@ export function CalendrierPage() {
       }));
 
       if (!r) {
-        setPanne(true);
         /* Meme sans RA, ce qu'on a saisi reste affichable. */
         const seules = sansDoublons(ajoutees, ville?.timezone ?? 'America/Toronto');
-        setSoirees(seules.length > 0 ? seules : null);
-        setTotal(seules.length);
-      } else {
-        /* UNE SOIREE, UNE CARTE : voir sans-doublons.ts. Le total retire ce
-           qui a ete ecarte, sinon « les 201 premieres sur 217 » ferait
-           croire qu'il en manque. */
-        const brut = [...r.soirees, ...ajoutees];
-        const tout = sansDoublons(brut, ville?.timezone ?? 'America/Toronto').sort((a, b) => a.date.localeCompare(b.date));
-        setSoirees(tout);
-        setTotal(Math.max(tout.length, r.total + ajoutees.length - (brut.length - tout.length)));
+        return { soirees: seules.length > 0 ? seules : null, total: seules.length, panne: true };
       }
-      setChargement(false);
+      /* UNE SOIREE, UNE CARTE : voir sans-doublons.ts. Le total retire ce
+         qui a ete ecarte, sinon « les 201 premieres sur 217 » ferait
+         croire qu'il en manque. */
+      const brut = [...r.soirees, ...ajoutees];
+      const tout = sansDoublons(brut, ville?.timezone ?? 'America/Toronto').sort((a, b) => a.date.localeCompare(b.date));
+      return {
+        soirees: tout,
+        total: Math.max(tout.length, r.total + ajoutees.length - (brut.length - tout.length)),
+        panne: false,
+      };
     });
   }, [zoneRa, traduction, ville]);
+
+  const charger = useCallback(() => {
+    if (zoneRa == null) return;
+    setChargement(true);
+    setPanne(false);
+    /* TOUJOURS LES QUATRE-VINGT-DIX JOURS. La tranche regardee (ce soir, un
+       jour, la fin de semaine) se decoupe ensuite dans ce qui est charge :
+       c'est ce qui permet a la bande d'afficher les nombres par jour et aux
+       clics d'etre instantanes. La passerelle garde les pages une heure. */
+    const { du, au } = fenetreDe('suite', null, new Date());
+    void lire(du, au).then((r) => {
+      setPanne(r.panne);
+      setSoirees(r.soirees);
+      setTotal(r.total);
+      setChargement(false);
+    });
+  }, [zoneRa, lire]);
+
+  /* LES SOIREES PASSEES SE LISENT A PART, ET SEULEMENT SUR DEMANDE. Elles ne
+     remplacent pas la liste a venir : la banniere, les nombres du choix de
+     date et les mises en avant continuent de parler de ce qui vient. Ranger
+     de la plus recente a la plus ancienne, parce qu'on cherche d'abord la
+     soiree de samedi dernier. */
+  useEffect(() => {
+    if (!voirPassees || zoneRa == null) return;
+    let annule = false;
+    setChargementPassees(true);
+    setPanne(false);
+    const { du, au } = fenetrePassees(new Date());
+    void lire(du, au).then((r) => {
+      if (annule) return;
+      setPanne(r.panne);
+      setPassees(r.soirees ? [...r.soirees].sort((a, b) => b.date.localeCompare(a.date)) : null);
+      setChargementPassees(false);
+    });
+    return () => {
+      annule = true;
+    };
+  }, [voirPassees, zoneRa, lire]);
 
   useEffect(charger, [charger]);
 
@@ -774,23 +823,24 @@ export function CalendrierPage() {
   /* LES CLES DE JOUR DE LA TRANCHE REGARDEE, ou null pour « tout ». Une
      recherche ignore la tranche : on cherche une salle pour savoir QUAND. */
   const clesDeLaTranche = useMemo((): ReadonlySet<string> | null => {
-    if (enRecherche || vue === 'suite' || vue === 'recherche') return null;
+    if (voirPassees || enRecherche || vue === 'suite' || vue === 'recherche') return null;
     if (vue === 'date') return dateChoisie ? new Set([dateChoisie]) : null;
     const { du, au } = fenetreDe(vue, null, new Date());
     const cles = new Set<string>();
     for (const d = new Date(du); d <= au; d.setDate(d.getDate() + 1)) cles.add(cleDuJour(d));
     return cles;
-  }, [vue, dateChoisie, enRecherche]);
+  }, [vue, dateChoisie, enRecherche, voirPassees]);
 
   const filtrees = useMemo(() => {
-    if (!soirees) return soirees;
+    const liste = voirPassees ? passees : soirees;
+    if (!liste) return liste;
     const q = sansAccent(rechercheRetardee);
-    return soirees.filter(
+    return liste.filter(
       (s) =>
         (!clesDeLaTranche || clesDeLaTranche.has(s.date.slice(0, 10))) &&
         (!q || sansAccent([s.titre, s.lieu ?? '', s.artistes.join(' '), s.genres.join(' ')].join(' ')).includes(q))
     );
-  }, [soirees, rechercheRetardee, clesDeLaTranche]);
+  }, [soirees, passees, voirPassees, rechercheRetardee, clesDeLaTranche]);
 
   /* COMBIEN PAR JOUR, sur tout ce qui est charge : ce sont les nombres de
      la bande, et ils ne bougent pas quand on change de jour. */
@@ -947,8 +997,9 @@ export function CalendrierPage() {
   /* La phrase du compteur nomme la tranche regardee. « 77 soirees a
      Montreal » ne disait pas sur quoi : ce soir, ce week-end, ou d'ici trois
      mois. Trois nombres tres differents sous la meme phrase. */
-  const quand =
-    vue === 'aujourdhui'
+  const quand = voirPassees
+    ? t.quandPassees
+    : vue === 'aujourdhui'
       ? t.quandAujourdhui
       : vue === 'weekend'
         ? t.quandWeekend
@@ -1164,12 +1215,14 @@ export function CalendrierPage() {
                     chaque jour des deux mois qui viennent ; chaque entree
                     porte son nombre de soirees. Le meme dessin que la ville,
                     a gauche : deux reglages, deux listes, une ligne. */}
-                <label className={`cal-ville cal-quand${enRecherche ? ' cal-suspendu' : ''}`}>
+                <label className={`cal-ville cal-quand${enRecherche || voirPassees ? ' cal-suspendu' : ''}`}>
                   <span className="cal-ville-mot">{t.quandLibelle}</span>
                   <select
                     value={vue === 'date' && dateChoisie ? `jour:${dateChoisie}` : vue === 'date' ? 'suite' : vue}
                     onChange={(e) => {
                       const v = e.target.value;
+                      /* Choisir une date, c'est revenir a ce qui vient. */
+                      setVoirPassees(false);
                       if (v.startsWith('jour:')) {
                         setVue('date');
                         setDateChoisie(v.slice(5));
@@ -1226,6 +1279,21 @@ export function CalendrierPage() {
                   >
                     <FaIcon icon={faMap} className="cal-carte-icone" />
                     {t.carteBouton}
+                  </button>
+
+                  {/* ═══ LES SOIREES PASSEES ═══ Mika, le 28 novembre 2026 :
+                      « dans calendrier j'aimerais avoir un bouton events
+                      passes ». Une bascule, comme la carte : appuye, la liste
+                      montre les deux derniers mois, de la plus recente a la
+                      plus ancienne ; relache, on revient a ce qui vient. */}
+                  <button
+                    type="button"
+                    className={`cal-vue cal-passees-bouton${voirPassees ? ' cal-vue-active' : ''}`}
+                    onClick={() => setVoirPassees((v) => !v)}
+                    aria-pressed={voirPassees}
+                    title={t.passeesVoir}
+                  >
+                    {t.passeesBouton}
                   </button>
 
                   {ouvrirRecherche ? (
@@ -1382,7 +1450,7 @@ export function CalendrierPage() {
                     {t.reessayer}
                   </button>
                 </p>
-              ) : chargement ? (
+              ) : (voirPassees ? chargementPassees : chargement) ? (
                 <p className="cal-attente">{t.lectureAgenda}</p>
               ) : parJour.length === 0 ? (
                 <p className="cal-note">
@@ -1404,7 +1472,7 @@ export function CalendrierPage() {
                           filtrees?.length ?? 0,
                           quand,
                           ville.name,
-                          vue === 'suite' && soirees && total > soirees.length ? t.lesNpremieres(soirees.length) : ''
+                          !voirPassees && vue === 'suite' && soirees && total > soirees.length ? t.lesNpremieres(soirees.length) : ''
                         )}
                   </p>
                   {/* ═══ UNE RECHERCHE NE SE RANGE PAS COMME UNE JOURNEE ═══
