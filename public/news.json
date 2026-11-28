@@ -1,6 +1,69 @@
 {
- "fait": "2026-11-28T08:00:22.818Z",
+ "fait": "2026-11-28T20:17:05.110Z",
  "articles": [
+  {
+   "source": "musicradar",
+   "titre": "The greatest free plugin of all time just got a big update",
+   "lien": "https://www.musicradar.com/music-tech/the-greatest-free-plugin-of-all-time-just-got-its-annual-update-and-at-this-point-there-is-no-excuse-for-not-downloading-it",
+   "date": "2026-11-28T18:55:19.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/xFT27HkHPurH4LBrunf94Z-1920-80.jpg",
+   "resume": "ValhallaDSP Supermassive is the greatest free plugin of all time. With all respect and apologies to fans of Vital, Surge XT, Dexed et al, I’m afraid I am objectively correct about this. With its simple UI, excellent…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Thinking of switching DAWs? Today's the day to do it with 20% off Ableton Live 12 in its Black Friday sale",
+   "lien": "https://www.musicradar.com/music-tech/thinking-of-switching-daws-todays-the-day-to-do-it-with-20-percent-off-ableton-live-12-in-its-black-friday-sale",
+   "date": "2026-11-28T17:04:25.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/FFeRfQXABwSKk2g4Ym7bW9-1920-80.png",
+   "resume": "With more gear and software on the market than ever before, musicians and producers are spoilt for choice in 2026 – especially when it comes to picking a DAW . My DAW of choice is Ableton Live, a widely beloved piece of…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "How Eric Persing Created the Most Famous Sounds of All Time",
+   "lien": "https://www.gearnews.com/eric-persing-interview-synth/",
+   "date": "2026-11-28T17:00:00.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/eric-persing-interview.jpg",
+   "resume": "Got an hour and a half to spare this weekend? Find out how Eric Persing created some of the most iconic presets in synth history. Anthony Marinelli Interviews Sound Design Legend Eric Persing To say that the world of…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "GTA 6 Music Is Heading From the Game Into DJ Sets and Festivals",
+   "lien": "https://midnightrebels.com/gta-6-music-dj-sets-festivals/",
+   "date": "2026-11-28T15:39:58.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/vice-city-after-dark-article-featured.webp?fit=1600%2C900&ssl=1",
+   "resume": "Justice has already taken the music of Grand Theft Auto VI from the game to a stage. At Rockstar’s Miami festival on November 21, 2026, the duo played two tracks live for the first time : “Flower In A Hurricane” and…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Get 30% off the Soundcraft 24-channel desk from the studio behind the Sisters of Mercy and Shed Seven albums",
+   "lien": "https://musictech.com/news/gear/get-30-off-a-soundcraft-24-channel-desk-from-the-studio-behind-the-sisters-of-mercy-and-shed-seven-albums/",
+   "date": "2026-11-28T15:02:40.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/11/Soundcraft-mixing-desk-deal@2000x1500.jpg",
+   "resume": "Black Friday deals usually involve the latest and greatest gear, but this one comes with some history. A 24-channel Soundcraft analogue mixing desk from RIC RAC Studios is now 30% off on Reverb , bringing it down from…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Black Friday 2026: Our favourite Cyber Weekend deals on music gear, plugins, and DAWs",
+   "lien": "https://musictech.com/news/gear/best-black-friday-music-tech-deals/",
+   "date": "2026-11-28T15:00:17.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2024/11/black-friday-juno-hero@2000x1500.jpg",
+   "resume": "This November, all your favourite music gear brands are running discounts for Black Friday and Cyber Monday . And, well, every other day in November pretty much. As we’ve seen in previous years, the Black Friday sales…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "This Black Friday M-Vave FM-1 deal means that you can get 2026’s most-talked-about synth cheaper than ever",
+   "lien": "https://www.musicradar.com/music-tech/synths/this-black-friday-m-vave-fm-1-deal-means-that-you-can-get-2026s-most-talked-about-synth-cheaper-than-ever",
+   "date": "2026-11-28T12:03:44.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/TNs6ruuYzY5W7V9QFoaDKK-1920-80.jpg",
+   "resume": "It might not, technically speaking, be the best synth of 2026, but M-Vave’s FM-1 is most certainly the buzziest. Out of the box, it’s a 6-operator FM synth in the vein of the classic Yamaha DX7 (you can even load its…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Teenage Engineering Black Friday Deals: Up to 25% off OP-XY, TP-7, OB-4, and more!",
@@ -101,24 +164,6 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "Black Friday 2026: Our favourite deals on music gear, plugins, and DAWs",
-   "lien": "https://musictech.com/news/gear/best-black-friday-music-tech-deals/",
-   "date": "2026-11-27T09:30:17.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2024/11/black-friday-juno-hero@2000x1500.jpg",
-   "resume": "This November, all your favourite music gear brands are running discounts for Black Friday and Cyber Monday . And, well, every other day in November pretty much. As we’ve seen in previous years, the Black Friday sales…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Affordable Studio Furniture: Give Your Studio a Glow-Up",
-   "lien": "https://www.gearnews.com/affordable-studio-furniture/",
-   "date": "2026-11-27T07:00:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/ableton-live-studio-furniture-ft.jpg",
-   "resume": "Giving your studio a makeover is easy with the help of affordable studio furniture, and we’ve chosen a few key items to transform your creative space. In this Article: Affordable Studio Furniture: On-Stage WS7500…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "CRSSD Festival Announces Lineup For Spring 2027 Edition",
    "lien": "https://www.attackmagazine.com/news/crssd-festival-announces-lineup-for-spring-2027-edition/",
@@ -152,15 +197,6 @@
    "date": "2026-11-26T12:49:04.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/mVotSfJN65CpLZxWuSo7A7-1920-80.jpg",
    "resume": "The Black Friday plugin deals keep coming thick and fast, and this one is a real doozy. Over at the Universal Audio site, you can pick from a list of ten plugins, bagging your choice for just $1 . It includes a preamp…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "STRODANO reverses the VJ industry and releases “Resolume 2.0” for free",
-   "lien": "https://midnightrebels.com/strodano-reverses-the-vj-industry-and-releases-resolume-2-0-for-free/",
-   "date": "2026-11-25T18:55:14.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/image-11.webp?resize=1080%2C1280&ssl=1",
-   "resume": "MANILA, Philippines (23 November 2026) — After nearly a decade behind the decks, screens, and stages, audiovisual duo STRODANO is taking everything they’ve learned about live visual performance and turning it into…",
    "integral": true
   },
   {
@@ -224,24 +260,6 @@
    "date": "2026-11-23T16:18:42.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Introducing-Feat-Images-Davyboi-feat-1130x386.jpg",
    "resume": "A trained car mechanic who plays 150 BPM trance in a shirt and tie, and checks his tracks by dancing around his room. Meet Davyboi . In recent years, trance and its faster, more euphoric relatives have found a new…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Sonicware's CyDrums' puts its weird wavetable drum engine in an eight-track groovebox",
-   "lien": "https://www.musicradar.com/music-tech/sonicwares-cydrums-puts-its-weird-wavetable-drum-engine-in-an-eight-track-groovebox",
-   "date": "2026-11-23T16:18:16.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/YsixK4yHCkCbvLgGct62yH-1920-80.png",
-   "resume": "Sonicware is a Japanese manufacturer known for turning out generously priced but impressively versatile hardware for electronic music-makers. CyDrums is a prime example: released in early 2025, we described this…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“Delivers power and finesse”: Eve Audio EXO 28 review",
-   "lien": "https://www.musicradar.com/music-tech/studio-monitors/eve-audio-exo-28-review",
-   "date": "2026-11-23T15:21:26.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/gFSi3f3V9ea5d5kHBef8WY-1920-80.jpg",
-   "resume": "What is it? Eve Audio produce a number of AMT (air motion transformer) tweeter-equipped studio monitors , including the highly regarded SC2070 . Its latest range, EXO, is designed for both stereo and multi-channel…",
    "integral": true
   },
   {
