@@ -934,6 +934,8 @@ interface Dictionnaire {
   readonly carteBouton: string;
   readonly carteVoirLaCarte: string;
   readonly passeesBouton: string;
+  readonly joursPassesGroupe: string;
+  readonly hierMenu: string;
   readonly passeesVoir: string;
   readonly quandPassees: string;
   readonly carteDesSoireesA: (ville: string) => string;
@@ -2154,6 +2156,8 @@ const FR: Dictionnaire = {
   carteBouton: 'Carte',
   carteVoirLaCarte: 'Voir les soirées sur une carte',
   passeesBouton: 'Passées',
+  joursPassesGroupe: 'Jours passés',
+  hierMenu: 'Hier',
   passeesVoir: 'Voir les soirées des deux derniers mois',
   quandPassees: 'ces deux derniers mois',
   carteDesSoireesA: (ville) => `Carte des soirées à ${ville}`,
@@ -3381,6 +3385,8 @@ const EN: Dictionnaire = {
   carteBouton: 'Map',
   carteVoirLaCarte: 'See the events on a map',
   passeesBouton: 'Past',
+  joursPassesGroupe: 'Past days',
+  hierMenu: 'Yesterday',
   passeesVoir: 'See the events of the last two months',
   quandPassees: 'over the last two months',
   carteDesSoireesA: (ville) => `Map of events in ${ville}`,

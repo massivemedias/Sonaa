@@ -81,6 +81,7 @@ import {
   cleDuJour,
   fenetreDe,
   fenetrePassees,
+  JOURS_PASSES,
   type Vue,
 } from '../lib/fenetre-agenda.ts';
 import './credits.css';
@@ -727,8 +728,21 @@ export function CalendrierPage() {
      date et les mises en avant continuent de parler de ce qui vient. Ranger
      de la plus recente a la plus ancienne, parce qu'on cherche d'abord la
      soiree de samedi dernier. */
+  /* UN JOUR PASSE CHOISI DANS « QUAND » se lit aussi dans les soirees
+     passees. Mika, le 28 novembre 2026 : « la dedans aussi ca doit mettre
+     les passees mais focus ce soir et apres ». Le menu s'ouvre toujours sur
+     ce soir ; les jours passes viennent en dessous, dans leur propre groupe. */
+  const aujourdhuiCle = cleDuJour(new Date());
+  const jourPasseChoisi = vue === 'date' && dateChoisie != null && dateChoisie < aujourdhuiCle;
+  const avecPassees = voirPassees || jourPasseChoisi;
+  /* Le menu demande les passees des qu'on le touche, pour que ses nombres
+     soient la a l'ouverture ; pas avant, pour ne rien couter a qui ne regarde
+     que ce soir. */
+  const [menuTouche, setMenuTouche] = useState(false);
+  const besoinPassees = avecPassees || menuTouche;
+
   useEffect(() => {
-    if (!voirPassees || zoneRa == null) return;
+    if (!besoinPassees || zoneRa == null) return;
     let annule = false;
     setChargementPassees(true);
     setPanne(false);
@@ -742,7 +756,26 @@ export function CalendrierPage() {
     return () => {
       annule = true;
     };
-  }, [voirPassees, zoneRa, lire]);
+  }, [besoinPassees, zoneRa, lire]);
+
+  /* COMBIEN PAR JOUR PASSE, pour les nombres du menu. */
+  const nombreParJourPasse = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const s of passees ?? []) {
+      const cle = s.date.slice(0, 10);
+      m.set(cle, (m.get(cle) ?? 0) + 1);
+    }
+    return m;
+  }, [passees]);
+  const joursPasses = useMemo(() => {
+    const debut = new Date();
+    debut.setHours(0, 0, 0, 0);
+    return Array.from({ length: JOURS_PASSES }, (_, i) => {
+      const d = new Date(debut);
+      d.setDate(d.getDate() - i - 1);
+      return d;
+    });
+  }, []);
 
   useEffect(charger, [charger]);
 
@@ -832,7 +865,7 @@ export function CalendrierPage() {
   }, [vue, dateChoisie, enRecherche, voirPassees]);
 
   const filtrees = useMemo(() => {
-    const liste = voirPassees ? passees : soirees;
+    const liste = avecPassees ? passees : soirees;
     if (!liste) return liste;
     const q = sansAccent(rechercheRetardee);
     return liste.filter(
@@ -840,7 +873,7 @@ export function CalendrierPage() {
         (!clesDeLaTranche || clesDeLaTranche.has(s.date.slice(0, 10))) &&
         (!q || sansAccent([s.titre, s.lieu ?? '', s.artistes.join(' '), s.genres.join(' ')].join(' ')).includes(q))
     );
-  }, [soirees, passees, voirPassees, rechercheRetardee, clesDeLaTranche]);
+  }, [soirees, passees, avecPassees, rechercheRetardee, clesDeLaTranche]);
 
   /* COMBIEN PAR JOUR, sur tout ce qui est charge : ce sont les nombres de
      la bande, et ils ne bougent pas quand on change de jour. */
@@ -1219,9 +1252,12 @@ export function CalendrierPage() {
                   <span className="cal-ville-mot">{t.quandLibelle}</span>
                   <select
                     value={vue === 'date' && dateChoisie ? `jour:${dateChoisie}` : vue === 'date' ? 'suite' : vue}
+                    onFocus={() => setMenuTouche(true)}
+                    onPointerDown={() => setMenuTouche(true)}
                     onChange={(e) => {
                       const v = e.target.value;
-                      /* Choisir une date, c'est revenir a ce qui vient. */
+                      /* Choisir dans le menu quitte le bouton « Passees » :
+                         le menu dit lui-meme quel jour on regarde. */
                       setVoirPassees(false);
                       if (v.startsWith('jour:')) {
                         setVue('date');
@@ -1241,6 +1277,17 @@ export function CalendrierPage() {
                         return (
                           <option key={cle} value={`jour:${cle}`}>
                             {`${i === 0 ? t.demain : jourCourt(cle, fuseau)} (${nombreParJour.get(cle) ?? 0})`}
+                          </option>
+                        );
+                      })}
+                    </optgroup>
+                    <optgroup label={t.joursPassesGroupe}>
+                      {joursPasses.map((d, i) => {
+                        const cle = cleDuJour(d);
+                        const n = passees ? ` (${nombreParJourPasse.get(cle) ?? 0})` : '';
+                        return (
+                          <option key={cle} value={`jour:${cle}`}>
+                            {`${i === 0 ? t.hierMenu : jourCourt(cle, fuseau)}${n}`}
                           </option>
                         );
                       })}
@@ -1450,7 +1497,7 @@ export function CalendrierPage() {
                     {t.reessayer}
                   </button>
                 </p>
-              ) : (voirPassees ? chargementPassees : chargement) ? (
+              ) : (avecPassees ? chargementPassees : chargement) ? (
                 <p className="cal-attente">{t.lectureAgenda}</p>
               ) : parJour.length === 0 ? (
                 <p className="cal-note">

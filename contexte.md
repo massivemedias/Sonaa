@@ -143,7 +143,7 @@ dessine jamais un point par label, et ne montre jamais les rues.**
 - **Ticketmaster (20 villes)**, **Lepointdevente (Grand Montréal)** et **Salles de Montréal (`scripts/ingerer-salles-mtl.ts`)** : chaque nuit à 1 h 17 via `.github/workflows/moissons.yml`. L'adaptateur `salles-mtl` lit directement les flux JSON publics (HTTP 200 sans CAPTCHA) de **Newspeak**, **New City Gas** (WordPress REST `ncgevent`), **Ausgang Plaza**, **Bar Le Ritz PDB** et **Théâtre Fairmount**, filtre les soirées électroniques pour les salles généralistes, et verse en idempotent dans Supabase `soirees_manuelles` (`source = 'salles-mtl'`).
 - **Eventbrite**, **Shotgun (5 villes françaises)** et **Salles de Montréal (relais du matin)** : chaque matin à 6 h 43 sur le Mac de Mika via `scripts/mac/planifier.sh` (`launchd`, ADR-119) car Eventbrite et Shotgun bloquent les IP GitHub Actions.
 - **Facebook** : passe manuelle guidée dans `docs/ANTIGRAVITY.md` (aucune API publique).
-- **Bouton « Passées »** (28 nov 2026) : bascule dans la barre du calendrier, affiche les soirées des 60 derniers jours (RA et saisies), de la plus récente à la plus ancienne, sans toucher la liste à venir.
+- **Bouton « Passées »** (28 nov 2026) : bascule dans la barre du calendrier, affiche les soirées des 60 derniers jours (RA et saisies), de la plus récente à la plus ancienne, sans toucher la liste à venir. Le menu « Quand » propose aussi les 60 jours passés, sous les jours à venir.
 
 ### Angles morts restants sur les 33 salles/clubs électro de Montréal
 Audit réalisé suite à l'oubli de la soirée techno **GUAIYARU + CHINAMITO & DEIKER MORA** du
@@ -207,6 +207,8 @@ chaque fiche club/salle.
 
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
+
+- 28 nov 2026, Claude Code : menu « Quand » du calendrier, groupe « Jours passés » (60 jours), Ce soir reste par défaut. Publié.
 
 - 28 nov 2026, Claude Code : bouton « Passées » dans le calendrier (60 derniers jours, FR et EN). Publié.
 
