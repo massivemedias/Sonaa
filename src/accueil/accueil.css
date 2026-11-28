@@ -30,6 +30,10 @@
   display: grid;
   place-items: center;
   padding: 104px var(--marge-page) 132px;
+  /* Le haut lit la barre fixe et la zone de securite iOS : sur iPhone,
+     l'encoche ajoute pres de 60 px a la barre, et 88 px ne suffisaient plus,
+     le haut de « Ce soir, » passait dessous. */
+  padding-top: max(104px, calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-48)));
   overflow: hidden;
   isolation: isolate;
 }
@@ -752,6 +756,7 @@ a:hover > .ac-cadre > .cal-gen {
 @media (max-width: 720px) {
   .ac-hero {
     padding: 88px var(--marge-page) 112px;
+    padding-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-32));
   }
   /* Cinq colonnes au telephone : au-dela, les pochettes deviennent des
      timbres. */
