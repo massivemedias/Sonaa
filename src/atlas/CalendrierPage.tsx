@@ -62,7 +62,7 @@ import { ImageDeSoiree } from './AfficheGeneree.tsx';
 import { Loupe } from './Loupe.tsx';
 import { FaIcon } from './FaIcon.tsx';
 import { faMagnifyingGlassPlus, faMap, faRoute } from '@fortawesome/free-solid-svg-icons';
-import { quandEnLettres } from '../lib/date-soiree.ts';
+import { jourDeSoiree, quandEnLettres } from '../lib/date-soiree.ts';
 import { AjouterSoiree } from './AjouterSoiree.tsx';
 import { PartageSoiree } from './PartageSoiree.tsx';
 import { MettreEnAvant } from './MettreEnAvant.tsx';
@@ -328,7 +328,7 @@ function FicheSoiree({
   const situable = (soiree.lat != null && soiree.lon != null) || Boolean(soiree.lieu || soiree.adresse);
   /* LA MISE EN AVANT NE SE PROPOSE QUE POUR UNE SOIREE A VENIR, dans une
      ville connue, et qui ne l'est pas deja. Voir MettreEnAvant.tsx. */
-  const aVenir = soiree.date.slice(0, 10) >= cleDuJour(new Date());
+  const aVenir = jourDeSoiree(soiree, fuseau) >= cleDuJour(new Date());
 
   /* ECHAP FERME, ET LE FOND DE PAGE NE DEFILE PLUS DERRIERE. Sans le second,
      on scrolle la liste en croyant scroller la fiche, et on ressort ailleurs. */
@@ -595,6 +595,13 @@ export function CalendrierPage() {
       }),
     [slugLien, slugSession, idProfil, deduite, villes]
   );
+  const fuseau = ville?.timezone ?? 'America/Toronto';
+  /* LE JOUR D'UNE SOIREE SE LIT DANS LE FUSEAU DE LA VILLE. Couper la date a
+     dix caracteres donnait le jour UTC aux soirees horodatees : une soiree
+     du samedi 21 a 22 h a Montreal tombait sous le dimanche 22, et « Hier »
+     affichait zero. Constate le 28 novembre 2026 sur les soirees passees.
+     Voir jourDeSoiree. */
+  const jourDe = useCallback((s: Soiree) => jourDeSoiree(s, fuseau), [fuseau]);
 
   const styleInterroge = styleActif ?? styles[0] ?? null;
   const traduction = useMemo(() => {
@@ -762,11 +769,11 @@ export function CalendrierPage() {
   const nombreParJourPasse = useMemo(() => {
     const m = new Map<string, number>();
     for (const s of passees ?? []) {
-      const cle = s.date.slice(0, 10);
+      const cle = jourDe(s);
       m.set(cle, (m.get(cle) ?? 0) + 1);
     }
     return m;
-  }, [passees]);
+  }, [passees, jourDe]);
   const joursPasses = useMemo(() => {
     const debut = new Date();
     debut.setHours(0, 0, 0, 0);
@@ -870,21 +877,21 @@ export function CalendrierPage() {
     const q = sansAccent(rechercheRetardee);
     return liste.filter(
       (s) =>
-        (!clesDeLaTranche || clesDeLaTranche.has(s.date.slice(0, 10))) &&
+        (!clesDeLaTranche || clesDeLaTranche.has(jourDe(s))) &&
         (!q || sansAccent([s.titre, s.lieu ?? '', s.artistes.join(' '), s.genres.join(' ')].join(' ')).includes(q))
     );
-  }, [soirees, passees, avecPassees, rechercheRetardee, clesDeLaTranche]);
+  }, [soirees, passees, avecPassees, rechercheRetardee, clesDeLaTranche, jourDe]);
 
   /* COMBIEN PAR JOUR, sur tout ce qui est charge : ce sont les nombres de
      la bande, et ils ne bougent pas quand on change de jour. */
   const nombreParJour = useMemo(() => {
     const m = new Map<string, number>();
     for (const s of soirees ?? []) {
-      const cle = s.date.slice(0, 10);
+      const cle = jourDe(s);
       m.set(cle, (m.get(cle) ?? 0) + 1);
     }
     return m;
-  }, [soirees]);
+  }, [soirees, jourDe]);
   const nombreDe = (cles: Iterable<string>): number => [...cles].reduce((n, c) => n + (nombreParJour.get(c) ?? 0), 0);
   const clesWeekend = useMemo(() => {
     const { du, au } = fenetreDe('weekend', null, new Date());
@@ -905,13 +912,13 @@ export function CalendrierPage() {
   const parJour = useMemo(() => {
     const m = new Map<string, Soiree[]>();
     for (const s of filtrees ?? []) {
-      const cle = s.date.slice(0, 10);
+      const cle = jourDe(s);
       const deja = m.get(cle);
       if (deja) deja.push(s);
       else m.set(cle, [s]);
     }
     return [...m.entries()];
-  }, [filtrees]);
+  }, [filtrees, jourDe]);
 
   /* LES AFFICHES DE LA BANNIERE : les cinq prochaines soirees qui en ont
      une, dans l'ordre des dates. Aucune requete de plus, c'est la liste deja
@@ -953,8 +960,8 @@ export function CalendrierPage() {
      tete de la liste quelle que soit la tranche regardee. */
   const aLAffiche = useMemo(() => {
     const aujourdhui = cleDuJour(new Date());
-    return (soirees ?? []).filter((s) => vedettes.has(s.id) && s.date.slice(0, 10) >= aujourdhui);
-  }, [soirees, vedettes]);
+    return (soirees ?? []).filter((s) => vedettes.has(s.id) && jourDe(s) >= aujourdhui);
+  }, [soirees, vedettes, jourDe]);
 
   /* LA BANNIERE S'AFFICHE MEME SANS VILLE. Elle ne disparait que pendant une
      recherche : on cherche une salle, on ne decouvre plus le site. Elle
@@ -1016,8 +1023,6 @@ export function CalendrierPage() {
      connues : elle arrivait apres coup et poussait toute la page de 400 px
      sur telephone (mesure le 10 novembre 2026). */
   const avecHero = !enRecherche && (!villesChargees || ville != null || villes.length > 0);
-
-  const fuseau = ville?.timezone ?? 'America/Toronto';
 
   /* LE SIGLE DE FUSEAU NE S'AFFICHE QUE S'IL APPREND QUELQUE CHOSE : quand la
      ville regardee n'est pas celle d'ou l'on se connecte. Le repeter sur
