@@ -100,6 +100,21 @@ export function fenetreDe(vue: Vue, date: string | null, maintenant: Date): Fene
   return { du: aujourdhui, au: AU_SOIR(plusDeJours(aujourdhui, 90)) };
 }
 
+/** Combien de jours en arriere montre le bouton « Passees ». Deux mois,
+    comme le choix de date vers l'avant : assez pour retrouver la soiree de
+    la semaine derniere ou celle d'il y a un mois, sans une liste sans fin. */
+export const JOURS_PASSES = 60;
+
+/* LES SOIREES PASSEES : d'il y a deux mois jusqu'a hier soir. Aujourd'hui
+   n'en fait pas partie, il a deja sa place en tete du calendrier ; le
+   montrer des deux cotes ferait croire a une soiree en double. Mika, le
+   28 novembre 2026 : « dans calendrier j'aimerais avoir un bouton events
+   passes ». */
+export function fenetrePassees(maintenant: Date, combien = JOURS_PASSES): Fenetre {
+  const aujourdhui = AU_MATIN(maintenant);
+  return { du: plusDeJours(aujourdhui, -combien), au: AU_SOIR(plusDeJours(aujourdhui, -1)) };
+}
+
 /** Les jours proposes dans le choix de date, a partir de demain : aujourd'hui
     a son propre bouton. */
 export function joursProposes(maintenant: Date, combien = JOURS_PROPOSES): Date[] {
