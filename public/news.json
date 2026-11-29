@@ -1,6 +1,24 @@
 {
- "fait": "2026-11-28T20:17:05.110Z",
+ "fait": "2026-11-29T07:40:27.029Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Valhalla Supermassive Update, Siren, BR108: Free Plugins of the Week",
+   "lien": "https://www.gearnews.com/supermassive-siren-br108-free-plugins/",
+   "date": "2026-11-29T07:00:00.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/supermassive-free-plugins-11-29-26.jpg",
+   "resume": "Valhalla Supermassive gets a big update, Siren might be the most capable free pitch-correction plugin ever, and BR108 brings British console vibes to your DAW: Free Plugins of the Week! Free Plugins of the Week Valhalla…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Our number 1-rated audio interface is discounted for Black Friday - save up to $120 on Focusrite interfaces in the Sweetwater sale",
+   "lien": "https://www.musicradar.com/music-tech/audio-interfaces/focusrite-black-friday-deals",
+   "date": "2026-11-29T01:10:00.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/P8a27zWVGixEoovjwFi8X7-1920-80.jpg",
+   "resume": "When it comes to audio interfaces , there are few brands better loved than Focusrite. Its range covers everything from pro-level gear to beginner-friendly units. My very first audio interface was a Focusrite, and I’m…",
+   "integral": true
+  },
   {
    "source": "musicradar",
    "titre": "The greatest free plugin of all time just got a big update",
