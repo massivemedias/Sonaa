@@ -3201,6 +3201,10 @@
   "anciens": [],
   "n": 3,
   "pays": "États-Unis",
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": 1980,
   "fondateurs": [],
   "site": null,
@@ -3219,8 +3223,7 @@
    "credit": "File:99 Records logo.png: 99 Records derivative work: TheImaCow, Public domain, Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:99_records_logo.svg"
   },
-  "sorties": [],
-  "horsElectronique": true
+  "sorties": []
  },
  {
   "slug": "a-state-of-trance",
@@ -7929,6 +7932,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
+  "ville": null,
+  "latitude": 52.5169,
+  "longitude": 13.40545,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -7948,7 +7954,7 @@
     "titre": "Automatic",
     "artiste": "VNV Nation",
     "annee": 2011,
-    "possedee": 2266,
+    "possedee": 2276,
     "electronique": true,
     "image": "https://i.discogs.com/8ZSBVLuVrm7lnQ-UIJgO6GuFr7IuIiquAEFKcnnrCVE/rs:fit/g:sm/q:90/h:547/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMDAw/OTAtMTYxMTUwMzA3/My01Mzc2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/368825-VNV-Nation-Automatic"
@@ -7957,7 +7963,7 @@
     "titre": "Noire",
     "artiste": "VNV Nation",
     "annee": 2018,
-    "possedee": 2064,
+    "possedee": 2078,
     "electronique": true,
     "image": "https://i.discogs.com/qv6VcYIuRS2dJwKDnl9xFZ8ZrZYoXQq9-SQdWW2kyGI/rs:fit/g:sm/q:90/h:538/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNjU0/OTIxLTE2NjIyMzc3/MDYtODQxMC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1437049-VNV-Nation-Noire"
@@ -7966,34 +7972,34 @@
     "titre": "Electric Sun",
     "artiste": "VNV Nation",
     "annee": 2023,
-    "possedee": 1742,
+    "possedee": 1763,
     "electronique": true,
     "image": "https://i.discogs.com/2MljZnkOGKqLI6WUrx23rX4qqVB-_rp9x8AsXZyu4Vc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2ODA4/MjMwLTE2ODE4OTM2/NDAtNzI0Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3075227-VNV-Nation-Electric-Sun"
    },
    {
-    "titre": "Matter+Form",
-    "artiste": "VNVNation",
-    "annee": 2005,
-    "possedee": 1721,
-    "electronique": true,
-    "image": "https://i.discogs.com/VnVl8BT-ScZMniRpMdE_HDuL4i5M9-TXdgna7C7URro/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzMjEw/NS0xMzYwMzM1NTA4/LTgzNTEuanBlZw.jpeg",
-    "url": "https://www.discogs.com/master/10299-VNVNation-MatterForm"
-   },
-   {
     "titre": "Judgement",
     "artiste": "VNV Nation",
     "annee": 2007,
-    "possedee": 1707,
+    "possedee": 1713,
     "electronique": true,
     "image": "https://i.discogs.com/CE8X-IW-Op8sLyTKQ_5ff1Vf4TDKEWpq5zeGXaLi3R0/rs:fit/g:sm/q:90/h:546/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0NjE4/Ny0xNjExMjM1MzE4/LTkwNTEuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/10302-VNV-Nation-Judgement"
    },
    {
+    "titre": "Matter+Form",
+    "artiste": "VNVNation",
+    "annee": 2005,
+    "possedee": 1726,
+    "electronique": true,
+    "image": "https://i.discogs.com/VnVl8BT-ScZMniRpMdE_HDuL4i5M9-TXdgna7C7URro/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzMjEw/NS0xMzYwMzM1NTA4/LTgzNTEuanBlZw.jpeg",
+    "url": "https://www.discogs.com/master/10299-VNVNation-MatterForm"
+   },
+   {
     "titre": "Transnational",
     "artiste": "VNV Nation",
     "annee": 2013,
-    "possedee": 1657,
+    "possedee": 1664,
     "electronique": true,
     "image": "https://i.discogs.com/7UCraqaIG-eEHX1TY7AxKQ9mZlxS-f5gowx1oZ3qpUo/rs:fit/g:sm/q:90/h:542/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5ODg1/ODgtMTYxMTI0NzI3/NS00NTg5LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/606840-VNV-Nation-Transnational"
@@ -8002,7 +8008,7 @@
     "titre": "Resonance - Music For Orchestra Vol. 1",
     "artiste": "VNV Nation Und Das Film Orchester Babelsberg",
     "annee": 2015,
-    "possedee": 1402,
+    "possedee": 1407,
     "electronique": true,
     "image": "https://i.discogs.com/w9FSsQ4N_FwQCEAnipj49LiX3ZwFWG0nKMOjyyW0qs8/rs:fit/g:sm/q:90/h:522/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwMTQx/ODUtMTc3MTYwMDgx/Mi00NDAyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/836368-VNV-Nation-Und-Das-Film-Orchester-Babelsberg-Resonance-Music-For-Orchestra-Vol-1"
@@ -8011,14 +8017,12 @@
     "titre": "Of Faith, Power And Glory",
     "artiste": "VNV Nation",
     "annee": 2009,
-    "possedee": 1208,
+    "possedee": 1217,
     "electronique": true,
     "image": "https://i.discogs.com/GNq6-JAaDMAjsuec00EI3wbM0L5Bv8B50jHzN2NAdQs/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MTM2/MDAtMTI0NTQzODg2/Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/138717-VNV-Nation-Of-Faith-Power-And-Glory"
    }
-  ],
-  "latitude": 52.5169,
-  "longitude": 13.40545
+  ]
  },
  {
   "slug": "analog-language",
@@ -11915,6 +11919,9 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.5123,
+  "longitude": -0.12395,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -11934,7 +11941,7 @@
     "titre": "Swandive",
     "artiste": "Sully",
     "annee": 2021,
-    "possedee": 1699,
+    "possedee": 1723,
     "electronique": true,
     "image": "https://i.discogs.com/itI6_nAwXUZAUx8PMshtpBLc0P3JrBPgqdfK5a-bpaQ/rs:fit/g:sm/q:90/h:583/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NzQx/Njc0LTE2MTUyMTQ1/OTItNzkyMS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1815294-Sully-Swandive"
@@ -11943,7 +11950,7 @@
     "titre": "Flock",
     "artiste": "Sully",
     "annee": 2015,
-    "possedee": 742,
+    "possedee": 752,
     "electronique": true,
     "image": "https://i.discogs.com/qhH1rRdC8c2k8VJoXanZrt0xHwaZ474VgEFI8GV-Krk/rs:fit/g:sm/q:90/h:609/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc2OTg3/MjMtMTQ2OTM2MjE3/MC04ODgyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1180799-Sully-Flock"
@@ -11952,7 +11959,7 @@
     "titre": "0860",
     "artiste": "Fracture",
     "annee": 2022,
-    "possedee": 512,
+    "possedee": 511,
     "electronique": true,
     "image": "https://i.discogs.com/CS8IPkn_xocpXX6-KM98tJMv4eo0276-K2pRivEMcoc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1MjEz/ODIyLTE2Njg4NTk4/OTEtNDY2Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2905495-Fracture-0860"
@@ -11961,7 +11968,7 @@
     "titre": "Gradients",
     "artiste": "Various",
     "annee": 2017,
-    "possedee": 365,
+    "possedee": 364,
     "electronique": true,
     "image": "https://i.discogs.com/HWWSmLcQLcMp5azRFPAYfqOlz70zOjSfWPu1JBRysAI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMTY5/ODU3LTE0OTI4MTQ2/MzEtNzI5MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1609771-Various-Gradients"
@@ -11970,7 +11977,7 @@
     "titre": "Nights",
     "artiste": "Sully (5) & Salo",
     "annee": 2024,
-    "possedee": 328,
+    "possedee": 330,
     "electronique": true,
     "image": "https://i.discogs.com/VbMvJWhcoiNmkKr6oUiEDTkja9Bs52DJpl5aXpwTm5Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5OTcw/ODA4LTE3MDk4MTcy/MTMtNDUwMC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3452297-Sully-5-Salo-Nights"
@@ -12002,9 +12009,7 @@
     "image": "https://i.discogs.com/XmFf8_2IJuvOhNoTesUALMcw__rN35xMQ4UReyr-ANI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMDg2/MzcwLTE2NDQ4NDA2/NjgtMzg2OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2502055-Damians-Ghost-All-I-Remember-On-The-Mist"
    }
-  ],
-  "latitude": 51.5123,
-  "longitude": -0.12395
+  ]
  },
  {
   "slug": "asylum-yield",
@@ -12283,6 +12288,10 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": 1983,
   "fondateurs": [
    "Larry Blackmon"
@@ -12308,7 +12317,7 @@
     "titre": "Word Up!",
     "artiste": "Cameo",
     "annee": 1986,
-    "possedee": 19817,
+    "possedee": 19961,
     "electronique": true,
     "image": "https://i.discogs.com/mgMk2OfT_lOY5UIFkad2g9S9W_6svY-eXm7dZftYWEU/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4MjAz/NC0xMjMyMzE1Nzky/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/6985-Cameo-Word-Up"
@@ -12317,7 +12326,7 @@
     "titre": "She's Strange",
     "artiste": "Cameo",
     "annee": 1984,
-    "possedee": 5525,
+    "possedee": 5559,
     "electronique": true,
     "image": "https://i.discogs.com/dtjUjrdhpC7JkbogLImPI7XACjNt0SHqXrlQfVapfvQ/rs:fit/g:sm/q:90/h:598/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1ODg1/NTEtMTI3MTY0OTU1/OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/284133-Cameo-Shes-Strange"
@@ -12326,7 +12335,7 @@
     "titre": "Candy",
     "artiste": "Cameo",
     "annee": 1986,
-    "possedee": 5144,
+    "possedee": 5179,
     "electronique": true,
     "image": "https://i.discogs.com/psRA5AXjtEw1iPPl9S_UUFeqOrL9BaOKULuWUzvzsDQ/rs:fit/g:sm/q:90/h:583/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MDgz/MDQtMTI4MzgyMjAw/Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/237842-Cameo-Candy"
@@ -12335,7 +12344,7 @@
     "titre": "Single Life",
     "artiste": "Cameo",
     "annee": 1985,
-    "possedee": 5009,
+    "possedee": 5049,
     "electronique": true,
     "image": "https://i.discogs.com/8whtloC6tOCTw6--N6Vtsjjzxgv6gjDhPzhcgi2EoPE/rs:fit/g:sm/q:90/h:592/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNjgw/Mi0xMjE5NDM5Mjgy/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/5981-Cameo-Single-Life"
@@ -12344,7 +12353,7 @@
     "titre": "Back And Forth",
     "artiste": "Cameo",
     "annee": 1987,
-    "possedee": 4451,
+    "possedee": 4487,
     "electronique": true,
     "image": "https://i.discogs.com/8H2FatohiIKL2250RXIwuFHx9B2UyH5khB1WjrHr_W8/rs:fit/g:sm/q:90/h:595/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNjM4/Ni0xMjg0NzkzMDA5/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/237844-Cameo-Back-And-Forth"
@@ -12353,7 +12362,7 @@
     "titre": "Machismo",
     "artiste": "Cameo",
     "annee": 1988,
-    "possedee": 3405,
+    "possedee": 3434,
     "electronique": true,
     "image": "https://i.discogs.com/4SBftoGpqE7u4g2TmclE-f8NRRtgaupmv849Km9LRmM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNjc5/Ny0xMjc4Mjc4NzMy/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/5842-Cameo-Machismo"
@@ -12362,7 +12371,7 @@
     "titre": "Style",
     "artiste": "Cameo",
     "annee": 1983,
-    "possedee": 1788,
+    "possedee": 1800,
     "electronique": true,
     "image": "https://i.discogs.com/cfNgU2gtJlb9HIOYH9jPScaDgK4_LShei7mELYx0nfY/rs:fit/g:sm/q:90/h:582/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNjI2/NDItMTU0MzUzMTI4/My00Mjk1LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/5999-Cameo-Style"
@@ -12371,13 +12380,12 @@
     "titre": "You Make Me Work",
     "artiste": "Cameo",
     "annee": 1988,
-    "possedee": 1583,
+    "possedee": 1592,
     "electronique": true,
     "image": "https://i.discogs.com/CGg1ILZKmQoBN-2U-JUBUEFnpXUdIoLhVyEt6mQyldM/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5ODQy/MjUtMTI2NjUzNjU0/OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/6104-Cameo-You-Make-Me-Work"
    }
-  ],
-  "horsElectronique": true
+  ]
  },
  {
   "slug": "atlantic",
@@ -15619,6 +15627,10 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": 1954,
   "fondateurs": [
    "Eddie Barclay"
@@ -15646,7 +15658,7 @@
     "titre": "Dummy",
     "artiste": "Portishead",
     "annee": 1994,
-    "possedee": 141513,
+    "possedee": 143140,
     "electronique": true,
     "image": "https://i.discogs.com/Mi3GFDEziuGDcohp4VFKmwaRYSSmRZHq6hEq7EX73Ts/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMjM5/MTE2LTE2MTI4NjMz/NTMtNTA5My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/5542-Portishead-Dummy"
@@ -15655,7 +15667,7 @@
     "titre": "Alive 2007",
     "artiste": "Daft Punk",
     "annee": 2007,
-    "possedee": 37490,
+    "possedee": 37826,
     "electronique": true,
     "image": "https://i.discogs.com/3z9ppYLGHqhSzWWAw2FrUxxCAgA-dn_vOpvNEwGX6xc/rs:fit/g:sm/q:90/h:523/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNDEx/MjMtMTE5NTgyMzE2/My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/27126-Daft-Punk-Alive-2007"
@@ -15664,7 +15676,7 @@
     "titre": "Yé Ké Yé Ké",
     "artiste": "Mory Kante",
     "annee": 1987,
-    "possedee": 21247,
+    "possedee": 21367,
     "electronique": true,
     "image": "https://i.discogs.com/IGQxWZd7aUXsCT8xEwXA8A3XYImlUUyA6E3UBYyw46E/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0NDI3/My0xNDg1NTA0Njgy/LTU3MDMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/437124-Mory-Kante-Y%C3%A9-K%C3%A9-Y%C3%A9-K%C3%A9"
@@ -15673,7 +15685,7 @@
     "titre": "Republic",
     "artiste": "NewOrder",
     "annee": 1993,
-    "possedee": 20851,
+    "possedee": 21022,
     "electronique": true,
     "image": "https://i.discogs.com/7g7n6KttrqcHZeV7pOWEZkCPZmU7BiJmU6lQOPNarYw/rs:fit/g:sm/q:90/h:512/w:512/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTI2/ODYtMTI4MzQ5NzYy/MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/40488-NewOrder-Republic"
@@ -15682,7 +15694,7 @@
     "titre": "(The Best Of) NewOrder",
     "artiste": "NewOrder",
     "annee": 1994,
-    "possedee": 18170,
+    "possedee": 18415,
     "electronique": true,
     "image": "https://i.discogs.com/LznsleaKV77x3R6xd9eA2hvFmqJjv26XKrIAte_aoGM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYxMzEy/ODMtMTQxNzk1ODAz/My0yNTMwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/4159-NewOrder-The-Best-Of-NewOrder"
@@ -15691,7 +15703,7 @@
     "titre": "Timeless",
     "artiste": "Goldie",
     "annee": 1995,
-    "possedee": 15246,
+    "possedee": 15419,
     "electronique": true,
     "image": "https://i.discogs.com/ZzUflVzBJU8FdhB2HxJQmyQ5kMKXWRKV1l0bO1rqTpA/rs:fit/g:sm/q:90/h:520/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxODI1/NDAtMTMyMjMxODI1/NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/184569-Goldie-Timeless"
@@ -15700,7 +15712,7 @@
     "titre": "Lady (Hear Me Tonight)",
     "artiste": "Modjo",
     "annee": 2000,
-    "possedee": 14382,
+    "possedee": 14493,
     "electronique": true,
     "image": "https://i.discogs.com/d6qoab1uv6RAax4dj2Fc9Cl3zjhQAwIrXbFTs8q8A3M/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5Nzcz/Ny0xNDk1NDAzMTMw/LTc5MDYuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/101105-Modjo-Lady-Hear-Me-Tonight"
@@ -15709,13 +15721,12 @@
     "titre": "Orbital",
     "artiste": "Orbital",
     "annee": 1991,
-    "possedee": 12671,
+    "possedee": 12755,
     "electronique": true,
     "image": "https://i.discogs.com/Z7yXc5N-trlUEwe_oFsC55F8hAGxPg59my6wxdEdWto/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MzA1/Ni0xMzc2Njk0OTc2/LTMwMjkuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/8932-Orbital-Orbital"
    }
-  ],
-  "horsElectronique": true
+  ]
  },
  {
   "slug": "bare-knuckle-records",
@@ -16338,6 +16349,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
+  "ville": null,
+  "latitude": 52.52696,
+  "longitude": 13.40859,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -16366,7 +16380,7 @@
     "titre": "Dead Market",
     "artiste": "Haujobb",
     "annee": 2011,
-    "possedee": 349,
+    "possedee": 347,
     "electronique": true,
     "image": "https://i.discogs.com/sgSZ1tPAl1_dJw3ggckL3l5JJsk6murUI0RYQsVa8UM/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MzU4/NDAtMTQ5MTQ5MDUy/MC02MjYyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/345264-Haujobb-Dead-Market"
@@ -16375,7 +16389,7 @@
     "titre": "We Must Wait",
     "artiste": "Haujobb Featuring Jean-Luc De Meyer",
     "annee": 2014,
-    "possedee": 221,
+    "possedee": 220,
     "electronique": true,
     "image": "https://i.discogs.com/HKTiLAke_Lyc4VdpKpCxv5wUKi7ai6dDRpYkXsgjSnQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2NzU4/MjItMTM5OTYzMjg2/NC05OTMwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/726941-Haujobb-Featuring-Jean-Luc-De-Meyer-We-Must-Wait"
@@ -16411,7 +16425,7 @@
     "titre": "Dichromat",
     "artiste": "Black Nail Cabaret",
     "annee": 2016,
-    "possedee": 90,
+    "possedee": 91,
     "electronique": true,
     "image": "https://i.discogs.com/FrMEd3Y4uSIoYw_eFYaRwCKLGA_lMlbU1M8exuTlSAU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk1MzU4/NjctMTQ4MjMwMTEz/NC0yNzcxLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1107532-Black-Nail-Cabaret-Dichromat-"
@@ -16425,9 +16439,7 @@
     "image": "https://i.discogs.com/DSIUCyPZhLnXmxYhn6Jfq_B90ixx5cAZc7BJsirLCs0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg1Mzc2/NjctMTQ2MzU5OTI4/OC0xNzA4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1254621-Blac-Kolor-Stormfly"
    }
-  ],
-  "latitude": 52.52696,
-  "longitude": 13.40859
+  ]
  },
  {
   "slug": "basics-records",
@@ -17026,6 +17038,107 @@
    }
   ],
   "horsElectronique": true
+ },
+ {
+  "slug": "bbe",
+  "nom": "BBE",
+  "cles": [
+   "bbe"
+  ],
+  "anciens": [],
+  "n": 0,
+  "pays": null,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
+  "annee": null,
+  "fondateurs": [],
+  "site": null,
+  "wiki": {},
+  "resume": {},
+  "profil": "UK based record label, short for Barely Breaking Even. \n(NB: The label had an association with the German label . Also see BBE Records for previous parent label.) \n\nThe label was founded in 1996 by Peter Adarkwah and Ben Jolly in order to release both original works and compilations. Often being associated with the latter, featuring releases from prominent DJs, starting with series \"\", through \"\", into \"\" and beyond, featuring a huge number of collections in jazz, soul, hip-hop, r'n'b, house, drum'n'bass, et al. \n\nReleases have featured a diverse range of artists, both on compilation duties and original releases, including , , , , , , , , amongst a great many others.",
+  "discogs": "https://www.discogs.com/label/1006-BBE",
+  "wikidata": null,
+  "logo": {
+   "url": "https://i.discogs.com/ZlbWqowIJ3R0Th3TQHuiFGgXTfqb_VfLholMfpaxnJ8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTEwMDYt/MTUwMzM2MDAwOS0y/MDYwLmpwZWc.jpeg",
+   "source": "discogs",
+   "credit": null,
+   "page": "https://www.discogs.com/label/1006-BBE"
+  },
+  "sorties": [
+   {
+    "titre": "Eyelid Movies",
+    "artiste": "Phantogram",
+    "annee": 2009,
+    "possedee": 7181,
+    "electronique": true,
+    "image": "https://i.discogs.com/BsuUy0bWqcCsG92dzUzq99F5cWQjiB7k2hemWoPcRRU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTMx/NDYtMTI1NzI5NDk2/NC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/228758-Phantogram-Eyelid-Movies"
+   },
+   {
+    "titre": "The Tenth Anniversary Collection - Part One (1990 - 1995)",
+    "artiste": "Masters At Work",
+    "annee": 2000,
+    "possedee": 3163,
+    "electronique": true,
+    "image": "https://i.discogs.com/M6ilmsNn65ayIIs9Wa93ybQFyQeL8RIsRBOexDb5OgU/rs:fit/g:sm/q:90/h:541/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0NzM0/NTEtMTU4NDc0MDQ2/Mi01NzA4LmpwZWc.jpeg",
+    "url": "https://www.discogs.com/master/160955-Masters-At-Work-The-Tenth-Anniversary-Collection-Part-One-1990-1995"
+   },
+   {
+    "titre": "The Tenth Anniversary Collection (Part Two 1996 - 2000)",
+    "artiste": "Masters At Work",
+    "annee": 2000,
+    "possedee": 2408,
+    "electronique": true,
+    "image": "https://i.discogs.com/vqCbrp7lBDFJNEACaldDZWbUUDuH-fioQwLIKAW9JGY/rs:fit/g:sm/q:90/h:554/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MDAw/LTE1ODQ3ODA0NDAt/NDMzMy5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/160958-Masters-At-Work-The-Tenth-Anniversary-Collection-Part-Two-1996-2000"
+   },
+   {
+    "titre": "Connected",
+    "artiste": "The Foreign Exchange",
+    "annee": 2004,
+    "possedee": 2459,
+    "electronique": true,
+    "image": "https://i.discogs.com/37pHTNw3QORG2iqY9mPATeouva3CG0mzLfIE3grCWRc/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwNjAx/OS0xNjMwNzA1MDEx/LTk4MDQuanBlZw.jpeg",
+    "url": "https://www.discogs.com/master/92938-The-Foreign-Exchange-Connected"
+   },
+   {
+    "titre": "Disco Forever (The Sound Of Underground Disco)",
+    "artiste": "Dimitri From Paris",
+    "annee": 2000,
+    "possedee": 2249,
+    "electronique": true,
+    "image": "https://i.discogs.com/KZohO4fRTvaS7RfC4ZcZsFQoTqm_gsYsZu_aHKWs1sk/rs:fit/g:sm/q:90/h:561/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzOTc5/LTExOTE3OTY5Nzgu/anBlZw.jpeg",
+    "url": "https://www.discogs.com/master/182723-Dimitri-From-Paris-Disco-Forever-The-Sound-Of-Underground-Disco"
+   },
+   {
+    "titre": "Here To There",
+    "artiste": "DJ Spinna",
+    "annee": 2002,
+    "possedee": 1974,
+    "electronique": true,
+    "image": "https://i.discogs.com/d-mAaAzrCkhh_aKFkma_rNsVfy0QcSV4WuSIR2gtO34/rs:fit/g:sm/q:90/h:534/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTQ2/MTMtMTcwOTU4MjY5/OC05MTIxLmpwZWc.jpeg",
+    "url": "https://www.discogs.com/master/139547-DJ-Spinna-Here-To-There"
+   },
+   {
+    "titre": "Disco Spectrum 2",
+    "artiste": "Joey Negro",
+    "annee": 2000,
+    "possedee": 1817,
+    "electronique": true,
+    "image": "https://i.discogs.com/mNoqVttt4BVZ9vMwgbulzxGpmW27ekh1hqyF0QQYNKE/rs:fit/g:sm/q:90/h:531/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyMjg3/LTE2MzMxMDUwNDgt/Nzk4NC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/60280-Joey-Negro-Disco-Spectrum-2"
+   },
+   {
+    "titre": "Stop And Listen 5",
+    "artiste": "Masters At Work",
+    "annee": 2000,
+    "possedee": 1576,
+    "electronique": true,
+    "image": "https://i.discogs.com/yeFSjmRErWI5jrFMPduZJJFIcne6UY2OsGL-cMRH_jI/rs:fit/g:sm/q:90/h:531/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MjI2/MC0xMjQ0NTYyNzk5/LmpwZWc.jpeg",
+    "url": "https://www.discogs.com/master/215712-Masters-At-Work-Stop-And-Listen-5"
+   }
+  ]
  },
  {
   "slug": "bcco",
@@ -20033,6 +20146,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
+  "ville": {
+   "fr": "Brighton",
+   "en": "Brighton"
+  },
+  "latitude": 50.8225,
+  "longitude": -0.1372,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -20052,7 +20171,7 @@
     "titre": "The Ultimate Killing Machine",
     "artiste": "Deadly Guns",
     "annee": 2023,
-    "possedee": 61,
+    "possedee": 60,
     "electronique": true,
     "image": "https://i.discogs.com/OzKgCcWGfwhT0E-dm5Cv4CUsxt6DkZd23og713jMsR8/rs:fit/g:sm/q:90/h:575/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MTk4/NDA1LTE2ODYyNDIw/NzAtMTk4Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3083978-Deadly-Guns-The-Ultimate-Killing-Machine"
@@ -20061,7 +20180,7 @@
     "titre": "Thunder In Paradise",
     "artiste": "Deadly Guns",
     "annee": 2023,
-    "possedee": 36,
+    "possedee": 35,
     "electronique": true,
     "image": "https://i.discogs.com/Vg7--DnWYAaIaY7NLJrRmc70iJs5da6Grza6XrTNarM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTY2/MzgyLTE3MDIyMzY3/NDAtMzg1NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3332608-Deadly-Guns-Thunder-In-Paradise"
@@ -20070,7 +20189,7 @@
     "titre": "Drunk At The Rave",
     "artiste": "Deadly Guns X Dimitri K",
     "annee": 2022,
-    "possedee": 19,
+    "possedee": 18,
     "electronique": true,
     "image": "https://i.discogs.com/UwGjD5-MPMTnFytQvr4vQh329EqWk-uRFtGmeNgGup4/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MjU2/MTk2LTE2NjA5Nzk1/NjQtODMyMS5wbmc.jpeg",
     "url": "https://www.discogs.com/master/2765759-Deadly-Guns-X-Dimitri-K-Drunk-At-The-Rave"
@@ -20079,7 +20198,7 @@
     "titre": "Break Your Face",
     "artiste": "Deadly Guns & N-Vitral",
     "annee": 2022,
-    "possedee": 21,
+    "possedee": 20,
     "electronique": true,
     "image": "https://i.discogs.com/uLsksakjksMot52YGfPOl3SlzFxyQQ3ca4bcgK5vpds/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODY1/NDMwLTE2NjYxMTIw/NzQtODM2NS5wbmc.jpeg",
     "url": "https://www.discogs.com/master/2832782-Deadly-Guns-N-Vitral-Break-Your-Face"
@@ -20088,7 +20207,7 @@
     "titre": "The Black Reaper",
     "artiste": "Deadly Guns",
     "annee": 2022,
-    "possedee": 19,
+    "possedee": 18,
     "electronique": true,
     "image": "https://i.discogs.com/OTN5TIl6UlkOngicYtkvAzI7lQpAF3yPcUbxBsqP7Ic/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMTM1/NTYxLTE2NTE4NTk4/MjktMTIzOC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2622905-Deadly-Guns-The-Black-Reaper"
@@ -20097,7 +20216,7 @@
     "titre": "Bang Bang",
     "artiste": "Deadly Guns & Dual Damage",
     "annee": 2024,
-    "possedee": 16,
+    "possedee": 17,
     "electronique": true,
     "image": "https://i.discogs.com/fBHUVWSa39HrP2zl_5liRzwteolnyDB_5O94LppbISM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMjEw/NzQ3LTE3MjA4Nzk0/OTktNTQ4My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3541651-Deadly-Guns-Dual-Damage-Bang-Bang"
@@ -20120,13 +20239,7 @@
     "image": "https://i.discogs.com/Bk0gjqm5JT5EF-t11_uOIREQ2ijLyg7s9UkGidnXIpM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTAx/NjY5LTE3MDE2MzU1/MjUtOTQ0Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3325543-Elite-Enemy-I-Am"
    }
-  ],
-  "ville": {
-   "fr": "Brighton",
-   "en": "Brighton"
-  },
-  "latitude": 50.8225,
-  "longitude": -0.1372
+  ]
  },
  {
   "slug": "black-turtle-records",
@@ -22514,6 +22627,12 @@
   "n": 0,
   "pays": "Canada",
   "quebec": true,
+  "ville": {
+   "fr": "Montréal",
+   "en": "Montreal"
+  },
+  "latitude": 45.49937,
+  "longitude": -73.57902,
   "annee": 2009,
   "fondateurs": [],
   "site": "https://boomacollective.bandcamp.com",
@@ -22536,7 +22655,7 @@
     "titre": "SECTOR Y",
     "artiste": "Sector Y",
     "annee": 2016,
-    "possedee": 106,
+    "possedee": 107,
     "electronique": true,
     "image": "https://i.discogs.com/TK-sdtEP-XD3AfEu-1KYoOXzIXP0g8P9S_4WeEs8hkg/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3MTMw/MzEtMTQ2NzE1MDEy/OC04MjU4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1217053-Sector-Y-SECTOR-Y"
@@ -22568,13 +22687,7 @@
     "image": "https://i.discogs.com/wT4wjO9T-gYFN9EtxCM7gP0t1cFb0RHs8rst8LfJZM4/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2OTky/MDMtMTQwMDMzMjY2/OS04NTk2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/688556-Arabie-79-Arabie-79"
    }
-  ],
-  "ville": {
-   "fr": "Montréal",
-   "en": "Montreal"
-  },
-  "latitude": 45.49937,
-  "longitude": -73.57902
+  ]
  },
  {
   "slug": "bootshaus-music",
@@ -22613,6 +22726,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
+  "ville": null,
+  "latitude": 52.36279,
+  "longitude": 4.90627,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -22632,7 +22748,7 @@
     "titre": "Hot Girls Of Italo Disco",
     "artiste": "Patrizia Pellegrino / Daniela Poggi",
     "annee": 2013,
-    "possedee": 996,
+    "possedee": 995,
     "electronique": true,
     "image": "https://i.discogs.com/d_A3fXJsJtoxlpnzfFmtDPnfUHc80XCmrD4ehQEmc8E/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2NTg4/NTQtMTc4NzQ5NTcx/Mi0zMzg4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/715419-Patrizia-Pellegrino-Daniela-Poggi-Hot-Girls-Of-Italo-Disco"
@@ -22650,7 +22766,7 @@
     "titre": "Colour Negatives EP",
     "artiste": "Skatebård",
     "annee": 2016,
-    "possedee": 541,
+    "possedee": 542,
     "electronique": true,
     "image": "https://i.discogs.com/XvQhPZ6mQxS6HDKXgoCvRvN9JQD4wxXPFXIFo4F24RA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0Mjgy/ODYtMTQ4MDk4NTky/Ny03NTc2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1115891-Skateb%C3%A5rd-Colour-Negatives-EP"
@@ -22659,7 +22775,7 @@
     "titre": "T.O.Y.",
     "artiste": "Three Of You",
     "annee": 2013,
-    "possedee": 438,
+    "possedee": 437,
     "electronique": true,
     "image": "https://i.discogs.com/1PuQXdiqYYPr0uoo_oVVCbkSK-ZqEPm5bBdJld4ifSc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2NTg4/MzAtMTM5MTg1ODI5/OC05OTY2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1388471-Three-Of-You-TOY"
@@ -22668,7 +22784,7 @@
     "titre": "Private Disco Show",
     "artiste": "Odessa",
     "annee": 2016,
-    "possedee": 446,
+    "possedee": 454,
     "electronique": true,
     "image": "https://i.discogs.com/3JWhV6zJ7V0kGknfJ_X9DGVkkQvU3ntvg6FKuiAhlr8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgxNjM2/MjAtMTQ3MzAxNjg5/OC02MzA0LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/3447635-Odessa-Private-Disco-Show-"
@@ -22677,7 +22793,7 @@
     "titre": "Wax Dance (Dupe Edit)",
     "artiste": "Wax",
     "annee": 2013,
-    "possedee": 401,
+    "possedee": 400,
     "electronique": true,
     "image": "https://i.discogs.com/yC0gp0mZBOyVncaMcDBjscxyppEmJqe0UZunBn5KSgo/rs:fit/g:sm/q:90/h:406/w:406/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzMzMz/MTEtMTM2MjAwNTg1/MS05OTcwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1012026-Wax-Wax-Dance-Dupe-Edit"
@@ -22686,7 +22802,7 @@
     "titre": "Metropoli",
     "artiste": "Italoconnection",
     "annee": 2017,
-    "possedee": 365,
+    "possedee": 366,
     "electronique": true,
     "image": "https://i.discogs.com/njFnqR4al5EpYpn9C58vwlz8pVT1OsO8xSK2L7VXyOM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMDE3/ODg5LTE1MDgzOTE1/MTYtNzk1MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1330162-Italoconnection-Metropoli"
@@ -22695,14 +22811,12 @@
     "titre": "I Want To Know The World",
     "artiste": "D. Carred",
     "annee": 2011,
-    "possedee": 325,
+    "possedee": 324,
     "electronique": true,
     "image": "https://i.discogs.com/4WEcsh4KZ9rMwzQNTIEZIkiDGYIXCIxdcTpiqLiocGw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNjcz/MTctMTM5MTg1ODUx/MC04OTAwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/4122835-D-Carred-I-Want-To-Know-The-World"
    }
-  ],
-  "latitude": 52.36279,
-  "longitude": 4.90627
+  ]
  },
  {
   "slug": "border-community",
@@ -26959,6 +27073,9 @@
   "anciens": [],
   "n": 0,
   "pays": null,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -27834,6 +27951,12 @@
   "anciens": [],
   "n": 4,
   "pays": "États-Unis",
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "latitude": 34.05261,
+  "longitude": -118.23587,
   "annee": 1973,
   "fondateurs": [
    "Neil Bogart",
@@ -27864,7 +27987,7 @@
     "titre": "Flashdance (Original Soundtrack From The Motion Picture)",
     "artiste": "Various",
     "annee": 1983,
-    "possedee": 76112,
+    "possedee": 76751,
     "electronique": true,
     "image": "https://i.discogs.com/2WV9eYoDbg-AdY59wiagHm4eFRZg7km60zBifVrtvr0/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODU2/MzkzLTE1ODI5MTM1/MDEtMzcxNy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/97313-Various-Flashdance-Original-Soundtrack-From-The-Motion-Picture"
@@ -27873,7 +27996,7 @@
     "titre": "Bad Girls",
     "artiste": "Donna Summer",
     "annee": 1979,
-    "possedee": 48438,
+    "possedee": 48819,
     "electronique": true,
     "image": "https://i.discogs.com/8gA5zLIrDr4a31PMMQw1Xs9JplKFRLO0HfGFBpTOkVE/rs:fit/g:sm/q:90/h:495/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NjU0/MjItMTM2ODk2OTcw/NS0zMjQyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/25893-Donna-Summer-Bad-Girls"
@@ -27882,7 +28005,7 @@
     "titre": "On The Radio - Greatest Hits Vol. I & II",
     "artiste": "Donna Summer",
     "annee": 1979,
-    "possedee": 41975,
+    "possedee": 42314,
     "electronique": true,
     "image": "https://i.discogs.com/SbYcFZtldcIcao6Wfeo2uTtKJyY9hFL1CdmMYUIRlkI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkyMjEy/MzktMTQ3ODI3NTM3/NS02Njc0LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/27115-Donna-Summer-On-The-Radio-Greatest-Hits-Vol-I-II"
@@ -27891,7 +28014,7 @@
     "titre": "I Remember Yesterday",
     "artiste": "Donna Summer",
     "annee": 1977,
-    "possedee": 31065,
+    "possedee": 31325,
     "electronique": true,
     "image": "https://i.discogs.com/4tIHUHT-2s_a76aMaYiPRcxrM1LY-1wOZbRRLFZ17ow/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MzM0/NS0xMzEzNzkxODA1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/26565-Donna-Summer-I-Remember-Yesterday"
@@ -27900,7 +28023,7 @@
     "titre": "Live And More",
     "artiste": "Donna Summer",
     "annee": 1978,
-    "possedee": 29649,
+    "possedee": 29910,
     "electronique": true,
     "image": "https://i.discogs.com/dk98AyDEDqPiyXKSEZGkm-dTLtiSwn8gM7dSLSxF8hw/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MDg1/MTYzLTE3Mjk5OTUx/NzgtNzQxMy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/26643-Donna-Summer-Live-And-More"
@@ -27909,7 +28032,7 @@
     "titre": "Midnight Express (Music From The Original Motion Picture Soundtrack)",
     "artiste": "Giorgio Moroder",
     "annee": 1978,
-    "possedee": 26815,
+    "possedee": 26994,
     "electronique": true,
     "image": "https://i.discogs.com/IE02gFQvHtura7kCJnbQAUYNDuN3Pof4_m7jf8b2vMs/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0Mjcy/NDUxLTE3NTMyNzAy/NDYtNjQ4MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/25613-Giorgio-Moroder-Midnight-Express-Music-From-The-Original-Motion-Picture-Soundtrack"
@@ -27918,7 +28041,7 @@
     "titre": "Flashdance... What A Feeling",
     "artiste": "Irene Cara / Helen St. John",
     "annee": 1983,
-    "possedee": 23660,
+    "possedee": 23853,
     "electronique": true,
     "image": "https://i.discogs.com/45W40pviBZ8YTJAp7tNMTYDZNtG3a7vHEPQfcfAEuo4/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTUz/MzEtMTI0OTU0Nzk4/MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/48230-Irene-Cara-Helen-St-John-Flashdance-What-A-Feeling"
@@ -27927,18 +28050,12 @@
     "titre": "Hot Stuff",
     "artiste": "Donna Summer",
     "annee": 1979,
-    "possedee": 16639,
+    "possedee": 16753,
     "electronique": true,
     "image": "https://i.discogs.com/EcrfsLJTmYJ_sLldJQuJcceE2JzKwQxz6yZuTIcJvJ8/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0NzM5/MDctMTU3MDgxODc1/My00MDcxLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/85309-Donna-Summer-Hot-Stuff"
    }
-  ],
-  "ville": {
-   "fr": "Los Angeles",
-   "en": "Los Angeles"
-  },
-  "latitude": 34.05261,
-  "longitude": -118.23587
+  ]
  },
  {
   "slug": "castles-in-space",
@@ -29646,6 +29763,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
+  "ville": {
+   "fr": "Miami",
+   "en": "Miami"
+  },
+  "latitude": 25.7617,
+  "longitude": -80.1918,
   "annee": 1988,
   "fondateurs": [],
   "site": null,
@@ -29669,7 +29792,7 @@
     "titre": "L.S.D. Is The Bomb",
     "artiste": "Radioactive Goldfish",
     "annee": 1991,
-    "possedee": 745,
+    "possedee": 746,
     "electronique": true,
     "image": "https://i.discogs.com/gai3ExcTs1WRmuo2fXMx6o3bnOvnp1po4f5CRy6A_lc/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4Njcz/LTEzODc0OTE3MDAt/MzM1OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/167230-Radioactive-Goldfish-LSD-Is-The-Bomb"
@@ -29678,7 +29801,7 @@
     "titre": "Rhythm And Rave",
     "artiste": "Radioactive Goldfish",
     "annee": 1992,
-    "possedee": 462,
+    "possedee": 464,
     "electronique": true,
     "image": "https://i.discogs.com/VQB6qlmMCWdDjCAHvU92gLh1X-7kz6GNAaOVv_sexjM/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwNDg0/OS0xNDg2MTQwOTUz/LTYyMjMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/167229-Radioactive-Goldfish-Rhythm-And-Rave"
@@ -29687,7 +29810,7 @@
     "titre": "House Of Magic",
     "artiste": "DJ Magic Mike",
     "annee": 1990,
-    "possedee": 407,
+    "possedee": 409,
     "electronique": true,
     "image": "https://i.discogs.com/ytHwOSyqQ2yEWilzu45KG3R4b9duUMEcjw-h7F4ozME/rs:fit/g:sm/q:90/h:600/w:571/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNTk1/NS0xMTk0NjMzOTQ3/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/125453-DJ-Magic-Mike-House-Of-Magic"
@@ -29696,7 +29819,7 @@
     "titre": "Sonik Friktion / Pink Potato",
     "artiste": "Radioactive Goldfish",
     "annee": 1992,
-    "possedee": 336,
+    "possedee": 337,
     "electronique": true,
     "image": "https://i.discogs.com/SuzP6KjgLFXG2EOB68IgvmVMfcW6G5cm2Zn6ESCVbmQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkxMDg0/LTE0Mzk0MDY0NTct/ODA5MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/307836-Radioactive-Goldfish-Sonik-Friktion-Pink-Potato"
@@ -29705,7 +29828,7 @@
     "titre": "M & M Getting Off",
     "artiste": "DJ Magic Mike",
     "annee": 1993,
-    "possedee": 293,
+    "possedee": 294,
     "electronique": true,
     "image": "https://i.discogs.com/zYBamLxpp-0lz52cYSc7P_ZorwX3Fs8n-w2OAor74Q8/rs:fit/g:sm/q:90/h:574/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNzYw/MzUtMTUyMDIyNjky/My03NDAyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/378112-DJ-Magic-Mike-M-M-Getting-Off"
@@ -29723,7 +29846,7 @@
     "titre": "Fire",
     "artiste": "Schnitt Acht",
     "annee": 1990,
-    "possedee": 246,
+    "possedee": 248,
     "electronique": true,
     "image": "https://i.discogs.com/B5-kdCAdawwJGV0ASqh-5-PTuqtpgg4DocVFko6ZjeI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5OTUx/MS0xMjI0ODE0NjA4/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/149679-Schnitt-Acht-Fire"
@@ -29737,13 +29860,7 @@
     "image": "https://i.discogs.com/WmhBYKUgMxRvAiZeBK7Cd8wJCE9MvrSpVVZ1s0WNLQc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTc3/NS0xMzU5MDUzNzE4/LTY5MDIuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/258422-DJ-Magic-Mike-MC-Madness-You-Want-Bass-Whats-Our-Mission-Tonight"
    }
-  ],
-  "ville": {
-   "fr": "Miami",
-   "en": "Miami"
-  },
-  "latitude": 25.7617,
-  "longitude": -80.1918
+  ]
  },
  {
   "slug": "chemical-crew",
@@ -32231,6 +32348,9 @@
   "anciens": [],
   "n": 0,
   "pays": "Pays-Bas",
+  "ville": null,
+  "latitude": 52.3659,
+  "longitude": 4.91679,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -32250,7 +32370,7 @@
     "titre": "Journey Of The Deep Sea Dweller I",
     "artiste": "Drexciya",
     "annee": 2011,
-    "possedee": 4138,
+    "possedee": 4154,
     "electronique": true,
     "image": "https://i.discogs.com/6Z-SpXHqFh8a93_qwO1EWLIfwuQRLtnChgmw-cy3LKg/rs:fit/g:sm/q:90/h:312/w:312/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyODIy/MzAtMTUzMjYxMDQz/OS05MjkzLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/392503-Drexciya-Journey-Of-The-Deep-Sea-Dweller-I"
@@ -32259,7 +32379,7 @@
     "titre": "Grava 4",
     "artiste": "Drexciya",
     "annee": 2002,
-    "possedee": 3878,
+    "possedee": 3891,
     "electronique": true,
     "image": "https://i.discogs.com/eeb7YJed_N1LoTbVy6cY12wv5LIKLnmiJLaGEbjLL5s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTI1/LTExMTUzMzg0ODYu/anBn.jpeg",
     "url": "https://www.discogs.com/master/552-Drexciya-Grava-4"
@@ -32268,7 +32388,7 @@
     "titre": "Journey Of The Deep Sea Dweller III",
     "artiste": "Drexciya",
     "annee": 2013,
-    "possedee": 2786,
+    "possedee": 2800,
     "electronique": true,
     "image": "https://i.discogs.com/vghXmhYOEWTCnunoz5cBlmjAna96Jfc9SAZ9Q2JGVD0/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQxOTAz/MjAtMTM1ODA3Mzk3/Mi01NDg1LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/510337-Drexciya-Journey-Of-The-Deep-Sea-Dweller-III"
@@ -32277,7 +32397,7 @@
     "titre": "Sunday Night Live At The Laptop Cafe",
     "artiste": "The Other People Place Ft. Mystic Tribe A.I.",
     "annee": 2002,
-    "possedee": 2724,
+    "possedee": 2737,
     "electronique": true,
     "image": "https://i.discogs.com/odVUNu03mTb14UZ63GZGPmXPGEz0gCTRjisMrUAhb28/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMjYw/Ni0xNjMyNDY4OTUy/LTI2MTUuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/5386-The-Other-People-Place-Ft-Mystic-Tribe-AI-Sunday-Night-Live-At-The-Laptop-Cafe"
@@ -32286,7 +32406,7 @@
     "titre": "Mice Or Cyborg",
     "artiste": "Lab Rat XL",
     "annee": 2003,
-    "possedee": 2453,
+    "possedee": 2457,
     "electronique": true,
     "image": "https://i.discogs.com/8rV0jA01Q7unkoPf_hybJa6zaMyffEAbKtp6KDeRPsQ/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwNjA4/OC0xMTUyMTQ1MTI4/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/672-Lab-Rat-XL-Mice-Or-Cyborg"
@@ -32295,7 +32415,7 @@
     "titre": "Hand To Phone",
     "artiste": "ADULT.",
     "annee": 2001,
-    "possedee": 2058,
+    "possedee": 2064,
     "electronique": true,
     "image": "https://i.discogs.com/U_zhDiTG50ERMXSQhpg_l_hJ0_MkT1cRY67yY_VIQaw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxMDAy/LTEyMzM2NzQxODgu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/24214-ADULT-Hand-To-Phone"
@@ -32304,7 +32424,7 @@
     "titre": "Disco Lunar Module",
     "artiste": "Alden Tyrell",
     "annee": 2004,
-    "possedee": 1829,
+    "possedee": 1835,
     "electronique": true,
     "image": "https://i.discogs.com/OVjTTxbk0zROZk-M-KFr_ChWgO6lky2_uioWAUBPS3s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNDgw/Ny0xMTEwOTQxMzAw/LmpwZw.jpeg",
     "url": "https://www.discogs.com/master/12886-Alden-Tyrell-Disco-Lunar-Module"
@@ -32313,14 +32433,12 @@
     "titre": "The Men You Never See Pt2.",
     "artiste": "D.I.E.",
     "annee": 2003,
-    "possedee": 1665,
+    "possedee": 1670,
     "electronique": true,
     "image": "https://i.discogs.com/q3CllzWBksbe_xd2rfPaLzHM1-1QEPfUCD9zlHu0Pa4/rs:fit/g:sm/q:90/h:599/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NzQ2/OC0xNDU3MDEyOTE2/LTM4MDMubXBv.jpeg",
     "url": "https://www.discogs.com/master/139209-DIE-The-Men-You-Never-See-Pt2"
    }
-  ],
-  "latitude": 52.3659,
-  "longitude": 4.91679
+  ]
  },
  {
   "slug": "clone-2-1-records",
@@ -36265,6 +36383,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Norvège",
+  "ville": null,
+  "latitude": 59.91539,
+  "longitude": 10.74896,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -36279,9 +36400,7 @@
    "credit": null,
    "page": "https://www.discogs.com/label/509905-Country-2"
   },
-  "sorties": [],
-  "latitude": 59.91539,
-  "longitude": 10.74896
+  "sorties": []
  },
  {
   "slug": "cpu-records",
@@ -43886,6 +44005,9 @@
   "anciens": [],
   "n": 0,
   "pays": "Italie",
+  "ville": null,
+  "latitude": 45.46672,
+  "longitude": 9.1813,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -43905,7 +44027,7 @@
     "titre": "Sueño Latino",
     "artiste": "Sueño Latino Featuring Carolina Damas",
     "annee": 1989,
-    "possedee": 14866,
+    "possedee": 14955,
     "electronique": true,
     "image": "https://i.discogs.com/uPFhyLLAQT3qHvluetBaw9iiRSLx8q-tNry9qABXvkU/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4MjEw/LTEyMTg2MTM3OTAu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/127630-Sue%C3%B1o-Latino-Featuring-Carolina-Damas-Sue%C3%B1o-Latino"
@@ -43914,7 +44036,7 @@
     "titre": "Just Get Up And Dance",
     "artiste": "Afrika Bambaataa",
     "annee": 1991,
-    "possedee": 5803,
+    "possedee": 5835,
     "electronique": true,
     "image": "https://i.discogs.com/WDkxG0l6iAOcPjTmgg9mwiYK869BEw7jzTx_lc0A4hc/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzAx/My0xNjAyNDIxMzIw/LTk5MjYuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/34268-Afrika-Bambaataa-Just-Get-Up-And-Dance"
@@ -43923,34 +44045,34 @@
     "titre": "Hell's Party",
     "artiste": "Glam",
     "annee": 1992,
-    "possedee": 5780,
+    "possedee": 5814,
     "electronique": true,
     "image": "https://i.discogs.com/2MowasBZYbi7tLiypBdEgjZn5W0e6s8RImQui3gyPjw/rs:fit/g:sm/q:90/h:520/w:520/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgzNTk1/LTExMjI0NjAxMTUu/anBn.jpeg",
     "url": "https://www.discogs.com/master/122735-Glam-Hells-Party"
    },
    {
-    "titre": "El Gallinero",
-    "artiste": "Ramirez",
-    "annee": 1993,
-    "possedee": 4349,
-    "electronique": true,
-    "image": "https://i.discogs.com/Gnv9P6FKL5G78A2I9Pcm5_pxqiHAKO7l6u3Y7MHrAE4/rs:fit/g:sm/q:90/h:450/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1Mjg0/MC0xMzQ2NTE4NTA1/LTk3MjQuanBlZw.jpeg",
-    "url": "https://www.discogs.com/master/36006-Ramirez-El-Gallinero"
-   },
-   {
     "titre": "¡Hablando!",
     "artiste": "Ramirez & Pizarro",
     "annee": 1992,
-    "possedee": 4277,
+    "possedee": 4342,
     "electronique": true,
     "image": "https://i.discogs.com/Sw9ZPcnk_zJX6ne8P4IBhC1hc9Z2JAKPtvNmaBvx7kQ/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMjA5/NC0xMTkwNzMzNjAx/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/36113-Ramirez-Pizarro-Hablando"
    },
    {
+    "titre": "El Gallinero",
+    "artiste": "Ramirez",
+    "annee": 1993,
+    "possedee": 4378,
+    "electronique": true,
+    "image": "https://i.discogs.com/Gnv9P6FKL5G78A2I9Pcm5_pxqiHAKO7l6u3Y7MHrAE4/rs:fit/g:sm/q:90/h:450/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1Mjg0/MC0xMzQ2NTE4NTA1/LTk3MjQuanBlZw.jpeg",
+    "url": "https://www.discogs.com/master/36006-Ramirez-El-Gallinero"
+   },
+   {
     "titre": "La Musika Tremenda",
     "artiste": "Ramirez",
     "annee": 1991,
-    "possedee": 4100,
+    "possedee": 4122,
     "electronique": true,
     "image": "https://i.discogs.com/flrrEzodmYoXWEOWN-vvf0cHkYnqXwho8EHoL488y_o/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0OTAy/LTE1OTMwNTE5ODAt/NzA4NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/36203-Ramirez-La-Musika-Tremenda"
@@ -43959,7 +44081,7 @@
     "titre": "Orgasmico",
     "artiste": "Ramirez",
     "annee": 1992,
-    "possedee": 3989,
+    "possedee": 4005,
     "electronique": true,
     "image": "https://i.discogs.com/6SyKaaT9Z94d3vC3MZMTeAgcCWPWtb11OpWyR67tBDE/rs:fit/g:sm/q:90/h:604/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwOTU3/LTE3MjczMjMyMzkt/OTU1NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/36254-Ramirez-Orgasmico"
@@ -43968,14 +44090,12 @@
     "titre": "Terapia",
     "artiste": "Ramirez",
     "annee": 1993,
-    "possedee": 4107,
+    "possedee": 4126,
     "electronique": true,
     "image": "https://i.discogs.com/nxo11y_ZSMZCUXPME_uHDv_vBenlIhhogkcwWxKavLE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNjA3/NjAtMTQ5NDI4Njcz/My05NTI4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/103722-Ramirez-Terapia"
    }
-  ],
-  "latitude": 45.46672,
-  "longitude": 9.1813
+  ]
  },
  {
   "slug": "dharma-worldwide",
@@ -50830,6 +50950,10 @@
   "anciens": [],
   "n": 4,
   "pays": null,
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -50849,7 +50973,7 @@
     "titre": "Streetcleaner",
     "artiste": "Godflesh",
     "annee": 1989,
-    "possedee": 11279,
+    "possedee": 11353,
     "electronique": true,
     "image": "https://i.discogs.com/ebwVUIIsYgk8rvgQGQo5f-byj9IMdhSs4fWnWOhk2M8/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1MTY4/NC0xMzQyNjcyNzU1/LTUyNzcuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/13153-Godflesh-Streetcleaner"
@@ -50858,7 +50982,7 @@
     "titre": "Pure",
     "artiste": "Godflesh",
     "annee": 1992,
-    "possedee": 5105,
+    "possedee": 5114,
     "electronique": true,
     "image": "https://i.discogs.com/NpbV3-YVstWhuchtJ0m_rE1DKGMiA8pGMye1zw88qT0/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczNzQ1/LTExNzQ1NzY1Nzcu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/13226-Godflesh-Pure"
@@ -50867,7 +50991,7 @@
     "titre": "Selfless",
     "artiste": "Godflesh",
     "annee": 1994,
-    "possedee": 4185,
+    "possedee": 4196,
     "electronique": true,
     "image": "https://i.discogs.com/q5j_bXtJpPvqJVwnIHE0457Kl4MrGDDbcJwUfYktOGQ/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2MzI2/LTE2NDE0NTQ2NjMt/MjE1MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/13251-Godflesh-Selfless"
@@ -50876,7 +51000,7 @@
     "titre": "Songs Of Love And Hate",
     "artiste": "Godflesh",
     "annee": 1996,
-    "possedee": 3746,
+    "possedee": 3757,
     "electronique": true,
     "image": "https://i.discogs.com/G-mYO6kihM8lyHv4LxtenkroQww035BK-s0vEpw6JyA/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDMz/OTktMTIwMzI1NzM2/NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/13271-Godflesh-Songs-Of-Love-And-Hate"
@@ -50885,7 +51009,7 @@
     "titre": "Slavestate",
     "artiste": "Godflesh",
     "annee": 1991,
-    "possedee": 3033,
+    "possedee": 3044,
     "electronique": true,
     "image": "https://i.discogs.com/6jLaZWU7AVkGiqJNd8WJ0xfgLiipcamDGUM-vfxEVbw/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5ODQy/OS0xNjQwOTI2NTMy/LTkxNTYuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/13213-Godflesh-Slavestate"
@@ -50894,7 +51018,7 @@
     "titre": "Suffer The Children",
     "artiste": "Napalm Death",
     "annee": 1990,
-    "possedee": 2789,
+    "possedee": 2798,
     "electronique": true,
     "image": "https://i.discogs.com/mWyUucBx5oRr79ncUHqLXG_EgCt5mX74meEnZk8XgQM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk4NjEx/OS0xNDA0NjY5OTM3/LTgyNTQuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/6687-Napalm-Death-Suffer-The-Children"
@@ -50903,7 +51027,7 @@
     "titre": "The Smell Of Rain",
     "artiste": "Mortiis",
     "annee": 2001,
-    "possedee": 2363,
+    "possedee": 2377,
     "electronique": true,
     "image": "https://i.discogs.com/3ngds4JOfGLmHcWZkGRAB2OwZiYFoqGBpC24nOmqiPE/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMTkx/NTYtMTUxNDA0NTI4/MS0yNTY4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/29883-Mortiis-The-Smell-Of-Rain"
@@ -50912,13 +51036,12 @@
     "titre": "Evanescence",
     "artiste": "Scorn",
     "annee": 1994,
-    "possedee": 2393,
+    "possedee": 2403,
     "electronique": true,
     "image": "https://i.discogs.com/HBEH7AR3wfIIPty1IYLFfP_IDHT6gKIXF9XR-A7VLPI/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwNTQ1/MC0xMzQwMDg2MjU1/LTQzOTMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/13043-Scorn-Evanescence"
    }
-  ],
-  "horsElectronique": true
+  ]
  },
  {
   "slug": "early-morning",
@@ -51946,6 +52069,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Russie",
+  "ville": {
+   "fr": "Moscou",
+   "en": "Moscow"
+  },
+  "latitude": 55.7527,
+  "longitude": 37.61778,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -52033,13 +52162,7 @@
     "image": "https://i.discogs.com/MbckLTuAd5bzVu3_l0zxwYuw5XhctFadUPu_diJQ-8U/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5NDU3/OTI1LTE3MDQ5OTI2/NjctNzg2Ny5wbmc.jpeg",
     "url": "https://www.discogs.com/master/3373192-Ken-Estes-A-Lonely-Sign-At-The-End-Of-The-Road"
    }
-  ],
-  "ville": {
-   "fr": "Moscou",
-   "en": "Moscow"
-  },
-  "latitude": 55.7527,
-  "longitude": 37.61778
+  ]
  },
  {
   "slug": "ed-banger-records",
@@ -55138,6 +55261,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Japon",
+  "ville": null,
+  "latitude": 35.67252,
+  "longitude": 139.645,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -55157,7 +55283,7 @@
     "titre": "Le Troublant Acid",
     "artiste": "Kza",
     "annee": 2010,
-    "possedee": 598,
+    "possedee": 603,
     "electronique": true,
     "image": "https://i.discogs.com/zphHf4E4EcSkk8q6sfETI8p7s8rVhl_WEB9IzGhMyMg/rs:fit/g:sm/q:90/h:287/w:430/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1ODQy/NDEtMTI5NTI5OTU5/Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/307418-Kza-Le-Troublant-Acid"
@@ -55175,7 +55301,7 @@
     "titre": "Country City Country",
     "artiste": "Eddie C",
     "annee": 2013,
-    "possedee": 324,
+    "possedee": 325,
     "electronique": true,
     "image": "https://i.discogs.com/b6GM1QlQdtHsn3fXIHPGLvpCnDQ5IBUGwzi0Ajipdf4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzNjg3/ODUtMTM2MzAzOTI4/OC00MjQ4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/531711-Eddie-C-Country-City-Country"
@@ -55193,7 +55319,7 @@
     "titre": "Dig And Edit",
     "artiste": "KZA",
     "annee": 2009,
-    "possedee": 275,
+    "possedee": 276,
     "electronique": true,
     "image": "https://i.discogs.com/4NAewNfkvH1FPxqHrM9BGVBVrJksjnNjrMSxp-Dv5VY/rs:fit/g:sm/q:90/h:446/w:448/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5ODAy/NjEtMTI1ODE1NDA0/MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/192659-KZA-Dig-And-Edit"
@@ -55211,7 +55337,7 @@
     "titre": "On The Shore",
     "artiste": "Eddie C",
     "annee": 2016,
-    "possedee": 262,
+    "possedee": 263,
     "electronique": true,
     "image": "https://i.discogs.com/ucqC96VGWYpMzFzKTQiaQGl9Du7s4zwnmvgqcQ-EFpk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg5MzI4/MDctMTU1MjM0MjQy/OS0yMjM2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1053447-Eddie-C-On-The-Shore"
@@ -55220,14 +55346,12 @@
     "titre": "Lotos Land",
     "artiste": "Sascha Funke",
     "annee": 2017,
-    "possedee": 200,
+    "possedee": 202,
     "electronique": true,
     "image": "https://i.discogs.com/0J38-Z8t4Bttu70kxBnPhogCTGkZoX810FS4F-ftfXY/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMzQ3/NTg4LTE0OTU3NDU3/MDQtNDgzNy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1197624-Sascha-Funke-Lotos-Land"
    }
-  ],
-  "latitude": 35.67252,
-  "longitude": 139.645
+  ]
  },
  {
   "slug": "engeloop-records",
@@ -56044,6 +56168,10 @@
   "anciens": [],
   "n": 1,
   "pays": null,
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -56063,7 +56191,7 @@
     "titre": "Mirage (Ballet For 16 Dancers)",
     "artiste": "Thomas Bangalter",
     "annee": 2026,
-    "possedee": 441,
+    "possedee": 459,
     "electronique": true,
     "image": "https://i.discogs.com/a810PfhJbgYdZmNURA27Gcoxy3ntn1Bz96hAv28_G3E/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NTMx/MDE3LTE3ODA1NTkx/MjctMjEzOS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/4249431-Thomas-Bangalter-Mirage-Ballet-For-16-Dancers"
@@ -56072,7 +56200,7 @@
     "titre": "Shānti",
     "artiste": "Jean-Claude Eloy",
     "annee": 1979,
-    "possedee": 350,
+    "possedee": 352,
     "electronique": true,
     "image": "https://i.discogs.com/7iBTEncoJt14e3e2024BM48Sg1XHDf5NG8GXh9PeW9Y/rs:fit/g:sm/q:90/h:590/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzODQw/MS0xNDM1Njg5MTk3/LTczMTguanBlZw.jpeg",
     "url": "https://www.discogs.com/master/317935-Jean-Claude-Eloy-Sh%C4%81nti"
@@ -56081,7 +56209,7 @@
     "titre": "Dance Music (Nico The Ballet)",
     "artiste": "John Cale, Scapino Rotterdam",
     "annee": 1998,
-    "possedee": 334,
+    "possedee": 335,
     "electronique": true,
     "image": "https://i.discogs.com/W7FZpTSESNBYX6kAk-U7EQ5KEOHN7ywxOx7sy0uXLQY/rs:fit/g:sm/q:90/h:596/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNjYw/MTMtMTI0MjQ4NDQ2/OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1984012-John-Cale-Scapino-Rotterdam-Dance-Music-Nico-The-Ballet"
@@ -56090,7 +56218,7 @@
     "titre": "Fête Des Belles Eaux / Suite / Lalita",
     "artiste": "Olivier Messiaen / Darius Milhaud / Jacques Charpentier, Jeanne Loriod",
     "annee": 1962,
-    "possedee": 290,
+    "possedee": 291,
     "electronique": true,
     "image": "https://i.discogs.com/ABhYwYog4AP9IXBq-rRc09IOCb3oUmtBWoyKzv3JxUU/rs:fit/g:sm/q:90/h:350/w:350/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NTUz/NzQtMTMwNDE0NDEx/Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/420772-Olivier-Messiaen-Darius-Milhaud-Jacques-Charpentier-Jeanne-Loriod-F%C3%AAte-Des-Belles-Eaux-Suite-Lalita"
@@ -56099,7 +56227,7 @@
     "titre": "Électronique Et Stéréophonie (Musique Spatiale)",
     "artiste": "Oskar Sala / Harald Genzmer",
     "annee": 1972,
-    "possedee": 212,
+    "possedee": 213,
     "electronique": true,
     "image": "https://i.discogs.com/ZZGUDEi-iCSldZflE95pr8UBBpILZd2_gpplg44A3c4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5Mzgz/NC0xMzY2NTU3NjM4/LTUxNjMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/157198-Oskar-Sala-Harald-Genzmer-%C3%89lectronique-Et-St%C3%A9r%C3%A9ophonie-Musique-Spatiale"
@@ -56117,7 +56245,7 @@
     "titre": "Xenakis",
     "artiste": "Xenakis",
     "annee": 1969,
-    "possedee": 175,
+    "possedee": 176,
     "electronique": true,
     "image": "https://i.discogs.com/zL8r655twqh8zb4qORr-OI8k_xwHGXfNGKTtp8v1BuU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MDUx/MDItMTQ3MTExNjI1/MC0yODM3LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/2190607-Xenakis-Xenakis"
@@ -56131,8 +56259,7 @@
     "image": "https://i.discogs.com/cAbXKHW9f86DU-FXfciXwcPTnhlAlDG4Tr4mIhW75U4/rs:fit/g:sm/q:90/h:520/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1OTIy/OTAtMTU5NDI1NDM3/My02OTE3LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1069142-Libera-Libera"
    }
-  ],
-  "horsElectronique": true
+  ]
  },
  {
   "slug": "errorr",
@@ -59191,6 +59318,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Japon",
+  "ville": {
+   "fr": "Tokyo",
+   "en": "Tokyo"
+  },
+  "latitude": 35.689444444,
+  "longitude": 139.691666666,
   "annee": 2001,
   "fondateurs": [],
   "site": "http://www.farm-records.com",
@@ -59205,13 +59338,7 @@
    "credit": null,
    "page": "https://www.discogs.com/label/26424-Farm-Records"
   },
-  "sorties": [],
-  "ville": {
-   "fr": "Tokyo",
-   "en": "Tokyo"
-  },
-  "latitude": 35.689444444,
-  "longitude": 139.691666666
+  "sorties": []
  },
  {
   "slug": "fashion-records",
@@ -59838,6 +59965,9 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
+  "ville": null,
+  "latitude": 40.70763,
+  "longitude": -74.00954,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -59893,14 +60023,12 @@
     "titre": "B-Sides",
     "artiste": "Orbital",
     "annee": 2002,
-    "possedee": 29,
+    "possedee": 30,
     "electronique": true,
     "image": "https://i.discogs.com/Yz8yUOXhw1mZXDS-9lcigfn_I2Xij7zx9mFoa6fdpwE/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3NDE2/My0xMTE5MjU2MTAy/LmpwZw.jpeg",
     "url": "https://www.discogs.com/release/474163-Orbital-B-Sides"
    }
-  ],
-  "latitude": 40.70763,
-  "longitude": -74.00954
+  ]
  },
  {
   "slug": "ffrr",
@@ -60517,6 +60645,9 @@
   "anciens": [],
   "n": 0,
   "pays": "Canada",
+  "ville": null,
+  "latitude": 43.65469,
+  "longitude": -79.38544,
   "annee": null,
   "fondateurs": [],
   "site": "http://firepowerrecords.com/",
@@ -60536,7 +60667,7 @@
     "titre": "The Ark",
     "artiste": "Truth",
     "annee": 2015,
-    "possedee": 185,
+    "possedee": 187,
     "electronique": true,
     "image": "https://i.discogs.com/DNA1XXI1uKdyiN2oAHow7CIIBchA6wicIBN8r9JIN3g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4NDAy/NzEtMTQyOTAwNTgw/OC01MTMwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/820875-Truth-The-Ark"
@@ -60604,9 +60735,7 @@
     "image": "https://i.discogs.com/oWCesc3jHJNtl8T0X03cQMqpph2BfJmUmrMRqUA3ouc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMTUz/NzI1LTE1MjkzODUw/MTUtODQ0Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1381132-Different-Heaven-Spanish-Sikh"
    }
-  ],
-  "latitude": 43.65469,
-  "longitude": -79.38544
+  ]
  },
  {
   "slug": "first-word-records",
@@ -68321,6 +68450,9 @@
   "anciens": [],
   "n": 7,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.52272,
+  "longitude": -0.16029,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -68340,7 +68472,7 @@
     "titre": "Dummy",
     "artiste": "Portishead",
     "annee": 1994,
-    "possedee": 141513,
+    "possedee": 143140,
     "electronique": true,
     "image": "https://i.discogs.com/Mi3GFDEziuGDcohp4VFKmwaRYSSmRZHq6hEq7EX73Ts/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMjM5/MTE2LTE2MTI4NjMz/NTMtNTA5My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/5542-Portishead-Dummy"
@@ -68349,7 +68481,7 @@
     "titre": "Portishead",
     "artiste": "Portishead",
     "annee": 1997,
-    "possedee": 63786,
+    "possedee": 64307,
     "electronique": true,
     "image": "https://i.discogs.com/9ZcEl3YKxLAIVUyNi1G6ICpqf_lg_TA7DnP00VlhhbI/rs:fit/g:sm/q:90/h:541/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0ODgy/LTE0NTA5MTE1MTUt/NDQxOC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/5603-Portishead-Portishead"
@@ -68358,7 +68490,7 @@
     "titre": "Roseland NYC Live",
     "artiste": "Portishead",
     "annee": 1998,
-    "possedee": 44552,
+    "possedee": 44974,
     "electronique": true,
     "image": "https://i.discogs.com/v7uwJYgjJVWzbck2IhGLuPrO_JiB-qEHM98ZqQnBYDs/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMzY3/Mi0xNTAzMzQ4OTA0/LTMwODMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/5612-Portishead-Roseland-NYC-Live"
@@ -68367,7 +68499,7 @@
     "titre": "Dub Be Good To Me",
     "artiste": "Beats International",
     "annee": 1990,
-    "possedee": 18609,
+    "possedee": 18742,
     "electronique": true,
     "image": "https://i.discogs.com/PyeJM2WhkuWOBgEiDbZqMdE1zLKUWeRm3wF26Ll93eE/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NjM4/LTEyNDA2OTA5NDku/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/53095-Beats-International-Dub-Be-Good-To-Me"
@@ -68376,7 +68508,7 @@
     "titre": "Sour Times",
     "artiste": "Portishead",
     "annee": 1994,
-    "possedee": 6269,
+    "possedee": 6306,
     "electronique": true,
     "image": "https://i.discogs.com/lDy2VtXvF1-SMsp-iBA565OBx-6hH9E6xnJ1Sbg2JcE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NTg0/NC0xNjE0ODczNzM3/LTU2MTQuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/5564-Portishead-Sour-Times"
@@ -68385,7 +68517,7 @@
     "titre": "Lets Get Killed",
     "artiste": "David Holmes",
     "annee": 1997,
-    "possedee": 5433,
+    "possedee": 5458,
     "electronique": true,
     "image": "https://i.discogs.com/xVJKEhs0TW-TzoE47Mm9hr_P_EPazD9Y2H3YdXcsOkE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyOTct/MTUyNTIyNzgzMS02/OTMzLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/31215-David-Holmes-Lets-Get-Killed"
@@ -68394,7 +68526,7 @@
     "titre": "Colour The Small One",
     "artiste": "Sia",
     "annee": 2004,
-    "possedee": 5058,
+    "possedee": 5091,
     "electronique": true,
     "image": "https://i.discogs.com/1mm_HkvbjgBlIt7vC3XPZP_kge03-zJ63ylboDLARJM/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0OTYz/Ni0xNDQzODc2NTA0/LTk4NTkuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/84694-Sia-Colour-The-Small-One"
@@ -68403,14 +68535,12 @@
     "titre": "Let Them Eat Bingo",
     "artiste": "Beats International",
     "annee": 1990,
-    "possedee": 4738,
+    "possedee": 4769,
     "electronique": true,
     "image": "https://i.discogs.com/GDIaB3DwpMnQN-sQME_uty0n4UMJ4ApkgTK5WNMe3lM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Mjk5/NzQtMTQxMTU4NDk3/NS00NDg0LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/53121-Beats-International-Let-Them-Eat-Bingo"
    }
-  ],
-  "latitude": 51.52272,
-  "longitude": -0.16029
+  ]
  },
  {
   "slug": "goa-records",
@@ -70042,6 +70172,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Lituanie",
+  "ville": null,
+  "latitude": 54.6872,
+  "longitude": 25.2797,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -70061,7 +70194,7 @@
     "titre": "Come Home EP",
     "artiste": "Mike Schommer",
     "annee": 2020,
-    "possedee": 350,
+    "possedee": 348,
     "electronique": true,
     "image": "https://i.discogs.com/BU_JPMuihbUuh3f9EsOPOemlzZIQkQutbwwhUg3GTGE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NTE5/OTkwLTE3MDU1Mjcx/NDItODg3OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1653551-Mike-Schommer-Come-Home-EP"
@@ -70070,7 +70203,7 @@
     "titre": "Fidelis / Blavus",
     "artiste": "Ohrwert",
     "annee": 2017,
-    "possedee": 232,
+    "possedee": 233,
     "electronique": true,
     "image": "https://i.discogs.com/4NrvK-6dC9I-iK3LhZdjN1wszm1B_TdXGkXggz3FRQU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMjI5/OTI0LTE1MTQ0NTcw/NDAtNDE1OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1284415-Ohrwert-Fidelis-Blavus"
@@ -70088,7 +70221,7 @@
     "titre": "Landscapes",
     "artiste": "Gradient",
     "annee": 2019,
-    "possedee": 195,
+    "possedee": 194,
     "electronique": true,
     "image": "https://i.discogs.com/lMtXPFvtsHqCPiNEINzNJ4JTeFx9BN6C2LA-sEtcVow/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNjI1/OTczLTE1NTc3Nzkw/NTItMjQ3Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1549067-Gradient-Landscapes"
@@ -70097,7 +70230,7 @@
     "titre": "Radiant Energy",
     "artiste": "Various",
     "annee": 2021,
-    "possedee": 189,
+    "possedee": 190,
     "electronique": true,
     "image": "https://i.discogs.com/fqnk4tDq0mxJkGE2gIGBBBMos_v8czU91QmPcfmSqCY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NzQ2/OTg3LTE2MjQwMTY2/NDAtODc1MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1930449-Various-Radiant-Energy"
@@ -70129,9 +70262,7 @@
     "image": "https://i.discogs.com/Uj63W1NX1Boep2UN8GrCv0-MlVn5SdHfaURaD691Ji8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgzMTcy/MDgtMTQ3MzYxODAw/OS03MjM2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1623532-Grad_U-Surface-Variations-II"
    }
-  ],
-  "latitude": 54.6872,
-  "longitude": 25.2797
+  ]
  },
  {
   "slug": "griffintown-records",
@@ -71906,6 +72037,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "latitude": 34.0505,
+  "longitude": -118.23435,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -71934,7 +72071,7 @@
     "titre": "Human",
     "artiste": "Nitepunk",
     "annee": 2023,
-    "possedee": 34,
+    "possedee": 36,
     "electronique": true,
     "image": "https://i.discogs.com/ixB6s0V0M9zu8Dng6JTy3WoyML5AyvDTUaL4S2z5-8w/rs:fit/g:sm/q:90/h:540/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTE0/NTQ1LTE3MDE4MTg2/MTAtMzg1OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/29114545-Nitepunk-Human"
@@ -71993,13 +72130,7 @@
     "image": "https://i.discogs.com/bb4Ect-I_sYEtOUmzNRMjayaKfaiefXw0j_X3B4qPBI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTY5/Mzg5LTE3ODQ5MjU4/MzktNDE2MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/37969389-Skream-Partiboi69-Pound-Town-Victoria-Remix"
    }
-  ],
-  "ville": {
-   "fr": "Los Angeles",
-   "en": "Los Angeles"
-  },
-  "latitude": 34.0505,
-  "longitude": -118.23435
+  ]
  },
  {
   "slug": "hardcore-tano-c",
@@ -76947,6 +77078,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Italie",
+  "ville": {
+   "fr": "Rome",
+   "en": "Rome"
+  },
+  "latitude": 41.9028,
+  "longitude": 12.4964,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -76961,13 +77098,7 @@
    "credit": null,
    "page": "https://www.discogs.com/label/6274-House-Of-Music"
   },
-  "sorties": [],
-  "ville": {
-   "fr": "Rome",
-   "en": "Rome"
-  },
-  "latitude": 41.9028,
-  "longitude": 12.4964
+  "sorties": []
  },
  {
   "slug": "house-on-frame",
@@ -80771,6 +80902,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
+  "ville": null,
+  "latitude": 52.51246,
+  "longitude": 13.42914,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -80790,7 +80924,7 @@
     "titre": "Harsh Generation",
     "artiste": "Grendel",
     "annee": 2007,
-    "possedee": 587,
+    "possedee": 591,
     "electronique": true,
     "image": "https://i.discogs.com/KL0-gm0hbsL9kNSRJXA0X3jjjFH2WbjdfkCtvyqMHbE/rs:fit/g:sm/q:90/h:543/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk3MjUw/NC0xNDkyOTQ4OTE0/LTkwNDUuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/31113-Grendel-Harsh-Generation"
@@ -80799,7 +80933,7 @@
     "titre": "Distances",
     "artiste": "NamNamBulu",
     "annee": 2003,
-    "possedee": 442,
+    "possedee": 444,
     "electronique": true,
     "image": "https://i.discogs.com/kRYYxdS7jcj3carF-egbB1r45fp7cF3XkDyGG3LHL_M/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzOTM0/Ni0xMzUwODgwMzMz/LTY3MzQuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/30769-NamNamBulu-Distances"
@@ -80808,7 +80942,7 @@
     "titre": "Timewave Zero",
     "artiste": "Grendel",
     "annee": 2012,
-    "possedee": 416,
+    "possedee": 418,
     "electronique": true,
     "image": "https://i.discogs.com/otZudknFyP_an7UJf2gMeT5dP9mQLHdA4FKgPzzrG4A/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NTAz/MTQtMTMzODg4ODE4/MC00NTkxLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/442655-Grendel-Timewave-Zero"
@@ -80817,7 +80951,7 @@
     "titre": "Gotteskrieger",
     "artiste": "Heimatærde",
     "annee": 2005,
-    "possedee": 413,
+    "possedee": 414,
     "electronique": true,
     "image": "https://i.discogs.com/OP0iT6WWxSWMKWDxlG8lBEnDw2gp4EPUMbpmiIU8JRU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzNTAy/OC0xMzM5MjM2MTk1/LTMzNzEuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/26853-Heimat%C3%A6rde-Gotteskrieger"
@@ -80826,7 +80960,7 @@
     "titre": "Artificial",
     "artiste": "Frozen Plasma",
     "annee": 2006,
-    "possedee": 404,
+    "possedee": 406,
     "electronique": true,
     "image": "https://i.discogs.com/WjEcnI78BOmEf4l7dSkX7aCwmypG0DpfoKstDu4h4Ac/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3NTY0/Mi0xNzEwOTY0MDE4/LTkxNjcuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/30776-Frozen-Plasma-Artificial"
@@ -80835,7 +80969,7 @@
     "titre": "Hell Starts With An H",
     "artiste": "Reaper",
     "annee": 2007,
-    "possedee": 354,
+    "possedee": 353,
     "electronique": true,
     "image": "https://i.discogs.com/25sQtdnjyl94Lj9UQk9Uclw5K-kxfrqmYFUzV_6C_9k/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk1MDQz/NC0xMjU4OTU5Mjgw/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/26890-Reaper-Hell-Starts-With-An-H"
@@ -80853,14 +80987,12 @@
     "titre": "Kadavergehorsam",
     "artiste": "Heimatærde",
     "annee": 2006,
-    "possedee": 305,
+    "possedee": 306,
     "electronique": true,
     "image": "https://i.discogs.com/KIvQrrOVl1VzuHAK9PbSOXpqsdu29G4ml2TuxDRrpJQ/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwMjg5/NC0xNjkwNDg2MjE4/LTM0NjEuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/26856-Heimat%C3%A6rde-Kadavergehorsam"
    }
-  ],
-  "latitude": 52.51246,
-  "longitude": 13.42914
+  ]
  },
  {
   "slug": "infiltration",
@@ -82978,6 +83110,12 @@
   "n": 0,
   "pays": "Canada",
   "quebec": true,
+  "ville": {
+   "fr": "Montréal",
+   "en": "Montreal"
+  },
+  "latitude": 45.49545,
+  "longitude": -73.58387,
   "annee": 1999,
   "fondateurs": [
    "Mitchell Akiyama"
@@ -83002,7 +83140,7 @@
     "titre": "Primordia",
     "artiste": "Deadbeat",
     "annee": 2001,
-    "possedee": 680,
+    "possedee": 682,
     "electronique": true,
     "image": "https://i.discogs.com/OXfgtNaHPaO2g_VQkuDtALDveQgACojggn4EAe4Pevk/rs:fit/g:sm/q:90/h:600/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1MDY5/LTEyMzM0OTA1MjYu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/549459-Deadbeat-Primordia"
@@ -83043,13 +83181,7 @@
     "image": "https://i.discogs.com/XnpOLpFxcxOy5_H03GCLb_C4VY7bt1ywe0zHNBFELqc/rs:fit/g:sm/q:90/h:304/w:304/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNjAz/MTEtMTI3NTQ4NDEx/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/190408-Avia-Gardner-Mitchell-Akiyama-2006-Tour-Split"
    }
-  ],
-  "ville": {
-   "fr": "Montréal",
-   "en": "Montreal"
-  },
-  "latitude": 45.49545,
-  "longitude": -73.58387
+  ]
  },
  {
   "slug": "invada",
@@ -83799,6 +83931,10 @@
   "anciens": [],
   "n": 4,
   "pays": "Jamaïque",
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": 1959,
   "fondateurs": [
    "Chris Blackwell",
@@ -83828,7 +83964,7 @@
     "titre": "Short N' Sweet",
     "artiste": "Sabrina Carpenter",
     "annee": 2024,
-    "possedee": 141964,
+    "possedee": 144308,
     "electronique": true,
     "image": "https://i.discogs.com/eSBE7gnmsT0iE6RS58LI0XJCULoDY5iH0Oi8Iv32llE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNTQ5/ODQ5LTE3MjQzNzY4/MDEtMjY2NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3577354-Sabrina-Carpenter-Short-N-Sweet"
@@ -83837,7 +83973,7 @@
     "titre": "Achtung Baby",
     "artiste": "U2",
     "annee": 1991,
-    "possedee": 113564,
+    "possedee": 114714,
     "electronique": true,
     "image": "https://i.discogs.com/nBg0Y6yaPLZja7D7pCCXlxF156eDrjirPNpvkTiV4eU/rs:fit/g:sm/q:90/h:550/w:550/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MzUy/MTUtMTQwMjY2MDUz/MS00MjE4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/20774-U2-Achtung-Baby"
@@ -83846,7 +83982,7 @@
     "titre": "Endtroducing.....",
     "artiste": "DJ Shadow",
     "annee": 1996,
-    "possedee": 77241,
+    "possedee": 77939,
     "electronique": true,
     "image": "https://i.discogs.com/64IrpeQ8UnCjCwGArcyg2BbQN0qJ7_s6jObeBiNIaNk/rs:fit/g:sm/q:90/h:582/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwNTgt/MTU0OTc3ODczNS0x/MTcxLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/15313-DJ-Shadow-Endtroducing"
@@ -83855,7 +83991,7 @@
     "titre": "Lungs",
     "artiste": "Florence + The Machine",
     "annee": 2009,
-    "possedee": 72990,
+    "possedee": 73774,
     "electronique": true,
     "image": "https://i.discogs.com/3-Ze_xwIIbbpY5fK8ANduYZ5jOHregg0RzKnzpgIsf8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MTU2/NDQtMTU5MjQyOTA3/NC0xMDAxLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/164106-Florence-The-Machine-Lungs"
@@ -83864,7 +84000,7 @@
     "titre": "Relax",
     "artiste": "Frankie Goes To Hollywood",
     "annee": 1983,
-    "possedee": 72706,
+    "possedee": 73440,
     "electronique": true,
     "image": "https://i.discogs.com/JNyUTRzdNuIEAOSHFBI71R2Gilrq_b2kTwweb5i56vE/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5NDE3/LTExNjUyNDAwODEu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/74500-Frankie-Goes-To-Hollywood-Relax"
@@ -83873,7 +84009,7 @@
     "titre": "The Slow Rush",
     "artiste": "Tame Impala",
     "annee": 2020,
-    "possedee": 61891,
+    "possedee": 62528,
     "electronique": true,
     "image": "https://i.discogs.com/Rja7_7blskVR_XOqWOHM86knN5klPWfbwursgM9bSaQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0Nzgz/ODIyLTE1ODE2MjEy/MjEtODc1NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1681919-Tame-Impala-The-Slow-Rush"
@@ -83882,7 +84018,7 @@
     "titre": "Zooropa",
     "artiste": "U2",
     "annee": 1993,
-    "possedee": 55486,
+    "possedee": 56032,
     "electronique": true,
     "image": "https://i.discogs.com/_Dd73zBPzusM_cLd-TOybGEb7OjQ9fR1hcE24uylsew/rs:fit/g:sm/q:90/h:595/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MjYz/NS0xMzAxMjQyMTY1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/62819-U2-Zooropa"
@@ -83891,13 +84027,12 @@
     "titre": "Nightclubbing",
     "artiste": "Grace Jones",
     "annee": 1981,
-    "possedee": 49519,
+    "possedee": 49908,
     "electronique": true,
     "image": "https://i.discogs.com/K8lJi3C0dCWUndniQpSUMnonx3zjr0bV4YtiHKf1qXs/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwNjA5/NC0xMjAzMjQ3NzIw/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/55576-Grace-Jones-Nightclubbing"
    }
-  ],
-  "horsElectronique": true
+  ]
  },
  {
   "slug": "island-records-group",
@@ -92620,6 +92755,12 @@
   "n": 0,
   "pays": "Canada",
   "quebec": true,
+  "ville": {
+   "fr": "Montréal",
+   "en": "Montreal"
+  },
+  "latitude": 45.50237,
+  "longitude": -73.54729,
   "annee": 2016,
   "fondateurs": [
    "Kris Guilty"
@@ -92712,13 +92853,7 @@
     "image": "https://i.discogs.com/gIR26g1eLzOKqQqoXKYutjIQTy2H_yiSSDDzANeAjtI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0OTUy/OTkwLTE2NjY3OTc3/NjQtMzk3My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3083222-Game-Plan-Club-Negotiations"
    }
-  ],
-  "ville": {
-   "fr": "Montréal",
-   "en": "Montreal"
-  },
-  "latitude": 45.50237,
-  "longitude": -73.54729
+  ]
  },
  {
   "slug": "la-rama-tapes",
@@ -100075,6 +100210,9 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.52575,
+  "longitude": -0.09418,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -100103,7 +100241,7 @@
     "titre": "Family Planning Vol. 1",
     "artiste": "Various",
     "annee": 2000,
-    "possedee": 383,
+    "possedee": 386,
     "electronique": true,
     "image": "https://i.discogs.com/WEYro20Yt0RSQq067yU0yTOUdsB1mO9IIQy-L8hGkdQ/rs:fit/g:sm/q:90/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MDQw/Ny0xMzE5MjA5NTgw/LnBuZw.jpeg",
     "url": "https://www.discogs.com/master/194251-Various-Family-Planning-Vol-1"
@@ -100112,7 +100250,7 @@
     "titre": "Trash Da Junk",
     "artiste": "Da One Away",
     "annee": 2001,
-    "possedee": 338,
+    "possedee": 340,
     "electronique": true,
     "image": "https://i.discogs.com/qagxritimPDmX55DNQjPLkkj-axvggqwIpCGXDKA_3k/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MTI5/LTExOTQ4MzA1ODAu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/1060827-Da-One-Away-Trash-Da-Junk"
@@ -100121,7 +100259,7 @@
     "titre": "Theory Of Everything",
     "artiste": "Son Of Scientist",
     "annee": 2001,
-    "possedee": 271,
+    "possedee": 272,
     "electronique": true,
     "image": "https://i.discogs.com/xbGzTCUdjqJEeQrJBRwP9N7vQqXoRj0CIaNfBavrTi8/rs:fit/g:sm/q:90/h:248/w:248/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg5MTgt/MTMxOTIwOTM5NS5w/bmc.jpeg",
     "url": "https://www.discogs.com/master/276384-Son-Of-Scientist-Theory-Of-Everything"
@@ -100130,7 +100268,7 @@
     "titre": "Give A Little Love",
     "artiste": "Mustang Feat. Vanessa Freeman",
     "annee": 2000,
-    "possedee": 263,
+    "possedee": 264,
     "electronique": true,
     "image": "https://i.discogs.com/vHOcX_Ojooawn7knuEDtEY3mqugsXPV5M1QVSF0GLvA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk4OTEt/MTE2MjM5OTE5MS5q/cGVn.jpeg",
     "url": "https://www.discogs.com/master/116742-Mustang-Feat-Vanessa-Freeman-Give-A-Little-Love"
@@ -100139,7 +100277,7 @@
     "titre": "Safety In Numbers",
     "artiste": "Numbers",
     "annee": 2001,
-    "possedee": 248,
+    "possedee": 252,
     "electronique": true,
     "image": "https://i.discogs.com/n8Q-4KOM0BP2d6FBnBTLqQVeU2NBz5C2-dNnPKkjzBU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzMTc2/LTEyMzAyNDY4NDAu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/194250-Numbers-Safety-In-Numbers"
@@ -100148,7 +100286,7 @@
     "titre": "Flying High (You And I)",
     "artiste": "The Blaktonez",
     "annee": 1999,
-    "possedee": 245,
+    "possedee": 246,
     "electronique": true,
     "image": "https://i.discogs.com/Pn3R9tu5C-Weo1jNTW80qHvhDz5kvftMTqqOFzvjls4/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU3OTQz/LTE1NjE3Mzg2MjAt/NDYyNS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/298222-The-Blaktonez-Flying-High-You-And-I"
@@ -100157,14 +100295,12 @@
     "titre": "Amazing",
     "artiste": "Bembé Segué",
     "annee": 1999,
-    "possedee": 236,
+    "possedee": 235,
     "electronique": true,
     "image": "https://i.discogs.com/x_j10kJUVKq9cXiJM7YFom1NAKLdF5Rpv_OB17vwVMw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzMTMy/LTExNjIzOTEwNTYu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/298181-Bemb%C3%A9-Segu%C3%A9-Amazing"
    }
-  ],
-  "latitude": 51.52575,
-  "longitude": -0.09418
+  ]
  },
  {
   "slug": "mainframe-audio",
@@ -108133,6 +108269,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.52931,
+  "longitude": -0.10536,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -108152,7 +108291,7 @@
     "titre": "Da Virus",
     "artiste": "Stanton Warriors",
     "annee": 2000,
-    "possedee": 1316,
+    "possedee": 1323,
     "electronique": true,
     "image": "https://i.discogs.com/NR8nJ7eTSc9Ua0ZCsGfymPN8s4rQmOq1vVr1nDHgi4Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MTQ2/LTE0MzMyODcwMDAt/NjMzMi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/190123-Stanton-Warriors-Da-Virus"
@@ -108161,7 +108300,7 @@
     "titre": "Da Antidote",
     "artiste": "Stanton Warriors",
     "annee": 2001,
-    "possedee": 1259,
+    "possedee": 1266,
     "electronique": true,
     "image": "https://i.discogs.com/VpiQUwAmgEg7Sb8r3lMepTUi9-gXXdCI3yo8acAtuOU/rs:fit/g:sm/q:90/h:496/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1Mzg2/LTExNjA2MDM3ODAu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/154496-Stanton-Warriors-Da-Antidote"
@@ -108170,7 +108309,7 @@
     "titre": "Travelling On",
     "artiste": "Beber & Tamra",
     "annee": 2001,
-    "possedee": 1074,
+    "possedee": 1079,
     "electronique": true,
     "image": "https://i.discogs.com/3GY-qgsqwwPWdqPPWa56X_qfVGSv3n_RaMEUIvlVUlI/rs:fit/g:sm/q:90/h:502/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1OTI2/LTExNDMyMjI4MjUu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/153865-Beber-Tamra-Travelling-On"
@@ -108179,7 +108318,7 @@
     "titre": "One Day",
     "artiste": "NuBreed & Luke Chable",
     "annee": 2004,
-    "possedee": 864,
+    "possedee": 871,
     "electronique": true,
     "image": "https://i.discogs.com/gHTGXo2C9RKQQZud-utQ4oeirToRjffhXJl-lC07SY4/rs:fit/g:sm/q:90/h:613/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NDcz/NS0xNjAxMzM0ODYz/LTIyNDkuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/128764-NuBreed-Luke-Chable-One-Day"
@@ -108188,7 +108327,7 @@
     "titre": "Some Place Funky",
     "artiste": "Rennie Pilgrem",
     "annee": 1999,
-    "possedee": 875,
+    "possedee": 887,
     "electronique": true,
     "image": "https://i.discogs.com/pNY2H8IfFQ0j3hB5NvFcI-LiArI-Usq-Ty5iEFvrr18/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NjA5/MC0xNDM3MDc4MjQw/LTQwNDYuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/181164-Rennie-Pilgrem-Some-Place-Funky"
@@ -108197,7 +108336,7 @@
     "titre": "You Wonder",
     "artiste": "Beber & Tamra",
     "annee": 2001,
-    "possedee": 839,
+    "possedee": 841,
     "electronique": true,
     "image": "https://i.discogs.com/ggf0P8GrafjQ972MDWma-kSkAqfPnX8h6YZKUO6coAY/rs:fit/g:sm/q:90/h:503/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTI0/Mi0xMTQzMjIyODU0/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/153872-Beber-Tamra-You-Wonder"
@@ -108206,7 +108345,7 @@
     "titre": "Elastic Breaks",
     "artiste": "Plump DJs",
     "annee": 2001,
-    "possedee": 802,
+    "possedee": 808,
     "electronique": true,
     "image": "https://i.discogs.com/eig1Lzsx8hvsF6GHWYbAWW08hbT3zE6XLHQi8NdbsdU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNTU2/LTE1ODI2NTk1NjIt/OTg2MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2352907-Plump-DJs-Elastic-Breaks"
@@ -108215,14 +108354,12 @@
     "titre": "Urban Underground - The Breakbeat Elite",
     "artiste": "Plump DJs",
     "annee": 2001,
-    "possedee": 758,
+    "possedee": 761,
     "electronique": true,
     "image": "https://i.discogs.com/l_YJIQWxGm5jKq6u7rK2Se_E8i2CZlh5EmJVKoaKoGg/rs:fit/g:sm/q:90/h:536/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExODkz/NC0xNTg3ODk5NzQ2/LTM3NzMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/32974-Plump-DJs-Urban-Underground-The-Breakbeat-Elite"
    }
-  ],
-  "latitude": 51.52931,
-  "longitude": -0.10536
+  ]
  },
  {
   "slug": "mobilee",
@@ -113481,6 +113618,12 @@
   ],
   "n": 2,
   "pays": "Pays-Bas",
+  "ville": {
+   "fr": "Bréda",
+   "en": "Breda"
+  },
+  "latitude": 51.59037,
+  "longitude": 4.77322,
   "annee": 2009,
   "fondateurs": [],
   "site": "https://musicalfreedom.com/",
@@ -113505,7 +113648,7 @@
     "titre": "A Town Called Paradise",
     "artiste": "Tiësto",
     "annee": 2014,
-    "possedee": 255,
+    "possedee": 257,
     "electronique": true,
     "image": "https://i.discogs.com/ezJwKNjPrWUmjA66cZMxvb9tUU48pSi_dJ9VfJxthE4/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU3OTc0/ODMtMTU3MTIwNzg2/MS03MjI1LmpwZWc.jpeg",
     "url": "https://www.discogs.com/release/5797483-Ti%C3%ABsto-A-Town-Called-Paradise"
@@ -113523,7 +113666,7 @@
     "titre": "Z103.5 Hitmix 2010",
     "artiste": "Various",
     "annee": 2010,
-    "possedee": 14,
+    "possedee": 15,
     "electronique": true,
     "image": "https://i.discogs.com/dY8GGgQvNwt0-ayMQSnZb_I5icDDEPdjUmiLm85Pw6g/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDEx/NTEtMTY5Nzc2NTUz/My03MDg1LmpwZWc.jpeg",
     "url": "https://www.discogs.com/release/3641151-Various-Z1035-Hitmix-2010"
@@ -113564,13 +113707,7 @@
     "image": "https://i.discogs.com/hszhdi30H3YSnEemZthTgSVYDBNpnWGSTpT5HuSK70Q/rs:fit/g:sm/q:90/h:399/w:460/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NTcw/NjgzLTE3ODA5MjM5/MTAtMzgwMy5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/37570683-Ti%C3%ABsto-%E6%8F%90%E9%9B%85%E6%96%AF%E5%A4%9A-A-Town-Called-Paradise%E4%BC%8A%E9%9B%BB%E5%9C%92"
    }
-  ],
-  "ville": {
-   "fr": "Bréda",
-   "en": "Breda"
-  },
-  "latitude": 51.59037,
-  "longitude": 4.77322
+  ]
  },
  {
   "slug": "musique-risquee",
@@ -118740,6 +118877,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
+  "ville": null,
+  "latitude": 52.50893,
+  "longitude": 13.42531,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -118759,7 +118899,7 @@
     "titre": "Bind, Torture, Kill",
     "artiste": "Suicide Commando",
     "annee": 2006,
-    "possedee": 1054,
+    "possedee": 1055,
     "electronique": true,
     "image": "https://i.discogs.com/vDmAdHf4vwku4uWBTVokgrfjjm1cO_KwixrZxRIysxc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwNjcw/MS0xMTc0MDEyOTk0/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/13203-Suicide-Commando-Bind-Torture-Kill"
@@ -118768,7 +118908,7 @@
     "titre": "X.20 (1986 >>>>> 2006)",
     "artiste": "Suicide Commando",
     "annee": 2007,
-    "possedee": 553,
+    "possedee": 555,
     "electronique": true,
     "image": "https://i.discogs.com/7BtZq3zoHmHhbEZLWQiXiM9ac-NZbRqewbG-oQUXcL0/rs:fit/g:sm/q:90/h:550/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk2Mzkw/MS0xMTg0ODI3NjM1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/13209-Suicide-Commando-X20-1986--2006"
@@ -118777,7 +118917,7 @@
     "titre": "Social Phobia",
     "artiste": "Dioxyde",
     "annee": 2006,
-    "possedee": 237,
+    "possedee": 238,
     "electronique": true,
     "image": "https://i.discogs.com/xCnVvrBRfPAQuNk_5ME8kNiqveUyKONIavXeVdFa_8k/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1OTQ5/My0xMTgwNzg0NjM5/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/51861-Dioxyde-Social-Phobia"
@@ -118795,7 +118935,7 @@
     "titre": "Only Human Remains",
     "artiste": "Fractured",
     "annee": 2005,
-    "possedee": 215,
+    "possedee": 216,
     "electronique": true,
     "image": "https://i.discogs.com/-3KdI5GnJV0hbmtwBSsHNAv28xfcB0W7yrcMrXUPmgU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU3NDAy/My0xMjU5OTUxNjI3/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/415363-Fractured-Only-Human-Remains"
@@ -118809,9 +118949,7 @@
     "image": "https://i.discogs.com/HDRi6Iwp_5KkAY0pCtcsVZ2bwnnqdEZzgTODv-vIubo/rs:fit/g:sm/q:90/h:607/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzNTE1/MC0xMjYzNTczMzgw/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/51862-Controlled-Collapse-Injection"
    }
-  ],
-  "latitude": 52.50893,
-  "longitude": 13.42531
+  ]
  },
  {
   "slug": "noisemaker",
@@ -121399,6 +121537,9 @@
   "anciens": [],
   "n": 0,
   "pays": "Inde",
+  "ville": null,
+  "latitude": 19.0729,
+  "longitude": 72.87799,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -121486,9 +121627,7 @@
     "image": "https://i.discogs.com/-VbKpoOvHCMVcymHYg8VLHLJOI0dikNg7qhtXFvI454/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2Njcy/NzgtMTM5OTM5NjI3/OS03NjYyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/release/5667278-Cold-Project-We-Are-Still-Here"
    }
-  ],
-  "latitude": 19.0729,
-  "longitude": 72.87799
+  ]
  },
  {
   "slug": "ocha-records",
@@ -125828,6 +125967,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
+  "ville": {
+   "fr": "Miami",
+   "en": "Miami"
+  },
+  "latitude": 25.75829,
+  "longitude": -80.192,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -125851,7 +125996,7 @@
     "titre": "In Your Face",
     "artiste": "Freestyle",
     "annee": 1989,
-    "possedee": 756,
+    "possedee": 760,
     "electronique": true,
     "image": "https://i.discogs.com/tj2IABFRotneva9nizX1S4qRpne921JRl0u3lnUbB6Y/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NjY1/LTEyMTgwNDUwMTku/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/11600-Freestyle-In-Your-Face"
@@ -125860,7 +126005,7 @@
     "titre": "Mami El Negro",
     "artiste": "D.J. Laz* Featuring Danny \"D\"",
     "annee": 1991,
-    "possedee": 707,
+    "possedee": 712,
     "electronique": true,
     "image": "https://i.discogs.com/o2IZ3kYp6negAW4z5GaPR4sndbJUfrLAwnnaHYiNNkU/rs:fit/g:sm/q:90/h:450/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0Njcx/LTExMjg5NDAzNDgu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/127521-DJ-Laz-Featuring-Danny-D-Mami-El-Negro"
@@ -125869,7 +126014,7 @@
     "titre": "Freestyle",
     "artiste": "Freestyle",
     "annee": 1990,
-    "possedee": 671,
+    "possedee": 680,
     "electronique": true,
     "image": "https://i.discogs.com/QI9wmqD6iYjeHFzW3GEKhvwE_6n_p0vAnAdMiENH6AM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MDE5/NC0xNDIzMjY0MjIx/LTkzMDIuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/120366-Freestyle-Freestyle"
@@ -125878,7 +126023,7 @@
     "titre": "The Bass That Ate Miami",
     "artiste": "Various",
     "annee": 1988,
-    "possedee": 628,
+    "possedee": 629,
     "electronique": true,
     "image": "https://i.discogs.com/2l013hcmg7XNhViqLcquUURYi45FTPgPlvNjsnvcV5E/rs:fit/g:sm/q:90/h:605/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3NzU1/LTE3MzQwMjM3NTAt/NTU0NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/70597-Various-The-Bass-That-Ate-Miami"
@@ -125887,45 +126032,39 @@
     "titre": "The Miami Bass Wars",
     "artiste": "Various",
     "annee": 1988,
-    "possedee": 560,
+    "possedee": 566,
     "electronique": true,
     "image": "https://i.discogs.com/wy4sOytpTjXUeOwzbQAqlzkt8Mgt6-ORyj84gu_a0oA/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MjA4/NTQzLTE1ODgxMjAw/MDgtOTk0NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/247577-Various-The-Miami-Bass-Wars"
    },
    {
-    "titre": "Can't Stop The Beat",
-    "artiste": "Trinere",
-    "annee": 1989,
-    "possedee": 439,
-    "electronique": true,
-    "image": "https://i.discogs.com/N1r5WAasFu9yqBil_9n5M24IDJte3rj3KbXVWtTQr4s/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0NjYw/LTE0ODU3NDkzOTYt/NDUyNy5qcGVn.jpeg",
-    "url": "https://www.discogs.com/master/12454-Trinere-Cant-Stop-The-Beat"
-   },
-   {
     "titre": "Trinere & Friends (Greatest Hits)",
     "artiste": "Trinere",
     "annee": 1989,
-    "possedee": 437,
+    "possedee": 440,
     "electronique": true,
     "image": "https://i.discogs.com/Ghn_kcYcZ4XPvglgTVveLz87UD4dlYNwXGzc4qqG_XM/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNjAy/OC0xMzMyMDY5MTkz/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/378093-Trinere-Trinere-Friends-Greatest-Hits"
    },
    {
+    "titre": "Can't Stop The Beat",
+    "artiste": "Trinere",
+    "annee": 1989,
+    "possedee": 442,
+    "electronique": true,
+    "image": "https://i.discogs.com/N1r5WAasFu9yqBil_9n5M24IDJte3rj3KbXVWtTQr4s/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0NjYw/LTE0ODU3NDkzOTYt/NDUyNy5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/12454-Trinere-Cant-Stop-The-Beat"
+   },
+   {
     "titre": "King Of Soul Medley",
     "artiste": "Soul Kings",
     "annee": 1983,
-    "possedee": 369,
+    "possedee": 372,
     "electronique": true,
     "image": "https://i.discogs.com/yzpsH4jiQgnDg9bFwuNgEthkZWQHPcqjQM0aD3TUobc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MDc4/NzYtMTMwNTQ3NzQx/My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/230694-Soul-Kings-King-Of-Soul-Medley"
    }
-  ],
-  "ville": {
-   "fr": "Miami",
-   "en": "Miami"
-  },
-  "latitude": 25.75829,
-  "longitude": -80.192
+  ]
  },
  {
   "slug": "panzerkreuz",
@@ -128323,6 +128462,9 @@
   "anciens": [],
   "n": 3,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.50649,
+  "longitude": -0.07762,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -128410,9 +128552,7 @@
     "image": "https://i.discogs.com/ZgCtlcuOYsv-KZXROzJ9J4KGIPo4X3toH2l07PeXHRo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjE1/NjAtMTI3OTU0MDY0/NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/262073-Andy-Blueman-Florescence"
    }
-  ],
-  "latitude": 51.50649,
-  "longitude": -0.07762
+  ]
  },
  {
   "slug": "perfecto",
@@ -131526,6 +131666,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.52182,
+  "longitude": -0.08399,
   "annee": null,
   "fondateurs": [],
   "site": "http://www.pmrrecords.com",
@@ -131536,7 +131679,7 @@
    "en": "PMR Records was an independent record label founded in 2011 by Ben and Daniel Parmar that merged into Big Family Music in 2025. Initially known for local dance/electronic music culture, PMR was involved in the early development of Disclosure, Jessie Ware, Ruti, and Jamie Woon, who went on to mainstream success. It also managed specialist dance and electronic acts such as Julio Bashmore and T. Williams."
   },
   "profil": null,
-  "discogs": "https://www.discogs.com/label/157413-PMR-Records",
+  "discogs": "https://www.discogs.com/label/229076-PMR-Records-2",
   "wikidata": "Q39052841",
   "logo": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/PMRRecords.png/500px-PMRRecords.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -131544,82 +131687,7 @@
    "credit": "MusicWiki1, CC BY-SA 4.0, Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:PMRRecords.png"
   },
-  "sorties": [
-   {
-    "titre": "Settle",
-    "artiste": "Disclosure",
-    "annee": 2013,
-    "possedee": 17577,
-    "electronique": true,
-    "image": "https://i.discogs.com/o1VXnUM1tO2khzyALIq_NGp5CtPMWg_OE7y7YMqk_Qo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2NTM1/MDUtMTM3MTE2NzA3/Ni05NTEzLmpwZWc.jpeg",
-    "url": "https://www.discogs.com/master/561828-Disclosure-Settle"
-   },
-   {
-    "titre": "What's Your Pleasure?",
-    "artiste": "Jessie Ware",
-    "annee": 2020,
-    "possedee": 12765,
-    "electronique": true,
-    "image": "https://i.discogs.com/HfGM1_TAl1PJa0W3OY1o57nvMHWoTJoxXixAb2sRZuk/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NTE1/OTcwLTE1OTMzNzE5/NTYtNDc2Mi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/master/1762210-Jessie-Ware-Whats-Your-Pleasure"
-   },
-   {
-    "titre": "Caracal",
-    "artiste": "Disclosure",
-    "annee": 2015,
-    "possedee": 7119,
-    "electronique": true,
-    "image": "https://i.discogs.com/W9GPRV263jLH97L79u_riLaRyxDt_d1YzX59z0G__4c/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1MjE3/MTEtMTY2NjY5ODgy/NC04Mjg3LmpwZWc.jpeg",
-    "url": "https://www.discogs.com/master/889323-Disclosure-Caracal"
-   },
-   {
-    "titre": "Devotion",
-    "artiste": "Jessie Ware",
-    "annee": 2012,
-    "possedee": 6735,
-    "electronique": true,
-    "image": "https://i.discogs.com/jgPZ3VcCt2Oc5wP6rWmMFzhNFWLSoaQlflg1PSkESno/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODY2/ODktMTQ1MTgzNDQy/Ny04NDMyLmpwZWc.jpeg",
-    "url": "https://www.discogs.com/master/466049-Jessie-Ware-Devotion"
-   },
-   {
-    "titre": "Tough Love",
-    "artiste": "Jessie Ware",
-    "annee": 2014,
-    "possedee": 3407,
-    "electronique": true,
-    "image": "https://i.discogs.com/kWAO1Viuycls_woTGCC7JLYWoRQiO6UU6rsG7jrtWtk/rs:fit/g:sm/q:90/h:532/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYxOTQ1/ODItMTQyMjMzMzU5/OC02OTUwLmpwZWc.jpeg",
-    "url": "https://www.discogs.com/master/745536-Jessie-Ware-Tough-Love"
-   },
-   {
-    "titre": "Nirvana E.P.",
-    "artiste": "Sam Smith",
-    "annee": 2013,
-    "possedee": 1836,
-    "electronique": true,
-    "image": "https://i.discogs.com/KGdu2g9-mz8jUYTbAcDuingWuKmg6qQl4xx6A4vpXk0/rs:fit/g:sm/q:90/h:500/w:496/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxMzI5/MDYtMTM4NTM5Mzc2/NS03MzY4LmpwZWc.jpeg",
-    "url": "https://www.discogs.com/master/623617-Sam-Smith-Nirvana-EP"
-   },
-   {
-    "titre": "Times",
-    "artiste": "SG Lewis",
-    "annee": 2021,
-    "possedee": 1567,
-    "electronique": true,
-    "image": "https://i.discogs.com/0ecEz4d1GWOi2fACCVcJtIYz2mIv-z7eoqPubYQILGE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NDk0/NTEwLTE2MTM3NjQ1/MzUtNjAzMC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/master/2023759-SG-Lewis-Times"
-   },
-   {
-    "titre": "AudioLust & HigherLove",
-    "artiste": "SG Lewis",
-    "annee": 2023,
-    "possedee": 1061,
-    "electronique": true,
-    "image": "https://i.discogs.com/0sx92UpAeZqUdkH-voGjuJpeacADWkanvqyTTBesjHo/rs:fit/g:sm/q:90/h:535/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1OTAy/NDQ4LTE2NzQ4MzA2/NTAtNTQzNS5wbmc.jpeg",
-    "url": "https://www.discogs.com/master/2955967-SG-Lewis-AudioLust-HigherLove"
-   }
-  ],
-  "latitude": 51.52182,
-  "longitude": -0.08399
+  "sorties": []
  },
  {
   "slug": "poat-records",
@@ -131905,6 +131973,9 @@
   "anciens": [],
   "n": 2,
   "pays": "Allemagne",
+  "ville": null,
+  "latitude": 52.50492,
+  "longitude": 13.42189,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -131924,7 +131995,7 @@
     "titre": "The Last Resort",
     "artiste": "Trentemøller",
     "annee": 2006,
-    "possedee": 14181,
+    "possedee": 14282,
     "electronique": true,
     "image": "https://i.discogs.com/ZurSjEiq84IuLpqPwbLZuVNOL8kpZqDJiuv-vB3SbS0/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgzMDE4/OS0xNzUwNTYwMjEx/LTUyNjguanBlZw.jpeg",
     "url": "https://www.discogs.com/master/23992-Trentem%C3%B8ller-The-Last-Resort"
@@ -131933,7 +132004,7 @@
     "titre": "Moan",
     "artiste": "Trentemøller",
     "annee": 2007,
-    "possedee": 4869,
+    "possedee": 4908,
     "electronique": true,
     "image": "https://i.discogs.com/OZ3ajkrKHVSscT-uTYqESXVA6Ph6DlkieiimFnxEFwQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkxNTcx/OS0xMTc0MDU2NDgy/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/135823-Trentem%C3%B8ller-Moan"
@@ -131942,7 +132013,7 @@
     "titre": "The Trentemøller Chronicles",
     "artiste": "Trentemøller",
     "annee": 2007,
-    "possedee": 4548,
+    "possedee": 4568,
     "electronique": true,
     "image": "https://i.discogs.com/RhSV8HRW6-dYnRWgw2EHIr03nIPRGTnF8hfwCkub_UI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODcx/ODgtMTI2NTEzNTM0/MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/48984-Trentem%C3%B8ller-The-Trentem%C3%B8ller-Chronicles"
@@ -131951,7 +132022,7 @@
     "titre": "Double Action (Everything Is At Stake)",
     "artiste": "Steve Bug",
     "annee": 1999,
-    "possedee": 3599,
+    "possedee": 3612,
     "electronique": true,
     "image": "https://i.discogs.com/AogLTSH7cK3aRdlwZXZLAJW8lpSvgNDo_8aS5GB2Fg0/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2ODgt/MTM1MjY2OTQ3My05/NDM3LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/53563-Steve-Bug-Double-Action-Everything-Is-At-Stake"
@@ -131960,7 +132031,7 @@
     "titre": "Sweat (On The Walls)",
     "artiste": "John Tejada",
     "annee": 2004,
-    "possedee": 3316,
+    "possedee": 3336,
     "electronique": true,
     "image": "https://i.discogs.com/yWQvVE6S1iK8Jf_S1yWgaijPmGV0VRvW8Xn2cuVJMC8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NjA3/Ni0xMjA0NjYwNTY1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/296998-John-Tejada-Sweat-On-The-Walls"
@@ -131969,7 +132040,7 @@
     "titre": "Loverboy (Remixes)",
     "artiste": "Steve Bug",
     "annee": 1999,
-    "possedee": 2732,
+    "possedee": 2747,
     "electronique": true,
     "image": "https://i.discogs.com/vJ8UzHqLr5ByrAxLE2GcUUTobDOME39V7_dm_niVipg/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMjgz/LTE1MjIwMDgzMjUt/MTg5My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/321453-Steve-Bug-Loverboy-Remixes"
@@ -131978,7 +132049,7 @@
     "titre": "Love Dose",
     "artiste": "Argy",
     "annee": 2005,
-    "possedee": 2671,
+    "possedee": 2685,
     "electronique": true,
     "image": "https://i.discogs.com/IgbaX9wUBFlUPmmKZOwRy35BoBMXTGX3jq5b3k_BCjg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4MzM4/Ni0xMjE3NzY5MzA3/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/12570-Argy-Love-Dose"
@@ -131987,14 +132058,12 @@
     "titre": "Polar Shift",
     "artiste": "Trentemøller",
     "annee": 2005,
-    "possedee": 2589,
+    "possedee": 2601,
     "electronique": true,
     "image": "https://i.discogs.com/Q-dxVcmYBh9niDuuexZAP0lWBz9vYBCLHAynLeIM-y4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0NDM1/OS0xMjE3NzcyODU2/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/299801-Trentem%C3%B8ller-Polar-Shift"
    }
-  ],
-  "latitude": 52.50492,
-  "longitude": 13.42189
+  ]
  },
  {
   "slug": "polaris",
@@ -134008,6 +134077,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
+  "ville": null,
+  "latitude": 52.50391,
+  "longitude": 13.3861,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -134027,7 +134099,7 @@
     "titre": "Verniana EP",
     "artiste": "Barac",
     "annee": 2015,
-    "possedee": 1566,
+    "possedee": 1572,
     "electronique": true,
     "image": "https://i.discogs.com/--wxQucqgZjICo8Wp0CS0OwBfhCNrzFKaDwqaTqidOE/rs:fit/g:sm/q:90/h:573/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY0MDI4/NjMtMTQyOTg3Mzcy/My0yNzU0LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/938032-Barac-Verniana-EP"
@@ -134036,7 +134108,7 @@
     "titre": "Voodog",
     "artiste": "Ricardo Villalobos",
     "annee": 2014,
-    "possedee": 858,
+    "possedee": 863,
     "electronique": true,
     "image": "https://i.discogs.com/YvfcyhoKzp4EzqcaGHAx6_rt7HkRSzPe7kvzVwBoTLY/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0ODMw/MDctMTQxMDk2NzAx/My01NTY3LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/2509696-Ricardo-Villalobos-Voodog"
@@ -134045,7 +134117,7 @@
     "titre": "Silent EP",
     "artiste": "Ricardo Villalobos",
     "annee": 2018,
-    "possedee": 832,
+    "possedee": 834,
     "electronique": true,
     "image": "https://i.discogs.com/Q_AVf-uYebBqjKgV8HFxy1BaIKdc4QLIsbkZUE6dZ7k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNzc1/MTg0LTE1NDE3MDUx/NzktODY5NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1457431-Ricardo-Villalobos-Silent-EP"
@@ -134054,7 +134126,7 @@
     "titre": "Punk Mother Fucker",
     "artiste": "Transparent Sound",
     "annee": 2016,
-    "possedee": 414,
+    "possedee": 416,
     "electronique": true,
     "image": "https://i.discogs.com/iXW8LHyqcAKuhXzyw19rNuQUBqksqhsgvcD5fZaIVn4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0MTUy/NjYtMTQ2MTE2MTAz/OS03MzYyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/989812-Transparent-Sound-Punk-Mother-Fucker"
@@ -134063,7 +134135,7 @@
     "titre": "Arnorac EP",
     "artiste": "Villalobos* & Einzelkind",
     "annee": 2017,
-    "possedee": 386,
+    "possedee": 391,
     "electronique": true,
     "image": "https://i.discogs.com/p_G_HGnl1YBVPe0bQTwMfuAOcVmdwmk2f7P-Ky4HmFE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzNjUy/NjQtMTQ4Njk0NDg5/MC0yMjAzLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/3933263-Villalobos-Einzelkind-Arnorac-EP"
@@ -134072,7 +134144,7 @@
     "titre": "3D Print",
     "artiste": "DJ Sneak",
     "annee": 2018,
-    "possedee": 351,
+    "possedee": 352,
     "electronique": true,
     "image": "https://i.discogs.com/HtcxnNVu_5sOvMyfCne0k-fjYQkeDQnoL8S7i-aq9Xk/rs:fit/g:sm/q:90/h:587/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNjE2/NjM4LTE2MTQ1MjM1/MjItMTQ0My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1433505-DJ-Sneak-3D-Print-"
@@ -134081,7 +134153,7 @@
     "titre": "Connection EP",
     "artiste": "Arapu",
     "annee": 2016,
-    "possedee": 333,
+    "possedee": 336,
     "electronique": true,
     "image": "https://i.discogs.com/YvcWjtLbthFO_kHSl95g-EZPtmfww349VUmwmIiye3k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0NzYy/OTktMTQ4ODM3NjUx/Ny04OTA5LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1145682-Arapu-Connection-EP"
@@ -134090,14 +134162,12 @@
     "titre": "Moti069 EP",
     "artiste": "Cédric Dekowski & Felix Reifenberg & Thilo Dietrich & Frost",
     "annee": 2016,
-    "possedee": 271,
+    "possedee": 272,
     "electronique": true,
     "image": "https://i.discogs.com/B-PuX7fJ47VE3n_ILGZCsLLJEVi7M3DCCAmE4qvs2k8/rs:fit/g:sm/q:90/h:284/w:284/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2Mjcw/MDMtMTQ2NTgwNDYw/Ny00NjE0LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1014775-C%C3%A9dric-Dekowski-Felix-Reifenberg-Thilo-Dietrich-Frost-Moti069-EP"
    }
-  ],
-  "latitude": 52.50391,
-  "longitude": 13.3861
+  ]
  },
  {
   "slug": "primate-recordings",
@@ -146505,6 +146575,9 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.50523,
+  "longitude": -0.17481,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -146524,7 +146597,7 @@
     "titre": "Merchant Of Salt",
     "artiste": "Rrose",
     "annee": 2011,
-    "possedee": 1726,
+    "possedee": 1729,
     "electronique": true,
     "image": "https://i.discogs.com/sAAUluF7kcE9C3mWhcQLDdSLCi8Jcxx8FwF_6BZ1WLM/rs:fit/g:sm/q:90/h:612/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNDcw/NjQtMTQ3NjE5OTQx/Ny00MTAwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/479601-Rrose-Merchant-Of-Salt"
@@ -146542,7 +146615,7 @@
     "titre": "Sandwell District (Sampler Single One)",
     "artiste": "Various",
     "annee": 2010,
-    "possedee": 939,
+    "possedee": 940,
     "electronique": true,
     "image": "https://i.discogs.com/49f7WJCBn4dsNrTf0_RH5HlOehdFdYEsdwTmSt6_jWA/rs:fit/g:sm/q:90/h:595/w:426/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMDQ5/MzktMTQxMTIyNjk3/OC0xODQzLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/256099-Various-Sandwell-District-Sampler-Single-One"
@@ -146551,7 +146624,7 @@
     "titre": "Anticipation",
     "artiste": "Function",
     "annee": 2008,
-    "possedee": 931,
+    "possedee": 932,
     "electronique": true,
     "image": "https://i.discogs.com/GMKmRvUIkL8qtTJxlCYH_vrvTFeNzLaI_KhQfngRGoU/rs:fit/g:sm/q:90/h:579/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzODA4/NTQtMTIxNDY1Njkz/NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/65969-Function-Anticipation"
@@ -146560,7 +146633,7 @@
     "titre": "Artificial Light (1969-1909)",
     "artiste": "Rrose",
     "annee": 2012,
-    "possedee": 877,
+    "possedee": 880,
     "electronique": true,
     "image": "https://i.discogs.com/xX5aQeI7CtLBvBKFWEgVI2UrxzW0v8NNUHK_-jI6Vy0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNzYz/NjYtMTMzMDc4NTI4/My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/405472-Rrose-Artificial-Light-1969-1909"
@@ -146569,7 +146642,7 @@
     "titre": "Primary Evidence",
     "artiste": "Rrose",
     "annee": 2011,
-    "possedee": 775,
+    "possedee": 777,
     "electronique": true,
     "image": "https://i.discogs.com/--v_sfIoja_taxUpSuKGrtBDxM9CT7kXAf5invY7gtA/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5NTAz/MzMtMTMwODgxNzE0/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/598230-Rrose-Primary-Evidence"
@@ -146578,7 +146651,7 @@
     "titre": "Motormouth Variations",
     "artiste": "Rrose x Bob Ostertag",
     "annee": 2011,
-    "possedee": 775,
+    "possedee": 777,
     "electronique": true,
     "image": "https://i.discogs.com/Jj5QXTUvBCnCYcU5wKEIALgnAhgpLVHeBa8Y6yx_1JA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwMTgy/MzgtMTUwOTQ4NjIw/Ni04MDc5LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/369334-Rrose-x-Bob-Ostertag-Motormouth-Variations"
@@ -146587,14 +146660,12 @@
     "titre": "Ember",
     "artiste": "Function",
     "annee": 2011,
-    "possedee": 769,
+    "possedee": 770,
     "electronique": true,
     "image": "https://i.discogs.com/pYRaFLRZmHsSRYlt1YjveXioyRNlyY_3ijPOSpmo2bc/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0OTE3/ODctMTMzMjY3MjA0/NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/421333-Function-Ember"
    }
-  ],
-  "latitude": 51.50523,
-  "longitude": -0.17481
+  ]
  },
  {
   "slug": "sangoma-records",
@@ -148006,6 +148077,9 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
+  "ville": null,
+  "latitude": 48.84164,
+  "longitude": 2.35323,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -148025,7 +148099,7 @@
     "titre": "Boys And Girls",
     "artiste": "Charlie Makes The Cook",
     "annee": 1987,
-    "possedee": 1468,
+    "possedee": 1477,
     "electronique": true,
     "image": "https://i.discogs.com/KA-dnxSLymhCFKwnG0Dt4mRVTMMAFEAgcdFcGuboBbQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNzEw/NTYtMTQ5MjUzNzE0/My00ODg2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/176366-Charlie-Makes-The-Cook-Boys-And-Girls"
@@ -148034,7 +148108,7 @@
     "titre": "Buddha-Bar II",
     "artiste": "Claude Challe",
     "annee": 2000,
-    "possedee": 1365,
+    "possedee": 1375,
     "electronique": true,
     "image": "https://i.discogs.com/8Bg7aTuVtwZOWI-DmwYKENUU9BiVKoAPoVDUfpXCWS4/rs:fit/g:sm/q:90/h:485/w:540/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1Mjgx/NS0xNDkzNjM4Njcw/LTk5NTUuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/925326-Claude-Challe-Buddha-Bar-II"
@@ -148043,7 +148117,7 @@
     "titre": "Y.M.C.A. (New 1993 Remix)",
     "artiste": "Village People",
     "annee": 1993,
-    "possedee": 1253,
+    "possedee": 1264,
     "electronique": true,
     "image": "https://i.discogs.com/1ao2OARoaPVr0xRqz5yjtTWjCBky97bEgZpzgswJVBc/rs:fit/g:sm/q:90/h:463/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg4Mjk2/NTAtMTQ3NTk0MTg1/Ny05NjQzLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/2084896-Village-People-YMCA-New-1993-Remix"
@@ -148052,7 +148126,7 @@
     "titre": "Boulevard Des Hits Volume 6",
     "artiste": "Various",
     "annee": 1988,
-    "possedee": 771,
+    "possedee": 774,
     "electronique": true,
     "image": "https://i.discogs.com/XJs3FqcjYeIi8gRFoa43xkEAqwOTG5IIGYpH97mBJ0M/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MTcy/MjctMTM3NDU5MjI0/MC0zNTM1LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/270503-Various-Boulevard-Des-Hits-Volume-6"
@@ -148061,7 +148135,7 @@
     "titre": "One Shot '80 Volume 4",
     "artiste": "Various",
     "annee": 1999,
-    "possedee": 367,
+    "possedee": 368,
     "electronique": true,
     "image": "https://i.discogs.com/k2sEPhLSZ7ZtJ3joUa_emU6PjW8UX72ldQhw_KZufLA/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxODMx/OS0xNjcxMzkwMzk2/LTcyMTIuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/1365047-Various-One-Shot-80-Volume-4"
@@ -148070,7 +148144,7 @@
     "titre": "INXS² The Remixes",
     "artiste": "INXS²",
     "annee": 2004,
-    "possedee": 268,
+    "possedee": 274,
     "electronique": true,
     "image": "https://i.discogs.com/yf5V0NVOo3bYXjXp29WIR463nE_ck-RO1ixqXiBUapk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNDI0/My0xNjQzNTYwOTA5/LTc2MjUuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/435730-INXS%C2%B2-INXS%C2%B2-The-Remixes"
@@ -148079,7 +148153,7 @@
     "titre": "Make Me Love Again",
     "artiste": "Palma",
     "annee": 1988,
-    "possedee": 244,
+    "possedee": 247,
     "electronique": true,
     "image": "https://i.discogs.com/hEnCOAyfZuSAoty1FcANsAZgFW7d5VKAvSy1PW21kt4/rs:fit/g:sm/q:90/h:428/w:431/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwMzI3/ODktMTMxMjYzMTY5/OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/236563-Palma-Make-Me-Love-Again"
@@ -148088,14 +148162,12 @@
     "titre": "Tourne Toi Benoit",
     "artiste": "Benoit",
     "annee": 2002,
-    "possedee": 222,
+    "possedee": 224,
     "electronique": true,
     "image": "https://i.discogs.com/DztL7pX2QQSyn-Nv7-vMB0FJIPSBCCJX59Lliwwmh6k/rs:fit/g:sm/q:90/h:610/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMjA0/MDMtMTQ0Mzg2NDQ3/NC01NzQwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/241994-Benoit-Tourne-Toi-Benoit"
    }
-  ],
-  "latitude": 48.84164,
-  "longitude": 2.35323
+  ]
  },
  {
   "slug": "scorpios-music",
@@ -151586,6 +151658,12 @@
   ],
   "n": 3,
   "pays": "Royaume-Uni",
+  "ville": {
+   "fr": "Brighton",
+   "en": "Brighton"
+  },
+  "latitude": 50.8163,
+  "longitude": -0.13634,
   "annee": null,
   "fondateurs": [],
   "site": "https://www.skintentertainment.com/",
@@ -151611,7 +151689,7 @@
     "titre": "You've Come A Long Way, Baby",
     "artiste": "Fatboy Slim",
     "annee": 1998,
-    "possedee": 50525,
+    "possedee": 51019,
     "electronique": true,
     "image": "https://i.discogs.com/xDkMyKMoXJJOLI8-95MHIVToEu6vUU9miQd_eKXfik4/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NDM0/LTEzMzk5NDg1NjYt/Njg5NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/73726-Fatboy-Slim-Youve-Come-A-Long-Way-Baby"
@@ -151620,7 +151698,7 @@
     "titre": "Halfway Between The Gutter And The Stars",
     "artiste": "Fatboy Slim",
     "annee": 2000,
-    "possedee": 15720,
+    "possedee": 15858,
     "electronique": true,
     "image": "https://i.discogs.com/eGoRZxViHCPdZM4lRqG6ByhTGOM8j_o41giNRJuaZTo/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwNDUt/MTc0Nzk3NTc3My01/Njg4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/72996-Fatboy-Slim-Halfway-Between-The-Gutter-And-The-Stars"
@@ -151629,7 +151707,7 @@
     "titre": "Better Living Through Chemistry",
     "artiste": "Fatboy Slim",
     "annee": 1996,
-    "possedee": 11696,
+    "possedee": 11804,
     "electronique": true,
     "image": "https://i.discogs.com/J0SqJ9mNmu2oqyOB_ptnbylNivwHwFp7duDIZUaduhE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0Mjc3/LTEzNzg0MTg3MDIt/MzM3Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/72881-Fatboy-Slim-Better-Living-Through-Chemistry"
@@ -151638,7 +151716,7 @@
     "titre": "The Rockafeller Skank",
     "artiste": "Fatboy Slim",
     "annee": 1998,
-    "possedee": 9516,
+    "possedee": 9574,
     "electronique": true,
     "image": "https://i.discogs.com/6VzXeGtnnrQzzHs_aDKi8bhW0KlSyLzJ6cQ9xaPt1ac/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNzEw/LTEzNjYxMjAxNDIt/NjM5OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/73784-Fatboy-Slim-The-Rockafeller-Skank"
@@ -151647,7 +151725,7 @@
     "titre": "Lazy",
     "artiste": "X-Press 2 Featuring David Byrne",
     "annee": 2002,
-    "possedee": 8031,
+    "possedee": 8067,
     "electronique": true,
     "image": "https://i.discogs.com/h49GPmz_CGA9C8w0-SDClWIyOvx96ccGaOg7pHUqggw/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MjMx/LTE2NDk2MDg3ODEt/MjAzMS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/84231-X-Press-2-Featuring-David-Byrne-Lazy"
@@ -151656,7 +151734,7 @@
     "titre": "Right Here, Right Now",
     "artiste": "Fatboy Slim",
     "annee": 1999,
-    "possedee": 7405,
+    "possedee": 7458,
     "electronique": true,
     "image": "https://i.discogs.com/2dgKRiosYRFUy8bpfvN1XXQTl2JZ9Z912GMkmfQ7x7Y/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MjEz/LTE2NzcxMjk5MDAt/Mzc4Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/92650-Fatboy-Slim-Right-Here-Right-Now"
@@ -151665,7 +151743,7 @@
     "titre": "Praise You",
     "artiste": "Fatboy Slim",
     "annee": 1999,
-    "possedee": 7597,
+    "possedee": 7658,
     "electronique": true,
     "image": "https://i.discogs.com/Hd7UoLEQhXM7hmdgc4RT3RbY0FB3IesNPoQIr_BdZyk/rs:fit/g:sm/q:90/h:523/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQxMjMx/NjQtMTQ2Njc4Mzg0/OC02MjA2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/73583-Fatboy-Slim-Praise-You"
@@ -151674,18 +151752,12 @@
     "titre": "Róisín Machine",
     "artiste": "Róisín Murphy",
     "annee": 2020,
-    "possedee": 7204,
+    "possedee": 7245,
     "electronique": true,
     "image": "https://i.discogs.com/HQ9RlAuQro9KPUTGfSUJC4uOFd2v6_RT3e6hqikvij4/rs:fit/g:sm/q:90/h:538/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1OTk1/NzM3LTE2MDE1ODIy/MTctNTgxMi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1814381-R%C3%B3is%C3%ADn-Murphy-R%C3%B3is%C3%ADn-Machine"
    }
-  ],
-  "ville": {
-   "fr": "Brighton",
-   "en": "Brighton"
-  },
-  "latitude": 50.8163,
-  "longitude": -0.13634
+  ]
  },
  {
   "slug": "skryptom",
@@ -154486,6 +154558,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5012,
+  "longitude": 13.38273,
   "annee": 1997,
   "fondateurs": [
    "Jazzanova"
@@ -154501,7 +154579,7 @@
   "discogs": "https://www.discogs.com/label/1748-Sonar-Kollektiv",
   "wikidata": "Q1707705",
   "logo": {
-   "url": "https://i.discogs.com/V1g-RSOQMuslDjGEqotPGLnQhA7x_6858uxK11Ne_Kk/rs:fit/g:sm/q:90/h:93/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE3NDgt/MTc4MzE5ODUwOS05/NDM3LnBuZw.jpeg",
+   "url": "https://i.discogs.com/kS7GF3Ad34-A8971PbWNDNISjU2WGE4waguvScuZiFA/rs:fit/g:sm/q:90/h:392/w:532/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE3NDgt/MTc5NTcxMzIxNy01/OTAzLmpwZWc.jpeg",
    "source": "discogs",
    "credit": null,
    "page": "https://www.discogs.com/label/1748-Sonar-Kollektiv"
@@ -154511,7 +154589,7 @@
     "titre": "Rej EP",
     "artiste": "Âme",
     "annee": 2005,
-    "possedee": 9217,
+    "possedee": 9272,
     "electronique": true,
     "image": "https://i.discogs.com/K2oufwgfhD3TbcBcJsqiLEUa42naQI5zNIEJprJdUTM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyODQz/NS0xMTI3OTExMzg5/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/134519-%C3%82me-Rej-EP"
@@ -154520,7 +154598,7 @@
     "titre": "...Mixing",
     "artiste": "Jazzanova",
     "annee": 2004,
-    "possedee": 1494,
+    "possedee": 1500,
     "electronique": true,
     "image": "https://i.discogs.com/YcD0NP43z0dayEHmX1hgsEvm1NPgZQxu6R2ZkukgT0A/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NjE5/OS0xMzkxOTAyNjg5/LTEyMjIuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/56297-Jazzanova-Mixing"
@@ -154529,7 +154607,7 @@
     "titre": "Worldwide Programme 2",
     "artiste": "Gilles Peterson",
     "annee": 2002,
-    "possedee": 1441,
+    "possedee": 1446,
     "electronique": true,
     "image": "https://i.discogs.com/uZR78OWaMocmqIYjcFLTVdKVA9dj1jqVWuWfb7P2RXQ/rs:fit/g:sm/q:90/h:607/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2MDY5/LTE0ODc0MDMwMTQt/Mjk4Mi5tcG8.jpeg",
     "url": "https://www.discogs.com/master/109817-Gilles-Peterson-Worldwide-Programme-2"
@@ -154547,7 +154625,7 @@
     "titre": "The Remixes 2002-2005",
     "artiste": "Jazzanova",
     "annee": 2005,
-    "possedee": 1279,
+    "possedee": 1289,
     "electronique": true,
     "image": "https://i.discogs.com/4DFODTUxcic0CLWDcrTOTpc5ooF42pJLNuNMtjQYYFQ/rs:fit/g:sm/q:90/h:532/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU3MTQ4/My0xNTc4NDcyNjgy/LTc2MTMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/56299-Jazzanova-The-Remixes-2002-2005"
@@ -154556,7 +154634,7 @@
     "titre": "Hi:Fidelity Lounge - Volume One: Subterranean Soundtracks",
     "artiste": "Various",
     "annee": 1999,
-    "possedee": 1265,
+    "possedee": 1278,
     "electronique": true,
     "image": "https://i.discogs.com/k9Tw8kfYgDwQp_CntYQBxeCvESy-kZshOFi853A9Qo4/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3MC0x/MjcwODY0NTQ5Lmpw/ZWc.jpeg",
     "url": "https://www.discogs.com/master/155927-Various-HiFidelity-Lounge-Volume-One-Subterranean-Soundtracks"
@@ -154565,7 +154643,7 @@
     "titre": "Fabric 25",
     "artiste": "Carl Craig",
     "annee": 2005,
-    "possedee": 1115,
+    "possedee": 1116,
     "electronique": true,
     "image": "https://i.discogs.com/FIajkmKb_E80e5IOaechL4yX1fc8eLx3kk9iJ6_QWMY/rs:fit/g:sm/q:90/h:578/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0NjMx/Ni0xNTEwNzgzMzkz/LTE4NjkuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/9319-Carl-Craig-Fabric-25"
@@ -154574,18 +154652,12 @@
     "titre": "For Real EP",
     "artiste": "Atjazz",
     "annee": 2006,
-    "possedee": 1083,
+    "possedee": 1087,
     "electronique": true,
     "image": "https://i.discogs.com/dRwP3BZm_EGfGp4pN1RifxYoxL8STs3tQJ4I9ajBJIM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczNDY2/NC0xMTUzMjgxOTUz/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/991083-Atjazz-For-Real-EP"
    }
-  ],
-  "ville": {
-   "fr": "Berlin",
-   "en": "Berlin"
-  },
-  "latitude": 52.5012,
-  "longitude": 13.38273
+  ]
  },
  {
   "slug": "sondela",
@@ -163312,6 +163384,12 @@
   "n": 0,
   "pays": "Canada",
   "quebec": true,
+  "ville": {
+   "fr": "Montréal",
+   "en": "Montreal"
+  },
+  "latitude": 45.50093,
+  "longitude": -73.58749,
   "annee": 2000,
   "fondateurs": [
    "Gary McKie",
@@ -163332,7 +163410,7 @@
     "titre": "Haunt Me, Haunt Me Do It Again",
     "artiste": "Tim Hecker",
     "annee": 2001,
-    "possedee": 1961,
+    "possedee": 1963,
     "electronique": true,
     "image": "https://i.discogs.com/R3gX4HJzGFAak0a-M09H0fRdPVjBjiHNPtippx7gCXk/rs:fit/g:sm/q:90/h:559/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzM3/MS0xMTY3MjUxMDE5/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/279395-Tim-Hecker-Haunt-Me-Haunt-Me-Do-It-Again"
@@ -163364,13 +163442,7 @@
     "image": "https://i.discogs.com/A8olc6ATW78SrZXh8Y0rEhm3VlWK8tayCDZlc5RzOHQ/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MTYx/MS0xMTY4MzQwNTIy/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/626898-Daniel-Menche-Eye-On-The-Steel"
    }
-  ],
-  "ville": {
-   "fr": "Montréal",
-   "en": "Montreal"
-  },
-  "latitude": 45.50093,
-  "longitude": -73.58749
+  ]
  },
  {
   "slug": "subterranean-playhouse-series",
@@ -164455,6 +164527,9 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
+  "ville": null,
+  "latitude": 51.4833,
+  "longitude": -0.0968,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -164474,7 +164549,7 @@
     "titre": "Keeping My Mind",
     "artiste": "Black Rascals Featuring Roger Harris",
     "annee": 1993,
-    "possedee": 1411,
+    "possedee": 1414,
     "electronique": true,
     "image": "https://i.discogs.com/VPTK66iCraGnb97IGQtO44-5BvJEeK2e57YpQqoejU4/rs:fit/g:sm/q:90/h:604/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDc1/LTE1NzQwOTc0NTMt/NzI3MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/159081-Black-Rascals-Featuring-Roger-Harris-Keeping-My-Mind"
@@ -164483,7 +164558,7 @@
     "titre": "Renegade",
     "artiste": "D.J. Camacho",
     "annee": 1996,
-    "possedee": 695,
+    "possedee": 700,
     "electronique": true,
     "image": "https://i.discogs.com/ktseQm486eGPE9WO41kR8Yhtl-K88PPxqQBpY9-052Y/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MDU2/LTE1OTUyNzM1MTct/Mjc2NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/328400-DJ-Camacho-Renegade"
@@ -164492,7 +164567,7 @@
     "titre": "Live The Happy Life",
     "artiste": "Blaze Featuring  Billy Hope",
     "annee": 1994,
-    "possedee": 413,
+    "possedee": 415,
     "electronique": true,
     "image": "https://i.discogs.com/pHc6sdTuF8N1yIpo3iKutX-ecTDkqxqyIBizt5_AptY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYzNTk1/LTE2MTM4MTE5NzMt/NzY4My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/124100-Blaze-Featuring-Billy-Hope-Live-The-Happy-Life"
@@ -164501,7 +164576,7 @@
     "titre": "The Piano",
     "artiste": "Black Rascals Featuring The Piano Man",
     "annee": 1993,
-    "possedee": 388,
+    "possedee": 387,
     "electronique": true,
     "image": "https://i.discogs.com/iIWi1HljsIZrFMpBzuT27GNwfEKZ7kKA0Y1UJz0GkJ0/rs:fit/g:sm/q:90/h:397/w:401/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzI3/LTAwMi5qcGc.jpeg",
     "url": "https://www.discogs.com/master/1035172-Black-Rascals-Featuring-The-Piano-Man-The-Piano"
@@ -164510,7 +164585,7 @@
     "titre": "#6 Hubert St.",
     "artiste": "Blaze Featuring Piano Man",
     "annee": 1994,
-    "possedee": 316,
+    "possedee": 318,
     "electronique": true,
     "image": "https://i.discogs.com/tjvsfY6iW23rbWG3u2BnTehX0nvsBg1xn9SA5n30BBU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDc0/LTE0ODUyOTA5MTQt/MTkwMC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/93202-Blaze-Featuring-Piano-Man-6-Hubert-St"
@@ -164519,7 +164594,7 @@
     "titre": "Happy Day",
     "artiste": "Alexander Hope",
     "annee": 1995,
-    "possedee": 302,
+    "possedee": 304,
     "electronique": true,
     "image": "https://i.discogs.com/pO9YXAKdbm8MQ7LgleMaRjb-GExcVqe0xIdv07VJsdc/rs:fit/g:sm/q:90/h:594/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMjEz/MS0xMjUxNzI5ODgy/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/308284-Alexander-Hope-Happy-Day"
@@ -164528,7 +164603,7 @@
     "titre": "Rhythm As Such",
     "artiste": "Martin Eyerer",
     "annee": 2003,
-    "possedee": 218,
+    "possedee": 220,
     "electronique": true,
     "image": "https://i.discogs.com/P3iI5w0ZzivwSoIahaIMmIQEcHufAPrBgVQs-un8RvY/rs:fit/g:sm/q:90/h:257/w:250/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4OTY4/My0xMDc0NjAyMTE4/LmpwZw.jpeg",
     "url": "https://www.discogs.com/master/1229107-Martin-Eyerer-Rhythm-As-Such"
@@ -164537,14 +164612,12 @@
     "titre": "Sympathy",
     "artiste": "Black Rascals",
     "annee": 1993,
-    "possedee": 203,
+    "possedee": 204,
     "electronique": true,
     "image": "https://i.discogs.com/LNX5YlPmRHFEUubKROfvbJbsAyblkgRsYLTU7JAC_Wo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MjI5/LTE2MTAwNTI3MTAt/MzI3MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/704957-Black-Rascals-Sympathy"
    }
-  ],
-  "latitude": 51.4833,
-  "longitude": -0.0968
+  ]
  },
  {
   "slug": "suncture",
@@ -165995,6 +166068,107 @@
   "wikidata": null,
   "logo": null,
   "sorties": []
+ },
+ {
+  "slug": "symbolism",
+  "nom": "Symbolism",
+  "cles": [
+   "symbolism"
+  ],
+  "anciens": [],
+  "n": 0,
+  "pays": null,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
+  "annee": null,
+  "fondateurs": [],
+  "site": null,
+  "wiki": {},
+  "resume": {},
+  "profil": "Techno label founded by Ben Sims",
+  "discogs": "https://www.discogs.com/label/2539-Symbolism",
+  "wikidata": null,
+  "logo": {
+   "url": "https://i.discogs.com/VXdink4au8vJu0Fu3dBM7P1Zm9rYZQp6rpvbpD8bHXI/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI1Mzkt/MTY4OTM1Nzg2NS04/Mjg5LmpwZWc.jpeg",
+   "source": "discogs",
+   "credit": null,
+   "page": "https://www.discogs.com/label/2539-Symbolism"
+  },
+  "sorties": [
+   {
+    "titre": "Tresor 7.5",
+    "artiste": "Various",
+    "annee": 1999,
+    "possedee": 858,
+    "electronique": true,
+    "image": "https://i.discogs.com/MiY13hsmj33lw2_JKqesekUsnSZsTFkLVpHBng60Srk/rs:fit/g:sm/q:90/h:419/w:412/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MzU3/LTAwMS5qcGc.jpeg",
+    "url": "https://www.discogs.com/master/488783-Various-Tresor-75"
+   },
+   {
+    "titre": "Third Eye",
+    "artiste": "Aural Emote",
+    "annee": 2001,
+    "possedee": 497,
+    "electronique": true,
+    "image": "https://i.discogs.com/yAwNl8ZZngpCDdmCfKJ0zdM_cpQT8du7waL6Z4VCqE8/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMjI1/LTE1OTQ2MjQ2MzEt/NDEyNC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/451676-Aural-Emote-Third-Eye"
+   },
+   {
+    "titre": "Throw / Second Thought",
+    "artiste": "Function / Aural Emote",
+    "annee": 2001,
+    "possedee": 493,
+    "electronique": true,
+    "image": "https://i.discogs.com/wt7P2hJvVinsZuK4ttHz5FUDbqRtJ89IkCNtq9l46uk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2MzA1/LTEyNjczODQ1MTYu/anBlZw.jpeg",
+    "url": "https://www.discogs.com/master/436188-Function-Aural-Emote-Throw-Second-Thought"
+   },
+   {
+    "titre": "The First Expression",
+    "artiste": "Aural Emote",
+    "annee": 1999,
+    "possedee": 460,
+    "electronique": true,
+    "image": "https://i.discogs.com/LrfvmNeYJcwRuLNhQQu-LxWejnb7bKHjNvrlKqp49fk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTc2/LTE1NTU5NDI2MTIt/Mjg2Mi5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/1567630-Aural-Emote-The-First-Expression"
+   },
+   {
+    "titre": "Foregone Confusion",
+    "artiste": "Aural Emote",
+    "annee": 2002,
+    "possedee": 397,
+    "electronique": true,
+    "image": "https://i.discogs.com/i2ggM7PnqUc7AvjARLPUqKM5eyRsakLcIKwWnnkovzI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNDA0/LTE3NzYzNTE5NjAt/MTk4OS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/4121659-Aural-Emote-Foregone-Confusion"
+   },
+   {
+    "titre": "The Delight",
+    "artiste": "Exos",
+    "annee": 2002,
+    "possedee": 364,
+    "electronique": true,
+    "image": "https://i.discogs.com/l3W5nXIzar3IekEOit4S5lPs-g_BJ6G8XX5KRFQV1Ck/rs:fit/g:sm/q:90/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MjE5/LTEwNzgyNTQyMTUu/anBn.jpeg",
+    "url": "https://www.discogs.com/master/83023-Exos-The-Delight"
+   },
+   {
+    "titre": "Kryptonite (Part 2)",
+    "artiste": "Mark Williams & Aitor Ronda",
+    "annee": 2003,
+    "possedee": 308,
+    "electronique": true,
+    "image": "https://i.discogs.com/BLcusbuziqAycwz47JmGE1_uUaLz0G5RSOyDaIeY1RI/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMDI2/Mi0xNDcyOTA4MDA3/LTY5NTQuanBlZw.jpeg",
+    "url": "https://www.discogs.com/master/463324-Mark-Williams-Aitor-Ronda-Kryptonite-Part-2"
+   },
+   {
+    "titre": "Symbolism: The Remixes",
+    "artiste": "Aural Emote / DJ Bold / Exos",
+    "annee": 2004,
+    "possedee": 263,
+    "electronique": true,
+    "image": "https://i.discogs.com/jcp6if9w0f0k1dkL-oYeIRZ2CRaDAxBq9fzjfW43yIg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NDM3/Ni0xMzY5OTM0NDEw/LTIyODIuanBlZw.jpeg",
+    "url": "https://www.discogs.com/master/258556-Aural-Emote-DJ-Bold-Exos-Symbolism-The-Remixes"
+   }
+  ]
  },
  {
   "slug": "symmetry-recordings",
@@ -167465,6 +167639,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.50874,
+  "longitude": -0.11175,
   "annee": 2020,
   "fondateurs": [],
   "site": null,
@@ -167486,7 +167666,7 @@
     "titre": "A Place Called Acid",
     "artiste": "Thursday Club",
     "annee": 1995,
-    "possedee": 360,
+    "possedee": 362,
     "electronique": true,
     "image": "https://i.discogs.com/caVtRkpcByA2gDsQxmYgfCjaMC_xePj-vfqZQ69e-5E/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNTc3/OS0xNTA3MzgwMTI3/LTQ2MzguanBlZw.jpeg",
     "url": "https://www.discogs.com/release/115779-Thursday-Club-A-Place-Called-Acid"
@@ -167495,18 +167675,12 @@
     "titre": "TCR 002",
     "artiste": "Unknown Artist",
     "annee": 2023,
-    "possedee": 329,
+    "possedee": 331,
     "electronique": true,
     "image": "https://i.discogs.com/xkXou85ZgEeVoCAQdrjjyVhv2thXFvxcJSGqJQg60Dw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MzY3/NDA3LTE2ODExNDk1/NTgtMjc2My5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/26367407-Unknown-Artist-TCR-002"
    }
-  ],
-  "ville": {
-   "fr": "Londres",
-   "en": "London"
-  },
-  "latitude": 51.50874,
-  "longitude": -0.11175
+  ]
  },
  {
   "slug": "tearin-vinyl",
@@ -172486,6 +172660,10 @@
   "anciens": [],
   "n": 1,
   "pays": null,
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -172505,7 +172683,7 @@
     "titre": "Supertrax Vol. 1",
     "artiste": "Various",
     "annee": 1983,
-    "possedee": 281,
+    "possedee": 282,
     "electronique": true,
     "image": "https://i.discogs.com/njTQHpSv49ICIcs56--igeVLMw6PQSxkNy1mCj0JHR4/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNzk2/Ny0xMzg5ODE5MjQ0/LTQ3OTcuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/1639006-Various-Supertrax-Vol-1"
@@ -172514,7 +172692,7 @@
     "titre": "Neonlights",
     "artiste": "Various",
     "annee": 1983,
-    "possedee": 267,
+    "possedee": 269,
     "electronique": true,
     "image": "https://i.discogs.com/4K0Fjg7M-xAzXvbqomNrxS5LpAXzk5nuTnxQX1AkqZk/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5MjQ4/MS0xNDUwMTc0NDEx/LTQwNzMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/585749-Various-Neonlights"
@@ -172523,7 +172701,7 @@
     "titre": "Dance Music",
     "artiste": "Various",
     "annee": 1981,
-    "possedee": 157,
+    "possedee": 158,
     "electronique": true,
     "image": "https://i.discogs.com/oCk2K2J_bnNkYIwNekuqAo79CtJvvPa3jYTszlmF2j8/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MzIy/NzQtMTQ0ODcwNTgw/MC05NzU4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1429524-Various-Dance-Music"
@@ -172573,8 +172751,7 @@
     "image": "https://i.discogs.com/UsnPRYn33iGjKk2kcEl6heP_b8Z593vj8ueaYAqb_0E/rs:fit/g:sm/q:90/h:577/w:582/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYwNTI2/NzQtMTQwOTg0NzQ2/Ni02ODc0LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/956183-AbaNDa-Shake-Cat"
    }
-  ],
-  "horsElectronique": true
+  ]
  },
  {
   "slug": "tme",
@@ -175915,6 +176092,12 @@
   "anciens": [],
   "n": 8,
   "pays": "Allemagne",
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.53241,
+  "longitude": 13.37378,
   "annee": 1991,
   "fondateurs": [],
   "site": "http://www.tresorberlin.com",
@@ -175929,7 +176112,7 @@
     "titre": "Neptune's Lair",
     "artiste": "Drexciya",
     "annee": 1999,
-    "possedee": 7743,
+    "possedee": 7778,
     "electronique": true,
     "image": "https://i.discogs.com/3r9oawa7UvEN3gRqME_r-v5McdedJ8rbyyEYzoJWxLo/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzODY2/LTE1NDE0MzA3ODct/NzM3MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/535-Drexciya-Neptunes-Lair"
@@ -175938,7 +176121,7 @@
     "titre": "Waveform Transmission Vol. 1",
     "artiste": "Jeff Mills",
     "annee": 1993,
-    "possedee": 6001,
+    "possedee": 6018,
     "electronique": true,
     "image": "https://i.discogs.com/azCw27OEJo7oyv1pwTdrbNbJ2o7UHWpbGgRxX4jTjPM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NTE4/LTExODY5MTM0NTMu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/5943-Jeff-Mills-Waveform-Transmission-Vol-1"
@@ -175947,7 +176130,7 @@
     "titre": "Harnessed The Storm",
     "artiste": "Drexciya",
     "annee": 2002,
-    "possedee": 5724,
+    "possedee": 5747,
     "electronique": true,
     "image": "https://i.discogs.com/dy1_I5p2bNgRDsIMSjph4VNtvc9JK2nDKucw490CmWY/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4ODEy/LTE0MTMxNDgxNTUt/MjUzOS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/559-Drexciya-Harnessed-The-Storm"
@@ -175956,7 +176139,7 @@
     "titre": "Internal Empire",
     "artiste": "Robert Hood",
     "annee": 1994,
-    "possedee": 4580,
+    "possedee": 4600,
     "electronique": true,
     "image": "https://i.discogs.com/vdQiIDBYhkytc8WcJ7_D4ULyEA0-LW05VYhCTiUqj7w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0Mi0x/MTc0MDM4NTY0Lmpw/ZWc.jpeg",
     "url": "https://www.discogs.com/master/12446-Robert-Hood-Internal-Empire"
@@ -175965,7 +176148,7 @@
     "titre": "Hydro Doorways",
     "artiste": "Drexciya",
     "annee": 2000,
-    "possedee": 3999,
+    "possedee": 4019,
     "electronique": true,
     "image": "https://i.discogs.com/ToHnYc2-GJEvNRmO6V0_LWenDtOPafqKWhK2zO5OQM8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5Mzkt/MTYzMTM3NzE5MC05/Mjk5LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/257947-Drexciya-Hydro-Doorways"
@@ -175974,7 +176157,7 @@
     "titre": "The Extremist",
     "artiste": "Jeff Mills",
     "annee": 1994,
-    "possedee": 3309,
+    "possedee": 3325,
     "electronique": true,
     "image": "https://i.discogs.com/uXfUOw-WJcvwq7IQnq_QqqBcen9X9RqQCSlF8EqAnVE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3NTQt/MTQwMTI1NDQyOC05/NTg5LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/712-Jeff-Mills-The-Extremist"
@@ -175983,7 +176166,7 @@
     "titre": "Places",
     "artiste": "Joey Beltram",
     "annee": 1995,
-    "possedee": 3311,
+    "possedee": 3320,
     "electronique": true,
     "image": "https://i.discogs.com/PGjHmDmSOWbFCq1C1vnBeJL1XfpMKW_06-7ZH7x--dU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5Mjcz/LTExNzc3MTU2MTIu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/27662-Joey-Beltram-Places"
@@ -175992,18 +176175,12 @@
     "titre": "Basictonalvocabulary",
     "artiste": "Surgeon",
     "annee": 1997,
-    "possedee": 3175,
+    "possedee": 3192,
     "electronique": true,
     "image": "https://i.discogs.com/vBhVY8iV0TENwOGJtQBpGlCC0f5GpNrTDYAqqADny5o/rs:fit/g:sm/q:90/h:604/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1ODU4/LTE2MzIzNTEzMzEt/ODEyNS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/16724-Surgeon-Basictonalvocabulary"
    }
-  ],
-  "ville": {
-   "fr": "Berlin",
-   "en": "Berlin"
-  },
-  "latitude": 52.53241,
-  "longitude": 13.37378
+  ]
  },
  {
   "slug": "tresor-records",
@@ -180987,105 +181164,59 @@
   "anciens": [],
   "n": 1,
   "pays": "Ukraine",
-  "annee": 2021,
-  "fondateurs": [
-   "ARTBAT"
-  ],
-  "site": "https://upperground.art",
-  "wiki": {},
-  "resume": {
-   "fr": "Label et série d'événements lancés à Kyiv en 2021 par le duo ukrainien ARTBAT, figure mondiale de la techno mélodique et de la progressive house grand format (Shall Ocin, CamelPhat, Jos & Eli).",
-   "en": "Record label and global event series launched in Kyiv in 2021 by Ukrainian duo ARTBAT, a leading force in peak-time melodic techno and progressive house (Shall Ocin, CamelPhat, Jos & Eli)."
-  },
-  "profil": "Finland\nLabel created for: .",
-  "discogs": "https://www.discogs.com/label/2373643-Upperground-3",
-  "wikidata": null,
-  "logo": {
-   "url": "https://i.discogs.com/-xlxgUQdC_Q88tP97E_4CMTJmgCXTHAaVAWMMpDOaB8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTIzNzM2/NDMtMTYzODA5Njkw/NC00OTE4LmpwZWc.jpeg",
-   "source": "discogs",
-   "credit": null,
-   "page": "https://www.discogs.com/label/2373643-Upperground-3"
-  },
-  "sorties": [
-   {
-    "titre": "Take Off",
-    "artiste": "ARTBAT, Armin van Buuren",
-    "annee": 2024,
-    "possedee": 13,
-    "electronique": true,
-    "image": "https://i.discogs.com/GhtcfO_AEQHR0FX3owRa9t5GN3qXYDFhASSNZ28iaEY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5NzQ5/ODEzLTE3MDc1MDU4/NzUtODQ3OC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/29749813"
-   },
-   {
-    "titre": "Tibet",
-    "artiste": "ARTBAT, Argy, Zafrir",
-    "annee": 2022,
-    "possedee": 8,
-    "electronique": true,
-    "image": "https://i.discogs.com/lduA6Hkuas5thvkFcn3-jy-53iZWlxWECigSWeN6sIs/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1MjE2/Mjc5LTE2Njg4NzUw/MjktMjQ5My5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/25216279"
-   },
-   {
-    "titre": "Our Space",
-    "artiste": "ARTBAT, Dino Lenny",
-    "annee": 2022,
-    "possedee": 8,
-    "electronique": true,
-    "image": "https://i.discogs.com/UG2yPq8q_4i93fRyu5-Ngqm0rYJO01BK3BnBuAMCZh4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNDg4/NzEzLTE2NDcxMjI5/ODUtNDU1MC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/22488713"
-   },
-   {
-    "titre": "Remember",
-    "artiste": "ARTBAT",
-    "annee": 2023,
-    "possedee": 7,
-    "electronique": true,
-    "image": "https://i.discogs.com/WdvfFydVo6T-xbk0qw84RS6_kMaauuB-dQWJnKl5X1I/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NzMy/MjQ2LTE2OTg1Mjgw/MjgtMTYzNi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/28732246"
-   },
-   {
-    "titre": "It's Ours",
-    "artiste": "ARTBAT, David Guetta, Idris Elba",
-    "annee": 2022,
-    "possedee": 6,
-    "electronique": true,
-    "image": "https://i.discogs.com/a9hkEQEL4e0EzheCLTmgnHxWj_9p8S6vqLsO3X34L7k/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODI1/MTEwLTE2NjU3Nzk4/MzUtMzE4Ni5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/24825110"
-   },
-   {
-    "titre": "She The Last One",
-    "artiste": "ARTBAT, Vintage Culture",
-    "annee": 2025,
-    "possedee": 5,
-    "electronique": true,
-    "image": "https://i.discogs.com/qWQkHQJbWNiXTeSeuj_95YFldmqtu4_UIF3XJWST_Ys/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyODcy/OTUwLTE3MzcxNDg4/MTctNjc5Ny5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/32872950"
-   },
-   {
-    "titre": "Pull Out",
-    "artiste": "ARTBAT, KAS:ST, Losless",
-    "annee": 2024,
-    "possedee": 5,
-    "electronique": true,
-    "image": "https://i.discogs.com/YKjL9INGWyfFbsAVPb_QdY1lcNCbYSnrDGRGCuO0uJw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwOTY0/NTI1LTE3MTg0MTEw/ODctNTY3OS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/30964525"
-   },
-   {
-    "titre": "Origin",
-    "artiste": "ARTBAT, Shall Ocin, Braev",
-    "annee": 2022,
-    "possedee": 5,
-    "electronique": true,
-    "image": "https://i.discogs.com/CSaBy7aWjz-0MAAU8r-pz_g48cVkCUT0BaRVXvE6-9s/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODU4/NzcwLTE2NjYwNTI5/NzktNTc5MS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/24858770"
-   }
-  ],
   "ville": {
    "fr": "Kyiv",
    "en": "Kyiv"
   },
   "latitude": 50.44933,
-  "longitude": 30.5166
+  "longitude": 30.5166,
+  "annee": 2021,
+  "fondateurs": [],
+  "site": null,
+  "wiki": {},
+  "resume": {},
+  "profil": "Finland\nLabel created for: .",
+  "discogs": "https://www.discogs.com/label/40251-Upperground",
+  "wikidata": null,
+  "logo": null,
+  "sorties": [
+   {
+    "titre": "Radiation Generation",
+    "artiste": "Zigma",
+    "annee": 1993,
+    "possedee": 38,
+    "electronique": true,
+    "image": "https://i.discogs.com/KvMPgygqRGCBAcVQZu8bmi-L-8P--uhSps5jnp3hYQs/rs:fit/g:sm/q:90/h:600/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMjU1/NzEtMTIwOTgwNDYy/Mi5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/558394-Zigma-Radiation-Generation"
+   },
+   {
+    "titre": "It's Ours",
+    "artiste": "ARTBAT, David Guetta, Idris Elba",
+    "annee": 2022,
+    "possedee": 8,
+    "electronique": true,
+    "image": "https://i.discogs.com/nZjcqPXHV4BN61WwVufSPXq7bPRwg4ZvYGWa3iqt6YM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODI1/MTEwLTE2NjU3Nzk4/MzUtMzE4Ni5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/4222443-ARTBAT-David-Guetta-Idris-Elba-Its-Ours"
+   },
+   {
+    "titre": "Humans",
+    "artiste": "ARTBAT Feat. Braev",
+    "annee": 2024,
+    "possedee": 4,
+    "electronique": true,
+    "image": "https://i.discogs.com/mk3yV3QXLGggWCVe3p9CWDiEAfE7r88w3QiAPLLe6xg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMjk3/OTQ5LTE3MzE2ODc1/NzgtODA5NS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/3658797-ARTBAT-Feat-Braev-Humans"
+   },
+   {
+    "titre": "This Is The World EP",
+    "artiste": "Jos & Eli",
+    "annee": 2024,
+    "possedee": 0,
+    "electronique": true,
+    "image": "https://i.discogs.com/-wLQBjmqjxLOToC5Ci0sKLSowKJIk8jQjOO9DHjP7lg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMTAy/MzQ2LTE3Mjk4NjYy/NjgtMzIxMS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/master/3658794-Jos-Eli-This-Is-The-World-EP"
+   }
+  ]
  },
  {
   "slug": "uprise-music",
@@ -181938,6 +182069,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.51091,
+  "longitude": 13.37456,
   "annee": 1999,
   "fondateurs": [
    "Paul van Dyk"
@@ -181963,7 +182100,7 @@
     "titre": "Tell Me Why (The Riddle)",
     "artiste": "Paul van Dyk Feat. Saint Etienne",
     "annee": 2000,
-    "possedee": 6051,
+    "possedee": 6092,
     "electronique": true,
     "image": "https://i.discogs.com/2QSN4pDokB41KsTHEfb3q4AOMMyYHh6UG0iXJ1K5LE0/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzODk0/OS0xMjM5NDUxNjY5/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/8607-Paul-van-Dyk-Feat-Saint-Etienne-Tell-Me-Why-The-Riddle"
@@ -181972,7 +182109,7 @@
     "titre": "Another Way / Avenue",
     "artiste": "Paul van Dyk",
     "annee": 1999,
-    "possedee": 5532,
+    "possedee": 5556,
     "electronique": true,
     "image": null,
     "url": "https://www.discogs.com/master/25561-Paul-van-Dyk-Another-Way-Avenue"
@@ -181981,7 +182118,7 @@
     "titre": "We Are Alive",
     "artiste": "Paul van Dyk",
     "annee": 2000,
-    "possedee": 5359,
+    "possedee": 5393,
     "electronique": true,
     "image": "https://i.discogs.com/DOev96XEL3drgub_Oo_Hh9RlP1rPeQA_uu_iY208UEk/rs:fit/g:sm/q:90/h:577/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5Njc3/LTEzNjAxNTk1NjEt/MjU5OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/8627-Paul-van-Dyk-We-Are-Alive"
@@ -181990,7 +182127,7 @@
     "titre": "Nothing But You",
     "artiste": "Paul van Dyk Feat. Hemstock & Jennings",
     "annee": 2003,
-    "possedee": 4801,
+    "possedee": 4822,
     "electronique": true,
     "image": "https://i.discogs.com/9uig_3NakIhNFUTPYFcseFTgCTKr3Yowvb3ma5tg35k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyOTIy/NS0xNTgxODE1NTcz/LTc1MDMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/25887-Paul-van-Dyk-Feat-Hemstock-Jennings-Nothing-But-You"
@@ -181999,7 +182136,7 @@
     "titre": "Out There And Back",
     "artiste": "Paul van Dyk",
     "annee": 2000,
-    "possedee": 3966,
+    "possedee": 3982,
     "electronique": true,
     "image": "https://i.discogs.com/S3T_UL2B-2i5co4NSBv_4Gd_wTBCWGHx7BCC8aCPURM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NDU0/LTE3NTg1NDcyMjYt/MzUzMS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/8592-Paul-van-Dyk-Out-There-And-Back"
@@ -182008,7 +182145,7 @@
     "titre": "Time Of Our Lives / Connected",
     "artiste": "Paul van Dyk Featuring Vega 4",
     "annee": 2003,
-    "possedee": 3560,
+    "possedee": 3582,
     "electronique": true,
     "image": "https://i.discogs.com/9fntGeQNVc2mhXyKPglEOFtlCtoFFEK5TA40lDvmhY0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3OTc4/My0xNTgxODE1NzE3/LTU1OTQuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/27118-Paul-van-Dyk-Featuring-Vega-4-Time-Of-Our-Lives-Connected"
@@ -182017,27 +182154,21 @@
     "titre": "Be.Angeled",
     "artiste": "Jam & Spoon Feat. Rea",
     "annee": 2001,
-    "possedee": 3599,
+    "possedee": 3619,
     "electronique": true,
     "image": "https://i.discogs.com/QvKEfFWoc8-DK4y99Vt0eDfFYD_YqWPA5wF2PVrwdH8/rs:fit/g:sm/q:90/h:526/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwOTE0/LTE0MzQwOTQ3NTYt/MTc5Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/92470-Jam-Spoon-Feat-Rea-BeAngeled"
    },
    {
-    "titre": "Columbia EP",
+    "titre": "Reflections",
     "artiste": "Paul van Dyk",
-    "annee": 2001,
-    "possedee": 2905,
+    "annee": 2003,
+    "possedee": 3284,
     "electronique": true,
-    "image": "https://i.discogs.com/W0GxyVPhqVigXpdPoTgHjme9DotDoIA8LrSNAPnNOSE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5Njg3/LTEyMTAzMzIxOTMu/anBlZw.jpeg",
-    "url": "https://www.discogs.com/master/8677-Paul-van-Dyk-Columbia-EP"
+    "image": "https://i.discogs.com/doEtSJtWZAI-dHJw7E-sG0J92k_ZfSmQgbjpCaVdqaQ/rs:fit/g:sm/q:90/h:581/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTU4/NS0xNzk0MTM2NjUy/LTk4NjkuanBlZw.jpeg",
+    "url": "https://www.discogs.com/master/25927-Paul-van-Dyk-Reflections"
    }
-  ],
-  "ville": {
-   "fr": "Berlin",
-   "en": "Berlin"
-  },
-  "latitude": 52.51091,
-  "longitude": 13.37456
+  ]
  },
  {
   "slug": "vapour-recordings",
@@ -184956,6 +185087,9 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
+  "ville": null,
+  "latitude": 48.84981,
+  "longitude": 2.33277,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -184975,7 +185109,7 @@
     "titre": "Melody A.M.",
     "artiste": "Röyksopp",
     "annee": 2001,
-    "possedee": 23318,
+    "possedee": 23448,
     "electronique": true,
     "image": "https://i.discogs.com/SJuZNAR0vlgEp8BTm2RzF9s5hB4WkouDhb4xSeVCVOA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4OTUw/LTE1OTI0NTk4NzEt/NzE0NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/30112-R%C3%B6yksopp-Melody-AM"
@@ -184984,7 +185118,7 @@
     "titre": "Decksandrumsandrockandroll",
     "artiste": "Propellerheads",
     "annee": 1998,
-    "possedee": 15849,
+    "possedee": 15966,
     "electronique": true,
     "image": "https://i.discogs.com/D4_GoOLuAYseiSkhKQe4EvS0adFO1X_aawnmrw2BpWc/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MTEt/MTQwMzE4NjgyMy05/NzE3LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/68783-Propellerheads-Decksandrumsandrockandroll"
@@ -184993,7 +185127,7 @@
     "titre": "The Understanding",
     "artiste": "Röyksopp",
     "annee": 2005,
-    "possedee": 10091,
+    "possedee": 10146,
     "electronique": true,
     "image": "https://i.discogs.com/lC6YyBvQHUKkXdHev7CJsBgSGGe8gNuZm8sedSw-hRE/rs:fit/g:sm/q:90/h:583/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MTM5/Ni0xMjM2Njk4ODAz/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/30182-R%C3%B6yksopp-The-Understanding"
@@ -185002,7 +185136,7 @@
     "titre": "The Dirtchamber Sessions Volume One",
     "artiste": "Prodigy",
     "annee": 1999,
-    "possedee": 7097,
+    "possedee": 7134,
     "electronique": true,
     "image": "https://i.discogs.com/0NmGFeenshJM-9XbncdTJDER-EOdMwLDChnn5JC7DRM/rs:fit/g:sm/q:90/h:531/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MDM0/My0xNjQ2OTMwNzk5/LTIxNDEuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/315483-Prodigy-The-Dirtchamber-Sessions-Volume-One"
@@ -185011,7 +185145,7 @@
     "titre": "What Else Is There?",
     "artiste": "Röyksopp",
     "annee": 2005,
-    "possedee": 6363,
+    "possedee": 6403,
     "electronique": true,
     "image": "https://i.discogs.com/2ns0C2rUjySYWi2UIj8SJ6o9e3bQ82-iZidqjChuJ9k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU3OTIy/NC0xMjM2NzAzODU4/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/30197-R%C3%B6yksopp-What-Else-Is-There"
@@ -185020,32 +185154,30 @@
     "titre": "Junior",
     "artiste": "Röyksopp",
     "annee": 2009,
-    "possedee": 6541,
+    "possedee": 6576,
     "electronique": true,
     "image": "https://i.discogs.com/N82HCNxD74Z5R_z7gvzq7ckBSoc_om7kbiRIZyKhspo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MDA2/MjUtMTIzODE0NTA0/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/30089-R%C3%B6yksopp-Junior"
    },
    {
-    "titre": "The Inevitable End",
-    "artiste": "Röyksopp",
-    "annee": 2014,
-    "possedee": 6212,
-    "electronique": true,
-    "image": "https://i.discogs.com/iqSNPYUl-UjBUFgqb50uNtH9jtENMmj1p5LQ317ZxDQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyODg2/NDktMTQxNjMwNjQ5/MC0yMjA0LmpwZWc.jpeg",
-    "url": "https://www.discogs.com/master/755014-R%C3%B6yksopp-The-Inevitable-End"
-   },
-   {
     "titre": "Eple",
     "artiste": "Röyksopp",
     "annee": 2001,
-    "possedee": 6202,
+    "possedee": 6237,
     "electronique": true,
     "image": "https://i.discogs.com/toHZim5xONC6ECEil9VZvr8-DgiS3Cj85DLb3q7ODEw/rs:fit/g:sm/q:90/h:485/w:480/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MDI1/LTExMTQ4MDIzMDAu/anBn.jpeg",
     "url": "https://www.discogs.com/master/30104-R%C3%B6yksopp-Eple"
+   },
+   {
+    "titre": "The Inevitable End",
+    "artiste": "Röyksopp",
+    "annee": 2014,
+    "possedee": 6445,
+    "electronique": true,
+    "image": "https://i.discogs.com/iqSNPYUl-UjBUFgqb50uNtH9jtENMmj1p5LQ317ZxDQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyODg2/NDktMTQxNjMwNjQ5/MC0yMjA0LmpwZWc.jpeg",
+    "url": "https://www.discogs.com/master/755014-R%C3%B6yksopp-The-Inevitable-End"
    }
-  ],
-  "latitude": 48.84981,
-  "longitude": 2.33277
+  ]
  },
  {
   "slug": "wall-recordings",
@@ -186679,6 +186811,9 @@
   "anciens": [],
   "n": 2,
   "pays": "États-Unis",
+  "ville": null,
+  "latitude": 40.69216,
+  "longitude": -74.01969,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -186698,7 +186833,7 @@
     "titre": "The End",
     "artiste": "Shlohmo",
     "annee": 2019,
-    "possedee": 1040,
+    "possedee": 1048,
     "electronique": true,
     "image": "https://i.discogs.com/etlKrzMObh1vNM_9nO-3G8anktLJf3OeHIiYu0Job3A/rs:fit/g:sm/q:90/h:449/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzc2/NjQzLTE1NTM1MTk3/NTItNzc5NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1520865-Shlohmo-The-End"
@@ -186707,7 +186842,7 @@
     "titre": "NOVA",
     "artiste": "RL Grime",
     "annee": 2018,
-    "possedee": 376,
+    "possedee": 378,
     "electronique": true,
     "image": "https://i.discogs.com/yJneJDGUZpEP6tWapDJAH3B8_cvQHq1__ZKOQQTgGOY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMzI1/MzMwLTE1MzI5NzM2/MzctNTk2Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1466197-RL-Grime-NOVA"
@@ -186757,9 +186892,7 @@
     "image": "https://i.discogs.com/ZUb8flzjv5Iow5ZbdUnJv8zaO980P07WeIvQ-CHXm5Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzI1/MzM0LTE2OTA5OTQ3/MjAtOTk1NC5wbmc.jpeg",
     "url": "https://www.discogs.com/master/1560116-RL-Grime-Feat-Miguel-Stay-For-It"
    }
-  ],
-  "latitude": 40.69216,
-  "longitude": -74.01969
+  ]
  },
  {
   "slug": "weird-world",
@@ -192078,6 +192211,9 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
+  "ville": null,
+  "latitude": 52.54394,
+  "longitude": 13.39181,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -192097,7 +192233,7 @@
     "titre": "[ : RE:BOOT: (L. IV. E ])",
     "artiste": "Front 242",
     "annee": 1998,
-    "possedee": 2864,
+    "possedee": 2870,
     "electronique": true,
     "image": "https://i.discogs.com/KlT_t3n8qBhozN1_QYuNO4kM_xN5KN6mUzoEXNuCPCU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3NDM4/LTEyODc0Njk2NjMu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/25317-Front-242--REBOOT-L-IV-E-"
@@ -192106,7 +192242,7 @@
     "titre": "The Bog",
     "artiste": "Bigod 20",
     "annee": 1990,
-    "possedee": 1922,
+    "possedee": 1923,
     "electronique": true,
     "image": "https://i.discogs.com/sht779ZKTo6AYoBqDBSe9Mxv9Q6VdhYmTM6BaUA_ujE/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MjQ1/LTEyMTc0NzQwNDAu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/34306-Bigod-20-The-Bog"
@@ -192115,7 +192251,7 @@
     "titre": "Solitary Confinement",
     "artiste": "Leæther Strip",
     "annee": 1992,
-    "possedee": 1737,
+    "possedee": 1743,
     "electronique": true,
     "image": "https://i.discogs.com/qPpS2QoaqtrigQvPD8ayUPMlvjbYgmcOdydoha29NKI/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNTU5/Ni0xMTkxOTU5NzY1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/29238-Le%C3%A6ther-Strip-Solitary-Confinement"
@@ -192124,7 +192260,7 @@
     "titre": "Underneath The Laughter",
     "artiste": "Leæther Strip",
     "annee": 1993,
-    "possedee": 1185,
+    "possedee": 1188,
     "electronique": true,
     "image": "https://i.discogs.com/czi8a6yuhznXGMMpCruh7XpKHjRH4jpQth-XsIXEYHk/rs:fit/g:sm/q:90/h:616/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMzIw/MS0xMTkxOTYxNjk2/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/29243-Le%C3%A6ther-Strip-Underneath-The-Laughter"
@@ -192133,7 +192269,7 @@
     "titre": "¡Consolidated!",
     "artiste": "Consolidated",
     "annee": 1989,
-    "possedee": 1165,
+    "possedee": 1172,
     "electronique": true,
     "image": "https://i.discogs.com/51V3_ZLojGwnvC8LN7UPvZ4HvL1rpAOMxJcDIkZQBoQ/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzMTg0/LTEzODU4NjQwODAt/MzUxMC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/136318-Consolidated-Consolidated"
@@ -192142,7 +192278,7 @@
     "titre": "On The Run",
     "artiste": "Bigod 20",
     "annee": 1992,
-    "possedee": 1125,
+    "possedee": 1129,
     "electronique": true,
     "image": "https://i.discogs.com/j24ZDNL5TnKeomQNFxK9qygqN2UccjeT0hW8mszTsiE/rs:fit/g:sm/q:90/h:533/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MjMw/Ni0xMjI2MjcyMTg1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/34262-Bigod-20-On-The-Run"
@@ -192151,7 +192287,7 @@
     "titre": "Steel Works !",
     "artiste": "Bigod 20",
     "annee": 1992,
-    "possedee": 997,
+    "possedee": 1000,
     "electronique": true,
     "image": "https://i.discogs.com/wgblDcskDWBznZ7uHQhH98y4D9XFJFjzgc1dQkahQTo/rs:fit/g:sm/q:90/h:538/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MjMx/Ny0xMTYyNDIwMzIx/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/34282-Bigod-20-Steel-Works-"
@@ -192160,14 +192296,12 @@
     "titre": "Execution Tracks",
     "artiste": "Funkervogt",
     "annee": 1998,
-    "possedee": 1070,
+    "possedee": 1073,
     "electronique": true,
     "image": "https://i.discogs.com/6xBwa6xNIELmmsSB9VF-g-KK84Qy1Wlpk--S74EvnXQ/rs:fit/g:sm/q:90/h:613/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3NDI3/LTEyNjI1MTU1NzQu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/28898-Funkervogt-Execution-Tracks"
    }
-  ],
-  "latitude": 52.54394,
-  "longitude": 13.39181
+  ]
  },
  {
   "slug": "ztt",
@@ -192491,6 +192625,10 @@
   "anciens": [],
   "n": 4,
   "pays": null,
+  "horsElectronique": true,
+  "ville": null,
+  "latitude": null,
+  "longitude": null,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -192556,6 +192694,15 @@
     "url": "https://www.discogs.com/release/6814545-Cher-Notcommercial"
    },
    {
+    "titre": "Hard Candy",
+    "artiste": "Madonna",
+    "annee": 2008,
+    "possedee": 5,
+    "electronique": true,
+    "image": "https://i.discogs.com/KLZtEkpgcYt20Ntf4oADlts_z9Ym4xHn--iqqHiPo_c/rs:fit/g:sm/q:90/h:519/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NDc5/MTgtMTQyNDI5Njg1/Mi0yNjkwLmpwZWc.jpeg",
+    "url": "https://www.discogs.com/release/6647918-Madonna-Hard-Candy"
+   },
+   {
     "titre": "Rarities Remixed",
     "artiste": "Bad Boys Blue",
     "annee": 2009,
@@ -192563,18 +192710,8 @@
     "electronique": true,
     "image": "https://i.discogs.com/oclVDazO9y8UIz8_UVK8MI0A2eiJ6gX0gR7WyPoeGUA/rs:fit/g:sm/q:90/h:474/w:479/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NDgw/NTMtMTM0MjgxMDc5/OC0xODUwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/release/3748053-Bad-Boys-Blue-Rarities-Remixed"
-   },
-   {
-    "titre": "That's The Way Through The Out Door",
-    "artiste": "Led Zeppelin",
-    "annee": 2009,
-    "possedee": 6,
-    "electronique": false,
-    "image": "https://i.discogs.com/X_woClZS6KEFuqJLdII7sd-FRPlZmOi7z9O6gmkOk0c/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0NTcy/MTctMTQ2NTIzNTcy/OS04NTA4LmpwZWc.jpeg",
-    "url": "https://www.discogs.com/release/7457217-Led-Zeppelin-Thats-The-Way-Through-The-Out-Door"
    }
-  ],
-  "horsElectronique": true
+  ]
  },
  {
   "slug": "",

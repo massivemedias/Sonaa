@@ -1,5 +1,5 @@
 {
- "labels": 2470,
+ "labels": 2472,
  "sorties": [
   {
    "titre": "All Ages",
@@ -82,10 +82,20 @@
    "slug": "trax-records"
   },
   {
+   "titre": "Amiga",
+   "artiste": "Franzizca",
+   "annee": 2026,
+   "image": "https://i.discogs.com/Op5Q7uh1DchqvuZ-Y8PSyh91lqdjkkSYTA6wXGZ1CYQ/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODAx/NTM4LTE3OTQzNDAy/OTItMTQ2OC5wbmc.jpeg",
+   "url": "https://www.discogs.com/release/38801538",
+   "format": "12\", EP",
+   "label": "трип",
+   "slug": ""
+  },
+  {
    "titre": "Conscious",
    "artiste": "Seba / Paradox",
    "annee": 2026,
-   "image": "https://i.discogs.com/VJ8b8CCKUzX8P22lhjeo1TqdML2a5Zxo30jeHEFsZ0Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTUz/MTY4LTE3OTU2NzQ3/MjgtMjg3Ny5qcGVn.jpeg",
+   "image": "https://i.discogs.com/FYCuAtDAM3WGOwZfrL3FSpBpRoDxrWp-gIaIFGsGWHQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTUz/MTY4LTE3OTU5NTUx/MDQtMTE2My5qcGVn.jpeg",
    "url": "https://www.discogs.com/release/39153168",
    "format": "12\"",
    "label": "R & S Records",
@@ -170,16 +180,6 @@
    "format": "LP, Album, Ltd, Num, Bei",
    "label": "Big Beat",
    "slug": "big-beat"
-  },
-  {
-   "titre": "1995",
-   "artiste": "Psyko Disko Vs Spies",
-   "annee": 2026,
-   "image": "https://i.discogs.com/GMvDO-nTpijsJ5Tq8Is0pYaR-1mG99OI1_ACcN4njuw/rs:fit/g:sm/q:90/h:600/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjEy/OTcwLTE3OTExMjEy/NTYtNDQ4OS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38612970",
-   "format": "2xFile, WAV",
-   "label": "Dragonfly Records",
-   "slug": "dragonfly-records"
   }
  ]
 }
