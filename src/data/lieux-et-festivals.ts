@@ -2646,6 +2646,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "nature-one-allemagne",
+    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-01", "source": "https://www.nature-one.de/?mode=login"},
     "nom": "Nature One",
     "type": "festival",
     "paysCode": "DE",
@@ -2974,6 +2975,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "tomorrowland-belgique",
+    "prochaineEdition": {"debut": "2027-07-16", "fin": "2027-07-25", "source": "https://djmag.com/news/tomorrowland-2027-dates-and-ticket-details-announced"},
     "nom": "Tomorrowland",
     "type": "festival",
     "paysCode": "BE",
@@ -5077,6 +5079,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "edc-las-vegas-us",
+    "prochaineEdition": {"debut": "2027-05-14", "fin": "2027-05-23", "source": "https://www.fox5vegas.com/2026/05/20/edc-las-vegas-announces-dusk-till-dawn-2027-spanning-2-weekends/"},
     "nom": "EDC Las Vegas (Electric Daisy Carnival)",
     "type": "festival",
     "paysCode": "US",
@@ -5340,6 +5343,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "edc-mexico-mexique",
+    "prochaineEdition": {"debut": "2027-02-19", "fin": "2027-02-21", "source": "https://www.infobae.com/mexico/2026/11/25/martin-garrix-tiesto-y-fatboy-slim-encabezan-el-edc-mexico-2027-esta-es-la-lista-completa-por-dia/"},
     "nom": "EDC Mexico",
     "type": "festival",
     "paysCode": "MX",
@@ -5877,6 +5881,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "plages-electroniques-france",
+    "prochaineEdition": {"debut": "2027-08-06", "fin": "2027-08-08", "source": "https://rocksound.fr/festivals/plages-electroniques/"},
     "nom": "Les Plages Électroniques",
     "type": "festival",
     "paysCode": "FR",
@@ -7233,6 +7238,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "tomorrowland-brasil",
+    "prochaineEdition": {"debut": "2027-04-30", "fin": "2027-05-02", "source": "https://djmag.com/news/tomorrowland-2027-dates-and-ticket-details-announced"},
     "nom": "Tomorrowland Brasil",
     "type": "festival",
     "paysCode": "BR",
@@ -8262,6 +8268,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "airbeat-one-germany",
+    "prochaineEdition": {"debut": "2027-07-07", "fin": "2027-07-11", "source": "https://airbeat-one.de/en/"},
     "nom": "Airbeat One Festival",
     "type": "festival",
     "paysCode": "DE",
@@ -8557,6 +8564,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dominator-festival-netherlands",
+    "prochaineEdition": {"debut": "2027-07-15", "fin": "2027-07-17", "source": "https://www.dominatorfestival.com/en/faq"},
     "nom": "Dominator Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -9064,6 +9072,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "beyond-wonderland-socal",
+    "prochaineEdition": {"debut": "2027-03-26", "fin": "2027-03-27", "source": "https://www.edmtunes.com/2026/10/22/beyond-wonderland-socal-announces-2027-dates-teases-a-curious-new-chapter/"},
     "nom": "Beyond Wonderland SoCal",
     "type": "festival",
     "paysCode": "US",
@@ -22554,6 +22563,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "untold-dubai-eau",
+    "prochaineEdition": {"debut": "2027-03-19", "fin": "2027-03-21", "source": "https://gulfnews.com/entertainment/dubais-untold-festival-set-for-march-2027-dates-tickets-and-all-you-need-to-know-1.500700240"},
     "nom": "UNTOLD Dubai",
     "type": "festival",
     "paysCode": "AE",
@@ -22642,6 +22652,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sunburn-festival-inde",
+    "prochaineEdition": {"debut": "2026-12-18", "fin": "2026-12-19", "source": "https://festivawl.com/festivals/sunburn-festival/2026-lineup-sbf/"},
     "nom": "Sunburn Festival",
     "type": "festival",
     "paysCode": "IN",
@@ -25279,6 +25290,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "decibel-outdoor-paysbas",
+    "prochaineEdition": {"debut": "2027-08-27", "fin": "2027-08-29", "source": "https://www.decibeloutdoor.com/info"},
     "nom": "Decibel Outdoor",
     "type": "festival",
     "paysCode": "NL",
@@ -26608,6 +26620,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "edc-orlando-us",
+    "prochaineEdition": {"debut": "2027-11-05", "fin": "2027-11-07", "source": "https://www.edc.com/"},
     "nom": "EDC Orlando",
     "type": "festival",
     "paysCode": "US",
@@ -26638,6 +26651,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "escape-halloween-socal-us",
+    "prochaineEdition": {"debut": "2027-10-29", "fin": "2027-10-30", "source": "https://escapehalloween.com/guide/hours-and-info/"},
     "nom": "Escape Halloween",
     "type": "festival",
     "paysCode": "US",
@@ -30248,6 +30262,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "gluecksgefuehle-hockenheim-allemagne",
+    "prochaineEdition": {"debut": "2027-09-02", "fin": "2027-09-05", "source": "https://www.hockenheimring.de/en/events/more-events/gluecksgefuehle-festival/"},
     "nom": "Glücksgefühle Festival (Cloud 9 & Dopamin)",
     "type": "festival",
     "paysCode": "DE",
