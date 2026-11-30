@@ -36,6 +36,7 @@ import { t } from "../langue/langue.ts";
 import { NOM_DE_BOUTIQUE, liensDAchat, type LienDAchat } from "../lib/affiliation.ts";
 import MACHINES from "../data/machines.json";
 import "./cours.css";
+import { Encart } from "./Encart.tsx";
 
 interface Photo {
   readonly fichier: string;
@@ -376,6 +377,7 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
               <AvisAffiliation achats={outils.photos.flatMap((o) => o.achats)} />
             </div>
           )}
+          <Encart emplacement="cours" contexte={{ style: genreId }} />
         </aside>
       )}
 

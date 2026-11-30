@@ -55,6 +55,8 @@ export function PiedDePage() {
        Mika : « je ne sais pas ou ajouter la soiree ». */
     { href: '#/profil/evenements', label: t.piedAjouterEvenement },
     { href: '#/profil/sets', label: t.piedDeposerMixtape },
+    /* L'espace publicitaire se vend depuis le 30 novembre 2026 (ADR-127). */
+    { href: '#/annoncer', label: t.annoncerCourt },
     { href: 'https://github.com/massivemedias/Sonaa', label: t.piedCode, externe: true },
     ...(PROPOSITIONS_OUVERTES ? [{ href: '#/propositions', label: t.piedPropositions }] : []),
   ];

@@ -104,7 +104,7 @@ describe('cheminDuHash', () => {
   });
 
   it('fait l aller retour avec hashDuChemin', () => {
-    for (const chemin of ['/labels/', '/labels/f-communications/', '/news/', '/news/marques/elektron/analog-rytm/', '/tracks/', '/mentions/']) {
+    for (const chemin of ['/labels/', '/labels/f-communications/', '/news/', '/news/marques/elektron/analog-rytm/', '/tracks/', '/mentions/', '/annoncer/']) {
       expect(cheminDuHash(hashDuChemin(chemin) ?? '')).toBe(chemin);
     }
   });
