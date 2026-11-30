@@ -25,6 +25,11 @@
 name: Refresh
 
 on:
+  # TOUS LES DEUX JOURS a 9 h 23 UTC (4 h 23 a Montreal l'hiver, 5 h 23
+  # l'ete), demande de Mika le 30 novembre 2026. La minute 23 evite l'heure
+  # ronde et les autres moissons. Sans entree, tout est rafraichi.
+  schedule:
+    - cron: '23 9 */2 * *'
   workflow_dispatch:
     inputs:
       parties:
@@ -49,8 +54,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      PARTIES: ${{ inputs.parties }}
-      COMBIEN: ${{ inputs.combien }}
+      PARTIES: ${{ inputs.parties || 'labels,artistes,festivals,lieux,styles' }}
+      COMBIEN: ${{ inputs.combien || '30' }}
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

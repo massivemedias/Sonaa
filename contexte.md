@@ -163,6 +163,7 @@ chaque fiche club/salle.
 
 ## BOUTON REFRESH DE L'ADMIN (28 nov 2026, branche `claude/project-thread-caucvz`, non publié)
 
+- Passe automatique tous les deux jours à 9 h 23 UTC (4 h 23 à Montréal l'hiver), en plus du bouton.
 - Onglet **Refresh** de `#/admin` (`src/atlas/RefreshAdmin.tsx`, `src/lib/refresh.ts`) : cases
   labels, artistes, festivals, lieux, styles, et un bouton REFRESH.
 - Le bouton appelle `api/refresh` du Worker `sonaa-sets` (réservé aux modérateurs), qui lance
@@ -208,6 +209,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).
 - 28 nov 2026, Claude Code : accueil mobile, le haut du titre « Ce soir, » ne passe plus sous la barre fixe sur iPhone (le retrait lit la zone de sécurité iOS). Publié.
 - 28 nov 2026, Claude Code : calendrier, le jour d'une soirée se lit dans le fuseau de la ville (les passées tombaient un jour trop tard). Publié.
 
