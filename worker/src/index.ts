@@ -776,6 +776,21 @@ function evenementDeMesure(e: unknown, commun: Record<string, string | null>): R
   return [];
 }
 
+/* UN ENCART AFFICHE OU CLIQUE (ADR-127). Rien du visiteur ne part avec :
+   ni empreinte, ni pays, seulement l'encart, sa place et le geste. */
+function evenementDEncart(e: unknown): Record<string, string>[] {
+  if (!e || typeof e !== 'object') return [];
+  const x = e as Record<string, unknown>;
+  if (x['type'] !== 'encart') return [];
+  const encart = texteBorne(x['encart'], 40);
+  const emplacement = x['emplacement'];
+  const action = x['action'];
+  if (!encart || !/^[a-z0-9-]+$/.test(encart)) return [];
+  if (emplacement !== 'accueil' && emplacement !== 'cours' && emplacement !== 'marque' && emplacement !== 'calendrier') return [];
+  if (action !== 'affichage' && action !== 'clic') return [];
+  return [{ encart, emplacement, action }];
+}
+
 /* --- Le service ----------------------------------------------------------- */
 
 export default {
@@ -844,14 +859,17 @@ export default {
         appareil: appareilDe(ua),
       };
       const evenements = liste.flatMap((e) => evenementDeMesure(e, commun));
-      if (evenements.length === 0) return vide;
-      ctx.waitUntil(
-        fetch(`${env.SUPABASE_URL}/rest/v1/rpc/mesurer`, {
+      const encarts = liste.flatMap((e) => evenementDEncart(e));
+      if (evenements.length === 0 && encarts.length === 0) return vide;
+      const cleAnon = env.SUPABASE_ANON_KEY ?? '';
+      const rpc = (fonction: string, lot: unknown[]) =>
+        fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fonction}`, {
           method: 'POST',
-          headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ secret: env.STATS_SECRET, evenements }),
-        }).then(() => undefined, () => undefined)
-      );
+          headers: { apikey: cleAnon, Authorization: `Bearer ${cleAnon}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ secret: env.STATS_SECRET, evenements: lot }),
+        }).then(() => undefined, () => undefined);
+      if (evenements.length > 0) ctx.waitUntil(rpc('mesurer', evenements));
+      if (encarts.length > 0) ctx.waitUntil(rpc('mesurer_encarts', encarts));
       return vide;
     }
 

@@ -74,6 +74,9 @@ const IndexPage = lazy(() =>
   import('./atlas/IndexPage.tsx').then((module) => ({ default: module.IndexPage }))
 );
 
+const AnnoncerPage = lazy(() =>
+  import('./atlas/AnnoncerPage.tsx').then((module) => ({ default: module.AnnoncerPage }))
+);
 const CreditsPage = lazy(() =>
   import('./atlas/CreditsPage.tsx').then((module) => ({ default: module.CreditsPage }))
 );
@@ -206,7 +209,7 @@ if (!rootElement) {
   throw new Error('Élément racine introuvable.');
 }
 
-type Route = 'accueil' | 'labels' | 'clubs' | 'reconnaitre' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin';
+type Route = 'accueil' | 'labels' | 'clubs' | 'reconnaitre' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer';
 
 const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/index')) return 'index';
@@ -224,6 +227,7 @@ const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/calendrier')) return 'calendrier';
   if (window.location.hash.startsWith('#/news')) return 'news';
   if (window.location.hash.startsWith('#/admin')) return 'admin';
+  if (window.location.hash.startsWith('#/annoncer')) return 'annoncer';
   /* MIXTAPES, ET #/sets QUI Y MENE TOUJOURS. La section s'appelait Sons
      jusqu'au 17 septembre 2026 ; son ancienne ancre reste vivante, parce
      qu'elle est dans des liens partages et dans les pages deja indexees.
@@ -337,6 +341,8 @@ function App() {
           <NewsPage />
         ) : route === 'admin' ? (
           <AdminPage />
+        ) : route === 'annoncer' ? (
+          <AnnoncerPage />
         ) : (
           <ParcourirView />
         )}

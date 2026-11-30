@@ -1,0 +1,58 @@
+/* L'ENCART : sur le fond, sous un filet, sans cadre. Voir Encart.tsx. */
+.encart {
+  margin: var(--espace-32) 0;
+  padding-top: var(--espace-12);
+  border-top: 1px solid var(--filet);
+}
+.encart-mention {
+  margin: 0 0 var(--espace-8);
+  color: var(--ink-secondary);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.encart-lien {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.encart-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  border-radius: var(--rayon-carte);
+}
+.encart-accroche {
+  display: block;
+  margin-top: var(--espace-8);
+  color: var(--ink-primary);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.encart-lien:hover .encart-accroche,
+.encart-lien:focus-visible .encart-accroche {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.encart-libre-texte {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.encart.encart-libre .encart-libre-texte a {
+  color: var(--accent-jaune);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Dans la colonne des machines d'un cours, l'encart suit leur largeur. */
+.encart-cours {
+  margin: var(--espace-24) 0 0;
+}
+/* Sur l'accueil, l'encart prend la colonne des sections. */
+.ac-encart {
+  width: min(calc(100% - 2 * var(--marge-page)), calc(var(--largeur-page) - 2 * var(--marge-page)));
+  margin: clamp(48px, 8vh, 96px) auto 0;
+}
