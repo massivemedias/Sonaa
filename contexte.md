@@ -180,6 +180,19 @@ chaque fiche club/salle.
 
 ---
 
+## BILLETTERIE (30 nov 2026, proposition, aucun code)
+
+- Étude de Ticket Tailor, Eventbrite et Lepointdevente, et proposition d'intégration dans le
+  doc Claude « Billets Sonaa : étude et proposition » (https://claude.ai/artifact/1KEwKu2UimUi3kNiDyoPGX).
+- Modèle proposé : Stripe Connect en charges directes, l'organisateur reste le vendeur, Sonaa
+  prélève `application_fee_amount`. Une commande = une soirée, donc pas de panier
+  multi-vendeurs (C3 d'ADR-084 évité). Commission recommandée 2,5 % + 0,35 $ par billet payant,
+  plafond 3 $, zéro sur les gratuits, incluse dans le prix affiché (LPC art. 224).
+- Scan à la porte : page web protégée, portiers invités par lien, mode hors réseau.
+- Ordre proposé : la billetterie passe devant Tracks dans les phases d'ADR-084.
+
+---
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -196,6 +209,8 @@ chaque fiche club/salle.
 
 ## ARBITRAGES EN ATTENTE
 
+- Billetterie : taux de commission (plancher 1,5 % + 0,25 $, recommandé 2,5 % + 0,35 $, haut
+  3,5 % + 0,49 $), et lancement fondateurs à 0 % jusqu'au 31 mars 2027 ou non.
 - Labels sans ville connue : les garder seulement dans l'index (état actuel), ou les poser
   au centre de leur pays avec un point d'une autre forme.
 - Coordonnées inventées de `labels.json` : les laisser (la carte ne s'en sert que pour
@@ -208,6 +223,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 30 nov 2026, Claude Code : étude de la billetterie (Ticket Tailor, Eventbrite) et proposition chiffrée dans un doc Claude. Aucun code, rien à publier.
 - 28 nov 2026, Claude Code : accueil mobile, le haut du titre « Ce soir, » ne passe plus sous la barre fixe sur iPhone (le retrait lit la zone de sécurité iOS). Publié.
 - 28 nov 2026, Claude Code : calendrier, le jour d'une soirée se lit dans le fuseau de la ville (les passées tombaient un jour trop tard). Publié.
 
