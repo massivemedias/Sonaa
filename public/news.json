@@ -1,13 +1,175 @@
 {
- "fait": "2026-11-30T08:40:06.185Z",
+ "fait": "2026-12-01T02:31:43.736Z",
  "articles": [
   {
    "source": "gearnews",
-   "titre": "Kodamo EssenceFM Update v8.0: Better Sound, New Filter, More Glorious FM Beauty",
-   "lien": "https://www.gearnews.com/kodamo-essencefm-synth/",
-   "date": "2026-11-29T21:07:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2025/05/kodamo-essencefm-update-8.0-T.jpg",
-   "resume": "Update 8.0 redoes Kodamo EssenceFM’s core engine, with a new 12dB/Oct filter borrowed from MASK1, improved FM feedback, and lots more. Kodamo EssenceFM Update v8.0 Update v7.0 Makes This 300-Voice Digital Poly More…",
+   "titre": "StageBox 2 Live Performance Tool Adds Audio Input and Track Playback",
+   "lien": "https://www.gearnews.com/tracktion-stagebox-studio/",
+   "date": "2026-12-01T00:51:00.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2025/04/stagebox2-T.jpg",
+   "resume": "Plugin host and setlist manager StageBox 2 levels up with audio input, audio track playback, a PDF viewer, and more. Is this the MainStage replacement you’ve been waiting for? All About StageBox StageBox 2 Is This Live…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Telepathic Instruments Orchid V Turns Any Controller Into an Orchid",
+   "lien": "https://www.gearnews.com/telepathic-instruments-orchid-synth/",
+   "date": "2026-12-01T00:23:00.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/05/telepathic-instruments-orchid-v-T.jpg",
+   "resume": "Telepathic Instruments Orchid V is a virtual recreation of the Orchid chord synth, with the full chord engine plus sound design now in plugin form. All About Telepathic Instruments Orchid Orchid V Orchid Gets a Limited…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Not Afraid To Brick: How Serum Ended Up Running On A Cheap Chinese Synth",
+   "lien": "https://www.attackmagazine.com/features/long-read/not-afraid-to-brick-how-serum-ended-up-running-on-a-cheap-chinese-synth/",
+   "date": "2026-11-30T21:29:01.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Long-Read-Free-Lead-2-1130x386.png",
+   "resume": "M-VAVE’s open-source FM-1 is the hardware story of the year, with even Steve Duda of Xfer Records porting Serum to the cheap-as-chips FM synth. Here’s how this craziness happened. Free Serum! This seems like a…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "I reviewed Moog Messenger a year ago and loved it, but wished it was £200 cheaper – well guess what…",
+   "lien": "https://www.musicradar.com/music-tech/synths/i-reviewed-moog-messenger-a-year-ago-and-loved-it-but-wished-it-was-gbp200-cheaper-well-guess-what",
+   "date": "2026-11-30T19:07:27.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/ittwQ6TFUwuTT3amVgCi3D-1920-80.jpg",
+   "resume": "There were a few eyebrows raised when iconic synth brand Moog was absorbed into the InMusic family back in 2023, but even the most cynical of synth heads would have to admit that the US brand’s most recent synths, Muse…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Behringer reportedly shuts down its German development centre, lays off employees",
+   "lien": "https://www.musicradar.com/music-tech/behringer-reportedly-shuts-down-its-german-development-centre-lays-off-employees",
+   "date": "2026-11-30T18:58:11.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/5iU2dwVrSdidkmSbcQ6obd-1920-80.jpg",
+   "resume": "Behringer has closed down its development center in Willich, Germany, according to reports from German music tech publication Amazona . The site, located near Düsseldorf, has been in operation for 37 years, overseeing…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "The Winamp Skins That Take Us Back to Our First Music Libraries",
+   "lien": "https://midnightrebels.com/winamp-skins-first-music-libraries/",
+   "date": "2026-11-30T17:28:48.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/2026-11-08-pasted-photo-featured.webp?fit=1920%2C1080&ssl=1",
+   "resume": "In 2000, there were already nearly 3,000 Winamp skins . One player could look like a stereo on Monday and a video game by Friday. The songs stayed in your playlist while everything around them changed. The costume box…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "A lost 1997 Daft Punk mix has been recovered from a mouldy DAT tape",
+   "lien": "https://musictech.com/news/music/a-lost-1997-daft-punk-mix-has-been-recovered-from-a-mouldy-dat-tape/",
+   "date": "2026-11-30T17:19:00.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/06/daft-punk@2000x1500.jpg",
+   "resume": "A once-lost hour-long Daft Punk mix from February 1997 has been salvaged from a damaged digital audio tape (DAT), making the recording available to hear again after almost 30 years. Leeds-based DJ and producer Ralph…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Telepathic Instruments launches Orchid V plugin, bringing Kevin Parker’s revolutionary chord engine to your DAW",
+   "lien": "https://musictech.com/news/gear/telepathic-instruments-orchid-v/",
+   "date": "2026-11-30T16:22:01.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/11/telepathic-hero-new@2000x1500.jpg",
+   "resume": "Telepathic Instruments has released Orchid V, a virtual instrument that brings the songwriting tools of its Orchid hardware into your DAW. The launch lands on Cyber Monday with the plugin available for $149. Orchid V is…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Are your fingers fast enough to click on this beatylicious Cyber Monday deal on Yamaha’s FGDP-50 drum pad? Let’s find out",
+   "lien": "https://www.musicradar.com/drums/drum-gear/are-your-fingers-fast-enough-to-click-on-this-beatylicious-cyber-monday-deal-on-yamahas-fgdp-50-drum-pad-lets-find-out",
+   "date": "2026-11-30T16:12:04.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/RrahSqaTFwWq8xaWZf6kuY-1920-80.jpg",
+   "resume": "The problem with buying a drum kit is that, whether you choose an acoustic or an electronic set, it’s going to take up a fair chunk of space. That’s fine for some people, but not everyone, so what if we told you that…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "$1,400 off our top-rated Kawai piano, plus 12 more serious discounts on keyboards, synths and pianos, makes this Cyber Monday easily the best I’ve seen for keys player",
+   "lien": "https://www.musicradar.com/music-tech/keyboards-pianos/this-cyber-monday-is-easily-the-best-ive-seen-for-keys-player-2026",
+   "date": "2026-11-30T15:12:17.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/GUrdTHTVCzfnVmyxnBgxeY-1920-80.jpg",
+   "resume": "Okay, so Cyber Monday is the last day of the Cyber Weekend sales. That means you're running out of time to score a deal. This has been a great year for pianists and keyboard players. In previous years, I've felt let…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Sonicware ELZ_1 core – Now Available!",
+   "lien": "https://www.gearnews.com/sonicware-elz_1-core-synths/",
+   "date": "2026-11-30T15:10:57.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/ELZ_1-core_4.jpg",
+   "resume": "Sonicware’s ELZ_1 core is now available on a larger scale than before. Is it time to take this tiny desktop powerhouse more seriously? In The Beginning When Sonicware first hit the scene in 2019, they did so with the…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Cyber Monday: The best deals we’ve found at Sweetwater for producers and DJs (so far)",
+   "lien": "https://musictech.com/guides/buyers-guide/black-friday-cyber-monday-sweetwater-deals/",
+   "date": "2026-11-30T14:20:36.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2024/11/gift-guide-hero@2000x1500.jpg",
+   "resume": "It’s Cyber Monday, and Sweetwater is still offering hundreds of deals on many of its instruments, studio and software ranges. In some cases, you can find half-price or even better deals on some surprising gear, as well…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Dreadbox has discontinued Nymphes – if you’re quick you can bag an analogue poly for less than $400",
+   "lien": "https://www.musicradar.com/music-tech/synths/dreadbox-has-just-discontinued-its-analogue-polysynth-nymphes-if-youre-quick-you-can-bag-one-of-the-last-ones-for-less-than-usd400",
+   "date": "2026-11-30T14:11:09.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/92qNSJRm4D5YRp7F6Znp8D-1920-80.jpg",
+   "resume": "It’s an age-old marketing trick to claim that a discounted deal is your ‘last chance’ to score a bargain, but this offer on Dreadbox’s desktop analogue synth Nymphes has an air of genuine finality to it, seeing as the…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Heavyocity’s stock of sound-pulverising instruments will never let you down – and the cash has been smashed off this Cyber Monday",
+   "lien": "https://www.musicradar.com/music-tech/plugins/heavyocitys-stock-of-sound-pulverising-instruments-will-never-let-you-down-and-the-cash-has-been-smashed-off-this-cyber-monday",
+   "date": "2026-11-30T14:04:52.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/NTnQ5x9UgZx4diQ6YvzgWH-1920-80.jpg",
+   "resume": "If your music is feeling a bit weedy, or your low-end is lacking impact, then something from Heavyocity’s stable of hard-hitting cinematic percussion and sound design instruments should be extremely tempting right now…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "There's still time to save big on FabFilter's industry-leading plugins this Cyber Monday!",
+   "lien": "https://www.musicradar.com/music-tech/plugins/fabfilter-cyber-monday",
+   "date": "2026-11-30T13:00:19.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/jEFtiuZMubfbxaUQ8srKZG-1920-80.jpg",
+   "resume": "FabFilter is one of the world's best plugin developers, and the makers of the likes of EQ stalwart Pro-Q 4 and sublime soft-synth Twin 3 is keeping its top-tier wares discounted through Cyber Monday… If you have been…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "This crazy $69 MPE MIDI keyboard deal is so good that it’s sold out, but you still have time to order one and secure yourself a Cyber Monday steal",
+   "lien": "https://www.musicradar.com/music-tech/midi-controllers/this-crazy-usd69-mpe-midi-keyboard-deal-is-so-good-that-its-sold-out-but-you-still-have-time-to-order-one-and-secure-yourself-a-cyber-monday-steal",
+   "date": "2026-11-30T12:53:49.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/LYZtPr2okybjoq7jVicknb-1920-80.jpg",
+   "resume": "The brainchild of music technology innovator Keith McMillen, who sadly passed away in 2024 , the Muse Kinetics K-Board-C is a 25-note MIDI keyboard with a difference. That’s because its Smart Sensor keys support MPE…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Live and DJ Cyber Deals: New Offers from Alto, dB Technologies, Mackie, and Denon DJ – only Today!",
+   "lien": "https://www.gearnews.com/pa-live-deals-thomann-cyberweek/",
+   "date": "2026-11-30T12:30:00.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2025/11/cyber-deals-2026-live-dj-ft.jpg",
+   "resume": "A new batch of offers has landed in the Thomann Cyber Deals sale, including PA equipment and DJ gear, with deals on consoles, controllers, and mixers. Live & DJ Cyber Deals: Live and DJ Cyber Deals: Even More Deals…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "“Endless” Shows How John Odin and Miss Luigi Turn Restraint Into Pull",
+   "lien": "https://midnightrebels.com/john-odin-miss-luigi-endless-review/",
+   "date": "2026-11-30T11:02:06.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/Remniqes-Iconic-Demonic-Finds-the-Club-Between-the-Runway-and-the-Pit.webp?fit=2400%2C1350&ssl=1",
+   "resume": "Most of our submissions come through email, and most of them read the same. Agencies and PR firms send blasts to dozens of sites at once, with little sign that anyone listened to the music. The ones that stand out open…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Cyber Monday 2026: Last-minute deals for music producers, engineers, DJs and beatmakers",
+   "lien": "https://musictech.com/news/gear/cyber-monday-deals-music-producers-dj-beatmaker/",
+   "date": "2026-11-30T09:18:48.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2023/11/matrix-pad-cyber-monday-simon-vinall@2000x1500.jpg",
+   "resume": "Black Friday has passed, but it’s Cyber Monday today, and tons of audio gear brands are still offering huge discounts across plugins, microphones, headphones, DJ gear and more. To help you navigate through the sea of…",
    "integral": true
   },
   {
@@ -20,39 +182,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Dreadbox Nymphes: Get One Before They’re Gone",
-   "lien": "https://www.gearnews.com/dreadbox-nymphes-6-voice-analog-synthesizer/",
-   "date": "2026-11-29T20:06:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2021/09/dreadbox-nymphes-deal.jpg",
-   "resume": "Dreadbox’s fan-favorite six-voice synthesizer Nymphes is being discontinued. It’s available now at a special price for Black Friday. All About Dreadbox Nymphes Dreadbox Nymphes: All Things Must Pass Dreadbox Nymphes…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Green Velvet in 2026 With a La La Land Re-Work and a B2B at EDC Thailand",
-   "lien": "https://midnightrebels.com/green-velvet-2026-la-la-land-edc-thailand-steve-angello/",
-   "date": "2026-11-29T19:25:01.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/Kaskade-in-2026-With-ORIGIN-Coachella-and-EDC-Thailand.webp?fit=2400%2C1350&ssl=1",
-   "resume": "Green Velvet has been making club records since the 1990s, and 2026 has him back in the middle of the conversation. Here is what he has put out lately, what DJs are playing from his catalogue, and where you can catch…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Someone call Taylor Swift and Damon Albarn, because there’s $100 off the Omnichord OM-108, a reboot of the ‘80s instrument you’ve heard on their records without even knowing it",
    "lien": "https://www.musicradar.com/music-tech/synths/someone-call-taylor-swift-and-damon-albarn-because-theres-usd100-off-the-omnichord-om-108-a-reboot-of-the-80s-instrument-youve-heard-on-their-records-without-even-knowing-it",
    "date": "2026-11-29T18:18:26.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/o2BjzNVg6Lo9twaEovL7m7-1920-80.jpg",
    "resume": "Released in 1981, the Suzuki Omnichord is one of those kitsch old electronic musical instruments that could easily have slipped into obscurity. However, it was given a fresh lease of life when Damon Albarn confirmed…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Synth Explorer: Take Control of Your Oberheim and Sequential Synths and Convert Between Them",
-   "lien": "https://www.gearnews.com/synth-explorer/",
-   "date": "2026-11-29T17:00:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/synth-explorer-t.jpg",
-   "resume": "Synth Explorer is a free web editor and librarian for Sequential and Oberheim synths that not only lets you edit and organize your sounds, but can also convert presets from one synth to another. Synth Explorer…",
    "integral": true
   },
   {
@@ -66,7 +201,7 @@
   },
   {
    "source": "musicradar",
-   "titre": "This MIDI keyboard deal is so good, Sweetwater is practically paying you to take one home",
+   "titre": "This MIDI keyboard deal is so good, Sweetwater is practically paying you to take one home – but the sale ends tonight",
    "lien": "https://www.musicradar.com/music-tech/this-midi-keyboard-deal-is-so-good-sweetwater-is-practically-paying-you-to-take-one-home",
    "date": "2026-11-29T15:27:42.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/HB8cqvbPRUHWSUP8ngjTMW-1920-80.png",
@@ -80,60 +215,6 @@
    "date": "2026-11-29T15:04:36.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/tcSnHpvRYJp386KPz3aBd4-1920-80.jpg",
    "resume": "What is it? As we all know, Moog is more than just a company. Since the late '60s, it has continued to produce one of the most iconic synthesizers of all time; the Minimoog. The power of this humble monophonic machine…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Bass Is Remoulding Its Shape, and the Philippines Speaks Up",
-   "lien": "https://midnightrebels.com/bungkag-bass-night-filipino-producers/",
-   "date": "2026-11-29T12:00:42.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/image-19.webp?resize=1080%2C1350&ssl=1",
-   "resume": "Bungkag Bass Night is built on a simple rule: music should have no boundaries. The event puts Filipino producers on one bill, and no artist has to fit one sound to play. The name is a Cebuano word. Bungkag means to…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Valhalla Supermassive Update, Siren, BR108: Free Plugins of the Week",
-   "lien": "https://www.gearnews.com/supermassive-siren-br108-free-plugins/",
-   "date": "2026-11-29T07:00:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/supermassive-free-plugins-11-29-26.jpg",
-   "resume": "Valhalla Supermassive gets a big update, Siren might be the most capable free pitch-correction plugin ever, and BR108 brings British console vibes to your DAW: Free Plugins of the Week! Free Plugins of the Week Valhalla…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Our number 1-rated audio interface is discounted for Black Friday - save up to $120 on Focusrite interfaces in the Sweetwater sale",
-   "lien": "https://www.musicradar.com/music-tech/audio-interfaces/focusrite-black-friday-deals",
-   "date": "2026-11-29T01:10:00.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/P8a27zWVGixEoovjwFi8X7-1920-80.jpg",
-   "resume": "When it comes to audio interfaces , there are few brands better loved than Focusrite. Its range covers everything from pro-level gear to beginner-friendly units. My very first audio interface was a Focusrite, and I’m…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "The greatest free plugin of all time just got a big update",
-   "lien": "https://www.musicradar.com/music-tech/the-greatest-free-plugin-of-all-time-just-got-its-annual-update-and-at-this-point-there-is-no-excuse-for-not-downloading-it",
-   "date": "2026-11-28T18:55:19.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/xFT27HkHPurH4LBrunf94Z-1920-80.jpg",
-   "resume": "ValhallaDSP Supermassive is the greatest free plugin of all time. With all respect and apologies to fans of Vital, Surge XT, Dexed et al, I’m afraid I am objectively correct about this. With its simple UI, excellent…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Thinking of switching DAWs? Today's the day to do it with 20% off Ableton Live 12 in its Black Friday sale",
-   "lien": "https://www.musicradar.com/music-tech/thinking-of-switching-daws-todays-the-day-to-do-it-with-20-percent-off-ableton-live-12-in-its-black-friday-sale",
-   "date": "2026-11-28T17:04:25.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/FFeRfQXABwSKk2g4Ym7bW9-1920-80.png",
-   "resume": "With more gear and software on the market than ever before, musicians and producers are spoilt for choice in 2026 – especially when it comes to picking a DAW . My DAW of choice is Ableton Live, a widely beloved piece of…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "How Eric Persing Created the Most Famous Sounds of All Time",
-   "lien": "https://www.gearnews.com/eric-persing-interview-synth/",
-   "date": "2026-11-28T17:00:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/eric-persing-interview.jpg",
-   "resume": "Got an hour and a half to spare this weekend? Find out how Eric Persing created some of the most iconic presets in synth history. Anthony Marinelli Interviews Sound Design Legend Eric Persing To say that the world of…",
    "integral": true
   },
   {
@@ -155,24 +236,6 @@
    "integral": true
   },
   {
-   "source": "musicradar",
-   "titre": "This Black Friday M-Vave FM-1 deal means that you can get 2026’s most-talked-about synth cheaper than ever",
-   "lien": "https://www.musicradar.com/music-tech/synths/this-black-friday-m-vave-fm-1-deal-means-that-you-can-get-2026s-most-talked-about-synth-cheaper-than-ever",
-   "date": "2026-11-28T12:03:44.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/TNs6ruuYzY5W7V9QFoaDKK-1920-80.jpg",
-   "resume": "It might not, technically speaking, be the best synth of 2026, but M-Vave’s FM-1 is most certainly the buzziest. Out of the box, it’s a 6-operator FM synth in the vein of the classic Yamaha DX7 (you can even load its…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Teenage Engineering Black Friday Deals: Up to 25% off OP-XY, TP-7, OB-4, and more!",
-   "lien": "https://www.gearnews.com/teenage-engineering-black-friday-deals/",
-   "date": "2026-11-27T18:30:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/teenage-engineering-black-friday.jpg",
-   "resume": "It’s black friday everywhere today! And of course, TE is taking part, in their own way. They’ve unleashed a couple of Teenage Engineering Black Friday deals ONLY on the black models. Until November 30, 2026, you can get…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "Save £2,500 on a piece of synth history with this genuine 1979 OB-X synth",
    "lien": "https://musictech.com/news/gear/oberheim-ob-x-synth-black-friday-reverb-sale/",
@@ -191,30 +254,12 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "Roland’s ZENOLOGY Pro is just £90 this Black Friday",
-   "lien": "https://musictech.com/news/gear/rolands-zenology-pro-is-just-90-this-black-friday/",
-   "date": "2026-11-27T17:02:34.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/11/Roland-Zenology-hero@2000x1500.jpg",
-   "resume": "If you’ve ever wanted decades of Roland sound in one plugin, ZENOLOGY Pro is the easiest way to get it. It’s the full desktop version of Roland’s ZEN-Core engine, the same synth architecture that powers hardware like…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "Black Friday 2026: The Deals Worth Your Time",
    "lien": "https://www.attackmagazine.com/news/black-friday-2026-the-deals-worth-your-time/",
    "date": "2026-11-27T16:18:48.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2025/11/Attack-Store-Shopify-Main-Banners-Black-Friday-MAG-1130x430.png",
    "resume": "Plugin bundles, a DAW sale, a free update and some very cheap synths. Here is what is live this week, and when each deal ends. Black Friday has come early for music software, and this year the offers are as varied as…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "MusicTech’s favourite studio gear of 2026",
-   "lien": "https://musictech.com/guides/buyers-guide/musictech-favourite-studio-gear-of-2026/",
-   "date": "2026-11-27T13:01:45.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/06/Akai-MPC-Sample-hero@2000x1500.jpg",
-   "resume": "While the consumer world has been fighting over the iPhone Duo, Meta’s Smart Glasses, and Googlebooks, the music technology world has been thriving in 2026. Our industry is much quieter, but we’re largely unbound by…",
    "integral": true
   },
   {
@@ -233,51 +278,6 @@
    "date": "2026-11-26T18:43:38.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-News-Feat-Images-CRSSD-27-1-1130x386.png",
    "resume": "Returning to San Diego’s Waterfront Park on 13 and 14 March 2027, CRSSD Festival has opened presale access for its spring edition. CRSSD returns to Waterfront Park in San Diego on 13 and 14 March 2027. The line-up…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "The best new music plugins this week, free and paid",
-   "lien": "https://musictech.com/news/gear/new-plugins-this-week/",
-   "date": "2026-11-26T17:30:52.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/11/plugins-hero-new@2000x1500.jpg",
-   "resume": "Every week, we round up the most exciting new plugin releases — from virtual instruments and creative effects to mixing tools and workflow upgrades. There are tons of plugins released every week, both free and paid, so…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "1 Universal Audio plugin for just $1? This is the Black Friday deal every producer has been waiting for",
-   "lien": "https://www.musicradar.com/music-tech/plugins/universal-audio-1-plugin-1-dollar",
-   "date": "2026-11-26T12:49:04.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/mVotSfJN65CpLZxWuSo7A7-1920-80.jpg",
-   "resume": "The Black Friday plugin deals keep coming thick and fast, and this one is a real doozy. Over at the Universal Audio site, you can pick from a list of ten plugins, bagging your choice for just $1 . It includes a preamp…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“Worth the wait?”: u-he Zebra 3 review",
-   "lien": "https://www.musicradar.com/music-tech/soft-synths/u-he-zebra-3-review",
-   "date": "2026-11-25T16:14:02.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/pYJ2kA2xwK8MEzcKqpiyZC-1920-80.png",
-   "resume": "What is it? To say that the release of u-he’s Zebra 3 has been enormously anticipated is possibly the understatement of the century! It had almost become a running mantra that every time you met someone from u-he, you…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Sound designer Eric Persing didn’t know he’d created a classic '90s rave synth preset until he was asked to make it again",
-   "lien": "https://www.musicradar.com/music-tech/synths/whats-a-hoover-sound-designer-eric-persing-didnt-know-hed-created-a-classic-roland-synth-preset-until-he-was-asked-to-make-it-again",
-   "date": "2026-11-25T16:06:55.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/YeJPG4bjmyrjDDQXLLkvV6-1920-80.jpg",
-   "resume": "It’s one of the most famous synth sounds in dance music history, but it turns out that the person who created it didn’t even know it was his – until he was asked to make it again. We’re talking about the so-called…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Revisit the glory days of '90s rave with this free euphoric trance sample pack",
-   "lien": "https://www.musicradar.com/music-tech/samples/revisit-the-glory-days-of-90s-rave-with-this-free-euphoric-trance-sample-pack",
-   "date": "2026-11-25T15:15:32.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/zuCNsf8LoswVAXpRWgUdUU-1920-80.jpg",
-   "resume": "It's time to get your hands in the air as we delve into the uplifting world of euphoric trance. This sample pack concentrates on the synth end of things with polysynths and arpeggiators getting inflated with delays…",
    "integral": true
   },
   {
@@ -332,15 +332,6 @@
    "date": "2026-11-16T12:27:12.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-QA-Feature-Images-Detroit-Filfiltish-1130x387.png",
    "resume": "The Detroit ghettotech pioneer on overthinking, Record Time and why he’s still waiting for his dues, thirty years in. Detroit’s Filthiest is one of the original ghettotech pioneers. Born in Iraq and raised in Detroit…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "How To Deconstruct Any Beat In Ableton Live",
-   "lien": "https://www.attackmagazine.com/technique/tutorials/how-to-deconstruct-any-beat-in-ableton-live/",
-   "date": "2026-11-14T11:56:26.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Tutorials-Nick-Any-Beat-Slice-3-1-1130x386.png",
-   "resume": "Two simple techniques for analysing any beat in Ableton Live and learning to programme better grooves of your own. We break it down. Today we’re going to show you how to break down any beat very quickly using two easy…",
    "integral": true
   },
   {
