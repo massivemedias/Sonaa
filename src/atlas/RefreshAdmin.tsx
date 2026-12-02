@@ -8,7 +8,7 @@
  * tourne. */
 
 import { useCallback, useEffect, useState } from 'react';
-import { etatRefresh, lancerRefresh, PARTIES_REFRESH, type EtatRefresh, type PartieRefresh } from '../lib/refresh.ts';
+import { estimerRefresh, etatRefresh, lancerRefresh, PARTIES_REFRESH, type EtatRefresh, type PartieRefresh } from '../lib/refresh.ts';
 import { langue, t } from '../langue/langue.ts';
 
 const quand = (iso: string): string =>
@@ -20,6 +20,9 @@ export function RefreshAdmin() {
   const [choisies, setChoisies] = useState<ReadonlySet<PartieRefresh>>(new Set(PARTIES_REFRESH));
   const [envoi, setEnvoi] = useState(false);
   const [lance, setLance] = useState(false);
+  /* LE BOUTON ACCEPTER : REFRESH montre d'abord ce que la passe va couter,
+     et rien ne part avant l'accord. */
+  const [aConfirmer, setAConfirmer] = useState(false);
 
   const relire = useCallback(() => {
     etatRefresh()
@@ -39,16 +42,19 @@ export function RefreshAdmin() {
     return () => window.clearInterval(minuterie);
   }, [enCours, lance, relire]);
 
-  const basculer = (p: PartieRefresh): void =>
+  const basculer = (p: PartieRefresh): void => {
+    setAConfirmer(false);
     setChoisies((avant) => {
       const apres = new Set(avant);
       if (apres.has(p)) apres.delete(p);
       else apres.add(p);
       return apres;
     });
+  };
 
   const lancer = async (): Promise<void> => {
     setEnvoi(true);
+    setAConfirmer(false);
     try {
       await lancerRefresh(PARTIES_REFRESH.filter((p) => choisies.has(p)));
       setLance(true);
@@ -74,9 +80,21 @@ export function RefreshAdmin() {
           </label>
         ))}
       </fieldset>
-      <button type="button" className="admin-refresh-bouton" disabled={envoi || enCours || choisies.size === 0} onClick={() => void lancer()}>
-        {enCours ? t.refreshEnCours : t.refreshBouton}
-      </button>
+      {aConfirmer ? (
+        <div className="admin-refresh-confirmer">
+          <p>{t.refreshCout(estimerRefresh(choisies).jetons, estimerRefresh(choisies).dollars)}</p>
+          <button type="button" className="admin-refresh-bouton" disabled={envoi} onClick={() => void lancer()}>
+            {t.refreshAccepter}
+          </button>
+          <button type="button" onClick={() => setAConfirmer(false)}>
+            {t.refreshAnnuler}
+          </button>
+        </div>
+      ) : (
+        <button type="button" className="admin-refresh-bouton" disabled={envoi || enCours || choisies.size === 0} onClick={() => setAConfirmer(true)}>
+          {enCours ? t.refreshEnCours : t.refreshBouton}
+        </button>
+      )}
       {lance && !enCours && <p className="sp-aide">{t.refreshLance}</p>}
       {erreur && <p className="sp-aide">{t.refreshErreur(erreur)}</p>}
 

@@ -986,7 +986,10 @@ interface Dictionnaire {
   readonly refreshTitre: string;
   readonly refreshExplication: string;
   readonly refreshQuoi: string;
-  readonly refreshPartie: (p: 'labels' | 'artistes' | 'festivals' | 'lieux' | 'styles') => string;
+  readonly refreshPartie: (p: 'labels' | 'artistes' | 'calendrier' | 'festivals' | 'lieux' | 'styles') => string;
+  readonly refreshCout: (jetons: number, dollars: number) => string;
+  readonly refreshAccepter: string;
+  readonly refreshAnnuler: string;
   readonly refreshBouton: string;
   readonly refreshEnCours: string;
   readonly refreshLance: string;
@@ -2210,12 +2213,18 @@ const FR: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Aller chercher les nouveautés',
   refreshExplication:
-    'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
+    'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, soirées des billetteries, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
   refreshQuoi: 'Quoi rafraîchir',
   refreshPartie: (p) =>
-    ({ labels: 'Labels et sorties', artistes: 'Artistes', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
+    ({ labels: 'Labels et sorties', artistes: 'Artistes', calendrier: 'Calendrier des soirées', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh en cours',
+  refreshCout: (jetons, dollars) =>
+    jetons === 0
+      ? 'Ce refresh ne passe pas par Claude : aucun jeton, gratuit.'
+      : `Ce refresh va utiliser environ ${jetons.toLocaleString('fr-CA')} jetons Claude, soit à peu près ${dollars.toFixed(2).replace('.', ',')} $US. Le compte exact sera écrit dans la PR.`,
+  refreshAccepter: 'Accepter',
+  refreshAnnuler: 'Annuler',
   refreshLance: 'Lancé. La passe apparaît ici dans quelques secondes, et dure de 10 à 40 minutes.',
   refreshErreur: (raison) => `Impossible de joindre le refresh : ${raison}.`,
   refreshAValider: 'À valider',
@@ -3439,12 +3448,18 @@ const EN: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Fetch what is new',
   refreshExplication:
-    'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
+    'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, ticketing parties, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
   refreshQuoi: 'What to refresh',
   refreshPartie: (p) =>
-    ({ labels: 'Labels and releases', artistes: 'Artists', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
+    ({ labels: 'Labels and releases', artistes: 'Artists', calendrier: 'Party calendar', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh running',
+  refreshCout: (jetons, dollars) =>
+    jetons === 0
+      ? 'This refresh does not use Claude: no tokens, free.'
+      : `This refresh will use about ${jetons.toLocaleString('en-CA')} Claude tokens, roughly ${dollars.toFixed(2)} USD. The exact count will be written in the PR.`,
+  refreshAccepter: 'Accept',
+  refreshAnnuler: 'Cancel',
   refreshLance: 'Started. The run shows up here in a few seconds and takes 10 to 40 minutes.',
   refreshErreur: (raison) => `Could not reach the refresh: ${raison}.`,
   refreshAValider: 'To review',

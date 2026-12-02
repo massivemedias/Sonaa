@@ -11,7 +11,8 @@
 #   - festivals  : la prochaine edition d'un lot de festivals (posee), et les
 #                  festivals absents (proposes), par recherche web ;
 #   - lieux      : les clubs et espaces de Montreal absents (proposes) ;
-#   - styles     : les styles absents de l'atlas (proposes).
+#   - styles     : les styles absents de l'atlas (proposes) ;
+#   - calendrier : les soirees des billetteries, versees en base (pas de PR).
 #
 # Les trois derniers passent par l'API d'Anthropic (scripts/refresh-ia.ts) :
 # il faut le secret ANTHROPIC_API_KEY. Sans lui, ils sont sautes et le reste
@@ -35,7 +36,7 @@ on:
       parties:
         description: 'Ce qu''on rafraichit, separe par des virgules'
         type: string
-        default: 'labels,artistes,festivals,lieux,styles'
+        default: 'labels,artistes,calendrier,festivals,lieux,styles'
       combien:
         description: 'Nombre de festivals dont on cherche la prochaine edition'
         type: string
@@ -61,6 +62,7 @@ jobs:
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - name: Checkout
@@ -102,6 +104,25 @@ jobs:
         run: |
           npm run moissonner:artistes -- --etape=artistes --combien=300
           npm run deriver:artistes
+
+      # ── Le calendrier des soirees (2 decembre 2026) ──────────────────
+      # Les memes billetteries que les moissons de la nuit. Elles versent
+      # directement en base (soirees_manuelles), idempotentes : rien ne
+      # passe par la PR. Eventbrite et Shotgun restent sur le Mac (ADR-119).
+      - name: Calendrier (Ticketmaster)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:ticketmaster -- --toutes
+
+      - name: Calendrier (Lepointdevente)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:lepointdevente
+
+      - name: Calendrier (salles de Montreal)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:salles-mtl
 
       # ── Festivals, lieux et styles : la recherche web ────────────────
       - name: Recherche (festivals, lieux, styles)
