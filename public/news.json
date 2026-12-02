@@ -1,6 +1,69 @@
 {
- "fait": "2026-12-01T02:31:43.736Z",
+ "fait": "2026-12-02T10:58:53.615Z",
  "articles": [
+  {
+   "source": "midnightrebels",
+   "titre": "James T. Russell Has Died and Every CDJ Owes Him a Nod",
+   "lien": "https://midnightrebels.com/james-t-russell-cd-pioneer-dies-djs/",
+   "date": "2026-12-02T09:48:10.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/optical-recording-lab.webp?resize=500%2C394&ssl=1",
+   "resume": "James T. Russell died in Bellevue, Washington, on November 25, 2026, at the age of 95 . In the 1960s, the scientist patented a way to store music as light-read digital data. Most DJs have never heard his name, but many…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "SUPERBOOTH 27: Ticket Presales Are Live Now!",
+   "lien": "https://www.gearnews.com/superbooth-rolling-report-news-synthesizer/",
+   "date": "2026-12-01T18:07:53.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/05/superbooth-2027-teaser-com.jpg",
+   "resume": "It only feels like yesterday when the synthesizer community, manufacturers and musicians descended upon FEZ in Berlin for SUPERBOOTH 2026, but here we are, coming up to the end of the year, and we are already preparing…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Moog Mariana, Infiltrator 2, and Klevgrand Tomofon up to 66% off: Plugin deals of the week",
+   "lien": "https://www.gearnews.com/moog-mariana-infiltrator-2-plugin-deals/",
+   "date": "2026-12-01T17:00:00.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/12/PluginDeals261201.jpg",
+   "resume": "Now that the dust has settled from all the Cyber Deals madness, let’s take a look at some actual deals! I kid, I kid. But still, there are plugin deals on the Moog Mariana , Moog’s amazing bass synth, and their…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "“Enough flexibility to appeal to a wide user base”: Soundcraft Signature Plus 16 review",
+   "lien": "https://www.musicradar.com/music-tech/mixers/soundcraft-signature-plus-16-review",
+   "date": "2026-12-01T15:58:15.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/dak6z29hwZAgXuDAeAuXe7-1920-80.jpg",
+   "resume": "What is it? Signature Plus is the latest version of Soundcraft’s long-established Signature mixer range, and comes in four configurations – Signature Plus 12, Signature Plus 16, Signature Plus 22 and Signature Plus 32…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Algoriddim djay Pro 6: Track Sense Breaks Songs Into Sections – And it’s Blisteringly Fast",
+   "lien": "https://www.gearnews.com/algoriddim-djay-pro-dj/",
+   "date": "2026-12-01T15:00:48.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2025/09/algoriddim-djay-pro-6-T.jpg",
+   "resume": "Version 6 of Algoriddim’s djay Pro arrives with a new feature called Track Sense, which analyzes and displays your music in sections like chorus, verse and drop. That plus Automix 2.0 and much more. All About Algoriddim…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "“Everything starts from the drums”: How Arthur Hnatek turns live drum jams into leftfield techno",
+   "lien": "https://www.musicradar.com/music-tech/everything-starts-from-the-drums-how-arthur-hnatek-turns-live-drum-jams-into-leftfield-techno-using-ableton-hardware-samplers-and-self-trained-ai",
+   "date": "2026-12-01T13:33:42.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/CrAw7QNNCv3nzccyXYp4hn-1920-80.jpg",
+   "resume": "Arthur Hnatek didn’t produce his new Undertow EP. He performed it. That doesn’t mean it’s a live recording. Rather, as a lifelong drummer, he doesn’t see much of a difference between playing his primary instrument for…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Thomann’s Gift Guide 2026: What to Get A Musician For The Holidays",
+   "lien": "https://www.gearnews.com/thomanns-gift-guide-2026-deaks/",
+   "date": "2026-12-01T09:00:00.000Z",
+   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/ThomannChristmasGifts.jpg",
+   "resume": "After the sale madness of Cyber Sale 2026 and Black Friday, there are still many of us looking for the perfect gift for a loved one. And if that loved one happens to be a musician, Thomann’s Gift Guide 2026 has…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "StageBox 2 Live Performance Tool Adds Audio Input and Track Playback",
@@ -92,15 +155,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Sonicware ELZ_1 core – Now Available!",
-   "lien": "https://www.gearnews.com/sonicware-elz_1-core-synths/",
-   "date": "2026-11-30T15:10:57.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/ELZ_1-core_4.jpg",
-   "resume": "Sonicware’s ELZ_1 core is now available on a larger scale than before. Is it time to take this tiny desktop powerhouse more seriously? In The Beginning When Sonicware first hit the scene in 2019, they did so with the…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "Cyber Monday: The best deals we’ve found at Sweetwater for producers and DJs (so far)",
    "lien": "https://musictech.com/guides/buyers-guide/black-friday-cyber-monday-sweetwater-deals/",
@@ -146,15 +200,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Live and DJ Cyber Deals: New Offers from Alto, dB Technologies, Mackie, and Denon DJ – only Today!",
-   "lien": "https://www.gearnews.com/pa-live-deals-thomann-cyberweek/",
-   "date": "2026-11-30T12:30:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2025/11/cyber-deals-2026-live-dj-ft.jpg",
-   "resume": "A new batch of offers has landed in the Thomann Cyber Deals sale, including PA equipment and DJ gear, with deals on consoles, controllers, and mixers. Live & DJ Cyber Deals: Live and DJ Cyber Deals: Even More Deals…",
-   "integral": true
-  },
-  {
    "source": "midnightrebels",
    "titre": "“Endless” Shows How John Odin and Miss Luigi Turn Restraint Into Pull",
    "lien": "https://midnightrebels.com/john-odin-miss-luigi-endless-review/",
@@ -173,15 +218,6 @@
    "integral": true
   },
   {
-   "source": "midnightrebels",
-   "titre": "What Happens When an AI Detector Gets a Human Artist Wrong",
-   "lien": "https://midnightrebels.com/ai-detector-human-artist-wrong/",
-   "date": "2026-11-29T21:03:05.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/tidal-ban-ai.webp?fit=2400%2C1350&ssl=1",
-   "resume": "“If we were using AI it did its job poorly.” That was the reply from metal band Zao in April 2026, after distributor TuneCore accused the band of using generative AI . It’s a great comeback to a serious problem…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Someone call Taylor Swift and Damon Albarn, because there’s $100 off the Omnichord OM-108, a reboot of the ‘80s instrument you’ve heard on their records without even knowing it",
    "lien": "https://www.musicradar.com/music-tech/synths/someone-call-taylor-swift-and-damon-albarn-because-theres-usd100-off-the-omnichord-om-108-a-reboot-of-the-80s-instrument-youve-heard-on-their-records-without-even-knowing-it",
@@ -197,24 +233,6 @@
    "date": "2026-11-29T16:35:11.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/qqQP7oN3UBLWKyTJddvcu5-1920-80.jpg",
    "resume": "We are living in a real golden age of accessible electronic music gear . There’s a real abundance of great hardware around right now that is not only affordable, but offers a shallow enough learning curve to act as a…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "This MIDI keyboard deal is so good, Sweetwater is practically paying you to take one home – but the sale ends tonight",
-   "lien": "https://www.musicradar.com/music-tech/this-midi-keyboard-deal-is-so-good-sweetwater-is-practically-paying-you-to-take-one-home",
-   "date": "2026-11-29T15:27:42.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/HB8cqvbPRUHWSUP8ngjTMW-1920-80.png",
-   "resume": "When it comes to MIDI keyboards, few brands can beat Native Instruments on software integration. The company's flagship Kontrol S-Series controllers are designed to work hand-in-hand with NI's instruments and effects…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“Sounds like a superbly serviced vintage Moog”: Cherry Audio Memorymode 2 review",
-   "lien": "https://www.musicradar.com/music-tech/synths/cherry-audio-memorymode-2-review",
-   "date": "2026-11-29T15:04:36.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/tcSnHpvRYJp386KPz3aBd4-1920-80.jpg",
-   "resume": "What is it? As we all know, Moog is more than just a company. Since the late '60s, it has continued to produce one of the most iconic synthesizers of all time; the Minimoog. The power of this humble monophonic machine…",
    "integral": true
   },
   {
@@ -242,15 +260,6 @@
    "date": "2026-11-27T17:42:09.000Z",
    "image": "https://musictech.com/wp-content/uploads/2026/11/Oberheim-OB-X-on-Reverb.jpg",
    "resume": "Oberheim ’s OB line is one of the most legendary series in synth history . Seriously – when the brand cooked up the OB-X8 , we gave it a massive 10/10 for once again pushing forward the potential of synths, setting a…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "KRK’s ROKIT 8 G5 studio monitors drop to $269 each this Black Friday",
-   "lien": "https://musictech.com/news/gear/krks-rokit-8-g5-studio-monitors-drop-to-269-each-this-black-friday/",
-   "date": "2026-11-27T17:35:26.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/11/KRK-deal-hero-2@2000x1500.jpg",
-   "resume": "If you’ve spent any time in a home studio, you’ve probably seen a yellow KRK cone somewhere in that room. The ROKIT line has been a go-to reference monitor for decades and this Black Friday, the 8-inch G5 is down to…",
    "integral": true
   },
   {
