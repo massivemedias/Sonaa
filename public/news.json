@@ -1,6 +1,96 @@
 {
- "fait": "2026-12-02T10:58:53.615Z",
+ "fait": "2026-12-03T15:08:05.752Z",
  "articles": [
+  {
+   "source": "attack",
+   "titre": "fabric Records Launches New Residents Series",
+   "lien": "https://www.attackmagazine.com/news/fabric-records-launches-new-residents-series/",
+   "date": "2026-12-03T12:51:07.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-fabric-Residents-Series-1130x386.jpg",
+   "resume": "fabric Records is launching a brand-new Residents Series, built to platform the talent the club has fostered from within its own booth. The first release, RESI001, is the Other Body EP from Tapefeed. Tapefeed is the duo…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Infinite Digits takes the “tediousness” out of sample chopping with fun sample mangler, NEMABREAK",
+   "lien": "https://musictech.com/news/gear/nemabreak-vst/",
+   "date": "2026-12-03T12:35:40.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/NEMABREAK-VST.jpeg",
+   "resume": "In 2025, Infinite Digits made one of our favourite free plugins of the year, AMENBREAK VST . And, right in the nick of time, the brand might have swooped in at the last minute with another year-defining banger…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "The best new music plugins this week, free and paid",
+   "lien": "https://musictech.com/news/gear/new-plugins-this-week/",
+   "date": "2026-12-03T12:30:52.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/11/telepathic-hero-new@2000x1500.jpg",
+   "resume": "Every week, we round up the most exciting new plugin releases — from virtual instruments and creative effects to mixing tools and workflow upgrades. There are tons of plugins released every week, both free and paid, so…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Headliner R4 Mark2 and R2 Mark2: Affordable Rotary DJ Mixers",
+   "lien": "https://www.gearnews.com/headliner-r4-r2-dj/",
+   "date": "2026-12-03T10:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/headliner-r2-mark2-ft.jpg",
+   "resume": "The new Headliner R4 and R2 DJ mixers offer upgrades and refinements to the internal circuitry and I/O, while keeping the same classic feel. While the dimensions and controls remain the same, the Mark2 editions of the…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Analog Modeling Plugins: Hardware Sound with Software Flexibility",
+   "lien": "https://www.gearnews.com/analog-modeling-plugins-studio/",
+   "date": "2026-12-02T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/softube-tape-ft.jpg",
+   "resume": "Analog modeling plugins are easily the most popular type of audio plugins you will find today, with recreated circuit behavior and classic interfaces. In this Article: Analog Modeling Plugins: Universal Audio Analog…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "You’re Not Underground, You Just Like Looking Underground",
+   "lien": "https://midnightrebels.com/not-underground-just-looking-underground/",
+   "date": "2026-12-02T17:41:31.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/dance-music-business-featured.webp?fit=2000%2C1333&ssl=1",
+   "resume": "All black outfit. Location sent two hours before doors. A sticker over your phone camera, a lineup with names nobody can search, and a story posted the next morning that says “you had to be there.” “You’re not…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "“Tank-proof build quality”: RME Babyface Pro FS review",
+   "lien": "https://www.musicradar.com/music-tech/audio-interfaces/rme-babyface-pro-fs-review",
+   "date": "2026-12-02T17:36:37.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/guqwVH54vPCDUgBZhH6wyh-1920-80.jpg",
+   "resume": "What is it? You could classify audio interfaces as ‘easy to overlook’. After all, their only real job is to make audio go from one place to another, as quickly and cleanly as possible. On the other hand, they’re one of…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Synergy for ASYX and A6, Plus Something for the Weeknd – Sounds and Presets",
+   "lien": "https://www.gearnews.com/synergy-for-asyx-a6-sounds-presets/",
+   "date": "2026-12-02T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/10/ASYX_3.jpg",
+   "resume": "This week we’ve got sounds for rejuvenated analogue classics with sounds for ASYX and A6, plus digital classics by Roland and more! Isla Be Right Here! Synergy for Isla Electronics ASYX by Nick Klimenko Explorations…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "With 128 instruments in one free plugin, GUM is bringing General MIDI back from the dead",
+   "lien": "https://www.musicradar.com/music-tech/with-128-instruments-in-one-free-plugin-gum-is-bringing-general-midi-back-from-the-dead",
+   "date": "2026-12-02T14:40:18.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/nf3qEATaJe2tZ477KGqL9i-1920-80.png",
+   "resume": "The Crow Hill Company is an Edinburgh-based developer of software instruments and sample libraries headed up by composer Christian Henson, formerly of Spitfire Audio. Co-founding Spitfire Audio with Paul Thomson, Henson…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Make Music From Maps With A Stranger Abroad",
+   "lien": "https://www.attackmagazine.com/news/make-music-from-maps-with-a-stranger-abroad/",
+   "date": "2026-12-02T13:04:34.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-Sound-Maps-_-Duets-2-1130x386.jpg",
+   "resume": "Dyski has opened sign-ups for Sound Maps | Duets, a free remote collaboration project that pairs musicians and sound artists in different parts of the world. Each pair receives a graphic score – a drawing to play from…",
+   "integral": true
+  },
   {
    "source": "midnightrebels",
    "titre": "James T. Russell Has Died and Every CDJ Owes Him a Nod",
@@ -15,17 +105,8 @@
    "titre": "SUPERBOOTH 27: Ticket Presales Are Live Now!",
    "lien": "https://www.gearnews.com/superbooth-rolling-report-news-synthesizer/",
    "date": "2026-12-01T18:07:53.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/05/superbooth-2027-teaser-com.jpg",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/05/superbooth-2027-teaser-com.jpg",
    "resume": "It only feels like yesterday when the synthesizer community, manufacturers and musicians descended upon FEZ in Berlin for SUPERBOOTH 2026, but here we are, coming up to the end of the year, and we are already preparing…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Moog Mariana, Infiltrator 2, and Klevgrand Tomofon up to 66% off: Plugin deals of the week",
-   "lien": "https://www.gearnews.com/moog-mariana-infiltrator-2-plugin-deals/",
-   "date": "2026-12-01T17:00:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/12/PluginDeals261201.jpg",
-   "resume": "Now that the dust has settled from all the Cyber Deals madness, let’s take a look at some actual deals! I kid, I kid. But still, there are plugin deals on the Moog Mariana , Moog’s amazing bass synth, and their…",
    "integral": true
   },
   {
@@ -38,48 +119,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Algoriddim djay Pro 6: Track Sense Breaks Songs Into Sections – And it’s Blisteringly Fast",
-   "lien": "https://www.gearnews.com/algoriddim-djay-pro-dj/",
-   "date": "2026-12-01T15:00:48.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2025/09/algoriddim-djay-pro-6-T.jpg",
-   "resume": "Version 6 of Algoriddim’s djay Pro arrives with a new feature called Track Sense, which analyzes and displays your music in sections like chorus, verse and drop. That plus Automix 2.0 and much more. All About Algoriddim…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "“Everything starts from the drums”: How Arthur Hnatek turns live drum jams into leftfield techno",
    "lien": "https://www.musicradar.com/music-tech/everything-starts-from-the-drums-how-arthur-hnatek-turns-live-drum-jams-into-leftfield-techno-using-ableton-hardware-samplers-and-self-trained-ai",
    "date": "2026-12-01T13:33:42.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/CrAw7QNNCv3nzccyXYp4hn-1920-80.jpg",
    "resume": "Arthur Hnatek didn’t produce his new Undertow EP. He performed it. That doesn’t mean it’s a live recording. Rather, as a lifelong drummer, he doesn’t see much of a difference between playing his primary instrument for…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Thomann’s Gift Guide 2026: What to Get A Musician For The Holidays",
-   "lien": "https://www.gearnews.com/thomanns-gift-guide-2026-deaks/",
-   "date": "2026-12-01T09:00:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/11/ThomannChristmasGifts.jpg",
-   "resume": "After the sale madness of Cyber Sale 2026 and Black Friday, there are still many of us looking for the perfect gift for a loved one. And if that loved one happens to be a musician, Thomann’s Gift Guide 2026 has…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "StageBox 2 Live Performance Tool Adds Audio Input and Track Playback",
-   "lien": "https://www.gearnews.com/tracktion-stagebox-studio/",
-   "date": "2026-12-01T00:51:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2025/04/stagebox2-T.jpg",
-   "resume": "Plugin host and setlist manager StageBox 2 levels up with audio input, audio track playback, a PDF viewer, and more. Is this the MainStage replacement you’ve been waiting for? All About StageBox StageBox 2 Is This Live…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Telepathic Instruments Orchid V Turns Any Controller Into an Orchid",
-   "lien": "https://www.gearnews.com/telepathic-instruments-orchid-synth/",
-   "date": "2026-12-01T00:23:00.000Z",
-   "image": "https://cdn.gearnews.com/wp-content/uploads/2026/05/telepathic-instruments-orchid-v-T.jpg",
-   "resume": "Telepathic Instruments Orchid V is a virtual recreation of the Orchid chord synth, with the full chord engine plus sound design now in plugin form. All About Telepathic Instruments Orchid Orchid V Orchid Gets a Limited…",
    "integral": true
   },
   {
@@ -200,15 +245,6 @@
    "integral": true
   },
   {
-   "source": "midnightrebels",
-   "titre": "“Endless” Shows How John Odin and Miss Luigi Turn Restraint Into Pull",
-   "lien": "https://midnightrebels.com/john-odin-miss-luigi-endless-review/",
-   "date": "2026-11-30T11:02:06.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/Remniqes-Iconic-Demonic-Finds-the-Club-Between-the-Runway-and-the-Pit.webp?fit=2400%2C1350&ssl=1",
-   "resume": "Most of our submissions come through email, and most of them read the same. Agencies and PR firms send blasts to dozens of sites at once, with little sign that anyone listened to the music. The ones that stand out open…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "Cyber Monday 2026: Last-minute deals for music producers, engineers, DJs and beatmakers",
    "lien": "https://musictech.com/news/gear/cyber-monday-deals-music-producers-dj-beatmaker/",
@@ -218,48 +254,12 @@
    "integral": true
   },
   {
-   "source": "musicradar",
-   "titre": "Someone call Taylor Swift and Damon Albarn, because there’s $100 off the Omnichord OM-108, a reboot of the ‘80s instrument you’ve heard on their records without even knowing it",
-   "lien": "https://www.musicradar.com/music-tech/synths/someone-call-taylor-swift-and-damon-albarn-because-theres-usd100-off-the-omnichord-om-108-a-reboot-of-the-80s-instrument-youve-heard-on-their-records-without-even-knowing-it",
-   "date": "2026-11-29T18:18:26.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/o2BjzNVg6Lo9twaEovL7m7-1920-80.jpg",
-   "resume": "Released in 1981, the Suzuki Omnichord is one of those kitsch old electronic musical instruments that could easily have slipped into obscurity. However, it was given a fresh lease of life when Damon Albarn confirmed…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Ableton Move might be the best entry point into becoming an electronic musician – and it's temptingly cheap",
-   "lien": "https://www.musicradar.com/music-tech/i-think-ableton-move-might-be-the-best-entry-point-into-becoming-an-electronic-musician-and-if-youre-quick-you-can-get-it-at-the-cheapest-price-yet",
-   "date": "2026-11-29T16:35:11.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/qqQP7oN3UBLWKyTJddvcu5-1920-80.jpg",
-   "resume": "We are living in a real golden age of accessible electronic music gear . There’s a real abundance of great hardware around right now that is not only affordable, but offers a shallow enough learning curve to act as a…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "Get 30% off the Soundcraft 24-channel desk from the studio behind the Sisters of Mercy and Shed Seven albums",
    "lien": "https://musictech.com/news/gear/get-30-off-a-soundcraft-24-channel-desk-from-the-studio-behind-the-sisters-of-mercy-and-shed-seven-albums/",
    "date": "2026-11-28T15:02:40.000Z",
    "image": "https://musictech.com/wp-content/uploads/2026/11/Soundcraft-mixing-desk-deal@2000x1500.jpg",
    "resume": "Black Friday deals usually involve the latest and greatest gear, but this one comes with some history. A 24-channel Soundcraft analogue mixing desk from RIC RAC Studios is now 30% off on Reverb , bringing it down from…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "Black Friday 2026: Our favourite Cyber Weekend deals on music gear, plugins, and DAWs",
-   "lien": "https://musictech.com/news/gear/best-black-friday-music-tech-deals/",
-   "date": "2026-11-28T15:00:17.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2024/11/black-friday-juno-hero@2000x1500.jpg",
-   "resume": "This November, all your favourite music gear brands are running discounts for Black Friday and Cyber Monday . And, well, every other day in November pretty much. As we’ve seen in previous years, the Black Friday sales…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "Save £2,500 on a piece of synth history with this genuine 1979 OB-X synth",
-   "lien": "https://musictech.com/news/gear/oberheim-ob-x-synth-black-friday-reverb-sale/",
-   "date": "2026-11-27T17:42:09.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/11/Oberheim-OB-X-on-Reverb.jpg",
-   "resume": "Oberheim ’s OB line is one of the most legendary series in synth history . Seriously – when the brand cooked up the OB-X8 , we gave it a massive 10/10 for once again pushing forward the potential of synths, setting a…",
    "integral": true
   },
   {
@@ -323,24 +323,6 @@
    "date": "2026-11-20T21:02:55.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-News-Feat-Images-MNTRA-1130x386.png",
    "resume": "A 3D spatial mixer and convolution reverb in one plug-in, with the processing handed to your GPU. Mntra Instruments has released Living Sky, a spatial mixing engine and reverb for music, film, games and immersive audio…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Dave Seaman",
-   "lien": "https://www.attackmagazine.com/features/top-tracks/dave-seaman-a-lifelong-obsession-with-synth-music/",
-   "date": "2026-11-17T20:18:12.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Top-Tracks-Feat-Image-Dave-Seaman-1130x386.png",
-   "resume": "What tracks get Dave Seaman moving? We asked him. Dave Seaman has been a fixture of dance music for close to 40 years. As one half of Brothers in Rhythm he co-wrote and produced Kylie Minogue's 'Confide in Me', the…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Detroit’s Filthiest – “The Music Industry Has Become A Spectacle”",
-   "lien": "https://www.attackmagazine.com/features/qa/detroits-filthiest-the-music-industry-has-become-a-spectacle/",
-   "date": "2026-11-16T12:27:12.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-QA-Feature-Images-Detroit-Filfiltish-1130x387.png",
-   "resume": "The Detroit ghettotech pioneer on overthinking, Record Time and why he’s still waiting for his dues, thirty years in. Detroit’s Filthiest is one of the original ghettotech pioneers. Born in Iraq and raised in Detroit…",
    "integral": true
   },
   {
