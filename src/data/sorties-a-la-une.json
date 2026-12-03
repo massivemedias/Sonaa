@@ -1,5 +1,5 @@
 {
- "labels": 2479,
+ "labels": 2484,
  "sorties": [
   {
    "titre": "All Ages",
@@ -152,6 +152,16 @@
    "slug": "monstercat"
   },
   {
+   "titre": "Distance in Static",
+   "artiste": "Bonobo",
+   "annee": 2026,
+   "image": "https://i.discogs.com/yoIJQtW0lJQIQ735sAAKBLZHDlFVW_wXhXT2_KvGgrc/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MDM3LTE3OTYwMTA1/NDUtNzYyNS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39191037",
+   "format": "2xLP, S/Edition, Obi",
+   "label": "Ninja Tune",
+   "slug": "ninja-tune"
+  },
+  {
    "titre": "Collabs 3000 2025 EP",
    "artiste": "Chris Liebing / Speedy J",
    "annee": 2025,
@@ -162,24 +172,14 @@
    "slug": "novamute"
   },
   {
-   "titre": "The Boss (Extended Mix)",
-   "artiste": "Elvis Guetta, James Brown",
+   "titre": "Music For Two Films About Water",
+   "artiste": "Liz Harris",
    "annee": 2026,
-   "image": "https://i.discogs.com/GBWQC5xdfi1qbcIfGLPjIJ-ltX-tjaES2_8U2Qrsrxw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTc2/MjM2LTE3OTQyMDU2/NDItMjE5MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38976236",
-   "format": "File, MP3, Single, 320",
-   "label": "Defected",
-   "slug": "defected"
-  },
-  {
-   "titre": "Torn",
-   "artiste": "Cobrah",
-   "annee": 2026,
-   "image": "https://i.discogs.com/hJPzsXg2XR-gvaPwR1qG2c9DfBFQkmMRj_mgxXD5ZzE/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTY5/MjEyLTE3ODU0MTE0/OTktMTI3Ni5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/37969212",
-   "format": "LP, Album, Ltd, Num, Bei",
-   "label": "Big Beat",
-   "slug": "big-beat"
+   "image": "https://i.discogs.com/iweheZuZOJZMQTkjNIY-iaVCR632QZxscOy_gGgcbU8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MTAzLTE3OTYwMTEz/NzktMTUzMy5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39191103",
+   "format": "2xFile, FLAC, Album, 24-",
+   "label": "Kranky",
+   "slug": "kranky"
   }
  ]
 }
