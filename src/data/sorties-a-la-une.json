@@ -1,5 +1,5 @@
 {
- "labels": 2484,
+ "labels": 2491,
  "sorties": [
   {
    "titre": "All Ages",
@@ -92,12 +92,12 @@
    "slug": ""
   },
   {
-   "titre": "Conscious",
-   "artiste": "Seba / Paradox",
+   "titre": "Third Person",
+   "artiste": "Third Person",
    "annee": 2026,
-   "image": "https://i.discogs.com/FYCuAtDAM3WGOwZfrL3FSpBpRoDxrWp-gIaIFGsGWHQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTUz/MTY4LTE3OTU5NTUx/MDQtMTE2My5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39153168",
-   "format": "12\"",
+   "image": "https://i.discogs.com/8klWUuwHCFpGRGczFaQeF58qIoZnXzit7gbQRq1wLkg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjIx/MTg0LTE3OTYzMDMw/MzgtMjM1OS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39221184",
+   "format": "8xFile, FLAC, Album, 16b",
    "label": "R & S Records",
    "slug": "r-et-s-records"
   },
@@ -142,11 +142,11 @@
    "slug": "vision-recordings"
   },
   {
-   "titre": "Talk (VIP)",
-   "artiste": "Fairlane & Bo Bruce",
+   "titre": "Forever",
+   "artiste": "Ghost.",
    "annee": 2026,
-   "image": "https://i.discogs.com/DcC6iIRpKZQoyDSyZc0xqfrUYndRT6_yMRkhYvf1F7k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTYw/NTU3LTE3OTU3MzM3/MDEtMjEwOS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39160557",
+   "image": "https://i.discogs.com/gyyB9EKsGOyMZCcdMMezYTBd2C6bNXFxAY4zu9ZZMow/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI0/NzEyLTE3OTYzMjUw/OTEtNDc5MC5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39224712",
    "format": "File, MP3, Single, 320",
    "label": "Monstercat",
    "slug": "monstercat"
