@@ -1,6 +1,51 @@
 {
- "fait": "2026-12-04T13:27:43.271Z",
+ "fait": "2026-12-05T07:59:56.520Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "ASM Hydrasynth Deluxe Oxygène 50th Anniversary Edition: Breathe it in",
+   "lien": "https://www.gearnews.com/asm-hydrasynth-deluxe-oxygene-synth/",
+   "date": "2026-12-04T21:06:57.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/asm-hydrasynth-deluxe-special-edition-T.jpg",
+   "resume": "Celebrate half a century of Jean-Michel Jarre’s groundbreaking album with the Hydrasynth Deluxe Oxygène 50th Anniversary Edition featuring original sounds recreated from the album. Limited to 300 units worldwide! ASM…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Motorola Synths: These Gorgeous Classic Synthesizers Are All Powered by the Same DSP Chips",
+   "lien": "https://www.gearnews.com/motorola-synths/",
+   "date": "2026-12-04T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2024/12/motorola-synths-teaser.jpg",
+   "resume": "Some of the best-sounding digital synths of the 1990s and 2000s all feature chips from the same manufacturer. These are the Motorola synths – and some are still being made today. All About Motorola Synths Clavia Nord…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Headliner’s budget-friendly R2 and R4 rotary mixers just got a glow up",
+   "lien": "https://musictech.com/news/gear/headliners-budget-friendly-r2-and-r4-rotary-mixers-just-got-a-glow-up/",
+   "date": "2026-12-04T16:49:43.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/headliner-r2-mk2-thomann@2000x1500.jpg",
+   "resume": "Headliner has revealed Mark II versions of its R2 and R4 analogue rotary DJ mixers, with upgraded filters, switchable phono/line inputs and darker wooden side panels. Rotary mixers have a reputation for being expensive…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Kenny Beats on producing Geese’s Getting Killed: “That record broke a lot of my gear”",
+   "lien": "https://musictech.com/news/music/kenny-beats-on-producing-geese-getting-killed/",
+   "date": "2026-12-04T16:13:56.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/kenny-beats-newhero-even-tetreault@2000x1500.jpg",
+   "resume": "Kenneth Blume, FKA Kenny Beats , has been reflecting on what it was really like to produce the highly praised Getting Killed album from Brooklyn-based rock band Geese. Blume’s Steve Albini -esque work on the record…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "Jeff Mills Says Techno Is Still Intact After 30 Years",
+   "lien": "https://midnightrebels.com/jeff-mills-techno-still-intact/",
+   "date": "2026-12-04T16:10:50.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
+   "resume": "Jeff Mills toured for a year with about 200 records in his bag, many of them the same copies he played at the Liquid Room in Tokyo in 1995. At the end of it, he wrote to his fans on Instagram that techno is “all still…",
+   "integral": true
+  },
   {
    "source": "musicradar",
    "titre": "Pliavo looks like a more playable kind of fold-up mini piano and MIDI keyboard, but there’s still a catch",
@@ -38,30 +83,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "How to Read a Dance Floor: 6 Tips to Keep The Crowd Engaged",
-   "lien": "https://www.gearnews.com/how-to-read-a-dance-floor-dj-1/",
-   "date": "2026-12-03T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2025/05/how-to-read-a-dance-floor-T.jpg",
-   "resume": "One of the most difficult DJ skills to learn is how to read a dance floor. Here are six tips to make sure you never clear out the club. How to Read a Dance Floor Read a Dance Floor Feel the Vibe Watch the Crowd Know…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Rockstar Games could have paid up to $16 million to license music for GTA VI",
    "lien": "https://www.musicradar.com/music-industry/rockstar-games-could-have-paid-up-to-usd16-million-to-license-music-for-gta-vi",
    "date": "2026-12-03T17:42:48.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/EVWpEMqJ8Kc7GwMogp5Df5-1920-80.jpg",
    "resume": "A new report has revealed how much Rockstar Games paid to license all the music on Grand Theft Auto VI’s in-game radio stations. And it’s a lot – between $11 million and $16 million. That’s according to a new report…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Bits Happen, Build Your Own Analog Reverb, Launchkey and FLkey Updates: Synth Journal",
-   "lien": "https://www.gearnews.com/bits-happen-synth-journal/",
-   "date": "2026-12-03T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/bits-happen-synth-journal-12-03-26.jpg",
-   "resume": "This week in Synth Journal, we explore ‘Bits Happen’, ALM’s exciting new hybrid wavetable VCO for Eurorack. Also: Build an analog reverb with Erica Synths and Moritz Klein and treat your Launchkey or FLkey to new arp…",
    "integral": true
   },
   {
@@ -107,24 +134,6 @@
    "date": "2026-12-03T12:30:52.000Z",
    "image": "https://musictech.com/wp-content/uploads/2026/11/telepathic-hero-new@2000x1500.jpg",
    "resume": "Every week, we round up the most exciting new plugin releases — from virtual instruments and creative effects to mixing tools and workflow upgrades. There are tons of plugins released every week, both free and paid, so…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Headliner R4 Mark2 and R2 Mark2: Affordable Rotary DJ Mixers",
-   "lien": "https://www.gearnews.com/headliner-r4-r2-dj/",
-   "date": "2026-12-03T10:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/headliner-r2-mark2-ft.jpg",
-   "resume": "The new Headliner R4 and R2 DJ mixers offer upgrades and refinements to the internal circuitry and I/O, while keeping the same classic feel. While the dimensions and controls remain the same, the Mark2 editions of the…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "You’re Not Underground, You Just Like Looking Underground",
-   "lien": "https://midnightrebels.com/not-underground-just-looking-underground/",
-   "date": "2026-12-02T17:41:31.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/dance-music-business-featured.webp?fit=2000%2C1333&ssl=1",
-   "resume": "All black outfit. Location sent two hours before doors. A sticker over your phone camera, a lineup with names nobody can search, and a story posted the next morning that says “you had to be there.” “You’re not…",
    "integral": true
   },
   {
@@ -236,39 +245,12 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "Cyber Monday: The best deals we’ve found at Sweetwater for producers and DJs (so far)",
-   "lien": "https://musictech.com/guides/buyers-guide/black-friday-cyber-monday-sweetwater-deals/",
-   "date": "2026-11-30T14:20:36.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2024/11/gift-guide-hero@2000x1500.jpg",
-   "resume": "It’s Cyber Monday, and Sweetwater is still offering hundreds of deals on many of its instruments, studio and software ranges. In some cases, you can find half-price or even better deals on some surprising gear, as well…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Dreadbox has discontinued Nymphes – if you’re quick you can bag an analogue poly for less than $400",
    "lien": "https://www.musicradar.com/music-tech/synths/dreadbox-has-just-discontinued-its-analogue-polysynth-nymphes-if-youre-quick-you-can-bag-one-of-the-last-ones-for-less-than-usd400",
    "date": "2026-11-30T14:11:09.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/92qNSJRm4D5YRp7F6Znp8D-1920-80.jpg",
    "resume": "It’s an age-old marketing trick to claim that a discounted deal is your ‘last chance’ to score a bargain, but this offer on Dreadbox’s desktop analogue synth Nymphes has an air of genuine finality to it, seeing as the…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "Cyber Monday 2026: Last-minute deals for music producers, engineers, DJs and beatmakers",
-   "lien": "https://musictech.com/news/gear/cyber-monday-deals-music-producers-dj-beatmaker/",
-   "date": "2026-11-30T09:18:48.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2023/11/matrix-pad-cyber-monday-simon-vinall@2000x1500.jpg",
-   "resume": "Black Friday has passed, but it’s Cyber Monday today, and tons of audio gear brands are still offering huge discounts across plugins, microphones, headphones, DJ gear and more. To help you navigate through the sea of…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "Get 30% off the Soundcraft 24-channel desk from the studio behind the Sisters of Mercy and Shed Seven albums",
-   "lien": "https://musictech.com/news/gear/get-30-off-a-soundcraft-24-channel-desk-from-the-studio-behind-the-sisters-of-mercy-and-shed-seven-albums/",
-   "date": "2026-11-28T15:02:40.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/11/Soundcraft-mixing-desk-deal@2000x1500.jpg",
-   "resume": "Black Friday deals usually involve the latest and greatest gear, but this one comes with some history. A 24-channel Soundcraft analogue mixing desk from RIC RAC Studios is now 30% off on Reverb , bringing it down from…",
    "integral": true
   },
   {
