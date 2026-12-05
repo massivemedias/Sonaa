@@ -1,6 +1,33 @@
 {
- "fait": "2026-12-05T07:59:56.520Z",
+ "fait": "2026-12-05T20:40:43.149Z",
  "articles": [
+  {
+   "source": "midnightrebels",
+   "titre": "Justice Say Daft Punk Made Their Music and David Guetta Made Daft Punk",
+   "lien": "https://midnightrebels.com/justice-daft-punk-david-guetta-ghost-producer/",
+   "date": "2026-12-05T18:51:55.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
+   "resume": "Justice once told a Finnish TV interviewer that they did not make their own music. Daft Punk did. Years later, asked who writes their songs now that Daft Punk have split, they had a new answer ready: David Guetta. Both…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "FPGA Oscillators: The Speed of Sound",
+   "lien": "https://www.gearnews.com/fpga-oscillators-synth/",
+   "date": "2026-12-05T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/fpga-oscillators-T.jpg",
+   "resume": "Curious about how FPGA oscillators are different from other digital ones? Take a deep dive with us as we find out how speed very much affects sound. All About FPGA Oscillators FPGA Oscillators What Are FPGA Oscillators?…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "James Hype Breaks a World Record by Mixing 1,000 Tracks in Two Hours",
+   "lien": "https://midnightrebels.com/james-hype-1000-tracks-two-hours/",
+   "date": "2026-12-05T08:13:13.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
+   "resume": "James Hype stood inside a ring of 16 CDJs and four mixers on December 4 and tried to play 1,000 tracks in two hours. Reports after the stream say he finished it . His team calls it a world record, but no record body has…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "ASM Hydrasynth Deluxe Oxygène 50th Anniversary Edition: Breathe it in",
@@ -56,15 +83,6 @@
    "integral": true
   },
   {
-   "source": "midnightrebels",
-   "titre": "Why Fred again.. and Brian Eno Keep Making Music for a Cause",
-   "lien": "https://midnightrebels.com/fred-again-brian-eno-together-for-palestine/",
-   "date": "2026-12-04T11:25:00.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/11/2026-11-29-pasted-photo-featured.webp?fit=1920%2C1080&ssl=1",
-   "resume": "On December 3, Fred again.. and Brian Eno released an hour-long live session called “IRL011, together for palestine” . They recorded it on November 9 at Eno’s London studio, and the proceeds go to the Together for…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Missed Black Friday? Universal Audio’s Holiday Sale still has over 80% off UAD plugins",
    "lien": "https://www.musicradar.com/music-tech/plugins/universal-audio-holiday-sale-2026",
@@ -74,30 +92,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Isla Electronics VANIX: The AN1x Returns!",
-   "lien": "https://www.gearnews.com/isla-electronics-vanix-the-an1x-returns/",
-   "date": "2026-12-03T20:37:53.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/VANIX_1.jpg",
-   "resume": "Hot on the heels of ASYX comes VANIX, a software emulation of Yamaha’s first Virtual Analog synthesizer, the AN1x. Does it hit the spot? A VA Classic Returns As I recently mentioned in my article about the first wave of…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Rockstar Games could have paid up to $16 million to license music for GTA VI",
    "lien": "https://www.musicradar.com/music-industry/rockstar-games-could-have-paid-up-to-usd16-million-to-license-music-for-gta-vi",
    "date": "2026-12-03T17:42:48.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/EVWpEMqJ8Kc7GwMogp5Df5-1920-80.jpg",
    "resume": "A new report has revealed how much Rockstar Games paid to license all the music on Grand Theft Auto VI’s in-game radio stations. And it’s a lot – between $11 million and $16 million. That’s according to a new report…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Ukraine Is Using DJing to Rebuild Lives, and Other Scenes Can Learn From It",
-   "lien": "https://midnightrebels.com/ukraine-enterdj-dj-courses-war-affected/",
-   "date": "2026-12-03T16:34:47.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/enterdj-class-body.webp?resize=700%2C823&ssl=1",
-   "resume": "On November 21, drum ‘n’ bass DJ Tonika started teaching a new five-session course for EnterDJ, a programme that brings DJ classes to people whose lives have been upended by the war in Ukraine. More than 200 people have…",
    "integral": true
   },
   {
