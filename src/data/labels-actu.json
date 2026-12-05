@@ -3898,7 +3898,7 @@
     "titre": "Enemy",
     "artiste": "Control",
     "annee": 2026,
-    "image": null,
+    "image": "https://i.discogs.com/Glc5ptwo2DfR2tixtR8oxXyXA4W5ODK_LjAljug08N0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjA2/Njk0LTE3OTY0OTIy/ODYtMzAyMi5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39206694",
     "format": "6xFile, MP3, Album, 320"
    },
@@ -74795,6 +74795,14 @@
  "vega-records": {
   "recentes": [
    {
+    "titre": "Love From The Sun / People Make The World Go Round",
+    "artiste": "Louie Vega & Elements Of Life",
+    "annee": 2026,
+    "image": "https://i.discogs.com/fzvQ1JN9yaZCbO2MGI65W4JSq6m6kBanmVOeKZBuaZQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjM4/MzUzLTE3OTY0NTk5/MzMtMzU1My5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39238353",
+    "format": "12\", Ltd"
+   },
+   {
     "titre": "Soar",
     "artiste": "Elements Of Life Featuring  Lisa Fischer",
     "annee": 2026,
@@ -74825,14 +74833,6 @@
     "image": "https://i.discogs.com/yaIzAbWj6qG_Q8a0wevjxvykeFyLIQZG2_KoukT75ao/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTU5/NTc5LTE3OTA2OTA3/NjctMTMxNy5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38559579",
     "format": "12\", 180"
-   },
-   {
-    "titre": "Can't Let You Go (Remixes)",
-    "artiste": "Loleatta Holloway",
-    "annee": 2026,
-    "image": "https://i.discogs.com/T9VTBKy6T5TZnqxXnneuII1J2LZBFaLFJ1DxZWlu-Io/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MTA3/NDA0LTE3ODYzNTAz/NzAtNjMzNS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38107404",
-    "format": "5xFile, MP3, 320"
    }
   ],
   "recentesLe": "2026-12-05"
