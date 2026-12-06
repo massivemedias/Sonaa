@@ -181,6 +181,22 @@ chaque fiche club/salle.
 
 ---
 
+## INSTAGRAM DES LIEUX ET COMPTE @sonaa.ca (5 déc 2026, branche `claude/project-thread-caucvz`)
+
+- Beaucoup de soirées ne sont annoncées que sur Instagram. Mika crée le compte **@sonaa.ca**
+  (courriel `bonjour@sonaa.ca`, redirigé vers son Gmail par la redirection de courriel WHC du
+  domaine) pour suivre les clubs, salles et festivals des 20 villes.
+- `npm run moissonner:instagram` lit le site officiel de chaque lieu des 20 villes et écrit
+  `src/data/instagram-lieux.json` (id du lieu vers identifiant) et `docs/instagram-a-suivre.md`
+  (liste à suivre, Montréal d'abord, une cinquantaine de comptes par jour). Les sites des lieux
+  sont injoignables depuis le cloud : la première passe tourne sur le Mac, les suivantes dans
+  `refresh.yml` avec la case lieux.
+- Fiches de l'atlas : lien Instagram à côté du site officiel (`src/lib/instagram-lieux.ts`) ; le
+  lien du site s'appelle « Instagram » quand le site officiel est déjà la page Instagram.
+- Plus tard : une passe Chrome qui lit le fil de @sonaa.ca pour en tirer les soirées.
+
+---
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -209,6 +225,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 5 déc 2026, Claude Code : lien Instagram sur les fiches de lieux, moisson `moissonner:instagram` et liste `docs/instagram-a-suivre.md` pour le compte @sonaa.ca. Sur `claude/project-thread-caucvz`, à publier.
 - 2 déc 2026, Claude Code : refresh, case Calendrier (Ticketmaster, Lepointdevente, salles de Montréal) et coût estimé en jetons avec bouton Accepter ; consommation réelle écrite dans la PR. Worker à redéployer.
 - 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).
 - 28 nov 2026, Claude Code : accueil mobile, le haut du titre « Ce soir, » ne passe plus sous la barre fixe sur iPhone (le retrait lit la zone de sécurité iOS). Publié.

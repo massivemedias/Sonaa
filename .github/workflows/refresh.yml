@@ -10,7 +10,8 @@
 #   - artistes   : ceux du calendrier, des sets et des recherches manquees ;
 #   - festivals  : la prochaine edition d'un lot de festivals (posee), et les
 #                  festivals absents (proposes), par recherche web ;
-#   - lieux      : les clubs et espaces de Montreal absents (proposes) ;
+#   - lieux      : les clubs et espaces de Montreal absents (proposes), et
+#                  le compte Instagram des lieux des 20 villes (pose) ;
 #   - styles     : les styles absents de l'atlas (proposes) ;
 #   - calendrier : les soirees des billetteries, versees en base (pas de PR).
 #
@@ -124,6 +125,15 @@ jobs:
         continue-on-error: true
         run: npm run ingerer:salles-mtl
 
+      # ── L'Instagram des lieux (5 decembre 2026) ──────────────────────
+      # Gratuit : lit le site officiel des lieux des 20 villes dont le compte
+      # n'est pas encore connu. Ecrit src/data/instagram-lieux.json et la
+      # liste a suivre avec @sonaa.ca, docs/instagram-a-suivre.md.
+      - name: Instagram des lieux
+        if: contains(env.PARTIES, 'lieux')
+        continue-on-error: true
+        run: npm run moissonner:instagram
+
       # ── Festivals, lieux et styles : la recherche web ────────────────
       - name: Recherche (festivals, lieux, styles)
         continue-on-error: true
@@ -134,7 +144,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A src/data docs/refresh
+          git add -A src/data docs/refresh docs/instagram-a-suivre.md
           if git diff --cached --quiet; then
             echo "Rien de neuf."
             echo "### Rien de neuf" >> "$GITHUB_STEP_SUMMARY"

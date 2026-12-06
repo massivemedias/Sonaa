@@ -1302,6 +1302,8 @@ interface Dictionnaire {
   /** Dates de la prochaine edition annoncee, jours ISO AAAA-MM-JJ. */
   readonly lieuProchaineEdition: (debut: string, fin: string) => string;
   readonly lieuSiteOfficiel: string;
+  /** Le compte Instagram du lieu, a cote de son site. */
+  readonly lieuInstagram: string;
   readonly lieuVoirCalendrierVille: (ville: string) => string;
   readonly lieuCentrerCarte: string;
   /** La carte en plein ecran au telephone, et le retour. */
@@ -2556,6 +2558,7 @@ const FR: Dictionnaire = {
   lieuDepuis: (annee) => `Depuis ${annee}`,
   lieuProchaineEdition: (debut, fin) => `Prochaine édition : ${plageDeJours(debut, fin, 'fr-CA')}`,
   lieuSiteOfficiel: 'Site officiel',
+  lieuInstagram: 'Instagram',
   lieuVoirCalendrierVille: (ville) => `Soirées à ${ville}`,
   lieuCentrerCarte: 'Voir sur la carte',
   lieuAgrandirCarte: 'Plein écran',
@@ -3779,6 +3782,7 @@ const EN: Dictionnaire = {
   lieuDepuis: (annee) => `Since ${annee}`,
   lieuProchaineEdition: (debut, fin) => `Next edition: ${plageDeJours(debut, fin, 'en-CA')}`,
   lieuSiteOfficiel: 'Official website',
+  lieuInstagram: 'Instagram',
   lieuVoirCalendrierVille: (ville) => `Nights in ${ville}`,
   lieuCentrerCarte: 'Show on map',
   lieuAgrandirCarte: 'Full screen',
