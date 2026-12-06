@@ -29,7 +29,6 @@ import { basculerPublication, mmss, supprimerSet, urlPochette } from '../lib/set
 import { toutesLesSoireesManuelles } from '../lib/soirees-manuelles.ts';
 import { toutesLesVilles } from '../lib/villes.ts';
 import { langue, t } from '../langue/langue.ts';
-import { ScansModeration } from '../reconnaitre/ScansModeration.tsx';
 import { StatsSite } from './Statistiques.tsx';
 import './credits.css';
 import './sets.css';
@@ -39,7 +38,7 @@ import './admin.css';
    des affiches de rythme et l'index des labels. */
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
-type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'scans' | 'refresh' | 'nouveautes' | 'annonces';
+type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces';
 
 const lireOnglet = (): Onglet => {
   const h = window.location.hash;
@@ -49,7 +48,6 @@ const lireOnglet = (): Onglet => {
   if (h.startsWith('#/admin/reel')) return 'reel';
   if (h.startsWith('#/admin/commentaires')) return 'commentaires';
   if (h.startsWith('#/admin/artistes')) return 'artistes';
-  if (h.startsWith('#/admin/scans')) return 'scans';
   if (h.startsWith('#/admin/stats')) return 'stats';
   if (h.startsWith('#/admin/refresh')) return 'refresh';
   if (h.startsWith('#/admin/nouveautes')) return 'nouveautes';
@@ -77,9 +75,6 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   { id: 'reel', label: () => t.adminReel },
   { id: 'commentaires', label: () => t.adminCommentaires },
   { id: 'artistes', label: () => t.adminArtistes },
-  /* LES SCANS DU MICRO : la moderation des morceaux entendus, reservee a
-     l'adresse qui edite le site. Voir reconnaitre/ScansModeration.tsx. */
-  { id: 'scans', label: () => t.scansTitre },
 ];
 
 const quand = (iso: string | null): string => {
@@ -133,7 +128,7 @@ export function AdminPage() {
         ) : (
           <div className="admin-corps">
             <nav className="pf-menu admin-menu" aria-label={t.adminTitre}>
-              {ONGLETS.filter((o) => o.id !== 'scans' || session?.user.email === 'mauditemachine@gmail.com').map((o) => (
+              {ONGLETS.map((o) => (
                 <a
                   key={o.id}
                   href={o.id === 'membres' ? '#/admin' : `#/admin/${o.id}`}
@@ -160,7 +155,6 @@ export function AdminPage() {
               )}
               {onglet === 'commentaires' && <CommentsModeration />}
               {onglet === 'artistes' && <Artistes />}
-              {onglet === 'scans' && session?.user.email === 'mauditemachine@gmail.com' && <ScansModeration />}
             </div>
           </div>
         )}

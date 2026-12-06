@@ -1,4 +1,4 @@
-/* LES ENCARTS VENDUS EN DIRECT. Voir docs/adr/ADR-127-encarts-vendus-en-direct.md.
+/* LES ENCARTS VENDUS EN DIRECT. Voir docs/adr/ADR-128-encarts-vendus-en-direct.md.
  *
  * Mika, le 30 novembre 2026 : « si Moog Audio le magasin lance une pub, faut
  * que je puisse la voir dans des encarts de sonaa.ca ». ADR-111 avait ecarte

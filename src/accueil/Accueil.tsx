@@ -14,7 +14,6 @@
  *   10 octobre 2026, Mika : « j'aime pas la presentation de la premiere
  *   page, il faut quelque chose de plus attrayant »),
  *   les prochaines soirees de la ville,
- *   Track ID, un grand bouton qui ecoute sur place,
  *   les styles : les 219 noms qui defilent, puis les familles en pochettes,
  *   les dernieres sorties des labels,
  *   les news,
@@ -23,7 +22,7 @@
  * RIEN N'EST INVENTE POUR FAIRE JOLI : chaque bloc lit les memes donnees que
  * la page qu'il annonce, et un bloc qui n'a rien a montrer ne s'affiche pas. */
 
-import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { Apparition } from '../design/mouvement.tsx';
@@ -33,7 +32,6 @@ import { langue, t } from '../langue/langue.ts';
 import { ImageDeSoiree } from '../atlas/AfficheGeneree.tsx';
 import { dateCourte, heureInsecable, quandEnLettres } from '../lib/date-soiree.ts';
 import { heureLocale } from '../lib/villes.ts';
-import { BoutonTrack } from '../reconnaitre/BoutonTrack.tsx';
 import { setsPublics, urlPochette, type SetDJ } from '../lib/sets.ts';
 import { SOURCES } from '../data/news-sources.ts';
 import A_LA_UNE from '../data/sorties-a-la-une.json';
@@ -45,7 +43,6 @@ import '../atlas/calendrier.css';
 import './accueil.css';
 import { Encart } from '../atlas/Encart.tsx';
 
-const Reconnaissance = lazy(() => import('../reconnaitre/Reconnaissance.tsx').then((m) => ({ default: m.Reconnaissance })));
 
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
 const NOMBRE = new Intl.NumberFormat(LOCALE);
@@ -109,7 +106,6 @@ export function Accueil() {
   }, []);
 
   const { ville, soirees, nVilles, sansVille } = useSoireesAVenir(10);
-  const [ecoute, setEcoute] = useState(false);
   const [news, setNews] = useState<readonly ArticleNews[]>([]);
   const [mixtapes, setMixtapes] = useState<readonly SetDJ[]>([]);
 
@@ -172,7 +168,6 @@ export function Accueil() {
                 { href: '#/labels', nom: t.navLabels, detail: t.accueilPorteLabels(NOMBRE.format(nLabels)) },
                 { href: '#/clubs', nom: t.accueilPorteAtlasNom, detail: t.accueilPorteAtlas(nVilles) },
                 { href: '#/mixtapes', nom: t.lesMixtapes, detail: t.accueilPorteMixtapes },
-                { href: '#ac-trackid', nom: t.trackId, detail: t.accueilPorteTrackId },
               ].map((p, i) => (
                 <li key={p.href} style={{ ['--rang' as string]: i }}>
                   <a className="ac-porte-lien" href={p.href}>
@@ -311,31 +306,6 @@ export function Accueil() {
             </ul>
           </Section>
         )}
-        {/* ═══ TRACK ID ═══ Une bande a part, plus sombre que la page : la
-            question en grand a gauche, le bouton de Track ID a droite (le
-            meme que sur Styles, en plus grand). Il remplace le grand rond au
-            micro du 10 octobre, que Mika a trouve laid le jour meme. */}
-        <section className="ac-ecoute" id="ac-trackid" aria-labelledby="ac-trackid-titre">
-          <div className="ac-ecoute-dedans">
-            <div className="ac-ecoute-mots">
-              <h2 className="ac-ecoute-titre" id="ac-trackid-titre">
-                {t.accueilTrackIdTitre}
-              </h2>
-              <p className="ac-ecoute-sous">{t.accueilTrackIdSous}</p>
-            </div>
-            <div className="ac-ecoute-bouton">
-              <BoutonTrack onClick={() => setEcoute((x) => !x)} ouvert={ecoute} />
-            </div>
-          </div>
-          {ecoute && (
-            <div className="ac-ecoute-resultat">
-              <Suspense fallback={null}>
-                <Reconnaissance enLigne demarrer />
-              </Suspense>
-            </div>
-          )}
-        </section>
-
         {/* ═══ LES NEWS ═══ Les cinq dernieres, la premiere en grand ; le titre ouvre l'article dans
             la page News, comme la-bas. */}
         {news.length > 0 && (

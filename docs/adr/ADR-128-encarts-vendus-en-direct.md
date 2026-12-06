@@ -1,4 +1,4 @@
-# ADR-127 : des encarts vendus en direct, ciblés par la page
+# ADR-128 : des encarts vendus en direct, ciblés par la page
 
 Date : 30 novembre 2026. Statut : accepté.
 

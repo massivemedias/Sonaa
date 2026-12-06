@@ -16,9 +16,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { t } from '../langue/langue.ts';
 import { BadgePanier } from '../marchand/BadgePanier.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
-import { faMicrophone } from '@fortawesome/free-solid-svg-icons';
-import { FaIcon } from './FaIcon.tsx';
-import { ADRESSE_ECOUTER } from '../reconnaitre/adresses.ts';
 import './site-nav.css';
 
 type SiteCourant =
@@ -27,7 +24,6 @@ type SiteCourant =
   | 'clubs'
   | 'mixtapes'
   | 'tracks'
-  | 'reconnaitre'
   | 'panier'
   | 'legal'
   | 'chronologie'
@@ -76,29 +72,6 @@ const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
   ...(MARCHAND_ACTIF ? [{ href: '#/tracks', id: 'tracks' as const, label: t.lesTracks }] : []),
 ];
 
-/* ═══ LA RECONNAISSANCE REVIENT DANS LE MENU, MAIS PAS COMME UNE PORTE ═══
- *
- * Elle y a ete du 19 au 21 septembre 2026, entre Mixtapes et Tracks, au meme
- * rang que les sections qui portent du contenu, et elle en etait sortie pour
- * cette raison : ce n'est pas une section, c'est un geste.
- *
- * Mika, le 30 septembre 2026 : « je voudrais le bouton dans le menu aussi,
- * mobile ou desktop, et qu'il se dissocie du reste pour attirer le regard ».
- * Elle revient donc en GESTE et non en porte : une pilule d'accent avec son
- * micro, a part des mots, qui lance l'ecoute en arrivant
- * (#/reconnaitre/ecouter). Sous 1180 px la pilule ne garde que le micro,
- * pour que la rangee tienne a cote du compte. Voir site-nav.css. */
-function BoutonTrackNav() {
-  return (
-    <a className="sitenav-track" href={ADRESSE_ECOUTER} title={t.trackId} aria-label={t.trackId}>
-      <FaIcon icon={faMicrophone} className="sitenav-track-icone" />
-      <span className="sitenav-track-mot" aria-hidden="true">
-        {t.trackId}
-      </span>
-    </a>
-  );
-}
-
 /* CE QUI APPARTIENT AU VISITEUR, apres le separateur : son panier, son
    compte. « A propos » a quitte la rangee en meme temps que les icones : a
    sept mots la ligne est pleine, et cette page se rejoint depuis le pied,
@@ -131,7 +104,6 @@ export function courantDuSite(hash: string): SiteCourant {
   if (hash.startsWith('#/mixtapes')) return 'mixtapes';
   if (hash.startsWith('#/sets')) return 'mixtapes';
   if (hash.startsWith('#/tracks')) return 'tracks';
-  if (hash.startsWith('#/reconnaitre')) return 'reconnaitre';
   if (hash.startsWith('#/panier')) return 'panier';
   if (hash.startsWith('#/conditions')) return 'legal';
   if (hash.startsWith('#/confidentialite')) return 'legal';
@@ -201,7 +173,6 @@ export function SiteNav({ variant, extra }: Props) {
       <span className="sitenav-groupe">
         {VUES.map(lien)}
       </span>
-      {variant === 'overlay' && <BoutonTrackNav />}
       <span className="sitenav-sep" aria-hidden="true">
         ·
       </span>

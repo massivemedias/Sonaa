@@ -1,5 +1,5 @@
 /* UN ENCART, la ou la page parle deja de ce qu'il vend. Voir lib/encarts.ts
- * et docs/adr/ADR-127-encarts-vendus-en-direct.md.
+ * et docs/adr/ADR-128-encarts-vendus-en-direct.md.
  *
  * PAS DE BOITE. L'encart est pose sur le fond, sous un filet, comme le reste
  * de l'affiche (ADR-125) : une mention en petites capitales, l'image de

@@ -1,5 +1,5 @@
 -- LES ENCARTS VENDUS EN DIRECT (30 novembre 2026). Voir
--- docs/adr/ADR-127-encarts-vendus-en-direct.md et src/lib/encarts.ts.
+-- docs/adr/ADR-128-encarts-vendus-en-direct.md et src/lib/encarts.ts.
 --
 -- Trois choses :
 --   1. les compteurs d'un encart, des totaux par jour, par encart et par

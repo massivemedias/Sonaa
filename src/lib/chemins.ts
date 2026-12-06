@@ -110,7 +110,6 @@ export function hashDuChemin(chemin: string): string | null {
   if (mixtape) return `#/mixtapes/${mixtape[1]}`;
   if (c === '/mixtapes/' || c === '/sons/') return '#/mixtapes';
   if (c === '/tracks/') return '#/tracks';
-  if (c === '/reconnaitre/') return '#/reconnaitre';
   if (c === '/panier/') return '#/panier';
   if (c === '/conditions/') return '#/conditions';
   if (c === '/confidentialite/') return '#/confidentialite';
@@ -162,7 +161,7 @@ export function cheminDuHash(hash: string): string {
     const ville = new URLSearchParams(hash.split('?')[1] ?? '').get('city');
     if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `/clubs/${ville}/`;
   }
-  const simple = base.match(/^#\/(news|tracks|reconnaitre|panier|conditions|confidentialite|mentions|annoncer|clubs)(?:\/|$)/);
+  const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|clubs)(?:\/|$)/);
   if (simple) return `/${simple[1]}/`;
   return '/';
 }

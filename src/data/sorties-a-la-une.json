@@ -1,5 +1,5 @@
 {
- "labels": 2472,
+ "labels": 2496,
  "sorties": [
   {
    "titre": "All Ages",
@@ -12,12 +12,12 @@
    "slug": "warp-records"
   },
   {
-   "titre": "Live In Kraków - Ltd. Fan Box [FSK 16]",
-   "artiste": "Till Lindemann",
+   "titre": "I Am Your Darkness",
+   "artiste": "Suicide Commando",
    "annee": 2026,
-   "image": "https://i.discogs.com/VQ_DCdL9tEy_FIgGLNfhBGSKB9tos79q4oIDkzGExms/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTk3/NDU3LTE3OTA5NzAy/NDgtMzMwOS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38597457",
-   "format": "Blu-ray, Album + CD, Album + Box, Album, Ltd, 25x",
+   "image": "https://i.discogs.com/y7BXid-kG1DNJCGDV60Gbr22tYEkQcTHzUCksG7m6zA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI5/MTQ5LTE3OTYzNzcz/NTAtODk2MS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39229149",
+   "format": "5xFile, FLAC, Single, 16-",
    "label": "Out Of Line",
    "slug": "out-of-line"
   },
@@ -52,12 +52,12 @@
    "slug": "metropolis"
   },
   {
-   "titre": "Gauze",
-   "artiste": "Bae Bae",
+   "titre": "When The Sandbox Has No Edge",
+   "artiste": "Saint Abdullah & Eomac",
    "annee": 2026,
-   "image": "https://i.discogs.com/JtiHC9-g-oed5AU7iJT2DpjR3TlmEB3fA2SY_wprJMI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDk0/OTM4LTE3OTUxNzI5/NTAtNDM5MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39094938",
-   "format": "6xFile, FLAC, EP, 24-",
+   "image": "https://i.discogs.com/Wnf9D_a7V6mlN1_hC6x73aVbGO1fxsN8RsS4Pb7Av8o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTU4/Mzk0LTE3OTU3MTky/NTMtNDk4Ni5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39158394",
+   "format": "LP, Album",
    "label": "Planet Mu",
    "slug": "planet-mu"
   },
@@ -92,12 +92,12 @@
    "slug": ""
   },
   {
-   "titre": "Conscious",
-   "artiste": "Seba / Paradox",
+   "titre": "Third Person",
+   "artiste": "Third Person",
    "annee": 2026,
-   "image": "https://i.discogs.com/FYCuAtDAM3WGOwZfrL3FSpBpRoDxrWp-gIaIFGsGWHQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTUz/MTY4LTE3OTU5NTUx/MDQtMTE2My5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39153168",
-   "format": "12\"",
+   "image": "https://i.discogs.com/8klWUuwHCFpGRGczFaQeF58qIoZnXzit7gbQRq1wLkg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjIx/MTg0LTE3OTYzMDMw/MzgtMjM1OS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39221184",
+   "format": "8xFile, FLAC, Album, 16b",
    "label": "R & S Records",
    "slug": "r-et-s-records"
   },
@@ -142,14 +142,24 @@
    "slug": "vision-recordings"
   },
   {
-   "titre": "Talk (VIP)",
-   "artiste": "Fairlane & Bo Bruce",
+   "titre": "Forever",
+   "artiste": "Ghost.",
    "annee": 2026,
-   "image": "https://i.discogs.com/DcC6iIRpKZQoyDSyZc0xqfrUYndRT6_yMRkhYvf1F7k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTYw/NTU3LTE3OTU3MzM3/MDEtMjEwOS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39160557",
+   "image": "https://i.discogs.com/gyyB9EKsGOyMZCcdMMezYTBd2C6bNXFxAY4zu9ZZMow/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI0/NzEyLTE3OTYzMjUw/OTEtNDc5MC5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39224712",
    "format": "File, MP3, Single, 320",
    "label": "Monstercat",
    "slug": "monstercat"
+  },
+  {
+   "titre": "Distance in Static",
+   "artiste": "Bonobo",
+   "annee": 2026,
+   "image": "https://i.discogs.com/yoIJQtW0lJQIQ735sAAKBLZHDlFVW_wXhXT2_KvGgrc/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MDM3LTE3OTYwMTA1/NDUtNzYyNS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39191037",
+   "format": "2xLP, S/Edition, Obi",
+   "label": "Ninja Tune",
+   "slug": "ninja-tune"
   },
   {
    "titre": "Collabs 3000 2025 EP",
@@ -162,24 +172,14 @@
    "slug": "novamute"
   },
   {
-   "titre": "The Boss (Extended Mix)",
-   "artiste": "Elvis Guetta, James Brown",
+   "titre": "Music For Two Films About Water",
+   "artiste": "Liz Harris",
    "annee": 2026,
-   "image": "https://i.discogs.com/GBWQC5xdfi1qbcIfGLPjIJ-ltX-tjaES2_8U2Qrsrxw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTc2/MjM2LTE3OTQyMDU2/NDItMjE5MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38976236",
-   "format": "File, MP3, Single, 320",
-   "label": "Defected",
-   "slug": "defected"
-  },
-  {
-   "titre": "Torn",
-   "artiste": "Cobrah",
-   "annee": 2026,
-   "image": "https://i.discogs.com/hJPzsXg2XR-gvaPwR1qG2c9DfBFQkmMRj_mgxXD5ZzE/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTY5/MjEyLTE3ODU0MTE0/OTktMTI3Ni5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/37969212",
-   "format": "LP, Album, Ltd, Num, Bei",
-   "label": "Big Beat",
-   "slug": "big-beat"
+   "image": "https://i.discogs.com/iweheZuZOJZMQTkjNIY-iaVCR632QZxscOy_gGgcbU8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MTAzLTE3OTYwMTEz/NzktMTUzMy5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39191103",
+   "format": "2xFile, FLAC, Album, 24-",
+   "label": "Kranky",
+   "slug": "kranky"
   }
  ]
 }

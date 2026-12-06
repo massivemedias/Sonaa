@@ -1,5 +1,5 @@
 /* LA PAGE « ANNONCEZ SUR SONAA », celle que Mika envoie aux magasins. Voir
- * docs/adr/ADR-127-encarts-vendus-en-direct.md.
+ * docs/adr/ADR-128-encarts-vendus-en-direct.md.
  *
  * ELLE DIT CE QU'UN ANNONCEUR DEMANDE, DANS L'ORDRE OU IL LE DEMANDE : qui
  * lit le site, combien, ou va l'encart, quel fichier fournir, ce qui est

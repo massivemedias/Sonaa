@@ -29,6 +29,7 @@ import { ZONES_RA_PAR_VILLE, soireesPourLieu } from './soirees-du-lieu.ts';
 import { agenda, ouJeSuis, type OuJeSuis, type Soiree } from '../lib/agenda.ts';
 import { quandEnLettres } from '../lib/date-soiree.ts';
 import { fenetreDe } from '../lib/fenetre-agenda.ts';
+import { instagramEnPlusDuSite, siteEstInstagram } from '../lib/instagram-lieux.ts';
 import { sansDoublons } from '../lib/sans-doublons.ts';
 import { soireesManuelles } from '../lib/soirees-manuelles.ts';
 import {
@@ -229,6 +230,19 @@ const correspondAuFiltreType = (lieu: LieuOuFestival, filtre: FiltreType): boole
   if (filtre === 'salle') return lieu.type === 'club' && Boolean(lieu.estSalle);
   return lieu.type === 'club' && !lieu.estSalle;
 };
+
+/* LE COMPTE INSTAGRAM DU LIEU (5 decembre 2026), a cote du site officiel :
+   beaucoup de soirees ne sont annoncees que la. Rien quand le site officiel
+   est deja la page Instagram, ou quand aucun compte n'est connu. */
+function LienInstagram({ lieu, className }: { readonly lieu: LieuOuFestival; readonly className: string }) {
+  const adresse = instagramEnPlusDuSite(lieu);
+  if (!adresse) return null;
+  return (
+    <a className={className} href={adresse} target="_blank" rel="noreferrer noopener">
+      {t.lieuInstagram}
+    </a>
+  );
+}
 
 export function LieuxPage() {
   const [filtreType, setFiltreType] = useState<FiltreType>('tout');
@@ -1086,8 +1100,9 @@ export function LieuxPage() {
                     target="_blank"
                     rel="noreferrer noopener"
                   >
-                    {t.lieuSiteOfficiel}
+                    {siteEstInstagram(selection.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                   </a>
+                  <LienInstagram lieu={selection} className="lx-lien-secondaire" />
                   {selection.villeSlug && villeMap.get(selection.villeSlug)?.aCalendrier && (
                     <a
                       className="lx-lien-secondaire"
@@ -1254,8 +1269,9 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {t.lieuSiteOfficiel}
+                                    {siteEstInstagram(club.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  <LienInstagram lieu={club} className="lx-lien-site" />
                                   {ville.aCalendrier && (
                                     <a
                                       className="lx-lien-calendrier"
@@ -1437,8 +1453,9 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {t.lieuSiteOfficiel}
+                                    {siteEstInstagram(fest.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  <LienInstagram lieu={fest} className="lx-lien-site" />
                                   {fest.villeSlug && villeMap.get(fest.villeSlug)?.aCalendrier && (
                                     <a
                                       className="lx-lien-calendrier"
@@ -1599,8 +1616,9 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {t.lieuSiteOfficiel}
+                                    {siteEstInstagram(salle.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  <LienInstagram lieu={salle} className="lx-lien-site" />
                                   <button
                                     type="button"
                                     className="lx-lien-carte"

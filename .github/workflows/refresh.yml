@@ -10,8 +10,10 @@
 #   - artistes   : ceux du calendrier, des sets et des recherches manquees ;
 #   - festivals  : la prochaine edition d'un lot de festivals (posee), et les
 #                  festivals absents (proposes), par recherche web ;
-#   - lieux      : les clubs et espaces de Montreal absents (proposes) ;
-#   - styles     : les styles absents de l'atlas (proposes).
+#   - lieux      : les clubs et espaces de Montreal absents (proposes), et
+#                  le compte Instagram des lieux des 20 villes (pose) ;
+#   - styles     : les styles absents de l'atlas (proposes) ;
+#   - calendrier : les soirees des billetteries, versees en base (pas de PR).
 #
 # Les trois derniers passent par l'API d'Anthropic (scripts/refresh-ia.ts) :
 # il faut le secret ANTHROPIC_API_KEY. Sans lui, ils sont sautes et le reste
@@ -25,12 +27,17 @@
 name: Refresh
 
 on:
+  # TOUS LES DEUX JOURS a 9 h 23 UTC (4 h 23 a Montreal l'hiver, 5 h 23
+  # l'ete), demande de Mika le 30 novembre 2026. La minute 23 evite l'heure
+  # ronde et les autres moissons. Sans entree, tout est rafraichi.
+  schedule:
+    - cron: '23 9 */2 * *'
   workflow_dispatch:
     inputs:
       parties:
         description: 'Ce qu''on rafraichit, separe par des virgules'
         type: string
-        default: 'labels,artistes,festivals,lieux,styles'
+        default: 'labels,artistes,calendrier,festivals,lieux,styles'
       combien:
         description: 'Nombre de festivals dont on cherche la prochaine edition'
         type: string
@@ -49,13 +56,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      PARTIES: ${{ inputs.parties }}
-      COMBIEN: ${{ inputs.combien }}
+      PARTIES: ${{ inputs.parties || 'labels,artistes,festivals,lieux,styles' }}
+      COMBIEN: ${{ inputs.combien || '30' }}
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - name: Checkout
@@ -98,6 +106,34 @@ jobs:
           npm run moissonner:artistes -- --etape=artistes --combien=300
           npm run deriver:artistes
 
+      # ── Le calendrier des soirees (2 decembre 2026) ──────────────────
+      # Les memes billetteries que les moissons de la nuit. Elles versent
+      # directement en base (soirees_manuelles), idempotentes : rien ne
+      # passe par la PR. Eventbrite et Shotgun restent sur le Mac (ADR-119).
+      - name: Calendrier (Ticketmaster)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:ticketmaster -- --toutes
+
+      - name: Calendrier (Lepointdevente)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:lepointdevente
+
+      - name: Calendrier (salles de Montreal)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:salles-mtl
+
+      # ── L'Instagram des lieux (5 decembre 2026) ──────────────────────
+      # Gratuit : lit le site officiel des lieux des 20 villes dont le compte
+      # n'est pas encore connu. Ecrit src/data/instagram-lieux.json et la
+      # liste a suivre avec @sonaa.ca, docs/instagram-a-suivre.md.
+      - name: Instagram des lieux
+        if: contains(env.PARTIES, 'lieux')
+        continue-on-error: true
+        run: npm run moissonner:instagram
+
       # ── Festivals, lieux et styles : la recherche web ────────────────
       - name: Recherche (festivals, lieux, styles)
         continue-on-error: true
@@ -108,7 +144,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A src/data docs/refresh
+          git add -A src/data docs/refresh docs/instagram-a-suivre.md
           if git diff --cached --quiet; then
             echo "Rien de neuf."
             echo "### Rien de neuf" >> "$GITHUB_STEP_SUMMARY"

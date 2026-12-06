@@ -1,6 +1,6 @@
 /* L'ONGLET ANNONCES DE L'ADMIN : ce que chaque encart a fait sur trente
  * jours, et les demandes deposees sur la page « Annoncez sur SONAA ». C'est
- * de quoi Mika tire le rapport mensuel d'un annonceur. Voir ADR-127. */
+ * de quoi Mika tire le rapport mensuel d'un annonceur. Voir ADR-128. */
 
 import { useEffect, useState } from 'react';
 import { langue, t } from '../langue/langue.ts';
