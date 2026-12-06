@@ -49,13 +49,11 @@ import {
   faHeadphones,
   faLightbulb,
   faMagnifyingGlass,
-  faMicrophone,
   faShieldHalved,
   faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import { faApple, faFacebook, faGoogle } from '@fortawesome/free-brands-svg-icons';
 import { EVENEMENT_RECHERCHE } from './RechercheGlobale.tsx';
-import { ADRESSE_HISTORIQUE } from '../reconnaitre/adresses.ts';
 import './auth-button.css';
 
 /* L'ENDROIT EXACT QUITTÉ, capturé AVANT tout départ.
@@ -528,14 +526,6 @@ export function AuthButton() {
               <a href="#/profil/sets" role="menuitem" onClick={() => setMenu(false)}>
                 <FaIcon icon={faHeadphones} className="authb-menu-icone" />
                 {t.mesMixtapesMenu}
-              </a>
-              {/* LES ECOUTES DU COMPTE, depuis le 30 septembre 2026 : Mika veut
-                  « un menu historique de ses recherches quand la personne est
-                  connectee ». Elles vivent sur la page de reconnaissance ;
-                  cette entree y descend directement. */}
-              <a href={ADRESSE_HISTORIQUE} role="menuitem" onClick={() => setMenu(false)}>
-                <FaIcon icon={faMicrophone} className="authb-menu-icone" />
-                {t.mesEcoutes}
               </a>
               <a href="#/profil/evenements" role="menuitem" onClick={() => setMenu(false)}>
                 <FaIcon icon={faCalendarPlus} className="authb-menu-icone" />

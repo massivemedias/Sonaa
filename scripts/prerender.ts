@@ -1091,33 +1091,6 @@ ecrire({
   jsonld: MARCHAND_ACTIF ? [filAriane([{ nom: 'Tracks', href: '/tracks/' }])] : [],
 });
 
-/* LA PAGE DU MICRO, ET ELLE RESTE INDEXABLE MEME SORTIE DU MENU.
-
-   Elle a quitte la rangee du menu le 21 septembre 2026 ; elle garde son
-   adresse, sa page pre-rendue et sa place dans le plan du site. Ce qu'elle
-   promet se decrit en trois phrases, et « identifier un style de musique
-   electronique » est une chose que les gens cherchent.
-
-   LE LIBELLE VISIBLE EST LA QUESTION, PAS LE NOM DE L'OUTIL, en h1 comme dans
-   le fil d'Ariane, exactement comme dans l'application : deux pages qui
-   portent deux titres differents pour la meme adresse, c'est un moteur qui
-   arbitre a notre place.
-
-   LE MOT « RECONNAITRE » SORT DU TITRE ET « IDENTIFIER » LE REMPLACE. Le
-   titre est un libelle, il est lu dans l'onglet et dans les resultats de
-   recherche ; la formule cherchee est gardee avec un synonyme plutot que
-   perdue. Le modele, lui, ne se telecharge qu'au clic : rien de lourd n'est
-   annonce ici. */
-ecrire({
-  chemin: '/reconnaitre/',
-  hash: '#/reconnaitre',
-  titre: 'Track ID : identifier un morceau au micro · SONAA',
-  description:
-    'Faites écouter à SONAA ce qui passe en soirée, à la radio ou dans la pièce : le morceau, son artiste, son label.',
-  corps: `${entete([{ nom: 'Track ID', href: '/reconnaitre/' }])}<h1>Track ID</h1><p>Faites écouter à SONAA ce qui passe en soirée, à la radio ou dans la pièce : le morceau, son artiste, son label.</p><h2>Comment ça marche</h2><p>Le micro écoute dix secondes, après votre accord. Le morceau est identifié par AudD, à qui huit secondes de son sont envoyées et qui ne les garde pas.</p><p>Connecté, vous retrouvez vos écoutes d’un appareil à l’autre.</p><p><a href="/styles/">L’atlas des styles</a></p>`,
-  jsonld: [filAriane([{ nom: 'Track ID', href: '/reconnaitre/' }])],
-});
-
 /* LE PANIER A TOUJOURS ETE HORS INDEX : il est vide pour tout le monde sauf
    pour celui qui l'a rempli. Tant que rien ne se vend, il ne dit meme plus
    qu'il est un panier, il dit qu'il n'y a rien a acheter. */
@@ -1995,7 +1968,6 @@ const lignesLlms: string[] = [
   `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/)`,
   `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
   `- [Community mixtapes and DJ sets](${ORIGINE}/mixtapes/)`,
-  `- [Track & style recognition in the browser](${ORIGINE}/reconnaitre/)`,
   '',
   '## Electronic events by city (Calendrier des soirées)',
   '',

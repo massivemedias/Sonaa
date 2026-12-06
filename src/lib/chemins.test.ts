@@ -54,7 +54,6 @@ describe('hashDuChemin', () => {
 
   it('traduit les pages ouvertes depuis', () => {
     expect(hashDuChemin('/tracks/')).toBe('#/tracks');
-    expect(hashDuChemin('/reconnaitre/')).toBe('#/reconnaitre');
     expect(hashDuChemin('/panier/')).toBe('#/panier');
     expect(hashDuChemin('/conditions/')).toBe('#/conditions');
     expect(hashDuChemin('/news/')).toBe('#/news');

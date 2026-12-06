@@ -228,6 +228,7 @@ Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a cha
 est la publication.
 
 - 6 déc 2026, Claude Code : branche caucvz fusionnée dans `main`, première moisson Instagram sur le Mac (340 comptes), Node local dans `.outils.nosync/`. Publication par `npm run publier`.
+- 6 déc 2026, Claude Code : Track ID retiré (page, boutons, Entendu récemment, Scans, routes AudD de la passerelle), ADR-127. Fusionné sur `main` ; passerelle à redéployer.
 - 5 déc 2026, Claude Code : lien Instagram sur les fiches de lieux, moisson `moissonner:instagram` et liste `docs/instagram-a-suivre.md` pour le compte @sonaa.ca. Sur `claude/project-thread-caucvz`, à publier.
 - 2 déc 2026, Claude Code : refresh, case Calendrier (Ticketmaster, Lepointdevente, salles de Montréal) et coût estimé en jetons avec bouton Accepter ; consommation réelle écrite dans la PR. Worker à redéployer.
 - 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).

@@ -142,11 +142,6 @@ const MarchandFerme = lazy(() =>
    atlas/LabelPage.tsx. Differee : elle tire le corpus et les fiches. */
 const LabelPage = lazy(() => import('./atlas/LabelPage.tsx').then((m) => ({ default: m.LabelPage })));
 const LieuxPage = lazy(() => import('./atlas/LieuxPage.tsx').then((m) => ({ default: m.LieuxPage })));
-/* RECONNAITRE : la page qui ecoute. Differee comme les autres ; voir
-   src/reconnaitre/. */
-const ReconnaitrePage = lazy(() =>
-  import('./reconnaitre/ReconnaitrePage.tsx').then((m) => ({ default: m.ReconnaitrePage }))
-);
 const PanierEcran = lazy(() =>
   import('./marchand/PanierEcran.tsx').then((m) => ({ default: m.PanierEcran }))
 );
@@ -206,7 +201,7 @@ if (!rootElement) {
   throw new Error('Élément racine introuvable.');
 }
 
-type Route = 'accueil' | 'labels' | 'clubs' | 'reconnaitre' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin';
+type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin';
 
 const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/index')) return 'index';
@@ -231,7 +226,6 @@ const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/mixtapes')) return 'mixtapes';
   if (window.location.hash.startsWith('#/sets')) return 'mixtapes';
   if (window.location.hash.startsWith('#/tracks')) return 'tracks';
-  if (window.location.hash.startsWith('#/reconnaitre')) return 'reconnaitre';
   if (window.location.hash.startsWith('#/labels')) return 'labels';
   if (window.location.hash.startsWith('#/clubs')) return 'clubs';
   if (window.location.hash.startsWith('#/panier')) return 'panier';
@@ -315,8 +309,6 @@ function App() {
           <SetsPage />
         ) : route === 'tracks' ? (
           MARCHAND_ACTIF ? <TracksPage /> : <MarchandFerme />
-        ) : route === 'reconnaitre' ? (
-          <ReconnaitrePage />
         ) : route === 'labels' ? (
           <LabelPage />
         ) : route === 'clubs' ? (
