@@ -16,7 +16,10 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (6 déc 2026)
 
-- **En ligne sur `main`** (`9c58a88`, publié le 6 déc 2026 vers 6 h UTC par `npm run publier`
+- **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
+  publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
+  (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
+- **Avant** (`9c58a88`, publié le 6 déc 2026 vers 6 h UTC par `npm run publier`
   depuis le MacBook Pro M5 de Mika) : bouton REFRESH avec case Calendrier, coût estimé et bouton
   Accepter, lien Instagram sur les fiches de lieux, retrait de Track ID (PR #17). Worker
   `sonaa-sets` redéployé par Mika le 6 déc 2026 (version `8d817ae4`).
@@ -226,7 +229,7 @@ chaque fiche club/salle.
 
 ---
 
-## ENCARTS PUBLICITAIRES VENDUS EN DIRECT (30 nov 2026, branche `claude/project-thread-7ir0l2`, non publié)
+## ENCARTS PUBLICITAIRES VENDUS EN DIRECT (30 nov 2026, publié le 6 déc 2026 sur `main`)
 
 - Choix de Mika le 30 nov : vendre des encarts au mois à des magasins audio (Moog Audio,
   Steve's, Long & McQuade), pas AdSense. Trafic mesuré : environ 1 000 vues par semaine.
@@ -239,8 +242,9 @@ chaque fiche club/salle.
   format, formulaire vers la table `demandes_annonce`. Pas de lien dans le pied (`check:pied`
   y limite les liens à sept) : on y arrive par les encarts libres.
 - Compteurs : `api/mesure` du Worker appelle `mesurer_encarts` ; onglet Annonces de l'admin.
-- À poser par Mika : appliquer `supabase/migrations/20261130120000_encarts.sql`, puis
-  `wrangler deploy` du Worker. Sans la migration, la page se tait sur les chiffres et le
+- Worker redéployé le 6 déc 2026 (version `54c75be4`). Reste à appliquer
+  `supabase/migrations/20261130120000_encarts.sql` : absente de la base au 6 déc, le CLI
+  Supabase n'est pas installé sur le M5. Sans elle, la page se tait sur les chiffres et le
   formulaire échoue.
 
 ---
@@ -276,6 +280,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.
 - 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,
   compteurs d'affichages et de clics (ADR-128). Fusionné et publié.
 - 6 déc 2026, Claude Code : branche caucvz fusionnée dans `main`, première moisson Instagram sur le Mac (340 comptes), Node local dans `.outils.nosync/`. Publication par `npm run publier`.
