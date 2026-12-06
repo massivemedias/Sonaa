@@ -181,7 +181,7 @@ chaque fiche club/salle.
 
 ---
 
-## INSTAGRAM DES LIEUX ET COMPTE @sonaa.ca (5 déc 2026, branche `claude/project-thread-caucvz`)
+## INSTAGRAM DES LIEUX ET COMPTE @sonaa.ca (5 déc 2026, fusionné dans `main`)
 
 - Beaucoup de soirées ne sont annoncées que sur Instagram. Mika crée le compte **@sonaa.ca**
   (courriel `bonjour@sonaa.ca`, redirigé vers son Gmail par la redirection de courriel WHC du
@@ -193,6 +193,8 @@ chaque fiche club/salle.
   `refresh.yml` avec la case lieux.
 - Fiches de l'atlas : lien Instagram à côté du site officiel (`src/lib/instagram-lieux.ts`) ; le
   lien du site s'appelle « Instagram » quand le site officiel est déjà la page Instagram.
+- Première moisson faite sur le Mac le 6 déc 2026 : 340 comptes trouvés. Node 22 y vit dans
+  `.outils.nosync/` (exclu de git et d'iCloud), rien d'installé ailleurs sur le Mac.
 - Plus tard : une passe Chrome qui lit le fil de @sonaa.ca pour en tirer les soirées.
 
 ---
@@ -225,6 +227,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 6 déc 2026, Claude Code : branche caucvz fusionnée dans `main`, première moisson Instagram sur le Mac (340 comptes), Node local dans `.outils.nosync/`. Publication par `npm run publier`.
 - 5 déc 2026, Claude Code : lien Instagram sur les fiches de lieux, moisson `moissonner:instagram` et liste `docs/instagram-a-suivre.md` pour le compte @sonaa.ca. Sur `claude/project-thread-caucvz`, à publier.
 - 2 déc 2026, Claude Code : refresh, case Calendrier (Ticketmaster, Lepointdevente, salles de Montréal) et coût estimé en jetons avec bouton Accepter ; consommation réelle écrite dans la PR. Worker à redéployer.
 - 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).
