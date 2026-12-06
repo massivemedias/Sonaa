@@ -132,45 +132,8 @@
   font-size: 0.9375rem;
 }
 
-/* ═══ « TRACK ID », LE GESTE DANS LE MENU ═══ Voir SiteNav.tsx.
-
-   UNE PILULE ORANGE UNIE. Mika n'a voulu ni du degrade (« je n'aime pas le
-   degrade »), ni de la touche a coins carres qui l'a remplace un temps
-   (« je prefere encore un radius de 50 % ») : la pilule revient, sans
-   degrade, sans flanc, le micro pose a meme l'orange. Il n'est pas une
-   page : il ne s'allume jamais comme page courante. */
-.sitenav-track {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  margin-left: var(--espace-8);
-  padding: 0 14px 0 12px;
-  border-radius: var(--rayon-pilule);
-  background: var(--accent);
-  color: var(--sur-accent);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background 120ms ease;
-}
-.sitenav-track-icone {
-  width: 13px;
-  height: 13px;
-  color: var(--sur-accent);
-}
-.sitenav-track:hover {
-  background: color-mix(in srgb, var(--accent) 88%, white);
-}
-.sitenav-track:focus-visible {
-  outline: 2px solid var(--ink-primary);
-  outline-offset: 3px;
-}
-/* SOUS 1180 PX, LE MICRO SEUL : la rangee des mots, la pilule et le compte
-   ne tiennent plus ensemble entre 900 et 1180 px. Le nom reste dans
-   l'etiquette et dans la bulle. */
+/* SOUS 1180 PX, LA RANGEE SE RESSERRE : les mots et le compte ne tiennent
+   plus ensemble entre 900 et 1180 px a l'espacement large. */
 @media (max-width: 1179px) {
   .sitenav,
   .sitenav-groupe {
@@ -188,17 +151,6 @@
   .sitenav-lien::after {
     left: 8px;
     right: 8px;
-  }
-  .sitenav-track {
-    padding: 0 11px;
-  }
-  .sitenav-track-mot {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sitenav-track {
-    transition: none;
   }
 }
 

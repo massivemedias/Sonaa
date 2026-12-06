@@ -1082,8 +1082,6 @@ interface Dictionnaire {
   readonly accueilSoireesSous: (ville: string) => string;
   readonly accueilSoireesSansVille: string;
   readonly accueilToutLeCalendrier: string;
-  readonly accueilTrackIdTitre: string;
-  readonly accueilTrackIdSous: string;
   readonly accueilStylesTitre: (n: number, familles: number) => string;
   readonly accueilStylesSous: string;
   readonly accueilOuvrirAtlas: string;
@@ -1097,7 +1095,6 @@ interface Dictionnaire {
   readonly accueilPorteStyles: (n: number) => string;
   readonly accueilPorteLabels: (n: string) => string;
   readonly accueilPorteMixtapes: string;
-  readonly accueilPorteTrackId: string;
   /** Les deux portes ajoutees le 14 novembre 2026 : tout le menu a l'accueil. */
   readonly accueilPorteNewsNom: string;
   readonly accueilPorteNews: string;
@@ -1106,56 +1103,6 @@ interface Dictionnaire {
   readonly accueilMixtapesTitre: string;
   readonly accueilNStyles: (n: number) => string;
   readonly heroAffiches: string;
-  /* ═══ RECONNAITRE ═══ La page qui ecoute ce qui passe dans la piece.
-     Voir src/reconnaitre/ et RECONNAITRE.md. */
-  /* LE TITRE DE LA PAGE, ET LE BOUTON QUI Y MENE DEPUIS L'ATLAS : le meme
-     libelle, une seule clef. « Reconnaitre » nommait l'outil ; la question
-     nomme ce que le visiteur vient chercher, et c'est elle qui tient sur un
-     bouton au milieu d'une page de styles. */
-  readonly trackId: string;
-  readonly trackIdSous: string;
-  readonly reconnaitreDansLeCompte: string;
-  readonly mesEcoutes: string;
-  readonly reconnaitreChapeau: string;
-  readonly reconnaitreEcouter: string;
-  readonly reconnaitreEnEcoute: (s: number) => string;
-  readonly reconnaitreAnalyse: string;
-  readonly reconnaitreLeMorceau: string;
-  readonly ecouterSurYoutube: string;
-  readonly entenduRecemment: string;
-  readonly scansTitre: string;
-  readonly scansAucun: string;
-  readonly scanPublier: string;
-  readonly scanRejeter: string;
-  readonly scanEcoutes: (n: number) => string;
-  readonly fermerLaSurcouche: string;
-  readonly reconnaitreAlbum: string;
-  readonly reconnaitreLabel: string;
-  readonly reconnaitreAnnee: string;
-  readonly reconnaitreDuree: string;
-  readonly reconnaitrePosition: string;
-  /** Sous le bouton d ecoute, avant tout clic : le texte avant le lien AudD, puis apres. */
-  readonly reconnaitreEnvoiAvant: string;
-  readonly reconnaitreEnvoiApres: string;
-  readonly reconnaitreEnvoiInterrupteur: string;
-  readonly confidentialitePartageCorps: string;
-  readonly reconnaitreSansMorceau: string;
-  readonly reconnaitreMorceauNonIdentifie: string;
-  readonly reconnaitreSonTropFaible: string;
-  /** La raison rendue par le service, telle quelle : un code et sa phrase. */
-  readonly reconnaitreServiceRefuse: (raison: string) => string;
-  readonly reconnaitreErreurMicro: string;
-  readonly reconnaitreIndisponible: string;
-  readonly reconnaitreRelancer: string;
-  readonly reconnaitreHistorique: string;
-  readonly reconnaitreAucunHistorique: string;
-  readonly reconnaitreEffacer: string;
-  readonly consentementTitre: string;
-  readonly consentementMicro: string;
-  readonly consentementLocal: string;
-  readonly consentementDuree: string;
-  readonly consentementAccepter: string;
-  readonly consentementRefuser: string;
   readonly tracksChapeau: string;
   readonly tracksBientot: string;
   /* LA PAGE QUE RENDENT #/tracks ET #/panier TANT QUE RIEN NE SE VEND.
@@ -1186,7 +1133,6 @@ interface Dictionnaire {
   readonly confidentialiteCollecte: string;
   readonly confidentialiteCollecteCorps: string;
   readonly confidentialiteUsage: string;
-  readonly confidentialitePartage: string;
   readonly confidentialiteConservation: string;
   readonly confidentialiteDroits: string;
   readonly confidentialiteContact: string;
@@ -2331,8 +2277,6 @@ const FR: Dictionnaire = {
   accueilSoireesSous: (v) => `Les prochaines soirées à ${v}.`,
   accueilSoireesSansVille: 'Choisissez votre ville pour voir ce qui se joue ce soir.',
   accueilToutLeCalendrier: 'Tout le calendrier',
-  accueilTrackIdTitre: 'Qu’est-ce qui joue ?',
-  accueilTrackIdSous: 'Le morceau, l’artiste, le label et l’album : dix secondes de micro suffisent.',
   accueilStylesTitre: (n, f) => `${n} styles, ${f} familles`,
   accueilStylesSous: 'Leur histoire, leurs morceaux, leurs labels, et un cours pour produire chacun.',
   accueilOuvrirAtlas: 'Tous les styles',
@@ -2346,7 +2290,6 @@ const FR: Dictionnaire = {
   accueilPorteStyles: (n) => `${n} styles et leur histoire`,
   accueilPorteLabels: (n) => `${n} labels et leurs sorties`,
   accueilPorteMixtapes: 'Des sets en haute qualité',
-  accueilPorteTrackId: 'Nommer ce qui joue',
   accueilPorteNewsNom: 'News',
   accueilPorteNews: 'L’actu du studio et des scènes',
   accueilPorteAtlasNom: 'Atlas',
@@ -2354,57 +2297,6 @@ const FR: Dictionnaire = {
   accueilMixtapesTitre: 'Mixtapes en haute qualité',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   heroAffiches: 'Les prochaines soirées',
-  /* « TRACK ID », LE 1er OCTOBRE 2026, et pas une question. Mika, devant
-     « Quelle track ? » : « franchement le titre c'est la merde, trouve autre
-     chose ». « ID ? » est ce que le milieu ecrit sous chaque video de set
-     pour demander un morceau ; « Track ID » se dit pareil dans les deux
-     langues et tient dans un onglet de telephone. Le sous-titre du grand
-     bouton dit ce qu'on obtient, pour qui ne connait pas l'expression. */
-  trackId: 'Track ID',
-  trackIdSous: 'SONAA écoute dix secondes et vous dit ce qui joue.',
-  reconnaitreDansLeCompte: 'Gardées dans votre compte, visibles de vous seul.',
-  mesEcoutes: 'Mes écoutes',
-  reconnaitreChapeau:
-    'Faites écouter à SONAA ce qui passe en soirée, à la radio ou dans la pièce : ' +
-    'vous aurez le morceau, son artiste et son label.',
-  reconnaitreEcouter: 'Écouter',
-  reconnaitreEnEcoute: (s) => `Écoute… ${s} s`,
-  reconnaitreAnalyse: 'Analyse…',
-  reconnaitreLeMorceau: 'Le morceau',
-  ecouterSurYoutube: 'Écouter sur YouTube',
-  entenduRecemment: 'Entendu récemment',
-  scansTitre: 'Scans en attente',
-  scansAucun: 'Aucun scan en attente.',
-  scanPublier: 'Publier',
-  scanRejeter: 'Rejeter',
-  scanEcoutes: (n) => `${n} écoute${n > 1 ? 's' : ''}`,
-  fermerLaSurcouche: 'Fermer',
-  reconnaitreAlbum: 'Album',
-  reconnaitreLabel: 'Label',
-  reconnaitreAnnee: 'Année',
-  reconnaitreDuree: 'Durée',
-  reconnaitrePosition: 'Position de l’extrait',
-  reconnaitreEnvoiAvant: 'Huit secondes de son sont envoyées à ',
-  reconnaitreEnvoiApres: ' pour identifier le morceau. Rien n’est conservé.',
-  reconnaitreEnvoiInterrupteur: 'Identifier le morceau',
-  confidentialitePartageCorps: 'Quand vous utilisez la reconnaissance de musique, huit secondes de son captées par le micro sont envoyées à AudD (audd.io) pour identifier le morceau ; SONAA ne les conserve pas.',
-  reconnaitreSansMorceau: 'Aucun morceau reconnu. Cela arrive souvent quand quelqu’un parle par-dessus.',
-  reconnaitreMorceauNonIdentifie: 'Morceau non identifié',
-  reconnaitreSonTropFaible: 'Son trop faible. Rapprochez l’appareil de la source et réessayez.',
-  reconnaitreServiceRefuse: (raison) => `Le service de reconnaissance n’a pas rendu de résultat (${raison}).`,
-  reconnaitreErreurMicro: 'Le micro n’a pas pu s’ouvrir. Vérifiez l’autorisation du navigateur.',
-  reconnaitreIndisponible: 'La reconnaissance est indisponible pour le moment. Réessayez plus tard.',
-  reconnaitreRelancer: 'Réécouter',
-  reconnaitreHistorique: 'Vos dernières écoutes',
-  reconnaitreAucunHistorique: 'Rien encore.',
-  reconnaitreEffacer: 'Effacer',
-  consentementTitre: 'Avant d’ouvrir le micro',
-  consentementMicro: 'SONAA va écouter dix secondes par le micro de cet appareil.',
-  consentementLocal:
-    'Huit secondes de son sont envoyées à AudD (audd.io) pour identifier le morceau. SONAA ne les conserve pas.',
-  consentementDuree: 'Le micro se referme tout seul au bout des dix secondes.',
-  consentementAccepter: 'J’accepte, écouter',
-  consentementRefuser: 'Annuler',
   tracksChapeau:
     'Les morceaux des artistes de SONAA, achetés directement à celles et ceux qui les ont faits.',
   tracksBientot: 'Bientôt',
@@ -2436,7 +2328,6 @@ const FR: Dictionnaire = {
   confidentialiteCollecteCorps:
     'Si vous choisissez une ville dans votre profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec votre adresse courriel. Elle n’est jamais publiée, et vous pouvez la retirer à tout moment depuis votre profil. Sans ville choisie, votre compte n’est rattaché à aucune ville.',
   confidentialiteUsage: 'À quoi cela sert',
-  confidentialitePartage: 'Ce qui est partagé',
   confidentialiteConservation: 'Combien de temps',
   confidentialiteDroits: 'Vos droits',
   confidentialiteContact: 'Nous écrire',
@@ -3560,8 +3451,6 @@ const EN: Dictionnaire = {
   accueilSoireesSous: (v) => `The next nights in ${v}.`,
   accueilSoireesSansVille: 'Choose your city to see what is on tonight.',
   accueilToutLeCalendrier: 'The whole calendar',
-  accueilTrackIdTitre: 'What is playing?',
-  accueilTrackIdSous: 'The track, the artist, the label and the album: ten seconds of microphone are enough.',
   accueilStylesTitre: (n, f) => `${n} styles, ${f} families`,
   accueilStylesSous: 'Their history, their tracks, their labels, and a lesson on producing each one.',
   accueilOuvrirAtlas: 'All styles',
@@ -3575,7 +3464,6 @@ const EN: Dictionnaire = {
   accueilPorteStyles: (n) => `${n} styles and their history`,
   accueilPorteLabels: (n) => `${n} labels and their releases`,
   accueilPorteMixtapes: 'High quality DJ sets',
-  accueilPorteTrackId: 'Name what is playing',
   accueilPorteNewsNom: 'News',
   accueilPorteNews: 'Studio and scene news',
   accueilPorteAtlasNom: 'Atlas',
@@ -3583,51 +3471,6 @@ const EN: Dictionnaire = {
   accueilMixtapesTitre: 'High quality mixtapes',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   heroAffiches: 'The nights coming up',
-  trackId: 'Track ID',
-  trackIdSous: 'SONAA listens for ten seconds and tells you what is playing.',
-  reconnaitreDansLeCompte: 'Kept in your account, visible only to you.',
-  mesEcoutes: 'My listens',
-  reconnaitreChapeau:
-    'Let SONAA listen to what is playing at a party, on the radio or in the room, ' +
-    'and it names the track, its artist and its label.',
-  reconnaitreEcouter: 'Listen',
-  reconnaitreEnEcoute: (s) => `Listening… ${s}s`,
-  reconnaitreAnalyse: 'Analysing…',
-  reconnaitreLeMorceau: 'The track',
-  ecouterSurYoutube: 'Listen on YouTube',
-  entenduRecemment: 'Heard recently',
-  scansTitre: 'Pending scans',
-  scansAucun: 'No pending scan.',
-  scanPublier: 'Publish',
-  scanRejeter: 'Reject',
-  scanEcoutes: (n) => `${n} listen${n > 1 ? 's' : ''}`,
-  fermerLaSurcouche: 'Close',
-  reconnaitreAlbum: 'Album',
-  reconnaitreLabel: 'Label',
-  reconnaitreAnnee: 'Year',
-  reconnaitreDuree: 'Length',
-  reconnaitrePosition: 'Position of the excerpt',
-  reconnaitreEnvoiAvant: 'Eight seconds of sound are sent to ',
-  reconnaitreEnvoiApres: ' to identify the track. Nothing is kept.',
-  reconnaitreEnvoiInterrupteur: 'Identify the track',
-  confidentialitePartageCorps: 'When you use music recognition, eight seconds of sound captured by the microphone are sent to AudD (audd.io) to identify the track; SONAA does not keep them.',
-  reconnaitreSansMorceau: 'No track recognised. That often happens when someone is talking over it.',
-  reconnaitreMorceauNonIdentifie: 'Track not identified',
-  reconnaitreSonTropFaible: 'Sound too quiet. Move the device closer to the source and try again.',
-  reconnaitreServiceRefuse: (raison) => `The recognition service returned no result (${raison}).`,
-  reconnaitreErreurMicro: 'The microphone could not be opened. Check your browser permission.',
-  reconnaitreIndisponible: 'Recognition is unavailable right now. Try again later.',
-  reconnaitreRelancer: 'Listen again',
-  reconnaitreHistorique: 'Your recent listens',
-  reconnaitreAucunHistorique: 'Nothing yet.',
-  reconnaitreEffacer: 'Clear',
-  consentementTitre: 'Before opening the microphone',
-  consentementMicro: 'SONAA will listen for ten seconds through this device microphone.',
-  consentementLocal:
-    'Eight seconds of sound are sent to AudD (audd.io) to identify the track. SONAA does not keep them.',
-  consentementDuree: 'The microphone closes on its own after the ten seconds.',
-  consentementAccepter: 'I agree, listen',
-  consentementRefuser: 'Cancel',
   tracksChapeau: 'Tracks by SONAA artists, bought straight from the people who made them.',
   tracksBientot: 'Coming soon',
   marchandFermeTexte:
@@ -3658,7 +3501,6 @@ const EN: Dictionnaire = {
   confidentialiteCollecteCorps:
     'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city.',
   confidentialiteUsage: 'What it is used for',
-  confidentialitePartage: 'What is shared',
   confidentialiteConservation: 'How long it is kept',
   confidentialiteDroits: 'Your rights',
   confidentialiteContact: 'Contact us',

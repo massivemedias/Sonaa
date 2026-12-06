@@ -209,6 +209,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 6 déc 2026, Claude Code : Track ID retiré (page, boutons, Entendu récemment, Scans, routes AudD de la passerelle), ADR-127. Fusionné sur `main` ; passerelle à redéployer.
 - 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).
 - 28 nov 2026, Claude Code : accueil mobile, le haut du titre « Ce soir, » ne passe plus sous la barre fixe sur iPhone (le retrait lit la zone de sécurité iOS). Publié.
 - 28 nov 2026, Claude Code : calendrier, le jour d'une soirée se lit dans le fuseau de la ville (les passées tombaient un jour trop tard). Publié.
