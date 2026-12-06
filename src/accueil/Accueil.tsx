@@ -41,6 +41,7 @@ import { pochetteDeLaFamille } from './pochettes.ts';
 import { useSoireesAVenir } from './soirees-a-venir.ts';
 import '../atlas/calendrier.css';
 import './accueil.css';
+import { Encart } from '../atlas/Encart.tsx';
 
 
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
@@ -231,6 +232,8 @@ export function Accueil() {
             </ul>
           )}
         </Section>
+
+        <Encart emplacement="accueil" className="ac-encart" />
 
         {/* ═══ LES STYLES ═══ Les 219 noms qui defilent (voir
             DefileDesStyles.tsx), puis les quatorze familles, chacune sur la

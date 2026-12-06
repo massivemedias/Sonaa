@@ -1166,6 +1166,23 @@ for (const l of LEGALES) {
   });
 }
 
+/* ═══ ANNONCEZ SUR SONAA ═══ La page que Mika envoie aux magasins (ADR-128).
+   Une vraie adresse, /annoncer/, pour qu'un lien colle dans un courriel
+   s'ouvre sur elle. Les chiffres en direct ne vivent que dans l'app. */
+ecrire({
+  chemin: '/annoncer/',
+  hash: '#/annoncer',
+  titre: 'Annoncez sur SONAA',
+  description: 'Un encart au mois sur SONAA, posé là où la page parle déjà de ce que vous vendez : cours de production, pages de marques, calendrier des soirées. Sans cookie ni pistage.',
+  corps:
+    `${entete([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])}<h1>Annoncez sur SONAA</h1>` +
+    '<p>Un encart au mois, posé là où la page parle déjà de ce que vous vendez : les synthés dans les cours de production, une marque sur sa page, votre ville dans le calendrier.</p>' +
+    '<h2>Les emplacements</h2><p>L’accueil, les cours de production, les pages de marques et le calendrier d’une ville.</p>' +
+    '<h2>Le format</h2><p>Une image de 1200 × 400 px, un lien, et une phrase en français et en anglais.</p>' +
+    '<h2>Sans pistage</h2><p>Le ciblage vient de la page, jamais du visiteur. Aucun cookie, aucun profil, aucun script de régie.</p>',
+  jsonld: [filAriane([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])],
+});
+
 /* ═══ LES NEWS, DEPUIS LA MOISSON ═══ Le fichier est refait deux fois par
    jour et le site republie avec : la page change a chaque passe, ce qui est
    exactement ce qu'un moteur aime. */

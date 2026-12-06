@@ -226,6 +226,24 @@ chaque fiche club/salle.
 
 ---
 
+## ENCARTS PUBLICITAIRES VENDUS EN DIRECT (30 nov 2026, branche `claude/project-thread-7ir0l2`, non publié)
+
+- Choix de Mika le 30 nov : vendre des encarts au mois à des magasins audio (Moog Audio,
+  Steve's, Long & McQuade), pas AdSense. Trafic mesuré : environ 1 000 vues par semaine.
+  Décision dans `docs/adr/ADR-128-encarts-vendus-en-direct.md`.
+- Quatre emplacements (`src/atlas/Encart.tsx`) : accueil, cours « Produire ce style »,
+  pages de marques, calendrier d'une ville. Ciblage par la page, sans cookie (Loi 25).
+- Ajouter un annonceur : une entrée dans `ENCARTS` (`src/lib/encarts.ts`) et son image
+  1200 × 400 dans `public/encarts/`. Vide, chaque emplacement se propose « à louer ».
+- Page `/annoncer/` (`src/atlas/AnnoncerPage.tsx`) : chiffres sur 30 jours, emplacements,
+  format, formulaire vers la table `demandes_annonce`. Lien « Publicité » dans le pied.
+- Compteurs : `api/mesure` du Worker appelle `mesurer_encarts` ; onglet Annonces de l'admin.
+- À poser par Mika : appliquer `supabase/migrations/20261130120000_encarts.sql`, puis
+  `wrangler deploy` du Worker. Sans la migration, la page se tait sur les chiffres et le
+  formulaire échoue.
+
+---
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -248,6 +266,7 @@ chaque fiche club/salle.
   au centre de leur pays avec un point d'une autre forme.
 - Coordonnées inventées de `labels.json` : les laisser (la carte ne s'en sert que pour
   trouver la ville), ou les remplacer dans les données par le centre de la ville.
+- Tarif des encarts : publier une grille sur `/annoncer/`, ou garder « sur demande ».
 
 ---
 
@@ -256,6 +275,8 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,
+  compteurs d'affichages et de clics (ADR-128). Fusionné et publié.
 - 6 déc 2026, Claude Code : branche caucvz fusionnée dans `main`, première moisson Instagram sur le Mac (340 comptes), Node local dans `.outils.nosync/`. Publication par `npm run publier`.
 - 6 déc 2026, Claude Code : Track ID retiré (page, boutons, Entendu récemment, Scans, routes AudD de la passerelle), ADR-127. Fusionné sur `main` ; passerelle à redéployer.
 - 6 déc 2026, Claude Code : redirection WHC `bonjour@sonaa.ca` vers le Gmail de Mika ; compte Instagram @sonaa.ca créé, suspendu à l'inscription, appel en cours.

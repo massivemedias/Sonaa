@@ -1277,6 +1277,48 @@ interface Dictionnaire {
   readonly menuHamburgerFermer: string;
   readonly menuSectionEspace: string;
   readonly menuSectionLegal: string;
+  /* Les encarts et la page « Annoncez sur SONAA » (ADR-128). */
+  readonly encartMention: (annonceur: string) => string;
+  readonly encartLibreMention: string;
+  readonly encartLibreTexte: string;
+  readonly encartLibreLien: string;
+  readonly annoncerTitre: string;
+  readonly annoncerCourt: string;
+  readonly annoncerLede: string;
+  readonly annoncerPublicTitre: string;
+  readonly annoncerPublicCorps: string;
+  readonly annoncerChiffresTitre: string;
+  readonly annoncerVisiteurs: string;
+  readonly annoncerVues: string;
+  readonly annoncerCanada: string;
+  readonly annoncerMobile: string;
+  readonly annoncerChiffresNote: string;
+  readonly annoncerEmplacementsTitre: string;
+  readonly annoncerEmplacementNom: Record<'accueil' | 'cours' | 'marque' | 'calendrier', string>;
+  readonly annoncerEmplacementCorps: Record<'accueil' | 'cours' | 'marque' | 'calendrier', string>;
+  readonly annoncerFormatTitre: string;
+  readonly annoncerFormatCorps: string;
+  readonly annoncerPisteTitre: string;
+  readonly annoncerPisteCorps: string;
+  readonly annoncerRapportTitre: string;
+  readonly annoncerRapportCorps: string;
+  readonly annoncerTarifTitre: string;
+  readonly annoncerTarifCorps: string;
+  readonly annoncerFormTitre: string;
+  readonly annoncerNom: string;
+  readonly annoncerEntreprise: string;
+  readonly annoncerCourriel: string;
+  readonly annoncerMessage: string;
+  readonly annoncerEnvoyer: string;
+  readonly annoncerEnvoi: string;
+  readonly annoncerEnvoye: string;
+  readonly annoncerErreur: string;
+  readonly adminAnnonces: string;
+  readonly adminEncartsTitre: string;
+  readonly adminEncartsVide: string;
+  readonly adminEncartsColonnes: readonly [string, string, string, string, string];
+  readonly adminDemandesTitre: (n: number) => string;
+  readonly adminDemandesVide: string;
   readonly menuRechercher: string;
 }
 
@@ -2477,6 +2519,57 @@ const FR: Dictionnaire = {
   menuHamburgerFermer: 'Fermer le menu',
   menuSectionEspace: 'Espace & outils',
   menuSectionLegal: 'Informations légales',
+  encartMention: (annonceur) => `Annonce · ${annonceur}`,
+  encartLibreMention: 'Espace à louer',
+  encartLibreTexte: 'Votre magasin, votre label ou votre soirée ici, devant celles et ceux qui produisent, mixent et sortent.',
+  encartLibreLien: 'Annoncer sur SONAA',
+  annoncerTitre: 'Annoncez sur SONAA',
+  annoncerCourt: 'Publicité',
+  annoncerLede: 'Un encart au mois, posé là où la page parle déjà de ce que vous vendez : les synthés dans les cours de production, une marque sur sa page, votre ville dans le calendrier.',
+  annoncerPublicTitre: 'Qui lit SONAA',
+  annoncerPublicCorps: 'Des productrices et des producteurs, des DJ et des gens qui sortent. Ils viennent apprendre à produire un style (257 styles, avec les machines qui les ont faits), suivre les nouveautés de leurs marques, trouver une soirée ou un label (2 460 labels, dont 128 au Québec).',
+  annoncerChiffresTitre: 'Les 30 derniers jours',
+  annoncerVisiteurs: 'visiteurs',
+  annoncerVues: 'pages vues',
+  annoncerCanada: 'au Canada',
+  annoncerMobile: 'sur téléphone',
+  annoncerChiffresNote: 'Mesuré par SONAA lui-même, sans cookie. Un visiteur compte une fois par jour.',
+  annoncerEmplacementsTitre: 'Les emplacements',
+  annoncerEmplacementNom: {
+    accueil: 'L’accueil',
+    cours: 'Les cours de production',
+    marque: 'Les pages de marques',
+    calendrier: 'Le calendrier d’une ville',
+  },
+  annoncerEmplacementCorps: {
+    accueil: 'Pleine largeur, sous les soirées à venir. Tout le monde passe par là.',
+    cours: 'À côté des machines de chaque cours « Produire ce style ». Vous pouvez choisir les styles : dark disco, acid, techno de Detroit…',
+    marque: 'Sur la page d’une marque ou d’une machine des news (Moog, Elektron, Roland, Korg…), ou de toutes.',
+    calendrier: 'Sous les soirées d’une ville, Montréal par exemple. Pour un magasin, une salle ou un promoteur du coin.',
+  },
+  annoncerFormatTitre: 'Le format',
+  annoncerFormatCorps: 'Une image de 1200 × 400 px (JPG, PNG ou WebP, moins de 300 Ko), un lien, et une phrase en français et en anglais. Pas d’animation, pas de son, pas de fenêtre qui s’ouvre.',
+  annoncerPisteTitre: 'Sans pistage',
+  annoncerPisteCorps: 'Le ciblage vient de la page, jamais du visiteur. Aucun cookie, aucun profil, aucun script de régie : l’annonce reste conforme à la Loi 25 sans bandeau de consentement.',
+  annoncerRapportTitre: 'Le rapport',
+  annoncerRapportCorps: 'Chaque mois, le nombre d’affichages et de clics de votre encart, par emplacement. Vos liens portent utm_source=sonaa pour que vous voyiez les visites dans vos propres statistiques.',
+  annoncerTarifTitre: 'Le tarif',
+  annoncerTarifCorps: 'Un forfait au mois, par emplacement, sans engagement au-delà du mois payé. Écrivez-nous pour le tarif et les disponibilités.',
+  annoncerFormTitre: 'Nous écrire',
+  annoncerNom: 'Votre nom',
+  annoncerEntreprise: 'Entreprise',
+  annoncerCourriel: 'Courriel',
+  annoncerMessage: 'Votre message : emplacements, période, ce que vous voulez annoncer',
+  annoncerEnvoyer: 'Envoyer',
+  annoncerEnvoi: 'Envoi…',
+  annoncerEnvoye: 'Merci, votre message est bien arrivé. On vous répond par courriel.',
+  annoncerErreur: 'L’envoi n’a pas marché. Réessayez dans un instant.',
+  adminAnnonces: 'Annonces',
+  adminEncartsTitre: 'Encarts, 30 derniers jours',
+  adminEncartsVide: 'Aucun affichage mesuré pour l’instant.',
+  adminEncartsColonnes: ['Encart', 'Emplacement', 'Affichages', 'Clics', 'Taux de clic'],
+  adminDemandesTitre: (n) => `Demandes d’annonceurs (${n})`,
+  adminDemandesVide: 'Aucune demande pour l’instant.',
   menuRechercher: 'Rechercher'
 };
 
@@ -3652,6 +3745,57 @@ const EN: Dictionnaire = {
   menuHamburgerFermer: 'Close menu',
   menuSectionEspace: 'Account & tools',
   menuSectionLegal: 'Legal information',
+  encartMention: (annonceur) => `Ad · ${annonceur}`,
+  encartLibreMention: 'Ad space available',
+  encartLibreTexte: 'Your shop, label or party here, in front of the people who produce, mix and go out.',
+  encartLibreLien: 'Advertise on SONAA',
+  annoncerTitre: 'Advertise on SONAA',
+  annoncerCourt: 'Advertise',
+  annoncerLede: 'A monthly ad placed where the page already talks about what you sell: synths in the production lessons, a brand on its own page, your city in the calendar.',
+  annoncerPublicTitre: 'Who reads SONAA',
+  annoncerPublicCorps: 'Producers, DJs and people who go out. They come to learn how to produce a style (257 styles, with the machines that made them), follow news from their brands, and find a party or a label (2,460 labels, 128 of them in Quebec).',
+  annoncerChiffresTitre: 'The last 30 days',
+  annoncerVisiteurs: 'visitors',
+  annoncerVues: 'page views',
+  annoncerCanada: 'in Canada',
+  annoncerMobile: 'on phones',
+  annoncerChiffresNote: 'Measured by SONAA itself, without cookies. A visitor counts once per day.',
+  annoncerEmplacementsTitre: 'Placements',
+  annoncerEmplacementNom: {
+    accueil: 'Home page',
+    cours: 'Production lessons',
+    marque: 'Brand pages',
+    calendrier: 'A city’s calendar',
+  },
+  annoncerEmplacementCorps: {
+    accueil: 'Full width, under the upcoming parties. Everyone passes through.',
+    cours: 'Next to the machines of each “Produce this style” lesson. You can pick the styles: dark disco, acid, Detroit techno…',
+    marque: 'On the page of a brand or a machine in the news (Moog, Elektron, Roland, Korg…), or on all of them.',
+    calendrier: 'Under a city’s parties, Montreal for instance. For a local shop, venue or promoter.',
+  },
+  annoncerFormatTitre: 'Format',
+  annoncerFormatCorps: 'One 1200 × 400 px image (JPG, PNG or WebP, under 300 KB), a link, and one sentence in French and in English. No animation, no sound, no pop-up.',
+  annoncerPisteTitre: 'No tracking',
+  annoncerPisteCorps: 'Targeting comes from the page, never from the visitor. No cookies, no profiles, no ad network script: the ad complies with Quebec’s Law 25 without a consent banner.',
+  annoncerRapportTitre: 'Reporting',
+  annoncerRapportCorps: 'Every month, your ad’s impressions and clicks, per placement. Your links carry utm_source=sonaa so you see the visits in your own analytics.',
+  annoncerTarifTitre: 'Pricing',
+  annoncerTarifCorps: 'A flat monthly rate per placement, with no commitment beyond the month paid. Write to us for rates and availability.',
+  annoncerFormTitre: 'Write to us',
+  annoncerNom: 'Your name',
+  annoncerEntreprise: 'Company',
+  annoncerCourriel: 'Email',
+  annoncerMessage: 'Your message: placements, period, what you want to promote',
+  annoncerEnvoyer: 'Send',
+  annoncerEnvoi: 'Sending…',
+  annoncerEnvoye: 'Thank you, your message arrived. We will reply by email.',
+  annoncerErreur: 'Sending failed. Try again in a moment.',
+  adminAnnonces: 'Ads',
+  adminEncartsTitre: 'Ads, last 30 days',
+  adminEncartsVide: 'No impressions measured yet.',
+  adminEncartsColonnes: ['Ad', 'Placement', 'Impressions', 'Clicks', 'Click rate'],
+  adminDemandesTitre: (n) => `Advertiser requests (${n})`,
+  adminDemandesVide: 'No requests yet.',
   menuRechercher: 'Search'
 };
 

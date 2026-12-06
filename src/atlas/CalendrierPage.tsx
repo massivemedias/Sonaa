@@ -86,6 +86,7 @@ import {
 } from '../lib/fenetre-agenda.ts';
 import './credits.css';
 import './calendrier.css';
+import { Encart } from './Encart.tsx';
 
 /* LA CARTE NE PESE QUE SI ON L'OUVRE : MapLibre vit dans son propre
    morceau. Voir CarteDesSoirees.tsx. L'itineraire d'une fiche aussi. */
@@ -1593,6 +1594,7 @@ export function CalendrierPage() {
             </>
           )}
         </div>
+        {slugVille && <Encart emplacement="calendrier" contexte={{ ville: slugVille }} />}
         {/* LE PIED DE PAGE EST DANS LA COLONNE, PAS DEHORS.
             Il vivait apres </main>, donc a la largeur de la fenetre : ses
             quatre colonnes commencaient au bord gauche de l'ecran pendant que
