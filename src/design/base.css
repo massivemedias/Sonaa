@@ -285,9 +285,9 @@ body :is(
       a chiffres tabulaires et capitales aerees. */
 body :is(
   .ac-porte-detail, .ac-porte, .ac-article-source, .ac-sortie-label, .ac-famille-n,
-  .ac-geste, .hero-bouton, .hero-ville-mot, .sitenav-lien, .sitenav-track-mot,
-  .sonaa-mm-num, .sonaa-mm-kicker, .sonaa-mm-pill, .sonaa-mm-track-cta, .sonaa-mm-legal-lien,
-  .news-edition, .cal-ligne-quand, .cal-origine, .cal-vue, .cal-ville-mot, .credits-foot a, .bt-titre,
+  .ac-geste, .hero-bouton, .hero-ville-mot, .sitenav-lien,
+  .sonaa-mm-num, .sonaa-mm-kicker, .sonaa-mm-pill, .sonaa-mm-legal-lien,
+  .news-edition, .cal-ligne-quand, .cal-origine, .cal-vue, .cal-ville-mot, .credits-foot a,
   .authb-entrer-mot, .authb-principal, .contrib-primaire, .cal-gen-semaine, .cal-gen-heure, .cal-gen-mois,
   .lx-surtitre, .lx-mode, .lx-vue-monde, .lx-legende, .lx-bloc-num, .lx-badge, .lx-badge-classement,
   .lx-groupe-pays, .lx-groupe-compteur, .lx-capacite, .lx-badge-soirees, .lx-tag-apercu, .lx-styles li,
@@ -301,9 +301,9 @@ body :is(
   letter-spacing: var(--chasse-mono);
 }
 
-/* LA NAVIGATION DU HAUT, PLUS SERREE. Six mots et Track ID doivent tenir a
+/* LA NAVIGATION DU HAUT, PLUS SERREE. Six mots doivent tenir a
    cote de la loupe et des langues des 1024 px (check:mobile les mesure). */
-body :is(.sitenav-lien, .sitenav-track-mot) {
+body .sitenav-lien {
   letter-spacing: 0.04em;
 }
 
