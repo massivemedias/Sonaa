@@ -236,7 +236,8 @@ chaque fiche club/salle.
 - Ajouter un annonceur : une entrée dans `ENCARTS` (`src/lib/encarts.ts`) et son image
   1200 × 400 dans `public/encarts/`. Vide, chaque emplacement se propose « à louer ».
 - Page `/annoncer/` (`src/atlas/AnnoncerPage.tsx`) : chiffres sur 30 jours, emplacements,
-  format, formulaire vers la table `demandes_annonce`. Lien « Publicité » dans le pied.
+  format, formulaire vers la table `demandes_annonce`. Pas de lien dans le pied (`check:pied`
+  y limite les liens à sept) : on y arrive par les encarts libres.
 - Compteurs : `api/mesure` du Worker appelle `mesurer_encarts` ; onglet Annonces de l'admin.
 - À poser par Mika : appliquer `supabase/migrations/20261130120000_encarts.sql`, puis
   `wrangler deploy` du Worker. Sans la migration, la page se tait sur les chiffres et le

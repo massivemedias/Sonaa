@@ -1283,7 +1283,6 @@ interface Dictionnaire {
   readonly encartLibreTexte: string;
   readonly encartLibreLien: string;
   readonly annoncerTitre: string;
-  readonly annoncerCourt: string;
   readonly annoncerLede: string;
   readonly annoncerPublicTitre: string;
   readonly annoncerPublicCorps: string;
@@ -2524,7 +2523,6 @@ const FR: Dictionnaire = {
   encartLibreTexte: 'Votre magasin, votre label ou votre soirée ici, devant celles et ceux qui produisent, mixent et sortent.',
   encartLibreLien: 'Annoncer sur SONAA',
   annoncerTitre: 'Annoncez sur SONAA',
-  annoncerCourt: 'Publicité',
   annoncerLede: 'Un encart au mois, posé là où la page parle déjà de ce que vous vendez : les synthés dans les cours de production, une marque sur sa page, votre ville dans le calendrier.',
   annoncerPublicTitre: 'Qui lit SONAA',
   annoncerPublicCorps: 'Des productrices et des producteurs, des DJ et des gens qui sortent. Ils viennent apprendre à produire un style (257 styles, avec les machines qui les ont faits), suivre les nouveautés de leurs marques, trouver une soirée ou un label (2 460 labels, dont 128 au Québec).',
@@ -3750,7 +3748,6 @@ const EN: Dictionnaire = {
   encartLibreTexte: 'Your shop, label or party here, in front of the people who produce, mix and go out.',
   encartLibreLien: 'Advertise on SONAA',
   annoncerTitre: 'Advertise on SONAA',
-  annoncerCourt: 'Advertise',
   annoncerLede: 'A monthly ad placed where the page already talks about what you sell: synths in the production lessons, a brand on its own page, your city in the calendar.',
   annoncerPublicTitre: 'Who reads SONAA',
   annoncerPublicCorps: 'Producers, DJs and people who go out. They come to learn how to produce a style (257 styles, with the machines that made them), follow news from their brands, and find a party or a label (2,460 labels, 128 of them in Quebec).',
