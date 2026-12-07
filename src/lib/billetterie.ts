@@ -57,6 +57,18 @@ const VILLE = /^[a-z0-9-]{2,60}$/;
 const CODE = /^[0-9a-f]{24}$/;
 
 export const uuidValide = (x: unknown): x is string => typeof x === 'string' && UUID.test(x);
+
+/** Un identifiant sans ses tirets, pour les codes QR : le lien de vente
+    tient alors dans un code de version 4 (62 octets au plus). */
+const uuidCourt = (id: string): string => id.replace(/-/g, '');
+/** L'inverse : 32 chiffres hexadecimaux redeviennent un identifiant. */
+export function uuidDeLAdresse(x: string | undefined): string | null {
+  if (!x) return null;
+  if (UUID.test(x)) return x;
+  const m = /^([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/.exec(x);
+  return m ? m.slice(1).join('-') : null;
+}
+export const lienDeVente = (id: string, site = 'https://sonaa.ca'): string => `${site}/#/billets/${uuidCourt(id)}`;
 export const codeValide = (x: unknown): x is string => typeof x === 'string' && CODE.test(x);
 export const compteValide = (x: unknown): x is string => typeof x === 'string' && /^acct_[A-Za-z0-9]{6,60}$/.test(x);
 
@@ -69,6 +81,9 @@ function texte(x: unknown, max: number): string | null {
 export interface LigneCommande {
   readonly type: string;
   readonly quantite: number;
+  /** Seulement pour un prix libre : ce que l'acheteur choisit de payer par
+      unite, en cents. La base le ramene au minimum s'il est plus bas. */
+  readonly prix?: number;
 }
 
 export interface Commande {
@@ -77,9 +92,19 @@ export interface Commande {
   readonly nom: string;
   readonly courriel: string;
   readonly langue: 'fr' | 'en';
+  readonly code: string | null;
 }
 
 export const MAX_PAR_COMMANDE = 10;
+export const courrielValide = (x: unknown): x is string => typeof x === 'string' && x.length <= 200 && COURRIEL.test(x);
+
+/** Un code promo tel que la base le range : majuscules, chiffres, tiret,
+    souligne, 3 a 30 signes. */
+export function lireCodePromo(x: unknown): string | null {
+  if (typeof x !== 'string') return null;
+  const c = x.trim().toUpperCase();
+  return /^[A-Z0-9_-]{3,30}$/.test(c) ? c : null;
+}
 
 /** La commande d'un acheteur, ou null. Dix billets au plus, une soiree. */
 export function lireCommande(brut: unknown): Commande | null {
@@ -93,20 +118,47 @@ export function lireCommande(brut: unknown): Commande | null {
     const x = l as Record<string, unknown> | null;
     const q = typeof x?.['quantite'] === 'number' ? Math.floor(x['quantite']) : 0;
     if (!x || !uuidValide(x['type']) || q < 1) continue;
-    lignes.push({ type: x['type'], quantite: q });
+    const prix = typeof x['prix'] === 'number' && Number.isFinite(x['prix']) ? Math.max(0, Math.min(500000, Math.round(x['prix']))) : undefined;
+    lignes.push(prix === undefined ? { type: x['type'], quantite: q } : { type: x['type'], quantite: q, prix });
   }
   const total = lignes.reduce((s, l) => s + l.quantite, 0);
   if (total < 1 || total > MAX_PAR_COMMANDE) return null;
-  return { evenement: o['evenement'], lignes, nom, courriel, langue: o['langue'] === 'en' ? 'en' : 'fr' };
+  return { evenement: o['evenement'], lignes, nom, courriel, langue: o['langue'] === 'en' ? 'en' : 'fr', code: lireCodePromo(o['code']) };
 }
 
 export interface TypeSaisi {
   readonly id: string | null;
   readonly nom: string;
-  /** En cents, tout inclus. */
+  readonly description: string | null;
+  /** En cents, tout inclus. Pour un prix libre, le minimum. */
   readonly prix: number;
+  readonly prix_libre: boolean;
   readonly quantite: number;
+  /** Combien de personnes une unite fait entrer : 2 pour un billet duo. */
+  readonly places: number;
+  readonly debut_vente: string | null;
   readonly fin_vente: string | null;
+  readonly min: number;
+  readonly max: number;
+  /** Cache tant qu'un code d'acces ne l'ouvre pas. */
+  readonly cache: boolean;
+  /** Le rang d'un autre type de la liste : ce palier n'ouvre que quand
+      l'autre est epuise. */
+  readonly apres: number | null;
+}
+
+export interface CodeSaisi {
+  readonly code: string;
+  readonly rabais_pc: number;
+  /** En cents. */
+  readonly rabais_fixe: number;
+  /** En billets. Nul : sans limite. */
+  readonly max: number | null;
+  readonly fin: string | null;
+  /** Les rangs des types vises. Nul : tous. */
+  readonly types: readonly number[] | null;
+  /** Ouvre aussi les billets caches qu'il vise. */
+  readonly debloque: boolean;
 }
 
 export type StatutEvenement = 'brouillon' | 'en_vente' | 'termine' | 'annule';
@@ -122,10 +174,27 @@ export interface EvenementSaisi {
   readonly debut: string;
   readonly description: string | null;
   readonly statut: StatutEvenement;
+  /** La capacite de la salle, tous billets confondus. Nul : pas de limite. */
+  readonly capacite: number | null;
+  readonly liste_attente: boolean;
+  readonly vente_porte: boolean;
+  readonly rappel: boolean;
   readonly types: readonly TypeSaisi[];
+  readonly codes: readonly CodeSaisi[];
 }
 
-/** Ce que l'organisateur enregistre, ou une raison de refuser. */
+const entier = (x: unknown, bas: number, haut: number, defaut: number): number | null => {
+  if (x === undefined || x === null || x === '') return defaut;
+  const n = typeof x === 'number' ? x : Number(x);
+  return Number.isInteger(n) && n >= bas && n <= haut ? n : null;
+};
+const date = (x: unknown): string | null | false => {
+  const t = texte(x, 40);
+  if (!t) return null;
+  return Number.isFinite(Date.parse(t)) ? t : false;
+};
+
+/** Ce que l'organisateur enregistre, ou le nom du champ a corriger. */
 export function lireEvenement(brut: unknown): EvenementSaisi | string {
   if (!brut || typeof brut !== 'object') return 'illisible';
   const o = brut as Record<string, unknown>;
@@ -137,18 +206,62 @@ export function lireEvenement(brut: unknown): EvenementSaisi | string {
   if (!ville || !VILLE.test(ville)) return 'ville';
   if (!lieu) return 'lieu';
   if (!debut || !Number.isFinite(Date.parse(debut))) return 'debut';
+  const capacite = o['capacite'] === null || o['capacite'] === undefined || o['capacite'] === '' ? null : entier(o['capacite'], 1, 100000, 0);
+  if (capacite === 0) return 'capacite';
   if (!Array.isArray(o['types']) || o['types'].length < 1 || o['types'].length > 12) return 'types';
+  const n = o['types'].length;
   const types: TypeSaisi[] = [];
-  for (const t of o['types']) {
+  for (const [i, t] of o['types'].entries()) {
     const x = (t ?? {}) as Record<string, unknown>;
     const nom = texte(x['nom'], 80);
     const prix = typeof x['prix'] === 'number' ? Math.round(x['prix']) : NaN;
     const quantite = typeof x['quantite'] === 'number' ? Math.floor(x['quantite']) : NaN;
-    const fin = texte(x['fin_vente'], 40);
+    const places = entier(x['places'], 1, 10, 1);
+    const min = entier(x['min'], 1, 10, 1);
+    const max = entier(x['max'], 1, 10, MAX_PAR_COMMANDE);
+    const debutVente = date(x['debut_vente']);
+    const finVente = date(x['fin_vente']);
+    const apres = x['apres'] === null || x['apres'] === undefined || x['apres'] === '' ? null : entier(x['apres'], 0, n - 1, 0);
     if (!nom || !(prix >= 0 && prix <= 500000) || !(quantite >= 0 && quantite <= 100000)) return 'types';
-    if (fin && !Number.isFinite(Date.parse(fin))) return 'types';
-    types.push({ id: uuidValide(x['id']) ? x['id'] : null, nom, prix, quantite, fin_vente: fin });
+    if (places === null || min === null || max === null || min > max) return 'quantites';
+    if (debutVente === false || finVente === false || (debutVente && finVente && Date.parse(debutVente) >= Date.parse(finVente))) return 'dates';
+    if (apres === i) return 'palier';
+    const description = typeof x['description'] === 'string' && x['description'].trim() ? x['description'].trim().replace(/\s+/g, ' ').slice(0, 300) : null;
+    types.push({
+      id: uuidValide(x['id']) ? x['id'] : null,
+      nom,
+      description,
+      prix,
+      prix_libre: x['prix_libre'] === true,
+      quantite,
+      places,
+      debut_vente: debutVente,
+      fin_vente: finVente,
+      min,
+      max,
+      cache: x['cache'] === true,
+      apres,
+    });
   }
+  const codes: CodeSaisi[] = [];
+  const vus = new Set<string>();
+  for (const k of Array.isArray(o['codes']) ? o['codes'].slice(0, 51) : []) {
+    const x = (k ?? {}) as Record<string, unknown>;
+    const code = lireCodePromo(x['code']);
+    const pc = entier(x['rabais_pc'], 0, 100, 0);
+    const fixe = entier(x['rabais_fixe'], 0, 500000, 0);
+    const maxVide = x['max'] === null || x['max'] === undefined || x['max'] === '';
+    const max = maxVide ? null : entier(x['max'], 1, 100000, 1);
+    const fin = date(x['fin']);
+    const debloque = x['debloque'] === true;
+    if (!code || vus.has(code) || pc === null || fixe === null || (!maxVide && max === null) || fin === false) return 'codes';
+    if (pc > 0 && fixe > 0) return 'codes';
+    if (pc === 0 && fixe === 0 && !debloque) return 'codes';
+    const cibles = Array.isArray(x['types']) ? x['types'].filter((r): r is number => Number.isInteger(r) && (r as number) >= 0 && (r as number) < n) : [];
+    vus.add(code);
+    codes.push({ code, rabais_pc: pc, rabais_fixe: fixe, max, fin, types: cibles.length > 0 ? cibles : null, debloque });
+  }
+  if (codes.length > 50) return 'codes';
   const statut = STATUTS.includes(o['statut'] as StatutEvenement) ? (o['statut'] as StatutEvenement) : 'brouillon';
   const description = typeof o['description'] === 'string' && o['description'].trim() ? o['description'].trim().slice(0, 4000) : null;
   return {
@@ -161,8 +274,47 @@ export function lireEvenement(brut: unknown): EvenementSaisi | string {
     debut,
     description,
     statut,
+    capacite,
+    liste_attente: o['liste_attente'] !== false,
+    vente_porte: o['vente_porte'] === true,
+    rappel: o['rappel'] !== false,
     types,
+    codes,
   };
+}
+
+/** Le rabais d'un code sur un prix, comme la base le calcule. */
+export function rabaisSur(prix: number, code: { rabais_pc: number; rabais_fixe: number }): number {
+  if (prix <= 0) return 0;
+  return code.rabais_pc > 0 ? Math.min(prix, Math.round((prix * code.rabais_pc) / 100)) : Math.min(prix, code.rabais_fixe);
+}
+
+/* ═══ LES INVITES ═══ */
+
+export interface Invite {
+  readonly nom: string;
+  readonly courriel: string | null;
+  readonly places: number;
+}
+
+/** La liste d'invites collee par l'organisateur : une personne par ligne,
+    « Nom », « Nom, courriel », « Nom, courriel, 2 » ou « Nom, 2 ». Un
+    courriel faux est ignore, pas la personne. Trois cents lignes au plus. */
+export function lireInvites(brut: string): Invite[] {
+  const sortie: Invite[] = [];
+  for (const ligne of brut.split(/\r?\n/).slice(0, 300)) {
+    const morceaux = ligne.split(/[,;\t]/).map((x) => x.trim()).filter(Boolean);
+    const nom = morceaux.shift()?.replace(/\s+/g, ' ').slice(0, 120);
+    if (!nom) continue;
+    let courriel: string | null = null;
+    let places = 1;
+    for (const m of morceaux) {
+      if (/^\+?\d{1,2}$/.test(m)) places = Math.max(1, Math.min(10, Number(m.replace('+', ''))));
+      else if (COURRIEL.test(m) && m.length <= 200) courriel = m.toLowerCase();
+    }
+    sortie.push({ nom, courriel, places });
+  }
+  return sortie;
 }
 
 /* ═══ STRIPE ═══ */
@@ -252,6 +404,9 @@ export interface BilletDeLaListe {
   readonly statut: 'valide' | 'annule';
   readonly scanne: string | null;
   readonly par?: string | null;
+  /** La commande : les billets d'une meme commande entrent ensemble. */
+  readonly commande?: string;
+  readonly source?: 'en_ligne' | 'invite' | 'porte';
 }
 
 export type Resultat = 'entre' | 'deja' | 'annule' | 'inconnu';
@@ -266,10 +421,129 @@ export function scannerHorsReseau(
 ): { resultat: Resultat; billet: BilletDeLaListe | null; liste: readonly BilletDeLaListe[] } {
   const b = liste.find((x) => x.code === code) ?? null;
   if (!b) return { resultat: 'inconnu', billet: null, liste };
-  if (b.statut === 'annule') return { resultat: 'annule', billet: b, liste };
+  if (b.statut !== 'valide') return { resultat: 'annule', billet: b, liste };
   if (b.scanne) return { resultat: 'deja', billet: b, liste };
   const entre = { ...b, scanne: quand, par: portier || null };
   return { resultat: 'entre', billet: entre, liste: liste.map((x) => (x.code === code ? entre : x)) };
+}
+
+/** Annuler une entree dans la liste gardee. */
+export function annulerHorsReseau(liste: readonly BilletDeLaListe[], code: string): readonly BilletDeLaListe[] {
+  return liste.map((x) => (x.code === code ? { ...x, scanne: null, par: null } : x));
+}
+
+export interface ActionPorte {
+  readonly code: string;
+  readonly quand: string;
+  /** Absent : une entree (les files gardees avant l'annulation n'en ont pas). */
+  readonly action?: 'entre' | 'annule';
+}
+
+/** Ce que la base a change depuis la derniere liste, verse dans la liste
+    gardee. Une action pas encore envoyee garde le dessus : c'est ce que le
+    portier a vu, la base le saura au prochain envoi. */
+export function fusionnerListe(
+  liste: readonly BilletDeLaListe[],
+  changes: readonly BilletDeLaListe[],
+  enAttente: readonly ActionPorte[]
+): readonly BilletDeLaListe[] {
+  const parCode = new Map(liste.map((b) => [b.code, b]));
+  for (const c of changes) parCode.set(c.code, c);
+  for (const a of enAttente) {
+    const b = parCode.get(a.code);
+    if (!b) continue;
+    parCode.set(a.code, a.action === 'annule' ? { ...b, scanne: null, par: null } : { ...b, scanne: b.scanne ?? a.quand });
+  }
+  return [...parCode.values()];
+}
+
+/** Un texte sans accent ni majuscule, pour chercher un nom a la porte. */
+export const normaliser = (x: string): string =>
+  x
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** Chercher dans la liste de la porte : par nom (chaque mot tape doit
+    s'y trouver) ou par la fin du code, a partir de quatre signes. Les
+    billets valides d'abord, puis par nom. */
+export function chercherDansListe(liste: readonly BilletDeLaListe[], q: string, max = 30): BilletDeLaListe[] {
+  const mots = normaliser(q).split(' ').filter(Boolean);
+  if (mots.length === 0) return [];
+  const code = /^[0-9a-f]{4,24}$/i.test(q.trim()) ? q.trim().toLowerCase() : null;
+  return liste
+    .filter((b) => {
+      if (code && b.code.endsWith(code)) return true;
+      const nom = normaliser(b.nom);
+      return mots.every((m) => nom.includes(m));
+    })
+    .sort((a, b) => (a.statut === b.statut ? a.nom.localeCompare(b.nom, 'fr') : a.statut === 'valide' ? -1 : 1))
+    .slice(0, max);
+}
+
+/** Les autres billets de la meme commande, valides et pas encore entres. */
+export function billetsDeLaCommande(liste: readonly BilletDeLaListe[], code: string): BilletDeLaListe[] {
+  const b = liste.find((x) => x.code === code);
+  if (!b?.commande) return [];
+  return liste.filter((x) => x.commande === b.commande && x.code !== code && x.statut === 'valide' && !x.scanne);
+}
+
+/** Les entrees par type, pour le compteur de la porte. */
+export function compteParType(liste: readonly BilletDeLaListe[]): { type: string; entres: number; total: number }[] {
+  const m = new Map<string, { type: string; entres: number; total: number }>();
+  for (const b of liste) {
+    if (b.statut !== 'valide') continue;
+    const x = m.get(b.type) ?? { type: b.type, entres: 0, total: 0 };
+    x.total += 1;
+    if (b.scanne) x.entres += 1;
+    m.set(b.type, x);
+  }
+  return [...m.values()];
+}
+
+/* ═══ L'AGENDA ═══ */
+
+const icsDate = (d: Date): string => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const icsTexte = (x: string): string => x.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => `\\${c}`).replace(/\r?\n/g, '\\n');
+
+/** Un fichier .ics pour une soiree : six heures a partir du debut, faute
+    d'heure de fin connue. */
+export function icsDeLaSoiree(s: { titre: string; lieu: string; adresse: string | null; debut: string; lien: string; uid: string }, maintenant = Date.now()): string {
+  const debut = new Date(s.debut);
+  const fin = new Date(debut.getTime() + 6 * 3600 * 1000);
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//SONAA//Billets//FR',
+    'BEGIN:VEVENT',
+    `UID:${s.uid}@sonaa.ca`,
+    `DTSTAMP:${icsDate(new Date(maintenant))}`,
+    `DTSTART:${icsDate(debut)}`,
+    `DTEND:${icsDate(fin)}`,
+    `SUMMARY:${icsTexte(s.titre)}`,
+    `LOCATION:${icsTexte(s.adresse ? `${s.lieu}, ${s.adresse}` : s.lieu)}`,
+    `URL:${s.lien}`,
+    `DESCRIPTION:${icsTexte(s.lien)}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
+}
+
+/** Le lien « ajouter a Google Agenda ». */
+export function lienGoogleAgenda(s: { titre: string; lieu: string; adresse: string | null; debut: string; lien: string }): string {
+  const debut = new Date(s.debut);
+  const fin = new Date(debut.getTime() + 6 * 3600 * 1000);
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: s.titre,
+    dates: `${icsDate(debut)}/${icsDate(fin)}`,
+    location: s.adresse ? `${s.lieu}, ${s.adresse}` : s.lieu,
+    details: s.lien,
+  });
+  return `https://calendar.google.com/calendar/render?${q.toString()}`;
 }
 
 /* ═══ L'EXPORT ═══ */
@@ -279,7 +553,10 @@ export interface LigneExport {
   readonly type: string;
   readonly prix: number;
   readonly nom: string;
-  readonly courriel: string;
+  readonly detenteur?: string | null;
+  readonly courriel: string | null;
+  readonly source?: string | null;
+  readonly code_promo?: string | null;
   readonly achete: string | null;
   readonly statut: string;
   readonly scanne: string | null;
@@ -295,7 +572,9 @@ const cellule = (x: unknown): string => {
 };
 
 export function csvExport(lignes: readonly LigneExport[]): string {
-  const tete = ['code', 'type', 'prix', 'nom', 'courriel', 'achete', 'statut', 'scanne', 'scanne_par'];
-  const corps = lignes.map((l) => [l.code, l.type, (l.prix / 100).toFixed(2), l.nom, l.courriel, l.achete, l.statut, l.scanne, l.scanne_par].map(cellule).join(','));
+  const tete = ['code', 'type', 'prix', 'acheteur', 'detenteur', 'courriel', 'source', 'code_promo', 'achete', 'statut', 'scanne', 'scanne_par'];
+  const corps = lignes.map((l) =>
+    [l.code, l.type, (l.prix / 100).toFixed(2), l.nom, l.detenteur ?? l.nom, l.courriel, l.source ?? 'en_ligne', l.code_promo, l.achete, l.statut, l.scanne, l.scanne_par].map(cellule).join(',')
+  );
   return [tete.join(','), ...corps].join('\n') + '\n';
 }

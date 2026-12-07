@@ -1,41 +1,53 @@
-/* LA BILLETTERIE, une seule route pour quatre ecrans. Voir
+/* LA BILLETTERIE, une seule route pour six ecrans. Voir
  * docs/adr/ADR-129-billetterie.md.
  *
- *   #/billets/<evenement>          acheter
+ *   #/billets/<evenement>[?code=X]     acheter (l'identifiant avec ou sans
+ *                                      tirets ; sans, il tient dans un QR)
+ *   #/billets/<evenement>?integre=1    le meme, dans le site d'un organisateur
  *   #/billets/merci?session=&compte=   le retour du paiement
- *   #/billet/<code>                un billet et son code QR
- *   #/organisateur                 l'espace de l'organisateur
- *   #/porte/<evenement>/<cle>      le scan a la porte
+ *   #/billets/retrouver                recevoir de nouveau ses billets
+ *   #/billet/<code>                    un billet et son code QR
+ *   #/organisateur                     l'espace de l'organisateur
+ *   #/porte/<evenement>/<cle>          le scan a la porte
+ *
+ * La porte et l'achat integre s'affichent sans l'en-tete ni le pied du
+ * site : la porte a besoin de tout l'ecran, et l'achat integre vit dans le
+ * site de quelqu'un d'autre.
  *
  * Aucune de ces pages n'est pre-rendue ni indexee : ce sont des pages de
  * transaction, pas de contenu. */
 
 import { useEffect, useState } from 'react';
 import { t } from '../langue/langue.ts';
-import { codeValide, compteValide, uuidValide } from '../lib/billetterie.ts';
+import { codeValide, compteValide, uuidDeLAdresse, uuidValide } from '../lib/billetterie.ts';
 import { sessionValide } from '../lib/stripe-session.ts';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { AchatBillets, MerciBillets } from './AchatBillets.tsx';
-import { BilletVue } from './BilletVue.tsx';
+import { BilletVue, Retrouver } from './BilletVue.tsx';
 import { Organisateur } from './Organisateur.tsx';
 import { Porte } from './Porte.tsx';
 import '../atlas/credits.css';
 import './billetterie.css';
 
-function ecran(hash: string) {
+function lire(hash: string): { parts: string[]; q: URLSearchParams } {
   const [chemin = '', requete = ''] = hash.replace(/^#\//, '').split('?');
-  const parts = chemin.split('/').filter(Boolean);
-  const q = new URLSearchParams(requete);
+  return { parts: chemin.split('/').filter(Boolean), q: new URLSearchParams(requete) };
+}
+
+function ecran(hash: string) {
+  const { parts, q } = lire(hash);
   if (parts[0] === 'organisateur') return <Organisateur />;
   if (parts[0] === 'billet' && codeValide(parts[1])) return <BilletVue code={parts[1]} />;
   if (parts[0] === 'porte' && uuidValide(parts[1]) && parts[2]) return <Porte evenement={parts[1]} cle={parts[2]} />;
+  if (parts[0] === 'billets' && parts[1] === 'retrouver') return <Retrouver />;
   if (parts[0] === 'billets' && parts[1] === 'merci') {
     const session = q.get('session');
     const compte = q.get('compte');
     if (sessionValide(session) && compteValide(compte)) return <MerciBillets session={session} compte={compte} />;
   }
-  if (parts[0] === 'billets' && uuidValide(parts[1])) return <AchatBillets key={parts[1]} id={parts[1]} />;
+  const id = parts[0] === 'billets' ? uuidDeLAdresse(parts[1]) : null;
+  if (id) return <AchatBillets key={id} id={id} code={q.get('code')} integre={q.get('integre') === '1'} />;
   return <p className="bil-note">{t.bil.introuvable}</p>;
 }
 
@@ -53,6 +65,14 @@ export function BilletteriePage() {
       robots.remove();
     };
   }, []);
+  const { parts, q } = lire(hash);
+  const nu = parts[0] === 'porte' || q.get('integre') === '1';
+  if (nu)
+    return (
+      <main className="credits billetterie billetterie-nue">
+        <div className="credits-body">{ecran(hash)}</div>
+      </main>
+    );
   return (
     <>
       <EnTeteSite />

@@ -40,10 +40,27 @@ d'Eventbrite et de Lepointdevente est dans le doc Claude « Billets Sonaa :
   est propre à la soirée, changée d'un bouton. La liste est gardée dans le
   téléphone : sans réseau, la porte décide sur cette liste et envoie les
   entrées au retour du réseau. La base reste juge du premier scan.
-- **La caméra** passe par `BarcodeDetector`. Là où il manque (Safari), le
-  portier scanne avec l'appareil photo : le billet s'ouvre sur SONAA avec un
-  bouton « Valider l'entrée », parce que la porte est gardée dans ce
-  téléphone.
+- **La caméra** passe par `BarcodeDetector` là où il existe (Chrome sur
+  Android) et, ailleurs (Safari sur iPhone), par un lecteur de codes QR écrit
+  par SONAA, sans dépendance (`src/lib/qr-lecture.ts`, versions 1 à 10) :
+  seuil adaptatif, trois repères, alignement, projection, Reed-Solomon. Il
+  lit le carré du milieu de l'image, en 5 à 15 ms, dès 3 pixels par module,
+  flou, granuleux, tourné, de biais, en miroir ou en négatif (13 tests sur
+  des images de synthèse). Essayé dans Chromium avec une caméra simulée : le
+  billet est lu en 0,2 s. Un lecteur de codes branché tape dans le champ de
+  saisie. Le bouton « Valider l'entrée » du billet reste pour qui scanne
+  avec l'appareil photo.
+- **La porte a trois onglets.** Scanner ; Liste (chercher un nom ou la fin
+  du code, faire entrer à la main, annuler une entrée, compte par type,
+  liste imprimable) ; Vendre (vente à la porte, et le code QR de la page de
+  vente pour payer sur son téléphone). Les billets d'une même commande
+  entrent d'un geste. Une porte peut n'accepter que certains types (« Pas à
+  cette porte »). Son et vibration à chaque scan. Toutes les 15 secondes, la
+  porte envoie ce qui attend et ne redemande que ce qui a changé : plusieurs
+  portes voient les entrées les unes des autres.
+- **La vente à la porte** est encaissée par l'organisateur (comptant ou son
+  terminal). SONAA ne prend rien dessus et ne touche pas cet argent ; les
+  billets naissent déjà entrés.
 - **Le paiement est constaté deux fois** : au retour du navigateur, et par
   le webhook Connect signé (`STRIPE_WEBHOOK_BILLETS`). Les deux relisent la
   session chez Stripe ; la base ne crée les billets et n'envoie le courriel
@@ -54,13 +71,53 @@ d'Eventbrite et de Lepointdevente est dans le doc Claude « Billets Sonaa :
   mise en avant (ADR-109). Le visiteur ne lit que l'événement en vente ; le
   portier, avec sa clé, que la liste de sa soirée.
 
+## Le niveau de Ticket Tailor (7 décembre 2026, deuxième passe)
+
+Mika : « tu as bien vérifié avec tout ce que fait Ticket Tailor pour la
+billetterie, le contrôle des billets aussi, je veux que tout soit dans le
+site ». Ajouté, fonction par fonction :
+
+- **Vente** : paliers (un billet s'ouvre quand le précédent est épuisé),
+  date d'ouverture et de fin par billet, minimum et maximum par commande,
+  billets « duo » (une unité fait entrer plusieurs personnes), prix libre
+  avec minimum, billets cachés qu'un code d'accès affiche, capacité de la
+  salle tous billets confondus, codes promo (pourcentage ou montant, nombre
+  d'utilisations, date de fin, billets visés, lien `?code=`), liste
+  d'attente quand c'est complet, avec avis automatique quand des places se
+  libèrent.
+- **Après l'achat** : transfert gratuit à un ami (nouveau code, l'ancien
+  meurt, trois fois au plus), ajout à l'agenda (.ics et Google), billet
+  imprimable, page « Retrouver mes billets » (même réponse qu'il y ait des
+  billets ou non, limitée par adresse et par IP), rappel par courriel la
+  veille (tâche planifiée du Worker, chaque heure).
+- **Organisateur** : commandes (chercher, corriger nom et courriel,
+  renvoyer, rembourser une commande ou un billet par l'API Stripe), invités
+  (liste collée, billets gratuits, envoi optionnel), liste d'attente,
+  message aux participants (trois par jour), rapport (par billet, par
+  provenance, par jour, entrées par quart d'heure, codes), annulation de la
+  soirée qui rembourse tout le monde, avis de vente par courriel, code à
+  coller dans son site (`?integre=1`), affiche QR à télécharger, soirée à
+  dupliquer.
+- **La commission sur un remboursement** : rendue quand la soirée est
+  annulée (`refund_application_fee`), gardée sur un remboursement voulu par
+  l'organisateur, comme le font Ticket Tailor et Eventbrite. Un
+  remboursement fait dans le tableau de bord Stripe arrive par le webhook
+  `charge.refunded` et annule les billets chez SONAA.
+- **Le lien de vente dans un code QR** s'écrit sans les tirets de
+  l'identifiant (`#/billets/<32 chiffres>`) : il tient alors dans la
+  version 4 du code.
+
 ## Ce que cela ne fait pas encore
 
-- Remboursement depuis le tableau de bord : l'organisateur rembourse dans
-  son tableau de bord Stripe. La commande ne passe pas encore « remboursée »
-  chez SONAA, et la commission n'est pas rendue automatiquement.
-- Codes promo, liste d'invités, liste d'attente, transfert à un ami,
-  Apple Wallet et Google Wallet, vente à la porte.
+- Apple Wallet et Google Wallet : il faut un compte Apple Developer (99 $
+  US par an) et un compte émetteur Google Wallet au nom de Mika.
+- Le paiement sans contact sur le téléphone du portier (Tap to Pay) : il
+  demande une application native. La vente à la porte s'encaisse donc hors
+  de SONAA, ou en ligne sur le téléphone de l'acheteur.
+- Les places numérotées, les abonnements, les cartes cadeaux, le panier de
+  plusieurs soirées, les questions personnalisées à l'achat, les SMS, et
+  les comptes d'équipe (plusieurs personnes dans un même espace
+  organisateur ; la porte, elle, se partage par son lien).
 - Les soirées créées par un organisateur n'entrent pas d'elles-mêmes dans
   le calendrier : elles s'y rattachent par `soiree_id` quand la soirée y est
   déjà (moissonnée ou saisie).
@@ -68,6 +125,9 @@ d'Eventbrite et de Lepointdevente est dans le doc Claude « Billets Sonaa :
 ## Ce qui ouvre les portes
 
 `BILLETTERIE_ACTIVE` à `true`, une fois réunis : Stripe Connect activé sur le
-compte de Mika, la migration appliquée, le Worker redéployé avec
-`STRIPE_WEBHOOK_BILLETS`, une première vente réelle sur une soirée de Mika,
-et les conditions d'achat et de vente écrites.
+compte de Mika, la migration appliquée, le Worker redéployé (avec sa tâche
+planifiée) et `STRIPE_WEBHOOK_BILLETS` posé pour un point de terminaison
+Connect qui écoute `checkout.session.completed`,
+`checkout.session.async_payment_succeeded` et `charge.refunded`, une
+première vente réelle sur une soirée de Mika, et les conditions d'achat et
+de vente écrites.

@@ -131,7 +131,7 @@ function format(m: Grille, masque: number): void {
   poser(8, TAILLE - 8, true);
 }
 
-const MASQUES: readonly ((x: number, y: number) => boolean)[] = [
+export const MASQUES: readonly ((x: number, y: number) => boolean)[] = [
   (x, y) => (x + y) % 2 === 0,
   (_x, y) => y % 2 === 0,
   (x) => x % 3 === 0,

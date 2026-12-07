@@ -1,7 +1,7 @@
 /* CE QUE LES PAGES DE LA BILLETTERIE DEMANDENT A LA PASSERELLE. Voir
  * worker/src/billetterie.ts et docs/adr/ADR-129-billetterie.md. */
 
-import type { BilletDeLaListe, StatutEvenement } from './billetterie.ts';
+import type { ActionPorte, BilletDeLaListe, Invite, StatutEvenement } from './billetterie.ts';
 import { supabase } from './supabase.ts';
 
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev/api/billetterie';
@@ -9,7 +9,17 @@ const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev/api/billetterie
 export interface TypePublic {
   readonly id: string;
   readonly nom: string;
+  readonly description: string | null;
+  /** Pour un prix libre : le minimum. */
   readonly prix: number;
+  readonly prix_libre: boolean;
+  readonly places: number;
+  readonly min: number;
+  readonly max: number;
+  /** En vente a partir de cette date ; nul s'il l'est deja. */
+  readonly bientot: string | null;
+  /** Le rabais du code tape, par unite, en cents. */
+  readonly rabais: number;
   readonly restant: number;
 }
 
@@ -24,6 +34,8 @@ export interface EvenementPublic {
   readonly description: string | null;
   readonly organisateur: string;
   readonly taxes: boolean;
+  readonly attente: boolean;
+  readonly code: { code: string; valide: boolean } | null;
   readonly types: readonly TypePublic[];
 }
 
@@ -33,7 +45,7 @@ export interface BilletPublic {
   readonly type: string;
   readonly prix: number;
   readonly nom: string;
-  readonly statut: 'valide' | 'annule';
+  readonly statut: 'valide' | 'annule' | 'transfere';
   readonly scanne: string | null;
   readonly titre: string;
   readonly lieu: string;
@@ -43,16 +55,37 @@ export interface BilletPublic {
   readonly organisateur: string;
   readonly tps: string | null;
   readonly tvq: string | null;
+  readonly transferable: boolean;
 }
 
 export interface TypeOrganisateur {
   readonly id: string;
   readonly nom: string;
+  readonly description: string | null;
   readonly prix: number;
+  readonly prix_libre: boolean;
   readonly quantite: number;
   readonly vendus: number;
+  readonly places: number;
+  readonly debut_vente: string | null;
   readonly fin_vente: string | null;
+  readonly min: number;
+  readonly max: number;
+  readonly cache: boolean;
+  /** L'identifiant du palier precedent. */
+  readonly apres: string | null;
   readonly actif: boolean;
+}
+
+export interface CodeOrganisateur {
+  readonly code: string;
+  readonly rabais_pc: number;
+  readonly rabais_fixe: number;
+  readonly max: number | null;
+  readonly utilises: number;
+  readonly fin: string | null;
+  readonly types: readonly string[] | null;
+  readonly debloque: boolean;
 }
 
 export interface EvenementOrganisateur {
@@ -65,16 +98,61 @@ export interface EvenementOrganisateur {
   readonly debut: string;
   readonly description: string | null;
   readonly statut: StatutEvenement;
+  readonly capacite: number | null;
+  readonly liste_attente: boolean;
+  readonly vente_porte: boolean;
+  readonly rappel: boolean;
   readonly cle_scan: string;
   readonly types: readonly TypeOrganisateur[];
+  readonly codes: readonly CodeOrganisateur[];
   readonly vendus: number;
+  readonly invites: number;
+  readonly porte: number;
   readonly entres: number;
   readonly brut: number;
+  readonly porte_montant: number;
   readonly commission: number;
+  readonly attente: number;
+  readonly attente_a_prevenir: number;
+}
+
+export interface BilletDeCommande {
+  readonly code: string;
+  readonly type: string;
+  readonly prix: number;
+  readonly statut: 'valide' | 'annule' | 'transfere';
+  readonly scanne: string | null;
+  readonly detenteur: string;
+}
+
+export interface CommandeOrganisateur {
+  readonly id: string;
+  readonly cree: string;
+  readonly payee: string | null;
+  readonly nom: string;
+  readonly courriel: string | null;
+  readonly source: 'en_ligne' | 'invite' | 'porte';
+  readonly statut: 'payee' | 'remboursee';
+  readonly montant: number;
+  readonly rabais: number;
+  readonly code_promo: string | null;
+  readonly commission: number;
+  readonly rembourse: number;
+  readonly portier: string | null;
+  readonly billets: readonly BilletDeCommande[];
+}
+
+export interface Rapport {
+  readonly types: readonly { nom: string; quantite: number; places: number; invites: boolean; billets: number; entres: number; montant: number }[];
+  readonly jours: readonly { jour: string; billets: number; montant: number }[];
+  readonly entrees: readonly { quart: string; entrees: number }[];
+  readonly sources: readonly { source: 'en_ligne' | 'invite' | 'porte'; billets: number; montant: number }[];
+  readonly codes: readonly { code: string; utilises: number; max: number | null; rabais: number }[];
+  readonly remboursements: number;
 }
 
 export interface EtatOrganisateur {
-  readonly organisateur: { nom: string; courriel: string; branche: boolean; pret: boolean; tps: string | null; tvq: string | null } | null;
+  readonly organisateur: { nom: string; courriel: string; branche: boolean; pret: boolean; tps: string | null; tvq: string | null; notifier: boolean } | null;
   readonly evenements: readonly EvenementOrganisateur[];
   readonly paiement: boolean;
 }
@@ -103,8 +181,18 @@ async function connecte(): Promise<Record<string, string>> {
 const poster = (route: string, corps: unknown, h: Record<string, string> = { 'Content-Type': 'application/json' }) =>
   fetch(`${PASSERELLE}/${route}`, { method: 'POST', headers: h, body: JSON.stringify(corps) });
 
-export const evenementPublic = async (q: { id: string } | { soiree: string }): Promise<{ evenement: EvenementPublic | null; paiement: boolean }> =>
+export const evenementPublic = async (q: { id: string; code?: string } | { soiree: string }): Promise<{ evenement: EvenementPublic | null; paiement: boolean }> =>
   lire(await fetch(`${PASSERELLE}/evenement?${new URLSearchParams(q).toString()}`));
+
+export const attendre = async (a: { evenement: string; nom: string; courriel: string; langue: string }): Promise<void> => {
+  await lire(await poster('attente', a));
+};
+
+export const transferer = async (t: { code: string; nom: string; courriel: string; langue: string }): Promise<{ code: string }> => lire(await poster('billet/transferer', t));
+
+export const retrouver = async (courriel: string, langue: string): Promise<void> => {
+  await lire(await poster('retrouver', { courriel, langue }));
+};
 
 export const commander = async (c: unknown): Promise<{ url?: string; gratuit?: boolean; billets?: { code: string; type: string }[] }> => lire(await poster('commander', c));
 
@@ -114,7 +202,7 @@ export const billetPublic = async (code: string): Promise<{ billet: BilletPublic
 
 export const etatOrganisateur = async (): Promise<EtatOrganisateur> => lire(await fetch(`${PASSERELLE}/organisateur`, { headers: await connecte() }));
 
-export const enregistrerOrganisateur = async (o: { nom: string; courriel: string; tps: string; tvq: string }): Promise<void> => {
+export const enregistrerOrganisateur = async (o: { nom: string; courriel: string; tps: string; tvq: string; notifier: boolean }): Promise<void> => {
   await lire(await poster('organisateur', o, await connecte()));
 };
 
@@ -123,6 +211,30 @@ export const brancherStripe = async (): Promise<{ url: string }> => lire(await p
 export const enregistrerEvenement = async (e: unknown): Promise<{ id: string }> => lire(await poster('evenement', e, await connecte()));
 
 export const nouvelleCle = async (evenement: string): Promise<{ cle: string }> => lire(await poster('evenement/cle', { evenement }, await connecte()));
+
+export const annulerSoiree = async (evenement: string): Promise<{ rembourses: number; restants: number }> => lire(await poster('evenement/annuler', { evenement }, await connecte()));
+
+const lireOrg = async <T>(route: string, evenement: string): Promise<T> =>
+  (await lire<{ donnees: T }>(await fetch(`${PASSERELLE}/${route}?evenement=${evenement}`, { headers: await connecte() }))).donnees;
+
+export const commandes = (evenement: string): Promise<CommandeOrganisateur[]> => lireOrg('commandes', evenement);
+export const listeAttente = (evenement: string): Promise<{ nom: string; courriel: string; cree: string; prevenu: string | null }[]> => lireOrg('attente', evenement);
+export const rapport = (evenement: string): Promise<Rapport> => lireOrg('rapport', evenement);
+
+export const modifierCommande = async (commande: string, nom: string, courriel: string | null): Promise<void> => {
+  await lire(await poster('commande/modifier', { commande, nom, courriel }, await connecte()));
+};
+export const renvoyer = async (commande: string): Promise<void> => {
+  await lire(await poster('commande/renvoyer', { commande }, await connecte()));
+};
+export const rembourser = async (evenement: string, commande: string, code: string | null): Promise<void> => {
+  await lire(await poster('commande/rembourser', { evenement, commande, code }, await connecte()));
+};
+export const inviter = async (evenement: string, invites: readonly Invite[], langue: string, envoyer: boolean): Promise<{ ajoutes: number; billets: number }> =>
+  lire(await poster('invites', { evenement, invites, langue, envoyer }, await connecte()));
+export const prevenirAttente = async (evenement: string): Promise<{ prevenus: number }> => lire(await poster('attente/prevenir', { evenement }, await connecte()));
+export const ecrireParticipants = async (m: { evenement: string; sujet: string; texte: string; type: string | null }): Promise<{ envoyes: number; coupes: number }> =>
+  lire(await poster('message', m, await connecte()));
 
 /** Le CSV, telecharge par le navigateur. */
 export async function exporter(evenement: string, nom: string): Promise<void> {
@@ -135,15 +247,39 @@ export async function exporter(evenement: string, nom: string): Promise<void> {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
+export interface TypePorte {
+  readonly id: string;
+  readonly nom: string;
+  readonly prix: number;
+  readonly places: number;
+  readonly restant: number;
+}
+
 export interface ListePorte {
   readonly titre: string;
   readonly lieu: string;
   readonly debut: string;
+  /** L'heure de la base : la prochaine liste ne demande que ce qui a change
+      depuis. */
+  readonly maintenant?: string;
+  /** Faux : seulement ce qui a change depuis la liste precedente. */
+  readonly complete?: boolean;
+  readonly vente_porte?: boolean;
+  readonly capacite?: number | null;
+  readonly types?: readonly TypePorte[];
   readonly billets: readonly BilletDeLaListe[];
 }
 
-export const listePorte = async (evenement: string, cle: string): Promise<ListePorte> =>
-  lire(await fetch(`${PASSERELLE}/scan/liste?${new URLSearchParams({ evenement, cle }).toString()}`));
+export async function listePorte(evenement: string, cle: string, depuis?: string | null): Promise<ListePorte> {
+  const q = new URLSearchParams({ evenement, cle });
+  if (depuis) q.set('depuis', depuis);
+  return lire(await fetch(`${PASSERELLE}/scan/liste?${q.toString()}`));
+}
+
+export const annulerEnLigne = async (s: { evenement: string; cle: string; code: string; portier: string; quand: string }): Promise<{ annule: boolean }> => lire(await poster('scan/annuler', s));
+
+export const vendreALaPorte = async (v: { evenement: string; cle: string; type: string; quantite: number; nom: string; portier: string }): Promise<{ montant: number; billets: number }> =>
+  lire(await poster('scan/vente', v));
 
 export const scannerEnLigne = async (s: { evenement: string; cle: string; code: string; portier: string; quand: string }): Promise<{ resultat: 'entre' | 'deja' | 'annule' | 'inconnu'; type: string | null; nom: string | null; scanne: string | null; par: string | null }> =>
   lire(await poster('scan', s));
@@ -157,7 +293,7 @@ export interface PorteGardee {
   readonly portier: string;
   readonly liste: ListePorte | null;
   readonly majA: string | null;
-  readonly enAttente: readonly { code: string; quand: string }[];
+  readonly enAttente: readonly ActionPorte[];
 }
 
 const CLE_PORTE = 'sonaa-porte';

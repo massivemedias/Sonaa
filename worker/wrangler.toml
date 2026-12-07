@@ -42,3 +42,9 @@ id = "3896659cbb0342b08f7d4e38dd3e51f7"
 # Email Sending dans le tableau de bord Cloudflare.
 [[send_email]]
 name = "EMAIL"
+
+# LA TACHE DE L'HEURE : le rappel de la veille de la billetterie (ADR-129).
+# Elle tourne a la 17e minute de chaque heure ; la base ne rend une soiree
+# qu'une fois, le rappel ne part donc qu'une fois.
+[triggers]
+crons = ["17 * * * *"]

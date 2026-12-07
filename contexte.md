@@ -263,10 +263,18 @@ chaque fiche club/salle.
   `#/porte/<id>/<cle>`), code QR maison `src/lib/qr.ts`.
 - `BILLETTERIE_ACTIVE` (`src/config.ts`) à `false` : seul le bouton des fiches de soirée est
   caché, les pages répondent pour les essais.
+- Deuxième passe, même jour : le niveau de Ticket Tailor (paliers, codes promo, prix libre,
+  capacité, liste d'attente, invités, transfert, agenda, remboursements par l'API Stripe,
+  annulation de soirée, message aux participants, rapport, rappel la veille, vente à la
+  porte, achat intégré au site de l'organisateur). Porte à trois onglets (Scanner, Liste,
+  Vendre), lecteur QR maison pour l'iPhone (`src/lib/qr-lecture.ts`), page
+  `#/billets/retrouver`. Captures dans `/mnt/project-files/billetterie/`.
 - À faire par Mika avant d'ouvrir : activer Stripe Connect, appliquer la migration,
-  redéployer le Worker, poser `STRIPE_WEBHOOK_BILLETS` (point de terminaison Connect sur
-  `https://sonaa-sets.massivemedias.workers.dev/api/billetterie/webhook`, événement
-  `checkout.session.completed`), première vente réelle, conditions écrites.
+  redéployer le Worker (il porte maintenant une tâche planifiée, `crons` dans
+  `wrangler.toml`), poser `STRIPE_WEBHOOK_BILLETS` (point de terminaison Connect sur
+  `https://sonaa-sets.massivemedias.workers.dev/api/billetterie/webhook`, événements
+  `checkout.session.completed`, `checkout.session.async_payment_succeeded` et
+  `charge.refunded`), première vente réelle, conditions écrites.
 
 ---
 
@@ -303,6 +311,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 7 déc 2026, Claude Code : billetterie au niveau de Ticket Tailor (vente, porte à trois onglets, lecteur QR pour iPhone, remboursements, invités, liste d'attente, rapport), ADR-129 complété. Même PR, portes fermées, migration et Worker à déployer.
 - 7 déc 2026, Claude Code : billetterie écrite (Stripe Connect, billets QR, porte hors réseau, espace organisateur), ADR-129. PR ouverte, portes fermées, migration et Worker à déployer.
 - 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.
 - 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,

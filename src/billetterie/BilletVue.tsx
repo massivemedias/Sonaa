@@ -1,20 +1,78 @@
 /* UN BILLET : #/billet/<code>. Le lien du courriel, et ce que lit le code
  * QR. Voir docs/adr/ADR-129-billetterie.md.
  *
+ * Le detenteur y trouve son code, l'ajoute a son agenda, l'imprime, ou le
+ * donne a un ami : un nouveau code part chez l'ami et l'ancien ne fait plus
+ * entrer personne. Gratuit, trois fois au plus, avant l'entree.
+ *
  * Ouvert sur le telephone d'un portier dont la porte est gardee pour cette
  * soiree (l'appareil photo de l'iPhone ouvre le lien du code), la page
- * montre en plus un bouton « Valider l'entree » : c'est la porte des
- * telephones qui ne savent pas lire un code dans une page. */
+ * montre en plus un bouton « Valider l'entree ».
+ *
+ * #/billets/retrouver renvoie ses billets a son adresse, pour qui a perdu
+ * le courriel. La reponse est la meme qu'il y ait des billets ou non. */
 
-import { useEffect, useState } from 'react';
-import { t } from '../langue/langue.ts';
-import { lienDuBillet, taxesIncluses } from '../lib/billetterie.ts';
-import { billetPublic, porteGardee, scannerEnLigne, type BilletPublic } from '../lib/billets.ts';
+import { useEffect, useState, type FormEvent } from 'react';
+import { langue, t } from '../langue/langue.ts';
+import { courrielValide, icsDeLaSoiree, lienDuBillet, lienGoogleAgenda, taxesIncluses } from '../lib/billetterie.ts';
+import { ErreurBillets, billetPublic, porteGardee, retrouver, scannerEnLigne, transferer, type BilletPublic } from '../lib/billets.ts';
 import { CodeQR, argent, dateLongue, heure } from './commun.tsx';
+
+function telecharger(nom: string, contenu: string, type: string): void {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([contenu], { type }));
+  a.download = nom;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+function Donner({ b, fait }: { b: BilletPublic; fait: (courriel: string) => void }) {
+  const [nom, setNom] = useState('');
+  const [courriel, setCourriel] = useState('');
+  const [envoi, setEnvoi] = useState(false);
+  const [erreur, setErreur] = useState('');
+  const envoyer = async (e: FormEvent): Promise<void> => {
+    e.preventDefault();
+    if (envoi || !courrielValide(courriel.trim())) return;
+    setEnvoi(true);
+    try {
+      await transferer({ code: b.code, nom, courriel: courriel.trim(), langue });
+      fait(courriel.trim());
+    } catch (x) {
+      setErreur(x instanceof ErreurBillets && x.code === 'transfert refuse' ? t.bil.donnerRefuse : t.bil.erreurAutre);
+      setEnvoi(false);
+    }
+  };
+  return (
+    <details className="bil-donner">
+      <summary>{t.bil.donnerTitre}</summary>
+      <p className="bil-note">{t.bil.donnerExplication}</p>
+      <form className="bil-champs" onSubmit={(e) => void envoyer(e)}>
+        <label>
+          <span>{t.bil.nom}</span>
+          <input required maxLength={120} value={nom} onChange={(e) => setNom(e.target.value)} />
+        </label>
+        <label>
+          <span>{t.bil.courriel}</span>
+          <input type="email" required maxLength={200} value={courriel} onChange={(e) => setCourriel(e.target.value)} />
+        </label>
+        <button type="submit" className="bil-bouton-discret" disabled={envoi}>
+          {t.bil.donnerValider}
+        </button>
+        {erreur && (
+          <p className="bil-alerte" role="alert">
+            {erreur}
+          </p>
+        )}
+      </form>
+    </details>
+  );
+}
 
 export function BilletVue({ code }: { code: string }) {
   const [b, setB] = useState<BilletPublic | null | 'absent'>(null);
   const [porte, setPorte] = useState<string | null>(null);
+  const [donneA, setDonneA] = useState<string | null>(null);
   useEffect(() => {
     let vivant = true;
     billetPublic(code).then(
@@ -31,7 +89,15 @@ export function BilletVue({ code }: { code: string }) {
   }, [code]);
 
   if (b === null) return <p className="bil-note">{t.chargement}</p>;
-  if (b === 'absent') return <p className="bil-note">{t.bil.billetInconnu}</p>;
+  if (b === 'absent')
+    return (
+      <section className="bil-billet">
+        <p className="bil-note">{t.bil.billetInconnu}</p>
+        <p>
+          <a href="#/billets/retrouver">{t.bil.retrouverLien}</a>
+        </p>
+      </section>
+    );
 
   const gardee = porteGardee();
   const peutValider = gardee && gardee.evenement === b.evenement && !b.scanne && b.statut === 'valide';
@@ -46,6 +112,11 @@ export function BilletVue({ code }: { code: string }) {
     }
   };
   const taxes = b.tps || b.tvq ? taxesIncluses(b.prix) : null;
+  const lien = lienDuBillet(b.code);
+  const soiree = { titre: b.titre, lieu: b.lieu, adresse: b.adresse, debut: b.debut, lien };
+  const utilise = b.scanne || b.statut !== 'valide';
+  const etat =
+    b.statut === 'transfere' ? t.bil.billetTransfere : b.statut === 'annule' ? t.bil.billetAnnule : b.scanne ? t.bil.billetEntre(heure(b.scanne)) : t.bil.billetPresenter;
 
   return (
     <article className="bil-billet">
@@ -57,15 +128,15 @@ export function BilletVue({ code }: { code: string }) {
           {b.adresse ? `, ${b.adresse}` : ''}
         </p>
       </header>
-      <div className={`bil-qr-cadre${b.scanne || b.statut === 'annule' ? ' bil-qr-utilise' : ''}`}>
-        <CodeQR texte={lienDuBillet(b.code)} />
+      <div className={`bil-qr-cadre${utilise ? ' bil-qr-utilise' : ''}`}>
+        <CodeQR texte={lien} />
       </div>
       <p className="bil-type-billet">
         <strong>{b.type}</strong> · {b.nom} · {b.prix === 0 ? t.bil.gratuit : argent(b.prix)}
       </p>
       {taxes && b.prix > 0 && <p className="bil-note">{t.bil.billetTaxes(argent(taxes.tps), argent(taxes.tvq))}</p>}
       <p className="bil-etat" role="status">
-        {b.statut === 'annule' ? t.bil.billetAnnule : b.scanne ? t.bil.billetEntre(heure(b.scanne)) : t.bil.billetPresenter}
+        {donneA ? t.bil.donnerFait(donneA) : etat}
       </p>
       <p className="bil-code">{b.code}</p>
       <p className="bil-note">{t.bil.vendusPar(b.organisateur)}</p>
@@ -75,6 +146,74 @@ export function BilletVue({ code }: { code: string }) {
         </button>
       )}
       {porte && <p className="bil-alerte">{porte}</p>}
+
+      {b.statut === 'valide' && (
+        <p className="bil-actions bil-pas-papier">
+          <button type="button" className="bil-lien" onClick={() => telecharger('sonaa.ics', icsDeLaSoiree({ ...soiree, uid: `${b.code}@sonaa.ca` }), 'text/calendar')}>
+            {t.bil.billetAgenda}
+          </button>
+          <a href={lienGoogleAgenda(soiree)} target="_blank" rel="noreferrer">
+            {t.bil.billetGoogle}
+          </a>
+          <button type="button" className="bil-lien" onClick={() => window.print()}>
+            {t.bil.billetImprimer}
+          </button>
+        </p>
+      )}
+      {b.transferable && !donneA && (
+        <Donner
+          b={b}
+          fait={(c) => {
+            setDonneA(c);
+            setB({ ...b, statut: 'transfere', transferable: false });
+          }}
+        />
+      )}
+    </article>
+  );
+}
+
+export function Retrouver() {
+  const [courriel, setCourriel] = useState('');
+  const [etat, setEtat] = useState<'saisie' | 'envoi' | 'fait' | 'trop' | 'erreur'>('saisie');
+  useEffect(() => {
+    document.title = `${t.bil.retrouverTitre} · SONAA`;
+  }, []);
+  const envoyer = async (e: FormEvent): Promise<void> => {
+    e.preventDefault();
+    if (etat === 'envoi' || !courrielValide(courriel.trim().toLowerCase())) return;
+    setEtat('envoi');
+    try {
+      await retrouver(courriel.trim(), langue);
+      setEtat('fait');
+    } catch (x) {
+      setEtat(x instanceof ErreurBillets && x.statut === 429 ? 'trop' : 'erreur');
+    }
+  };
+  return (
+    <article className="bil-achat">
+      <header className="bil-tete">
+        <h1>{t.bil.retrouverTitre}</h1>
+        <p className="bil-lede">{t.bil.retrouverLede}</p>
+      </header>
+      {etat === 'fait' ? (
+        <p role="status">{t.bil.retrouverFait}</p>
+      ) : (
+        <form className="bil-champs" onSubmit={(e) => void envoyer(e)}>
+          <label>
+            <span>{t.bil.courriel}</span>
+            <input type="email" required maxLength={200} autoComplete="email" value={courriel} onChange={(e) => setCourriel(e.target.value)} />
+          </label>
+          <button type="submit" className="bil-bouton" disabled={etat === 'envoi'}>
+            {t.bil.retrouverValider}
+          </button>
+          {(etat === 'trop' || etat === 'erreur') && (
+            <p className="bil-alerte" role="alert">
+              {etat === 'trop' ? t.bil.erreurs['trop de demandes'] : t.bil.erreurAutre}
+            </p>
+          )}
+        </form>
+      )}
     </article>
   );
 }

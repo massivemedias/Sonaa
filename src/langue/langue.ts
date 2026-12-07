@@ -231,6 +231,144 @@ interface DictBillets {
   readonly porteSansCamera: string;
   readonly porteCharger: string;
   readonly porteListeDu: (heure: string) => string;
+  /* Ajouts du 7 decembre 2026 : le niveau de Ticket Tailor. */
+  readonly porteOnglets: Readonly<Record<'scan' | 'liste' | 'vente', string>>;
+  readonly porteMauvaisePorte: string;
+  readonly porteGroupeEntre: (n: number) => string;
+  readonly porteFaireEntrerAutres: (n: number) => string;
+  readonly porteFaireEntrer: string;
+  readonly porteAnnulerEntree: string;
+  readonly porteCameraRefusee: string;
+  readonly porteLecteurExterne: string;
+  readonly porteReglages: string;
+  readonly porteTypesDeLaPorte: string;
+  readonly porteSon: string;
+  readonly porteChercher: string;
+  readonly porteAucun: string;
+  readonly porteInvite: string;
+  readonly porteEntreA: (heure: string) => string;
+  readonly porteImprimer: string;
+  readonly porteType: string;
+  readonly porteCode: string;
+  readonly porteVenteFermee: string;
+  readonly porteVenteType: string;
+  readonly porteVenteQuantite: string;
+  readonly porteVenteNom: string;
+  readonly porteVenteAEncaisser: (montant: string) => string;
+  readonly porteVenteValider: string;
+  readonly porteVenteReseau: string;
+  readonly porteVenteFaite: (billets: number, montant: string) => string;
+  readonly porteVenteNote: string;
+  readonly porteVenteEnLigne: string;
+  readonly porteVenteEnLigneNote: string;
+  readonly prixLibreDes: (prix: string) => string;
+  readonly prixLibreMontant: string;
+  readonly prixLibreTropBas: string;
+  readonly enVenteLe: (date: string) => string;
+  readonly places: (n: number) => string;
+  readonly minimum: (n: number) => string;
+  readonly codePromo: string;
+  readonly codeAppliquer: string;
+  readonly codeValide: (code: string) => string;
+  readonly attenteTitre: string;
+  readonly attenteExplication: string;
+  readonly attenteValider: string;
+  readonly attenteFaite: string;
+  readonly retrouverLien: string;
+  readonly retrouverTitre: string;
+  readonly retrouverLede: string;
+  readonly retrouverValider: string;
+  readonly retrouverFait: string;
+  readonly billetTransfere: string;
+  readonly billetAgenda: string;
+  readonly billetGoogle: string;
+  readonly billetImprimer: string;
+  readonly donnerTitre: string;
+  readonly donnerExplication: string;
+  readonly donnerValider: string;
+  readonly donnerFait: (courriel: string) => string;
+  readonly donnerRefuse: string;
+  readonly orgNotifier: string;
+  readonly orgChamps: Readonly<Record<string, string>>;
+  readonly orgCapacite: string;
+  readonly orgListeAttente: string;
+  readonly orgVentePorte: string;
+  readonly orgRappel: string;
+  readonly orgTypePrixMin: string;
+  readonly orgTypeOptions: string;
+  readonly orgTypeDescription: string;
+  readonly orgTypeDebut: string;
+  readonly orgTypePlaces: string;
+  readonly orgTypeMin: string;
+  readonly orgTypeMax: string;
+  readonly orgTypeApres: string;
+  readonly orgTypeApresAucun: string;
+  readonly orgTypePrixLibre: string;
+  readonly orgTypeCache: string;
+  readonly orgCodes: string;
+  readonly orgCodesNote: string;
+  readonly orgCode: string;
+  readonly orgCodeUtilise: (n: number) => string;
+  readonly orgCodeGenre: string;
+  readonly orgCodeGenres: Readonly<Record<'pc' | 'fixe' | 'acces', string>>;
+  readonly orgCodePc: string;
+  readonly orgCodeFixe: string;
+  readonly orgCodeMax: string;
+  readonly orgCodeFin: string;
+  readonly orgCodeTypes: string;
+  readonly orgCodeDebloque: string;
+  readonly orgCodeAjouter: string;
+  readonly orgChercherCommande: string;
+  readonly orgSources: Readonly<Record<'en_ligne' | 'invite' | 'porte', string>>;
+  readonly orgRemboursee: string;
+  readonly orgRembourseEnPartie: (montant: string) => string;
+  readonly orgValide: string;
+  readonly orgStatutsBillet: Readonly<Record<'annule' | 'transfere', string>>;
+  readonly orgRembourserBillet: (montant: string) => string;
+  readonly orgRembourser: string;
+  readonly orgRembourserConfirmer: (montant: string) => string;
+  readonly orgRembourseFait: string;
+  readonly orgRenvoyer: string;
+  readonly orgRenvoye: string;
+  readonly orgInvitesTitre: string;
+  readonly orgInvitesNote: string;
+  readonly orgInvitesListe: string;
+  readonly orgInvitesExemple: string;
+  readonly orgInvitesEnvoyer: string;
+  readonly orgInvitesAjouter: (n: number) => string;
+  readonly orgInvitesFait: (personnes: number, billets: number) => string;
+  readonly orgAttenteTitre: (n: number) => string;
+  readonly orgAttenteNote: string;
+  readonly orgAttentePrevenu: (date: string) => string;
+  readonly orgAttentePrevenir: string;
+  readonly orgAttentePrevenus: (n: number) => string;
+  readonly orgMessageTitre: string;
+  readonly orgMessageNote: string;
+  readonly orgMessageSujet: string;
+  readonly orgMessagePour: string;
+  readonly orgMessageTous: string;
+  readonly orgMessageTexte: string;
+  readonly orgMessageEnvoyer: string;
+  readonly orgMessageFait: (n: number) => string;
+  readonly orgRapport: string;
+  readonly orgRapportTypes: string;
+  readonly orgRapportSources: string;
+  readonly orgRapportRembourse: string;
+  readonly orgRapportJours: string;
+  readonly orgRapportEntrees: string;
+  readonly orgAnnulerTitre: string;
+  readonly orgAnnulerNote: string;
+  readonly orgAnnuler: string;
+  readonly orgAnnulerConfirmer: string;
+  readonly orgAnnulerEnCours: (n: number) => string;
+  readonly orgAnnulerFait: (n: number) => string;
+  readonly orgInvites: string;
+  readonly orgPorte: string;
+  readonly orgAttente: string;
+  readonly orgAffiche: string;
+  readonly orgIntegrer: string;
+  readonly orgDupliquer: string;
+  readonly orgCommandes: string;
 }
 
 interface Dictionnaire {
@@ -2659,6 +2797,16 @@ const FR: Dictionnaire = {
       'billet indisponible': "Ce billet n'est plus en vente.",
       'quantite refusee': 'Dix billets au plus par commande.',
       'paiement non configure': "Le paiement en ligne n'est pas encore ouvert.",
+      'code invalide': 'Ce code ne marche pas pour cette soirée.',
+      'code epuise': 'Ce code a déjà servi le nombre de fois prévu.',
+      'vente refusee': "La vente à la porte n'est pas ouverte, ou le lien de porte a changé.",
+      'trop de messages': 'Trois messages par jour au plus. Réessayez demain.',
+      'rien a rembourser': 'Rien à rembourser sur cette commande.',
+      'Stripe refuse le remboursement': 'Stripe refuse le remboursement. Regardez le solde de votre compte Stripe.',
+      'aucun billet': 'Aucun billet à envoyer.',
+      'commande inconnue': 'Commande introuvable.',
+      'evenement inconnu': 'Soirée introuvable.',
+      'profil d organisateur d abord': "Enregistrez d'abord votre profil.",
     },
     erreurAutre: "La commande n'a pas pu partir. Réessayez.",
     conditions: "Votre nom et votre courriel servent à vous envoyer vos billets, et sont transmis à l'organisateur de la soirée. Le paiement passe par Stripe, directement au compte de l'organisateur.",
@@ -2745,6 +2893,155 @@ const FR: Dictionnaire = {
     porteSansCamera: "Ce téléphone ne lit pas les codes dans la page. Scannez avec l'appareil photo : le billet s'ouvre avec un bouton « Valider l'entrée ».",
     porteCharger: 'Mettre la liste à jour',
     porteListeDu: (heure) => `Liste à jour à ${heure}`,
+    porteOnglets: { scan: 'Scanner', liste: 'Liste', vente: 'Vendre' },
+    porteMauvaisePorte: 'Pas à cette porte',
+    porteGroupeEntre: (n) => `${n} entrées`,
+    porteFaireEntrerAutres: (n) => `Faire entrer ${n === 1 ? "l'autre billet" : `les ${n} autres billets`} de la commande`,
+    porteFaireEntrer: 'Faire entrer',
+    porteAnnulerEntree: "Annuler l'entrée",
+    porteCameraRefusee: "La caméra est refusée. Autorisez-la dans les réglages du navigateur, ou tapez le code ci-dessous.",
+    porteLecteurExterne: 'Un lecteur de codes branché au téléphone ou à l’ordinateur écrit dans ce champ.',
+    porteReglages: 'Réglages de cette porte',
+    porteTypesDeLaPorte: 'Billets acceptés à cette porte',
+    porteSon: 'Son à chaque scan',
+    porteChercher: 'Chercher un nom ou la fin du code',
+    porteAucun: 'Personne.',
+    porteInvite: 'invité',
+    porteEntreA: (heure) => `entré à ${heure}`,
+    porteImprimer: 'Imprimer la liste',
+    porteType: 'Billet',
+    porteCode: 'Code',
+    porteVenteFermee: "La vente à la porte n'est pas ouverte pour cette soirée. L'organisateur l'ouvre dans son espace.",
+    porteVenteType: 'Billet',
+    porteVenteQuantite: 'Quantité',
+    porteVenteNom: 'Nom (facultatif)',
+    porteVenteAEncaisser: (montant) => `À encaisser : ${montant}`,
+    porteVenteValider: 'Encaissé, faire entrer',
+    porteVenteReseau: 'La vente à la porte demande du réseau.',
+    porteVenteFaite: (billets, montant) => `${billets} ${billets > 1 ? 'billets ajoutés, déjà entrés' : 'billet ajouté, déjà entré'}. Encaissé : ${montant}.`,
+    porteVenteNote: 'Vous encaissez vous-même, comptant ou avec votre terminal. SONAA ne prend rien sur la vente à la porte.',
+    porteVenteEnLigne: 'Payer sur son téléphone',
+    porteVenteEnLigneNote: 'La personne scanne ce code, paie en ligne, puis vous montre son billet.',
+    prixLibreDes: (prix) => `Prix libre, dès ${prix}`,
+    prixLibreMontant: 'Votre prix par billet ($)',
+    prixLibreTropBas: 'Le prix libre ne descend pas sous le minimum.',
+    enVenteLe: (date) => `En vente le ${date}`,
+    places: (n) => `Fait entrer ${n} personnes`,
+    minimum: (n) => `${n} au minimum`,
+    codePromo: 'Code promo ou code d’accès',
+    codeAppliquer: 'Appliquer',
+    codeValide: (code) => `Code ${code} appliqué.`,
+    attenteTitre: "Liste d'attente",
+    attenteExplication: "C'est complet. Laissez votre courriel : si des billets se libèrent, vous serez prévenu dans l'ordre d'inscription.",
+    attenteValider: "M'inscrire",
+    attenteFaite: "C'est noté. Vous recevrez un courriel si des billets se libèrent.",
+    retrouverLien: 'Retrouver mes billets',
+    retrouverTitre: 'Retrouver mes billets',
+    retrouverLede: "Entrez le courriel utilisé à l'achat : vos billets des soirées à venir y repartent.",
+    retrouverValider: 'Renvoyer mes billets',
+    retrouverFait: "Si des billets existent pour cette adresse, ils viennent de partir. Regardez aussi dans les indésirables.",
+    billetTransfere: "Ce billet a été donné. Ce code ne fait plus entrer personne.",
+    billetAgenda: 'Ajouter à mon agenda',
+    billetGoogle: 'Google Agenda',
+    billetImprimer: 'Imprimer',
+    donnerTitre: 'Donner ce billet à quelqu’un',
+    donnerExplication: "Un nouveau code part par courriel à la personne. Celui-ci ne fera plus entrer personne. C'est gratuit.",
+    donnerValider: 'Donner le billet',
+    donnerFait: (courriel) => `Billet donné. Le nouveau code est parti à ${courriel}.`,
+    donnerRefuse: "Ce billet ne peut plus être donné : il est déjà entré, annulé, ou a changé de main trois fois.",
+    orgNotifier: 'Me prévenir par courriel à chaque vente',
+    orgChamps: {
+      titre: 'titre',
+      ville: 'ville',
+      lieu: 'lieu',
+      debut: 'début',
+      capacite: 'capacité',
+      types: 'billets (nom, prix, quantité)',
+      quantites: 'minimum et maximum par commande',
+      dates: 'dates de vente',
+      palier: 'palier',
+      codes: 'codes promo',
+      illisible: 'formulaire',
+    },
+    orgCapacite: 'Capacité de la salle (facultatif)',
+    orgListeAttente: "Liste d'attente quand c'est complet",
+    orgVentePorte: 'Vente à la porte',
+    orgRappel: 'Rappel par courriel la veille',
+    orgTypePrixMin: 'Prix minimum ($)',
+    orgTypeOptions: 'Options',
+    orgTypeDescription: 'Description courte',
+    orgTypeDebut: 'Début des ventes (facultatif)',
+    orgTypePlaces: 'Personnes par billet',
+    orgTypeMin: 'Minimum par commande',
+    orgTypeMax: 'Maximum par commande',
+    orgTypeApres: "S'ouvre quand ce billet est épuisé",
+    orgTypeApresAucun: 'Tout de suite',
+    orgTypePrixLibre: "Prix libre : l'acheteur paie ce qu'il veut, au moins le minimum",
+    orgTypeCache: "Caché : seul un code d'accès l'affiche",
+    orgCodes: 'Codes promo',
+    orgCodesNote: "Un rabais en pourcentage ou en dollars, ou un code d'accès qui affiche les billets cachés. Le lien de vente suivi de ?code=VOTRECODE le remplit d'avance.",
+    orgCode: 'Code',
+    orgCodeUtilise: (n) => `${n} utilisé${n > 1 ? 's' : ''}`,
+    orgCodeGenre: 'Genre',
+    orgCodeGenres: { pc: 'Rabais en %', fixe: 'Rabais en $', acces: "Code d'accès" },
+    orgCodePc: 'Rabais (%)',
+    orgCodeFixe: 'Rabais par billet ($)',
+    orgCodeMax: 'Billets au plus (facultatif)',
+    orgCodeFin: 'Valable jusqu’au (facultatif)',
+    orgCodeTypes: 'Billets visés (aucun coché : tous)',
+    orgCodeDebloque: 'Affiche aussi les billets cachés visés',
+    orgCodeAjouter: 'Ajouter un code',
+    orgChercherCommande: 'Chercher un nom, un courriel ou un code',
+    orgSources: { en_ligne: 'En ligne', invite: 'Invité', porte: 'À la porte' },
+    orgRemboursee: 'remboursée',
+    orgRembourseEnPartie: (montant) => `${montant} remboursé`,
+    orgValide: 'valide',
+    orgStatutsBillet: { annule: 'annulé', transfere: 'donné' },
+    orgRembourserBillet: (montant) => `Rembourser ce billet (${montant})`,
+    orgRembourser: 'Rembourser la commande',
+    orgRembourserConfirmer: (montant) => `Confirmer le remboursement de ${montant}`,
+    orgRembourseFait: "Remboursé. L'acheteur est prévenu par Stripe et ses billets sont annulés.",
+    orgRenvoyer: 'Renvoyer les billets',
+    orgRenvoye: 'Billets renvoyés.',
+    orgInvitesTitre: 'Invités',
+    orgInvitesNote: 'Une personne par ligne : « Nom », « Nom, courriel » ou « Nom, courriel, 2 ». Les invités ont un billet gratuit et passent par la même porte.',
+    orgInvitesListe: 'Liste',
+    orgInvitesExemple: 'Alex Tremblay, alex@exemple.ca, 2',
+    orgInvitesEnvoyer: 'Envoyer leur billet à ceux qui ont un courriel',
+    orgInvitesAjouter: (n) => `Ajouter ${n} invité${n > 1 ? 's' : ''}`,
+    orgInvitesFait: (personnes, billets) => `${personnes} invité${personnes > 1 ? 's' : ''} ajouté${personnes > 1 ? 's' : ''}, ${billets} billet${billets > 1 ? 's' : ''}.`,
+    orgAttenteTitre: (n) => `Liste d'attente (${n})`,
+    orgAttenteNote: "Quand des billets se libèrent (remboursement, places ajoutées), les premiers inscrits sont prévenus par courriel avec le lien de vente.",
+    orgAttentePrevenu: (date) => `prévenu ${date}`,
+    orgAttentePrevenir: 'Prévenir pour les places libres',
+    orgAttentePrevenus: (n) => `${n} personne${n > 1 ? 's' : ''} prévenue${n > 1 ? 's' : ''}.`,
+    orgMessageTitre: 'Écrire aux participants',
+    orgMessageNote: "Un courriel à chaque acheteur et à chaque personne à qui un billet a été donné : un changement d'heure, de salle, une consigne. Trois messages par jour au plus.",
+    orgMessageSujet: 'Sujet',
+    orgMessagePour: 'Pour',
+    orgMessageTous: 'Tout le monde',
+    orgMessageTexte: 'Message',
+    orgMessageEnvoyer: 'Envoyer',
+    orgMessageFait: (n) => `Envoyé à ${n} adresse${n > 1 ? 's' : ''}.`,
+    orgRapport: 'Rapport',
+    orgRapportTypes: 'Par billet',
+    orgRapportSources: 'Par provenance',
+    orgRapportRembourse: 'Remboursé',
+    orgRapportJours: 'Ventes par jour',
+    orgRapportEntrees: 'Entrées par quart d’heure',
+    orgAnnulerTitre: 'Annuler la soirée',
+    orgAnnulerNote: "La vente s'arrête, chaque commande payée est remboursée en entier, commission de SONAA comprise, et chaque acheteur reçoit un courriel. Cela ne se défait pas.",
+    orgAnnuler: 'Annuler la soirée',
+    orgAnnulerConfirmer: 'Oui, annuler et rembourser tout le monde',
+    orgAnnulerEnCours: (n) => `${n} commande${n > 1 ? 's' : ''} remboursée${n > 1 ? 's' : ''}.`,
+    orgAnnulerFait: (n) => `Soirée annulée. ${n} commande${n > 1 ? 's' : ''} remboursée${n > 1 ? 's' : ''}.`,
+    orgInvites: 'Invités',
+    orgPorte: 'Vendus à la porte',
+    orgAttente: "En liste d'attente",
+    orgAffiche: 'Télécharger le code QR (affiche)',
+    orgIntegrer: 'À coller dans votre site',
+    orgDupliquer: 'Dupliquer',
+    orgCommandes: 'Commandes',
   },
   annoncerTitre: 'Annoncez sur SONAA',
   annoncerLede: 'Un encart au mois, posé là où la page parle déjà de ce que vous vendez : les synthés dans les cours de production, une marque sur sa page, votre ville dans le calendrier.',
@@ -3997,6 +4294,16 @@ const EN: Dictionnaire = {
       'billet indisponible': 'This ticket is no longer on sale.',
       'quantite refusee': 'Ten tickets at most per order.',
       'paiement non configure': 'Online payment is not open yet.',
+      'code invalide': 'This code does not work for this night.',
+      'code epuise': 'This code has been used as many times as allowed.',
+      'vente refusee': 'Door sales are not open, or the door link has changed.',
+      'trop de messages': 'Three messages a day at most. Try again tomorrow.',
+      'rien a rembourser': 'Nothing to refund on this order.',
+      'Stripe refuse le remboursement': 'Stripe refused the refund. Check your Stripe balance.',
+      'aucun billet': 'No ticket to send.',
+      'commande inconnue': 'Order not found.',
+      'evenement inconnu': 'Night not found.',
+      'profil d organisateur d abord': 'Save your profile first.',
     },
     erreurAutre: 'The order could not go through. Try again.',
     conditions: 'Your name and email are used to send your tickets, and are shared with the organiser of the night. Payment goes through Stripe, straight to the organiser.',
@@ -4083,6 +4390,155 @@ const EN: Dictionnaire = {
     porteSansCamera: 'This phone cannot read codes inside the page. Scan with the camera app: the ticket opens with a "Check in" button.',
     porteCharger: 'Refresh the list',
     porteListeDu: (heure) => `List updated at ${heure}`,
+    porteOnglets: { scan: 'Scan', liste: 'List', vente: 'Sell' },
+    porteMauvaisePorte: 'Not at this door',
+    porteGroupeEntre: (n) => `${n} in`,
+    porteFaireEntrerAutres: (n) => `Let in ${n === 1 ? 'the other ticket' : `the ${n} other tickets`} of the order`,
+    porteFaireEntrer: 'Let in',
+    porteAnnulerEntree: 'Undo entry',
+    porteCameraRefusee: 'The camera is blocked. Allow it in the browser settings, or type the code below.',
+    porteLecteurExterne: 'A barcode scanner plugged into the phone or computer types into this field.',
+    porteReglages: 'Settings for this door',
+    porteTypesDeLaPorte: 'Tickets accepted at this door',
+    porteSon: 'Sound on each scan',
+    porteChercher: 'Search a name or the end of the code',
+    porteAucun: 'Nobody.',
+    porteInvite: 'guest',
+    porteEntreA: (heure) => `in at ${heure}`,
+    porteImprimer: 'Print the list',
+    porteType: 'Ticket',
+    porteCode: 'Code',
+    porteVenteFermee: 'Door sales are not open for this night. The organiser opens them in their space.',
+    porteVenteType: 'Ticket',
+    porteVenteQuantite: 'Quantity',
+    porteVenteNom: 'Name (optional)',
+    porteVenteAEncaisser: (montant) => `To collect: ${montant}`,
+    porteVenteValider: 'Paid, let in',
+    porteVenteReseau: 'Door sales need a connection.',
+    porteVenteFaite: (billets, montant) => `${billets} ${billets > 1 ? 'tickets added, already in' : 'ticket added, already in'}. Collected: ${montant}.`,
+    porteVenteNote: 'You collect the money yourself, cash or with your own terminal. SONAA takes nothing on door sales.',
+    porteVenteEnLigne: 'Pay on their phone',
+    porteVenteEnLigneNote: 'The person scans this code, pays online, then shows you their ticket.',
+    prixLibreDes: (prix) => `Pay what you want, from ${prix}`,
+    prixLibreMontant: 'Your price per ticket ($)',
+    prixLibreTropBas: 'The price cannot go below the minimum.',
+    enVenteLe: (date) => `On sale ${date}`,
+    places: (n) => `Admits ${n} people`,
+    minimum: (n) => `${n} minimum`,
+    codePromo: 'Promo or access code',
+    codeAppliquer: 'Apply',
+    codeValide: (code) => `Code ${code} applied.`,
+    attenteTitre: 'Waiting list',
+    attenteExplication: 'Sold out. Leave your email: if tickets free up, you will be told in sign-up order.',
+    attenteValider: 'Join',
+    attenteFaite: 'Noted. You will get an email if tickets free up.',
+    retrouverLien: 'Find my tickets',
+    retrouverTitre: 'Find my tickets',
+    retrouverLede: 'Enter the email used to buy: your tickets for upcoming nights are sent there again.',
+    retrouverValider: 'Send my tickets again',
+    retrouverFait: 'If tickets exist for this address, they have just been sent. Check your spam folder too.',
+    billetTransfere: 'This ticket was given away. This code no longer lets anyone in.',
+    billetAgenda: 'Add to my calendar',
+    billetGoogle: 'Google Calendar',
+    billetImprimer: 'Print',
+    donnerTitre: 'Give this ticket to someone',
+    donnerExplication: 'A new code is emailed to the person. This one will no longer let anyone in. It is free.',
+    donnerValider: 'Give the ticket',
+    donnerFait: (courriel) => `Ticket given. The new code was sent to ${courriel}.`,
+    donnerRefuse: 'This ticket can no longer be given: it is already in, cancelled, or has changed hands three times.',
+    orgNotifier: 'Email me at each sale',
+    orgChamps: {
+      titre: 'title',
+      ville: 'city',
+      lieu: 'venue',
+      debut: 'start',
+      capacite: 'capacity',
+      types: 'tickets (name, price, quantity)',
+      quantites: 'minimum and maximum per order',
+      dates: 'sale dates',
+      palier: 'tier',
+      codes: 'promo codes',
+      illisible: 'form',
+    },
+    orgCapacite: 'Venue capacity (optional)',
+    orgListeAttente: 'Waiting list when sold out',
+    orgVentePorte: 'Door sales',
+    orgRappel: 'Reminder email the day before',
+    orgTypePrixMin: 'Minimum price ($)',
+    orgTypeOptions: 'Options',
+    orgTypeDescription: 'Short description',
+    orgTypeDebut: 'Sales start (optional)',
+    orgTypePlaces: 'People per ticket',
+    orgTypeMin: 'Minimum per order',
+    orgTypeMax: 'Maximum per order',
+    orgTypeApres: 'Opens when this ticket sells out',
+    orgTypeApresAucun: 'Right away',
+    orgTypePrixLibre: 'Pay what you want: buyers pay any amount, at least the minimum',
+    orgTypeCache: 'Hidden: only an access code shows it',
+    orgCodes: 'Promo codes',
+    orgCodesNote: 'A discount in percent or dollars, or an access code that shows hidden tickets. The sale link followed by ?code=YOURCODE fills it in.',
+    orgCode: 'Code',
+    orgCodeUtilise: (n) => `${n} used`,
+    orgCodeGenre: 'Kind',
+    orgCodeGenres: { pc: 'Discount in %', fixe: 'Discount in $', acces: 'Access code' },
+    orgCodePc: 'Discount (%)',
+    orgCodeFixe: 'Discount per ticket ($)',
+    orgCodeMax: 'Tickets at most (optional)',
+    orgCodeFin: 'Valid until (optional)',
+    orgCodeTypes: 'Tickets covered (none ticked: all)',
+    orgCodeDebloque: 'Also shows the hidden tickets covered',
+    orgCodeAjouter: 'Add a code',
+    orgChercherCommande: 'Search a name, an email or a code',
+    orgSources: { en_ligne: 'Online', invite: 'Guest', porte: 'At the door' },
+    orgRemboursee: 'refunded',
+    orgRembourseEnPartie: (montant) => `${montant} refunded`,
+    orgValide: 'valid',
+    orgStatutsBillet: { annule: 'cancelled', transfere: 'given away' },
+    orgRembourserBillet: (montant) => `Refund this ticket (${montant})`,
+    orgRembourser: 'Refund the order',
+    orgRembourserConfirmer: (montant) => `Confirm refund of ${montant}`,
+    orgRembourseFait: 'Refunded. Stripe tells the buyer, and their tickets are cancelled.',
+    orgRenvoyer: 'Send the tickets again',
+    orgRenvoye: 'Tickets sent again.',
+    orgInvitesTitre: 'Guests',
+    orgInvitesNote: 'One person per line: "Name", "Name, email" or "Name, email, 2". Guests get a free ticket and go through the same door.',
+    orgInvitesListe: 'List',
+    orgInvitesExemple: 'Alex Tremblay, alex@example.com, 2',
+    orgInvitesEnvoyer: 'Email the ticket to those who have an email',
+    orgInvitesAjouter: (n) => `Add ${n} guest${n > 1 ? 's' : ''}`,
+    orgInvitesFait: (personnes, billets) => `${personnes} guest${personnes > 1 ? 's' : ''} added, ${billets} ticket${billets > 1 ? 's' : ''}.`,
+    orgAttenteTitre: (n) => `Waiting list (${n})`,
+    orgAttenteNote: 'When tickets free up (refund, more places), the first in line get an email with the sale link.',
+    orgAttentePrevenu: (date) => `told ${date}`,
+    orgAttentePrevenir: 'Tell them about free places',
+    orgAttentePrevenus: (n) => `${n} ${n > 1 ? 'people' : 'person'} told.`,
+    orgMessageTitre: 'Write to attendees',
+    orgMessageNote: 'An email to every buyer and every person a ticket was given to: a new time, a new room, an instruction. Three messages a day at most.',
+    orgMessageSujet: 'Subject',
+    orgMessagePour: 'To',
+    orgMessageTous: 'Everyone',
+    orgMessageTexte: 'Message',
+    orgMessageEnvoyer: 'Send',
+    orgMessageFait: (n) => `Sent to ${n} address${n > 1 ? 'es' : ''}.`,
+    orgRapport: 'Report',
+    orgRapportTypes: 'By ticket',
+    orgRapportSources: 'By source',
+    orgRapportRembourse: 'Refunded',
+    orgRapportJours: 'Sales per day',
+    orgRapportEntrees: 'Entries per quarter hour',
+    orgAnnulerTitre: 'Cancel the night',
+    orgAnnulerNote: 'Sales stop, every paid order is refunded in full, SONAA fee included, and every buyer gets an email. This cannot be undone.',
+    orgAnnuler: 'Cancel the night',
+    orgAnnulerConfirmer: 'Yes, cancel and refund everyone',
+    orgAnnulerEnCours: (n) => `${n} order${n > 1 ? 's' : ''} refunded.`,
+    orgAnnulerFait: (n) => `Night cancelled. ${n} order${n > 1 ? 's' : ''} refunded.`,
+    orgInvites: 'Guests',
+    orgPorte: 'Sold at the door',
+    orgAttente: 'On the waiting list',
+    orgAffiche: 'Download the QR code (poster)',
+    orgIntegrer: 'Paste into your site',
+    orgDupliquer: 'Duplicate',
+    orgCommandes: 'Orders',
   },
   annoncerTitre: 'Advertise on SONAA',
   annoncerLede: 'A monthly ad placed where the page already talks about what you sell: synths in the production lessons, a brand on its own page, your city in the calendar.',
