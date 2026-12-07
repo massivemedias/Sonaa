@@ -986,7 +986,10 @@ interface Dictionnaire {
   readonly refreshTitre: string;
   readonly refreshExplication: string;
   readonly refreshQuoi: string;
-  readonly refreshPartie: (p: 'labels' | 'artistes' | 'festivals' | 'lieux' | 'styles') => string;
+  readonly refreshPartie: (p: 'labels' | 'artistes' | 'calendrier' | 'festivals' | 'lieux' | 'styles') => string;
+  readonly refreshCout: (jetons: number, dollars: number) => string;
+  readonly refreshAccepter: string;
+  readonly refreshAnnuler: string;
   readonly refreshBouton: string;
   readonly refreshEnCours: string;
   readonly refreshLance: string;
@@ -1082,8 +1085,6 @@ interface Dictionnaire {
   readonly accueilSoireesSous: (ville: string) => string;
   readonly accueilSoireesSansVille: string;
   readonly accueilToutLeCalendrier: string;
-  readonly accueilTrackIdTitre: string;
-  readonly accueilTrackIdSous: string;
   readonly accueilStylesTitre: (n: number, familles: number) => string;
   readonly accueilStylesSous: string;
   readonly accueilOuvrirAtlas: string;
@@ -1097,7 +1098,6 @@ interface Dictionnaire {
   readonly accueilPorteStyles: (n: number) => string;
   readonly accueilPorteLabels: (n: string) => string;
   readonly accueilPorteMixtapes: string;
-  readonly accueilPorteTrackId: string;
   /** Les deux portes ajoutees le 14 novembre 2026 : tout le menu a l'accueil. */
   readonly accueilPorteNewsNom: string;
   readonly accueilPorteNews: string;
@@ -1106,56 +1106,6 @@ interface Dictionnaire {
   readonly accueilMixtapesTitre: string;
   readonly accueilNStyles: (n: number) => string;
   readonly heroAffiches: string;
-  /* ═══ RECONNAITRE ═══ La page qui ecoute ce qui passe dans la piece.
-     Voir src/reconnaitre/ et RECONNAITRE.md. */
-  /* LE TITRE DE LA PAGE, ET LE BOUTON QUI Y MENE DEPUIS L'ATLAS : le meme
-     libelle, une seule clef. « Reconnaitre » nommait l'outil ; la question
-     nomme ce que le visiteur vient chercher, et c'est elle qui tient sur un
-     bouton au milieu d'une page de styles. */
-  readonly trackId: string;
-  readonly trackIdSous: string;
-  readonly reconnaitreDansLeCompte: string;
-  readonly mesEcoutes: string;
-  readonly reconnaitreChapeau: string;
-  readonly reconnaitreEcouter: string;
-  readonly reconnaitreEnEcoute: (s: number) => string;
-  readonly reconnaitreAnalyse: string;
-  readonly reconnaitreLeMorceau: string;
-  readonly ecouterSurYoutube: string;
-  readonly entenduRecemment: string;
-  readonly scansTitre: string;
-  readonly scansAucun: string;
-  readonly scanPublier: string;
-  readonly scanRejeter: string;
-  readonly scanEcoutes: (n: number) => string;
-  readonly fermerLaSurcouche: string;
-  readonly reconnaitreAlbum: string;
-  readonly reconnaitreLabel: string;
-  readonly reconnaitreAnnee: string;
-  readonly reconnaitreDuree: string;
-  readonly reconnaitrePosition: string;
-  /** Sous le bouton d ecoute, avant tout clic : le texte avant le lien AudD, puis apres. */
-  readonly reconnaitreEnvoiAvant: string;
-  readonly reconnaitreEnvoiApres: string;
-  readonly reconnaitreEnvoiInterrupteur: string;
-  readonly confidentialitePartageCorps: string;
-  readonly reconnaitreSansMorceau: string;
-  readonly reconnaitreMorceauNonIdentifie: string;
-  readonly reconnaitreSonTropFaible: string;
-  /** La raison rendue par le service, telle quelle : un code et sa phrase. */
-  readonly reconnaitreServiceRefuse: (raison: string) => string;
-  readonly reconnaitreErreurMicro: string;
-  readonly reconnaitreIndisponible: string;
-  readonly reconnaitreRelancer: string;
-  readonly reconnaitreHistorique: string;
-  readonly reconnaitreAucunHistorique: string;
-  readonly reconnaitreEffacer: string;
-  readonly consentementTitre: string;
-  readonly consentementMicro: string;
-  readonly consentementLocal: string;
-  readonly consentementDuree: string;
-  readonly consentementAccepter: string;
-  readonly consentementRefuser: string;
   readonly tracksChapeau: string;
   readonly tracksBientot: string;
   /* LA PAGE QUE RENDENT #/tracks ET #/panier TANT QUE RIEN NE SE VEND.
@@ -1186,7 +1136,6 @@ interface Dictionnaire {
   readonly confidentialiteCollecte: string;
   readonly confidentialiteCollecteCorps: string;
   readonly confidentialiteUsage: string;
-  readonly confidentialitePartage: string;
   readonly confidentialiteConservation: string;
   readonly confidentialiteDroits: string;
   readonly confidentialiteContact: string;
@@ -1299,6 +1248,8 @@ interface Dictionnaire {
   /** Dates de la prochaine edition annoncee, jours ISO AAAA-MM-JJ. */
   readonly lieuProchaineEdition: (debut: string, fin: string) => string;
   readonly lieuSiteOfficiel: string;
+  /** Le compte Instagram du lieu, a cote de son site. */
+  readonly lieuInstagram: string;
   readonly lieuVoirCalendrierVille: (ville: string) => string;
   readonly lieuCentrerCarte: string;
   /** La carte en plein ecran au telephone, et le retour. */
@@ -1326,6 +1277,47 @@ interface Dictionnaire {
   readonly menuHamburgerFermer: string;
   readonly menuSectionEspace: string;
   readonly menuSectionLegal: string;
+  /* Les encarts et la page « Annoncez sur SONAA » (ADR-128). */
+  readonly encartMention: (annonceur: string) => string;
+  readonly encartLibreMention: string;
+  readonly encartLibreTexte: string;
+  readonly encartLibreLien: string;
+  readonly annoncerTitre: string;
+  readonly annoncerLede: string;
+  readonly annoncerPublicTitre: string;
+  readonly annoncerPublicCorps: string;
+  readonly annoncerChiffresTitre: string;
+  readonly annoncerVisiteurs: string;
+  readonly annoncerVues: string;
+  readonly annoncerCanada: string;
+  readonly annoncerMobile: string;
+  readonly annoncerChiffresNote: string;
+  readonly annoncerEmplacementsTitre: string;
+  readonly annoncerEmplacementNom: Record<'accueil' | 'cours' | 'marque' | 'calendrier', string>;
+  readonly annoncerEmplacementCorps: Record<'accueil' | 'cours' | 'marque' | 'calendrier', string>;
+  readonly annoncerFormatTitre: string;
+  readonly annoncerFormatCorps: string;
+  readonly annoncerPisteTitre: string;
+  readonly annoncerPisteCorps: string;
+  readonly annoncerRapportTitre: string;
+  readonly annoncerRapportCorps: string;
+  readonly annoncerTarifTitre: string;
+  readonly annoncerTarifCorps: string;
+  readonly annoncerFormTitre: string;
+  readonly annoncerNom: string;
+  readonly annoncerEntreprise: string;
+  readonly annoncerCourriel: string;
+  readonly annoncerMessage: string;
+  readonly annoncerEnvoyer: string;
+  readonly annoncerEnvoi: string;
+  readonly annoncerEnvoye: string;
+  readonly annoncerErreur: string;
+  readonly adminAnnonces: string;
+  readonly adminEncartsTitre: string;
+  readonly adminEncartsVide: string;
+  readonly adminEncartsColonnes: readonly [string, string, string, string, string];
+  readonly adminDemandesTitre: (n: number) => string;
+  readonly adminDemandesVide: string;
   readonly menuRechercher: string;
 }
 
@@ -2210,12 +2202,18 @@ const FR: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Aller chercher les nouveautés',
   refreshExplication:
-    'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
+    'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, soirées des billetteries, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
   refreshQuoi: 'Quoi rafraîchir',
   refreshPartie: (p) =>
-    ({ labels: 'Labels et sorties', artistes: 'Artistes', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
+    ({ labels: 'Labels et sorties', artistes: 'Artistes', calendrier: 'Calendrier des soirées', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh en cours',
+  refreshCout: (jetons, dollars) =>
+    jetons === 0
+      ? 'Ce refresh ne passe pas par Claude : aucun jeton, gratuit.'
+      : `Ce refresh va utiliser environ ${jetons.toLocaleString('fr-CA')} jetons Claude, soit à peu près ${dollars.toFixed(2).replace('.', ',')} $US. Le compte exact sera écrit dans la PR.`,
+  refreshAccepter: 'Accepter',
+  refreshAnnuler: 'Annuler',
   refreshLance: 'Lancé. La passe apparaît ici dans quelques secondes, et dure de 10 à 40 minutes.',
   refreshErreur: (raison) => `Impossible de joindre le refresh : ${raison}.`,
   refreshAValider: 'À valider',
@@ -2331,8 +2329,6 @@ const FR: Dictionnaire = {
   accueilSoireesSous: (v) => `Les prochaines soirées à ${v}.`,
   accueilSoireesSansVille: 'Choisissez votre ville pour voir ce qui se joue ce soir.',
   accueilToutLeCalendrier: 'Tout le calendrier',
-  accueilTrackIdTitre: 'Qu’est-ce qui joue ?',
-  accueilTrackIdSous: 'Le morceau, l’artiste, le label et l’album : dix secondes de micro suffisent.',
   accueilStylesTitre: (n, f) => `${n} styles, ${f} familles`,
   accueilStylesSous: 'Leur histoire, leurs morceaux, leurs labels, et un cours pour produire chacun.',
   accueilOuvrirAtlas: 'Tous les styles',
@@ -2346,7 +2342,6 @@ const FR: Dictionnaire = {
   accueilPorteStyles: (n) => `${n} styles et leur histoire`,
   accueilPorteLabels: (n) => `${n} labels et leurs sorties`,
   accueilPorteMixtapes: 'Des sets en haute qualité',
-  accueilPorteTrackId: 'Nommer ce qui joue',
   accueilPorteNewsNom: 'News',
   accueilPorteNews: 'L’actu du studio et des scènes',
   accueilPorteAtlasNom: 'Atlas',
@@ -2354,57 +2349,6 @@ const FR: Dictionnaire = {
   accueilMixtapesTitre: 'Mixtapes en haute qualité',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   heroAffiches: 'Les prochaines soirées',
-  /* « TRACK ID », LE 1er OCTOBRE 2026, et pas une question. Mika, devant
-     « Quelle track ? » : « franchement le titre c'est la merde, trouve autre
-     chose ». « ID ? » est ce que le milieu ecrit sous chaque video de set
-     pour demander un morceau ; « Track ID » se dit pareil dans les deux
-     langues et tient dans un onglet de telephone. Le sous-titre du grand
-     bouton dit ce qu'on obtient, pour qui ne connait pas l'expression. */
-  trackId: 'Track ID',
-  trackIdSous: 'SONAA écoute dix secondes et vous dit ce qui joue.',
-  reconnaitreDansLeCompte: 'Gardées dans votre compte, visibles de vous seul.',
-  mesEcoutes: 'Mes écoutes',
-  reconnaitreChapeau:
-    'Faites écouter à SONAA ce qui passe en soirée, à la radio ou dans la pièce : ' +
-    'vous aurez le morceau, son artiste et son label.',
-  reconnaitreEcouter: 'Écouter',
-  reconnaitreEnEcoute: (s) => `Écoute… ${s} s`,
-  reconnaitreAnalyse: 'Analyse…',
-  reconnaitreLeMorceau: 'Le morceau',
-  ecouterSurYoutube: 'Écouter sur YouTube',
-  entenduRecemment: 'Entendu récemment',
-  scansTitre: 'Scans en attente',
-  scansAucun: 'Aucun scan en attente.',
-  scanPublier: 'Publier',
-  scanRejeter: 'Rejeter',
-  scanEcoutes: (n) => `${n} écoute${n > 1 ? 's' : ''}`,
-  fermerLaSurcouche: 'Fermer',
-  reconnaitreAlbum: 'Album',
-  reconnaitreLabel: 'Label',
-  reconnaitreAnnee: 'Année',
-  reconnaitreDuree: 'Durée',
-  reconnaitrePosition: 'Position de l’extrait',
-  reconnaitreEnvoiAvant: 'Huit secondes de son sont envoyées à ',
-  reconnaitreEnvoiApres: ' pour identifier le morceau. Rien n’est conservé.',
-  reconnaitreEnvoiInterrupteur: 'Identifier le morceau',
-  confidentialitePartageCorps: 'Quand vous utilisez la reconnaissance de musique, huit secondes de son captées par le micro sont envoyées à AudD (audd.io) pour identifier le morceau ; SONAA ne les conserve pas.',
-  reconnaitreSansMorceau: 'Aucun morceau reconnu. Cela arrive souvent quand quelqu’un parle par-dessus.',
-  reconnaitreMorceauNonIdentifie: 'Morceau non identifié',
-  reconnaitreSonTropFaible: 'Son trop faible. Rapprochez l’appareil de la source et réessayez.',
-  reconnaitreServiceRefuse: (raison) => `Le service de reconnaissance n’a pas rendu de résultat (${raison}).`,
-  reconnaitreErreurMicro: 'Le micro n’a pas pu s’ouvrir. Vérifiez l’autorisation du navigateur.',
-  reconnaitreIndisponible: 'La reconnaissance est indisponible pour le moment. Réessayez plus tard.',
-  reconnaitreRelancer: 'Réécouter',
-  reconnaitreHistorique: 'Vos dernières écoutes',
-  reconnaitreAucunHistorique: 'Rien encore.',
-  reconnaitreEffacer: 'Effacer',
-  consentementTitre: 'Avant d’ouvrir le micro',
-  consentementMicro: 'SONAA va écouter dix secondes par le micro de cet appareil.',
-  consentementLocal:
-    'Huit secondes de son sont envoyées à AudD (audd.io) pour identifier le morceau. SONAA ne les conserve pas.',
-  consentementDuree: 'Le micro se referme tout seul au bout des dix secondes.',
-  consentementAccepter: 'J’accepte, écouter',
-  consentementRefuser: 'Annuler',
   tracksChapeau:
     'Les morceaux des artistes de SONAA, achetés directement à celles et ceux qui les ont faits.',
   tracksBientot: 'Bientôt',
@@ -2436,7 +2380,6 @@ const FR: Dictionnaire = {
   confidentialiteCollecteCorps:
     'Si vous choisissez une ville dans votre profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec votre adresse courriel. Elle n’est jamais publiée, et vous pouvez la retirer à tout moment depuis votre profil. Sans ville choisie, votre compte n’est rattaché à aucune ville.',
   confidentialiteUsage: 'À quoi cela sert',
-  confidentialitePartage: 'Ce qui est partagé',
   confidentialiteConservation: 'Combien de temps',
   confidentialiteDroits: 'Vos droits',
   confidentialiteContact: 'Nous écrire',
@@ -2547,6 +2490,7 @@ const FR: Dictionnaire = {
   lieuDepuis: (annee) => `Depuis ${annee}`,
   lieuProchaineEdition: (debut, fin) => `Prochaine édition : ${plageDeJours(debut, fin, 'fr-CA')}`,
   lieuSiteOfficiel: 'Site officiel',
+  lieuInstagram: 'Instagram',
   lieuVoirCalendrierVille: (ville) => `Soirées à ${ville}`,
   lieuCentrerCarte: 'Voir sur la carte',
   lieuAgrandirCarte: 'Plein écran',
@@ -2574,6 +2518,56 @@ const FR: Dictionnaire = {
   menuHamburgerFermer: 'Fermer le menu',
   menuSectionEspace: 'Espace & outils',
   menuSectionLegal: 'Informations légales',
+  encartMention: (annonceur) => `Annonce · ${annonceur}`,
+  encartLibreMention: 'Espace à louer',
+  encartLibreTexte: 'Votre magasin, votre label ou votre soirée ici, devant celles et ceux qui produisent, mixent et sortent.',
+  encartLibreLien: 'Annoncer sur SONAA',
+  annoncerTitre: 'Annoncez sur SONAA',
+  annoncerLede: 'Un encart au mois, posé là où la page parle déjà de ce que vous vendez : les synthés dans les cours de production, une marque sur sa page, votre ville dans le calendrier.',
+  annoncerPublicTitre: 'Qui lit SONAA',
+  annoncerPublicCorps: 'Des productrices et des producteurs, des DJ et des gens qui sortent. Ils viennent apprendre à produire un style (257 styles, avec les machines qui les ont faits), suivre les nouveautés de leurs marques, trouver une soirée ou un label (2 460 labels, dont 128 au Québec).',
+  annoncerChiffresTitre: 'Les 30 derniers jours',
+  annoncerVisiteurs: 'visiteurs',
+  annoncerVues: 'pages vues',
+  annoncerCanada: 'au Canada',
+  annoncerMobile: 'sur téléphone',
+  annoncerChiffresNote: 'Mesuré par SONAA lui-même, sans cookie. Un visiteur compte une fois par jour.',
+  annoncerEmplacementsTitre: 'Les emplacements',
+  annoncerEmplacementNom: {
+    accueil: 'L’accueil',
+    cours: 'Les cours de production',
+    marque: 'Les pages de marques',
+    calendrier: 'Le calendrier d’une ville',
+  },
+  annoncerEmplacementCorps: {
+    accueil: 'Pleine largeur, sous les soirées à venir. Tout le monde passe par là.',
+    cours: 'À côté des machines de chaque cours « Produire ce style ». Vous pouvez choisir les styles : dark disco, acid, techno de Detroit…',
+    marque: 'Sur la page d’une marque ou d’une machine des news (Moog, Elektron, Roland, Korg…), ou de toutes.',
+    calendrier: 'Sous les soirées d’une ville, Montréal par exemple. Pour un magasin, une salle ou un promoteur du coin.',
+  },
+  annoncerFormatTitre: 'Le format',
+  annoncerFormatCorps: 'Une image de 1200 × 400 px (JPG, PNG ou WebP, moins de 300 Ko), un lien, et une phrase en français et en anglais. Pas d’animation, pas de son, pas de fenêtre qui s’ouvre.',
+  annoncerPisteTitre: 'Sans pistage',
+  annoncerPisteCorps: 'Le ciblage vient de la page, jamais du visiteur. Aucun cookie, aucun profil, aucun script de régie : l’annonce reste conforme à la Loi 25 sans bandeau de consentement.',
+  annoncerRapportTitre: 'Le rapport',
+  annoncerRapportCorps: 'Chaque mois, le nombre d’affichages et de clics de votre encart, par emplacement. Vos liens portent utm_source=sonaa pour que vous voyiez les visites dans vos propres statistiques.',
+  annoncerTarifTitre: 'Le tarif',
+  annoncerTarifCorps: 'Un forfait au mois, par emplacement, sans engagement au-delà du mois payé. Écrivez-nous pour le tarif et les disponibilités.',
+  annoncerFormTitre: 'Nous écrire',
+  annoncerNom: 'Votre nom',
+  annoncerEntreprise: 'Entreprise',
+  annoncerCourriel: 'Courriel',
+  annoncerMessage: 'Votre message : emplacements, période, ce que vous voulez annoncer',
+  annoncerEnvoyer: 'Envoyer',
+  annoncerEnvoi: 'Envoi…',
+  annoncerEnvoye: 'Merci, votre message est bien arrivé. On vous répond par courriel.',
+  annoncerErreur: 'L’envoi n’a pas marché. Réessayez dans un instant.',
+  adminAnnonces: 'Annonces',
+  adminEncartsTitre: 'Encarts, 30 derniers jours',
+  adminEncartsVide: 'Aucun affichage mesuré pour l’instant.',
+  adminEncartsColonnes: ['Encart', 'Emplacement', 'Affichages', 'Clics', 'Taux de clic'],
+  adminDemandesTitre: (n) => `Demandes d’annonceurs (${n})`,
+  adminDemandesVide: 'Aucune demande pour l’instant.',
   menuRechercher: 'Rechercher'
 };
 
@@ -3439,12 +3433,18 @@ const EN: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Fetch what is new',
   refreshExplication:
-    'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
+    'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, ticketing parties, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
   refreshQuoi: 'What to refresh',
   refreshPartie: (p) =>
-    ({ labels: 'Labels and releases', artistes: 'Artists', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
+    ({ labels: 'Labels and releases', artistes: 'Artists', calendrier: 'Party calendar', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh running',
+  refreshCout: (jetons, dollars) =>
+    jetons === 0
+      ? 'This refresh does not use Claude: no tokens, free.'
+      : `This refresh will use about ${jetons.toLocaleString('en-CA')} Claude tokens, roughly ${dollars.toFixed(2)} USD. The exact count will be written in the PR.`,
+  refreshAccepter: 'Accept',
+  refreshAnnuler: 'Cancel',
   refreshLance: 'Started. The run shows up here in a few seconds and takes 10 to 40 minutes.',
   refreshErreur: (raison) => `Could not reach the refresh: ${raison}.`,
   refreshAValider: 'To review',
@@ -3560,8 +3560,6 @@ const EN: Dictionnaire = {
   accueilSoireesSous: (v) => `The next nights in ${v}.`,
   accueilSoireesSansVille: 'Choose your city to see what is on tonight.',
   accueilToutLeCalendrier: 'The whole calendar',
-  accueilTrackIdTitre: 'What is playing?',
-  accueilTrackIdSous: 'The track, the artist, the label and the album: ten seconds of microphone are enough.',
   accueilStylesTitre: (n, f) => `${n} styles, ${f} families`,
   accueilStylesSous: 'Their history, their tracks, their labels, and a lesson on producing each one.',
   accueilOuvrirAtlas: 'All styles',
@@ -3575,7 +3573,6 @@ const EN: Dictionnaire = {
   accueilPorteStyles: (n) => `${n} styles and their history`,
   accueilPorteLabels: (n) => `${n} labels and their releases`,
   accueilPorteMixtapes: 'High quality DJ sets',
-  accueilPorteTrackId: 'Name what is playing',
   accueilPorteNewsNom: 'News',
   accueilPorteNews: 'Studio and scene news',
   accueilPorteAtlasNom: 'Atlas',
@@ -3583,51 +3580,6 @@ const EN: Dictionnaire = {
   accueilMixtapesTitre: 'High quality mixtapes',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   heroAffiches: 'The nights coming up',
-  trackId: 'Track ID',
-  trackIdSous: 'SONAA listens for ten seconds and tells you what is playing.',
-  reconnaitreDansLeCompte: 'Kept in your account, visible only to you.',
-  mesEcoutes: 'My listens',
-  reconnaitreChapeau:
-    'Let SONAA listen to what is playing at a party, on the radio or in the room, ' +
-    'and it names the track, its artist and its label.',
-  reconnaitreEcouter: 'Listen',
-  reconnaitreEnEcoute: (s) => `Listening… ${s}s`,
-  reconnaitreAnalyse: 'Analysing…',
-  reconnaitreLeMorceau: 'The track',
-  ecouterSurYoutube: 'Listen on YouTube',
-  entenduRecemment: 'Heard recently',
-  scansTitre: 'Pending scans',
-  scansAucun: 'No pending scan.',
-  scanPublier: 'Publish',
-  scanRejeter: 'Reject',
-  scanEcoutes: (n) => `${n} listen${n > 1 ? 's' : ''}`,
-  fermerLaSurcouche: 'Close',
-  reconnaitreAlbum: 'Album',
-  reconnaitreLabel: 'Label',
-  reconnaitreAnnee: 'Year',
-  reconnaitreDuree: 'Length',
-  reconnaitrePosition: 'Position of the excerpt',
-  reconnaitreEnvoiAvant: 'Eight seconds of sound are sent to ',
-  reconnaitreEnvoiApres: ' to identify the track. Nothing is kept.',
-  reconnaitreEnvoiInterrupteur: 'Identify the track',
-  confidentialitePartageCorps: 'When you use music recognition, eight seconds of sound captured by the microphone are sent to AudD (audd.io) to identify the track; SONAA does not keep them.',
-  reconnaitreSansMorceau: 'No track recognised. That often happens when someone is talking over it.',
-  reconnaitreMorceauNonIdentifie: 'Track not identified',
-  reconnaitreSonTropFaible: 'Sound too quiet. Move the device closer to the source and try again.',
-  reconnaitreServiceRefuse: (raison) => `The recognition service returned no result (${raison}).`,
-  reconnaitreErreurMicro: 'The microphone could not be opened. Check your browser permission.',
-  reconnaitreIndisponible: 'Recognition is unavailable right now. Try again later.',
-  reconnaitreRelancer: 'Listen again',
-  reconnaitreHistorique: 'Your recent listens',
-  reconnaitreAucunHistorique: 'Nothing yet.',
-  reconnaitreEffacer: 'Clear',
-  consentementTitre: 'Before opening the microphone',
-  consentementMicro: 'SONAA will listen for ten seconds through this device microphone.',
-  consentementLocal:
-    'Eight seconds of sound are sent to AudD (audd.io) to identify the track. SONAA does not keep them.',
-  consentementDuree: 'The microphone closes on its own after the ten seconds.',
-  consentementAccepter: 'I agree, listen',
-  consentementRefuser: 'Cancel',
   tracksChapeau: 'Tracks by SONAA artists, bought straight from the people who made them.',
   tracksBientot: 'Coming soon',
   marchandFermeTexte:
@@ -3658,7 +3610,6 @@ const EN: Dictionnaire = {
   confidentialiteCollecteCorps:
     'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city.',
   confidentialiteUsage: 'What it is used for',
-  confidentialitePartage: 'What is shared',
   confidentialiteConservation: 'How long it is kept',
   confidentialiteDroits: 'Your rights',
   confidentialiteContact: 'Contact us',
@@ -3764,6 +3715,7 @@ const EN: Dictionnaire = {
   lieuDepuis: (annee) => `Since ${annee}`,
   lieuProchaineEdition: (debut, fin) => `Next edition: ${plageDeJours(debut, fin, 'en-CA')}`,
   lieuSiteOfficiel: 'Official website',
+  lieuInstagram: 'Instagram',
   lieuVoirCalendrierVille: (ville) => `Nights in ${ville}`,
   lieuCentrerCarte: 'Show on map',
   lieuAgrandirCarte: 'Full screen',
@@ -3791,6 +3743,56 @@ const EN: Dictionnaire = {
   menuHamburgerFermer: 'Close menu',
   menuSectionEspace: 'Account & tools',
   menuSectionLegal: 'Legal information',
+  encartMention: (annonceur) => `Ad · ${annonceur}`,
+  encartLibreMention: 'Ad space available',
+  encartLibreTexte: 'Your shop, label or party here, in front of the people who produce, mix and go out.',
+  encartLibreLien: 'Advertise on SONAA',
+  annoncerTitre: 'Advertise on SONAA',
+  annoncerLede: 'A monthly ad placed where the page already talks about what you sell: synths in the production lessons, a brand on its own page, your city in the calendar.',
+  annoncerPublicTitre: 'Who reads SONAA',
+  annoncerPublicCorps: 'Producers, DJs and people who go out. They come to learn how to produce a style (257 styles, with the machines that made them), follow news from their brands, and find a party or a label (2,460 labels, 128 of them in Quebec).',
+  annoncerChiffresTitre: 'The last 30 days',
+  annoncerVisiteurs: 'visitors',
+  annoncerVues: 'page views',
+  annoncerCanada: 'in Canada',
+  annoncerMobile: 'on phones',
+  annoncerChiffresNote: 'Measured by SONAA itself, without cookies. A visitor counts once per day.',
+  annoncerEmplacementsTitre: 'Placements',
+  annoncerEmplacementNom: {
+    accueil: 'Home page',
+    cours: 'Production lessons',
+    marque: 'Brand pages',
+    calendrier: 'A city’s calendar',
+  },
+  annoncerEmplacementCorps: {
+    accueil: 'Full width, under the upcoming parties. Everyone passes through.',
+    cours: 'Next to the machines of each “Produce this style” lesson. You can pick the styles: dark disco, acid, Detroit techno…',
+    marque: 'On the page of a brand or a machine in the news (Moog, Elektron, Roland, Korg…), or on all of them.',
+    calendrier: 'Under a city’s parties, Montreal for instance. For a local shop, venue or promoter.',
+  },
+  annoncerFormatTitre: 'Format',
+  annoncerFormatCorps: 'One 1200 × 400 px image (JPG, PNG or WebP, under 300 KB), a link, and one sentence in French and in English. No animation, no sound, no pop-up.',
+  annoncerPisteTitre: 'No tracking',
+  annoncerPisteCorps: 'Targeting comes from the page, never from the visitor. No cookies, no profiles, no ad network script: the ad complies with Quebec’s Law 25 without a consent banner.',
+  annoncerRapportTitre: 'Reporting',
+  annoncerRapportCorps: 'Every month, your ad’s impressions and clicks, per placement. Your links carry utm_source=sonaa so you see the visits in your own analytics.',
+  annoncerTarifTitre: 'Pricing',
+  annoncerTarifCorps: 'A flat monthly rate per placement, with no commitment beyond the month paid. Write to us for rates and availability.',
+  annoncerFormTitre: 'Write to us',
+  annoncerNom: 'Your name',
+  annoncerEntreprise: 'Company',
+  annoncerCourriel: 'Email',
+  annoncerMessage: 'Your message: placements, period, what you want to promote',
+  annoncerEnvoyer: 'Send',
+  annoncerEnvoi: 'Sending…',
+  annoncerEnvoye: 'Thank you, your message arrived. We will reply by email.',
+  annoncerErreur: 'Sending failed. Try again in a moment.',
+  adminAnnonces: 'Ads',
+  adminEncartsTitre: 'Ads, last 30 days',
+  adminEncartsVide: 'No impressions measured yet.',
+  adminEncartsColonnes: ['Ad', 'Placement', 'Impressions', 'Clicks', 'Click rate'],
+  adminDemandesTitre: (n) => `Advertiser requests (${n})`,
+  adminDemandesVide: 'No requests yet.',
   menuRechercher: 'Search'
 };
 

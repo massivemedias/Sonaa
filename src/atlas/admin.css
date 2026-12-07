@@ -329,3 +329,13 @@
   margin-right: var(--espace-16);
   cursor: pointer;
 }
+.admin-refresh-confirmer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+}
+.admin-refresh-confirmer p {
+  flex-basis: 100%;
+  margin: 0;
+}

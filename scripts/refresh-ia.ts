@@ -23,7 +23,7 @@
  * pour que le reste du refresh passe quand meme. */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { TOUS_LIEUX_ET_FESTIVALS } from '../src/data/lieux-et-festivals.ts';
@@ -51,6 +51,14 @@ const Propositions = z.object({
 
 const client = new Anthropic();
 
+/* CE QUE LA PASSE A COUTE (2 decembre 2026). Mika : « specifie le nombre de
+   token que ca va me prendre ». L'estimation affichee avant le bouton
+   Accepter vit dans src/lib/refresh.ts ; le compte reel est ecrit ici, dans
+   le rapport, pour la corriger. Tarifs Claude Opus 5.5 : 4 $US le million
+   de jetons lus, 20 $US le million ecrits, 0,01 $US par recherche web. */
+const conso = { entree: 0, sortie: 0, recherches: 0 };
+const dollars = (): number => (conso.entree * 4 + conso.sortie * 20) / 1e6 + conso.recherches * 0.01;
+
 /** Une question, la recherche web, et le dernier bloc JSON de la reponse. */
 async function demander(consigne: string): Promise<unknown> {
   const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: 'user', content: consigne }];
@@ -73,6 +81,10 @@ async function demander(consigne: string): Promise<unknown> {
         messages,
       })
       .finalMessage();
+    const u = reponse.usage;
+    conso.entree += (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
+    conso.sortie += u.output_tokens ?? 0;
+    conso.recherches += u.server_tool_use?.web_search_requests ?? 0;
     if (reponse.stop_reason === 'refusal') throw new Error('demande refusee par le modele');
     if (reponse.stop_reason === 'pause_turn') {
       messages.push({ role: 'assistant', content: reponse.content });
@@ -240,9 +252,13 @@ async function principal(): Promise<void> {
       rapport.push(`## ${nom}`, '', `Échec : ${e instanceof Error ? e.message : String(e)}`, '');
     }
   }
+  const bilan = `Consommation : ${(conso.entree + conso.sortie).toLocaleString('fr-CA')} jetons (${conso.entree.toLocaleString('fr-CA')} lus, ${conso.sortie.toLocaleString('fr-CA')} écrits), ${conso.recherches} recherches web, environ ${dollars().toFixed(2)} $US.`;
+  rapport.splice(2, 0, bilan, '');
+  console.log(bilan);
+  if (process.env['GITHUB_STEP_SUMMARY']) appendFileSync(process.env['GITHUB_STEP_SUMMARY'], `### ${bilan}\n`);
   mkdirSync(`${RACINE}docs/refresh`, { recursive: true });
   writeFileSync(`${RACINE}docs/refresh/${AUJOURDHUI}.md`, `${rapport.join('\n')}\n`);
-  writeFileSync(`${RACINE}docs/refresh/${AUJOURDHUI}.json`, `${JSON.stringify({ date: AUJOURDHUI, propositions }, null, 2)}\n`);
+  writeFileSync(`${RACINE}docs/refresh/${AUJOURDHUI}.json`, `${JSON.stringify({ date: AUJOURDHUI, consommation: { ...conso, dollars: Number(dollars().toFixed(2)) }, propositions }, null, 2)}\n`);
   console.log(`Rapport : docs/refresh/${AUJOURDHUI}.md (${propositions.length} propositions)`);
 }
 

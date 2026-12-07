@@ -46,6 +46,8 @@ const EXTENSIONS = /\.(ts|tsx|js|mjs|css|html|json|md|yml|sh|webmanifest)$/;
    place. */
 const DOSSIERS_HORS = new Set([
   'node_modules', 'dist', '.git', '.github_cache',
+  /* Outils locaux du Mac (Node), hors git et hors iCloud : pas de notre main. */
+  '.outils.nosync', '.node_modules.nosync',
   /* Documentation importee telle quelle : sa typographie n'est pas la notre. */
   '_prof',
   /* BIBLIOTHEQUES TIERCES. Three.js et ses chargeurs portent des cadratins

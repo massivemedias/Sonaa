@@ -14,7 +14,25 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (24 nov 2026)
+## ÉTAT DE PUBLICATION (6 déc 2026)
+
+- **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
+  publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
+  (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
+- **Avant** (`9c58a88`, publié le 6 déc 2026 vers 6 h UTC par `npm run publier`
+  depuis le MacBook Pro M5 de Mika) : bouton REFRESH avec case Calendrier, coût estimé et bouton
+  Accepter, lien Instagram sur les fiches de lieux, retrait de Track ID (PR #17). Worker
+  `sonaa-sets` redéployé par Mika le 6 déc 2026 (version `8d817ae4`).
+- **Le Mac de publication est le M5** (« MacBookPro-de-Mika »), pas le M4. Dépôt dans iCloud :
+  git et npm y sont très lents et iCloud abîme `node_modules` et `dist`. Sur ce Mac, tout outil
+  vit DANS le dossier Sonaa, jamais ailleurs (demande ferme de Mika) : Node 22 dans
+  `.outils.nosync/node`, `node_modules` dans `.node_modules.nosync`, `dist` dans
+  `.outils.nosync/dist`, cache npm et config wrangler dans `.outils.nosync/`. Préfixer chaque
+  commande par `export PATH="$PWD/.outils.nosync/node/bin:$PATH"
+  npm_config_cache="$PWD/.outils.nosync/npm-cache" XDG_CONFIG_HOME="$PWD/.outils.nosync/config"`.
+  Wrangler y est connecté au compte Cloudflare massivemedias@gmail.com.
+
+Plus ancien :
 
 - **En ligne sur `main`** (`81ab4f6`, déployé le 24 novembre 2026 vers 5 h 39 UTC) : la
   carte des labels par ville, et la liste qui remplace la carte au zoom d'une ville.
@@ -161,10 +179,14 @@ chaque fiche club/salle.
 
 ---
 
-## BOUTON REFRESH DE L'ADMIN (28 nov 2026, branche `claude/project-thread-caucvz`, non publié)
+## BOUTON REFRESH DE L'ADMIN (28 nov 2026, publié, case Calendrier et bouton Accepter publiés le 6 déc 2026)
 
+- Passe automatique tous les deux jours à 9 h 23 UTC (4 h 23 à Montréal l'hiver), en plus du bouton.
 - Onglet **Refresh** de `#/admin` (`src/atlas/RefreshAdmin.tsx`, `src/lib/refresh.ts`) : cases
-  labels, artistes, festivals, lieux, styles, et un bouton REFRESH.
+  labels, artistes, calendrier, festivals, lieux, styles. REFRESH affiche d'abord le coût estimé
+  (jetons et dollars, table `COUT` de `src/lib/refresh.ts`, seuls festivals, lieux et styles
+  coûtent) et rien ne part avant Accepter. Calendrier relance Ticketmaster, Lepointdevente et
+  les salles de Montréal, versés en base sans PR.
 - Le bouton appelle `api/refresh` du Worker `sonaa-sets` (réservé aux modérateurs), qui lance
   `.github/workflows/refresh.yml` avec le secret Worker `GITHUB_REFRESH_TOKEN` et rend les cinq
   dernières passes et les PR `refresh/*` ouvertes.
@@ -175,8 +197,55 @@ chaque fiche club/salle.
 - Onglet **Nouveautés** (`src/atlas/NouveautesAdmin.tsx`, route Worker `api/refresh/propositions`) :
   Mika garde ou écarte chaque proposition, le choix est écrit dans le `.json` de la PR. Une
   proposition `garde: true` est à monter en fiche complète par la session suivante.
-- À poser par Mika : `wrangler deploy` du Worker, `wrangler secret put GITHUB_REFRESH_TOKEN` (Actions et Contents en écriture, Pull requests en lecture),
-  secret de dépôt `ANTHROPIC_API_KEY`, réglage « Allow GitHub Actions to create pull requests ».
+- Posé par Mika : secret Worker `GITHUB_REFRESH_TOKEN`, secret de dépôt `ANTHROPIC_API_KEY`,
+  réglage « Allow GitHub Actions to create pull requests » (la PR #12 a été ouverte par un refresh).
+
+---
+
+## INSTAGRAM DES LIEUX ET COMPTE @sonaa.ca (publié le 6 déc 2026)
+
+- Beaucoup de soirées ne sont annoncées que sur Instagram. Compte dédié **@sonaa.ca** (nom
+  SONAA, courriel `bonjour@sonaa.ca`), pas le compte perso de Mika, pour suivre les clubs,
+  salles et festivals des 20 villes.
+- **État au 6 déc 2026, 2 h (Montréal)** : compte créé puis suspendu aussitôt par Instagram ;
+  Mika a fait appel (réponse annoncée en une heure, par courriel). Ne pas créer de second compte.
+  Une fois rétabli : photo, bio avec sonaa.ca, quelques publications, puis suivre lentement.
+- **Courriel `bonjour@sonaa.ca`** : redirection WHC (espace client, fiche du domaine sonaa.ca,
+  « Redirection de courriel », 1 sur 3) vers le Gmail de Mika, vérifiée et testée le 6 déc 2026.
+  Le MX de sonaa.ca (DNS chez Cloudflare) pointe vers `emailfwd.sonaa.ca`, serveur de
+  redirection de WHC. WHC affiche « Serveurs de noms incorrects » avec un bouton Corriger :
+  **ne jamais cliquer Corriger**, ça sortirait le DNS de Cloudflare et casserait le site et le
+  Worker. Toute modification WHC demande un code envoyé au Gmail de Mika.
+- `npm run moissonner:instagram` lit le site officiel de chaque lieu des 20 villes et écrit
+  `src/data/instagram-lieux.json` (id du lieu vers identifiant) et `docs/instagram-a-suivre.md`
+  (liste à suivre, Montréal d'abord, une cinquantaine de comptes par jour). Les sites des lieux
+  sont injoignables depuis le cloud : la première passe tourne sur le Mac, les suivantes dans
+  `refresh.yml` avec la case lieux.
+- Fiches de l'atlas : lien Instagram à côté du site officiel (`src/lib/instagram-lieux.ts`) ; le
+  lien du site s'appelle « Instagram » quand le site officiel est déjà la page Instagram.
+- Première moisson faite sur le M5 le 6 déc 2026 : 340 comptes trouvés sur les sites, 370 au
+  total dans la liste avec les lieux dont le site est déjà Instagram (Montréal 35 sur 58).
+- Plus tard : une passe Chrome qui lit le fil de @sonaa.ca pour en tirer les soirées.
+
+---
+
+## ENCARTS PUBLICITAIRES VENDUS EN DIRECT (30 nov 2026, publié le 6 déc 2026 sur `main`)
+
+- Choix de Mika le 30 nov : vendre des encarts au mois à des magasins audio (Moog Audio,
+  Steve's, Long & McQuade), pas AdSense. Trafic mesuré : environ 1 000 vues par semaine.
+  Décision dans `docs/adr/ADR-128-encarts-vendus-en-direct.md`.
+- Quatre emplacements (`src/atlas/Encart.tsx`) : accueil, cours « Produire ce style »,
+  pages de marques, calendrier d'une ville. Ciblage par la page, sans cookie (Loi 25).
+- Ajouter un annonceur : une entrée dans `ENCARTS` (`src/lib/encarts.ts`) et son image
+  1200 × 400 dans `public/encarts/`. Vide, chaque emplacement se propose « à louer ».
+- Page `/annoncer/` (`src/atlas/AnnoncerPage.tsx`) : chiffres sur 30 jours, emplacements,
+  format, formulaire vers la table `demandes_annonce`. Pas de lien dans le pied (`check:pied`
+  y limite les liens à sept) : on y arrive par les encarts libres.
+- Compteurs : `api/mesure` du Worker appelle `mesurer_encarts` ; onglet Annonces de l'admin.
+- Worker redéployé le 6 déc 2026 (version `54c75be4`). Reste à appliquer
+  `supabase/migrations/20261130120000_encarts.sql` : absente de la base au 6 déc, le CLI
+  Supabase n'est pas installé sur le M5. Sans elle, la page se tait sur les chiffres et le
+  formulaire échoue.
 
 ---
 
@@ -211,10 +280,13 @@ chaque fiche club/salle.
 
 - Billetterie : taux de commission (plancher 1,5 % + 0,25 $, recommandé 2,5 % + 0,35 $, haut
   3,5 % + 0,49 $), et lancement fondateurs à 0 % jusqu'au 31 mars 2027 ou non.
+- Dépôt Sonaa sur le M5 : le sortir d'iCloud vers `~/Dev/Sonaa` (publication rapide, plus de
+  fichiers abîmés), ou le laisser dans iCloud (synchronisé entre Mac, mais lent).
 - Labels sans ville connue : les garder seulement dans l'index (état actuel), ou les poser
   au centre de leur pays avec un point d'une autre forme.
 - Coordonnées inventées de `labels.json` : les laisser (la carte ne s'en sert que pour
   trouver la ville), ou les remplacer dans les données par le centre de la ville.
+- Tarif des encarts : publier une grille sur `/annoncer/`, ou garder « sur demande ».
 
 ---
 
@@ -223,6 +295,16 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.
+- 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,
+  compteurs d'affichages et de clics (ADR-128). Fusionné et publié.
+- 6 déc 2026, Claude Code : branche caucvz fusionnée dans `main`, première moisson Instagram sur le Mac (340 comptes), Node local dans `.outils.nosync/`. Publication par `npm run publier`.
+- 6 déc 2026, Claude Code : Track ID retiré (page, boutons, Entendu récemment, Scans, routes AudD de la passerelle), ADR-127. Fusionné sur `main` ; passerelle à redéployer.
+- 6 déc 2026, Claude Code : redirection WHC `bonjour@sonaa.ca` vers le Gmail de Mika ; compte Instagram @sonaa.ca créé, suspendu à l'inscription, appel en cours.
+- 6 déc 2026, Claude Code : publié depuis le M5 (`9c58a88`) le refresh avec case Calendrier et bouton Accepter, et l'Instagram des lieux (370 comptes) ; Worker redéployé par Mika.
+- 5 déc 2026, Claude Code : lien Instagram sur les fiches de lieux, moisson `moissonner:instagram` et liste `docs/instagram-a-suivre.md` pour le compte @sonaa.ca.
+- 2 déc 2026, Claude Code : refresh, case Calendrier (Ticketmaster, Lepointdevente, salles de Montréal) et coût estimé en jetons avec bouton Accepter ; consommation réelle écrite dans la PR. Worker à redéployer.
+- 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).
 - 30 nov 2026, Claude Code : étude de la billetterie (Ticket Tailor, Eventbrite) et proposition chiffrée dans un doc Claude. Aucun code, rien à publier.
 - 28 nov 2026, Claude Code : accueil mobile, le haut du titre « Ce soir, » ne passe plus sous la barre fixe sur iPhone (le retrait lit la zone de sécurité iOS). Publié.
 - 28 nov 2026, Claude Code : calendrier, le jour d'une soirée se lit dans le fuseau de la ville (les passées tombaient un jour trop tard). Publié.

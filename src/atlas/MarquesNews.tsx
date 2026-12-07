@@ -53,6 +53,7 @@ import { EVENEMENT_CONNEXION } from '../lib/porte-ecoute.ts';
 import { annoncerLecture } from '../lib/lecture-set.ts';
 import { langue, t } from '../langue/langue.ts';
 import './marques.css';
+import { Encart } from './Encart.tsx';
 
 /* ═══ LES ADRESSES ═══ */
 
@@ -369,6 +370,8 @@ function PageMarque({
           </a>
         ))}
       </nav>
+
+      <Encart emplacement="marque" contexte={{ marque: m.id }} />
 
       <OngletsGenre genre={genre} onGenre={setGenre} />
 
