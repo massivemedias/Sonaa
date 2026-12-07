@@ -249,16 +249,24 @@ chaque fiche club/salle.
 
 ---
 
-## BILLETTERIE (30 nov 2026, proposition, aucun code)
+## BILLETTERIE (7 déc 2026, écrite, branche `claude/project-thread-vo4h74`, portes fermées)
 
-- Étude de Ticket Tailor, Eventbrite et Lepointdevente, et proposition d'intégration dans le
-  doc Claude « Billets Sonaa : étude et proposition » (https://claude.ai/artifact/1KEwKu2UimUi3kNiDyoPGX).
-- Modèle proposé : Stripe Connect en charges directes, l'organisateur reste le vendeur, Sonaa
-  prélève `application_fee_amount`. Une commande = une soirée, donc pas de panier
-  multi-vendeurs (C3 d'ADR-084 évité). Commission recommandée 2,5 % + 0,35 $ par billet payant,
-  plafond 3 $, zéro sur les gratuits, incluse dans le prix affiché (LPC art. 224).
-- Scan à la porte : page web protégée, portiers invités par lien, mode hors réseau.
-- Ordre proposé : la billetterie passe devant Tracks dans les phases d'ADR-084.
+- Étude et plan dans le doc Claude « Billets Sonaa : étude et proposition »
+  (https://claude.ai/artifact/1KEwKu2UimUi3kNiDyoPGX). Décisions dans
+  `docs/adr/ADR-129-billetterie.md`.
+- Stripe Connect en charges directes : l'organisateur reste le vendeur, Sonaa prélève
+  `application_fee_amount`. Commission en base (`tarif_billetterie`) : 2,5 % + 0,35 $ par
+  billet payant, plafond 3 $, zéro sur les gratuits, incluse dans le prix affiché.
+- Migration `supabase/migrations/20261207120000_billetterie.sql` (testée sur un Postgres
+  local), passerelle `worker/src/billetterie.ts` (routes `api/billetterie/*`), pages
+  `src/billetterie/` (`#/billets/<id>`, `#/billet/<code>`, `#/organisateur`,
+  `#/porte/<id>/<cle>`), code QR maison `src/lib/qr.ts`.
+- `BILLETTERIE_ACTIVE` (`src/config.ts`) à `false` : seul le bouton des fiches de soirée est
+  caché, les pages répondent pour les essais.
+- À faire par Mika avant d'ouvrir : activer Stripe Connect, appliquer la migration,
+  redéployer le Worker, poser `STRIPE_WEBHOOK_BILLETS` (point de terminaison Connect sur
+  `https://sonaa-sets.massivemedias.workers.dev/api/billetterie/webhook`, événement
+  `checkout.session.completed`), première vente réelle, conditions écrites.
 
 ---
 
@@ -278,8 +286,8 @@ chaque fiche club/salle.
 
 ## ARBITRAGES EN ATTENTE
 
-- Billetterie : taux de commission (plancher 1,5 % + 0,25 $, recommandé 2,5 % + 0,35 $, haut
-  3,5 % + 0,49 $), et lancement fondateurs à 0 % jusqu'au 31 mars 2027 ou non.
+- Billetterie : lancement fondateurs à 0 % jusqu'au 31 mars 2027 ou non (le taux de
+  2,5 % + 0,35 $ est posé en base, modifiable sans code).
 - Dépôt Sonaa sur le M5 : le sortir d'iCloud vers `~/Dev/Sonaa` (publication rapide, plus de
   fichiers abîmés), ou le laisser dans iCloud (synchronisé entre Mac, mais lent).
 - Labels sans ville connue : les garder seulement dans l'index (état actuel), ou les poser
@@ -295,6 +303,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 7 déc 2026, Claude Code : billetterie écrite (Stripe Connect, billets QR, porte hors réseau, espace organisateur), ADR-129. PR ouverte, portes fermées, migration et Worker à déployer.
 - 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.
 - 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,
   compteurs d'affichages et de clics (ADR-128). Fusionné et publié.

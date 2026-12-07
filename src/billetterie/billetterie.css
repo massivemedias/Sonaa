@@ -1,0 +1,309 @@
+/* LA BILLETTERIE. Sur le fond, sous des filets, sans boite ni pilule ni
+   crochet (DESIGN.md section 10). Seul le verdict de la porte est un aplat
+   entier : le portier doit le lire d'un coup d'oeil, dans le noir. */
+.billetterie .credits-body {
+  max-width: 44rem;
+}
+.bil-tete h1 {
+  margin: 0 0 var(--espace-8);
+  font-size: var(--titre-rangee);
+  line-height: 1.1;
+}
+.bil-quand,
+.bil-lieu,
+.bil-lede {
+  margin: 0;
+  color: var(--ink-primary);
+}
+.bil-note,
+.bil-conditions {
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+}
+.bil-conditions {
+  margin-top: var(--espace-16);
+}
+.bil-alerte {
+  color: var(--accent-jaune);
+}
+.bil-ok {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.bil-description {
+  white-space: pre-line;
+}
+.bil-types {
+  margin: var(--espace-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-16);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet);
+}
+.bil-type-nom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+.bil-type-nom small {
+  color: var(--ink-secondary);
+}
+.bil-compteur {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+}
+.bil-compteur button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--rayon-carte);
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.bil-compteur button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.bil-compteur output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+.bil-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--espace-12) 0 0;
+  border-top: 1px solid var(--filet-fort);
+  font-size: 1.125rem;
+}
+.bil-champs,
+.bil-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espace-16) var(--espace-24);
+  margin: var(--espace-16) 0;
+}
+.bil-champs label,
+.bil-champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+.bil-champ small {
+  color: var(--ink-secondary);
+}
+.bil-large {
+  grid-column: 1 / -1;
+}
+.bil-champs input,
+.bil-champ input,
+.bil-champ textarea,
+.bil-champ select {
+  padding: var(--espace-8) 0;
+  border: 0;
+  border-bottom: 1px solid var(--filet-fort);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 1rem;
+}
+.bil-champs input:focus-visible,
+.bil-champ input:focus-visible,
+.bil-champ textarea:focus-visible,
+.bil-champ select:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent-jaune);
+}
+.bil-bouton {
+  min-height: 48px;
+  padding: 0 var(--espace-24);
+  border: 1px solid var(--accent-jaune);
+  border-radius: var(--rayon-carte);
+  background: var(--accent-jaune);
+  color: #000;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bil-bouton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.bil-bouton-discret {
+  min-height: 44px;
+  padding: 0 var(--espace-16);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--rayon-carte);
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.bil-lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.bil-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+}
+.bil-liens a {
+  color: var(--ink-primary);
+}
+/* LE BILLET */
+.bil-qr-cadre {
+  width: min(100%, 300px);
+  margin: var(--espace-24) 0 var(--espace-16);
+}
+.bil-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bil-qr-utilise {
+  opacity: 0.35;
+}
+.bil-type-billet {
+  margin: 0;
+}
+.bil-etat {
+  font-weight: 700;
+}
+.bil-code {
+  color: var(--ink-secondary);
+  font-family: var(--police-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+/* L'ORGANISATEUR */
+.bil-formulaire,
+.bil-types-form {
+  border: 0;
+  padding: 0;
+}
+.bil-types-form legend {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.bil-type-ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: var(--espace-12) var(--espace-16);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet);
+}
+.bil-soirees {
+  margin: var(--espace-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-soiree {
+  padding: var(--espace-16) 0;
+  border-top: 1px solid var(--filet-fort);
+}
+.bil-soiree h3 {
+  margin: 0;
+}
+.bil-chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--espace-12) var(--espace-16);
+  margin: var(--espace-16) 0;
+}
+.bil-chiffres div {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--espace-8);
+  border-top: 1px solid var(--filet);
+}
+.bil-chiffres dt {
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+.bil-chiffres dd {
+  order: -1;
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.bil-ligne-lien {
+  margin: var(--espace-8) 0 0;
+  overflow-wrap: anywhere;
+}
+.bil-ligne-lien span {
+  color: var(--ink-secondary);
+}
+.bil-ligne-lien a {
+  color: var(--ink-primary);
+}
+/* LA PORTE */
+.bil-compte {
+  margin: var(--espace-8) 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.bil-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  margin: var(--espace-16) 0;
+  padding: var(--espace-24) var(--espace-16);
+  border-radius: var(--rayon-carte);
+  font-size: 1rem;
+}
+.bil-verdict strong {
+  font-size: 2rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.bil-verdict-entre {
+  background: #1f9d45;
+  color: #fff;
+}
+.bil-verdict-deja,
+.bil-verdict-annule,
+.bil-verdict-inconnu {
+  background: #d42a20;
+  color: #fff;
+}
+.bil-video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  margin: var(--espace-16) 0;
+  background: #000;
+  object-fit: cover;
+}
+.bil-saisie {
+  display: flex;
+  align-items: end;
+  gap: var(--espace-16);
+  margin: var(--espace-16) 0;
+}
+.bil-saisie .bil-champ {
+  flex: 1;
+}
