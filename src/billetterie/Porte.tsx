@@ -39,7 +39,7 @@ import {
   type BilletDeLaListe,
   type Resultat,
 } from '../lib/billetterie.ts';
-import { ErreurBillets, annulerEnLigne, garderPorte, listePorte, porteGardee, scannerEnLigne, vendreALaPorte, type PorteGardee } from '../lib/billets.ts';
+import { ErreurBillets, annulerEnLigne, garderPorte, listePorte, porteGardee, scannerEnLigne, vendreALaPorte, type PorteGardee, type ReponseScan } from '../lib/billets.ts';
 import { lireQR } from '../lib/qr-lecture.ts';
 import { CodeQR, argent, heure } from './commun.tsx';
 
@@ -109,6 +109,11 @@ function bip(ok: boolean): void {
 
 const cleAction = (a: ActionPorte): string => `${a.code}|${a.quand}|${a.action ?? 'entre'}`;
 const SYNCHRO = 15000;
+/* Combien de temps la porte attend la base avant de trancher seule sur sa
+   liste, et combien de temps elle tranche seule apres une base trop lente :
+   un reseau qui rame ne doit pas faire attendre la file a chaque billet. */
+const ATTENTE_BASE = 1500;
+const PAUSE_RESEAU = 20000;
 
 export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
   const [p, setP] = useState<PorteGardee>(() => {
@@ -128,6 +133,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const dernier = useRef<{ code: string; a: number } | null>(null);
   const envoiEnCours = useRef(false);
+  const reseauLentJusqua = useRef(0);
 
   const changer = useCallback((f: (x: PorteGardee) => PorteGardee) => {
     const y = f(pRef.current);
@@ -165,19 +171,45 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     [evenement, cle, changer]
   );
 
+  /* Ce que la base a dit d'un billet, verse dans la liste du telephone. */
+  const noterReponse = useCallback(
+    (code: string, r: ReponseScan) => {
+      changer((y) =>
+        y.liste
+          ? {
+              ...y,
+              liste: {
+                ...y.liste,
+                billets: y.liste.billets.map((b) => (b.code === code ? { ...b, statut: r.resultat === 'annule' ? 'annule' : b.statut, scanne: r.scanne ?? b.scanne, par: r.par ?? b.par ?? null } : b)),
+              },
+            }
+          : y
+      );
+    },
+    [changer]
+  );
+
   /* Les entrees et les annulations gardees partent dans l'ordre ; la
-     premiere qui echoue faute de reseau arrete l'envoi. */
+     premiere qui echoue faute de reseau arrete l'envoi. L'heure qu'a notee
+     la base pour une entree (la sienne si l'horloge du telephone avance)
+     sert a l'annulation qui la suit. */
   const vider = useCallback(async () => {
     if (envoiEnCours.current || !navigator.onLine) return;
     const file = pRef.current.enAttente;
     if (file.length === 0) return;
     envoiEnCours.current = true;
     const faits = new Set<string>();
-    for (const a of file) {
+    const heures = new Map<string, string>();
+    for (const [i, a] of file.entries()) {
       const s = { evenement, cle, code: a.code, portier: pRef.current.portier, quand: a.quand };
       try {
-        if (a.action === 'annule') await annulerEnLigne(s);
-        else await scannerEnLigne(s);
+        if (a.action === 'annule') await annulerEnLigne({ ...s, entree: a.entree ? (heures.get(`${a.code}|${a.entree}`) ?? a.entree) : null });
+        else {
+          const r = await scannerEnLigne(s);
+          if (r.resultat === 'entre' && r.scanne) heures.set(`${a.code}|${a.quand}`, r.scanne);
+          /* Une action plus loin dans la file sur ce billet garde le dessus. */
+          if (!file.slice(i + 1).some((b) => b.code === a.code)) noterReponse(a.code, r);
+        }
         faits.add(cleAction(a));
       } catch (e) {
         if (e instanceof ErreurBillets && e.statut === 400) faits.add(cleAction(a));
@@ -186,7 +218,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     }
     envoiEnCours.current = false;
     if (faits.size > 0) changer((x) => ({ ...x, enAttente: x.enAttente.filter((a) => !faits.has(cleAction(a))) }));
-  }, [evenement, cle, changer]);
+  }, [evenement, cle, changer, noterReponse]);
 
   useEffect(() => {
     document.title = `${t.bil.porteTitre} · SONAA`;
@@ -218,61 +250,111 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     [reglages.son]
   );
 
-  /* Faire entrer un code. Inconnu dans la liste mais avec du reseau : la
-     base tranche (un billet achete il y a dix secondes n'y est pas encore). */
+  /* LA BASE TRANCHE QUAND ELLE REPOND A TEMPS. Elle seule sait ce que les
+     autres portes viennent de faire : sur la seule liste du telephone, deux
+     portes en ligne laissaient passer la meme capture d'ecran tant que la
+     synchro (quinze secondes) n'avait pas tourne. Rend null quand la porte
+     doit trancher seule : hors reseau, base lente ou en panne, ou une action
+     sur ce billet encore en file (la base ne la connait pas encore). */
+  const demanderALaBase = useCallback(
+    async (code: string, quand: string): Promise<ReponseScan | 'refus' | null> => {
+      if (!navigator.onLine || Date.now() < reseauLentJusqua.current) return null;
+      if (pRef.current.enAttente.some((a) => a.code === code)) return null;
+      const arret = new AbortController();
+      const minuterie = window.setTimeout(() => arret.abort(), ATTENTE_BASE);
+      try {
+        return await scannerEnLigne({ evenement, cle, code, portier: pRef.current.portier, quand }, arret.signal);
+      } catch (e) {
+        if (e instanceof ErreurBillets && e.statut === 403) return 'refus';
+        reseauLentJusqua.current = Date.now() + PAUSE_RESEAU;
+        return null;
+      } finally {
+        window.clearTimeout(minuterie);
+      }
+    },
+    [evenement, cle]
+  );
+
+  /* Faire entrer un code : la base d'abord, la liste du telephone si elle
+     ne repond pas. Un billet achete il y a dix secondes, absent de la liste,
+     passe donc aussi. */
   const entrer = useCallback(
     async (code: string) => {
       const x = pRef.current;
       const liste = x.liste?.billets ?? [];
-      const b = liste.find((y) => y.code === code);
+      const b = liste.find((y) => y.code === code) ?? null;
       if (b && b.statut === 'valide' && !b.scanne && reglages.types.length > 0 && !reglages.types.includes(b.type)) {
         montrer({ issue: 'porte', billet: b, autres: 0, groupe: 0 });
         return;
       }
       const quand = new Date().toISOString();
-      const local = scannerHorsReseau(liste, code, x.portier, quand);
-      if (local.resultat === 'inconnu' && navigator.onLine) {
-        try {
-          const r = await scannerEnLigne({ evenement, cle, code, portier: x.portier, quand });
-          const billet: BilletDeLaListe | null = r.type ? { code, type: r.type, nom: r.nom ?? '', statut: r.resultat === 'annule' ? 'annule' : 'valide', scanne: r.scanne, par: r.par } : null;
-          montrer({ issue: r.resultat, billet, autres: 0, groupe: 0 });
-          if (r.resultat === 'entre') void charger();
-          return;
-        } catch {
-          /* la decision locale tient */
-        }
+      const base = await demanderALaBase(code, quand);
+      if (base === 'refus') {
+        setRefus(true);
+        return;
       }
+      if (base) {
+        noterReponse(code, base);
+        const billet: BilletDeLaListe | null = base.type
+          ? { ...(b ?? {}), code, type: base.type, nom: base.nom ?? '', statut: base.resultat === 'annule' ? 'annule' : 'valide', scanne: base.scanne, par: base.par }
+          : b;
+        const apres = pRef.current.liste?.billets ?? [];
+        montrer({ issue: base.resultat, billet, autres: base.resultat === 'entre' ? billetsDeLaCommande(apres, code).length : 0, groupe: 0 });
+        if (!b && base.resultat === 'entre') void charger();
+        return;
+      }
+      const local = scannerHorsReseau(liste, code, x.portier, quand);
       montrer({ issue: local.resultat, billet: local.billet, autres: local.resultat === 'entre' ? billetsDeLaCommande(local.liste, code).length : 0, groupe: 0 });
       if (local.resultat !== 'entre') return;
       changer((y) => ({ ...y, liste: y.liste ? { ...y.liste, billets: local.liste } : y.liste, enAttente: [...y.enAttente, { code, quand, action: 'entre' }] }));
       void vider();
     },
-    [evenement, cle, reglages.types, montrer, changer, vider, charger]
+    [reglages.types, montrer, changer, vider, charger, demanderALaBase, noterReponse]
   );
 
-  const entrerGroupe = (code: string): void => {
+  /* Les autres billets de la commande, d'un coup : la base aussi, chacun
+     son tour de verrou, et la liste du telephone pour ceux qu'elle n'a pas
+     pu trancher. */
+  const entrerGroupe = async (code: string): Promise<void> => {
     const x = pRef.current;
-    let liste = x.liste?.billets ?? [];
-    const actions: ActionPorte[] = [];
     const quand = new Date().toISOString();
-    for (const autre of billetsDeLaCommande(liste, code)) {
-      if (reglages.types.length > 0 && !reglages.types.includes(autre.type)) continue;
-      const r = scannerHorsReseau(liste, autre.code, x.portier, quand);
+    const autres = billetsDeLaCommande(x.liste?.billets ?? [], code).filter((b) => reglages.types.length === 0 || reglages.types.includes(b.type));
+    const reponses = await Promise.all(autres.map((b) => demanderALaBase(b.code, quand)));
+    if (reponses.includes('refus')) {
+      setRefus(true);
+      return;
+    }
+    let entres = 0;
+    const seuls: string[] = [];
+    autres.forEach((b, i) => {
+      const r = reponses[i];
+      if (r && r !== 'refus') {
+        noterReponse(b.code, r);
+        if (r.resultat === 'entre') entres += 1;
+      } else seuls.push(b.code);
+    });
+    let liste = pRef.current.liste?.billets ?? [];
+    const actions: ActionPorte[] = [];
+    for (const c of seuls) {
+      const r = scannerHorsReseau(liste, c, x.portier, quand);
       if (r.resultat !== 'entre') continue;
       liste = r.liste;
-      actions.push({ code: autre.code, quand, action: 'entre' });
+      actions.push({ code: c, quand, action: 'entre' });
     }
-    changer((y) => ({ ...y, liste: y.liste ? { ...y.liste, billets: liste } : y.liste, enAttente: [...y.enAttente, ...actions] }));
-    montrer({ issue: 'entre', billet: verdict?.billet ?? null, autres: 0, groupe: actions.length + 1 });
-    void vider();
+    if (actions.length > 0) changer((y) => ({ ...y, liste: y.liste ? { ...y.liste, billets: liste } : y.liste, enAttente: [...y.enAttente, ...actions] }));
+    montrer({ issue: 'entre', billet: verdict?.billet ?? null, autres: 0, groupe: entres + actions.length + 1 });
+    if (actions.length > 0) void vider();
   };
 
+  /* Annuler une entree : on dit a la base laquelle (son heure), pour ne pas
+     effacer celle qu'une autre porte aurait faite entre-temps. */
   const annuler = (code: string): void => {
     const quand = new Date().toISOString();
+    const entree = pRef.current.liste?.billets.find((b) => b.code === code)?.scanne ?? null;
     changer((y) => ({
       ...y,
       liste: y.liste ? { ...y.liste, billets: annulerHorsReseau(y.liste.billets, code) } : y.liste,
-      enAttente: [...y.enAttente, { code, quand, action: 'annule' }],
+      enAttente: [...y.enAttente, { code, quand, action: 'annule', entree }],
     }));
     setVerdict(null);
     void vider();
@@ -312,16 +394,21 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
         if (!v || !actif) return;
         v.srcObject = flux;
         await v.play();
+        /* Le carre du milieu a pleine resolution jusqu'a 720 pixels : reduit
+           a 600, un billet tenu a bout de bras tombait a trois pixels par
+           module. Une image sur deux est lissee, pour les salles sombres. */
+        let image = 0;
         while (actif) {
           let lu: string | null = null;
           if (v.readyState >= 2 && v.videoWidth > 0) {
             if (natif) lu = (await natif.detect(v).catch(() => []))[0]?.rawValue ?? null;
             else if (ctx) {
               const cote = Math.min(v.videoWidth, v.videoHeight);
-              const k = Math.min(1, 600 / cote);
+              const k = Math.min(1, 720 / cote);
               toile.width = toile.height = Math.round(cote * k);
               ctx.drawImage(v, (v.videoWidth - cote) / 2, (v.videoHeight - cote) / 2, cote, cote, 0, 0, toile.width, toile.height);
-              lu = lireQR(ctx.getImageData(0, 0, toile.width, toile.height));
+              image += 1;
+              lu = lireQR(ctx.getImageData(0, 0, toile.width, toile.height), image % 2 === 0);
             }
           }
           if (lu && actif) scannerRef.current(lu);
@@ -381,7 +468,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
           {verdict.issue === 'entre' && verdict.groupe === 0 && verdict.billet && (
             <span className="bil-verdict-actions">
               {verdict.autres > 0 && (
-                <button type="button" className="bil-bouton-discret" onClick={() => entrerGroupe(verdict.billet?.code ?? '')}>
+                <button type="button" className="bil-bouton-discret" onClick={() => void entrerGroupe(verdict.billet?.code ?? '')}>
                   {t.bil.porteFaireEntrerAutres(verdict.autres)}
                 </button>
               )}

@@ -675,14 +675,23 @@ begin
   if jsonb_typeof(panier) <> 'array' then
     raise exception 'commande illisible' using errcode = 'check_violation';
   end if;
+  -- Une seule commande a la fois pose ses verrous : les places et le code.
+  -- Le code se lit APRES le verrou : lu avant, son compte d'usages pouvait
+  -- dater d'avant la commande qui venait de le prendre.
+  perform 1 from public.evenements_billetterie e where e.id = ev.id for update;
   if nullif(trim(coalesce(code, '')), '') is not null then
     p := public.bil_code(ev.id, code);
     if p.id is null then
+      -- Un code qui existe mais dont tous les usages sont pris n'est pas
+      -- un code invalide : l'acheteur doit savoir qu'il est arrive trop tard.
+      if exists (select 1 from public.codes_promo x
+                  where x.evenement = ev.id and x.code = upper(trim(bil_ouvrir_commande.code)) and x.actif
+                    and (x.fin is null or x.fin > now()) and x.max is not null and x.utilises >= x.max) then
+        raise exception 'code epuise' using errcode = 'check_violation';
+      end if;
       raise exception 'code invalide' using errcode = 'check_violation';
     end if;
   end if;
-  -- Une seule commande a la fois pose ses verrous : les places et le code.
-  perform 1 from public.evenements_billetterie e where e.id = ev.id for update;
   for l in select * from jsonb_array_elements(panier) loop
     q := (l->>'quantite')::integer;
     if q is null or q < 1 then continue; end if;
@@ -1275,7 +1284,10 @@ grant execute on function public.bil_scanner(uuid, text, text, text, timestamptz
 
 -- Annuler une entree : un scan par erreur, une personne qui ressort et
 -- dont le billet doit servir a quelqu'un d'autre. Note au journal.
-create or replace function public.bil_annuler_entree(evenement uuid, cle text, code text, portier text, quand timestamptz default null)
+-- `entree` : l'heure de l'entree que la porte annule. Donnee, seule cette
+-- entree-la s'efface : une porte hors reseau qui annule son propre scan ne
+-- doit pas effacer celui qu'une autre porte a fait entre-temps.
+create or replace function public.bil_annuler_entree(evenement uuid, cle text, code text, portier text, quand timestamptz default null, entree timestamptz default null)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
 begin
@@ -1283,15 +1295,16 @@ begin
     raise exception 'cle refusee' using errcode = 'insufficient_privilege';
   end if;
   update public.billets x set scanne = null, scanne_par = null
-   where x.code = lower(trim(bil_annuler_entree.code)) and x.evenement = bil_annuler_entree.evenement and x.scanne is not null;
+   where x.code = lower(trim(bil_annuler_entree.code)) and x.evenement = bil_annuler_entree.evenement and x.scanne is not null
+     and (bil_annuler_entree.entree is null or abs(extract(epoch from x.scanne - bil_annuler_entree.entree)) < 0.002);
   if not found then return false; end if;
   insert into public.journal_porte (evenement, code, action, quand, portier)
   values (bil_annuler_entree.evenement, lower(trim(bil_annuler_entree.code)), 'annule',
           least(now(), coalesce(bil_annuler_entree.quand, now())), nullif(left(trim(coalesce(bil_annuler_entree.portier, '')), 60), ''));
   return true;
 end; $$;
-revoke all on function public.bil_annuler_entree(uuid, text, text, text, timestamptz) from public;
-grant execute on function public.bil_annuler_entree(uuid, text, text, text, timestamptz) to anon, authenticated;
+revoke all on function public.bil_annuler_entree(uuid, text, text, text, timestamptz, timestamptz) from public;
+grant execute on function public.bil_annuler_entree(uuid, text, text, text, timestamptz, timestamptz) to anon, authenticated;
 
 -- ═══ VENDRE A LA PORTE ═══ Comptant ou au terminal de l'organisateur :
 -- l'argent ne passe pas par SONAA, aucune commission. Les billets naissent

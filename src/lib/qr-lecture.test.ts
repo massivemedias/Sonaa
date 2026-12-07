@@ -50,6 +50,10 @@ interface Rendu {
   negatif?: boolean;
   miroir?: boolean;
   graine?: number;
+  /* Les niveaux du blanc et du noir de l'ecran, et du fond hors de l'ecran. */
+  clair?: number;
+  fonce?: number;
+  fond?: number;
 }
 
 /* Dessine la grille dans une image RGBA, avec sur-echantillonnage, bruit et
@@ -62,6 +66,7 @@ function rendre(m: boolean[][], r: Rendu): ImageBrute {
   for (let y = 0; y < r.h; y++)
     for (let x = 0; x < r.w; x++) {
       let noirs = 0;
+      let dehors = 0;
       for (let sy = 0; sy < 3; sy++)
         for (let sx = 0; sx < 3; sx++) {
           const [u, v] = versCode(x + (sx + 0.5) / 3, y + (sy + 0.5) / 3);
@@ -70,8 +75,12 @@ function rendre(m: boolean[][], r: Rendu): ImageBrute {
           const c = r.miroir ? cv : cu;
           const l = r.miroir ? cu : cv;
           if (l >= 0 && c >= 0 && l < m.length && c < m.length && m[l]![c]) noirs++;
+          if (u < 0 || v < 0 || u >= n || v >= n) dehors++;
         }
-      let g = 225 - (noirs / 9) * 190;
+      const clair = r.clair ?? 225;
+      const fonce = r.fonce ?? 35;
+      let g = clair - (noirs / 9) * (clair - fonce);
+      if (r.fond !== undefined) g += (dehors / 9) * (r.fond - clair);
       if (r.negatif) g = 255 - g;
       g += (r.eclairage ?? 0) * (x / r.w - 0.5);
       g += ((alea() - 0.5) * 2 * (r.bruit ?? 0));
@@ -173,6 +182,32 @@ describe('lireQR', () => {
         flou[i] = flou[i + 1] = flou[i + 2] = t / 9;
       }
     expect(lireQR({ ...img, data: flou })).toBe(LIEN);
+  });
+
+  it('lit, une image sur deux, un ecran tamise dans une salle sombre', () => {
+    /* Mesure du 7 decembre 2026 sur le banc camera : ecran a 35 %, cadre du
+       telephone a zero, grain du capteur de 28 niveaux. Sans lissage, rien
+       ne sortait ; lissee, l'image se lit. */
+    const img = rendre(m, { w: 720, h: 720, coins: carre(360, 340, 41 * 3.6, 0.08), clair: 70, fonce: 5, fond: 0, bruit: 14, graine: 4 });
+    const flou = img.data.slice();
+    for (let y = 1; y < img.height - 1; y++)
+      for (let x = 1; x < img.width - 1; x++) {
+        let t = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) t += img.data[((y + dy) * img.width + x + dx) * 4]!;
+        const i = (y * img.width + x) * 4;
+        flou[i] = flou[i + 1] = flou[i + 2] = t / 9;
+      }
+    expect(lireQR({ ...img, data: flou }, true)).toBe(LIEN);
+  });
+
+  it('lit en moins de 60 ms une image de 720 pixels sans code, lissee ou non', () => {
+    const alea = hasard(3);
+    const data = new Uint8ClampedArray(720 * 720 * 4).map((_, i) => (i % 4 === 3 ? 255 : 90 + Math.floor(alea() * 40)));
+    for (const adoucir of [false, true]) {
+      const t0 = performance.now();
+      expect(lireQR({ data, width: 720, height: 720 }, adoucir)).toBeNull();
+      expect(performance.now() - t0).toBeLessThan(60);
+    }
   });
 
   it('lit un code en miroir et un code en negatif', () => {

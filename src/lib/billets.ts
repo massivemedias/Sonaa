@@ -178,8 +178,8 @@ async function connecte(): Promise<Record<string, string>> {
   return { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' };
 }
 
-const poster = (route: string, corps: unknown, h: Record<string, string> = { 'Content-Type': 'application/json' }) =>
-  fetch(`${PASSERELLE}/${route}`, { method: 'POST', headers: h, body: JSON.stringify(corps) });
+const poster = (route: string, corps: unknown, h: Record<string, string> = { 'Content-Type': 'application/json' }, signal?: AbortSignal) =>
+  fetch(`${PASSERELLE}/${route}`, { method: 'POST', headers: h, body: JSON.stringify(corps), ...(signal ? { signal } : {}) });
 
 export const evenementPublic = async (q: { id: string; code?: string } | { soiree: string }): Promise<{ evenement: EvenementPublic | null; paiement: boolean }> =>
   lire(await fetch(`${PASSERELLE}/evenement?${new URLSearchParams(q).toString()}`));
@@ -276,13 +276,24 @@ export async function listePorte(evenement: string, cle: string, depuis?: string
   return lire(await fetch(`${PASSERELLE}/scan/liste?${q.toString()}`));
 }
 
-export const annulerEnLigne = async (s: { evenement: string; cle: string; code: string; portier: string; quand: string }): Promise<{ annule: boolean }> => lire(await poster('scan/annuler', s));
+/** `entree` : l'heure de l'entree qu'on annule. La base n'efface que
+    celle-la : une autre porte a pu faire entrer le billet entre-temps. */
+export const annulerEnLigne = async (s: { evenement: string; cle: string; code: string; portier: string; quand: string; entree?: string | null }): Promise<{ annule: boolean }> =>
+  lire(await poster('scan/annuler', s));
 
 export const vendreALaPorte = async (v: { evenement: string; cle: string; type: string; quantite: number; nom: string; portier: string }): Promise<{ montant: number; billets: number }> =>
   lire(await poster('scan/vente', v));
 
-export const scannerEnLigne = async (s: { evenement: string; cle: string; code: string; portier: string; quand: string }): Promise<{ resultat: 'entre' | 'deja' | 'annule' | 'inconnu'; type: string | null; nom: string | null; scanne: string | null; par: string | null }> =>
-  lire(await poster('scan', s));
+export interface ReponseScan {
+  readonly resultat: 'entre' | 'deja' | 'annule' | 'inconnu';
+  readonly type: string | null;
+  readonly nom: string | null;
+  readonly scanne: string | null;
+  readonly par: string | null;
+}
+
+export const scannerEnLigne = async (s: { evenement: string; cle: string; code: string; portier: string; quand: string }, signal?: AbortSignal): Promise<ReponseScan> =>
+  lire(await poster('scan', s, undefined, signal));
 
 /* LA PORTE GARDEE DANS LE TELEPHONE : la cle, le nom du portier, la liste et
    les entrees pas encore envoyees. Sans stockage (navigation privee), la

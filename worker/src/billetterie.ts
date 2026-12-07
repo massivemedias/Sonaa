@@ -480,10 +480,17 @@ export async function scanner(env: EnvBilletterie, brut: unknown): Promise<Repon
 }
 
 export async function annulerEntree(env: EnvBilletterie, brut: unknown): Promise<Reponse> {
-  const o = (brut ?? {}) as { evenement?: unknown; cle?: unknown; code?: unknown; portier?: unknown; quand?: unknown };
+  const o = (brut ?? {}) as { evenement?: unknown; cle?: unknown; code?: unknown; portier?: unknown; quand?: unknown; entree?: unknown };
   if (!uuidValide(o.evenement) || !cleValide(o.cle) || !codeValide(o.code)) return json(400, { erreur: 'scan illisible' });
-  const q = typeof o.quand === 'string' && Number.isFinite(Date.parse(o.quand)) ? o.quand : null;
-  const r = await rpc<boolean>(env, 'bil_annuler_entree', { evenement: o.evenement, cle: o.cle, code: o.code, portier: typeof o.portier === 'string' ? o.portier.slice(0, 60) : null, quand: q });
+  const heure = (x: unknown): string | null => (typeof x === 'string' && x.length <= 40 && Number.isFinite(Date.parse(x)) ? x : null);
+  const r = await rpc<boolean>(env, 'bil_annuler_entree', {
+    evenement: o.evenement,
+    cle: o.cle,
+    code: o.code,
+    portier: typeof o.portier === 'string' ? o.portier.slice(0, 60) : null,
+    quand: heure(o.quand),
+    entree: heure(o.entree),
+  });
   if (!r.ok) return /cle refusee/.test(r.message) ? json(403, { erreur: 'cle refusee' }) : json(502, { erreur: r.message });
   return json(200, { annule: r.data });
 }

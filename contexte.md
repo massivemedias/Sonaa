@@ -269,6 +269,14 @@ chaque fiche club/salle.
   porte, achat intégré au site de l'organisateur). Porte à trois onglets (Scanner, Liste,
   Vendre), lecteur QR maison pour l'iPhone (`src/lib/qr-lecture.ts`), page
   `#/billets/retrouver`. Captures dans `/mnt/project-files/billetterie/`.
+- Contrôle de bout en bout, même jour : vraie base Postgres 16, vrai Worker, Stripe et
+  courriels simulés, quatre téléphones de portiers dans Chromium. 80 contrôles par l'API,
+  27 aux portes, 8 scans caméra, 8 à l'achat, tous verts après corrections : la base
+  tranche chaque scan quand le réseau répond (deux portes laissaient passer la même
+  capture d'écran dans les 15 s), une annulation hors réseau n'efface plus l'entrée d'une
+  autre porte, le lecteur QR lit aussi un écran tamisé dans le noir, un code promo épuisé
+  ne se dit plus « invalide » et se relit sous verrou. Le banc est dans
+  `/mnt/project-files/billetterie/banc/`.
 - À faire par Mika avant d'ouvrir : activer Stripe Connect, appliquer la migration,
   redéployer le Worker (il porte maintenant une tâche planifiée, `crons` dans
   `wrangler.toml`), poser `STRIPE_WEBHOOK_BILLETS` (point de terminaison Connect sur
@@ -311,6 +319,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 7 déc 2026, Claude Code : contrôle de bout en bout de la billetterie (achat, quatre portes, hors réseau, caméra) ; scan tranché par la base, annulation protégée, code promo épuisé, lecteur QR renforcé pour les salles sombres. Même PR, portes fermées.
 - 7 déc 2026, Claude Code : billetterie au niveau de Ticket Tailor (vente, porte à trois onglets, lecteur QR pour iPhone, remboursements, invités, liste d'attente, rapport), ADR-129 complété. Même PR, portes fermées, migration et Worker à déployer.
 - 7 déc 2026, Claude Code : billetterie écrite (Stripe Connect, billets QR, porte hors réseau, espace organisateur), ADR-129. PR ouverte, portes fermées, migration et Worker à déployer.
 - 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.

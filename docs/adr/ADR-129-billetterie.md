@@ -37,17 +37,31 @@ d'Eventbrite et de Lepointdevente est dans le doc Claude « Billets Sonaa :
   version 4, correction M). Comparé module pour module à la bibliothèque
   segno le 7 décembre 2026.
 - **La porte est une page web** (`#/porte/<evenement>/<cle>`). La clé de scan
-  est propre à la soirée, changée d'un bouton. La liste est gardée dans le
-  téléphone : sans réseau, la porte décide sur cette liste et envoie les
-  entrées au retour du réseau. La base reste juge du premier scan.
+  est propre à la soirée, changée d'un bouton. Avec du réseau, la base
+  tranche chaque scan : elle seule sait ce que les autres portes viennent de
+  faire, et deux portes qui reçoivent la même capture d'écran à la même
+  seconde n'en laissent passer qu'une. Si la base ne répond pas en 1,5 s, la
+  porte tranche sur la liste gardée dans le téléphone, garde l'entrée en file
+  et l'envoie au retour du réseau ; elle reste sur sa liste vingt secondes
+  avant de redemander à la base, pour ne pas faire attendre la file. Une
+  annulation d'entrée porte l'heure de l'entrée annulée : la base n'efface
+  que celle-là, jamais celle qu'une autre porte a faite entre-temps.
+- **Ce que la porte ne peut pas savoir hors réseau** : un billet entré à une
+  autre porte depuis sa dernière liste. Deux portes coupées du réseau peuvent
+  donc laisser passer la même capture d'écran ; la base le note au retour.
 - **La caméra** passe par `BarcodeDetector` là où il existe (Chrome sur
   Android) et, ailleurs (Safari sur iPhone), par un lecteur de codes QR écrit
   par SONAA, sans dépendance (`src/lib/qr-lecture.ts`, versions 1 à 10) :
   seuil adaptatif, trois repères, alignement, projection, Reed-Solomon. Il
-  lit le carré du milieu de l'image, en 5 à 15 ms, dès 3 pixels par module,
-  flou, granuleux, tourné, de biais, en miroir ou en négatif (13 tests sur
-  des images de synthèse). Essayé dans Chromium avec une caméra simulée : le
-  billet est lu en 0,2 s. Un lecteur de codes branché tape dans le champ de
+  lit le carré du milieu de l'image à pleine résolution (720 pixels au
+  plus), en 5 à 60 ms, dès 3 pixels par module, flou, granuleux, tourné, de
+  biais, en miroir ou en négatif (15 tests sur des images de synthèse). Une
+  image sur deux est lissée avant la lecture : dans une salle sombre, le
+  grain du capteur empêchait sinon toute lecture. Banc du 7 décembre 2026,
+  la vraie page du billet affichée sur un téléphone filmé par une caméra
+  simulée (de face, de biais, tête en bas, reflet de spot, écran tamisé,
+  écran au minimum dans le noir avec gros grain, téléphone loin, flou de
+  bougé) : huit cas sur huit lus en moins d'une demi-seconde. Un lecteur de codes branché tape dans le champ de
   saisie. Le bouton « Valider l'entrée » du billet reste pour qui scanne
   avec l'appareil photo.
 - **La porte a trois onglets.** Scanner ; Liste (chercher un nom ou la fin

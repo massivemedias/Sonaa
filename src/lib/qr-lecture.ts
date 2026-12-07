@@ -359,10 +359,28 @@ interface Repere extends Point {
 /* Seuil adaptatif par blocs de 8 pixels, a la facon du HybridBinarizer de
    ZXing : chaque bloc prend la moyenne de ses 5 x 5 voisins, et un bloc
    sans contraste herite de ses voisins. 1 = noir. */
-function binariser(img: ImageBrute): Uint8Array {
+/* Moyenne 3 x 3, en deux passes (lignes puis colonnes). Le grain d'un
+   capteur dans une salle sombre tombe d'un facteur trois ; un module de
+   trois pixels ou plus y survit. */
+function lisser(gris: Uint8Array, w: number, h: number): void {
+  const t = new Uint16Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      t[i] = (gris[x > 0 ? i - 1 : i] as number) + (gris[i] as number) + (gris[x < w - 1 ? i + 1 : i] as number);
+    }
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      gris[i] = Math.round(((t[y > 0 ? i - w : i] as number) + (t[i] as number) + (t[y < h - 1 ? i + w : i] as number)) / 9);
+    }
+}
+
+function binariser(img: ImageBrute, adoucir: boolean): Uint8Array {
   const { width: w, height: h, data } = img;
   const gris = new Uint8Array(w * h);
   for (let i = 0, p = 0; i < w * h; i++, p += 4) gris[i] = ((data[p] as number) * 77 + (data[p + 1] as number) * 150 + (data[p + 2] as number) * 29) >> 8;
+  if (adoucir) lisser(gris, w, h);
   const bin = new Uint8Array(w * h);
   const B = 8;
   if (w < 5 * B || h < 5 * B) {
@@ -398,8 +416,16 @@ function binariser(img: ImageBrute): Uint8Array {
   /* Un bloc est uniforme quand son ecart reste sous 24 niveaux, comme dans
      ZXing, ou sous le double du grain de l'image (l'ecart du quart des blocs
      les plus calmes) : le grain d'une camera de telephone depasse souvent 24
-     sur un fond blanc. Plafond a 48 pour garder les codes peu contrastes. */
-  const tri = ecarts.slice().sort();
+     sur un fond blanc. Plafond a 48 pour garder les codes peu contrastes.
+     Le grain se mesure hors des blocs ecrases au noir (ou au blanc) : dans une
+     salle sombre, le cadre du telephone est a zero, son grain est coupe en
+     deux, et l'ecran tamise semblait alors trop granuleux pour etre uniforme. */
+  const nonEcrases: number[] = [];
+  for (let k = 0; k < ecarts.length; k++) {
+    const min = mins[k] as number;
+    if (min > 2 && min + (ecarts[k] as number) < 253) nonEcrases.push(ecarts[k] as number);
+  }
+  const tri = nonEcrases.length >= ecarts.length / 8 ? nonEcrases.sort((a, b) => a - b) : Array.from(ecarts).sort((a, b) => a - b);
   const ecartMin = Math.min(48, Math.max(24, 2 * (tri[Math.floor(tri.length / 4)] as number)));
   const noir = new Float32Array(bw * bh);
   for (let by = 0; by < bh; by++)
@@ -712,10 +738,13 @@ function chercher(bin: Uint8Array, w: number, h: number): string | null {
 
 /** Le texte du premier code QR trouve dans une image RGBA (celle de
     `getImageData`), ou null. Essaie aussi le code en negatif. */
-export function lireQR(image: ImageBrute): string | null {
+/** `adoucir` : lisser l'image avant de la lire. Utile dans le noir (grain
+    fort), nuisible sur un code net et minuscule : la porte alterne, une
+    image sur deux. */
+export function lireQR(image: ImageBrute, adoucir = false): string | null {
   const { width: w, height: h } = image;
   if (w < 21 || h < 21 || image.data.length < w * h * 4) return null;
-  const bin = binariser(image);
+  const bin = binariser(image, adoucir);
   const texte = chercher(bin, w, h);
   if (texte !== null) return texte;
   for (let i = 0; i < bin.length; i++) bin[i] = bin[i] ? 0 : 1;

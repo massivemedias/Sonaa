@@ -437,6 +437,8 @@ export interface ActionPorte {
   readonly quand: string;
   /** Absent : une entree (les files gardees avant l'annulation n'en ont pas). */
   readonly action?: 'entre' | 'annule';
+  /** Pour une annulation : l'heure de l'entree annulee. */
+  readonly entree?: string | null;
 }
 
 /** Ce que la base a change depuis la derniere liste, verse dans la liste
