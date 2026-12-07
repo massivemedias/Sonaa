@@ -1,6 +1,42 @@
 {
- "fait": "2026-12-06T20:41:52.266Z",
+ "fait": "2026-12-07T08:31:26.912Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Win a Universal Audio Volt 2 Max – Xmas Raffle!",
+   "lien": "https://www.gearnews.com/win-a-universal-audio-volt-2-max-xmas-raffle/",
+   "date": "2026-12-07T08:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/2611_GN_Teaser_XMAS-Gewinnspiele_UA_Volt_2_EN.jpg",
+   "resume": "Our Xmas Raffle is back! This year, you can win a Universal Audio Volt 2 Max audio interface. Answer the question and you may find yourself a winner! Xmas Raffle Win a Universal Audio Volt 2 Max – Xmas Raffle! XMAS…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Korg's small but mighty SQ-1 MkII hardware sequencer could be the perfect stocking filler for the synth nerd in your life",
+   "lien": "https://www.musicradar.com/music-tech/korgs-small-but-mighty-sq-1-mkii-hardware-sequencer-could-be-the-perfect-stocking-filler-for-the-synth-nerd-in-your-life",
+   "date": "2026-12-07T06:00:00.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/Fq8y2qud7jdMmHUuHDWmPY-1920-80.jpg",
+   "resume": "More than a decade on from its release , Korg has announced the successor to its SQ-1 hardware step sequencer, bringing several new features that many fans of this small but mighty SQ-10-inspired device have been after…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "KORG SQ-1 mkII: Back in Black With New Functionality",
+   "lien": "https://www.gearnews.com/korg-sq-1-mkii-synth/",
+   "date": "2026-12-07T05:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/korg-sq-1-mkii-T.jpg",
+   "resume": "KORG’s workhorse hardware sequencer returns as SQ-1 mkII, bolstered with transpose, custom scales, USB-C connectivity and MIDI in. KORG SQ-1 mkII In the late 1970s, KORG released a series of synths and other gear based…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "UDO Audio DMNO Firmware 1.7 Puts a Little Super 6 in Your Black and White",
+   "lien": "https://www.gearnews.com/udo-audio-dmno-synth/",
+   "date": "2026-12-06T21:36:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/03/udo-dmno-firmware-1.7-T.jpg",
+   "resume": "Firmware 1.7 for the UDO Audio DMNO adds a new arpeggiator, doubles the preset memory and, most of all, brings a Super 6-style oscillator to the black and white ball. UDO Audio DMNO UDO Audio DMNO Firmware 1.7 The Black…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "The Art of Controlled Chaos in Electronic Music Production",
@@ -24,7 +60,7 @@
    "titre": "Justice Say Daft Punk Made Their Music and David Guetta Made Daft Punk",
    "lien": "https://midnightrebels.com/justice-daft-punk-david-guetta-ghost-producer/",
    "date": "2026-12-05T18:51:55.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
    "resume": "Justice once told a Finnish TV interviewer that they did not make their own music. Daft Punk did. Years later, asked who writes their songs now that Daft Punk have split, they had a new answer ready: David Guetta. Both…",
    "integral": true
   },
@@ -42,7 +78,7 @@
    "titre": "James Hype Breaks a World Record by Mixing 1,000 Tracks in Two Hours",
    "lien": "https://midnightrebels.com/james-hype-1000-tracks-two-hours/",
    "date": "2026-12-05T08:13:13.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
    "resume": "James Hype stood inside a ring of 16 CDJs and four mixers on December 4 and tried to play 1,000 tracks in two hours. Reports after the stream say he finished it . His team calls it a world record, but no record body has…",
    "integral": true
   },
@@ -87,7 +123,7 @@
    "titre": "Jeff Mills Says Techno Is Still Intact After 30 Years",
    "lien": "https://midnightrebels.com/jeff-mills-techno-still-intact/",
    "date": "2026-12-04T16:10:50.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
    "resume": "Jeff Mills toured for a year with about 200 records in his bag, many of them the same copies he played at the Liquid Room in Tokyo in 1995. At the end of it, he wrote to his fans on Instagram that techno is “all still…",
    "integral": true
   },
@@ -260,15 +296,6 @@
    "date": "2026-11-30T15:12:17.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/GUrdTHTVCzfnVmyxnBgxeY-1920-80.jpg",
    "resume": "Okay, so Cyber Monday is the last day of the Cyber Weekend sales. That means you're running out of time to score a deal. This has been a great year for pianists and keyboard players. In previous years, I've felt let…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Dreadbox has discontinued Nymphes – if you’re quick you can bag an analogue poly for less than $400",
-   "lien": "https://www.musicradar.com/music-tech/synths/dreadbox-has-just-discontinued-its-analogue-polysynth-nymphes-if-youre-quick-you-can-bag-one-of-the-last-ones-for-less-than-usd400",
-   "date": "2026-11-30T14:11:09.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/92qNSJRm4D5YRp7F6Znp8D-1920-80.jpg",
-   "resume": "It’s an age-old marketing trick to claim that a discounted deal is your ‘last chance’ to score a bargain, but this offer on Dreadbox’s desktop analogue synth Nymphes has an air of genuine finality to it, seeing as the…",
    "integral": true
   },
   {
