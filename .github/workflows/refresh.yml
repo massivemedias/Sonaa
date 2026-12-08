@@ -14,6 +14,7 @@
 #                  le compte Instagram des lieux des 20 villes (pose) ;
 #   - styles     : les styles absents de l'atlas (proposes) ;
 #   - calendrier : les soirees des billetteries, versees en base (pas de PR).
+#   - emplois    : les offres d'emploi au Quebec, par emplois.yml (gratuit).
 #
 # Les trois derniers passent par l'API d'Anthropic (scripts/refresh-ia.ts) :
 # il faut le secret ANTHROPIC_API_KEY. Sans lui, ils sont sautes et le reste
@@ -37,7 +38,7 @@ on:
       parties:
         description: 'Ce qu''on rafraichit, separe par des virgules'
         type: string
-        default: 'labels,artistes,calendrier,festivals,lieux,styles'
+        default: 'labels,artistes,calendrier,emplois,festivals,lieux,styles'
       combien:
         description: 'Nombre de festivals dont on cherche la prochaine edition'
         type: string
@@ -46,6 +47,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: refresh
@@ -124,6 +126,18 @@ jobs:
         if: contains(env.PARTIES, 'calendrier')
         continue-on-error: true
         run: npm run ingerer:salles-mtl
+
+      # ── Les offres d'emploi (8 decembre 2026) ────────────────────────
+      # Gratuit. La moisson a sa propre tache (emplois.yml), qui ecrit sur
+      # main et publie : elle n'a rien a faire dans une PR. On la lance.
+      # La case Calendrier la lance aussi, tant que le Worker deploye ne
+      # connait pas encore la case Emplois.
+      - name: Offres d'emploi
+        if: contains(env.PARTIES, 'emplois') || contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run emplois.yml --ref main
 
       # ── L'Instagram des lieux (5 decembre 2026) ──────────────────────
       # Gratuit : lit le site officiel des lieux des 20 villes dont le compte

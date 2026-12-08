@@ -311,6 +311,14 @@ chaque fiche club/salle.
 
 ---
 
+## EMPLOIS MOISSONNÉS AU QUÉBEC (8 déc 2026, branche `claude/project-thread-i8euqe`)
+
+- ADR-131. `scripts/moissonner-emplois.ts` lit le Guichet-Emplois et le babillard CITT, gratuitement,
+  garde la scène, le son, le DJ, le bar et la nuit au Québec, et écrit `public/emplois-externes.json`.
+- `.github/workflows/emplois.yml` toutes les six heures (1 h 37, 7 h 37, 13 h 37, 19 h 37 UTC), écrit sur
+  `main` et republie. Case « Offres d'emploi (Québec) » dans le Refresh de l'admin (Worker à redéployer ;
+  d'ici là, la case Calendrier lance aussi la moisson).
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -344,6 +352,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 8 déc 2026, Claude Code : emplois moissonnés au Québec (Guichet-Emplois, CITT), toutes les six heures et depuis le Refresh, ADR-131 ; PR ouverte.
 - 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.
 - 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.
 - 8 déc 2026, Claude Code : billetterie, le reste de Ticket Tailor (liens de suivi, questions, nom par billet, extras, dons, frais ajoutés, carte à la porte sur le téléphone de l'acheteur, commande à la main, séries, report, paniers abandonnés, avis d'ouverture, mise en vente programmée). Même PR, portes fermées, migration et Worker à déployer.
