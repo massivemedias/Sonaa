@@ -1,6 +1,87 @@
 {
- "fait": "2026-12-07T08:31:26.912Z",
+ "fait": "2026-12-08T02:16:36.458Z",
  "articles": [
+  {
+   "source": "attack",
+   "titre": "Jean-Michel Jarre’s Machines: A History Of Electronic Music Told Through His Instruments",
+   "lien": "https://www.attackmagazine.com/news/jean-michel-jarre-machines-history-of-electronic-music-book/",
+   "date": "2026-12-07T23:22:37.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-JMJ-1-1130x386.png",
+   "resume": "A century of electronic music, told through the instruments in Jean-Michel Jarre's archive. Machines: A History of Electronic Music, the pioneer's first book, is now in the Attack Store . Jean-Michel Jarre has written…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "1010music Plugin SDK Opens Up bento and blackbox 2 to Custom Effects",
+   "lien": "https://www.gearnews.com/1010music-plugin-sdk-synth/",
+   "date": "2026-12-07T22:17:25.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/1010music-plugin-sdk.jpg",
+   "resume": "The vibes are strong with this one. 1010music joins the vibe-coding fray with the 1010music Plugin SDK, creating a new platform for developers to build custom effects for the bento and blackbox 2. Here’s how to get…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Max For Live Vs The Extensions SDK: What’s The Difference?",
+   "lien": "https://www.attackmagazine.com/technique/tutorials/max-for-live-vs-the-extensions-sdk-whats-the-difference/",
+   "date": "2026-12-07T21:27:49.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-Tutorials-Extensions-vs-M4L-2-1130x387.png",
+   "resume": "There are two ways to customise Ableton Live, but which one is best, and which should you choose for what? Ever since its introduction in 2009, Max for Live has been a staple for augmenting Ableton Live. From devices…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "What Is Rave Slop and What Is PLUR Slop",
+   "lien": "https://midnightrebels.com/what-is-rave-slop-plur-slop/",
+   "date": "2026-12-07T20:41:34.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
+   "resume": "A new word is going around rave TikTok, and it is already starting fights. Two creators posted about “PLUR slop” within three weeks of each other, and both clips pulled thousands of likes and hundreds of comments. Next…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "The Legacy of Moog trivia cards will put your vintage synth knowledge to the test",
+   "lien": "https://www.musicradar.com/music-tech/synths/think-you-know-everything-about-the-history-of-moog-synths-the-legacy-of-moog-instruments-trivia-cards-will-put-that-knowledge-to-the-test",
+   "date": "2026-12-07T16:41:57.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/8QT2fyNUKdFCCKU2etDhEh-1920-80.jpg",
+   "resume": "Are you looking for a gift for the vintage synth enthusiast in your life? Well, the search stops here, because the Bob Moog Foundation have just the thing for their Christmas stocking this year. These are the Legacy of…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "KV331 Audio SynthMaster 2 is FREE for a Week!",
+   "lien": "https://www.gearnews.com/kv331-audio-synthmaster-2-deal/",
+   "date": "2026-12-07T15:28:42.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/kv331-synthmaster-deal-1.jpg",
+   "resume": "KV331 Audio is giving away SynthMaster 2 for free for a week! This is your chance to grab the powerful hybrid software synth for nothing. The iOS version is free, too! Get KV331 Audio Synthmaster 2 for FREE! Who doesn’t…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "“How do you even find somebody who’s playing an instrument that doesn’t exist anymore?”: Ludwig Goransson breaks down the ancient sounds and futuristic synths behind The Odyssey’s score",
+   "lien": "https://www.musicradar.com/artists/how-do-you-even-find-somebody-whos-playing-an-instrument-that-doesnt-exist-anymore-ludwig-goransson-breaks-down-the-ancient-sounds-and-futuristic-synths-behind-the-odysseys-score",
+   "date": "2026-12-07T14:48:13.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/ooHTtpr958isYYcNT4N83J-1920-80.png",
+   "resume": "Christopher Nolan’s The Odyssey was the cinematic event of the year, a magnificently ambitious recreation of Homer’s epic 24-book poem accompanied by an equally monumental score from composer and producer Ludwig…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Kavinsky’s personal collection of music gear and vinyls to go up for auction in 2027",
+   "lien": "https://musictech.com/news/music/kavinsky-personal-collection-music-gear-auction-2027/",
+   "date": "2026-12-07T14:29:13.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/kavinsky@2000x1500.jpg",
+   "resume": "A personal collection of music gear and vinyl records belonging to Kavinsky will be displayed in an exhibition before being sold at auction in the new year. Kavinsky, real name Vincent Belorgey, died in July of 2026 at…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "How Oscar Scheller became your favourite “pop diva whisperer”",
+   "lien": "https://musictech.com/features/interviews/oscar-scheller/",
+   "date": "2026-12-07T08:30:41.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/oscar-scheller-interview-musictech-cover-story-credit-danica-robinson@2560x1707.jpg",
+   "resume": "O scar Scheller’s thumbing through his music journal. “Every project that I’m across, I’m documenting the things that I learn,” the producer and songwriter tells MusicTech . “I have a page on all of the artists [I work…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Win a Universal Audio Volt 2 Max – Xmas Raffle!",
@@ -60,17 +141,8 @@
    "titre": "Justice Say Daft Punk Made Their Music and David Guetta Made Daft Punk",
    "lien": "https://midnightrebels.com/justice-daft-punk-david-guetta-ghost-producer/",
    "date": "2026-12-05T18:51:55.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
    "resume": "Justice once told a Finnish TV interviewer that they did not make their own music. Daft Punk did. Years later, asked who writes their songs now that Daft Punk have split, they had a new answer ready: David Guetta. Both…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "FPGA Oscillators: The Speed of Sound",
-   "lien": "https://www.gearnews.com/fpga-oscillators-synth/",
-   "date": "2026-12-05T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/fpga-oscillators-T.jpg",
-   "resume": "Curious about how FPGA oscillators are different from other digital ones? Take a deep dive with us as we find out how speed very much affects sound. All About FPGA Oscillators FPGA Oscillators What Are FPGA Oscillators?…",
    "integral": true
   },
   {
@@ -78,26 +150,8 @@
    "titre": "James Hype Breaks a World Record by Mixing 1,000 Tracks in Two Hours",
    "lien": "https://midnightrebels.com/james-hype-1000-tracks-two-hours/",
    "date": "2026-12-05T08:13:13.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
    "resume": "James Hype stood inside a ring of 16 CDJs and four mixers on December 4 and tried to play 1,000 tracks in two hours. Reports after the stream say he finished it . His team calls it a world record, but no record body has…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "ASM Hydrasynth Deluxe Oxygène 50th Anniversary Edition: Breathe it in",
-   "lien": "https://www.gearnews.com/asm-hydrasynth-deluxe-oxygene-synth/",
-   "date": "2026-12-04T21:06:57.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/asm-hydrasynth-deluxe-special-edition-T.jpg",
-   "resume": "Celebrate half a century of Jean-Michel Jarre’s groundbreaking album with the Hydrasynth Deluxe Oxygène 50th Anniversary Edition featuring original sounds recreated from the album. Limited to 300 units worldwide! ASM…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Motorola Synths: These Gorgeous Classic Synthesizers Are All Powered by the Same DSP Chips",
-   "lien": "https://www.gearnews.com/motorola-synths/",
-   "date": "2026-12-04T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2024/12/motorola-synths-teaser.jpg",
-   "resume": "Some of the best-sounding digital synths of the 1990s and 2000s all feature chips from the same manufacturer. These are the Motorola synths – and some are still being made today. All About Motorola Synths Clavia Nord…",
    "integral": true
   },
   {
@@ -116,15 +170,6 @@
    "date": "2026-12-04T16:13:56.000Z",
    "image": "https://musictech.com/wp-content/uploads/2026/12/kenny-beats-newhero-even-tetreault@2000x1500.jpg",
    "resume": "Kenneth Blume, FKA Kenny Beats , has been reflecting on what it was really like to produce the highly praised Getting Killed album from Brooklyn-based rock band Geese. Blume’s Steve Albini -esque work on the record…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Jeff Mills Says Techno Is Still Intact After 30 Years",
-   "lien": "https://midnightrebels.com/jeff-mills-techno-still-intact/",
-   "date": "2026-12-04T16:10:50.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=2000%2C1333&ssl=1",
-   "resume": "Jeff Mills toured for a year with about 200 records in his bag, many of them the same copies he played at the Liquid Room in Tokyo in 1995. At the end of it, he wrote to his fans on Instagram that techno is “all still…",
    "integral": true
   },
   {
@@ -245,57 +290,12 @@
    "integral": true
   },
   {
-   "source": "musicradar",
-   "titre": "I reviewed Moog Messenger a year ago and loved it, but wished it was £200 cheaper – well guess what…",
-   "lien": "https://www.musicradar.com/music-tech/synths/i-reviewed-moog-messenger-a-year-ago-and-loved-it-but-wished-it-was-gbp200-cheaper-well-guess-what",
-   "date": "2026-11-30T19:07:27.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/ittwQ6TFUwuTT3amVgCi3D-1920-80.jpg",
-   "resume": "There were a few eyebrows raised when iconic synth brand Moog was absorbed into the InMusic family back in 2023, but even the most cynical of synth heads would have to admit that the US brand’s most recent synths, Muse…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Behringer reportedly shuts down its German development centre, lays off employees",
-   "lien": "https://www.musicradar.com/music-tech/behringer-reportedly-shuts-down-its-german-development-centre-lays-off-employees",
-   "date": "2026-11-30T18:58:11.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/5iU2dwVrSdidkmSbcQ6obd-1920-80.jpg",
-   "resume": "Behringer has closed down its development center in Willich, Germany, according to reports from German music tech publication Amazona . The site, located near Düsseldorf, has been in operation for 37 years, overseeing…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "A lost 1997 Daft Punk mix has been recovered from a mouldy DAT tape",
    "lien": "https://musictech.com/news/music/a-lost-1997-daft-punk-mix-has-been-recovered-from-a-mouldy-dat-tape/",
    "date": "2026-11-30T17:19:00.000Z",
    "image": "https://musictech.com/wp-content/uploads/2026/06/daft-punk@2000x1500.jpg",
    "resume": "A once-lost hour-long Daft Punk mix from February 1997 has been salvaged from a damaged digital audio tape (DAT), making the recording available to hear again after almost 30 years. Leeds-based DJ and producer Ralph…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "Telepathic Instruments launches Orchid V plugin, bringing Kevin Parker’s revolutionary chord engine to your DAW",
-   "lien": "https://musictech.com/news/gear/telepathic-instruments-orchid-v/",
-   "date": "2026-11-30T16:22:01.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/11/telepathic-hero-new@2000x1500.jpg",
-   "resume": "Telepathic Instruments has released Orchid V, a virtual instrument that brings the songwriting tools of its Orchid hardware into your DAW. The launch lands on Cyber Monday with the plugin available for $149. Orchid V is…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Are your fingers fast enough to click on this beatylicious Cyber Monday deal on Yamaha’s FGDP-50 drum pad? Let’s find out",
-   "lien": "https://www.musicradar.com/drums/drum-gear/are-your-fingers-fast-enough-to-click-on-this-beatylicious-cyber-monday-deal-on-yamahas-fgdp-50-drum-pad-lets-find-out",
-   "date": "2026-11-30T16:12:04.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/RrahSqaTFwWq8xaWZf6kuY-1920-80.jpg",
-   "resume": "The problem with buying a drum kit is that, whether you choose an acoustic or an electronic set, it’s going to take up a fair chunk of space. That’s fine for some people, but not everyone, so what if we told you that…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "$1,400 off our top-rated Kawai piano, plus 12 more serious discounts on keyboards, synths and pianos, makes this Cyber Monday easily the best I’ve seen for keys player",
-   "lien": "https://www.musicradar.com/music-tech/keyboards-pianos/this-cyber-monday-is-easily-the-best-ive-seen-for-keys-player-2026",
-   "date": "2026-11-30T15:12:17.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/GUrdTHTVCzfnVmyxnBgxeY-1920-80.jpg",
-   "resume": "Okay, so Cyber Monday is the last day of the Cyber Weekend sales. That means you're running out of time to score a deal. This has been a great year for pianists and keyboard players. In previous years, I've felt let…",
    "integral": true
   },
   {
@@ -332,24 +332,6 @@
    "date": "2026-11-24T10:54:28.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/cassiopeia-production-suite-1-main.png",
    "resume": "These four Kontakt instruments from Soundsphat deliver thousands of highly editable, release-ready presets. Let’s see what sample-based sound design has to offer your productions. Software synthesizers completely…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Davyboi: “Your Problems Are Someone Else’s Dreams”",
-   "lien": "https://www.attackmagazine.com/features/introducing/davyboi-your-problems-are-someone-elses-dreams/",
-   "date": "2026-11-23T16:18:42.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Introducing-Feat-Images-Davyboi-feat-1130x386.jpg",
-   "resume": "A trained car mechanic who plays 150 BPM trance in a shirt and tie, and checks his tracks by dancing around his room. Meet Davyboi . In recent years, trance and its faster, more euphoric relatives have found a new…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "“You Don’t Belong Here”: How Rane Got Into Turntablism",
-   "lien": "https://www.attackmagazine.com/features/interview/you-dont-belong-here-how-rane-got-into-turntablism/",
-   "date": "2026-11-20T22:34:16.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Interviews-Feat-Images-RANE-3-1-1130x484.png",
-   "resume": "As Rane turns 45, Rick Jeffs tells the story of the Steelworkerz, the TTM 54 and the magnetic crossfader, and gives his view on AI in DJing. Rane was founded in 1981 and released its first DJ mixer in 1986 at the…",
    "integral": true
   },
   {
