@@ -249,6 +249,15 @@ chaque fiche club/salle.
 
 ---
 
+## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, sur la branche `claude/project-thread-i8euqe`, pas publié)
+
+- Section `/emplois/` (ADR-130) : offres publiées par les salles, clubs, festivals et collectifs
+  (lisibles sans compte), et banque de profils/CV (membres connectés seulement, jamais indexée).
+- Code : `src/atlas/EmploisPage.tsx`, `src/atlas/emplois.css`, `src/lib/emplois.ts` (+ tests),
+  `src/langue/emplois.ts`. Migration `supabase/migrations/20261207180000_emplois.sql`, à appliquer
+  après celle de la billetterie (`20261207120000`).
+- Reste : appliquer la migration, fusionner, publier.
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -280,6 +289,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 7 déc 2026, Claude Code : section Emplois (offres des salles et banque de profils), ADR-130, migration `20261207180000_emplois.sql` ; branche `claude/project-thread-i8euqe`, PR ouverte, pas publié.
 - 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.
 - 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,
   compteurs d'affichages et de clics (ADR-128). Fusionné et publié.

@@ -1183,6 +1183,23 @@ ecrire({
   jsonld: [filAriane([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])],
 });
 
+/* ═══ LES EMPLOIS ═══ Les offres des salles et la banque de profils
+   (ADR-130). Une vraie adresse pour qu'un lien partage s'ouvre sur elle.
+   Les offres vivent en base et ne sont lues que par l'app ; les profils ne
+   sont jamais pre-rendus, ils ne se lisent qu'avec un compte. */
+ecrire({
+  chemin: '/emplois/',
+  hash: '#/emplois',
+  titre: 'Emplois dans la nuit et la musique électronique',
+  description: 'Les salles, clubs et festivals publient leurs offres : bar, DJ, son, porte, service, bénévoles. Déposez votre profil pour être trouvé.',
+  corps:
+    `${entete([{ nom: 'Emplois', href: '/emplois/' }])}<h1>Emplois</h1>` +
+    '<p>Les salles, les clubs et les festivals cherchent du monde : bar, DJ, son, porte, service, bénévoles. Et celles et ceux qui veulent travailler la nuit déposent leur profil.</p>' +
+    '<h2>Publier une offre</h2><p>Un membre connecté publie au nom de sa salle, de son festival ou de son collectif. L’offre est en ligne tout de suite et disparaît seule à la date choisie.</p>' +
+    '<h2>Déposer son profil</h2><p>Le profil n’est visible que des membres connectés, jamais des moteurs de recherche.</p>',
+  jsonld: [filAriane([{ nom: 'Emplois', href: '/emplois/' }])],
+});
+
 /* ═══ LES NEWS, DEPUIS LA MOISSON ═══ Le fichier est refait deux fois par
    jour et le site republie avec : la page change a chaque passe, ce qui est
    exactement ce qu'un moteur aime. */
