@@ -27,6 +27,7 @@ import {
   lienDeContact,
   liensDuProfil,
   listerOffres,
+  lireMoisson,
   listerProfils,
   masquerOffre,
   masquerProfil,
@@ -153,17 +154,40 @@ function Contact({ contact, libelle }: { contact: string; libelle: string }) {
 
 function LigneOffre({ o, moderateur, onMasquer }: { o: Offre; moderateur: boolean; onMasquer: () => void }) {
   const [ouverte, setOuverte] = useState(false);
+  const meta = (
+    <p className="em-meta">
+      <span className="em-org">{o.organisation}</span>
+      {!o.externe && <span>{t.emplois.typeOrg[o.type_org]}</span>}
+      <span>{o.ville}</span>
+      <span>{t.emplois.categorie[o.categorie]}</span>
+      {(!o.externe || o.remuneration === 'benevole') && (
+        <span className={o.remuneration === 'benevole' ? 'em-benevole' : undefined}>{t.emplois.remuneration[o.remuneration]}</span>
+      )}
+    </p>
+  );
+  if (o.externe) {
+    return (
+      <li className="em-ligne">
+        <div className="em-entete">
+          <h2 className="em-poste">{o.poste}</h2>
+          {meta}
+        </div>
+        <p className="em-pied">
+          <a className="em-lien" href={o.externe.lien} target="_blank" rel="noopener noreferrer nofollow">
+            {t.emplois.voirOffre(o.externe.source)}
+          </a>
+          <span className="em-date">
+            {t.emplois.publieeLe(jour(o.cree))}, {t.emplois.jusquAu(jour(o.expire))}
+          </span>
+        </p>
+      </li>
+    );
+  }
   return (
     <li className="em-ligne">
       <div className="em-entete">
         <h2 className="em-poste">{o.poste}</h2>
-        <p className="em-meta">
-          <span className="em-org">{o.organisation}</span>
-          <span>{t.emplois.typeOrg[o.type_org]}</span>
-          <span>{o.ville}</span>
-          <span>{t.emplois.categorie[o.categorie]}</span>
-          <span className={o.remuneration === 'benevole' ? 'em-benevole' : undefined}>{t.emplois.remuneration[o.remuneration]}</span>
-        </p>
+        {meta}
       </div>
       <p className={ouverte ? 'em-texte' : 'em-texte em-texte-court'}>{o.description}</p>
       {ouverte && <Contact contact={o.contact} libelle={t.emplois.postuler} />}
@@ -184,21 +208,33 @@ function LigneOffre({ o, moderateur, onMasquer }: { o: Offre; moderateur: boolea
   );
 }
 
+/* LES OFFRES : celles des membres d'abord, puis celles repérées ailleurs.
+   L'une ou l'autre peut manquer (pas de base, fichier pas encore servi) :
+   on montre ce qui est arrive. */
 function Offres({ moderateur }: { moderateur: boolean }) {
-  const [offres, setOffres] = useState<Offre[] | null>(null);
+  const [membres, setMembres] = useState<Offre[] | null>(null);
+  const [moisson, setMoisson] = useState<{ fait: string | null; offres: readonly Offre[] } | null>(null);
   const [erreur, setErreur] = useState(false);
   const [filtre, setFiltre] = useState<Filtre>(FILTRE_VIDE);
   useEffect(() => {
-    listerOffres().then(setOffres, () => setErreur(true));
+    void Promise.allSettled([supabase ? listerOffres() : Promise.resolve([]), lireMoisson()]).then(([a, b]) => {
+      setMembres(a.status === 'fulfilled' ? a.value : []);
+      setMoisson(b.status === 'fulfilled' ? b.value : { fait: null, offres: [] });
+      if (a.status === 'rejected' && b.status === 'rejected') setErreur(true);
+    });
   }, []);
-  const visibles = useMemo(() => (offres ? filtrerOffres(offres, filtre) : []), [offres, filtre]);
+  const offres = useMemo(() => [...(membres ?? []), ...(moisson?.offres ?? [])], [membres, moisson]);
+  const visibles = useMemo(() => filtrerOffres(offres, filtre), [offres, filtre]);
   if (erreur) return <p className="sp-aide">{t.emplois.erreurLecture}</p>;
-  if (!offres) return <p className="sp-aide attente-ecran">{t.emplois.chargement}</p>;
+  if (!membres || !moisson) return <p className="sp-aide attente-ecran">{t.emplois.chargement}</p>;
   const masquer = (id: string) => {
-    void masquerOffre(id, true).then(() => setOffres((l) => (l ?? []).filter((o) => o.id !== id)));
+    void masquerOffre(id, true).then(() => setMembres((l) => (l ?? []).filter((o) => o.id !== id)));
   };
   return (
     <>
+      {moisson.offres.length > 0 && (
+        <p className="em-note">{t.emplois.moissonNote(moisson.offres.length, moisson.fait ? jour(moisson.fait) : null)}</p>
+      )}
       <Filtres filtre={filtre} onChange={setFiltre} total={t.emplois.nOffres(visibles.length)} />
       {visibles.length === 0 ? (
         <p className="em-vide">{t.emplois.aucuneOffre}</p>
@@ -596,7 +632,7 @@ export function EmploisPage() {
           ))}
         </nav>
         <div className="em-corps">
-          {!supabase ? (
+          {!supabase && besoinDeCompte ? (
             <p className="em-vide">{t.emplois.baseIndisponible}</p>
           ) : besoinDeCompte && chargement ? (
             <p className="sp-aide attente-ecran">{t.emplois.chargement}</p>

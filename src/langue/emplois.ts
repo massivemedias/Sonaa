@@ -86,6 +86,9 @@ export interface TexteEmplois {
   readonly profilRetire: string;
   readonly categoriesRequises: string;
   readonly mettreAJourLe: (date: string) => string;
+  /* Les offres moissonnees ailleurs. */
+  readonly voirOffre: (source: string) => string;
+  readonly moissonNote: (n: number, date: string | null) => string;
 }
 
 export const EMPLOIS_FR: TexteEmplois = {
@@ -185,6 +188,9 @@ export const EMPLOIS_FR: TexteEmplois = {
   profilRetire: 'Profil retiré.',
   categoriesRequises: 'Choisissez au moins une catégorie.',
   mettreAJourLe: (d) => `Mis à jour le ${d}`,
+  voirOffre: (source) => `Voir l’offre sur ${source}`,
+  moissonNote: (n, d) =>
+    `${n} offre${n > 1 ? 's' : ''} de la scène, du son et de la nuit repérée${n > 1 ? 's' : ''} automatiquement au Québec${d ? `, mise${n > 1 ? 's' : ''} à jour le ${d}` : ''}. On postule directement sur la source.`,
 };
 
 export const EMPLOIS_EN: TexteEmplois = {
@@ -284,4 +290,7 @@ export const EMPLOIS_EN: TexteEmplois = {
   profilRetire: 'Profile removed.',
   categoriesRequises: 'Pick at least one category.',
   mettreAJourLe: (d) => `Updated ${d}`,
+  voirOffre: (source) => `View the job on ${source}`,
+  moissonNote: (n, d) =>
+    `${n} stage, sound and nightlife job${n === 1 ? '' : 's'} found automatically in Quebec${d ? `, updated ${d}` : ''}. Apply directly on the source.`,
 };

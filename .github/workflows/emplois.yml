@@ -1,0 +1,70 @@
+# LA MOISSON DES OFFRES D'EMPLOI (8 decembre 2026). Voir
+# scripts/moissonner-emplois.ts et docs/adr/ADR-131-emplois-moissonnes.md.
+#
+# Toutes les six heures, et a la demande (onglet Refresh de l'admin, case
+# Emplois, ou bouton « Run workflow »). Gratuit : Guichet-Emplois et le
+# babillard CITT, sans cle ni jeton. Le fichier public/emplois-externes.json
+# est ecrit sur main et le site est republie, comme les news.
+
+name: Moisson des emplois
+
+on:
+  schedule:
+    - cron: '37 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: emplois
+  cancel-in-progress: false
+
+jobs:
+  moissonner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependances
+        run: npm ci
+
+      - name: Moissonner
+        run: npm run moissonner:emplois
+
+      - name: Resume
+        run: |
+          node -e "const l=require('./public/emplois-externes.json');console.log('### '+l.offres.length+' offres, sources '+JSON.stringify(l.sources)+', pannes '+l.pannes.length)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commettre si le fichier a change
+        id: commit
+        run: |
+          if git diff --quiet -I '^ *"fait":' -- public/emplois-externes.json; then
+            echo "change=non" >> "$GITHUB_OUTPUT"
+            echo "Rien de neuf."
+          else
+            git config user.name "moisson-emplois"
+            git config user.email "moisson-emplois@users.noreply.github.com"
+            git add public/emplois-externes.json
+            git commit -m "Emplois : moisson du $(date -u +%Y-%m-%d\ %H:%M) UTC"
+            for essai in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 20
+            done
+            echo "change=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publier
+        if: steps.commit.outputs.change == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
