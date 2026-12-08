@@ -146,7 +146,10 @@ begin
     new.cree := old.cree;
   end if;
   new.modifie := now();
-  if tg_op = 'INSERT' or new.expire is distinct from old.expire then
+  -- OLD n'existe pas a l'insertion : deux branches, jamais un OU.
+  if tg_op = 'INSERT' then
+    new.expire := least(greatest(new.expire, aujourdhui), aujourdhui + 120);
+  elsif new.expire is distinct from old.expire then
     new.expire := least(greatest(new.expire, aujourdhui), aujourdhui + 120);
   end if;
   return new;
