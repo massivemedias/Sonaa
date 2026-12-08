@@ -44,3 +44,15 @@
  * Voir docs/adr/ADR-084-couche-marchande.md, section « La mise en ligne est
  * conditionnee a un drapeau ». */
 export const MARCHAND_ACTIF = false;
+
+/* ═══ LA BILLETTERIE EST ECRITE, PAS ANNONCEE (7 decembre 2026) ═══
+ *
+ * Les pages #/billets, #/billet, #/organisateur et #/porte repondent deja :
+ * Mika peut tout essayer en mode test Stripe. Ce drapeau ne ferme que les
+ * PORTES publiques : le bouton « Billets sur SONAA » et le lien « Vendez vos
+ * billets » des fiches de soiree.
+ *
+ * CE QUI LE REMET A `true` : Stripe Connect active sur le compte de Mika,
+ * une premiere vente reelle faite sur une de ses soirees, et les conditions
+ * d'achat et de vente ecrites. Voir docs/adr/ADR-129-billetterie.md. */
+export const BILLETTERIE_ACTIVE = false;

@@ -14,8 +14,12 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (6 déc 2026)
+## ÉTAT DE PUBLICATION (8 déc 2026)
 
+- **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
+  portes fermées (`BILLETTERIE_ACTIVE` à `false`). Restent la migration
+  `20261207120000_billetterie.sql` en production, le redéploiement du Worker, Stripe Connect
+  et `STRIPE_WEBHOOK_BILLETS`.
 - **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
   publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
   (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
@@ -249,6 +253,51 @@ chaque fiche club/salle.
 
 ---
 
+## BILLETTERIE (8 déc 2026, fusionnée sur `main` par la PR #20, portes fermées)
+
+- Étude et plan dans le doc Claude « Billets Sonaa : étude et proposition »
+  (https://claude.ai/artifact/1KEwKu2UimUi3kNiDyoPGX). Décisions dans
+  `docs/adr/ADR-129-billetterie.md`.
+- Stripe Connect en charges directes : l'organisateur reste le vendeur, Sonaa prélève
+  `application_fee_amount`. Commission en base (`tarif_billetterie`) : 2,5 % + 0,35 $ par
+  billet payant, plafond 3 $, zéro sur les gratuits, incluse dans le prix affiché.
+- Migration `supabase/migrations/20261207120000_billetterie.sql` (testée sur un Postgres
+  local), passerelle `worker/src/billetterie.ts` (routes `api/billetterie/*`), pages
+  `src/billetterie/` (`#/billets/<id>`, `#/billet/<code>`, `#/organisateur`,
+  `#/porte/<id>/<cle>`), code QR maison `src/lib/qr.ts`.
+- `BILLETTERIE_ACTIVE` (`src/config.ts`) à `false` : seul le bouton des fiches de soirée est
+  caché, les pages répondent pour les essais.
+- Deuxième passe, même jour : le niveau de Ticket Tailor (paliers, codes promo, prix libre,
+  capacité, liste d'attente, invités, transfert, agenda, remboursements par l'API Stripe,
+  annulation de soirée, message aux participants, rapport, rappel la veille, vente à la
+  porte, achat intégré au site de l'organisateur). Porte à trois onglets (Scanner, Liste,
+  Vendre), lecteur QR maison pour l'iPhone (`src/lib/qr-lecture.ts`), page
+  `#/billets/retrouver`. Captures dans `/mnt/project-files/billetterie/`.
+- Contrôle de bout en bout, même jour : vraie base Postgres 16, vrai Worker, Stripe et
+  courriels simulés, quatre téléphones de portiers dans Chromium. 80 contrôles par l'API,
+  27 aux portes, 8 scans caméra, 8 à l'achat, tous verts après corrections : la base
+  tranche chaque scan quand le réseau répond (deux portes laissaient passer la même
+  capture d'écran dans les 15 s), une annulation hors réseau n'efface plus l'entrée d'une
+  autre porte, le lecteur QR lit aussi un écran tamisé dans le noir, un code promo épuisé
+  ne se dit plus « invalide » et se relit sous verrou. Le banc est dans
+  `/mnt/project-files/billetterie/banc/`.
+- Troisième passe, 8 déc : le reste de Ticket Tailor. Liens de suivi par promoteur,
+  questions à l'achat, nom par billet, conditions de l'organisateur, infolettre, extras
+  remis à la porte, dons sans commission, frais ajoutés pour l'acheteur au choix,
+  carte à la porte sur le téléphone de l'acheteur (`#/billets/p/<commande>`), commande
+  ajoutée à la main, note interne, places retenues, mise en vente programmée, autres
+  dates (séries), report avec courriel, paniers abandonnés et relance, avis d'ouverture.
+  Tâche planifiée à cinq minutes. Banc : 89 contrôles par l'API (`nouveautes.mjs`) et
+  15 dans le navigateur (`tailor-nav.cjs`), verts, anciennes suites toujours vertes.
+- À faire par Mika avant d'ouvrir : activer Stripe Connect, appliquer la migration,
+  redéployer le Worker (il porte maintenant une tâche planifiée, `crons` dans
+  `wrangler.toml`), poser `STRIPE_WEBHOOK_BILLETS` (point de terminaison Connect sur
+  `https://sonaa-sets.massivemedias.workers.dev/api/billetterie/webhook`, événements
+  `checkout.session.completed`, `checkout.session.async_payment_succeeded` et
+  `charge.refunded`), première vente réelle, conditions écrites.
+
+---
+
 ## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, sur la branche `claude/project-thread-i8euqe`, pas publié)
 
 - Section `/emplois/` (ADR-130) : offres publiées par les salles, clubs, festivals et collectifs
@@ -257,6 +306,8 @@ chaque fiche club/salle.
   `src/langue/emplois.ts`. Migration `supabase/migrations/20261207180000_emplois.sql`, à appliquer
   après celle de la billetterie (`20261207120000`).
 - Reste : appliquer la migration, fusionner, publier.
+
+---
 
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
@@ -274,6 +325,8 @@ chaque fiche club/salle.
 
 ## ARBITRAGES EN ATTENTE
 
+- Billetterie : lancement fondateurs à 0 % jusqu'au 31 mars 2027 ou non (le taux de
+  2,5 % + 0,35 $ est posé en base, modifiable sans code).
 - Dépôt Sonaa sur le M5 : le sortir d'iCloud vers `~/Dev/Sonaa` (publication rapide, plus de
   fichiers abîmés), ou le laisser dans iCloud (synchronisé entre Mac, mais lent).
 - Labels sans ville connue : les garder seulement dans l'index (état actuel), ou les poser
@@ -289,7 +342,12 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.
+- 8 déc 2026, Claude Code : billetterie, le reste de Ticket Tailor (liens de suivi, questions, nom par billet, extras, dons, frais ajoutés, carte à la porte sur le téléphone de l'acheteur, commande à la main, séries, report, paniers abandonnés, avis d'ouverture, mise en vente programmée). Même PR, portes fermées, migration et Worker à déployer.
 - 7 déc 2026, Claude Code : section Emplois (offres des salles et banque de profils), ADR-130, migration `20261207180000_emplois.sql` ; branche `claude/project-thread-i8euqe`, PR ouverte, pas publié.
+- 7 déc 2026, Claude Code : contrôle de bout en bout de la billetterie (achat, quatre portes, hors réseau, caméra) ; scan tranché par la base, annulation protégée, code promo épuisé, lecteur QR renforcé pour les salles sombres. Même PR, portes fermées.
+- 7 déc 2026, Claude Code : billetterie au niveau de Ticket Tailor (vente, porte à trois onglets, lecteur QR pour iPhone, remboursements, invités, liste d'attente, rapport), ADR-129 complété. Même PR, portes fermées, migration et Worker à déployer.
+- 7 déc 2026, Claude Code : billetterie écrite (Stripe Connect, billets QR, porte hors réseau, espace organisateur), ADR-129. PR ouverte, portes fermées, migration et Worker à déployer.
 - 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.
 - 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,
   compteurs d'affichages et de clics (ADR-128). Fusionné et publié.
@@ -300,6 +358,7 @@ est la publication.
 - 5 déc 2026, Claude Code : lien Instagram sur les fiches de lieux, moisson `moissonner:instagram` et liste `docs/instagram-a-suivre.md` pour le compte @sonaa.ca.
 - 2 déc 2026, Claude Code : refresh, case Calendrier (Ticketmaster, Lepointdevente, salles de Montréal) et coût estimé en jetons avec bouton Accepter ; consommation réelle écrite dans la PR. Worker à redéployer.
 - 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).
+- 30 nov 2026, Claude Code : étude de la billetterie (Ticket Tailor, Eventbrite) et proposition chiffrée dans un doc Claude. Aucun code, rien à publier.
 - 28 nov 2026, Claude Code : accueil mobile, le haut du titre « Ce soir, » ne passe plus sous la barre fixe sur iPhone (le retrait lit la zone de sécurité iOS). Publié.
 - 28 nov 2026, Claude Code : calendrier, le jour d'une soirée se lit dans le fuseau de la ville (les passées tombaient un jour trop tard). Publié.
 

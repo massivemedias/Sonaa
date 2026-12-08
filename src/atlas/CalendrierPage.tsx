@@ -66,6 +66,7 @@ import { jourDeSoiree, quandEnLettres } from '../lib/date-soiree.ts';
 import { AjouterSoiree } from './AjouterSoiree.tsx';
 import { PartageSoiree } from './PartageSoiree.tsx';
 import { MettreEnAvant } from './MettreEnAvant.tsx';
+import { BoutonBillets } from './BoutonBillets.tsx';
 import { confirmerMise, enAvantDabord, misesEnAvant, sessionDeLAdresse } from '../lib/mise-en-avant.ts';
 import { useSession } from '../lib/useSession.ts';
 import {
@@ -450,6 +451,8 @@ function FicheSoiree({
           {t.ouvrirChezLaSource}
         </a>
       )}
+
+      {ville && <BoutonBillets soiree={soiree} ville={ville.slug} aVenir={aVenir} />}
 
       {ville && aVenir && !vedette && <MettreEnAvant soiree={soiree} ville={ville} />}
 

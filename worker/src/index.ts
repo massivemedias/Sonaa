@@ -39,6 +39,7 @@ import { ZONES } from './zones.ts';
 import { SOURCES } from '../../src/data/news-sources.ts';
 import { soirees, toutesLesSoirees } from './agenda.ts';
 import { lireDemande, situer } from './lieux.ts';
+import * as billetterie from './billetterie.ts';
 import { confirmer as confirmerMise, demande as demanderMise, devis as devisMise } from './mise-en-avant.ts';
 import { PasConfigure, chercher as chercherSoundcloud, connexion as connexionSoundcloud, deconnexion as deconnexionSoundcloud, flux as fluxSoundcloud, mesMorceaux, morceauxMm, piece as pieceSoundcloud, rappel as rappelSoundcloud, seance as seanceSoundcloud } from './soundcloud.ts';
 import { jourEtHeure, lireLaPage, lireLeLienSeul, sourceDuLien, texteNu } from '../../src/lib/lire-soiree.ts';
@@ -90,6 +91,10 @@ interface Env {
      put STRIPE_SECRET_KEY`. Absente, les demandes arrivent par courriel et
      se reglent a la main. Voir mise-en-avant.ts. */
   readonly STRIPE_SECRET_KEY?: string;
+  /* LE SECRET DU WEBHOOK CONNECT DE LA BILLETTERIE (7 decembre 2026), pose
+     par `wrangler secret put STRIPE_WEBHOOK_BILLETS`. Absent, le retour du
+     navigateur suffit a payer une commande. Voir billetterie.ts. */
+  readonly STRIPE_WEBHOOK_BILLETS?: string;
   /* L'APPLICATION SOUNDCLOUD DE MIKA, pour les Decks de mauditemachine.com,
      posee par `wrangler secret put SOUNDCLOUD_CLIENT_ID` et
      `SOUNDCLOUD_CLIENT_SECRET`. Absente, les routes api/soundcloud repondent
@@ -722,6 +727,65 @@ export default {
       }
       if (!r) return refus(req, env, 404, 'route inconnue');
       return new Response(JSON.stringify(r.corps), { status: r.statut, headers: entetes(req, env, { 'content-type': 'application/json' }) });
+    }
+
+    /* LA BILLETTERIE : voir billetterie.ts et ADR-129. Le webhook vient de
+       Stripe, sans origine ; tout le reste vient de sonaa.ca. */
+    if (chemin.startsWith('api/billetterie/') && req.method !== 'OPTIONS') {
+      const route = chemin.slice('api/billetterie/'.length);
+      const repondre = (r: billetterie.Reponse | null): Response => {
+        if (!r) return refus(req, env, 404, 'route inconnue');
+        const brut = r.type ? String(r.corps) : JSON.stringify(r.corps);
+        return new Response(brut, { status: r.statut, headers: entetes(req, env, { 'content-type': r.type ?? 'application/json', 'cache-control': 'no-store' }) });
+      };
+      if (req.method === 'POST' && route === 'webhook') return repondre(await billetterie.webhook(env, ctx, req));
+      if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
+      const lireCorps = async (): Promise<unknown> => {
+        try {
+          return JSON.parse(await req.text()) as unknown;
+        } catch {
+          return null;
+        }
+      };
+      const q = (k: string): string | null => url.searchParams.get(k);
+      if (req.method === 'GET' && route === 'evenement') return repondre(await billetterie.evenement(env, ctx, q('id'), q('soiree'), q('code'), q('ref')));
+      if (req.method === 'GET' && route === 'payer') return repondre(await billetterie.payer(env, ctx, q('commande')));
+      if (req.method === 'GET' && route === 'billet') return repondre(await billetterie.billet(env, q('code')));
+      if (req.method === 'POST' && route === 'billet/transferer') return repondre(await billetterie.transferer(env, ctx, await lireCorps()));
+      if (req.method === 'POST' && route === 'retrouver') return repondre(await billetterie.retrouver(env, ctx, await lireCorps(), req.headers.get('cf-connecting-ip') ?? ''));
+      if (req.method === 'POST' && route === 'attente') return repondre(await billetterie.attendre(env, await lireCorps()));
+      if (req.method === 'GET' && route === 'scan/liste') return repondre(await billetterie.listeScan(env, q('evenement'), q('cle'), q('depuis')));
+      if (req.method === 'POST' && route === 'scan') return repondre(await billetterie.scanner(env, await lireCorps()));
+      if (req.method === 'POST' && route === 'scan/annuler') return repondre(await billetterie.annulerEntree(env, await lireCorps()));
+      if (req.method === 'POST' && route === 'scan/vente') return repondre(await billetterie.ventePorte(env, await lireCorps()));
+      if (req.method === 'POST' && route === 'scan/carte') return repondre(await billetterie.venteCarte(env, await lireCorps()));
+      if (req.method === 'GET' && route === 'scan/carte') return repondre(await billetterie.etatVenteCarte(env, ctx, q('evenement'), q('cle'), q('commande')));
+      if (req.method === 'POST' && route === 'commander') return repondre(await billetterie.commander(env, ctx, await lireCorps()));
+      if (req.method === 'POST' && route === 'confirmer') return repondre(await billetterie.confirmer(env, ctx, await lireCorps()));
+      /* Le reste est a l'organisateur : il faut un compte connecte. */
+      const membre = await qui(req, env);
+      if (!membre) return refus(req, env, 401, 'connexion requise');
+      if (req.method === 'GET' && route === 'organisateur') return repondre(await billetterie.organisateur(env, membre));
+      if (req.method === 'POST' && route === 'organisateur') return repondre(await billetterie.enregistrerOrganisateur(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'organisateur/connecter') return repondre(await billetterie.connecter(env, membre));
+      if (req.method === 'POST' && route === 'evenement') return repondre(await billetterie.enregistrerEvenement(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'evenement/cle') return repondre(await billetterie.nouvelleCle(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'evenement/annuler') return repondre(await billetterie.annulerSoiree(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'evenement/reporter') return repondre(await billetterie.reporter(env, ctx, membre, await lireCorps()));
+      if (req.method === 'GET' && route === 'export') return repondre(await billetterie.exporter(env, membre, q('evenement')));
+      if (req.method === 'GET' && route === 'commandes') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_commandes', q('evenement')));
+      if (req.method === 'GET' && route === 'attente') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_attente', q('evenement')));
+      if (req.method === 'GET' && route === 'rapport') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_rapport', q('evenement')));
+      if (req.method === 'GET' && route === 'paniers') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_paniers', q('evenement')));
+      if (req.method === 'POST' && route === 'commande/manuelle') return repondre(await billetterie.commandeManuelle(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/relancer') return repondre(await billetterie.relancer(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/modifier') return repondre(await billetterie.modifierCommande(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/renvoyer') return repondre(await billetterie.renvoyer(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/rembourser') return repondre(await billetterie.rembourser(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'invites') return repondre(await billetterie.inviter(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'attente/prevenir') return repondre(await billetterie.prevenir(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'message') return repondre(await billetterie.message(env, ctx, membre, await lireCorps()));
+      return repondre(null);
     }
 
     if (req.method === 'POST' && chemin === 'api/mesure') {
@@ -1589,5 +1653,12 @@ export default {
     }
 
     return refus(req, env, 404, 'route inconnue');
+  },
+
+  /* LA TACHE DES CINQ MINUTES (wrangler.toml, [triggers]) : le rappel de la
+     veille aux personnes qui ont un billet, et l'ouverture des ventes
+     attendues. Voir billetterie.ts. */
+  async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(billetterie.tache(env));
   },
 };
