@@ -42,3 +42,10 @@ id = "3896659cbb0342b08f7d4e38dd3e51f7"
 # Email Sending dans le tableau de bord Cloudflare.
 [[send_email]]
 name = "EMAIL"
+
+# LA TACHE DE LA BILLETTERIE (ADR-129) : le rappel de la veille, et le
+# courriel aux personnes qui attendaient l'ouverture d'une vente. Toutes les
+# cinq minutes, pour que l'ouverture se sache tout de suite ; la base ne rend
+# chaque chose qu'une fois, rien ne part donc deux fois.
+[triggers]
+crons = ["*/5 * * * *"]
