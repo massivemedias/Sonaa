@@ -43,7 +43,9 @@ import { ChoixLangue } from './ChoixLangue.tsx';
 import { MenuHamburger } from './MenuHamburger.tsx';
 import { FaIcon } from './FaIcon.tsx';
 import {
+  faAddressCard,
   faArrowRightFromBracket,
+  faBriefcase,
   faCalendarPlus,
   faGavel,
   faHeadphones,
@@ -530,6 +532,16 @@ export function AuthButton() {
               <a href="#/profil/evenements" role="menuitem" onClick={() => setMenu(false)}>
                 <FaIcon icon={faCalendarPlus} className="authb-menu-icone" />
                 {t.ajouterUneSoiree}
+              </a>
+              {/* LES EMPLOIS, depuis le 8 decembre 2026 (ADR-130) : publier
+                  une offre ou deposer son CV, sans chercher la page. */}
+              <a href="#/emplois/publier" role="menuitem" onClick={() => setMenu(false)}>
+                <FaIcon icon={faBriefcase} className="authb-menu-icone" />
+                {t.emplois.menuPublier}
+              </a>
+              <a href="#/emplois/mon-cv" role="menuitem" onClick={() => setMenu(false)}>
+                <FaIcon icon={faAddressCard} className="authb-menu-icone" />
+                {t.emplois.menuCv}
               </a>
               {PROPOSITIONS_OUVERTES && (
                 <a href="#/propositions" role="menuitem" onClick={() => setMenu(false)}>
