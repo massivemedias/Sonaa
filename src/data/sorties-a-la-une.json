@@ -1,5 +1,5 @@
 {
- "labels": 2501,
+ "labels": 2508,
  "sorties": [
   {
    "titre": "All Ages",
@@ -22,12 +22,12 @@
    "slug": "out-of-line"
   },
   {
-   "titre": "Platform 1 EP",
-   "artiste": "station2station*",
+   "titre": "Sky Bird",
+   "artiste": "Genix",
    "annee": 2026,
-   "image": "https://i.discogs.com/Xp81Qy8_7uI16YwZYlrtBnpagh0YVnVHvmNZz215GHI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDk5/NTE5LTE3OTUyMDM3/MDgtMzc3MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39099519",
-   "format": "3xFile, MP3, EP, 320",
+   "image": "https://i.discogs.com/S0lG4tOQvL3ucqRf-0_l9Yt3-n8a0cl2r3aR1Vptt0w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjMy/NTAzLTE3OTY0MDIw/MTQtMTU4NC5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39232503",
+   "format": "File, MP3, Single, 320",
    "label": "Anjunabeats",
    "slug": "anjunabeats"
   },
@@ -62,12 +62,12 @@
    "slug": "planet-mu"
   },
   {
-   "titre": "I'm Watching",
-   "artiste": "Dance Fountain",
+   "titre": "Shy Occult / Laters",
+   "artiste": "Burial",
    "annee": 2026,
-   "image": "https://i.discogs.com/yWZsLaHTPkS3xveA9iiuhoMTOpa19_WLuFevBsMmhJI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Njg4/NTIyLTE3OTE3MTY5/ODUtMjc5NS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38688522",
-   "format": "File, WAV, EP",
+   "image": "https://i.discogs.com/YEn3a6IceTX5IHkTJsBwVj7LXxWR2Rn_z-IiDMfV-xw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI2/OTQ0LTE3OTYzNDIz/NTgtOTEyNi5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39226944",
+   "format": "2xFile, FLAC, EP, Single",
    "label": "Hyperdub",
    "slug": "hyperdub"
   },
