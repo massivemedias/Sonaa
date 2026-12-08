@@ -17,9 +17,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 ## ÉTAT DE PUBLICATION (8 déc 2026)
 
 - **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
-  portes fermées (`BILLETTERIE_ACTIVE` à `false`). Restent la migration
-  `20261207120000_billetterie.sql` en production, le redéploiement du Worker, Stripe Connect
-  et `STRIPE_WEBHOOK_BILLETS`.
+  portes fermées (`BILLETTERIE_ACTIVE` à `false`). Migration `20261207120000_billetterie.sql`
+  collée par Mika dans l'éditeur SQL le 8 déc 2026 vers 4 h 55 UTC (donc absente de
+  `supabase_migrations.schema_migrations`, ne pas la rejouer) ; la base de production
+  correspond au banc (fonctions, colonnes, contraintes, index, déclencheur, tarif 250/35/300).
+  Restent le redéploiement du Worker, Stripe Connect et `STRIPE_WEBHOOK_BILLETS`.
 - **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
   publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
   (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
@@ -342,6 +344,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.
 - 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.
 - 8 déc 2026, Claude Code : billetterie, le reste de Ticket Tailor (liens de suivi, questions, nom par billet, extras, dons, frais ajoutés, carte à la porte sur le téléphone de l'acheteur, commande à la main, séries, report, paniers abandonnés, avis d'ouverture, mise en vente programmée). Même PR, portes fermées, migration et Worker à déployer.
 - 7 déc 2026, Claude Code : section Emplois (offres des salles et banque de profils), ADR-130, migration `20261207180000_emplois.sql` ; branche `claude/project-thread-i8euqe`, PR ouverte, pas publié.
