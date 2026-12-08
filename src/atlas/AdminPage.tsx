@@ -19,6 +19,7 @@ import { PiedDePage } from './PiedDePage.tsx';
 import { SoireesAdmin } from './SoireesAdmin.tsx';
 import { MisesAdmin } from './MisesAdmin.tsx';
 import { AnnoncesAdmin } from './AnnoncesAdmin.tsx';
+import { EmploisAdmin } from './EmploisAdmin.tsx';
 import { RefreshAdmin } from './RefreshAdmin.tsx';
 import { NouveautesAdmin } from './NouveautesAdmin.tsx';
 import { CommentsModeration } from './CommentsModeration.tsx';
@@ -38,7 +39,7 @@ import './admin.css';
    des affiches de rythme et l'index des labels. */
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
-type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces';
+type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'emplois';
 
 const lireOnglet = (): Onglet => {
   const h = window.location.hash;
@@ -52,6 +53,7 @@ const lireOnglet = (): Onglet => {
   if (h.startsWith('#/admin/refresh')) return 'refresh';
   if (h.startsWith('#/admin/nouveautes')) return 'nouveautes';
   if (h.startsWith('#/admin/annonces')) return 'annonces';
+  if (h.startsWith('#/admin/emplois')) return 'emplois';
   return 'membres';
 };
 
@@ -60,6 +62,8 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   /* LE BOUTON REFRESH, depuis le 28 novembre 2026 : voir RefreshAdmin.tsx. */
   { id: 'refresh', label: () => t.adminRefresh },
   { id: 'nouveautes', label: () => t.adminNouveautes },
+  /* LES EMPLOIS, depuis le 8 decembre 2026 : voir EmploisAdmin.tsx. */
+  { id: 'emplois', label: () => t.emplois.admin.onglet },
   /* LES STATISTIQUES DU SITE, depuis le 27 octobre 2026 : voir
      Statistiques.tsx et lib/mesure.ts. */
   { id: 'stats', label: () => t.adminStats },
@@ -148,6 +152,7 @@ export function AdminPage() {
               {onglet === 'soirees' && <SoireesAdmin />}
               {onglet === 'mises' && <MisesAdmin />}
               {onglet === 'annonces' && <AnnoncesAdmin />}
+              {onglet === 'emplois' && <EmploisAdmin />}
               {onglet === 'reel' && (
                 <Suspense fallback={<p className="sp-aide">{t.chargement}</p>}>
                   <ReelDuJeudi />

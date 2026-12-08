@@ -300,14 +300,19 @@ chaque fiche club/salle.
 
 ---
 
-## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, sur la branche `claude/project-thread-i8euqe`, pas publié)
+## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, publié par les PR #21 et #23)
 
 - Section `/emplois/` (ADR-130) : offres publiées par les salles, clubs, festivals et collectifs
   (lisibles sans compte), et banque de profils/CV (membres connectés seulement, jamais indexée).
 - Code : `src/atlas/EmploisPage.tsx`, `src/atlas/emplois.css`, `src/lib/emplois.ts` (+ tests),
   `src/langue/emplois.ts`. Migration `supabase/migrations/20261207180000_emplois.sql`, à appliquer
   après celle de la billetterie (`20261207120000`).
-- Reste : appliquer la migration, fusionner, publier.
+- Migration appliquée en prod le 8 déc 2026 (éditeur SQL).
+- 8 déc 2026 (branche `claude/project-thread-i8euqe`) : accès simples, « Publier une offre d'emploi » et
+  « Déposer mon CV » dans le menu du compte, onglet Emploi dans la page profil, deux boutons en tête de
+  `#/emplois/` (alias `#/emplois/mon-cv`). Onglet Emplois dans l'admin (`EmploisAdmin.tsx`) : nouveautés
+  depuis la dernière visite, masquer ou rétablir, état de la moisson. Courriel à Mika à chaque offre ou CV
+  (migration `20261208210000_emplois_notifier.sql`, à coller dans l'éditeur SQL).
 
 ---
 
@@ -352,6 +357,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 8 déc 2026, Claude Code : emplois simples (menu du compte, onglet profil, boutons), onglet Emplois de l'admin, courriel à Mika à chaque offre ou CV ; migration `20261208210000` à appliquer ; PR ouverte.
 - 8 déc 2026, Claude Code : emplois moissonnés au Québec (Guichet-Emplois, CITT), toutes les six heures et depuis le Refresh, ADR-131 ; PR ouverte.
 - 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.
 - 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.

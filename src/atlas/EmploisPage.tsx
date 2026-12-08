@@ -56,7 +56,7 @@ const lireOnglet = (): Onglet => {
   const h = window.location.hash;
   if (h.startsWith('#/emplois/profils')) return 'profils';
   if (h.startsWith('#/emplois/publier')) return 'publier';
-  if (h.startsWith('#/emplois/mon-profil')) return 'mon-profil';
+  if (h.startsWith('#/emplois/mon-profil') || h.startsWith('#/emplois/mon-cv')) return 'mon-profil';
   return 'offres';
 };
 
@@ -64,7 +64,7 @@ const ONGLETS: readonly { id: Onglet; href: string; label: () => string }[] = [
   { id: 'offres', href: '#/emplois', label: () => t.emplois.ongletOffres },
   { id: 'profils', href: '#/emplois/profils', label: () => t.emplois.ongletProfils },
   { id: 'publier', href: '#/emplois/publier', label: () => t.emplois.ongletPublier },
-  { id: 'mon-profil', href: '#/emplois/mon-profil', label: () => t.emplois.ongletMonProfil },
+  { id: 'mon-profil', href: '#/emplois/mon-cv', label: () => t.emplois.ongletMonProfil },
 ];
 
 const jour = (iso: string): string =>
@@ -86,6 +86,22 @@ function DemandeConnexion() {
         </button>
       </p>
     </div>
+  );
+}
+
+/* LES DEUX PORTES, en tete des listes : on vient chercher, mais on peut
+   aussi venir offrir. Mika, le 8 decembre 2026 : « un truc simple a faire
+   pour les chercheurs et les offreurs ». */
+function Portes() {
+  return (
+    <p className="em-portes">
+      <a className="an-envoyer em-porte" href="#/emplois/publier">
+        {t.emplois.menuPublier}
+      </a>
+      <a className="em-lien" href="#/emplois/mon-cv">
+        {t.emplois.menuCv}
+      </a>
+    </p>
   );
 }
 
@@ -219,7 +235,7 @@ function Offres({ moderateur }: { moderateur: boolean }) {
   useEffect(() => {
     void Promise.allSettled([supabase ? listerOffres() : Promise.resolve([]), lireMoisson()]).then(([a, b]) => {
       setMembres(a.status === 'fulfilled' ? a.value : []);
-      setMoisson(b.status === 'fulfilled' ? b.value : { fait: null, offres: [] });
+      setMoisson(b.status === 'fulfilled' ? b.value : { fait: null, offres: [], pannes: 0 });
       if (a.status === 'rejected' && b.status === 'rejected') setErreur(true);
     });
   }, []);
@@ -232,6 +248,7 @@ function Offres({ moderateur }: { moderateur: boolean }) {
   };
   return (
     <>
+      <Portes />
       {moisson.offres.length > 0 && (
         <p className="em-note">{t.emplois.moissonNote(moisson.offres.length, moisson.fait ? jour(moisson.fait) : null)}</p>
       )}
@@ -326,6 +343,7 @@ function Profils({ moderateur }: { moderateur: boolean }) {
   };
   return (
     <>
+      <Portes />
       <p className="em-note">{t.emplois.profilsPrives}</p>
       <Filtres filtre={filtre} onChange={setFiltre} total={t.emplois.nProfils(visibles.length)} />
       {visibles.length === 0 ? (
