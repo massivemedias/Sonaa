@@ -23,6 +23,7 @@
    traduit sans que la compilation le refuse. */
 
 import { langueDuChemin } from '../lib/chemins.ts';
+import { EMPLOIS_EN, EMPLOIS_FR, type TexteEmplois } from './emplois.ts';
 
 export type Langue = 'fr' | 'en';
 
@@ -476,6 +477,8 @@ interface DictBillets {
 }
 
 interface Dictionnaire {
+  /** La section Emplois, ecrite dans emplois.ts. */
+  readonly emplois: TexteEmplois;
   readonly parcourir: string;
   readonly revenir: string;
   readonly chercherUnGenre: string;
@@ -1697,6 +1700,7 @@ function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): st
 }
 
 const FR: Dictionnaire = {
+  emplois: EMPLOIS_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
   chercherUnGenre: 'Chercher un genre',
@@ -3311,6 +3315,7 @@ const FR: Dictionnaire = {
 };
 
 const EN: Dictionnaire = {
+  emplois: EMPLOIS_EN,
   parcourir: 'Browse',
   revenir: 'Back',
   chercherUnGenre: 'Search a genre',

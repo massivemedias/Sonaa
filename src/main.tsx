@@ -81,6 +81,10 @@ const BilletteriePage = lazy(() =>
 const AnnoncerPage = lazy(() =>
   import('./atlas/AnnoncerPage.tsx').then((module) => ({ default: module.AnnoncerPage }))
 );
+/* LES EMPLOIS (ADR-130) : offres des salles et banque de profils. */
+const EmploisPage = lazy(() =>
+  import('./atlas/EmploisPage.tsx').then((module) => ({ default: module.EmploisPage }))
+);
 const CreditsPage = lazy(() =>
   import('./atlas/CreditsPage.tsx').then((module) => ({ default: module.CreditsPage }))
 );
@@ -208,7 +212,7 @@ if (!rootElement) {
   throw new Error('Élément racine introuvable.');
 }
 
-type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie';
+type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'emplois';
 
 const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/index')) return 'index';
@@ -228,6 +232,7 @@ const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/admin')) return 'admin';
   if (window.location.hash.startsWith('#/annoncer')) return 'annoncer';
   if (/^#\/(billets?|organisateur|porte)\b/.test(window.location.hash)) return 'billetterie';
+  if (window.location.hash.startsWith('#/emplois')) return 'emplois';
   /* MIXTAPES, ET #/sets QUI Y MENE TOUJOURS. La section s'appelait Sons
      jusqu'au 17 septembre 2026 ; son ancienne ancre reste vivante, parce
      qu'elle est dans des liens partages et dans les pages deja indexees.
@@ -342,6 +347,8 @@ function App() {
           <BilletteriePage />
         ) : route === 'annoncer' ? (
           <AnnoncerPage />
+        ) : route === 'emplois' ? (
+          <EmploisPage />
         ) : (
           <ParcourirView />
         )}

@@ -115,6 +115,7 @@ export function hashDuChemin(chemin: string): string | null {
   if (c === '/confidentialite/') return '#/confidentialite';
   if (c === '/mentions/') return '#/mentions';
   if (c === '/annoncer/') return '#/annoncer';
+  if (c === '/emplois/') return '#/emplois';
   if (c === '/news/') return '#/news';
   /* LES NEWS PAR MARQUE, depuis le 27 octobre 2026 : /news/marques/,
      /news/marques/<marque>/ et /news/marques/<marque>/<machine>/. */
@@ -161,7 +162,7 @@ export function cheminDuHash(hash: string): string {
     const ville = new URLSearchParams(hash.split('?')[1] ?? '').get('city');
     if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `/clubs/${ville}/`;
   }
-  const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|clubs)(?:\/|$)/);
+  const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|emplois|clubs)(?:\/|$)/);
   if (simple) return `/${simple[1]}/`;
   return '/';
 }

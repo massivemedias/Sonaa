@@ -14,8 +14,12 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (6 déc 2026)
+## ÉTAT DE PUBLICATION (8 déc 2026)
 
+- **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
+  portes fermées (`BILLETTERIE_ACTIVE` à `false`). Restent la migration
+  `20261207120000_billetterie.sql` en production, le redéploiement du Worker, Stripe Connect
+  et `STRIPE_WEBHOOK_BILLETS`.
 - **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
   publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
   (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
@@ -249,7 +253,7 @@ chaque fiche club/salle.
 
 ---
 
-## BILLETTERIE (8 déc 2026, écrite, branche `claude/project-thread-vo4h74`, portes fermées)
+## BILLETTERIE (8 déc 2026, fusionnée sur `main` par la PR #20, portes fermées)
 
 - Étude et plan dans le doc Claude « Billets Sonaa : étude et proposition »
   (https://claude.ai/artifact/1KEwKu2UimUi3kNiDyoPGX). Décisions dans
@@ -294,6 +298,17 @@ chaque fiche club/salle.
 
 ---
 
+## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, sur la branche `claude/project-thread-i8euqe`, pas publié)
+
+- Section `/emplois/` (ADR-130) : offres publiées par les salles, clubs, festivals et collectifs
+  (lisibles sans compte), et banque de profils/CV (membres connectés seulement, jamais indexée).
+- Code : `src/atlas/EmploisPage.tsx`, `src/atlas/emplois.css`, `src/lib/emplois.ts` (+ tests),
+  `src/langue/emplois.ts`. Migration `supabase/migrations/20261207180000_emplois.sql`, à appliquer
+  après celle de la billetterie (`20261207120000`).
+- Reste : appliquer la migration, fusionner, publier.
+
+---
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -327,8 +342,9 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.
 - 8 déc 2026, Claude Code : billetterie, le reste de Ticket Tailor (liens de suivi, questions, nom par billet, extras, dons, frais ajoutés, carte à la porte sur le téléphone de l'acheteur, commande à la main, séries, report, paniers abandonnés, avis d'ouverture, mise en vente programmée). Même PR, portes fermées, migration et Worker à déployer.
-
+- 7 déc 2026, Claude Code : section Emplois (offres des salles et banque de profils), ADR-130, migration `20261207180000_emplois.sql` ; branche `claude/project-thread-i8euqe`, PR ouverte, pas publié.
 - 7 déc 2026, Claude Code : contrôle de bout en bout de la billetterie (achat, quatre portes, hors réseau, caméra) ; scan tranché par la base, annulation protégée, code promo épuisé, lecteur QR renforcé pour les salles sombres. Même PR, portes fermées.
 - 7 déc 2026, Claude Code : billetterie au niveau de Ticket Tailor (vente, porte à trois onglets, lecteur QR pour iPhone, remboursements, invités, liste d'attente, rapport), ADR-129 complété. Même PR, portes fermées, migration et Worker à déployer.
 - 7 déc 2026, Claude Code : billetterie écrite (Stripe Connect, billets QR, porte hors réseau, espace organisateur), ADR-129. PR ouverte, portes fermées, migration et Worker à déployer.

@@ -70,6 +70,7 @@ export function MenuHamburger() {
     { id: 'mixtapes', label: t.lesMixtapes, href: '#/mixtapes' },
     ...(MARCHAND_ACTIF ? [{ id: 'tracks', label: t.lesTracks, href: '#/tracks' }] : []),
     { id: 'news', label: t.leNews, href: '#/news' },
+    { id: 'emplois', label: t.emplois.menu, href: '#/emplois' },
   ];
 
   const pastilles: readonly {
