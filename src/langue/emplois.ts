@@ -11,7 +11,6 @@ export interface TexteEmplois {
   readonly titre: string;
   readonly lede: string;
   readonly menu: string;
-  readonly piedPublier: string;
   readonly ongletOffres: string;
   readonly ongletProfils: string;
   readonly ongletPublier: string;
@@ -93,7 +92,6 @@ export const EMPLOIS_FR: TexteEmplois = {
   titre: 'Emplois',
   lede: 'Les salles, les clubs et les festivals cherchent du monde : bar, DJ, son, porte, service, bénévoles. Et celles et ceux qui veulent travailler la nuit déposent leur profil.',
   menu: 'Emplois',
-  piedPublier: 'Publier une offre d’emploi',
   ongletOffres: 'Offres',
   ongletProfils: 'Profils',
   ongletPublier: 'Publier une offre',
@@ -193,7 +191,6 @@ export const EMPLOIS_EN: TexteEmplois = {
   titre: 'Jobs',
   lede: 'Venues, clubs and festivals are looking for people: bar, DJs, sound, door, floor, volunteers. And people who want to work nights leave their profile.',
   menu: 'Jobs',
-  piedPublier: 'Post a job',
   ongletOffres: 'Jobs',
   ongletProfils: 'Profiles',
   ongletPublier: 'Post a job',

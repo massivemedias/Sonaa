@@ -55,7 +55,6 @@ export function PiedDePage() {
        Mika : « je ne sais pas ou ajouter la soiree ». */
     { href: '#/profil/evenements', label: t.piedAjouterEvenement },
     { href: '#/profil/sets', label: t.piedDeposerMixtape },
-    { href: '#/emplois/publier', label: t.emplois.piedPublier },
     { href: 'https://github.com/massivemedias/Sonaa', label: t.piedCode, externe: true },
     ...(PROPOSITIONS_OUVERTES ? [{ href: '#/propositions', label: t.piedPropositions }] : []),
   ];
