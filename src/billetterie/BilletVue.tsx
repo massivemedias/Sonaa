@@ -9,6 +9,10 @@
  * soiree (l'appareil photo de l'iPhone ouvre le lien du code), la page
  * montre en plus un bouton « Valider l'entree ».
  *
+ * Un extra (vestiaire, t-shirt) a son propre code : il se presente a la
+ * porte pour etre remis, et ne fait entrer personne. Une soiree reportee
+ * le dit, et le billet reste valide pour la nouvelle date.
+ *
  * #/billets/retrouver renvoie ses billets a son adresse, pour qui a perdu
  * le courriel. La reponse est la meme qu'il y ait des billets ou non. */
 
@@ -105,7 +109,9 @@ export function BilletVue({ code }: { code: string }) {
     if (!gardee) return;
     try {
       const r = await scannerEnLigne({ evenement: gardee.evenement, cle: gardee.cle, code: b.code, portier: gardee.portier, quand: new Date().toISOString() });
-      setPorte(r.resultat === 'deja' && r.scanne ? `${t.bil.porteResultats.deja}. ${t.bil.porteDeja(heure(r.scanne), r.par)}` : t.bil.porteResultats[r.resultat]);
+      const ex = r.genre === 'extra' || b.genre === 'extra';
+      const mot = ex && r.resultat === 'entre' ? t.bil.porteExtraRemis : ex && r.resultat === 'deja' ? t.bil.porteExtraDeja : t.bil.porteResultats[r.resultat];
+      setPorte(r.resultat === 'deja' && r.scanne ? `${mot}. ${t.bil.porteDeja(heure(r.scanne), r.par)}` : mot);
       if (r.resultat === 'entre') setB({ ...b, scanne: r.scanne });
     } catch {
       setPorte(t.bil.porteCleRefusee);
@@ -115,8 +121,19 @@ export function BilletVue({ code }: { code: string }) {
   const lien = lienDuBillet(b.code);
   const soiree = { titre: b.titre, lieu: b.lieu, adresse: b.adresse, debut: b.debut, lien };
   const utilise = b.scanne || b.statut !== 'valide';
+  const extra = b.genre === 'extra';
   const etat =
-    b.statut === 'transfere' ? t.bil.billetTransfere : b.statut === 'annule' ? t.bil.billetAnnule : b.scanne ? t.bil.billetEntre(heure(b.scanne)) : t.bil.billetPresenter;
+    b.statut === 'transfere'
+      ? t.bil.billetTransfere
+      : b.statut === 'annule'
+        ? t.bil.billetAnnule
+        : b.scanne
+          ? extra
+            ? t.bil.extraRemis(heure(b.scanne))
+            : t.bil.billetEntre(heure(b.scanne))
+          : extra
+            ? t.bil.extraPresenter(b.type)
+            : t.bil.billetPresenter;
 
   return (
     <article className="bil-billet">
@@ -127,6 +144,7 @@ export function BilletVue({ code }: { code: string }) {
           {b.lieu}
           {b.adresse ? `, ${b.adresse}` : ''}
         </p>
+        {b.reporte_de && b.statut === 'valide' && <p className="bil-alerte">{t.bil.billetReporte(dateLongue(b.reporte_de))}</p>}
       </header>
       <div className={`bil-qr-cadre${utilise ? ' bil-qr-utilise' : ''}`}>
         <CodeQR texte={lien} />

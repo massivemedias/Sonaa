@@ -103,7 +103,8 @@ site ». Ajouté, fonction par fonction :
   meurt, trois fois au plus), ajout à l'agenda (.ics et Google), billet
   imprimable, page « Retrouver mes billets » (même réponse qu'il y ait des
   billets ou non, limitée par adresse et par IP), rappel par courriel la
-  veille (tâche planifiée du Worker, chaque heure).
+  veille (tâche planifiée du Worker, toutes les cinq minutes depuis la
+  troisième passe).
 - **Organisateur** : commandes (chercher, corriger nom et courriel,
   renvoyer, rembourser une commande ou un billet par l'API Stripe), invités
   (liste collée, billets gratuits, envoi optionnel), liste d'attente,
@@ -121,6 +122,40 @@ site ». Ajouté, fonction par fonction :
   l'identifiant (`#/billets/<32 chiffres>`) : il tient alors dans la
   version 4 du code.
 
+## Le reste de Ticket Tailor (8 décembre 2026, troisième passe)
+
+Mika : « as-tu vu tout ce que Ticket Tailor fait, je veux la même chose ».
+Ce qui manquait encore, ajouté dans la même migration (pas encore appliquée
+en production) :
+
+- **Liens de suivi** : un lien `?ref=<code>` par promoteur ou par canal ;
+  chaque visite et chaque vente lui sont comptées dans le rapport.
+- **À l'achat** : jusqu'à huit questions (texte, choix dans une liste, case
+  à cocher, obligatoires ou non), un nom sur chaque billet, les conditions
+  de l'organisateur à accepter, la case d'infolettre (décochée par défaut),
+  un mot de l'organisateur dans le courriel des billets.
+- **Genres de billet** : `billet` (fait entrer), `extra` (vestiaire,
+  t-shirt : un code remis à la porte, hors capacité, jamais compté comme
+  une entrée), `don` (montant libre, aucun billet, aucune commission).
+- **Frais de SONAA ajoutés pour l'acheteur**, au choix de l'organisateur :
+  le prix affiché reste tout inclus (LPC art. 224) et dit la part de frais ;
+  l'organisateur reçoit son prix entier. Sans effet sur un prix libre.
+- **Carte à la porte sans terminal** : la porte compose la vente, un code QR
+  `#/billets/p/<commande>` s'affiche, l'acheteur paie sur son téléphone au
+  compte Stripe de l'organisateur, la porte voit le paiement arriver (elle
+  le constate chez Stripe si le webhook tarde) et les billets sont déjà
+  entrés. Commission normale ; le comptant à la porte reste à 0 %.
+- **Organisateur** : commande ajoutée à la main (virement, partenaire :
+  aucune commission), note interne sur une commande, annulation d'une
+  commande sans carte, places retenues (prises en premier par les invités),
+  mise en vente programmée d'un brouillon, d'autres dates de la même
+  soirée (une série : la page d'achat montre les autres dates), report à une
+  nouvelle date avec courriel à chaque détenteur, paniers abandonnés avec
+  une relance par panier, avis « En vente » à qui a demandé d'être prévenu
+  à l'ouverture.
+- **La tâche planifiée passe à cinq minutes** : la mise en vente programmée
+  et l'avis d'ouverture tombent à l'heure dite.
+
 ## Ce que cela ne fait pas encore
 
 - Apple Wallet et Google Wallet : il faut un compte Apple Developer (99 $
@@ -129,7 +164,7 @@ site ». Ajouté, fonction par fonction :
   demande une application native. La vente à la porte s'encaisse donc hors
   de SONAA, ou en ligne sur le téléphone de l'acheteur.
 - Les places numérotées, les abonnements, les cartes cadeaux, le panier de
-  plusieurs soirées, les questions personnalisées à l'achat, les SMS, et
+  plusieurs soirées, les SMS, et
   les comptes d'équipe (plusieurs personnes dans un même espace
   organisateur ; la porte, elle, se partage par son lien).
 - Les soirées créées par un organisateur n'entrent pas d'elles-mêmes dans

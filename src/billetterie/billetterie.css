@@ -109,6 +109,8 @@
   grid-column: 1 / -1;
 }
 .bil-champs input,
+.bil-champs textarea,
+.bil-champs select,
 .bil-champ input,
 .bil-champ textarea,
 .bil-champ select {
@@ -122,6 +124,8 @@
   font-size: 1rem;
 }
 .bil-champs input:focus-visible,
+.bil-champs textarea:focus-visible,
+.bil-champs select:focus-visible,
 .bil-champ input:focus-visible,
 .bil-champ textarea:focus-visible,
 .bil-champ select:focus-visible {
@@ -494,6 +498,64 @@
 .bil-attente h2 {
   margin: 0;
   font-size: 1.125rem;
+}
+/* Extras, don, noms, questions, conditions : chacun sous un filet, sans
+   boite. */
+.bil-groupe {
+  margin: var(--espace-16) 0 0;
+  padding: var(--espace-12) 0 0;
+  border: 0;
+  border-top: 1px solid var(--filet);
+}
+/* La legende d'un groupe a l'air des titres de la page : petite, en
+   capitales, sous le filet et non dedans. */
+.bil-groupe > legend {
+  float: left;
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0 0 var(--espace-8);
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--serrage);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.bil-groupe > legend + * {
+  clear: left;
+}
+.bil-achat form > .bil-bouton {
+  margin-top: var(--espace-24);
+}
+.bil-groupe .bil-types {
+  margin-top: var(--espace-8);
+}
+.bil-autres-dates {
+  margin-top: var(--espace-16);
+}
+.bil-autres-dates ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-4) var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-reponses {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espace-4) var(--espace-12);
+  margin: var(--espace-4) 0;
+  font-size: 0.8125rem;
+}
+.bil-reponses div {
+  display: contents;
+}
+.bil-reponses dt {
+  color: var(--ink-secondary);
+}
+.bil-reponses dd {
+  margin: 0;
 }
 /* LE BILLET */
 .bil-donner {

@@ -4,11 +4,16 @@
  * Routes, toutes sous api/billetterie/ :
  *
  *   Publiques (origine sonaa.ca, ou le site d'un organisateur pour le widget)
- *     GET  evenement?id=|soiree=&code=   un evenement en vente et ses billets
+ *     GET  evenement?id=|soiree=&code=&ref=   un evenement en vente et ses
+ *                                  billets ; `ref` compte une visite du lien
+ *                                  de suivi
  *     POST commander               ouvre la commande, rend l'adresse Stripe
  *                                  (ou paie tout de suite si c'est gratuit)
  *     POST confirmer               le retour du paiement, verifie chez Stripe
- *     POST attente                 s'inscrire a la liste d'attente
+ *     GET  payer?commande=         payer sur son telephone une vente composee
+ *                                  par la porte (le code QR qu'elle montre)
+ *     POST attente                 s'inscrire a la liste d'attente, ou pour
+ *                                  etre prevenu a l'ouverture de la vente
  *     GET  billet?code=            un billet, pour l'afficher
  *     POST billet/transferer       donner son billet a un ami, gratuitement
  *     POST retrouver               renvoyer ses billets a son courriel
@@ -17,6 +22,9 @@
  *     POST scan                    une entree
  *     POST scan/annuler            annuler une entree
  *     POST scan/vente              vendre a la porte (comptant ou terminal)
+ *     POST scan/carte              composer une vente payee par carte sur le
+ *                                  telephone de l'acheteur
+ *     GET  scan/carte?evenement=&cle=&commande=   ou en est ce paiement
  *   Stripe seul
  *     POST webhook                 checkout.session.completed et
  *                                  charge.refunded des comptes connectes
@@ -28,16 +36,22 @@
  *     POST evenement/cle           change la cle de la porte
  *     POST evenement/annuler       annule la soiree et rembourse tout le monde
  *     GET  export?evenement=       le CSV des billets
+ *     POST evenement/reporter      reporter la soiree et prevenir les
+ *                                  detenteurs
  *     GET  commandes?evenement=    les commandes et leurs billets
- *     POST commande/modifier       corriger un nom ou un courriel
+ *     POST commande/modifier       corriger un nom, un courriel, la note
  *     POST commande/renvoyer       renvoyer les billets
  *     POST commande/rembourser     rembourser une commande ou un billet
+ *     POST commande/manuelle       ajouter une commande vendue ailleurs
+ *     GET  paniers?evenement=      les paniers abandonnes
+ *     POST commande/relancer       relancer un panier abandonne, une fois
  *     POST invites                 ajouter des invites
  *     GET  attente?evenement=      la liste d'attente
  *     POST attente/prevenir        prevenir la liste d'attente
  *     POST message                 ecrire aux participants
- *     GET  rapport?evenement=      ventes et entrees
- *   Tache planifiee (toutes les heures) : le rappel de la veille.
+ *     GET  rapport?evenement=      ventes, entrees et liens de suivi
+ *   Tache planifiee (toutes les cinq minutes) : le rappel de la veille, et les
+ *   personnes qui attendaient l'ouverture d'une vente.
  *
  * LE PAIEMENT EST UNE CHARGE DIRECTE sur le compte de l'organisateur
  * (en-tete `Stripe-Account`), avec `application_fee_amount` pour SONAA.
@@ -60,7 +74,9 @@ import {
   courrielValide,
   csvExport,
   dollars,
+  lienDePaiement,
   lienDuBillet,
+  lireCodeLien,
   lireCommande,
   lireEvenement,
   signatureStripeValide,
@@ -180,18 +196,20 @@ interface Billets {
 
 const liens = (b: readonly { code: string; type: string }[]): string => b.map((x, i) => `${i + 1}. ${x.type} : ${lienDuBillet(x.code, SITE)}`).join('\n');
 
-function courrielDesBillets(p: Billets & { montant: number | null; invite?: string }): { sujet: string; texte: string } {
+function courrielDesBillets(p: Billets & { montant: number | null; invite?: string; message?: string | null }): { sujet: string; texte: string } {
   const en = p.langue === 'en';
   const total = p.montant === null || p.montant === 0 ? '' : en ? `\n\nTotal paid: ${dollars(p.montant, 'en-CA')}, all included.` : `\n\nTotal payé : ${dollars(p.montant)}, tout inclus.`;
   const tete = p.invite ? (en ? `${p.invite} put you on the guest list for` : `${p.invite} vous a mis sur la liste d'invités de`) : en ? 'Your tickets for' : 'Vos billets pour';
+  /* Le mot de l'organisateur, tel qu'il l'a ecrit. */
+  const mot = p.message ? `\n\n${p.message}` : '';
   return en
     ? {
         sujet: `Your tickets: ${p.titre}`,
-        texte: `Hello ${p.nom},\n\n${tete} "${p.titre}", ${p.lieu}, ${quand(p.debut, 'en')}.\n\n${liens(p.billets)}\n\nShow the QR code of each ticket at the door, on your phone or printed. Each code lets one person in, once. You can give a ticket to a friend from its page.${total}\n\nLost this email? ${SITE}/#/billets/retrouver\n\nSONAA`,
+        texte: `Hello ${p.nom},\n\n${tete} "${p.titre}", ${p.lieu}, ${quand(p.debut, 'en')}.\n\n${liens(p.billets)}\n\nShow the QR code of each ticket at the door, on your phone or printed. Each code lets one person in, once. You can give a ticket to a friend from its page.${mot}${total}\n\nLost this email? ${SITE}/#/billets/retrouver\n\nSONAA`,
       }
     : {
         sujet: `Vos billets : ${p.titre}`,
-        texte: `Bonjour ${p.nom},\n\n${tete} « ${p.titre} », ${p.lieu}, ${quand(p.debut, 'fr')}.\n\n${liens(p.billets)}\n\nPrésentez le code QR de chaque billet à la porte, sur votre téléphone ou imprimé. Chaque code fait entrer une personne, une fois. Vous pouvez donner un billet à un ami depuis sa page.${total}\n\nCourriel perdu ? ${SITE}/#/billets/retrouver\n\nSONAA`,
+        texte: `Bonjour ${p.nom},\n\n${tete} « ${p.titre} », ${p.lieu}, ${quand(p.debut, 'fr')}.\n\n${liens(p.billets)}\n\nPrésentez le code QR de chaque billet à la porte, sur votre téléphone ou imprimé. Chaque code fait entrer une personne, une fois. Vous pouvez donner un billet à un ami depuis sa page.${mot}${total}\n\nCourriel perdu ? ${SITE}/#/billets/retrouver\n\nSONAA`,
       };
 }
 
@@ -208,12 +226,13 @@ interface Payee {
   readonly billets: readonly { code: string; type: string }[];
   readonly org_courriel?: string | null;
   readonly org_notifier?: boolean;
+  readonly message?: string | null;
 }
 
 function apresPaiement(env: EnvBilletterie, ctx: ExecutionContext, p: Payee | undefined): void {
   if (!p) return;
   const liste: Courriel[] = [];
-  if (p.courriel) {
+  if (p.courriel && p.billets.length > 0) {
     const c = courrielDesBillets({ ...p, montant: p.montant });
     liste.push({ to: p.courriel, sujet: c.sujet, texte: c.texte, repondre: p.org_courriel ?? MIKA });
   }
@@ -230,16 +249,30 @@ function apresPaiement(env: EnvBilletterie, ctx: ExecutionContext, p: Payee | un
 
 /* ═══ L'ACHETEUR ═══ */
 
-export async function evenement(env: EnvBilletterie, id: string | null, soiree: string | null, code: string | null): Promise<Reponse> {
+export async function evenement(env: EnvBilletterie, ctx: ExecutionContext, id: string | null, soiree: string | null, code: string | null, ref: string | null = null): Promise<Reponse> {
   if (!uuidValide(id) && !(soiree && soiree.length <= 120)) return json(400, { erreur: 'evenement illisible' });
   const args: Record<string, unknown> = uuidValide(id) ? { evenement: id } : { soiree };
   if (code && code.length <= 40) args['code'] = code;
-  const r = await rpc<unknown>(env, 'bil_evenement_public', args);
+  const r = await rpc<{ id: string } | null>(env, 'bil_evenement_public', args);
   if (!r.ok) return json(502, { erreur: r.message });
+  /* Une visite par un lien de suivi : comptee a cote, sans faire attendre. */
+  const lien = lireCodeLien(ref);
+  if (lien && r.data && env.STATS_SECRET) ctx.waitUntil(rpc(env, 'bil_vue_lien', { secret: env.STATS_SECRET, evenement: r.data.id, lien }).then(() => undefined));
   return json(200, { evenement: r.data ?? null, paiement: Boolean(env.STRIPE_SECRET_KEY) });
 }
 
-const MOTIFS_COMMANDE = ['complet', 'trop de demandes', 'evenement ferme', 'billet indisponible', 'quantite refusee', 'code invalide', 'code epuise'];
+const MOTIFS_COMMANDE = [
+  'complet',
+  'trop de demandes',
+  'evenement ferme',
+  'billet indisponible',
+  'quantite refusee',
+  'code invalide',
+  'code epuise',
+  'reponses manquantes',
+  'noms manquants',
+  'conditions refusees',
+];
 
 export async function commander(env: EnvBilletterie, ctx: ExecutionContext, brut: unknown): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
@@ -248,7 +281,19 @@ export async function commander(env: EnvBilletterie, ctx: ExecutionContext, brut
   const r = await rpc<{ id: string; montant: number; commission: number; stripe_compte: string | null; titre: string; lignes: { nom: string; prix: number; quantite: number }[] }[]>(
     env,
     'bil_ouvrir_commande',
-    { secret: env.STATS_SECRET, evenement: c.evenement, panier: c.lignes, nom: c.nom, courriel: c.courriel, langue: c.langue, code: c.code }
+    {
+      secret: env.STATS_SECRET,
+      evenement: c.evenement,
+      panier: c.lignes,
+      nom: c.nom,
+      courriel: c.courriel,
+      langue: c.langue,
+      code: c.code,
+      lien: c.lien,
+      reponses: c.reponses,
+      infolettre: c.infolettre,
+      accepte: c.accepte,
+    }
   );
   if (!r.ok) {
     for (const motif of MOTIFS_COMMANDE) {
@@ -284,7 +329,11 @@ async function constater(env: EnvBilletterie, ctx: ExecutionContext, session: st
   const lue = s ? lireSession(s) : null;
   if (!lue) return 'erreur';
   if (!lue.payee) return 'attente';
-  const p = await rpc<Payee[]>(env, 'bil_payer_commande', { secret: env.STATS_SECRET, session: lue.session, paye: lue.montant, commande: null });
+  /* Le courriel que Stripe a demande : la seule adresse d'un acheteur qui a
+     paye a la porte sur son telephone. */
+  const details = s?.['customer_details'] as { email?: unknown } | undefined;
+  const courrielStripe = typeof details?.email === 'string' && courrielValide(details.email) ? details.email.toLowerCase() : null;
+  const p = await rpc<Payee[]>(env, 'bil_payer_commande', { secret: env.STATS_SECRET, session: lue.session, paye: lue.montant, commande: null, courriel_stripe: courrielStripe });
   if (!p.ok) return 'erreur';
   apresPaiement(env, ctx, p.data[0]);
   return 'payee';
@@ -297,6 +346,26 @@ export async function confirmer(env: EnvBilletterie, ctx: ExecutionContext, brut
   const r = await constater(env, ctx, o.session, o.compte);
   if (r === 'erreur') return json(502, { erreur: 'Stripe ne repond pas' });
   return json(200, { payee: r === 'payee' });
+}
+
+/** Le telephone de l'acheteur ouvre le code QR que la porte lui montre :
+    il est envoye sur la session Stripe que la porte a ouverte, sur le
+    compte de l'organisateur. Une session deja payee est constatee. */
+export async function payer(env: EnvBilletterie, ctx: ExecutionContext, commande: string | null): Promise<Reponse> {
+  if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
+  if (!uuidValide(commande)) return json(400, { erreur: 'commande illisible' });
+  const r = await rpc<{ statut: string; stripe_compte: string | null; stripe_session: string | null }[]>(env, 'bil_commande_a_payer', { secret: env.STATS_SECRET, commande });
+  if (!r.ok) return json(502, { erreur: r.message });
+  const c = r.data[0];
+  if (!c) return json(404, { erreur: 'commande inconnue' });
+  if (c.statut === 'payee') return json(200, { payee: true });
+  if (c.statut !== 'ouverte' || !sessionValide(c.stripe_session) || !compteValide(c.stripe_compte)) return json(409, { erreur: 'commande fermee' });
+  if (!env.STRIPE_SECRET_KEY) return json(503, { erreur: 'paiement non configure' });
+  const s = await stripe(env, `/checkout/sessions/${c.stripe_session}`, undefined, c.stripe_compte);
+  if (!s) return json(502, { erreur: 'Stripe ne repond pas' });
+  if (s['status'] === 'open' && typeof s['url'] === 'string') return json(200, { url: s['url'] });
+  if (s['status'] === 'complete' && (await constater(env, ctx, c.stripe_session, c.stripe_compte)) === 'payee') return json(200, { payee: true });
+  return json(409, { erreur: 'commande fermee' });
 }
 
 export async function webhook(env: EnvBilletterie, ctx: ExecutionContext, req: Request): Promise<Reponse> {
@@ -422,7 +491,14 @@ export async function attendre(env: EnvBilletterie, brut: unknown): Promise<Repo
   const nom = chaine(o['nom'], 120);
   const courriel = chaine(o['courriel'], 200)?.toLowerCase() ?? null;
   if (!uuidValide(o['evenement']) || !nom || !courrielValide(courriel)) return json(400, { erreur: 'inscription illisible' });
-  const r = await rpc<boolean>(env, 'bil_attendre', { secret: env.STATS_SECRET, evenement: o['evenement'], nom, courriel, langue: lang(o['langue']) });
+  const r = await rpc<boolean>(env, 'bil_attendre', {
+    secret: env.STATS_SECRET,
+    evenement: o['evenement'],
+    nom,
+    courriel,
+    langue: lang(o['langue']),
+    motif: o['motif'] === 'ouverture' ? 'ouverture' : 'complet',
+  });
   if (!r.ok) {
     if (/trop de demandes/.test(r.message)) return json(429, { erreur: 'trop de demandes' });
     if (/evenement ferme/.test(r.message)) return json(409, { erreur: 'evenement ferme' });
@@ -514,6 +590,64 @@ export async function ventePorte(env: EnvBilletterie, brut: unknown): Promise<Re
     return json(502, { erreur: r.message });
   }
   return json(200, r.data[0] ?? { montant: 0, billets: 0 });
+}
+
+/** La porte compose une vente payee par carte : elle rend le lien a
+    montrer en code QR. L'acheteur paie sur son telephone ; ses billets
+    naissent deja entres. */
+export async function venteCarte(env: EnvBilletterie, brut: unknown): Promise<Reponse> {
+  const o = (brut ?? {}) as Record<string, unknown>;
+  const q = typeof o['quantite'] === 'number' ? Math.floor(o['quantite']) : 0;
+  if (!uuidValide(o['evenement']) || !cleValide(o['cle']) || !uuidValide(o['type']) || q < 1 || q > 10) return json(400, { erreur: 'vente illisible' });
+  if (!env.STRIPE_SECRET_KEY || !env.STATS_SECRET) return json(503, { erreur: 'paiement non configure' });
+  const r = await rpc<{ id: string; montant: number; commission: number; stripe_compte: string | null; titre: string; lignes: { nom: string; prix: number; quantite: number }[] }[]>(env, 'bil_vente_porte_carte', {
+    evenement: o['evenement'],
+    cle: o['cle'],
+    type: o['type'],
+    quantite: q,
+    nom: chaine(o['nom'], 120),
+    portier: chaine(o['portier'], 60),
+  });
+  if (!r.ok) {
+    if (/vente refusee/.test(r.message)) return json(403, { erreur: 'vente refusee' });
+    if (/complet/.test(r.message)) return json(409, { erreur: 'complet' });
+    if (/gratuit/.test(r.message)) return json(409, { erreur: 'gratuit' });
+    if (/indisponible/.test(r.message)) return json(409, { erreur: 'billet indisponible' });
+    return json(502, { erreur: r.message });
+  }
+  const v = r.data[0];
+  if (!v || !compteValide(v.stripe_compte)) return json(502, { erreur: 'vente non ecrite' });
+  /* La session s'ouvre tout de suite, comme pour un achat en ligne : elle
+     expire a trente minutes, la base tient les places trente-cinq. */
+  const lien = lienDePaiement(v.id, SITE);
+  const corps = corpsSessionBillets(
+    { id: v.id, evenement: o['evenement'] as string, titre: v.titre, lignes: v.lignes, commission: v.commission, courriel: null, langue: 'fr', compte: v.stripe_compte, retour: lien },
+    Date.now(),
+    SITE
+  );
+  const s = await stripe(env, '/checkout/sessions', corps, v.stripe_compte, `billets-${v.id}`);
+  if (!s || !sessionValide(s['id'])) return json(502, { erreur: 'Stripe refuse la session' });
+  await rpc(env, 'bil_noter_session', { secret: env.STATS_SECRET, commande: v.id, session: s['id'] });
+  return json(200, { commande: v.id, montant: v.montant, lien });
+}
+
+/** Ou en est une vente par carte. Si l'acheteur a paye mais que ni le
+    retour de son navigateur ni le webhook ne sont encore arrives, la porte
+    le constate elle-meme chez Stripe. */
+export async function etatVenteCarte(env: EnvBilletterie, ctx: ExecutionContext, evenementId: string | null, cle: string | null, commande: string | null): Promise<Reponse> {
+  if (!uuidValide(evenementId) || !cleValide(cle) || !uuidValide(commande)) return json(400, { erreur: 'porte illisible' });
+  const lire = () => rpc<{ statut: string; montant: number; stripe_session: string | null; stripe_compte: string | null; billets: number }[]>(env, 'bil_etat_vente_porte', { evenement: evenementId, cle, commande });
+  let r = await lire();
+  if (!r.ok) return json(502, { erreur: r.message });
+  let e = r.data[0];
+  if (!e) return json(404, { erreur: 'commande inconnue' });
+  if (e.statut === 'ouverte' && sessionValide(e.stripe_session) && compteValide(e.stripe_compte)) {
+    if ((await constater(env, ctx, e.stripe_session, e.stripe_compte)) === 'payee') {
+      r = await lire();
+      e = (r.ok ? r.data[0] : undefined) ?? e;
+    }
+  }
+  return json(200, { statut: e.statut, montant: e.montant, billets: e.billets });
 }
 
 /* ═══ L'ORGANISATEUR ═══ */
@@ -654,7 +788,7 @@ export async function exporter(env: EnvBilletterie, membre: string, evenementId:
 }
 
 /** Lire pour l'organisateur : commandes, liste d'attente, rapport. */
-export async function lirePourOrganisateur(env: EnvBilletterie, membre: string, fonction: 'bil_commandes' | 'bil_attente' | 'bil_rapport', evenementId: string | null): Promise<Reponse> {
+export async function lirePourOrganisateur(env: EnvBilletterie, membre: string, fonction: 'bil_commandes' | 'bil_attente' | 'bil_rapport' | 'bil_paniers', evenementId: string | null): Promise<Reponse> {
   if (!env.STATS_SECRET || !uuidValide(evenementId)) return json(400, { erreur: 'evenement illisible' });
   const r = await rpc<unknown>(env, fonction, { secret: env.STATS_SECRET, membre, evenement: evenementId });
   if (!r.ok) return json(502, { erreur: r.message });
@@ -665,8 +799,9 @@ export async function modifierCommande(env: EnvBilletterie, membre: string, brut
   const o = (brut ?? {}) as Record<string, unknown>;
   const nom = chaine(o['nom'], 120);
   const courriel = chaine(o['courriel'], 200)?.toLowerCase() ?? null;
+  const note = typeof o['note'] === 'string' ? o['note'].trim().slice(0, 1000) : null;
   if (!env.STATS_SECRET || !uuidValide(o['commande']) || !nom || (courriel !== null && !courrielValide(courriel))) return json(400, { erreur: 'commande illisible' });
-  const r = await rpc<boolean>(env, 'bil_modifier_commande', { secret: env.STATS_SECRET, membre, commande: o['commande'], nom, courriel });
+  const r = await rpc<boolean>(env, 'bil_modifier_commande', { secret: env.STATS_SECRET, membre, commande: o['commande'], nom, courriel, note });
   if (!r.ok) return json(502, { erreur: r.message });
   return r.data ? json(200, { ok: true }) : json(404, { erreur: 'commande inconnue' });
 }
@@ -700,7 +835,10 @@ async function rembourserUne(env: EnvBilletterie, membre: string | null, command
   const x = a.data[0];
   if (!x || x.montant === null) return { ok: false, erreur: 'rien a rembourser' };
   let rendue = 0;
-  if (x.source === 'en_ligne' && x.montant > 0) {
+  /* Paye par Stripe (en ligne, ou par carte a la porte) : rembourse sur la
+     carte. Sinon (invite, comptant, commande ajoutee a la main) : annule. */
+  const carte = sessionValide(x.stripe_session);
+  if (carte && x.montant > 0) {
     if (!env.STRIPE_SECRET_KEY || !compteValide(x.stripe_compte) || !sessionValide(x.stripe_session)) return { ok: false, erreur: 'paiement non configure' };
     const s = await stripe(env, `/checkout/sessions/${x.stripe_session}`, undefined, x.stripe_compte);
     const pi = s?.['payment_intent'];
@@ -715,7 +853,7 @@ async function rembourserUne(env: EnvBilletterie, membre: string | null, command
     if (!remb) return { ok: false, erreur: 'Stripe refuse le remboursement' };
     rendue = annulation ? (x.commission ?? 0) : 0;
   }
-  const n = await rpc<{ liberees: number }[]>(env, 'bil_noter_remboursement', { secret: env.STATS_SECRET, commande, code, montant: x.source === 'en_ligne' ? x.montant : 0, commission_rendue: rendue });
+  const n = await rpc<{ liberees: number }[]>(env, 'bil_noter_remboursement', { secret: env.STATS_SECRET, commande, code, montant: carte ? x.montant : 0, commission_rendue: rendue });
   if (!n.ok) return { ok: false, erreur: n.message };
   return { ok: true, liberees: n.data[0]?.liberees ?? 0 };
 }
@@ -742,7 +880,7 @@ export async function annulerSoiree(env: EnvBilletterie, ctx: ExecutionContext, 
   if (!e) return json(404, { erreur: 'evenement inconnu' });
   const s = await rpc<boolean>(env, 'bil_changer_statut', { secret: env.STATS_SECRET, membre, evenement: id, statut: 'annule' });
   if (!s.ok) return json(502, { erreur: s.message });
-  const c = await rpc<{ id: string; statut: string; source: string; courriel: string | null; nom: string }[]>(env, 'bil_commandes', { secret: env.STATS_SECRET, membre, evenement: id });
+  const c = await rpc<{ id: string; statut: string; source: string; carte: boolean; courriel: string | null; nom: string }[]>(env, 'bil_commandes', { secret: env.STATS_SECRET, membre, evenement: id });
   if (!c.ok) return json(502, { erreur: c.message });
   const aFaire = c.data.filter((x) => x.statut === 'payee');
   let faites = 0;
@@ -756,7 +894,7 @@ export async function annulerSoiree(env: EnvBilletterie, ctx: ExecutionContext, 
         prevenir.push({
           to: x.courriel,
           sujet: `Soirée annulée : ${e.titre}`,
-          texte: `Bonjour ${x.nom},\n\n« ${e.titre} » est annulée. ${x.source === 'en_ligne' ? 'Votre commande est remboursée en entier sur votre carte, sous 5 à 10 jours.' : 'Vos billets sont annulés.'}\n\nThe night "${e.titre}" is cancelled. ${x.source === 'en_ligne' ? 'Your order is fully refunded to your card within 5 to 10 days.' : 'Your tickets are cancelled.'}\n\nSONAA`,
+          texte: `Bonjour ${x.nom},\n\n« ${e.titre} » est annulée. ${x.carte ? 'Votre commande est remboursée en entier sur votre carte, sous 5 à 10 jours.' : 'Vos billets sont annulés.'}\n\nThe night "${e.titre}" is cancelled. ${x.carte ? 'Your order is fully refunded to your card within 5 to 10 days.' : 'Your tickets are cancelled.'}\n\nSONAA`,
         });
     } else echecs.push(x.id);
   }
@@ -800,6 +938,98 @@ export async function inviter(env: EnvBilletterie, ctx: ExecutionContext, membre
   return json(200, { ajoutes: r.data.invites.length, billets: r.data.invites.reduce((s, g) => s + g.billets.length, 0) });
 }
 
+/** Une commande vendue ailleurs (virement, comptant d'avance, partenaire),
+    ajoutee par l'organisateur. Ses billets partent par courriel s'il le
+    demande. */
+export async function commandeManuelle(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
+  const o = (brut ?? {}) as Record<string, unknown>;
+  const id = evenementDe(brut);
+  const q = typeof o['quantite'] === 'number' ? Math.floor(o['quantite']) : 0;
+  const nom = chaine(o['nom'], 120);
+  const courriel = chaine(o['courriel'], 200)?.toLowerCase() ?? null;
+  const montant = typeof o['montant'] === 'number' && Number.isFinite(o['montant']) ? Math.max(0, Math.min(5000000, Math.round(o['montant']))) : 0;
+  if (!env.STATS_SECRET || !id || !uuidValide(o['type']) || q < 1 || q > 10 || !nom || (courriel !== null && !courrielValide(courriel))) return json(400, { erreur: 'commande illisible' });
+  const langue = lang(o['langue']);
+  const r = await rpc<Payee>(env, 'bil_commande_manuelle', { secret: env.STATS_SECRET, membre, evenement: id, type: o['type'], quantite: q, nom, courriel, montant, langue });
+  if (!r.ok) {
+    if (/complet/.test(r.message)) return json(409, { erreur: 'complet' });
+    if (/indisponible/.test(r.message)) return json(409, { erreur: 'billet indisponible' });
+    return json(/inconnu/.test(r.message) ? 404 : 502, { erreur: r.message });
+  }
+  if (o['envoyer'] !== false && r.data.courriel) {
+    const org = await lireOrganisateur(env, membre);
+    const c = courrielDesBillets({ ...r.data, montant: null });
+    ctx.waitUntil(ecrire(env, { to: r.data.courriel, sujet: c.sujet, texte: c.texte, ...(org && org !== 'erreur' ? { repondre: org.courriel } : {}) }));
+  }
+  return json(200, { billets: r.data.billets.length });
+}
+
+/** Reporter la soiree : nouvelle date, billets toujours valides, et un
+    courriel a chaque detenteur, qui peut repondre a l'organisateur s'il ne
+    peut plus venir. */
+export async function reporter(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
+  const id = evenementDe(brut);
+  const debut = (brut as { debut?: unknown } | null)?.debut;
+  if (!env.STATS_SECRET || !id || typeof debut !== 'string' || debut.length > 40 || !Number.isFinite(Date.parse(debut))) return json(400, { erreur: 'date refusee' });
+  const r = await rpc<{ titre: string; lieu: string; adresse: string | null; avant: string; apres: string; organisateur: string; repondre: string; destinataires: { courriel: string; langue: 'fr' | 'en'; nom: string }[] }>(
+    env,
+    'bil_reporter',
+    { secret: env.STATS_SECRET, membre, evenement: id, debut }
+  );
+  if (!r.ok) {
+    if (/date refusee/.test(r.message)) return json(409, { erreur: 'date refusee' });
+    if (/trop de messages/.test(r.message)) return json(429, { erreur: 'trop de messages' });
+    return json(/inconnu/.test(r.message) ? 404 : 502, { erreur: r.message });
+  }
+  const x = r.data;
+  const ou = x.adresse ? `${x.lieu}, ${x.adresse}` : x.lieu;
+  ctx.waitUntil(
+    ecrireTous(
+      env,
+      x.destinataires.slice(0, MAX_DESTINATAIRES).map((d) =>
+        d.langue === 'en'
+          ? {
+              to: d.courriel,
+              sujet: `New date: ${x.titre}`,
+              texte: `Hello ${d.nom},\n\n"${x.titre}" is postponed. New date: ${quand(x.apres, 'en')}, ${ou} (it was ${quand(x.avant, 'en')}).\n\nYour tickets stay valid, nothing to do. If you cannot come on the new date, reply to this email to write to ${x.organisateur}.\n\nSONAA`,
+              repondre: x.repondre,
+            }
+          : {
+              to: d.courriel,
+              sujet: `Nouvelle date : ${x.titre}`,
+              texte: `Bonjour ${d.nom},\n\n« ${x.titre} » est reportée. Nouvelle date : ${quand(x.apres, 'fr')}, ${ou} (au lieu du ${quand(x.avant, 'fr')}).\n\nVos billets restent valides, rien à faire. Si vous ne pouvez pas venir à la nouvelle date, répondez à ce courriel pour écrire à ${x.organisateur}.\n\nSONAA`,
+              repondre: x.repondre,
+            }
+      )
+    )
+  );
+  return json(200, { prevenus: Math.min(MAX_DESTINATAIRES, x.destinataires.length) });
+}
+
+/** Relancer un panier abandonne : un seul courriel, avec le lien de vente. */
+export async function relancer(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
+  const id = (brut as { commande?: unknown } | null)?.commande;
+  if (!env.STATS_SECRET || !uuidValide(id)) return json(400, { erreur: 'commande illisible' });
+  const r = await rpc<{ courriel: string; nom: string; langue: 'fr' | 'en'; titre: string; evenement: string; organisateur: string; repondre: string }[]>(env, 'bil_relancer', {
+    secret: env.STATS_SECRET,
+    membre,
+    commande: id,
+  });
+  if (!r.ok) return json(502, { erreur: r.message });
+  const x = r.data[0];
+  if (!x) return json(409, { erreur: 'deja relance' });
+  const lien = `${SITE}/#/billets/${x.evenement}`;
+  ctx.waitUntil(
+    ecrire(
+      env,
+      x.langue === 'en'
+        ? { to: x.courriel, sujet: `Your order: ${x.titre}`, texte: `Hello ${x.nom},\n\nYour order for "${x.titre}" was not completed. Tickets are still on sale here:\n${lien}\n\n${x.organisateur}, through SONAA`, repondre: x.repondre }
+        : { to: x.courriel, sujet: `Votre commande : ${x.titre}`, texte: `Bonjour ${x.nom},\n\nVotre commande pour « ${x.titre} » ne s'est pas terminée. Les billets sont toujours en vente ici :\n${lien}\n\n${x.organisateur}, par SONAA`, repondre: x.repondre }
+    )
+  );
+  return json(200, { ok: true });
+}
+
 export async function prevenir(env: EnvBilletterie, membre: string, brut: unknown): Promise<Reponse> {
   const id = evenementDe(brut);
   if (!env.STATS_SECRET || !id) return json(400, { erreur: 'evenement illisible' });
@@ -841,8 +1071,9 @@ export async function message(env: EnvBilletterie, ctx: ExecutionContext, membre
 }
 
 /* ═══ LA TACHE PLANIFIEE ═══ Toutes les heures : le rappel aux personnes
-   qui ont un billet pour une soiree du lendemain. La base marque la soiree
-   au moment ou elle la rend : le rappel ne part qu'une fois. */
+   qui ont un billet pour une soiree du lendemain, et le courriel a celles
+   qui attendaient l'ouverture d'une vente. La base marque ce qu'elle rend :
+   rien ne part deux fois. */
 export async function tache(env: EnvBilletterie): Promise<void> {
   if (!env.STATS_SECRET) return;
   const r = await rpc<{ titre: string; lieu: string; adresse: string | null; debut: string; personnes: { courriel: string; nom: string; langue: 'fr' | 'en'; billets: { code: string; type: string }[] }[] }[]>(env, 'bil_rappels', {
@@ -853,6 +1084,18 @@ export async function tache(env: EnvBilletterie): Promise<void> {
     return;
   }
   const liste: Courriel[] = [];
+  /* La vente vient d'ouvrir : les personnes qui l'attendaient. */
+  const o = await rpc<{ nom: string; courriel: string; langue: 'fr' | 'en'; titre: string; evenement: string }[]>(env, 'bil_ouvertures', { secret: env.STATS_SECRET });
+  if (o.ok) {
+    for (const p of o.data) {
+      const lien = `${SITE}/#/billets/${p.evenement}`;
+      liste.push(
+        p.langue === 'en'
+          ? { to: p.courriel, sujet: `On sale now: ${p.titre}`, texte: `Hello ${p.nom},\n\nTickets for "${p.titre}" are on sale:\n${lien}\n\nSONAA` }
+          : { to: p.courriel, sujet: `En vente : ${p.titre}`, texte: `Bonjour ${p.nom},\n\nLes billets pour « ${p.titre} » sont en vente :\n${lien}\n\nSONAA` }
+      );
+    }
+  } else console.error('ouvertures de billetterie', o.message);
   for (const s of r.data) {
     const ou = s.adresse ? `${s.lieu}, ${s.adresse}` : s.lieu;
     for (const p of s.personnes.slice(0, MAX_DESTINATAIRES)) {

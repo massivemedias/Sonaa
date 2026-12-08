@@ -13,6 +13,10 @@ import {
   commission,
   corpsSessionBillets,
   csvExport,
+  datesDeSerie,
+  lienDePaiement,
+  lienDeSuivi,
+  lireCodeLien,
   lireCommande,
   lireEvenement,
   scannerHorsReseau,
@@ -48,7 +52,18 @@ describe('taxes contenues', () => {
 describe('lireCommande', () => {
   const base = { evenement: EV, lignes: [{ type: TY, quantite: 2 }], nom: ' Ana ', courriel: 'ANA@exemple.ca' };
   it('lit une commande correcte', () => {
-    expect(lireCommande(base)).toEqual({ evenement: EV, lignes: [{ type: TY, quantite: 2 }], nom: 'Ana', courriel: 'ana@exemple.ca', langue: 'fr', code: null });
+    expect(lireCommande(base)).toEqual({
+      evenement: EV,
+      lignes: [{ type: TY, quantite: 2 }],
+      nom: 'Ana',
+      courriel: 'ana@exemple.ca',
+      langue: 'fr',
+      code: null,
+      lien: null,
+      reponses: [],
+      infolettre: false,
+      accepte: false,
+    });
   });
   it('refuse plus de dix billets', () => {
     expect(lireCommande({ ...base, lignes: [{ type: TY, quantite: 11 }] })).toBeNull();
@@ -60,6 +75,21 @@ describe('lireCommande', () => {
     const c = lireCommande({ ...base, code: ' moitie ', lignes: [{ type: TY, quantite: 1, prix: 2550.4 }] });
     expect(c?.code).toBe('MOITIE');
     expect(c?.lignes[0]).toEqual({ type: TY, quantite: 1, prix: 2550 });
+  });
+  it('lit le lien de suivi, les reponses, l infolettre, les conditions et les noms', () => {
+    const c = lireCommande({
+      ...base,
+      lien: ' Radio-CISM ',
+      reponses: [' oui ', 42, 'x'.repeat(600)],
+      infolettre: true,
+      accepte: true,
+      lignes: [{ type: TY, quantite: 2, noms: [' Ana  B ', 7] }],
+    });
+    expect(c).toMatchObject({ lien: 'radio-cism', infolettre: true, accepte: true, lignes: [{ noms: ['Ana B', ''] }] });
+    expect(c?.reponses).toEqual(['oui', '', 'x'.repeat(500)]);
+  });
+  it('refuse une ligne de plus de dix, mais accepte dix billets et un don', () => {
+    expect(lireCommande({ ...base, lignes: [{ type: TY, quantite: 10 }, { type: EV, quantite: 1, prix: 500 }] })).not.toBeNull();
   });
   it('ignore une ligne a zero', () => {
     expect(lireCommande({ ...base, lignes: [{ type: TY, quantite: 0 }] })).toBeNull();
@@ -103,7 +133,106 @@ describe('lireEvenement', () => {
   });
 });
 
+describe('lireEvenement, ce qui ressemble a Ticket Tailor', () => {
+  const base = { titre: 'Soiree', ville: 'montreal', lieu: 'Newspeak', debut: '2027-01-10T22:00:00-05:00', types: [{ nom: 'Prevente', prix: 2000, quantite: 100 }] };
+  it('lit extras, dons, questions, liens et reglages d achat', () => {
+    const e = lireEvenement({
+      ...base,
+      capacite: 200,
+      retenues: 20,
+      statut: 'brouillon',
+      publier_le: '2027-01-01T12:00:00Z',
+      frais_acheteur: true,
+      noms_par_billet: true,
+      infolettre: true,
+      conditions: '  18 ans et plus  ',
+      message_achat: 'A samedi',
+      types: [
+        { nom: 'Prevente', prix: 2000, quantite: 100 },
+        { nom: 'Vestiaire', prix: 300, quantite: 150, genre: 'extra' },
+        { nom: 'Don au lieu', prix: 100, quantite: 1000, genre: 'don', places: 4, max: 6 },
+      ],
+      questions: [
+        { libelle: 'Taille', genre: 'choix', choix: ['S', 'M', 'M', ''], obligatoire: true },
+        { libelle: 'Allergies', genre: 'texte' },
+      ],
+      liens: [{ code: 'CISM', nom: 'Radio CISM' }],
+    });
+    expect(e).toMatchObject({
+      retenues: 20,
+      publier_le: '2027-01-01T12:00:00Z',
+      frais_acheteur: true,
+      noms_par_billet: true,
+      infolettre: true,
+      conditions: '18 ans et plus',
+      message_achat: 'A samedi',
+      types: [{ genre: 'billet' }, { genre: 'extra' }, { genre: 'don', prix_libre: true, places: 1, min: 1, max: 1 }],
+      questions: [
+        { libelle: 'Taille', genre: 'choix', choix: ['S', 'M'], obligatoire: true },
+        { libelle: 'Allergies', genre: 'texte', choix: [], obligatoire: false },
+      ],
+      liens: [{ code: 'cism', nom: 'Radio CISM' }],
+    });
+  });
+  it('ne programme la mise en vente que d un brouillon', () => {
+    expect(lireEvenement({ ...base, statut: 'en_vente', publier_le: '2027-01-01T12:00:00Z' })).toMatchObject({ publier_le: null });
+  });
+  it('refuse un choix a une seule option, deux liens au meme code, trop de places retenues, un don seul', () => {
+    expect(lireEvenement({ ...base, questions: [{ libelle: 'Taille', genre: 'choix', choix: ['S'] }] })).toBe('questions');
+    expect(lireEvenement({ ...base, questions: Array.from({ length: 9 }, () => ({ libelle: 'Q' })) })).toBe('questions');
+    expect(lireEvenement({ ...base, liens: [{ code: 'a1', nom: 'A' }, { code: 'A1', nom: 'B' }] })).toBe('liens');
+    expect(lireEvenement({ ...base, liens: [{ code: 'x', nom: 'A' }] })).toBe('liens');
+    expect(lireEvenement({ ...base, capacite: 50, retenues: 50 })).toBe('retenues');
+    expect(lireEvenement({ ...base, publier_le: 'demain' })).toBe('publication');
+    expect(lireEvenement({ ...base, types: [{ nom: 'Don', prix: 0, quantite: 10, genre: 'don' }] })).toBe('types');
+  });
+});
+
+describe('liens de la billetterie', () => {
+  const id = '11111111-2222-4333-8444-555555555555';
+  it('le lien de paiement a la porte tient dans un code QR de version 4', () => {
+    const l = lienDePaiement(id);
+    expect(l).toBe('https://sonaa.ca/#/billets/p/11111111222243338444555555555555');
+    expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(62);
+  });
+  it('le lien de suivi porte le code du promoteur', () => {
+    expect(lienDeSuivi(id, 'cism')).toBe('https://sonaa.ca/#/billets/11111111222243338444555555555555?ref=cism');
+    expect(lireCodeLien(' CISM ')).toBe('cism');
+    expect(lireCodeLien('a')).toBeNull();
+    expect(lireCodeLien('pas bon')).toBeNull();
+  });
+});
+
+describe('datesDeSerie', () => {
+  it('garde 22 h a Montreal quand l heure change', () => {
+    /* 25 octobre 2026, 22 h a Montreal (heure d'ete, UTC-4) ; le 1er
+       novembre, c'est l'heure normale (UTC-5). */
+    const d = datesDeSerie('2026-10-26T02:00:00.000Z', 2, 7);
+    expect(d).toEqual(['2026-11-02T03:00:00.000Z', '2026-11-09T03:00:00.000Z']);
+  });
+  it('rien pour une date illisible, au plus 52 dates', () => {
+    expect(datesDeSerie('demain', 3, 7)).toEqual([]);
+    expect(datesDeSerie('2027-01-10T03:00:00Z', 80, 1)).toHaveLength(52);
+  });
+});
+
 describe('corpsSessionBillets', () => {
+  it('sans courriel (vente a la porte) : Stripe le demande, et l abandon revient a la page de paiement', () => {
+    const p = corpsSessionBillets({
+      id: 'c2',
+      evenement: EV,
+      titre: 'Soiree',
+      lignes: [{ nom: 'Porte', prix: 2500, quantite: 1 }],
+      commission: 98,
+      courriel: null,
+      langue: 'en',
+      compte: 'acct_123456',
+      retour: 'https://sonaa.ca/#/billets/p/abc',
+    });
+    expect(p.has('customer_email')).toBe(false);
+    expect(p.get('cancel_url')).toBe('https://sonaa.ca/#/billets/p/abc');
+    expect(p.get('locale')).toBe('en');
+  });
   it('charge directe avec la commission de SONAA', () => {
     const p = corpsSessionBillets(
       { id: 'c1', evenement: EV, titre: 'Soiree', lignes: [{ nom: 'Prevente', prix: 2500, quantite: 2 }], commission: 196, courriel: 'a@b.ca', langue: 'fr', compte: 'acct_123456' },
@@ -146,6 +275,29 @@ describe('la porte', () => {
 });
 
 describe('export', () => {
+  it('ecrit genre, lien, infolettre, reponses et note', () => {
+    const csv = csvExport([
+      {
+        code: 'c',
+        type: 'Vestiaire',
+        genre: 'extra',
+        prix: 300,
+        nom: 'Ana',
+        courriel: 'a@b.ca',
+        lien: 'cism',
+        achete: null,
+        statut: 'valide',
+        scanne: null,
+        scanne_par: null,
+        infolettre: true,
+        reponses: 'Taille: M',
+        note: 'paye, dit "merci"',
+      },
+    ]);
+    const [tete, ligne] = csv.trim().split('\n');
+    expect(tete).toBe('code,type,genre,prix,acheteur,detenteur,courriel,source,code_promo,lien,achete,statut,scanne,scanne_par,infolettre,reponses,note');
+    expect(ligne).toBe('c,Vestiaire,extra,3.00,Ana,Ana,a@b.ca,en_ligne,,cism,,valide,,,oui,Taille: M,"paye, dit ""merci"""');
+  });
   it('neutralise les formules', () => {
     const csv = csvExport([{ code: 'c', type: 'T', prix: 2500, nom: '=SOMME(A1)', courriel: 'a@b.ca', achete: null, statut: 'valide', scanne: null, scanne_par: null }]);
     expect(csv).toContain("'=SOMME(A1)");
@@ -190,6 +342,10 @@ describe('la porte, liste partagee', () => {
   });
   it('trouve les autres billets de la commande', () => {
     expect(billetsDeLaCommande(liste, 'a'.repeat(24)).map((b) => b.code)).toEqual(['b'.repeat(24)]);
+  });
+  it('laisse les extras hors du groupe : ils se remettent en main propre', () => {
+    const avecExtra: BilletDeLaListe[] = [...liste, { code: 'e'.repeat(24), type: 'Vestiaire', nom: 'Éloïse Tremblay', statut: 'valide', scanne: null, commande: C, genre: 'extra' }];
+    expect(billetsDeLaCommande(avecExtra, 'a'.repeat(24)).map((b) => b.code)).toEqual(['b'.repeat(24)]);
   });
   it('annule une entree et compte par type', () => {
     const entre = scannerHorsReseau(liste, 'a'.repeat(24), 'P', '2027-01-01T23:00:00Z').liste;

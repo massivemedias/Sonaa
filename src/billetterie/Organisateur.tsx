@@ -2,21 +2,36 @@
  *
  * Dans l'ordre ou l'organisateur en a besoin : son profil, son compte
  * Stripe, puis ses soirees. Chaque soiree montre ses chiffres et ses liens
- * (vente, porte, code a coller dans son site, affiche QR), puis, a deplier :
- * les commandes (chercher, corriger, renvoyer, rembourser), les invites,
- * la liste d'attente, un message aux participants, le rapport, et
- * l'annulation de la soiree avec remboursement de tout le monde.
+ * (vente, liens de suivi, porte, code a coller dans son site, affiche QR),
+ * puis, a deplier : les commandes (chercher, corriger, noter, renvoyer,
+ * rembourser ou annuler), une commande ajoutee a la main, les invites, la
+ * liste d'attente, les paniers abandonnes, un message aux participants, le
+ * rapport, d'autres dates, le report et l'annulation de la soiree avec
+ * remboursement de tout le monde.
  *
  * Une adresse #/organisateur?soiree=...&titre=... ouvre une nouvelle soiree
  * deja remplie depuis la fiche du calendrier. */
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { langue, t } from '../langue/langue.ts';
-import { commission, fraisStripeEstimes, lienDeVente, lireEvenement, lireInvites, normaliser, type StatutEvenement } from '../lib/billetterie.ts';
+import {
+  commission,
+  datesDeSerie,
+  fraisStripeEstimes,
+  lienDeSuivi,
+  lienDeVente,
+  lireEvenement,
+  lireInvites,
+  normaliser,
+  type GenreType,
+  type QuestionSaisie,
+  type StatutEvenement,
+} from '../lib/billetterie.ts';
 import {
   ErreurBillets,
   annulerSoiree,
   brancherStripe,
+  commandeManuelle,
   commandes as lireCommandes,
   ecrireParticipants,
   enregistrerEvenement,
@@ -27,13 +42,17 @@ import {
   listeAttente,
   modifierCommande,
   nouvelleCle,
+  paniers as lirePaniers,
   prevenirAttente,
   rapport as lireRapport,
+  relancer,
   rembourser,
   renvoyer,
+  reporter,
   type CommandeOrganisateur,
   type EtatOrganisateur,
   type EvenementOrganisateur,
+  type Panier,
   type Rapport,
 } from '../lib/billets.ts';
 import { EVENEMENT_CONNEXION } from '../lib/porte-ecoute.ts';
@@ -176,6 +195,7 @@ interface TypeForm {
   id: string | null;
   nom: string;
   description: string;
+  genre: GenreType;
   prix: string;
   prix_libre: boolean;
   quantite: string;
@@ -189,6 +209,29 @@ interface TypeForm {
   apres: string;
   vendus: number;
 }
+
+interface QuestionForm {
+  k: string;
+  libelle: string;
+  genre: QuestionSaisie['genre'];
+  /** Les choix, separes par des virgules. */
+  choix: string;
+  obligatoire: boolean;
+}
+
+interface LienForm {
+  k: string;
+  code: string;
+  nom: string;
+  vues: number;
+}
+
+/** Le code d'un lien de suivi, tire de son nom. */
+const codeDuNom = (nom: string): string =>
+  normaliser(nom)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 30);
 
 interface CodeForm {
   k: string;
@@ -209,6 +252,7 @@ const typeVide = (): TypeForm => ({
   id: null,
   nom: '',
   description: '',
+  genre: 'billet',
   prix: '',
   prix_libre: false,
   quantite: '100',
@@ -221,6 +265,8 @@ const typeVide = (): TypeForm => ({
   apres: '',
   vendus: 0,
 });
+const questionVide = (): QuestionForm => ({ k: nouvelleCleLocale(), libelle: '', genre: 'texte', choix: '', obligatoire: false });
+const lienVide = (): LienForm => ({ k: nouvelleCleLocale(), code: '', nom: '', vues: 0 });
 const codeVide = (): CodeForm => ({ k: nouvelleCleLocale(), code: '', genre: 'pc', valeur: '', max: '', fin: '', types: [], debloque: false, utilises: 0 });
 
 function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>; fermer: (enregistre: boolean) => void }) {
@@ -236,6 +282,17 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
   const [attente, setAttente] = useState(depart.liste_attente ?? true);
   const [ventePorte, setVentePorte] = useState(depart.vente_porte ?? false);
   const [rappel, setRappel] = useState(depart.rappel ?? true);
+  const [fraisAcheteur, setFraisAcheteur] = useState(depart.frais_acheteur ?? false);
+  const [retenues, setRetenues] = useState(depart.retenues ? String(depart.retenues) : '');
+  const [publierLe, setPublierLe] = useState(versChamp(depart.publier_le));
+  const [nomsParBillet, setNomsParBillet] = useState(depart.noms_par_billet ?? false);
+  const [conditions, setConditions] = useState(depart.conditions ?? '');
+  const [infolettre, setInfolettre] = useState(depart.infolettre ?? false);
+  const [messageAchat, setMessageAchat] = useState(depart.message_achat ?? '');
+  const [questions, setQuestions] = useState<QuestionForm[]>(
+    () => depart.questions?.map((q) => ({ k: nouvelleCleLocale(), libelle: q.libelle, genre: q.genre, choix: q.choix.join(', '), obligatoire: q.obligatoire })) ?? []
+  );
+  const [liens, setLiens] = useState<LienForm[]>(() => depart.liens?.map((l) => ({ k: nouvelleCleLocale(), code: l.code, nom: l.nom, vues: l.vues })) ?? []);
   const [types, setTypes] = useState<TypeForm[]>(() => {
     const actifs = depart.types?.filter((x) => x.actif) ?? [];
     if (actifs.length === 0) return [typeVide()];
@@ -244,6 +301,7 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
       id: x.id,
       nom: x.nom,
       description: x.description ?? '',
+      genre: x.genre ?? 'billet',
       prix: (x.prix / 100).toFixed(2),
       prix_libre: x.prix_libre,
       quantite: String(x.quantite),
@@ -276,6 +334,17 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
 
   const majType = <K extends keyof TypeForm>(i: number, champ: K, v: TypeForm[K]): void => setTypes((l) => l.map((x, j) => (j === i ? { ...x, [champ]: v } : x)));
   const majCode = <K extends keyof CodeForm>(i: number, champ: K, v: CodeForm[K]): void => setCodes((l) => l.map((x, j) => (j === i ? { ...x, [champ]: v } : x)));
+  const majQuestion = <K extends keyof QuestionForm>(i: number, champ: K, v: QuestionForm[K]): void =>
+    setQuestions((l) => l.map((x, j) => (j === i ? { ...x, [champ]: v } : x)));
+  /* Le code suit le nom tant qu'on ne l'a pas change a la main. */
+  const majLien = (i: number, champ: 'code' | 'nom', v: string): void =>
+    setLiens((l) =>
+      l.map((x, j) => {
+        if (j !== i) return x;
+        if (champ === 'code') return { ...x, code: v.toLowerCase() };
+        return { ...x, nom: v, code: x.vues === 0 && (x.code === '' || x.code === codeDuNom(x.nom)) ? codeDuNom(v) : x.code };
+      })
+    );
   const rang = (k: string): number => types.findIndex((y) => y.k === k);
 
   const envoyer = async (e: FormEvent): Promise<void> => {
@@ -294,10 +363,31 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
       liste_attente: attente,
       vente_porte: ventePorte,
       rappel,
+      frais_acheteur: fraisAcheteur,
+      retenues: capacite.trim() && retenues.trim() ? Number(retenues) : 0,
+      publier_le: statut === 'brouillon' && publierLe ? depuisChamp(publierLe) : null,
+      noms_par_billet: nomsParBillet,
+      conditions,
+      infolettre,
+      message_achat: messageAchat,
+      serie: depart.serie ?? null,
+      questions: questions
+        .filter((q) => q.libelle.trim())
+        .map((q) => ({
+          libelle: q.libelle,
+          genre: q.genre,
+          choix: q.choix
+            .split(',')
+            .map((c) => c.trim())
+            .filter(Boolean),
+          obligatoire: q.obligatoire,
+        })),
+      liens: liens.filter((l) => l.code.trim() || l.nom.trim()).map((l) => ({ code: l.code.trim(), nom: l.nom })),
       types: types.map((x) => ({
         id: x.id,
         nom: x.nom,
         description: x.description,
+        genre: x.genre,
         prix: cents(x.prix),
         prix_libre: x.prix_libre,
         quantite: Number(x.quantite),
@@ -377,10 +467,22 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
           {statut === 'annule' && <option value="annule">{t.bil.statuts.annule}</option>}
         </select>
       </label>
+      {statut === 'brouillon' && (
+        <label className="bil-champ">
+          <span>{t.bil.orgPublierLe}</span>
+          <input type="datetime-local" value={publierLe} onChange={(e) => setPublierLe(e.target.value)} />
+        </label>
+      )}
       <label className="bil-champ">
         <span>{t.bil.orgCapacite}</span>
         <input type="number" min={1} max={100000} value={capacite} onChange={(e) => setCapacite(e.target.value)} />
       </label>
+      {capacite.trim() && (
+        <label className="bil-champ">
+          <span>{t.bil.orgRetenues}</span>
+          <input type="number" min={0} max={Math.max(0, Number(capacite) - 1)} value={retenues} onChange={(e) => setRetenues(e.target.value)} />
+        </label>
+      )}
       <div className="bil-large bil-cases-ligne">
         <label className="bil-case">
           <input type="checkbox" checked={attente} onChange={(e) => setAttente(e.target.checked)} />
@@ -395,11 +497,24 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
           {t.bil.orgRappel}
         </label>
       </div>
+      <fieldset className="bil-large bil-cases">
+        <legend>{t.bil.orgFrais}</legend>
+        <label>
+          <input type="radio" name="frais" checked={!fraisAcheteur} onChange={() => setFraisAcheteur(false)} />
+          {t.bil.orgFraisAbsorbes}
+        </label>
+        <label>
+          <input type="radio" name="frais" checked={fraisAcheteur} onChange={() => setFraisAcheteur(true)} />
+          {t.bil.orgFraisAcheteur}
+        </label>
+      </fieldset>
 
       <fieldset className="bil-large bil-types-form">
         <legend>{t.bil.orgTypes}</legend>
         {types.map((x, i) => {
           const c = cents(x.prix);
+          const don = x.genre === 'don';
+          const libre = don || x.prix_libre;
           return (
             <div key={x.k} className="bil-type-ligne">
               <label className="bil-champ">
@@ -407,14 +522,26 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
                 <input required maxLength={80} value={x.nom} onChange={(e) => majType(i, 'nom', e.target.value)} />
               </label>
               <label className="bil-champ">
-                <span>{x.prix_libre ? t.bil.orgTypePrixMin : t.bil.orgTypePrix}</span>
+                <span>{t.bil.orgTypeGenre}</span>
+                <select value={x.genre} disabled={x.vendus > 0} onChange={(e) => majType(i, 'genre', e.target.value as GenreType)}>
+                  {(['billet', 'extra', 'don'] as const).map((g) => (
+                    <option key={g} value={g}>
+                      {t.bil.orgGenres[g]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="bil-champ">
+                <span>{libre ? t.bil.orgTypePrixMin : t.bil.orgTypePrix}</span>
                 <input required inputMode="decimal" value={x.prix} onChange={(e) => majType(i, 'prix', e.target.value)} />
-                {c > 0 && <small>{t.bil.orgCommissionDe(argent(commission(c)))}</small>}
+                {c > 0 && !don && fraisAcheteur && !libre && <small>{t.bil.orgPrixAffiche(argent(c + commission(c)))}</small>}
+                {c > 0 && !don && !(fraisAcheteur && !libre) && <small>{t.bil.orgCommissionDe(argent(commission(c)))}</small>}
               </label>
               <label className="bil-champ">
                 <span>{t.bil.orgTypeQuantite}</span>
                 <input required type="number" min={x.vendus} max={100000} value={x.quantite} onChange={(e) => majType(i, 'quantite', e.target.value)} />
               </label>
+              {don && <p className="bil-note bil-large">{t.bil.orgDonNote}</p>}
               <details className="bil-options bil-large">
                 <summary>{t.bil.orgTypeOptions}</summary>
                 <div className="bil-grille">
@@ -430,18 +557,24 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
                     <span>{t.bil.orgTypeFin}</span>
                     <input type="datetime-local" value={x.fin_vente} onChange={(e) => majType(i, 'fin_vente', e.target.value)} />
                   </label>
-                  <label className="bil-champ">
-                    <span>{t.bil.orgTypePlaces}</span>
-                    <input type="number" min={1} max={10} value={x.places} onChange={(e) => majType(i, 'places', e.target.value)} />
-                  </label>
-                  <label className="bil-champ">
-                    <span>{t.bil.orgTypeMin}</span>
-                    <input type="number" min={1} max={10} value={x.min} onChange={(e) => majType(i, 'min', e.target.value)} />
-                  </label>
-                  <label className="bil-champ">
-                    <span>{t.bil.orgTypeMax}</span>
-                    <input type="number" min={1} max={10} value={x.max} onChange={(e) => majType(i, 'max', e.target.value)} />
-                  </label>
+                  {!don && (
+                    <>
+                      {x.genre === 'billet' && (
+                        <label className="bil-champ">
+                          <span>{t.bil.orgTypePlaces}</span>
+                          <input type="number" min={1} max={10} value={x.places} onChange={(e) => majType(i, 'places', e.target.value)} />
+                        </label>
+                      )}
+                      <label className="bil-champ">
+                        <span>{t.bil.orgTypeMin}</span>
+                        <input type="number" min={1} max={10} value={x.min} onChange={(e) => majType(i, 'min', e.target.value)} />
+                      </label>
+                      <label className="bil-champ">
+                        <span>{t.bil.orgTypeMax}</span>
+                        <input type="number" min={1} max={10} value={x.max} onChange={(e) => majType(i, 'max', e.target.value)} />
+                      </label>
+                    </>
+                  )}
                   {types.length > 1 && (
                     <label className="bil-champ">
                       <span>{t.bil.orgTypeApres}</span>
@@ -457,10 +590,12 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
                       </select>
                     </label>
                   )}
-                  <label className="bil-case">
-                    <input type="checkbox" checked={x.prix_libre} onChange={(e) => majType(i, 'prix_libre', e.target.checked)} />
-                    {t.bil.orgTypePrixLibre}
-                  </label>
+                  {!don && (
+                    <label className="bil-case">
+                      <input type="checkbox" checked={x.prix_libre} onChange={(e) => majType(i, 'prix_libre', e.target.checked)} />
+                      {t.bil.orgTypePrixLibre}
+                    </label>
+                  )}
                   <label className="bil-case">
                     <input type="checkbox" checked={x.cache} onChange={(e) => majType(i, 'cache', e.target.checked)} />
                     {t.bil.orgTypeCache}
@@ -550,6 +685,91 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
         )}
       </fieldset>
 
+      <fieldset className="bil-large bil-types-form">
+        <legend>{t.bil.orgAchat}</legend>
+        <p className="bil-note">{t.bil.orgQuestions}</p>
+        {questions.map((q, i) => (
+          <div key={q.k} className="bil-type-ligne">
+            <label className="bil-champ">
+              <span>{t.bil.orgQuestionLibelle}</span>
+              <input required maxLength={200} value={q.libelle} onChange={(e) => majQuestion(i, 'libelle', e.target.value)} />
+            </label>
+            <label className="bil-champ">
+              <span>{t.bil.orgQuestionGenre}</span>
+              <select value={q.genre} onChange={(e) => majQuestion(i, 'genre', e.target.value as QuestionForm['genre'])}>
+                {(['texte', 'choix', 'case'] as const).map((g) => (
+                  <option key={g} value={g}>
+                    {t.bil.orgQuestionGenres[g]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {q.genre === 'choix' && (
+              <label className="bil-champ bil-large">
+                <span>{t.bil.orgQuestionChoix}</span>
+                <input required maxLength={800} value={q.choix} onChange={(e) => majQuestion(i, 'choix', e.target.value)} />
+              </label>
+            )}
+            <label className="bil-case">
+              <input type="checkbox" checked={q.obligatoire} onChange={(e) => majQuestion(i, 'obligatoire', e.target.checked)} />
+              {t.bil.orgQuestionObligatoire}
+            </label>
+            <button type="button" className="bil-lien" onClick={() => setQuestions((l) => l.filter((_, j) => j !== i))}>
+              {t.bil.orgTypeRetirer}
+            </button>
+          </div>
+        ))}
+        {questions.length < 8 && (
+          <button type="button" className="bil-lien" onClick={() => setQuestions((l) => [...l, questionVide()])}>
+            {t.bil.orgQuestionAjouter}
+          </button>
+        )}
+        <div className="bil-cases">
+          <label className="bil-case">
+            <input type="checkbox" checked={nomsParBillet} onChange={(e) => setNomsParBillet(e.target.checked)} />
+            {t.bil.orgNomsParBillet}
+          </label>
+          <label className="bil-case">
+            <input type="checkbox" checked={infolettre} onChange={(e) => setInfolettre(e.target.checked)} />
+            {t.bil.orgInfolettre}
+          </label>
+        </div>
+        <label className="bil-champ">
+          <span>{t.bil.orgConditions}</span>
+          <textarea rows={3} maxLength={4000} value={conditions} onChange={(e) => setConditions(e.target.value)} />
+        </label>
+        <label className="bil-champ">
+          <span>{t.bil.orgMessageAchat}</span>
+          <textarea rows={2} maxLength={1000} value={messageAchat} onChange={(e) => setMessageAchat(e.target.value)} />
+        </label>
+      </fieldset>
+
+      <fieldset className="bil-large bil-types-form">
+        <legend>{t.bil.orgLiens}</legend>
+        <p className="bil-note">{t.bil.orgLiensNote}</p>
+        {liens.map((l, i) => (
+          <div key={l.k} className="bil-type-ligne">
+            <label className="bil-champ">
+              <span>{t.bil.orgLienNom}</span>
+              <input required maxLength={80} value={l.nom} onChange={(e) => majLien(i, 'nom', e.target.value)} />
+            </label>
+            <label className="bil-champ">
+              <span>{t.bil.orgLienCode}</span>
+              <input required maxLength={30} pattern="[a-z0-9\-]{2,30}" value={l.code} onChange={(e) => majLien(i, 'code', e.target.value)} />
+              {l.vues > 0 && <small>{t.bil.orgLienVues(l.vues)}</small>}
+            </label>
+            <button type="button" className="bil-lien" onClick={() => setLiens((x) => x.filter((_, j) => j !== i))}>
+              {t.bil.orgTypeRetirer}
+            </button>
+          </div>
+        ))}
+        {liens.length < 50 && (
+          <button type="button" className="bil-lien" onClick={() => setLiens((x) => [...x, lienVide()])}>
+            {t.bil.orgLienAjouter}
+          </button>
+        )}
+      </fieldset>
+
       <p className="bil-actions bil-large">
         <button type="submit" className="bil-bouton" disabled={envoi}>
           {t.bil.orgSauver}
@@ -584,7 +804,7 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
   const [liste, setListe] = useState<CommandeOrganisateur[] | null | 'echec'>(null);
   const [q, setQ] = useState('');
   const [msg, setMsg] = useState('');
-  const [edition, setEdition] = useState<{ id: string; nom: string; courriel: string } | null>(null);
+  const [edition, setEdition] = useState<{ id: string; nom: string; courriel: string; note: string } | null>(null);
   const [confirmer, setConfirmer] = useState<string | null>(null);
 
   const charger = useCallback(() => {
@@ -597,7 +817,7 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
     const mots = normaliser(q).split(' ').filter(Boolean);
     if (mots.length === 0) return liste;
     return liste.filter((c) => {
-      const foin = normaliser(`${c.nom} ${c.courriel ?? ''} ${c.billets.map((b) => `${b.code} ${b.detenteur}`).join(' ')}`);
+      const foin = normaliser(`${c.nom} ${c.courriel ?? ''} ${c.note ?? ''} ${c.lien ?? ''} ${c.billets.map((b) => `${b.code} ${b.detenteur}`).join(' ')}`);
       return mots.every((m) => foin.includes(m));
     });
   }, [liste, q]);
@@ -635,18 +855,39 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
             <p className="bil-commande-tete">
               <strong>{c.nom}</strong> {c.courriel && <span>{c.courriel}</span>}
               <span className="bil-note">
-                {dateLongue(c.payee ?? c.cree)} · {t.bil.orgSources[c.source]} · {argent(c.montant)}
+                {dateLongue(c.payee ?? c.cree)} · {t.bil.orgSources[c.source]}
+                {c.carte && c.source === 'porte' ? ` ${t.bil.orgCarte}` : ''} · {argent(c.montant)}
+                {c.dons > 0 ? ` · ${t.bil.orgDons} ${argent(c.dons)}` : ''}
                 {c.code_promo ? ` · ${c.code_promo}` : ''}
+                {c.lien ? ` · ${t.bil.orgViaLien(c.lien)}` : ''}
+                {c.infolettre ? ` · ${t.bil.orgInfolettreOui}` : ''}
                 {c.statut === 'remboursee' ? ` · ${t.bil.orgRemboursee}` : c.rembourse > 0 ? ` · ${t.bil.orgRembourseEnPartie(argent(c.rembourse))}` : ''}
               </span>
             </p>
+            {c.reponses && c.reponses.length > 0 && (
+              <dl className="bil-reponses">
+                {c.reponses.map((x, i) => (
+                  <div key={i}>
+                    <dt>{x.q}</dt>
+                    <dd>{x.r || '·'}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {c.note && edition?.id !== c.id && (
+              <p className="bil-note">
+                {t.bil.orgNote} : {c.note}
+              </p>
+            )}
             <ul className="bil-commande-billets">
               {c.billets.map((b) => (
                 <li key={b.code}>
                   <span>
-                    {b.type} · {b.detenteur} · {b.code.slice(-6)} · {b.statut === 'valide' ? (b.scanne ? t.bil.porteEntreA(heure(b.scanne)) : t.bil.orgValide) : t.bil.orgStatutsBillet[b.statut]}
+                    {b.type}
+                    {b.genre === 'extra' ? ` (${t.bil.porteExtra})` : ''} · {b.detenteur} · {b.code.slice(-6)} ·{' '}
+                    {b.statut === 'valide' ? (b.scanne ? t.bil.porteEntreA(heure(b.scanne)) : t.bil.orgValide) : t.bil.orgStatutsBillet[b.statut]}
                   </span>
-                  {c.source === 'en_ligne' && b.statut === 'valide' && !b.scanne && b.prix > 0 && c.statut !== 'remboursee' && (
+                  {c.carte && b.statut === 'valide' && !b.scanne && b.prix > 0 && c.statut !== 'remboursee' && (
                     <button type="button" className="bil-lien" onClick={() => void agir(() => rembourser(ev.id, c.id, b.code), t.bil.orgRembourseFait)}>
                       {t.bil.orgRembourserBillet(argent(b.prix))}
                     </button>
@@ -659,7 +900,7 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
                 className="bil-champs"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void agir(() => modifierCommande(c.id, edition.nom, edition.courriel.trim() || null), t.bil.orgEnregistre).then(() => setEdition(null));
+                  void agir(() => modifierCommande(c.id, edition.nom, edition.courriel.trim() || null, edition.note), t.bil.orgEnregistre).then(() => setEdition(null));
                 }}
               >
                 <label>
@@ -670,6 +911,10 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
                   <span>{t.bil.courriel}</span>
                   <input type="email" maxLength={200} value={edition.courriel} onChange={(e) => setEdition({ ...edition, courriel: e.target.value })} />
                 </label>
+                <label>
+                  <span>{t.bil.orgNote}</span>
+                  <textarea rows={2} maxLength={1000} value={edition.note} onChange={(e) => setEdition({ ...edition, note: e.target.value })} />
+                </label>
                 <button type="submit" className="bil-bouton-discret">
                   {t.bil.orgEnregistrer}
                 </button>
@@ -679,7 +924,7 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
               </form>
             ) : (
               <p className="bil-actions">
-                <button type="button" className="bil-lien" onClick={() => setEdition({ id: c.id, nom: c.nom, courriel: c.courriel ?? '' })}>
+                <button type="button" className="bil-lien" onClick={() => setEdition({ id: c.id, nom: c.nom, courriel: c.courriel ?? '', note: c.note ?? '' })}>
                   {t.bil.orgModifier}
                 </button>
                 {c.courriel && c.statut !== 'remboursee' && (
@@ -687,7 +932,9 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
                     {t.bil.orgRenvoyer}
                   </button>
                 )}
-                {c.source === 'en_ligne' && c.statut !== 'remboursee' && c.montant - c.rembourse > 0 &&
+                {c.carte &&
+                  c.statut !== 'remboursee' &&
+                  c.montant - c.rembourse > 0 &&
                   (confirmer === c.id ? (
                     <button type="button" className="bil-bouton-discret" onClick={() => void agir(() => rembourser(ev.id, c.id, null), t.bil.orgRembourseFait)}>
                       {t.bil.orgRembourserConfirmer(argent(c.montant - c.rembourse))}
@@ -695,6 +942,20 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
                   ) : (
                     <button type="button" className="bil-lien" onClick={() => setConfirmer(c.id)}>
                       {t.bil.orgRembourser}
+                    </button>
+                  ))}
+                {/* Sans carte (invites, porte, a la main) : rien a rembourser
+                    par SONAA, on annule les billets. */}
+                {!c.carte &&
+                  c.statut !== 'remboursee' &&
+                  c.billets.some((b) => b.statut === 'valide') &&
+                  (confirmer === c.id ? (
+                    <button type="button" className="bil-bouton-discret" onClick={() => void agir(() => rembourser(ev.id, c.id, null), t.bil.orgAnnuleFait)}>
+                      {t.bil.orgAnnulerCommandeConfirmer}
+                    </button>
+                  ) : (
+                    <button type="button" className="bil-lien" onClick={() => setConfirmer(c.id)}>
+                      {t.bil.orgAnnulerCommande}
                     </button>
                   ))}
               </p>
@@ -747,7 +1008,7 @@ function Invites({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () =
 }
 
 function Attente({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
-  const [liste, setListe] = useState<{ nom: string; courriel: string; cree: string; prevenu: string | null }[] | null>(null);
+  const [liste, setListe] = useState<{ nom: string; courriel: string; cree: string; prevenu: string | null; motif: 'complet' | 'ouverture' }[] | null>(null);
   const [msg, setMsg] = useState('');
   const charger = useCallback(() => {
     listeAttente(ev.id).then(setListe, () => setListe([]));
@@ -764,6 +1025,7 @@ function Attente({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () =
           {liste.map((x) => (
             <li key={x.courriel}>
               {x.nom} · {x.courriel}
+              {x.motif === 'ouverture' ? ` · ${t.bil.orgAttenteOuverture}` : ''}
               {x.prevenu ? ` · ${t.bil.orgAttentePrevenu(dateLongue(x.prevenu))}` : ''}
             </li>
           ))}
@@ -869,7 +1131,10 @@ function RapportVue({ ev }: { ev: EvenementOrganisateur }) {
         <tbody>
           {r.types.map((x) => (
             <tr key={x.nom}>
-              <th scope="row">{x.nom}</th>
+              <th scope="row">
+                {x.nom}
+                {x.genre === 'extra' ? ` (${t.bil.porteExtra})` : x.genre === 'don' ? ` (${t.bil.orgDons})` : ''}
+              </th>
               <td>
                 {x.billets} / {x.quantite}
               </td>
@@ -898,6 +1163,31 @@ function RapportVue({ ev }: { ev: EvenementOrganisateur }) {
           )}
         </tbody>
       </table>
+      {r.liens.length > 0 && (
+        <table>
+          <caption>{t.bil.orgRapportLiens}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t.bil.orgLienNom}</th>
+              <th scope="col">{t.bil.orgRapportVues}</th>
+              <th scope="col">{t.bil.orgCommandes}</th>
+              <th scope="col">{t.bil.orgVendus}</th>
+              <th scope="col">{t.bil.orgBrut}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.liens.map((x) => (
+              <tr key={x.code}>
+                <th scope="row">{x.nom}</th>
+                <td>{x.vues}</td>
+                <td>{x.commandes}</td>
+                <td>{x.billets}</td>
+                <td>{argent(x.montant)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
       {r.codes.length > 0 && (
         <table>
           <caption>{t.bil.orgCodes}</caption>
@@ -941,6 +1231,291 @@ function RapportVue({ ev }: { ev: EvenementOrganisateur }) {
           ))}
         </figure>
       )}
+    </div>
+  );
+}
+
+function Manuelle({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  const types = ev.types.filter((x) => x.actif && x.genre !== 'don');
+  const [type, setType] = useState(types[0]?.id ?? '');
+  const [quantite, setQuantite] = useState(1);
+  const [nom, setNom] = useState('');
+  const [courriel, setCourriel] = useState('');
+  const [montant, setMontant] = useState('');
+  const [envoyer, setEnvoyer] = useState(true);
+  const [msg, setMsg] = useState('');
+  const [envoi, setEnvoi] = useState(false);
+  const ajouter = async (e: FormEvent): Promise<void> => {
+    e.preventDefault();
+    if (envoi || !type) return;
+    setEnvoi(true);
+    try {
+      const c = courriel.trim();
+      const r = await commandeManuelle({ evenement: ev.id, type, quantite, nom, courriel: c || null, montant: cents(montant), langue, envoyer: envoyer && Boolean(c) });
+      setMsg(t.bil.orgManuelleFaite(r.billets));
+      setNom('');
+      setCourriel('');
+      setMontant('');
+      setQuantite(1);
+      recharger();
+    } catch (x) {
+      setMsg(erreurLue(x));
+    }
+    setEnvoi(false);
+  };
+  return (
+    <form className="bil-grille" onSubmit={(e) => void ajouter(e)}>
+      <p className="bil-note bil-large">{t.bil.orgManuelleNote}</p>
+      <label className="bil-champ">
+        <span>{t.bil.porteVenteType}</span>
+        <select required value={type} onChange={(e) => setType(e.target.value)}>
+          {types.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.nom}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="bil-champ">
+        <span>{t.bil.porteVenteQuantite}</span>
+        <select value={quantite} onChange={(e) => setQuantite(Number(e.target.value))}>
+          {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="bil-champ">
+        <span>{t.bil.nom}</span>
+        <input required maxLength={120} value={nom} onChange={(e) => setNom(e.target.value)} />
+      </label>
+      <label className="bil-champ">
+        <span>{t.bil.courriel}</span>
+        <input type="email" maxLength={200} value={courriel} onChange={(e) => setCourriel(e.target.value)} />
+      </label>
+      <label className="bil-champ">
+        <span>{t.bil.orgManuelleMontant}</span>
+        <input inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} />
+      </label>
+      <label className="bil-case">
+        <input type="checkbox" checked={envoyer} disabled={!courriel.trim()} onChange={(e) => setEnvoyer(e.target.checked)} />
+        {t.bil.orgManuelleEnvoyer}
+      </label>
+      <p className="bil-actions bil-large">
+        <button type="submit" className="bil-bouton-discret" disabled={envoi || !type}>
+          {t.bil.orgManuelleAjouter}
+        </button>
+        {msg && <span role="status">{msg}</span>}
+      </p>
+    </form>
+  );
+}
+
+function Paniers({ ev }: { ev: EvenementOrganisateur }) {
+  const [liste, setListe] = useState<Panier[] | null | 'echec'>(null);
+  const [msg, setMsg] = useState('');
+  const charger = useCallback(() => {
+    lirePaniers(ev.id).then(setListe, () => setListe('echec'));
+  }, [ev.id]);
+  useEffect(charger, [charger]);
+  if (liste === null) return <p className="bil-note">{t.chargement}</p>;
+  if (liste === 'echec') return <p className="bil-note">{t.bil.chargementEchoue}</p>;
+  return (
+    <div>
+      <p className="bil-note">{t.bil.orgPaniersNote}</p>
+      {liste.length === 0 && <p className="bil-note">{t.bil.porteAucun}</p>}
+      <ul className="bil-personnes">
+        {liste.map((x) => (
+          <li key={x.id}>
+            <span className="bil-personne-nom">
+              {x.nom} · {x.courriel}
+            </span>
+            <span className="bil-note">
+              {dateLongue(x.cree)} · {argent(x.montant)} · {x.lignes.map((l) => `${l.quantite} × ${l.nom}`).join(', ')}
+            </span>
+            {x.relance ? (
+              <span className="bil-personne-etat">{t.bil.orgRelance(dateLongue(x.relance))}</span>
+            ) : (
+              <button
+                type="button"
+                className="bil-bouton-discret"
+                onClick={() =>
+                  void relancer(x.id).then(
+                    () => {
+                      setMsg(t.bil.orgRelanceFaite);
+                      charger();
+                    },
+                    (e: unknown) => setMsg(erreurLue(e))
+                  )
+                }
+              >
+                {t.bil.orgRelancer}
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      {msg && (
+        <p className="bil-note" role="status">
+          {msg}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Reporter({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  const [debut, setDebut] = useState('');
+  const [msg, setMsg] = useState('');
+  const [envoi, setEnvoi] = useState(false);
+  const lancer = async (e: FormEvent): Promise<void> => {
+    e.preventDefault();
+    if (envoi || !debut) return;
+    setEnvoi(true);
+    try {
+      const r = await reporter(ev.id, depuisChamp(debut));
+      setMsg(t.bil.orgReporterFait(r.prevenus));
+      setDebut('');
+      recharger();
+    } catch (x) {
+      setMsg(erreurLue(x));
+    }
+    setEnvoi(false);
+  };
+  return (
+    <form className="bil-grille" onSubmit={(e) => void lancer(e)}>
+      <p className="bil-note bil-large">{t.bil.orgReporterNote}</p>
+      <label className="bil-champ">
+        <span>{t.bil.orgReporterNouvelle}</span>
+        <input type="datetime-local" required value={debut} onChange={(e) => setDebut(e.target.value)} />
+      </label>
+      <p className="bil-actions bil-large">
+        <button type="submit" className="bil-bouton-discret" disabled={envoi || ev.statut === 'annule'}>
+          {t.bil.orgReporter}
+        </button>
+        {msg && <span role="status">{msg}</span>}
+      </p>
+    </form>
+  );
+}
+
+/** La meme soiree a une autre date : memes billets, memes codes, memes
+    liens, en brouillon. Les dates de vente et la fin des codes suivent le
+    meme ecart que la soiree. */
+function corpsDeLaDate(ev: EvenementOrganisateur, debut: string): unknown {
+  const ecart = Date.parse(debut) - Date.parse(ev.debut);
+  const decaler = (iso: string | null): string | null => (iso ? new Date(Date.parse(iso) + ecart).toISOString() : null);
+  const actifs = ev.types.filter((x) => x.actif);
+  const rang = (id: string | null): number => (id ? actifs.findIndex((y) => y.id === id) : -1);
+  return {
+    id: null,
+    soiree_id: null,
+    titre: ev.titre,
+    ville: ev.ville,
+    lieu: ev.lieu,
+    adresse: ev.adresse,
+    debut,
+    description: ev.description,
+    statut: 'brouillon',
+    capacite: ev.capacite,
+    liste_attente: ev.liste_attente,
+    vente_porte: ev.vente_porte,
+    rappel: ev.rappel,
+    questions: ev.questions,
+    noms_par_billet: ev.noms_par_billet,
+    conditions: ev.conditions,
+    infolettre: ev.infolettre,
+    message_achat: ev.message_achat,
+    frais_acheteur: ev.frais_acheteur,
+    retenues: ev.retenues,
+    publier_le: null,
+    serie: ev.serie ?? ev.id,
+    types: actifs.map((x) => ({
+      id: null,
+      nom: x.nom,
+      description: x.description,
+      genre: x.genre,
+      prix: x.prix,
+      prix_libre: x.prix_libre,
+      quantite: x.quantite,
+      places: x.places,
+      min: x.min,
+      max: x.max,
+      debut_vente: decaler(x.debut_vente),
+      fin_vente: decaler(x.fin_vente),
+      cache: x.cache,
+      apres: rang(x.apres) >= 0 ? rang(x.apres) : null,
+    })),
+    codes: ev.codes.map((c) => ({
+      code: c.code,
+      rabais_pc: c.rabais_pc,
+      rabais_fixe: c.rabais_fixe,
+      max: c.max,
+      fin: decaler(c.fin),
+      types: (c.types ?? []).map(rang).filter((r) => r >= 0),
+      debloque: c.debloque,
+    })),
+    liens: ev.liens.map((l) => ({ code: l.code, nom: l.nom })),
+  };
+}
+
+const FREQUENCES = ['1', '7', '14', '28'] as const;
+
+function Serie({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  const [combien, setCombien] = useState(3);
+  const [jours, setJours] = useState<(typeof FREQUENCES)[number]>('7');
+  const [msg, setMsg] = useState('');
+  const [envoi, setEnvoi] = useState(false);
+  const creer = async (): Promise<void> => {
+    if (envoi) return;
+    setEnvoi(true);
+    setMsg('');
+    let faites = 0;
+    try {
+      for (const d of datesDeSerie(ev.debut, combien, Number(jours))) {
+        const lu = lireEvenement(corpsDeLaDate(ev, d));
+        if (typeof lu === 'string') throw new ErreurBillets(lu, 400);
+        await enregistrerEvenement(lu);
+        faites += 1;
+      }
+      setMsg(t.bil.orgSerieFaite(faites));
+    } catch (x) {
+      const raison = x instanceof ErreurBillets ? t.bil.orgErreur(t.bil.orgChamps[x.code] ?? x.code) : t.bil.erreurAutre;
+      setMsg(faites > 0 ? `${t.bil.orgSerieFaite(faites)} ${raison}` : raison);
+    }
+    setEnvoi(false);
+    if (faites > 0) recharger();
+  };
+  return (
+    <div className="bil-grille">
+      <p className="bil-note bil-large">{t.bil.orgSerieNote}</p>
+      <label className="bil-champ">
+        <span>{t.bil.orgSerieCombien}</span>
+        <select value={combien} onChange={(e) => setCombien(Number(e.target.value))}>
+          {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="bil-champ">
+        <span>{t.bil.orgSerieFrequence}</span>
+        <select value={jours} onChange={(e) => setJours(e.target.value as (typeof FREQUENCES)[number])}>
+          {FREQUENCES.map((f) => (
+            <option key={f} value={f}>
+              {t.bil.orgSerieFrequences[f]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="bil-actions bil-large">
+        <button type="button" className="bil-bouton-discret" disabled={envoi} onClick={() => void creer()}>
+          {t.bil.orgSerieCreer(combien)}
+        </button>
+        {msg && <span role="status">{msg}</span>}
+      </p>
     </div>
   );
 }
@@ -1008,6 +1583,9 @@ function Soiree({ ev, modifier, dupliquer, recharger }: { ev: EvenementOrganisat
   ];
   if (ev.invites > 0) chiffres.push([t.bil.orgInvites, String(ev.invites)]);
   if (ev.porte > 0) chiffres.push([t.bil.orgPorte, `${ev.porte} · ${argent(ev.porte_montant)}`]);
+  if (ev.manuel > 0) chiffres.push([t.bil.orgManuel, `${ev.manuel} · ${argent(ev.manuel_montant)}`]);
+  if (ev.extras > 0) chiffres.push([t.bil.orgExtras, String(ev.extras)]);
+  if (ev.dons > 0) chiffres.push([t.bil.orgDons, argent(ev.dons)]);
   if (ev.attente > 0) chiffres.push([t.bil.orgAttente, String(ev.attente)]);
   return (
     <li className="bil-soiree">
@@ -1015,6 +1593,8 @@ function Soiree({ ev, modifier, dupliquer, recharger }: { ev: EvenementOrganisat
         <h3>{ev.titre}</h3>
         <p className="bil-note">
           {dateLongue(ev.debut)} · {ev.lieu} · {t.bil.statuts[ev.statut]}
+          {ev.statut === 'brouillon' && ev.publier_le ? `, ${t.bil.orgProgramme(dateLongue(ev.publier_le))}` : ''}
+          {ev.reporte_de ? ` · ${t.bil.orgReporteeDe(dateLongue(ev.reporte_de))}` : ''}
         </p>
       </header>
       <dl className="bil-chiffres">
@@ -1031,6 +1611,17 @@ function Soiree({ ev, modifier, dupliquer, recharger }: { ev: EvenementOrganisat
           {t.bil.orgAffiche}
         </button>
       </p>
+      {ev.liens.map((l) => {
+        const suivi = lienDeSuivi(ev.id, l.code, SITE);
+        return (
+          <p key={l.code} className="bil-ligne-lien">
+            <span>
+              {l.nom} · {t.bil.orgLienVues(l.vues)}
+            </span>{' '}
+            <a href={suivi}>{suivi}</a> <Copier texte={suivi} />
+          </p>
+        );
+      })}
       <p className="bil-ligne-lien">
         <span>{t.bil.orgLienPorte}</span> <a href={porte}>{porte}</a> <Copier texte={porte} />
       </p>
@@ -1053,10 +1644,14 @@ function Soiree({ ev, modifier, dupliquer, recharger }: { ev: EvenementOrganisat
         </button>
       </p>
       <Panneau titre={t.bil.orgCommandes}>{() => <Commandes ev={ev} recharger={recharger} />}</Panneau>
+      <Panneau titre={t.bil.orgManuelleTitre}>{() => <Manuelle ev={ev} recharger={recharger} />}</Panneau>
       <Panneau titre={t.bil.orgInvitesTitre}>{() => <Invites ev={ev} recharger={recharger} />}</Panneau>
       {(ev.liste_attente || ev.attente > 0) && <Panneau titre={t.bil.orgAttenteTitre(ev.attente)}>{() => <Attente ev={ev} recharger={recharger} />}</Panneau>}
+      {ev.paniers > 0 && <Panneau titre={t.bil.orgPaniersTitre(ev.paniers)}>{() => <Paniers ev={ev} />}</Panneau>}
       <Panneau titre={t.bil.orgMessageTitre}>{() => <Message ev={ev} />}</Panneau>
       <Panneau titre={t.bil.orgRapport}>{() => <RapportVue ev={ev} />}</Panneau>
+      <Panneau titre={t.bil.orgSerieTitre}>{() => <Serie ev={ev} recharger={recharger} />}</Panneau>
+      {ev.statut !== 'annule' && <Panneau titre={t.bil.orgReporterTitre}>{() => <Reporter ev={ev} recharger={recharger} />}</Panneau>}
       <Panneau titre={t.bil.orgAnnulerTitre}>{() => <Annuler ev={ev} recharger={recharger} />}</Panneau>
     </li>
   );
@@ -1087,6 +1682,14 @@ function copie(ev: EvenementOrganisateur): Partial<EvenementOrganisateur> {
     liste_attente: ev.liste_attente,
     vente_porte: ev.vente_porte,
     rappel: ev.rappel,
+    questions: ev.questions,
+    noms_par_billet: ev.noms_par_billet,
+    conditions: ev.conditions,
+    infolettre: ev.infolettre,
+    message_achat: ev.message_achat,
+    frais_acheteur: ev.frais_acheteur,
+    retenues: ev.retenues,
+    liens: ev.liens.map((l) => ({ ...l, vues: 0 })),
     statut: 'brouillon',
     types: ev.types.filter((x) => x.actif).map((x) => ({ ...x, id: `copie-${x.id}`, vendus: 0, apres: x.apres ? `copie-${x.apres}` : null })),
     codes: ev.codes.map((c) => ({ ...c, utilises: 0, types: c.types?.map((k) => `copie-${k}`) ?? null })),

@@ -19,10 +19,17 @@
  * LA LISTE se cherche par nom ou par la fin du code, pour la personne qui
  * a perdu son telephone ; les billets d'une meme commande entrent ensemble.
  *
- * VENDRE : la vente a la porte, quand l'organisateur l'a ouverte. Le
- * portier encaisse lui-meme (comptant ou son terminal) ; SONAA ne prend
- * rien sur cette vente. L'acheteur peut aussi payer en ligne sur son
- * telephone : le code QR de la page de vente est la. */
+ * LES EXTRAS (vestiaire, t-shirt) ont leur code : le scan dit « extra a
+ * remettre », ils ne comptent pas dans les entrees et n'entrent jamais en
+ * groupe avec les billets de la commande.
+ *
+ * VENDRE : la vente a la porte, quand l'organisateur l'a ouverte. Comptant
+ * (ou le terminal de l'organisateur) : le portier encaisse lui-meme et SONAA
+ * ne prend rien. Carte, sans terminal : la porte compose la vente, un code
+ * QR s'affiche, l'acheteur paie sur son telephone au compte Stripe de
+ * l'organisateur ; la porte voit le paiement arriver, et les billets sont
+ * deja entres. L'acheteur peut aussi acheter seul en ligne : le code QR de
+ * la page de vente est la. */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '../langue/langue.ts';
@@ -39,7 +46,19 @@ import {
   type BilletDeLaListe,
   type Resultat,
 } from '../lib/billetterie.ts';
-import { ErreurBillets, annulerEnLigne, garderPorte, listePorte, porteGardee, scannerEnLigne, vendreALaPorte, type PorteGardee, type ReponseScan } from '../lib/billets.ts';
+import {
+  ErreurBillets,
+  annulerEnLigne,
+  etatVenteParCarte,
+  garderPorte,
+  listePorte,
+  porteGardee,
+  scannerEnLigne,
+  vendreALaPorte,
+  vendreParCarte,
+  type PorteGardee,
+  type ReponseScan,
+} from '../lib/billets.ts';
 import { lireQR } from '../lib/qr-lecture.ts';
 import { CodeQR, argent, heure } from './commun.tsx';
 
@@ -295,16 +314,32 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
       }
       if (base) {
         noterReponse(code, base);
+        const genre = base.genre ?? b?.genre;
         const billet: BilletDeLaListe | null = base.type
-          ? { ...(b ?? {}), code, type: base.type, nom: base.nom ?? '', statut: base.resultat === 'annule' ? 'annule' : 'valide', scanne: base.scanne, par: base.par }
+          ? {
+              ...(b ?? {}),
+              code,
+              type: base.type,
+              nom: base.nom ?? '',
+              statut: base.resultat === 'annule' ? 'annule' : 'valide',
+              scanne: base.scanne,
+              par: base.par,
+              ...(genre ? { genre } : {}),
+            }
           : b;
         const apres = pRef.current.liste?.billets ?? [];
-        montrer({ issue: base.resultat, billet, autres: base.resultat === 'entre' ? billetsDeLaCommande(apres, code).length : 0, groupe: 0 });
+        const autres = base.resultat === 'entre' && billet?.genre !== 'extra' ? billetsDeLaCommande(apres, code).length : 0;
+        montrer({ issue: base.resultat, billet, autres, groupe: 0 });
         if (!b && base.resultat === 'entre') void charger();
         return;
       }
       const local = scannerHorsReseau(liste, code, x.portier, quand);
-      montrer({ issue: local.resultat, billet: local.billet, autres: local.resultat === 'entre' ? billetsDeLaCommande(local.liste, code).length : 0, groupe: 0 });
+      montrer({
+        issue: local.resultat,
+        billet: local.billet,
+        autres: local.resultat === 'entre' && local.billet?.genre !== 'extra' ? billetsDeLaCommande(local.liste, code).length : 0,
+        groupe: 0,
+      });
       if (local.resultat !== 'entre') return;
       changer((y) => ({ ...y, liste: y.liste ? { ...y.liste, billets: local.liste } : y.liste, enAttente: [...y.enAttente, { code, quand, action: 'entre' }] }));
       void vider();
@@ -429,9 +464,21 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
 
   const liste = p.liste;
   const billets = liste?.billets ?? [];
-  const valides = billets.filter((b) => b.statut === 'valide');
+  /* Le compteur ne compte que les entrees : un extra remis n'en est pas une. */
+  const valides = billets.filter((b) => b.statut === 'valide' && b.genre !== 'extra');
   const entres = valides.filter((b) => b.scanne).length;
-  const typesConnus = [...new Set(valides.map((b) => b.type))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const extraVu = verdict?.billet?.genre === 'extra';
+  const motVerdict = (v: Verdict): string =>
+    v.groupe > 1
+      ? t.bil.porteGroupeEntre(v.groupe)
+      : v.issue === 'porte'
+        ? t.bil.porteMauvaisePorte
+        : extraVu && v.issue === 'entre'
+          ? t.bil.porteExtraRemis
+          : extraVu && v.issue === 'deja'
+            ? t.bil.porteExtraDeja
+            : t.bil.porteResultats[v.issue];
+  const typesConnus = [...new Set(billets.filter((b) => b.statut === 'valide').map((b) => b.type))].sort((a, b) => a.localeCompare(b, 'fr'));
 
   return (
     <article className="bil-porte">
@@ -458,7 +505,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
 
       {verdict && onglet !== 'vente' && (
         <div className={`bil-verdict bil-verdict-${verdict.issue}`} role="status" aria-live="assertive">
-          <strong>{verdict.groupe > 1 ? t.bil.porteGroupeEntre(verdict.groupe) : verdict.issue === 'porte' ? t.bil.porteMauvaisePorte : t.bil.porteResultats[verdict.issue]}</strong>
+          <strong>{motVerdict(verdict)}</strong>
           {verdict.billet && (
             <span>
               {verdict.billet.type} · {verdict.billet.nom}
@@ -602,6 +649,7 @@ function ListeDeLaPorte({ billets, entrer, annuler, titre }: { billets: readonly
             <span className="bil-personne-nom">{b.nom}</span>
             <span className="bil-note">
               {b.type} · {b.code.slice(-6)}
+              {b.genre === 'extra' ? ` · ${t.bil.porteExtra}` : ''}
               {b.source === 'invite' ? ` · ${t.bil.porteInvite}` : ''}
             </span>
             <span className="bil-personne-etat">{b.statut !== 'valide' ? t.bil.porteResultats.annule : b.scanne ? t.bil.porteEntreA(heure(b.scanne)) : ''}</span>
@@ -654,6 +702,16 @@ function ListeDeLaPorte({ billets, entrer, annuler, titre }: { billets: readonly
   );
 }
 
+/* Une vente par carte en cours : le code QR a faire scanner, puis ce que
+   la base en dit, toutes les trois secondes. */
+interface VenteCarte {
+  readonly commande: string;
+  readonly montant: number;
+  readonly lien: string;
+  readonly statut: 'ouverte' | 'payee' | 'expiree' | 'remboursee';
+  readonly billets: number;
+}
+
 function VenteALaPorte({
   evenement,
   cle,
@@ -673,27 +731,92 @@ function VenteALaPorte({
   const [type, setType] = useState('');
   const [quantite, setQuantite] = useState(1);
   const [nom, setNom] = useState('');
+  const [mode, setMode] = useState<'comptant' | 'carte'>('comptant');
   const [envoi, setEnvoi] = useState(false);
   const [recu, setRecu] = useState<{ montant: number; billets: number } | null>(null);
+  const [carte, setCarte] = useState<VenteCarte | null>(null);
   const [erreur, setErreur] = useState('');
   const choisi = types.find((x) => x.id === type) ?? null;
   const lienAchat = lienDeVente(evenement);
+  const parCarte = mode === 'carte' && liste?.carte === true;
+  const prixDe = (x: (typeof types)[number]): number => (parCarte ? (x.carte ?? x.prix) : x.prix);
+  const apresRef = useRef(apres);
+  apresRef.current = apres;
+
+  /* Le paiement sur le telephone de l'acheteur : la porte demande ou il en
+     est tant que la vente est ouverte. Payee, les billets sont deja entres. */
+  const commandeCarte = carte?.statut === 'ouverte' ? carte.commande : null;
+  useEffect(() => {
+    if (!commandeCarte) return;
+    let actif = true;
+    const minuteur = window.setInterval(() => {
+      if (!navigator.onLine) return;
+      etatVenteParCarte(evenement, cle, commandeCarte).then(
+        (r) => {
+          if (!actif || r.statut === 'ouverte') return;
+          setCarte((c) => (c && c.commande === commandeCarte ? { ...c, statut: r.statut, billets: r.billets } : c));
+          if (r.statut === 'payee') apresRef.current();
+        },
+        () => undefined
+      );
+    }, 3000);
+    return () => {
+      actif = false;
+      window.clearInterval(minuteur);
+    };
+  }, [evenement, cle, commandeCarte]);
 
   const vendre = async (): Promise<void> => {
     if (!choisi || envoi) return;
     setEnvoi(true);
     setErreur('');
+    setRecu(null);
     try {
-      const r = await vendreALaPorte({ evenement, cle, type: choisi.id, quantite, nom, portier });
-      setRecu(r);
+      if (parCarte) {
+        const r = await vendreParCarte({ evenement, cle, type: choisi.id, quantite, nom, portier });
+        setCarte({ ...r, statut: 'ouverte', billets: 0 });
+      } else {
+        const r = await vendreALaPorte({ evenement, cle, type: choisi.id, quantite, nom, portier });
+        setRecu(r);
+        apres();
+      }
       setNom('');
       setQuantite(1);
-      apres();
     } catch (x) {
       setErreur(x instanceof ErreurBillets ? (t.bil.erreurs[x.code] ?? t.bil.erreurAutre) : t.bil.erreurAutre);
     }
     setEnvoi(false);
   };
+
+  if (carte)
+    return (
+      <section className="bil-porte-vente">
+        {carte.statut === 'ouverte' && (
+          <>
+            <p className="bil-total">{t.bil.porteCarteMontrer(argent(carte.montant))}</p>
+            <div className="bil-qr-cadre">
+              <CodeQR texte={carte.lien} />
+            </div>
+            <p className="bil-note" role="status">
+              {t.bil.porteCarteAttente}
+            </p>
+          </>
+        )}
+        {carte.statut === 'payee' && (
+          <p className="bil-ok" role="status">
+            {t.bil.porteCartePayee(carte.billets)}
+          </p>
+        )}
+        {(carte.statut === 'expiree' || carte.statut === 'remboursee') && (
+          <p className="bil-alerte" role="status">
+            {t.bil.porteCarteExpiree}
+          </p>
+        )}
+        <button type="button" className={carte.statut === 'ouverte' ? 'bil-lien' : 'bil-bouton'} onClick={() => setCarte(null)}>
+          {carte.statut === 'ouverte' ? t.bil.porteCarteAbandonner : t.bil.porteNouvelleVente}
+        </button>
+      </section>
+    );
 
   return (
     <section className="bil-porte-vente">
@@ -706,12 +829,25 @@ function VenteALaPorte({
             void vendre();
           }}
         >
+          {liste.carte && (
+            <fieldset className="bil-cases bil-cases-ligne">
+              <label>
+                <input type="radio" name="mode" checked={mode === 'comptant'} onChange={() => setMode('comptant')} />
+                {t.bil.porteModeComptant}
+              </label>
+              <label>
+                <input type="radio" name="mode" checked={mode === 'carte'} onChange={() => setMode('carte')} />
+                {t.bil.porteVenteCarte}
+              </label>
+            </fieldset>
+          )}
           <fieldset className="bil-cases">
             <legend>{t.bil.porteVenteType}</legend>
             {types.map((x) => (
               <label key={x.id}>
                 <input type="radio" name="type" value={x.id} disabled={x.restant <= 0} checked={type === x.id} onChange={() => setType(x.id)} />
-                {x.nom} · {x.prix === 0 ? t.bil.gratuit : argent(x.prix)}
+                {x.nom} · {prixDe(x) === 0 ? t.bil.gratuit : argent(prixDe(x))}
+                {x.genre === 'extra' ? ` · ${t.bil.porteExtra}` : ''}
                 {x.restant <= 0 ? ` · ${t.bil.complet}` : x.restant <= 20 ? ` · ${t.bil.restant(x.restant)}` : ''}
               </label>
             ))}
@@ -730,9 +866,10 @@ function VenteALaPorte({
             <span>{t.bil.porteVenteNom}</span>
             <input maxLength={120} value={nom} onChange={(e) => setNom(e.target.value)} />
           </label>
-          {choisi && <p className="bil-total">{t.bil.porteVenteAEncaisser(argent(choisi.prix * quantite))}</p>}
-          <button type="submit" className="bil-bouton" disabled={!choisi || envoi || !enLigne}>
-            {t.bil.porteVenteValider}
+          {choisi && !parCarte && <p className="bil-total">{t.bil.porteVenteAEncaisser(argent(choisi.prix * quantite))}</p>}
+          {choisi && parCarte && <p className="bil-total">{argent(prixDe(choisi) * quantite)}</p>}
+          <button type="submit" className="bil-bouton" disabled={!choisi || envoi || !enLigne || (parCarte && prixDe(choisi) === 0)}>
+            {parCarte ? t.bil.porteVenteCarte : t.bil.porteVenteValider}
           </button>
           {!enLigne && <p className="bil-note">{t.bil.porteVenteReseau}</p>}
           {recu && (
@@ -745,7 +882,7 @@ function VenteALaPorte({
               {erreur}
             </p>
           )}
-          <p className="bil-note">{t.bil.porteVenteNote}</p>
+          <p className="bil-note">{parCarte ? t.bil.porteCarteNote : t.bil.porteVenteNote}</p>
         </form>
       )}
       <h2>{t.bil.porteVenteEnLigne}</h2>

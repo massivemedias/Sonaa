@@ -249,7 +249,7 @@ chaque fiche club/salle.
 
 ---
 
-## BILLETTERIE (7 déc 2026, écrite, branche `claude/project-thread-vo4h74`, portes fermées)
+## BILLETTERIE (8 déc 2026, écrite, branche `claude/project-thread-vo4h74`, portes fermées)
 
 - Étude et plan dans le doc Claude « Billets Sonaa : étude et proposition »
   (https://claude.ai/artifact/1KEwKu2UimUi3kNiDyoPGX). Décisions dans
@@ -277,6 +277,14 @@ chaque fiche club/salle.
   autre porte, le lecteur QR lit aussi un écran tamisé dans le noir, un code promo épuisé
   ne se dit plus « invalide » et se relit sous verrou. Le banc est dans
   `/mnt/project-files/billetterie/banc/`.
+- Troisième passe, 8 déc : le reste de Ticket Tailor. Liens de suivi par promoteur,
+  questions à l'achat, nom par billet, conditions de l'organisateur, infolettre, extras
+  remis à la porte, dons sans commission, frais ajoutés pour l'acheteur au choix,
+  carte à la porte sur le téléphone de l'acheteur (`#/billets/p/<commande>`), commande
+  ajoutée à la main, note interne, places retenues, mise en vente programmée, autres
+  dates (séries), report avec courriel, paniers abandonnés et relance, avis d'ouverture.
+  Tâche planifiée à cinq minutes. Banc : 89 contrôles par l'API (`nouveautes.mjs`) et
+  15 dans le navigateur (`tailor-nav.cjs`), verts, anciennes suites toujours vertes.
 - À faire par Mika avant d'ouvrir : activer Stripe Connect, appliquer la migration,
   redéployer le Worker (il porte maintenant une tâche planifiée, `crons` dans
   `wrangler.toml`), poser `STRIPE_WEBHOOK_BILLETS` (point de terminaison Connect sur
@@ -318,6 +326,8 @@ chaque fiche club/salle.
 
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
+
+- 8 déc 2026, Claude Code : billetterie, le reste de Ticket Tailor (liens de suivi, questions, nom par billet, extras, dons, frais ajoutés, carte à la porte sur le téléphone de l'acheteur, commande à la main, séries, report, paniers abandonnés, avis d'ouverture, mise en vente programmée). Même PR, portes fermées, migration et Worker à déployer.
 
 - 7 déc 2026, Claude Code : contrôle de bout en bout de la billetterie (achat, quatre portes, hors réseau, caméra) ; scan tranché par la base, annulation protégée, code promo épuisé, lecteur QR renforcé pour les salles sombres. Même PR, portes fermées.
 - 7 déc 2026, Claude Code : billetterie au niveau de Ticket Tailor (vente, porte à trois onglets, lecteur QR pour iPhone, remboursements, invités, liste d'attente, rapport), ADR-129 complété. Même PR, portes fermées, migration et Worker à déployer.

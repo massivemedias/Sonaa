@@ -1,7 +1,7 @@
 /* CE QUE LES PAGES DE LA BILLETTERIE DEMANDENT A LA PASSERELLE. Voir
  * worker/src/billetterie.ts et docs/adr/ADR-129-billetterie.md. */
 
-import type { ActionPorte, BilletDeLaListe, Invite, StatutEvenement } from './billetterie.ts';
+import type { ActionPorte, BilletDeLaListe, GenreType, Invite, QuestionSaisie, StatutEvenement } from './billetterie.ts';
 import { supabase } from './supabase.ts';
 
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev/api/billetterie';
@@ -10,8 +10,12 @@ export interface TypePublic {
   readonly id: string;
   readonly nom: string;
   readonly description: string | null;
-  /** Pour un prix libre : le minimum. */
+  readonly genre: GenreType;
+  /** Ce que paie l'acheteur, tout inclus. Pour un prix libre : le minimum. */
   readonly prix: number;
+  /** La part de frais de service comprise dans le prix, quand
+      l'organisateur les ajoute a son prix. */
+  readonly frais: number;
   readonly prix_libre: boolean;
   readonly places: number;
   readonly min: number;
@@ -35,14 +39,23 @@ export interface EvenementPublic {
   readonly organisateur: string;
   readonly taxes: boolean;
   readonly attente: boolean;
+  readonly reporte_de: string | null;
+  readonly questions: readonly QuestionSaisie[];
+  readonly noms_par_billet: boolean;
+  readonly conditions: string | null;
+  readonly infolettre: boolean;
   readonly code: { code: string; valide: boolean } | null;
   readonly types: readonly TypePublic[];
+  readonly autres_dates: readonly { id: string; debut: string }[];
 }
 
 export interface BilletPublic {
   readonly code: string;
   readonly evenement: string;
   readonly type: string;
+  readonly genre: GenreType;
+  readonly reporte_de: string | null;
+  readonly statut_soiree: StatutEvenement;
   readonly prix: number;
   readonly nom: string;
   readonly statut: 'valide' | 'annule' | 'transfere';
@@ -62,6 +75,7 @@ export interface TypeOrganisateur {
   readonly id: string;
   readonly nom: string;
   readonly description: string | null;
+  readonly genre: GenreType;
   readonly prix: number;
   readonly prix_libre: boolean;
   readonly quantite: number;
@@ -103,22 +117,41 @@ export interface EvenementOrganisateur {
   readonly vente_porte: boolean;
   readonly rappel: boolean;
   readonly cle_scan: string;
+  readonly questions: readonly QuestionSaisie[];
+  readonly noms_par_billet: boolean;
+  readonly conditions: string | null;
+  readonly infolettre: boolean;
+  readonly message_achat: string | null;
+  readonly frais_acheteur: boolean;
+  readonly retenues: number;
+  readonly publier_le: string | null;
+  readonly reporte_de: string | null;
+  readonly serie: string | null;
   readonly types: readonly TypeOrganisateur[];
   readonly codes: readonly CodeOrganisateur[];
+  readonly liens: readonly { code: string; nom: string; vues: number }[];
   readonly vendus: number;
   readonly invites: number;
   readonly porte: number;
+  readonly manuel: number;
+  readonly extras: number;
   readonly entres: number;
   readonly brut: number;
   readonly porte_montant: number;
+  readonly manuel_montant: number;
+  readonly dons: number;
   readonly commission: number;
   readonly attente: number;
   readonly attente_a_prevenir: number;
+  readonly paniers: number;
 }
+
+export type Source = 'en_ligne' | 'invite' | 'porte' | 'manuel';
 
 export interface BilletDeCommande {
   readonly code: string;
   readonly type: string;
+  readonly genre: GenreType;
   readonly prix: number;
   readonly statut: 'valide' | 'annule' | 'transfere';
   readonly scanne: string | null;
@@ -131,7 +164,7 @@ export interface CommandeOrganisateur {
   readonly payee: string | null;
   readonly nom: string;
   readonly courriel: string | null;
-  readonly source: 'en_ligne' | 'invite' | 'porte';
+  readonly source: Source;
   readonly statut: 'payee' | 'remboursee';
   readonly montant: number;
   readonly rabais: number;
@@ -139,14 +172,32 @@ export interface CommandeOrganisateur {
   readonly commission: number;
   readonly rembourse: number;
   readonly portier: string | null;
+  /** Payee par Stripe : un remboursement passe par la carte. */
+  readonly carte: boolean;
+  readonly lien: string | null;
+  readonly reponses: readonly { q: string; r: string }[] | null;
+  readonly infolettre: boolean;
+  readonly note: string | null;
+  readonly dons: number;
   readonly billets: readonly BilletDeCommande[];
 }
 
+export interface Panier {
+  readonly id: string;
+  readonly cree: string;
+  readonly nom: string;
+  readonly courriel: string;
+  readonly montant: number;
+  readonly relance: string | null;
+  readonly lignes: readonly { nom: string; quantite: number }[];
+}
+
 export interface Rapport {
-  readonly types: readonly { nom: string; quantite: number; places: number; invites: boolean; billets: number; entres: number; montant: number }[];
+  readonly types: readonly { nom: string; genre: GenreType; quantite: number; places: number; invites: boolean; billets: number; entres: number; montant: number }[];
+  readonly liens: readonly { code: string; nom: string; vues: number; actif: boolean; commandes: number; billets: number; montant: number }[];
   readonly jours: readonly { jour: string; billets: number; montant: number }[];
   readonly entrees: readonly { quart: string; entrees: number }[];
-  readonly sources: readonly { source: 'en_ligne' | 'invite' | 'porte'; billets: number; montant: number }[];
+  readonly sources: readonly { source: Source; billets: number; montant: number }[];
   readonly codes: readonly { code: string; utilises: number; max: number | null; rabais: number }[];
   readonly remboursements: number;
 }
@@ -181,12 +232,15 @@ async function connecte(): Promise<Record<string, string>> {
 const poster = (route: string, corps: unknown, h: Record<string, string> = { 'Content-Type': 'application/json' }, signal?: AbortSignal) =>
   fetch(`${PASSERELLE}/${route}`, { method: 'POST', headers: h, body: JSON.stringify(corps), ...(signal ? { signal } : {}) });
 
-export const evenementPublic = async (q: { id: string; code?: string } | { soiree: string }): Promise<{ evenement: EvenementPublic | null; paiement: boolean }> =>
+export const evenementPublic = async (q: { id: string; code?: string; ref?: string } | { soiree: string }): Promise<{ evenement: EvenementPublic | null; paiement: boolean }> =>
   lire(await fetch(`${PASSERELLE}/evenement?${new URLSearchParams(q).toString()}`));
 
-export const attendre = async (a: { evenement: string; nom: string; courriel: string; langue: string }): Promise<void> => {
+export const attendre = async (a: { evenement: string; nom: string; courriel: string; langue: string; motif: 'complet' | 'ouverture' }): Promise<void> => {
   await lire(await poster('attente', a));
 };
+
+/** Payer sur son telephone une vente composee par la porte. */
+export const payerALaPorte = async (commande: string): Promise<{ url?: string; payee?: boolean }> => lire(await fetch(`${PASSERELLE}/payer?commande=${commande}`));
 
 export const transferer = async (t: { code: string; nom: string; courriel: string; langue: string }): Promise<{ code: string }> => lire(await poster('billet/transferer', t));
 
@@ -218,12 +272,20 @@ const lireOrg = async <T>(route: string, evenement: string): Promise<T> =>
   (await lire<{ donnees: T }>(await fetch(`${PASSERELLE}/${route}?evenement=${evenement}`, { headers: await connecte() }))).donnees;
 
 export const commandes = (evenement: string): Promise<CommandeOrganisateur[]> => lireOrg('commandes', evenement);
-export const listeAttente = (evenement: string): Promise<{ nom: string; courriel: string; cree: string; prevenu: string | null }[]> => lireOrg('attente', evenement);
+export const listeAttente = (evenement: string): Promise<{ nom: string; courriel: string; cree: string; prevenu: string | null; motif: 'complet' | 'ouverture' }[]> =>
+  lireOrg('attente', evenement);
 export const rapport = (evenement: string): Promise<Rapport> => lireOrg('rapport', evenement);
+export const paniers = (evenement: string): Promise<Panier[]> => lireOrg('paniers', evenement);
 
-export const modifierCommande = async (commande: string, nom: string, courriel: string | null): Promise<void> => {
-  await lire(await poster('commande/modifier', { commande, nom, courriel }, await connecte()));
+export const modifierCommande = async (commande: string, nom: string, courriel: string | null, note: string): Promise<void> => {
+  await lire(await poster('commande/modifier', { commande, nom, courriel, note }, await connecte()));
 };
+export const commandeManuelle = async (c: { evenement: string; type: string; quantite: number; nom: string; courriel: string | null; montant: number; langue: string; envoyer: boolean }): Promise<{ billets: number }> =>
+  lire(await poster('commande/manuelle', c, await connecte()));
+export const relancer = async (commande: string): Promise<void> => {
+  await lire(await poster('commande/relancer', { commande }, await connecte()));
+};
+export const reporter = async (evenement: string, debut: string): Promise<{ prevenus: number }> => lire(await poster('evenement/reporter', { evenement, debut }, await connecte()));
 export const renvoyer = async (commande: string): Promise<void> => {
   await lire(await poster('commande/renvoyer', { commande }, await connecte()));
 };
@@ -250,7 +312,12 @@ export async function exporter(evenement: string, nom: string): Promise<void> {
 export interface TypePorte {
   readonly id: string;
   readonly nom: string;
+  readonly genre?: GenreType;
+  /** Le prix encaisse par la porte elle-meme. */
   readonly prix: number;
+  /** Le prix paye par carte sur le telephone de l'acheteur (frais compris
+      quand l'organisateur les ajoute). */
+  readonly carte?: number;
   readonly places: number;
   readonly restant: number;
 }
@@ -265,6 +332,8 @@ export interface ListePorte {
   /** Faux : seulement ce qui a change depuis la liste precedente. */
   readonly complete?: boolean;
   readonly vente_porte?: boolean;
+  /** La porte peut faire payer par carte sur le telephone de l'acheteur. */
+  readonly carte?: boolean;
   readonly capacite?: number | null;
   readonly types?: readonly TypePorte[];
   readonly billets: readonly BilletDeLaListe[];
@@ -284,12 +353,19 @@ export const annulerEnLigne = async (s: { evenement: string; cle: string; code: 
 export const vendreALaPorte = async (v: { evenement: string; cle: string; type: string; quantite: number; nom: string; portier: string }): Promise<{ montant: number; billets: number }> =>
   lire(await poster('scan/vente', v));
 
+export const vendreParCarte = async (v: { evenement: string; cle: string; type: string; quantite: number; nom: string; portier: string }): Promise<{ commande: string; montant: number; lien: string }> =>
+  lire(await poster('scan/carte', v));
+
+export const etatVenteParCarte = async (evenement: string, cle: string, commande: string): Promise<{ statut: 'ouverte' | 'payee' | 'expiree' | 'remboursee'; montant: number; billets: number }> =>
+  lire(await fetch(`${PASSERELLE}/scan/carte?${new URLSearchParams({ evenement, cle, commande }).toString()}`));
+
 export interface ReponseScan {
   readonly resultat: 'entre' | 'deja' | 'annule' | 'inconnu';
   readonly type: string | null;
   readonly nom: string | null;
   readonly scanne: string | null;
   readonly par: string | null;
+  readonly genre?: GenreType | null;
 }
 
 export const scannerEnLigne = async (s: { evenement: string; cle: string; code: string; portier: string; quand: string }, signal?: AbortSignal): Promise<ReponseScan> =>

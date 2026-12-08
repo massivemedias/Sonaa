@@ -6,12 +6,14 @@
  * organisateur, ecrire la session de paiement chez Stripe, verifier la
  * signature d'un webhook, et decider a la porte sans reseau.
  *
- * LA REGLE D'ARGENT. L'organisateur fixe un prix TOUT INCLUS. L'acheteur paie
- * ce prix, rien de plus (Loi sur la protection du consommateur, art. 224).
- * Le paiement est une charge directe sur le compte Stripe de l'organisateur,
- * et SONAA y preleve sa commission par `application_fee_amount`. La
- * commission ne s'affiche jamais a l'acheteur ; l'organisateur la voit dans
- * son tableau de bord. */
+ * LA REGLE D'ARGENT. Le prix affiche est TOUT INCLUS, et l'acheteur paie ce
+ * prix, rien de plus (Loi sur la protection du consommateur, art. 224).
+ * Par defaut, la commission de SONAA est prise sur le prix de
+ * l'organisateur. S'il choisit de la faire payer a l'acheteur, elle
+ * s'ajoute a son prix AVANT l'affichage : le prix montre la comprend deja,
+ * avec la mention de la part de frais. Le paiement est une charge directe
+ * sur le compte Stripe de l'organisateur, et SONAA y preleve sa commission
+ * par `application_fee_amount`. */
 
 export interface Tarif {
   /** En points de base : 250 = 2,5 %. */
@@ -69,6 +71,20 @@ export function uuidDeLAdresse(x: string | undefined): string | null {
   return m ? m.slice(1).join('-') : null;
 }
 export const lienDeVente = (id: string, site = 'https://sonaa.ca'): string => `${site}/#/billets/${uuidCourt(id)}`;
+/** Le lien de vente d'un promoteur ou d'un canal : ses visites et ses
+    ventes se comptent a part. */
+export const lienDeSuivi = (id: string, code: string, site = 'https://sonaa.ca'): string => `${lienDeVente(id, site)}?ref=${code}`;
+/** Le lien que la porte montre en code QR pour faire payer par carte sur
+    le telephone de l'acheteur : 61 signes, il tient dans un code de
+    version 4. */
+export const lienDePaiement = (commande: string, site = 'https://sonaa.ca'): string => `${site}/#/billets/p/${uuidCourt(commande)}`;
+
+/** Le code d'un lien de suivi : minuscules, chiffres et tirets, 2 a 30. */
+export function lireCodeLien(x: unknown): string | null {
+  if (typeof x !== 'string') return null;
+  const c = x.trim().toLowerCase();
+  return /^[a-z0-9-]{2,30}$/.test(c) ? c : null;
+}
 export const codeValide = (x: unknown): x is string => typeof x === 'string' && CODE.test(x);
 export const compteValide = (x: unknown): x is string => typeof x === 'string' && /^acct_[A-Za-z0-9]{6,60}$/.test(x);
 
@@ -81,9 +97,13 @@ function texte(x: unknown, max: number): string | null {
 export interface LigneCommande {
   readonly type: string;
   readonly quantite: number;
-  /** Seulement pour un prix libre : ce que l'acheteur choisit de payer par
-      unite, en cents. La base le ramene au minimum s'il est plus bas. */
+  /** Seulement pour un prix libre ou un don : ce que l'acheteur choisit de
+      payer par unite, en cents. La base le ramene au minimum s'il est plus
+      bas. */
   readonly prix?: number;
+  /** Un nom par unite, quand l'organisateur demande un nom sur chaque
+      billet. */
+  readonly noms?: readonly string[];
 }
 
 export interface Commande {
@@ -93,6 +113,14 @@ export interface Commande {
   readonly courriel: string;
   readonly langue: 'fr' | 'en';
   readonly code: string | null;
+  /** Le code du lien de suivi qui a amene l'acheteur. */
+  readonly lien: string | null;
+  /** Une reponse par question de l'organisateur, dans l'ordre. */
+  readonly reponses: readonly string[];
+  /** L'acheteur accepte l'infolettre de l'organisateur. */
+  readonly infolettre: boolean;
+  /** L'acheteur a coche les conditions de l'organisateur. */
+  readonly accepte: boolean;
 }
 
 export const MAX_PAR_COMMANDE = 10;
@@ -106,7 +134,9 @@ export function lireCodePromo(x: unknown): string | null {
   return /^[A-Z0-9_-]{3,30}$/.test(c) ? c : null;
 }
 
-/** La commande d'un acheteur, ou null. Dix billets au plus, une soiree. */
+/** La commande d'un acheteur, ou null. Dix billets au plus (et quelques
+    dons), une soiree. La base refait chaque controle : ceci ne fait que
+    borner ce qui lui est envoye. */
 export function lireCommande(brut: unknown): Commande | null {
   if (!brut || typeof brut !== 'object') return null;
   const o = brut as Record<string, unknown>;
@@ -114,22 +144,43 @@ export function lireCommande(brut: unknown): Commande | null {
   const courriel = texte(o['courriel'], 200)?.toLowerCase() ?? null;
   if (!uuidValide(o['evenement']) || !nom || !courriel || !COURRIEL.test(courriel) || !Array.isArray(o['lignes'])) return null;
   const lignes: LigneCommande[] = [];
-  for (const l of o['lignes'].slice(0, 12)) {
+  for (const l of o['lignes'].slice(0, 14)) {
     const x = l as Record<string, unknown> | null;
     const q = typeof x?.['quantite'] === 'number' ? Math.floor(x['quantite']) : 0;
     if (!x || !uuidValide(x['type']) || q < 1) continue;
+    /* Aucun type ne se vend par plus de dix : la base refuserait. */
+    if (q > MAX_PAR_COMMANDE) return null;
     const prix = typeof x['prix'] === 'number' && Number.isFinite(x['prix']) ? Math.max(0, Math.min(500000, Math.round(x['prix']))) : undefined;
-    lignes.push(prix === undefined ? { type: x['type'], quantite: q } : { type: x['type'], quantite: q, prix });
+    const noms = Array.isArray(x['noms']) ? x['noms'].slice(0, MAX_PAR_COMMANDE).map((n) => (typeof n === 'string' ? n.trim().replace(/\s+/g, ' ').slice(0, 120) : '')) : undefined;
+    lignes.push({ type: x['type'], quantite: q, ...(prix === undefined ? {} : { prix }), ...(noms ? { noms } : {}) });
   }
   const total = lignes.reduce((s, l) => s + l.quantite, 0);
-  if (total < 1 || total > MAX_PAR_COMMANDE) return null;
-  return { evenement: o['evenement'], lignes, nom, courriel, langue: o['langue'] === 'en' ? 'en' : 'fr', code: lireCodePromo(o['code']) };
+  if (total < 1 || total > MAX_PAR_COMMANDE + 4) return null;
+  const reponses = Array.isArray(o['reponses']) ? o['reponses'].slice(0, 8).map((r) => (typeof r === 'string' ? r.trim().slice(0, 500) : '')) : [];
+  return {
+    evenement: o['evenement'],
+    lignes,
+    nom,
+    courriel,
+    langue: o['langue'] === 'en' ? 'en' : 'fr',
+    code: lireCodePromo(o['code']),
+    lien: lireCodeLien(o['lien']),
+    reponses,
+    infolettre: o['infolettre'] === true,
+    accepte: o['accepte'] === true,
+  };
 }
+
+/** billet : fait entrer. extra : remis a la porte (vestiaire, t-shirt),
+    hors capacite. don : un montant libre, sans billet ni commission. */
+export type GenreType = 'billet' | 'extra' | 'don';
+const GENRES: readonly GenreType[] = ['billet', 'extra', 'don'];
 
 export interface TypeSaisi {
   readonly id: string | null;
   readonly nom: string;
   readonly description: string | null;
+  readonly genre: GenreType;
   /** En cents, tout inclus. Pour un prix libre, le minimum. */
   readonly prix: number;
   readonly prix_libre: boolean;
@@ -164,6 +215,21 @@ export interface CodeSaisi {
 export type StatutEvenement = 'brouillon' | 'en_vente' | 'termine' | 'annule';
 const STATUTS: readonly StatutEvenement[] = ['brouillon', 'en_vente', 'termine', 'annule'];
 
+/** Une question posee a l'achat. */
+export interface QuestionSaisie {
+  readonly libelle: string;
+  /** texte : une reponse libre ; choix : un des choix ; case : oui ou non. */
+  readonly genre: 'texte' | 'choix' | 'case';
+  readonly choix: readonly string[];
+  readonly obligatoire: boolean;
+}
+
+/** Un lien de suivi : un promoteur, un canal. */
+export interface LienSaisi {
+  readonly code: string;
+  readonly nom: string;
+}
+
 export interface EvenementSaisi {
   readonly id: string | null;
   readonly soiree_id: string | null;
@@ -179,8 +245,26 @@ export interface EvenementSaisi {
   readonly liste_attente: boolean;
   readonly vente_porte: boolean;
   readonly rappel: boolean;
+  readonly questions: readonly QuestionSaisie[];
+  /** Un nom sur chaque billet, demande a l'achat. */
+  readonly noms_par_billet: boolean;
+  /** Les conditions de l'organisateur, a accepter avant de payer. */
+  readonly conditions: string | null;
+  /** Proposer l'infolettre de l'organisateur a l'acheteur. */
+  readonly infolettre: boolean;
+  /** Un mot ajoute au courriel des billets. */
+  readonly message_achat: string | null;
+  /** Les frais de SONAA s'ajoutent au prix de l'organisateur. */
+  readonly frais_acheteur: boolean;
+  /** Places de la capacite mises de cote. */
+  readonly retenues: number;
+  /** Un brouillon passe en vente tout seul a cette heure. */
+  readonly publier_le: string | null;
+  /** La premiere soiree de la serie. */
+  readonly serie: string | null;
   readonly types: readonly TypeSaisi[];
   readonly codes: readonly CodeSaisi[];
+  readonly liens: readonly LienSaisi[];
 }
 
 const entier = (x: unknown, bas: number, haut: number, defaut: number): number | null => {
@@ -227,22 +311,54 @@ export function lireEvenement(brut: unknown): EvenementSaisi | string {
     if (debutVente === false || finVente === false || (debutVente && finVente && Date.parse(debutVente) >= Date.parse(finVente))) return 'dates';
     if (apres === i) return 'palier';
     const description = typeof x['description'] === 'string' && x['description'].trim() ? x['description'].trim().replace(/\s+/g, ' ').slice(0, 300) : null;
+    const genre = GENRES.includes(x['genre'] as GenreType) ? (x['genre'] as GenreType) : 'billet';
+    /* Un don : prix libre, une unite a la fois, une place. */
+    const don = genre === 'don';
     types.push({
       id: uuidValide(x['id']) ? x['id'] : null,
       nom,
       description,
+      genre,
       prix,
-      prix_libre: x['prix_libre'] === true,
+      prix_libre: don || x['prix_libre'] === true,
       quantite,
-      places,
+      places: don ? 1 : places,
       debut_vente: debutVente,
       fin_vente: finVente,
-      min,
-      max,
+      min: don ? 1 : min,
+      max: don ? 1 : max,
       cache: x['cache'] === true,
       apres,
     });
   }
+  if (!types.some((t) => t.genre !== 'don')) return 'types';
+  const questions: QuestionSaisie[] = [];
+  for (const q of Array.isArray(o['questions']) ? o['questions'].slice(0, 9) : []) {
+    const x = (q ?? {}) as Record<string, unknown>;
+    const libelle = texte(x['libelle'], 200);
+    const genreQ = x['genre'] === 'choix' || x['genre'] === 'case' ? x['genre'] : 'texte';
+    const choix = Array.isArray(x['choix'])
+      ? [...new Set(x['choix'].map((c) => texte(c, 80)).filter((c): c is string => Boolean(c)))].slice(0, 10)
+      : [];
+    if (!libelle || (genreQ === 'choix' && choix.length < 2)) return 'questions';
+    questions.push({ libelle, genre: genreQ, choix: genreQ === 'choix' ? choix : [], obligatoire: x['obligatoire'] === true });
+  }
+  if (questions.length > 8) return 'questions';
+  const liens: LienSaisi[] = [];
+  const codesLiens = new Set<string>();
+  for (const l of Array.isArray(o['liens']) ? o['liens'].slice(0, 51) : []) {
+    const x = (l ?? {}) as Record<string, unknown>;
+    const code = lireCodeLien(x['code']);
+    const nomLien = texte(x['nom'], 80);
+    if (!code || !nomLien || codesLiens.has(code)) return 'liens';
+    codesLiens.add(code);
+    liens.push({ code, nom: nomLien });
+  }
+  if (liens.length > 50) return 'liens';
+  const retenues = entier(o['retenues'], 0, 100000, 0);
+  if (retenues === null || (capacite !== null && retenues >= capacite)) return 'retenues';
+  const publier = date(o['publier_le']);
+  if (publier === false) return 'publication';
   const codes: CodeSaisi[] = [];
   const vus = new Set<string>();
   for (const k of Array.isArray(o['codes']) ? o['codes'].slice(0, 51) : []) {
@@ -278,9 +394,39 @@ export function lireEvenement(brut: unknown): EvenementSaisi | string {
     liste_attente: o['liste_attente'] !== false,
     vente_porte: o['vente_porte'] === true,
     rappel: o['rappel'] !== false,
+    questions,
+    noms_par_billet: o['noms_par_billet'] === true,
+    conditions: typeof o['conditions'] === 'string' && o['conditions'].trim() ? o['conditions'].trim().slice(0, 4000) : null,
+    infolettre: o['infolettre'] === true,
+    message_achat: typeof o['message_achat'] === 'string' && o['message_achat'].trim() ? o['message_achat'].trim().slice(0, 1000) : null,
+    frais_acheteur: o['frais_acheteur'] === true,
+    retenues,
+    publier_le: statut === 'brouillon' ? publier : null,
+    serie: uuidValide(o['serie']) ? o['serie'] : null,
     types,
     codes,
+    liens,
   };
+}
+
+/** Les dates d'une serie : `n` autres dates apres `debut`, tous les
+    `jours` jours (7 : chaque semaine), a la meme heure de Montreal, meme
+    quand l'heure d'ete change entre deux dates. */
+export function datesDeSerie(debut: string, n: number, jours: number): string[] {
+  const d = new Date(debut);
+  if (!Number.isFinite(d.getTime()) || n < 1 || jours < 1) return [];
+  const decalage = (x: Date): number => {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(x);
+    const v = (k: string): number => Number(p.find((y) => y.type === k)?.value ?? 0);
+    return Date.UTC(v('year'), v('month') - 1, v('day'), v('hour'), v('minute')) - Math.floor(x.getTime() / 60000) * 60000;
+  };
+  const sortie: string[] = [];
+  for (let i = 1; i <= Math.min(n, 52); i++) {
+    const brut = new Date(d.getTime() + i * jours * 86400000);
+    /* Le meme decalage horaire que la premiere date : 22 h reste 22 h. */
+    sortie.push(new Date(brut.getTime() + decalage(d) - decalage(brut)).toISOString());
+  }
+  return sortie;
 }
 
 /** Le rabais d'un code sur un prix, comme la base le calcule. */
@@ -331,9 +477,12 @@ export interface CommandeAPayer {
   readonly titre: string;
   readonly lignes: readonly LigneAPayer[];
   readonly commission: number;
-  readonly courriel: string;
+  /** Nul pour une vente a la porte : Stripe demande alors le courriel. */
+  readonly courriel: string | null;
   readonly langue: 'fr' | 'en';
   readonly compte: string;
+  /** La page ou revenir si l'acheteur abandonne ; la page de vente sinon. */
+  readonly retour?: string;
 }
 
 /** Le corps de POST /v1/checkout/sessions, envoye AVEC l'en-tete
@@ -353,13 +502,13 @@ export function corpsSessionBillets(c: CommandeAPayer, maintenant = Date.now(), 
   p.set('payment_intent_data[metadata][commande_id]', c.id);
   p.set('metadata[commande_id]', c.id);
   p.set('client_reference_id', c.id);
-  p.set('customer_email', c.courriel);
+  if (c.courriel) p.set('customer_email', c.courriel);
   p.set('locale', c.langue);
   p.set('expires_at', String(Math.floor(maintenant / 1000) + 30 * 60));
   /* Stripe remplace {CHECKOUT_SESSION_ID}. Le compte revient dans l'adresse :
      la passerelle en a besoin pour relire la session chez l'organisateur. */
   p.set('success_url', `${site}/#/billets/merci?session={CHECKOUT_SESSION_ID}&compte=${c.compte}`);
-  p.set('cancel_url', `${site}/#/billets/${c.evenement}`);
+  p.set('cancel_url', c.retour ?? `${site}/#/billets/${c.evenement}`);
   return p;
 }
 
@@ -406,7 +555,9 @@ export interface BilletDeLaListe {
   readonly par?: string | null;
   /** La commande : les billets d'une meme commande entrent ensemble. */
   readonly commande?: string;
-  readonly source?: 'en_ligne' | 'invite' | 'porte';
+  readonly source?: 'en_ligne' | 'invite' | 'porte' | 'manuel';
+  /** Un extra se remet a la porte, il ne fait entrer personne. */
+  readonly genre?: GenreType;
 }
 
 export type Resultat = 'entre' | 'deja' | 'annule' | 'inconnu';
@@ -485,11 +636,12 @@ export function chercherDansListe(liste: readonly BilletDeLaListe[], q: string, 
     .slice(0, max);
 }
 
-/** Les autres billets de la meme commande, valides et pas encore entres. */
+/** Les autres billets d'entree de la meme commande, valides et pas encore
+    entres. Les extras se remettent un par un, en main propre. */
 export function billetsDeLaCommande(liste: readonly BilletDeLaListe[], code: string): BilletDeLaListe[] {
   const b = liste.find((x) => x.code === code);
   if (!b?.commande) return [];
-  return liste.filter((x) => x.commande === b.commande && x.code !== code && x.statut === 'valide' && !x.scanne);
+  return liste.filter((x) => x.commande === b.commande && x.code !== code && x.statut === 'valide' && !x.scanne && x.genre !== 'extra');
 }
 
 /** Les entrees par type, pour le compteur de la porte. */
@@ -553,16 +705,21 @@ export function lienGoogleAgenda(s: { titre: string; lieu: string; adresse: stri
 export interface LigneExport {
   readonly code: string;
   readonly type: string;
+  readonly genre?: string | null;
   readonly prix: number;
   readonly nom: string;
   readonly detenteur?: string | null;
   readonly courriel: string | null;
   readonly source?: string | null;
   readonly code_promo?: string | null;
+  readonly lien?: string | null;
   readonly achete: string | null;
   readonly statut: string;
   readonly scanne: string | null;
   readonly scanne_par: string | null;
+  readonly infolettre?: boolean | null;
+  readonly reponses?: string | null;
+  readonly note?: string | null;
 }
 
 const cellule = (x: unknown): string => {
@@ -574,9 +731,29 @@ const cellule = (x: unknown): string => {
 };
 
 export function csvExport(lignes: readonly LigneExport[]): string {
-  const tete = ['code', 'type', 'prix', 'acheteur', 'detenteur', 'courriel', 'source', 'code_promo', 'achete', 'statut', 'scanne', 'scanne_par'];
+  const tete = ['code', 'type', 'genre', 'prix', 'acheteur', 'detenteur', 'courriel', 'source', 'code_promo', 'lien', 'achete', 'statut', 'scanne', 'scanne_par', 'infolettre', 'reponses', 'note'];
   const corps = lignes.map((l) =>
-    [l.code, l.type, (l.prix / 100).toFixed(2), l.nom, l.detenteur ?? l.nom, l.courriel, l.source ?? 'en_ligne', l.code_promo, l.achete, l.statut, l.scanne, l.scanne_par].map(cellule).join(',')
+    [
+      l.code,
+      l.type,
+      l.genre ?? 'billet',
+      (l.prix / 100).toFixed(2),
+      l.nom,
+      l.detenteur ?? l.nom,
+      l.courriel,
+      l.source ?? 'en_ligne',
+      l.code_promo,
+      l.lien,
+      l.achete,
+      l.statut,
+      l.scanne,
+      l.scanne_par,
+      l.infolettre ? 'oui' : 'non',
+      l.reponses,
+      l.note,
+    ]
+      .map(cellule)
+      .join(',')
   );
   return [tete.join(','), ...corps].join('\n') + '\n';
 }

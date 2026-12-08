@@ -24,7 +24,14 @@
 -- la salle partagee entre les types, codes promo, liste d'invites, vente a
 -- la porte, liste d'attente, transfert gratuit a un ami, remboursement
 -- depuis le tableau de bord, message aux participants, rappel la veille,
--- rapport de ventes et d'entrees.
+-- rapport de ventes et d'entrees. Et depuis le 8 decembre : liens de suivi
+-- (promoteurs) avec leurs ventes, questions a l'achat, nom sur chaque
+-- billet, conditions de l'organisateur, consentement a son infolettre,
+-- extras remis a la porte, dons, frais de SONAA ajoutes au prix ou
+-- absorbes, paiement par carte a la porte sur le telephone de l'acheteur,
+-- « me prevenir a l'ouverture », report a une autre date, places retenues,
+-- publication programmee, series de dates, notes internes, commandes
+-- ajoutees a la main et paniers abandonnes.
 
 -- ═══ LE TARIF ═══ 2,5 % + 0,35 $ par billet payant, plafonne a 3 $, rien
 -- sur un billet gratuit. Jamais plus de la moitie du prix d'un billet.
@@ -80,9 +87,36 @@ create table if not exists public.evenements_billetterie (
   rappel_envoye timestamptz,
   -- La cle que l'organisateur donne a ses portiers : elle ouvre la liste et
   -- le scan de CETTE soiree, et rien d'autre. Changee d'un bouton.
-  cle_scan text not null default encode(extensions.gen_random_bytes(12), 'hex')
+  cle_scan text not null default encode(extensions.gen_random_bytes(12), 'hex'),
+  -- Les questions posees a l'achat : [{libelle, genre texte|choix|case,
+  -- choix[], obligatoire}], huit au plus. Les reponses vont sur la commande.
+  questions jsonb not null default '[]'::jsonb check (jsonb_typeof(questions) = 'array' and jsonb_array_length(questions) <= 8),
+  -- Un nom sur chaque billet, plutot que celui de l'acheteur partout.
+  noms_par_billet boolean not null default false,
+  -- Les conditions de l'organisateur, a accepter avant de payer.
+  conditions text check (conditions is null or char_length(conditions) <= 4000),
+  -- Proposer a l'acheteur l'infolettre de l'organisateur (case a cocher).
+  infolettre boolean not null default false,
+  -- Un mot de l'organisateur dans le courriel des billets.
+  message_achat text check (message_achat is null or char_length(message_achat) <= 1000),
+  -- Vrai : la commission de SONAA s'ajoute au prix fixe par l'organisateur,
+  -- et le prix AFFICHE la comprend deja (toujours tout inclus). Faux : elle
+  -- est prise sur son prix.
+  frais_acheteur boolean not null default false,
+  -- Des places de la capacite mises de cote (artistes, partenaires) : elles
+  -- ne se vendent pas, et la liste d'invites les prend en premier.
+  retenues integer not null default 0 check (retenues between 0 and 100000),
+  -- Un brouillon qui passe en vente tout seul a cette heure.
+  publier_le timestamptz,
+  -- La date d'avant, quand la soiree a ete reportee.
+  reporte_de timestamptz,
+  -- La premiere soiree d'une serie de dates : les autres dates se montrent
+  -- sur la page d'achat.
+  serie uuid references public.evenements_billetterie (id) on delete set null
 );
 create index if not exists evenements_billetterie_org_idx on public.evenements_billetterie (organisateur, debut desc);
+create index if not exists evenements_billetterie_publier_idx on public.evenements_billetterie (publier_le) where statut = 'brouillon' and publier_le is not null;
+create index if not exists evenements_billetterie_serie_idx on public.evenements_billetterie (serie) where serie is not null;
 create index if not exists evenements_billetterie_soiree_idx on public.evenements_billetterie (soiree_id) where soiree_id is not null;
 alter table public.evenements_billetterie enable row level security;
 revoke all on public.evenements_billetterie from anon, authenticated;
@@ -113,7 +147,11 @@ create table if not exists public.types_billets (
   -- Un palier : ce type n'ouvre que quand l'autre est epuise.
   ouvre_apres uuid references public.types_billets (id) on delete set null,
   ordre integer not null default 0,
-  actif boolean not null default true
+  actif boolean not null default true,
+  -- billet : fait entrer. extra : un objet ou un service remis a la porte
+  -- (vestiaire, t-shirt), hors capacite de la salle. don : un montant libre,
+  -- sans billet, sur lequel SONAA ne prend rien.
+  genre text not null default 'billet' check (genre in ('billet', 'extra', 'don'))
 );
 create index if not exists types_billets_evenement_idx on public.types_billets (evenement, ordre);
 alter table public.types_billets enable row level security;
@@ -139,9 +177,24 @@ create table if not exists public.codes_promo (
 alter table public.codes_promo enable row level security;
 revoke all on public.codes_promo from anon, authenticated;
 
+-- ═══ LES LIENS DE SUIVI ═══ Un lien de vente par promoteur ou par canal
+-- (?ref=code) : ses visites, et les commandes qu'il amene.
+create table if not exists public.liens_suivi (
+  evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
+  code text not null check (code ~ '^[a-z0-9-]{2,30}$'),
+  nom text not null check (char_length(nom) between 1 and 80),
+  vues integer not null default 0 check (vues >= 0),
+  actif boolean not null default true,
+  primary key (evenement, code)
+);
+alter table public.liens_suivi enable row level security;
+revoke all on public.liens_suivi from anon, authenticated;
+
 -- ═══ LA COMMANDE ═══ Une commande = une soiree = un seul vendeur : c'est ce
 -- qui permet la charge directe sur le compte de l'organisateur. `source` :
--- en ligne, liste d'invites, ou vendue a la porte.
+-- en ligne, liste d'invites, vendue a la porte (comptant, ou par carte sur
+-- le telephone de l'acheteur : elle a alors une session Stripe), ou
+-- ajoutee a la main par l'organisateur.
 create table if not exists public.commandes_billets (
   id uuid primary key default gen_random_uuid(),
   cree timestamptz not null default now(),
@@ -150,7 +203,7 @@ create table if not exists public.commandes_billets (
   nom text not null check (char_length(nom) between 1 and 120),
   courriel text check (courriel is null or char_length(courriel) between 3 and 200),
   langue text not null default 'fr' check (langue in ('fr', 'en')),
-  source text not null default 'en_ligne' check (source in ('en_ligne', 'invite', 'porte')),
+  source text not null default 'en_ligne' check (source in ('en_ligne', 'invite', 'porte', 'manuel')),
   montant integer not null check (montant >= 0),
   commission integer not null check (commission >= 0),
   code_promo text,
@@ -162,6 +215,17 @@ create table if not exists public.commandes_billets (
   rembourse_montant integer not null default 0 check (rembourse_montant >= 0),
   commission_rendue integer not null default 0 check (commission_rendue >= 0),
   portier text check (portier is null or char_length(portier) <= 60),
+  -- Le lien de suivi qui a amene la commande.
+  lien text,
+  -- Les reponses aux questions de l'organisateur : [{q, r}], le libelle
+  -- recopie pour qu'une question changee plus tard ne brouille rien.
+  reponses jsonb,
+  -- L'acheteur accepte l'infolettre de l'organisateur.
+  infolettre boolean not null default false,
+  -- Une note de l'organisateur, que l'acheteur ne voit jamais.
+  note text check (note is null or char_length(note) <= 1000),
+  -- La relance d'un panier abandonne, une seule fois.
+  relance timestamptz,
   check (source <> 'en_ligne' or courriel is not null)
 );
 create index if not exists commandes_billets_evenement_idx on public.commandes_billets (evenement, statut);
@@ -181,6 +245,8 @@ create table if not exists public.billets (
   evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
   -- Ce que ce billet a coute, en cents : la base d'un remboursement partiel.
   prix integer not null default 0 check (prix >= 0),
+  -- La part de SONAA dans ce prix, rendue si la soiree est annulee.
+  commission integer not null default 0 check (commission >= 0),
   detenteur text check (detenteur is null or char_length(detenteur) <= 120),
   courriel_detenteur text check (courriel_detenteur is null or char_length(courriel_detenteur) between 3 and 200),
   statut text not null default 'valide' check (statut in ('valide', 'annule', 'transfere')),
@@ -216,6 +282,9 @@ create table if not exists public.liste_attente (
   courriel text not null check (char_length(courriel) between 3 and 200),
   langue text not null default 'fr' check (langue in ('fr', 'en')),
   prevenu timestamptz,
+  -- complet : prevenir quand des billets se liberent. ouverture : prevenir
+  -- quand la vente ouvre.
+  motif text not null default 'complet' check (motif in ('complet', 'ouverture')),
   unique (evenement, courriel)
 );
 alter table public.liste_attente enable row level security;
@@ -291,9 +360,31 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.bil_commission(integer) from public, anon, authenticated;
 
+-- Ce que paie l'acheteur pour une unite dont l'organisateur demande `net`,
+-- et la part de SONAA. Frais ajoutes : la commission vient en plus du prix
+-- de l'organisateur (pas sur un prix libre, ou l'acheteur choisit son
+-- total). Un don ne paie jamais de commission.
+create or replace function public.bil_tarif_unite(genre text, prix_libre boolean, net integer, frais_acheteur boolean, out paye integer, out com integer)
+language sql stable security definer set search_path = '' as $$
+  select case when genre <> 'don' and frais_acheteur and not prix_libre and net > 0 then net + public.bil_commission(net) else net end,
+         case when genre = 'don' then 0 else public.bil_commission(net) end;
+$$;
+revoke all on function public.bil_tarif_unite(text, boolean, integer, boolean) from public, anon, authenticated;
+
+-- Les brouillons dont l'heure de publication est passee passent en vente.
+-- Appele a chaque lecture d'une page d'achat, a chaque commande et par la
+-- tache des cinq minutes : la mise en vente tombe a l'heure dite.
+create or replace function public.bil_publier_dus()
+returns void
+language sql security definer set search_path = '' as $$
+  update public.evenements_billetterie e set statut = 'en_vente', publier_le = null
+   where e.statut = 'brouillon' and e.publier_le is not null and e.publier_le <= now();
+$$;
+revoke all on function public.bil_publier_dus() from public, anon, authenticated;
+
 -- Ce que retiennent les commandes ouvertes depuis moins de 35 minutes (la
 -- session Stripe expire a 30) : en unites pour un type, en personnes pour
--- toute la soiree.
+-- toute la soiree (les billets seulement : un extra n'occupe pas de place).
 create or replace function public.bil_tenus(ev uuid, t uuid)
 returns integer
 language sql stable security definer set search_path = '' as $$
@@ -301,20 +392,23 @@ language sql stable security definer set search_path = '' as $$
                            else (l->>'quantite')::integer end), 0)::integer
     from public.commandes_billets c, jsonb_array_elements(c.lignes) l
    where c.evenement = ev and c.statut = 'ouverte' and c.cree > now() - interval '35 minutes'
+     and (t is not null or coalesce(l->>'genre', 'billet') = 'billet')
      and (t is null or (l->>'type')::uuid = t);
 $$;
 revoke all on function public.bil_tenus(uuid, uuid) from public, anon, authenticated;
 
 -- Les unites encore libres d'un type : sa quantite, et la capacite de la
--- salle s'il y en a une.
+-- salle s'il y en a une, moins les places retenues. Un extra et un don ne
+-- comptent que leur propre quantite.
 create or replace function public.bil_restant(t uuid)
 returns integer
 language sql stable security definer set search_path = '' as $$
   select greatest(0, least(
            tb.quantite - tb.vendus - public.bil_tenus(tb.evenement, tb.id),
-           case when e.capacite is null or tb.invites then 2147483647
-                else (e.capacite
-                      - (select count(*) from public.billets b where b.evenement = e.id and b.statut = 'valide')::integer
+           case when e.capacite is null or tb.invites or tb.genre <> 'billet' then 2147483647
+                else (e.capacite - e.retenues
+                      - (select count(*) from public.billets b join public.types_billets x on x.id = b.type
+                          where b.evenement = e.id and b.statut = 'valide' and x.genre = 'billet')::integer
                       - public.bil_tenus(e.id, null)) / tb.places end
          ))::integer
     from public.types_billets tb join public.evenements_billetterie e on e.id = tb.evenement
@@ -392,9 +486,11 @@ grant execute on function public.bil_noter_organisateur(text, uuid, text, text, 
 -- ═══ CREER OU MODIFIER UN EVENEMENT, SES TYPES ET SES CODES ═══ `e` porte
 -- id (absent pour un nouvel evenement), soiree_id, titre, ville, lieu,
 -- adresse, debut, description, statut, capacite, liste_attente,
--- vente_porte, rappel, types [{id?, nom, description, prix, prix_libre,
--- quantite, places, debut_vente, fin_vente, min, max, cache, apres}] et
--- codes [{code, rabais_pc, rabais_fixe, max, fin, types, debloque}].
+-- vente_porte, rappel, questions, noms_par_billet, conditions, infolettre,
+-- message_achat, frais_acheteur, retenues, publier_le, serie, types [{id?,
+-- nom, description, genre, prix, prix_libre, quantite, places, debut_vente,
+-- fin_vente, min, max, cache, apres}], codes [{code, rabais_pc,
+-- rabais_fixe, max, fin, types, debloque}] et liens [{code, nom}].
 -- `apres` et les `types` d'un code designent un type par son rang dans la
 -- liste envoyee : un type neuf n'a pas encore d'identifiant.
 -- Un type deja vendu ne disparait jamais : retire de la liste, il passe
@@ -411,7 +507,9 @@ declare
   tid uuid;
   rang integer := 0;
   codes text[] := '{}';
+  liens text[] := '{}';
   cible uuid[];
+  g text;
 begin
   perform public.bil_garde(secret);
   if not exists (select 1 from public.organisateurs o where o.membre = bil_enregistrer_evenement.membre) then
@@ -419,6 +517,9 @@ begin
   end if;
   if jsonb_typeof(e->'types') <> 'array' or jsonb_array_length(e->'types') > 12 then
     raise exception 'types invalides' using errcode = 'check_violation';
+  end if;
+  if e ? 'questions' and (jsonb_typeof(e->'questions') <> 'array' or jsonb_array_length(e->'questions') > 8) then
+    raise exception 'questions invalides' using errcode = 'check_violation';
   end if;
   if ev is null then
     insert into public.evenements_billetterie (organisateur, titre, ville, lieu, debut)
@@ -438,28 +539,49 @@ begin
          vente_porte = coalesce((e->>'vente_porte')::boolean, false),
          rappel = coalesce((e->>'rappel')::boolean, true),
          -- Une soiree deplacee merite un nouveau rappel.
-         rappel_envoye = case when x.debut = (e->>'debut')::timestamptz then x.rappel_envoye end
+         rappel_envoye = case when x.debut = (e->>'debut')::timestamptz then x.rappel_envoye end,
+         questions = coalesce(e->'questions', '[]'::jsonb),
+         noms_par_billet = coalesce((e->>'noms_par_billet')::boolean, false),
+         conditions = nullif(left(trim(coalesce(e->>'conditions', '')), 4000), ''),
+         infolettre = coalesce((e->>'infolettre')::boolean, false),
+         message_achat = nullif(left(trim(coalesce(e->>'message_achat', '')), 1000), ''),
+         frais_acheteur = coalesce((e->>'frais_acheteur')::boolean, false),
+         retenues = greatest(0, least(100000, coalesce(nullif(e->>'retenues', '')::integer, 0))),
+         publier_le = nullif(e->>'publier_le', '')::timestamptz,
+         -- Une serie ne se rattache qu'a une autre soiree du meme
+         -- organisateur.
+         serie = coalesce((select y.id from public.evenements_billetterie y
+                            where y.id = nullif(e->>'serie', '')::uuid and y.organisateur = bil_enregistrer_evenement.membre and y.id <> x.id), x.serie)
    where x.id = ev;
 
   for t in select * from jsonb_array_elements(e->'types') loop
     tid := nullif(t->>'id', '')::uuid;
+    g := case when t->>'genre' in ('extra', 'don') then t->>'genre' else 'billet' end;
     if tid is not null and exists (select 1 from public.types_billets tb where tb.id = tid and tb.evenement = ev and not tb.invites) then
       update public.types_billets tb
          set nom = left(trim(t->>'nom'), 80), description = nullif(left(trim(coalesce(t->>'description', '')), 300), ''),
-             prix = (t->>'prix')::integer, prix_libre = coalesce((t->>'prix_libre')::boolean, false),
+             prix = (t->>'prix')::integer, prix_libre = coalesce((t->>'prix_libre')::boolean, false) or tb.genre = 'don',
              quantite = greatest(tb.vendus, (t->>'quantite')::integer),
              places = case when tb.vendus > 0 then tb.places else coalesce((t->>'places')::integer, 1) end,
+             -- Le genre ne change plus une fois vendu.
+             genre = case when tb.vendus > 0 then tb.genre else g end,
              debut_vente = nullif(t->>'debut_vente', '')::timestamptz, fin_vente = nullif(t->>'fin_vente', '')::timestamptz,
              min_commande = coalesce((t->>'min')::integer, 1), max_commande = coalesce((t->>'max')::integer, 10),
              cache = coalesce((t->>'cache')::boolean, false), ordre = rang, actif = true
        where tb.id = tid;
+      -- Un don : prix libre, une unite, une place.
+      update public.types_billets tb set prix_libre = true, places = 1, min_commande = 1, max_commande = 1
+       where tb.id = tid and tb.genre = 'don';
     else
-      insert into public.types_billets (evenement, nom, description, prix, prix_libre, quantite, places, debut_vente, fin_vente,
+      insert into public.types_billets (evenement, nom, description, genre, prix, prix_libre, quantite, places, debut_vente, fin_vente,
                                         min_commande, max_commande, cache, ordre)
-      values (ev, left(trim(t->>'nom'), 80), nullif(left(trim(coalesce(t->>'description', '')), 300), ''),
-              (t->>'prix')::integer, coalesce((t->>'prix_libre')::boolean, false), (t->>'quantite')::integer,
-              coalesce((t->>'places')::integer, 1), nullif(t->>'debut_vente', '')::timestamptz, nullif(t->>'fin_vente', '')::timestamptz,
-              coalesce((t->>'min')::integer, 1), coalesce((t->>'max')::integer, 10), coalesce((t->>'cache')::boolean, false), rang)
+      values (ev, left(trim(t->>'nom'), 80), nullif(left(trim(coalesce(t->>'description', '')), 300), ''), g,
+              (t->>'prix')::integer, coalesce((t->>'prix_libre')::boolean, false) or g = 'don', (t->>'quantite')::integer,
+              case when g = 'don' then 1 else coalesce((t->>'places')::integer, 1) end,
+              nullif(t->>'debut_vente', '')::timestamptz, nullif(t->>'fin_vente', '')::timestamptz,
+              case when g = 'don' then 1 else coalesce((t->>'min')::integer, 1) end,
+              case when g = 'don' then 1 else coalesce((t->>'max')::integer, 10) end,
+              coalesce((t->>'cache')::boolean, false), rang)
       returning id into tid;
     end if;
     ids := ids || tid;
@@ -498,13 +620,28 @@ begin
     end loop;
     update public.codes_promo p set actif = false where p.evenement = ev and not (p.code = any (codes));
   end if;
+
+  if jsonb_typeof(e->'liens') = 'array' then
+    if jsonb_array_length(e->'liens') > 50 then
+      raise exception 'liens invalides' using errcode = 'check_violation';
+    end if;
+    for k in select * from jsonb_array_elements(e->'liens') loop
+      insert into public.liens_suivi as l (evenement, code, nom, actif)
+      values (ev, lower(trim(k->>'code')), left(trim(k->>'nom'), 80), true)
+      on conflict (evenement, code) do update set nom = excluded.nom, actif = true;
+      liens := liens || lower(trim(k->>'code'));
+    end loop;
+    -- Un lien retire garde ses chiffres : il passe inactif.
+    update public.liens_suivi l set actif = false where l.evenement = ev and not (l.code = any (liens));
+  end if;
   return ev;
 end; $$;
 revoke all on function public.bil_enregistrer_evenement(text, uuid, jsonb) from public;
 grant execute on function public.bil_enregistrer_evenement(text, uuid, jsonb) to anon, authenticated;
 
--- Le tableau de bord : chaque evenement, ses types, ses codes et ses
--- chiffres.
+-- Le tableau de bord : chaque evenement, ses types, ses codes, ses liens de
+-- suivi et ses chiffres. Les billets comptent les entrees ; les extras et
+-- les dons ont leurs propres chiffres.
 create or replace function public.bil_mes_evenements(secret text, membre uuid)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
@@ -515,9 +652,11 @@ begin
       'id', e.id, 'soiree_id', e.soiree_id, 'titre', e.titre, 'ville', e.ville, 'lieu', e.lieu,
       'adresse', e.adresse, 'debut', e.debut, 'description', e.description, 'statut', e.statut,
       'capacite', e.capacite, 'liste_attente', e.liste_attente, 'vente_porte', e.vente_porte, 'rappel', e.rappel,
-      'cle_scan', e.cle_scan,
+      'cle_scan', e.cle_scan, 'questions', e.questions, 'noms_par_billet', e.noms_par_billet, 'conditions', e.conditions,
+      'infolettre', e.infolettre, 'message_achat', e.message_achat, 'frais_acheteur', e.frais_acheteur,
+      'retenues', e.retenues, 'publier_le', e.publier_le, 'reporte_de', e.reporte_de, 'serie', e.serie,
       'types', coalesce((select jsonb_agg(jsonb_build_object(
-          'id', t.id, 'nom', t.nom, 'description', t.description, 'prix', t.prix, 'prix_libre', t.prix_libre,
+          'id', t.id, 'nom', t.nom, 'description', t.description, 'genre', t.genre, 'prix', t.prix, 'prix_libre', t.prix_libre,
           'quantite', t.quantite, 'vendus', t.vendus, 'places', t.places, 'debut_vente', t.debut_vente,
           'fin_vente', t.fin_vente, 'min', t.min_commande, 'max', t.max_commande, 'cache', t.cache,
           'apres', t.ouvre_apres, 'actif', t.actif) order by t.ordre)
@@ -526,23 +665,45 @@ begin
           'code', p.code, 'rabais_pc', p.rabais_pc, 'rabais_fixe', p.rabais_fixe, 'max', p.max, 'utilises', p.utilises,
           'fin', p.fin, 'types', p.types, 'debloque', p.debloque) order by p.code)
         from public.codes_promo p where p.evenement = e.id and p.actif), '[]'::jsonb),
-      'vendus', (select count(*) from public.billets b join public.commandes_billets c on c.id = b.commande
-                  where b.evenement = e.id and b.statut = 'valide' and c.source = 'en_ligne'),
-      'invites', (select count(*) from public.billets b join public.commandes_billets c on c.id = b.commande
-                  where b.evenement = e.id and b.statut = 'valide' and c.source = 'invite'),
-      'porte', (select count(*) from public.billets b join public.commandes_billets c on c.id = b.commande
-                  where b.evenement = e.id and b.statut = 'valide' and c.source = 'porte'),
-      'entres', (select count(*) from public.billets b where b.evenement = e.id and b.statut = 'valide' and b.scanne is not null),
+      'liens', coalesce((select jsonb_agg(jsonb_build_object('code', l.code, 'nom', l.nom, 'vues', l.vues) order by l.nom)
+        from public.liens_suivi l where l.evenement = e.id and l.actif), '[]'::jsonb),
+      'vendus', n.en_ligne, 'invites', n.invite, 'porte', n.porte, 'manuel', n.manuel, 'extras', n.extras,
+      'entres', n.entres,
+      -- Ce qui est passe par Stripe : en ligne, et par carte a la porte.
       'brut', coalesce((select sum(c.montant - c.rembourse_montant) from public.commandes_billets c
-                         where c.evenement = e.id and c.statut in ('payee', 'remboursee') and c.source = 'en_ligne'), 0),
+                         where c.evenement = e.id and c.statut in ('payee', 'remboursee') and c.stripe_session is not null), 0),
+      -- Ce que la porte a encaisse elle-meme, comptant ou au terminal.
       'porte_montant', coalesce((select sum(c.montant - c.rembourse_montant) from public.commandes_billets c
-                         where c.evenement = e.id and c.statut = 'payee' and c.source = 'porte'), 0),
+                         where c.evenement = e.id and c.statut = 'payee' and c.source = 'porte' and c.stripe_session is null), 0),
+      'manuel_montant', coalesce((select sum(c.montant - c.rembourse_montant) from public.commandes_billets c
+                         where c.evenement = e.id and c.statut = 'payee' and c.source = 'manuel'), 0),
+      'dons', coalesce((select sum((x->>'prix')::integer * (x->>'quantite')::integer)
+                          from public.commandes_billets c, jsonb_array_elements(c.lignes) x
+                         where c.evenement = e.id and c.statut = 'payee' and x->>'genre' = 'don'), 0),
       'commission', coalesce((select sum(c.commission - c.commission_rendue) from public.commandes_billets c
                          where c.evenement = e.id and c.statut in ('payee', 'remboursee')), 0),
       'attente', (select count(*) from public.liste_attente a where a.evenement = e.id),
-      'attente_a_prevenir', (select count(*) from public.liste_attente a where a.evenement = e.id and a.prevenu is null)
+      'attente_a_prevenir', (select count(*) from public.liste_attente a where a.evenement = e.id and a.prevenu is null and a.motif = 'complet'),
+      'paniers', (select count(distinct c.courriel) from public.commandes_billets c
+                   where c.evenement = e.id and c.source = 'en_ligne' and c.courriel is not null
+                     and (c.statut = 'expiree' or (c.statut = 'ouverte' and c.cree < now() - interval '35 minutes'))
+                     and not exists (select 1 from public.commandes_billets y
+                                      where y.evenement = c.evenement and y.courriel = c.courriel and y.statut in ('payee', 'remboursee')))
     ) order by e.debut desc)
-      from public.evenements_billetterie e where e.organisateur = bil_mes_evenements.membre
+      from public.evenements_billetterie e
+      cross join lateral (
+        select count(*) filter (where x.genre = 'billet' and c.source = 'en_ligne') as en_ligne,
+               count(*) filter (where x.genre = 'billet' and c.source = 'invite') as invite,
+               count(*) filter (where x.genre = 'billet' and c.source = 'porte') as porte,
+               count(*) filter (where x.genre = 'billet' and c.source = 'manuel') as manuel,
+               count(*) filter (where x.genre = 'extra') as extras,
+               count(*) filter (where x.genre = 'billet' and b.scanne is not null) as entres
+          from public.billets b
+          join public.types_billets x on x.id = b.type
+          join public.commandes_billets c on c.id = b.commande
+         where b.evenement = e.id and b.statut = 'valide'
+      ) n
+     where e.organisateur = bil_mes_evenements.membre
   ), '[]'::jsonb);
 end; $$;
 revoke all on function public.bil_mes_evenements(text, uuid) from public;
@@ -577,16 +738,20 @@ end; $$;
 revoke all on function public.bil_nouvelle_cle(text, uuid, uuid) from public;
 grant execute on function public.bil_nouvelle_cle(text, uuid, uuid) to anon, authenticated;
 
--- L'export : une ligne par billet, pour l'organisateur seul.
+-- L'export : une ligne par billet, pour l'organisateur seul, avec les
+-- reponses aux questions, le consentement a l'infolettre, le lien de suivi
+-- et la note de la commande.
 create or replace function public.bil_export(secret text, membre uuid, evenement uuid)
-returns table (code text, type text, prix integer, nom text, detenteur text, courriel text, source text, code_promo text,
-               achete timestamptz, statut text, scanne timestamptz, scanne_par text)
+returns table (code text, type text, genre text, prix integer, nom text, detenteur text, courriel text, source text, code_promo text,
+               lien text, achete timestamptz, statut text, scanne timestamptz, scanne_par text, infolettre boolean, reponses text, note text)
 language plpgsql stable security definer set search_path = '' as $$
 begin
   perform public.bil_garde(secret);
   return query
-  select b.code, t.nom, b.prix, c.nom, coalesce(b.detenteur, c.nom), coalesce(b.courriel_detenteur, c.courriel),
-         c.source, c.code_promo, c.payee, b.statut, b.scanne, b.scanne_par
+  select b.code, t.nom, t.genre, b.prix, c.nom, coalesce(b.detenteur, c.nom), coalesce(b.courriel_detenteur, c.courriel),
+         c.source, c.code_promo, c.lien, c.payee, b.statut, b.scanne, b.scanne_par, c.infolettre,
+         (select string_agg((r->>'q') || ' : ' || (r->>'r'), ' | ') from jsonb_array_elements(coalesce(c.reponses, '[]'::jsonb)) r where r->>'r' <> ''),
+         c.note
     from public.billets b
     join public.types_billets t on t.id = b.type
     join public.commandes_billets c on c.id = b.commande
@@ -600,13 +765,18 @@ grant execute on function public.bil_export(text, uuid, uuid) to anon, authentic
 -- ═══ CE QUE L'ACHETEUR LIT ═══ Un evenement en vente, par son identifiant
 -- ou par la soiree du calendrier. Ni courriel, ni compte Stripe, ni cle.
 -- Avec un code : les billets caches qu'il ouvre, et le rabais par type.
+-- Le prix de chaque type est celui que paie l'acheteur, tout inclus ;
+-- `frais` dit la part de frais de service qu'il contient quand
+-- l'organisateur les ajoute a son prix. Pas `stable` : la lecture met en
+-- vente les brouillons dont l'heure est venue.
 create or replace function public.bil_evenement_public(evenement uuid default null, soiree text default null, code text default null)
 returns jsonb
-language plpgsql stable security definer set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
 declare
   e record;
   p public.codes_promo;
 begin
+  perform public.bil_publier_dus();
   select x.*, o.nom as org, (o.tps is not null or o.tvq is not null) as taxes into e
     from public.evenements_billetterie x
     join public.organisateurs o on o.membre = x.organisateur
@@ -621,29 +791,57 @@ begin
   return jsonb_build_object(
     'id', e.id, 'soiree_id', e.soiree_id, 'titre', e.titre, 'ville', e.ville, 'lieu', e.lieu,
     'adresse', e.adresse, 'debut', e.debut, 'description', e.description, 'organisateur', e.org,
-    'taxes', e.taxes, 'attente', e.liste_attente,
+    'taxes', e.taxes, 'attente', e.liste_attente, 'reporte_de', e.reporte_de,
+    'questions', e.questions, 'noms_par_billet', e.noms_par_billet, 'conditions', e.conditions, 'infolettre', e.infolettre,
     'code', case when nullif(trim(coalesce(code, '')), '') is null then null
                  else jsonb_build_object('code', upper(trim(code)), 'valide', p.id is not null) end,
     'types', coalesce((select jsonb_agg(jsonb_build_object(
-        'id', t.id, 'nom', t.nom, 'description', t.description, 'prix', t.prix, 'prix_libre', t.prix_libre,
-        'places', t.places, 'min', t.min_commande, 'max', t.max_commande,
+        'id', t.id, 'nom', t.nom, 'description', t.description, 'genre', t.genre, 'prix', u.paye, 'frais', u.paye - t.prix,
+        'prix_libre', t.prix_libre, 'places', t.places, 'min', t.min_commande, 'max', t.max_commande,
         'bientot', case when t.debut_vente > now() then t.debut_vente end,
-        'rabais', public.bil_rabais(p, t.id, t.prix),
+        'rabais', u.paye - v.paye,
         'restant', case when (t.fin_vente is not null and t.fin_vente < now()) then 0 else public.bil_restant(t.id) end
       ) order by t.ordre)
       from public.types_billets t
+      cross join lateral public.bil_tarif_unite(t.genre, t.prix_libre, t.prix, e.frais_acheteur) u
+      cross join lateral public.bil_tarif_unite(t.genre, t.prix_libre,
+        t.prix - case when t.prix_libre then 0 else public.bil_rabais(p, t.id, t.prix) end, e.frais_acheteur) v
      where t.evenement = e.id and t.actif and not t.invites
        and (not t.cache or (p.id is not null and p.debloque and (p.types is null or t.id = any (p.types))))
-       and (t.ouvre_apres is null or public.bil_restant(t.ouvre_apres) = 0)), '[]'::jsonb));
+       and (t.ouvre_apres is null or public.bil_restant(t.ouvre_apres) = 0)), '[]'::jsonb),
+    -- Les autres dates de la meme serie, encore a venir.
+    'autres_dates', coalesce((select jsonb_agg(jsonb_build_object('id', y.id, 'debut', y.debut) order by y.debut)
+      from public.evenements_billetterie y
+     where y.id <> e.id and y.statut = 'en_vente' and y.debut > now()
+       and coalesce(y.serie, y.id) = coalesce(e.serie, e.id)), '[]'::jsonb));
 end; $$;
 revoke all on function public.bil_evenement_public(uuid, text, text) from public;
 grant execute on function public.bil_evenement_public(uuid, text, text) to anon, authenticated;
 
+-- Une visite par un lien de suivi.
+create or replace function public.bil_vue_lien(secret text, evenement uuid, lien text)
+returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.bil_garde(secret);
+  update public.liens_suivi l set vues = l.vues + 1
+   where l.evenement = bil_vue_lien.evenement and l.code = lower(trim(bil_vue_lien.lien)) and l.actif;
+end; $$;
+revoke all on function public.bil_vue_lien(text, uuid, text) from public;
+grant execute on function public.bil_vue_lien(text, uuid, text) to anon, authenticated;
+
 -- ═══ OUVRIR UNE COMMANDE, par la passerelle ═══ `panier` = [{type,
--- quantite, prix?}] (prix : seulement pour un prix libre), dix unites au
--- plus. Rend de quoi ouvrir la session Stripe sur le compte de
--- l'organisateur. Une commande gratuite est payee sur-le-champ.
-create or replace function public.bil_ouvrir_commande(secret text, evenement uuid, panier jsonb, nom text, courriel text, langue text, code text default null)
+-- quantite, prix?, noms?}] (prix : seulement pour un prix libre ou un don ;
+-- noms : un par unite quand l'organisateur demande un nom par billet), dix
+-- unites au plus hors dons. `reponses` : une reponse par question, dans
+-- l'ordre. `lien` : le code du lien de suivi. `accepte` : l'acheteur a
+-- coche les conditions de l'organisateur. Rend de quoi ouvrir la session
+-- Stripe sur le compte de l'organisateur. Une commande gratuite est payee
+-- sur-le-champ.
+create or replace function public.bil_ouvrir_commande(
+  secret text, evenement uuid, panier jsonb, nom text, courriel text, langue text, code text default null,
+  lien text default null, reponses jsonb default null, infolettre boolean default false, accepte boolean default false
+)
 returns table (id uuid, montant integer, commission integer, stripe_compte text, titre text, lignes jsonb)
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -653,17 +851,25 @@ declare
   q integer;
   prix integer;
   r integer;
+  u record;
   total integer := 0;
   com integer := 0;
   rab integer := 0;
   n integer := 0;
   avec_rabais integer := 0;
   propres jsonb := '[]'::jsonb;
+  noms jsonb;
+  rep jsonb := '[]'::jsonb;
+  qu jsonb;
+  val text;
+  i integer;
   p public.codes_promo;
   cid uuid;
+  lien_lu text;
 begin
   perform public.bil_garde(secret);
-  select e.id, e.titre, o.stripe_compte into ev
+  perform public.bil_publier_dus();
+  select e.id, e.titre, e.questions, e.noms_par_billet, e.conditions, e.infolettre, e.frais_acheteur, o.stripe_compte into ev
     from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur
    where e.id = bil_ouvrir_commande.evenement and e.statut = 'en_vente' and o.pret and e.debut > now() - interval '12 hours';
   if not found then
@@ -675,6 +881,24 @@ begin
   if jsonb_typeof(panier) <> 'array' then
     raise exception 'commande illisible' using errcode = 'check_violation';
   end if;
+  if ev.conditions is not null and not coalesce(accepte, false) then
+    raise exception 'conditions refusees' using errcode = 'check_violation';
+  end if;
+  -- Les reponses, question par question. Un choix doit etre l'un des choix
+  -- offerts ; une case cochee vaut « oui ».
+  for i in 0 .. jsonb_array_length(ev.questions) - 1 loop
+    qu := ev.questions->i;
+    val := left(trim(coalesce(case when jsonb_typeof(reponses) = 'array' then reponses->>i end, '')), 500);
+    if qu->>'genre' = 'case' then
+      val := case when val in ('oui', 'true', '1') then 'oui' else '' end;
+    elsif qu->>'genre' = 'choix' and val <> '' and not coalesce(qu->'choix' ? val, false) then
+      raise exception 'reponses manquantes' using errcode = 'check_violation';
+    end if;
+    if coalesce((qu->>'obligatoire')::boolean, false) and val = '' then
+      raise exception 'reponses manquantes' using errcode = 'check_violation';
+    end if;
+    rep := rep || jsonb_build_object('q', left(coalesce(qu->>'libelle', ''), 200), 'r', val);
+  end loop;
   -- Une seule commande a la fois pose ses verrous : les places et le code.
   -- Le code se lit APRES le verrou : lu avant, son compte d'usages pouvait
   -- dater d'avant la commande qui venait de le prendre.
@@ -711,13 +935,29 @@ begin
     if tb.prix_libre and (l->>'prix') is not null then
       prix := least(500000, greatest(tb.prix, (l->>'prix')::integer));
     end if;
-    r := public.bil_rabais(p, tb.id, prix);
+    -- Pas de rabais sur un prix libre ni sur un don : l'acheteur choisit.
+    r := case when tb.prix_libre then 0 else public.bil_rabais(p, tb.id, prix) end;
+    select * into u from public.bil_tarif_unite(tb.genre, tb.prix_libre, prix - r, ev.frais_acheteur);
+    -- Le nom de chaque billet, quand l'organisateur le demande.
+    noms := null;
+    if ev.noms_par_billet and tb.genre = 'billet' then
+      if coalesce(jsonb_typeof(l->'noms'), '') <> 'array' or jsonb_array_length(l->'noms') < q then
+        raise exception 'noms manquants' using errcode = 'check_violation';
+      end if;
+      select jsonb_agg(left(trim(coalesce(a.v #>> '{}', '')), 120) order by a.o) into noms
+        from jsonb_array_elements(l->'noms') with ordinality a(v, o)
+       where a.o <= q;
+      if exists (select 1 from jsonb_array_elements_text(noms) x where trim(x) = '') then
+        raise exception 'noms manquants' using errcode = 'check_violation';
+      end if;
+    end if;
     if r > 0 then avec_rabais := avec_rabais + q; end if;
-    n := n + q;
-    total := total + q * (prix - r);
+    if tb.genre <> 'don' then n := n + q; end if;
+    total := total + q * u.paye;
     rab := rab + q * r;
-    com := com + q * public.bil_commission(prix - r);
-    propres := propres || jsonb_build_object('type', tb.id, 'nom', tb.nom, 'prix', prix - r, 'quantite', q, 'places', tb.places, 'rabais', r);
+    com := com + q * u.com;
+    propres := propres || jsonb_strip_nulls(jsonb_build_object('type', tb.id, 'nom', tb.nom, 'genre', tb.genre, 'prix', u.paye,
+      'quantite', q, 'places', tb.places, 'rabais', r, 'commission', u.com, 'noms', noms));
   end loop;
   if n < 1 or n > 10 then
     raise exception 'quantite refusee' using errcode = 'check_violation';
@@ -730,15 +970,19 @@ begin
          and c.code_promo = p.code and (x->>'rabais')::integer > 0), 0) > p.max then
     raise exception 'code epuise' using errcode = 'check_violation';
   end if;
-  insert into public.commandes_billets (evenement, lignes, nom, courriel, langue, montant, commission, code_promo, rabais)
+  select x.code into lien_lu from public.liens_suivi x
+   where x.evenement = ev.id and x.code = lower(trim(coalesce(bil_ouvrir_commande.lien, ''))) and x.actif;
+  insert into public.commandes_billets (evenement, lignes, nom, courriel, langue, montant, commission, code_promo, rabais,
+                                        lien, reponses, infolettre)
   values (ev.id, propres, left(trim(bil_ouvrir_commande.nom), 120), lower(trim(bil_ouvrir_commande.courriel)),
           case when bil_ouvrir_commande.langue = 'en' then 'en' else 'fr' end, total, com,
-          case when avec_rabais > 0 then p.code end, rab)
+          case when avec_rabais > 0 then p.code end, rab,
+          lien_lu, case when jsonb_array_length(rep) > 0 then rep end, ev.infolettre and coalesce(bil_ouvrir_commande.infolettre, false))
   returning commandes_billets.id into cid;
   return query select cid, total, com, ev.stripe_compte, ev.titre, propres;
 end; $$;
-revoke all on function public.bil_ouvrir_commande(text, uuid, jsonb, text, text, text, text) from public;
-grant execute on function public.bil_ouvrir_commande(text, uuid, jsonb, text, text, text, text) to anon, authenticated;
+revoke all on function public.bil_ouvrir_commande(text, uuid, jsonb, text, text, text, text, text, jsonb, boolean, boolean) from public;
+grant execute on function public.bil_ouvrir_commande(text, uuid, jsonb, text, text, text, text, text, jsonb, boolean, boolean) to anon, authenticated;
 
 create or replace function public.bil_noter_session(secret text, commande uuid, session text)
 returns void
@@ -751,22 +995,28 @@ revoke all on function public.bil_noter_session(text, uuid, text) from public;
 grant execute on function public.bil_noter_session(text, uuid, text) to anon, authenticated;
 
 -- Cree les billets d'une commande qui vient d'etre payee : `places` billets
--- par unite, chacun au prix de sa part.
+-- par unite, chacun au prix et a la commission de sa part, au nom donne
+-- pour son unite s'il y en a un. Un don ne fait pas de billet.
 create or replace function public.bil_emettre(c public.commandes_billets, scanne_par text default null)
 returns void
 language plpgsql security definer set search_path = '' as $$
 declare
   l jsonb;
-  i integer;
+  u integer;
+  k integer;
   places integer;
 begin
   for l in select * from jsonb_array_elements(c.lignes) loop
     places := coalesce((l->>'places')::integer, 1);
     update public.types_billets t set vendus = t.vendus + (l->>'quantite')::integer where t.id = (l->>'type')::uuid;
-    for i in 1 .. (l->>'quantite')::integer * places loop
-      insert into public.billets (commande, type, evenement, prix, detenteur, scanne, scanne_par)
-      values (c.id, (l->>'type')::uuid, c.evenement, (l->>'prix')::integer / places, c.nom,
-              case when bil_emettre.scanne_par is not null then now() end, nullif(bil_emettre.scanne_par, ''));
+    if coalesce(l->>'genre', 'billet') = 'don' then continue; end if;
+    for u in 0 .. (l->>'quantite')::integer - 1 loop
+      for k in 1 .. places loop
+        insert into public.billets (commande, type, evenement, prix, commission, detenteur, scanne, scanne_par)
+        values (c.id, (l->>'type')::uuid, c.evenement, (l->>'prix')::integer / places, coalesce((l->>'commission')::integer, 0) / places,
+                coalesce(nullif(l->'noms'->>u, ''), c.nom),
+                case when bil_emettre.scanne_par is not null then now() end, nullif(bil_emettre.scanne_par, ''));
+      end loop;
     end loop;
   end loop;
 end; $$;
@@ -776,22 +1026,27 @@ revoke all on function public.bil_emettre(public.commandes_billets, text) from p
 -- (paiement) ou par l'identifiant (commande gratuite, `session` nul et
 -- montant nul). Ne rend la commande et ses billets que la PREMIERE fois :
 -- le webhook et le retour du navigateur peuvent arriver tous les deux, le
--- courriel ne part qu'une fois.
-create or replace function public.bil_payer_commande(secret text, session text, paye integer, commande uuid default null)
+-- courriel ne part qu'une fois. `courriel` : celui que Stripe a demande,
+-- pour une vente a la porte payee par carte (la porte ne le connait pas) ;
+-- ses billets naissent deja entres.
+create or replace function public.bil_payer_commande(secret text, session text, paye integer, commande uuid default null, courriel_stripe text default null)
 returns table (id uuid, evenement uuid, titre text, lieu text, debut timestamptz, nom text, courriel text, langue text, montant integer,
-               billets jsonb, org_courriel text, org_notifier boolean)
+               billets jsonb, org_courriel text, org_notifier boolean, message text)
 language plpgsql security definer set search_path = '' as $$
 declare
   c public.commandes_billets;
 begin
   perform public.bil_garde(secret);
-  update public.commandes_billets x set statut = 'payee', payee = now()
+  update public.commandes_billets x set statut = 'payee', payee = now(),
+         courriel = coalesce(x.courriel, case when courriel_stripe ~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$'
+                                               and char_length(courriel_stripe) <= 200
+                                              then lower(trim(courriel_stripe)) end)
    where x.statut = 'ouverte'
      and ((session is not null and x.stripe_session = session and paye >= x.montant)
        or (session is null and x.id = commande and x.montant = 0))
   returning * into c;
   if not found then return; end if;
-  perform public.bil_emettre(c);
+  perform public.bil_emettre(c, case when c.source = 'porte' then coalesce(c.portier, 'porte') end);
   if c.code_promo is not null then
     update public.codes_promo p
        set utilises = p.utilises + (select coalesce(sum((x->>'quantite')::integer), 0) from jsonb_array_elements(c.lignes) x where (x->>'rabais')::integer > 0)
@@ -799,13 +1054,13 @@ begin
   end if;
   return query
   select c.id, e.id, e.titre, e.lieu, e.debut, c.nom, c.courriel, c.langue, c.montant,
-         (select jsonb_agg(jsonb_build_object('code', b.code, 'type', t.nom) order by t.ordre, b.cree, b.code)
-            from public.billets b join public.types_billets t on t.id = b.type where b.commande = c.id),
-         o.courriel, o.notifier
+         coalesce((select jsonb_agg(jsonb_build_object('code', b.code, 'type', t.nom) order by t.ordre, b.cree, b.code)
+            from public.billets b join public.types_billets t on t.id = b.type where b.commande = c.id), '[]'::jsonb),
+         o.courriel, o.notifier, e.message_achat
     from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur where e.id = c.evenement;
 end; $$;
-revoke all on function public.bil_payer_commande(text, text, integer, uuid) from public;
-grant execute on function public.bil_payer_commande(text, text, integer, uuid) to anon, authenticated;
+revoke all on function public.bil_payer_commande(text, text, integer, uuid, text) from public;
+grant execute on function public.bil_payer_commande(text, text, integer, uuid, text) to anon, authenticated;
 
 -- ═══ UN BILLET, par son code ═══ Le code est le secret : qui l'a, a le
 -- billet. Rend de quoi l'afficher, rien de plus.
@@ -813,8 +1068,9 @@ create or replace function public.bil_billet(code text)
 returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
-    'code', b.code, 'type', t.nom, 'prix', b.prix, 'nom', coalesce(b.detenteur, c.nom), 'statut', b.statut, 'scanne', b.scanne,
-    'titre', e.titre, 'lieu', e.lieu, 'adresse', e.adresse, 'debut', e.debut, 'ville', e.ville,
+    'code', b.code, 'type', t.nom, 'genre', t.genre, 'prix', b.prix, 'nom', coalesce(b.detenteur, c.nom), 'statut', b.statut, 'scanne', b.scanne,
+    'titre', e.titre, 'lieu', e.lieu, 'adresse', e.adresse, 'debut', e.debut, 'ville', e.ville, 'reporte_de', e.reporte_de,
+    'statut_soiree', e.statut,
     'organisateur', o.nom, 'tps', o.tps, 'tvq', o.tvq, 'evenement', e.id,
     'transferable', b.statut = 'valide' and b.scanne is null and b.transferts < 3 and e.statut <> 'annule' and e.debut > now() - interval '2 hours')
     from public.billets b
@@ -851,8 +1107,8 @@ begin
     raise exception 'transfert refuse' using errcode = 'check_violation';
   end if;
   update public.billets x set statut = 'transfere' where x.code = b.code;
-  insert into public.billets (commande, type, evenement, prix, detenteur, courriel_detenteur, transfere_de, transferts)
-  values (b.commande, b.type, b.evenement, b.prix, left(trim(nom), 120), lower(trim(courriel)), b.code, b.transferts + 1)
+  insert into public.billets (commande, type, evenement, prix, commission, detenteur, courriel_detenteur, transfere_de, transferts)
+  values (b.commande, b.type, b.evenement, b.prix, b.commission, left(trim(nom), 120), lower(trim(courriel)), b.code, b.transferts + 1)
   returning billets.code into neuf;
   return query select neuf, b.tnom, b.etitre, b.elieu, b.edebut, coalesce(b.detenteur, b.cnom), coalesce(b.courriel_detenteur, b.ccourriel), b.clangue;
 end; $$;
@@ -884,34 +1140,38 @@ end; $$;
 revoke all on function public.bil_billets_du_courriel(text, text) from public;
 grant execute on function public.bil_billets_du_courriel(text, text) to anon, authenticated;
 
--- ═══ LA LISTE D'ATTENTE ═══
-create or replace function public.bil_attendre(secret text, evenement uuid, nom text, courriel text, langue text)
+-- ═══ LA LISTE D'ATTENTE ═══ `motif` : complet (prevenir quand des billets
+-- se liberent, si l'organisateur a ouvert la liste d'attente) ou ouverture
+-- (prevenir quand la vente ouvre, toujours propose).
+create or replace function public.bil_attendre(secret text, evenement uuid, nom text, courriel text, langue text, motif text default 'complet')
 returns boolean
 language plpgsql security definer set search_path = '' as $$
+declare
+  m text := case when bil_attendre.motif = 'ouverture' then 'ouverture' else 'complet' end;
 begin
   perform public.bil_garde(secret);
   if not exists (select 1 from public.evenements_billetterie e
-                  where e.id = bil_attendre.evenement and e.statut = 'en_vente' and e.liste_attente and e.debut > now()) then
+                  where e.id = bil_attendre.evenement and e.statut = 'en_vente' and (e.liste_attente or m = 'ouverture') and e.debut > now()) then
     raise exception 'evenement ferme' using errcode = 'check_violation';
   end if;
   if not public.bil_limite('attente:' || lower(trim(courriel)), 10, interval '1 hour') then
     raise exception 'trop de demandes' using errcode = 'program_limit_exceeded';
   end if;
-  insert into public.liste_attente (evenement, nom, courriel, langue)
+  insert into public.liste_attente (evenement, nom, courriel, langue, motif)
   values (bil_attendre.evenement, left(trim(bil_attendre.nom), 120), lower(trim(bil_attendre.courriel)),
-          case when bil_attendre.langue = 'en' then 'en' else 'fr' end)
-  on conflict on constraint liste_attente_evenement_courriel_key do update set prevenu = null, nom = excluded.nom;
+          case when bil_attendre.langue = 'en' then 'en' else 'fr' end, m)
+  on conflict on constraint liste_attente_evenement_courriel_key do update set prevenu = null, nom = excluded.nom, motif = excluded.motif;
   return true;
 end; $$;
-revoke all on function public.bil_attendre(text, uuid, text, text, text) from public;
-grant execute on function public.bil_attendre(text, uuid, text, text, text) to anon, authenticated;
+revoke all on function public.bil_attendre(text, uuid, text, text, text, text) from public;
+grant execute on function public.bil_attendre(text, uuid, text, text, text, text) to anon, authenticated;
 
 create or replace function public.bil_attente(secret text, membre uuid, evenement uuid)
-returns table (nom text, courriel text, cree timestamptz, prevenu timestamptz)
+returns table (nom text, courriel text, cree timestamptz, prevenu timestamptz, motif text)
 language plpgsql stable security definer set search_path = '' as $$
 begin
   perform public.bil_garde(secret);
-  return query select a.nom, a.courriel, a.cree, a.prevenu
+  return query select a.nom, a.courriel, a.cree, a.prevenu, a.motif
     from public.liste_attente a join public.evenements_billetterie e on e.id = a.evenement
    where a.evenement = bil_attente.evenement and e.organisateur = membre
    order by a.cree;
@@ -920,7 +1180,9 @@ revoke all on function public.bil_attente(text, uuid, uuid) from public;
 grant execute on function public.bil_attente(text, uuid, uuid) to anon, authenticated;
 
 -- Marque et rend les personnes a prevenir, dans l'ordre d'arrivee. `membre`
--- nul : la passerelle elle-meme, apres un remboursement.
+-- nul : la passerelle elle-meme, apres un remboursement. Seulement celles
+-- qui attendent une place : celles qui attendent l'ouverture sont prevenues
+-- par la tache des cinq minutes, a l'ouverture.
 create or replace function public.bil_prevenir_attente(secret text, membre uuid, evenement uuid, combien integer default null)
 returns table (nom text, courriel text, langue text, titre text)
 language plpgsql security definer set search_path = '' as $$
@@ -929,7 +1191,7 @@ begin
   return query
   with choisis as (
     select a.id from public.liste_attente a join public.evenements_billetterie e on e.id = a.evenement
-     where a.evenement = bil_prevenir_attente.evenement and a.prevenu is null
+     where a.evenement = bil_prevenir_attente.evenement and a.prevenu is null and a.motif = 'complet'
        and (membre is null or e.organisateur = membre) and e.statut = 'en_vente' and e.debut > now()
      order by a.cree
      limit least(coalesce(combien, 1000), 1000)
@@ -942,9 +1204,35 @@ end; $$;
 revoke all on function public.bil_prevenir_attente(text, uuid, uuid, integer) from public;
 grant execute on function public.bil_prevenir_attente(text, uuid, uuid, integer) to anon, authenticated;
 
+-- La vente vient d'ouvrir : les personnes qui l'attendaient, marquees et
+-- rendues une fois. Pour la tache des cinq minutes de la passerelle.
+create or replace function public.bil_ouvertures(secret text)
+returns table (nom text, courriel text, langue text, titre text, evenement uuid)
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.bil_garde(secret);
+  perform public.bil_publier_dus();
+  return query
+  with choisis as (
+    select a.id from public.liste_attente a join public.evenements_billetterie e on e.id = a.evenement
+     where a.motif = 'ouverture' and a.prevenu is null and e.statut = 'en_vente' and e.debut > now()
+       and exists (select 1 from public.types_billets t
+                    where t.evenement = e.id and t.genre = 'billet' and not t.cache and public.bil_ouvert(t.id))
+     order by a.cree
+     limit 1000
+  )
+  update public.liste_attente a set prevenu = now()
+    from choisis, public.evenements_billetterie e
+   where a.id = choisis.id and e.id = a.evenement
+  returning a.nom, a.courriel, a.langue, e.titre, e.id;
+end; $$;
+revoke all on function public.bil_ouvertures(text) from public;
+grant execute on function public.bil_ouvertures(text) to anon, authenticated;
+
 -- ═══ LA LISTE D'INVITES ═══ `invites` = [{nom, courriel?, places}], trois
 -- cents au plus par envoi. Chaque invite a sa commande gratuite et ses
--- billets, sur un type reserve, cache, jamais en vente.
+-- billets, sur un type reserve, cache, jamais en vente. Les invites
+-- prennent d'abord les places retenues.
 create or replace function public.bil_inviter(secret text, membre uuid, evenement uuid, invites jsonb, langue text)
 returns jsonb
 language plpgsql security definer set search_path = '' as $$
@@ -955,10 +1243,12 @@ declare
   places integer;
   c public.commandes_billets;
   rendus jsonb := '[]'::jsonb;
+  pris integer := 0;
 begin
   perform public.bil_garde(secret);
   select e.id, e.titre, e.lieu, e.debut into ev from public.evenements_billetterie e
-   where e.id = bil_inviter.evenement and e.organisateur = membre and e.statut <> 'annule';
+   where e.id = bil_inviter.evenement and e.organisateur = membre and e.statut <> 'annule'
+   for update;
   if not found then
     raise exception 'evenement inconnu' using errcode = 'check_violation';
   end if;
@@ -980,10 +1270,12 @@ begin
             case when bil_inviter.langue = 'en' then 'en' else 'fr' end, 'invite', 0, 0, 'payee', now())
     returning * into c;
     perform public.bil_emettre(c);
+    pris := pris + places;
     rendus := rendus || jsonb_build_object('commande', c.id, 'nom', c.nom, 'courriel', c.courriel, 'langue', c.langue,
       'billets', (select jsonb_agg(jsonb_build_object('code', b.code, 'type', 'Invité · Guest') order by b.cree, b.code)
                     from public.billets b where b.commande = c.id));
   end loop;
+  update public.evenements_billetterie e set retenues = greatest(0, e.retenues - pris) where e.id = ev.id;
   return jsonb_build_object('titre', ev.titre, 'lieu', ev.lieu, 'debut', ev.debut, 'invites', rendus);
 end; $$;
 revoke all on function public.bil_inviter(text, uuid, uuid, jsonb, text) from public;
@@ -1000,9 +1292,13 @@ begin
       'id', c.id, 'cree', c.cree, 'payee', c.payee, 'nom', c.nom, 'courriel', c.courriel, 'source', c.source,
       'statut', c.statut, 'montant', c.montant, 'rabais', c.rabais, 'code_promo', c.code_promo,
       'commission', c.commission - c.commission_rendue, 'rembourse', c.rembourse_montant, 'portier', c.portier,
-      'billets', (select jsonb_agg(jsonb_build_object('code', b.code, 'type', t.nom, 'prix', b.prix, 'statut', b.statut,
+      -- Payee par Stripe : un remboursement passe par la carte.
+      'carte', c.stripe_session is not null, 'lien', c.lien, 'reponses', c.reponses, 'infolettre', c.infolettre, 'note', c.note,
+      'dons', coalesce((select sum((x->>'prix')::integer * (x->>'quantite')::integer) from jsonb_array_elements(c.lignes) x
+                         where x->>'genre' = 'don'), 0),
+      'billets', coalesce((select jsonb_agg(jsonb_build_object('code', b.code, 'type', t.nom, 'genre', t.genre, 'prix', b.prix, 'statut', b.statut,
                     'scanne', b.scanne, 'detenteur', coalesce(b.detenteur, c.nom)) order by t.ordre, b.cree)
-                    from public.billets b join public.types_billets t on t.id = b.type where b.commande = c.id)
+                    from public.billets b join public.types_billets t on t.id = b.type where b.commande = c.id), '[]'::jsonb)
     ) order by c.payee desc nulls last)
       from public.commandes_billets c join public.evenements_billetterie e on e.id = c.evenement
      where c.evenement = bil_commandes.evenement and e.organisateur = membre and c.statut in ('payee', 'remboursee')
@@ -1011,8 +1307,9 @@ end; $$;
 revoke all on function public.bil_commandes(text, uuid, uuid) from public;
 grant execute on function public.bil_commandes(text, uuid, uuid) to anon, authenticated;
 
--- Corriger le nom ou le courriel d'une commande (une faute de frappe).
-create or replace function public.bil_modifier_commande(secret text, membre uuid, commande uuid, nom text, courriel text)
+-- Corriger le nom ou le courriel d'une commande (une faute de frappe), et
+-- sa note interne.
+create or replace function public.bil_modifier_commande(secret text, membre uuid, commande uuid, nom text, courriel text, note text default null)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -1025,14 +1322,15 @@ begin
   update public.commandes_billets c
      set nom = left(trim(bil_modifier_commande.nom), 120),
          courriel = case when c.source = 'en_ligne' or nullif(trim(coalesce(bil_modifier_commande.courriel, '')), '') is not null
-                         then lower(trim(bil_modifier_commande.courriel)) end
+                         then lower(trim(bil_modifier_commande.courriel)) end,
+         note = nullif(left(trim(coalesce(bil_modifier_commande.note, '')), 1000), '')
    where c.id = commande;
   update public.billets b set detenteur = left(trim(bil_modifier_commande.nom), 120)
    where b.commande = bil_modifier_commande.commande and b.courriel_detenteur is null and b.detenteur = ancien;
   return true;
 end; $$;
-revoke all on function public.bil_modifier_commande(text, uuid, uuid, text, text) from public;
-grant execute on function public.bil_modifier_commande(text, uuid, uuid, text, text) to anon, authenticated;
+revoke all on function public.bil_modifier_commande(text, uuid, uuid, text, text, text) from public;
+grant execute on function public.bil_modifier_commande(text, uuid, uuid, text, text, text) to anon, authenticated;
 
 -- Les billets d'une commande, pour les renvoyer. `membre` nul : la
 -- passerelle elle-meme.
@@ -1067,7 +1365,7 @@ begin
               else (select b.prix from public.billets b where b.code = lower(bil_a_rembourser.code) and b.commande = c.id and b.statut = 'valide') end,
          case when bil_a_rembourser.code is null then c.commission - c.commission_rendue
               else least(c.commission - c.commission_rendue,
-                         public.bil_commission((select b.prix from public.billets b where b.code = lower(bil_a_rembourser.code) and b.commande = c.id))) end
+                         (select b.commission from public.billets b where b.code = lower(bil_a_rembourser.code) and b.commande = c.id)) end
     from public.commandes_billets c
     join public.evenements_billetterie e on e.id = c.evenement
     join public.organisateurs o on o.membre = e.organisateur
@@ -1092,17 +1390,18 @@ begin
   select * into c from public.commandes_billets x where x.id = commande and x.statut = 'payee' for update;
   if not found then return; end if;
   if code is null then
-    select count(*) into n from public.billets b where b.commande = c.id and b.statut = 'valide';
+    select count(*) into n from public.billets b join public.types_billets t on t.id = b.type
+     where b.commande = c.id and b.statut = 'valide' and t.genre = 'billet';
     update public.billets b set statut = 'annule' where b.commande = c.id and b.statut in ('valide', 'transfere');
     for l in select * from jsonb_array_elements(c.lignes) loop
       update public.types_billets t set vendus = greatest(0, t.vendus - (l->>'quantite')::integer) where t.id = (l->>'type')::uuid;
     end loop;
   else
-    select b.code, t.id as tid, t.places into tb from public.billets b join public.types_billets t on t.id = b.type
+    select b.code, t.id as tid, t.places, t.genre into tb from public.billets b join public.types_billets t on t.id = b.type
      where b.code = lower(bil_noter_remboursement.code) and b.commande = c.id and b.statut = 'valide';
     if not found then return; end if;
     update public.billets b set statut = 'annule' where b.code = tb.code;
-    n := 1;
+    n := case when tb.genre = 'billet' then 1 else 0 end;
     if tb.places = 1 then
       update public.types_billets t set vendus = greatest(0, t.vendus - 1) where t.id = tb.tid;
     end if;
@@ -1160,6 +1459,7 @@ declare
   r jsonb;
 begin
   perform public.bil_garde(secret);
+  perform public.bil_publier_dus();
   update public.commandes_billets c set statut = 'expiree' where c.statut = 'ouverte' and c.cree < now() - interval '2 hours';
   with soirees as (
     update public.evenements_billetterie e set rappel_envoye = now()
@@ -1184,7 +1484,7 @@ revoke all on function public.bil_rappels(text) from public;
 grant execute on function public.bil_rappels(text) to anon, authenticated;
 
 -- ═══ LE RAPPORT ═══ Par type, par jour de vente, par quart d'heure
--- d'entree, par source et par code promo.
+-- d'entree, par source, par code promo et par lien de suivi.
 create or replace function public.bil_rapport(secret text, membre uuid, evenement uuid)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
@@ -1194,11 +1494,23 @@ begin
     return null;
   end if;
   return jsonb_build_object(
-    'types', coalesce((select jsonb_agg(jsonb_build_object('nom', t.nom, 'quantite', t.quantite, 'places', t.places, 'invites', t.invites,
-        'billets', (select count(*) from public.billets b where b.type = t.id and b.statut = 'valide'),
+    'types', coalesce((select jsonb_agg(jsonb_build_object('nom', t.nom, 'genre', t.genre, 'quantite', t.quantite, 'places', t.places, 'invites', t.invites,
+        'billets', case when t.genre = 'don' then t.vendus
+                        else (select count(*) from public.billets b where b.type = t.id and b.statut = 'valide') end,
         'entres', (select count(*) from public.billets b where b.type = t.id and b.statut = 'valide' and b.scanne is not null),
-        'montant', (select coalesce(sum(b.prix), 0) from public.billets b where b.type = t.id and b.statut = 'valide')) order by t.ordre)
+        'montant', case when t.genre = 'don'
+                        then (select coalesce(sum((x->>'prix')::integer * (x->>'quantite')::integer), 0)
+                                from public.commandes_billets c, jsonb_array_elements(c.lignes) x
+                               where c.evenement = t.evenement and c.statut = 'payee' and x->>'type' = t.id::text)
+                        else (select coalesce(sum(b.prix), 0) from public.billets b where b.type = t.id and b.statut = 'valide') end) order by t.ordre)
       from public.types_billets t where t.evenement = bil_rapport.evenement), '[]'::jsonb),
+    'liens', coalesce((select jsonb_agg(jsonb_build_object('code', l.code, 'nom', l.nom, 'vues', l.vues, 'actif', l.actif,
+        'commandes', (select count(*) from public.commandes_billets c where c.evenement = l.evenement and c.lien = l.code and c.statut = 'payee'),
+        'billets', (select count(*) from public.billets b join public.commandes_billets c on c.id = b.commande
+                     where c.evenement = l.evenement and c.lien = l.code and b.statut = 'valide'),
+        'montant', (select coalesce(sum(c.montant - c.rembourse_montant), 0) from public.commandes_billets c
+                     where c.evenement = l.evenement and c.lien = l.code and c.statut in ('payee', 'remboursee'))) order by l.nom)
+      from public.liens_suivi l where l.evenement = bil_rapport.evenement), '[]'::jsonb),
     'jours', coalesce((select jsonb_agg(jsonb_build_object('jour', j.jour, 'billets', j.billets, 'montant', j.montant) order by j.jour)
       from (select (c.payee at time zone 'America/Toronto')::date as jour, count(b.code) as billets, coalesce(sum(b.prix), 0) as montant
               from public.commandes_billets c join public.billets b on b.commande = c.id
@@ -1232,15 +1544,19 @@ language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
     'titre', e.titre, 'lieu', e.lieu, 'debut', e.debut, 'maintenant', now(), 'complete', depuis is null,
     'vente_porte', e.vente_porte, 'capacite', e.capacite,
+    -- La porte peut aussi faire payer par carte, sur le telephone de
+    -- l'acheteur, quand le compte Stripe de l'organisateur est pret.
+    'carte', e.vente_porte and o.pret and o.stripe_compte is not null,
     'types', case when e.vente_porte then coalesce((select jsonb_agg(jsonb_build_object(
-        'id', t.id, 'nom', t.nom, 'prix', t.prix, 'places', t.places, 'restant', public.bil_restant(t.id)) order by t.ordre)
-      from public.types_billets t where t.evenement = e.id and t.actif and not t.invites), '[]'::jsonb) else '[]'::jsonb end,
+        'id', t.id, 'nom', t.nom, 'genre', t.genre, 'prix', t.prix, 'carte', u.paye, 'places', t.places, 'restant', public.bil_restant(t.id)) order by t.ordre)
+      from public.types_billets t cross join lateral public.bil_tarif_unite(t.genre, t.prix_libre, t.prix, e.frais_acheteur) u
+     where t.evenement = e.id and t.actif and not t.invites and t.genre <> 'don'), '[]'::jsonb) else '[]'::jsonb end,
     'billets', coalesce((select jsonb_agg(jsonb_build_object(
-        'code', b.code, 'type', t.nom, 'nom', coalesce(b.detenteur, c.nom), 'commande', b.commande, 'source', c.source,
+        'code', b.code, 'type', t.nom, 'genre', t.genre, 'nom', coalesce(b.detenteur, c.nom), 'commande', b.commande, 'source', c.source,
         'statut', case when b.statut = 'valide' then 'valide' else 'annule' end, 'scanne', b.scanne, 'par', b.scanne_par))
       from public.billets b join public.types_billets t on t.id = b.type join public.commandes_billets c on c.id = b.commande
      where b.evenement = e.id and (depuis is null or b.modifie > depuis)), '[]'::jsonb))
-    from public.evenements_billetterie e
+    from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur
    where e.id = bil_liste_scan.evenement and e.cle_scan = cle;
 $$;
 revoke all on function public.bil_liste_scan(uuid, text, timestamptz) from public;
@@ -1249,7 +1565,7 @@ grant execute on function public.bil_liste_scan(uuid, text, timestamptz) to anon
 -- Rend « entre », « deja », « annule » ou « inconnu ». `quand` est l'heure
 -- du scan sur le telephone : un scan fait hors reseau garde son heure vraie.
 create or replace function public.bil_scanner(evenement uuid, cle text, code text, portier text, quand timestamptz default null)
-returns table (resultat text, type text, nom text, scanne timestamptz, par text)
+returns table (resultat text, type text, nom text, scanne timestamptz, par text, genre text)
 language plpgsql security definer set search_path = '' as $$
 declare
   b record;
@@ -1259,25 +1575,25 @@ begin
   if not exists (select 1 from public.evenements_billetterie e where e.id = bil_scanner.evenement and e.cle_scan = cle) then
     raise exception 'cle refusee' using errcode = 'insufficient_privilege';
   end if;
-  select x.code, x.statut, x.scanne, x.scanne_par, t.nom as tnom, coalesce(x.detenteur, c.nom) as cnom into b
+  select x.code, x.statut, x.scanne, x.scanne_par, t.nom as tnom, t.genre as tgenre, coalesce(x.detenteur, c.nom) as cnom into b
     from public.billets x join public.types_billets t on t.id = x.type join public.commandes_billets c on c.id = x.commande
    where x.code = lower(trim(bil_scanner.code)) and x.evenement = bil_scanner.evenement
    for update of x;
   if not found then
-    return query select 'inconnu'::text, null::text, null::text, null::timestamptz, null::text;
+    return query select 'inconnu'::text, null::text, null::text, null::timestamptz, null::text, null::text;
     return;
   end if;
   if b.statut <> 'valide' then
-    return query select 'annule'::text, b.tnom, b.cnom, b.scanne, b.scanne_par;
+    return query select 'annule'::text, b.tnom, b.cnom, b.scanne, b.scanne_par, b.tgenre;
     return;
   end if;
   if b.scanne is not null then
-    return query select 'deja'::text, b.tnom, b.cnom, b.scanne, b.scanne_par;
+    return query select 'deja'::text, b.tnom, b.cnom, b.scanne, b.scanne_par, b.tgenre;
     return;
   end if;
   update public.billets x set scanne = h, scanne_par = qui where x.code = b.code;
   insert into public.journal_porte (evenement, code, action, quand, portier) values (bil_scanner.evenement, b.code, 'entre', h, qui);
-  return query select 'entre'::text, b.tnom, b.cnom, h, qui;
+  return query select 'entre'::text, b.tnom, b.cnom, h, qui, b.tgenre;
 end; $$;
 revoke all on function public.bil_scanner(uuid, text, text, text, timestamptz) from public;
 grant execute on function public.bil_scanner(uuid, text, text, text, timestamptz) to anon, authenticated;
@@ -1325,7 +1641,8 @@ begin
   if not found then
     raise exception 'vente refusee' using errcode = 'insufficient_privilege';
   end if;
-  select t.* into tb from public.types_billets t where t.id = bil_vente_porte.type and t.evenement = ev.id and t.actif and not t.invites;
+  select t.* into tb from public.types_billets t
+   where t.id = bil_vente_porte.type and t.evenement = ev.id and t.actif and not t.invites and t.genre <> 'don';
   if not found or quantite is null or quantite < 1 or quantite > 10 then
     raise exception 'billet indisponible' using errcode = 'check_violation';
   end if;
@@ -1333,7 +1650,8 @@ begin
     raise exception 'complet' using errcode = 'check_violation';
   end if;
   insert into public.commandes_billets (evenement, lignes, nom, courriel, source, montant, commission, statut, payee, portier)
-  values (ev.id, jsonb_build_array(jsonb_build_object('type', tb.id, 'nom', tb.nom, 'prix', tb.prix, 'quantite', quantite, 'places', tb.places, 'rabais', 0)),
+  values (ev.id, jsonb_build_array(jsonb_build_object('type', tb.id, 'nom', tb.nom, 'genre', tb.genre, 'prix', tb.prix, 'quantite', quantite,
+                                                       'places', tb.places, 'rabais', 0, 'commission', 0)),
           coalesce(nullif(left(trim(coalesce(nom, '')), 120), ''), 'Porte'), null, 'porte', tb.prix * quantite, 0, 'payee', now(), qui)
   returning * into c;
   perform public.bil_emettre(c, coalesce(qui, 'porte'));
@@ -1342,3 +1660,213 @@ begin
 end; $$;
 revoke all on function public.bil_vente_porte(uuid, text, uuid, integer, text, text) from public;
 grant execute on function public.bil_vente_porte(uuid, text, uuid, integer, text, text) to anon, authenticated;
+
+-- ═══ PAYER PAR CARTE A LA PORTE ═══ Sans terminal : la porte compose la
+-- commande, l'acheteur scanne un code QR et paie sur son propre telephone,
+-- chez Stripe, sur le compte de l'organisateur (commission habituelle).
+-- Les places sont tenues trente-cinq minutes ; les billets naissent deja
+-- entres au paiement.
+create or replace function public.bil_vente_porte_carte(evenement uuid, cle text, type uuid, quantite integer, nom text, portier text)
+returns table (id uuid, montant integer, commission integer, stripe_compte text, titre text, lignes jsonb)
+language plpgsql security definer set search_path = '' as $$
+declare
+  ev record;
+  tb record;
+  u record;
+  cid uuid;
+  qui text := nullif(left(trim(coalesce(portier, '')), 60), '');
+begin
+  select e.id, e.titre, e.frais_acheteur, o.stripe_compte into ev from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur
+   where e.id = bil_vente_porte_carte.evenement and e.cle_scan = cle and e.vente_porte and e.statut <> 'annule'
+     and e.debut > now() - interval '18 hours' and o.pret and o.stripe_compte is not null
+   for update of e;
+  if not found then
+    raise exception 'vente refusee' using errcode = 'insufficient_privilege';
+  end if;
+  select t.* into tb from public.types_billets t
+   where t.id = bil_vente_porte_carte.type and t.evenement = ev.id and t.actif and not t.invites and t.genre <> 'don';
+  if not found or quantite is null or quantite < 1 or quantite > 10 then
+    raise exception 'billet indisponible' using errcode = 'check_violation';
+  end if;
+  if public.bil_restant(tb.id) < quantite then
+    raise exception 'complet' using errcode = 'check_violation';
+  end if;
+  select * into u from public.bil_tarif_unite(tb.genre, tb.prix_libre, tb.prix, ev.frais_acheteur);
+  if u.paye <= 0 then
+    raise exception 'gratuit' using errcode = 'check_violation';
+  end if;
+  insert into public.commandes_billets (evenement, lignes, nom, courriel, source, montant, commission, statut, portier)
+  values (ev.id, jsonb_build_array(jsonb_build_object('type', tb.id, 'nom', tb.nom, 'genre', tb.genre, 'prix', u.paye, 'quantite', quantite,
+                                                       'places', tb.places, 'rabais', 0, 'commission', u.com)),
+          coalesce(nullif(left(trim(coalesce(nom, '')), 120), ''), 'Porte'), null, 'porte', u.paye * quantite, u.com * quantite, 'ouverte', qui)
+  returning commandes_billets.id into cid;
+  insert into public.journal_porte (evenement, code, action, quand, portier) values (ev.id, null, 'vente', now(), qui);
+  return query select c.id, c.montant, c.commission, ev.stripe_compte, ev.titre, c.lignes from public.commandes_billets c where c.id = cid;
+end; $$;
+revoke all on function public.bil_vente_porte_carte(uuid, text, uuid, integer, text, text) from public;
+grant execute on function public.bil_vente_porte_carte(uuid, text, uuid, integer, text, text) to anon, authenticated;
+
+-- Ou en est une vente par carte, pour la porte qui attend.
+create or replace function public.bil_etat_vente_porte(evenement uuid, cle text, commande uuid)
+returns table (statut text, montant integer, stripe_session text, stripe_compte text, billets integer)
+language sql stable security definer set search_path = '' as $$
+  select case when c.statut = 'ouverte' and c.cree < now() - interval '35 minutes' then 'expiree' else c.statut end,
+         c.montant, c.stripe_session, o.stripe_compte,
+         (select count(*) from public.billets b where b.commande = c.id)::integer
+    from public.commandes_billets c
+    join public.evenements_billetterie e on e.id = c.evenement
+    join public.organisateurs o on o.membre = e.organisateur
+   where c.id = bil_etat_vente_porte.commande and c.evenement = bil_etat_vente_porte.evenement and e.cle_scan = cle and c.source = 'porte';
+$$;
+revoke all on function public.bil_etat_vente_porte(uuid, text, uuid) from public;
+grant execute on function public.bil_etat_vente_porte(uuid, text, uuid) to anon, authenticated;
+
+-- Ce qu'il faut pour ouvrir le paiement d'une vente a la porte, depuis le
+-- telephone de l'acheteur. Le code de la commande est dans le code QR que
+-- la porte montre : qui l'a ne peut que payer.
+create or replace function public.bil_commande_a_payer(secret text, commande uuid)
+returns table (id uuid, evenement uuid, statut text, montant integer, commission integer, stripe_compte text, stripe_session text,
+               titre text, lignes jsonb)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform public.bil_garde(secret);
+  return query
+  select c.id, c.evenement,
+         case when c.statut = 'ouverte' and c.cree < now() - interval '30 minutes' then 'expiree' else c.statut end,
+         c.montant, c.commission, o.stripe_compte, c.stripe_session, e.titre, c.lignes
+    from public.commandes_billets c
+    join public.evenements_billetterie e on e.id = c.evenement
+    join public.organisateurs o on o.membre = e.organisateur
+   where c.id = bil_commande_a_payer.commande and c.source = 'porte';
+end; $$;
+revoke all on function public.bil_commande_a_payer(text, uuid) from public;
+grant execute on function public.bil_commande_a_payer(text, uuid) to anon, authenticated;
+
+-- ═══ UNE COMMANDE AJOUTEE A LA MAIN ═══ Des billets vendus ailleurs
+-- (virement, comptant avant la soiree, un partenaire) : l'organisateur les
+-- ajoute, avec le montant qu'il a recu ou rien. Ni Stripe ni commission ;
+-- les places comptent comme les autres. Pas de don.
+create or replace function public.bil_commande_manuelle(secret text, membre uuid, evenement uuid, type uuid, quantite integer, nom text,
+                                                         courriel text, montant integer, langue text)
+returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  ev record;
+  tb record;
+  c public.commandes_billets;
+  m integer := greatest(0, least(5000000, coalesce(bil_commande_manuelle.montant, 0)));
+begin
+  perform public.bil_garde(secret);
+  select e.id, e.titre, e.lieu, e.debut into ev from public.evenements_billetterie e
+   where e.id = bil_commande_manuelle.evenement and e.organisateur = membre and e.statut <> 'annule'
+   for update;
+  if not found then
+    raise exception 'evenement inconnu' using errcode = 'check_violation';
+  end if;
+  select t.* into tb from public.types_billets t
+   where t.id = bil_commande_manuelle.type and t.evenement = ev.id and not t.invites and t.genre <> 'don';
+  if not found or bil_commande_manuelle.quantite is null or bil_commande_manuelle.quantite < 1 or bil_commande_manuelle.quantite > 10
+     or nullif(trim(coalesce(bil_commande_manuelle.nom, '')), '') is null then
+    raise exception 'billet indisponible' using errcode = 'check_violation';
+  end if;
+  if public.bil_restant(tb.id) < bil_commande_manuelle.quantite then
+    raise exception 'complet' using errcode = 'check_violation';
+  end if;
+  insert into public.commandes_billets (evenement, lignes, nom, courriel, langue, source, montant, commission, statut, payee)
+  values (ev.id, jsonb_build_array(jsonb_build_object('type', tb.id, 'nom', tb.nom, 'genre', tb.genre, 'prix', m / bil_commande_manuelle.quantite,
+                                                       'quantite', bil_commande_manuelle.quantite, 'places', tb.places, 'rabais', 0, 'commission', 0)),
+          left(trim(bil_commande_manuelle.nom), 120), nullif(lower(trim(coalesce(bil_commande_manuelle.courriel, ''))), ''),
+          case when bil_commande_manuelle.langue = 'en' then 'en' else 'fr' end, 'manuel', m, 0, 'payee', now())
+  returning * into c;
+  perform public.bil_emettre(c);
+  return jsonb_build_object('id', c.id, 'evenement', ev.id, 'titre', ev.titre, 'lieu', ev.lieu, 'debut', ev.debut, 'nom', c.nom,
+    'courriel', c.courriel, 'langue', c.langue, 'montant', c.montant,
+    'billets', coalesce((select jsonb_agg(jsonb_build_object('code', b.code, 'type', tb.nom) order by b.cree, b.code)
+                           from public.billets b where b.commande = c.id), '[]'::jsonb));
+end; $$;
+revoke all on function public.bil_commande_manuelle(text, uuid, uuid, uuid, integer, text, text, integer, text) from public;
+grant execute on function public.bil_commande_manuelle(text, uuid, uuid, uuid, integer, text, text, integer, text) to anon, authenticated;
+
+-- ═══ LES PANIERS ABANDONNES ═══ Une commande en ligne commencee puis
+-- laissee (le paiement n'a pas abouti) par quelqu'un qui n'a rien achete
+-- depuis pour cette soiree. La plus recente par courriel. L'organisateur
+-- peut relancer chaque personne une fois.
+create or replace function public.bil_paniers(secret text, membre uuid, evenement uuid)
+returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform public.bil_garde(secret);
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('id', c.id, 'cree', c.cree, 'nom', c.nom, 'courriel', c.courriel, 'montant', c.montant,
+      'relance', c.relance, 'lignes', (select jsonb_agg(jsonb_build_object('nom', x->>'nom', 'quantite', (x->>'quantite')::integer))
+                                         from jsonb_array_elements(c.lignes) x)) order by c.cree desc)
+      from public.commandes_billets c join public.evenements_billetterie e on e.id = c.evenement
+     where c.evenement = bil_paniers.evenement and e.organisateur = membre and c.source = 'en_ligne' and c.courriel is not null
+       and (c.statut = 'expiree' or (c.statut = 'ouverte' and c.cree < now() - interval '35 minutes'))
+       and not exists (select 1 from public.commandes_billets y
+                        where y.evenement = c.evenement and y.courriel = c.courriel and y.statut in ('payee', 'remboursee'))
+       and not exists (select 1 from public.commandes_billets z
+                        where z.evenement = c.evenement and z.courriel = c.courriel and z.cree > c.cree and z.statut in ('ouverte', 'expiree'))
+  ), '[]'::jsonb);
+end; $$;
+revoke all on function public.bil_paniers(text, uuid, uuid) from public;
+grant execute on function public.bil_paniers(text, uuid, uuid) to anon, authenticated;
+
+create or replace function public.bil_relancer(secret text, membre uuid, commande uuid)
+returns table (courriel text, nom text, langue text, titre text, evenement uuid, organisateur text, repondre text)
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.bil_garde(secret);
+  return query
+  update public.commandes_billets c set relance = now()
+    from public.evenements_billetterie e, public.organisateurs o
+   where c.id = bil_relancer.commande and e.id = c.evenement and o.membre = e.organisateur and e.organisateur = bil_relancer.membre
+     and c.relance is null and c.source = 'en_ligne' and c.courriel is not null
+     and (c.statut = 'expiree' or (c.statut = 'ouverte' and c.cree < now() - interval '35 minutes'))
+     and e.statut = 'en_vente' and e.debut > now()
+     and not exists (select 1 from public.commandes_billets y
+                      where y.evenement = c.evenement and y.courriel = c.courriel and y.statut in ('payee', 'remboursee'))
+  returning c.courriel, c.nom, c.langue, e.titre, e.id, o.nom, o.courriel;
+end; $$;
+revoke all on function public.bil_relancer(text, uuid, uuid) from public;
+grant execute on function public.bil_relancer(text, uuid, uuid) to anon, authenticated;
+
+-- ═══ REPORTER LA SOIREE ═══ Une nouvelle date : les billets restent
+-- valides, le rappel de la veille repartira, et la passerelle ecrit a
+-- chaque detenteur. Trois reports par jour au plus.
+create or replace function public.bil_reporter(secret text, membre uuid, evenement uuid, debut timestamptz)
+returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  ev record;
+begin
+  perform public.bil_garde(secret);
+  select e.id, e.titre, e.lieu, e.adresse, e.debut as avant, o.nom as org, o.courriel as org_courriel into ev
+    from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur
+   where e.id = bil_reporter.evenement and e.organisateur = bil_reporter.membre and e.statut <> 'annule'
+   for update of e;
+  if not found then
+    raise exception 'evenement inconnu' using errcode = 'check_violation';
+  end if;
+  if bil_reporter.debut is null or bil_reporter.debut <= now() or bil_reporter.debut = ev.avant then
+    raise exception 'date refusee' using errcode = 'check_violation';
+  end if;
+  if not public.bil_limite('reporter:' || ev.id, 3, interval '24 hours') then
+    raise exception 'trop de messages' using errcode = 'program_limit_exceeded';
+  end if;
+  update public.evenements_billetterie e
+     set debut = bil_reporter.debut, reporte_de = coalesce(e.reporte_de, ev.avant), rappel_envoye = null,
+         statut = case when e.statut = 'termine' then 'en_vente' else e.statut end
+   where e.id = ev.id;
+  return jsonb_build_object('titre', ev.titre, 'lieu', ev.lieu, 'adresse', ev.adresse, 'avant', ev.avant, 'apres', bil_reporter.debut,
+    'organisateur', ev.org, 'repondre', ev.org_courriel,
+    'destinataires', coalesce((
+      select jsonb_agg(jsonb_build_object('courriel', x.courriel, 'langue', x.langue, 'nom', x.nom))
+        from (select coalesce(b.courriel_detenteur, c.courriel) as courriel, min(c.langue) as langue, min(coalesce(b.detenteur, c.nom)) as nom
+                from public.billets b join public.commandes_billets c on c.id = b.commande
+               where b.evenement = ev.id and b.statut = 'valide' and c.statut = 'payee'
+                 and coalesce(b.courriel_detenteur, c.courriel) is not null
+               group by 1) x), '[]'::jsonb));
+end; $$;
+revoke all on function public.bil_reporter(text, uuid, uuid, timestamptz) from public;
+grant execute on function public.bil_reporter(text, uuid, uuid, timestamptz) to anon, authenticated;

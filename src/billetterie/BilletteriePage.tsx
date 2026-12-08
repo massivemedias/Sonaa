@@ -1,10 +1,13 @@
-/* LA BILLETTERIE, une seule route pour six ecrans. Voir
+/* LA BILLETTERIE, une seule route pour sept ecrans. Voir
  * docs/adr/ADR-129-billetterie.md.
  *
  *   #/billets/<evenement>[?code=X]     acheter (l'identifiant avec ou sans
  *                                      tirets ; sans, il tient dans un QR)
  *   #/billets/<evenement>?integre=1    le meme, dans le site d'un organisateur
+ *   #/billets/<evenement>?ref=X        le meme, par un lien de suivi
  *   #/billets/merci?session=&compte=   le retour du paiement
+ *   #/billets/p/<commande>             payer sur son telephone une vente
+ *                                      composee par la porte
  *   #/billets/retrouver                recevoir de nouveau ses billets
  *   #/billet/<code>                    un billet et son code QR
  *   #/organisateur                     l'espace de l'organisateur
@@ -23,7 +26,7 @@ import { codeValide, compteValide, uuidDeLAdresse, uuidValide } from '../lib/bil
 import { sessionValide } from '../lib/stripe-session.ts';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
-import { AchatBillets, MerciBillets } from './AchatBillets.tsx';
+import { AchatBillets, MerciBillets, PayerALaPorte } from './AchatBillets.tsx';
 import { BilletVue, Retrouver } from './BilletVue.tsx';
 import { Organisateur } from './Organisateur.tsx';
 import { Porte } from './Porte.tsx';
@@ -41,13 +44,17 @@ function ecran(hash: string) {
   if (parts[0] === 'billet' && codeValide(parts[1])) return <BilletVue code={parts[1]} />;
   if (parts[0] === 'porte' && uuidValide(parts[1]) && parts[2]) return <Porte evenement={parts[1]} cle={parts[2]} />;
   if (parts[0] === 'billets' && parts[1] === 'retrouver') return <Retrouver />;
+  if (parts[0] === 'billets' && parts[1] === 'p') {
+    const commande = uuidDeLAdresse(parts[2]);
+    if (commande) return <PayerALaPorte commande={commande} />;
+  }
   if (parts[0] === 'billets' && parts[1] === 'merci') {
     const session = q.get('session');
     const compte = q.get('compte');
     if (sessionValide(session) && compteValide(compte)) return <MerciBillets session={session} compte={compte} />;
   }
   const id = parts[0] === 'billets' ? uuidDeLAdresse(parts[1]) : null;
-  if (id) return <AchatBillets key={id} id={id} code={q.get('code')} integre={q.get('integre') === '1'} />;
+  if (id) return <AchatBillets key={id} id={id} code={q.get('code')} lien={q.get('ref')} integre={q.get('integre') === '1'} />;
   return <p className="bil-note">{t.bil.introuvable}</p>;
 }
 
