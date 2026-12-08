@@ -68,17 +68,21 @@
  * et le webhook ne fait que rattraper l'acheteur qui a ferme l'onglet. */
 
 import {
+  codeAutorisationValide,
   codeValide,
   compteValide,
   corpsSessionBillets,
   courrielValide,
   csvExport,
   dollars,
+  etatSigne,
   lienDePaiement,
   lienDuBillet,
   lireCodeLien,
   lireCommande,
+  lireEtatSigne,
   lireEvenement,
+  lienStripeExistant,
   signatureStripeValide,
   uuidValide,
   type LigneExport,
@@ -93,6 +97,10 @@ export interface EnvBilletterie {
   /** Le secret du point de terminaison Connect, pose par `wrangler secret
       put STRIPE_WEBHOOK_BILLETS`. */
   readonly STRIPE_WEBHOOK_BILLETS?: string;
+  /** L'identifiant public de la plateforme Connect (ca_...), pour brancher
+      un compte Stripe qui existe deja. Il n'est pas secret : il passe en
+      clair dans l'adresse d'autorisation. Vide, le bouton ne s'affiche pas. */
+  readonly STRIPE_CONNECT_CLIENT_ID?: string;
   readonly EMAIL?: {
     send: (m: { to: string; from: { email: string; name: string }; replyTo?: string; subject: string; text: string }) => Promise<unknown>;
   };
@@ -701,6 +709,7 @@ export async function organisateur(env: EnvBilletterie, membre: string): Promise
     organisateur: o ? { nom: o.nom, courriel: o.courriel, branche: Boolean(o.stripe_compte), pret: o.pret, tps: o.tps, tvq: o.tvq, notifier: o.notifier } : null,
     evenements: ev && ev.ok ? ev.data : [],
     paiement: Boolean(env.STRIPE_SECRET_KEY),
+    existant: Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_CONNECT_CLIENT_ID),
   });
 }
 
@@ -756,6 +765,55 @@ export async function connecter(env: EnvBilletterie, membre: string): Promise<Re
   const lien = await stripe(env, '/account_links', l);
   if (!lien || typeof lien['url'] !== 'string') return json(502, { erreur: 'Stripe refuse le lien' });
   return json(200, { url: lien['url'] });
+}
+
+/* UN COMPTE STRIPE QUI EXISTE DEJA (8 decembre 2026) : celui d'un label ou
+   d'un collectif, branche par l'autorisation OAuth de Stripe Connect au lieu
+   d'un compte Express cree ici. L'organisateur s'y connecte chez Stripe, et
+   Stripe le renvoie a la passerelle avec un code qu'elle echange contre
+   l'identifiant du compte. Un compte Express commence et pas fini est
+   remplace ; un compte deja pret ne l'est jamais, ses ventes passees y
+   vivent. */
+export async function brancherExistant(env: EnvBilletterie, membre: string): Promise<Reponse> {
+  if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
+  if (!env.STRIPE_SECRET_KEY || !env.STRIPE_CONNECT_CLIENT_ID) return json(503, { erreur: 'paiement non configure' });
+  const o = await lireOrganisateur(env, membre);
+  if (o === 'erreur') return json(502, { erreur: 'base injoignable' });
+  if (!o) return json(409, { erreur: 'profil d organisateur d abord' });
+  if (o.stripe_compte && o.pret) return json(409, { erreur: 'stripe deja branche' });
+  return json(200, { url: lienStripeExistant(env.STRIPE_CONNECT_CLIENT_ID, await etatSigne(membre, env.STATS_SECRET), o.courriel) });
+}
+
+/** Le retour de Stripe : rend l'adresse de la page organisateur ou envoyer
+    le navigateur, avec l'issue (retour, refuse, deja ou erreur). */
+export async function retourStripe(env: EnvBilletterie, code: string | null, etat: string | null, refus: string | null): Promise<string> {
+  const aller = (issue: string): string => `${SITE}/#/organisateur?stripe=${issue}`;
+  if (!env.STATS_SECRET || !env.STRIPE_SECRET_KEY) return aller('erreur');
+  const membre = await lireEtatSigne(etat, env.STATS_SECRET);
+  if (!membre) return aller('erreur');
+  if (refus) return aller('refuse');
+  if (!codeAutorisationValide(code)) return aller('erreur');
+  const o = await lireOrganisateur(env, membre);
+  if (!o || o === 'erreur') return aller('erreur');
+  if (o.stripe_compte && o.pret) return aller('deja');
+  let compte: unknown = null;
+  try {
+    const corps = new URLSearchParams({ grant_type: 'authorization_code', code });
+    const r = await fetch('https://connect.stripe.com/oauth/token', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'content-type': 'application/x-www-form-urlencoded' },
+      body: corps.toString(),
+    });
+    const j = (await r.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!r.ok) console.error('stripe oauth refuse', JSON.stringify(j?.['error'] ?? r.status));
+    compte = j?.['stripe_user_id'];
+  } catch (e) {
+    console.error('stripe oauth injoignable', e instanceof Error ? e.message : String(e));
+  }
+  if (!compteValide(compte)) return aller('erreur');
+  const a = await stripe(env, `/accounts/${compte}`);
+  const ok = await noterOrganisateur(env, { ...o, stripe_compte: compte, pret: a?.['charges_enabled'] === true });
+  return aller(ok ? 'retour' : 'erreur');
 }
 
 export async function enregistrerEvenement(env: EnvBilletterie, membre: string, brut: unknown): Promise<Reponse> {

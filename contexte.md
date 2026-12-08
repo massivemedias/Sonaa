@@ -23,6 +23,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   correspond au banc (fonctions, colonnes, contraintes, index, déclencheur, tarif 250/35/300).
   Worker `sonaa-sets` redéployé depuis le M5 le 8 déc 2026 vers 5 h UTC (version `e0f1f7ad`,
   tâche planifiée `*/5 * * * *` active). Restent Stripe Connect et `STRIPE_WEBHOOK_BILLETS`.
+- **Brancher un compte Stripe existant** (8 déc 2026, PR #25, pas fusionnée) : bouton « J'ai
+  déjà un compte Stripe » (OAuth Connect) pour que VRSTL branche le compte de sa dernière
+  soirée. Décision de Mika : un compte Stripe à part pour Sonaa, la plateforme qui touche la
+  commission. Attend son `client_id` (`ca_...`) dans `worker/wrangler.toml`, puis le
+  redéploiement du Worker.
 - **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
   publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
   (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
@@ -345,6 +350,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 8 déc 2026, Claude Code : bouton « J'ai déjà un compte Stripe » (OAuth Stripe Connect, ADR-129) pour brancher le compte de VRSTL ; banc `existant.mjs` 30/30, anciennes suites vertes ; PR #25, Worker à redéployer avec le `client_id` du nouveau compte Stripe de Sonaa.
 - 8 déc 2026, Claude Code : Worker `sonaa-sets` redéployé depuis le M5 (`e0f1f7ad`, tâche planifiée aux cinq minutes, routes de la billetterie en service) ; restent Stripe Connect et le webhook.
 - 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.
 - 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.

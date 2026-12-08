@@ -524,16 +524,68 @@ export async function signatureStripeValide(corps: string, entete: string | null
   const v1 = parts.filter(([k]) => k === 'v1').map(([, v]) => v);
   if (!t || v1.length === 0 || !/^\d+$/.test(t)) return false;
   if (Math.abs(maintenant / 1000 - Number(t)) > 300) return false;
-  const cle = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const attendu = enHex(await crypto.subtle.sign('HMAC', cle, new TextEncoder().encode(`${t}.${corps}`)));
-  /* Comparaison sans court-circuit. */
-  return v1.some((v) => {
-    if (v.length !== attendu.length) return false;
-    let d = 0;
-    for (let i = 0; i < v.length; i++) d |= v.charCodeAt(i) ^ attendu.charCodeAt(i);
-    return d === 0;
-  });
+  const attendu = await hmac(secret, `${t}.${corps}`);
+  return v1.some((v) => egal(v, attendu));
 }
+
+async function hmac(secret: string, texte: string): Promise<string> {
+  const cle = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return enHex(await crypto.subtle.sign('HMAC', cle, new TextEncoder().encode(texte)));
+}
+
+/** Comparaison sans court-circuit. */
+function egal(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+/* ═══ UN COMPTE STRIPE QUI EXISTE DEJA ═══
+
+   COMME TICKET TAILOR : l'organisateur qui a deja son compte Stripe (celui
+   d'un label, d'un collectif, d'une soiree precedente) le branche tel quel,
+   par l'autorisation OAuth de Stripe Connect (compte Standard). Il garde son
+   tableau de bord, ses virements et son historique ; SONAA ne fait que
+   prelever sa commission sur les billets vendus ici. */
+
+/** L'adresse ou Stripe renvoie l'organisateur apres l'autorisation. Elle
+    doit etre inscrite telle quelle dans les reglages Connect, onglet OAuth. */
+export const RETOUR_STRIPE_EXISTANT = 'https://sonaa-sets.massivemedias.workers.dev/api/billetterie/stripe/retour';
+
+/** L'adresse d'autorisation de Stripe Connect. Le courriel ne sert qu'a
+    preremplir la page de connexion de Stripe. */
+export function lienStripeExistant(clientId: string, etat: string, courriel: string | null): string {
+  const p = new URLSearchParams();
+  p.set('response_type', 'code');
+  p.set('client_id', clientId);
+  p.set('scope', 'read_write');
+  p.set('state', etat);
+  p.set('redirect_uri', RETOUR_STRIPE_EXISTANT);
+  if (courriel) p.set('stripe_user[email]', courriel);
+  return `https://connect.stripe.com/oauth/authorize?${p.toString()}`;
+}
+
+/** L'etat qui fait l'aller-retour chez Stripe : le membre et une heure
+    limite (quinze minutes), signes avec le secret de la passerelle. Au
+    retour, la passerelle sait pour qui brancher le compte sans croire
+    l'adresse sur parole. */
+export async function etatSigne(membre: string, secret: string, maintenant = Date.now()): Promise<string> {
+  const corps = `${membre}.${Math.floor(maintenant / 1000) + 15 * 60}`;
+  return `${corps}.${await hmac(secret, `stripe-existant.${corps}`)}`;
+}
+
+/** Le membre d'un etat signe, ou null s'il est faux, abime ou perime. */
+export async function lireEtatSigne(etat: string | null, secret: string, maintenant = Date.now()): Promise<string | null> {
+  if (!etat || !secret) return null;
+  const m = /^([0-9a-f-]{36})\.(\d{10})\.([0-9a-f]{64})$/.exec(etat);
+  if (!m || !m[1] || !m[2] || !m[3] || !uuidValide(m[1])) return null;
+  if (Number(m[2]) * 1000 < maintenant) return null;
+  return egal(m[3], await hmac(secret, `stripe-existant.${m[1]}.${m[2]}`)) ? m[1] : null;
+}
+
+/** Un code d'autorisation de Stripe Connect. */
+export const codeAutorisationValide = (x: unknown): x is string => typeof x === 'string' && /^ac_[A-Za-z0-9]{10,100}$/.test(x);
 
 /* ═══ LA PORTE ═══ */
 

@@ -156,6 +156,29 @@ en production) :
 - **La tâche planifiée passe à cinq minutes** : la mise en vente programmée
   et l'avis d'ouverture tombent à l'heure dite.
 
+## Un compte Stripe qui existe déjà (8 décembre 2026)
+
+Mika voulait brancher le compte Stripe de VRSTL, ouvert pour la soirée
+précédente du label, plutôt que d'en créer un neuf. Ticket Tailor fait de même :
+on branche son propre compte Stripe.
+
+- **Deux portes dans l'espace organisateur** : « Ouvrir un compte Stripe »
+  (compte Express créé par SONAA, comme avant) et « J'ai déjà un compte
+  Stripe » (autorisation OAuth de Stripe Connect, compte Standard).
+- **Le retour passe par la passerelle**, à
+  `api/billetterie/stripe/retour`, une adresse à inscrire telle quelle dans
+  les réglages Connect, onglet OAuth. L'aller-retour porte un état signé avec
+  le secret de la passerelle : le membre et une limite de quinze minutes.
+  La passerelle échange le code contre l'identifiant du compte et vérifie
+  qu'il peut encaisser.
+- **Un compte prêt ne se remplace jamais** : les ventes passées et leurs
+  remboursements y vivent. Un compte Express commencé et pas fini, lui, cède
+  la place. Un même compte Stripe ne se branche que sur un seul profil.
+- **SONAA a son propre compte Stripe**, la plateforme qui touche la
+  commission, distinct de celui de VRSTL (décision de Mika, 8 décembre
+  2026). Son identifiant public `ca_...` va dans `wrangler.toml`
+  (`STRIPE_CONNECT_CLIENT_ID`). Vide, le bouton reste caché.
+
 ## Ce que cela ne fait pas encore
 
 - Apple Wallet et Google Wallet : il faut un compte Apple Developer (99 $

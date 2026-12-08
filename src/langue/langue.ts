@@ -181,6 +181,10 @@ interface DictBillets {
   readonly orgStripePret: string;
   readonly orgStripeAttente: string;
   readonly orgStripeIndispo: string;
+  readonly orgStripeExistant: string;
+  readonly orgStripeRefuse: string;
+  readonly orgStripeDeja: string;
+  readonly orgStripeErreur: string;
   readonly orgEvenements: string;
   readonly orgNouvelle: string;
   readonly orgAucune: string;
@@ -2952,11 +2956,15 @@ const FR: Dictionnaire = {
     orgEnregistre: 'Enregistré.',
     orgStripeTitre: 'Encaisser',
     orgStripeExplication: (exemple) => `Les billets se paient par Stripe, directement sur votre compte. Sur chaque billet payant, SONAA garde 2,5 % + 0,35 $ (3 $ au plus), rien sur les billets gratuits. Exemple : ${exemple}. Le prix que vous fixez est le prix payé, sans frais ajoutés.`,
-    orgStripeBrancher: 'Brancher mon compte Stripe',
+    orgStripeBrancher: 'Ouvrir un compte Stripe',
     orgStripeReprendre: "Terminer l'inscription chez Stripe",
     orgStripePret: 'Compte Stripe prêt : vous pouvez vendre.',
     orgStripeAttente: 'Stripe vérifie votre compte. Revenez ici une fois les étapes terminées.',
     orgStripeIndispo: "Le paiement en ligne n'est pas encore ouvert sur SONAA. Les billets gratuits fonctionnent déjà.",
+    orgStripeExistant: "J'ai déjà un compte Stripe",
+    orgStripeRefuse: "Branchement annulé chez Stripe : rien n'a changé.",
+    orgStripeDeja: 'Un compte Stripe prêt est déjà branché sur ce profil.',
+    orgStripeErreur: "Le compte Stripe n'a pas pu être branché. Réessayez, ou écrivez à bonjour@sonaa.ca.",
     orgEvenements: 'Vos soirées',
     orgNouvelle: 'Nouvelle soirée',
     orgAucune: 'Aucune soirée pour le moment.',
@@ -4564,11 +4572,15 @@ const EN: Dictionnaire = {
     orgEnregistre: 'Saved.',
     orgStripeTitre: 'Getting paid',
     orgStripeExplication: (exemple) => `Tickets are paid through Stripe, straight to your account. On each paid ticket, SONAA keeps 2.5% + $0.35 ($3 at most), nothing on free tickets. Example: ${exemple}. The price you set is the price paid, with no added fees.`,
-    orgStripeBrancher: 'Connect my Stripe account',
+    orgStripeBrancher: 'Open a Stripe account',
     orgStripeReprendre: 'Finish signing up with Stripe',
     orgStripePret: 'Stripe account ready: you can sell.',
     orgStripeAttente: 'Stripe is checking your account. Come back here once the steps are done.',
     orgStripeIndispo: 'Online payment is not open on SONAA yet. Free tickets already work.',
+    orgStripeExistant: 'I already have a Stripe account',
+    orgStripeRefuse: 'Connection cancelled at Stripe: nothing changed.',
+    orgStripeDeja: 'A ready Stripe account is already connected to this profile.',
+    orgStripeErreur: 'The Stripe account could not be connected. Try again, or write to bonjour@sonaa.ca.',
     orgEvenements: 'Your nights',
     orgNouvelle: 'New night',
     orgAucune: 'No nights yet.',

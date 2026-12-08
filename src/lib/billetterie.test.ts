@@ -3,6 +3,7 @@ import {
   annulerHorsReseau,
   billetsDeLaCommande,
   chercherDansListe,
+  codeAutorisationValide,
   codeLu,
   compteParType,
   fusionnerListe,
@@ -14,7 +15,11 @@ import {
   corpsSessionBillets,
   csvExport,
   datesDeSerie,
+  etatSigne,
   lienDePaiement,
+  lienStripeExistant,
+  lireEtatSigne,
+  RETOUR_STRIPE_EXISTANT,
   lienDeSuivi,
   lireCodeLien,
   lireCommande,
@@ -373,5 +378,52 @@ describe('agenda', () => {
     expect(ics).toContain('DTEND:20270110T090000Z');
     expect(ics).toContain('SUMMARY:Nuit\\, longue');
     expect(ics.split('\r\n')[0]).toBe('BEGIN:VCALENDAR');
+  });
+});
+
+describe('un compte Stripe qui existe deja (OAuth)', () => {
+  const membre = '0b8f2c1e-3a4d-4e5f-8a6b-7c8d9e0f1a2b';
+  const maintenant = Date.UTC(2026, 11, 8, 19, 0, 0);
+
+  it("l'adresse d'autorisation porte la plateforme, l'etat, le retour et le courriel", () => {
+    const u = new URL(lienStripeExistant('ca_TEST123', 'etat-x', 'label@exemple.ca'));
+    expect(u.origin + u.pathname).toBe('https://connect.stripe.com/oauth/authorize');
+    expect(u.searchParams.get('response_type')).toBe('code');
+    expect(u.searchParams.get('client_id')).toBe('ca_TEST123');
+    expect(u.searchParams.get('scope')).toBe('read_write');
+    expect(u.searchParams.get('state')).toBe('etat-x');
+    expect(u.searchParams.get('redirect_uri')).toBe(RETOUR_STRIPE_EXISTANT);
+    expect(u.searchParams.get('stripe_user[email]')).toBe('label@exemple.ca');
+    expect(new URL(lienStripeExistant('ca_TEST123', 'e', null)).searchParams.has('stripe_user[email]')).toBe(false);
+  });
+
+  it("l'etat signe rend le membre, et seulement lui", async () => {
+    const etat = await etatSigne(membre, 'secret-a', maintenant);
+    expect(await lireEtatSigne(etat, 'secret-a', maintenant + 60_000)).toBe(membre);
+    expect(await lireEtatSigne(etat, 'secret-b', maintenant)).toBeNull();
+    const autre = etat.replace(membre, '1b8f2c1e-3a4d-4e5f-8a6b-7c8d9e0f1a2b');
+    expect(await lireEtatSigne(autre, 'secret-a', maintenant)).toBeNull();
+    const [m, exp, sig] = etat.split('.');
+    expect(await lireEtatSigne(`${m}.${Number(exp) + 3600}.${sig}`, 'secret-a', maintenant)).toBeNull();
+  });
+
+  it("l'etat perime au bout de quinze minutes", async () => {
+    const etat = await etatSigne(membre, 'secret-a', maintenant);
+    expect(await lireEtatSigne(etat, 'secret-a', maintenant + 14 * 60_000)).toBe(membre);
+    expect(await lireEtatSigne(etat, 'secret-a', maintenant + 16 * 60_000)).toBeNull();
+  });
+
+  it('refuse un etat absent ou mal forme', async () => {
+    expect(await lireEtatSigne(null, 'secret-a', maintenant)).toBeNull();
+    expect(await lireEtatSigne('', 'secret-a', maintenant)).toBeNull();
+    expect(await lireEtatSigne('pas-un-etat', 'secret-a', maintenant)).toBeNull();
+    expect(await lireEtatSigne(await etatSigne(membre, 'secret-a', maintenant), '', maintenant)).toBeNull();
+  });
+
+  it("reconnait un code d'autorisation de Stripe", () => {
+    expect(codeAutorisationValide('ac_Ab12Cd34Ef56Gh78')).toBe(true);
+    expect(codeAutorisationValide('ac_court')).toBe(false);
+    expect(codeAutorisationValide('acct_Ab12Cd34Ef56Gh78')).toBe(false);
+    expect(codeAutorisationValide(null)).toBe(false);
   });
 });
