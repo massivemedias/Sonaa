@@ -205,6 +205,11 @@ chaque fiche club/salle.
   proposition `garde: true` est à monter en fiche complète par la session suivante.
 - Posé par Mika : secret Worker `GITHUB_REFRESH_TOKEN`, secret de dépôt `ANTHROPIC_API_KEY`,
   réglage « Allow GitHub Actions to create pull requests » (la PR #12 a été ouverte par un refresh).
+- Coût réduit le 9 déc 2026 (branche `claude/project-thread-lvqw26`, PR ouverte) : ~4,30 $ (Opus,
+  ~750 000 jetons) à ~0,30 $ estimé, plafond 0,50 $. Dates de festival lues d'abord dans le JSON-LD
+  du site (`scripts/lib/dates-festival.ts`, gratuit), Claude Haiku 5.5 sur au plus 10 restants, un
+  festival cherché en vain n'est pas recherché avant 21 jours. La passe automatique (cron) ne
+  dépense aucun jeton (budget 0).
 
 ---
 
@@ -357,6 +362,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 9 déc 2026, Claude Code : coût du REFRESH réduit (Haiku 5.5, JSON-LD gratuit d'abord, plafond 0,50 $, cron sans jeton) ; PR ouverte.
 - 8 déc 2026, Claude Code : emplois simples (menu du compte, onglet profil, boutons), onglet Emplois de l'admin, courriel à Mika à chaque offre ou CV ; migration `20261208210000` à appliquer ; PR ouverte.
 - 8 déc 2026, Claude Code : emplois moissonnés au Québec (Guichet-Emplois, CITT), toutes les six heures et depuis le Refresh, ADR-131 ; PR ouverte.
 - 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.
