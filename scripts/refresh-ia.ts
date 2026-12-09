@@ -18,25 +18,48 @@
  * Nouveautes de l'admin ; ce qu'il garde est la liste de travail de la
  * session suivante.
  *
- * Usage : npm run refresh:ia -- [--parties=festivals,styles,lieux] [--combien=30]
- * Attend ANTHROPIC_API_KEY. Sans elle, le script le dit et sort sans erreur,
- * pour que le reste du refresh passe quand meme. */
+ * LE COUT (9 decembre 2026). Mika : « ca va me couter vraiment trop cher ».
+ * Une passe coutait ~750 000 jetons Opus, ~4,30 $. Maintenant :
+ *   - les dates de festival se lisent d'abord SANS CLAUDE, dans le JSON-LD du
+ *     site officiel (scripts/lib/dates-festival.ts) ;
+ *   - un festival cherche sans resultat n'est pas recherche avant 21 jours
+ *     (scripts/donnees/refresh-deja-cherche.json, garde par le cache d'Actions) ;
+ *   - le reste part a Claude Haiku 5.5 (40 fois moins cher qu'Opus), effort
+ *     bas, recherches web plafonnees ;
+ *   - un plafond (--budget, 0,50 $ par defaut) arrete les etapes suivantes ;
+ *   - --ia=non (la passe automatique) ne depense aucun jeton.
+ *
+ * Usage : npm run refresh:ia -- [--parties=festivals,styles,lieux] [--combien=30] [--ia=non] [--budget=0.5]
+ * Attend ANTHROPIC_API_KEY pour le volet Claude. Sans elle, seule la lecture
+ * gratuite des sites tourne. */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { TOUS_LIEUX_ET_FESTIVALS } from '../src/data/lieux-et-festivals.ts';
+import { lireDatesJsonLd } from './lib/dates-festival.ts';
 import { editionValable, poserProchaineEdition, type ProchaineEdition } from './lib/prochaine-edition.ts';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 const FICHIER_LIEUX = `${RACINE}src/data/lieux-et-festivals.ts`;
-const MODELE = 'claude-opus-5-5';
+/* Haiku 5.5 : 0,10 $ le million lus, 0,50 $ le million ecrits. */
+const MODELE = 'claude-haiku-5-5';
+const FICHIER_DEJA = `${RACINE}scripts/donnees/refresh-deja-cherche.json`;
 
 const arg = (nom: string): string | null => process.argv.find((a) => a.startsWith(`--${nom}=`))?.slice(nom.length + 3) ?? null;
 const PARTIES = new Set((arg('parties') ?? 'festivals,styles,lieux').split(',').map((p) => p.trim()).filter(Boolean));
 const COMBIEN = Math.max(1, Math.min(80, Number(arg('combien') ?? '30') || 30));
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
+const AVEC_IA = arg('ia') !== 'non' && Boolean(process.env['ANTHROPIC_API_KEY']);
+const BUDGET = Math.max(0, Number(arg('budget') ?? '0.5') || 0.5);
+/* Au plus dix festivals par recherche Claude : au-dela, la recherche
+   s'allonge et chaque tour relit tout. */
+const LOT_IA = 10;
+
+/* Les festivals deja cherches par Claude sans resultat, et quand. */
+const deja: Record<string, string> = existsSync(FICHIER_DEJA) ? (JSON.parse(readFileSync(FICHIER_DEJA, 'utf-8')) as Record<string, string>) : {};
+const ilYa = (jours: number): string => new Date(Date.now() - jours * 86_400_000).toISOString().slice(0, 10);
 
 /* LA REPONSE ATTENDUE : un bloc JSON, valide ici. Ce que zod refuse est
    ecarte, pas corrige. */
@@ -49,34 +72,37 @@ const Propositions = z.object({
   ),
 });
 
-const client = new Anthropic();
+const client = AVEC_IA ? new Anthropic() : null;
 
 /* CE QUE LA PASSE A COUTE (2 decembre 2026). Mika : « specifie le nombre de
    token que ca va me prendre ». L'estimation affichee avant le bouton
    Accepter vit dans src/lib/refresh.ts ; le compte reel est ecrit ici, dans
-   le rapport, pour la corriger. Tarifs Claude Opus 5.5 : 4 $US le million
-   de jetons lus, 20 $US le million ecrits, 0,01 $US par recherche web. */
+   le rapport, pour la corriger. Tarifs Claude Haiku 5.5 : 0,10 $US le
+   million de jetons lus, 0,50 $US le million ecrits, 0,01 $US par recherche
+   web. */
 const conso = { entree: 0, sortie: 0, recherches: 0 };
-const dollars = (): number => (conso.entree * 4 + conso.sortie * 20) / 1e6 + conso.recherches * 0.01;
+const dollars = (): number => (conso.entree * 0.1 + conso.sortie * 0.5) / 1e6 + conso.recherches * 0.01;
 
 /** Une question, la recherche web, et le dernier bloc JSON de la reponse. */
 async function demander(consigne: string): Promise<unknown> {
+  if (!client) throw new Error('volet Claude coupe');
+  if (dollars() >= BUDGET) throw new Error(`plafond de ${BUDGET.toFixed(2)} $ atteint`);
   const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: 'user', content: consigne }];
   /* pause_turn : la recherche a pris trop de tours, on la laisse reprendre
      ou elle en etait, cinq fois au plus. */
-  for (let tour = 0; tour < 5; tour += 1) {
+  for (let tour = 0; tour < 3; tour += 1) {
     const reponse = await client.beta.messages
       .stream({
         model: MODELE,
-        max_tokens: 32000,
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
-        output_config: { effort: 'high' },
+        max_tokens: 8000,
+        output_config: { effort: 'low' },
         system:
           'Tu fais de la veille pour sonaa.ca, un atlas de la musique electronique. Tu ne rapportes que ce que tu as lu sur une page web, avec son adresse exacte. Si tu ne trouves pas, tu ne mets rien. Ta reponse finale est un seul bloc ```json, sans texte apres.',
         tools: [
-          { type: 'web_search_20260209', name: 'web_search', max_uses: 25 },
-          { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 25 },
+          /* Les pages lues sont ce qui coute le plus : chaque tour les relit.
+             Peu de recherches, des pages tronquees. */
+          { type: 'web_search_20260209', name: 'web_search', max_uses: 6 },
+          { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 4, max_content_tokens: 4000 },
         ],
         messages,
       })
@@ -95,7 +121,7 @@ async function demander(consigne: string): Promise<unknown> {
     const brut = blocs.at(-1)?.[1] ?? texte;
     return JSON.parse(brut);
   }
-  throw new Error('recherche interrompue apres cinq reprises');
+  throw new Error('recherche interrompue apres trois reprises');
 }
 
 /** Une source qui ne repond plus ne vaut rien. Un site qui refuse les robots
@@ -129,10 +155,20 @@ const ident = (categorie: Categorie, nom: string): string =>
 
 const rapport: string[] = [`# Refresh du ${AUJOURDHUI}`, '', 'Produit par `scripts/refresh-ia.ts`. Les dates de festivals sont posées dans les données ; le reste est à cocher avant tout ajout.', ''];
 
+/** La page d'accueil d'un festival, ou null. */
+async function lirePage(adresse: string): Promise<string | null> {
+  try {
+    const r = await fetch(adresse, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'Mozilla/5.0 (sonaa.ca refresh)' } });
+    return r.ok ? await r.text() : null;
+  } catch {
+    return null;
+  }
+}
+
 async function festivals(): Promise<void> {
   const festivals = TOUS_LIEUX_ET_FESTIVALS.filter((l) => l.type === 'festival' && !l.inactif);
   /* LE LOT : ceux qui n'ont pas de prochaine edition, ou une edition finie,
-     les plus gros d'abord. Trente par passe tient dans une seule recherche. */
+     les plus gros d'abord. */
   const lot = festivals
     .filter((f) => !f.prochaineEdition || f.prochaineEdition.fin < AUJOURDHUI)
     .sort((a, b) => b.capacite - a.capacite)
@@ -142,37 +178,66 @@ async function festivals(): Promise<void> {
     rapport.push('Tous les festivals actifs ont déjà une prochaine édition à venir.', '');
     return;
   }
-  const liste = lot.map((f) => `- ${f.id} : ${f.nom}, ${f.ville.fr} (${f.paysCode}), site ${f.site}`).join('\n');
-  const brut = await demander(
-    `Aujourd'hui : ${AUJOURDHUI}. Pour chacun de ces festivals, trouve les dates de la PROCHAINE edition annoncee officiellement (pas une edition passee, pas une estimation). Source preferee : le site du festival, puis la billetterie, puis la presse.\n\n${liste}\n\nReponds par {"editions": [{"id": "...", "debut": "AAAA-MM-JJ", "fin": "AAAA-MM-JJ", "source": "https://..."}]}. Un festival sans date annoncee n'apparait pas.`,
-  );
-  const lu = Editions.safeParse(brut);
-  if (!lu.success) {
-    rapport.push('Réponse illisible, aucune date posée.', '');
-    return;
-  }
-  const ids = new Set(lot.map((f) => f.id));
   let texte = readFileSync(FICHIER_LIEUX, 'utf-8');
-  const poses: ProchaineEdition[] = [];
+  const poses: (ProchaineEdition & { par: string })[] = [];
   const ecartes: string[] = [];
-  for (const e of lu.data.editions) {
-    if (!ids.has(e.id) || !editionValable(e, AUJOURDHUI)) {
-      ecartes.push(`${e.id} (dates ou source refusées)`);
-      continue;
+
+  /* 1. GRATUIT : le JSON-LD du site officiel. */
+  const restants: typeof lot = [];
+  for (const f of lot) {
+    const html = f.site?.startsWith('https://') ? await lirePage(f.site) : null;
+    const lu = html ? lireDatesJsonLd(html, AUJOURDHUI) : null;
+    const e = lu ? { id: f.id, ...lu, source: f.site } : null;
+    if (e && editionValable(e, AUJOURDHUI)) {
+      const r = poserProchaineEdition(texte, e);
+      if (r.pose) {
+        texte = r.texte;
+        poses.push({ ...e, par: 'site' });
+        continue;
+      }
     }
-    if (!(await sourceVivante(e.source))) {
-      ecartes.push(`${e.id} (source injoignable : ${e.source})`);
-      continue;
-    }
-    const r = poserProchaineEdition(texte, e);
-    if (r.pose) {
-      texte = r.texte;
-      poses.push(e);
+    restants.push(f);
+  }
+
+  /* 2. CLAUDE, pour ce qui reste, sauf ce qu'il a deja cherche en vain
+     depuis trois semaines. */
+  const aChercher = restants.filter((f) => !deja[f.id] || deja[f.id]! < ilYa(21)).slice(0, LOT_IA);
+  if (AVEC_IA && aChercher.length > 0) {
+    const liste = aChercher.map((f) => `- ${f.id} : ${f.nom}, ${f.ville.fr} (${f.paysCode}), site ${f.site}`).join('\n');
+    try {
+      const lu = Editions.safeParse(
+        await demander(
+          `Aujourd'hui : ${AUJOURDHUI}. Pour chacun de ces festivals, trouve les dates de la PROCHAINE edition annoncee officiellement (pas une edition passee, pas une estimation). Source preferee : le site du festival, puis la billetterie, puis la presse. Fais le moins de recherches possible.\n\n${liste}\n\nReponds par {"editions": [{"id": "...", "debut": "AAAA-MM-JJ", "fin": "AAAA-MM-JJ", "source": "https://..."}]}. Un festival sans date annoncee n'apparait pas.`,
+        ),
+      );
+      const ids = new Set(aChercher.map((f) => f.id));
+      const trouves = new Set<string>();
+      for (const e of lu.success ? lu.data.editions : []) {
+        if (!ids.has(e.id) || !editionValable(e, AUJOURDHUI)) {
+          ecartes.push(`${e.id} (dates ou source refusées)`);
+          continue;
+        }
+        if (!(await sourceVivante(e.source))) {
+          ecartes.push(`${e.id} (source injoignable : ${e.source})`);
+          continue;
+        }
+        const r = poserProchaineEdition(texte, e);
+        if (r.pose) {
+          texte = r.texte;
+          poses.push({ ...e, par: 'Claude' });
+          trouves.add(e.id);
+        }
+      }
+      for (const f of aChercher) if (!trouves.has(f.id)) deja[f.id] = AUJOURDHUI;
+    } catch (e) {
+      ecartes.push(`recherche Claude : ${e instanceof Error ? e.message : String(e)}`);
     }
   }
+
   writeFileSync(FICHIER_LIEUX, texte);
   const nom = new Map(lot.map((f) => [f.id, f.nom]));
-  rapport.push(`${lot.length} festivals cherchés, ${poses.length} dates posées.`, '');
+  const parSite = poses.filter((p) => p.par === 'site').length;
+  rapport.push(`${lot.length} festivals vérifiés, ${poses.length} dates posées (${parSite} lues gratuitement sur le site, ${poses.length - parSite} par Claude).`, '');
   for (const e of poses) rapport.push(`- **${nom.get(e.id)}** : du ${e.debut} au ${e.fin}, [source](${e.source})`);
   if (ecartes.length) rapport.push('', 'Écartés :', ...ecartes.map((x) => `- ${x}`));
   rapport.push('');
@@ -198,17 +263,14 @@ async function proposer(categorie: Categorie, titre: string, consigne: string): 
 }
 
 async function principal(): Promise<void> {
-  if (!process.env['ANTHROPIC_API_KEY']) {
-    console.log('ANTHROPIC_API_KEY absente : volet recherche saute (festivals, styles, lieux).');
-    return;
-  }
+  if (!AVEC_IA) console.log('Volet Claude coupe : seules les dates lues sur les sites sont posees (0 jeton).');
   const noms = (type: 'club' | 'festival'): string =>
     TOUS_LIEUX_ET_FESTIVALS.filter((l) => l.type === type).map((l) => l.nom).join(' ; ');
 
   const etapes: [string, () => Promise<void>][] = [];
   if (PARTIES.has('festivals')) {
     etapes.push(['festivals', festivals]);
-    etapes.push([
+    if (AVEC_IA) etapes.push([
       'nouveaux festivals',
       () =>
         proposer(
@@ -218,7 +280,7 @@ async function principal(): Promise<void> {
         ),
     ]);
   }
-  if (PARTIES.has('lieux')) {
+  if (PARTIES.has('lieux') && AVEC_IA) {
     etapes.push([
       'lieux',
       () =>
@@ -229,7 +291,7 @@ async function principal(): Promise<void> {
         ),
     ]);
   }
-  if (PARTIES.has('styles')) {
+  if (PARTIES.has('styles') && AVEC_IA) {
     const corpus = JSON.parse(readFileSync(`${RACINE}src/data/corpus.json`, 'utf-8')) as { genres: { label: string }[] };
     etapes.push([
       'styles',
@@ -254,6 +316,8 @@ async function principal(): Promise<void> {
   }
   const bilan = `Consommation : ${(conso.entree + conso.sortie).toLocaleString('fr-CA')} jetons (${conso.entree.toLocaleString('fr-CA')} lus, ${conso.sortie.toLocaleString('fr-CA')} écrits), ${conso.recherches} recherches web, environ ${dollars().toFixed(2)} $US.`;
   rapport.splice(2, 0, bilan, '');
+  mkdirSync(`${RACINE}scripts/donnees`, { recursive: true });
+  writeFileSync(FICHIER_DEJA, `${JSON.stringify(deja, null, 2)}\n`);
   console.log(bilan);
   if (process.env['GITHUB_STEP_SUMMARY']) appendFileSync(process.env['GITHUB_STEP_SUMMARY'], `### ${bilan}\n`);
   mkdirSync(`${RACINE}docs/refresh`, { recursive: true });

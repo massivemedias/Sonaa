@@ -16,9 +16,12 @@
 #   - calendrier : les soirees des billetteries, versees en base (pas de PR).
 #   - emplois    : les offres d'emploi au Quebec, par emplois.yml (gratuit).
 #
-# Les trois derniers passent par l'API d'Anthropic (scripts/refresh-ia.ts) :
-# il faut le secret ANTHROPIC_API_KEY. Sans lui, ils sont sautes et le reste
-# passe. Compter quelques dollars par refresh complet.
+# Festivals, lieux et styles passent par scripts/refresh-ia.ts. Depuis le
+# 9 decembre 2026 (« ca va me couter vraiment trop cher ») :
+#   - LA PASSE AUTOMATIQUE (cron) NE DEPENSE AUCUN JETON : elle lit les dates
+#     des festivals dans le JSON-LD de leur site, gratuitement ;
+#   - le bouton REFRESH ajoute Claude Haiku 5.5 sur le reste, plafonne a
+#     0,50 $ (entree budget). Avant : ~750 000 jetons Opus, ~4,30 $.
 #
 # LE DEPOT DOIT PERMETTRE AUX ACTIONS D'OUVRIR UNE PR (Settings, Actions,
 # General, « Allow GitHub Actions to create and approve pull requests »).
@@ -43,6 +46,10 @@ on:
         description: 'Nombre de festivals dont on cherche la prochaine edition'
         type: string
         default: '30'
+      budget:
+        description: 'Plafond en dollars US pour Claude (0 = aucun jeton)'
+        type: string
+        default: '0.5'
 
 permissions:
   contents: write
@@ -60,6 +67,8 @@ jobs:
     env:
       PARTIES: ${{ inputs.parties || 'labels,artistes,festivals,lieux,styles' }}
       COMBIEN: ${{ inputs.combien || '30' }}
+      # Le cron n'a pas d'entrees : budget 0, donc aucun jeton.
+      BUDGET: ${{ inputs.budget || '0' }}
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -148,10 +157,20 @@ jobs:
         continue-on-error: true
         run: npm run moissonner:instagram
 
-      # ── Festivals, lieux et styles : la recherche web ────────────────
+      # ── Festivals, lieux et styles : site d'abord, Claude ensuite ────
+      - name: Festivals deja cherches (pour ne pas repayer)
+        uses: actions/cache@v4
+        with:
+          path: scripts/donnees/refresh-deja-cherche.json
+          key: refresh-deja-${{ github.run_id }}
+          restore-keys: |
+            refresh-deja-
+
       - name: Recherche (festivals, lieux, styles)
         continue-on-error: true
-        run: npm run refresh:ia -- --parties="$PARTIES" --combien="$COMBIEN"
+        run: |
+          if [ "$BUDGET" = "0" ]; then IA=non; else IA=oui; fi
+          npm run refresh:ia -- --parties="$PARTIES" --combien="$COMBIEN" --ia="$IA" --budget="$BUDGET"
 
       # ── La PR ────────────────────────────────────────────────────────
       - name: Ouvrir la PR si quelque chose a change

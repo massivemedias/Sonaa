@@ -2568,7 +2568,7 @@ const FR: Dictionnaire = {
   refreshCout: (jetons, dollars) =>
     jetons === 0
       ? 'Ce refresh ne passe pas par Claude : aucun jeton, gratuit.'
-      : `Ce refresh va utiliser environ ${jetons.toLocaleString('fr-CA')} jetons Claude, soit à peu près ${dollars.toFixed(2).replace('.', ',')} $US. Le compte exact sera écrit dans la PR.`,
+      : `Ce refresh va utiliser environ ${jetons.toLocaleString('fr-CA')} jetons Claude, soit à peu près ${dollars.toFixed(2).replace('.', ',')} $US. Plafond : 0,50 $US. La passe automatique, elle, ne coûte rien. Le compte exact sera écrit dans la PR.`,
   refreshAccepter: 'Accepter',
   refreshAnnuler: 'Annuler',
   refreshLance: 'Lancé. La passe apparaît ici dans quelques secondes, et dure de 10 à 40 minutes.',
@@ -4186,7 +4186,7 @@ const EN: Dictionnaire = {
   refreshCout: (jetons, dollars) =>
     jetons === 0
       ? 'This refresh does not use Claude: no tokens, free.'
-      : `This refresh will use about ${jetons.toLocaleString('en-CA')} Claude tokens, roughly ${dollars.toFixed(2)} USD. The exact count will be written in the PR.`,
+      : `This refresh will use about ${jetons.toLocaleString('en-CA')} Claude tokens, roughly ${dollars.toFixed(2)} USD. Capped at 0.50 USD. The automatic run costs nothing. The exact count will be written in the PR.`,
   refreshAccepter: 'Accept',
   refreshAnnuler: 'Cancel',
   refreshLance: 'Started. The run shows up here in a few seconds and takes 10 to 40 minutes.',
