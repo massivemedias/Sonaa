@@ -1,6 +1,33 @@
 {
- "fait": "2026-12-08T23:37:37.019Z",
+ "fait": "2026-12-09T11:40:09.566Z",
  "articles": [
+  {
+   "source": "musictech",
+   "titre": "At £229, the Audient iD2 is an unbeatable audio interface for 2027",
+   "lien": "https://musictech.com/reviews/studio-recording-gear/audient-id2-is-an-unbeatable-audio-interface-for-2027/",
+   "date": "2026-12-09T09:47:46.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/audient-id2-mk3-hero@2000x1500.jpg",
+   "resume": "Given the small, incremental improvements that usually define an audio interface update, such refreshes often feel more like a marketing exercise than a response to user demand. We get a few tweaks; the manufacturer…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Roland FANTOM-0 Update 1.50 Adds New Effects, Supports More DAWs",
+   "lien": "https://www.gearnews.com/roland-fantom-0-synth/",
+   "date": "2026-12-09T05:26:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2022/03/roland-fantom-0-update-1.50-T.jpg",
+   "resume": "Update 1.50 for the Roland FANTOM-0 brings three new effects to the workstation synthesizers, plus additional DAW support and more. All About Roland FANTOM-0 Roland FANTOM-0 Update 1.50 FANTOM Power in a Streamlined and…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Torso Electronics S4 14 GB: Now With More Than 3 Times the Storage",
+   "lien": "https://www.gearnews.com/torso-electronics-s4-synth/",
+   "date": "2026-12-09T04:54:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/06/torso-electronics-s4-14gb-T.jpg",
+   "resume": "The new Torso Electronics S4 now offers 14 GB of storage plus redesigned rotary controls and more. And it’s available now. Torso Electronics S4 Sculpting Sampler Torso Electronics S4 14 GB Update Lets You Freeze Time…",
+   "integral": true
+  },
   {
    "source": "attack",
    "titre": "Algoriddim’s djay Pro 6 Maps Song Structure On-Device",
@@ -98,24 +125,6 @@
    "date": "2026-12-08T10:30:00.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/neve-8424e-ft.jpg",
    "resume": "The new Neve Elements and 8424E form a comprehensive recallable mixing system with a 24-channel console and 8-channel outboard processors. The first thing to note about the new 8424E console is that it’s available as an…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Behringer Polivoks: The Bolivoks Has Landed!",
-   "lien": "https://www.gearnews.com/behringer-polivoks-synth/",
-   "date": "2026-12-08T09:24:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2021/07/behringer-polivoks-T.jpg",
-   "resume": "The Behringer Polivoks has finally arrived, but this new version is almost as mysterious as the original. All About the Behringer Polivoks Behringer Polivoks Famous Soviet Monosynth Price and Availability Vladimir…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Behringer Mini Pops 7: Jean-Michel Jarre’s Drum Machine Gets the Behringer Treatment",
-   "lien": "https://www.gearnews.com/behringer-mini-pops-7-synth/",
-   "date": "2026-12-08T08:04:36.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/behringer-mini-pops-7-T.jpg",
-   "resume": "The Behringer Mini Pops 7 is finally here. All of that KORG analog preset goodness is now available in an affordable and programmable box. Behringer Mini Pops 7 Some drum machines are bigger than others. I’m speaking…",
    "integral": true
   },
   {
@@ -263,15 +272,6 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "Infinite Digits takes the “tediousness” out of sample chopping with fun sample mangler, NEMABREAK",
-   "lien": "https://musictech.com/news/gear/nemabreak-vst/",
-   "date": "2026-12-03T12:35:40.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/NEMABREAK-VST.jpeg",
-   "resume": "In 2025, Infinite Digits made one of our favourite free plugins of the year, AMENBREAK VST . And, right in the nick of time, the brand might have swooped in at the last minute with another year-defining banger…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "“Tank-proof build quality”: RME Babyface Pro FS review",
    "lien": "https://www.musicradar.com/music-tech/audio-interfaces/rme-babyface-pro-fs-review",
@@ -296,15 +296,6 @@
    "date": "2026-12-02T13:04:34.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-Sound-Maps-_-Duets-2-1130x386.jpg",
    "resume": "Dyski has opened sign-ups for Sound Maps | Duets, a free remote collaboration project that pairs musicians and sound artists in different parts of the world. Each pair receives a graphic score – a drawing to play from…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“Enough flexibility to appeal to a wide user base”: Soundcraft Signature Plus 16 review",
-   "lien": "https://www.musicradar.com/music-tech/mixers/soundcraft-signature-plus-16-review",
-   "date": "2026-12-01T15:58:15.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/dak6z29hwZAgXuDAeAuXe7-1920-80.jpg",
-   "resume": "What is it? Signature Plus is the latest version of Soundcraft’s long-established Signature mixer range, and comes in four configurations – Signature Plus 12, Signature Plus 16, Signature Plus 22 and Signature Plus 32…",
    "integral": true
   },
   {
