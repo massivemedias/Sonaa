@@ -14,7 +14,7 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (8 déc 2026)
+## ÉTAT DE PUBLICATION (9 déc 2026)
 
 - **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
   portes fermées (`BILLETTERIE_ACTIVE` à `false`). Migration `20261207120000_billetterie.sql`
@@ -26,7 +26,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 - **Brancher un compte Stripe existant** (8 déc 2026, PR #25, pas fusionnée) : bouton « J'ai
   déjà un compte Stripe » (OAuth Connect) pour que VRSTL branche le compte de sa dernière
   soirée. Décision de Mika : un compte Stripe à part pour Sonaa, la plateforme qui touche la
-  commission. Attend son `client_id` (`ca_...`) dans `worker/wrangler.toml`, puis le
+  commission. Compte « Sonaa » (`acct_1UkVGR2KBudLbmS5`, bonjour@sonaa.ca) activé le 9 déc
+  2026, Connect confirmé (encaissement direct par l'organisateur, pertes à Stripe, tableau
+  Express), OAuth allumé, adresse de retour inscrite, `client_id` posé dans
+  `worker/wrangler.toml`. Restent : la clé secrète du compte Sonaa dans `STRIPE_SECRET_KEY`
+  (l'actuelle vient d'un autre compte), le webhook Connect et `STRIPE_WEBHOOK_BILLETS`, le
   redéploiement du Worker.
 - **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
   publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
@@ -211,6 +215,11 @@ chaque fiche club/salle.
   proposition `garde: true` est à monter en fiche complète par la session suivante.
 - Posé par Mika : secret Worker `GITHUB_REFRESH_TOKEN`, secret de dépôt `ANTHROPIC_API_KEY`,
   réglage « Allow GitHub Actions to create pull requests » (la PR #12 a été ouverte par un refresh).
+- Coût réduit le 9 déc 2026 (branche `claude/project-thread-lvqw26`, PR ouverte) : ~4,30 $ (Opus,
+  ~750 000 jetons) à ~0,30 $ estimé, plafond 0,50 $. Dates de festival lues d'abord dans le JSON-LD
+  du site (`scripts/lib/dates-festival.ts`, gratuit), Claude Haiku 5.5 sur au plus 10 restants, un
+  festival cherché en vain n'est pas recherché avant 21 jours. La passe automatique (cron) ne
+  dépense aucun jeton (budget 0).
 
 ---
 
@@ -306,16 +315,29 @@ chaque fiche club/salle.
 
 ---
 
-## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, sur la branche `claude/project-thread-i8euqe`, pas publié)
+## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, publié par les PR #21 et #23)
 
 - Section `/emplois/` (ADR-130) : offres publiées par les salles, clubs, festivals et collectifs
   (lisibles sans compte), et banque de profils/CV (membres connectés seulement, jamais indexée).
 - Code : `src/atlas/EmploisPage.tsx`, `src/atlas/emplois.css`, `src/lib/emplois.ts` (+ tests),
   `src/langue/emplois.ts`. Migration `supabase/migrations/20261207180000_emplois.sql`, à appliquer
   après celle de la billetterie (`20261207120000`).
-- Reste : appliquer la migration, fusionner, publier.
+- Migration appliquée en prod le 8 déc 2026 (éditeur SQL).
+- 8 déc 2026 (branche `claude/project-thread-i8euqe`) : accès simples, « Publier une offre d'emploi » et
+  « Déposer mon CV » dans le menu du compte, onglet Emploi dans la page profil, deux boutons en tête de
+  `#/emplois/` (alias `#/emplois/mon-cv`). Onglet Emplois dans l'admin (`EmploisAdmin.tsx`) : nouveautés
+  depuis la dernière visite, masquer ou rétablir, état de la moisson. Courriel à Mika à chaque offre ou CV
+  (migration `20261208210000_emplois_notifier.sql`, à coller dans l'éditeur SQL).
 
 ---
+
+## EMPLOIS MOISSONNÉS AU QUÉBEC (8 déc 2026, branche `claude/project-thread-i8euqe`)
+
+- ADR-131. `scripts/moissonner-emplois.ts` lit le Guichet-Emplois et le babillard CITT, gratuitement,
+  garde la scène, le son, le DJ, le bar et la nuit au Québec, et écrit `public/emplois-externes.json`.
+- `.github/workflows/emplois.yml` toutes les six heures (1 h 37, 7 h 37, 13 h 37, 19 h 37 UTC), écrit sur
+  `main` et republie. Case « Offres d'emploi (Québec) » dans le Refresh de l'admin (Worker à redéployer ;
+  d'ici là, la case Calendrier lance aussi la moisson).
 
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
@@ -350,6 +372,10 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 9 déc 2026, Claude Code : compte Stripe « Sonaa » activé par Mika (Event ticketing, versements manuels, Radar Lite), Connect confirmé (organisateurs encaissent eux-mêmes, Stripe porte les pertes, tableau Express), OAuth allumé, adresse de retour inscrite, `STRIPE_CONNECT_CLIENT_ID` posé dans `wrangler.toml` ; PR #25, Worker à redéployer avec la clé secrète du compte Sonaa.
+- 9 déc 2026, Claude Code : coût du REFRESH réduit (Haiku 5.5, JSON-LD gratuit d'abord, plafond 0,50 $, cron sans jeton) ; PR ouverte.
+- 8 déc 2026, Claude Code : emplois simples (menu du compte, onglet profil, boutons), onglet Emplois de l'admin, courriel à Mika à chaque offre ou CV ; migration `20261208210000` à appliquer ; PR ouverte.
+- 8 déc 2026, Claude Code : emplois moissonnés au Québec (Guichet-Emplois, CITT), toutes les six heures et depuis le Refresh, ADR-131 ; PR ouverte.
 - 8 déc 2026, Claude Code : bouton « J'ai déjà un compte Stripe » (OAuth Stripe Connect, ADR-129) pour brancher le compte de VRSTL ; banc `existant.mjs` 30/30, anciennes suites vertes ; PR #25, Worker à redéployer avec le `client_id` du nouveau compte Stripe de Sonaa.
 - 8 déc 2026, Claude Code : Worker `sonaa-sets` redéployé depuis le M5 (`e0f1f7ad`, tâche planifiée aux cinq minutes, routes de la billetterie en service) ; restent Stripe Connect et le webhook.
 - 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.

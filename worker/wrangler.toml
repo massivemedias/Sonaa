@@ -34,7 +34,7 @@ ORIGINES = "https://sonaa.ca,http://localhost:5173,http://localhost:4173,https:/
 # bouton « J'ai deja un compte Stripe » de l'espace organisateur. Ce n'est pas
 # un secret : il passe en clair dans l'adresse d'autorisation. Vide, le
 # bouton reste cache.
-STRIPE_CONNECT_CLIENT_ID = ""
+STRIPE_CONNECT_CLIENT_ID = "ca_Vm3PKBJ9FJONYj8tcfGOkUDg8JelzhuA"
 
 # LES NOMS QU'ON N'A PAS SU RESOUDRE. Quand ni Discogs (bloque par adresse
 # depuis ici) ni Last.fm ne connaissent un artiste, son nom est note ici, et

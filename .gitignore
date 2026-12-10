@@ -49,3 +49,7 @@ scripts/donnees/ticketmaster-releve*.json
 scripts/donnees/salles-mtl-releve.json
 worker/.wrangler/
 __pycache__/
+
+# Les festivals deja cherches par Claude sans resultat (refresh-ia.ts) :
+# garde entre deux passes par le cache d'Actions, pas par git.
+scripts/donnees/refresh-deja-cherche.json

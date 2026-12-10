@@ -278,3 +278,17 @@
   margin: 0 0 var(--espace-8);
   font-size: 1rem;
 }
+
+/* LES DEUX PORTES : publier une offre, deposer son CV. */
+.em-portes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-8) var(--espace-24);
+  margin: 0;
+}
+.em-porte {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

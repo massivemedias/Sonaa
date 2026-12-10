@@ -36,6 +36,17 @@ salles, les festivals, les bénévoles, tout pour faire travailler les gens. »
   dictionnaire par une seule clé, pour éviter les conflits avec la branche de
   la billetterie.
 
+## Complément du 8 décembre 2026
+
+- Publier une offre et déposer un CV se font depuis le menu du compte, depuis
+  l'onglet Emploi de la page profil et depuis deux boutons en tête de la
+  section. Aucun réglage de rôle : tout membre connecté peut faire les deux.
+- L'admin a un onglet Emplois : nouveautés depuis la dernière visite (heure
+  gardée dans le navigateur), masquer ou rétablir, état de la moisson.
+- Chaque offre insérée et chaque CV déposé envoient un courriel à Mika par
+  `notifier_mika` (migration `20261208210000`). Les modifications n'envoient
+  rien.
+
 ## Ce qui reste ouvert
 
 - Réserver la banque de profils aux comptes qui ont publié une offre, plutôt

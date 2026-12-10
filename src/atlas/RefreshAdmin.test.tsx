@@ -23,6 +23,6 @@ describe('RefreshAdmin', () => {
     expect(screen.getByText(/750\D?000/)).toBeTruthy();
     expect(lancer).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('button', { name: /Accepter|Accept/ }));
-    await waitFor(() => expect(lancer).toHaveBeenCalledWith(['labels', 'artistes', 'calendrier', 'festivals', 'lieux', 'styles']));
+    await waitFor(() => expect(lancer).toHaveBeenCalledWith(['labels', 'artistes', 'calendrier', 'emplois', 'festivals', 'lieux', 'styles']));
   });
 });

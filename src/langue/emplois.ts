@@ -11,7 +11,6 @@ export interface TexteEmplois {
   readonly titre: string;
   readonly lede: string;
   readonly menu: string;
-  readonly piedPublier: string;
   readonly ongletOffres: string;
   readonly ongletProfils: string;
   readonly ongletPublier: string;
@@ -87,17 +86,39 @@ export interface TexteEmplois {
   readonly profilRetire: string;
   readonly categoriesRequises: string;
   readonly mettreAJourLe: (date: string) => string;
+  /* Les offres moissonnees ailleurs. */
+  readonly voirOffre: (source: string) => string;
+  readonly menuPublier: string;
+  readonly menuCv: string;
+  readonly ongletProfilSonaa: string;
+  readonly admin: {
+    readonly onglet: string;
+    readonly resume: (offres: number, cv: number) => string;
+    readonly rienDeNeuf: string;
+    readonly offresTitre: (n: number) => string;
+    readonly cvTitre: (n: number) => string;
+    readonly aucune: string;
+    readonly nouveau: string;
+    readonly masquee: string;
+    readonly cache: string;
+    readonly expiree: string;
+    readonly moissonTitre: string;
+    readonly moissonEtat: (n: number, date: string | null) => string;
+    readonly moissonPannes: (n: number) => string;
+    readonly moissonAide: string;
+    readonly courriel: string;
+  };
+  readonly moissonNote: (n: number, date: string | null) => string;
 }
 
 export const EMPLOIS_FR: TexteEmplois = {
   titre: 'Emplois',
   lede: 'Les salles, les clubs et les festivals cherchent du monde : bar, DJ, son, porte, service, bénévoles. Et celles et ceux qui veulent travailler la nuit déposent leur profil.',
   menu: 'Emplois',
-  piedPublier: 'Publier une offre d’emploi',
   ongletOffres: 'Offres',
   ongletProfils: 'Profils',
   ongletPublier: 'Publier une offre',
-  ongletMonProfil: 'Mon profil',
+  ongletMonProfil: 'Mon CV',
   categorie: {
     bar: 'Bar',
     dj: 'DJ et musique',
@@ -187,17 +208,40 @@ export const EMPLOIS_FR: TexteEmplois = {
   profilRetire: 'Profil retiré.',
   categoriesRequises: 'Choisissez au moins une catégorie.',
   mettreAJourLe: (d) => `Mis à jour le ${d}`,
+  voirOffre: (source) => `Voir l’offre sur ${source}`,
+  admin: {
+    onglet: 'Emplois',
+    resume: (o, c) =>
+      `Depuis ta dernière visite : ${o} nouvelle${o > 1 ? 's' : ''} offre${o > 1 ? 's' : ''} et ${c} nouveau${c > 1 ? 'x' : ''} CV.`,
+    rienDeNeuf: 'Rien de neuf depuis ta dernière visite.',
+    offresTitre: (n) => `Offres publiées par les membres (${n})`,
+    cvTitre: (n) => `CV déposés (${n})`,
+    aucune: 'Rien pour l’instant.',
+    nouveau: 'nouveau',
+    masquee: 'masquée',
+    cache: 'caché par son auteur',
+    expiree: 'expirée',
+    moissonTitre: 'Offres repérées automatiquement',
+    moissonEtat: (n, d) => `${n} offre${n > 1 ? 's' : ''} au Québec${d ? `, dernière moisson le ${d}` : ''}. Toutes les 6 heures, gratuit.`,
+    moissonPannes: (n) => `${n} source${n > 1 ? 's' : ''} en panne à la dernière moisson.`,
+    moissonAide: 'Pour relancer tout de suite : onglet Refresh, case Offres d’emploi (Québec).',
+    courriel: 'Tu reçois aussi un courriel à chaque offre publiée et à chaque CV déposé.',
+  },
+  menuPublier: 'Publier une offre d’emploi',
+  menuCv: 'Déposer mon CV',
+  ongletProfilSonaa: 'Emploi',
+  moissonNote: (n, d) =>
+    `${n} offre${n > 1 ? 's' : ''} de la scène, du son et de la nuit repérée${n > 1 ? 's' : ''} automatiquement au Québec${d ? `, mise${n > 1 ? 's' : ''} à jour le ${d}` : ''}. On postule directement sur la source.`,
 };
 
 export const EMPLOIS_EN: TexteEmplois = {
   titre: 'Jobs',
   lede: 'Venues, clubs and festivals are looking for people: bar, DJs, sound, door, floor, volunteers. And people who want to work nights leave their profile.',
   menu: 'Jobs',
-  piedPublier: 'Post a job',
   ongletOffres: 'Jobs',
   ongletProfils: 'Profiles',
   ongletPublier: 'Post a job',
-  ongletMonProfil: 'My profile',
+  ongletMonProfil: 'My resume',
   categorie: {
     bar: 'Bar',
     dj: 'DJ and music',
@@ -287,4 +331,27 @@ export const EMPLOIS_EN: TexteEmplois = {
   profilRetire: 'Profile removed.',
   categoriesRequises: 'Pick at least one category.',
   mettreAJourLe: (d) => `Updated ${d}`,
+  voirOffre: (source) => `View the job on ${source}`,
+  admin: {
+    onglet: 'Jobs',
+    resume: (o, c) => `Since your last visit: ${o} new job${o === 1 ? '' : 's'} and ${c} new resume${c === 1 ? '' : 's'}.`,
+    rienDeNeuf: 'Nothing new since your last visit.',
+    offresTitre: (n) => `Jobs posted by members (${n})`,
+    cvTitre: (n) => `Resumes (${n})`,
+    aucune: 'Nothing yet.',
+    nouveau: 'new',
+    masquee: 'hidden',
+    cache: 'hidden by its author',
+    expiree: 'expired',
+    moissonTitre: 'Jobs found automatically',
+    moissonEtat: (n, d) => `${n} job${n === 1 ? '' : 's'} in Quebec${d ? `, last run ${d}` : ''}. Every 6 hours, free.`,
+    moissonPannes: (n) => `${n} source${n === 1 ? '' : 's'} failed on the last run.`,
+    moissonAide: 'To run it now: Refresh tab, Jobs (Quebec) box.',
+    courriel: 'You also get an email for every job posted and every resume added.',
+  },
+  menuPublier: 'Post a job',
+  menuCv: 'Add my resume',
+  ongletProfilSonaa: 'Jobs',
+  moissonNote: (n, d) =>
+    `${n} stage, sound and nightlife job${n === 1 ? '' : 's'} found automatically in Quebec${d ? `, updated ${d}` : ''}. Apply directly on the source.`,
 };

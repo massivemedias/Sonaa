@@ -9,22 +9,25 @@ import { supabase } from './supabase.ts';
 
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev';
 
-export const PARTIES_REFRESH = ['labels', 'artistes', 'calendrier', 'festivals', 'lieux', 'styles'] as const;
+export const PARTIES_REFRESH = ['labels', 'artistes', 'calendrier', 'emplois', 'festivals', 'lieux', 'styles'] as const;
 export type PartieRefresh = (typeof PARTIES_REFRESH)[number];
 
 /* CE QU'UNE PASSE VA COUTER, AFFICHE AVANT LE BOUTON ACCEPTER (2 decembre
    2026). Seules les parties qui passent par Claude coutent des jetons :
    labels, artistes et calendrier lisent des sources gratuites. Les chiffres
-   sont une estimation par le haut (recherche web comprise, Claude Opus 5.5) ;
+   sont une estimation par le haut (recherche web comprise, Claude Haiku 5.5
+   depuis le 9 decembre 2026 ; avant, Opus 5.5 coutait ~4,30 $ la passe) ;
    le compte reel de chaque passe est ecrit dans le rapport de sa PR, et c'est
    lui qui doit corriger ces valeurs. */
 const COUT: Readonly<Record<PartieRefresh, { readonly jetons: number; readonly dollars: number }>> = {
   labels: { jetons: 0, dollars: 0 },
   artistes: { jetons: 0, dollars: 0 },
   calendrier: { jetons: 0, dollars: 0 },
-  festivals: { jetons: 450_000, dollars: 2.5 },
-  lieux: { jetons: 150_000, dollars: 0.9 },
-  styles: { jetons: 150_000, dollars: 0.9 },
+  /* Les offres d'emploi au Quebec : Guichet-Emplois et CITT, gratuites. */
+  emplois: { jetons: 0, dollars: 0 },
+  festivals: { jetons: 250_000, dollars: 0.15 },
+  lieux: { jetons: 120_000, dollars: 0.08 },
+  styles: { jetons: 120_000, dollars: 0.08 },
 };
 
 export function estimerRefresh(parties: Iterable<PartieRefresh>): { jetons: number; dollars: number } {

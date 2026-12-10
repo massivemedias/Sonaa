@@ -1401,7 +1401,7 @@ export default {
       const json = (corps: unknown, statut = 200): Response =>
         new Response(JSON.stringify(corps), { status: statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
       if (req.method === 'POST') {
-        const PERMISES = ['labels', 'artistes', 'calendrier', 'festivals', 'lieux', 'styles'];
+        const PERMISES = ['labels', 'artistes', 'calendrier', 'emplois', 'festivals', 'lieux', 'styles'];
         let demande: { parties?: unknown } = {};
         try {
           demande = (await req.json()) as { parties?: unknown };

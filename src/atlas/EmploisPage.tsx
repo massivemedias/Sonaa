@@ -27,6 +27,7 @@ import {
   lienDeContact,
   liensDuProfil,
   listerOffres,
+  lireMoisson,
   listerProfils,
   masquerOffre,
   masquerProfil,
@@ -55,7 +56,7 @@ const lireOnglet = (): Onglet => {
   const h = window.location.hash;
   if (h.startsWith('#/emplois/profils')) return 'profils';
   if (h.startsWith('#/emplois/publier')) return 'publier';
-  if (h.startsWith('#/emplois/mon-profil')) return 'mon-profil';
+  if (h.startsWith('#/emplois/mon-profil') || h.startsWith('#/emplois/mon-cv')) return 'mon-profil';
   return 'offres';
 };
 
@@ -63,7 +64,7 @@ const ONGLETS: readonly { id: Onglet; href: string; label: () => string }[] = [
   { id: 'offres', href: '#/emplois', label: () => t.emplois.ongletOffres },
   { id: 'profils', href: '#/emplois/profils', label: () => t.emplois.ongletProfils },
   { id: 'publier', href: '#/emplois/publier', label: () => t.emplois.ongletPublier },
-  { id: 'mon-profil', href: '#/emplois/mon-profil', label: () => t.emplois.ongletMonProfil },
+  { id: 'mon-profil', href: '#/emplois/mon-cv', label: () => t.emplois.ongletMonProfil },
 ];
 
 const jour = (iso: string): string =>
@@ -85,6 +86,22 @@ function DemandeConnexion() {
         </button>
       </p>
     </div>
+  );
+}
+
+/* LES DEUX PORTES, en tete des listes : on vient chercher, mais on peut
+   aussi venir offrir. Mika, le 8 decembre 2026 : « un truc simple a faire
+   pour les chercheurs et les offreurs ». */
+function Portes() {
+  return (
+    <p className="em-portes">
+      <a className="an-envoyer em-porte" href="#/emplois/publier">
+        {t.emplois.menuPublier}
+      </a>
+      <a className="em-lien" href="#/emplois/mon-cv">
+        {t.emplois.menuCv}
+      </a>
+    </p>
   );
 }
 
@@ -153,17 +170,40 @@ function Contact({ contact, libelle }: { contact: string; libelle: string }) {
 
 function LigneOffre({ o, moderateur, onMasquer }: { o: Offre; moderateur: boolean; onMasquer: () => void }) {
   const [ouverte, setOuverte] = useState(false);
+  const meta = (
+    <p className="em-meta">
+      <span className="em-org">{o.organisation}</span>
+      {!o.externe && <span>{t.emplois.typeOrg[o.type_org]}</span>}
+      <span>{o.ville}</span>
+      <span>{t.emplois.categorie[o.categorie]}</span>
+      {(!o.externe || o.remuneration === 'benevole') && (
+        <span className={o.remuneration === 'benevole' ? 'em-benevole' : undefined}>{t.emplois.remuneration[o.remuneration]}</span>
+      )}
+    </p>
+  );
+  if (o.externe) {
+    return (
+      <li className="em-ligne">
+        <div className="em-entete">
+          <h2 className="em-poste">{o.poste}</h2>
+          {meta}
+        </div>
+        <p className="em-pied">
+          <a className="em-lien" href={o.externe.lien} target="_blank" rel="noopener noreferrer nofollow">
+            {t.emplois.voirOffre(o.externe.source)}
+          </a>
+          <span className="em-date">
+            {t.emplois.publieeLe(jour(o.cree))}, {t.emplois.jusquAu(jour(o.expire))}
+          </span>
+        </p>
+      </li>
+    );
+  }
   return (
     <li className="em-ligne">
       <div className="em-entete">
         <h2 className="em-poste">{o.poste}</h2>
-        <p className="em-meta">
-          <span className="em-org">{o.organisation}</span>
-          <span>{t.emplois.typeOrg[o.type_org]}</span>
-          <span>{o.ville}</span>
-          <span>{t.emplois.categorie[o.categorie]}</span>
-          <span className={o.remuneration === 'benevole' ? 'em-benevole' : undefined}>{t.emplois.remuneration[o.remuneration]}</span>
-        </p>
+        {meta}
       </div>
       <p className={ouverte ? 'em-texte' : 'em-texte em-texte-court'}>{o.description}</p>
       {ouverte && <Contact contact={o.contact} libelle={t.emplois.postuler} />}
@@ -184,21 +224,34 @@ function LigneOffre({ o, moderateur, onMasquer }: { o: Offre; moderateur: boolea
   );
 }
 
+/* LES OFFRES : celles des membres d'abord, puis celles repérées ailleurs.
+   L'une ou l'autre peut manquer (pas de base, fichier pas encore servi) :
+   on montre ce qui est arrive. */
 function Offres({ moderateur }: { moderateur: boolean }) {
-  const [offres, setOffres] = useState<Offre[] | null>(null);
+  const [membres, setMembres] = useState<Offre[] | null>(null);
+  const [moisson, setMoisson] = useState<{ fait: string | null; offres: readonly Offre[] } | null>(null);
   const [erreur, setErreur] = useState(false);
   const [filtre, setFiltre] = useState<Filtre>(FILTRE_VIDE);
   useEffect(() => {
-    listerOffres().then(setOffres, () => setErreur(true));
+    void Promise.allSettled([supabase ? listerOffres() : Promise.resolve([]), lireMoisson()]).then(([a, b]) => {
+      setMembres(a.status === 'fulfilled' ? a.value : []);
+      setMoisson(b.status === 'fulfilled' ? b.value : { fait: null, offres: [], pannes: 0 });
+      if (a.status === 'rejected' && b.status === 'rejected') setErreur(true);
+    });
   }, []);
-  const visibles = useMemo(() => (offres ? filtrerOffres(offres, filtre) : []), [offres, filtre]);
+  const offres = useMemo(() => [...(membres ?? []), ...(moisson?.offres ?? [])], [membres, moisson]);
+  const visibles = useMemo(() => filtrerOffres(offres, filtre), [offres, filtre]);
   if (erreur) return <p className="sp-aide">{t.emplois.erreurLecture}</p>;
-  if (!offres) return <p className="sp-aide attente-ecran">{t.emplois.chargement}</p>;
+  if (!membres || !moisson) return <p className="sp-aide attente-ecran">{t.emplois.chargement}</p>;
   const masquer = (id: string) => {
-    void masquerOffre(id, true).then(() => setOffres((l) => (l ?? []).filter((o) => o.id !== id)));
+    void masquerOffre(id, true).then(() => setMembres((l) => (l ?? []).filter((o) => o.id !== id)));
   };
   return (
     <>
+      <Portes />
+      {moisson.offres.length > 0 && (
+        <p className="em-note">{t.emplois.moissonNote(moisson.offres.length, moisson.fait ? jour(moisson.fait) : null)}</p>
+      )}
       <Filtres filtre={filtre} onChange={setFiltre} total={t.emplois.nOffres(visibles.length)} />
       {visibles.length === 0 ? (
         <p className="em-vide">{t.emplois.aucuneOffre}</p>
@@ -290,6 +343,7 @@ function Profils({ moderateur }: { moderateur: boolean }) {
   };
   return (
     <>
+      <Portes />
       <p className="em-note">{t.emplois.profilsPrives}</p>
       <Filtres filtre={filtre} onChange={setFiltre} total={t.emplois.nProfils(visibles.length)} />
       {visibles.length === 0 ? (
@@ -596,7 +650,7 @@ export function EmploisPage() {
           ))}
         </nav>
         <div className="em-corps">
-          {!supabase ? (
+          {!supabase && besoinDeCompte ? (
             <p className="em-vide">{t.emplois.baseIndisponible}</p>
           ) : besoinDeCompte && chargement ? (
             <p className="sp-aide attente-ecran">{t.emplois.chargement}</p>

@@ -34,6 +34,9 @@ export interface Offre {
   readonly contact: string;
   readonly expire: string;
   readonly masquee: boolean;
+  /** Une offre moissonnee ailleurs (scripts/moissonner-emplois.ts) : on
+      postule sur la source, par ce lien. */
+  readonly externe?: { readonly source: string; readonly lien: string };
 }
 
 export interface BrouillonOffre {
@@ -168,6 +171,60 @@ export async function listerOffres(): Promise<Offre[]> {
   return (data ?? []) as Offre[];
 }
 
+/* ═══ LES OFFRES MOISSONNEES ═══ Un fichier refait toutes les six heures,
+   public/emplois-externes.json, comme les news. Lisible sans base. */
+
+interface OffreMoissonnee {
+  readonly id: string;
+  readonly source: string;
+  readonly lien: string;
+  readonly poste: string;
+  readonly organisation: string;
+  readonly ville: string;
+  readonly categorie: Categorie;
+  readonly benevole: boolean;
+  readonly publie: string;
+  readonly expire: string;
+}
+
+export interface Moisson {
+  readonly fait: string | null;
+  readonly offres: readonly Offre[];
+  /** Les sources qui n'ont pas repondu a la derniere moisson. */
+  readonly pannes: number;
+}
+
+function depuisMoisson(m: OffreMoissonnee): Offre {
+  return {
+    id: m.id,
+    cree: `${m.publie}T12:00:00Z`,
+    auteur: '',
+    organisation: m.organisation,
+    type_org: 'autre',
+    poste: m.poste,
+    categorie: (CATEGORIES as readonly string[]).includes(m.categorie) ? m.categorie : 'autre',
+    remuneration: m.benevole ? 'benevole' : 'paye',
+    ville: m.ville,
+    description: '',
+    contact: '',
+    expire: m.expire,
+    masquee: false,
+    externe: { source: m.source, lien: m.lien },
+  };
+}
+
+export async function lireMoisson(): Promise<Moisson> {
+  const r = await fetch(`${import.meta.env.BASE_URL}emplois-externes.json`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const brut = (await r.json()) as { fait?: string | null; offres?: OffreMoissonnee[]; pannes?: unknown[] };
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  return {
+    fait: brut.fait ?? null,
+    pannes: Array.isArray(brut.pannes) ? brut.pannes.length : 0,
+    offres: (brut.offres ?? []).filter((o) => o.expire >= aujourdhui && /^https:\/\//.test(o.lien)).map(depuisMoisson),
+  };
+}
+
 export async function mesOffres(compte: string): Promise<Offre[]> {
   const { data, error } = await base()
     .from('offres_emploi')
@@ -240,6 +297,26 @@ export async function enregistrerProfil(compte: string, b: BrouillonProfil): Pro
       visible: b.visible,
     });
   if (error) throw new Error(error.message);
+}
+
+/* ═══ L'ADMIN ═══ La moderation lit tout, masque compris (RLS : is_moderator). */
+
+export async function toutesLesOffres(): Promise<Offre[]> {
+  const { data, error } = await base().from('offres_emploi').select('*').order('cree', { ascending: false }).limit(300);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Offre[];
+}
+
+export async function tousLesProfils(): Promise<(ProfilEmploi & { readonly cree: string })[]> {
+  const { data, error } = await base().from('profils_emploi').select('*').order('cree', { ascending: false }).limit(500);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as (ProfilEmploi & { readonly cree: string })[];
+}
+
+/** Ce qui est arrive depuis la derniere visite de l'onglet, sur cette machine. */
+export function nouveautes(dates: readonly string[], derniereVisite: string | null): number {
+  if (!derniereVisite) return dates.length;
+  return dates.filter((d) => d > derniereVisite).length;
 }
 
 export async function retirerProfil(compte: string): Promise<void> {

@@ -1,6 +1,132 @@
 {
- "fait": "2026-12-08T02:16:36.458Z",
+ "fait": "2026-12-09T11:40:09.566Z",
  "articles": [
+  {
+   "source": "musictech",
+   "titre": "At £229, the Audient iD2 is an unbeatable audio interface for 2027",
+   "lien": "https://musictech.com/reviews/studio-recording-gear/audient-id2-is-an-unbeatable-audio-interface-for-2027/",
+   "date": "2026-12-09T09:47:46.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/audient-id2-mk3-hero@2000x1500.jpg",
+   "resume": "Given the small, incremental improvements that usually define an audio interface update, such refreshes often feel more like a marketing exercise than a response to user demand. We get a few tweaks; the manufacturer…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Roland FANTOM-0 Update 1.50 Adds New Effects, Supports More DAWs",
+   "lien": "https://www.gearnews.com/roland-fantom-0-synth/",
+   "date": "2026-12-09T05:26:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2022/03/roland-fantom-0-update-1.50-T.jpg",
+   "resume": "Update 1.50 for the Roland FANTOM-0 brings three new effects to the workstation synthesizers, plus additional DAW support and more. All About Roland FANTOM-0 Roland FANTOM-0 Update 1.50 FANTOM Power in a Streamlined and…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Torso Electronics S4 14 GB: Now With More Than 3 Times the Storage",
+   "lien": "https://www.gearnews.com/torso-electronics-s4-synth/",
+   "date": "2026-12-09T04:54:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/06/torso-electronics-s4-14gb-T.jpg",
+   "resume": "The new Torso Electronics S4 now offers 14 GB of storage plus redesigned rotary controls and more. And it’s available now. Torso Electronics S4 Sculpting Sampler Torso Electronics S4 14 GB Update Lets You Freeze Time…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Algoriddim’s djay Pro 6 Maps Song Structure On-Device",
+   "lien": "https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/",
+   "date": "2026-12-08T21:10:09.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-Algoriddim-2-1130x386.png",
+   "resume": "Algoriddim has released djay Pro 6 for Mac and Windows, built around a new and powerful music analysis system called TrackSense . The system identifies the sections of each track, such as intros, verses, choruses…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Tokyo Dawn Labs, Sound Radix plugins and WA Triaz: Get up to 70% off these plugin deals!",
+   "lien": "https://www.gearnews.com/tokyo-dawn-labs-plugin-deals/",
+   "date": "2026-12-08T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/PluginDeals_261205.jpg",
+   "resume": "We’re closing in on the holiday season so it’s time to spend that last plugin money of the year! This week, we’ve got some amazing plugin deals on the whole range of effects from Tokyo Dawn Labs, on some of the amazing…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "“Anything can modulate everything”: Bitwig Studio 6.2 is here with new modulation tools, stem separation and ARA 2 support",
+   "lien": "https://www.musicradar.com/music-tech/anything-can-modulate-everything-bitwig-studio-6-2-is-here-with-new-modulation-tools-stem-separation-and-ara-2-support",
+   "date": "2026-12-08T16:48:09.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/xGWw4tSUFtGtKYnAUkMBmC-1920-80.png",
+   "resume": "Bitwig has announced Bitwig Studio 6.2, which launches in public beta today. It’s a hefty one for a point update, bringing stem separation, ARA 2 support and a new class of modulator to a DAW that was already leading…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Korg unveils the SQ-1 mkII, the next generation of its revered step sequencer – here’s what’s new",
+   "lien": "https://musictech.com/news/gear/korg-sq-1-mkii/",
+   "date": "2026-12-08T16:27:05.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/Korg-1@2000x1500.jpg",
+   "resume": "More than a decade on from the original, Korg has announced the SQ-1 mkII, an update to its compact analogue step sequencer that adds a suite of new features including MIDI IN, Transpose, Custom Scales and USB-C…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Bitwig Studio 6.2 enters beta with event modulators and built-in stem separation: here’s everything you need to know",
+   "lien": "https://musictech.com/news/music/bitwig-studio-6-2-enters-beta/",
+   "date": "2026-12-08T15:59:33.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/bitwig-62@2000x1500.jpg",
+   "resume": "Bitwig has announced the first public beta of Bitwig Studio 6.2, the latest iteration of the popular DAW software. The new major update introduces Event Modulators, which essentially enable individual notes and audio…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Bitwig Studio 6.2 Enters Public Beta!",
+   "lien": "https://www.gearnews.com/bitwig-studio-6-studio/",
+   "date": "2026-12-08T15:36:20.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/09/bitwig-studio-6-2-ft.jpg",
+   "resume": "Now in public beta, Bitwig Studio 6.2 adds some powerful new features like Event Modulators, Stem Separation, ARA 2 support, and workflow improvements. All About Bitwig Studio 6 Bitwig Studio 6.2: Now in Public Beta…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Roland n/vision: New Momo Müller Software Editor for the Wavetable Synth",
+   "lien": "https://www.gearnews.com/roland-n-vision-review-synth/",
+   "date": "2026-12-08T15:36:01.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/10/roland-n-vision-software-editor.jpg",
+   "resume": "Momo Müller has released one of his popular software editors for the Roland n/vision. Control the wavetable synth from the comfort of your DAW! Roland n/vision Review Roland n/vision: New Momo Müller Editor Roland…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "WATCH: James Hype makes history by mixing 1,004 tracks in 2 hours – using 16 CDJs",
+   "lien": "https://musictech.com/news/music/watch-james-hype-makes-history-by-mixing-1004-tracks-in-2-hours-using-16-cdjs/",
+   "date": "2026-12-08T12:46:59.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/james-hype-hero-new@2000x1500.jpg",
+   "resume": "Remember when English DJ and producer James Hype unveiled an insane 16-deck DJ rig earlier this year ? At the time, Hype admitted that he still had to learn how to use it. But it appears he’s put in those hours, as he’s…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "“Let this be our Christmas gift to the musicians around the globe!”: KV331 Audio is giving away SynthMaster 2 for free until December 14",
+   "lien": "https://www.musicradar.com/music-tech/let-this-be-our-christmas-gift-to-the-musicians-around-the-globe-kv331-audio-is-giving-away-synthmaster-2-for-free-until-december-14",
+   "date": "2026-12-08T11:49:53.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/Ur8bsr4MPBURxfY7W7FqpH-1920-80.png",
+   "resume": "The holidays are almost upon us, and KV331 Audio is bringing in the festive period with a giveaway, generously making the SynthMaster 2 synth plugin available as a free download until December 14 as a “Christmas gift to…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "Fake Rotten Teeth at the Club? Why This Viral Clip Reflects a Real Nightlife Problem",
+   "lien": "https://midnightrebels.com/fake-rotten-teeth-at-the-club-why-this-viral-clip-reflects-a-real-nightlife-problem/",
+   "date": "2026-12-08T10:43:52.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/james-hype-1000-tracks-two-hours.webp?fit=800%2C450&ssl=1",
+   "resume": "Most people prepare for a night out with eyeliner and a charged phone. My Linh added a set of teeth. The special effects makeup artist, reported to be based in Vietnam, built temporary prosthetics that fit over her own…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Neve Elements: A Complete Recallable Analog Ecosystem",
+   "lien": "https://www.gearnews.com/neve-elements-studio/",
+   "date": "2026-12-08T10:30:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/neve-8424e-ft.jpg",
+   "resume": "The new Neve Elements and 8424E form a comprehensive recallable mixing system with a 24-channel console and 8-channel outboard processors. The first thing to note about the new 8424E console is that it’s available as an…",
+   "integral": true
+  },
   {
    "source": "attack",
    "titre": "Jean-Michel Jarre’s Machines: A History Of Electronic Music Told Through His Instruments",
@@ -8,15 +134,6 @@
    "date": "2026-12-07T23:22:37.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-JMJ-1-1130x386.png",
    "resume": "A century of electronic music, told through the instruments in Jean-Michel Jarre's archive. Machines: A History of Electronic Music, the pioneer's first book, is now in the Attack Store . Jean-Michel Jarre has written…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "1010music Plugin SDK Opens Up bento and blackbox 2 to Custom Effects",
-   "lien": "https://www.gearnews.com/1010music-plugin-sdk-synth/",
-   "date": "2026-12-07T22:17:25.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/1010music-plugin-sdk.jpg",
-   "resume": "The vibes are strong with this one. 1010music joins the vibe-coding fray with the 1010music Plugin SDK, creating a new platform for developers to build custom effects for the bento and blackbox 2. Here’s how to get…",
    "integral": true
   },
   {
@@ -47,17 +164,8 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "KV331 Audio SynthMaster 2 is FREE for a Week!",
-   "lien": "https://www.gearnews.com/kv331-audio-synthmaster-2-deal/",
-   "date": "2026-12-07T15:28:42.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/kv331-synthmaster-deal-1.jpg",
-   "resume": "KV331 Audio is giving away SynthMaster 2 for free for a week! This is your chance to grab the powerful hybrid software synth for nothing. The iOS version is free, too! Get KV331 Audio Synthmaster 2 for FREE! Who doesn’t…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
-   "titre": "“How do you even find somebody who’s playing an instrument that doesn’t exist anymore?”: Ludwig Goransson breaks down the ancient sounds and futuristic synths behind The Odyssey’s score",
+   "titre": "Ludwig Göransson breaks down the ancient sounds and futuristic synths behind The Odyssey’s score",
    "lien": "https://www.musicradar.com/artists/how-do-you-even-find-somebody-whos-playing-an-instrument-that-doesnt-exist-anymore-ludwig-goransson-breaks-down-the-ancient-sounds-and-futuristic-synths-behind-the-odysseys-score",
    "date": "2026-12-07T14:48:13.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/ooHTtpr958isYYcNT4N83J-1920-80.png",
@@ -83,15 +191,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Win a Universal Audio Volt 2 Max – Xmas Raffle!",
-   "lien": "https://www.gearnews.com/win-a-universal-audio-volt-2-max-xmas-raffle/",
-   "date": "2026-12-07T08:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/2611_GN_Teaser_XMAS-Gewinnspiele_UA_Volt_2_EN.jpg",
-   "resume": "Our Xmas Raffle is back! This year, you can win a Universal Audio Volt 2 Max audio interface. Answer the question and you may find yourself a winner! Xmas Raffle Win a Universal Audio Volt 2 Max – Xmas Raffle! XMAS…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Korg's small but mighty SQ-1 MkII hardware sequencer could be the perfect stocking filler for the synth nerd in your life",
    "lien": "https://www.musicradar.com/music-tech/korgs-small-but-mighty-sq-1-mkii-hardware-sequencer-could-be-the-perfect-stocking-filler-for-the-synth-nerd-in-your-life",
@@ -101,57 +200,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "KORG SQ-1 mkII: Back in Black With New Functionality",
-   "lien": "https://www.gearnews.com/korg-sq-1-mkii-synth/",
-   "date": "2026-12-07T05:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/korg-sq-1-mkii-T.jpg",
-   "resume": "KORG’s workhorse hardware sequencer returns as SQ-1 mkII, bolstered with transpose, custom scales, USB-C connectivity and MIDI in. KORG SQ-1 mkII In the late 1970s, KORG released a series of synths and other gear based…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "UDO Audio DMNO Firmware 1.7 Puts a Little Super 6 in Your Black and White",
-   "lien": "https://www.gearnews.com/udo-audio-dmno-synth/",
-   "date": "2026-12-06T21:36:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/03/udo-dmno-firmware-1.7-T.jpg",
-   "resume": "Firmware 1.7 for the UDO Audio DMNO adds a new arpeggiator, doubles the preset memory and, most of all, brings a Super 6-style oscillator to the black and white ball. UDO Audio DMNO UDO Audio DMNO Firmware 1.7 The Black…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "The Art of Controlled Chaos in Electronic Music Production",
-   "lien": "https://www.gearnews.com/the-art-of-controlled-chaos-studio/",
-   "date": "2026-12-06T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/sugar-bytes-nest-ft.jpg",
-   "resume": "We explore the art of controlled chaos within the context of electronic music production, including creative tools to inspire the different stages. In this Article: The Art of Controlled Chaos: Sugar Bytes Nest The Art…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Mantra, Beadscape Core, Sinnah 2.0: Free Plugins of the Week",
-   "lien": "https://www.gearnews.com/mantra-free-plugins/",
-   "date": "2026-12-06T07:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/mantra-free-plugins-12-06-26-128x71.jpg",
-   "resume": "Mantra is a free LFO shaper and trance gate, Beadscape Core brings Mutable Instruments Beads to your DAW, and Sinnah 2.0 brings a unique software synth to the modern age: Free Plugins of the Week! Free Plugins of the…",
-   "integral": true
-  },
-  {
    "source": "midnightrebels",
    "titre": "Justice Say Daft Punk Made Their Music and David Guetta Made Daft Punk",
    "lien": "https://midnightrebels.com/justice-daft-punk-david-guetta-ghost-producer/",
    "date": "2026-12-05T18:51:55.000Z",
    "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
    "resume": "Justice once told a Finnish TV interviewer that they did not make their own music. Daft Punk did. Years later, asked who writes their songs now that Daft Punk have split, they had a new answer ready: David Guetta. Both…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "James Hype Breaks a World Record by Mixing 1,000 Tracks in Two Hours",
-   "lien": "https://midnightrebels.com/james-hype-1000-tracks-two-hours/",
-   "date": "2026-12-05T08:13:13.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
-   "resume": "James Hype stood inside a ring of 16 CDJs and four mixers on December 4 and tried to play 1,000 tracks in two hours. Reports after the stream say he finished it . His team calls it a world record, but no record body has…",
    "integral": true
   },
   {
@@ -218,24 +272,6 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "Infinite Digits takes the “tediousness” out of sample chopping with fun sample mangler, NEMABREAK",
-   "lien": "https://musictech.com/news/gear/nemabreak-vst/",
-   "date": "2026-12-03T12:35:40.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/NEMABREAK-VST.jpeg",
-   "resume": "In 2025, Infinite Digits made one of our favourite free plugins of the year, AMENBREAK VST . And, right in the nick of time, the brand might have swooped in at the last minute with another year-defining banger…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "The best new music plugins this week, free and paid",
-   "lien": "https://musictech.com/news/gear/new-plugins-this-week/",
-   "date": "2026-12-03T12:30:52.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/11/telepathic-hero-new@2000x1500.jpg",
-   "resume": "Every week, we round up the most exciting new plugin releases — from virtual instruments and creative effects to mixing tools and workflow upgrades. There are tons of plugins released every week, both free and paid, so…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "“Tank-proof build quality”: RME Babyface Pro FS review",
    "lien": "https://www.musicradar.com/music-tech/audio-interfaces/rme-babyface-pro-fs-review",
@@ -263,39 +299,12 @@
    "integral": true
   },
   {
-   "source": "musicradar",
-   "titre": "“Enough flexibility to appeal to a wide user base”: Soundcraft Signature Plus 16 review",
-   "lien": "https://www.musicradar.com/music-tech/mixers/soundcraft-signature-plus-16-review",
-   "date": "2026-12-01T15:58:15.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/dak6z29hwZAgXuDAeAuXe7-1920-80.jpg",
-   "resume": "What is it? Signature Plus is the latest version of Soundcraft’s long-established Signature mixer range, and comes in four configurations – Signature Plus 12, Signature Plus 16, Signature Plus 22 and Signature Plus 32…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“Everything starts from the drums”: How Arthur Hnatek turns live drum jams into leftfield techno",
-   "lien": "https://www.musicradar.com/music-tech/everything-starts-from-the-drums-how-arthur-hnatek-turns-live-drum-jams-into-leftfield-techno-using-ableton-hardware-samplers-and-self-trained-ai",
-   "date": "2026-12-01T13:33:42.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/CrAw7QNNCv3nzccyXYp4hn-1920-80.jpg",
-   "resume": "Arthur Hnatek didn’t produce his new Undertow EP. He performed it. That doesn’t mean it’s a live recording. Rather, as a lifelong drummer, he doesn’t see much of a difference between playing his primary instrument for…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "Not Afraid To Brick: How Serum Ended Up Running On A Cheap Chinese Synth",
    "lien": "https://www.attackmagazine.com/features/long-read/not-afraid-to-brick-how-serum-ended-up-running-on-a-cheap-chinese-synth/",
    "date": "2026-11-30T21:29:01.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Long-Read-Free-Lead-2-1130x386.png",
    "resume": "M-VAVE’s open-source FM-1 is the hardware story of the year, with even Steve Duda of Xfer Records porting Serum to the cheap-as-chips FM synth. Here’s how this craziness happened. Free Serum! This seems like a…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "A lost 1997 Daft Punk mix has been recovered from a mouldy DAT tape",
-   "lien": "https://musictech.com/news/music/a-lost-1997-daft-punk-mix-has-been-recovered-from-a-mouldy-dat-tape/",
-   "date": "2026-11-30T17:19:00.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/06/daft-punk@2000x1500.jpg",
-   "resume": "A once-lost hour-long Daft Punk mix from February 1997 has been salvaged from a damaged digital audio tape (DAT), making the recording available to hear again after almost 30 years. Leeds-based DJ and producer Ralph…",
    "integral": true
   },
   {
@@ -323,15 +332,6 @@
    "date": "2026-11-26T18:43:38.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-News-Feat-Images-CRSSD-27-1-1130x386.png",
    "resume": "Returning to San Diego’s Waterfront Park on 13 and 14 March 2027, CRSSD Festival has opened presale access for its spring edition. CRSSD returns to Waterfront Park in San Diego on 13 and 14 March 2027. The line-up…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Cassiopeia Production Suite 1 Bundle",
-   "lien": "https://www.attackmagazine.com/reviews/gear-software/cassiopeia-production-suite-1-bundle/",
-   "date": "2026-11-24T10:54:28.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/cassiopeia-production-suite-1-main.png",
-   "resume": "These four Kontakt instruments from Soundsphat deliver thousands of highly editable, release-ready presets. Let’s see what sample-based sound design has to offer your productions. Software synthesizers completely…",
    "integral": true
   },
   {
