@@ -2646,6 +2646,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "nature-one-allemagne",
+    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-01", "source": "https://www.nature-one.de"},
     "nom": "Nature One",
     "type": "festival",
     "paysCode": "DE",
@@ -5077,6 +5078,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "edc-las-vegas-us",
+    "prochaineEdition": {"debut": "2027-05-14", "fin": "2027-05-23", "source": "https://lasvegas.electricdaisycarnival.com"},
     "nom": "EDC Las Vegas (Electric Daisy Carnival)",
     "type": "festival",
     "paysCode": "US",
@@ -24986,6 +24988,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "world-club-dome-francfort-allemagne",
+    "prochaineEdition": {"debut": "2027-06-04", "fin": "2027-06-06", "source": "https://www.worldclubdome.com"},
     "nom": "World Club Dome",
     "type": "festival",
     "paysCode": "DE",
