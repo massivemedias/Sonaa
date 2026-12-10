@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-09T13:39:03.518Z",
+ "fait": "2026-12-10T04:36:22.063Z",
  "offres": [
   {
    "id": "guichet-50879364",
@@ -17,6 +17,18 @@
    "id": "guichet-50873099",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50873099",
+   "poste": "Barman/barmaid",
+   "organisation": "Local Bartending School",
+   "ville": "Sherbrooke",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-06",
+   "expire": "2027-01-05"
+  },
+  {
+   "id": "guichet-50891788",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50891788",
    "poste": "Barman/barmaid",
    "organisation": "Local Bartending School",
    "ville": "Sherbrooke",
