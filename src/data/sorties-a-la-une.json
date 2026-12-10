@@ -1,5 +1,5 @@
 {
- "labels": 2511,
+ "labels": 2517,
  "sorties": [
   {
    "titre": "All Ages",
@@ -137,7 +137,7 @@
    "annee": 2026,
    "image": "https://i.discogs.com/zj9lzAum_g9rqnXW1U2-v9g1TKSP48I184Muhw33gtg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTU1/NDU4LTE3OTQzMTYx/NzUtNDY1My5qcGVn.jpeg",
    "url": "https://www.discogs.com/release/38955458",
-   "format": "12\", EP, Col",
+   "format": "12\", EP, pur",
    "label": "Vision Recordings",
    "slug": "vision-recordings"
   },
@@ -155,7 +155,7 @@
    "titre": "Distance in Static",
    "artiste": "Bonobo",
    "annee": 2026,
-   "image": "https://i.discogs.com/yoIJQtW0lJQIQ735sAAKBLZHDlFVW_wXhXT2_KvGgrc/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MDM3LTE3OTYwMTA1/NDUtNzYyNS5qcGVn.jpeg",
+   "image": "https://i.discogs.com/FATQsLf2OD3hGQAeY5PNpKjM6y6gxDN08cynDBAwQXA/rs:fit/g:sm/q:90/h:567/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MDM3LTE3OTY4NjQy/MDUtOTYxNS5qcGVn.jpeg",
    "url": "https://www.discogs.com/release/39191037",
    "format": "2xLP, S/Edition, Obi",
    "label": "Ninja Tune",
@@ -175,9 +175,9 @@
    "titre": "Music For Two Films About Water",
    "artiste": "Liz Harris",
    "annee": 2026,
-   "image": "https://i.discogs.com/iweheZuZOJZMQTkjNIY-iaVCR632QZxscOy_gGgcbU8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MTAzLTE3OTYwMTEz/NzktMTUzMy5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39191103",
-   "format": "2xFile, FLAC, Album, 24-",
+   "image": "https://i.discogs.com/0XagRX-U6RRqBfmRT15Gi1O9Dqq5RMogzQjUp0sDbIU/rs:fit/g:sm/q:90/h:542/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcz/MjY3LTE3OTY2OTc0/MDEtODczMC5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39273267",
+   "format": "CD, Album",
    "label": "Kranky",
    "slug": "kranky"
   }
