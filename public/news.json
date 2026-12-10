@@ -1,6 +1,87 @@
 {
- "fait": "2026-12-09T11:40:09.566Z",
+ "fait": "2026-12-10T03:18:49.664Z",
  "articles": [
+  {
+   "source": "musicradar",
+   "titre": "“I have zero qualms about the performance of the Katana 15 HX for music production”: MSI Katana 15 HX B14WFK review",
+   "lien": "https://www.musicradar.com/music-tech/laptops-computers/msi-katana-15-hx-review",
+   "date": "2026-12-10T01:20:00.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/YFPTqUrxzq5XmBFa6uBvEE-1920-80.jpg",
+   "resume": "What is it? The gaming industry is now bigger than the film industry, and absolutely dwarfs the music industry. When it comes to laptops for music production , having a machine that can double up for navigating a DAW…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "Nové Bloc: Two Dads With Day Jobs Made a Club EP for 2AM Rooms",
+   "lien": "https://midnightrebels.com/nove-bloc-bh001-ep-dads/",
+   "date": "2026-12-09T21:28:39.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/nove-bloc-audiomack-studio.webp?resize=1024%2C1316&ssl=1",
+   "resume": "Before every 2PRIMO night at The Dive below Port of Call basement in Mystic, CT, somebody has to carry out the furniture. The room holds about 80 people, the ceiling is low, and the lighting is, in their own words, bad…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Forgotten Studio Effects That Deserve a Comeback",
+   "lien": "https://www.gearnews.com/forgotten-studio-effects/",
+   "date": "2026-12-09T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/sennheiser-vsm-201-ft.jpg",
+   "resume": "We explore a selection of archaic, long-forgotten studio effects and discuss what makes them unique and how to recreate the sound affordably. In this Article: Forgotten Studio Gear: Sennheiser VSM 201 Forgotten Studio…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "VANIX at the Disco – Sounds and Presets",
+   "lien": "https://www.gearnews.com/vanix-at-the-disco-sounds-presets-synths/",
+   "date": "2026-12-09T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/vanixsp.jpg",
+   "resume": "Isla Electronics’ latest plugin, VANIX, is a love letter to the Yamaha AN1x and the early days of virtual analogue hardware. Thankfully, there are still plenty of sounds for it! The Nineties is the new Eighties when it…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Behringer brings back the vintage drum machine behind Jean-Michel Jarre's Oxygène and Aphex Twin's Minipops 67",
+   "lien": "https://www.musicradar.com/music-tech/behringer-brings-back-the-vintage-drum-machine-behind-jean-michel-jarres-oxygene-and-aphex-twins-minipops-67",
+   "date": "2026-12-09T15:56:14.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/2Gmwf2cKXwhk9Sd2MunjGW-1920-80.png",
+   "resume": "Two of Behringer’s most eagerly anticipated gear releases have almost arrived, as the manufacturer makes its Mini Pops 7 drum machine and Polivoks synth available for pre-order, with units said to be shipping in several…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Win An Erica Synths Razornator",
+   "lien": "https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/",
+   "date": "2026-12-09T14:17:35.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Competitions-Feat-Images-Erica-Synths-1130x387.png",
+   "resume": "Want to win a Razornator, the five-voice stereo resonator from Erica Synths? Sure you do! There's one buried in the black sand below. Dig it up to enter. Attack has teamed up with Erica Synths to give one lucky reader…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Video game soundtrack genius Jesper Kyd on building a virtual Dune universe via modular synthesis and the legacy of his iconic Assassin’s Creed work",
+   "lien": "https://www.musicradar.com/artists/it-contains-a-sample-that-the-studio-sent-me-they-were-like-did-you-know-deserts-can-sing-video-game-soundtrack-genius-jesper-kyd-on-building-a-virtual-dune-universe-via-modular-synthesis-and-the-legacy-of-his-iconic-assassins-creed-work",
+   "date": "2026-12-09T13:24:52.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/25bThws2SBDBuJ7p2gsS4B-1920-80.png",
+   "resume": "In the world of video game soundtracking, the name Jesper Kyd has become synonymous with excellence. From initially dabbling with rudimentary synth chips and samples to concoct primitive Amiga scores as a teenager back…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "“Sonically capable and decent value”: Donner DAM1000 review",
+   "lien": "https://www.musicradar.com/music-tech/mixers/donner-dam1000-review",
+   "date": "2026-12-09T13:07:19.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/CbE7zoevQQzeMkXGPYk7pQ-1920-80.jpg",
+   "resume": "What is it? Donner Music is an instrument and music technology brand that has established itself as a go-to option for reliable budget equipment. With a broad product line that incorporates guitars , basses , keyboards…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Ollie BC – “I Organise My Music By Different Feelings And Vibes”",
+   "lien": "https://www.attackmagazine.com/features/qa/ollie-bc/",
+   "date": "2026-12-09T11:51:25.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-QA-Feature-Images-OLLIE-BC-1130x387.png",
+   "resume": "Ten years of production work and one breakout record have put the Manchester house producer on a wider stage. He talks to Attack about 'Mi Combi', Paradise and what comes next. Ollie BC has spent more than a decade…",
+   "integral": true
+  },
   {
    "source": "musictech",
    "titre": "At £229, the Audient iD2 is an unbeatable audio interface for 2027",
@@ -119,15 +200,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Neve Elements: A Complete Recallable Analog Ecosystem",
-   "lien": "https://www.gearnews.com/neve-elements-studio/",
-   "date": "2026-12-08T10:30:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/neve-8424e-ft.jpg",
-   "resume": "The new Neve Elements and 8424E form a comprehensive recallable mixing system with a 24-channel console and 8-channel outboard processors. The first thing to note about the new 8424E console is that it’s available as an…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "Jean-Michel Jarre’s Machines: A History Of Electronic Music Told Through His Instruments",
    "lien": "https://www.attackmagazine.com/news/jean-michel-jarre-machines-history-of-electronic-music-book/",
@@ -200,15 +272,6 @@
    "integral": true
   },
   {
-   "source": "midnightrebels",
-   "titre": "Justice Say Daft Punk Made Their Music and David Guetta Made Daft Punk",
-   "lien": "https://midnightrebels.com/justice-daft-punk-david-guetta-ghost-producer/",
-   "date": "2026-12-05T18:51:55.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
-   "resume": "Justice once told a Finnish TV interviewer that they did not make their own music. Daft Punk did. Years later, asked who writes their songs now that Daft Punk have split, they had a new answer ready: David Guetta. Both…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "Headliner’s budget-friendly R2 and R4 rotary mixers just got a glow up",
    "lien": "https://musictech.com/news/gear/headliners-budget-friendly-r2-and-r4-rotary-mixers-just-got-a-glow-up/",
@@ -272,24 +335,6 @@
    "integral": true
   },
   {
-   "source": "musicradar",
-   "titre": "“Tank-proof build quality”: RME Babyface Pro FS review",
-   "lien": "https://www.musicradar.com/music-tech/audio-interfaces/rme-babyface-pro-fs-review",
-   "date": "2026-12-02T17:36:37.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/guqwVH54vPCDUgBZhH6wyh-1920-80.jpg",
-   "resume": "What is it? You could classify audio interfaces as ‘easy to overlook’. After all, their only real job is to make audio go from one place to another, as quickly and cleanly as possible. On the other hand, they’re one of…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "With 128 instruments in one free plugin, GUM is bringing General MIDI back from the dead",
-   "lien": "https://www.musicradar.com/music-tech/with-128-instruments-in-one-free-plugin-gum-is-bringing-general-midi-back-from-the-dead",
-   "date": "2026-12-02T14:40:18.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/nf3qEATaJe2tZ477KGqL9i-1920-80.png",
-   "resume": "The Crow Hill Company is an Edinburgh-based developer of software instruments and sample libraries headed up by composer Christian Henson, formerly of Spitfire Audio. Co-founding Spitfire Audio with Paul Thomson, Henson…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "Make Music From Maps With A Stranger Abroad",
    "lien": "https://www.attackmagazine.com/news/make-music-from-maps-with-a-stranger-abroad/",
@@ -314,24 +359,6 @@
    "date": "2026-11-27T16:18:48.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2025/11/Attack-Store-Shopify-Main-Banners-Black-Friday-MAG-1130x430.png",
    "resume": "Plugin bundles, a DAW sale, a free update and some very cheap synths. Here is what is live this week, and when each deal ends. Black Friday has come early for music software, and this year the offers are as varied as…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "LANDR, Reason Studios & Synchro Arts Launch Black Friday Sales",
-   "lien": "https://www.attackmagazine.com/news/landr-reason-studios-synchro-arts-launch-black-friday-sales/",
-   "date": "2026-11-27T11:41:05.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-News-Feat-Images-LANDR-1130x386.png",
-   "resume": "Up to 50 per cent off plugin bundles, Reason 14 and vocal production software . LANDR, Reason Studios and Synchro Arts have announced their Black Friday deals , with discounts of up to 50 per cent across plugin bundles…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "CRSSD Festival Announces Lineup For Spring 2027 Edition",
-   "lien": "https://www.attackmagazine.com/news/crssd-festival-announces-lineup-for-spring-2027-edition/",
-   "date": "2026-11-26T18:43:38.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-News-Feat-Images-CRSSD-27-1-1130x386.png",
-   "resume": "Returning to San Diego’s Waterfront Park on 13 and 14 March 2027, CRSSD Festival has opened presale access for its spring edition. CRSSD returns to Waterfront Park in San Diego on 13 and 14 March 2027. The line-up…",
    "integral": true
   },
   {
