@@ -206,6 +206,8 @@ export interface EtatOrganisateur {
   readonly organisateur: { nom: string; courriel: string; branche: boolean; pret: boolean; tps: string | null; tvq: string | null; notifier: boolean } | null;
   readonly evenements: readonly EvenementOrganisateur[];
   readonly paiement: boolean;
+  /** Vrai quand un compte Stripe existant peut etre branche (OAuth). */
+  readonly existant?: boolean;
 }
 
 export class ErreurBillets extends Error {
@@ -261,6 +263,7 @@ export const enregistrerOrganisateur = async (o: { nom: string; courriel: string
 };
 
 export const brancherStripe = async (): Promise<{ url: string }> => lire(await poster('organisateur/connecter', {}, await connecte()));
+export const brancherStripeExistant = async (): Promise<{ url: string }> => lire(await poster('organisateur/existant', {}, await connecte()));
 
 export const enregistrerEvenement = async (e: unknown): Promise<{ id: string }> => lire(await poster('evenement', e, await connecte()));
 

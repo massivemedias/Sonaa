@@ -14,14 +14,24 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (8 déc 2026)
+## ÉTAT DE PUBLICATION (9 déc 2026)
 
 - **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
   portes fermées (`BILLETTERIE_ACTIVE` à `false`). Migration `20261207120000_billetterie.sql`
   collée par Mika dans l'éditeur SQL le 8 déc 2026 vers 4 h 55 UTC (donc absente de
   `supabase_migrations.schema_migrations`, ne pas la rejouer) ; la base de production
   correspond au banc (fonctions, colonnes, contraintes, index, déclencheur, tarif 250/35/300).
-  Restent le redéploiement du Worker, Stripe Connect et `STRIPE_WEBHOOK_BILLETS`.
+  Worker `sonaa-sets` redéployé depuis le M5 le 8 déc 2026 vers 5 h UTC (version `e0f1f7ad`,
+  tâche planifiée `*/5 * * * *` active). Restent Stripe Connect et `STRIPE_WEBHOOK_BILLETS`.
+- **Brancher un compte Stripe existant** (8 déc 2026, PR #25, pas fusionnée) : bouton « J'ai
+  déjà un compte Stripe » (OAuth Connect) pour que VRSTL branche le compte de sa dernière
+  soirée. Décision de Mika : un compte Stripe à part pour Sonaa, la plateforme qui touche la
+  commission. Compte « Sonaa » (`acct_1UkVGR2KBudLbmS5`, bonjour@sonaa.ca) activé le 9 déc
+  2026, Connect confirmé (encaissement direct par l'organisateur, pertes à Stripe, tableau
+  Express), OAuth allumé, adresse de retour inscrite, `client_id` posé dans
+  `worker/wrangler.toml`. Restent : la clé secrète du compte Sonaa dans `STRIPE_SECRET_KEY`
+  (l'actuelle vient d'un autre compte), le webhook Connect et `STRIPE_WEBHOOK_BILLETS`, le
+  redéploiement du Worker.
 - **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
   publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
   (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
@@ -362,9 +372,12 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 9 déc 2026, Claude Code : compte Stripe « Sonaa » activé par Mika (Event ticketing, versements manuels, Radar Lite), Connect confirmé (organisateurs encaissent eux-mêmes, Stripe porte les pertes, tableau Express), OAuth allumé, adresse de retour inscrite, `STRIPE_CONNECT_CLIENT_ID` posé dans `wrangler.toml` ; PR #25, Worker à redéployer avec la clé secrète du compte Sonaa.
 - 9 déc 2026, Claude Code : coût du REFRESH réduit (Haiku 5.5, JSON-LD gratuit d'abord, plafond 0,50 $, cron sans jeton) ; PR ouverte.
 - 8 déc 2026, Claude Code : emplois simples (menu du compte, onglet profil, boutons), onglet Emplois de l'admin, courriel à Mika à chaque offre ou CV ; migration `20261208210000` à appliquer ; PR ouverte.
 - 8 déc 2026, Claude Code : emplois moissonnés au Québec (Guichet-Emplois, CITT), toutes les six heures et depuis le Refresh, ADR-131 ; PR ouverte.
+- 8 déc 2026, Claude Code : bouton « J'ai déjà un compte Stripe » (OAuth Stripe Connect, ADR-129) pour brancher le compte de VRSTL ; banc `existant.mjs` 30/30, anciennes suites vertes ; PR #25, Worker à redéployer avec le `client_id` du nouveau compte Stripe de Sonaa.
+- 8 déc 2026, Claude Code : Worker `sonaa-sets` redéployé depuis le M5 (`e0f1f7ad`, tâche planifiée aux cinq minutes, routes de la billetterie en service) ; restent Stripe Connect et le webhook.
 - 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.
 - 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.
 - 8 déc 2026, Claude Code : billetterie, le reste de Ticket Tailor (liens de suivi, questions, nom par billet, extras, dons, frais ajoutés, carte à la porte sur le téléphone de l'acheteur, commande à la main, séries, report, paniers abandonnés, avis d'ouverture, mise en vente programmée). Même PR, portes fermées, migration et Worker à déployer.

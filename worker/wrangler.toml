@@ -29,6 +29,13 @@ SUPABASE_ANON_KEY = "sb_publishable_y7NY3g6pZgJYRnX5fPbNXA_VlzRJpVn"
 # mauditemachine.com : les Decks (MM-DECKS) y cherchent SoundCloud, voir src/soundcloud.ts ; localhost:5191 est son serveur de travail.
 ORIGINES = "https://sonaa.ca,http://localhost:5173,http://localhost:4173,https://www.facebook.com,https://mauditemachine.com,https://www.mauditemachine.com,http://localhost:5191"
 
+# LA PLATEFORME STRIPE CONNECT DE SONAA (8 decembre 2026) : son identifiant
+# public ca_..., pris dans Stripe, Reglages Connect, onglet OAuth. Il sert au
+# bouton « J'ai deja un compte Stripe » de l'espace organisateur. Ce n'est pas
+# un secret : il passe en clair dans l'adresse d'autorisation. Vide, le
+# bouton reste cache.
+STRIPE_CONNECT_CLIENT_ID = "ca_Vm3PKBJ9FJONYj8tcfGOkUDg8JelzhuA"
+
 # LES NOMS QU'ON N'A PAS SU RESOUDRE. Quand ni Discogs (bloque par adresse
 # depuis ici) ni Last.fm ne connaissent un artiste, son nom est note ici, et
 # la moisson des artistes, qui tourne depuis un poste, le demande a Discogs

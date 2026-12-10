@@ -31,6 +31,7 @@ import {
   ErreurBillets,
   annulerSoiree,
   brancherStripe,
+  brancherStripeExistant,
   commandeManuelle,
   commandes as lireCommandes,
   ecrireParticipants,
@@ -158,10 +159,13 @@ function Stripe({ etat }: { etat: EtatOrganisateur }) {
   const [erreur, setErreur] = useState('');
   if (!o) return null;
   const exemple = `${argent(2500)} → ${argent(commission(2500))}`;
-  const brancher = async (): Promise<void> => {
+  /* L'issue d'un branchement OAuth, rendue par la passerelle dans l'adresse. */
+  const issue = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('stripe');
+  const motIssue = issue === 'refuse' ? t.bil.orgStripeRefuse : issue === 'deja' ? t.bil.orgStripeDeja : issue === 'erreur' ? t.bil.orgStripeErreur : '';
+  const brancher = async (existant: boolean): Promise<void> => {
     setEnvoi(true);
     try {
-      window.location.assign((await brancherStripe()).url);
+      window.location.assign((await (existant ? brancherStripeExistant() : brancherStripe())).url);
     } catch {
       setErreur(t.bil.erreurAutre);
       setEnvoi(false);
@@ -178,11 +182,19 @@ function Stripe({ etat }: { etat: EtatOrganisateur }) {
       ) : (
         <>
           {o.branche && <p className="bil-note">{t.bil.orgStripeAttente}</p>}
-          <button type="button" className="bil-bouton" disabled={envoi} onClick={() => void brancher()}>
-            {o.branche ? t.bil.orgStripeReprendre : t.bil.orgStripeBrancher}
-          </button>
+          <p className="bil-actions">
+            <button type="button" className="bil-bouton" disabled={envoi} onClick={() => void brancher(false)}>
+              {o.branche ? t.bil.orgStripeReprendre : t.bil.orgStripeBrancher}
+            </button>
+            {etat.existant && (
+              <button type="button" className="bil-bouton-discret" disabled={envoi} onClick={() => void brancher(true)}>
+                {t.bil.orgStripeExistant}
+              </button>
+            )}
+          </p>
         </>
       )}
+      {motIssue && !o.pret && <p className="bil-alerte">{motIssue}</p>}
       {erreur && <p className="bil-alerte">{erreur}</p>}
     </section>
   );

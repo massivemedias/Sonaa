@@ -95,6 +95,10 @@ interface Env {
      par `wrangler secret put STRIPE_WEBHOOK_BILLETS`. Absent, le retour du
      navigateur suffit a payer une commande. Voir billetterie.ts. */
   readonly STRIPE_WEBHOOK_BILLETS?: string;
+  /* L'IDENTIFIANT PUBLIC DE LA PLATEFORME CONNECT (ca_...), dans
+     wrangler.toml : il sert a brancher un compte Stripe qui existe deja
+     (OAuth). Vide, le bouton reste cache. Voir billetterie.ts. */
+  readonly STRIPE_CONNECT_CLIENT_ID?: string;
   /* L'APPLICATION SOUNDCLOUD DE MIKA, pour les Decks de mauditemachine.com,
      posee par `wrangler secret put SOUNDCLOUD_CLIENT_ID` et
      `SOUNDCLOUD_CLIENT_SECRET`. Absente, les routes api/soundcloud repondent
@@ -739,6 +743,9 @@ export default {
         return new Response(brut, { status: r.statut, headers: entetes(req, env, { 'content-type': r.type ?? 'application/json', 'cache-control': 'no-store' }) });
       };
       if (req.method === 'POST' && route === 'webhook') return repondre(await billetterie.webhook(env, ctx, req));
+      /* Le retour de Stripe apres l'autorisation d'un compte existant : une
+         navigation du navigateur, sans origine. L'etat signe dit pour qui. */
+      if (req.method === 'GET' && route === 'stripe/retour') return Response.redirect(await billetterie.retourStripe(env, url.searchParams.get('code'), url.searchParams.get('state'), url.searchParams.get('error')), 302);
       if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
       const lireCorps = async (): Promise<unknown> => {
         try {
@@ -768,6 +775,7 @@ export default {
       if (req.method === 'GET' && route === 'organisateur') return repondre(await billetterie.organisateur(env, membre));
       if (req.method === 'POST' && route === 'organisateur') return repondre(await billetterie.enregistrerOrganisateur(env, ctx, membre, await lireCorps()));
       if (req.method === 'POST' && route === 'organisateur/connecter') return repondre(await billetterie.connecter(env, membre));
+      if (req.method === 'POST' && route === 'organisateur/existant') return repondre(await billetterie.brancherExistant(env, membre));
       if (req.method === 'POST' && route === 'evenement') return repondre(await billetterie.enregistrerEvenement(env, membre, await lireCorps()));
       if (req.method === 'POST' && route === 'evenement/cle') return repondre(await billetterie.nouvelleCle(env, membre, await lireCorps()));
       if (req.method === 'POST' && route === 'evenement/annuler') return repondre(await billetterie.annulerSoiree(env, ctx, membre, await lireCorps()));
