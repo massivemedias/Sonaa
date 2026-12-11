@@ -224,6 +224,15 @@ const devinerSlugDepuisIp = (
   return '';
 };
 
+/* Taille d'une salle a louer selon sa capacite : colore son marqueur en mode salles.
+   Capacite 0 = non publiee, le marqueur reste gris. */
+const tailleSalle = (capacite: number): 'petite' | 'moyenne' | 'grande' | null => {
+  if (!capacite) return null;
+  if (capacite < 500) return 'petite';
+  if (capacite < 2000) return 'moyenne';
+  return 'grande';
+};
+
 const correspondAuFiltreType = (lieu: LieuOuFestival, filtre: FiltreType): boolean => {
   if (filtre === 'tout') return true;
   if (filtre === 'festival') return lieu.type === 'festival';
@@ -593,11 +602,12 @@ export function LieuxPage() {
     });
 
     for (const lieu of triesPourOrdre) {
+      const taille = lieu.estSalle ? tailleSalle(lieu.capacite) : null;
       const classePin =
         lieu.type === 'festival'
           ? 'lx-pin-festival'
           : lieu.estSalle
-            ? 'lx-pin-salle'
+            ? `lx-pin-salle${taille ? ` lx-pin-salle-${taille}` : ''}`
             : 'lx-pin-club';
       const el = document.createElement('button');
       el.type = 'button';
@@ -958,7 +968,7 @@ export function LieuxPage() {
         {/* CARTE INTERACTIVE MONDIALE */}
         <section
           ref={blocCarteRef}
-          className={`lx-carte-section${carteEnGrand ? ' est-plein-ecran' : ''}`}
+          className={`lx-carte-section${carteEnGrand ? ' est-plein-ecran' : ''}${filtreType === 'salle' ? ' est-mode-salle' : ''}`}
           aria-label={t.clubsCarteMondiale}
         >
           <div className="lx-carte-barre">
@@ -978,6 +988,22 @@ export function LieuxPage() {
                 )}
               </span>
             </div>
+            {filtreType === 'salle' && (
+              <div className="lx-tailles-salle">
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-petite" aria-hidden="true" />
+                  {t.lieuSalleTaillePetite}
+                </span>
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-moyenne" aria-hidden="true" />
+                  {t.lieuSalleTailleMoyenne}
+                </span>
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-grande" aria-hidden="true" />
+                  {t.lieuSalleTailleGrande}
+                </span>
+              </div>
+            )}
             <div className="lx-zones-carte">
               <button
                 type="button"
