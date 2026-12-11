@@ -167,7 +167,7 @@ dessine jamais un point par label, et ne montre jamais les rues.**
   séparées et affichées avec leurs prochains événements.
 - **Identité visuelle** : palette inspirée de `breakbeat.co.uk`, police **Google Sans Flex**,
   et esthétique affiche de club (ADR-125, aucun crochet sur bord gauche, aucune pilule IA).
-- **11 déc 2026, couleurs des salles à louer** : en mode « Salles à louer », le marqueur prend
+- **11 déc 2026, couleurs de la carte** : clubs jaune, festivals orange, salles fuchsia en mode Tout ; en mode « Salles à louer », le marqueur prend
   la couleur de sa capacité (jaune moins de 500, orange 500 à 1 999, fuchsia 2 000 et plus,
   gris si non publiée) avec une légende au-dessus de la carte.
 
@@ -375,6 +375,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 11 déc 2026, Claude Code : atlas en jaune canard (clubs), orange (festivals) et fuchsia (salles) dans tous les modes ; publication bloquée tant que la PR #31 n'est pas fusionnée.
 - 11 déc 2026, Claude Code : marqueurs des salles à louer colorés par capacité (jaune, orange, fuchsia) avec légende, en mode Salles seulement ; fusionné sur `main`, `npm run publier` à lancer depuis le M5.
 - 9 déc 2026, Claude Code : compte Stripe « Sonaa » activé par Mika (Event ticketing, versements manuels, Radar Lite), Connect confirmé (organisateurs encaissent eux-mêmes, Stripe porte les pertes, tableau Express), OAuth allumé, adresse de retour inscrite, `STRIPE_CONNECT_CLIENT_ID` posé dans `wrangler.toml` ; PR #25, Worker à redéployer avec la clé secrète du compte Sonaa.
 - 9 déc 2026, Claude Code : coût du REFRESH réduit (Haiku 5.5, JSON-LD gratuit d'abord, plafond 0,50 $, cron sans jeton) ; PR ouverte.
