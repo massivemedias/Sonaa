@@ -339,8 +339,10 @@ function lirePoint(brut: string | null): { lat: number; lng: number } | null {
    ville chez GeoNames en anglais ou en francais ; d'abord celui dont le nom anglais est ce nom
    (Stockholm plutot que « Stockholm urban area »), puis le plus peuple ;
    sinon la ville est cherchee par son nom (etape 4). */
-const avantDe = (a: { juste: boolean; pop: number }, b: { juste: boolean; pop: number } | null): boolean =>
-  !b || (a.juste !== b.juste ? a.juste : a.pop > b.pop);
+const avantDe = (
+  a: { w: { fr: string | null }; juste: boolean; pop: number },
+  b: { w: { fr: string | null }; juste: boolean; pop: number } | null
+): boolean => !b || (a.juste !== b.juste ? a.juste : Boolean(a.w.fr) !== Boolean(b.w.fr) ? Boolean(a.w.fr) : a.pop > b.pop);
 const aNommer = [...new Set([...choix.values()].map((c) => c.localite.id))].filter((gn) => !(gn in cache.wikidata));
 for (let i = 0; i < aNommer.length; i += 300) {
   const lot = aNommer.slice(i, i + 300);
@@ -384,8 +386,15 @@ const LANGUES: Readonly<Record<string, string>> = {
   BR: 'pt', PT: 'pt', SE: 'sv', NO: 'nb', DK: 'da', FI: 'fi', PL: 'pl', RU: 'ru', RO: 'ro', GR: 'el', HU: 'hu',
   CZ: 'cs', JP: 'ja', IL: 'he', UA: 'uk', SI: 'sl', RS: 'sr', LT: 'lt', BG: 'bg', TR: 'tr', IS: 'is',
 };
+/* Aussi quand l'element trouve n'a pas de nom francais (Genoa) ou porte
+   un autre nom anglais (« Oslo urban area ») : la ville elle-meme peut ne
+   pas porter l'identifiant GeoNames. */
+const aRevoir = (gn: string): boolean => {
+  const w = cache.wikidata[gn];
+  return !w || !w.fr || cleDeNom(w.en ?? '') !== cleDeNom(villesParId.get(gn)?.en ?? '');
+};
 const parSecours = [...new Set([...choix.values()].map((c) => c.localite.id))].filter(
-  (gn) => cache.wikidata[gn] === null && !cache.secours[gn]
+  (gn) => aRevoir(gn) && !cache.secours[gn]
 );
 if (parSecours.length > 0) {
   console.log(`  Wikidata : ${parSecours.length} villes cherchees par leur nom`);
@@ -421,7 +430,10 @@ if (parSecours.length > 0) {
       if (cand.pop <= 0 || distanceKm(w, g) > 25) continue;
       if (avantDe(cand, meilleure)) meilleure = cand;
     }
-    cache.wikidata[gn] = meilleure?.w ?? null;
+    /* L'element de l'etape 3 reste, sauf si celui-ci a le nom juste et un
+       nom francais. */
+    const avant = cache.wikidata[gn];
+    if (!avant || (meilleure?.juste && meilleure.w.fr)) cache.wikidata[gn] = meilleure?.w ?? avant ?? null;
   }
   garder();
 }
