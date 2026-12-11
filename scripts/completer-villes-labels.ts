@@ -169,6 +169,13 @@ for (const q of quartiers) {
     }
   }
   if (!ville) continue;
+  /* La ville trouvee peut n'etre qu'un morceau d'une plus grande : New
+     Malden, a 15 km du centre de Londres, tombe sur la City of
+     Westminster, qui est Londres. On remonte a la plus grande ville a
+     moins de 12 km, comme la carte. */
+  for (const v of [-1, 0, 1].flatMap((dl) => [-1, 0, 1].flatMap((dg) => grille.get(case_(ville!.lat + dl, ville!.lng + dg)) ?? []))) {
+    if (v.iso === ville.iso && v.pop > ville.pop && distanceKm(v, ville) < 12) ville = v;
+  }
   rattaches += 1;
   for (const cle of new Set(q.noms.map(cleDeNom).filter(Boolean))) indexer(cle, { ...ville, alias: q.noms[0] ?? '' });
 }
@@ -329,7 +336,7 @@ function lirePoint(brut: string | null): { lat: number; lng: number } | null {
    PLUSIEURS ELEMENTS PEUVENT PORTER LE MEME IDENTIFIANT GEONAMES : la ville,
    son aire urbaine (« Tampere urban area »), un element cree par un robot
    (« lsjbot Duisburg »). On ne garde qu'un element qui porte le nom de la
-   ville chez GeoNames ; d'abord celui dont le nom anglais est ce nom
+   ville chez GeoNames en anglais ou en francais ; d'abord celui dont le nom anglais est ce nom
    (Stockholm plutot que « Stockholm urban area »), puis le plus peuple ;
    sinon la ville est cherchee par son nom (etape 4). */
 const avantDe = (a: { juste: boolean; pop: number }, b: { juste: boolean; pop: number } | null): boolean =>
@@ -338,23 +345,26 @@ const aNommer = [...new Set([...choix.values()].map((c) => c.localite.id))].filt
 for (let i = 0; i < aNommer.length; i += 300) {
   const lot = aNommer.slice(i, i + 300);
   console.log(`  Wikidata : noms de ${lot.length} villes`);
-  const lignes = await sparql(`SELECT ?gn ?lieu ?coord ?pop ?fr ?en ?memeNom WHERE {
+  /* Le nom se compare ici, pas dans la requete : un FILTER qui lit une
+     variable de VALUES ne la voit pas chez Wikidata (Blazegraph), et le
+     test « meme nom » y etait toujours faux (11 dec 2026). */
+  const lignes = await sparql(`SELECT ?gn ?lieu ?coord ?pop ?fr ?en WHERE {
     hint:Query hint:optimizer "None" .
-    VALUES (?gn ?nomGn) { ${lot.map((gn) => `(${JSON.stringify(gn)} ${JSON.stringify(villesParId.get(gn)?.en ?? '')})`).join(' ')} }
+    VALUES ?gn { ${lot.map((gn) => JSON.stringify(gn)).join(' ')} }
     ?lieu wdt:P1566 ?gn .
     ?lieu wdt:P625 ?coord .
     OPTIONAL { ?lieu wdt:P1082 ?pop }
     OPTIONAL { ?lieu rdfs:label ?fr FILTER(LANG(?fr) = "fr") }
     OPTIONAL { ?lieu rdfs:label ?en FILTER(LANG(?en) = "en") }
-    BIND(EXISTS { ?lieu rdfs:label ?l . FILTER(STR(?l) = ?nomGn) } AS ?memeNom)
   }`);
   for (const gn of lot) {
     const nomGn = cleDeNom(villesParId.get(gn)?.en ?? '');
     let meilleure: { w: VilleWikidata; juste: boolean; pop: number } | null = null;
     for (const b of lignes.filter((x) => valeur(x, 'gn') === gn)) {
       const p = lirePoint(valeur(b, 'coord'));
-      if (!p || valeur(b, 'memeNom') !== 'true') continue;
+      if (!p) continue;
       const w = { fr: valeur(b, 'fr'), en: valeur(b, 'en'), ...p };
+      if (cleDeNom(w.en ?? '') !== nomGn && cleDeNom(w.fr ?? '') !== nomGn) continue;
       const cand = { w, juste: cleDeNom(w.en ?? '') === nomGn, pop: Number(valeur(b, 'pop') ?? 0) || 0 };
       if (avantDe(cand, meilleure)) meilleure = cand;
     }
