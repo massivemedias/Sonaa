@@ -20,7 +20,7 @@ describe('RefreshAdmin', () => {
   it('affiche le cout et attend Accepter', async () => {
     render(<RefreshAdmin />);
     await userEvent.click(screen.getByRole('button', { name: 'REFRESH' }));
-    expect(screen.getByText(/750\D?000/)).toBeTruthy();
+    expect(screen.getByText(/490\D?000/)).toBeTruthy();
     expect(lancer).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('button', { name: /Accepter|Accept/ }));
     await waitFor(() => expect(lancer).toHaveBeenCalledWith(['labels', 'artistes', 'calendrier', 'emplois', 'festivals', 'lieux', 'styles']));
