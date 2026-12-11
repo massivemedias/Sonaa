@@ -1,5 +1,5 @@
 {
- "labels": 2517,
+ "labels": 2520,
  "sorties": [
   {
    "titre": "All Ages",
@@ -142,11 +142,11 @@
    "slug": "vision-recordings"
   },
   {
-   "titre": "Forever",
-   "artiste": "Ghost.",
+   "titre": "Wounds",
+   "artiste": "Underbelly",
    "annee": 2026,
-   "image": "https://i.discogs.com/gyyB9EKsGOyMZCcdMMezYTBd2C6bNXFxAY4zu9ZZMow/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI0/NzEyLTE3OTYzMjUw/OTEtNDc5MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39224712",
+   "image": "https://i.discogs.com/1JJFuw18vT627YsxRduDcUfFwrkLPCTFWReKtJSKdK8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mzc5/MDg3LTE3OTY5MzY3/MDAtMzI2Ny5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39379087",
    "format": "File, MP3, Single, 320",
    "label": "Monstercat",
    "slug": "monstercat"
