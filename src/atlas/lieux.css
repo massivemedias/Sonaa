@@ -18,8 +18,8 @@
 
 .page-lieux {
   --lx-club: var(--accent);
-  --lx-festival: var(--accent-jaune);
-  --lx-salle: var(--encre-effacee);
+  --lx-festival: #ff7a1a;
+  --lx-salle: #ff2e9a;
   --lx-salle-petite: var(--accent-jaune);
   --lx-salle-moyenne: #ff7a1a;
   --lx-salle-grande: #ff2e9a;
