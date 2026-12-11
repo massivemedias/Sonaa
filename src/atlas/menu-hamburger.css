@@ -135,27 +135,6 @@
   background: rgba(255, 245, 230, 0.22);
 }
 
-.sonaa-mm-track-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: var(--rayon-carte);
-  background: var(--accent);
-  color: var(--sur-accent);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.sonaa-mm-track-icone {
-  width: 14px;
-  height: 14px;
-}
-
 .sonaa-mm-pages {
   margin: 0;
   padding: 0;

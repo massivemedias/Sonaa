@@ -59,7 +59,6 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'genre', chemin: '/styles/techno/dub-techno/', attend: '.pv-fiche' },
   { nom: 'news', chemin: '/news/', attend: '.news-une, .news-carte, .news-breve' },
   { nom: 'mixtapes', chemin: '/#/mixtapes', attend: '.sp-item, .sp-aide, .sp-carte-artiste, .sets-page h1' },
-  { nom: 'micro', chemin: '/reconnaitre/', attend: '.rc-bouton' },
   { nom: 'a-propos', chemin: '/#/a-propos', attend: '.credits-body' },
   { nom: 'credits', chemin: '/#/credits', attend: '.credits-body' },
   { nom: 'mentions', chemin: '/mentions/', attend: '.credits-body' },
@@ -189,7 +188,7 @@ const SCRIPT_MESURE = `(() => {
       const s = getComputedStyle(e);
       if (s.visibility === 'hidden' || s.display === 'none') continue;
       if (e.closest('[aria-hidden="true"]')) continue;
-      if (e.tagName === 'A' && s.display === 'inline' && e.closest('p, li, dd, figcaption, .credits-lede, .intro-page, .rc-envoi')) continue;
+      if (e.tagName === 'A' && s.display === 'inline' && e.closest('p, li, dd, figcaption, .credits-lede, .intro-page')) continue;
       const r = e.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       if (r.bottom < 0 || r.top > ih * 3) continue;

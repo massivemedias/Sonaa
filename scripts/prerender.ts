@@ -37,7 +37,7 @@ import { FAMILIES, STRUCTURES, type Genre } from '../src/atlas/structures.ts';
 import { ORIGINE, PREFIXE_ANGLAIS, cheminsDesStyles, slug } from '../src/lib/chemins.ts';
 import { ranger, vocabulaire } from '../src/lib/correspondance-styles.ts';
 import { MARCHAND_ACTIF } from '../src/config.ts';
-import { actuSansReeditions, cleDeLabel, labelsDuStyle, lieuMaisonMere, type ActuDuLabel, type EntreeLabel, type FicheLabel } from '../src/lib/labels.ts';
+import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, lieuMaisonMere, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../src/lib/labels.ts';
 import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
@@ -1091,33 +1091,6 @@ ecrire({
   jsonld: MARCHAND_ACTIF ? [filAriane([{ nom: 'Tracks', href: '/tracks/' }])] : [],
 });
 
-/* LA PAGE DU MICRO, ET ELLE RESTE INDEXABLE MEME SORTIE DU MENU.
-
-   Elle a quitte la rangee du menu le 21 septembre 2026 ; elle garde son
-   adresse, sa page pre-rendue et sa place dans le plan du site. Ce qu'elle
-   promet se decrit en trois phrases, et « identifier un style de musique
-   electronique » est une chose que les gens cherchent.
-
-   LE LIBELLE VISIBLE EST LA QUESTION, PAS LE NOM DE L'OUTIL, en h1 comme dans
-   le fil d'Ariane, exactement comme dans l'application : deux pages qui
-   portent deux titres differents pour la meme adresse, c'est un moteur qui
-   arbitre a notre place.
-
-   LE MOT « RECONNAITRE » SORT DU TITRE ET « IDENTIFIER » LE REMPLACE. Le
-   titre est un libelle, il est lu dans l'onglet et dans les resultats de
-   recherche ; la formule cherchee est gardee avec un synonyme plutot que
-   perdue. Le modele, lui, ne se telecharge qu'au clic : rien de lourd n'est
-   annonce ici. */
-ecrire({
-  chemin: '/reconnaitre/',
-  hash: '#/reconnaitre',
-  titre: 'Track ID : identifier un morceau au micro · SONAA',
-  description:
-    'Faites écouter à SONAA ce qui passe en soirée, à la radio ou dans la pièce : le morceau, son artiste, son label.',
-  corps: `${entete([{ nom: 'Track ID', href: '/reconnaitre/' }])}<h1>Track ID</h1><p>Faites écouter à SONAA ce qui passe en soirée, à la radio ou dans la pièce : le morceau, son artiste, son label.</p><h2>Comment ça marche</h2><p>Le micro écoute dix secondes, après votre accord. Le morceau est identifié par AudD, à qui huit secondes de son sont envoyées et qui ne les garde pas.</p><p>Connecté, vous retrouvez vos écoutes d’un appareil à l’autre.</p><p><a href="/styles/">L’atlas des styles</a></p>`,
-  jsonld: [filAriane([{ nom: 'Track ID', href: '/reconnaitre/' }])],
-});
-
 /* LE PANIER A TOUJOURS ETE HORS INDEX : il est vide pour tout le monde sauf
    pour celui qui l'a rempli. Tant que rien ne se vend, il ne dit meme plus
    qu'il est un panier, il dit qu'il n'y a rien a acheter. */
@@ -1192,6 +1165,40 @@ for (const l of LEGALES) {
     jsonld: [filAriane([{ nom: l.titre.replace(/ · SONAA$/, ''), href: l.chemin }])],
   });
 }
+
+/* ═══ ANNONCEZ SUR SONAA ═══ La page que Mika envoie aux magasins (ADR-128).
+   Une vraie adresse, /annoncer/, pour qu'un lien colle dans un courriel
+   s'ouvre sur elle. Les chiffres en direct ne vivent que dans l'app. */
+ecrire({
+  chemin: '/annoncer/',
+  hash: '#/annoncer',
+  titre: 'Annoncez sur SONAA',
+  description: 'Un encart au mois sur SONAA, posé là où la page parle déjà de ce que vous vendez : cours de production, pages de marques, calendrier des soirées. Sans cookie ni pistage.',
+  corps:
+    `${entete([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])}<h1>Annoncez sur SONAA</h1>` +
+    '<p>Un encart au mois, posé là où la page parle déjà de ce que vous vendez : les synthés dans les cours de production, une marque sur sa page, votre ville dans le calendrier.</p>' +
+    '<h2>Les emplacements</h2><p>L’accueil, les cours de production, les pages de marques et le calendrier d’une ville.</p>' +
+    '<h2>Le format</h2><p>Une image de 1200 × 400 px, un lien, et une phrase en français et en anglais.</p>' +
+    '<h2>Sans pistage</h2><p>Le ciblage vient de la page, jamais du visiteur. Aucun cookie, aucun profil, aucun script de régie.</p>',
+  jsonld: [filAriane([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])],
+});
+
+/* ═══ LES EMPLOIS ═══ Les offres des salles et la banque de profils
+   (ADR-130). Une vraie adresse pour qu'un lien partage s'ouvre sur elle.
+   Les offres vivent en base et ne sont lues que par l'app ; les profils ne
+   sont jamais pre-rendus, ils ne se lisent qu'avec un compte. */
+ecrire({
+  chemin: '/emplois/',
+  hash: '#/emplois',
+  titre: 'Emplois dans la nuit et la musique électronique',
+  description: 'Les salles, clubs et festivals publient leurs offres : bar, DJ, son, porte, service, bénévoles. Déposez votre profil pour être trouvé.',
+  corps:
+    `${entete([{ nom: 'Emplois', href: '/emplois/' }])}<h1>Emplois</h1>` +
+    '<p>Les salles, les clubs et les festivals cherchent du monde : bar, DJ, son, porte, service, bénévoles. Et celles et ceux qui veulent travailler la nuit déposent leur profil.</p>' +
+    '<h2>Publier une offre</h2><p>Un membre connecté publie au nom de sa salle, de son festival ou de son collectif. L’offre est en ligne tout de suite et disparaît seule à la date choisie.</p>' +
+    '<h2>Déposer son profil</h2><p>Le profil n’est visible que des membres connectés, jamais des moteurs de recherche.</p>',
+  jsonld: [filAriane([{ nom: 'Emplois', href: '/emplois/' }])],
+});
 
 /* ═══ LES NEWS, DEPUIS LA MOISSON ═══ Le fichier est refait deux fois par
    jour et le site republie avec : la page change a chaque passe, ce qui est
@@ -1395,10 +1402,15 @@ window.__precharge={};window.__precharge[u]=fetch(u);
 const ACTU_LABELS = existsSync(fileURLToPath(new URL('../src/data/labels-actu.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels-actu.json', import.meta.url)), 'utf8')) as Record<string, ActuDuLabel>)
   : {};
+/* Les sorties relevees a la main sur Bandcamp ou Beatport : voir
+   avecSortiesVerifiees dans src/lib/labels.ts. */
+const SORTIES_VERIFIEES = existsSync(fileURLToPath(new URL('../src/data/labels-sorties-verifiees.json', import.meta.url)))
+  ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels-sorties-verifiees.json', import.meta.url)), 'utf8')) as Record<string, SortiesVerifieesDuLabel>)
+  : {};
 const FICHES_LABELS = existsSync(fileURLToPath(new URL('../src/data/labels.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels.json', import.meta.url)), 'utf8')) as FicheLabel[])
       .filter((f) => !f.horsElectronique)
-      .map((f): FicheLabel => ({ ...f, ...actuSansReeditions(ACTU_LABELS[f.slug]) }))
+      .map((f): FicheLabel => ({ ...f, ...avecSortiesVerifiees(actuSansReeditions(ACTU_LABELS[f.slug]), SORTIES_VERIFIEES[f.slug]) }))
   : [];
 const morceauxParCle = new Map<string, { titre: string; artiste: string; annee: number | null; genre: string; chemin: string }[]>();
 FAMILIES.forEach((f, fi) => {
@@ -1990,7 +2002,6 @@ const lignesLlms: string[] = [
   `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/)`,
   `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
   `- [Community mixtapes and DJ sets](${ORIGINE}/mixtapes/)`,
-  `- [Track & style recognition in the browser](${ORIGINE}/reconnaitre/)`,
   '',
   '## Electronic events by city (Calendrier des soirées)',
   '',

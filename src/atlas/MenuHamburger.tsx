@@ -2,9 +2,9 @@
  *
  * Sur telephone (sous 900 px), le bouton hamburger a trois barres dans
  * l'en-tete se transforme en croix a l'ouverture et deploie vers le bas,
- * sous la barre de 56 px, un panneau plein ecran numerote (01 a 07) qui
+ * sous la barre de 56 px, un panneau plein ecran numerote (01 a 06) qui
  * rassemble toutes les portes de SONAA d'un seul coup d'oeil :
- * Calendrier, Styles, Labels, Atlas, Mixtapes, News, Track ID, ainsi que
+ * Calendrier, Styles, Labels, Atlas, Mixtapes, News, ainsi que
  * l'espace membre, la recherche, le selecteur de langue et les pages legales.
  */
 
@@ -14,14 +14,12 @@ import {
   faArrowRight,
   faCircleInfo,
   faMagnifyingGlass,
-  faMicrophone,
   faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import { FaIcon } from './FaIcon.tsx';
 import { ChoixLangue } from './ChoixLangue.tsx';
 import { courantDuSite } from './SiteNav.tsx';
 import { EVENEMENT_RECHERCHE } from './RechercheGlobale.tsx';
-import { ADRESSE_ECOUTER } from '../reconnaitre/adresses.ts';
 import { MARCHAND_ACTIF } from '../config.ts';
 import { t } from '../langue/langue.ts';
 import './menu-hamburger.css';
@@ -72,7 +70,7 @@ export function MenuHamburger() {
     { id: 'mixtapes', label: t.lesMixtapes, href: '#/mixtapes' },
     ...(MARCHAND_ACTIF ? [{ id: 'tracks', label: t.lesTracks, href: '#/tracks' }] : []),
     { id: 'news', label: t.leNews, href: '#/news' },
-    { id: 'reconnaitre', label: t.trackId, href: ADRESSE_ECOUTER },
+    { id: 'emplois', label: t.emplois.menu, href: '#/emplois' },
   ];
 
   const pastilles: readonly {
@@ -133,14 +131,6 @@ export function MenuHamburger() {
           >
             <div className="sonaa-mm-top">
               <ChoixLangue />
-              <a
-                href={ADRESSE_ECOUTER}
-                className="sonaa-mm-track-cta"
-                onClick={() => setOuvert(false)}
-              >
-                <FaIcon icon={faMicrophone} className="sonaa-mm-track-icone" />
-                <span>{t.trackId}</span>
-              </a>
             </div>
 
             <ol className="sonaa-mm-pages">

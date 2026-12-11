@@ -49,6 +49,9 @@ export interface LieuOuFestival {
   readonly capacite: number;
   readonly annee?: number;
   readonly mois?: { readonly fr: string; readonly en: string };
+  /** Prochaine edition annoncee (jours ISO AAAA-MM-JJ), avec la page qui l'annonce.
+      Masquee d'elle-meme une fois la date de fin passee. */
+  readonly prochaineEdition?: { readonly debut: string; readonly fin: string; readonly source: string };
   readonly styles: readonly string[];
   readonly site: string;
   readonly description: { readonly fr: string; readonly en: string };
@@ -738,6 +741,87 @@ export const TOUS_PAYS_LIEUX: readonly PaysLieu[] = [
     },
     "latitude": 18.0825,
     "longitude": -63.0631
+  },
+  {
+    "code": "UG",
+    "nom": {
+      "fr": "Ouganda",
+      "en": "Uganda"
+    },
+    "latitude": 0.4244,
+    "longitude": 33.2041
+  },
+  {
+    "code": "IS",
+    "nom": {
+      "fr": "Islande",
+      "en": "Iceland"
+    },
+    "latitude": 64.1466,
+    "longitude": -21.9426
+  },
+  {
+    "code": "UA",
+    "nom": {
+      "fr": "Ukraine",
+      "en": "Ukraine"
+    },
+    "latitude": 50.4501,
+    "longitude": 30.5234
+  },
+  {
+    "code": "LU",
+    "nom": {
+      "fr": "Luxembourg",
+      "en": "Luxembourg"
+    },
+    "latitude": 49.6116,
+    "longitude": 6.1319
+  },
+  {
+    "code": "UZ",
+    "nom": {
+      "fr": "Ouzbékistan",
+      "en": "Uzbekistan"
+    },
+    "latitude": 43.7683,
+    "longitude": 59.0214
+  },
+  {
+    "code": "RE",
+    "nom": {
+      "fr": "La Réunion",
+      "en": "Réunion"
+    },
+    "latitude": -20.8823,
+    "longitude": 55.4504
+  },
+  {
+    "code": "JO",
+    "nom": {
+      "fr": "Jordanie",
+      "en": "Jordan"
+    },
+    "latitude": 29.5765,
+    "longitude": 35.4194
+  },
+  {
+    "code": "IL",
+    "nom": {
+      "fr": "Israël",
+      "en": "Israel"
+    },
+    "latitude": 32.8231,
+    "longitude": 35.5831
+  },
+  {
+    "code": "MU",
+    "nom": {
+      "fr": "Île Maurice",
+      "en": "Mauritius"
+    },
+    "latitude": -20.1609,
+    "longitude": 57.5012
   }
 ];
 
@@ -2172,6 +2256,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "bahidora-mexique",
+    "prochaineEdition": {"debut": "2027-02-12", "fin": "2027-02-14", "source": "https://www.cronica.com.mx/escenario/2026/09/01/bahidora-2027-ya-tiene-fecha-el-festival-celebrara-sus-xv-anos-en-morelos/"},
     "nom": "Carnaval de Bahidorá",
     "type": "festival",
     "paysCode": "MX",
@@ -2201,6 +2286,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "mutek-montreal-canada",
+    "prochaineEdition": {"debut": "2027-08-24", "fin": "2027-08-29", "source": "https://www.technoairlines.com/festival/mutek-montreal-montreal-qc-canada-2027"},
     "nom": "MUTEK Montréal",
     "type": "festival",
     "paysCode": "CA",
@@ -2261,6 +2347,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "igloofest-canada",
+    "prochaineEdition": {"debut": "2027-01-14", "fin": "2027-02-06", "source": "https://www.technoairlines.com/festival/igloofest-montreal-qc-canada-2027"},
     "nom": "Igloofest",
     "type": "festival",
     "paysCode": "CA",
@@ -2350,6 +2437,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "movement-detroit-us",
+    "prochaineEdition": {"debut": "2027-05-29", "fin": "2027-05-31", "source": "https://www.technoairlines.com/festival/movement-detroit-united-states-2027"},
     "nom": "Movement Electronic Music Festival",
     "type": "festival",
     "paysCode": "US",
@@ -2468,6 +2556,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "time-warp-allemagne",
+    "prochaineEdition": {"debut": "2027-04-03", "fin": "2027-04-04", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Time Warp",
     "type": "festival",
     "paysCode": "DE",
@@ -2526,6 +2615,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "berlin-atonal-allemagne",
+    "prochaineEdition": {"debut": "2027-08-25", "fin": "2027-08-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Berlin Atonal",
     "type": "festival",
     "paysCode": "DE",
@@ -2585,6 +2675,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dekmantel-pays-bas",
+    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-02", "source": "https://www.technoairlines.com/festival/dekmantel-festival-amsterdam-netherlands-2027"},
     "nom": "Dekmantel Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -2615,6 +2706,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "awakenings-pays-bas",
+    "prochaineEdition": {"debut": "2027-07-09", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Awakenings Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -2644,6 +2736,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "draaimolen-pays-bas",
+    "prochaineEdition": {"debut": "2027-09-10", "fin": "2027-09-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Draaimolen Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -2673,6 +2766,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dgtl-amsterdam-pays-bas",
+    "prochaineEdition": {"debut": "2027-03-26", "fin": "2027-03-28", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "DGTL Amsterdam",
     "type": "festival",
     "paysCode": "NL",
@@ -2731,6 +2825,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sonar-espagne",
+    "prochaineEdition": {"debut": "2027-06-17", "fin": "2027-06-19", "source": "https://djmag.com/news/sonar-2027-first-wave-of-artists-announced-festival-returns-barcelona-waterfront"},
     "nom": "Sónar",
     "type": "festival",
     "paysCode": "ES",
@@ -2761,6 +2856,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "monegros-espagne",
+    "prochaineEdition": {"debut": "2027-07-31", "fin": "2027-07-31", "source": "https://miraespanha.com/en/techno-festival-spain/"},
     "nom": "Monegros Desert Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -2907,6 +3003,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "nuits-sonores-france",
+    "prochaineEdition": {"debut": "2027-05-05", "fin": "2027-05-09", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Nuits Sonores",
     "type": "festival",
     "paysCode": "FR",
@@ -3054,6 +3151,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "boomtown-royaume-uni",
+    "prochaineEdition": {"debut": "2027-08-11", "fin": "2027-08-15", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Boomtown",
     "type": "festival",
     "paysCode": "GB",
@@ -3083,6 +3181,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "boom-festival-portugal",
+    "prochaineEdition": {"debut": "2027-07-18", "fin": "2027-07-25", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Boom Festival",
     "type": "festival",
     "paysCode": "PT",
@@ -3169,6 +3268,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "kappa-futurfestival-italie",
+    "prochaineEdition": {"debut": "2027-07-02", "fin": "2027-07-04", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Kappa FuturFestival",
     "type": "festival",
     "paysCode": "IT",
@@ -3227,6 +3327,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dimensions-croatie",
+    "prochaineEdition": {"debut": "2027-08-26", "fin": "2027-08-31", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Dimensions Festival",
     "type": "festival",
     "paysCode": "HR",
@@ -3402,6 +3503,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "rainbow-disco-club-japon",
+    "prochaineEdition": {"debut": "2027-04-16", "fin": "2027-04-18", "source": "https://www.technoairlines.com/festival/rainbow-disco-club-higashi-izu-shizuoka-japan-2027"},
     "nom": "Rainbow Disco Club",
     "type": "festival",
     "paysCode": "JP",
@@ -3431,6 +3533,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "pitch-music-arts-australie",
+    "prochaineEdition": {"debut": "2027-03-05", "fin": "2027-03-09", "source": "https://www.thatfestivalsite.com/article/Pitch%20Music%20&%20Arts%202027%20Dates%20Announced%20for%2010th%20Anniversary"},
     "nom": "Pitch Music & Arts",
     "type": "festival",
     "paysCode": "AU",
@@ -5003,6 +5106,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ultra-miami-us",
+    "prochaineEdition": {"debut": "2027-03-26", "fin": "2027-03-28", "source": "https://weraveyou.com/2026/04/ultra-miami-2027-dates-tickets/"},
     "nom": "Ultra Music Festival",
     "type": "festival",
     "paysCode": "US",
@@ -5266,6 +5370,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "day-zero-tulum-mexique",
+    "prochaineEdition": {"debut": "2027-01-09", "fin": "2027-01-09", "source": "https://www.technoairlines.com/festival/day-zero-tulum-mexico-2027"},
     "nom": "Day Zero",
     "type": "festival",
     "paysCode": "MX",
@@ -5324,6 +5429,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "nation-of-gondwana-allemagne",
+    "prochaineEdition": {"debut": "2027-07-15", "fin": "2027-07-18", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Nation of Gondwana",
     "type": "festival",
     "paysCode": "DE",
@@ -5382,6 +5488,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "garbicz-festival-allemagne",
+    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-02", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Garbicz Festival",
     "type": "festival",
     "paysCode": "PL",
@@ -5411,6 +5518,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "mayday-dortmund-allemagne",
+    "prochaineEdition": {"debut": "2027-04-30", "fin": "2027-05-01", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "MAYDAY",
     "type": "festival",
     "paysCode": "DE",
@@ -5440,6 +5548,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "parookaville-allemagne",
+    "prochaineEdition": {"debut": "2027-07-16", "fin": "2027-07-18", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Parookaville",
     "type": "festival",
     "paysCode": "DE",
@@ -5498,6 +5607,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ade-amsterdam-pays-bas",
+    "prochaineEdition": {"debut": "2027-10-20", "fin": "2027-10-24", "source": "https://djmag.com/news/ade-2027-dates-announced"},
     "nom": "Amsterdam Dance Event (ADE)",
     "type": "festival",
     "paysCode": "NL",
@@ -5528,6 +5638,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "mysteryland-pays-bas",
+    "prochaineEdition": {"debut": "2027-08-27", "fin": "2027-08-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Mysteryland",
     "type": "festival",
     "paysCode": "NL",
@@ -5557,6 +5668,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "loveland-amsterdam-pays-bas",
+    "prochaineEdition": {"debut": "2027-08-14", "fin": "2027-08-15", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Loveland Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -5587,6 +5699,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "defqon-1-pays-bas",
+    "prochaineEdition": {"debut": "2027-06-24", "fin": "2027-06-27", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Defqon.1 Weekend Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -5644,6 +5757,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "soenda-utrecht-pays-bas",
+    "prochaineEdition": {"debut": "2027-05-29", "fin": "2027-05-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Soenda Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -5792,6 +5906,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "tomorrowland-winter-france",
+    "prochaineEdition": {"debut": "2027-03-20", "fin": "2027-03-27", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Tomorrowland Winter",
     "type": "festival",
     "paysCode": "FR",
@@ -5880,6 +5995,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "creamfields-royaume-uni",
+    "prochaineEdition": {"debut": "2027-08-26", "fin": "2027-08-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Creamfields",
     "type": "festival",
     "paysCode": "GB",
@@ -5909,6 +6025,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "terminal-v-royaume-uni",
+    "prochaineEdition": {"debut": "2027-06-05", "fin": "2027-06-06", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Terminal V",
     "type": "festival",
     "paysCode": "GB",
@@ -6027,6 +6144,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "aquasella-espagne",
+    "prochaineEdition": {"debut": "2027-08-12", "fin": "2027-08-15", "source": "https://miraespanha.com/en/techno-festival-spain/"},
     "nom": "Aquasella",
     "type": "festival",
     "paysCode": "ES",
@@ -6056,6 +6174,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "brunch-electronik-festival-espagne",
+    "prochaineEdition": {"debut": "2027-08-06", "fin": "2027-08-08", "source": "https://miraespanha.com/en/techno-festival-spain/"},
     "nom": "Brunch Electronik Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -6202,6 +6321,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dour-festival-belgique",
+    "prochaineEdition": {"debut": "2027-07-07", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Dour Festival",
     "type": "festival",
     "paysCode": "BE",
@@ -6405,6 +6525,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "love-international-croatie",
+    "prochaineEdition": {"debut": "2027-07-07", "fin": "2027-07-13", "source": "https://www.technoairlines.com/festival/love-international-tisno-croatia-2027"},
     "nom": "Love International",
     "type": "festival",
     "paysCode": "HR",
@@ -6434,6 +6555,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dekmantel-selectors-croatie",
+    "prochaineEdition": {"debut": "2027-08-19", "fin": "2027-08-23", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Dekmantel Selectors",
     "type": "festival",
     "paysCode": "HR",
@@ -6463,6 +6585,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ultra-europe-croatie",
+    "prochaineEdition": {"debut": "2027-07-09", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Ultra Europe",
     "type": "festival",
     "paysCode": "HR",
@@ -6492,6 +6615,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "untold-roumanie",
+    "prochaineEdition": {"debut": "2027-08-05", "fin": "2027-08-08", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "UNTOLD Festival",
     "type": "festival",
     "paysCode": "RO",
@@ -6521,6 +6645,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "electric-castle-roumanie",
+    "prochaineEdition": {"debut": "2027-07-14", "fin": "2027-07-18", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Electric Castle",
     "type": "festival",
     "paysCode": "RO",
@@ -6608,6 +6733,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "street-parade-suisse",
+    "prochaineEdition": {"debut": "2027-08-14", "fin": "2027-08-14", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Street Parade",
     "type": "festival",
     "paysCode": "CH",
@@ -6724,6 +6850,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ozora-festival-hongrie",
+    "prochaineEdition": {"debut": "2027-07-23", "fin": "2027-08-03", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "O.Z.O.R.A. Festival",
     "type": "festival",
     "paysCode": "HU",
@@ -6753,6 +6880,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sziget-colosseum-hongrie",
+    "prochaineEdition": {"debut": "2027-08-10", "fin": "2027-08-14", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Sziget (Colosseum & Bolt Party Arena)",
     "type": "festival",
     "paysCode": "HU",
@@ -6927,6 +7055,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "kala-festival-albanie",
+    "prochaineEdition": {"debut": "2027-06-02", "fin": "2027-06-09", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Kala Festival",
     "type": "festival",
     "paysCode": "AL",
@@ -8457,6 +8586,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "parklife-manchester",
+    "prochaineEdition": {"debut": "2027-07-10", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Parklife Festival",
     "type": "festival",
     "paysCode": "GB",
@@ -8635,6 +8765,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "medusa-sunbeach-cullera",
+    "prochaineEdition": {"debut": "2027-08-12", "fin": "2027-08-16", "source": "https://miraespanha.com/en/techno-festival-spain/"},
     "nom": "Medusa Sunbeach Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -9554,6 +9685,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "wonderfruit-thailand",
+    "prochaineEdition": {"debut": "2026-12-03", "fin": "2026-12-07", "source": "https://www.technoairlines.com/festival/wonderfruit-pattaya-thailand-2026"},
     "nom": "Wonderfruit",
     "type": "festival",
     "paysCode": "TH",
@@ -11718,6 +11850,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "snowbombing-autriche",
+    "prochaineEdition": {"debut": "2027-04-05", "fin": "2027-04-10", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Snowbombing",
     "type": "festival",
     "paysCode": "AT",
@@ -12979,6 +13112,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "primavera-bits-barcelone",
+    "prochaineEdition": {"debut": "2027-06-03", "fin": "2027-06-05", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Primavera Sound (Primavera Bits & Warehouse)",
     "type": "festival",
     "paysCode": "ES",
@@ -20930,6 +21064,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "upclose-festival-paysbas",
+    "prochaineEdition": {"debut": "2027-05-15", "fin": "2027-05-16", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Awakenings Upclose",
     "type": "festival",
     "paysCode": "NL",
@@ -23842,6 +23977,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "monument-festival-norvege",
+    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-02", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Monument Festival",
     "type": "festival",
     "paysCode": "NO",
@@ -24671,6 +24807,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "hideout-zrce-croatie",
+    "prochaineEdition": {"debut": "2027-06-29", "fin": "2027-07-02", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Hideout Festival",
     "type": "festival",
     "paysCode": "HR",
@@ -25024,6 +25161,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "909-festival-amsterdam-paysbas",
+    "prochaineEdition": {"debut": "2027-06-05", "fin": "2027-06-06", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "909 Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -26000,6 +26138,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "reverze-anvers-belgique",
+    "prochaineEdition": {"debut": "2027-02-26", "fin": "2027-02-27", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Reverze",
     "type": "festival",
     "paysCode": "BE",
@@ -29509,6 +29648,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "beyond-the-pale-irlande",
+    "prochaineEdition": {"debut": "2027-06-11", "fin": "2027-06-13", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
     "nom": "Beyond The Pale",
     "type": "festival",
     "paysCode": "IE",
@@ -30611,6 +30751,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "blackworks-festival-madrid-espagne",
+    "prochaineEdition": {"debut": "2027-04-02", "fin": "2027-04-03", "source": "https://miraespanha.com/en/techno-festival-spain/"},
     "nom": "Blackworks Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -30671,6 +30812,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sun-and-snow-sierra-nevada-espagne",
+    "prochaineEdition": {"debut": "2027-04-16", "fin": "2027-04-18", "source": "https://miraespanha.com/en/techno-festival-spain/"},
     "nom": "Sun & Snow Weekend",
     "type": "festival",
     "paysCode": "ES",
@@ -33318,6 +33460,2407 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Plus grand festival musical de Nouvelle-Zélande déployé sur deux jours dans Hagley Park à Christchurch, fortement porté par ses scènes électroniques, house, drum & bass et electronica.",
       "en": "New Zealand’s largest two-day music festival in Christchurch’s Hagley Park, heavily anchored by major international house, drum & bass and live electronic stages."
+    }
+  },
+  {
+    "id": "offsonar-barcelone-espagne",
+    "nom": "OFFSónar",
+    "type": "festival",
+    "paysCode": "ES",
+    "villeSlug": "barcelone-es",
+    "ville": {
+      "fr": "Barcelone (Poble Espanyol)",
+      "en": "Barcelona (Poble Espanyol)"
+    },
+    "latitude": 41.3688,
+    "longitude": 2.1481,
+    "capacite": 15000,
+    "annee": 2018,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Melodic Techno",
+      "Minimal"
+    ],
+    "site": "https://offsonar.co",
+    "description": {
+      "fr": "Série officielle de soirées et vitrines de labels internationaux (Keinemusik, Solid Grooves, elrow, Innervisions, Circoloco) au Poble Espanyol pendant la semaine du Sónar à Barcelone.",
+      "en": "Official series of international label showcases (Keinemusik, Solid Grooves, elrow, Innervisions, Circoloco) held at Barcelona’s Poble Espanyol during Sónar Week."
+    }
+  },
+  {
+    "id": "ims-ibiza-dalt-vila-espagne",
+    "nom": "IMS Ibiza (Dalt Vila)",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Ibiza (Dalt Vila, Baléares)",
+      "en": "Ibiza (Dalt Vila, Balearic Islands)"
+    },
+    "latitude": 38.9067,
+    "longitude": 1.4366,
+    "capacite": 7000,
+    "annee": 2008,
+    "mois": {
+      "fr": "Avril",
+      "en": "April"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Melodic House",
+      "Afro House"
+    ],
+    "site": "https://internationalmusicsummit.com",
+    "description": {
+      "fr": "Sommet mondial de la musique électronique à Ibiza, clôturé chaque printemps par le grand concert open air de Dalt Vila dans la citadelle classée au patrimoine de l’UNESCO.",
+      "en": "Global electronic music summit in Ibiza, culminating each spring in the flagship open-air finale inside the UNESCO-listed citadel of Dalt Vila."
+    }
+  },
+  {
+    "id": "lev-festival-gijon-espagne",
+    "nom": "L.E.V. Festival",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Gijón (Asturies) & Madrid",
+      "en": "Gijón (Asturias) & Madrid"
+    },
+    "latitude": 43.5245,
+    "longitude": -5.6143,
+    "capacite": 6000,
+    "annee": 2007,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Electronica",
+      "IDM",
+      "Ambient",
+      "Experimental"
+    ],
+    "site": "https://levfestival.com",
+    "description": {
+      "fr": "Laboratoire de musique électronique et de création audiovisuelle fondé en 2007 à la Laboral de Gijón (et décliné à Matadero Madrid), référence européenne des lives audiovisuels.",
+      "en": "Laboratory of electronic music and audiovisual creation founded in 2007 at Gijón’s Laboral (with a sister edition at Matadero Madrid), a European benchmark for A/V live acts."
+    }
+  },
+  {
+    "id": "dantz-festival-san-sebastian-espagne",
+    "nom": "Dantz Festival",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Saint-Sébastien (Donostia, Pays Basque)",
+      "en": "San Sebastián (Donostia, Basque Country)"
+    },
+    "latitude": 43.3183,
+    "longitude": -1.9812,
+    "capacite": 8000,
+    "annee": 2017,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Electro",
+      "Electronica"
+    ],
+    "site": "https://dantz.eu",
+    "description": {
+      "fr": "Festival international de musique électronique et contemporaine de Saint-Sébastien, déployé entre l’amphithéâtre de Miramón, Tabakalera et les clubs du Pays Basque.",
+      "en": "International electronic and contemporary music festival in San Sebastián, spanning the Miramón amphitheatre, Tabakalera and Basque Country club spaces."
+    }
+  },
+  {
+    "id": "mostra-festival-barcelone-espagne",
+    "nom": "Mostra Festival",
+    "type": "festival",
+    "paysCode": "ES",
+    "villeSlug": "barcelone-es",
+    "ville": {
+      "fr": "Barcelone",
+      "en": "Barcelona"
+    },
+    "latitude": 41.3642,
+    "longitude": 2.1558,
+    "capacite": 2500,
+    "annee": 2022,
+    "mois": {
+      "fr": "Avril",
+      "en": "April"
+    },
+    "styles": [
+      "Deep Techno",
+      "Minimal",
+      "Ambient",
+      "Experimental"
+    ],
+    "site": "https://mostrabcn.com",
+    "description": {
+      "fr": "Festival boutique underground de Barcelone consacré à la techno hypnotique, au dub techno, à l’ambient et aux musiques électroniques d’avant-garde dans des lieux patrimoniaux.",
+      "en": "Underground boutique electronic festival in Barcelona devoted to hypnotic techno, dub techno, ambient and avant-garde club electronics in heritage venues."
+    }
+  },
+  {
+    "id": "dias-de-campo-montanejos-espagne",
+    "nom": "Días de Campo",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Montanejos (Castellón, Valence)",
+      "en": "Montanejos (Castellón, Valencia)"
+    },
+    "latitude": 40.0681,
+    "longitude": -0.5228,
+    "capacite": 3000,
+    "annee": 2017,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Minimal",
+      "House",
+      "Deep House",
+      "Electro"
+    ],
+    "site": "https://thebasementxxx.com",
+    "description": {
+      "fr": "Rassemblement printanier en pleine nature dans les gorges et sources thermales de Montanejos, curaté par le collectif valencien The Basement autour de la house et du minimal.",
+      "en": "Springtime nature gathering set among the gorges and thermal springs of Montanejos, curated by Valencia’s The Basement collective around underground house and minimal."
+    }
+  },
+  {
+    "id": "refractor-festival-toledo-espagne",
+    "nom": "Refractor Festival",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Valdeverdeja (Tolède)",
+      "en": "Valdeverdeja (Toledo)"
+    },
+    "latitude": 39.7992,
+    "longitude": -5.2464,
+    "capacite": 1500,
+    "annee": 2021,
+    "mois": {
+      "fr": "Septembre",
+      "en": "September"
+    },
+    "styles": [
+      "Deep Techno",
+      "Dub Techno",
+      "Hypnotic Techno",
+      "Ambient"
+    ],
+    "site": "https://refractorfestival.com",
+    "description": {
+      "fr": "Festival rural et audiophile au cœur de la province de Tolède, dédié à la techno profonde, au dub techno, à la bass culture et aux systèmes son haute fidélité.",
+      "en": "Rural audiophile underground festival in Toledo province dedicated to deep hypnotic techno, dub techno, bass culture and bespoke sound systems."
+    }
+  },
+  {
+    "id": "eufonic-terres-de-lebre-espagne",
+    "nom": "Eufònic",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Amposta & Terres de l’Ebre (Catalogne)",
+      "en": "Amposta & Terres de l’Ebre (Catalonia)"
+    },
+    "latitude": 40.7103,
+    "longitude": 0.5808,
+    "capacite": 5000,
+    "annee": 2012,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "styles": [
+      "Experimental",
+      "Ambient",
+      "Electronica",
+      "Club"
+    ],
+    "site": "https://eufonic.net",
+    "description": {
+      "fr": "Festival d’arts sonores, visuels et numériques déployé dans le delta de l’Èbre en Catalogne, mêlant concerts électroniques expérimentaux, installations et performances nocturnes.",
+      "en": "Sound, visual and digital arts festival set across Catalonia’s Ebro Delta, blending experimental electronic concerts, installations and late-night club showcases."
+    }
+  },
+  {
+    "id": "volumens-valence-espagne",
+    "nom": "Volumens",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Valence",
+      "en": "Valencia"
+    },
+    "latitude": 39.4699,
+    "longitude": -0.3763,
+    "capacite": 5000,
+    "annee": 2015,
+    "mois": {
+      "fr": "Septembre",
+      "en": "September"
+    },
+    "styles": [
+      "Electronica",
+      "Techno",
+      "IDM",
+      "Ambient"
+    ],
+    "site": "https://volumens.es",
+    "description": {
+      "fr": "Festival international de musique électronique, d’art numérique et de culture sonore de Valence, entre performances audiovisuelles et nuits club dans des espaces industriels.",
+      "en": "Valencia’s international festival of electronic music, digital art and sound culture, pairing audiovisual live sets with industrial club nights."
+    }
+  },
+  {
+    "id": "sunblast-festival-tenerife-espagne",
+    "nom": "Sunblast Festival",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Adeje (Tenerife, Canaries)",
+      "en": "Adeje (Tenerife, Canary Islands)"
+    },
+    "latitude": 28.1227,
+    "longitude": -16.726,
+    "capacite": 20000,
+    "annee": 2012,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Techno",
+      "Tech House",
+      "Drum & Bass",
+      "EDM"
+    ],
+    "site": "https://sunblast.es",
+    "description": {
+      "fr": "Plus grand festival de musique électronique des îles Canaries à Tenerife, réunissant chaque été plusieurs scènes techno, tech house, drum & bass et bass music en plein air.",
+      "en": "The Canary Islands’ largest electronic music festival in Tenerife, bringing multiple open-air techno, tech house, drum & bass and bass music stages each summer."
+    }
+  },
+  {
+    "id": "keroxen-tenerife-espagne",
+    "nom": "Keroxen",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Santa Cruz de Tenerife (Canaries)",
+      "en": "Santa Cruz de Tenerife (Canary Islands)"
+    },
+    "latitude": 28.4581,
+    "longitude": -16.2564,
+    "capacite": 2000,
+    "annee": 2009,
+    "mois": {
+      "fr": "Octobre",
+      "en": "October"
+    },
+    "styles": [
+      "Experimental",
+      "Techno",
+      "Dub",
+      "Electronica"
+    ],
+    "site": "https://keroxen.com",
+    "description": {
+      "fr": "Festival culte d’électronique avant-gardiste, de dub et d’expérimentations sonores niché dans l’ancien réservoir industriel El Tanque à Santa Cruz de Tenerife.",
+      "en": "Cult avant-garde electronic, dub and experimental music festival held inside the cavernous El Tanque industrial oil tank in Santa Cruz de Tenerife."
+    }
+  },
+  {
+    "id": "connection-festival-seville-espagne",
+    "nom": "Connection Festival",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Séville (Andalousie)",
+      "en": "Seville (Andalusia)"
+    },
+    "latitude": 37.3891,
+    "longitude": -5.9845,
+    "capacite": 4000,
+    "annee": 2011,
+    "mois": {
+      "fr": "Septembre",
+      "en": "September"
+    },
+    "styles": [
+      "Psytrance",
+      "Goa Trance",
+      "Psybient",
+      "Progressive Psytrance"
+    ],
+    "site": "https://connectionfestival.es",
+    "description": {
+      "fr": "Rassemblement psytrance et goa trance historique d’Andalousie, célébré pour sa programmation fidèle aux racines psychédéliques et sa scène chill-out en plein air.",
+      "en": "Long-running Andalusian psytrance and Goa trance gathering celebrated for its purist psychedelic programming and open-air chill-out sanctuary."
+    }
+  },
+  {
+    "id": "animal-sound-murcie-espagne",
+    "nom": "Animal Sound",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Murcie (La Fica)",
+      "en": "Murcia (La Fica)"
+    },
+    "latitude": 37.9817,
+    "longitude": -1.1194,
+    "capacite": 25000,
+    "annee": 2014,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "styles": [
+      "Techno",
+      "Hard Techno",
+      "Tech House",
+      "EDM"
+    ],
+    "site": "https://animalsoundfestival.com",
+    "description": {
+      "fr": "Grand festival électro du sud-est de l’Espagne à Murcie, rassemblant scènes techno, hard techno, hardstyle et house chaque début d’été au parc des expositions La Fica.",
+      "en": "Major southeastern Spanish electronic festival in Murcia, gathering techno, hard techno, hardstyle and house stages each early summer at La Fica."
+    }
+  },
+  {
+    "id": "ritmo-festival-grenade-espagne",
+    "nom": "Rit/mo Festival",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Grenade (El Paraje Natural, Andalousie)",
+      "en": "Granada (Andalusia)"
+    },
+    "latitude": 37.1773,
+    "longitude": -3.5986,
+    "capacite": 3500,
+    "annee": 2017,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Disco",
+      "House",
+      "Indie Dance",
+      "Electro"
+    ],
+    "site": "https://ritmofestival.com",
+    "description": {
+      "fr": "Festival boutique en plein air près de Grenade axé sur le nu-disco, la house underground, l’indie dance et les sélecteurs internationaux dans un écrin naturel andalou.",
+      "en": "Open-air boutique festival near Granada focused on nu-disco, underground house, indie dance and international selectors in an Andalusian natural setting."
+    }
+  },
+  {
+    "id": "whole-festival-ferropolis-allemagne",
+    "nom": "WHOLE Festival",
+    "type": "festival",
+    "paysCode": "DE",
+    "ville": {
+      "fr": "Ferropolis (Gräfenhainichen)",
+      "en": "Ferropolis (Gräfenhainichen)"
+    },
+    "latitude": 51.7536,
+    "longitude": 12.4486,
+    "capacite": 8000,
+    "annee": 2017,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Electro",
+      "Ambient"
+    ],
+    "site": "https://wholefestival.com",
+    "description": {
+      "fr": "Festival électronique queer international installé sous les excavatrices monumentales de Ferropolis, réunissant des collectifs club underground d’Europe et d’ailleurs.",
+      "en": "International queer electronic music festival set beneath the towering industrial excavators of Ferropolis, uniting underground club collectives from around the world."
+    }
+  },
+  {
+    "id": "suncebeat-lisbonne-portugal",
+    "nom": "SuncéBeat New Horizons",
+    "type": "festival",
+    "paysCode": "PT",
+    "ville": {
+      "fr": "Costa da Caparica (Lisbonne)",
+      "en": "Costa da Caparica (Lisbon)"
+    },
+    "latitude": 38.6446,
+    "longitude": -9.2356,
+    "capacite": 6000,
+    "annee": 2010,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "styles": [
+      "Soulful House",
+      "Deep House",
+      "Disco",
+      "Afro House"
+    ],
+    "site": "https://suncebeat.com",
+    "description": {
+      "fr": "Institution britannique de la soulful house, de la deep house, du disco et de l’afro house, désormais installée sur les plages de Costa da Caparica près de Lisbonne.",
+      "en": "Beloved UK-born soulful house, deep house, disco and afro house institution, now hosted on the coastal beaches of Costa da Caparica near Lisbon."
+    }
+  },
+  {
+    "id": "mutek-chile-santiago-chili",
+    "nom": "MUTEK Chile",
+    "type": "festival",
+    "paysCode": "CL",
+    "ville": {
+      "fr": "Santiago",
+      "en": "Santiago"
+    },
+    "latitude": -33.4489,
+    "longitude": -70.6693,
+    "capacite": 6000,
+    "annee": 2002,
+    "mois": {
+      "fr": "Novembre",
+      "en": "November"
+    },
+    "styles": [
+      "Electronica",
+      "Techno",
+      "Ambient",
+      "IDM"
+    ],
+    "site": "https://chile.mutek.org",
+    "description": {
+      "fr": "Déclinaison chilienne du festival montréalais MUTEK à Santiago, dédiée à la créativité numérique, aux performances audiovisuelles et aux musiques électroniques d’avant-garde.",
+      "en": "Chilean edition of Montreal’s MUTEK festival in Santiago, dedicated to digital creativity, audiovisual live sets and forward-thinking electronic music."
+    }
+  },
+  {
+    "id": "electrolunch-seville-espagne",
+    "nom": "Electrolunch",
+    "type": "festival",
+    "paysCode": "ES",
+    "ville": {
+      "fr": "Séville (CAAC, Andalousie)",
+      "en": "Seville (CAAC, Andalusia)"
+    },
+    "latitude": 37.3987,
+    "longitude": -6.0094,
+    "capacite": 4000,
+    "annee": 2015,
+    "mois": {
+      "fr": "Printemps & Automne",
+      "en": "Spring & Autumn"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://electrolunch.es",
+    "description": {
+      "fr": "Rendez-vous open air diurne et familial de musique électronique dans les jardins du Centre Andalou d’Art Contemporain (CAAC) à Séville.",
+      "en": "Daytime open-air electronic music gathering held in the historic gardens of the Andalusian Center for Contemporary Art (CAAC) in Seville."
+    }
+  },
+  {
+    "id": "nyege-nyege-jinja-ouganda",
+    "nom": "Nyege Nyege Festival",
+    "type": "festival",
+    "paysCode": "UG",
+    "ville": {
+      "fr": "Jinja (Sources du Nil)",
+      "en": "Jinja (Source of the Nile)"
+    },
+    "latitude": 0.4244,
+    "longitude": 33.2041,
+    "capacite": 12000,
+    "annee": 2015,
+    "mois": {
+      "fr": "Novembre",
+      "en": "November"
+    },
+    "styles": [
+      "Singeli",
+      "Gqom",
+      "Kuduro",
+      "Techno"
+    ],
+    "site": "https://nyegenyege.com",
+    "description": {
+      "fr": "Festival culte des musiques électroniques d’Afrique de l’Est fondé à Jinja sur les rives du Nil, vitrine mondiale du singeli, du gqom, du kuduro et de la club music expérimentale.",
+      "en": "Landmark East African electronic music festival on the banks of the Nile in Jinja, global showcase for singeli, gqom, kuduro and experimental African club culture."
+    }
+  },
+  {
+    "id": "up-to-date-bialystok-pologne",
+    "nom": "Up To Date Festival",
+    "type": "festival",
+    "paysCode": "PL",
+    "ville": {
+      "fr": "Białystok",
+      "en": "Białystok"
+    },
+    "latitude": 53.1325,
+    "longitude": 23.1688,
+    "capacite": 10000,
+    "annee": 2010,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Techno",
+      "Ambient",
+      "Electro",
+      "Experimental"
+    ],
+    "site": "https://uptodate.pl",
+    "description": {
+      "fr": "Institution polonaise de la techno, de l’électro et du célèbre Salon Ambient à Białystok, connue pour sa curation exigeante dans des lieux industriels et patrimoniaux.",
+      "en": "Polish institution for techno, electro and its renowned Ambient Salon in Białystok, celebrated for uncompromising curation across industrial and heritage venues."
+    }
+  },
+  {
+    "id": "we-out-here-dorset-royaume-uni",
+    "nom": "We Out Here Festival",
+    "type": "festival",
+    "paysCode": "GB",
+    "ville": {
+      "fr": "Wimborne St Giles (Dorset)",
+      "en": "Wimborne St Giles (Dorset)"
+    },
+    "latitude": 50.8925,
+    "longitude": -1.9467,
+    "capacite": 15000,
+    "annee": 2019,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "House",
+      "Broken Beat",
+      "Jungle",
+      "UK Garage"
+    ],
+    "site": "https://weoutherefestival.com",
+    "description": {
+      "fr": "Festival britannique curaté par Gilles Peterson et Worldwide FM dans le Dorset, réunissant club culture, broken beat, jungle, house profonde et sound systems audiophiles.",
+      "en": "UK festival curated by Gilles Peterson and Worldwide FM in Dorset, uniting club culture, broken beat, jungle, deep house and audiophile sound systems."
+    }
+  },
+  {
+    "id": "goulash-disko-vis-croatie",
+    "nom": "Goulash Disko",
+    "type": "festival",
+    "paysCode": "HR",
+    "ville": {
+      "fr": "Komiža (Île de Vis)",
+      "en": "Komiža (Vis Island)"
+    },
+    "latitude": 43.0444,
+    "longitude": 16.0897,
+    "capacite": 1500,
+    "annee": 2013,
+    "mois": {
+      "fr": "Septembre",
+      "en": "September"
+    },
+    "styles": [
+      "Disco",
+      "House",
+      "Balearic",
+      "Downtempo"
+    ],
+    "site": "https://goulashdisko.com",
+    "description": {
+      "fr": "Festival indépendant et communautaire financé par son public sur l’île croate de Vis, mêlant disco cosmique, house organique, rythmes tropicaux et nuits face à l’Adriatique.",
+      "en": "Independent crowdfunded boutique festival on Croatia’s Vis Island, blending cosmic disco, organic house, global grooves and Adriatic beach sessions."
+    }
+  },
+  {
+    "id": "baleapop-saint-jean-de-luz-france",
+    "nom": "Baleapop",
+    "type": "festival",
+    "paysCode": "FR",
+    "ville": {
+      "fr": "Saint-Jean-de-Luz (Pays Basque)",
+      "en": "Saint-Jean-de-Luz (Basque Country)"
+    },
+    "latitude": 43.3881,
+    "longitude": -1.6631,
+    "capacite": 4000,
+    "annee": 2010,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Electro",
+      "Experimental"
+    ],
+    "site": "https://baleapop.com",
+    "description": {
+      "fr": "Festival d’art contemporain et de musiques électroniques indépendantes au parc Ducontenia à Saint-Jean-de-Luz, porté par le collectif basque Moï Moï.",
+      "en": "Contemporary art and independent electronic music festival held at Parc Ducontenia in Saint-Jean-de-Luz, curated by Basque collective Moï Moï."
+    }
+  },
+  {
+    "id": "extreme-chill-reykjavik-islande",
+    "nom": "Extreme Chill Festival",
+    "type": "festival",
+    "paysCode": "IS",
+    "ville": {
+      "fr": "Reykjavík",
+      "en": "Reykjavík"
+    },
+    "latitude": 64.1466,
+    "longitude": -21.9426,
+    "capacite": 2500,
+    "annee": 2009,
+    "mois": {
+      "fr": "Octobre",
+      "en": "October"
+    },
+    "styles": [
+      "Ambient",
+      "Techno",
+      "Dub Techno",
+      "Electronica"
+    ],
+    "site": "https://extremechillfestival.com",
+    "description": {
+      "fr": "Festival électronique culte d’Islande fondé en 2009 à Reykjavík, consacré à l’ambient, au dub techno, à l’IDM et aux paysages sonores nordiques.",
+      "en": "Iceland’s cult electronic music festival founded in 2009 in Reykjavík, dedicated to ambient, dub techno, IDM and Nordic sonic landscapes."
+    }
+  },
+  {
+    "id": "brave-factory-kyiv-ukraine",
+    "nom": "Brave! Factory Festival",
+    "type": "festival",
+    "paysCode": "UA",
+    "ville": {
+      "fr": "Kyiv",
+      "en": "Kyiv"
+    },
+    "latitude": 50.4712,
+    "longitude": 30.5065,
+    "capacite": 8000,
+    "annee": 2017,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Techno",
+      "Electro",
+      "Minimal",
+      "Experimental"
+    ],
+    "site": "https://brave-factory.com",
+    "description": {
+      "fr": "Festival indépendant de musique électronique et d’art contemporain installé dans une ancienne usine ferroviaire de Kyiv par l’équipe du club Closer.",
+      "en": "Independent electronic music and contemporary art festival staged inside an active Kyiv railway factory by the team behind Closer."
+    }
+  },
+  {
+    "id": "strichka-kyiv-ukraine",
+    "nom": "Strichka Festival",
+    "type": "festival",
+    "paysCode": "UA",
+    "ville": {
+      "fr": "Kyiv (Closer)",
+      "en": "Kyiv (Closer)"
+    },
+    "latitude": 50.4706,
+    "longitude": 30.5062,
+    "capacite": 4000,
+    "annee": 2014,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Minimal",
+      "Techno",
+      "House",
+      "Electro"
+    ],
+    "site": "https://strichka.org",
+    "description": {
+      "fr": "Rendez-vous printanier incontournable de la scène underground ukrainienne dans l’ancienne usine de rubans de Kyiv autour du club Closer.",
+      "en": "Key spring gathering of Ukraine’s underground electronic scene hosted across Kyiv’s former ribbon factory around Closer."
+    }
+  },
+  {
+    "id": "loa-festival-luxembourg",
+    "nom": "LOA Festival (Luxembourg Open Air)",
+    "type": "festival",
+    "paysCode": "LU",
+    "ville": {
+      "fr": "Esch-sur-Alzette & Luxembourg",
+      "en": "Esch-sur-Alzette & Luxembourg City"
+    },
+    "latitude": 49.5008,
+    "longitude": 5.9486,
+    "capacite": 15000,
+    "annee": 2019,
+    "mois": {
+      "fr": "Mai & Septembre",
+      "en": "May & September"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "EDM",
+      "Tech House"
+    ],
+    "site": "https://loa.lu",
+    "description": {
+      "fr": "Principal festival de musique électronique du Luxembourg, déployé entre les hauts-fourneaux de Belval et la capitale en ouverture et clôture de saison.",
+      "en": "Luxembourg’s flagship electronic music festival, staged beneath the blast furnaces of Belval and in Luxembourg City for season opening and closing editions."
+    }
+  },
+  {
+    "id": "stihia-muynak-ouzbekistan",
+    "nom": "Stihia Festival",
+    "type": "festival",
+    "paysCode": "UZ",
+    "ville": {
+      "fr": "Muynak (Mer d’Aral)",
+      "en": "Muynak (Aral Sea)"
+    },
+    "latitude": 43.7683,
+    "longitude": 59.0214,
+    "capacite": 5000,
+    "annee": 2018,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Techno",
+      "Ambient",
+      "Electronica",
+      "Progressive House"
+    ],
+    "site": "https://stihia.org",
+    "description": {
+      "fr": "Festival électronique, artistique et scientifique unique en Asie centrale, organisé dans le désert de la mer d’Aral au milieu du cimetière de navires de Muynak.",
+      "en": "One-of-a-kind Central Asian electronic music, art and science festival staged on the Aral Sea bed amid Muynak’s ship graveyard."
+    }
+  },
+  {
+    "id": "electropicales-saint-denis-reunion",
+    "nom": "Les Electropicales",
+    "type": "festival",
+    "paysCode": "RE",
+    "ville": {
+      "fr": "Saint-Denis (La Réunion)",
+      "en": "Saint-Denis (Réunion Island)"
+    },
+    "latitude": -20.8823,
+    "longitude": 55.4504,
+    "capacite": 10000,
+    "annee": 2009,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Electro",
+      "Bass"
+    ],
+    "site": "https://electropicales.com",
+    "description": {
+      "fr": "Plus grand festival de musiques électroniques de l’océan Indien à Saint-Denis de La Réunion, croisant têtes d’affiche internationales et scène créole électro.",
+      "en": "The Indian Ocean’s flagship electronic music festival in Saint-Denis, Réunion, pairing international techno and house headliners with local Creole electronic acts."
+    }
+  },
+  {
+    "id": "distant-heat-wadi-rum-jordanie",
+    "nom": "Distant Heat",
+    "type": "festival",
+    "paysCode": "JO",
+    "ville": {
+      "fr": "Wadi Rum & Aqaba",
+      "en": "Wadi Rum & Aqaba"
+    },
+    "latitude": 29.5765,
+    "longitude": 35.4194,
+    "capacite": 5000,
+    "annee": 2004,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Progressive House",
+      "Melodic Techno",
+      "House",
+      "Trance"
+    ],
+    "site": "https://distantheat.com",
+    "description": {
+      "fr": "Festival électronique pionnier du Moyen-Orient réunissant les DJs internationaux sous les étoiles du désert rouge de Wadi Rum et sur la mer Rouge à Aqaba.",
+      "en": "Pioneering Middle Eastern electronic festival bringing international selectors to the red desert canyons of Wadi Rum and the Red Sea shores of Aqaba."
+    }
+  },
+  {
+    "id": "doof-festival-galilee-israel",
+    "nom": "Doof Festival",
+    "type": "festival",
+    "paysCode": "IL",
+    "ville": {
+      "fr": "Mer de Galilée",
+      "en": "Sea of Galilee"
+    },
+    "latitude": 32.8231,
+    "longitude": 35.5831,
+    "capacite": 6000,
+    "annee": 2004,
+    "mois": {
+      "fr": "Avril",
+      "en": "April"
+    },
+    "styles": [
+      "Psytrance",
+      "Dark Psytrance",
+      "Techno",
+      "Goa Trance"
+    ],
+    "site": "https://doofrecords.net",
+    "description": {
+      "fr": "Rassemblement psytrance historique fondé en 2004 sur les rives du lac de Tibériade, pilier de la culture psychédélique israélienne et internationale.",
+      "en": "Historic psytrance gathering founded in 2004 on the shores of the Sea of Galilee, a pillar of Israeli and global psychedelic trance culture."
+    }
+  },
+  {
+    "id": "la-isla-2068-ile-maurice",
+    "nom": "La Isla 2068",
+    "type": "festival",
+    "paysCode": "MU",
+    "ville": {
+      "fr": "Belle Mare (Île Maurice)",
+      "en": "Belle Mare (Mauritius)"
+    },
+    "latitude": -20.1931,
+    "longitude": 57.7752,
+    "capacite": 3000,
+    "annee": 2016,
+    "mois": {
+      "fr": "Octobre",
+      "en": "October"
+    },
+    "styles": [
+      "House",
+      "Afro House",
+      "Melodic Techno",
+      "Disco"
+    ],
+    "site": "https://laisla2068.com",
+    "description": {
+      "fr": "Festival boutique de musique électronique, d’afro house et de techno mélodique sur les plages et lagons de l’Île Maurice.",
+      "en": "Boutique electronic music festival celebrating house, afro house and melodic techno across the beaches and lagoons of Mauritius."
+    }
+  },
+  {
+    "id": "isle-of-light-saint-domingue-republique-dominicaine",
+    "nom": "Isle of Light",
+    "type": "festival",
+    "paysCode": "DO",
+    "ville": {
+      "fr": "Saint-Domingue (Faro a Colón)",
+      "en": "Santo Domingo (Faro a Colón)"
+    },
+    "latitude": 18.4789,
+    "longitude": -69.8682,
+    "capacite": 15000,
+    "annee": 2014,
+    "mois": {
+      "fr": "Mars",
+      "en": "March"
+    },
+    "styles": [
+      "Electronic",
+      "House",
+      "Indie Dance",
+      "Techno"
+    ],
+    "site": "https://isleoflight.com",
+    "description": {
+      "fr": "Festival phare des Caraïbes à Saint-Domingue offrant une grande scène dédiée à la musique électronique internationale, à la house et à l’indie dance.",
+      "en": "Premier Caribbean festival in Santo Domingo featuring a dedicated electronic stage showcasing international house, techno and indie dance."
+    }
+  },
+  {
+    "id": "hjertoyafestivalen-bodo-norvege",
+    "nom": "HjertøyaFestivalen",
+    "type": "festival",
+    "paysCode": "NO",
+    "ville": {
+      "fr": "Bodø (Nordland)",
+      "en": "Bodø (Nordland)"
+    },
+    "latitude": 67.2833,
+    "longitude": 14.3497,
+    "capacite": 1500,
+    "annee": 2019,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Disco",
+      "Deep House"
+    ],
+    "site": "https://hjertoyafestivalen.com",
+    "description": {
+      "fr": "Festival électronique intimiste au-delà du cercle polaire arctique sur l’île de Hjertøya près de Bodø, en pleine nature norvégienne.",
+      "en": "Intimate open-air electronic festival above the Arctic Circle on Hjertøya island near Bodø, surrounded by northern Norwegian fjords."
+    }
+  },
+  {
+    "id": "flow-festival-helsinki-finlande",
+    "nom": "Flow Festival",
+    "type": "festival",
+    "paysCode": "FI",
+    "ville": {
+      "fr": "Helsinki (Suvilahti)",
+      "en": "Helsinki (Suvilahti)"
+    },
+    "latitude": 60.1862,
+    "longitude": 24.9693,
+    "capacite": 30000,
+    "annee": 2004,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Electro",
+      "Electronica"
+    ],
+    "site": "https://flowfestival.com",
+    "description": {
+      "fr": "Rendez-vous majeur d’Helsinki dans l’ancienne centrale électrique de Suvilahti, célèbre pour sa scène électronique Front Yard curatée avec Resident Advisor.",
+      "en": "Helsinki’s flagship urban festival inside the historic Suvilahti power plant, renowned for its Resident Advisor Front Yard electronic arena."
+    }
+  },
+  {
+    "id": "positiv-festival-orange-france",
+    "nom": "Positiv Festival",
+    "type": "festival",
+    "paysCode": "FR",
+    "ville": {
+      "fr": "Orange (Théâtre Antique)",
+      "en": "Orange (Ancient Roman Theatre)"
+    },
+    "latitude": 44.1359,
+    "longitude": 4.8089,
+    "capacite": 10000,
+    "annee": 2013,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Techno",
+      "Melodic Techno",
+      "House",
+      "EDM"
+    ],
+    "site": "https://positivfestival.fr",
+    "description": {
+      "fr": "Festival électronique monumental installé dans le Théâtre Antique romain d’Orange avec mapping vidéo géant sur le mur de scène bimillénaire.",
+      "en": "Monumental electronic festival staged inside Orange’s 2,000-year-old Roman amphitheatre with large-scale projection mapping."
+    }
+  },
+  {
+    "id": "la-douve-blanche-egreville-france",
+    "nom": "La Douve Blanche",
+    "type": "festival",
+    "paysCode": "FR",
+    "ville": {
+      "fr": "Égreville (Seine-et-Marne)",
+      "en": "Égreville (Île-de-France)"
+    },
+    "latitude": 48.1764,
+    "longitude": 2.8711,
+    "capacite": 3000,
+    "annee": 2015,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "styles": [
+      "House",
+      "Disco",
+      "Electro",
+      "Techno"
+    ],
+    "site": "https://ladouveblanche.com",
+    "description": {
+      "fr": "Festival indépendant organisé dans les douves du château d’Égreville par le collectif Animal Records, mêlant house, disco, électro et gastronomie.",
+      "en": "Independent boutique festival held in the moats of Château d’Égreville by Animal Records, pairing house, disco and electro with culinary arts."
+    }
+  },
+  {
+    "id": "social-music-city-milan-italie",
+    "nom": "Social Music City",
+    "type": "festival",
+    "paysCode": "IT",
+    "ville": {
+      "fr": "Milan",
+      "en": "Milan"
+    },
+    "latitude": 45.4488,
+    "longitude": 9.2134,
+    "capacite": 12000,
+    "annee": 2015,
+    "mois": {
+      "fr": "Mai à Septembre",
+      "en": "May to September"
+    },
+    "styles": [
+      "Techno",
+      "Tech House",
+      "House",
+      "Melodic Techno"
+    ],
+    "site": "https://socialmusiccity.it",
+    "description": {
+      "fr": "Série estivale open air phare de Milan consacrée à la techno, à la tech house et aux grands collectifs club internationaux.",
+      "en": "Milan’s flagship summer open-air electronic series devoted to techno, tech house and major international club brands."
+    }
+  },
+  {
+    "id": "node-festival-modene-italie",
+    "nom": "NODE Festival",
+    "type": "festival",
+    "paysCode": "IT",
+    "ville": {
+      "fr": "Modène",
+      "en": "Modena"
+    },
+    "latitude": 44.6471,
+    "longitude": 10.9252,
+    "capacite": 3000,
+    "annee": 2008,
+    "mois": {
+      "fr": "Novembre",
+      "en": "November"
+    },
+    "styles": [
+      "Experimental",
+      "Ambient",
+      "IDM",
+      "Techno"
+    ],
+    "site": "https://nodefestival.it",
+    "description": {
+      "fr": "Festival italien d’avant-garde électronique, d’ambient et d’arts sonores numériques fondé en 2008 à Modène.",
+      "en": "Italian festival of avant-garde electronic music, ambient and digital sound art founded in 2008 in Modena."
+    }
+  },
+  {
+    "id": "sub-club-soundsystem-glasgow-royaume-uni",
+    "nom": "Sub Club SoundSystem",
+    "type": "festival",
+    "paysCode": "GB",
+    "ville": {
+      "fr": "Glasgow (Écosse)",
+      "en": "Glasgow (Scotland)"
+    },
+    "latitude": 55.8578,
+    "longitude": -4.2564,
+    "capacite": 5000,
+    "annee": 2014,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://subclub.co.uk",
+    "description": {
+      "fr": "Déclinaison festival open air du club légendaire Sub Club de Glasgow, célébrant la house, la techno et la culture sound system écossaise.",
+      "en": "Open-air festival offshoot of Glasgow’s legendary Sub Club, celebrating house, techno and Scottish sound system heritage."
+    }
+  },
+  {
+    "id": "techniques-festival-athenes-grece",
+    "nom": "Techniques Festival",
+    "type": "festival",
+    "paysCode": "GR",
+    "ville": {
+      "fr": "Athènes",
+      "en": "Athens"
+    },
+    "latitude": 37.9838,
+    "longitude": 23.7275,
+    "capacite": 10000,
+    "annee": 2014,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "Techno",
+      "Melodic Techno",
+      "House",
+      "Tech House"
+    ],
+    "site": "https://techniquesfestival.gr",
+    "description": {
+      "fr": "Grand rendez-vous électronique d’Athènes réunissant chaque printemps des têtes d’affiche internationales de la techno et de la house.",
+      "en": "Major Athens electronic music festival bringing international techno and house headliners to the Greek capital each spring."
+    }
+  },
+  {
+    "id": "sajeta-tolmin-slovenie",
+    "nom": "Sajeta Art & Music Festival",
+    "type": "festival",
+    "paysCode": "SI",
+    "ville": {
+      "fr": "Tolmin (Vallée de la Soča)",
+      "en": "Tolmin (Soča Valley)"
+    },
+    "latitude": 46.183,
+    "longitude": 13.7332,
+    "capacite": 2000,
+    "annee": 1998,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "styles": [
+      "Experimental",
+      "Ambient",
+      "Electro",
+      "Electronica"
+    ],
+    "site": "https://sajeta.org",
+    "description": {
+      "fr": "Festival indépendant historique de Slovénie au bord de la rivière Soča, mêlant électronique expérimentale, ambient, ateliers et performances live.",
+      "en": "Long-running independent Slovenian festival on the Soča River blending experimental electronics, ambient, workshops and live performances."
+    }
+  },
+  {
+    "id": "uprising-festival-bratislava-slovaquie",
+    "nom": "Uprising Festival",
+    "type": "festival",
+    "paysCode": "SK",
+    "ville": {
+      "fr": "Bratislava (Zlaté Piesky)",
+      "en": "Bratislava (Zlaté Piesky)"
+    },
+    "latitude": 48.1879,
+    "longitude": 17.1869,
+    "capacite": 20000,
+    "annee": 2008,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Dub",
+      "Drum & Bass",
+      "Jungle",
+      "Dubstep"
+    ],
+    "site": "https://uprising.sk",
+    "description": {
+      "fr": "Plus grand festival d’Europe centrale dédié à la culture sound system, au dub, à la jungle et à la drum & bass au bord du lac Zlaté Piesky à Bratislava.",
+      "en": "Central Europe’s largest sound system festival at Bratislava’s Zlaté Piesky lake, featuring dedicated dub, jungle and drum & bass arenas."
+    }
+  },
+  {
+    "id": "wakeup-bulgaria-plovdiv-bulgarie",
+    "nom": "WakeUp! Bulgaria",
+    "type": "festival",
+    "paysCode": "BG",
+    "ville": {
+      "fr": "Kuklen (Plovdiv)",
+      "en": "Kuklen (Plovdiv)"
+    },
+    "latitude": 42.0333,
+    "longitude": 24.7833,
+    "capacite": 5000,
+    "annee": 2011,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "styles": [
+      "Psytrance",
+      "Dub",
+      "Techno",
+      "Downtempo"
+    ],
+    "site": "https://wakeup-stran-a.com",
+    "description": {
+      "fr": "Festival open air bulgare dans les montagnes des Rhodopes près de Plovdiv, combinant scènes psytrance, dub, techno et arts alternatifs.",
+      "en": "Bulgarian open-air gathering in the Rhodope Mountains near Plovdiv combining psytrance, dub, techno and alternative arts."
+    }
+  },
+  {
+    "id": "samsara-festival-siofok-hongrie",
+    "nom": "Samsara Festival",
+    "type": "festival",
+    "paysCode": "HU",
+    "ville": {
+      "fr": "Siófok-Töreki (Lac Balaton)",
+      "en": "Siófok-Töreki (Lake Balaton)"
+    },
+    "latitude": 46.875,
+    "longitude": 18.012,
+    "capacite": 5000,
+    "annee": 2015,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Psybient",
+      "Psytrance",
+      "Organic House",
+      "Downtempo"
+    ],
+    "site": "https://samsarafestival.eu",
+    "description": {
+      "fr": "Festival européen de psybient, de psytrance progressive et de musique organique installé près du lac Balaton en Hongrie.",
+      "en": "European psybient, progressive psytrance and organic electronic gathering held near Lake Balaton in Hungary."
+    }
+  },
+  {
+    "id": "beonix-festival-limassol-chypre",
+    "nom": "BEONIX Festival",
+    "type": "festival",
+    "paysCode": "CY",
+    "ville": {
+      "fr": "Limassol (ETKO)",
+      "en": "Limassol (ETKO)"
+    },
+    "latitude": 34.6669,
+    "longitude": 33.0258,
+    "capacite": 15000,
+    "annee": 2022,
+    "mois": {
+      "fr": "Septembre",
+      "en": "September"
+    },
+    "styles": [
+      "Techno",
+      "Melodic Techno",
+      "House",
+      "Tech House"
+    ],
+    "site": "https://beonix.art",
+    "description": {
+      "fr": "Plus grand festival de musique électronique de Chypre dans l’ancienne cave viticole ETKO de Limassol, dédié à la techno et à la house internationale.",
+      "en": "Cyprus’s largest electronic music festival staged at Limassol’s historic ETKO winery, focused on international techno and house."
+    }
+  },
+  {
+    "id": "big-burn-istanbul-turquie",
+    "nom": "Big Burn Istanbul",
+    "type": "festival",
+    "paysCode": "TR",
+    "ville": {
+      "fr": "Istanbul (Suma Beach)",
+      "en": "Istanbul (Suma Beach)"
+    },
+    "latitude": 41.2464,
+    "longitude": 29.0189,
+    "capacite": 15000,
+    "annee": 2017,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "styles": [
+      "Techno",
+      "Tech House",
+      "Melodic Techno",
+      "Minimal"
+    ],
+    "site": "https://bigburn.istanbul",
+    "description": {
+      "fr": "Festival open air de trois jours non-stop sur les plages de la mer Noire au nord d’Istanbul, vitrine majeure de la techno et de la tech house en Turquie.",
+      "en": "Three-day non-stop beach and forest electronic festival on Istanbul’s Black Sea coast, showcasing major techno and tech house acts."
+    }
+  },
+  {
+    "id": "electronica-festival-istanbul-turquie",
+    "nom": "Electronica Festival Istanbul",
+    "type": "festival",
+    "paysCode": "TR",
+    "ville": {
+      "fr": "Istanbul",
+      "en": "Istanbul"
+    },
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "capacite": 10000,
+    "annee": 2004,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Melodic House",
+      "Electro"
+    ],
+    "site": "https://electronicafest.com",
+    "description": {
+      "fr": "Pionnier des festivals de musique électronique en Turquie fondé en 2004 par FG 93.7 à Istanbul, réunissant scènes club internationales et talents locaux.",
+      "en": "Turkey’s pioneering electronic music festival founded in 2004 by FG 93.7 in Istanbul, uniting global club headliners and local selectors."
+    }
+  },
+  {
+    "id": "amp-lost-and-found-malte",
+    "nom": "AMP Lost & Found Festival",
+    "type": "festival",
+    "paysCode": "MT",
+    "ville": {
+      "fr": "St. Paul’s Bay (Malte)",
+      "en": "St. Paul’s Bay (Malta)"
+    },
+    "latitude": 35.9481,
+    "longitude": 14.4017,
+    "capacite": 15000,
+    "annee": 2015,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "House",
+      "UK Garage",
+      "Drum & Bass",
+      "Techno"
+    ],
+    "site": "https://lostandfoundfestival.com",
+    "description": {
+      "fr": "Festival méditerranéen de printemps à Malte curaté par Annie Mac, combinant pool parties, châteaux, boat parties et scènes house, garage et drum & bass.",
+      "en": "Spring Mediterranean electronic festival in Malta curated by Annie Mac, spanning castle raves, boat parties, house, UK garage and drum & bass."
+    }
+  },
+  {
+    "id": "vh1-supersonic-pune-inde",
+    "nom": "Vh1 Supersonic",
+    "type": "festival",
+    "paysCode": "IN",
+    "ville": {
+      "fr": "Pune (Maharashtra)",
+      "en": "Pune (Maharashtra)"
+    },
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "capacite": 30000,
+    "annee": 2013,
+    "mois": {
+      "fr": "Février",
+      "en": "February"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "EDM",
+      "Bass"
+    ],
+    "site": "https://vh1supersonic.com",
+    "description": {
+      "fr": "Grand festival électronique indien à Pune réputé pour sa scène underground Awakenings / techno et sa programmation dance internationale.",
+      "en": "Major Indian electronic festival in Pune renowned for its dedicated underground techno stage alongside international dance headliners."
+    }
+  },
+  {
+    "id": "isy-music-festival-sanya-chine",
+    "nom": "ISY Music Festival",
+    "type": "festival",
+    "paysCode": "CN",
+    "ville": {
+      "fr": "Sanya (Hainan)",
+      "en": "Sanya (Hainan)"
+    },
+    "latitude": 18.2528,
+    "longitude": 109.512,
+    "capacite": 40000,
+    "annee": 2018,
+    "mois": {
+      "fr": "Décembre",
+      "en": "December"
+    },
+    "styles": [
+      "EDM",
+      "House",
+      "Trance",
+      "Techno"
+    ],
+    "site": "https://isymusicfestival.com",
+    "description": {
+      "fr": "Méga-festival électronique du Nouvel An sur l’île tropicale de Hainan en Chine, combinant scénographie géante et têtes d’affiche mondiales.",
+      "en": "Large-scale New Year electronic music festival on China’s tropical Hainan Island featuring massive stage production and global headliners."
+    }
+  },
+  {
+    "id": "listen-out-australie",
+    "nom": "Listen Out",
+    "type": "festival",
+    "paysCode": "AU",
+    "ville": {
+      "fr": "Melbourne, Sydney, Brisbane & Perth",
+      "en": "Melbourne, Sydney, Brisbane & Perth"
+    },
+    "latitude": -37.8136,
+    "longitude": 144.9631,
+    "capacite": 25000,
+    "annee": 2013,
+    "mois": {
+      "fr": "Septembre & Octobre",
+      "en": "September & October"
+    },
+    "styles": [
+      "House",
+      "Drum & Bass",
+      "UK Garage",
+      "Electronic"
+    ],
+    "site": "https://listenout.com.au",
+    "description": {
+      "fr": "Tournée festivalière printanière incontournable d’Australie consacrée aux musiques dance, house, drum & bass et bass culture dans les grandes métropoles.",
+      "en": "Australia’s premier national spring dance music festival touring Melbourne, Sydney, Brisbane and Perth with house, drum & bass and bass acts."
+    }
+  },
+  {
+    "id": "rhythm-and-alps-wanaka-nouvelle-zelande",
+    "nom": "Rhythm & Alps",
+    "type": "festival",
+    "paysCode": "NZ",
+    "ville": {
+      "fr": "Cardrona Valley (Wanaka)",
+      "en": "Cardrona Valley (Wanaka)"
+    },
+    "latitude": -44.8475,
+    "longitude": 169.0358,
+    "capacite": 10000,
+    "annee": 2011,
+    "mois": {
+      "fr": "Décembre",
+      "en": "December"
+    },
+    "styles": [
+      "Drum & Bass",
+      "House",
+      "Techno",
+      "Bass"
+    ],
+    "site": "https://rhythmandalps.co.nz",
+    "description": {
+      "fr": "Édition sud-alpestre du Nouvel An dans la vallée de Cardrona près de Wanaka, portée par la drum & bass, la house et les musiques électroniques.",
+      "en": "South Island New Year festival in Wanaka’s Cardrona Valley heavily anchored by drum & bass, house and international electronic acts."
+    }
+  },
+  {
+    "id": "splore-festival-auckland-nouvelle-zelande",
+    "nom": "Splore Festival",
+    "type": "festival",
+    "paysCode": "NZ",
+    "ville": {
+      "fr": "Tapapakanga Regional Park (Auckland)",
+      "en": "Tapapakanga Regional Park (Auckland)"
+    },
+    "latitude": -37.0014,
+    "longitude": 175.2917,
+    "capacite": 8000,
+    "annee": 1998,
+    "mois": {
+      "fr": "Février",
+      "en": "February"
+    },
+    "styles": [
+      "House",
+      "Disco",
+      "Drum & Bass",
+      "Downtempo"
+    ],
+    "site": "https://splore.net",
+    "description": {
+      "fr": "Festival boutique et artistique pionnier de Nouvelle-Zélande sur une plage du parc régional de Tapapakanga, mêlant électro, house, disco et arts visuels.",
+      "en": "Pioneering New Zealand boutique beach festival at Tapapakanga Regional Park blending electronic music, house, disco and visual arts."
+    }
+  },
+  {
+    "id": "moga-essaouira-maroc",
+    "nom": "MOGA Festival Essaouira",
+    "type": "festival",
+    "paysCode": "MA",
+    "ville": {
+      "fr": "Essaouira",
+      "en": "Essaouira"
+    },
+    "latitude": 31.5085,
+    "longitude": -9.7595,
+    "capacite": 12000,
+    "annee": 2016,
+    "mois": {
+      "fr": "Octobre",
+      "en": "October"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Afro House",
+      "Minimal"
+    ],
+    "site": "https://mogafestival.com",
+    "description": {
+      "fr": "Festival boutique de musique électronique et de culture nomade à Essaouira, croisant house, techno et patrimoine gnaoua sur la côte atlantique marocaine.",
+      "en": "Boutique electronic music and nomadic culture festival in Essaouira, fusing house, techno and Gnawa heritage on Morocco’s Atlantic coast."
+    }
+  },
+  {
+    "id": "zamna-egypt-sharm-el-sheikh-egypte",
+    "nom": "Zamna Egypt",
+    "type": "festival",
+    "paysCode": "EG",
+    "ville": {
+      "fr": "Sharm El-Sheikh (Sinaï)",
+      "en": "Sharm El-Sheikh (Sinai)"
+    },
+    "latitude": 27.9158,
+    "longitude": 34.33,
+    "capacite": 10000,
+    "annee": 2024,
+    "mois": {
+      "fr": "Novembre",
+      "en": "November"
+    },
+    "styles": [
+      "Melodic Techno",
+      "Afro House",
+      "House",
+      "Techno"
+    ],
+    "site": "https://zamnafestival.com",
+    "description": {
+      "fr": "Édition égyptienne du festival Zamna dans les amphithéâtres naturels de grès du désert du Sinaï, consacrée à la melodic techno et à l’afro house.",
+      "en": "Egyptian edition of Zamna set inside natural sandstone desert canyons in South Sinai, dedicated to melodic techno and afro house."
+    }
+  },
+  {
+    "id": "nomad-man-festival-tunisie",
+    "nom": "Nōmad Man Festival",
+    "type": "festival",
+    "paysCode": "TN",
+    "ville": {
+      "fr": "Tozeur & Sud tunisien",
+      "en": "Tozeur & Southern Tunisia"
+    },
+    "latitude": 33.9197,
+    "longitude": 8.1335,
+    "capacite": 3000,
+    "annee": 2022,
+    "mois": {
+      "fr": "Novembre",
+      "en": "November"
+    },
+    "styles": [
+      "Organic House",
+      "Melodic Techno",
+      "Minimal",
+      "Deep House"
+    ],
+    "site": "https://ra.co",
+    "description": {
+      "fr": "Rassemblement électronique underground dans les paysages désertiques de Tunisie réunissant collectifs nord-africains et sélecteurs internationaux.",
+      "en": "Underground electronic gathering in Tunisia’s desert landscapes uniting North African collectives and international selectors."
+    }
+  },
+  {
+    "id": "afrikaburn-tankwa-karoo-afrique-du-sud",
+    "nom": "AfrikaBurn",
+    "type": "festival",
+    "paysCode": "ZA",
+    "ville": {
+      "fr": "Tankwa Karoo (Cap-du-Nord)",
+      "en": "Tankwa Karoo (Northern Cape)"
+    },
+    "latitude": -32.2569,
+    "longitude": 19.7547,
+    "capacite": 12000,
+    "annee": 2007,
+    "mois": {
+      "fr": "Avril",
+      "en": "April"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Psytrance",
+      "Afro House"
+    ],
+    "site": "https://afrikaburn.org",
+    "description": {
+      "fr": "Grand rassemblement régional officiel de Burning Man dans le désert du Tankwa Karoo, réputé pour ses sound camps électro, house, techno et psytrance.",
+      "en": "Official Burning Man regional event in the Tankwa Karoo desert, renowned for its monumental art installations and electronic sound camps."
+    }
+  },
+  {
+    "id": "meidum-robertson-afrique-du-sud",
+    "nom": "Meidum Festival",
+    "type": "festival",
+    "paysCode": "ZA",
+    "ville": {
+      "fr": "Robertson (Cap-Occidental)",
+      "en": "Robertson (Western Cape)"
+    },
+    "latitude": -33.8034,
+    "longitude": 19.8853,
+    "capacite": 3000,
+    "annee": 2022,
+    "mois": {
+      "fr": "Novembre",
+      "en": "November"
+    },
+    "styles": [
+      "House",
+      "Disco",
+      "Techno",
+      "Afro House"
+    ],
+    "site": "https://meidum.co.za",
+    "description": {
+      "fr": "Festival boutique de trois jours dans les montagnes du Langeberg en Afrique du Sud autour d’une scène pyramide monumentale dédiée à la house et à la techno.",
+      "en": "Three-day boutique gathering in South Africa’s Langeberg Mountains centered on a monumental pyramid stage for house, disco and techno."
+    }
+  },
+  {
+    "id": "honcho-campout-pennsylvanie-etats-unis",
+    "nom": "Honcho Campout",
+    "type": "festival",
+    "paysCode": "US",
+    "ville": {
+      "fr": "Artemas (Pennsylvanie)",
+      "en": "Artemas (Pennsylvania)"
+    },
+    "latitude": 39.7784,
+    "longitude": -78.4192,
+    "capacite": 1500,
+    "annee": 2014,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://honchocampout.com",
+    "description": {
+      "fr": "Festival queer underground culte de la côte Est américaine fondé par le collectif de Pittsburgh Honcho dans la campagne de Pennsylvanie.",
+      "en": "Cult East Coast queer underground house and techno campout founded by Pittsburgh collective Honcho in rural Pennsylvania."
+    }
+  },
+  {
+    "id": "dripping-new-jersey-etats-unis",
+    "nom": "Dripping",
+    "type": "festival",
+    "paysCode": "US",
+    "ville": {
+      "fr": "New Jersey (Région de New York)",
+      "en": "New Jersey (New York Area)"
+    },
+    "latitude": 41.0534,
+    "longitude": -74.6612,
+    "capacite": 1500,
+    "annee": 2021,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "styles": [
+      "Techno",
+      "Electro",
+      "Ambient",
+      "Experimental"
+    ],
+    "site": "https://dripping.nyc",
+    "description": {
+      "fr": "Festival underground de camping porté par la scène avant-gardiste new-yorkaise (The Lot Radio, Nowadays), dédié à la techno, à l’électro et à l’ambient.",
+      "en": "Underground camping festival curated by New York’s forward-thinking club community, dedicated to techno, electro and ambient."
+    }
+  },
+  {
+    "id": "zamna-tulum-mexique",
+    "prochaineEdition": {"debut": "2026-12-31", "fin": "2027-01-10", "source": "https://magneticmag.com/2026/09/zamna-tulum-2027-dates-multipass-tickets/"},
+    "nom": "Zamna Tulum",
+    "type": "festival",
+    "paysCode": "MX",
+    "ville": {
+      "fr": "Tulum (Quintana Roo)",
+      "en": "Tulum (Quintana Roo)"
+    },
+    "latitude": 20.2114,
+    "longitude": -87.4654,
+    "capacite": 15000,
+    "annee": 2017,
+    "mois": {
+      "fr": "Janvier",
+      "en": "January"
+    },
+    "styles": [
+      "Melodic Techno",
+      "House",
+      "Afro House",
+      "Techno"
+    ],
+    "site": "https://zamnafestival.com",
+    "description": {
+      "fr": "Rendez-vous hivernal mondial de la jungle de Tulum accueillant chaque janvier Afterlife, Keinemusik, Circoloco et les plus grands labels électro autour d’un cénote.",
+      "en": "Global winter electronic music season in Tulum’s jungle hosting Afterlife, Keinemusik, Circoloco and top international showcases around a cenote."
+    }
+  },
+  {
+    "id": "axe-ceremonia-mexico-mexique",
+    "nom": "AXE Ceremonia",
+    "type": "festival",
+    "paysCode": "MX",
+    "ville": {
+      "fr": "Mexico (Parque Bicentenario)",
+      "en": "Mexico City (Parque Bicentenario)"
+    },
+    "latitude": 19.4675,
+    "longitude": -99.1931,
+    "capacite": 45000,
+    "annee": 2013,
+    "mois": {
+      "fr": "Avril",
+      "en": "April"
+    },
+    "styles": [
+      "Electronic",
+      "Club",
+      "Techno",
+      "House"
+    ],
+    "site": "https://axeceremonia.com",
+    "description": {
+      "fr": "Grand festival avant-gardiste de Mexico doté de scènes club et électroniques majeures réunissant têtes d’affiche mondiales et collectifs latinos comme NAAFI.",
+      "en": "Forward-thinking Mexico City festival featuring major club and electronic stages alongside global headliners and Latin underground collectives like NAAFI."
+    }
+  },
+  {
+    "id": "storyland-carthagene-colombie",
+    "nom": "Storyland Festival",
+    "type": "festival",
+    "paysCode": "CO",
+    "ville": {
+      "fr": "Carthagène & Santa Marta",
+      "en": "Cartagena & Santa Marta"
+    },
+    "latitude": 10.391,
+    "longitude": -75.4794,
+    "capacite": 20000,
+    "annee": 2013,
+    "mois": {
+      "fr": "Janvier",
+      "en": "January"
+    },
+    "styles": [
+      "Tech House",
+      "Techno",
+      "House",
+      "EDM"
+    ],
+    "site": "https://storyland.com.co",
+    "description": {
+      "fr": "Plus grand festival de musique électronique de la côte caraïbe colombienne, animant chaque mois de janvier les plages de Carthagène et Santa Marta.",
+      "en": "Colombia’s largest Caribbean electronic music festival, bringing international tech house, techno and dance headliners to Cartagena and Santa Marta each January."
+    }
+  },
+  {
+    "id": "paradigma-festival-chili",
+    "nom": "Paradigma Festival",
+    "type": "festival",
+    "paysCode": "CL",
+    "ville": {
+      "fr": "Valparaíso & Vallée centrale",
+      "en": "Valparaíso & Central Valley"
+    },
+    "latitude": -33.0472,
+    "longitude": -71.6127,
+    "capacite": 4000,
+    "annee": 2016,
+    "mois": {
+      "fr": "Février",
+      "en": "February"
+    },
+    "styles": [
+      "Psytrance",
+      "Progressive Psytrance",
+      "Goa Trance",
+      "Psybient"
+    ],
+    "site": "https://paradigmafestival.cl",
+    "description": {
+      "fr": "Rassemblement psytrance et psychédélique majeur du Chili déployé en pleine nature au cœur de l’été austral.",
+      "en": "Chile’s flagship outdoor psytrance and psychedelic gathering staged in nature during the Southern Hemisphere summer."
+    }
+  },
+  {
+    "id": "resistance-peru-lima-perou",
+    "nom": "RESISTANCE Peru",
+    "type": "festival",
+    "paysCode": "PE",
+    "ville": {
+      "fr": "Lima",
+      "en": "Lima"
+    },
+    "latitude": -12.0464,
+    "longitude": -77.0428,
+    "capacite": 15000,
+    "annee": 2016,
+    "mois": {
+      "fr": "Octobre",
+      "en": "October"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Tech House",
+      "Melodic Techno"
+    ],
+    "site": "https://resistancemusic.com",
+    "description": {
+      "fr": "Édition péruvienne du concept techno et house RESISTANCE à Lima, principal rendez-vous club d’envergure du Pérou.",
+      "en": "Peruvian edition of Ultra’s underground techno and house concept RESISTANCE in Lima, Peru’s largest dedicated club music event."
+    }
+  },
+  {
+    "id": "summerburst-goteborg-suede",
+    "nom": "Summerburst",
+    "type": "festival",
+    "paysCode": "SE",
+    "ville": {
+      "fr": "Göteborg (Ullevi)",
+      "en": "Gothenburg (Ullevi)"
+    },
+    "latitude": 57.7058,
+    "longitude": 11.9875,
+    "capacite": 40000,
+    "annee": 2011,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "styles": [
+      "House",
+      "EDM",
+      "Techno",
+      "Progressive House"
+    ],
+    "site": "https://summerburst.se",
+    "description": {
+      "fr": "Plus grand festival de musique électronique de Suède au stade Ullevi de Göteborg, vitrine historique de la house scandinave et internationale.",
+      "en": "Sweden’s largest electronic music festival at Gothenburg’s Ullevi stadium, a showcase for Scandinavian and international house and dance."
+    }
+  },
+  {
+    "id": "oslo-world-oslo-norvege",
+    "nom": "Oslo World",
+    "type": "festival",
+    "paysCode": "NO",
+    "ville": {
+      "fr": "Oslo",
+      "en": "Oslo"
+    },
+    "latitude": 59.9139,
+    "longitude": 10.7522,
+    "capacite": 15000,
+    "annee": 1994,
+    "mois": {
+      "fr": "Novembre",
+      "en": "November"
+    },
+    "styles": [
+      "Electronic",
+      "Afro House",
+      "Club",
+      "Experimental"
+    ],
+    "site": "https://osloworld.no",
+    "description": {
+      "fr": "Festival international d’Oslo célébré pour ses nuits club électroniques mettant en lumière les scènes globales d’Afrique, du Moyen-Orient et d’Amérique latine.",
+      "en": "International Oslo festival renowned for its late-night club program spotlighting electronic scenes from Africa, the Middle East and Latin America."
+    }
+  },
+  {
+    "id": "rainbow-spirit-australie",
+    "nom": "Rainbow Spirit Festival (ex Rainbow Serpent)",
+    "type": "festival",
+    "paysCode": "AU",
+    "ville": {
+      "fr": "Glenaroua (Victoria)",
+      "en": "Glenaroua (Victoria)"
+    },
+    "latitude": -37.12,
+    "longitude": 145.03,
+    "capacite": 12000,
+    "annee": 1998,
+    "mois": {
+      "fr": "Mars",
+      "en": "March"
+    },
+    "prochaineEdition": {
+      "debut": "2027-03-05",
+      "fin": "2027-03-08",
+      "source": "https://www.technoairlines.com/festival/rainbow-spirit-festival-glenaroua-vic-australia-2027"
+    },
+    "styles": [
+      "Psy",
+      "Minimal",
+      "Progressive Trance",
+      "Techno"
+    ],
+    "site": "https://rainbowspirit.net",
+    "description": {
+      "fr": "Le grand rassemblement électronique de Victoria, né en 1998 sous le nom de Rainbow Serpent, rebaptisé Rainbow Spirit et revenu en 2026 après six ans d'absence ; psytrance, minimal et techno sur plusieurs scènes en plein air.",
+      "en": "Victoria's great electronic gathering, born in 1998 as Rainbow Serpent, renamed Rainbow Spirit and back in 2026 after a six-year break; psytrance, minimal and techno across several open-air stages."
+    }
+  },
+  {
+    "id": "field-maneuvers-royaume-uni",
+    "nom": "Field Maneuvers",
+    "type": "festival",
+    "paysCode": "GB",
+    "ville": {
+      "fr": "Norfolk (site secret)",
+      "en": "Norfolk (secret site)"
+    },
+    "latitude": 52.7,
+    "longitude": 1.1,
+    "capacite": 2000,
+    "annee": 2014,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-20",
+      "fin": "2027-08-22",
+      "source": "https://www.technoairlines.com/festival/field-maneuvers-norfolk-united-kingdom-2027"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Electro",
+      "Jungle",
+      "Ambient"
+    ],
+    "site": "https://fieldmaneuvers.com",
+    "description": {
+      "fr": "Petit festival de quelques milliers de personnes sur un site tenu secret du Norfolk, depuis 2014 : house, techno, electro, jungle et une scène ambient très soignée, sans têtes d'affiche commerciales.",
+      "en": "Small festival of a few thousand people on a secret Norfolk site since 2014: house, techno, electro, jungle and a carefully curated ambient stage, with no commercial headliners."
+    }
+  },
+  {
+    "id": "meakusma-belgique",
+    "nom": "Meakusma Festival",
+    "type": "festival",
+    "paysCode": "BE",
+    "ville": {
+      "fr": "Eupen",
+      "en": "Eupen"
+    },
+    "latitude": 50.63,
+    "longitude": 6.03,
+    "capacite": 2000,
+    "annee": 2004,
+    "mois": {
+      "fr": "Septembre",
+      "en": "September"
+    },
+    "styles": [
+      "Experimental",
+      "Dub",
+      "Techno",
+      "Ambient"
+    ],
+    "site": "https://www.meakusma-festival.be",
+    "description": {
+      "fr": "Festival de musiques électroniques aventureuses à Eupen, dans l'Est germanophone de la Belgique, autour de l'Alter Schlachthof : plus de 140 artistes en 2026 entre dub, techno, ambient et expérimental.",
+      "en": "Adventurous electronic music festival in Eupen, in Belgium's German-speaking east, around the Alter Schlachthof: more than 140 acts in 2026 across dub, techno, ambient and experimental music."
+    }
+  },
+  {
+    "id": "toffler-festival-pays-bas",
+    "nom": "Toffler Festival",
+    "type": "festival",
+    "paysCode": "NL",
+    "ville": {
+      "fr": "Rotterdam (Roel Langerakpark)",
+      "en": "Rotterdam (Roel Langerakpark)"
+    },
+    "latitude": 51.9447,
+    "longitude": 4.4365,
+    "capacite": 5000,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-29",
+      "fin": "2027-05-29",
+      "source": "https://www.technoairlines.com/festival/toffler-festival-rotterdam-netherlands-2027"
+    },
+    "styles": [
+      "House",
+      "Techno"
+    ],
+    "site": "https://toffler.nl",
+    "description": {
+      "fr": "Le festival en plein air du club Toffler de Rotterdam, une journée de house et de techno au Roel Langerakpark à la fin mai.",
+      "en": "The open-air festival of Rotterdam's Toffler club, a day of house and techno at Roel Langerakpark at the end of May."
+    }
+  },
+  {
+    "id": "sw4-londres-royaume-uni",
+    "nom": "SW4 (South West Four)",
+    "type": "festival",
+    "paysCode": "GB",
+    "ville": {
+      "fr": "Londres (Clapham Common)",
+      "en": "London (Clapham Common)"
+    },
+    "latitude": 51.4597,
+    "longitude": -0.1497,
+    "capacite": 40000,
+    "mois": {
+      "fr": "Août (week-end férié)",
+      "en": "August (bank holiday weekend)"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Drum & Bass",
+      "Trance"
+    ],
+    "site": "https://southwestfour.com",
+    "description": {
+      "fr": "Le grand rendez-vous électronique du week-end férié d'août sur Clapham Common, au sud de Londres : house, techno, drum & bass et trance pour environ 40 000 personnes.",
+      "en": "South London's big electronic weekend on Clapham Common over the August bank holiday: house, techno, drum & bass and trance for about 40,000 people."
+    }
+  },
+  {
+    "id": "ososphere-strasbourg-france",
+    "nom": "L’Ososphère",
+    "type": "festival",
+    "paysCode": "FR",
+    "ville": {
+      "fr": "Strasbourg",
+      "en": "Strasbourg"
+    },
+    "latitude": 48.5846,
+    "longitude": 7.7348,
+    "capacite": 5000,
+    "annee": 1998,
+    "mois": {
+      "fr": "Février",
+      "en": "February"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Disco",
+      "Electronica"
+    ],
+    "site": "https://www.ososphere.org",
+    "description": {
+      "fr": "Festival strasbourgeois de musiques électroniques et d'arts numériques né en 1998 ; en 2026, ses Nuits électroniques ont transformé la gare de Strasbourg en club géant les 13 et 14 février.",
+      "en": "Strasbourg festival of electronic music and digital arts founded in 1998; in 2026 its electronic nights turned Strasbourg station into a giant club on 13 and 14 February."
+    }
+  },
+  {
+    "id": "memori-festival-france",
+    "nom": "Memòri Festival",
+    "type": "festival",
+    "paysCode": "FR",
+    "ville": {
+      "fr": "Saint-Jean-de-Laur (Lot)",
+      "en": "Saint-Jean-de-Laur (Lot)"
+    },
+    "latitude": 44.42,
+    "longitude": 1.83,
+    "capacite": 2000,
+    "annee": 2026,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "styles": [
+      "Electronica",
+      "Ambient",
+      "Tech House",
+      "Bass"
+    ],
+    "site": "https://memori-festival.fr",
+    "description": {
+      "fr": "Nouveau festival lancé en juillet 2026 au Domaine de Gayfié, dans le Lot, limité à 2 000 personnes : musiques électroniques exploratoires, sets au bord de la piscine, scène ambient et grange transformée en club.",
+      "en": "New festival launched in July 2026 at Domaine de Gayfié in the Lot, capped at 2,000 people: exploratory electronic music, poolside sets, an ambient stage and a barn turned into a club."
+    }
+  },
+  {
+    "id": "why-not-now-brooklyn-etats-unis",
+    "nom": "Why Not Now?",
+    "type": "festival",
+    "paysCode": "US",
+    "ville": {
+      "fr": "New York (Brooklyn, Industry City)",
+      "en": "New York (Brooklyn, Industry City)"
+    },
+    "latitude": 40.6556,
+    "longitude": -74.0076,
+    "capacite": 5000,
+    "annee": 2026,
+    "mois": {
+      "fr": "Mai",
+      "en": "May"
+    },
+    "styles": [
+      "House",
+      "Tech House",
+      "Drum & Bass",
+      "UK Garage"
+    ],
+    "site": "https://whynotnowfest.com",
+    "description": {
+      "fr": "Nouveau festival électronique de Brooklyn lancé les 23 et 24 mai 2026 dans les cours en plein air d'Industry City : house, tech house, drum & bass et UK garage.",
+      "en": "New Brooklyn electronic festival launched on 23 and 24 May 2026 in the open-air courtyards of Industry City: house, tech house, drum & bass and UK garage."
+    }
+  },
+  {
+    "id": "starlight-gizeh-egypte",
+    "nom": "Starlight Festival",
+    "type": "festival",
+    "paysCode": "EG",
+    "ville": {
+      "fr": "Gizeh (pyramides)",
+      "en": "Giza (pyramids)"
+    },
+    "latitude": 29.9792,
+    "longitude": 31.1342,
+    "capacite": 10000,
+    "annee": 2026,
+    "mois": {
+      "fr": "Octobre",
+      "en": "October"
+    },
+    "styles": [
+      "Techno",
+      "Melodic Techno",
+      "House"
+    ],
+    "site": "https://starlight-festival.org",
+    "description": {
+      "fr": "Nouveau festival lancé en octobre 2026 au pied des pyramides de Gizeh par l'équipe d'EXIT, avec plus de cinq scènes : techno, melodic techno et house.",
+      "en": "New festival launched in October 2026 at the foot of the Giza pyramids by the EXIT team, with more than five stages: techno, melodic techno and house."
+    }
+  },
+  {
+    "id": "tomorrowland-thailande",
+    "nom": "Tomorrowland Thailand",
+    "type": "festival",
+    "paysCode": "TH",
+    "ville": {
+      "fr": "Pattaya (Wisdom Valley)",
+      "en": "Pattaya (Wisdom Valley)"
+    },
+    "latitude": 12.93,
+    "longitude": 100.98,
+    "capacite": 50000,
+    "annee": 2026,
+    "mois": {
+      "fr": "Décembre",
+      "en": "December"
+    },
+    "prochaineEdition": {
+      "debut": "2026-12-11",
+      "fin": "2026-12-13",
+      "source": "https://www.tatnews.org/2026/02/tat-announces-tomorrowland-thailand-full-scale-asian-debut-in-december-2026/"
+    },
+    "styles": [
+      "EDM",
+      "Big Room",
+      "Techno",
+      "House"
+    ],
+    "site": "https://www.tomorrowland.com",
+    "description": {
+      "fr": "Première édition asiatique complète de Tomorrowland, à Wisdom Valley près de Pattaya, annoncée pour plus de 50 000 festivaliers et prévue pour cinq ans en Thaïlande.",
+      "en": "Tomorrowland's first full Asian edition, at Wisdom Valley near Pattaya, announced for more than 50,000 ravers and planned for five years in Thailand."
+    }
+  },
+  {
+    "id": "lost-paradise-australie",
+    "nom": "Lost Paradise",
+    "type": "festival",
+    "paysCode": "AU",
+    "ville": {
+      "fr": "Glenworth Valley (Nouvelle-Galles du Sud)",
+      "en": "Glenworth Valley (New South Wales)"
+    },
+    "latitude": -33.4,
+    "longitude": 151.19,
+    "capacite": 10000,
+    "mois": {
+      "fr": "Décembre - Janvier (Nouvel An)",
+      "en": "December - January (New Year)"
+    },
+    "prochaineEdition": {
+      "debut": "2026-12-28",
+      "fin": "2027-01-01",
+      "source": "https://www.technoairlines.com/festival/lost-paradise-glenworth-valley-australia-2026"
+    },
+    "styles": [
+      "Techno",
+      "House",
+      "Bass"
+    ],
+    "site": "https://lostparadise.com.au",
+    "description": {
+      "fr": "Festival du Nouvel An dans la vallée de Glenworth, au nord de Sydney, à sa douzième édition en 2026 : une programmation très club, entre techno, house et bass.",
+      "en": "New Year festival in Glenworth Valley north of Sydney, at its twelfth edition in 2026: a club-heavy line-up across techno, house and bass."
+    }
+  },
+  {
+    "id": "lost-in-dreams-abbotsford-canada",
+    "nom": "Lost In Dreams Vancouver",
+    "type": "festival",
+    "paysCode": "CA",
+    "ville": {
+      "fr": "Abbotsford (Tradex)",
+      "en": "Abbotsford (Tradex)"
+    },
+    "latitude": 49.03,
+    "longitude": -122.36,
+    "capacite": 10000,
+    "annee": 2026,
+    "mois": {
+      "fr": "Mai (week-end long)",
+      "en": "May (long weekend)"
+    },
+    "styles": [
+      "Bass",
+      "Melodic Techno",
+      "EDM"
+    ],
+    "site": "https://lostindreams.co/vancouver",
+    "description": {
+      "fr": "Première édition hors des États-Unis du festival Lost In Dreams d'Insomniac, au Tradex d'Abbotsford près de Vancouver en 2026 : bass mélodique et électronique vocale.",
+      "en": "Insomniac's Lost In Dreams festival in its first edition outside the United States, at Tradex in Abbotsford near Vancouver in 2026: melodic bass and vocal electronic music."
+    }
+  },
+  {
+    "id": "shifted-festival-allemagne",
+    "nom": "Shifted Festival",
+    "type": "festival",
+    "paysCode": "DE",
+    "ville": {
+      "fr": "Brandebourg (Secret Forest)",
+      "en": "Brandenburg (Secret Forest)"
+    },
+    "latitude": 51.98,
+    "longitude": 12.98,
+    "capacite": 5000,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-05",
+      "fin": "2027-08-08",
+      "source": "https://www.technoairlines.com/festival/shifted-festival-berlin-secret-forest-germany-2027"
+    },
+    "styles": [
+      "Trance",
+      "Hard Groove",
+      "Hard Techno"
+    ],
+    "site": "https://www.shifted-festival.com",
+    "description": {
+      "fr": "Festival en forêt au cœur du Brandebourg, à environ 85 km de Berlin : trance, groove et hard techno sur quatre jours au début août.",
+      "en": "Forest festival in the heart of Brandenburg, about 85 km from Berlin: trance, groove and hard techno over four days in early August."
+    }
+  },
+  {
+    "id": "aura-festival-sofia-bulgarie",
+    "nom": "AURA Festival",
+    "type": "festival",
+    "paysCode": "BG",
+    "ville": {
+      "fr": "Sofia (Airport Park)",
+      "en": "Sofia (Airport Park)"
+    },
+    "latitude": 42.68,
+    "longitude": 23.41,
+    "capacite": 10000,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "styles": [
+      "Melodic Techno",
+      "Progressive House",
+      "Techno",
+      "Trance"
+    ],
+    "site": "https://aurafestival.bg",
+    "description": {
+      "fr": "Festival électronique de Sofia installé en 2026 au Sofia Airport Park, trois nuits de 18 h à 6 h entre melodic, progressive et techno.",
+      "en": "Sofia electronic festival that moved to Sofia Airport Park in 2026, three nights from 6 pm to 6 am across melodic, progressive and techno."
     }
   }
 ];

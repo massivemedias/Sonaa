@@ -37,11 +37,9 @@ import { ZONES } from './zones.ts';
 /* La table des sources et la consigne de traduction vivent dans src/, avec
    leurs tests : une copie ici aurait derive des la premiere source ajoutee. */
 import { SOURCES } from '../../src/data/news-sources.ts';
-/* Le lecteur de la reponse d'AudD vit dans src/, avec son test : voir
-   src/reconnaitre/audd.ts. Une copie ici aurait diverge. */
-import { lireReponseAudd } from '../../src/reconnaitre/audd.ts';
 import { soirees, toutesLesSoirees } from './agenda.ts';
 import { lireDemande, situer } from './lieux.ts';
+import * as billetterie from './billetterie.ts';
 import { confirmer as confirmerMise, demande as demanderMise, devis as devisMise } from './mise-en-avant.ts';
 import { PasConfigure, chercher as chercherSoundcloud, connexion as connexionSoundcloud, deconnexion as deconnexionSoundcloud, flux as fluxSoundcloud, mesMorceaux, morceauxMm, piece as pieceSoundcloud, rappel as rappelSoundcloud, seance as seanceSoundcloud } from './soundcloud.ts';
 import { jourEtHeure, lireLaPage, lireLeLienSeul, sourceDuLien, texteNu } from '../../src/lib/lire-soiree.ts';
@@ -64,11 +62,6 @@ interface Env {
   readonly EMAIL?: { send: (m: { to: string; from: { email: string; name: string }; replyTo?: string; subject: string; text: string; html?: string }) => Promise<unknown> };
   /** Le secret que la base presente pour avoir le droit de faire ecrire un
       courriel, pose par `wrangler secret put NOTIFIER_SECRET`. */
-  /* LA CLE D'AUDD, POUR LA RECONNAISSANCE DE MORCEAU. Facultative : sans
-     elle la route repond 503 et la page masque la partie morceau. La
-     reconnaissance de STYLE, elle, tourne dans le navigateur et ne depend
-     d'aucune cle. Voir src/reconnaitre/. */
-  AUDD_API_KEY?: string;
   readonly NOTIFIER_SECRET?: string;
   /* LE SECRET DE LA CONVERSION AAC, pose par `wrangler secret put
      CONVERSION_SECRET`. Il n'ouvre que le depot et l'effacement de fichiers
@@ -86,11 +79,26 @@ interface Env {
      STATS_SECRET`. Seule son empreinte est en base (table mesure_cle) : la
      fonction mesurer n'ecrit que pour qui le presente. Voir api/mesure. */
   readonly STATS_SECRET?: string;
+  /* LE JETON GITHUB DU BOUTON REFRESH (28 novembre 2026), pose par
+     `wrangler secret put GITHUB_REFRESH_TOKEN`. Un jeton a grain fin limite
+     au depot massivemedias/Sonaa : Actions et Contents en lecture et
+     ecriture, Pull requests en lecture. Il lance refresh.yml, lit ses passes,
+     et ecrit les choix de l'onglet Nouveautes sur les branches refresh/*.
+     Absent, api/refresh repond 503. */
+  readonly GITHUB_REFRESH_TOKEN?: string;
   /* LA CLE SECRETE STRIPE DE MIKA, pour la mise en avant payante d'une
      soiree (27 octobre 2026), posee par Mika lui-meme avec `wrangler secret
      put STRIPE_SECRET_KEY`. Absente, les demandes arrivent par courriel et
      se reglent a la main. Voir mise-en-avant.ts. */
   readonly STRIPE_SECRET_KEY?: string;
+  /* LE SECRET DU WEBHOOK CONNECT DE LA BILLETTERIE (7 decembre 2026), pose
+     par `wrangler secret put STRIPE_WEBHOOK_BILLETS`. Absent, le retour du
+     navigateur suffit a payer une commande. Voir billetterie.ts. */
+  readonly STRIPE_WEBHOOK_BILLETS?: string;
+  /* L'IDENTIFIANT PUBLIC DE LA PLATEFORME CONNECT (ca_...), dans
+     wrangler.toml : il sert a brancher un compte Stripe qui existe deja
+     (OAuth). Vide, le bouton reste cache. Voir billetterie.ts. */
+  readonly STRIPE_CONNECT_CLIENT_ID?: string;
   /* L'APPLICATION SOUNDCLOUD DE MIKA, pour les Decks de mauditemachine.com,
      posee par `wrangler secret put SOUNDCLOUD_CLIENT_ID` et
      `SOUNDCLOUD_CLIENT_SECRET`. Absente, les routes api/soundcloud repondent
@@ -383,111 +391,6 @@ const CACHE_AGENDA = {
   'cache-control': 'public, max-age=300, stale-while-revalidate=3600',
 };
 
-/* CE QU'AUDD DIT QUAND IL NE REND PAS DE MORCEAU. Trois formes, lues sur
-   ses reponses : `status: "error"` avec `error.error_code` et
-   `error.error_message` (jeton refuse, quota, fichier illisible) ;
-   `status: "success"` avec `result: null` (rien reconnu) ; un `result`
-   sans artiste ni titre. Le code d'erreur et son message sont ceux d'AudD,
-   ils ne portent rien de secret, et ils sont exactement ce qu'il faut lire
-   pour savoir si le probleme est chez nous ou chez lui. */
-interface MorceauAudd {
-  readonly artiste: string;
-  readonly titre: string;
-  readonly album: string | null;
-  readonly pochette: string | null;
-  readonly liens: readonly { readonly nom: string; readonly url: string }[];
-  readonly label: string | null;
-  readonly annee: number | null;
-  readonly duree: number | null;
-  readonly position: string | null;
-  readonly styles: readonly string[];
-  readonly sourceStyles?: string | null;
-}
-
-/* DEEZER COMPLETE CE QU'AUDD NE DIT PAS : la pochette, le label, l'annee.
-   Discogs aurait donne les styles de la sortie, mais il refuse les adresses
-   de Cloudflare (voir wrangler.toml) ; Deezer, lui, repond sans cle. Une
-   recherche par artiste et titre, la premiere reponse, puis la fiche de
-   l'album pour le label. Si Deezer ne sait pas, le morceau part tel quel. */
-async function completerParDeezer(m: MorceauAudd): Promise<MorceauAudd> {
-  try {
-    /* DEUX RECHERCHES : la stricte, par champs, puis la libre. Mesure le 27
-       septembre 2026 : « Pardon Moi » n'est trouve que par la seconde. */
-    type Reponse = { data?: { duration?: number; album?: { id?: number; cover_big?: string } }[] };
-    const chercher = async (q: string): Promise<Reponse> =>
-      (await (await fetch(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=1`)).json()) as Reponse;
-    let piste = (await chercher(`artist:"${m.artiste}" track:"${m.titre}"`)).data?.[0];
-    if (!piste?.album?.id) piste = (await chercher(`${m.artiste} ${m.titre}`)).data?.[0];
-    if (!piste?.album?.id) return m;
-    const album = (await (await fetch(`https://api.deezer.com/album/${piste.album.id}`)).json()) as {
-      label?: string;
-      release_date?: string;
-      cover_big?: string;
-    };
-    const annee = Number.parseInt((album.release_date ?? '').slice(0, 4), 10);
-    return {
-      ...m,
-      pochette: m.pochette ?? piste.album.cover_big ?? album.cover_big ?? null,
-      label: m.label ?? (album.label?.trim() || null),
-      annee: m.annee ?? (Number.isFinite(annee) && annee > 1800 ? annee : null),
-      duree: m.duree ?? (typeof piste.duration === 'number' && piste.duration > 0 ? piste.duration : null),
-    };
-  } catch {
-    return m;
-  }
-}
-
-/* BANDCAMP DONNE LE LIEN VERS LA PISTE. Mika, le 27 septembre 2026 : « un
-   lien vers la track sur Bandcamp quand ca existe ». La recherche publique
-   rend la piste avec son adresse quand le titre et l'artiste concordent.
-   Beatport, lui, est derriere un mur anti-robot : pas de lien tant qu'il
-   n'a pas d'API ouverte. */
-const journalReco: string[] = [];
-async function completerParBandcamp(m: MorceauAudd): Promise<MorceauAudd> {
-  try {
-    const r = await fetch('https://bandcamp.com/api/bcsearch_public_api/1/autocomplete_elastic', {
-      method: 'POST',
-      headers: { 'user-agent': AGENT_DISCOGS, 'content-type': 'application/json' },
-      body: JSON.stringify({ search_text: `${m.artiste} ${m.titre}`, search_filter: 't', full_page: false, fan_id: null }),
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!r.ok) {
-      journalReco.push(`bandcamp recherche ${r.status}`);
-      return m;
-    }
-    const j = (await r.json()) as { auto?: { results?: { type?: string; name?: string; band_name?: string; item_url_path?: string }[] } };
-    const titre = aplatirNom(m.titre);
-    const artiste = aplatirNom(m.artiste);
-    const piste = (j.auto?.results ?? []).find(
-      (x) => x.type === 't' && typeof x.item_url_path === 'string' && aplatirNom(x.name ?? '').includes(titre) && (aplatirNom(x.band_name ?? '') === artiste || aplatirNom(x.name ?? '').includes(artiste))
-    );
-    if (!piste?.item_url_path) {
-      journalReco.push(`bandcamp : ${j.auto?.results?.length ?? 0} resultat(s), aucun ne correspond`);
-      return m;
-    }
-    const liens = [...m.liens, { nom: 'Bandcamp', url: piste.item_url_path }];
-    /* LA PAGE DE LA PISTE N'EST PAS LUE. Elle porte les etiquettes de
-       l'artiste et la duree, mais Bandcamp repond aux adresses de
-       Cloudflare par sa page de controle anti-robot, 3 Ko sans une
-       etiquette, quel que soit l'agent. Mesure le 27 septembre 2026 avec
-       le journal (?journal=1). Le lien, lui, vient de l'API et tient. */
-    journalReco.push('bandcamp : piste trouvee');
-    return { ...m, liens };
-  } catch {
-    return m;
-  }
-}
-
-function raisonDAudd(brut: Record<string, unknown>): string {
-  if (brut['status'] !== 'success') {
-    const err = (typeof brut['error'] === 'object' && brut['error'] !== null ? brut['error'] : {}) as Record<string, unknown>;
-    const code = err['error_code'] !== undefined ? String(err['error_code']) : '?';
-    const message = typeof err['error_message'] === 'string' ? err['error_message'] : String(brut['status'] ?? 'inconnu');
-    return `audd ${code} : ${message}`;
-  }
-  return brut['result'] === null || brut['result'] === undefined ? 'aucun resultat' : 'reponse incomplete';
-}
-
 const refus = (req: Request, env: Env, code: number, message: string): Response =>
   new Response(JSON.stringify({ erreur: message }), {
     status: code,
@@ -769,6 +672,21 @@ function evenementDeMesure(e: unknown, commun: Record<string, string | null>): R
   return [];
 }
 
+/* UN ENCART AFFICHE OU CLIQUE (ADR-128). Rien du visiteur ne part avec :
+   ni empreinte, ni pays, seulement l'encart, sa place et le geste. */
+function evenementDEncart(e: unknown): Record<string, string>[] {
+  if (!e || typeof e !== 'object') return [];
+  const x = e as Record<string, unknown>;
+  if (x['type'] !== 'encart') return [];
+  const encart = texteBorne(x['encart'], 40);
+  const emplacement = x['emplacement'];
+  const action = x['action'];
+  if (!encart || !/^[a-z0-9-]+$/.test(encart)) return [];
+  if (emplacement !== 'accueil' && emplacement !== 'cours' && emplacement !== 'marque' && emplacement !== 'calendrier') return [];
+  if (action !== 'affichage' && action !== 'clic') return [];
+  return [{ encart, emplacement, action }];
+}
+
 /* --- Le service ----------------------------------------------------------- */
 
 export default {
@@ -815,6 +733,69 @@ export default {
       return new Response(JSON.stringify(r.corps), { status: r.statut, headers: entetes(req, env, { 'content-type': 'application/json' }) });
     }
 
+    /* LA BILLETTERIE : voir billetterie.ts et ADR-129. Le webhook vient de
+       Stripe, sans origine ; tout le reste vient de sonaa.ca. */
+    if (chemin.startsWith('api/billetterie/') && req.method !== 'OPTIONS') {
+      const route = chemin.slice('api/billetterie/'.length);
+      const repondre = (r: billetterie.Reponse | null): Response => {
+        if (!r) return refus(req, env, 404, 'route inconnue');
+        const brut = r.type ? String(r.corps) : JSON.stringify(r.corps);
+        return new Response(brut, { status: r.statut, headers: entetes(req, env, { 'content-type': r.type ?? 'application/json', 'cache-control': 'no-store' }) });
+      };
+      if (req.method === 'POST' && route === 'webhook') return repondre(await billetterie.webhook(env, ctx, req));
+      /* Le retour de Stripe apres l'autorisation d'un compte existant : une
+         navigation du navigateur, sans origine. L'etat signe dit pour qui. */
+      if (req.method === 'GET' && route === 'stripe/retour') return Response.redirect(await billetterie.retourStripe(env, url.searchParams.get('code'), url.searchParams.get('state'), url.searchParams.get('error')), 302);
+      if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
+      const lireCorps = async (): Promise<unknown> => {
+        try {
+          return JSON.parse(await req.text()) as unknown;
+        } catch {
+          return null;
+        }
+      };
+      const q = (k: string): string | null => url.searchParams.get(k);
+      if (req.method === 'GET' && route === 'evenement') return repondre(await billetterie.evenement(env, ctx, q('id'), q('soiree'), q('code'), q('ref')));
+      if (req.method === 'GET' && route === 'payer') return repondre(await billetterie.payer(env, ctx, q('commande')));
+      if (req.method === 'GET' && route === 'billet') return repondre(await billetterie.billet(env, q('code')));
+      if (req.method === 'POST' && route === 'billet/transferer') return repondre(await billetterie.transferer(env, ctx, await lireCorps()));
+      if (req.method === 'POST' && route === 'retrouver') return repondre(await billetterie.retrouver(env, ctx, await lireCorps(), req.headers.get('cf-connecting-ip') ?? ''));
+      if (req.method === 'POST' && route === 'attente') return repondre(await billetterie.attendre(env, await lireCorps()));
+      if (req.method === 'GET' && route === 'scan/liste') return repondre(await billetterie.listeScan(env, q('evenement'), q('cle'), q('depuis')));
+      if (req.method === 'POST' && route === 'scan') return repondre(await billetterie.scanner(env, await lireCorps()));
+      if (req.method === 'POST' && route === 'scan/annuler') return repondre(await billetterie.annulerEntree(env, await lireCorps()));
+      if (req.method === 'POST' && route === 'scan/vente') return repondre(await billetterie.ventePorte(env, await lireCorps()));
+      if (req.method === 'POST' && route === 'scan/carte') return repondre(await billetterie.venteCarte(env, await lireCorps()));
+      if (req.method === 'GET' && route === 'scan/carte') return repondre(await billetterie.etatVenteCarte(env, ctx, q('evenement'), q('cle'), q('commande')));
+      if (req.method === 'POST' && route === 'commander') return repondre(await billetterie.commander(env, ctx, await lireCorps()));
+      if (req.method === 'POST' && route === 'confirmer') return repondre(await billetterie.confirmer(env, ctx, await lireCorps()));
+      /* Le reste est a l'organisateur : il faut un compte connecte. */
+      const membre = await qui(req, env);
+      if (!membre) return refus(req, env, 401, 'connexion requise');
+      if (req.method === 'GET' && route === 'organisateur') return repondre(await billetterie.organisateur(env, membre));
+      if (req.method === 'POST' && route === 'organisateur') return repondre(await billetterie.enregistrerOrganisateur(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'organisateur/connecter') return repondre(await billetterie.connecter(env, membre));
+      if (req.method === 'POST' && route === 'organisateur/existant') return repondre(await billetterie.brancherExistant(env, membre));
+      if (req.method === 'POST' && route === 'evenement') return repondre(await billetterie.enregistrerEvenement(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'evenement/cle') return repondre(await billetterie.nouvelleCle(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'evenement/annuler') return repondre(await billetterie.annulerSoiree(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'evenement/reporter') return repondre(await billetterie.reporter(env, ctx, membre, await lireCorps()));
+      if (req.method === 'GET' && route === 'export') return repondre(await billetterie.exporter(env, membre, q('evenement')));
+      if (req.method === 'GET' && route === 'commandes') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_commandes', q('evenement')));
+      if (req.method === 'GET' && route === 'attente') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_attente', q('evenement')));
+      if (req.method === 'GET' && route === 'rapport') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_rapport', q('evenement')));
+      if (req.method === 'GET' && route === 'paniers') return repondre(await billetterie.lirePourOrganisateur(env, membre, 'bil_paniers', q('evenement')));
+      if (req.method === 'POST' && route === 'commande/manuelle') return repondre(await billetterie.commandeManuelle(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/relancer') return repondre(await billetterie.relancer(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/modifier') return repondre(await billetterie.modifierCommande(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/renvoyer') return repondre(await billetterie.renvoyer(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'commande/rembourser') return repondre(await billetterie.rembourser(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'invites') return repondre(await billetterie.inviter(env, ctx, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'attente/prevenir') return repondre(await billetterie.prevenir(env, membre, await lireCorps()));
+      if (req.method === 'POST' && route === 'message') return repondre(await billetterie.message(env, ctx, membre, await lireCorps()));
+      return repondre(null);
+    }
+
     if (req.method === 'POST' && chemin === 'api/mesure') {
       const vide = new Response(null, { status: 204, headers: entetes(req, env) });
       const ua = req.headers.get('user-agent') ?? '';
@@ -837,14 +818,17 @@ export default {
         appareil: appareilDe(ua),
       };
       const evenements = liste.flatMap((e) => evenementDeMesure(e, commun));
-      if (evenements.length === 0) return vide;
-      ctx.waitUntil(
-        fetch(`${env.SUPABASE_URL}/rest/v1/rpc/mesurer`, {
+      const encarts = liste.flatMap((e) => evenementDEncart(e));
+      if (evenements.length === 0 && encarts.length === 0) return vide;
+      const cleAnon = env.SUPABASE_ANON_KEY ?? '';
+      const rpc = (fonction: string, lot: unknown[]) =>
+        fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fonction}`, {
           method: 'POST',
-          headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ secret: env.STATS_SECRET, evenements }),
-        }).then(() => undefined, () => undefined)
-      );
+          headers: { apikey: cleAnon, Authorization: `Bearer ${cleAnon}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ secret: env.STATS_SECRET, evenements: lot }),
+        }).then(() => undefined, () => undefined);
+      if (evenements.length > 0) ctx.waitUntil(rpc('mesurer', evenements));
+      if (encarts.length > 0) ctx.waitUntil(rpc('mesurer_encarts', encarts));
       return vide;
     }
 
@@ -1099,156 +1083,6 @@ export default {
       });
     }
 
-    /* ═══ RECONNAITRE UN MORCEAU ═══ POST api/reconnaitre-track
-     *
-     * Le navigateur envoie huit secondes d'audio, on les relaie a AudD, on
-     * rend cinq champs. L'audio N'EST PAS CONSERVE : il vit dans la memoire
-     * de cette requete, il n'est ecrit ni dans R2 ni dans KV, et il n'y a
-     * aucune trace a purger ensuite. C'est ce que la modale de consentement
-     * promet a l'utilisateur, et c'est verifiable ici en dix lignes.
-     *
-     * SANS CLE, 503, ET C'EST UNE REPONSE VALIDE. La reconnaissance de style
-     * tourne entierement dans le navigateur et ne depend pas de cette route ;
-     * la page masque la partie morceau et le reste fonctionne.
-     *
-     * TRENTE PAR HEURE ET PAR ADRESSE. AudD se facture a la requete : sans
-     * borne, une page laissee ouverte avec un minuteur coute un abonnement.
-     * Le compteur vit dans le meme KV que la file des artistes, sous un
-     * prefixe a lui, et expire tout seul. */
-    /* ═══ LA ROUTE REPOND AUSSI A LA QUESTION « ES-TU LA ? » ═══
-     *
-     * La page du micro doit savoir, a l'ouverture, si la reconnaissance de
-     * morceau est configuree : sans cle elle masque toute la section.
-     *
-     * ELLE LE DEMANDAIT EN POSTANT UN CORPS VIDE, et lisait le code de
-     * retour : 503 sans cle, 400 avec. Ca marchait, et ca ecrivait une
-     * erreur 400 dans la console de CHAQUE visiteur, a chaque ouverture de
-     * la page. Trace le 22 septembre 2026, apres deux rapports ou j'avais
-     * attribue ces 400 a la mauvaise page.
-     *
-     * Une question de disponibilite est une LECTURE : elle se pose en GET,
-     * et la reponse est 200 dans les deux cas. Rien n'est envoye a AudD, le
-     * compteur n'est pas touche, et plus personne ne voit d'erreur. */
-    if (req.method === 'GET' && chemin === 'api/reconnaitre-track') {
-      return new Response(JSON.stringify({ disponible: Boolean(env.AUDD_API_KEY) }), {
-        headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' }),
-      });
-    }
-
-    if (req.method === 'POST' && chemin === 'api/reconnaitre-track') {
-      if (!env.AUDD_API_KEY) return refus(req, env, 503, 'reconnaissance de morceau non configuree');
-
-      const ip = req.headers.get('cf-connecting-ip') ?? 'inconnue';
-      const heure = new Date().toISOString().slice(0, 13);
-      const cleCompteur = `reco:${ip}:${heure}`;
-      const vus = Number((await env.DEMANDES.get(cleCompteur)) ?? '0');
-      if (vus >= 30) return refus(req, env, 429, 'trop de reconnaissances cette heure-ci');
-
-      const audio = await req.arrayBuffer();
-      /* Huit secondes d'Opus pesent une centaine de kilo-octets. Quatre
-         mega-octets laissent la place a un format non compresse sans ouvrir
-         la porte a un envoi de fichier entier. */
-      if (audio.byteLength === 0) return refus(req, env, 400, 'aucun audio');
-      if (audio.byteLength > 4 * 1024 * 1024) return refus(req, env, 413, 'extrait trop long');
-
-      await env.DEMANDES.put(cleCompteur, String(vus + 1), { expirationTtl: 3900 });
-
-      const formulaire = new FormData();
-      formulaire.append('api_token', env.AUDD_API_KEY);
-      formulaire.append('return', 'apple_music,spotify');
-      formulaire.append('file', new Blob([audio]), 'extrait.webm');
-
-      /* LA RAISON D'UN « RIEN » EST RENDUE, ET C'EST LA CORRECTION DU 22
-         SEPTEMBRE 2026. La route repondait `{ morceau: null }` aussi bien
-         quand AudD n'avait pas reconnu que quand AudD refusait la cle ou le
-         quota : mesure ce jour-la avec trois extraits de morceaux publies,
-         trois fois `null`, et aucun moyen de savoir lequel des deux cas on
-         tenait. AudD dit toujours pourquoi : `status: "error"` avec un code,
-         ou `result: null`. On le rend tel quel, et la page le montre. */
-      let morceau: MorceauAudd | null = null;
-      let raison: string | null = null;
-      try {
-        const r = await fetch('https://api.audd.io/', { method: 'POST', body: formulaire });
-        if (!r.ok) throw new Error(`AudD ${r.status}`);
-        const brut = (await r.json()) as Record<string, unknown>;
-        morceau = lireReponseAudd(brut);
-        if (!morceau) raison = raisonDAudd(brut);
-        /* DEEZER COMPLETE CE QU'AUDD NE DIT PAS : pochette, label, annee.
-           Le style n'est plus cherche depuis le 8 octobre 2026 (Mika : « ca
-           sert a rien ») : ni Discogs, ni Last.fm, ni Apple. */
-        journalReco.length = 0;
-        if (morceau) morceau = await completerParDeezer(morceau);
-        if (morceau) morceau = await completerParBandcamp(morceau);
-      } catch (e) {
-        return new Response(
-          JSON.stringify({ morceau: null, raison: e instanceof Error ? e.message : String(e) }),
-          { status: 502, headers: entetes(req, env, { 'content-type': 'application/json' }) }
-        );
-      }
-
-      return new Response(
-        JSON.stringify({
-          morceau,
-          raison,
-          recu: { octets: audio.byteLength, type: req.headers.get('content-type') },
-          /* CE QUE CHAQUE SOURCE A FAIT, sur demande (?journal=1) : pour
-             comprendre un lien absent ou une etiquette manquante sans
-             rejouer la scene a l'aveugle. Rien de secret dedans. */
-          ...(url.searchParams.get('journal') === '1' ? { journal: [...journalReco] } : {}),
-        }),
-        { headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) }
-      );
-    }
-
-    /* ═══ GARDER UNE ECOUTE ═══ POST api/scan
-     *
-     * Mika, le 27 septembre 2026 : le scan nourrit les pages de style. Le
-     * navigateur envoie le morceau nomme par AudD et le genre de l'atlas que
-     * le reseau a estime ; on garde ca, et rien d'autre : ni adresse, ni
-     * position, ni identifiant. Le seuil est refait ici, la meme valeur que
-     * src/reconnaitre/scan.ts, parce qu'un client peut mentir sur le sien.
-     * L'ecriture passe par la cle de service et la fonction enregistrer_scan,
-     * qui compte les ecoutes d'un meme morceau au lieu de le dupliquer. Le
-     * statut nait « en attente » : rien ne parait avant moderation. */
-    if (req.method === 'POST' && chemin === 'api/scan') {
-      if (!env.SUPABASE_SERVICE_ROLE_KEY) return refus(req, env, 503, 'scans non configures');
-      const ip = req.headers.get('cf-connecting-ip') ?? 'inconnue';
-      const cleCompteur = `scan:${ip}:${new Date().toISOString().slice(0, 13)}`;
-      const vus = Number((await env.DEMANDES.get(cleCompteur)) ?? '0');
-      if (vus >= 20) return refus(req, env, 429, 'trop de scans cette heure-ci');
-      let corps: Record<string, unknown>;
-      try {
-        corps = (await req.json()) as Record<string, unknown>;
-      } catch {
-        return refus(req, env, 400, 'corps illisible');
-      }
-      const texte = (k: string, max: number): string | null => (typeof corps[k] === 'string' && (corps[k] as string).trim() ? (corps[k] as string).trim().slice(0, max) : null);
-      const titre = texte('titre', 200);
-      const artiste = texte('artiste', 200);
-      const genre = texte('genre_slug', 64);
-      const confiance = typeof corps['confiance'] === 'number' ? corps['confiance'] : NaN;
-      const pochette = texte('pochette_url', 500);
-      const annee = typeof corps['annee'] === 'number' && corps['annee'] > 1800 && corps['annee'] < 2100 ? Math.round(corps['annee']) : null;
-      if (!titre || !artiste || !genre || !/^[a-z0-9-]+$/.test(genre)) return refus(req, env, 400, 'titre, artiste ou genre manquant');
-      /* 0,30 : la meme valeur que SEUIL_SCAN dans src/reconnaitre/scan.ts. */
-      if (!(confiance >= 0.3 && confiance <= 1)) return refus(req, env, 400, 'confiance sous le seuil');
-      if (pochette && !/^https:\/\//.test(pochette)) return refus(req, env, 400, 'pochette non https');
-      await env.DEMANDES.put(cleCompteur, String(vus + 1), { expirationTtl: 3900 });
-      const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/enregistrer_scan`, {
-        method: 'POST',
-        headers: {
-          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({ p_titre: titre, p_artiste: artiste, p_label: texte('label', 200), p_annee: annee, p_pochette_url: pochette, p_genre_slug: genre, p_confiance: confiance }),
-      });
-      if (!r.ok) return refus(req, env, 502, `base : ${r.status}`);
-      return new Response(JSON.stringify({ enregistre: true }), {
-        headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }),
-      });
-    }
-
     if (req.method === 'GET' && chemin === 'api/ou') {
       const cf = (req as Request & { cf?: Record<string, unknown> }).cf ?? {};
       const ville = typeof cf['city'] === 'string' ? cf['city'] : null;
@@ -1473,6 +1307,126 @@ export default {
       } catch {
         return refus(req, env, 502, 'image injoignable');
       }
+    }
+
+    /* LE BOUTON REFRESH DE L'ADMIN (28 novembre 2026). POST lance la tache
+       refresh.yml du depot ; GET rend ses dernieres passes et les PR
+       qu'elles ont ouvertes. Reserve a la moderation : le jeton GitHub ne
+       quitte jamais le Worker. Voir .github/workflows/refresh.yml. */
+    /* L'ONGLET NOUVEAUTES (28 novembre 2026) : les propositions d'une PR de
+       refresh (docs/refresh/AAAA-MM-JJ.json sur sa branche), lues puis
+       cochees. Le Worker ne touche qu'aux branches refresh/*, qu'aux fichiers
+       docs/refresh/*.json, et qu'au champ garde des propositions qui y sont
+       deja : il ne peut rien ajouter d'autre au depot. */
+    if (chemin === 'api/refresh/propositions' && (req.method === 'GET' || req.method === 'POST')) {
+      if (!(await estModerateur(req, env))) return refus(req, env, 403, 'reserve a la moderation');
+      if (!env.GITHUB_REFRESH_TOKEN) return refus(req, env, 503, 'refresh non configure');
+      const gh = (route: string, init: RequestInit = {}): Promise<Response> =>
+        fetch(`https://api.github.com/repos/massivemedias/Sonaa/${route}`, {
+          ...init,
+          headers: {
+            Authorization: `Bearer ${env.GITHUB_REFRESH_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'sonaa-refresh',
+            ...(init.body ? { 'content-type': 'application/json' } : {}),
+          },
+        });
+      const json = (corps: unknown, statut = 200): Response =>
+        new Response(JSON.stringify(corps), { status: statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
+      const brancheValable = (b: unknown): b is string => typeof b === 'string' && /^refresh\/[A-Za-z0-9._-]+$/.test(b);
+      const cheminValable = (c: unknown): c is string => typeof c === 'string' && /^docs\/refresh\/[0-9-]+\.json$/.test(c);
+      const lireFichier = async (branche: string, fichier: string): Promise<{ sha: string; contenu: { date?: string; propositions?: { id: string; garde: boolean | null }[] } } | null> => {
+        const r = await gh(`contents/${fichier}?ref=${encodeURIComponent(branche)}`);
+        if (!r.ok) return null;
+        const f = (await r.json()) as { sha: string; content: string };
+        const octets = Uint8Array.from(atob(f.content.replace(/\n/g, '')), (c) => c.charCodeAt(0));
+        return { sha: f.sha, contenu: JSON.parse(new TextDecoder().decode(octets)) as { propositions?: { id: string; garde: boolean | null }[] } };
+      };
+
+      if (req.method === 'GET') {
+        const branche = url.searchParams.get('branche');
+        if (!brancheValable(branche)) return refus(req, env, 400, 'branche refusee');
+        const r = await gh(`contents/docs/refresh?ref=${encodeURIComponent(branche)}`);
+        if (!r.ok) return json({ branche, chemin: null, sha: null, propositions: [] });
+        const fichiers = ((await r.json()) as { name: string; path: string }[]).filter((f) => cheminValable(f.path)).sort((a, b) => b.name.localeCompare(a.name));
+        const dernier = fichiers[0];
+        if (!dernier) return json({ branche, chemin: null, sha: null, propositions: [] });
+        const lu = await lireFichier(branche, dernier.path);
+        if (!lu) return refus(req, env, 502, 'propositions illisibles');
+        return json({ branche, chemin: dernier.path, sha: lu.sha, propositions: lu.contenu.propositions ?? [] });
+      }
+
+      let demande: { branche?: unknown; chemin?: unknown; garde?: unknown } = {};
+      try {
+        demande = (await req.json()) as typeof demande;
+      } catch {
+        return refus(req, env, 400, 'corps illisible');
+      }
+      const { branche, chemin: fichier, garde } = demande;
+      if (!brancheValable(branche) || !cheminValable(fichier) || typeof garde !== 'object' || garde === null) return refus(req, env, 400, 'demande refusee');
+      const lu = await lireFichier(branche, fichier);
+      if (!lu) return refus(req, env, 404, 'propositions introuvables');
+      const choix = garde as Record<string, unknown>;
+      for (const p of lu.contenu.propositions ?? []) {
+        const v = choix[p.id];
+        if (v === true || v === false || v === null) p.garde = v;
+      }
+      const texte = `${JSON.stringify(lu.contenu, null, 2)}\n`;
+      let binaire = '';
+      for (const o of new TextEncoder().encode(texte)) binaire += String.fromCharCode(o);
+      const gardees = (lu.contenu.propositions ?? []).filter((p) => p.garde === true).length;
+      const ecrit = await gh(`contents/${fichier}`, {
+        method: 'PUT',
+        body: JSON.stringify({ message: `Nouveautes : ${gardees} proposition(s) gardee(s)`, content: btoa(binaire), sha: lu.sha, branch: branche }),
+      });
+      if (!ecrit.ok) return refus(req, env, 502, `GitHub a refuse (${ecrit.status})`);
+      return json({ enregistre: true, gardees });
+    }
+
+    if (chemin === 'api/refresh' && (req.method === 'GET' || req.method === 'POST')) {
+      if (!(await estModerateur(req, env))) return refus(req, env, 403, 'reserve a la moderation');
+      if (!env.GITHUB_REFRESH_TOKEN) return refus(req, env, 503, 'refresh non configure');
+      const gh = (route: string, init: RequestInit = {}): Promise<Response> =>
+        fetch(`https://api.github.com/repos/massivemedias/Sonaa/${route}`, {
+          ...init,
+          headers: {
+            Authorization: `Bearer ${env.GITHUB_REFRESH_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'sonaa-refresh',
+            ...(init.body ? { 'content-type': 'application/json' } : {}),
+          },
+        });
+      const json = (corps: unknown, statut = 200): Response =>
+        new Response(JSON.stringify(corps), { status: statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
+      if (req.method === 'POST') {
+        const PERMISES = ['labels', 'artistes', 'calendrier', 'emplois', 'festivals', 'lieux', 'styles'];
+        let demande: { parties?: unknown } = {};
+        try {
+          demande = (await req.json()) as { parties?: unknown };
+        } catch {
+          /* Un corps vide veut dire : tout. */
+        }
+        const parties = Array.isArray(demande.parties) ? demande.parties.filter((p): p is string => typeof p === 'string' && PERMISES.includes(p)) : PERMISES;
+        if (parties.length === 0) return refus(req, env, 400, 'rien a rafraichir');
+        const r = await gh('actions/workflows/refresh.yml/dispatches', {
+          method: 'POST',
+          body: JSON.stringify({ ref: 'main', inputs: { parties: parties.join(',') } }),
+        });
+        if (!r.ok) return refus(req, env, 502, `GitHub a refuse (${r.status})`);
+        return json({ lance: true, parties }, 202);
+      }
+      const [passes, prs] = await Promise.all([
+        gh('actions/workflows/refresh.yml/runs?per_page=5').then((r) => (r.ok ? r.json() : { workflow_runs: [] })) as Promise<{
+          workflow_runs?: { id: number; status: string; conclusion: string | null; created_at: string; updated_at: string; html_url: string }[];
+        }>,
+        gh('pulls?state=open&per_page=20').then((r) => (r.ok ? r.json() : [])) as Promise<{ number: number; title: string; html_url: string; head: { ref: string } }[]>,
+      ]);
+      return json({
+        passes: (passes.workflow_runs ?? []).map((p) => ({ id: p.id, etat: p.status, issue: p.conclusion, debut: p.created_at, fin: p.updated_at, adresse: p.html_url })),
+        prs: prs.filter((p) => p.head.ref.startsWith('refresh/')).map((p) => ({ numero: p.number, titre: p.title, adresse: p.html_url, branche: p.head.ref })),
+      });
     }
 
     if (req.method === 'GET' && chemin === 'api/artistes-demandes') {
@@ -1707,5 +1661,12 @@ export default {
     }
 
     return refus(req, env, 404, 'route inconnue');
+  },
+
+  /* LA TACHE DES CINQ MINUTES (wrangler.toml, [triggers]) : le rappel de la
+     veille aux personnes qui ont un billet, et l'ouverture des ventes
+     attendues. Voir billetterie.ts. */
+  async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(billetterie.tache(env));
   },
 };

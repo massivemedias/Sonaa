@@ -16,18 +16,15 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { t } from '../langue/langue.ts';
 import { BadgePanier } from '../marchand/BadgePanier.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
-import { faMicrophone } from '@fortawesome/free-solid-svg-icons';
-import { FaIcon } from './FaIcon.tsx';
-import { ADRESSE_ECOUTER } from '../reconnaitre/adresses.ts';
 import './site-nav.css';
 
 type SiteCourant =
   | 'parcourir'
   | 'labels'
   | 'clubs'
+  | 'emplois'
   | 'mixtapes'
   | 'tracks'
-  | 'reconnaitre'
   | 'panier'
   | 'legal'
   | 'chronologie'
@@ -71,33 +68,12 @@ const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
   { href: '#/labels', id: 'labels', label: t.navLabels },
   { href: '#/clubs', id: 'clubs', label: t.clubsMenu },
   { href: '#/mixtapes', id: 'mixtapes', label: t.lesMixtapes },
+  /* LES EMPLOIS, depuis le 7 decembre 2026 (ADR-130). */
+  { href: '#/emplois', id: 'emplois', label: t.emplois.menu },
   /* TRACKS NE S'ANNONCE PAS TANT QUE RIEN NE SE VEND. Voir src/config.ts :
      la porte se ferme, la route et la page restent. */
   ...(MARCHAND_ACTIF ? [{ href: '#/tracks', id: 'tracks' as const, label: t.lesTracks }] : []),
 ];
-
-/* ═══ LA RECONNAISSANCE REVIENT DANS LE MENU, MAIS PAS COMME UNE PORTE ═══
- *
- * Elle y a ete du 19 au 21 septembre 2026, entre Mixtapes et Tracks, au meme
- * rang que les sections qui portent du contenu, et elle en etait sortie pour
- * cette raison : ce n'est pas une section, c'est un geste.
- *
- * Mika, le 30 septembre 2026 : « je voudrais le bouton dans le menu aussi,
- * mobile ou desktop, et qu'il se dissocie du reste pour attirer le regard ».
- * Elle revient donc en GESTE et non en porte : une pilule d'accent avec son
- * micro, a part des mots, qui lance l'ecoute en arrivant
- * (#/reconnaitre/ecouter). Sous 1180 px la pilule ne garde que le micro,
- * pour que la rangee tienne a cote du compte. Voir site-nav.css. */
-function BoutonTrackNav() {
-  return (
-    <a className="sitenav-track" href={ADRESSE_ECOUTER} title={t.trackId} aria-label={t.trackId}>
-      <FaIcon icon={faMicrophone} className="sitenav-track-icone" />
-      <span className="sitenav-track-mot" aria-hidden="true">
-        {t.trackId}
-      </span>
-    </a>
-  );
-}
 
 /* CE QUI APPARTIENT AU VISITEUR, apres le separateur : son panier, son
    compte. « A propos » a quitte la rangee en meme temps que les icones : a
@@ -131,7 +107,6 @@ export function courantDuSite(hash: string): SiteCourant {
   if (hash.startsWith('#/mixtapes')) return 'mixtapes';
   if (hash.startsWith('#/sets')) return 'mixtapes';
   if (hash.startsWith('#/tracks')) return 'tracks';
-  if (hash.startsWith('#/reconnaitre')) return 'reconnaitre';
   if (hash.startsWith('#/panier')) return 'panier';
   if (hash.startsWith('#/conditions')) return 'legal';
   if (hash.startsWith('#/confidentialite')) return 'legal';
@@ -139,6 +114,7 @@ export function courantDuSite(hash: string): SiteCourant {
   if (hash.startsWith('#/parcourir')) return 'parcourir';
   if (hash.startsWith('#/labels')) return 'labels';
   if (hash.startsWith('#/clubs')) return 'clubs';
+  if (hash.startsWith('#/emplois')) return 'emplois';
   /* L'ADMINISTRATION N'EST AUCUNE PORTE DU MENU. Elle tombait dans le repli
      ci-dessous, et le menu soulignait « Styles » pendant qu'on gerait les
      membres (vu le 23 novembre 2026). */
@@ -201,7 +177,6 @@ export function SiteNav({ variant, extra }: Props) {
       <span className="sitenav-groupe">
         {VUES.map(lien)}
       </span>
-      {variant === 'overlay' && <BoutonTrackNav />}
       <span className="sitenav-sep" aria-hidden="true">
         ·
       </span>

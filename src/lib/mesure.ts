@@ -18,7 +18,8 @@ const ACTIF = typeof location !== 'undefined' && location.hostname === 'sonaa.ca
 
 type Evenement =
   | { type: 'vue'; chemin: string; referent: string; langue: string; entree: boolean }
-  | { type: 'ecoute'; set_id: string; secondes: number; referent: string };
+  | { type: 'ecoute'; set_id: string; secondes: number; referent: string }
+  | { type: 'encart'; encart: string; emplacement: string; action: 'affichage' | 'clic' };
 
 function envoyer(evenements: Evenement[]): void {
   if (!ACTIF || evenements.length === 0) return;
@@ -94,4 +95,11 @@ export function demarrerMesure(): void {
 export function mesurerEcoute(setId: string, secondes: number): void {
   if (secondes < 1) return;
   envoyer([{ type: 'ecoute', set_id: setId, secondes: Math.round(secondes), referent: referentDeSession() }]);
+}
+
+/* UN ENCART AFFICHE OU CLIQUE, pour le rapport mensuel de l'annonceur. Rien
+   du visiteur n'est garde : la base n'additionne que des totaux par jour,
+   par encart et par emplacement. Voir lib/encarts.ts. */
+export function mesurerEncart(encart: string, emplacement: string, action: 'affichage' | 'clic'): void {
+  envoyer([{ type: 'encart', encart, emplacement, action }]);
 }

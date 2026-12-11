@@ -29,6 +29,7 @@ import { ZONES_RA_PAR_VILLE, soireesPourLieu } from './soirees-du-lieu.ts';
 import { agenda, ouJeSuis, type OuJeSuis, type Soiree } from '../lib/agenda.ts';
 import { quandEnLettres } from '../lib/date-soiree.ts';
 import { fenetreDe } from '../lib/fenetre-agenda.ts';
+import { instagramEnPlusDuSite, siteEstInstagram } from '../lib/instagram-lieux.ts';
 import { sansDoublons } from '../lib/sans-doublons.ts';
 import { soireesManuelles } from '../lib/soirees-manuelles.ts';
 import {
@@ -70,6 +71,12 @@ const CADRES_ZONES: Record<ZoneCarte, [[number, number], [number, number]]> = {
     [176.5, 67.5],
   ],
 };
+
+/* La prochaine edition annoncee ne s'affiche que tant qu'elle n'est pas
+   passee : au lendemain de sa fin, la fiche retombe sur son mois habituel. */
+const AUJOURDHUI_ISO = new Date().toISOString().slice(0, 10);
+const editionAVenir = (lieu: LieuOuFestival): boolean =>
+  Boolean(lieu.prochaineEdition && lieu.prochaineEdition.fin >= AUJOURDHUI_ISO);
 
 const normaliser = (s: string): string =>
   s
@@ -217,12 +224,34 @@ const devinerSlugDepuisIp = (
   return '';
 };
 
+/* Taille d'une salle a louer selon sa capacite : colore son marqueur en mode salles.
+   Capacite 0 = non publiee, le marqueur reste gris. */
+const tailleSalle = (capacite: number): 'petite' | 'moyenne' | 'grande' | null => {
+  if (!capacite) return null;
+  if (capacite < 500) return 'petite';
+  if (capacite < 2000) return 'moyenne';
+  return 'grande';
+};
+
 const correspondAuFiltreType = (lieu: LieuOuFestival, filtre: FiltreType): boolean => {
   if (filtre === 'tout') return true;
   if (filtre === 'festival') return lieu.type === 'festival';
   if (filtre === 'salle') return lieu.type === 'club' && Boolean(lieu.estSalle);
   return lieu.type === 'club' && !lieu.estSalle;
 };
+
+/* LE COMPTE INSTAGRAM DU LIEU (5 decembre 2026), a cote du site officiel :
+   beaucoup de soirees ne sont annoncees que la. Rien quand le site officiel
+   est deja la page Instagram, ou quand aucun compte n'est connu. */
+function LienInstagram({ lieu, className }: { readonly lieu: LieuOuFestival; readonly className: string }) {
+  const adresse = instagramEnPlusDuSite(lieu);
+  if (!adresse) return null;
+  return (
+    <a className={className} href={adresse} target="_blank" rel="noreferrer noopener">
+      {t.lieuInstagram}
+    </a>
+  );
+}
 
 export function LieuxPage() {
   const [filtreType, setFiltreType] = useState<FiltreType>('tout');
@@ -573,11 +602,12 @@ export function LieuxPage() {
     });
 
     for (const lieu of triesPourOrdre) {
+      const taille = lieu.estSalle ? tailleSalle(lieu.capacite) : null;
       const classePin =
         lieu.type === 'festival'
           ? 'lx-pin-festival'
           : lieu.estSalle
-            ? 'lx-pin-salle'
+            ? `lx-pin-salle${taille ? ` lx-pin-salle-${taille}` : ''}`
             : 'lx-pin-club';
       const el = document.createElement('button');
       el.type = 'button';
@@ -938,7 +968,7 @@ export function LieuxPage() {
         {/* CARTE INTERACTIVE MONDIALE */}
         <section
           ref={blocCarteRef}
-          className={`lx-carte-section${carteEnGrand ? ' est-plein-ecran' : ''}`}
+          className={`lx-carte-section${carteEnGrand ? ' est-plein-ecran' : ''}${filtreType === 'salle' ? ' est-mode-salle' : ''}`}
           aria-label={t.clubsCarteMondiale}
         >
           <div className="lx-carte-barre">
@@ -958,6 +988,22 @@ export function LieuxPage() {
                 )}
               </span>
             </div>
+            {filtreType === 'salle' && (
+              <div className="lx-tailles-salle">
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-petite" aria-hidden="true" />
+                  {t.lieuSalleTaillePetite}
+                </span>
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-moyenne" aria-hidden="true" />
+                  {t.lieuSalleTailleMoyenne}
+                </span>
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-grande" aria-hidden="true" />
+                  {t.lieuSalleTailleGrande}
+                </span>
+              </div>
+            )}
             <div className="lx-zones-carte">
               <button
                 type="button"
@@ -1059,6 +1105,7 @@ export function LieuxPage() {
                     t.lieuCapacite(selection.capacite),
                     selection.annee ? t.lieuDepuis(selection.annee) : null,
                     selection.mois ? selection.mois[langue] : null,
+                    editionAVenir(selection) ? t.lieuProchaineEdition(selection.prochaineEdition!.debut, selection.prochaineEdition!.fin) : null,
                   ]
                     .filter(Boolean)
                     .join(' · ')}
@@ -1079,8 +1126,9 @@ export function LieuxPage() {
                     target="_blank"
                     rel="noreferrer noopener"
                   >
-                    {t.lieuSiteOfficiel}
+                    {siteEstInstagram(selection.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                   </a>
+                  <LienInstagram lieu={selection} className="lx-lien-secondaire" />
                   {selection.villeSlug && villeMap.get(selection.villeSlug)?.aCalendrier && (
                     <a
                       className="lx-lien-secondaire"
@@ -1247,8 +1295,9 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {t.lieuSiteOfficiel}
+                                    {siteEstInstagram(club.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  <LienInstagram lieu={club} className="lx-lien-site" />
                                   {ville.aCalendrier && (
                                     <a
                                       className="lx-lien-calendrier"
@@ -1364,7 +1413,11 @@ export function LieuxPage() {
                                 <span className="lx-carte-meta">
                                   {[
                                     fest.ville[langue],
-                                    fest.mois ? fest.mois[langue] : null,
+                                    editionAVenir(fest)
+                                      ? t.lieuProchaineEdition(fest.prochaineEdition!.debut, fest.prochaineEdition!.fin)
+                                      : fest.mois
+                                        ? fest.mois[langue]
+                                        : null,
                                     fest.annee ? t.lieuDepuis(fest.annee) : null,
                                   ]
                                     .filter(Boolean)
@@ -1426,8 +1479,9 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {t.lieuSiteOfficiel}
+                                    {siteEstInstagram(fest.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  <LienInstagram lieu={fest} className="lx-lien-site" />
                                   {fest.villeSlug && villeMap.get(fest.villeSlug)?.aCalendrier && (
                                     <a
                                       className="lx-lien-calendrier"
@@ -1588,8 +1642,9 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {t.lieuSiteOfficiel}
+                                    {siteEstInstagram(salle.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  <LienInstagram lieu={salle} className="lx-lien-site" />
                                   <button
                                     type="button"
                                     className="lx-lien-carte"

@@ -54,7 +54,6 @@ describe('hashDuChemin', () => {
 
   it('traduit les pages ouvertes depuis', () => {
     expect(hashDuChemin('/tracks/')).toBe('#/tracks');
-    expect(hashDuChemin('/reconnaitre/')).toBe('#/reconnaitre');
     expect(hashDuChemin('/panier/')).toBe('#/panier');
     expect(hashDuChemin('/conditions/')).toBe('#/conditions');
     expect(hashDuChemin('/news/')).toBe('#/news');
@@ -104,7 +103,7 @@ describe('cheminDuHash', () => {
   });
 
   it('fait l aller retour avec hashDuChemin', () => {
-    for (const chemin of ['/labels/', '/labels/f-communications/', '/news/', '/news/marques/elektron/analog-rytm/', '/tracks/', '/mentions/']) {
+    for (const chemin of ['/labels/', '/labels/f-communications/', '/news/', '/news/marques/elektron/analog-rytm/', '/tracks/', '/mentions/', '/annoncer/']) {
       expect(cheminDuHash(hashDuChemin(chemin) ?? '')).toBe(chemin);
     }
   });

@@ -1071,6 +1071,21 @@
   text-underline-offset: 0.2em;
 }
 
+/* LES BILLETS VENDUS SUR SONAA (ADR-129) : le seul aplat de la fiche,
+   parce que c'est la seule action qui fait sortir quelqu'un de chez lui. */
+.cal-fiche-billets {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--espace-16);
+  padding: 0 var(--espace-24);
+  border-radius: var(--rayon-carte);
+  background: var(--accent-jaune);
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 /* ═══ LA VILLE, PREMIER CONTROLE DE LA BARRE ═══
 
    Elle porte le meme dessin que le choix de date, qui est a deux places

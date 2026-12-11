@@ -271,3 +271,71 @@
 .rj-attente {
   margin-top: var(--espace-32);
 }
+
+/* L'ONGLET REFRESH (28 novembre 2026) : voir RefreshAdmin.tsx. Des cases sur
+   une ligne, sans cadre, et un bouton plein en capitales. Aucune boite. */
+.admin-refresh-parties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8) var(--espace-24);
+  margin: var(--espace-16) 0;
+  padding: 0;
+  border: 0;
+}
+.admin-refresh-parties legend {
+  margin-bottom: var(--espace-8);
+  padding: 0;
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: var(--chasse-mono);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.admin-refresh-parties label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.admin .admin-refresh-bouton {
+  min-height: 3rem;
+  padding: 0 var(--espace-32);
+  border-radius: 0;
+  font-family: var(--police-mono);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.admin-refresh-liste {
+  margin: var(--espace-8) 0;
+  padding-left: var(--espace-16);
+}
+.admin-nouveautes-pr {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  margin: var(--espace-8) 0;
+}
+.admin-nouveautes-choix {
+  white-space: nowrap;
+}
+.admin-nouveautes-choix label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: 2.75rem;
+  margin-right: var(--espace-16);
+  cursor: pointer;
+}
+.admin-refresh-confirmer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+}
+.admin-refresh-confirmer p {
+  flex-basis: 100%;
+  margin: 0;
+}

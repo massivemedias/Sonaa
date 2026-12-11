@@ -1,10 +1,11 @@
 # CONTEXTE : sonaa.ca
 
 Fichier maître des chantiers en cours, chargé par `CLAUDE.md` au début de chaque
-conversation. Mis à jour le 23 novembre 2026 (atlas étendu à 257 styles et 2 644 morceaux
-vérifiés ; 1 529 labels électroniques dont 128 québécois avec carte des maisons mères ;
-678 festivals actifs et séparation clubs/salles ; moisson automatique des salles électro
-de Montréal via Squarespace JSON et WordPress REST).
+conversation. Mis à jour le 26 novembre 2026 (atlas étendu à 257 styles et 2 644 morceaux
+vérifiés ; 2 460 labels électroniques dont 128 québécois, 64 espagnols et 61 mexicains avec
+carte des maisons mères ; 746 festivals actifs dans 85 pays dont 43 en Espagne et séparation
+clubs/salles ; moisson automatique des salles électro de Montréal via Squarespace JSON et
+WordPress REST).
 
 Règle : quand un chantier change ce qui est décrit ici, mettre ce fichier à jour dans le
 même commit. Ce qui n'est écrit nulle part est perdu à la conversation suivante. Claude
@@ -13,7 +14,41 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (24 nov 2026)
+## ÉTAT DE PUBLICATION (9 déc 2026)
+
+- **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
+  portes fermées (`BILLETTERIE_ACTIVE` à `false`). Migration `20261207120000_billetterie.sql`
+  collée par Mika dans l'éditeur SQL le 8 déc 2026 vers 4 h 55 UTC (donc absente de
+  `supabase_migrations.schema_migrations`, ne pas la rejouer) ; la base de production
+  correspond au banc (fonctions, colonnes, contraintes, index, déclencheur, tarif 250/35/300).
+  Worker `sonaa-sets` redéployé depuis le M5 le 8 déc 2026 vers 5 h UTC (version `e0f1f7ad`,
+  tâche planifiée `*/5 * * * *` active). Restent Stripe Connect et `STRIPE_WEBHOOK_BILLETS`.
+- **Brancher un compte Stripe existant** (8 déc 2026, PR #25, pas fusionnée) : bouton « J'ai
+  déjà un compte Stripe » (OAuth Connect) pour que VRSTL branche le compte de sa dernière
+  soirée. Décision de Mika : un compte Stripe à part pour Sonaa, la plateforme qui touche la
+  commission. Compte « Sonaa » (`acct_1UkVGR2KBudLbmS5`, bonjour@sonaa.ca) activé le 9 déc
+  2026, Connect confirmé (encaissement direct par l'organisateur, pertes à Stripe, tableau
+  Express), OAuth allumé, adresse de retour inscrite, `client_id` posé dans
+  `worker/wrangler.toml`. Restent : la clé secrète du compte Sonaa dans `STRIPE_SECRET_KEY`
+  (l'actuelle vient d'un autre compte), le webhook Connect et `STRIPE_WEBHOOK_BILLETS`, le
+  redéploiement du Worker.
+- **En ligne sur `main`** (`77e177e`, publié le 6 déc 2026 vers 7 h 40 UTC) : encarts
+  publicitaires et page `/annoncer/` (PR #11 et #19). Worker `sonaa-sets` redéployé
+  (version `54c75be4`). Migration Supabase des encarts pas encore appliquée.
+- **Avant** (`9c58a88`, publié le 6 déc 2026 vers 6 h UTC par `npm run publier`
+  depuis le MacBook Pro M5 de Mika) : bouton REFRESH avec case Calendrier, coût estimé et bouton
+  Accepter, lien Instagram sur les fiches de lieux, retrait de Track ID (PR #17). Worker
+  `sonaa-sets` redéployé par Mika le 6 déc 2026 (version `8d817ae4`).
+- **Le Mac de publication est le M5** (« MacBookPro-de-Mika »), pas le M4. Dépôt dans iCloud :
+  git et npm y sont très lents et iCloud abîme `node_modules` et `dist`. Sur ce Mac, tout outil
+  vit DANS le dossier Sonaa, jamais ailleurs (demande ferme de Mika) : Node 22 dans
+  `.outils.nosync/node`, `node_modules` dans `.node_modules.nosync`, `dist` dans
+  `.outils.nosync/dist`, cache npm et config wrangler dans `.outils.nosync/`. Préfixer chaque
+  commande par `export PATH="$PWD/.outils.nosync/node/bin:$PATH"
+  npm_config_cache="$PWD/.outils.nosync/npm-cache" XDG_CONFIG_HOME="$PWD/.outils.nosync/config"`.
+  Wrangler y est connecté au compte Cloudflare massivemedias@gmail.com.
+
+Plus ancien :
 
 - **En ligne sur `main`** : la carte des labels par ville et la liste qui remplace la
   carte au zoom d'une ville (`81ab4f6`, 24 novembre 2026, vérifiée sur sonaa.ca).
@@ -61,16 +96,21 @@ morceaux par style).
 
 ---
 
-## LABELS ÉLECTRONIQUES ET CARTE DES MAISONS MÈRES (23 nov 2026)
+## LABELS ÉLECTRONIQUES ET CARTE DES MAISONS MÈRES (25 nov 2026)
 
-- **1 529 labels 100 % musique électronique** publiés sur `sonaa.ca/labels/` (`src/data/labels.json`,
-  `src/data/labels-index.json`, `scripts/moissonner-labels.ts`), dont **128 labels québécois**
-  (`q: 1`, dont **VRSTL Records**, **SOAME Records**, **Lazy Days Recordings**, **AlpaKa MuziK**,
-  **Tech Safari Records**, **SPF Infini**, **Voyage Funktastique**, **Kohlenstoff Records**,
-  **Moderna Records**, **Slugz Music**, **OCTOV**, **Detuned Transmissions**, **Epsilonlab**,
-  **Complot**, **Default Recordings**, **idioms**, **wave logs**, **Gravecult Records**,
-  **Monkey Dub Recording**, **Quantum Digits Recordings**, **Alterflow** à Québec et
-  **Tour de Bras** à Rimouski).
+- **2 459 labels 100 % musique électronique** publiés sur `sonaa.ca/labels/` (`src/data/labels.json`,
+  `src/data/labels-index.json`, `scripts/moissonner-labels.ts`), dont :
+  - **128 labels québécois** (`q: 1`, dont **VRSTL Records**, **SOAME Records**, **Lazy Days Recordings**, **AlpaKa MuziK**, **Tech Safari Records**, **SPF Infini**, **Voyage Funktastique**, **Kohlenstoff Records**, **Moderna Records**, **Slugz Music**, **OCTOV**, **Detuned Transmissions**, **Epsilonlab**, **Complot**, **Default Recordings**, **idioms**, **wave logs**, **Gravecult Records**, **Monkey Dub Recording**, **Quantum Digits Recordings**, **Alterflow** à Québec et **Tour de Bras** à Rimouski) ;
+  - **64 labels espagnols** (dont **PoleGroup**, **Semantica Records**, **Mindshake Records**, **Seven Villas**, **Lapsus Records**, **Fayer**, **Analog Solutions**, **Playground Records**, **Disboot**, **Foehn Records**, **Hivern Discs**, **Suara**, **Stereo Productions**, **elrow Music**, **Sincopat**, **Factor City**, **Rotten City**, **Subsist Records**, **Blackworks**) ;
+  - **61 labels mexicains** (dont **Undergroove Music** à Mexico avec logo et discographie Discogs, **Akbal Music**, **Illegal Alien Records**, **Future Techno Records**, **ANAOH**, **Uxmal Records**, **Pleiadian Records**, **BioMechanix Records**, **Tenampa Recordings**, **Umor Rex**, **Nopal Beat**, **Duro**, **NAAFI**, **Zamna Records**, etc.) ;
+  - **Amérique latine renforcée** : **28 au Brésil**, **15 en Argentine**, **7 en Colombie**, **5 au Chili** ;
+  - **+841 labels Beatport internationaux** ajoutés les 24 et 25 nov 2026 (Beatport direct étant derrière Cloudflare 403, le scan complet s'appuie sur le catalogue Beatport public LabelTide + Discogs API).
+- **Sorties vérifiées à la main** (28 nov 2026, publiées) :
+  `src/data/labels-sorties-verifiees.json`, que la moisson Discogs ne touche pas, fondu par
+  `avecSortiesVerifiees` (`src/lib/labels.ts`) devant les sorties Discogs. 11 labels, 44 sorties
+  relevées sur Bandcamp (AlpaKa MuziK, Lazy Days, SOAME, Moderna, Jump Source, Voyage Funktastique,
+  La Crème, Chiwawa, OCTOV, Ritmo Fatale, Atomnation). Bandcamp mort pour Ärder, Kohlenstoff, Tech
+  Safari, Muses of Eden et SPF Infini : leur champ `site` est à revoir.
 - **Correction de `NAFF`** (`naff`) : maison mère replacée de Toronto à Montréal, Québec.
 - **222 labels généralistes / majors** masqués par le drapeau réversible `horsElectronique: true`
   (aucune suppression).
@@ -136,16 +176,31 @@ données de la moisson de la nuit du 24 novembre.
 
 ---
 
-## ATLAS CLUBS, SALLES ET FESTIVALS (23 nov 2026, commit `672bc23`)
+## ATLAS CLUBS, SALLES ET FESTIVALS (26 nov 2026)
 
-- **678 festivals électroniques actifs** dans 75 pays (dont **65 au Canada**) dans
-  `src/data/lieux-et-festivals.ts` ; **67 festivals disparus** (dont Eclipse Festival)
-  masqués de l'affichage et de la carte via le drapeau réversible `inactif: true`.
+- **28 nov 2026 (publié sur `main` par `npm run publier`)** : **760 festivals
+  actifs** après 14 ajouts vérifiés (Rainbow Spirit ex Rainbow Serpent, Field Maneuvers, Meakusma,
+  Toffler Festival, SW4, L'Ososphère, Memòri, Why Not Now?, Starlight Gizeh, Tomorrowland Thailand,
+  Lost Paradise, Lost In Dreams Vancouver, Shifted, AURA Sofia) et **champ `prochaineEdition`**
+  (début, fin, source) rempli pour 65 festivals ; l'affichage le montre jusqu'au lendemain de la fin,
+  puis retombe sur `mois`. Les capacités de Meakusma, Toffler, Ososphère, Why Not Now?, Starlight,
+  Lost Paradise, Lost In Dreams, Shifted et AURA sont des estimations (non publiées).
+- **746 festivals électroniques actifs** dans 85 pays (dont **65 au Canada** et **43 en Espagne**,
+  après ajout le 26 nov de 45 nouveaux festivals actifs et 9 nouveaux pays actifs : Islande,
+  Ukraine, Luxembourg, Ouzbékistan, La Réunion, Jordanie, Israël, Île Maurice, République
+  dominicaine, plus Norvège, Finlande, France, Allemagne, Italie, Royaume-Uni, Grèce, Slovénie,
+  Slovaquie, Bulgarie, Hongrie, Chypre, Turquie, Malte, Inde, Chine, Australie, Nouvelle-Zélande,
+  Maroc, Égypte, Tunisie, Afrique du Sud, États-Unis, Mexique, Colombie, Chili, Pérou et Suède) dans
+  `src/data/lieux-et-festivals.ts` ; **67 festivals disparus** (dont Eclipse Festival) masqués de
+  l'affichage et de la carte via le drapeau réversible `inactif: true`.
 - **Séparation clubs / salles** : les clubs et bars musicaux (`estSalle` absent) sont mis en
   avant ; les salles à louer / salles de spectacle généralistes (`estSalle: true`) sont
   séparées et affichées avec leurs prochains événements.
 - **Identité visuelle** : palette inspirée de `breakbeat.co.uk`, police **Google Sans Flex**,
   et esthétique affiche de club (ADR-125, aucun crochet sur bord gauche, aucune pilule IA).
+- **11 déc 2026, couleurs des salles à louer** : en mode « Salles à louer », le marqueur prend
+  la couleur de sa capacité (jaune moins de 500, orange 500 à 1 999, fuchsia 2 000 et plus,
+  gris si non publiée) avec une légende au-dessus de la carte.
 
 ---
 
@@ -156,6 +211,7 @@ données de la moisson de la nuit du 24 novembre.
 - **Ticketmaster (20 villes)**, **Lepointdevente (Grand Montréal)** et **Salles de Montréal (`scripts/ingerer-salles-mtl.ts`)** : chaque nuit à 1 h 17 via `.github/workflows/moissons.yml`. L'adaptateur `salles-mtl` lit directement les flux JSON publics (HTTP 200 sans CAPTCHA) de **Newspeak**, **New City Gas** (WordPress REST `ncgevent`), **Ausgang Plaza**, **Bar Le Ritz PDB** et **Théâtre Fairmount**, filtre les soirées électroniques pour les salles généralistes, et verse en idempotent dans Supabase `soirees_manuelles` (`source = 'salles-mtl'`).
 - **Eventbrite**, **Shotgun (5 villes françaises)** et **Salles de Montréal (relais du matin)** : chaque matin à 6 h 43 sur le Mac de Mika via `scripts/mac/planifier.sh` (`launchd`, ADR-119) car Eventbrite et Shotgun bloquent les IP GitHub Actions.
 - **Facebook** : passe manuelle guidée dans `docs/ANTIGRAVITY.md` (aucune API publique).
+- **Bouton « Passées »** (28 nov 2026) : bascule dans la barre du calendrier, affiche les soirées des 60 derniers jours (RA et saisies), de la plus récente à la plus ancienne, sans toucher la liste à venir. Le menu « Quand » propose aussi les 60 jours passés, sous les jours à venir.
 
 ### Angles morts restants sur les 33 salles/clubs électro de Montréal
 Audit réalisé suite à l'oubli de la soirée techno **GUAIYARU + CHINAMITO & DEIKER MORA** du
@@ -173,6 +229,150 @@ chaque fiche club/salle.
 
 ---
 
+## BOUTON REFRESH DE L'ADMIN (28 nov 2026, publié, case Calendrier et bouton Accepter publiés le 6 déc 2026)
+
+- Passe automatique tous les deux jours à 9 h 23 UTC (4 h 23 à Montréal l'hiver), en plus du bouton.
+- Onglet **Refresh** de `#/admin` (`src/atlas/RefreshAdmin.tsx`, `src/lib/refresh.ts`) : cases
+  labels, artistes, calendrier, festivals, lieux, styles. REFRESH affiche d'abord le coût estimé
+  (jetons et dollars, table `COUT` de `src/lib/refresh.ts`, seuls festivals, lieux et styles
+  coûtent) et rien ne part avant Accepter. Calendrier relance Ticketmaster, Lepointdevente et
+  les salles de Montréal, versés en base sans PR.
+- Le bouton appelle `api/refresh` du Worker `sonaa-sets` (réservé aux modérateurs), qui lance
+  `.github/workflows/refresh.yml` avec le secret Worker `GITHUB_REFRESH_TOKEN` et rend les cinq
+  dernières passes et les PR `refresh/*` ouvertes.
+- La tâche relance les moissons labels, sorties et artistes, puis `scripts/refresh-ia.ts`
+  (Claude avec recherche web) : prochaine édition de 30 festivals posée dans
+  `lieux-et-festivals.ts` (source vérifiée joignable), festivals, lieux et styles absents
+  seulement proposés dans `docs/refresh/AAAA-MM-JJ.md` et `.json`. Tout arrive dans une PR, jamais sur `main`.
+- Onglet **Nouveautés** (`src/atlas/NouveautesAdmin.tsx`, route Worker `api/refresh/propositions`) :
+  Mika garde ou écarte chaque proposition, le choix est écrit dans le `.json` de la PR. Une
+  proposition `garde: true` est à monter en fiche complète par la session suivante.
+- Posé par Mika : secret Worker `GITHUB_REFRESH_TOKEN`, secret de dépôt `ANTHROPIC_API_KEY`,
+  réglage « Allow GitHub Actions to create pull requests » (la PR #12 a été ouverte par un refresh).
+- Coût réduit le 9 déc 2026 (branche `claude/project-thread-lvqw26`, PR ouverte) : ~4,30 $ (Opus,
+  ~750 000 jetons) à ~0,30 $ estimé, plafond 0,50 $. Dates de festival lues d'abord dans le JSON-LD
+  du site (`scripts/lib/dates-festival.ts`, gratuit), Claude Haiku 5.5 sur au plus 10 restants, un
+  festival cherché en vain n'est pas recherché avant 21 jours. La passe automatique (cron) ne
+  dépense aucun jeton (budget 0).
+
+---
+
+## INSTAGRAM DES LIEUX ET COMPTE @sonaa.ca (publié le 6 déc 2026)
+
+- Beaucoup de soirées ne sont annoncées que sur Instagram. Compte dédié **@sonaa.ca** (nom
+  SONAA, courriel `bonjour@sonaa.ca`), pas le compte perso de Mika, pour suivre les clubs,
+  salles et festivals des 20 villes.
+- **État au 6 déc 2026, 2 h (Montréal)** : compte créé puis suspendu aussitôt par Instagram ;
+  Mika a fait appel (réponse annoncée en une heure, par courriel). Ne pas créer de second compte.
+  Une fois rétabli : photo, bio avec sonaa.ca, quelques publications, puis suivre lentement.
+- **Courriel `bonjour@sonaa.ca`** : redirection WHC (espace client, fiche du domaine sonaa.ca,
+  « Redirection de courriel », 1 sur 3) vers le Gmail de Mika, vérifiée et testée le 6 déc 2026.
+  Le MX de sonaa.ca (DNS chez Cloudflare) pointe vers `emailfwd.sonaa.ca`, serveur de
+  redirection de WHC. WHC affiche « Serveurs de noms incorrects » avec un bouton Corriger :
+  **ne jamais cliquer Corriger**, ça sortirait le DNS de Cloudflare et casserait le site et le
+  Worker. Toute modification WHC demande un code envoyé au Gmail de Mika.
+- `npm run moissonner:instagram` lit le site officiel de chaque lieu des 20 villes et écrit
+  `src/data/instagram-lieux.json` (id du lieu vers identifiant) et `docs/instagram-a-suivre.md`
+  (liste à suivre, Montréal d'abord, une cinquantaine de comptes par jour). Les sites des lieux
+  sont injoignables depuis le cloud : la première passe tourne sur le Mac, les suivantes dans
+  `refresh.yml` avec la case lieux.
+- Fiches de l'atlas : lien Instagram à côté du site officiel (`src/lib/instagram-lieux.ts`) ; le
+  lien du site s'appelle « Instagram » quand le site officiel est déjà la page Instagram.
+- Première moisson faite sur le M5 le 6 déc 2026 : 340 comptes trouvés sur les sites, 370 au
+  total dans la liste avec les lieux dont le site est déjà Instagram (Montréal 35 sur 58).
+- Plus tard : une passe Chrome qui lit le fil de @sonaa.ca pour en tirer les soirées.
+
+---
+
+## ENCARTS PUBLICITAIRES VENDUS EN DIRECT (30 nov 2026, publié le 6 déc 2026 sur `main`)
+
+- Choix de Mika le 30 nov : vendre des encarts au mois à des magasins audio (Moog Audio,
+  Steve's, Long & McQuade), pas AdSense. Trafic mesuré : environ 1 000 vues par semaine.
+  Décision dans `docs/adr/ADR-128-encarts-vendus-en-direct.md`.
+- Quatre emplacements (`src/atlas/Encart.tsx`) : accueil, cours « Produire ce style »,
+  pages de marques, calendrier d'une ville. Ciblage par la page, sans cookie (Loi 25).
+- Ajouter un annonceur : une entrée dans `ENCARTS` (`src/lib/encarts.ts`) et son image
+  1200 × 400 dans `public/encarts/`. Vide, chaque emplacement se propose « à louer ».
+- Page `/annoncer/` (`src/atlas/AnnoncerPage.tsx`) : chiffres sur 30 jours, emplacements,
+  format, formulaire vers la table `demandes_annonce`. Pas de lien dans le pied (`check:pied`
+  y limite les liens à sept) : on y arrive par les encarts libres.
+- Compteurs : `api/mesure` du Worker appelle `mesurer_encarts` ; onglet Annonces de l'admin.
+- Worker redéployé le 6 déc 2026 (version `54c75be4`). Reste à appliquer
+  `supabase/migrations/20261130120000_encarts.sql` : absente de la base au 6 déc, le CLI
+  Supabase n'est pas installé sur le M5. Sans elle, la page se tait sur les chiffres et le
+  formulaire échoue.
+
+---
+
+## BILLETTERIE (8 déc 2026, fusionnée sur `main` par la PR #20, portes fermées)
+
+- Étude et plan dans le doc Claude « Billets Sonaa : étude et proposition »
+  (https://claude.ai/artifact/1KEwKu2UimUi3kNiDyoPGX). Décisions dans
+  `docs/adr/ADR-129-billetterie.md`.
+- Stripe Connect en charges directes : l'organisateur reste le vendeur, Sonaa prélève
+  `application_fee_amount`. Commission en base (`tarif_billetterie`) : 2,5 % + 0,35 $ par
+  billet payant, plafond 3 $, zéro sur les gratuits, incluse dans le prix affiché.
+- Migration `supabase/migrations/20261207120000_billetterie.sql` (testée sur un Postgres
+  local), passerelle `worker/src/billetterie.ts` (routes `api/billetterie/*`), pages
+  `src/billetterie/` (`#/billets/<id>`, `#/billet/<code>`, `#/organisateur`,
+  `#/porte/<id>/<cle>`), code QR maison `src/lib/qr.ts`.
+- `BILLETTERIE_ACTIVE` (`src/config.ts`) à `false` : seul le bouton des fiches de soirée est
+  caché, les pages répondent pour les essais.
+- Deuxième passe, même jour : le niveau de Ticket Tailor (paliers, codes promo, prix libre,
+  capacité, liste d'attente, invités, transfert, agenda, remboursements par l'API Stripe,
+  annulation de soirée, message aux participants, rapport, rappel la veille, vente à la
+  porte, achat intégré au site de l'organisateur). Porte à trois onglets (Scanner, Liste,
+  Vendre), lecteur QR maison pour l'iPhone (`src/lib/qr-lecture.ts`), page
+  `#/billets/retrouver`. Captures dans `/mnt/project-files/billetterie/`.
+- Contrôle de bout en bout, même jour : vraie base Postgres 16, vrai Worker, Stripe et
+  courriels simulés, quatre téléphones de portiers dans Chromium. 80 contrôles par l'API,
+  27 aux portes, 8 scans caméra, 8 à l'achat, tous verts après corrections : la base
+  tranche chaque scan quand le réseau répond (deux portes laissaient passer la même
+  capture d'écran dans les 15 s), une annulation hors réseau n'efface plus l'entrée d'une
+  autre porte, le lecteur QR lit aussi un écran tamisé dans le noir, un code promo épuisé
+  ne se dit plus « invalide » et se relit sous verrou. Le banc est dans
+  `/mnt/project-files/billetterie/banc/`.
+- Troisième passe, 8 déc : le reste de Ticket Tailor. Liens de suivi par promoteur,
+  questions à l'achat, nom par billet, conditions de l'organisateur, infolettre, extras
+  remis à la porte, dons sans commission, frais ajoutés pour l'acheteur au choix,
+  carte à la porte sur le téléphone de l'acheteur (`#/billets/p/<commande>`), commande
+  ajoutée à la main, note interne, places retenues, mise en vente programmée, autres
+  dates (séries), report avec courriel, paniers abandonnés et relance, avis d'ouverture.
+  Tâche planifiée à cinq minutes. Banc : 89 contrôles par l'API (`nouveautes.mjs`) et
+  15 dans le navigateur (`tailor-nav.cjs`), verts, anciennes suites toujours vertes.
+- À faire par Mika avant d'ouvrir : activer Stripe Connect, appliquer la migration,
+  redéployer le Worker (il porte maintenant une tâche planifiée, `crons` dans
+  `wrangler.toml`), poser `STRIPE_WEBHOOK_BILLETS` (point de terminaison Connect sur
+  `https://sonaa-sets.massivemedias.workers.dev/api/billetterie/webhook`, événements
+  `checkout.session.completed`, `checkout.session.async_payment_succeeded` et
+  `charge.refunded`), première vente réelle, conditions écrites.
+
+---
+
+## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, publié par les PR #21 et #23)
+
+- Section `/emplois/` (ADR-130) : offres publiées par les salles, clubs, festivals et collectifs
+  (lisibles sans compte), et banque de profils/CV (membres connectés seulement, jamais indexée).
+- Code : `src/atlas/EmploisPage.tsx`, `src/atlas/emplois.css`, `src/lib/emplois.ts` (+ tests),
+  `src/langue/emplois.ts`. Migration `supabase/migrations/20261207180000_emplois.sql`, à appliquer
+  après celle de la billetterie (`20261207120000`).
+- Migration appliquée en prod le 8 déc 2026 (éditeur SQL).
+- 8 déc 2026 (branche `claude/project-thread-i8euqe`) : accès simples, « Publier une offre d'emploi » et
+  « Déposer mon CV » dans le menu du compte, onglet Emploi dans la page profil, deux boutons en tête de
+  `#/emplois/` (alias `#/emplois/mon-cv`). Onglet Emplois dans l'admin (`EmploisAdmin.tsx`) : nouveautés
+  depuis la dernière visite, masquer ou rétablir, état de la moisson. Courriel à Mika à chaque offre ou CV
+  (migration `20261208210000_emplois_notifier.sql`, à coller dans l'éditeur SQL).
+
+---
+
+## EMPLOIS MOISSONNÉS AU QUÉBEC (8 déc 2026, branche `claude/project-thread-i8euqe`)
+
+- ADR-131. `scripts/moissonner-emplois.ts` lit le Guichet-Emplois et le babillard CITT, gratuitement,
+  garde la scène, le son, le DJ, le bar et la nuit au Québec, et écrit `public/emplois-externes.json`.
+- `.github/workflows/emplois.yml` toutes les six heures (1 h 37, 7 h 37, 13 h 37, 19 h 37 UTC), écrit sur
+  `main` et republie. Case « Offres d'emploi (Québec) » dans le Refresh de l'admin (Worker à redéployer ;
+  d'ici là, la case Calendrier lance aussi la moisson).
+
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
 - **Publier uniquement via `npm run publier`** (21 contrôles bloquants : `tsc`, `validate:data`,
@@ -189,12 +389,17 @@ chaque fiche club/salle.
 
 ## ARBITRAGES EN ATTENTE
 
+- Billetterie : lancement fondateurs à 0 % jusqu'au 31 mars 2027 ou non (le taux de
+  2,5 % + 0,35 $ est posé en base, modifiable sans code).
+- Dépôt Sonaa sur le M5 : le sortir d'iCloud vers `~/Dev/Sonaa` (publication rapide, plus de
+  fichiers abîmés), ou le laisser dans iCloud (synchronisé entre Mac, mais lent).
 - Les 409 labels sans ville connue : les garder seulement dans l'index (état actuel), ou
   les poser au centre de leur pays avec un point d'une autre forme.
 - Coordonnées inventées des labels moissonnés avant le 24 novembre : les laisser (la carte
   ne s'en sert que pour trouver la ville), ou les remplacer par le centre de la ville.
 - Nouveaux labels : lancer `npm run completer:villes-labels` à chaque moisson de nuit, ou
   seulement à la main.
+- Tarif des encarts : publier une grille sur `/annoncer/`, ou garder « sur demande ».
 
 ---
 
@@ -203,6 +408,47 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 11 déc 2026, Claude Code : marqueurs des salles à louer colorés par capacité (jaune, orange, fuchsia) avec légende, en mode Salles seulement ; fusionné sur `main`, `npm run publier` à lancer depuis le M5.
+- 9 déc 2026, Claude Code : compte Stripe « Sonaa » activé par Mika (Event ticketing, versements manuels, Radar Lite), Connect confirmé (organisateurs encaissent eux-mêmes, Stripe porte les pertes, tableau Express), OAuth allumé, adresse de retour inscrite, `STRIPE_CONNECT_CLIENT_ID` posé dans `wrangler.toml` ; PR #25, Worker à redéployer avec la clé secrète du compte Sonaa.
+- 9 déc 2026, Claude Code : coût du REFRESH réduit (Haiku 5.5, JSON-LD gratuit d'abord, plafond 0,50 $, cron sans jeton) ; PR ouverte.
+- 8 déc 2026, Claude Code : emplois simples (menu du compte, onglet profil, boutons), onglet Emplois de l'admin, courriel à Mika à chaque offre ou CV ; migration `20261208210000` à appliquer ; PR ouverte.
+- 8 déc 2026, Claude Code : emplois moissonnés au Québec (Guichet-Emplois, CITT), toutes les six heures et depuis le Refresh, ADR-131 ; PR ouverte.
+- 8 déc 2026, Claude Code : bouton « J'ai déjà un compte Stripe » (OAuth Stripe Connect, ADR-129) pour brancher le compte de VRSTL ; banc `existant.mjs` 30/30, anciennes suites vertes ; PR #25, Worker à redéployer avec le `client_id` du nouveau compte Stripe de Sonaa.
+- 8 déc 2026, Claude Code : Worker `sonaa-sets` redéployé depuis le M5 (`e0f1f7ad`, tâche planifiée aux cinq minutes, routes de la billetterie en service) ; restent Stripe Connect et le webhook.
+- 8 déc 2026, Claude Code : migration de la billetterie appliquée en production (collée par Mika, vérifiée contre le banc) ; Worker, Stripe Connect et webhook à faire.
+- 8 déc 2026, Claude Code : main (Emplois) ramené dans la branche de la billetterie, conflits de `main.tsx` et `contexte.md` réglés, 20 contrôles sur 22 verts (`pied` rouge à cause du lien Emplois, `plafond` muet depuis le cloud) ; PR #20 fusionnée sur feu vert de Mika, migration et Worker en attente.
+- 8 déc 2026, Claude Code : billetterie, le reste de Ticket Tailor (liens de suivi, questions, nom par billet, extras, dons, frais ajoutés, carte à la porte sur le téléphone de l'acheteur, commande à la main, séries, report, paniers abandonnés, avis d'ouverture, mise en vente programmée). Même PR, portes fermées, migration et Worker à déployer.
+- 7 déc 2026, Claude Code : section Emplois (offres des salles et banque de profils), ADR-130, migration `20261207180000_emplois.sql` ; branche `claude/project-thread-i8euqe`, PR ouverte, pas publié.
+- 7 déc 2026, Claude Code : contrôle de bout en bout de la billetterie (achat, quatre portes, hors réseau, caméra) ; scan tranché par la base, annulation protégée, code promo épuisé, lecteur QR renforcé pour les salles sombres. Même PR, portes fermées.
+- 7 déc 2026, Claude Code : billetterie au niveau de Ticket Tailor (vente, porte à trois onglets, lecteur QR pour iPhone, remboursements, invités, liste d'attente, rapport), ADR-129 complété. Même PR, portes fermées, migration et Worker à déployer.
+- 7 déc 2026, Claude Code : billetterie écrite (Stripe Connect, billets QR, porte hors réseau, espace organisateur), ADR-129. PR ouverte, portes fermées, migration et Worker à déployer.
+- 6 déc 2026, Claude Code : encarts mis en ligne depuis le M5 (`77e177e`, 21 contrôles ok), `/annoncer/` vérifiée, Worker redéployé (`54c75be4`) ; migration Supabase des encarts en attente.
+- 6 déc 2026, Claude Code : encarts publicitaires vendus en direct, page `/annoncer/`,
+  compteurs d'affichages et de clics (ADR-128). Fusionné et publié.
+- 6 déc 2026, Claude Code : branche caucvz fusionnée dans `main`, première moisson Instagram sur le Mac (340 comptes), Node local dans `.outils.nosync/`. Publication par `npm run publier`.
+- 6 déc 2026, Claude Code : Track ID retiré (page, boutons, Entendu récemment, Scans, routes AudD de la passerelle), ADR-127. Fusionné sur `main` ; passerelle à redéployer.
+- 6 déc 2026, Claude Code : redirection WHC `bonjour@sonaa.ca` vers le Gmail de Mika ; compte Instagram @sonaa.ca créé, suspendu à l'inscription, appel en cours.
+- 6 déc 2026, Claude Code : publié depuis le M5 (`9c58a88`) le refresh avec case Calendrier et bouton Accepter, et l'Instagram des lieux (370 comptes) ; Worker redéployé par Mika.
+- 5 déc 2026, Claude Code : lien Instagram sur les fiches de lieux, moisson `moissonner:instagram` et liste `docs/instagram-a-suivre.md` pour le compte @sonaa.ca.
+- 2 déc 2026, Claude Code : refresh, case Calendrier (Ticketmaster, Lepointdevente, salles de Montréal) et coût estimé en jetons avec bouton Accepter ; consommation réelle écrite dans la PR. Worker à redéployer.
+- 30 nov 2026, Claude Code : refresh automatique tous les deux jours (`refresh.yml`, cron 9 h 23 UTC).
+- 30 nov 2026, Claude Code : étude de la billetterie (Ticket Tailor, Eventbrite) et proposition chiffrée dans un doc Claude. Aucun code, rien à publier.
+- 28 nov 2026, Claude Code : accueil mobile, le haut du titre « Ce soir, » ne passe plus sous la barre fixe sur iPhone (le retrait lit la zone de sécurité iOS). Publié.
+- 28 nov 2026, Claude Code : calendrier, le jour d'une soirée se lit dans le fuseau de la ville (les passées tombaient un jour trop tard). Publié.
+
+- 28 nov 2026, Claude Code : menu « Quand » du calendrier, groupe « Jours passés » (60 jours), Ce soir reste par défaut. Publié.
+
+- 28 nov 2026, Claude Code : bouton « Passées » dans le calendrier (60 derniers jours, FR et EN). Publié.
+
+- 28 nov 2026, Claude Code : bouton REFRESH dans l'admin (onglet, route Worker `api/refresh`,
+  tâche `refresh.yml`, recherche `refresh-ia.ts`, onglet Nouveautés). Sur `claude/project-thread-caucvz`, non publié.
+- 28 nov 2026, Claude Code : recherche web festivals et labels, 14 festivals ajoutés, dates de
+  prochaine édition pour 65 festivals, sorties Bandcamp vérifiées pour 11 labels. PR #3 publiée depuis une session cloud
+  par `npm run publier`, à la demande de Mika.
+
+- 26 nov 2026, Claude Code : page Mixtapes, « Dernières mixtapes » et « Les artistes »
+  passent en casse normale et en demi-gras (titres, ligne artiste/durée/écoutes), à la
+  demande de Mika qui trouvait les capitales trop grossières (`src/atlas/sets.css`).
 - 24 nov 2026, Claude Code : ville complétée pour 280 labels sur 713 sans ville
   (`scripts/completer-villes-labels.ts`), carte à 227 villes ; proches banlieues jointes
   à leur grande ville sur la carte. En attente de publication sur

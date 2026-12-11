@@ -1,0 +1,704 @@
+/* LA BILLETTERIE. Sur le fond, sous des filets, sans boite ni pilule ni
+   crochet (DESIGN.md section 10). Seul le verdict de la porte est un aplat
+   entier : le portier doit le lire d'un coup d'oeil, dans le noir. */
+.billetterie .credits-body {
+  max-width: 44rem;
+}
+.bil-tete h1 {
+  margin: 0 0 var(--espace-8);
+  font-size: var(--titre-rangee);
+  line-height: 1.1;
+}
+.bil-quand,
+.bil-lieu,
+.bil-lede {
+  margin: 0;
+  color: var(--ink-primary);
+}
+.bil-note,
+.bil-conditions {
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+}
+.bil-conditions {
+  margin-top: var(--espace-16);
+}
+.bil-alerte {
+  color: var(--accent-jaune);
+}
+.bil-ok {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.bil-description {
+  white-space: pre-line;
+}
+.bil-types {
+  margin: var(--espace-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-16);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet);
+}
+.bil-type-nom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+.bil-type-nom small {
+  color: var(--ink-secondary);
+}
+.bil-compteur {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+}
+.bil-compteur button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--rayon-carte);
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.bil-compteur button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.bil-compteur output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+.bil-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--espace-12) 0 0;
+  border-top: 1px solid var(--filet-fort);
+  font-size: 1.125rem;
+}
+.bil-champs,
+.bil-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espace-16) var(--espace-24);
+  margin: var(--espace-16) 0;
+}
+.bil-champs label,
+.bil-champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+.bil-champ small {
+  color: var(--ink-secondary);
+}
+.bil-large {
+  grid-column: 1 / -1;
+}
+.bil-champs input,
+.bil-champs textarea,
+.bil-champs select,
+.bil-champ input,
+.bil-champ textarea,
+.bil-champ select {
+  padding: var(--espace-8) 0;
+  border: 0;
+  border-bottom: 1px solid var(--filet-fort);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 1rem;
+}
+.bil-champs input:focus-visible,
+.bil-champs textarea:focus-visible,
+.bil-champs select:focus-visible,
+.bil-champ input:focus-visible,
+.bil-champ textarea:focus-visible,
+.bil-champ select:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent-jaune);
+}
+.bil-bouton {
+  min-height: 48px;
+  padding: 0 var(--espace-24);
+  border: 1px solid var(--accent-jaune);
+  border-radius: var(--rayon-carte);
+  background: var(--accent-jaune);
+  color: #000;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bil-bouton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.bil-bouton-discret {
+  min-height: 44px;
+  padding: 0 var(--espace-16);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--rayon-carte);
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.bil-lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.bil-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+}
+.bil-liens a {
+  color: var(--ink-primary);
+}
+/* LE BILLET */
+.bil-qr-cadre {
+  width: min(100%, 300px);
+  margin: var(--espace-24) 0 var(--espace-16);
+}
+.bil-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bil-qr-utilise {
+  opacity: 0.35;
+}
+.bil-type-billet {
+  margin: 0;
+}
+.bil-etat {
+  font-weight: 700;
+}
+.bil-code {
+  color: var(--ink-secondary);
+  font-family: var(--police-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+/* L'ORGANISATEUR */
+.bil-formulaire,
+.bil-types-form {
+  border: 0;
+  padding: 0;
+}
+.bil-types-form legend {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.bil-type-ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: var(--espace-12) var(--espace-16);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet);
+}
+.bil-soirees {
+  margin: var(--espace-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-soiree {
+  padding: var(--espace-16) 0;
+  border-top: 1px solid var(--filet-fort);
+}
+.bil-soiree h3 {
+  margin: 0;
+}
+.bil-chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--espace-12) var(--espace-16);
+  margin: var(--espace-16) 0;
+}
+.bil-chiffres div {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--espace-8);
+  border-top: 1px solid var(--filet);
+}
+.bil-chiffres dt {
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+.bil-chiffres dd {
+  order: -1;
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.bil-ligne-lien {
+  margin: var(--espace-8) 0 0;
+  overflow-wrap: anywhere;
+}
+.bil-ligne-lien span {
+  color: var(--ink-secondary);
+}
+.bil-ligne-lien a {
+  color: var(--ink-primary);
+}
+/* LA PORTE */
+.bil-compte {
+  margin: var(--espace-8) 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.bil-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  margin: var(--espace-16) 0;
+  padding: var(--espace-24) var(--espace-16);
+  border-radius: var(--rayon-carte);
+  font-size: 1rem;
+}
+.bil-verdict strong {
+  font-size: 2rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.bil-verdict-entre {
+  background: #1f9d45;
+  color: #fff;
+}
+.bil-verdict-deja,
+.bil-verdict-annule,
+.bil-verdict-inconnu,
+.bil-verdict-porte {
+  background: #d42a20;
+  color: #fff;
+}
+.bil-verdict .bil-lien,
+.bil-verdict .bil-bouton-discret {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+.bil-verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+  margin-top: var(--espace-8);
+}
+.bil-saisie {
+  display: flex;
+  align-items: end;
+  gap: var(--espace-16);
+  margin: var(--espace-16) 0;
+}
+.bil-saisie .bil-champ {
+  flex: 1;
+}
+
+.bil-compte span {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+/* Les onglets de la porte : du texte souligne, pas des pilules. */
+.bil-onglets {
+  display: flex;
+  gap: var(--espace-24);
+  margin: var(--espace-16) 0 0;
+  border-bottom: 1px solid var(--filet);
+}
+.bil-onglets button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bil-onglets button[aria-current='page'] {
+  border-bottom-color: var(--accent-jaune);
+  color: var(--ink-primary);
+}
+.bil-porte-scan,
+.bil-porte-liste,
+.bil-porte-vente {
+  margin-top: var(--espace-16);
+}
+/* Le viseur : un carre au milieu de l'image, celui que le lecteur lit. */
+.bil-viseur {
+  position: relative;
+  margin: var(--espace-16) 0;
+  background: #000;
+}
+.bil-viseur video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: cover;
+}
+.bil-viseur::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(60vw, 40vh, 320px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+.bil-reglages {
+  margin-top: var(--espace-32, 2rem);
+  padding-top: var(--espace-12);
+  border-top: 1px solid var(--filet);
+}
+.bil-reglages summary,
+.bil-panneau summary,
+.bil-options summary,
+.bil-donner summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.bil-cases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  margin: var(--espace-12) 0;
+  padding: 0;
+  border: 0;
+}
+.bil-cases legend {
+  margin-bottom: var(--espace-8);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+.bil-cases label,
+.bil-case {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: 32px;
+}
+.bil-cases-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8) var(--espace-24);
+}
+.bil-par-type {
+  width: 100%;
+  border-collapse: collapse;
+}
+.bil-par-type th,
+.bil-par-type td {
+  padding: var(--espace-4) 0;
+  border-bottom: 1px solid var(--filet);
+  text-align: left;
+  font-weight: 400;
+}
+.bil-par-type td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bil-personnes {
+  margin: var(--espace-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-personnes li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--espace-4) var(--espace-16);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet);
+}
+.bil-personne-nom {
+  font-weight: 700;
+}
+.bil-personnes li .bil-note,
+.bil-personne-etat {
+  grid-column: 1;
+}
+.bil-personnes li button {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+.bil-impression {
+  display: none;
+}
+.bil-qr-petit {
+  width: min(100%, 200px);
+}
+/* L'ACHAT */
+.bil-type-description {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+.bil-type {
+  flex-wrap: wrap;
+}
+.bil-prix-libre {
+  flex-basis: 100%;
+}
+.bil-type-nom s {
+  color: var(--ink-secondary);
+}
+.bil-code-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--espace-8) var(--espace-16);
+  margin: var(--espace-16) 0;
+  padding-top: var(--espace-12);
+  border-top: 1px solid var(--filet);
+}
+.bil-code-promo .bil-champ {
+  flex: 1 1 12rem;
+}
+.bil-code-promo p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.bil-attente {
+  margin-top: var(--espace-24);
+  padding-top: var(--espace-16);
+  border-top: 1px solid var(--filet-fort);
+}
+.bil-attente h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+/* Extras, don, noms, questions, conditions : chacun sous un filet, sans
+   boite. */
+.bil-groupe {
+  margin: var(--espace-16) 0 0;
+  padding: var(--espace-12) 0 0;
+  border: 0;
+  border-top: 1px solid var(--filet);
+}
+/* La legende d'un groupe a l'air des titres de la page : petite, en
+   capitales, sous le filet et non dedans. */
+.bil-groupe > legend {
+  float: left;
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0 0 var(--espace-8);
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--serrage);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.bil-groupe > legend + * {
+  clear: left;
+}
+.bil-achat form > .bil-bouton {
+  margin-top: var(--espace-24);
+}
+.bil-groupe .bil-types {
+  margin-top: var(--espace-8);
+}
+.bil-autres-dates {
+  margin-top: var(--espace-16);
+}
+.bil-autres-dates ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-4) var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-reponses {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espace-4) var(--espace-12);
+  margin: var(--espace-4) 0;
+  font-size: 0.8125rem;
+}
+.bil-reponses div {
+  display: contents;
+}
+.bil-reponses dt {
+  color: var(--ink-secondary);
+}
+.bil-reponses dd {
+  margin: 0;
+}
+/* LE BILLET */
+.bil-donner {
+  margin-top: var(--espace-16);
+  padding-top: var(--espace-8);
+  border-top: 1px solid var(--filet);
+}
+/* L'ORGANISATEUR */
+.bil-options {
+  padding: 0;
+}
+.bil-panneau {
+  border-top: 1px solid var(--filet);
+}
+.bil-panneau > :not(summary) {
+  margin-bottom: var(--espace-16);
+}
+.bil-ligne-lien code {
+  display: block;
+  margin: var(--espace-4) 0;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.bil-commandes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bil-commande {
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet);
+}
+.bil-commande-tete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-4) var(--espace-12);
+  margin: 0;
+}
+.bil-commande-tete .bil-note {
+  flex-basis: 100%;
+}
+.bil-commande-billets li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-8);
+  padding: var(--espace-4) 0;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+.bil-attente-liste {
+  margin: var(--espace-8) 0;
+  padding-left: 1.25rem;
+}
+.bil-rapport table {
+  width: 100%;
+  margin: var(--espace-16) 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bil-rapport caption {
+  margin-bottom: var(--espace-4);
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-align: left;
+}
+.bil-rapport th,
+.bil-rapport td {
+  padding: var(--espace-4) var(--espace-8) var(--espace-4) 0;
+  border-bottom: 1px solid var(--filet);
+  text-align: left;
+  font-weight: 400;
+}
+.bil-rapport thead th {
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+.bil-entrees {
+  margin: var(--espace-16) 0;
+}
+.bil-entrees figcaption {
+  margin-bottom: var(--espace-8);
+  font-weight: 700;
+}
+.bil-entrees-ligne {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 2.5rem;
+  align-items: center;
+  gap: var(--espace-8);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.bil-entrees-barre {
+  display: block;
+  height: 8px;
+  background: var(--ink-primary);
+}
+/* LA PAGE SANS EN-TETE (porte, achat integre) */
+.billetterie-nue .credits-body {
+  padding-top: var(--espace-16);
+}
+/* L'IMPRESSION : le billet seul, ou la liste de la porte seule. */
+@media print {
+  body:has(.billetterie) .entete-site,
+  .billetterie .pied,
+  .billetterie .bil-pas-papier,
+  .billetterie .bil-donner,
+  .billetterie .bil-onglets,
+  .billetterie .bil-reglages,
+  .billetterie .bil-verdict,
+  .billetterie .bil-porte-scan,
+  .billetterie .bil-par-type,
+  .billetterie .bil-personnes,
+  .billetterie .bil-porte-liste > .bil-champ,
+  .billetterie .bil-porte-liste > p,
+  .billetterie .bil-porte .bil-tete > p {
+    display: none !important;
+  }
+  .bil-impression {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    color: #000;
+    font-size: 10pt;
+  }
+  .bil-impression caption {
+    margin-bottom: 6pt;
+    font-weight: 700;
+    text-align: left;
+  }
+  .bil-impression th,
+  .bil-impression td {
+    padding: 3pt 6pt 3pt 0;
+    border-bottom: 0.5pt solid #999;
+    text-align: left;
+  }
+  .billetterie,
+  .billetterie * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+  .bil-qr-cadre {
+    width: 6cm;
+  }
+}
