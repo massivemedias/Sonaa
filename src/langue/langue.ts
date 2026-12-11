@@ -1621,6 +1621,9 @@ interface Dictionnaire {
   readonly lieuNSallesSeules: (n: number) => string;
   readonly lieuSallesSecondairesTitre: (n: number) => string;
   readonly lieuSallesSecondairesBadge: string;
+  readonly lieuSalleTaillePetite: string;
+  readonly lieuSalleTailleMoyenne: string;
+  readonly lieuSalleTailleGrande: string;
   readonly lieuProchainesSoirees: string;
   readonly lieuNSoireesAVenir: (n: number) => string;
   readonly lieuChargementSoirees: string;
@@ -2863,6 +2866,9 @@ const FR: Dictionnaire = {
   lieuNSallesSeules: (n) => `${n} salle${n > 1 ? 's' : ''} à louer`,
   lieuSallesSecondairesTitre: (n) => `Salles à louer & salles de spectacle (${n})`,
   lieuSallesSecondairesBadge: 'Location & salles',
+  lieuSalleTaillePetite: 'Moins de 500 places',
+  lieuSalleTailleMoyenne: '500 à 1 999 places',
+  lieuSalleTailleGrande: '2 000 places et plus',
   lieuProchainesSoirees: 'Prochaines soirées',
   lieuNSoireesAVenir: (n) => `${n} soirée${n > 1 ? 's' : ''} à venir`,
   lieuChargementSoirees: 'Chargement des prochaines soirées…',
@@ -4479,6 +4485,9 @@ const EN: Dictionnaire = {
   lieuNSallesSeules: (n) => `${n} rental venue${n === 1 ? '' : 's'}`,
   lieuSallesSecondairesTitre: (n) => `Rental venues & concert halls (${n})`,
   lieuSallesSecondairesBadge: 'Rental & venue info',
+  lieuSalleTaillePetite: 'Under 500 capacity',
+  lieuSalleTailleMoyenne: '500 to 1,999 capacity',
+  lieuSalleTailleGrande: '2,000+ capacity',
   lieuProchainesSoirees: 'Upcoming nights',
   lieuNSoireesAVenir: (n) => `${n} upcoming night${n === 1 ? '' : 's'}`,
   lieuChargementSoirees: 'Loading upcoming nights…',
