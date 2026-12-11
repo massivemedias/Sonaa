@@ -430,6 +430,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 11 déc 2026, Claude Code : image de partage de la marque (carte de repli FR et EN) avec le logotype Sonaa à la place du mot SONAA en lettres, le reste identique ; PR ouverte, publiée au déploiement après fusion.
 - 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 48 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808` ; ce déploiement met aussi en ligne tout ce qui attendait depuis le 9 déc.
 - 11 déc 2026, Claude Code : clés Stripe du compte Sonaa posées en Secret dans le Worker (par Mika), contrôlées en ligne ; test `RefreshAdmin` remis à 490 000 jetons pour débloquer le déploiement Pages en échec depuis le 9 déc ; PR à fusionner, le déploiement publie ensuite.
 - 11 déc 2026, Claude Code : atlas en jaune canard (clubs), orange (festivals) et fuchsia (salles) dans tous les modes ; publication bloquée tant que la PR #31 n'est pas fusionnée.

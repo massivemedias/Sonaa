@@ -190,8 +190,8 @@ const motifDeFamille = (id: string): { motif: Motif | undefined; nomDuMotif: str
 };
 const NOMBRE_DE_STYLES = STRUCTURES.reduce((n, s) => n + s.genres.length, 0);
 const REPLI = {
-  fr: await fabriquerCarte({ titre: 'SONAA', phrase: `${NOMBRE_DE_STYLES} styles de musique électronique, et où les danser`, ...motifDeFamille('house') }, DIST, ORIGINE, 'pages', 'sonaa-fr'),
-  en: await fabriquerCarte({ titre: 'SONAA', phrase: `${NOMBRE_DE_STYLES} electronic music styles, and where to dance to them`, ...motifDeFamille('house') }, DIST, ORIGINE, 'pages', 'sonaa-en'),
+  fr: await fabriquerCarte({ titre: 'SONAA', logo: true, phrase: `${NOMBRE_DE_STYLES} styles de musique électronique, et où les danser`, ...motifDeFamille('house') }, DIST, ORIGINE, 'pages', 'sonaa-fr'),
+  en: await fabriquerCarte({ titre: 'SONAA', logo: true, phrase: `${NOMBRE_DE_STYLES} electronic music styles, and where to dance to them`, ...motifDeFamille('house') }, DIST, ORIGINE, 'pages', 'sonaa-en'),
 };
 if (!REPLI.fr || !REPLI.en) console.warn('Carte de repli non fabriquee : les pages sans image partent sans og:image.');
 

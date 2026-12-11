@@ -35,6 +35,10 @@ const CREME = '#e7e7e7';
 const AMBRE = '#ffc503';
 const TEINTES = ['#ffc503', '#7dc383', '#ff7a1a', '#ffe43e', '#9a9a9a'] as const;
 const MARGE = 72;
+/* Le logotype de la marque, blanc casse sur transparent (build-brand.sh). */
+const LOGO = fileURLToPath(new URL('../../public/brand/sonaa-logo.png', import.meta.url));
+/* 140 px de haut : la grille garde sa place (haut a 310) sous la phrase. */
+const HAUTEUR_LOGO = 140;
 
 const echapper = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -123,6 +127,14 @@ export interface Carte {
   /** Le motif dont la grille est dessinee, et son nom pour la ligne du bas. */
   readonly motif?: Motif | undefined;
   readonly nomDuMotif?: string | undefined;
+  /** Le logotype a la place du titre en lettres (carte de la marque). */
+  readonly logo?: boolean | undefined;
+}
+
+/** Le logotype rendu a HAUTEUR_LOGO, et sa taille. */
+async function logotype(): Promise<{ data: Buffer; largeur: number; hauteur: number }> {
+  const { data, info } = await sharp(LOGO).resize({ height: HAUTEUR_LOGO }).png().toBuffer({ resolveWithObject: true });
+  return { data, largeur: info.width, hauteur: info.height };
 }
 
 /** Ecrit la carte sous <dist>/og/<dossier>/ et renvoie son adresse publique,
@@ -132,25 +144,27 @@ export interface Carte {
 export async function fabriquerCarte(carte: Carte, dist: string, origine: string, dossier: string, cle: string): Promise<string | null> {
   try {
     const [l, ht] = TAILLE_CARTE;
-    const titre = await titreAjuste(carte.titre);
+    const titre = carte.logo ? await logotype() : await titreAjuste(carte.titre);
     const phrase = await texte(carte.phrase, MOYEN, 36, CREME, 66);
     const signature = await texte('sonaa.ca', GRAS, 30, AMBRE);
     const mention = carte.nomDuMotif && carte.motif ? await texte(`${carte.nomDuMotif.toUpperCase()}  ·  ${carte.motif.bpm} BPM`, MOYEN, 20, CREME, 45, 2) : null;
     /* La ligne du bas ne doit pas toucher la signature : trop longue, elle part. */
     const nomDuMotif = mention && mention.largeur <= l - 2 * MARGE - signature.largeur - 48 ? mention : null;
 
-    const hautTitre = 70;
-    const hautPhrase = hautTitre + titre.hauteur + 20;
+    /* Le logotype est plus haut qu'un titre en lettres : il monte un peu
+       pour que la phrase et la grille restent a leur place. */
+    const hautTitre = carte.logo ? 52 : 70;
+    const hautPhrase = hautTitre + titre.hauteur + (carte.logo ? 14 : 20);
     const hautGrille = Math.max(310, hautPhrase + phrase.hauteur + 56);
     const basGrille = 512;
     const ligneDuBas = 560;
 
     const fond = Buffer.from(fondEtGrille(carte.motif, hautGrille, basGrille));
-    const nom = `${cle}-${createHash('sha1').update(JSON.stringify([carte.titre, carte.phrase, carte.nomDuMotif, carte.motif?.pistes, 1])).digest('hex').slice(0, 8)}.jpg`;
+    const nom = `${cle}-${createHash('sha1').update(JSON.stringify([carte.titre, carte.phrase, carte.nomDuMotif, carte.motif?.pistes, carte.logo ? 2 : 1])).digest('hex').slice(0, 8)}.jpg`;
     mkdirSync(join(dist, 'og', dossier), { recursive: true });
     await sharp(fond)
       .composite([
-        { input: titre.data, top: hautTitre, left: MARGE - 4 },
+        { input: titre.data, top: hautTitre, left: carte.logo ? MARGE : MARGE - 4 },
         { input: phrase.data, top: hautPhrase, left: MARGE },
         { input: signature.data, top: ligneDuBas, left: MARGE },
         ...(nomDuMotif ? [{ input: nomDuMotif.data, top: ligneDuBas + Math.round((signature.hauteur - nomDuMotif.hauteur) / 2), left: l - MARGE - nomDuMotif.largeur }] : []),
