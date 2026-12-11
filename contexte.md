@@ -18,7 +18,8 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 - **Complétion des villes des labels publiée sur `main`** (11 déc 2026, `npm run publier`
   depuis une session cloud, feu vert de Mika) : 310 labels de plus ont leur ville ; la carte
-  passe à 1 231 labels dans 236 villes de 48 pays. Voir la section des labels.
+  passe à 1 231 labels dans 236 villes de 47 pays, vérifiée en ligne (`4befaf9`). Voir la
+  section des labels.
 - **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
   portes fermées (`BILLETTERIE_ACTIVE` à `false`). Migration `20261207120000_billetterie.sql`
   collée par Mika dans l'éditeur SQL le 8 déc 2026 vers 4 h 55 UTC (donc absente de
@@ -151,7 +152,7 @@ dessine jamais un point par label, et ne montre jamais les rues.**
   elles ont été posées en nuage autour du centre-ville, ou autour de la capitale quand la
   ville manque. Elles ne servent qu'à retrouver la ville et ne s'affichent jamais telles
   quelles. Celles des villes complétées sont le centre de la ville chez Wikidata.
-- **1 231 labels dans 236 villes de 48 pays** (Londres 175, Montréal 120, Berlin 84, New
+- **1 231 labels dans 236 villes de 47 pays** (Londres 175, Montréal 120, Berlin 84, New
   York 69, Paris 48), le 11 décembre. Les 404 labels sans ville connue mais avec des
   coordonnées sont rangés sous leur pays dans l'index (« Ville non renseignée »), sans
   point sur la carte. **882 labels, presque tous moissonnés après le 25 novembre, n'ont
@@ -430,7 +431,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 48 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808` ; ce déploiement met aussi en ligne tout ce qui attendait depuis le 9 déc.
+- 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 47 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808` ; ce déploiement met aussi en ligne tout ce qui attendait depuis le 9 déc.
 - 11 déc 2026, Claude Code : clés Stripe du compte Sonaa posées en Secret dans le Worker (par Mika), contrôlées en ligne ; test `RefreshAdmin` remis à 490 000 jetons pour débloquer le déploiement Pages en échec depuis le 9 déc ; PR à fusionner, le déploiement publie ensuite.
 - 11 déc 2026, Claude Code : atlas en jaune canard (clubs), orange (festivals) et fuchsia (salles) dans tous les modes ; publication bloquée tant que la PR #31 n'est pas fusionnée.
 - 11 déc 2026, Claude Code : marqueurs des salles à louer colorés par capacité (jaune, orange, fuchsia) avec légende, en mode Salles seulement ; fusionné sur `main`, `npm run publier` à lancer depuis le M5.
