@@ -153,8 +153,29 @@ chaque fiche club/salle.
 
 ---
 
+## DÉMOS POUR LES LABELS, FAÇON LABELRADAR (25 nov 2026, en cours)
+
+Mika : « que les gens puissent poster leurs tracks et qu'elles soient disponibles pour
+que les labels aillent la chercher selon le style ». Branche `claude/magical-maxwell-nhd7uq`.
+
+- **Écrit et testé, pas appliqué** : `supabase/migrations/20261125120000_demos_pour_les_labels.sql`
+  (tables `labels_comptes`, `demos`, `demo_envois`, `demo_decisions`, fonctions
+  `radar_demos`, `decider_demo`, `suivi_de_mes_demos`, `labels_ouverts`, `admin_labels_comptes`,
+  `admin_demos`). Essai dans une transaction annulée : 19 contrôles de sécurité sur 19.
+  L'application sur Supabase attend la confirmation de Mika.
+- Règles : une démo n'est jamais publique ; seuls les labels vérifiés par Mika l'écoutent ;
+  extrait de 20 s choisi par l'artiste ; contact de l'artiste rendu seulement quand le label
+  la retient ; 10 démos par compte, 5 par semaine, 20 envois privés par mois.
+- À faire : `src/lib/demos.ts`, l'interface dans la page labels (déposer, radar, suivi),
+  la vérification des comptes label dans l'admin, les libellés FR/EN, un ADR.
+
+---
+
 ## ARBITRAGES EN ATTENTE
 
+- Démos : sans perte jusqu'à 200 Mo, ou MP3 seulement comme LabelRadar.
+- Démos : l'artiste voit-il les labels qui ont passé sa démo, ou seulement ceux qui l'ont
+  écoutée ou retenue.
 - Labels sans ville connue : les garder seulement dans l'index (état actuel), ou les poser
   au centre de leur pays avec un point d'une autre forme.
 - Coordonnées inventées de `labels.json` : les laisser (la carte ne s'en sert que pour
@@ -166,6 +187,9 @@ chaque fiche club/salle.
 
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
+
+- 25 nov 2026, Claude Code : migration des démos façon LabelRadar écrite et testée à blanc,
+  pas appliquée, interface à venir. Sur branche, non publié.
 
 - 24 nov 2026, Claude Code : ce fichier passe la carte par ville en « publiée », vérifiée
   en ligne.
