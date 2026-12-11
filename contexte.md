@@ -19,6 +19,10 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 - **Complétion des villes des labels publiée sur `main`** (11 déc 2026, `npm run publier`
   depuis une session cloud, feu vert de Mika) : 310 labels de plus ont leur ville ; la carte
   passe à 1 231 labels dans 236 villes de 48 pays. Voir la section des labels.
+- **Déploiement de `main` rouge du 9 au 11 déc 2026** : le test de RefreshAdmin attendait
+  encore 750 000 jetons après la baisse du coût (PR #28). Le site en ligne est resté sur
+  `11091f5` (8 déc) ; tout ce qui a été fusionné entre-temps part avec cette publication.
+  Le test lit maintenant le total dans le barème.
 - **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
   portes fermées (`BILLETTERIE_ACTIVE` à `false`). Migration `20261207120000_billetterie.sql`
   collée par Mika dans l'éditeur SQL le 8 déc 2026 vers 4 h 55 UTC (donc absente de
@@ -421,7 +425,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 48 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808`.
+- 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 48 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808`, avec le test de RefreshAdmin réparé (déploiements rouges depuis le 9 déc).
 - 11 déc 2026, Claude Code : marqueurs des salles à louer colorés par capacité (jaune, orange, fuchsia) avec légende, en mode Salles seulement ; fusionné sur `main`, `npm run publier` à lancer depuis le M5.
 - 9 déc 2026, Claude Code : compte Stripe « Sonaa » activé par Mika (Event ticketing, versements manuels, Radar Lite), Connect confirmé (organisateurs encaissent eux-mêmes, Stripe porte les pertes, tableau Express), OAuth allumé, adresse de retour inscrite, `STRIPE_CONNECT_CLIENT_ID` posé dans `wrangler.toml` ; PR #25, Worker à redéployer avec la clé secrète du compte Sonaa.
 - 9 déc 2026, Claude Code : coût du REFRESH réduit (Haiku 5.5, JSON-LD gratuit d'abord, plafond 0,50 $, cron sans jeton) ; PR ouverte.
