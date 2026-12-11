@@ -450,8 +450,12 @@ for (const f of cibles) {
   const c = choix.get(f.slug);
   if (!c) continue;
   const w = cache.wikidata[c.localite.id];
+  /* « Oslo urban area » : le nom anglais de l'aire urbaine, quand l'element
+     n'a que ce nom-la en anglais ; on garde le nom de la ville. */
+  const nomGn = c.localite.en ?? '';
+  const enAire = Boolean(w?.en && nomGn && cleDeNom(w.en).startsWith(`${cleDeNom(nomGn)} `));
   const fr = w?.fr ?? w?.en;
-  const en = w?.en ?? w?.fr;
+  const en = (enAire ? nomGn : w?.en) ?? w?.fr;
   if (!w || !fr || !en) {
     sansWikidata += 1;
     continue;

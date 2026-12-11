@@ -14,8 +14,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (9 déc 2026)
+## ÉTAT DE PUBLICATION (11 déc 2026)
 
+- **Complétion des villes des labels publiée sur `main`** (11 déc 2026, `npm run publier`
+  depuis une session cloud, feu vert de Mika) : 310 labels de plus ont leur ville ; la carte
+  passe à 1 231 labels dans 236 villes de 48 pays. Voir la section des labels.
 - **Billetterie fusionnée sur `main`** (PR #20, 8 déc 2026, feu vert de Mika) : en ligne
   portes fermées (`BILLETTERIE_ACTIVE` à `false`). Migration `20261207120000_billetterie.sql`
   collée par Mika dans l'éditeur SQL le 8 déc 2026 vers 4 h 55 UTC (donc absente de
@@ -52,9 +55,6 @@ Plus ancien :
 
 - **En ligne sur `main`** : la carte des labels par ville et la liste qui remplace la
   carte au zoom d'une ville (`81ab4f6`, 24 novembre 2026, vérifiée sur sonaa.ca).
-- **En attente sur `claude/stoic-noether-wde808`** : la ville de 280 labels de plus (voir
-  la section des labels). La branche contient `main` : sa fusion est une avance rapide.
-  Elle attend le feu vert de Mika pour être publiée.
 - **Si Mika voit encore l'ancienne carte** : la page est en cache (dix minutes chez GitHub
   Pages). Recharger avec `?nocache=1`.
 - **En attente depuis le 5 septembre 2026** : `claude/check-app-status-01H3QrBXLzaoFc4cruoVJ4mX`,
@@ -142,17 +142,20 @@ dessine jamais un point par label, et ne montre jamais les rues.**
   elles ont été posées en nuage autour du centre-ville, ou autour de la capitale quand la
   ville manque. Elles ne servent qu'à retrouver la ville et ne s'affichent jamais telles
   quelles. Celles des villes complétées sont le centre de la ville chez Wikidata.
-- **1 105 labels dans 227 villes de 47 pays** (Londres 168, Montréal 120, Berlin 77, New
-  York 64, Paris 47). Les 409 labels sans ville connue sont rangés sous leur pays dans
-  l'index (« Ville non renseignée »), sans point sur la carte ; 25 n'ont aucune
-  coordonnée.
+- **1 231 labels dans 236 villes de 48 pays** (Londres 175, Montréal 120, Berlin 84, New
+  York 69, Paris 48), le 11 décembre. Les 404 labels sans ville connue mais avec des
+  coordonnées sont rangés sous leur pays dans l'index (« Ville non renseignée »), sans
+  point sur la carte. **882 labels, presque tous moissonnés après le 25 novembre, n'ont
+  ni ville ni coordonnées** : ils sont sur la page des labels mais absents de la carte et
+  de son index.
 
-### Complétion des villes (24 nov 2026, `npm run completer:villes-labels`)
+### Complétion des villes (24 nov et 11 déc 2026, `npm run completer:villes-labels`)
 
-Mika : « complète les villes des 671 labels ». `scripts/completer-villes-labels.ts` a
-trouvé la ville de **280 labels sur 713** (222 par l'adresse de contact Discogs, 41 par la
-zone MusicBrainz, 15 par une phrase de présentation, 2 par le siège Wikidata), sur les
-données de la moisson de la nuit du 24 novembre.
+Mika : « complète les villes des 671 labels ». `scripts/completer-villes-labels.ts`,
+relancé le 11 décembre sur les données de `main` (2 517 labels), a trouvé la ville de
+**310 labels sur 1 595 sans ville** (223 par l'adresse de contact Discogs, 61 par la zone
+MusicBrainz, 18 par une phrase de présentation, 8 par le siège Wikidata). Publié le 11
+décembre.
 
 - **Ordre des sources** : siège ou lieu de fondation chez Wikidata (P159, P740), adresse
   de contact Discogs (la première adresse d'une fiche), zone MusicBrainz, puis une
@@ -166,10 +169,18 @@ données de la moisson de la nuit du 24 novembre.
   dans « New York », « Springfield, Ohio », « Quebec » qui est la province, un mois
   (« March »), un immeuble (« Sakura Bld. »), un État (« Oregon »), un pays
   (« Greece »), un homonyme lointain (London, Kentucky), un ancien nom (« Northampton »
-  pour Allentown), un élément Wikidata parasite (« lsjbot Duisburg »).
-- **Les 433 restants n'ont aucune source sûre** : pas d'adresse Discogs, ou une adresse
+  pour Allentown), un élément Wikidata parasite (« lsjbot Duisburg »). Ajoutés le 11
+  décembre : le nom du label lu comme un lieu (« Orange Mountain Music »), l'État écrit
+  seul sur la ligne suivante (« Union City / NJ »), la ville après une rue anglaise
+  (« Kingston Road New Malden »), la calle abrégée (« C/Cardona »), la province entre
+  parenthèses (« Manresa (Barcelona) »), et le test « même nom » de Wikidata, toujours
+  faux depuis le 24 novembre, qui donnait « unité urbaine de Stockholm » ou « cité de
+  Wakefield ». Un quartier remonte à la grande ville à moins de 12 km (New Malden est
+  Londres).
+- **Les 1 285 restants n'ont aucune source sûre** : pas d'adresse Discogs, ou une adresse
   sans ville reconnue, ou un nom ambigu. Les relancer ne trouvera rien de plus sans
-  nouvelle source ; le cache est dans `.villes-labels-cache/` (ignoré par git).
+  nouvelle source ; le cache est dans `.villes-labels-cache/` (ignoré par git), et une
+  relance sur cache prend deux minutes.
 - **Les sources sont lentes** : Discogs sans jeton (25 requêtes par minute), MusicBrainz
   (une par seconde), et le SPARQL de Wikidata bridé à une requête par minute le 24
   novembre ; une passe complète a pris environ une heure.
@@ -393,8 +404,10 @@ chaque fiche club/salle.
   2,5 % + 0,35 $ est posé en base, modifiable sans code).
 - Dépôt Sonaa sur le M5 : le sortir d'iCloud vers `~/Dev/Sonaa` (publication rapide, plus de
   fichiers abîmés), ou le laisser dans iCloud (synchronisé entre Mac, mais lent).
-- Les 409 labels sans ville connue : les garder seulement dans l'index (état actuel), ou
+- Les 404 labels sans ville connue : les garder seulement dans l'index (état actuel), ou
   les poser au centre de leur pays avec un point d'une autre forme.
+- Les 882 labels sans ville ni coordonnées : les ranger sous leur pays dans l'index de la
+  carte, ou les laisser hors de la carte (état actuel).
 - Coordonnées inventées des labels moissonnés avant le 24 novembre : les laisser (la carte
   ne s'en sert que pour trouver la ville), ou les remplacer par le centre de la ville.
 - Nouveaux labels : lancer `npm run completer:villes-labels` à chaque moisson de nuit, ou
@@ -408,6 +421,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 48 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808`.
 - 11 déc 2026, Claude Code : marqueurs des salles à louer colorés par capacité (jaune, orange, fuchsia) avec légende, en mode Salles seulement ; fusionné sur `main`, `npm run publier` à lancer depuis le M5.
 - 9 déc 2026, Claude Code : compte Stripe « Sonaa » activé par Mika (Event ticketing, versements manuels, Radar Lite), Connect confirmé (organisateurs encaissent eux-mêmes, Stripe porte les pertes, tableau Express), OAuth allumé, adresse de retour inscrite, `STRIPE_CONNECT_CLIENT_ID` posé dans `wrangler.toml` ; PR #25, Worker à redéployer avec la clé secrète du compte Sonaa.
 - 9 déc 2026, Claude Code : coût du REFRESH réduit (Haiku 5.5, JSON-LD gratuit d'abord, plafond 0,50 $, cron sans jeton) ; PR ouverte.
@@ -451,8 +465,7 @@ est la publication.
   demande de Mika qui trouvait les capitales trop grossières (`src/atlas/sets.css`).
 - 24 nov 2026, Claude Code : ville complétée pour 280 labels sur 713 sans ville
   (`scripts/completer-villes-labels.ts`), carte à 227 villes ; proches banlieues jointes
-  à leur grande ville sur la carte. En attente de publication sur
-  `claude/stoic-noether-wde808`.
+  à leur grande ville sur la carte. Relancé et publié le 11 déc 2026.
 - 24 nov 2026, Claude Code : ce fichier passe la carte par ville en « publiée », vérifiée
   en ligne.
 - 24 nov 2026, Claude Code : zoomer jusqu'à une ville ou la toucher remplace la carte par

@@ -300,8 +300,13 @@
     "url": "https://www.discogs.com/master/1614345-Gotan-Project-Gotan-Object"
    }
   ],
-  "latitude": 48.85361,
-  "longitude": 2.3794
+  "latitude": 48.8567,
+  "longitude": 2.3522,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "a-rpia-r",
@@ -1781,9 +1786,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.3676,
-  "longitude": 4.9041,
+  "ville": {
+   "fr": "Dordrecht",
+   "en": "Dordrecht"
+  },
+  "latitude": 51.7958,
+  "longitude": 4.6783,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -1862,7 +1870,8 @@
     "image": "https://i.discogs.com/uogcASQy5ymP1qIQzQ84AAShjtuPEhNJWMEoQm08_zA/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyMDQ1/LTEzNTg0NzY4MTUt/NTMxMy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/71930-Human-Resource-Kicking-Noise-Of-Rotterdam"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "3000grad-records",
@@ -2780,8 +2789,13 @@
     "url": "https://www.discogs.com/master/1022301-3s-Company-Come-And-Tell-Me"
    }
   ],
-  "latitude": 51.50476,
-  "longitude": -0.12113
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "514-records",
@@ -2980,8 +2994,13 @@
     "url": "https://www.discogs.com/master/160452-Embargo-Hysterie"
    }
   ],
-  "latitude": 50.8503,
-  "longitude": 4.3517
+  "latitude": 51.0536,
+  "longitude": 3.7253,
+  "ville": {
+   "fr": "Gand",
+   "en": "Ghent"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "76-recordings",
@@ -5117,9 +5136,12 @@
   "anciens": [],
   "n": 2,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.85958,
-  "longitude": 2.34726,
+  "ville": {
+   "fr": "Boulogne-Billancourt",
+   "en": "Boulogne-Billancourt"
+  },
+  "latitude": 48.8353,
+  "longitude": 2.2414,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -5207,7 +5229,8 @@
     "image": "https://i.discogs.com/wc-B9X1N2EEs5LnbT7RFuulUJmoPkqCzLLh_cyahVqQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQwMjYz/OC0xMzg1MzE2OTQy/LTM2MTYuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/113097-Black-Box-Lelewel-Megamix"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "airtime-records",
@@ -5692,9 +5715,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.52298,
-  "longitude": 13.39966,
+  "ville": {
+   "fr": "Munich",
+   "en": "Munich"
+  },
+  "latitude": 48.1375,
+  "longitude": 11.575,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -5782,7 +5808,8 @@
     "image": null,
     "url": "https://www.discogs.com/master/1125761--Z-Doodles-End"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "alien-records",
@@ -5934,9 +5961,12 @@
   "anciens": [],
   "n": 4,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.50259,
-  "longitude": -0.12567,
+  "ville": {
+   "fr": "Blackburn",
+   "en": "Blackburn"
+  },
+  "latitude": 53.7449,
+  "longitude": -2.4769,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -6024,7 +6054,8 @@
     "image": "https://i.discogs.com/XG4JtfpY6oPPDpKxEBn48pt7Uh_DzeiUR9boY5w2gdQ/rs:fit/g:sm/q:90/h:448/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NjE0/MC0xMjg4NjA1ODc1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/88213-N-Trance-Electronic-Pleasure"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "all-day-i-dream",
@@ -6342,9 +6373,12 @@
   "anciens": [],
   "n": 2,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.71505,
-  "longitude": -74.00866,
+  "ville": {
+   "fr": "Chicago",
+   "en": "Chicago"
+  },
+  "latitude": 41.8819,
+  "longitude": -87.6278,
   "annee": 1985,
   "fondateurs": [
    "Larry Heard"
@@ -6434,7 +6468,8 @@
     "image": "https://i.discogs.com/3ttWlyzV_aom585Ii-rsJmAUg2gYrHCvnue0K9iYaZ4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExODgy/ODk2LTE2MTMyNjY1/MDItNjc1NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1349133-Mr-Fingers-Cerebral-Hemispheres"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "alligator-records",
@@ -7238,9 +7273,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.37062,
-  "longitude": 4.9079,
+  "ville": {
+   "fr": "Hilversum",
+   "en": "Hilversum"
+  },
+  "latitude": 52.23,
+  "longitude": 5.18,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -7292,7 +7330,8 @@
     "image": "https://i.discogs.com/7_MbtQsCkJgIK1auq_NSU9IIFf_Rvga_sCgUDjOTHyM/rs:fit/g:sm/q:90/h:600/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyNDQ1/MTEtMTQxNDY5ODI5/Mi0zMjM4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1669982-Sam-Gray-One-Night-Stand"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "altruism-records",
@@ -7470,8 +7509,13 @@
     "url": "https://www.discogs.com/master/172679-Ronaldos-Revenge-Mas-Que-Mancada"
    }
   ],
-  "latitude": 51.50872,
-  "longitude": -0.11163
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "ambiances-magnetiques",
@@ -7597,9 +7641,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Italie",
-  "ville": null,
-  "latitude": 45.4642,
-  "longitude": 9.19,
+  "ville": {
+   "fr": "Bergame",
+   "en": "Bergamo"
+  },
+  "latitude": 45.695,
+  "longitude": 9.67,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -7687,7 +7734,8 @@
     "image": "https://i.discogs.com/jrcsG-7sr0b3VjE2q1Q9S77vgx90shfoa-PE1T4UB5g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxMDQ0/LTExMTkyNzUxNzcu/anBn.jpeg",
     "url": "https://www.discogs.com/master/82136-Scotch-Penguins-Invasion"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "amox-frequencies",
@@ -8537,8 +8585,13 @@
     "url": "https://www.discogs.com/master/839450-Laurence-Laken-Simili-Regrets"
    }
   ],
-  "latitude": 48.8535,
-  "longitude": 2.35261
+  "latitude": 45.7675,
+  "longitude": 4.835,
+  "ville": {
+   "fr": "Lyon",
+   "en": "Lyon"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "anima",
@@ -8738,8 +8791,13 @@
     "url": "https://www.discogs.com/master/23163-Various-Multiculture-Dance-With-A-Foreigner"
    }
   ],
-  "latitude": 52.51613,
-  "longitude": 13.39833
+  "latitude": 52.3744,
+  "longitude": 9.7386,
+  "ville": {
+   "fr": "Hanovre",
+   "en": "Hanover"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "animarum-black",
@@ -9555,8 +9613,13 @@
     "url": "https://www.discogs.com/master/33245-A-Split-Second-The-Colosseum-Crash-Inside-Out-Remix-Muscle-Machine"
    }
   ],
-  "latitude": 50.8441,
-  "longitude": 4.35256
+  "latitude": 50.9875,
+  "longitude": 4.8333,
+  "ville": {
+   "fr": "Aarschot",
+   "en": "Aarschot"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "antler-subway",
@@ -9567,9 +9630,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Belgique",
-  "ville": null,
-  "latitude": 50.85332,
-  "longitude": 4.35537,
+  "ville": {
+   "fr": "Bruxelles",
+   "en": "Brussels"
+  },
+  "latitude": 50.8467,
+  "longitude": 4.3517,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -9657,7 +9723,8 @@
     "image": "https://i.discogs.com/eZHqWSRs9qDPJGaDIQpWUp7D66mPo7_t9xyCch-hmoo/rs:fit/g:sm/q:90/h:583/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc2Nzk0/Mi0xMTkxNjIwNTg0/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/46835-Kate-Ryan-D%C3%A9senchant%C3%A9e"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "aodion-records",
@@ -9691,9 +9758,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Nice",
+   "en": "Nice"
+  },
+  "latitude": 43.7019,
+  "longitude": 7.2683,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -9781,7 +9851,8 @@
     "image": "https://i.discogs.com/pOOwolVFR-44p6j6aqDCCG836bzQoXIlWr3AloAd7vc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY0Mzkx/NTAtMTQxOTI1MDE1/My04NDE4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/773889-Protector-101-Perturbator-The-80s-Slasher-EP"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "apollo",
@@ -10602,8 +10673,13 @@
     "url": "https://www.discogs.com/master/4008094-Ada-Lovelace-And-More"
    }
   ],
-  "latitude": 52.51426,
-  "longitude": 13.41227
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "ariola",
@@ -12405,7 +12481,14 @@
    "credit": null,
    "page": "https://www.discogs.com/label/395648-Atjazz-Record-Company"
   },
-  "sorties": []
+  "sorties": [],
+  "ville": {
+   "fr": "Derby",
+   "en": "Derby"
+  },
+  "latitude": 52.9217,
+  "longitude": -1.4767,
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "atlant-recordings",
@@ -13279,7 +13362,14 @@
    "credit": null,
    "page": "https://www.discogs.com/label/199099-Audiocode"
   },
-  "sorties": []
+  "sorties": [],
+  "ville": {
+   "fr": "Barcelone",
+   "en": "Barcelona"
+  },
+  "latitude": 41.3825,
+  "longitude": 2.1769,
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "audiogenic",
@@ -13417,9 +13507,12 @@
   "anciens": [],
   "n": 0,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.85292,
-  "longitude": 2.34565,
+  "ville": {
+   "fr": "Strasbourg",
+   "en": "Strasbourg"
+  },
+  "latitude": 48.5733,
+  "longitude": 7.7522,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -13507,7 +13600,8 @@
     "image": "https://i.discogs.com/GM0qUXd_OZamtxw-vROg4g5WSt9zfI3OzOHQSN3U2n8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMjE2/NDI1LTE0OTM1NTQy/OTctNTY2Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1172705-Horskh-Gate"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "audiotrix",
@@ -14709,9 +14803,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [
    "Laura Fares"
@@ -14732,7 +14829,8 @@
    "credit": null,
    "page": "https://www.discogs.com/label/260484-Aztec-Records-2"
   },
-  "sorties": []
+  "sorties": [],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "azzur",
@@ -14936,8 +15034,13 @@
     "url": "https://www.discogs.com/master/3518914-Domingo-Para-Mi-Gente-Estamos-Unidos"
    }
   ],
-  "latitude": 48.86022,
-  "longitude": 2.35861
+  "latitude": 48.8567,
+  "longitude": 2.3522,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "b12-records",
@@ -15177,8 +15280,13 @@
    "page": "https://www.discogs.com/label/908899-Bad-Vibes-3"
   },
   "sorties": [],
-  "latitude": 59.9139,
-  "longitude": 10.7522
+  "latitude": 60.3925,
+  "longitude": 5.3233,
+  "ville": {
+   "fr": "Bergen",
+   "en": "Bergen"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "baddest-behaviour-records",
@@ -15995,9 +16103,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Diemen",
+   "en": "Diemen"
+  },
+  "latitude": 52.3439,
+  "longitude": 4.9625,
   "annee": 2014,
   "fondateurs": [
    "Yellow Claw"
@@ -16092,7 +16203,8 @@
     "image": "https://i.discogs.com/NbPZdC9dx5CbVR7Nu_W9qAOCt-5GVkrEfnzNikTUIpk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0ODkx/MTItMTQ4NDc4MjMz/MS0yMDAzLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1258230-LNY-TNZ-Fvck-Genres-EP"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "barooni",
@@ -16103,9 +16215,12 @@
   "anciens": [],
   "n": 7,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.37122,
-  "longitude": 4.91101,
+  "ville": {
+   "fr": "Utrecht",
+   "en": "Utrecht"
+  },
+  "latitude": 52.0908,
+  "longitude": 5.1222,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -16161,7 +16276,8 @@
     "image": "https://i.discogs.com/SwVLpE3D9ch1eeAZDdgUG-Zv3ItgvgU8mw4ipfodH28/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDg5/NC0xMzY2NTc2MTM1/LTIyMDAuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/2301973-Thomas-K%C3%B6ner-Aubrite"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "basic-beat-recordings",
@@ -16484,9 +16600,12 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.85912,
-  "longitude": 2.34293,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "latitude": 48.8567,
+  "longitude": 2.3522,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -16574,7 +16693,8 @@
     "image": "https://i.discogs.com/1ckexkxVsIVVY8Y4QMfJ93N2mosKVMowYjx-Dj2fIAc/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgzODQ4/LTExNzA4MDY1OTAu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/527473-Julien-Jabre-The-Jungle-EP"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "basic-unit-productions",
@@ -16585,9 +16705,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.52696,
-  "longitude": 13.40859,
+  "ville": {
+   "fr": "Bonn",
+   "en": "Bonn"
+  },
+  "latitude": 50.7353,
+  "longitude": 7.1022,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -16675,7 +16798,8 @@
     "image": "https://i.discogs.com/DSIUCyPZhLnXmxYhn6Jfq_B90ixx5cAZc7BJsirLCs0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg1Mzc2/NjctMTQ2MzU5OTI4/OC0xNzA4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1254621-Blac-Kolor-Stormfly"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "basics-records",
@@ -17094,7 +17218,14 @@
    "credit": null,
    "page": "https://www.discogs.com/label/2258932-Bassmatic-Records"
   },
-  "sorties": []
+  "sorties": [],
+  "ville": {
+   "fr": "Moscou",
+   "en": "Moscow"
+  },
+  "latitude": 55.7506,
+  "longitude": 37.6175,
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "bassrush-records",
@@ -17569,8 +17700,13 @@
     "url": "https://www.discogs.com/master/179057-Rififi-Dr-Acid-And-Mr-House"
    }
   ],
-  "latitude": 52.51767,
-  "longitude": 13.39149
+  "latitude": 51.2278,
+  "longitude": 6.6273,
+  "ville": {
+   "fr": "Kaarst",
+   "en": "Kaarst"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "bdv-records",
@@ -17661,9 +17797,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.37012,
-  "longitude": 4.89411,
+  "ville": {
+   "fr": "Gorinchem",
+   "en": "Gorinchem"
+  },
+  "latitude": 51.8365,
+  "longitude": 4.9724,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -17751,7 +17890,8 @@
     "image": "https://i.discogs.com/wJiUJHLVQl1JNIaZRcSqUlUpAVXt8W8t1JsmkFxjQgI/rs:fit/g:sm/q:90/h:463/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1Mzk0/MDgzLTE2NzA3NzI0/MDUtMjY3MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2920354-Various-Thunderdome-XXX-Celebrating-30-Years-Of-Hardcore"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "beat-et-path",
@@ -18480,9 +18620,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Japon",
-  "ville": null,
-  "latitude": 35.67918,
-  "longitude": 139.6463,
+  "ville": {
+   "fr": "Tokyo",
+   "en": "Tokyo"
+  },
+  "latitude": 35.6894,
+  "longitude": 139.6917,
   "annee": null,
   "fondateurs": [],
   "site": "http://marquee.co.jp/label/bell_antique.htm",
@@ -18534,7 +18677,8 @@
     "image": "https://i.discogs.com/LoqnK74OEkM4In3J9uzfURFqblGyN8vS6RmqhjLDd3I/rs:fit/g:sm/q:90/h:432/w:432/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNTkw/NDgtMTIxMjYzODg1/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/607881-Dada-Castle-Wall"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "below-the-surface",
@@ -19326,8 +19470,13 @@
     "url": "https://www.discogs.com/master/16715-Yazz-Wanted"
    }
   ],
-  "latitude": 51.51675,
-  "longitude": -0.11919
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "big-love",
@@ -19951,9 +20100,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.50096,
-  "longitude": -0.1442,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -20041,7 +20193,8 @@
     "image": "https://i.discogs.com/S45ThpekNINpXyLq3XQQ8h8kvJEWRJTIw5DVqwyL1g0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyOTE0/LTE1MTM0MTgwODUt/Njc2Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/437721-Mark-Force-Gypo"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "bitbird",
@@ -20069,7 +20222,14 @@
    "credit": null,
    "page": "https://www.discogs.com/label/1390535-bitbird"
   },
-  "sorties": []
+  "sorties": [],
+  "ville": {
+   "fr": "La Haye",
+   "en": "The Hague"
+  },
+  "latitude": 52.08,
+  "longitude": 4.31,
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "bite",
@@ -20080,9 +20240,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5167,
+  "longitude": 13.3833,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -20170,7 +20333,8 @@
     "image": "https://i.discogs.com/6BfXWQvfw-ZINH3tnHw6FuqWvlbJRYCYDo_ruP427Qk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDgx/NjU3LTE1MzY3MDI5/NzctMTU1Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1771478-NX1-BT"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "black-acre",
@@ -20714,7 +20878,14 @@
    "credit": null,
    "page": "https://www.discogs.com/label/530177-Black-Turtle-Records"
   },
-  "sorties": []
+  "sorties": [],
+  "ville": {
+   "fr": "Madrid",
+   "en": "Madrid"
+  },
+  "latitude": 40.4169,
+  "longitude": -3.7033,
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "blackbox-digital",
@@ -20932,7 +21103,14 @@
    "credit": null,
    "page": "https://www.discogs.com/label/3068503-Blackk-Cat-Records"
   },
-  "sorties": []
+  "sorties": [],
+  "ville": {
+   "fr": "Florence",
+   "en": "Florence"
+  },
+  "latitude": 43.7714,
+  "longitude": 11.2542,
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "blackout-music",
@@ -21312,9 +21490,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Italie",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Turin",
+   "en": "Turin"
+  },
+  "latitude": 45.0792,
+  "longitude": 7.6761,
   "annee": 1992,
   "fondateurs": [
    "Massimo Gabutti"
@@ -21404,7 +21585,8 @@
     "image": "https://i.discogs.com/e0iXozVFiKlVms3kcjZvofneWBwj4qD0z9DW1A8z94I/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MTYy/NTAtMTQ2NTMyMTY1/MS02MjYyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1058527-Various-Massive-2002"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "bloc-46",
@@ -23270,9 +23452,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.36279,
-  "longitude": 4.90627,
+  "ville": {
+   "fr": "Amsterdam",
+   "en": "Amsterdam"
+  },
+  "latitude": 52.3667,
+  "longitude": 4.8833,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -23360,7 +23545,8 @@
     "image": "https://i.discogs.com/4WEcsh4KZ9rMwzQNTIEZIkiDGYIXCIxdcTpiqLiocGw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNjcz/MTctMTM5MTg1ODUx/MC04OTAwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/4122835-D-Carred-I-Want-To-Know-The-World"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "border-community",
@@ -23944,8 +24130,13 @@
     "url": "https://www.discogs.com/master/57768-Paul-Oakenfold-Global-Underground-Live-In-Oslo"
    }
   ],
-  "latitude": 51.50268,
-  "longitude": -0.14013
+  "latitude": 55.0077,
+  "longitude": -1.6578,
+  "ville": {
+   "fr": "Newcastle upon Tyne",
+   "en": "Newcastle upon Tyne"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "boy-better-know",
@@ -24066,9 +24257,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.52822,
-  "longitude": 13.39455,
+  "ville": {
+   "fr": "Bad Kreuznach",
+   "en": "Bad Kreuznach"
+  },
+  "latitude": 49.83,
+  "longitude": 7.83,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -24083,7 +24277,8 @@
    "credit": null,
    "page": "https://www.discogs.com/label/2028-BOY-Records"
   },
-  "sorties": []
+  "sorties": [],
+  "villeSource": "discogs"
  },
  {
   "slug": "boysnoize-records",
@@ -24670,8 +24865,13 @@
     "url": "https://www.discogs.com/master/17211-X-Ray-Connection-Replay"
    }
   ],
-  "latitude": 52.37146,
-  "longitude": 4.90813
+  "latitude": 52.1961,
+  "longitude": 4.4247,
+  "ville": {
+   "fr": "Katwijk aan den Rijn",
+   "en": "Katwijk aan den Rijn"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "breakbeat-kaos",
@@ -26721,9 +26921,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Belgique",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Zoersel",
+   "en": "Zoersel"
+  },
+  "latitude": 51.2675,
+  "longitude": 4.7126,
   "annee": null,
   "fondateurs": [],
   "site": "http://www.byte.be",
@@ -26815,7 +27018,8 @@
     "image": "https://i.discogs.com/VemWXMjFG6Z_1Pmbxekq4ib-gmf_5rc7xNLO5JE8UAE/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzg4/LTE2MzY2Mzc3MTgt/NTAyMy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/27827-2-Unlimited-Get-Ready-"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "c-h-s",
@@ -26927,9 +27131,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.52567,
-  "longitude": 13.41606,
+  "ville": {
+   "fr": "Munich",
+   "en": "Munich"
+  },
+  "latitude": 48.1375,
+  "longitude": 11.575,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -26972,7 +27179,8 @@
     "image": "https://i.discogs.com/P7BX6tWNmOudfIccaR_vfvFMkQ-UsIiMLQ2Ei0_mHoQ/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5ODgw/MS0xNTcwNDQyNzY3/LTY0MTMuanBlZw.jpeg",
     "url": "https://www.discogs.com/release/698801-Beese-Brtschitsch-In-The-Long-Run"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "cabaret-recordings",
@@ -27094,9 +27302,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Suisse",
-  "ville": null,
-  "latitude": 47.3769,
-  "longitude": 8.5417,
+  "ville": {
+   "fr": "Vernier",
+   "en": "Vernier"
+  },
+  "latitude": 46.2,
+  "longitude": 6.1,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -27184,7 +27395,8 @@
     "image": "https://i.discogs.com/FYxxWfbZokhwfG63G5EttQBayoF-gke5tS_Px7eFm2o/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2OTYw/NjgtMTI2ODYwNzk4/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/233482-Luciano-Bomberos-Octogonal"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "cafe-de-anatolia",
@@ -28624,9 +28836,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Biggleswade",
+   "en": "Biggleswade"
+  },
+  "latitude": 52.0855,
+  "longitude": -0.2557,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -28714,7 +28929,8 @@
     "image": "https://i.discogs.com/nz9IHcm4QfmBnzA5TFYTRW_7sAd5fDyyigPFoUgUXuY/rs:fit/g:sm/q:90/h:607/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MDY4/NTIwLTE2OTI5MjMz/MzEtNjU2Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3281980-Warrington-Runcorn-New-Town-Development-Plan-Building-A-New-Town"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "catalyst-records",
@@ -29955,8 +30171,13 @@
     "url": "https://www.discogs.com/master/677562-Sounds-Of-Life-Trust-Me"
    }
   ],
-  "latitude": 51.51419,
-  "longitude": -0.10198
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "cha-cha-groove-records",
@@ -30113,9 +30334,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.7034,
-  "longitude": -74.00175,
+  "ville": {
+   "fr": "Las Vegas",
+   "en": "Las Vegas"
+  },
+  "latitude": 36.1672,
+  "longitude": -115.1486,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -30144,7 +30368,8 @@
     "image": "https://i.discogs.com/vTept4Zid_7NzJXJqQPCbaCuO1aRuuUl7b6Ci4nc3SY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NDE0/OTc2LTE1NzQwNDk2/MTYtNDAwNy5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/14414976-The-Madd-Hatters-The-Champagne-Campaign-Rewound-To-Zero"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "chaos-records",
@@ -31709,8 +31934,13 @@
     "url": "https://www.discogs.com/master/32666-Massive-Attack-Tear-Drop"
    }
   ],
-  "latitude": 51.50101,
-  "longitude": -0.14946
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "circoloco-records",
@@ -32087,8 +32317,13 @@
    "page": "https://www.discogs.com/label/159022-Circus-Records-5"
   },
   "sorties": [],
-  "latitude": 51.50296,
-  "longitude": -0.10464
+  "latitude": 52.48,
+  "longitude": -1.9025,
+  "ville": {
+   "fr": "Birmingham",
+   "en": "Birmingham"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "citizen-records",
@@ -32315,9 +32550,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.52204,
-  "longitude": -0.14279,
+  "ville": {
+   "fr": "Glasgow",
+   "en": "Glasgow"
+  },
+  "latitude": 55.8611,
+  "longitude": -4.25,
   "annee": 2009,
   "fondateurs": [
    "Carl Clandestine"
@@ -32407,7 +32645,8 @@
     "image": "https://i.discogs.com/SaSQ2JM0W9rVz8rYlDW-u7dwT-IDirWUKN2MF6bb1aQ/rs:fit/g:sm/q:90/h:430/w:430/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NjA1/MjItMTQyNDM0Nzk5/MC02ODkwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/907605-Various-Dark-Acid-IV"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "clarity-recordings",
@@ -32918,9 +33157,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.3659,
-  "longitude": 4.91679,
+  "ville": {
+   "fr": "Rotterdam",
+   "en": "Rotterdam"
+  },
+  "latitude": 51.92,
+  "longitude": 4.48,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -33008,7 +33250,8 @@
     "image": "https://i.discogs.com/q3CllzWBksbe_xd2rfPaLzHM1-1QEPfUCD9zlHu0Pa4/rs:fit/g:sm/q:90/h:599/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NzQ2/OC0xNDU3MDEyOTE2/LTM4MDMubXBv.jpeg",
     "url": "https://www.discogs.com/master/139209-DIE-The-Men-You-Never-See-Pt2"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "clone-2-1-records",
@@ -33468,8 +33711,13 @@
     "url": "https://www.discogs.com/master/332557-New-Kids-Featuring-Paul-Elstak-Turbo"
    }
   ],
-  "latitude": 52.35605,
-  "longitude": 4.90276
+  "latitude": 52.3667,
+  "longitude": 4.8833,
+  "ville": {
+   "fr": "Amsterdam",
+   "en": "Amsterdam"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "clover-club-records",
@@ -34279,8 +34527,13 @@
     "url": "https://www.discogs.com/master/94251-Ultra-Sonic-Obsession"
    }
   ],
-  "latitude": 51.49222,
-  "longitude": -0.11084
+  "latitude": 55.9024,
+  "longitude": -3.6431,
+  "ville": {
+   "fr": "Bathgate",
+   "en": "Bathgate"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "cnr-music-france",
@@ -35005,9 +35258,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.52643,
-  "longitude": -0.12313,
+  "ville": {
+   "fr": "Glossop",
+   "en": "Glossop"
+  },
+  "latitude": 53.4435,
+  "longitude": -1.9489,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -35095,7 +35351,8 @@
     "image": "https://i.discogs.com/7HPHXHRgp_RjOBY6yEUHp5BgbxA0zPHZdj4SgQpkbeA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg5MTA3/MjgtMTQ3MTI4ODAz/Ni01NjA1LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1073338-Sun-Ra-Merzbow-Strange-City"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "cold-tear-records",
@@ -36403,8 +36660,13 @@
     "url": "https://www.discogs.com/master/1725091-Umek-Bodycounter"
    }
   ],
-  "latitude": 46.05839,
-  "longitude": 14.50346
+  "latitude": 46.0514,
+  "longitude": 14.5061,
+  "ville": {
+   "fr": "Ljubljana",
+   "en": "Ljubljana"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "contact-music",
@@ -36565,9 +36827,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.49244,
-  "longitude": -0.12672,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -36655,7 +36920,8 @@
     "image": "https://i.discogs.com/UY06yO-UdcjRWKT_NAWoDMA4l_WqLgeaZaHnPHjvKcM/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcxNzI5/LTEyMjUzNzQ2MjMu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/76498-Monie-Love-Grandpas-Party"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "coppados",
@@ -37839,8 +38105,13 @@
     "url": "https://www.discogs.com/master/309565-Rude-66-The-1000-Year-Storm"
    }
   ],
-  "latitude": 52.37476,
-  "longitude": 4.91246
+  "latitude": 52.08,
+  "longitude": 4.31,
+  "ville": {
+   "fr": "La Haye",
+   "en": "The Hague"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "crib-records",
@@ -38263,9 +38534,12 @@
   "anciens": [],
   "n": 0,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.86529,
-  "longitude": 2.36595,
+  "ville": {
+   "fr": "Neuilly-sur-Seine",
+   "en": "Neuilly-sur-Seine"
+  },
+  "latitude": 48.8872,
+  "longitude": 2.2675,
   "annee": 1997,
   "fondateurs": [
    "Guy-Manuel de Homem-Christo"
@@ -38361,7 +38635,8 @@
     "image": "https://i.discogs.com/o8qWZKVDAXiVdeD6fF-ft7MhNXKIOnq6hph0vmTlIMg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5ODAt/MTE0MDM0NTk5OS5q/cGVn.jpeg",
     "url": "https://www.discogs.com/master/551829-Raw-Man-Lovers-Number-Seven-Number-7-Remix"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "cryo-chamber",
@@ -39325,9 +39600,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Italie",
-  "ville": null,
-  "latitude": 45.46156,
-  "longitude": 9.19592,
+  "ville": {
+   "fr": "Rome",
+   "en": "Rome"
+  },
+  "latitude": 41.8931,
+  "longitude": 12.4828,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -39415,7 +39693,8 @@
     "image": "https://i.discogs.com/GdKcSy8MC1twrYW9t_E_w3RfqbDh76SmYewgzrT55vI/rs:fit/g:sm/q:90/h:300/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0NjYz/Ny0xMTI5OTExNDM0/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/125987-Frankie-Knuckles-Keep-On-Movin"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "d-j-boy-records",
@@ -40109,8 +40388,13 @@
     "url": "https://www.discogs.com/release/26223881-PPK-Feat-%D0%9A%D0%BB%D0%B8%D0%BFs%D0%B0-%D0%AD%D1%82%D0%BE-%D0%AF-Toporkov-Slow-Remix"
    }
   ],
-  "latitude": 55.75729,
-  "longitude": 37.61442
+  "latitude": 59.95,
+  "longitude": 30.3167,
+  "ville": {
+   "fr": "Saint-Pétersbourg",
+   "en": "Saint Petersburg"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "dance-factory",
@@ -40438,9 +40722,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.5112,
-  "longitude": 13.40614,
+  "ville": {
+   "fr": "Dortmund",
+   "en": "Dortmund"
+  },
+  "latitude": 51.5139,
+  "longitude": 7.4653,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -40528,7 +40815,8 @@
     "image": "https://i.discogs.com/hhFesqZWQvqVmAt-Cs-Dv75LRlilI-U8pAAHz5zjz6k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MTcz/Ni0xMzUwMTY3NjE3/LTkxNTcuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/96769-MC-B-Featuring-Daisy-Dee-This-Beat-Is-Technotronic"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "dansu-discs",
@@ -41277,8 +41565,13 @@
     "url": "https://www.discogs.com/master/36021-Divine-Inspiration-The-Way-Put-Your-Hand-In-My-Hand"
    }
   ],
-  "latitude": 51.52772,
-  "longitude": -0.11689
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "databass-records",
@@ -41289,9 +41582,12 @@
   "anciens": [],
   "n": 2,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.71317,
-  "longitude": -74.01796,
+  "ville": {
+   "fr": "Warren",
+   "en": "Warren"
+  },
+  "latitude": 42.5125,
+  "longitude": -83.025,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -41379,7 +41675,8 @@
     "image": "https://i.discogs.com/fgoVgr76x09WVhb6bZHZYz9Yn9xXFj0r3-QsFKGZcgY/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NjQ2/MC0xMTk4NDU2OTg0/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/858043-DJ-Godfather-DET-Only-001"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "dataphysix-engineering",
@@ -41390,9 +41687,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.70545,
-  "longitude": -74.00299,
+  "ville": {
+   "fr": "Détroit",
+   "en": "Detroit"
+  },
+  "latitude": 42.3317,
+  "longitude": -83.0475,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -41466,7 +41766,8 @@
     "image": "https://i.discogs.com/j6gM2qKOAX-TqOTK3MQ9YfDm0eYOO5KStlwadoQ9DP8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzMDU2/LTExNjM5NDgxMjAu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/12561-Dopplereffekt-Sterilization-Racial-Hygiene-And-Selective-Breeding"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "davenhar-rcrds",
@@ -42463,9 +42764,12 @@
   "anciens": [],
   "n": 3,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.50061,
-  "longitude": -0.14834,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -42553,7 +42857,8 @@
     "image": "https://i.discogs.com/wTv4Oi14q31T0cnnQzGCF5KQZyxn66uhty6luN-JKBI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUzODEt/MTQwNjMwNTgwNi0z/MDE3LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/93687-Dave-Clarke-Red-Three"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "dee-jay-recordings",
@@ -42782,8 +43087,13 @@
     "url": "https://www.discogs.com/master/1729229-Kahn-Over-Deh-So-Abattoir"
    }
   ],
-  "latitude": 51.52328,
-  "longitude": -0.1485
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "deep-obsession-recordings",
@@ -43888,8 +44198,13 @@
     "url": "https://www.discogs.com/master/360521-DJs-Symphony-Opera-Prima-Opera-I"
    }
   ],
-  "latitude": 45.46633,
-  "longitude": 9.19833
+  "latitude": 45.6493,
+  "longitude": 9.6062,
+  "ville": {
+   "fr": "Dalmine",
+   "en": "Dalmine"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "descending-order",
@@ -44149,9 +44464,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.52307,
-  "longitude": -0.10231,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -44239,7 +44557,8 @@
     "image": "https://i.discogs.com/dnKCXZwyyl4k0WI4XJ_ZEn3iuI-hBgtcezzwlhScJtI/rs:fit/g:sm/q:90/h:577/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzNTA2/LTEzNTY2MzkwNzUt/NTA2Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/164267-Bam-Bam-Wheres-Your-Child"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "desolat",
@@ -44796,9 +45115,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Italie",
-  "ville": null,
-  "latitude": 45.46672,
-  "longitude": 9.1813,
+  "ville": {
+   "fr": "Bologne",
+   "en": "Bologna"
+  },
+  "latitude": 44.4939,
+  "longitude": 11.3428,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -44886,7 +45208,8 @@
     "image": "https://i.discogs.com/nxo11y_ZSMZCUXPME_uHDv_vBenlIhhogkcwWxKavLE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNjA3/NjAtMTQ5NDI4Njcz/My05NTI4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/103722-Ramirez-Terapia"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "dharma-worldwide",
@@ -46324,8 +46647,13 @@
     "url": "https://www.discogs.com/master/543174-Detroit-Swindle-Nothing-Else-Matters-EP"
    }
   ],
-  "latitude": 52.53357,
-  "longitude": 13.40156
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "dirtbox-recordings",
@@ -46931,9 +47259,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.71045,
-  "longitude": -74.01617,
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "latitude": 34.0522,
+  "longitude": -118.2437,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -47021,7 +47352,8 @@
     "image": "https://i.discogs.com/PMFoyAwboUnz24LZWkLEvb13oBHSVcYfOktgCIKbJFo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMjAw/NjA0LTE1MTE3MzA3/OTAtMjgyOC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/11200604-MONXX-Turbo-Dab-EP"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "disco-halal",
@@ -48015,9 +48347,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.49217,
-  "longitude": -0.14619,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -48105,7 +48440,8 @@
     "image": "https://i.discogs.com/nkMiC8bUd1Kpd4mWSlV6pUtWvouzWg9G7eY7srv4WAI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3ODk4/NDQtMTQ3MDI1MjQz/NS0xMjQyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/2425207-Garrett-David-Octagon-Blues"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "distinct-ive",
@@ -48116,9 +48452,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.50782,
-  "longitude": -0.09707,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -48188,7 +48527,8 @@
     "image": "https://i.discogs.com/P5cZ_K3JJ2pcZgkoAfYDy0KFd-6xn4nJeLbGXP6dokA/rs:fit/g:sm/q:90/h:353/w:357/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MzQ3/Ni0xMjkwNTA4Nzk1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/144029-DJ-Eric-Desire"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "distinct-ive-breaks",
@@ -48299,9 +48639,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48559,
-  "longitude": -0.11896,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -48393,7 +48736,8 @@
     "image": "https://i.discogs.com/9XyVWd4mecJIZ8b6kl6MhEhFp6O6Hi24wS4KiKW5KoI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MjI3/MTMtMTc4MDUxNzgz/MC04NDU4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1766-Hybrid-Morning-Sci-Fi"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "distortion",
@@ -49628,9 +49972,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.37039,
-  "longitude": 4.89068,
+  "ville": {
+   "fr": "Hilversum",
+   "en": "Hilversum"
+  },
+  "latitude": 52.23,
+  "longitude": 5.18,
   "annee": 2007,
   "fondateurs": [],
   "site": "http://doornrecords.nl",
@@ -49723,7 +50070,8 @@
     "image": "https://i.discogs.com/vyvyT7Lk1IWUArvACNKq6o1Hqs_9yXmzRhDJfZlG_kg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTIw/OTAtMTIzNTY5OTU5/NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/131827-Sam-Sharp-Roundabout"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "downwards",
@@ -49734,9 +50082,12 @@
   "anciens": [],
   "n": 5,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48971,
-  "longitude": -0.13975,
+  "ville": {
+   "fr": "Birmingham",
+   "en": "Birmingham"
+  },
+  "latitude": 52.48,
+  "longitude": -1.9025,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -49824,7 +50175,8 @@
     "image": "https://i.discogs.com/CJrDvUYTANnzBoNXFRp8EKHsUkU_4zofKMwLmHaaTdg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI0/NS0xMTE3MTQ1MjQ0/LmpwZw.jpeg",
     "url": "https://www.discogs.com/master/16428-Surgeon-Electronically-Tested"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "dpmo",
@@ -50064,9 +50416,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Milton Keynes",
+   "en": "Milton Keynes"
+  },
+  "latitude": 52.0333,
+  "longitude": -0.7667,
   "annee": 2014,
   "fondateurs": [
    "David Russo"
@@ -50160,7 +50515,8 @@
     "image": "https://i.discogs.com/WfgjzA6do73xffkHyVeZ7WV5UtBMImKlTnZ3e19Ar80/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3ODQ1/NzMtMTQ2ODcwMjQw/MC02Mzg4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/797584-t-e-l-e-p-a-t-h-%E3%83%86%E3%83%AC%E3%83%91%E3%82%B7%E3%83%BC%E8%83%BD%E5%8A%9B%E8%80%85-%E3%82%A2%E3%83%B3%E3%82%BF%E3%83%A9%E9%80%9A%E4%BF%A1"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "dred-collective",
@@ -50858,9 +51214,12 @@
   "anciens": [],
   "n": 3,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.71869,
-  "longitude": -74.01717,
+  "ville": {
+   "fr": "Springfield",
+   "en": "Springfield"
+  },
+  "latitude": 39.9269,
+  "longitude": -83.8042,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -50948,7 +51307,8 @@
     "image": "https://i.discogs.com/q1exGsZFV8SK2FZxDCyDmungFElhjPk37PCk7lRzzCU/rs:fit/g:sm/q:90/h:1004/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNjU1/NzA1LTE3MzUwNjY0/MzQtMTc4My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3868153-Hole-Dweller-Flies-The-Coop-III"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "duppy-gun",
@@ -51204,9 +51564,12 @@
   ],
   "n": 1,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.85054,
-  "longitude": 2.34015,
+  "ville": {
+   "fr": "Biarritz",
+   "en": "Biarritz"
+  },
+  "latitude": 43.4806,
+  "longitude": -1.5572,
   "annee": 2020,
   "fondateurs": [
    "Damon Jee"
@@ -51236,7 +51599,8 @@
     "image": "https://i.discogs.com/mzCbVnF0XMGUcBxIFK_TWPpt4Yksg_6TCfQQ1ZfYzaI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyOTkx/OTI0LTE2NTA3OTAx/MDUtNTg3My5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/22991924"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "dustworld",
@@ -51357,9 +51721,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.36033,
-  "longitude": 4.91169,
+  "ville": {
+   "fr": "Eindhoven",
+   "en": "Eindhoven"
+  },
+  "latitude": 51.4344,
+  "longitude": 5.4842,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -51447,7 +51814,8 @@
     "image": "https://i.discogs.com/gMpAL3R9OyxSz9AGSPR_wJL2MzJExECEYpK8dnONV6k/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0NTQ4/Ny0xNjE1NjM5NTA2/LTcyNTIuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/535204-Lowriders-Dont-Get-Back-Pimp-My-Ride"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "dynamix-ii-records",
@@ -51546,8 +51914,13 @@
     "url": "https://www.discogs.com/master/1814865-Quad-Queen-Queen-Of-Quad-Volume-1"
    }
   ],
-  "latitude": 40.70251,
-  "longitude": -74.00294
+  "latitude": 25.9867,
+  "longitude": -80.1461,
+  "ville": {
+   "fr": "Hallandale Beach",
+   "en": "Hallandale Beach"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "dystopian",
@@ -52541,8 +52914,13 @@
     "url": "https://www.discogs.com/master/1219678-Alec-Empire-The-Hellish-Vortex-Live-At-Uebel-Gef%C3%A4hrlich-Hamburg-Germany"
    }
   ],
-  "latitude": 52.51119,
-  "longitude": 13.41322
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "eatbrain",
@@ -52641,8 +53019,13 @@
     "url": "https://www.discogs.com/master/878366-Zombie-Cats-Must-Eat-EP"
    }
   ],
-  "latitude": 47.4979,
-  "longitude": 19.0402
+  "latitude": 47.4983,
+  "longitude": 19.0408,
+  "ville": {
+   "fr": "Budapest",
+   "en": "Budapest"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "eaux",
@@ -53646,9 +54029,12 @@
   "anciens": [],
   "n": 2,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.70958,
-  "longitude": -73.99471,
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "latitude": 34.0522,
+  "longitude": -118.2437,
   "annee": 1984,
   "fondateurs": [],
   "site": null,
@@ -53740,7 +54126,8 @@
     "image": "https://i.discogs.com/KOQWkAGaJJVdJ6grxt-kGjslBMZxtP0NESM9aGENgsI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NzUx/LTE1OTcxNjkyMDkt/NTM0My5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/33729-The-Egyptian-Lover-Youre-So-Fine"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "einmusika-recordings",
@@ -54663,8 +55050,13 @@
     "url": "https://www.discogs.com/master/1244916-Friction-Ft-Josh-Barry-Freak"
    }
   ],
-  "latitude": 51.48947,
-  "longitude": -0.12219
+  "latitude": 50.8208,
+  "longitude": -0.1375,
+  "ville": {
+   "fr": "Brighton",
+   "en": "Brighton"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "elevation-music-records",
@@ -55958,9 +56350,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Portugal",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Lisbonne",
+   "en": "Lisbon"
+  },
+  "latitude": 38.708,
+  "longitude": -9.139,
   "annee": 2006,
   "fondateurs": [
    "Branko",
@@ -56055,7 +56450,8 @@
     "image": "https://i.discogs.com/3EobMbqmlfC9fVIHhDUkYoNywRVrYEu4VMYRahzFpFw/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3NTU1/MjgtMTQ2ODA3NTI5/MC01Nzc5LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1089679-Dengue-Dengue-Dengue-Siete-Ra%C3%ADces"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "encrypted",
@@ -56664,8 +57060,13 @@
     "url": "https://www.discogs.com/master/1144-Endymion-Limited-Reactions"
    }
   ],
-  "latitude": 52.37695,
-  "longitude": 4.91288
+  "latitude": 51.8667,
+  "longitude": 4.6,
+  "ville": {
+   "fr": "Ridderkerk",
+   "en": "Ridderkerk"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "epic",
@@ -57128,8 +57529,13 @@
     "url": "https://www.discogs.com/master/1677541-DJ-Rad-The-Best-Hits-Collection"
    }
   ],
-  "latitude": 1.3521,
-  "longitude": 103.8198
+  "latitude": 1.3,
+  "longitude": 103.8,
+  "ville": {
+   "fr": "Singapour",
+   "en": "Singapore"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "equatr-music",
@@ -57755,8 +58161,13 @@
     "url": "https://www.discogs.com/master/744831-Hajime-Yoshizawa-Verao-No-Ar"
    }
   ],
-  "latitude": 35.67833,
-  "longitude": 139.6575
+  "latitude": 34.6938,
+  "longitude": 135.5021,
+  "ville": {
+   "fr": "Osaka",
+   "en": "Osaka"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "essential-part",
@@ -58802,8 +59213,13 @@
     "url": "https://www.discogs.com/master/285086-Eraser-vs-Y%C3%B6jalka-Round-1"
    }
   ],
-  "latitude": 60.1637,
-  "longitude": 24.9395
+  "latitude": 60.1708,
+  "longitude": 24.9375,
+  "ville": {
+   "fr": "Helsinki",
+   "en": "Helsinki"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "experts-only",
@@ -59419,9 +59835,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Grèce",
-  "ville": null,
-  "latitude": 37.9838,
-  "longitude": 23.7275,
+  "ville": {
+   "fr": "Acharnés",
+   "en": "Acharnes"
+  },
+  "latitude": 38.0925,
+  "longitude": 23.7425,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -59509,7 +59928,8 @@
     "image": "https://i.discogs.com/j2ipMJw4O_quvq42OPxCU2hu5DxcYebp438Z0WfPuLo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MjM2/MjctMTQyMjQ3NTEx/Ny04NDExLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/802310-Lebanon-Hanover-Besides-The-Abyss"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "fabulous-music-uk",
@@ -59520,9 +59940,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.51634,
-  "longitude": -0.15971,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -59610,7 +60033,8 @@
     "image": "https://i.discogs.com/LbKurn8Q4lM-E0gmsiVcWeMbFyKa2c6nrr0z6sNPDhg/rs:fit/g:sm/q:90/h:592/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1ODIz/MC0xMzQ1NTAyNzg3/LTgzMDIuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/45616-Man-With-No-Name-Paint-A-Picture"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "facecontrol-audio-industries",
@@ -60910,9 +61334,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Norvège",
-  "ville": null,
-  "latitude": 59.91229,
-  "longitude": 10.7495,
+  "ville": {
+   "fr": "Oslo",
+   "en": "Oslo"
+  },
+  "latitude": 59.9121,
+  "longitude": 10.7456,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -61000,7 +61427,8 @@
     "image": "https://i.discogs.com/j82R7LZQN6s9_cGWbXOy4ztMA2a1QQ5onGPv4FUHsKY/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzOTcx/NDQtMTMzMDExODE0/MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/408943-Lindstr%C3%B8m-Six-Cups-Of-Rebel"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "fever-records",
@@ -61787,8 +62215,13 @@
     "url": "https://www.discogs.com/master/938210-Plump-DJs-A-Plump-Night-Out-Sampler-One"
    }
   ],
-  "latitude": 51.52966,
-  "longitude": -0.11877
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "firepower",
@@ -62096,9 +62529,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.36289,
-  "longitude": 4.92078,
+  "ville": {
+   "fr": "Rotterdam",
+   "en": "Rotterdam"
+  },
+  "latitude": 51.92,
+  "longitude": 4.48,
   "annee": 2005,
   "fondateurs": [],
   "site": null,
@@ -62190,7 +62626,8 @@
     "image": "https://i.discogs.com/xnZnoiT4JqlVnVn0H0SXzGP2rP6WREHXvO4mpTCrrtg/rs:fit/g:sm/q:90/h:558/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg5NjY2/Ny0xNDk3NDQ0NTEx/LTk5OTAucG5n.jpeg",
     "url": "https://www.discogs.com/master/57861-Ferry-Corsten-Beautiful"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "flaw-recordings",
@@ -62289,8 +62726,13 @@
     "url": "https://www.discogs.com/master/1466982-Various-Electric-Community-Compilation"
    }
   ],
-  "latitude": 51.50195,
-  "longitude": -0.09319
+  "latitude": 51.5932,
+  "longitude": -0.3894,
+  "ville": {
+   "fr": "Pinner",
+   "en": "Pinner"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "fleisch",
@@ -62677,9 +63119,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.52606,
-  "longitude": -0.14749,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -62767,7 +63212,8 @@
     "image": "https://i.discogs.com/gb4xPHGjMpBC6caGyppZMigpTSgDhC45IkJna8YrRjo/rs:fit/g:sm/q:90/h:500/w:504/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MzQ3/Mi0xMTA1MjYwMjIy/LmpwZw.jpeg",
     "url": "https://www.discogs.com/master/57998-Various-Boyd-In-The-Void"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "foehn-records",
@@ -63478,8 +63924,13 @@
     "url": "https://www.discogs.com/master/114987-Various-Digital-Disco"
    }
   ],
-  "latitude": 52.5037,
-  "longitude": 13.40556
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "forensic-records",
@@ -63578,8 +64029,13 @@
     "url": "https://www.discogs.com/master/86351-Echomen-Spirit"
    }
   ],
-  "latitude": 51.48448,
-  "longitude": -0.14052
+  "latitude": 55.0077,
+  "longitude": -1.6578,
+  "ville": {
+   "fr": "Newcastle upon Tyne",
+   "en": "Newcastle upon Tyne"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "forestdelic-records",
@@ -63801,8 +64257,13 @@
     "url": "https://www.discogs.com/master/123771-Flybaby-You-Must-Admit"
    }
   ],
-  "latitude": 52.52681,
-  "longitude": 13.42023
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "formation-records",
@@ -65356,8 +65817,13 @@
     "url": "https://www.discogs.com/master/490547-Soulphiction-Soulphiction-EP-01"
    }
   ],
-  "latitude": 52.52177,
-  "longitude": 13.38662
+  "latitude": 50.9272,
+  "longitude": 11.5864,
+  "ville": {
+   "fr": "Iéna",
+   "en": "Jena"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "friends-et-family",
@@ -66426,8 +66892,13 @@
    "page": "https://www.discogs.com/label/11079-Fusion-Records-5"
   },
   "sorties": [],
-  "latitude": 52.37613,
-  "longitude": 4.92508
+  "latitude": 51.4344,
+  "longitude": 5.4842,
+  "ville": {
+   "fr": "Eindhoven",
+   "en": "Eindhoven"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "futura-groove-records",
@@ -67348,8 +67819,13 @@
     "url": "https://www.discogs.com/master/239249-Various-Gaia-3-4"
    }
   ],
-  "latitude": 52.50859,
-  "longitude": 13.42344
+  "latitude": 53.55,
+  "longitude": 10,
+  "ville": {
+   "fr": "Hambourg",
+   "en": "Hamburg"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "gain-records",
@@ -67723,8 +68199,13 @@
     "url": "https://www.discogs.com/master/5156-The-Ganja-Kru-Remixes-Vol-Two"
    }
   ],
-  "latitude": 51.48714,
-  "longitude": -0.15189
+  "latitude": 51.5097,
+  "longitude": -0.5931,
+  "ville": {
+   "fr": "Slough",
+   "en": "Slough"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "garage-shared",
@@ -68084,9 +68565,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Inverness",
+   "en": "Inverness"
+  },
+  "latitude": 57.4839,
+  "longitude": -4.2258,
   "annee": 2009,
   "fondateurs": [],
   "site": "http://www.gearboxdigital.com/",
@@ -68174,7 +68658,8 @@
     "image": "https://i.discogs.com/MRTFTk31UDev1x1eJJa_uQiNmckU9isAmrQHYPIVY14/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzIx/OTUzLTE1NTk3NDgw/OTktNjU5Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1561084-Thyron-My-Way"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "geffen-records",
@@ -69256,8 +69741,13 @@
     "url": "https://www.discogs.com/master/1032358-Prince-Of-Denmark-To-The-Fifty-Engineers"
    }
   ],
-  "latitude": 52.5111,
-  "longitude": 13.39648
+  "latitude": 50.9811,
+  "longitude": 11.3294,
+  "ville": {
+   "fr": "Weimar",
+   "en": "Weimar"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "girlfriend-records",
@@ -70386,8 +70876,13 @@
     "url": "https://www.discogs.com/master/168394-WhoMadeWho-Space-For-Rent"
    }
   ],
-  "latitude": 52.52526,
-  "longitude": 13.42493
+  "latitude": 48.1375,
+  "longitude": 11.575,
+  "ville": {
+   "fr": "Munich",
+   "en": "Munich"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "gondwana-records",
@@ -70669,9 +71164,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48454,
-  "longitude": -0.12075,
+  "ville": {
+   "fr": "Watford",
+   "en": "Watford"
+  },
+  "latitude": 51.6553,
+  "longitude": -0.3958,
   "annee": 1991,
   "fondateurs": [
    "LTJ Bukem"
@@ -70765,7 +71263,8 @@
     "image": "https://i.discogs.com/NmHyrLwJlkd1KsgizodEyQlMMWUMVo_tO1QalP0S9rI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzOTUx/LTEzMzMyOTEyODYu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/25667-LTJ-Bukem-Earth-Volume-Three"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "goon-club-allstars",
@@ -71434,9 +71933,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Lituanie",
-  "ville": null,
+  "ville": {
+   "fr": "Vilnius",
+   "en": "Vilnius"
+  },
   "latitude": 54.6872,
-  "longitude": 25.2797,
+  "longitude": 25.28,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -71524,7 +72026,8 @@
     "image": "https://i.discogs.com/Uj63W1NX1Boep2UN8GrCv0-MlVn5SdHfaURaD691Ji8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgzMTcy/MDgtMTQ3MzYxODAw/OS03MjM2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1623532-Grad_U-Surface-Variations-II"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "griffintown-records",
@@ -72069,8 +72572,13 @@
     "url": "https://www.discogs.com/master/20982-Spooky-Schmoo"
    }
   ],
-  "latitude": 51.49832,
-  "longitude": -0.09652
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "guidance-recordings",
@@ -72281,8 +72789,13 @@
     "url": "https://www.discogs.com/master/211349-Frank-Degrees-Vince-Ruff-Present-Grooveland-Tell-Me"
    }
   ],
-  "latitude": 50.85703,
-  "longitude": 4.3442
+  "latitude": 50.8467,
+  "longitude": 4.3517,
+  "ville": {
+   "fr": "Bruxelles",
+   "en": "Brussels"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "habit-recordings",
@@ -72293,9 +72806,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.70864,
-  "longitude": -73.98877,
+  "ville": {
+   "fr": "Milwaukee",
+   "en": "Milwaukee"
+  },
+  "latitude": 43.05,
+  "longitude": -87.95,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -72383,7 +72899,8 @@
     "image": "https://i.discogs.com/nl7xfmC_nGHw5H_7eLJDYIaBV9h5TaBXJQr-b-eZcc8/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2NDcz/Ny0xMTQxNjc0Nzc2/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/24327-Chase-Status-Hoodrat-Buddha-Fist"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "habitat-records",
@@ -73921,8 +74438,13 @@
     "url": "https://www.discogs.com/master/3935468-Various-Disco-Discharge-Disco-Ladies"
    }
   ],
-  "latitude": 51.51784,
-  "longitude": -0.09327
+  "latitude": 51.6553,
+  "longitude": -0.3958,
+  "ville": {
+   "fr": "Watford",
+   "en": "Watford"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "harmonia",
@@ -74230,8 +74752,13 @@
     "url": "https://www.discogs.com/release/32490-Hardfloor-Into-The-Nature-Remix-Double-Pack"
    }
   ],
-  "latitude": 51.51727,
-  "longitude": -0.16103
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "head-in-the-clouds",
@@ -74454,8 +74981,13 @@
     "url": "https://www.discogs.com/master/10697-Bump-Flex-Featuring-Kallaghan-Got-Myself-Together"
    }
   ],
-  "latitude": 51.48596,
-  "longitude": -0.11486
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "heattraxx",
@@ -74577,8 +75109,13 @@
     "url": "https://www.discogs.com/master/32773-Saint-Etienne-Tiger-Bay"
    }
   ],
-  "latitude": 51.52801,
-  "longitude": -0.11957
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "heavy-house-society",
@@ -74724,9 +75261,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Austin",
+   "en": "Austin"
+  },
+  "latitude": 30.3,
+  "longitude": -97.7333,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -74814,7 +75354,8 @@
     "image": "https://i.discogs.com/lA4eOyWkAnlH1voOQoi0ljVPcx_LvGXstQhof5hDAzM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzOTEz/ODMzLTE3NDY2MTM4/NTUtNjQ2MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/33913833-Various-Coven-Vol4"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "heldeep-records",
@@ -76009,8 +76550,13 @@
     "url": "https://www.discogs.com/master/232563-Tom-Clark-Service-Station-Remixes-Part-I"
    }
   ],
-  "latitude": 52.53669,
-  "longitude": 13.41795
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "highwood-recordings",
@@ -76833,9 +77379,12 @@
   "anciens": [],
   "n": 1,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Vancouver",
+   "en": "Vancouver"
+  },
+  "latitude": 49.2608,
+  "longitude": -123.1139,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -76914,7 +77463,8 @@
     "image": "https://i.discogs.com/aPh2cJ99rwARneqV_7CXbvfJZW_jWbCx2tvkDVIna-c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMjY0/NjY2LTE2NTEzNTc5/NjQtMjA1Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2619524-Blank-Banshee-Music-For-Menus"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "hom-mega-productions",
@@ -77392,8 +77942,13 @@
     "url": "https://www.discogs.com/master/91532-Andronicus-Make-You-Whole"
    }
   ],
-  "latitude": 51.48281,
-  "longitude": -0.12885
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "hoomidaas",
@@ -77885,8 +78440,13 @@
     "url": "https://www.discogs.com/master/487097-Miguel-Campbell-Back-In-Flight-School"
    }
   ],
-  "latitude": 51.50589,
-  "longitude": -0.16756
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "hot-mix-5-records",
@@ -79516,9 +80076,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.51051,
-  "longitude": 13.38329,
+  "ville": {
+   "fr": "Lauf an der Pegnitz",
+   "en": "Lauf an der Pegnitz"
+  },
+  "latitude": 49.5103,
+  "longitude": 11.2772,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -79606,7 +80169,8 @@
     "image": "https://i.discogs.com/wxmL7OtvX5M98CYNekfSQA6rHEBnECdHcB8kkuyoQg4/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0MjEy/NS0xMzgwMzM1MzQ0/LTUxNDEuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/41255-Attrition-The-Hidden-Agenda"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "hypnotic-room",
@@ -80226,8 +80790,13 @@
     "url": "https://www.discogs.com/master/45232-Reefer-Decree-Sound-Frames"
    }
   ],
-  "latitude": 55.67908,
-  "longitude": 12.56254
+  "latitude": 55.6761,
+  "longitude": 12.5689,
+  "ville": {
+   "fr": "Copenhague",
+   "en": "Copenhagen"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "ibogatech",
@@ -80261,9 +80830,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Danemark",
-  "ville": null,
-  "latitude": 55.673,
-  "longitude": 12.56878,
+  "ville": {
+   "fr": "Silkeborg",
+   "en": "Silkeborg"
+  },
+  "latitude": 56.1667,
+  "longitude": 9.55,
   "annee": 1982,
   "fondateurs": [],
   "site": "https://www.icebergmusicgroup.com/label.aspx",
@@ -80351,7 +80923,8 @@
     "image": "https://i.discogs.com/fKRubF-VWDXtyUZFFDozDMRKX77GKQ4wY88QogZp0ho/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5MDU3/MDItMTU3NTI0MTUx/NC01NDA5LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1195975-Code-Elektro-Superstrings"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "icewax-records",
@@ -80483,8 +81056,13 @@
   "wikidata": "Q5986629",
   "logo": null,
   "sorties": [],
-  "latitude": 43.65159,
-  "longitude": -79.38506
+  "latitude": 53.5333,
+  "longitude": -113.5,
+  "ville": {
+   "fr": "Edmonton",
+   "en": "Edmonton"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "id-et-t",
@@ -80794,7 +81372,14 @@
     "image": "https://i.discogs.com/C_0pQNiiOsH2QWcezXQnZSoWuID_XpOrLQim8uijess/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4NDk3/LTEzNDg0MDYyNDMt/MTAzOS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/20554-Royal-House-Get-Funky"
    }
-  ]
+  ],
+  "ville": {
+   "fr": "Brooklyn",
+   "en": "Brooklyn"
+  },
+  "latitude": 40.6508,
+  "longitude": -73.9497,
+  "villeSource": "discogs"
  },
  {
   "slug": "idwt",
@@ -80907,8 +81492,13 @@
     "url": "https://www.discogs.com/release/245780-Fake-Donna-Rouge-Voglio-Fare-LAmore"
    }
   ],
-  "latitude": 45.46852,
-  "longitude": 9.19903
+  "latitude": 45.53,
+  "longitude": 9.278,
+  "ville": {
+   "fr": "Cologno Monzese",
+   "en": "Cologno Monzese"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "ilian-tape",
@@ -81059,9 +81649,12 @@
   "anciens": [],
   "n": 1,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Brooklyn",
+   "en": "Brooklyn"
+  },
+  "latitude": 40.6508,
+  "longitude": -73.9497,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -81149,7 +81742,8 @@
     "image": null,
     "url": "https://www.discogs.com/master/1993801-Whatever-Your-Heart-Desires-Falling-Up"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "immersed-recordings",
@@ -81442,9 +82036,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48334,
-  "longitude": -0.11484,
+  "ville": {
+   "fr": "Ilford",
+   "en": "Ilford"
+  },
+  "latitude": 51.5575,
+  "longitude": 0.0858,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -81532,7 +82129,8 @@
     "image": "https://i.discogs.com/3ldffHC8kkxnD_APqXoi-G-5BZ_j0-MghwyuQt3tWVc/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NDI2/Ni0xNjAwNjQzMjg0/LTgxNTAuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/4298805-Portion-Control-Simulate-Sensual"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "in-trance-we-trust",
@@ -81635,8 +82233,13 @@
     "url": "https://www.discogs.com/master/97237-Svenson-Clubbin-On-Sunshine"
    }
   ],
-  "latitude": 52.37751,
-  "longitude": 4.91883
+  "latitude": 51.5889,
+  "longitude": 4.7758,
+  "ville": {
+   "fr": "Bréda",
+   "en": "Breda"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "ina-grm",
@@ -82165,9 +82768,12 @@
   "anciens": [],
   "n": 3,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.70564,
-  "longitude": -74.02951,
+  "ville": {
+   "fr": "Brooklyn",
+   "en": "Brooklyn"
+  },
+  "latitude": 40.6508,
+  "longitude": -73.9497,
   "annee": 1991,
   "fondateurs": [],
   "site": null,
@@ -82259,7 +82865,8 @@
     "image": "https://i.discogs.com/2cNG4bX1zdyS1d3Lf7wq-JAQ0kqLXZU2JTYVKoS-IL8/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgyMDEz/LTE1ODA3NjQyNDkt/NDM0Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/56662-DJ-Manu-Le-Malin-Memory"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "infacted-recordings",
@@ -82270,9 +82877,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.51246,
-  "longitude": 13.42914,
+  "ville": {
+   "fr": "Stockstadt am Main",
+   "en": "Stockstadt am Main"
+  },
+  "latitude": 49.9797,
+  "longitude": 9.0639,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -82360,7 +82970,8 @@
     "image": "https://i.discogs.com/KIvQrrOVl1VzuHAK9PbSOXpqsdu29G4ml2TuxDRrpJQ/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwMjg5/NC0xNjkwNDg2MjE4/LTM0NjEuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/26856-Heimat%C3%A6rde-Kadavergehorsam"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "infiltration",
@@ -82465,9 +83076,12 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.86864,
-  "longitude": 2.34302,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "latitude": 48.8567,
+  "longitude": 2.3522,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -82555,7 +83169,8 @@
     "image": "https://i.discogs.com/GIXWJnvOZPuyp9U1xXW_X0lod7mxm4Mwk96ulh0RELg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwOTQ3/ODQ1LTE1MDcwMjE3/OTQtMjkwMS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1260612-Rone-Mirapolis"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "infinite-machine",
@@ -83402,9 +84017,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Poole",
+   "en": "Poole"
+  },
+  "latitude": 50.7167,
+  "longitude": -1.9833,
   "annee": 2011,
   "fondateurs": [],
   "site": "https://inspected.co.uk/",
@@ -83492,7 +84110,8 @@
     "image": "https://i.discogs.com/IzNCjnoZ4HKnELUMHGM2UZaPW38I3c9LFd-tzBe5-hI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MzUx/MjkxLTE2MjUyMjQz/MTYtOTMxMy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2627378-Voljum-dayscapes"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "instinct-records",
@@ -84147,8 +84766,13 @@
     "url": "https://www.discogs.com/master/52043-Orbital-The-Box"
    }
   ],
-  "latitude": 51.52692,
-  "longitude": -0.14714
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "international-deejay-gigolo-records",
@@ -85594,9 +86218,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Adélaïde",
+   "en": "Adelaide"
+  },
+  "latitude": -34.9275,
+  "longitude": 138.6,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -85684,7 +86311,8 @@
     "image": "https://i.discogs.com/uL7h_Ca5Npfqkc9PPe8wpcO2EZBeHz4-nkKzMYjYM1Q/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNTE5/NjY3LTE3MzM4NDE3/ODktNzcyMi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3681819-DD-Mirage-Feel-It-So-Hot"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "italian-hardstyle",
@@ -86062,9 +86690,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48232,
-  "longitude": -0.13779,
+  "ville": {
+   "fr": "Luton",
+   "en": "Luton"
+  },
+  "latitude": 51.8783,
+  "longitude": -0.4147,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -86152,7 +86783,8 @@
     "image": "https://i.discogs.com/4_PPVuqjHc1TR9HfWM74IOdtpIc4jnN16j3TWQJr0i8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyODUt/MTIzODExNTQ1MS5q/cGVn.jpeg",
     "url": "https://www.discogs.com/master/7474-Various-Jack-Trax-The-First-Album"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "jah-guidance",
@@ -86450,8 +87082,13 @@
     "url": "https://www.discogs.com/master/618136-Kraak-Smaak-Chrome-Waves"
    }
   ],
-  "latitude": 51.51292,
-  "longitude": -0.17173
+  "latitude": 50.8208,
+  "longitude": -0.1375,
+  "ville": {
+   "fr": "Brighton",
+   "en": "Brighton"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "jam-packed",
@@ -86654,8 +87291,13 @@
     "url": "https://www.discogs.com/master/32115-The-Underwolves-So-Blue-Its-Black"
    }
   ],
-  "latitude": 52.52901,
-  "longitude": 13.42584
+  "latitude": 48.1375,
+  "longitude": 11.575,
+  "ville": {
+   "fr": "Munich",
+   "en": "Munich"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "jeahmon-records",
@@ -86866,8 +87508,13 @@
     "url": "https://www.discogs.com/master/2774255-GTA-4-feat-DJ-Funk-Booty-Bounce"
    }
   ],
-  "latitude": 40.70076,
-  "longitude": -74.00721
+  "latitude": 39.9528,
+  "longitude": -75.1636,
+  "ville": {
+   "fr": "Philadelphie",
+   "en": "Philadelphia"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "jes-say-records",
@@ -88046,8 +88693,13 @@
     "url": "https://www.discogs.com/master/98507-DJ-Da-Rick-Attention"
    }
   ],
-  "latitude": 50.85369,
-  "longitude": 4.34101
+  "latitude": 51.0274,
+  "longitude": 4.4795,
+  "ville": {
+   "fr": "Malines",
+   "en": "Mechelen"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "jungle-rebel",
@@ -88141,8 +88793,13 @@
     "url": "https://www.discogs.com/release/1636824-Congo-Natty-Ark-Of-The-Covenant-3-Behane-Selassi"
    }
   ],
-  "latitude": 51.53658,
-  "longitude": -0.12121
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "junior-boy-s-own",
@@ -88248,8 +88905,13 @@
     "url": "https://www.discogs.com/master/27163-The-Chemical-Brothers-Brotherhood"
    }
   ],
-  "latitude": 51.49074,
-  "longitude": -0.16101
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "justice-hardcore",
@@ -88675,8 +89337,13 @@
     "url": "https://www.discogs.com/master/4153315-Copperhead-Matshela"
    }
   ],
-  "latitude": -26.20261,
-  "longitude": 28.04549
+  "latitude": -26.2044,
+  "longitude": 28.0416,
+  "ville": {
+   "fr": "Johannesbourg",
+   "en": "Johannesburg"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "kalimari-musique",
@@ -91056,9 +91723,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48246,
-  "longitude": -0.12584,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -91146,7 +91816,8 @@
     "image": "https://i.discogs.com/cGvnlwh1e2OeicC0mJDZ6KLLfxq-8UdxAnKqjx1cKJ8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNDQ5/MjA5LTE1NTQ0MTQw/MjgtMjI2NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/13449209-Mind-Of-A-Dragon-Wheel-Up-EP"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "kk-records",
@@ -91245,8 +91916,13 @@
     "url": "https://www.discogs.com/master/30371-LB-Pop-Artificielle"
    }
   ],
-  "latitude": 50.84275,
-  "longitude": 4.34172
+  "latitude": 51.2187,
+  "longitude": 4.3279,
+  "ville": {
+   "fr": "Zwijndrecht",
+   "en": "Zwijndrecht"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "klang-elektronik",
@@ -91345,8 +92021,13 @@
     "url": "https://www.discogs.com/master/54626-Alter-Ego-Why-Not"
    }
   ],
-  "latitude": 52.52385,
-  "longitude": 13.43559
+  "latitude": 50.1106,
+  "longitude": 8.6822,
+  "ville": {
+   "fr": "Francfort-sur-le-Main",
+   "en": "Frankfurt"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "klexos-records",
@@ -91473,8 +92154,13 @@
     "url": "https://www.discogs.com/master/29310-The-KLF-America-What-Time-Is-Love"
    }
   ],
-  "latitude": 51.52888,
-  "longitude": -0.10239
+  "latitude": 52,
+  "longitude": -1,
+  "ville": {
+   "fr": "Buckingham",
+   "en": "Buckingham"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "kling-klang",
@@ -92733,8 +93419,13 @@
     "url": "https://www.discogs.com/master/1781777-Magnet-3-Wighnomy-Bros-Speicher-19"
    }
   ],
-  "latitude": 52.50355,
-  "longitude": 13.40877
+  "latitude": 50.9422,
+  "longitude": 6.9578,
+  "ville": {
+   "fr": "Cologne",
+   "en": "Cologne"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "kompakt-pop",
@@ -92745,9 +93436,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.53303,
-  "longitude": 13.4135,
+  "ville": {
+   "fr": "Cologne",
+   "en": "Cologne"
+  },
+  "latitude": 50.9422,
+  "longitude": 6.9578,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -92835,7 +93529,8 @@
     "image": "https://i.discogs.com/j4mzHjzYl5DFos8qauF5x4S7RiG8iyqbCdz3A89rvIU/rs:fit/g:sm/q:90/h:340/w:340/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5MDc0/Ny0xMTM2ODQ1NjI2/LmdpZg.jpeg",
     "url": "https://www.discogs.com/master/161119-Tocotronic-Pure-Vernunft-Darf-Niemals-Siegen-Remixe"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "konflict-records",
@@ -94961,8 +95656,13 @@
     "url": "https://www.discogs.com/master/23305-Colone-Acid-Science-Trax-Vol-2"
    }
   ],
-  "latitude": 52.5116,
-  "longitude": 13.42937
+  "latitude": 49.9994,
+  "longitude": 8.2736,
+  "ville": {
+   "fr": "Mayence",
+   "en": "Mainz"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "lakeshore-records",
@@ -94973,9 +95673,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "latitude": 34.0522,
+  "longitude": -118.2437,
   "annee": null,
   "fondateurs": [],
   "site": "http://www.lakeshore-records.com/",
@@ -95065,7 +95768,8 @@
     "image": "https://i.discogs.com/kWgy6kl0vORPwRUFZ5BVlYcvSirSliTfk8PgUY9ygCM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNjYx/MDY4LTE1Mzk1NDI4/MjEtOTM1Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1438380-Kyle-Dixon-2-Michael-Stein-Stranger-Things-Halloween-Sounds-From-The-Upside-Down"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "lapsus-records",
@@ -96283,9 +96987,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Belgique",
-  "ville": null,
-  "latitude": 50.83691,
-  "longitude": 4.3558,
+  "ville": {
+   "fr": "Gand",
+   "en": "Ghent"
+  },
+  "latitude": 51.0536,
+  "longitude": 3.7253,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -96373,7 +97080,8 @@
     "image": "https://i.discogs.com/nnmBiTUQl3Wmgn1TDM5_FcrXdPbDID3ryi67cR16UdE/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzQ4/Ni0xMTQxNjU5MTkw/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/468269-Bombdogs-First-Time"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "legless-records",
@@ -97453,9 +98161,12 @@
   "anciens": [],
   "n": 2,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.69937,
-  "longitude": -73.99991,
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "latitude": 34.0522,
+  "longitude": -118.2437,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -97470,7 +98181,8 @@
    "credit": null,
    "page": "https://www.discogs.com/label/10759-Line"
   },
-  "sorties": []
+  "sorties": [],
+  "villeSource": "discogs"
  },
  {
   "slug": "link-records",
@@ -97481,9 +98193,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Sittingbourne",
+   "en": "Sittingbourne"
+  },
+  "latitude": 51.34,
+  "longitude": 0.74,
   "annee": 1986,
   "fondateurs": [],
   "site": null,
@@ -97526,7 +98241,8 @@
     "image": "https://i.discogs.com/S9fP1GD1EL-uDvpwRvG6UfT9UtVgjWY-qDxIZCILp7Y/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MDE1/NjA5LTE3NTcwNzQz/NTQtNjczNS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/35015609-Various-Tribal-Home"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "lip-service",
@@ -97741,9 +98457,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.36325,
-  "longitude": 4.88243,
+  "ville": {
+   "fr": "Hilversum",
+   "en": "Hilversum"
+  },
+  "latitude": 52.23,
+  "longitude": 5.18,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -97831,7 +98550,8 @@
     "image": "https://i.discogs.com/yyWD1Ogl-6cH9hfz9rndWPNQaxAyTKmYv5xU9J8Y1TE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwMDA4/Mi0xNTY4MzUzMDE5/LTkzNTUuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/85025-4-Strings-Turn-It-Around"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "liquid-ritual",
@@ -98248,8 +98968,13 @@
     "url": "https://www.discogs.com/master/2018302-Roman-Fl%C3%BCgel-Brian-Le-Bon"
    }
   ],
-  "latitude": 52.50424,
-  "longitude": 13.39319
+  "latitude": 50.1106,
+  "longitude": 8.6822,
+  "ville": {
+   "fr": "Francfort-sur-le-Main",
+   "en": "Frankfurt"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "live-from-earth-klub",
@@ -99926,8 +100651,13 @@
     "url": "https://www.discogs.com/master/712534-Force-Mass-Motion-Why-Me"
    }
   ],
-  "latitude": 51.53292,
-  "longitude": -0.12242
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "louma-records",
@@ -100434,9 +101164,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.53273,
-  "longitude": -0.15033,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": 2007,
   "fondateurs": [
    "Hudson Mohawke"
@@ -100530,7 +101263,8 @@
     "image": "https://i.discogs.com/y7VMGRUQB2f3sKRQLor1IkaTgFFqTuJVQM8sobCsILg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MTc2/MTY2LTE2MTczNjE4/OTMtMjM3NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1611035-Hudson-Mohawke-Hudsons-Heeters-Vol-1"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "luke-records",
@@ -101078,8 +101812,13 @@
    "page": "https://www.discogs.com/label/399-M-Plant"
   },
   "sorties": [],
-  "latitude": 40.7105,
-  "longitude": -74.02987
+  "latitude": 42.3317,
+  "longitude": -83.0475,
+  "ville": {
+   "fr": "Détroit",
+   "en": "Detroit"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "m-sol-records",
@@ -102051,9 +102790,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.7013,
-  "longitude": -73.98608,
+  "ville": {
+   "fr": "Détroit",
+   "en": "Detroit"
+  },
+  "latitude": 42.3317,
+  "longitude": -83.0475,
   "annee": 1996,
   "fondateurs": [
    "Moodymann"
@@ -102143,7 +102885,8 @@
     "image": "https://i.discogs.com/VyQdWc8Lr_tP0_u5d47xtdcIle4I00E8cQif6H67neo/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3OTA2/LTEyMzgwMjU0NzYu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/523943-Amp-Dog-Knights-Im-Doing-Fine"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "maia-brasil-records",
@@ -103352,9 +104095,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5167,
+  "longitude": 13.3833,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -103369,7 +104115,8 @@
    "credit": null,
    "page": "https://www.discogs.com/label/42753-Man-Recordings"
   },
-  "sorties": []
+  "sorties": [],
+  "villeSource": "presentation"
  },
  {
   "slug": "maneki-neko",
@@ -105228,8 +105975,13 @@
     "url": "https://www.discogs.com/master/155207-The-Look-Glammer-Girl"
    }
   ],
-  "latitude": 40.72604,
-  "longitude": -74.01264
+  "latitude": 40.7128,
+  "longitude": -74.0061,
+  "ville": {
+   "fr": "New York",
+   "en": "New York City"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "maxximize-records",
@@ -106654,8 +107406,13 @@
     "url": "https://www.discogs.com/master/88494-Babys-Gang-Happy-Song"
    }
   ],
-  "latitude": 45.45498,
-  "longitude": 9.18226
+  "latitude": 44.8015,
+  "longitude": 10.328,
+  "ville": {
+   "fr": "Parme",
+   "en": "Parma"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "mental-groove-records",
@@ -106754,8 +107511,13 @@
     "url": "https://www.discogs.com/master/254666-Luciano-La-Limonada-De-Pepe-Bombilla"
    }
   ],
-  "latitude": 47.3738,
-  "longitude": 8.5421
+  "latitude": 46.2,
+  "longitude": 6.15,
+  "ville": {
+   "fr": "Genève",
+   "en": "Geneva"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "mental-madness-records",
@@ -107676,8 +108438,13 @@
     "url": "https://www.discogs.com/master/197522-Paul-Young-No-Parlez"
    }
   ],
-  "latitude": 40.71962,
-  "longitude": -73.98479
+  "latitude": 39.9189,
+  "longitude": -75.3892,
+  "ville": {
+   "fr": "Media",
+   "en": "Media"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "mexican-summer",
@@ -108114,9 +108881,12 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.8434,
-  "longitude": 2.3523,
+  "ville": {
+   "fr": "Clichy",
+   "en": "Clichy"
+  },
+  "latitude": 48.9036,
+  "longitude": 2.3056,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -108168,7 +108938,8 @@
     "image": "https://i.discogs.com/FxxhhGh-C2MDS0rht1cXEporpctqNxPikOBQmf6ycso/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODQ4/NjMtMTIyMzIwMTM5/MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/1484863-The-DJ-Producer-Operation-Obliterate-A-Collection-Of-Industrial-Love-Songs"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "microqlima",
@@ -109448,9 +110219,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.69637,
-  "longitude": -74.00072,
+  "ville": {
+   "fr": "Seattle",
+   "en": "Seattle"
+  },
+  "latitude": 47.605,
+  "longitude": -122.33,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -109538,7 +110312,8 @@
     "image": "https://i.discogs.com/d_36wLL4scp9bD7zBApN2k6uHE7e0DG767dmAsfyzP4/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTc0/MjItMTc3NzQ4MDI5/OS00MDAyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/424632-Jan-Hammer-Drive"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "mirror-universe-tapes",
@@ -110260,9 +111035,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.52931,
-  "longitude": -0.10536,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -110350,7 +111128,8 @@
     "image": "https://i.discogs.com/l_YJIQWxGm5jKq6u7rK2Se_E8i2CZlh5EmJVKoaKoGg/rs:fit/g:sm/q:90/h:536/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExODkz/NC0xNTg3ODk5NzQ2/LTM3NzMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/32974-Plump-DJs-Urban-Underground-The-Breakbeat-Elite"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "mobilee",
@@ -111099,10 +111878,10 @@
   "pays": "États-Unis",
   "ville": {
    "fr": "New York",
-   "en": "New York"
+   "en": "New York City"
   },
-  "latitude": 43,
-  "longitude": -75,
+  "latitude": 40.7128,
+  "longitude": -74.0061,
   "annee": 2008,
   "fondateurs": [
    "Michael Goldstone"
@@ -111196,7 +111975,8 @@
     "image": "https://i.discogs.com/ED0ALhIJV8HKd9bkVzDtOWsS669qY_zdRHewEL9Twg0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2ODM0/ODA4LTE3NzQwODc1/NzAtODI0NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/4170004-underscores-U"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "moments",
@@ -113409,8 +114189,13 @@
     "url": "https://www.discogs.com/master/679775-Various-La-Vita-Non-Cara-Deluxe-Package-A"
    }
   ],
-  "latitude": -33.8636,
-  "longitude": 151.20762
+  "latitude": -37.8142,
+  "longitude": 144.9631,
+  "ville": {
+   "fr": "Melbourne",
+   "en": "Melbourne"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "mother-recordings",
@@ -113444,9 +114229,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Italie",
-  "ville": null,
-  "latitude": 45.46147,
-  "longitude": 9.17747,
+  "ville": {
+   "fr": "Brescia",
+   "en": "Brescia"
+  },
+  "latitude": 45.5389,
+  "longitude": 10.2203,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -113529,7 +114317,8 @@
     "image": "https://i.discogs.com/GY0dYHSJdnTlLT5nkwrb9P_hvU4LPa_duvlLjez8WZw/rs:fit/g:sm/q:90/h:250/w:250/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwNjk3/MC0xMDk4MTY5Njc1/LmpwZw.jpeg",
     "url": "https://www.discogs.com/master/142543-Milky-In-My-Mind"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "motor-music",
@@ -114006,9 +114795,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.52438,
-  "longitude": -0.08335,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": 1990,
   "fondateurs": [],
   "site": "http://www.movingshadow.com/",
@@ -114102,7 +114894,8 @@
     "image": "https://i.discogs.com/Rv7LcrXgWIGDjCp_fdGw5WNuH4lmeY3vgbYoc7QXoSk/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxMy0x/NDg5NjcyODc4LTk4/NTAuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/9463-E-Z-Rollers-Tough-At-The-Top"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "moxy-muzik",
@@ -115091,8 +115884,13 @@
     "url": "https://www.discogs.com/master/3504069-Balearic-Mike-And-Kelvin-Andrews-Down-To-The-Sea-And-Back-The-Continuing-Journey-Of-The-Balearic-Bea"
    }
   ],
-  "latitude": 55.67602,
-  "longitude": 12.57289
+  "latitude": 55.6761,
+  "longitude": 12.5689,
+  "ville": {
+   "fr": "Copenhague",
+   "en": "Copenhagen"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "music-from-memory",
@@ -115387,8 +116185,13 @@
     "url": "https://www.discogs.com/master/138697-Derek-B-Good-Groove"
    }
   ],
-  "latitude": 51.51727,
-  "longitude": -0.16938
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "music-on-vinyl",
@@ -115702,8 +116505,13 @@
     "url": "https://www.discogs.com/master/3916039-Boards-Of-Canada-Dayvan-Cowboy"
    }
   ],
-  "latitude": 51.48323,
-  "longitude": -0.10175
+  "latitude": 55.9533,
+  "longitude": -3.1892,
+  "ville": {
+   "fr": "Édimbourg",
+   "en": "Edinburgh"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "musical-freedom",
@@ -116987,9 +117795,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Brooklyn",
+   "en": "Brooklyn"
+  },
+  "latitude": 40.6508,
+  "longitude": -73.9497,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -117077,7 +117888,8 @@
     "image": "https://i.discogs.com/al-WvppY2YH--a5nTcLD3sJznZh2XYtr-KpMhnaPlCM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NjQ0/NzEzLTE1OTUxMjEw/NTgtOTQwMy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1837517-The-Lions-The-Loser"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "nano-records",
@@ -117582,8 +118394,13 @@
     "url": "https://www.discogs.com/master/58572-John-00-Fleming-vs-Simple-Minds-Belfast-Trance"
    }
   ],
-  "latitude": 51.52861,
-  "longitude": -0.16058
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "nec-records",
@@ -117881,8 +118698,13 @@
     "url": "https://www.discogs.com/master/2672-Tha-Playah-Fuckin-Weird-Titties-Clits"
    }
   ],
-  "latitude": 52.37342,
-  "longitude": 4.87598
+  "latitude": 51.7958,
+  "longitude": 4.6783,
+  "ville": {
+   "fr": "Dordrecht",
+   "en": "Dordrecht"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "nerang-recordings",
@@ -118470,8 +119292,13 @@
     "url": "https://www.discogs.com/master/564657-Base-Mobile-SP-23-Expekt-The-Unxpekted"
    }
   ],
-  "latitude": 48.85684,
-  "longitude": 2.32921
+  "latitude": 48.8567,
+  "longitude": 2.3522,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "neuropunk-records",
@@ -118593,9 +119420,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.47479,
-  "longitude": -0.1262,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": 2009,
   "fondateurs": [
    "SKisM"
@@ -118689,7 +119519,8 @@
     "image": "https://i.discogs.com/dvuhXg-A1n8drtk7i_nPGU_Bq3WSwuj1IyUYSLM9b7o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MjA0/MTAtMTQ4NTg5NDgz/My0xNTcxLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/464943-Various-Never-Say-Die"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "never-say-die-black-label",
@@ -119051,9 +119882,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.50408,
-  "longitude": -0.17519,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -119141,7 +119975,8 @@
     "image": "https://i.discogs.com/DJ9QoJtis54nkDOVlEdCLqIdcYFc6iahcNIqbTK7DXU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzMw/NDc0LTE1NjAwMTUx/MzItODI1OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1563333-Stanton-Warriors-Rise"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "new-world-records",
@@ -120523,8 +121358,13 @@
     "url": "https://www.discogs.com/master/156618-BBC-Traxx-The-Truth"
    }
   ],
-  "latitude": 50.84084,
-  "longitude": 4.34289
+  "latitude": 50.9875,
+  "longitude": 4.8333,
+  "ville": {
+   "fr": "Aarschot",
+   "en": "Aarschot"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "no-paper-records",
@@ -120596,8 +121436,13 @@
     "url": "https://www.discogs.com/master/3640557-Zamilska-United-Kingdom-Of-Anxiety-"
    }
   ],
-  "latitude": 52.23268,
-  "longitude": 21.0069
+  "latitude": 52.4083,
+  "longitude": 16.9336,
+  "ville": {
+   "fr": "Poznań",
+   "en": "Poznań"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "no-religion-lab",
@@ -121406,8 +122251,13 @@
     "url": "https://www.discogs.com/master/1347276-Aslan-Faction-Blunt-Force-Trauma"
    }
   ],
-  "latitude": 52.54033,
-  "longitude": 13.39931
+  "latitude": 50.8324,
+  "longitude": 12.9189,
+  "ville": {
+   "fr": "Chemnitz",
+   "en": "Chemnitz"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "non-worldwide",
@@ -121486,9 +122336,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "New York",
+   "en": "New York City"
+  },
+  "latitude": 40.7128,
+  "longitude": -74.0061,
   "annee": 1964,
   "fondateurs": [
    "Jac Holzman"
@@ -121584,7 +122437,8 @@
     "image": "https://i.discogs.com/AGnxwHGXpywHwj_41DBVAcWhT4a-qTGHm8Ow5_9HXXA/rs:fit/g:sm/q:90/h:529/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3NTcw/LTE0OTU4NzgyNzMt/NDYyNy5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/22074-Steve-Reich-Reich-Remixed"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "nonplus-records",
@@ -122343,9 +123197,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.50626,
-  "longitude": 13.38352,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5167,
+  "longitude": 13.3833,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -122433,7 +123290,8 @@
     "image": "https://i.discogs.com/y_0JHpKHCckCHaKfBe6OC_6JJ3rwRYYgExGfJBZEJVM/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMzgx/OTUyLTE3MzI0MjA5/NjYtNDkxMS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3669948-Alva-Noto-Xerrox-Vol5"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "nous-klaer-audio",
@@ -122908,8 +123766,13 @@
     "url": "https://www.discogs.com/master/188206-Critical-Rhythm-Featuring-Jango-Thriller-Vandal-It-Could-Not-Happen"
    }
   ],
-  "latitude": 40.70059,
-  "longitude": -74.01804
+  "latitude": 40.7128,
+  "longitude": -74.0061,
+  "ville": {
+   "fr": "New York",
+   "en": "New York City"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "nu-moda",
@@ -124003,9 +124866,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Inde",
-  "ville": null,
-  "latitude": 19.0729,
-  "longitude": 72.87799,
+  "ville": {
+   "fr": "Bengaluru",
+   "en": "Bengaluru"
+  },
+  "latitude": 12.9791,
+  "longitude": 77.5913,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -124093,7 +124959,8 @@
     "image": "https://i.discogs.com/-VbKpoOvHCMVcymHYg8VLHLJOI0dikNg7qhtXFvI454/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2Njcy/NzgtMTM5OTM5NjI3/OS03NjYyLmpwZWc.jpeg",
     "url": "https://www.discogs.com/release/5667278-Cold-Project-We-Are-Still-Here"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "ocha-records",
@@ -124379,9 +125246,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.50278,
-  "longitude": 13.41093,
+  "ville": {
+   "fr": "Gelsenkirchen",
+   "en": "Gelsenkirchen"
+  },
+  "latitude": 51.5103,
+  "longitude": 7.0942,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -124469,7 +125339,8 @@
     "image": "https://i.discogs.com/Tv15H2nPNOX2xze7veeSdT66T-oKSr8Gi73dFfKFuKc/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4Mjk4/NS0xMjAxOTk4MDg3/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/26678-Front-Line-Assembly-Circuitry"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "off-recordings",
@@ -124640,9 +125511,12 @@
   "anciens": [],
   "n": 3,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.53744,
-  "longitude": 13.41953,
+  "ville": {
+   "fr": "Pulheim",
+   "en": "Pulheim"
+  },
+  "latitude": 51,
+  "longitude": 6.8,
   "annee": 1970,
   "fondateurs": [
    "Rolf-Ulrich Kaiser"
@@ -124736,7 +125610,8 @@
     "image": "https://i.discogs.com/RgwhlclGSFdz3dZaoq2GK5gC7MMQ9zwsUKhS32yLDCk/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMzYz/OS0xNTM5MDIxMjA1/LTQ2NTkuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/2708-Ash-Ra-Tempel-Join-Inn"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "oil-gang",
@@ -124971,9 +125846,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.53563,
-  "longitude": -0.11036,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -125061,7 +125939,8 @@
     "image": "https://i.discogs.com/7JqR76CY0MsxECTK7smkMLqldVvHurCNhRSMfbzUosw/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkwOTI5/LTEyMzI0MDk2OTMu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/19133-African-Head-Charge-In-Pursuit-Of-Shashamane-Land"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "one-day-forever",
@@ -125290,8 +126169,13 @@
     "url": "https://www.discogs.com/release/771307-Various-Ibiza-Annual-2005"
    }
   ],
-  "latitude": 48.84468,
-  "longitude": 2.3408
+  "latitude": 48.8567,
+  "longitude": 2.3522,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "ophelia",
@@ -126204,8 +127088,13 @@
     "url": "https://www.discogs.com/master/20384-Gabriel-Dresden-Mass-Repeat-Eleven"
    }
   ],
-  "latitude": 51.49537,
-  "longitude": -0.17402
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "origins",
@@ -126885,9 +127774,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5167,
+  "longitude": 13.3833,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -126975,7 +127867,8 @@
     "image": "https://i.discogs.com/6Qg5oZtJdl1MyrpCGUtqzwShhYhvgvQ7YDyxcgwHi8o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNTQx/NTcwLTE1MjU1MzEz/NzItMzk5Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1820787-Acid-Pauli-BLD-Remixes-B"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "out",
@@ -127224,8 +128117,13 @@
     "url": "https://www.discogs.com/master/1492367-Fief-IV"
    }
   ],
-  "latitude": 40.72449,
-  "longitude": -74.02976
+  "latitude": 43.66,
+  "longitude": -70.255,
+  "ville": {
+   "fr": "Portland",
+   "en": "Portland"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "out-on-a-limb",
@@ -128277,9 +129175,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.50997,
-  "longitude": 13.37518,
+  "ville": {
+   "fr": "Hambourg",
+   "en": "Hamburg"
+  },
+  "latitude": 53.55,
+  "longitude": 10,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -128367,7 +129268,8 @@
     "image": "https://i.discogs.com/cEvBr4r0OMWREIpByIGJ1VIsBpTBozcu6st_dxdg17g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MDAx/MTEtMTU1NzA2NjYx/My01MTYwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/272377-Axel-Boman-Holy-Love"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "pan",
@@ -128466,8 +129368,13 @@
     "url": "https://www.discogs.com/master/1451158-Objekt-Cocoon-Crush"
    }
   ],
-  "latitude": 51.53075,
-  "longitude": -0.14671
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "pandaimonium-records",
@@ -128478,9 +129385,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.51262,
-  "longitude": 13.4352,
+  "ville": {
+   "fr": "Filderstadt",
+   "en": "Filderstadt"
+  },
+  "latitude": 48.6667,
+  "longitude": 9.2167,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -128568,7 +129478,8 @@
     "image": "https://i.discogs.com/2l3lCH5F2YoiSKdQfrbXyIpEo98EgLtHPlkcMyNivGo/rs:fit/g:sm/q:90/h:250/w:250/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MjY4/MS0xMTMwNjE1NjQ4/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/42815-The-Frozen-Autumn-Is-Anybody-There"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "pandisc",
@@ -130031,8 +130942,13 @@
     "url": "https://www.discogs.com/master/1232814-Duran-Duran-Duran-Blow-Job-Breaks"
    }
   ],
-  "latitude": 48.86717,
-  "longitude": 2.36107
+  "latitude": 48.8567,
+  "longitude": 2.3522,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "peacefrog-records",
@@ -130465,9 +131381,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Brooklyn",
+   "en": "Brooklyn"
+  },
+  "latitude": 40.6508,
+  "longitude": -73.9497,
   "annee": 2005,
   "fondateurs": [],
   "site": "http://www.pendusound.com/",
@@ -130550,7 +131469,8 @@
     "image": "https://i.discogs.com/ikM4JmfhCXL5Pe84QJkHJcPw0wcZw0XJe0awlggwndY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1MTYy/NzctMTM2NzA5NTcz/NS03Mjk0LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/2315539-Family-Hlanganisa"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "penetration-records",
@@ -130749,8 +131669,13 @@
     "url": "https://www.discogs.com/master/88265-Critical-Mass-Dancing-Together"
    }
   ],
-  "latitude": 52.36316,
-  "longitude": 4.9277
+  "latitude": 51.8365,
+  "longitude": 4.9724,
+  "ville": {
+   "fr": "Gorinchem",
+   "en": "Gorinchem"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "penguin",
@@ -130813,8 +131738,13 @@
     "url": "https://www.discogs.com/master/81715-Pankow-Svobody"
    }
   ],
-  "latitude": 37.98831,
-  "longitude": 23.72838
+  "latitude": 37.9842,
+  "longitude": 23.7281,
+  "ville": {
+   "fr": "Athènes",
+   "en": "Athens"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "pentaphonia",
@@ -130936,8 +131866,13 @@
     "url": "https://www.discogs.com/master/152221-BMR-Feat-Felicia-Check-It-Out-Everybody"
    }
   ],
-  "latitude": 52.49772,
-  "longitude": 13.3959
+  "latitude": 52.3744,
+  "longitude": 9.7386,
+  "ville": {
+   "fr": "Hanovre",
+   "en": "Hanover"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "peppermint-jam-records",
@@ -131075,9 +132010,12 @@
   "anciens": [],
   "n": 3,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.50649,
-  "longitude": -0.07762,
+  "ville": {
+   "fr": "Bristol",
+   "en": "Bristol"
+  },
+  "latitude": 51.4536,
+  "longitude": -2.5975,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -131165,7 +132103,8 @@
     "image": "https://i.discogs.com/ZgCtlcuOYsv-KZXROzJ9J4KGIPo4X3toH2l07PeXHRo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjE1/NjAtMTI3OTU0MDY0/NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/262073-Andy-Blueman-Florescence"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "perfecto",
@@ -131264,8 +132203,13 @@
     "url": "https://www.discogs.com/master/18623-Oakenfold-Bunkka"
    }
   ],
-  "latitude": 51.52675,
-  "longitude": -0.16695
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "perfecto-records",
@@ -133652,9 +134596,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.47532,
-  "longitude": -0.14751,
+  "ville": {
+   "fr": "Slough",
+   "en": "Slough"
+  },
+  "latitude": 51.5097,
+  "longitude": -0.5931,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -133742,7 +134689,8 @@
     "image": "https://i.discogs.com/BcOmyMj1tfAJYBesMsTmq14x6lh8-a8GpoKpqZ7oN-w/rs:fit/g:sm/q:90/h:610/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMjI1/NTAtMTYwODc2MDMw/OS00NDQ2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/205777-Original-Sin-Therapy-Kiss"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "playground-records",
@@ -133787,9 +134735,12 @@
   "anciens": [],
   "n": 3,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.5333,
-  "longitude": 13.43732,
+  "ville": {
+   "fr": "Francfort-sur-le-Main",
+   "en": "Frankfurt"
+  },
+  "latitude": 50.1106,
+  "longitude": 8.6822,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -133877,7 +134828,8 @@
     "image": "https://i.discogs.com/5TOcbTreEvIQPP_zsu2dwuxJhOBcucVCTevZ0hNbKxc/rs:fit/g:sm/q:90/h:268/w:268/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQxODQw/LTAwMS5qcGc.jpeg",
     "url": "https://www.discogs.com/master/15774-Isol%C3%A9e-Rest"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "pleased-as-punch",
@@ -134385,9 +135337,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.52182,
-  "longitude": -0.08399,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": "http://www.pmrrecords.com",
@@ -134406,7 +135361,8 @@
    "credit": "MusicWiki1, CC BY-SA 4.0, Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:PMRRecords.png"
   },
-  "sorties": []
+  "sorties": [],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "poat-records",
@@ -134693,9 +135649,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.50492,
-  "longitude": 13.42189,
+  "ville": {
+   "fr": "Hambourg",
+   "en": "Hamburg"
+  },
+  "latitude": 53.55,
+  "longitude": 10,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -134783,7 +135742,8 @@
     "image": "https://i.discogs.com/Q-dxVcmYBh9niDuuexZAP0lWBz9vYBCLHAynLeIM-y4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0NDM1/OS0xMjE3NzcyODU2/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/299801-Trentem%C3%B8ller-Polar-Shift"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "polaris",
@@ -135419,9 +136379,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48111,
-  "longitude": -0.10553,
+  "ville": {
+   "fr": "Kingston-upon-Hull",
+   "en": "Kingston upon Hull"
+  },
+  "latitude": 53.7444,
+  "longitude": -0.3325,
   "annee": 1994,
   "fondateurs": [],
   "site": null,
@@ -135515,7 +136478,8 @@
     "image": "https://i.discogs.com/p4GFaRPGSAl1wqbGROfWC0HcEhZbmy5NqYVl-D_PxmM/rs:fit/g:sm/q:90/h:340/w:354/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2MTQx/LTExNzQ3ODMzODku/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/67438-Fila-Brazillia-Mermaids"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "port-zero",
@@ -135994,9 +136958,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48637,
-  "longitude": -0.16986,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -136084,7 +137051,8 @@
     "image": "https://i.discogs.com/g94zS_iZt-6BKCQyuPQ87r0oYsSvYmL1BJebp5kDbLE/rs:fit/g:sm/q:90/h:600/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NDAy/LTExNzAxOTQ1NTMu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/699366-Ben-Long-Potential-007"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "pour-la-vie-records",
@@ -136296,8 +137264,13 @@
     "url": "https://www.discogs.com/master/466092-Nitzer-Ebb-Get-Clean"
    }
   ],
-  "latitude": 51.49965,
-  "longitude": -0.07649
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "power-trio",
@@ -136643,9 +137616,12 @@
   "anciens": [],
   "n": 2,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.70232,
-  "longitude": -73.9814,
+  "ville": {
+   "fr": "Atlanta",
+   "en": "Atlanta"
+  },
+  "latitude": 33.7544,
+  "longitude": -84.3897,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -136660,7 +137636,8 @@
    "credit": null,
    "page": "https://www.discogs.com/label/10871-Press-Records"
   },
-  "sorties": []
+  "sorties": [],
+  "villeSource": "discogs"
  },
  {
   "slug": "pressure-point-audio",
@@ -136901,9 +137878,12 @@
   "anciens": [],
   "n": 1,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -136991,7 +137971,8 @@
     "image": "https://i.discogs.com/fEGHERxYqIHe4TJ3Qq9lCSm0PFUfZ0nQWTCvYCWmr5A/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODEw/LTE0MDM0NDMwMzEt/NDg4NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2959-Chris-Liebing-No-Time-To-Waste-EP"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "primevil",
@@ -137215,9 +138196,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Portugal",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Lisbonne",
+   "en": "Lisbon"
+  },
+  "latitude": 38.708,
+  "longitude": -9.139,
   "annee": 2011,
   "fondateurs": [],
   "site": "https://principediscos.wordpress.com/",
@@ -137305,7 +138289,8 @@
     "image": "https://i.discogs.com/lEu-secVSC0HXWbTMa8OIJ4di3DkjHtxvSTDh7PjRPE/rs:fit/g:sm/q:90/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwOTUw/OTEyLTE2MzY3NDI2/MDMtNjQ0Ni5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2376508-DJ-Lycox-Lycoxera"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "private-music",
@@ -137525,9 +138510,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.5337,
-  "longitude": -0.16287,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -137615,7 +138603,8 @@
     "image": "https://i.discogs.com/rSlk1bfMjgGg_YFr26dGCJfp72f-tn9YOMXZWs-_JF8/rs:fit/g:sm/q:90/h:600/w:586/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDE4/OS0xMjY1NTcyNjQ1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/7891-The-House-Crew-The-Theme-Euphoria"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "productions-supermusique",
@@ -138010,8 +138999,13 @@
     "url": "https://www.discogs.com/master/1708512-Jorn-van-Deynhoven-The-Future-Is-Now"
    }
   ],
-  "latitude": 52.23272,
-  "longitude": 21.01599
+  "latitude": 52.23,
+  "longitude": 21.0111,
+  "ville": {
+   "fr": "Varsovie",
+   "en": "Warsaw"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "prologue",
@@ -138110,8 +139104,13 @@
     "url": "https://www.discogs.com/master/471900-Milton-Bradley-Reality-Is-Wrong"
    }
   ],
-  "latitude": 52.53194,
-  "longitude": 13.38727
+  "latitude": 48.1375,
+  "longitude": 11.575,
+  "ville": {
+   "fr": "Munich",
+   "en": "Munich"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "proportion",
@@ -138460,8 +139459,13 @@
     "url": "https://www.discogs.com/master/925326-Claude-Challe-Buddha-Bar-II"
    }
   ],
-  "latitude": 48.8671,
-  "longitude": 2.36901
+  "latitude": 48.8567,
+  "longitude": 2.3522,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "psy-harmonics",
@@ -138574,9 +139578,12 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.86156,
-  "longitude": 2.33202,
+  "ville": {
+   "fr": "Clichy",
+   "en": "Clichy"
+  },
+  "latitude": 48.9036,
+  "longitude": 2.3056,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -138664,7 +139671,8 @@
     "image": "https://i.discogs.com/MqUFgAXFzy_KSLYZYwFpu0I-P8KwBT2UchvbjFe4r6s/rs:fit/g:sm/q:90/h:579/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxODcx/LTE3Mjk0MjM2NzYt/ODIyNS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/531260-Hellfish-Vs-Micropoint-Motordog-Healing-Mod"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "psyonik-records",
@@ -138721,9 +139729,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.5266,
-  "longitude": -0.09048,
+  "ville": {
+   "fr": "Stratford",
+   "en": "Stratford"
+  },
+  "latitude": 51.5423,
+  "longitude": -0.0026,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -138811,7 +139822,8 @@
     "image": "https://i.discogs.com/oya5HgMczgDeXDZvgWpiuAyWEDz0RiAn0wpiPihb4lo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNzU0/LTEyMzcwNzA4MjEu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/77732-Artful-Dodger-Presents-Craig-David-Rewind"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "public-possession",
@@ -139133,9 +140145,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Manchester",
+   "en": "Manchester"
+  },
+  "latitude": 53.4794,
+  "longitude": -2.2453,
   "annee": 2018,
   "fondateurs": [],
   "site": "https://www.pvre.life",
@@ -139223,7 +140238,8 @@
     "image": "https://i.discogs.com/oD2N-nDtNQuTvtJENgu6pXC9LM4ZPYx3umniHodilDU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwODEy/MzAwLTE2MzU3ODMw/NjctMTM5OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2505604-Sangam-Dystopian-Memory"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "pure-trance",
@@ -139526,9 +140542,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.38224,
-  "longitude": 4.88882,
+  "ville": {
+   "fr": "Gorinchem",
+   "en": "Gorinchem"
+  },
+  "latitude": 51.8365,
+  "longitude": 4.9724,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -139616,7 +140635,8 @@
     "image": "https://i.discogs.com/BK8yEoMsSoRXaVBVX2aIdCw_1wwUgfnzfEhsQJU4nwg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMTIx/Mi0xNzQyOTE1OTIx/LTIyODcuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/1624205-Luna-Meets-Trilok-Chiren-DHHD-The-Anthem"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "q-dance-records",
@@ -141340,8 +142360,13 @@
     "url": "https://www.discogs.com/master/1072921-25th-Frame-The-French-Aphrodisiac-EP"
    }
   ],
-  "latitude": 48.84452,
-  "longitude": 2.36783
+  "latitude": 48.905,
+  "longitude": 2.2436,
+  "ville": {
+   "fr": "La Garenne-Colombes",
+   "en": "La Garenne-Colombes"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "rave-generation",
@@ -142162,9 +143187,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Italie",
-  "ville": null,
-  "latitude": 45.46699,
-  "longitude": 9.17831,
+  "ville": {
+   "fr": "Brescia",
+   "en": "Brescia"
+  },
+  "latitude": 45.5389,
+  "longitude": 10.2203,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -142252,7 +143280,8 @@
     "image": "https://i.discogs.com/4uy0mPoViYHjy-qzlfD_WxhTZqFjJ7Xwln52SpdG1qs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNDUz/ODQtMTE5NzY2ODk4/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/103049-Adam-K-Soha-Twilight"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "receba-records",
@@ -142387,9 +143416,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Hongrie",
-  "ville": null,
-  "latitude": 47.50088,
-  "longitude": 19.0354,
+  "ville": {
+   "fr": "Budapest",
+   "en": "Budapest"
+  },
+  "latitude": 47.4983,
+  "longitude": 19.0408,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -142477,7 +143509,8 @@
     "image": "https://i.discogs.com/UI7J-PVYKfQ6G6H_WKoRK9Nrn_fCvy2DOfZaJHIjV28/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NzQ2/Mi0xNTQwNDEwMzA4/LTQwODguanBlZw.jpeg",
     "url": "https://www.discogs.com/master/76687-Aquagen-Abgehfaktor"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "record-makers",
@@ -142726,9 +143759,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Ljubljana",
+   "en": "Ljubljana"
+  },
+  "latitude": 46.0514,
+  "longitude": 14.5061,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -142816,7 +143852,8 @@
     "image": "https://i.discogs.com/HvFIYAao5A45oCuQU1bFau6xKeT2ZfK1yiI7ElaP_kg/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzM4/Ny0xNjUwMzAxNjQ2/LTcxNjEuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/18055-Umek-The-Exorciser-Recyclopedia-Eclectronica-Vol8"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "red-channel-records",
@@ -143059,8 +144096,13 @@
     "url": "https://www.discogs.com/master/31757-Front-242-Master-Hit"
    }
   ],
-  "latitude": 50.85337,
-  "longitude": 4.33324
+  "latitude": 50.8467,
+  "longitude": 4.3517,
+  "ville": {
+   "fr": "Bruxelles",
+   "en": "Brussels"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "redlof-records",
@@ -143717,8 +144759,13 @@
     "url": "https://www.discogs.com/master/51223-Monie-Love-Slice-Of-Da-Pie"
    }
   ],
-  "latitude": 51.49245,
-  "longitude": -0.17512
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "relief-records",
@@ -143986,9 +145033,12 @@
   "anciens": [],
   "n": 3,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.53597,
-  "longitude": -0.15094,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -144076,7 +145126,8 @@
     "image": "https://i.discogs.com/Qtot_uJF0UkveBiXx6b3vvIh_L8KimH9SHifU6Cr6W8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNjc5/NS0xNDYyMzI4OTMw/LTU2ODguanBlZw.jpeg",
     "url": "https://www.discogs.com/master/64135-M-Beat-Shuffle"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "rephlex",
@@ -144199,9 +145250,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Finlande",
-  "ville": null,
-  "latitude": 60.16473,
-  "longitude": 24.93301,
+  "ville": {
+   "fr": "Tampere",
+   "en": "Tampere"
+  },
+  "latitude": 61.4981,
+  "longitude": 23.76,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -144253,7 +145307,8 @@
     "image": "https://i.discogs.com/qcHY3n1VhRElsU0GUNJByjLqoL3yPiov3naN-N5NhyY/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNTY4/MzUwLTE1NTY2Njgx/NzQtNzA4OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1564132-Mike-Griego-Decoy-EP"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "repopulate-mars",
@@ -148020,9 +149075,12 @@
   "anciens": [],
   "n": 3,
   "pays": "Espagne",
-  "ville": null,
-  "latitude": 41.39141,
-  "longitude": 2.15831,
+  "ville": {
+   "fr": "Parets del Vallès",
+   "en": "Parets del Vallès"
+  },
+  "latitude": 41.5733,
+  "longitude": 2.2337,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -148110,7 +149168,8 @@
     "image": "https://i.discogs.com/Dv9cWo_aY8sqfFn6Mx6eSV9FLfQs0zmoHbb7_yfsEqI/rs:fit/g:sm/q:90/h:220/w:220/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5OTM2/Mi0xMjcxMDA5MDEy/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/259299-Ni%C3%B1o-Jarko-Time-For-Remember"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "ruff-sqwad-recordings",
@@ -148419,8 +149478,13 @@
     "url": "https://www.discogs.com/master/99256-Todd-Terry-Sessions-Eight"
    }
   ],
-  "latitude": 51.53079,
-  "longitude": -0.1679
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "rumours-label",
@@ -148542,8 +149606,13 @@
     "url": "https://www.discogs.com/master/1431171-Klaus-Stockhausen-Boris-Dlugosch-Running-Back-Mastermix-Front"
    }
   ],
-  "latitude": 52.51433,
-  "longitude": 13.37731
+  "latitude": 49.6539,
+  "longitude": 8.5675,
+  "ville": {
+   "fr": "Lorsch",
+   "en": "Lorsch"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "running-clouds",
@@ -149727,9 +150796,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5167,
+  "longitude": 13.3833,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -149817,7 +150889,8 @@
     "image": "https://i.discogs.com/ZvdHt_CS1pV21zAMTM-SdqzF9DU44YowYOUXeFK3EfY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MDE4/MDA3LTE2MTc5MDM2/NjktMjU3MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2055910-ASC-An-Increase-In-Entropy"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "sandwell-district",
@@ -150040,9 +151113,12 @@
   "anciens": [],
   "n": 1,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Le Cap",
+   "en": "Cape Town"
+  },
+  "latitude": -33.9253,
+  "longitude": 18.4239,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -150103,7 +151179,8 @@
     "image": "https://i.discogs.com/0JdRxWbRoqVTBE2tNc4XbYGnrqViEZ2XSDBaxHCptSQ/rs:fit/g:sm/q:90/h:540/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5NjE4/OS0xNTE4MTAwMTUw/LTc3MjQuanBlZw.jpeg",
     "url": "https://www.discogs.com/release/596189-Various-Adapted-Vision"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "sapiens-records",
@@ -150436,11 +151513,11 @@
   "n": 2,
   "pays": "Pays-Bas",
   "ville": {
-   "fr": "Pays-Bas",
-   "en": "Netherlands"
+   "fr": "De Meern",
+   "en": "De Meern"
   },
-  "latitude": 52.316666666,
-  "longitude": 5.55,
+  "latitude": 52.0806,
+  "longitude": 5.0333,
   "annee": 2002,
   "fondateurs": [
    "The Prophet"
@@ -150536,7 +151613,8 @@
     "image": "https://i.discogs.com/xeHyqFuDe4NxmNDMGCKheqc9HvvV4dYWaexa6VsU3_A/rs:fit/g:sm/q:90/h:540/w:540/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0Nzcy/My0xNTkwOTA4NTA4/LTgzMzAuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/37917-Headhunterz-The-Sacrifice-D-Tuned"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "scantraxx-evolutionz",
@@ -151333,9 +152411,12 @@
   "anciens": [],
   "n": 1,
   "pays": "France",
-  "ville": null,
-  "latitude": 48.84164,
-  "longitude": 2.35323,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "latitude": 48.8567,
+  "longitude": 2.3522,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -151423,7 +152504,8 @@
     "image": "https://i.discogs.com/DztL7pX2QQSyn-Nv7-vMB0FJIPSBCCJX59Lliwwmh6k/rs:fit/g:sm/q:90/h:610/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMjA0/MDMtMTQ0Mzg2NDQ3/NC01NzQwLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/241994-Benoit-Tourne-Toi-Benoit"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "scorpios-music",
@@ -151738,8 +152820,13 @@
     "url": "https://www.discogs.com/release/25497487-Testfeuer-Passive-Aggressive"
    }
   ],
-  "latitude": 19.43562,
-  "longitude": -99.13074
+  "latitude": 19.6923,
+  "longitude": -100.5574,
+  "ville": {
+   "fr": "Ciudad Hidalgo",
+   "en": "Ciudad Hidalgo"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "second-circle",
@@ -151861,8 +152948,13 @@
     "url": "https://www.discogs.com/master/1717814-Hinz-Ruhmhardt-Panther"
    }
   ],
-  "latitude": 52.49809,
-  "longitude": 13.38814
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "secret-songs",
@@ -152049,8 +153141,13 @@
    "page": "https://www.discogs.com/label/583648-Seduction"
   },
   "sorties": [],
-  "latitude": 51.4822,
-  "longitude": -0.14833
+  "latitude": 51.1465,
+  "longitude": 0.8676,
+  "ville": {
+   "fr": "Ashford",
+   "en": "Ashford"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "seeking-blue",
@@ -152953,8 +154050,13 @@
     "url": "https://www.discogs.com/master/2121070-Felipe-Gordon-A-Landscape-Onomatopeya"
    }
   ],
-  "latitude": 51.47749,
-  "longitude": -0.11353
+  "latitude": 51.6444,
+  "longitude": -0.1997,
+  "ville": {
+   "fr": "Barnet",
+   "en": "Barnet"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "shamanic-tales",
@@ -153846,8 +154948,13 @@
     "url": "https://www.discogs.com/master/1321788-Technosis-Aural-Assault-EP"
    }
   ],
-  "latitude": 51.49938,
-  "longitude": -0.08468
+  "latitude": 56.1107,
+  "longitude": -3.1674,
+  "ville": {
+   "fr": "Kirkcaldy",
+   "en": "Kirkcaldy"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "short-circuit",
@@ -154183,8 +155290,13 @@
     "url": "https://www.discogs.com/master/250176-Various-An-Anthology-Of-Noise-Electronic-Music-Second-A-Chronology-1936-2003"
    }
   ],
-  "latitude": 40.70084,
-  "longitude": -74.02879
+  "latitude": 45.515,
+  "longitude": -122.6792,
+  "ville": {
+   "fr": "Portland",
+   "en": "Portland"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "signal-alchemy",
@@ -154398,8 +155510,13 @@
     "url": "https://www.discogs.com/master/155254-Danny-Tenaglia-The-Space-Dance"
    }
   ],
-  "latitude": 40.72738,
-  "longitude": -74.02571
+  "latitude": 40.7128,
+  "longitude": -74.0061,
+  "ville": {
+   "fr": "New York",
+   "en": "New York City"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "simplex-records",
@@ -159485,9 +160602,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.709,
-  "longitude": -74.03942,
+  "ville": {
+   "fr": "Détroit",
+   "en": "Detroit"
+  },
+  "latitude": 42.3317,
+  "longitude": -83.0475,
   "annee": 1997,
   "fondateurs": [
    "Theo Parrish"
@@ -159577,7 +160697,8 @@
     "image": "https://i.discogs.com/8m3hAD2yAbBN0nhbgFP7aYkgx9rjGEw4yCmkv-xx_HM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyOTgt/MTE1NzEwNDMwOS5q/cGVn.jpeg",
     "url": "https://www.discogs.com/master/319569-Theo-Parrish-Pieces-Of-A-Paradox"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "soundquest-music",
@@ -160711,8 +161832,13 @@
     "url": "https://www.discogs.com/master/1209148-Neel-The-Vancori-Complex"
    }
   ],
-  "latitude": 45.47657,
-  "longitude": 9.20095
+  "latitude": 41.8931,
+  "longitude": 12.4828,
+  "ville": {
+   "fr": "Rome",
+   "en": "Rome"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "speakeasy-electro-swing",
@@ -161191,8 +162317,13 @@
     "url": "https://www.discogs.com/master/1528727-Pressterror-Suizidcore-Worldwide"
    }
   ],
-  "latitude": 52.54226,
-  "longitude": 13.41423
+  "latitude": 51.5232,
+  "longitude": 6.9253,
+  "ville": {
+   "fr": "Bottrop",
+   "en": "Bottrop"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "speedsadd",
@@ -161203,9 +162334,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Espagne",
-  "ville": null,
-  "latitude": 41.39359,
-  "longitude": 2.16573,
+  "ville": {
+   "fr": "Manresa",
+   "en": "Manresa"
+  },
+  "latitude": 41.7281,
+  "longitude": 1.824,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -161293,7 +162427,8 @@
     "image": "https://i.discogs.com/5UFDx5bDwCRH-23UxRcvxhscvoclk4yuQVaRMRXrk2A/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5MTA2/OS0xNzc0NDM2NjIz/LTMwMzMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/1822077-Rolo-vs-Raul-Lokura-Vertigo"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "spf-infini",
@@ -161815,8 +162950,13 @@
     "url": "https://www.discogs.com/master/1785134-Various-Pulse-6-The-Next-Generation"
    }
   ],
-  "latitude": 59.33292,
-  "longitude": 18.07688
+  "latitude": 57.7075,
+  "longitude": 11.9675,
+  "ville": {
+   "fr": "Göteborg",
+   "en": "Gothenburg"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "spiral-tribe-records",
@@ -162434,8 +163574,13 @@
     "url": "https://www.discogs.com/master/101184-Savoire-Faire-Talkin-To-The-Stars"
    }
   ],
-  "latitude": 45.46009,
-  "longitude": 9.16888
+  "latitude": 44.4072,
+  "longitude": 8.9339,
+  "ville": {
+   "fr": "Gênes",
+   "en": "Genoa"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "sskwan",
@@ -163571,8 +164716,13 @@
    "page": "https://www.discogs.com/label/12299-Step"
   },
   "sorties": [],
-  "latitude": 52.37809,
-  "longitude": 4.88331
+  "latitude": 51.8365,
+  "longitude": 4.9724,
+  "ville": {
+   "fr": "Gorinchem",
+   "en": "Gorinchem"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "step2-dark",
@@ -163606,9 +164756,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Espagne",
-  "ville": null,
-  "latitude": 41.38358,
-  "longitude": 2.15981,
+  "ville": {
+   "fr": "Fuenlabrada",
+   "en": "Fuenlabrada"
+  },
+  "latitude": 40.2833,
+  "longitude": -3.8,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -163696,7 +164849,8 @@
     "image": "https://i.discogs.com/3xi02WQnQvVlEtyIVo-ml3N5fRSWipUewQgxTa9H6e0/rs:fit/g:sm/q:90/h:336/w:448/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NzAy/NDctMTI0OTA2ODE5/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/193430-Chus-Ceballos-vs-Tedd-Patterson-In-Stereo"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "stereofox-records",
@@ -166108,11 +167262,12 @@
    }
   ],
   "ville": {
-   "fr": "Belgique",
-   "en": "Belgium"
+   "fr": "Bruxelles",
+   "en": "Brussels"
   },
-  "latitude": 50.64409,
-  "longitude": 4.66294
+  "latitude": 50.8467,
+  "longitude": 4.3517,
+  "villeSource": "discogs"
  },
  {
   "slug": "sub-soldiers",
@@ -166123,9 +167278,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.47665,
-  "longitude": -0.15274,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -166213,7 +167371,8 @@
     "image": "https://i.discogs.com/hy8WV2-iFqMOpWRDTIP1axapbi46gGUCuwkrN7vWXrk/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MzQ4/NDctMTIzOTk3NDMy/MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/15418-Caspa-The-Takeover-Marmite"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "sub-mission-recordings",
@@ -166934,8 +168093,13 @@
     "url": "https://www.discogs.com/master/13807-Covenant-Dead-Stars"
    }
   ],
-  "latitude": 59.33626,
-  "longitude": 18.07288
+  "latitude": 55.5833,
+  "longitude": 13,
+  "ville": {
+   "fr": "Malmö",
+   "en": "Malmö"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "substractif",
@@ -167395,8 +168559,13 @@
     "url": "https://www.discogs.com/master/4911-Rachel-Wallace-Tell-Me-Why"
    }
   ],
-  "latitude": 51.51283,
-  "longitude": -0.17691
+  "latitude": 51.5768,
+  "longitude": 0.1801,
+  "ville": {
+   "fr": "Romford",
+   "en": "Romford"
+  },
+  "villeSource": "presentation"
  },
  {
   "slug": "subway",
@@ -167587,8 +168756,13 @@
     "url": "https://www.discogs.com/master/13694-Dance-2-Trance-Hello-San-Francisco"
    }
   ],
-  "latitude": 52.53321,
-  "longitude": 13.42695
+  "latitude": 50.2292,
+  "longitude": 8.6105,
+  "ville": {
+   "fr": "Bad Homburg vor der Höhe",
+   "en": "Bad Homburg vor der Höhe"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "suction-records",
@@ -167710,9 +168884,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Buenos Aires",
+   "en": "Buenos Aires"
+  },
+  "latitude": -34.5997,
+  "longitude": -58.3819,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -167800,7 +168977,8 @@
     "image": "https://i.discogs.com/n4C2pLNa9y_U3EUGCrl2UNLR_xOgmVmqjBpk343jJ9g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYwMTMw/ODUtMTQwODgxNDky/NC02Mzg2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/724428-Kintar-Lu-Chase-Guiding-Light"
    }
-  ]
+  ],
+  "villeSource": "presentation"
  },
  {
   "slug": "sudbeat",
@@ -168195,9 +169373,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.4833,
-  "longitude": -0.0968,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -168285,7 +169466,8 @@
     "image": "https://i.discogs.com/LNX5YlPmRHFEUubKROfvbJbsAyblkgRsYLTU7JAC_Wo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MjI5/LTE2MTAwNTI3MTAt/MzI3MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/704957-Black-Rascals-Sympathy"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "suncture",
@@ -169222,9 +170404,12 @@
   "anciens": [],
   "n": 3,
   "pays": "Pays-Bas",
-  "ville": null,
-  "latitude": 52.3783,
-  "longitude": 4.92011,
+  "ville": {
+   "fr": "Hilversum",
+   "en": "Hilversum"
+  },
+  "latitude": 52.23,
+  "longitude": 5.18,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -169312,7 +170497,8 @@
     "image": "https://i.discogs.com/hR5fuPh3wz3TZQaaPYv-Or4PneyhEyk8UJ3i7cVsazM/rs:fit/g:sm/q:90/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0NDY1/My0xMzY5MTM5Mzkw/LTMzMDYuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/102067-Quick-Brite-The-Pooh-EP"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "susan-lawly",
@@ -170049,9 +171235,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48547,
-  "longitude": -0.16215,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -170103,7 +171292,8 @@
     "image": "https://i.discogs.com/p0R0POJ3c1aaW7kizIF5wM-L78YgVLuRzBO98TVg3BE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDc2/OS0xMzkyMTUyNzg3/LTgwODMuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/47945-Saccoman-Inspiration"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "systematic",
@@ -170491,8 +171681,13 @@
     "url": "https://www.discogs.com/master/866-Fennesz-June"
    }
   ],
-  "latitude": 40.7328,
-  "longitude": -74.00216
+  "latitude": 42.3181,
+  "longitude": -72.6319,
+  "ville": {
+   "fr": "Northampton",
+   "en": "Northampton"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "tailored-record",
@@ -171064,9 +172259,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Norvège",
-  "ville": null,
-  "latitude": 59.92059,
-  "longitude": 10.74617,
+  "ville": {
+   "fr": "Nesoddtangen",
+   "en": "Nesoddtangen"
+  },
+  "latitude": 59.8637,
+  "longitude": 10.6616,
   "annee": null,
   "fondateurs": [
    "Tormod Opedal"
@@ -171156,7 +172354,8 @@
     "image": "https://i.discogs.com/6EjmTAFU_Jp5bzFSYLBD9uOLJyBpZxK3Mh5qSe7ngLM/rs:fit/g:sm/q:90/h:585/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0NzAz/Ni0xMzg3NjE5MDk3/LTE5MDYuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/839992-When-The-Black-Death"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "tau",
@@ -172663,8 +173862,13 @@
     "url": "https://www.discogs.com/master/177683-Skream-Skreamizm-Vol-2"
    }
   ],
-  "latitude": 51.53007,
-  "longitude": -0.09976
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "temple-records",
@@ -173304,8 +174508,13 @@
     "url": "https://www.discogs.com/master/205600-Genocide-Organ-Live-In-Japan-20032007"
    }
   ],
-  "latitude": 52.51925,
-  "longitude": 13.44317
+  "latitude": 49.4878,
+  "longitude": 8.4661,
+  "ville": {
+   "fr": "Mannheim",
+   "en": "Mannheim"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "tessellate",
@@ -173450,8 +174659,13 @@
     "url": "https://www.discogs.com/master/737796-Various-Rave-Mission-Volume-VI"
    }
   ],
-  "latitude": 52.53532,
-  "longitude": 13.37176
+  "latitude": 50.1106,
+  "longitude": 8.6822,
+  "ville": {
+   "fr": "Francfort-sur-le-Main",
+   "en": "Frankfurt"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "texcore",
@@ -173802,8 +175016,13 @@
     "url": "https://www.discogs.com/master/1753570-Various-Quarter-To-Quarter"
    }
   ],
-  "latitude": 52.36683,
-  "longitude": 4.88093
+  "latitude": 52.3667,
+  "longitude": 4.8833,
+  "ville": {
+   "fr": "Amsterdam",
+   "en": "Amsterdam"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "the-null-corporation",
@@ -174442,9 +175661,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.49077,
-  "longitude": -0.0835,
+  "ville": {
+   "fr": "Whitstable",
+   "en": "Whitstable"
+  },
+  "latitude": 51.3607,
+  "longitude": 1.0257,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -174532,7 +175754,8 @@
     "image": "https://i.discogs.com/z2JORJs7HjYeqjSdPV64WRI3PBqwjNUAFFr0jjpODBM/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzEx/OC0xMjE5NTc1ODU4/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/27647-Front-Line-Assembly-No-Limit-Damaged-Goods-Remix"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "this-is-hardstyle",
@@ -175256,9 +176479,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.72678,
-  "longitude": -73.98266,
+  "ville": {
+   "fr": "Walnut",
+   "en": "Walnut"
+  },
+  "latitude": 34.0333,
+  "longitude": -117.8667,
   "annee": 1990,
   "fondateurs": [],
   "site": "https://thumprecords.com/",
@@ -175350,7 +176576,8 @@
     "image": "https://i.discogs.com/CrU4r7B9Bb7kWmGT1culAh4xrxdvcudk36LZ-BAOg4k/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NTcy/NzAtMTMyOTcwMjM5/OC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/794774-Various-Old-School-Funk"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "thunderdome",
@@ -175488,9 +176715,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.54197,
-  "longitude": -0.13266,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -175578,7 +176808,8 @@
     "image": "https://i.discogs.com/x0voAe-nWrOjMpxukGedBZg4ikld5JuCt35X7ZqfA9Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5MTk0/LTE0MzI2NjQ3NDMt/NzgyOC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/181156-Rennie-Pilgrem-Selected-Werks"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "tibetania-records",
@@ -175613,9 +176844,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48354,
-  "longitude": -0.15199,
+  "ville": {
+   "fr": "Wakefield",
+   "en": "Wakefield"
+  },
+  "latitude": 53.6825,
+  "longitude": -1.4975,
   "annee": 1995,
   "fondateurs": [
    "Tidy Boys"
@@ -175711,7 +176945,8 @@
     "image": "https://i.discogs.com/9Yy4P5S1UT8GYr7gv_5bPhA-VI-7Zx3tFq-LegxR-ZM/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5OTEx/My0xNDIyMDQ5NDU3/LTE1ODcuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/787962-Various-Trade-EP"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "tigersushi",
@@ -175880,9 +177115,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Italie",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Brescia",
+   "en": "Brescia"
+  },
+  "latitude": 45.5389,
+  "longitude": 10.2203,
   "annee": 1979,
   "fondateurs": [
    "Giacomo Maiolini"
@@ -175905,7 +177143,8 @@
    "credit": null,
    "page": "https://www.discogs.com/label/111594-TIME-2"
   },
-  "sorties": []
+  "sorties": [],
+  "villeSource": "presentation"
  },
  {
   "slug": "timedance",
@@ -176483,8 +177722,13 @@
     "url": "https://www.discogs.com/master/595344-Tuneboy-Sexbusters"
    }
   ],
-  "latitude": 45.46251,
-  "longitude": 9.20783
+  "latitude": 44.4939,
+  "longitude": 11.3428,
+  "ville": {
+   "fr": "Bologne",
+   "en": "Bologna"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "tk-records",
@@ -176783,8 +178027,13 @@
     "url": "https://www.discogs.com/master/842674-Ernesto-Vs-Bastian-Authenticity"
    }
   ],
-  "latitude": 55.75465,
-  "longitude": 37.6218
+  "latitude": 55.7506,
+  "longitude": 37.6175,
+  "ville": {
+   "fr": "Moscou",
+   "en": "Moscow"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "tmrw-music",
@@ -177243,8 +178492,13 @@
     "url": "https://www.discogs.com/master/190411-Various-Music-For-The-Next-Century"
    }
   ],
-  "latitude": 40.71445,
-  "longitude": -74.0358
+  "latitude": 34.0522,
+  "longitude": -118.2437,
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "tone-dropout-records",
@@ -178267,9 +179521,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Canada",
-  "ville": null,
-  "latitude": 43.6515,
-  "longitude": -79.37249,
+  "ville": {
+   "fr": "Montréal",
+   "en": "Montreal"
+  },
+  "latitude": 45.5033,
+  "longitude": -73.5868,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -178357,7 +179614,8 @@
     "image": "https://i.discogs.com/R4XRxhQDmfRwRrwlsq8dFBkxQ37d7H0PzSFk1UouPFQ/rs:fit/g:sm/q:90/h:944/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNTYw/Nzk2LTE3MjQ0OTIz/NjQtODIzOS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3578404-Nachtheem-Nacht-Zij-Met-Ons"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "toy-tonics",
@@ -178495,9 +179753,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.50633,
-  "longitude": 13.44012,
+  "ville": {
+   "fr": "Bad Homburg vor der Höhe",
+   "en": "Bad Homburg vor der Höhe"
+  },
+  "latitude": 50.2292,
+  "longitude": 8.6105,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -178585,7 +179846,8 @@
     "image": "https://i.discogs.com/-EtwEdJigPDdtG06caYuYSaUQiCWALcJL1Pr4RnjpfM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1OTg2/LTE0MTM5NDY2OTMt/Njg4OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/35945-Kai-Tracid-Tiefenrausch"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "trakside-audio",
@@ -179210,9 +180472,12 @@
   "anciens": [],
   "n": 0,
   "pays": "France",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "latitude": 48.8567,
+  "longitude": 2.3522,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -179300,7 +180565,8 @@
     "image": "https://i.discogs.com/1t-cWPGRxNREecqrfABOVYHi4DTqETG99AopKy98DzE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzODk3/NDU3LTE1NjM1NzAx/ODktNjEwNC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1686800-Ariel-Kalma-Nuits-Blanches-Au-Studio-116"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "trapez",
@@ -181409,8 +182675,13 @@
     "url": "https://www.discogs.com/master/64584-DJ-Zinc-Reach-Out-Remix-Damn"
    }
   ],
-  "latitude": 51.52298,
-  "longitude": -0.07886
+  "latitude": 51.5097,
+  "longitude": -0.5931,
+  "ville": {
+   "fr": "Slough",
+   "en": "Slough"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "trust-in-trance-records",
@@ -181686,8 +182957,13 @@
     "url": "https://www.discogs.com/master/4115-Gouryella-Ligaya"
    }
   ],
-  "latitude": 52.38696,
-  "longitude": 4.89922
+  "latitude": 52.2733,
+  "longitude": 5.1611,
+  "ville": {
+   "fr": "Bussum",
+   "en": "Bussum"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "tuned-turtle-management",
@@ -182363,8 +183639,13 @@
     "url": "https://www.discogs.com/master/75189-Danny-Tenaglia-Tourism"
    }
   ],
-  "latitude": 40.73566,
-  "longitude": -74.00644
+  "latitude": 40.7128,
+  "longitude": -74.0061,
+  "ville": {
+   "fr": "New York",
+   "en": "New York City"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "twisted-records",
@@ -182742,8 +184023,13 @@
     "url": "https://www.discogs.com/master/656594-Various-UKF-Dubstep-2012"
    }
   ],
-  "latitude": 51.51097,
-  "longitude": -0.1857
+  "latitude": 51.5072,
+  "longitude": -0.1275,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "ultima",
@@ -183860,8 +185146,13 @@
     "url": "https://www.discogs.com/master/783-Underground-Resistance-Interstellar-Fugitives"
    }
   ],
-  "latitude": 40.72812,
-  "longitude": -74.03268
+  "latitude": 42.3317,
+  "longitude": -83.0475,
+  "ville": {
+   "fr": "Détroit",
+   "en": "Detroit"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "underyourskin-records",
@@ -184410,9 +185701,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48411,
-  "longitude": -0.17129,
+  "ville": {
+   "fr": "Chelmsford",
+   "en": "Chelmsford"
+  },
+  "latitude": 51.7361,
+  "longitude": 0.4798,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -184500,7 +185794,8 @@
     "image": "https://i.discogs.com/Zh601-JwHw3Lk2kl8_rIDAGDZBqTBTuEd9wO_2TgIjk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2ODgy/LTEzODk1NTc0ODct/MTAyNS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/3916-Dougal-DJ-Eruption-DJ-Eruption-Im-Gonna-Get-You-Love-Is-The-Power"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "unity-promotions",
@@ -185313,8 +186608,13 @@
     "url": "https://www.discogs.com/master/1516574-Mark-Integriert-Euch-Nicht"
    }
   ],
-  "latitude": 52.50089,
-  "longitude": 13.39442
+  "latitude": 52.5167,
+  "longitude": 13.3833,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "up-the-stuss",
@@ -185606,9 +186906,12 @@
   "anciens": [],
   "n": 5,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.53193,
-  "longitude": 13.43766,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5167,
+  "longitude": 13.3833,
   "annee": 1993,
   "fondateurs": [],
   "site": null,
@@ -185700,7 +187003,8 @@
     "image": "https://i.discogs.com/qsHRPdyv2mG7Aw7DB_zN4iOkO6By1QgfPK3yZysuzos/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODgt/MTM3ODg1NTk1Ni04/ODg2LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/77123-AWeX-Its-Our-Future"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "usa-import-music",
@@ -185838,9 +187142,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Oslo",
+   "en": "Oslo"
+  },
+  "latitude": 59.9121,
+  "longitude": 10.7456,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -185928,7 +187235,8 @@
     "image": "https://i.discogs.com/Mr7AYNSzeamGafdRhBXmQIWOF8nXxkEpOtU1ZvoMB7A/rs:fit/g:sm/q:90/h:575/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3Nzk1/MTc3LTE3MjE2NjQx/NjktNzA2OS5wbmc.jpeg",
     "url": "https://www.discogs.com/release/27795177-Omformer-UTE011"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "uv",
@@ -185996,9 +187304,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.5311,
-  "longitude": -0.16331,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": "https://vrecordings.com/",
@@ -186090,7 +187401,8 @@
     "image": "https://i.discogs.com/ZUdAFUdM7AlG6SjnD_y7AuUMe8JIPu_1BWAmBqygllI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyMTEt/MTc1NDkxNjMxOC04/NjM4LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/71651-Scorpio-Trouble-Division-One"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "v2",
@@ -186640,8 +187952,13 @@
     "url": "https://www.discogs.com/master/536534-Louie-Vega-Presents-Elements-Of-Life-Eclipse"
    }
   ],
-  "latitude": 40.73194,
-  "longitude": -73.99554
+  "latitude": 40.7678,
+  "longitude": -74.0319,
+  "ville": {
+   "fr": "Union City",
+   "en": "Union City"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "velvet-inc",
@@ -187057,8 +188374,13 @@
     "url": "https://www.discogs.com/master/1016934-ICube-FR33Z"
    }
   ],
-  "latitude": 48.83784,
-  "longitude": 2.36527
+  "latitude": 48.8567,
+  "longitude": 2.3522,
+  "ville": {
+   "fr": "Paris",
+   "en": "Paris"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "vertigo",
@@ -187317,9 +188639,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Portugal",
-  "ville": null,
-  "latitude": 38.7161,
-  "longitude": -9.1386,
+  "ville": {
+   "fr": "Pontinha",
+   "en": "Pontinha"
+  },
+  "latitude": 38.7678,
+  "longitude": -9.1994,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -187407,7 +188732,8 @@
     "image": "https://i.discogs.com/0HqT9ygTc6POZlmKQeauWpPN9ESQqf89oMfCa7ps4K8/rs:fit/g:sm/q:90/h:494/w:490/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzYy/NDgtMTIxNDIxNzkw/MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1800571-Various-Super-Mix-3"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "viewlexx",
@@ -187637,8 +188963,13 @@
     "url": "https://www.discogs.com/master/2156728-DJ-Phantasy-Unreleased-Volume-One"
    }
   ],
-  "latitude": 51.48086,
-  "longitude": -0.12356
+  "latitude": 50.72,
+  "longitude": -1.88,
+  "ville": {
+   "fr": "Bournemouth",
+   "en": "Bournemouth"
+  },
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "vinyl-on-demand",
@@ -187649,9 +188980,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.51094,
-  "longitude": 13.37037,
+  "ville": {
+   "fr": "Friedrichshafen",
+   "en": "Friedrichshafen"
+  },
+  "latitude": 47.6542,
+  "longitude": 9.4792,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -187739,7 +189073,8 @@
     "image": "https://i.discogs.com/Q5EcZk2d8EvzbC4zvQZlqDIcabC2g4-Z5u3KsFG5Di8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MjA4/NDY4LTE2MTk2MzQx/MjEtMzE3OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2540470-AutechreHafler-Trio-%C2%B3o%C3%A6h"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "vinylclub",
@@ -188932,9 +190267,12 @@
   "anciens": [],
   "n": 0,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "New York",
+   "en": "New York City"
+  },
+  "latitude": 40.7128,
+  "longitude": -74.0061,
   "annee": 1979,
   "fondateurs": [
    "Vincent Chin"
@@ -189030,7 +190368,8 @@
     "image": "https://i.discogs.com/gkSr25_nWJ19wsDP6Y6BkKSZbTygQKp7NBz-zabISks/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzODYw/OS0xNDc1MjM5MzU4/LTI0NDIuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/74174-Cutty-Ranks-A-Who-Seh-Me-Dun"
    }
-  ]
+  ],
+  "villeSource": "wikidata"
  },
  {
   "slug": "vrstl-records",
@@ -189252,9 +190591,12 @@
   "anciens": [],
   "n": 1,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.52024,
-  "longitude": 13.44865,
+  "ville": {
+   "fr": "Duisbourg",
+   "en": "Duisburg"
+  },
+  "latitude": 51.4322,
+  "longitude": 6.7611,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -189342,7 +190684,8 @@
     "image": "https://i.discogs.com/_N28ykMg44gUqsxW_8VQeNOzT-JAu7skJEfXt2U40JI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMjA2/NjQ5LTE1MTE4NTk2/MTAtMjkyNi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/1286783-Psyche-Under-The-Radar"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "wakaan",
@@ -191376,9 +192719,12 @@
   "anciens": [],
   "n": 2,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.69216,
-  "longitude": -74.01969,
+  "ville": {
+   "fr": "Los Angeles",
+   "en": "Los Angeles"
+  },
+  "latitude": 34.0522,
+  "longitude": -118.2437,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -191457,7 +192803,8 @@
     "image": "https://i.discogs.com/ZUb8flzjv5Iow5ZbdUnJv8zaO980P07WeIvQ-CHXm5Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzI1/MzM0LTE2OTA5OTQ3/MjAtOTk1NC5wbmc.jpeg",
     "url": "https://www.discogs.com/master/1560116-RL-Grime-Feat-Miguel-Stay-For-It"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "weird-world",
@@ -193158,9 +194505,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.4782,
-  "longitude": -0.11117,
+  "ville": {
+   "fr": "Bristol",
+   "en": "Bristol"
+  },
+  "latitude": 51.4536,
+  "longitude": -2.5975,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -193248,7 +194598,8 @@
     "image": "https://i.discogs.com/qyrtQ83pTGLWQ_rw3cf3rvxGS3S0MzOTjF9_6lSJ78s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NDg0/MTc0LTE1OTIzMjI0/NzktNTE4Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2613536-Shielding-Collecting-Seaweed-EP"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "wolf-lamb",
@@ -193390,9 +194741,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Brooklyn",
+   "en": "Brooklyn"
+  },
+  "latitude": 40.6508,
+  "longitude": -73.9497,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -193480,7 +194834,8 @@
     "image": "https://i.discogs.com/--2mM1hzbSJ8IR7z1cpJcjQQS3Fp_bvUm2oqVHj1U4Q/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkxNzcz/MzAtMTQ3NjEyNTQw/NS05ODExLmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/1071848-Alsarah-And-The-Nubatones-Manara"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "wordsound",
@@ -193491,9 +194846,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.69362,
-  "longitude": -73.9918,
+  "ville": {
+   "fr": "Baltimore",
+   "en": "Baltimore"
+  },
+  "latitude": 39.2864,
+  "longitude": -76.615,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -193581,7 +194939,8 @@
     "image": "https://i.discogs.com/29DWNj4QbxhMvYwaxfStPmzfA41E7o7Dw5L1L9oEQIg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NDc1/Ny0xMzI3NDAyNDE1/LmpwZWc.jpeg",
     "url": "https://www.discogs.com/master/19346-Spectre-The-End"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "work-them-records",
@@ -193726,8 +195085,13 @@
     "url": "https://www.discogs.com/master/835992-Dosta-Crew-We-Got-Wayz"
    }
   ],
-  "latitude": 40.73651,
-  "longitude": -73.9996
+  "latitude": 33.7544,
+  "longitude": -84.3897,
+  "ville": {
+   "fr": "Atlanta",
+   "en": "Atlanta"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "wubaholics",
@@ -194434,9 +195798,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Royaume-Uni",
-  "ville": null,
-  "latitude": 51.48512,
-  "longitude": -0.17555,
+  "ville": {
+   "fr": "Londres",
+   "en": "London"
+  },
+  "latitude": 51.5072,
+  "longitude": -0.1275,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -194524,7 +195891,8 @@
     "image": "https://i.discogs.com/kKUN4-sORK_Yy6J9d0Q3zD1r_0A0zDfCnzMPj0Cvm7Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MTAw/LTE0MjkyNzIyNzAt/NDg2Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/2501236-Chicane-With-Power-Circle-Offshore-97"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "yaakun-records",
@@ -194657,8 +196025,13 @@
     "url": "https://www.discogs.com/release/1337951-DJ-Peshay-Hardcore-Volume-2"
    }
   ],
-  "latitude": 51.49658,
-  "longitude": -0.0815
+  "latitude": 51.6553,
+  "longitude": -0.3958,
+  "ville": {
+   "fr": "Watford",
+   "en": "Watford"
+  },
+  "villeSource": "discogs"
  },
  {
   "slug": "yamatai-records",
@@ -194737,9 +196110,12 @@
   "anciens": [],
   "n": 0,
   "pays": null,
-  "ville": null,
-  "latitude": null,
-  "longitude": null,
+  "ville": {
+   "fr": "Stockholm",
+   "en": "Stockholm"
+  },
+  "latitude": 59.3294,
+  "longitude": 18.0686,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -194827,7 +196203,8 @@
     "image": "https://i.discogs.com/ONZZmJ5e7lwmCN0cvDWVCcxKPUNHGf-Wg-XZkmvQL-o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNTQ5/NTU5LTE2NDc1NjM0/MzItMjAxNS5wbmc.jpeg",
     "url": "https://www.discogs.com/master/3337306-Bladee-Ecco2k-Crest"
    }
-  ]
+  ],
+  "villeSource": "musicbrainz"
  },
  {
   "slug": "yellow-dog-records",
@@ -195018,9 +196395,12 @@
   "anciens": [],
   "n": 2,
   "pays": "Belgique",
-  "ville": null,
-  "latitude": 50.834,
-  "longitude": 4.35223,
+  "ville": {
+   "fr": "Gand",
+   "en": "Ghent"
+  },
+  "latitude": 51.0536,
+  "longitude": 3.7253,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -195108,7 +196488,8 @@
     "image": "https://i.discogs.com/ZYF-LgHZPl5eu44gURmf12tGWpFkiyyKtC7twIN2tzY/rs:fit/g:sm/q:90/h:587/w:586/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NTUy/LTExOTk5MDE1NTku/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/640287-Green-Screen-Destination-Hell"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "yeti-music",
@@ -196028,9 +197409,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.50433,
-  "longitude": 13.43679,
+  "ville": {
+   "fr": "Berlin",
+   "en": "Berlin"
+  },
+  "latitude": 52.5167,
+  "longitude": 13.3833,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -196118,7 +197502,8 @@
     "image": "https://i.discogs.com/4GpFdJM9FQg6IxV0t8SXSKYkSrxYStXXFCKWtJ71DwM/rs:fit/g:sm/q:90/h:524/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2MjEy/LTE1Mzc3MzkyOTYt/NDc3Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/master/94091-DJ-Quicksilver-Ameno"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "zen-recordings",
@@ -196435,9 +197820,12 @@
   "anciens": [],
   "n": 1,
   "pays": "États-Unis",
-  "ville": null,
-  "latitude": 40.71002,
-  "longitude": -73.97402,
+  "ville": {
+   "fr": "San Francisco",
+   "en": "San Francisco"
+  },
+  "latitude": 37.775,
+  "longitude": -122.4194,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -196525,7 +197913,8 @@
     "image": "https://i.discogs.com/pDuyc6ae0kLpa2TOEJKOrn9emhvdSJp-xBrRO1Bdpmc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NzY4/OS0xNTI2MzMzNDAw/LTE1MjkuanBlZw.jpeg",
     "url": "https://www.discogs.com/master/270085-Jim-Hopkins-Breaks-Grooves-Volume-1"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "zone",
@@ -196786,9 +198175,12 @@
   "anciens": [],
   "n": 0,
   "pays": "Allemagne",
-  "ville": null,
-  "latitude": 52.54394,
-  "longitude": 13.39181,
+  "ville": {
+   "fr": "Bad Homburg vor der Höhe",
+   "en": "Bad Homburg vor der Höhe"
+  },
+  "latitude": 50.2292,
+  "longitude": 8.6105,
   "annee": null,
   "fondateurs": [],
   "site": null,
@@ -196876,7 +198268,8 @@
     "image": "https://i.discogs.com/6xBwa6xNIELmmsSB9VF-g-KK84Qy1Wlpk--S74EvnXQ/rs:fit/g:sm/q:90/h:613/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3NDI3/LTEyNjI1MTU1NzQu/anBlZw.jpeg",
     "url": "https://www.discogs.com/master/28898-Funkervogt-Execution-Tracks"
    }
-  ]
+  ],
+  "villeSource": "discogs"
  },
  {
   "slug": "ztt",
