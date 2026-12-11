@@ -302,7 +302,7 @@ for (const f of cibles) {
   const d = id ? cache.discogs[id] : null;
   const zone = id ? cache.musicbrainz[id] : null;
   const candidats: Candidat[] = [
-    ...(d?.contact ? lieuxDuContact(d.contact) : []),
+    ...(d?.contact ? lieuxDuContact(d.contact, f.nom) : []),
     ...(zone ? [{ nom: zone, rang: 2, force: 1 }] : []),
     ...lieuxDuTexte([d?.profil, f.profil, f.resume.en, f.resume.fr].filter(Boolean).join('\n')),
   ];
@@ -329,8 +329,11 @@ function lirePoint(brut: string | null): { lat: number; lng: number } | null {
    PLUSIEURS ELEMENTS PEUVENT PORTER LE MEME IDENTIFIANT GEONAMES : la ville,
    son aire urbaine (« Tampere urban area »), un element cree par un robot
    (« lsjbot Duisburg »). On ne garde qu'un element qui porte le nom de la
-   ville chez GeoNames, le plus peuple ; sinon la ville est cherchee par son
-   nom (etape 4). */
+   ville chez GeoNames ; d'abord celui dont le nom anglais est ce nom
+   (Stockholm plutot que « Stockholm urban area »), puis le plus peuple ;
+   sinon la ville est cherchee par son nom (etape 4). */
+const avantDe = (a: { juste: boolean; pop: number }, b: { juste: boolean; pop: number } | null): boolean =>
+  !b || (a.juste !== b.juste ? a.juste : a.pop > b.pop);
 const aNommer = [...new Set([...choix.values()].map((c) => c.localite.id))].filter((gn) => !(gn in cache.wikidata));
 for (let i = 0; i < aNommer.length; i += 300) {
   const lot = aNommer.slice(i, i + 300);
@@ -346,16 +349,14 @@ for (let i = 0; i < aNommer.length; i += 300) {
     BIND(EXISTS { ?lieu rdfs:label ?l . FILTER(STR(?l) = ?nomGn) } AS ?memeNom)
   }`);
   for (const gn of lot) {
-    let meilleure: { w: VilleWikidata; nom: boolean; pop: number } | null = null;
+    const nomGn = cleDeNom(villesParId.get(gn)?.en ?? '');
+    let meilleure: { w: VilleWikidata; juste: boolean; pop: number } | null = null;
     for (const b of lignes.filter((x) => valeur(x, 'gn') === gn)) {
       const p = lirePoint(valeur(b, 'coord'));
-      if (!p) continue;
-      const nom = valeur(b, 'memeNom') === 'true';
-      const pop = Number(valeur(b, 'pop') ?? 0) || 0;
-      if (!nom) continue;
-      if (!meilleure || pop > meilleure.pop) {
-        meilleure = { w: { fr: valeur(b, 'fr'), en: valeur(b, 'en'), ...p }, nom, pop };
-      }
+      if (!p || valeur(b, 'memeNom') !== 'true') continue;
+      const w = { fr: valeur(b, 'fr'), en: valeur(b, 'en'), ...p };
+      const cand = { w, juste: cleDeNom(w.en ?? '') === nomGn, pop: Number(valeur(b, 'pop') ?? 0) || 0 };
+      if (avantDe(cand, meilleure)) meilleure = cand;
     }
     cache.wikidata[gn] = meilleure?.w ?? null;
   }
@@ -401,14 +402,14 @@ if (parSecours.length > 0) {
     cache.secours[gn] = true;
     const g = villesParId.get(gn);
     if (!g) continue;
-    let meilleure: { w: VilleWikidata; pop: number } | null = null;
+    let meilleure: { w: VilleWikidata; juste: boolean; pop: number } | null = null;
     for (const b of lignes.filter((x) => valeur(x, 'gn') === gn)) {
       const p = lirePoint(valeur(b, 'coord'));
       if (!p) continue;
       const w = { fr: valeur(b, 'fr'), en: valeur(b, 'en'), ...p };
-      const pop = Number(valeur(b, 'pop') ?? 0) || 0;
-      if (pop <= 0 || distanceKm(w, g) > 25) continue;
-      if (!meilleure || pop > meilleure.pop) meilleure = { w, pop };
+      const cand = { w, juste: cleDeNom(w.en ?? '') === cleDeNom(g.en ?? ''), pop: Number(valeur(b, 'pop') ?? 0) || 0 };
+      if (cand.pop <= 0 || distanceKm(w, g) > 25) continue;
+      if (avantDe(cand, meilleure)) meilleure = cand;
     }
     cache.wikidata[gn] = meilleure?.w ?? null;
   }

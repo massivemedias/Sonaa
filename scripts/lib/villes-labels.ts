@@ -152,6 +152,15 @@ const RUES = new Set(
     'hall', 'works', 'business', 'industrial', 'trading',
   ]
 );
+/* Les mots de rue qui precedent le nom (« rue de Lyon », « Via Roma »,
+   « Avenida X ») : eux seuls ecartent le groupe qui les suit. Un mot de rue
+   anglais suit son nom, et ce qui vient apres lui est la ville : « Kingston
+   Road New Malden ». */
+const RUES_AVANT = new Set([
+  'rue', 'chemin', 'quai', 'impasse', 'allée', 'calle', 'carrer', 'via', 'viale', 'piazza', 'corso', 'rua',
+  'avenida', 'praça', 'strada', 'ulica', 'ul', 'plaza', 'avenue', 'ave', 'av', 'boulevard', 'blvd', 'bd', 'place',
+  'pl', 'square', 'sq',
+]);
 /* Les mots qui peuvent entrer dans un nom de ville (« New York », « North
    Shields ») mais n'en sont jamais une a eux seuls : les points cardinaux,
    les mois (« Current in March, 2009 »). */
@@ -229,6 +238,8 @@ function suites(texte: string): { readonly mots: string[]; readonly avant: strin
 }
 
 const estRue = (mot: string | null | undefined): boolean => Boolean(mot && RUES.has(mot.toLowerCase().replace(/\.$/, '')));
+const estRueAvant = (mot: string | null | undefined): boolean =>
+  Boolean(mot && RUES_AVANT.has(mot.toLowerCase().replace(/\.$/, '')));
 
 /** Les sous-groupes contigus d'une suite, du plus long au plus court, sans
     liaison au bord ni mot interdit, et sans ceux qui touchent un mot de rue. */
@@ -244,7 +255,7 @@ function sousGroupes(mots: readonly string[], avant: string | null, apres: strin
       if (g.length === 1 && JAMAIS_SEULS.has(premier.toLowerCase())) continue;
       const voisinAvant = d > 0 ? mots[d - 1] : avant;
       const voisinApres = d + long < mots.length ? mots[d + long] : apres;
-      if (estRue(voisinApres) || estRue(voisinAvant) || g.some((m) => estRue(m))) continue;
+      if (estRue(voisinApres) || estRueAvant(voisinAvant) || g.some((m) => estRue(m))) continue;
       /* « rue de Lyon » : la liaison avant le groupe, et la rue avant elle. */
       if (d === 0 && avant && LIAISONS.has(avant.toLowerCase())) continue;
       res.push(g.join(' '));
@@ -259,40 +270,59 @@ function contenantsDe(nom: string, tous: readonly string[]): string[] {
   return tous.filter((x) => x !== nom && ` ${x} `.includes(mots));
 }
 
-/** Les candidats d'une adresse de contact Discogs. */
-export function lieuxDuContact(contact: string): Candidat[] {
+const echapper = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Les candidats d'une adresse de contact Discogs. Le nom du label n'y est
+    pas un lieu : « Orange Mountain Music » n'est pas a Orange. */
+export function lieuxDuContact(contact: string, nomDuLabel?: string): Candidat[] {
   const vus = new Map<string, Candidat>();
-  let numero = -1;
-  for (const brute of contact.split(/\r?\n/)) {
-    const ligne = brute
-      .replace(/\S+@\S+/g, ' ')
-      .replace(/https?:\/\/\S+|www\.\S+/gi, ' ')
-      .replace(/\+?\d[\d ().-]{6,}\d/g, ' 0 ')
-      .trim();
-    if (!ligne) continue;
-    numero += 1;
+  const sansLeNom =
+    nomDuLabel && nomDuLabel.trim().length > 0
+      ? contact.replace(new RegExp(`(^|[^\\p{L}])${echapper(nomDuLabel.trim())}(?![\\p{L}])`, 'giu'), '$1 ')
+      : contact;
+  const lignes = sansLeNom
+    .split(/\r?\n/)
+    .map((brute) =>
+      brute
+        .replace(/\S+@\S+/g, ' ')
+        .replace(/https?:\/\/\S+|www\.\S+/gi, ' ')
+        .replace(/\+?\d[\d ().-]{6,}\d/g, ' 0 ')
+        /* « C/Cardona 32 » : la calle espagnole abregee. */
+        .replace(/(^|[\s,])[Cc]\/\s*/g, '$1Calle ')
+        .trim()
+    )
+    .filter(Boolean);
+  lignes.forEach((ligne, numero) => {
     const force = /\d/.test(ligne) ? 2 : 1;
-    const etats = etatsDeLaLigne(ligne);
-    for (const morceau of ligne.split(/[,;/|]/)) {
-      for (const { mots, avant, apres } of suites(morceau)) {
-        const groupe = sousGroupes(mots, avant, apres);
-        for (const nom of groupe) {
-          if (PROVINCES_HOMONYMES.has(nom.toLowerCase())) continue;
-          const deja = vus.get(nom);
-          if (!deja || deja.force < force) {
-            vus.set(nom, {
-              nom,
-              rang: 1,
-              force,
-              ligne: numero,
-              dans: contenantsDe(nom, groupe),
-              ...(etats.length > 0 ? { regions: etats } : {}),
-            });
+    /* L'Etat ecrit seul sur la ligne suivante : « Union City / NJ 07087 ». */
+    const etats = etatsDeLaLigne(ligne).length > 0 ? etatsDeLaLigne(ligne) : etatsDeLaLigne(lignes[numero + 1] ?? '');
+    /* Entre parentheses, c'est la province ou le departement : « 08241
+       Manresa (Barcelona) ». Il ne passe qu'apres la ville de la ligne. */
+    const entre = [...ligne.matchAll(/\(([^)]*)\)/g)].map((m) => m[1] ?? '');
+    const hors = ligne.replace(/\([^)]*\)/g, ' ');
+    const parties: [string, number][] = [[hors, numero], ...entre.map((e): [string, number] => [e, numero + 0.5])];
+    for (const [texte, rangLigne] of parties) {
+      for (const morceau of texte.split(/[,;/|]/)) {
+        for (const { mots, avant, apres } of suites(morceau)) {
+          const groupe = sousGroupes(mots, avant, apres);
+          for (const nom of groupe) {
+            if (PROVINCES_HOMONYMES.has(nom.toLowerCase())) continue;
+            const deja = vus.get(nom);
+            if (!deja || deja.force < force) {
+              vus.set(nom, {
+                nom,
+                rang: 1,
+                force,
+                ligne: rangLigne,
+                dans: contenantsDe(nom, groupe),
+                ...(etats.length > 0 ? { regions: etats } : {}),
+              });
+            }
           }
         }
       }
     }
-  }
+  });
   return [...vus.values()];
 }
 

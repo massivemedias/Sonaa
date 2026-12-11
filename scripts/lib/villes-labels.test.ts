@@ -116,6 +116,33 @@ describe('les mots qui ne sont pas des villes', () => {
     const r = choisirVille(lieuxDuContact('Maison Mejiro 102\nShinjuku-ku, Tokyo 161-0033'), villes, 'JP');
     expect(r?.localite.id).toBe('1850147');
   });
+
+  it('ne lit pas le nom du label comme un lieu', () => {
+    const c = noms(lieuxDuContact('Orange Mountain Music\n2 Captains Walk\nEast Hampton\nNY 11937', 'Orange Mountain Music'));
+    expect(c).not.toContain('Orange');
+    expect(c).toContain('East Hampton');
+  });
+
+  it('prend l Etat ecrit seul sur la ligne suivante', () => {
+    const c = lieuxDuContact('513b 36th Street\nUnion City\nNJ 07087\nUSA');
+    expect(c.find((x) => x.nom === 'Union City')?.regions).toEqual(['NJ']);
+  });
+
+  it('lit la ville apres une rue anglaise et ecarte la calle abregee', () => {
+    const lot49 = noms(lieuxDuContact('Unit 228 Kingspark Business Centre, 152-178 Kingston Road New Malden Surrey KT3 3ST'));
+    expect(lot49).toContain('New Malden');
+    expect(lot49).not.toContain('Kingston');
+    expect(noms(lieuxDuContact('C/Cardona 32, Entlo 2a.\n08241 Manresa (Barcelona)'))).not.toContain('Cardona');
+  });
+
+  it('fait passer la ville avant la province entre parentheses', () => {
+    const villes = new Map<string, Localite[]>([
+      ['Manresa', [loc('3117533', 'Manresa', 76_000, 'ES')]],
+      ['Barcelona', [{ ...loc('3128760', 'Barcelona', 1_600_000, 'ES'), lat: 41.38, lng: 2.17 }]],
+    ]);
+    const r = choisirVille(lieuxDuContact('Sadden Music S.L\nC/Cardona 32\n08241 Manresa (Barcelona)\nSpain'), villes, 'ES');
+    expect(r?.localite.id).toBe('3117533');
+  });
 });
 
 describe('les ambiguites', () => {
