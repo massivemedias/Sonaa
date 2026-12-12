@@ -14,6 +14,14 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
+## ENVIRONNEMENT DE DEV (13 déc 2026)
+
+- Outils partagés par tous les projets dans `Work/_Dependances` (Google Drive), chargés par `~/.zshrc` : Node 22 et npm, Python 3.13 (et 3.12) installés par uv, venv commun `_Dependances/venv` avec les librairies Python des scripts (liste dans `_Dependances/requirements-commun.txt`). Mode d'emploi : `_Dependances/LISEZMOI.md`.
+- Ne jamais installer Node, npm ou Python dans le dossier du projet, ni en global.
+- Les dépendances de chaque projet sont rangées dans `_Dependances/modules/<projet>` et le `node_modules` du projet est un lien symbolique vers ce dossier. Rien n'est exclu de la synchro Google Drive : l'attribut `com.apple.fileprovider.ignore#P` et le wrapper `npm` ont été retirés le 13 déc 2026, à la demande de Mika qui ne veut rien hors de Drive.
+- Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
+- Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
+
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
 - **Club Electric Avenue et découverte des lieux par les cartes poussés sur `main`, non publiés**
@@ -63,13 +71,9 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   depuis le MacBook Pro M5 de Mika) : bouton REFRESH avec case Calendrier, coût estimé et bouton
   Accepter, lien Instagram sur les fiches de lieux, retrait de Track ID (PR #17). Worker
   `sonaa-sets` redéployé par Mika le 6 déc 2026 (version `8d817ae4`).
-- **Le Mac de publication est le M5** (« MacBookPro-de-Mika »), pas le M4. Dépôt dans iCloud :
-  git et npm y sont très lents et iCloud abîme `node_modules` et `dist`. Sur ce Mac, tout outil
-  vit DANS le dossier Sonaa, jamais ailleurs (demande ferme de Mika) : Node 22 dans
-  `.outils.nosync/node`, `node_modules` dans `.node_modules.nosync`, `dist` dans
-  `.outils.nosync/dist`, cache npm et config wrangler dans `.outils.nosync/`. Préfixer chaque
-  commande par `export PATH="$PWD/.outils.nosync/node/bin:$PATH"
-  npm_config_cache="$PWD/.outils.nosync/npm-cache" XDG_CONFIG_HOME="$PWD/.outils.nosync/config"`.
+- **Le Mac de publication est le M5** (« MacBookPro-de-Mika »), pas le M4. Depuis le 12 déc 2026
+  le dépôt est dans Google Drive (`Work/Sonaa`) et les outils sont partagés (voir ENVIRONNEMENT DE DEV) :
+  plus de Node ni de `node_modules` en `.nosync`, plus de préfixe de PATH.
   Wrangler y est connecté au compte Cloudflare massivemedias@gmail.com.
 
 Plus ancien :
