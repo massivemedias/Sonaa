@@ -14,8 +14,13 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (11 déc 2026)
+## ÉTAT DE PUBLICATION (12 déc 2026)
 
+- **Démos pour les labels, façon LabelRadar : prêtes sur la branche
+  `claude/magical-maxwell-nhd7uq`, non publiées** (12 déc 2026). Base appliquée sur
+  Supabase ; interface, admin et libellés FR/EN écrits ; les vingt et un contrôles de
+  `npm run publier` passent un par un sur la branche. Attend le feu vert de Mika. Voir la
+  section des démos et ADR-132.
 - **Complétion des villes des labels publiée sur `main`** (11 déc 2026, `npm run publier`
   depuis une session cloud, feu vert de Mika) : 310 labels de plus ont leur ville ; la carte
   passe à 1 231 labels dans 236 villes de 47 pays, vérifiée en ligne (`4befaf9`). Voir la
@@ -408,7 +413,7 @@ chaque fiche club/salle.
 
 ---
 
-## DÉMOS POUR LES LABELS, FAÇON LABELRADAR (25 nov et 12 déc 2026, en cours)
+## DÉMOS POUR LES LABELS, FAÇON LABELRADAR (25 nov et 12 déc 2026, prêtes, non publiées)
 
 Mika : « que les gens puissent poster leurs tracks et qu'elles soient disponibles pour
 que les labels aillent la chercher selon le style ». Branche `claude/magical-maxwell-nhd7uq`.
@@ -422,8 +427,18 @@ que les labels aillent la chercher selon le style ». Branche `claude/magical-ma
 - Règles : une démo n'est jamais publique ; seuls les labels vérifiés par Mika l'écoutent ;
   extrait de 20 s choisi par l'artiste ; contact de l'artiste rendu seulement quand le label
   la retient ; 10 démos par compte, 5 par semaine, 20 envois privés par mois.
-- À faire : `src/lib/demos.ts`, l'interface dans la page labels (déposer, radar, suivi),
-  la vérification des comptes label dans l'admin, les libellés FR/EN, un ADR.
+- **Interface écrite le 12 déc 2026** (ADR-132) : trois onglets sous la page des labels,
+  `#/labels/demos` (déposer, page pré-rendue `/labels/demos/`), `#/labels/demos/miennes`
+  (suivi) et `#/labels/radar` (radar du label vérifié, demande de compte). Deux liens sous
+  le chapeau de l'annuaire, et « Ce label écoute ses démos sur SONAA » sur la fiche d'un
+  label vérifié. Onglets admin `#/admin/labels` (vérifier ou refuser) et `#/admin/demos`.
+- Le radar filtre par famille de styles, BPM, tonalité Camelot, état et envois privés.
+  L'extrait de 20 s se place sur l'onde ; retenir débloque le morceau entier et le contact.
+- Parcours essayés dans Chromium avec une base et une passerelle simulées : dépôt en
+  tranches, création, envois au radar et à un label, décision « Retenir » qui rend le
+  contact. Rien n'a encore tourné contre la vraie base depuis le navigateur.
+- Reste : courriel à l'artiste quand un label le retient (il faut une route de la
+  passerelle qui n'écrive pas qu'à Mika).
 
 ---
 
@@ -453,6 +468,8 @@ que les labels aillent la chercher selon le style ». Branche `claude/magical-ma
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 12 déc 2026, Claude Code : interface des démos pour les labels (déposer, mes démos, radar,
+  admin Comptes label et Démos, FR/EN, ADR-132), parcours essayés sur base simulée. Non publié.
 - 12 déc 2026, Claude Code : migration des démos façon LabelRadar appliquée sur Supabase
   (4 tables, sécurité vérifiée), `main` fusionné dans la branche ; interface à venir. Non publié.
 - 25 nov 2026, Claude Code : migration des démos façon LabelRadar écrite et testée à blanc.

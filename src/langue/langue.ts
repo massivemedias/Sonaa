@@ -24,6 +24,7 @@
 
 import { langueDuChemin } from '../lib/chemins.ts';
 import { EMPLOIS_EN, EMPLOIS_FR, type TexteEmplois } from './emplois.ts';
+import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 
 export type Langue = 'fr' | 'en';
 
@@ -483,6 +484,8 @@ interface DictBillets {
 interface Dictionnaire {
   /** La section Emplois, ecrite dans emplois.ts. */
   readonly emplois: TexteEmplois;
+  /** Les demos pour les labels, ecrites dans demos.ts. */
+  readonly demos: TexteDemos;
   readonly parcourir: string;
   readonly revenir: string;
   readonly chercherUnGenre: string;
@@ -1708,6 +1711,7 @@ function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): st
 
 const FR: Dictionnaire = {
   emplois: EMPLOIS_FR,
+  demos: DEMOS_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
   chercherUnGenre: 'Chercher un genre',
@@ -3330,6 +3334,7 @@ const FR: Dictionnaire = {
 
 const EN: Dictionnaire = {
   emplois: EMPLOIS_EN,
+  demos: DEMOS_EN,
   parcourir: 'Browse',
   revenir: 'Back',
   chercherUnGenre: 'Search a genre',

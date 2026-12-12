@@ -25,7 +25,9 @@ import { useSyncExternalStore } from 'react';
 import { compterEcoute, urlAudio, urlAvatar, urlPochette, type SetDJ } from './sets.ts';
 import { mesurerEcoute } from './mesure.ts';
 
-export type SourceDeLecture = 'set' | 'youtube';
+/* 'demo' : le lecteur des demos pour les labels (DemoLecteur.tsx), depuis
+   le 12 decembre 2026. */
+export type SourceDeLecture = 'set' | 'youtube' | 'demo';
 
 /** L'evenement par lequel un lecteur annonce qu'il vient de demarrer. */
 export const EVENEMENT_LECTURE = 'sonaa:lecture';

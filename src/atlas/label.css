@@ -90,6 +90,32 @@
   color: var(--accent);
 }
 
+/* LES DEMOS (ADR-132) : deux liens soulignes sous le chapeau de l'annuaire,
+   et une phrase sur la fiche d'un label qui ecoute. Du texte, pas des
+   boutons : ce sont des portes, pas des actions de la page. */
+.lb-demos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espace-4) var(--espace-24);
+  margin: var(--espace-8) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+.lb-demos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.lb-demos a:hover {
+  color: var(--accent);
+}
+
 /* ═══ LES COLONNES ═══ */
 .lb-colonnes {
   display: grid;
