@@ -18,8 +18,11 @@
 
 .page-lieux {
   --lx-club: var(--accent);
-  --lx-festival: var(--accent-jaune);
-  --lx-salle: var(--encre-effacee);
+  --lx-festival: #ff7a1a;
+  --lx-salle: #ff2e9a;
+  --lx-salle-petite: var(--accent-jaune);
+  --lx-salle-moyenne: #ff7a1a;
+  --lx-salle-grande: #ff2e9a;
 }
 
 .page-lieux .lx-main {
@@ -294,6 +297,37 @@
   width: 7px;
   height: 7px;
   background: var(--lx-salle);
+}
+
+/* En mode salles a louer, le marqueur grossit et prend la couleur de sa taille. */
+.est-mode-salle .lx-pin-salle .lx-pin-coeur {
+  width: 10px;
+  height: 10px;
+}
+
+.est-mode-salle .lx-pin-salle-petite .lx-pin-coeur,
+.lx-puce-taille-petite {
+  background: var(--lx-salle-petite);
+}
+
+.est-mode-salle .lx-pin-salle-moyenne .lx-pin-coeur,
+.lx-puce-taille-moyenne {
+  background: var(--lx-salle-moyenne);
+}
+
+.est-mode-salle .lx-pin-salle-grande .lx-pin-coeur,
+.lx-puce-taille-grande {
+  background: var(--lx-salle-grande);
+}
+
+.lx-tailles-salle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--encre-effacee);
 }
 
 .lx-pin:hover .lx-pin-coeur,

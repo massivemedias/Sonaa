@@ -41,13 +41,12 @@
  * n'en avaient plus depuis ADR-117 et ADR-121 : le contenu y est pose sur
  * le fond, separe par des filets. Les autres pages suivent. Il ne reste en
  * verre que ce qui passe au-dessus de la page : les barres, le menu du
- * compte, la feuille d'une soiree, la surcouche du micro, le mini-lecteur. */
+ * compte, la feuille d'une soiree, le mini-lecteur. */
 
 .entete-site,
 .pv-tete,
 .authb-bouton,
 .cal-feuille,
-.rc-deplie,
 .mini {
   border: 0;
   background: var(--verre-fond);
@@ -60,7 +59,6 @@
    pour ce qui est en haut, vers le haut pour ce qui est en bas. */
 .entete-site,
 .pv-tete,
-.rc-deplie,
 .cal-feuille {
   box-shadow: var(--verre-filet), var(--ombre-flottante);
 }
@@ -69,9 +67,9 @@
 }
 
 /* LE TROISIEME NIVEAU N'EST PLUS DU VERRE : un voile plat, sans flou. */
-:is(.entete-site, .pv-tete, .authb-bouton, .cal-feuille, .rc-deplie, .mini)
-  :is(.entete-site, .pv-tete, .authb-bouton, .cal-feuille, .rc-deplie, .mini)
-  :is(.entete-site, .pv-tete, .authb-bouton, .cal-feuille, .rc-deplie, .mini) {
+:is(.entete-site, .pv-tete, .authb-bouton, .cal-feuille, .mini)
+  :is(.entete-site, .pv-tete, .authb-bouton, .cal-feuille, .mini)
+  :is(.entete-site, .pv-tete, .authb-bouton, .cal-feuille, .mini) {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   background: var(--voile-06);
@@ -84,8 +82,7 @@
   .pv-tete,
     .authb-bouton,
   .cal-feuille,
-  .rc-deplie,
-  .mini {
+    .mini {
     background: var(--verre-opaque);
   }
 }
@@ -94,8 +91,7 @@
   .pv-tete,
     .authb-bouton,
   .cal-feuille,
-  .rc-deplie,
-  .mini {
+    .mini {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--verre-opaque);

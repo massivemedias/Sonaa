@@ -1,0 +1,208 @@
+# LE BOUTON REFRESH DE L'ADMIN (28 novembre 2026).
+#
+# Mika, dans l'onglet Refresh de #/admin, appuie sur REFRESH : le Worker
+# (api/refresh, reserve aux moderateurs) declenche cette tache. Elle va
+# chercher tout ce qui est nouveau, et le POSE DANS UNE PR, jamais sur main :
+# rien ne part en ligne sans que Mika fusionne puis lance `npm run publier`.
+#
+#   - labels     : Discogs (un vingt-huitieme des labels, les nouveaux du
+#                  corpus) et les dernieres sorties (Bandcamp, Discogs) ;
+#   - artistes   : ceux du calendrier, des sets et des recherches manquees ;
+#   - festivals  : la prochaine edition d'un lot de festivals (posee), et les
+#                  festivals absents (proposes), par recherche web ;
+#   - lieux      : les clubs et espaces de Montreal absents (proposes), et
+#                  le compte Instagram des lieux des 20 villes (pose) ;
+#   - styles     : les styles absents de l'atlas (proposes) ;
+#   - calendrier : les soirees des billetteries, versees en base (pas de PR).
+#   - emplois    : les offres d'emploi au Quebec, par emplois.yml (gratuit).
+#
+# Festivals, lieux et styles passent par scripts/refresh-ia.ts. Depuis le
+# 9 decembre 2026 (« ca va me couter vraiment trop cher ») :
+#   - LA PASSE AUTOMATIQUE (cron) NE DEPENSE AUCUN JETON : elle lit les dates
+#     des festivals dans le JSON-LD de leur site, gratuitement ;
+#   - le bouton REFRESH ajoute Claude Haiku 5.5 sur le reste, plafonne a
+#     0,50 $ (entree budget). Avant : ~750 000 jetons Opus, ~4,30 $.
+#
+# LE DEPOT DOIT PERMETTRE AUX ACTIONS D'OUVRIR UNE PR (Settings, Actions,
+# General, « Allow GitHub Actions to create and approve pull requests »).
+# Sans ce reglage, la branche est poussee quand meme et le journal donne
+# l'adresse pour ouvrir la PR a la main.
+
+name: Refresh
+
+on:
+  # TOUS LES DEUX JOURS a 9 h 23 UTC (4 h 23 a Montreal l'hiver, 5 h 23
+  # l'ete), demande de Mika le 30 novembre 2026. La minute 23 evite l'heure
+  # ronde et les autres moissons. Sans entree, tout est rafraichi.
+  schedule:
+    - cron: '23 9 */2 * *'
+  workflow_dispatch:
+    inputs:
+      parties:
+        description: 'Ce qu''on rafraichit, separe par des virgules'
+        type: string
+        default: 'labels,artistes,calendrier,emplois,festivals,lieux,styles'
+      combien:
+        description: 'Nombre de festivals dont on cherche la prochaine edition'
+        type: string
+        default: '30'
+      budget:
+        description: 'Plafond en dollars US pour Claude (0 = aucun jeton)'
+        type: string
+        default: '0.5'
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  rafraichir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PARTIES: ${{ inputs.parties || 'labels,artistes,festivals,lieux,styles' }}
+      COMBIEN: ${{ inputs.combien || '30' }}
+      # Le cron n'a pas d'entrees : budget 0, donc aucun jeton.
+      BUDGET: ${{ inputs.budget || '0' }}
+      VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependances
+        run: npm ci
+
+      # ── Les labels ───────────────────────────────────────────────────
+      - name: Labels (Discogs)
+        if: contains(env.PARTIES, 'labels')
+        continue-on-error: true
+        run: npm run moissonner:labels -- --tranche
+
+      - name: Dernieres sorties des labels
+        if: contains(env.PARTIES, 'labels')
+        continue-on-error: true
+        run: npm run moissonner:actu-labels
+
+      # ── Les artistes ─────────────────────────────────────────────────
+      - name: Releve des artistes (meme cache que les moissons de la nuit)
+        if: contains(env.PARTIES, 'artistes')
+        uses: actions/cache@v4
+        with:
+          path: scripts/donnees/artistes.json
+          key: artistes-${{ github.run_id }}
+          restore-keys: |
+            artistes-
+
+      - name: Artistes
+        if: contains(env.PARTIES, 'artistes')
+        continue-on-error: true
+        run: |
+          npm run moissonner:artistes -- --etape=artistes --combien=300
+          npm run deriver:artistes
+
+      # ── Le calendrier des soirees (2 decembre 2026) ──────────────────
+      # Les memes billetteries que les moissons de la nuit. Elles versent
+      # directement en base (soirees_manuelles), idempotentes : rien ne
+      # passe par la PR. Eventbrite et Shotgun restent sur le Mac (ADR-119).
+      - name: Calendrier (Ticketmaster)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:ticketmaster -- --toutes
+
+      - name: Calendrier (Lepointdevente)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:lepointdevente
+
+      - name: Calendrier (salles de Montreal)
+        if: contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        run: npm run ingerer:salles-mtl
+
+      # ── Les offres d'emploi (8 decembre 2026) ────────────────────────
+      # Gratuit. La moisson a sa propre tache (emplois.yml), qui ecrit sur
+      # main et publie : elle n'a rien a faire dans une PR. On la lance.
+      # La case Calendrier la lance aussi, tant que le Worker deploye ne
+      # connait pas encore la case Emplois.
+      - name: Offres d'emploi
+        if: contains(env.PARTIES, 'emplois') || contains(env.PARTIES, 'calendrier')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run emplois.yml --ref main
+
+      # ── L'Instagram des lieux (5 decembre 2026) ──────────────────────
+      # Gratuit : lit le site officiel des lieux des 20 villes dont le compte
+      # n'est pas encore connu. Ecrit src/data/instagram-lieux.json et la
+      # liste a suivre avec @sonaa.ca, docs/instagram-a-suivre.md.
+      - name: Instagram des lieux
+        if: contains(env.PARTIES, 'lieux')
+        continue-on-error: true
+        run: npm run moissonner:instagram
+
+      # ── Festivals, lieux et styles : site d'abord, Claude ensuite ────
+      - name: Festivals deja cherches (pour ne pas repayer)
+        uses: actions/cache@v4
+        with:
+          path: scripts/donnees/refresh-deja-cherche.json
+          key: refresh-deja-${{ github.run_id }}
+          restore-keys: |
+            refresh-deja-
+
+      - name: Recherche (festivals, lieux, styles)
+        continue-on-error: true
+        run: |
+          if [ "$BUDGET" = "0" ]; then IA=non; else IA=oui; fi
+          npm run refresh:ia -- --parties="$PARTIES" --combien="$COMBIEN" --ia="$IA" --budget="$BUDGET"
+
+      # ── La PR ────────────────────────────────────────────────────────
+      - name: Ouvrir la PR si quelque chose a change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A src/data docs/refresh docs/instagram-a-suivre.md
+          if git diff --cached --quiet; then
+            echo "Rien de neuf."
+            echo "### Rien de neuf" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          QUAND=$(date -u +%Y-%m-%d-%H%M)
+          BRANCHE="refresh/$QUAND"
+          git config user.name "refresh"
+          git config user.email "refresh@users.noreply.github.com"
+          git checkout -b "$BRANCHE"
+          git commit -m "Refresh du $QUAND : $PARTIES"
+          git push -u origin "$BRANCHE"
+          CORPS=$(mktemp)
+          {
+            echo "Refresh lancé depuis l'admin ($PARTIES)."
+            echo
+            echo "Fusionner cette PR puis lancer \`npm run publier\` depuis le Mac pour la mettre en ligne."
+            echo
+            git diff --stat HEAD~1 HEAD | tail -20
+            echo
+            if ls docs/refresh/*.md >/dev/null 2>&1; then cat "$(ls -t docs/refresh/*.md | head -1)"; fi
+          } > "$CORPS"
+          if gh pr create --base main --head "$BRANCHE" --title "Refresh du $QUAND" --body-file "$CORPS"; then
+            echo "### PR ouverte : $BRANCHE" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "La PR n'a pas pu etre ouverte (reglage du depot). Ouvrir : https://github.com/${{ github.repository }}/compare/main...$BRANCHE"
+            echo "### Branche poussee : https://github.com/${{ github.repository }}/compare/main...$BRANCHE" >> "$GITHUB_STEP_SUMMARY"
+          fi

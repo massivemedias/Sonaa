@@ -67,8 +67,12 @@ const RAYON_DUNE_VILLE_KM = 150;
 
 const sansRegion = (nom: string): string => nom.split(',')[0]?.trim() ?? nom;
 
-function villeCanonique(v: Nom | null | undefined, g: Point): Nom | null {
-  if (!v || estUneRegion(g)) return null;
+/** La ville d'un label telle que la carte la lit : sans sa province, un
+    quartier ramene a sa ville, null pour un pays ou une region pris pour une
+    ville. Sert aussi a scripts/completer-villes-labels.ts pour savoir quels
+    labels n'ont pas de ville. */
+export function villeDuLabel(v: Nom | null | undefined, g: Point | null | undefined): Nom | null {
+  if (!v || (g && estUneRegion(g))) return null;
   const fr = sansRegion(v.fr);
   const en = sansRegion(v.en);
   if (!fr || PAS_DES_VILLES.has(cleDeLabel(en))) return null;
@@ -123,6 +127,24 @@ function versLieu(id: string, groupe: Groupe, avecVille: boolean): LieuDeLabels 
   };
 }
 
+/* L'AGGLOMERATION. Une ville a moins de douze kilometres d'une ville qui a
+   plus de labels rejoint sa liste sur la carte : Neuilly-sur-Seine et
+   Boulogne-Billancourt sont dans Paris, Amstelveen dans Amsterdam. La fiche
+   du label garde sa commune. */
+const RAYON_AGGLOMERATION_KM = 12;
+
+function parAgglomeration(villes: readonly LieuDeLabels[]): LieuDeLabels[] {
+  const gardees: { lieu: LieuDeLabels; labels: EntreeLabel[] }[] = [];
+  for (const v of villes) {
+    const hote = gardees.find(
+      (g) => g.lieu.labels.length > v.labels.length && distanceKm(g.lieu.centre, v.centre) < RAYON_AGGLOMERATION_KM
+    );
+    if (hote) hote.labels.push(...v.labels);
+    else gardees.push({ lieu: v, labels: [...v.labels] });
+  }
+  return gardees.map(({ lieu, labels }) => ({ ...lieu, labels: labels.sort(ordreDeNotoriete) }));
+}
+
 const parTaille = (a: LieuDeLabels, b: LieuDeLabels): number =>
   b.labels.length - a.labels.length || (a.ville?.fr ?? a.pays ?? '').localeCompare(b.ville?.fr ?? b.pays ?? '');
 
@@ -139,7 +161,7 @@ export function lieuxDesLabels(entrees: readonly EntreeLabel[]): {
   for (const e of entrees) {
     if (!e.g) continue;
     const point = e as EntreeLabel & { readonly g: Point };
-    const ville = villeCanonique(e.v, point.g);
+    const ville = villeDuLabel(e.v, point.g);
     if (ville) {
       const cle = cleDeLabel(ville.fr);
       const homonymes = parVille.get(cle) ?? [];
@@ -159,9 +181,11 @@ export function lieuxDesLabels(entrees: readonly EntreeLabel[]): {
   }
 
   const slug = (cle: string): string => cle.replace(/ /g, '-');
-  const villes = [...parVille.values()]
-    .flatMap((homonymes) => homonymes.map((g, i) => versLieu(i === 0 ? slug(g.cle) : `${slug(g.cle)}-${i + 1}`, g, true)))
-    .sort(parTaille);
+  const villes = parAgglomeration(
+    [...parVille.values()]
+      .flatMap((homonymes) => homonymes.map((g, i) => versLieu(i === 0 ? slug(g.cle) : `${slug(g.cle)}-${i + 1}`, g, true)))
+      .sort(parTaille)
+  ).sort(parTaille);
   const sansVille = [...parPays.values()].map((g) => versLieu(`pays-${slug(g.cle)}`, g, false)).sort(parTaille);
   return { villes, sansVille };
 }

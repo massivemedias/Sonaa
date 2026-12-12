@@ -75,7 +75,7 @@ import { PiedDePage } from './PiedDePage.tsx';
 
 import { t } from '../langue/langue.ts';
 import { FaIcon } from './FaIcon.tsx';
-import { faHeadphones, faCalendarPlus, faChartColumn, faUser, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
+import { faHeadphones, faCalendarPlus, faChartColumn, faUser, faCircleInfo, faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import './credits.css';
 import './sets.css';
 import './profil.css';
@@ -567,6 +567,12 @@ export function ProfilPage() {
             {o.label}
           </a>
         ))}
+        {/* L'EMPLOI VIT SUR SA PAGE, mais se gere d'ici aussi : le CV et
+            les offres sont a soi comme les mixtapes et les soirees. */}
+        <a href="#/emplois/mon-cv" className="pf-onglet">
+          <FaIcon icon={faBriefcase} className="pf-onglet-icone" />
+          {t.emplois.ongletProfilSonaa}
+        </a>
       </nav>
 
       {onglet === 'compte' && (

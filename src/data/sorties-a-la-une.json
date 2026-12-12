@@ -1,5 +1,5 @@
 {
- "labels": 2170,
+ "labels": 2520,
  "sorties": [
   {
    "titre": "All Ages",
@@ -12,12 +12,22 @@
    "slug": "warp-records"
   },
   {
-   "titre": "Platform 1 EP",
-   "artiste": "station2station*",
+   "titre": "I Am Your Darkness",
+   "artiste": "Suicide Commando",
    "annee": 2026,
-   "image": "https://i.discogs.com/Xp81Qy8_7uI16YwZYlrtBnpagh0YVnVHvmNZz215GHI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDk5/NTE5LTE3OTUyMDM3/MDgtMzc3MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39099519",
-   "format": "3xFile, MP3, EP, 320",
+   "image": "https://i.discogs.com/y7BXid-kG1DNJCGDV60Gbr22tYEkQcTHzUCksG7m6zA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI5/MTQ5LTE3OTYzNzcz/NTAtODk2MS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39229149",
+   "format": "5xFile, FLAC, Single, 16-",
+   "label": "Out Of Line",
+   "slug": "out-of-line"
+  },
+  {
+   "titre": "Sky Bird",
+   "artiste": "Genix",
+   "annee": 2026,
+   "image": "https://i.discogs.com/S0lG4tOQvL3ucqRf-0_l9Yt3-n8a0cl2r3aR1Vptt0w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjMy/NTAzLTE3OTY0MDIw/MTQtMTU4NC5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39232503",
+   "format": "File, MP3, Single, 320",
    "label": "Anjunabeats",
    "slug": "anjunabeats"
   },
@@ -42,22 +52,22 @@
    "slug": "metropolis"
   },
   {
-   "titre": "Gauze",
-   "artiste": "Bae Bae",
+   "titre": "When The Sandbox Has No Edge",
+   "artiste": "Saint Abdullah & Eomac",
    "annee": 2026,
-   "image": "https://i.discogs.com/JtiHC9-g-oed5AU7iJT2DpjR3TlmEB3fA2SY_wprJMI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDk0/OTM4LTE3OTUxNzI5/NTAtNDM5MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39094938",
-   "format": "6xFile, FLAC, EP, 24-",
+   "image": "https://i.discogs.com/Wnf9D_a7V6mlN1_hC6x73aVbGO1fxsN8RsS4Pb7Av8o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTU4/Mzk0LTE3OTU3MTky/NTMtNDk4Ni5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39158394",
+   "format": "LP, Album",
    "label": "Planet Mu",
    "slug": "planet-mu"
   },
   {
-   "titre": "I'm Watching",
-   "artiste": "Dance Fountain",
+   "titre": "Shy Occult / Laters",
+   "artiste": "Burial",
    "annee": 2026,
-   "image": "https://i.discogs.com/yWZsLaHTPkS3xveA9iiuhoMTOpa19_WLuFevBsMmhJI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Njg4/NTIyLTE3OTE3MTY5/ODUtMjc5NS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38688522",
-   "format": "File, WAV, EP",
+   "image": "https://i.discogs.com/YEn3a6IceTX5IHkTJsBwVj7LXxWR2Rn_z-IiDMfV-xw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI2/OTQ0LTE3OTYzNDIz/NTgtOTEyNi5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39226944",
+   "format": "2xFile, FLAC, EP, Single",
    "label": "Hyperdub",
    "slug": "hyperdub"
   },
@@ -72,12 +82,22 @@
    "slug": "trax-records"
   },
   {
-   "titre": "A Time And Place",
-   "artiste": "Dave Angel",
+   "titre": "Amiga",
+   "artiste": "Franzizca",
    "annee": 2026,
-   "image": "https://i.discogs.com/87YzhDhDf1qJVbImW4wp5zmGpBfi7ETwpoNAmzAkrQo/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTIw/MzcyLTE3OTM3MDUz/MzItMTE4OC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38920372",
-   "format": "3xLP",
+   "image": "https://i.discogs.com/Op5Q7uh1DchqvuZ-Y8PSyh91lqdjkkSYTA6wXGZ1CYQ/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODAx/NTM4LTE3OTQzNDAy/OTItMTQ2OC5wbmc.jpeg",
+   "url": "https://www.discogs.com/release/38801538",
+   "format": "12\", EP",
+   "label": "трип",
+   "slug": ""
+  },
+  {
+   "titre": "Third Person",
+   "artiste": "Third Person",
+   "annee": 2026,
+   "image": "https://i.discogs.com/8klWUuwHCFpGRGczFaQeF58qIoZnXzit7gbQRq1wLkg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjIx/MTg0LTE3OTYzMDMw/MzgtMjM1OS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39221184",
+   "format": "8xFile, FLAC, Album, 16b",
    "label": "R & S Records",
    "slug": "r-et-s-records"
   },
@@ -117,19 +137,29 @@
    "annee": 2026,
    "image": "https://i.discogs.com/zj9lzAum_g9rqnXW1U2-v9g1TKSP48I184Muhw33gtg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTU1/NDU4LTE3OTQzMTYx/NzUtNDY1My5qcGVn.jpeg",
    "url": "https://www.discogs.com/release/38955458",
-   "format": "12\", EP, Col",
+   "format": "12\", EP, pur",
    "label": "Vision Recordings",
    "slug": "vision-recordings"
   },
   {
-   "titre": "Not Another Love Song",
-   "artiste": "Avello & Darla Jade",
+   "titre": "Wounds",
+   "artiste": "Underbelly",
    "annee": 2026,
-   "image": "https://i.discogs.com/DboH0CaftWr0ANCnc8yWh5Xn7sg4vKi-3vASGEh54Ac/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDc0/MjA0LTE3OTUwMzk3/NjAtMTIyMS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39074204",
+   "image": "https://i.discogs.com/1JJFuw18vT627YsxRduDcUfFwrkLPCTFWReKtJSKdK8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mzc5/MDg3LTE3OTY5MzY3/MDAtMzI2Ny5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39379087",
    "format": "File, MP3, Single, 320",
    "label": "Monstercat",
    "slug": "monstercat"
+  },
+  {
+   "titre": "Distance in Static",
+   "artiste": "Bonobo",
+   "annee": 2026,
+   "image": "https://i.discogs.com/FATQsLf2OD3hGQAeY5PNpKjM6y6gxDN08cynDBAwQXA/rs:fit/g:sm/q:90/h:567/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkx/MDM3LTE3OTY4NjQy/MDUtOTYxNS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39191037",
+   "format": "2xLP, S/Edition, Obi",
+   "label": "Ninja Tune",
+   "slug": "ninja-tune"
   },
   {
    "titre": "Collabs 3000 2025 EP",
@@ -142,44 +172,14 @@
    "slug": "novamute"
   },
   {
-   "titre": "The Boss (Extended Mix)",
-   "artiste": "Elvis Guetta, James Brown",
+   "titre": "Music For Two Films About Water",
+   "artiste": "Liz Harris",
    "annee": 2026,
-   "image": "https://i.discogs.com/GBWQC5xdfi1qbcIfGLPjIJ-ltX-tjaES2_8U2Qrsrxw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTc2/MjM2LTE3OTQyMDU2/NDItMjE5MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38976236",
-   "format": "File, MP3, Single, 320",
-   "label": "Defected",
-   "slug": "defected"
-  },
-  {
-   "titre": "Torn",
-   "artiste": "Cobrah",
-   "annee": 2026,
-   "image": "https://i.discogs.com/hJPzsXg2XR-gvaPwR1qG2c9DfBFQkmMRj_mgxXD5ZzE/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTY5/MjEyLTE3ODU0MTE0/OTktMTI3Ni5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/37969212",
-   "format": "LP, Album, Ltd, Num, Bei",
-   "label": "Big Beat",
-   "slug": "big-beat"
-  },
-  {
-   "titre": "1995",
-   "artiste": "Psyko Disko Vs Spies",
-   "annee": 2026,
-   "image": "https://i.discogs.com/GMvDO-nTpijsJ5Tq8Is0pYaR-1mG99OI1_ACcN4njuw/rs:fit/g:sm/q:90/h:600/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjEy/OTcwLTE3OTExMjEy/NTYtNDQ4OS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38612970",
-   "format": "2xFile, WAV",
-   "label": "Dragonfly Records",
-   "slug": "dragonfly-records"
-  },
-  {
-   "titre": "Where Did You Go",
-   "artiste": "Karun",
-   "annee": 2026,
-   "image": "https://i.discogs.com/nzOazWIwzltdjlmjluVcxXJDb7mP-XY8bpJ6JllvfgM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDkz/NTg4LTE3OTUxNjIz/OTUtMzQ3MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39093588",
-   "format": "2xFile, MP3, 320",
-   "label": "Masters Of Hardcore",
-   "slug": "masters-of-hardcore"
+   "image": "https://i.discogs.com/0XagRX-U6RRqBfmRT15Gi1O9Dqq5RMogzQjUp0sDbIU/rs:fit/g:sm/q:90/h:542/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcz/MjY3LTE3OTY2OTc0/MDEtODczMC5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39273267",
+   "format": "CD, Album",
+   "label": "Kranky",
+   "slug": "kranky"
   }
  ]
 }

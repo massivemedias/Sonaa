@@ -43,19 +43,19 @@ import { ChoixLangue } from './ChoixLangue.tsx';
 import { MenuHamburger } from './MenuHamburger.tsx';
 import { FaIcon } from './FaIcon.tsx';
 import {
+  faAddressCard,
   faArrowRightFromBracket,
+  faBriefcase,
   faCalendarPlus,
   faGavel,
   faHeadphones,
   faLightbulb,
   faMagnifyingGlass,
-  faMicrophone,
   faShieldHalved,
   faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import { faApple, faFacebook, faGoogle } from '@fortawesome/free-brands-svg-icons';
 import { EVENEMENT_RECHERCHE } from './RechercheGlobale.tsx';
-import { ADRESSE_HISTORIQUE } from '../reconnaitre/adresses.ts';
 import './auth-button.css';
 
 /* L'ENDROIT EXACT QUITTÉ, capturé AVANT tout départ.
@@ -529,17 +529,19 @@ export function AuthButton() {
                 <FaIcon icon={faHeadphones} className="authb-menu-icone" />
                 {t.mesMixtapesMenu}
               </a>
-              {/* LES ECOUTES DU COMPTE, depuis le 30 septembre 2026 : Mika veut
-                  « un menu historique de ses recherches quand la personne est
-                  connectee ». Elles vivent sur la page de reconnaissance ;
-                  cette entree y descend directement. */}
-              <a href={ADRESSE_HISTORIQUE} role="menuitem" onClick={() => setMenu(false)}>
-                <FaIcon icon={faMicrophone} className="authb-menu-icone" />
-                {t.mesEcoutes}
-              </a>
               <a href="#/profil/evenements" role="menuitem" onClick={() => setMenu(false)}>
                 <FaIcon icon={faCalendarPlus} className="authb-menu-icone" />
                 {t.ajouterUneSoiree}
+              </a>
+              {/* LES EMPLOIS, depuis le 8 decembre 2026 (ADR-130) : publier
+                  une offre ou deposer son CV, sans chercher la page. */}
+              <a href="#/emplois/publier" role="menuitem" onClick={() => setMenu(false)}>
+                <FaIcon icon={faBriefcase} className="authb-menu-icone" />
+                {t.emplois.menuPublier}
+              </a>
+              <a href="#/emplois/mon-cv" role="menuitem" onClick={() => setMenu(false)}>
+                <FaIcon icon={faAddressCard} className="authb-menu-icone" />
+                {t.emplois.menuCv}
               </a>
               {PROPOSITIONS_OUVERTES && (
                 <a href="#/propositions" role="menuitem" onClick={() => setMenu(false)}>

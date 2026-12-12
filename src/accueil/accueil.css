@@ -4,7 +4,7 @@
  * attrayant, eventuellement en parallaxe »). L'ouverture est un mur de
  * pochettes qui derive et monte en parallaxe derriere un titre centre ; les
  * sections suivantes ont de grands titres qui arrivent de cote, des images
- * qui glissent dans leur cadre, une bande Track ID a part, des familles en
+ * qui glissent dans leur cadre, des familles en
  * pochettes et des news en une de magazine.
  *
  * LE MOUVEMENT LIE AU DEFILEMENT EST EN CSS (animation-timeline), comme dans
@@ -30,6 +30,10 @@
   display: grid;
   place-items: center;
   padding: 104px var(--marge-page) 132px;
+  /* Le haut lit la barre fixe et la zone de securite iOS : sur iPhone,
+     l'encoche ajoute pres de 60 px a la barre, et 88 px ne suffisaient plus,
+     le haut de « Ce soir, » passait dessous. */
+  padding-top: max(104px, calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-48)));
   overflow: hidden;
   isolation: isolate;
 }
@@ -429,71 +433,6 @@ a:hover > .ac-cadre > .cal-gen {
   margin: 0;
 }
 
-/* ═══ TRACK ID ═══ Une bande pleine largeur, plus sombre que la page, et
-   le grand rond qui ecoute, entoure de deux ondes. */
-.ac-ecoute {
-  margin-top: var(--ac-souffle);
-  padding: var(--ac-souffle) var(--marge-page);
-  background: var(--creux);
-  border-block: 1px solid var(--filet);
-  overflow: hidden;
-}
-/* L'APLAT ORANGE, depuis ADR-117 : le bandeau plein de Kraken. Il ne vaut
-   que tant que l'ecoute n'a rien affiche ; son resultat est dessine pour le
-   fond sombre, la bande y revient alors. */
-.ac-ecoute:not(:has(.ac-ecoute-resultat)) {
-  background: var(--accent);
-  border-color: transparent;
-}
-.ac-ecoute:not(:has(.ac-ecoute-resultat)) :is(.ac-ecoute-titre, .ac-ecoute-sous) {
-  color: var(--sur-accent);
-}
-.ac-ecoute:not(:has(.ac-ecoute-resultat)) .bt {
-  background: var(--sur-accent);
-  color: var(--accent);
-}
-.ac-ecoute:not(:has(.ac-ecoute-resultat)) .bt-micro {
-  background: var(--accent);
-  color: var(--sur-accent);
-}
-.ac-ecoute:not(:has(.ac-ecoute-resultat)) .bt-micro::before {
-  border-color: var(--accent);
-}
-.ac-ecoute-dedans {
-  /* La colonne des sections : la largeur de page moins ses deux marges. */
-  max-width: calc(var(--largeur-page) - 2 * var(--marge-page));
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--espace-32) var(--espace-48, 48px);
-}
-.ac-ecoute-titre {
-  margin: var(--espace-8) 0 0;
-  font-size: var(--ac-grand-titre);
-  font-weight: 800;
-  line-height: 0.86;
-  color: var(--encre-vive);
-}
-.ac-ecoute-sous {
-  max-width: 36rem;
-  margin: var(--espace-16) 0 0;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--ink-secondary);
-}
-/* LE BOUTON DE TRACK ID, celui de Styles (bouton-track.css), en plus grand. */
-.ac-ecoute-bouton .bt {
-  min-height: 84px;
-  padding: var(--espace-12) var(--espace-32) var(--espace-12) var(--espace-12);
-  font-size: 1.12rem;
-}
-.ac-ecoute-resultat {
-  max-width: calc(var(--largeur-page) - 2 * var(--marge-page));
-  margin: var(--espace-32) auto 0;
-  text-align: left;
-}
-
 /* ═══ LE DEFILE DES STYLES ═══ Trois rangs de noms qui passent en sens
    contraires, pleine largeur, fondus sur les bords. Le rang du milieu est en
    contour. Voir DefileDesStyles.tsx. */
@@ -752,6 +691,7 @@ a:hover > .ac-cadre > .cal-gen {
 @media (max-width: 720px) {
   .ac-hero {
     padding: 88px var(--marge-page) 112px;
+    padding-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-32));
   }
   /* Cinq colonnes au telephone : au-dela, les pochettes deviennent des
      timbres. */
@@ -803,13 +743,6 @@ a:hover > .ac-cadre > .cal-gen {
   }
   .ac-porte {
     justify-self: start;
-  }
-  .ac-ecoute-dedans {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ac-ecoute-bouton .bt {
-    min-height: 72px;
-    font-size: 1rem;
   }
   .ac-news {
     grid-template-columns: minmax(0, 1fr);
@@ -864,8 +797,7 @@ a:hover > .ac-cadre > .cal-gen {
       }
     }
     /* Les grands titres arrivent de cote. */
-    .ac-section-titre,
-    .ac-ecoute-titre {
+    .ac-section-titre {
       animation: ac-px-titre linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 30%;

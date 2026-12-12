@@ -1,0 +1,134 @@
+{
+ "fait": "2026-12-12T10:21:01.641Z",
+ "offres": [
+  {
+   "id": "guichet-50879364",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50879364",
+   "poste": "Barman/barmaid",
+   "organisation": "Le Ruisseau",
+   "ville": "Dunham",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-07",
+   "expire": "2027-01-06"
+  },
+  {
+   "id": "guichet-50873099",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50873099",
+   "poste": "Barman/barmaid",
+   "organisation": "Local Bartending School",
+   "ville": "Sherbrooke",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-06",
+   "expire": "2027-01-05"
+  },
+  {
+   "id": "guichet-50891788",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50891788",
+   "poste": "Barman/barmaid",
+   "organisation": "Local Bartending School",
+   "ville": "Sherbrooke",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-06",
+   "expire": "2027-01-05"
+  },
+  {
+   "id": "guichet-50870105",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50870105",
+   "poste": "Barman/barmaid",
+   "organisation": "Le Vice-Caché",
+   "ville": "Joliette",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-05",
+   "expire": "2027-01-04"
+  },
+  {
+   "id": "guichet-50847540",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50847540",
+   "poste": "Barman/barmaid",
+   "organisation": "Complexes Sportifs Terrebonne",
+   "ville": "Terrebonne",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-01",
+   "expire": "2026-12-31"
+  },
+  {
+   "id": "guichet-50848574",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50848574",
+   "poste": "Barman/barmaid",
+   "organisation": "Ombré Bar",
+   "ville": "Montréal",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-01",
+   "expire": "2026-12-31"
+  },
+  {
+   "id": "guichet-50786215",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50786215",
+   "poste": "Barman/barmaid",
+   "organisation": "Centre Embassy Plaza",
+   "ville": "Laval",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-11-23",
+   "expire": "2026-12-23"
+  },
+  {
+   "id": "guichet-50762476",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50762476",
+   "poste": "Technicien/technicienne en audiovisuel",
+   "organisation": "Cégep de Lévis",
+   "ville": "Lévis",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-11-19",
+   "expire": "2026-12-19"
+  },
+  {
+   "id": "guichet-50738753",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50738753",
+   "poste": "Technicien/technicienne du son",
+   "organisation": "Ville de Val-d'Or",
+   "ville": "Val-d'Or",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-11-16",
+   "expire": "2026-12-16"
+  },
+  {
+   "id": "guichet-50738765",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50738765",
+   "poste": "Technicien/technicienne du son",
+   "organisation": "Ville de Val-d'Or",
+   "ville": "Val-d'Or",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-11-16",
+   "expire": "2026-12-16"
+  }
+ ],
+ "sources": {
+  "Guichet-Emplois": 10
+ },
+ "pannes": [
+  {
+   "source": "guichet:fn21=64301&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  }
+ ]
+}

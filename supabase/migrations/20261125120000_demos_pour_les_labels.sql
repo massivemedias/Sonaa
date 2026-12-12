@@ -3,6 +3,8 @@
 -- LabelRadar, que les gens puissent poster leurs tracks et qu'elles soient
 -- disponibles pour que les labels aillent la chercher selon le style ».
 --
+-- APPLIQUÉE le 12 decembre 2026, sur feu vert de Mika.
+--
 -- CE QUE FAIT LABELRADAR, LU SUR SA PAGE D'ACCUEIL LE 25 NOVEMBRE 2026 :
 --   - l'artiste depose sa demo et choisit un extrait de 20 secondes, celui
 --     qui la represente le mieux ;
