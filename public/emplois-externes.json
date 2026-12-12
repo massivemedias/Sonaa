@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-10T04:36:22.063Z",
+ "fait": "2026-12-12T10:21:01.641Z",
  "offres": [
   {
    "id": "guichet-50879364",
@@ -123,7 +123,12 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 11
+  "Guichet-Emplois": 10
  },
- "pannes": []
+ "pannes": [
+  {
+   "source": "guichet:fn21=64301&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  }
+ ]
 }
