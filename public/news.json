@@ -1,6 +1,24 @@
 {
- "fait": "2026-12-11T05:58:25.640Z",
+ "fait": "2026-12-12T05:57:41.325Z",
  "articles": [
+  {
+   "source": "musictech",
+   "titre": "The best new music plugins this week, free and paid",
+   "lien": "https://musictech.com/news/gear/new-plugins-this-week/",
+   "date": "2026-12-11T12:35:52.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/Plugins-new-hero@2000x1500.jpg",
+   "resume": "Every week, we round up the most exciting new plugin releases — from virtual instruments and creative effects to mixing tools and workflow upgrades. There are tons of plugins released every week, both free and paid, so…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Creating Drones: Atmospheric Sound Design",
+   "lien": "https://www.gearnews.com/creating-drones-synth/",
+   "date": "2026-12-11T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/befaco-oneiroi-ft.jpg",
+   "resume": "We discuss creating drones and explore some interesting and exciting tools specifically designed for a more immersive approach to sound creation. In this Article: Creating Drones: UVI Drone Creating Drones: SOMA Cosmos…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Plugins for Software Synths: Supercharge Your Synth Plugins",
@@ -56,15 +74,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Erica Synths Bullfrog MIX: A Compact Performance Mixer for Electronic Music",
-   "lien": "https://www.gearnews.com/erica-synths-bullfrog-mix-live/",
-   "date": "2026-12-10T06:57:25.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/erica-synths-bullfrog-mix-t.jpg",
-   "resume": "The Erica Synths Bullfrog MIX is a new small-scale desktop mixer with integrated digital effects designed for live performance-oriented mixing. Richie Hawtin’s longstanding collaboration with Erica Synths has borne more…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "“I have zero qualms about the performance of the Katana 15 HX for music production”: MSI Katana 15 HX B14WFK review",
    "lien": "https://www.musicradar.com/music-tech/laptops-computers/msi-katana-15-hx-review",
@@ -80,24 +89,6 @@
    "date": "2026-12-09T21:28:39.000Z",
    "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/nove-bloc-audiomack-studio.webp?resize=1024%2C1316&ssl=1",
    "resume": "Before every 2PRIMO night at The Dive below Port of Call basement in Mystic, CT, somebody has to carry out the furniture. The room holds about 80 people, the ceiling is low, and the lighting is, in their own words, bad…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Forgotten Studio Effects That Deserve a Comeback",
-   "lien": "https://www.gearnews.com/forgotten-studio-effects/",
-   "date": "2026-12-09T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/sennheiser-vsm-201-ft.jpg",
-   "resume": "We explore a selection of archaic, long-forgotten studio effects and discuss what makes them unique and how to recreate the sound affordably. In this Article: Forgotten Studio Gear: Sennheiser VSM 201 Forgotten Studio…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "VANIX at the Disco – Sounds and Presets",
-   "lien": "https://www.gearnews.com/vanix-at-the-disco-sounds-presets-synths/",
-   "date": "2026-12-09T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/vanixsp.jpg",
-   "resume": "Isla Electronics’ latest plugin, VANIX, is a love letter to the Yamaha AN1x and the early days of virtual analogue hardware. Thankfully, there are still plenty of sounds for it! The Nineties is the new Eighties when it…",
    "integral": true
   },
   {
@@ -263,15 +254,6 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "How Oscar Scheller became your favourite “pop diva whisperer”",
-   "lien": "https://musictech.com/features/interviews/oscar-scheller/",
-   "date": "2026-12-07T08:30:41.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/oscar-scheller-interview-musictech-cover-story-credit-danica-robinson@2560x1707.jpg",
-   "resume": "O scar Scheller’s thumbing through his music journal. “Every project that I’m across, I’m documenting the things that I learn,” the producer and songwriter tells MusicTech . “I have a page on all of the artists [I work…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Korg's small but mighty SQ-1 MkII hardware sequencer could be the perfect stocking filler for the synth nerd in your life",
    "lien": "https://www.musicradar.com/music-tech/korgs-small-but-mighty-sq-1-mkii-hardware-sequencer-could-be-the-perfect-stocking-filler-for-the-synth-nerd-in-your-life",
@@ -281,39 +263,12 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "Headliner’s budget-friendly R2 and R4 rotary mixers just got a glow up",
-   "lien": "https://musictech.com/news/gear/headliners-budget-friendly-r2-and-r4-rotary-mixers-just-got-a-glow-up/",
-   "date": "2026-12-04T16:49:43.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/headliner-r2-mk2-thomann@2000x1500.jpg",
-   "resume": "Headliner has revealed Mark II versions of its R2 and R4 analogue rotary DJ mixers, with upgraded filters, switchable phono/line inputs and darker wooden side panels. Rotary mixers have a reputation for being expensive…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Pliavo looks like a more playable kind of fold-up mini piano and MIDI keyboard, but there’s still a catch",
    "lien": "https://www.musicradar.com/music-tech/keyboards-pianos/pliavo-looks-like-a-more-playable-kind-of-fold-up-mini-piano-and-midi-keyboard-but-theres-still-a-catch",
    "date": "2026-12-04T12:39:39.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/FfXEDDQXS3LzyVsxzJWckE-1920-80.jpg",
    "resume": "Creating a genuinely portable and playable piano-style keyboard is no easy task. One option is to limit the number of keys, but that inevitably restricts the kind of material you can play. You’ll also find roll-up…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Missed Black Friday? Universal Audio’s Holiday Sale still has over 80% off UAD plugins",
-   "lien": "https://www.musicradar.com/music-tech/plugins/universal-audio-holiday-sale-2026",
-   "date": "2026-12-04T01:00:00.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/PB3NaiidVoSD29vAgDbXPG-1920-80.jpg",
-   "resume": "The Cyber Monday plugin deals are done and dusted for another year, and with them, your chance to save on music production software. Or are they? Well, if you missed out on the action, you’ll be pleased to know that…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Rockstar Games could have paid up to $16 million to license music for GTA VI",
-   "lien": "https://www.musicradar.com/music-industry/rockstar-games-could-have-paid-up-to-usd16-million-to-license-music-for-gta-vi",
-   "date": "2026-12-03T17:42:48.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/EVWpEMqJ8Kc7GwMogp5Df5-1920-80.jpg",
-   "resume": "A new report has revealed how much Rockstar Games paid to license all the music on Grand Theft Auto VI’s in-game radio stations. And it’s a lot – between $11 million and $16 million. That’s according to a new report…",
    "integral": true
   },
   {
