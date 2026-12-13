@@ -1,0 +1,3861 @@
+{
+  "date": "2026-12-13",
+  "consommation": {
+    "entree": 0,
+    "sortie": 0,
+    "recherches": 0,
+    "dollars": 0
+  },
+  "propositions": [
+    {
+      "id": "lieu-black-pearl-toronto",
+      "categorie": "lieu",
+      "nom": "Black Pearl",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 184 Pearl Street.",
+      "source": "https://www.openstreetmap.org/node/59566650",
+      "garde": null
+    },
+    {
+      "id": "lieu-lee-s-palace-toronto",
+      "categorie": "lieu",
+      "nom": "Lee's Palace",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.leespalace.com/.",
+      "source": "https://www.openstreetmap.org/node/575254670",
+      "garde": null
+    },
+    {
+      "id": "lieu-republik-toronto",
+      "categorie": "lieu",
+      "nom": "Republik",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/595987875",
+      "garde": null
+    },
+    {
+      "id": "lieu-tryst-toronto",
+      "categorie": "lieu",
+      "nom": "trYst",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/774439761",
+      "garde": null
+    },
+    {
+      "id": "lieu-mink-toronto",
+      "categorie": "lieu",
+      "nom": "Mink",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1293366030",
+      "garde": null
+    },
+    {
+      "id": "lieu-nomad-toronto",
+      "categorie": "lieu",
+      "nom": "Nomad",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 725 Queen Street East, site https://nomad725.ca/.",
+      "source": "https://www.openstreetmap.org/node/1733884672",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-dopamine-lounge-toronto",
+      "categorie": "lieu",
+      "nom": "The Dopamine Lounge",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2415 Yonge Street, site https://www.instagram.com/thedopaminelounge_ca.",
+      "source": "https://www.openstreetmap.org/node/2410400053",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-fifth-social-club-toronto",
+      "categorie": "lieu",
+      "nom": "The Fifth Social Club",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 225 Richmond Street West, site https://www.thefifth.com/social/.",
+      "source": "https://www.openstreetmap.org/node/4197499176",
+      "garde": null
+    },
+    {
+      "id": "lieu-cabin-five-toronto",
+      "categorie": "lieu",
+      "nom": "Cabin Five",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 225 Richmond Street West, site https://www.cabinfive.com/.",
+      "source": "https://www.openstreetmap.org/node/4197551132",
+      "garde": null
+    },
+    {
+      "id": "lieu-fiction-club-toronto",
+      "categorie": "lieu",
+      "nom": "Fiction Club",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 180 Pearl Street, site http://www.fictionclub.ca.",
+      "source": "https://www.openstreetmap.org/node/5010327969",
+      "garde": null
+    },
+    {
+      "id": "lieu-hyve-toronto",
+      "categorie": "lieu",
+      "nom": "Hyve",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 508 Queen Street West, site https://hyvetoronto.com.",
+      "source": "https://www.openstreetmap.org/node/5120634722",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-corner-comedy-club-toronto",
+      "categorie": "lieu",
+      "nom": "The Corner Comedy Club",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5127410575",
+      "garde": null
+    },
+    {
+      "id": "lieu-one-loft-toronto",
+      "categorie": "lieu",
+      "nom": "One Loft",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 292 College Street.",
+      "source": "https://www.openstreetmap.org/node/5153404122",
+      "garde": null
+    },
+    {
+      "id": "lieu-goldie-toronto",
+      "categorie": "lieu",
+      "nom": "Goldie",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5272760819",
+      "garde": null
+    },
+    {
+      "id": "lieu-hugh-s-room-live-toronto",
+      "categorie": "lieu",
+      "nom": "Hugh's Room Live",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2261 Dundas Street West, site https://hughsroomlive.com/.",
+      "source": "https://www.openstreetmap.org/node/5510036721",
+      "garde": null
+    },
+    {
+      "id": "lieu-rivoli-pool-hall-toronto",
+      "categorie": "lieu",
+      "nom": "Rivoli Pool Hall",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 334 Queen Street West, site rivoli.ca.",
+      "source": "https://www.openstreetmap.org/node/5573420336",
+      "garde": null
+    },
+    {
+      "id": "lieu-amore-toronto",
+      "categorie": "lieu",
+      "nom": "Amore",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 559 College Street.",
+      "source": "https://www.openstreetmap.org/node/5718013121",
+      "garde": null
+    },
+    {
+      "id": "lieu-erotico-lounge-dance-night-club-toronto",
+      "categorie": "lieu",
+      "nom": "Erotico Lounge Dance & Night Club",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 461 Church Street.",
+      "source": "https://www.openstreetmap.org/node/5739439121",
+      "garde": null
+    },
+    {
+      "id": "lieu-sunrise-forgives-toronto",
+      "categorie": "lieu",
+      "nom": "Sunrise Forgives",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 545 King Street West, site https://sunriseforgives.com/.",
+      "source": "https://www.openstreetmap.org/node/5930900986",
+      "garde": null
+    },
+    {
+      "id": "lieu-cameron-house-toronto",
+      "categorie": "lieu",
+      "nom": "Cameron House",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 408 Queen Street West, site https://www.thecameron.com/.",
+      "source": "https://www.openstreetmap.org/node/6419914093",
+      "garde": null
+    },
+    {
+      "id": "lieu-backstage-theatre-toronto",
+      "categorie": "lieu",
+      "nom": "Backstage Theatre",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6549657701",
+      "garde": null
+    },
+    {
+      "id": "lieu-hush-hush-toronto",
+      "categorie": "lieu",
+      "nom": "hush hush",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 423 College Street.",
+      "source": "https://www.openstreetmap.org/node/6551628756",
+      "garde": null
+    },
+    {
+      "id": "lieu-el-convento-rico-toronto",
+      "categorie": "lieu",
+      "nom": "El Convento Rico",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 750 College Street, site https://www.elconventorico.com/.",
+      "source": "https://www.openstreetmap.org/node/6848315635",
+      "garde": null
+    },
+    {
+      "id": "lieu-barcode-toronto",
+      "categorie": "lieu",
+      "nom": "Barcode",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 423 College Street, site https://barcodesaturdays.com/contact/.",
+      "source": "https://www.openstreetmap.org/node/9711048689",
+      "garde": null
+    },
+    {
+      "id": "lieu-ampm-toronto",
+      "categorie": "lieu",
+      "nom": "AMPM",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/10574946589",
+      "garde": null
+    },
+    {
+      "id": "lieu-44-toronto-toronto",
+      "categorie": "lieu",
+      "nom": "44 Toronto",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 627 King Street West, site https://www.44toronto.com/.",
+      "source": "https://www.openstreetmap.org/node/11060715279",
+      "garde": null
+    },
+    {
+      "id": "lieu-nest-toronto",
+      "categorie": "lieu",
+      "nom": "NEST",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 423 College Street, site https://www.nesttoronto.ca/.",
+      "source": "https://www.openstreetmap.org/node/11191480599",
+      "garde": null
+    },
+    {
+      "id": "lieu-ultraviolet-toronto",
+      "categorie": "lieu",
+      "nom": "Ultraviolet",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1096 Queen Street West, site https://www.uvtoronto.com.",
+      "source": "https://www.openstreetmap.org/node/11203722517",
+      "garde": null
+    },
+    {
+      "id": "lieu-8090-ktv-toronto",
+      "categorie": "lieu",
+      "nom": "8090 KTV",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/13971482573",
+      "garde": null
+    },
+    {
+      "id": "lieu-k-one-ktv-toronto",
+      "categorie": "lieu",
+      "nom": "K-One KTV",
+      "ville": "Toronto",
+      "pays": "CA",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 526 Dundas Street West, site https://konektv.ca.",
+      "source": "https://www.openstreetmap.org/node/13971482574",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-galaxy-los-angeles",
+      "categorie": "lieu",
+      "nom": "Club Galaxy",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/853984751",
+      "garde": null
+    },
+    {
+      "id": "lieu-micky-s-los-angeles",
+      "categorie": "lieu",
+      "nom": "Micky's",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 8857 Santa Monica Blvd., site https://www.mickys.com.",
+      "source": "https://www.openstreetmap.org/node/1028939683",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-viper-room-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Viper Room",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 8852 West Sunset Boulevard, site https://www.viperroom.com/.",
+      "source": "https://www.openstreetmap.org/node/1598988435",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-smell-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Smell",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2027448381",
+      "garde": null
+    },
+    {
+      "id": "lieu-teddys-los-angeles",
+      "categorie": "lieu",
+      "nom": "Teddys",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.thompsonhotels.com/hotels/la/hollywood-roosevelt/drink/teddy%27s.",
+      "source": "https://www.openstreetmap.org/node/2164968701",
+      "garde": null
+    },
+    {
+      "id": "lieu-hollywood-hookah-lounge-los-angeles",
+      "categorie": "lieu",
+      "nom": "Hollywood Hookah Lounge",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site http://hollywoodhookahlounge.com/.",
+      "source": "https://www.openstreetmap.org/node/2165116983",
+      "garde": null
+    },
+    {
+      "id": "lieu-av-nightclub-los-angeles",
+      "categorie": "lieu",
+      "nom": "AV Nightclub",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site http://www.avnightclub.com/.",
+      "source": "https://www.openstreetmap.org/node/2165194436",
+      "garde": null
+    },
+    {
+      "id": "lieu-ecco-ultra-lounge-los-angeles",
+      "categorie": "lieu",
+      "nom": "Ecco Ultra Lounge",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://eccohollywood.com/.",
+      "source": "https://www.openstreetmap.org/node/2165269005",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-room-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Room",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.theroomhollywood.com/.",
+      "source": "https://www.openstreetmap.org/node/2165269062",
+      "garde": null
+    },
+    {
+      "id": "lieu-grand-performances-los-angeles",
+      "categorie": "lieu",
+      "nom": "Grand Performances",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 350 S Grand Ave, site https://www.grandperformances.org/.",
+      "source": "https://www.openstreetmap.org/node/2247891565",
+      "garde": null
+    },
+    {
+      "id": "lieu-eden-sunset-los-angeles",
+      "categorie": "lieu",
+      "nom": "Eden Sunset",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6523 West Sunset Boulevard.",
+      "source": "https://www.openstreetmap.org/node/2247897599",
+      "garde": null
+    },
+    {
+      "id": "lieu-busby-s-east-los-angeles",
+      "categorie": "lieu",
+      "nom": "Busby's East",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 5364 Wilshire Boulevard, site https://www.busbysla.com/.",
+      "source": "https://www.openstreetmap.org/node/2247900618",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-day-after-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Day After",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6757 Hollywood Boulevard.",
+      "source": "https://www.openstreetmap.org/node/3861449041",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-dv8-los-angeles",
+      "categorie": "lieu",
+      "nom": "Club DV8",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6801 Hollywood Boulevard, site http://www.clubdv8la.com.",
+      "source": "https://www.openstreetmap.org/node/4908681428",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-arena-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Arena",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5112114622",
+      "garde": null
+    },
+    {
+      "id": "lieu-bootsy-bellows-los-angeles",
+      "categorie": "lieu",
+      "nom": "Bootsy Bellows",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 9229 West Sunset Boulevard, site https://bootsybellows.com/.",
+      "source": "https://www.openstreetmap.org/node/5113578783",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-chapel-at-the-abbey-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Chapel at The Abbey",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 696 North Robertson Boulevard, site https://www.theabbeyweho.com/thechapel.",
+      "source": "https://www.openstreetmap.org/node/5207270058",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-reserve-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Reserve",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5615949714",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-crocker-club-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Crocker Club",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/8398392451",
+      "garde": null
+    },
+    {
+      "id": "lieu-next-door-lounge-los-angeles",
+      "categorie": "lieu",
+      "nom": "Next Door Lounge",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9500000259",
+      "garde": null
+    },
+    {
+      "id": "lieu-carbon-los-angeles",
+      "categorie": "lieu",
+      "nom": "Carbon",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9904601186",
+      "garde": null
+    },
+    {
+      "id": "lieu-coaxial-arts-foundation-los-angeles",
+      "categorie": "lieu",
+      "nom": "Coaxial Arts Foundation",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1815 South Main Street, site https://coaxialarts.org/.",
+      "source": "https://www.openstreetmap.org/node/10043659526",
+      "garde": null
+    },
+    {
+      "id": "lieu-lindygroove-los-angeles",
+      "categorie": "lieu",
+      "nom": "Lindygroove",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 200 South Euclid Avenue, site https://www.lindygroove.com/.",
+      "source": "https://www.openstreetmap.org/node/11056107805",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-novo-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Novo",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/11077192280",
+      "garde": null
+    },
+    {
+      "id": "lieu-los-angeles",
+      "categorie": "lieu",
+      "nom": "쉘부르",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/11789400400",
+      "garde": null
+    },
+    {
+      "id": "lieu-black-rabbit-rose-magic-los-angeles",
+      "categorie": "lieu",
+      "nom": "Black Rabbit Rose Magic",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1719 North Hudson Avenue.",
+      "source": "https://www.openstreetmap.org/node/12080927170",
+      "garde": null
+    },
+    {
+      "id": "lieu-xpress-los-angeles",
+      "categorie": "lieu",
+      "nom": "Xpress",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 4289 Beverly Boulevard.",
+      "source": "https://www.openstreetmap.org/node/12249749416",
+      "garde": null
+    },
+    {
+      "id": "lieu-slipper-clutch-los-angeles",
+      "categorie": "lieu",
+      "nom": "Slipper Clutch",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 351 South Broadway, site https://www.theslipperclutch.com.",
+      "source": "https://www.openstreetmap.org/node/13115718814",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-tempo-los-angeles",
+      "categorie": "lieu",
+      "nom": "Club Tempo",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 5520 Santa Monica Boulevard, site https://www.clubtempola.com/.",
+      "source": "https://www.openstreetmap.org/node/14284576994",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-roxy-theatre-los-angeles",
+      "categorie": "lieu",
+      "nom": "The Roxy Theatre",
+      "ville": "Los Angeles",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 9009 West Sunset Boulevard, site https://www.theroxy.com/.",
+      "source": "https://www.openstreetmap.org/way/159541706",
+      "garde": null
+    },
+    {
+      "id": "lieu-las-vegas-nightclub-chicago",
+      "categorie": "lieu",
+      "nom": "Las Vegas Nightclub",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/3649622502",
+      "garde": null
+    },
+    {
+      "id": "lieu-andy-s-jazz-club-restaurant-chicago",
+      "categorie": "lieu",
+      "nom": "Andy's Jazz Club & Restaurant",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 11 East Hubbard Street, site https://andysjazzclub.com/.",
+      "source": "https://www.openstreetmap.org/node/4731205522",
+      "garde": null
+    },
+    {
+      "id": "lieu-jazz-showcase-chicago",
+      "categorie": "lieu",
+      "nom": "Jazz Showcase",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 806 South Plymouth Court, site https://www.jazzshowcase.com/.",
+      "source": "https://www.openstreetmap.org/node/4731347921",
+      "garde": null
+    },
+    {
+      "id": "lieu-celeste-chicago",
+      "categorie": "lieu",
+      "nom": "Celeste",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 111 West Hubbard Street, site https://celestedisco.com.",
+      "source": "https://www.openstreetmap.org/node/5457612806",
+      "garde": null
+    },
+    {
+      "id": "lieu-bodega-chicago",
+      "categorie": "lieu",
+      "nom": "Bodega",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 355 North Clark Street.",
+      "source": "https://www.openstreetmap.org/node/5912453485",
+      "garde": null
+    },
+    {
+      "id": "lieu-east-of-the-ryan-chicago",
+      "categorie": "lieu",
+      "nom": "East of the Ryan",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 914 East 79th Street.",
+      "source": "https://www.openstreetmap.org/node/6154659398",
+      "garde": null
+    },
+    {
+      "id": "lieu-digital-art-demo-space-chicago",
+      "categorie": "lieu",
+      "nom": "Digital Art Demo Space",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.dadschicago.com/.",
+      "source": "https://www.openstreetmap.org/node/6164537886",
+      "garde": null
+    },
+    {
+      "id": "lieu-ela-nightclub-chicago",
+      "categorie": "lieu",
+      "nom": "Ela Nightclub",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 222 West Ontario Street, site https://www.elanightclub.com.",
+      "source": "https://www.openstreetmap.org/node/6286203667",
+      "garde": null
+    },
+    {
+      "id": "lieu-howl-at-the-moon-chicago-chicago",
+      "categorie": "lieu",
+      "nom": "Howl at the Moon Chicago",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 26 West Hubbard Street, site https://www.howlatthemoon.com/chicago/.",
+      "source": "https://www.openstreetmap.org/node/6297206686",
+      "garde": null
+    },
+    {
+      "id": "lieu-slippery-slope-chicago",
+      "categorie": "lieu",
+      "nom": "Slippery Slope",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2357 North Milwaukee Avenue, site https://www.slipperyslopechicago.com/.",
+      "source": "https://www.openstreetmap.org/node/6298848604",
+      "garde": null
+    },
+    {
+      "id": "lieu-good-night-john-boy-chicago",
+      "categorie": "lieu",
+      "nom": "Good Night John Boy",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 905 West Randolph Street, site https://goodnightjb.com/.",
+      "source": "https://www.openstreetmap.org/node/6315187492",
+      "garde": null
+    },
+    {
+      "id": "lieu-jackhammer-chicago",
+      "categorie": "lieu",
+      "nom": "Jackhammer",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6406 North Clark Street.",
+      "source": "https://www.openstreetmap.org/node/9220193315",
+      "garde": null
+    },
+    {
+      "id": "lieu-garcia-s-chicago-chicago",
+      "categorie": "lieu",
+      "nom": "Garcia's Chicago",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1001 West Washington Boulevard, site https://garciaschicago.live.",
+      "source": "https://www.openstreetmap.org/node/12753167288",
+      "garde": null
+    },
+    {
+      "id": "lieu-buddy-guy-s-legends-chicago",
+      "categorie": "lieu",
+      "nom": "Buddy Guy's Legends",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 700 South Wabash Avenue, site https://buddyguy.com/.",
+      "source": "https://www.openstreetmap.org/way/149372353",
+      "garde": null
+    },
+    {
+      "id": "lieu-green-dolphin-street-chicago",
+      "categorie": "lieu",
+      "nom": "Green Dolphin Street",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2200 North Ashland Avenue.",
+      "source": "https://www.openstreetmap.org/way/209869546",
+      "garde": null
+    },
+    {
+      "id": "lieu-beat-kitchen-chicago",
+      "categorie": "lieu",
+      "nom": "Beat Kitchen",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2100 West Belmont Avenue.",
+      "source": "https://www.openstreetmap.org/way/209882157",
+      "garde": null
+    },
+    {
+      "id": "lieu-mystique-night-club-chicago",
+      "categorie": "lieu",
+      "nom": "Mystique Night Club",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 157 West Ontario Street.",
+      "source": "https://www.openstreetmap.org/way/210680469",
+      "garde": null
+    },
+    {
+      "id": "lieu-lee-s-unleaded-blues-chicago",
+      "categorie": "lieu",
+      "nom": "Lee's Unleaded Blues",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 7401 South South Chicago Avenue.",
+      "source": "https://www.openstreetmap.org/way/211177006",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-wire-chicago",
+      "categorie": "lieu",
+      "nom": "The Wire",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6815 West Roosevelt Road.",
+      "source": "https://www.openstreetmap.org/way/477299873",
+      "garde": null
+    },
+    {
+      "id": "lieu-fitzgerald-s-chicago",
+      "categorie": "lieu",
+      "nom": "Fitzgerald's",
+      "ville": "Chicago",
+      "pays": "US",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6615 West Roosevelt Road, site https://www.fitzgeraldsnightclub.com/.",
+      "source": "https://www.openstreetmap.org/way/961792470",
+      "garde": null
+    },
+    {
+      "id": "lieu-catwalk-mexico",
+      "categorie": "lieu",
+      "nom": "CatWalk",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 63 Avenida Tamaulipas.",
+      "source": "https://www.openstreetmap.org/node/2263374049",
+      "garde": null
+    },
+    {
+      "id": "lieu-mon-star-mexico",
+      "categorie": "lieu",
+      "nom": "Mon Star",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2682370960",
+      "garde": null
+    },
+    {
+      "id": "lieu-vd-mexico",
+      "categorie": "lieu",
+      "nom": "VD+",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2970540261",
+      "garde": null
+    },
+    {
+      "id": "lieu-salon-candela-mexico",
+      "categorie": "lieu",
+      "nom": "Salón Candela",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4173294389",
+      "garde": null
+    },
+    {
+      "id": "lieu-foro-cultural-hilvana-mexico",
+      "categorie": "lieu",
+      "nom": "Foro Cultural Hilvana",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 17 Hidalgo.",
+      "source": "https://www.openstreetmap.org/node/4190993594",
+      "garde": null
+    },
+    {
+      "id": "lieu-cigar-and-wine-club-mexico",
+      "categorie": "lieu",
+      "nom": "Cigar and Wine Club",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 42 Julio Verne.",
+      "source": "https://www.openstreetmap.org/node/4318959376",
+      "garde": null
+    },
+    {
+      "id": "lieu-dada-x-mexico",
+      "categorie": "lieu",
+      "nom": "Dada X",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4345106690",
+      "garde": null
+    },
+    {
+      "id": "lieu-main-room-mexico",
+      "categorie": "lieu",
+      "nom": "Main Room",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 90 Avenida Oaxaca.",
+      "source": "https://www.openstreetmap.org/node/4470120163",
+      "garde": null
+    },
+    {
+      "id": "lieu-don-quintin-condesa-mexico",
+      "categorie": "lieu",
+      "nom": "Don Quintín Condesa",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 37 A Avenida Taumaulipas.",
+      "source": "https://www.openstreetmap.org/node/4580006953",
+      "garde": null
+    },
+    {
+      "id": "lieu-california-dancing-club-mexico",
+      "categorie": "lieu",
+      "nom": "California Dancing Club",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1189 Calzada de Tlalpan.",
+      "source": "https://www.openstreetmap.org/node/5003877421",
+      "garde": null
+    },
+    {
+      "id": "lieu-maxine-mexico",
+      "categorie": "lieu",
+      "nom": "Maxine",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2351 Avenida Insurgentes Sur, site http://maxineshowcenter.com.",
+      "source": "https://www.openstreetmap.org/node/5010258209",
+      "garde": null
+    },
+    {
+      "id": "lieu-normandie-mexico",
+      "categorie": "lieu",
+      "nom": "Normandie",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5017262622",
+      "garde": null
+    },
+    {
+      "id": "lieu-mojito-room-mexico",
+      "categorie": "lieu",
+      "nom": "Mojito Room",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 81 Avenida Nuevo León.",
+      "source": "https://www.openstreetmap.org/node/5296550232",
+      "garde": null
+    },
+    {
+      "id": "lieu-dance-floor-mexico",
+      "categorie": "lieu",
+      "nom": "Dance Floor",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6182614885",
+      "garde": null
+    },
+    {
+      "id": "lieu-cuarto-piso-mexico",
+      "categorie": "lieu",
+      "nom": "Cuarto Piso",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6777255888",
+      "garde": null
+    },
+    {
+      "id": "lieu-looloo-mexico",
+      "categorie": "lieu",
+      "nom": "Looloo",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6779508486",
+      "garde": null
+    },
+    {
+      "id": "lieu-casa-franciscana-mexico",
+      "categorie": "lieu",
+      "nom": "Casa Franciscana",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/7023169487",
+      "garde": null
+    },
+    {
+      "id": "lieu-lucero-de-mis-noches-mexico",
+      "categorie": "lieu",
+      "nom": "Lucero de mis Noches",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9955918880",
+      "garde": null
+    },
+    {
+      "id": "lieu-cabaretito-fusion-mexico",
+      "categorie": "lieu",
+      "nom": "Cabaretito Fusión",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 77 Calle Londres, site https://www.cabaretito.com.mx/.",
+      "source": "https://www.openstreetmap.org/node/11477711204",
+      "garde": null
+    },
+    {
+      "id": "lieu-hibrido-night-club-mexico",
+      "categorie": "lieu",
+      "nom": "Hibrido Night Club",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 56 Calle Florencia.",
+      "source": "https://www.openstreetmap.org/node/11477735374",
+      "garde": null
+    },
+    {
+      "id": "lieu-queen-s-mexico-city-mexico",
+      "categorie": "lieu",
+      "nom": "Queen's México City",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/12614277814",
+      "garde": null
+    },
+    {
+      "id": "lieu-coronado-mexico",
+      "categorie": "lieu",
+      "nom": "Coronado",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/526243614",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-terraza-vip-mexico",
+      "categorie": "lieu",
+      "nom": "La Terraza Vip",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1187692612",
+      "garde": null
+    },
+    {
+      "id": "lieu-salon-hidalgo-mexico",
+      "categorie": "lieu",
+      "nom": "Salón Hidalgo",
+      "ville": "Mexico",
+      "pays": "MX",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 115 Hidalgo.",
+      "source": "https://www.openstreetmap.org/way/1427820212",
+      "garde": null
+    },
+    {
+      "id": "lieu-cabral-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Cabral",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/185641290",
+      "garde": null
+    },
+    {
+      "id": "lieu-cafe-de-la-musique-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Café de la Musique",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1400 Avenida Juscelino Kubitschek.",
+      "source": "https://www.openstreetmap.org/node/1389167110",
+      "garde": null
+    },
+    {
+      "id": "lieu-night-house-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Night House",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 723 Rua Augusta.",
+      "source": "https://www.openstreetmap.org/node/2390828970",
+      "garde": null
+    },
+    {
+      "id": "lieu-beco-203-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Beco 203",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 609 Rua Augusta.",
+      "source": "https://www.openstreetmap.org/node/2390828971",
+      "garde": null
+    },
+    {
+      "id": "lieu-blitz-haus-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Blitz Haus",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 657 Rua Augusta.",
+      "source": "https://www.openstreetmap.org/node/2390828972",
+      "garde": null
+    },
+    {
+      "id": "lieu-caribe-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Caribe",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 108 Rua Dona Antônia de Queirós.",
+      "source": "https://www.openstreetmap.org/node/2390828973",
+      "garde": null
+    },
+    {
+      "id": "lieu-lab-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Lab Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 523 Rua Augusta.",
+      "source": "https://www.openstreetmap.org/node/2744227661",
+      "garde": null
+    },
+    {
+      "id": "lieu-mono-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Mono Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 480 Rua Augusta.",
+      "source": "https://www.openstreetmap.org/node/2744231997",
+      "garde": null
+    },
+    {
+      "id": "lieu-bebo-sim-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Bebo Sim",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1107 Avenida Professor Alfonso Bovero.",
+      "source": "https://www.openstreetmap.org/node/2777225306",
+      "garde": null
+    },
+    {
+      "id": "lieu-audio-club-sp-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Audio Club SP",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2981644654",
+      "garde": null
+    },
+    {
+      "id": "lieu-love-apple-american-bar-e-night-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Love Apple American Bar e Night Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, Avenida Conceição.",
+      "source": "https://www.openstreetmap.org/node/3028978105",
+      "garde": null
+    },
+    {
+      "id": "lieu-splash-bar-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Splash Bar",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/3875026783",
+      "garde": null
+    },
+    {
+      "id": "lieu-urban-stage-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Urban Stage",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4206870956",
+      "garde": null
+    },
+    {
+      "id": "lieu-capslock-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Capslock",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1207 Rua Rio Bonito.",
+      "source": "https://www.openstreetmap.org/node/4332267792",
+      "garde": null
+    },
+    {
+      "id": "lieu-trackers-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Trackers",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4431267297",
+      "garde": null
+    },
+    {
+      "id": "lieu-vermont-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Vermont",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4936395921",
+      "garde": null
+    },
+    {
+      "id": "lieu-vila-country-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Vila Country",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5075597941",
+      "garde": null
+    },
+    {
+      "id": "lieu-casa-de-francisca-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Casa de Francisca",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 22 Rua Quintino Bocaiuva, site http://www.casadefrancisca.art.br/.",
+      "source": "https://www.openstreetmap.org/node/5082206769",
+      "garde": null
+    },
+    {
+      "id": "lieu-casa-well-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Casa Well",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 235 Rua Comodoro.",
+      "source": "https://www.openstreetmap.org/node/5299660193",
+      "garde": null
+    },
+    {
+      "id": "lieu-yatch-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Yatch Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 703 Rua Treze de Maio.",
+      "source": "https://www.openstreetmap.org/node/5808186573",
+      "garde": null
+    },
+    {
+      "id": "lieu-nossa-casa-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Nossa Casa",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1032 Rua Mourato Coelho.",
+      "source": "https://www.openstreetmap.org/node/6357355394",
+      "garde": null
+    },
+    {
+      "id": "lieu-casa-barbosa-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Casa Barbosa",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 559 Rua Rui Barbosa.",
+      "source": "https://www.openstreetmap.org/node/6357370285",
+      "garde": null
+    },
+    {
+      "id": "lieu-panthers-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Panthers Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6467084187",
+      "garde": null
+    },
+    {
+      "id": "lieu-as-bellas-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "As Bellas Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 585 Avenida Jaguaré.",
+      "source": "https://www.openstreetmap.org/node/8449712172",
+      "garde": null
+    },
+    {
+      "id": "lieu-cabaret-da-c-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Cabaret da c",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9160604317",
+      "garde": null
+    },
+    {
+      "id": "lieu-canto-da-ema-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Canto da Ema",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 364 Avenida Brigadeiro Faria Lima.",
+      "source": "https://www.openstreetmap.org/node/9690988517",
+      "garde": null
+    },
+    {
+      "id": "lieu-espaco-muss-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Espaco Muss",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 66 Rua Bento Freitas.",
+      "source": "https://www.openstreetmap.org/node/10035514917",
+      "garde": null
+    },
+    {
+      "id": "lieu-espaco-formigueiro-alto-de-pinheiros-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Espaço Formigueiro - Alto de Pinheiros",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 407 Rua Sales Júnior, site https://espacoformigueiro.com.br/.",
+      "source": "https://www.openstreetmap.org/node/10121749217",
+      "garde": null
+    },
+    {
+      "id": "lieu-jai-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Jai Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2676 Rua Vergueiro, site https://www.facebook.com/jaicluboficial/.",
+      "source": "https://www.openstreetmap.org/node/10689717839",
+      "garde": null
+    },
+    {
+      "id": "lieu-madame-underground-club-sao-paulo",
+      "categorie": "lieu",
+      "nom": "Madame Underground Club",
+      "ville": "São Paulo",
+      "pays": "BR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 873 Rua Conselheiro Ramalho.",
+      "source": "https://www.openstreetmap.org/node/11617289795",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-aquarium-londres",
+      "categorie": "lieu",
+      "nom": "Club Aquarium",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/264624316",
+      "garde": null
+    },
+    {
+      "id": "lieu-parker-mcmillan-londres",
+      "categorie": "lieu",
+      "nom": "Parker McMillan",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 47 Chiswell Street.",
+      "source": "https://www.openstreetmap.org/node/291951100",
+      "garde": null
+    },
+    {
+      "id": "lieu-bar-monsta-londres",
+      "categorie": "lieu",
+      "nom": "Bar Monsta",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/296889738",
+      "garde": null
+    },
+    {
+      "id": "lieu-100-club-londres",
+      "categorie": "lieu",
+      "nom": "100 Club",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 100 Oxford Street, site https://www.the100club.co.uk/.",
+      "source": "https://www.openstreetmap.org/node/313349354",
+      "garde": null
+    },
+    {
+      "id": "lieu-lucky-voice-londres",
+      "categorie": "lieu",
+      "nom": "Lucky Voice",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 173-174 Upper Street.",
+      "source": "https://www.openstreetmap.org/node/331880875",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-famous-cocktail-bar-londres",
+      "categorie": "lieu",
+      "nom": "The Famous Cocktail Bar",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 259 Upper Street, site https://www.barsandvenues.co.uk/jamandryeislington.",
+      "source": "https://www.openstreetmap.org/node/331880921",
+      "garde": null
+    },
+    {
+      "id": "lieu-heaven-londres",
+      "categorie": "lieu",
+      "nom": "Heaven",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 10A Villiers Street, site http://www.heavennightclub-london.com.",
+      "source": "https://www.openstreetmap.org/node/345887283",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-garage-londres",
+      "categorie": "lieu",
+      "nom": "The Garage",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 12 Highbury Corner, site https://www.thegarage.london/.",
+      "source": "https://www.openstreetmap.org/node/360043073",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-forge-londres",
+      "categorie": "lieu",
+      "nom": "The Forge",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 3-7 Delancey Street, site https://theforgecamden.co.uk/.",
+      "source": "https://www.openstreetmap.org/node/390928054",
+      "garde": null
+    },
+    {
+      "id": "lieu-copper-ceylon-londres",
+      "categorie": "lieu",
+      "nom": "Copper Ceylon",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 32 East Street.",
+      "source": "https://www.openstreetmap.org/node/420771879",
+      "garde": null
+    },
+    {
+      "id": "lieu-surya-londres",
+      "categorie": "lieu",
+      "nom": "Surya",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 158 Pentonville Road.",
+      "source": "https://www.openstreetmap.org/node/425175062",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-underworld-londres",
+      "categorie": "lieu",
+      "nom": "The Underworld",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 174 Camden High Street, site https://www.theunderworldcamden.co.uk/.",
+      "source": "https://www.openstreetmap.org/node/430832360",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-tabernacle-londres",
+      "categorie": "lieu",
+      "nom": "The Tabernacle",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/497394455",
+      "garde": null
+    },
+    {
+      "id": "lieu-jamboree-londres",
+      "categorie": "lieu",
+      "nom": "Jamboree",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6 St Chad's Place, site https://jamboreevenue.co.uk.",
+      "source": "https://www.openstreetmap.org/node/520235585",
+      "garde": null
+    },
+    {
+      "id": "lieu-o2-academy-islington-londres",
+      "categorie": "lieu",
+      "nom": "O2 Academy Islington",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 16 Parkfield Street, site https://www.academymusicgroup.com/o2academyislington/.",
+      "source": "https://www.openstreetmap.org/node/582582173",
+      "garde": null
+    },
+    {
+      "id": "lieu-charlie-s-angels-and-club-oops-londres",
+      "categorie": "lieu",
+      "nom": "Charlie's Angels and Club Oops!",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 30 Alie Street, site http://www.cluboops.co.uk.",
+      "source": "https://www.openstreetmap.org/node/662188966",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-pigalle-club-londres",
+      "categorie": "lieu",
+      "nom": "The Pigalle Club",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 215 Piccadilly.",
+      "source": "https://www.openstreetmap.org/node/693187812",
+      "garde": null
+    },
+    {
+      "id": "lieu-troy-22-londres",
+      "categorie": "lieu",
+      "nom": "Troy 22",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 22 Hanway Street, site http://troyclub.co.uk/.",
+      "source": "https://www.openstreetmap.org/node/699782743",
+      "garde": null
+    },
+    {
+      "id": "lieu-toy-room-club-londres",
+      "categorie": "lieu",
+      "nom": "Toy Room Club",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 8 Argyll Street, site https://www.toy-room.com/.",
+      "source": "https://www.openstreetmap.org/node/799284713",
+      "garde": null
+    },
+    {
+      "id": "lieu-infernos-londres",
+      "categorie": "lieu",
+      "nom": "Infernos",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1110994698",
+      "garde": null
+    },
+    {
+      "id": "lieu-clapham-grand-londres",
+      "categorie": "lieu",
+      "nom": "Clapham Grand",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 21-25 Saint John's Hill.",
+      "source": "https://www.openstreetmap.org/node/1112173871",
+      "garde": null
+    },
+    {
+      "id": "lieu-metric-londres",
+      "categorie": "lieu",
+      "nom": "Metric",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1478210433",
+      "garde": null
+    },
+    {
+      "id": "lieu-arizona-lounge-londres",
+      "categorie": "lieu",
+      "nom": "Arizona Lounge",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 134 Marylebone Road, site https://www.arizonalounge.com/.",
+      "source": "https://www.openstreetmap.org/node/1614146298",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-hatch-club-londres",
+      "categorie": "lieu",
+      "nom": "The Hatch Club",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 23 Lewisham Way, site https://www.thehatchclub.co.uk/.",
+      "source": "https://www.openstreetmap.org/node/1686457367",
+      "garde": null
+    },
+    {
+      "id": "lieu-shooshh-londres",
+      "categorie": "lieu",
+      "nom": "Shooshh...",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 20 Crown Hill.",
+      "source": "https://www.openstreetmap.org/node/2075477230",
+      "garde": null
+    },
+    {
+      "id": "lieu-amber-bar-londres",
+      "categorie": "lieu",
+      "nom": "Amber Bar",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 1 Ropemaker Street, site http://www.amber-bar.co.uk/.",
+      "source": "https://www.openstreetmap.org/node/2168949323",
+      "garde": null
+    },
+    {
+      "id": "lieu-notting-hill-arts-club-londres",
+      "categorie": "lieu",
+      "nom": "Notting Hill Arts Club",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 21 Notting Hill Gate, site https://nottinghillartsclub.com/.",
+      "source": "https://www.openstreetmap.org/node/2244810458",
+      "garde": null
+    },
+    {
+      "id": "lieu-blush-londres",
+      "categorie": "lieu",
+      "nom": "Blush",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 37 Duke Street.",
+      "source": "https://www.openstreetmap.org/node/2272747707",
+      "garde": null
+    },
+    {
+      "id": "lieu-apartment-58-londres",
+      "categorie": "lieu",
+      "nom": "Apartment 58",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2323776027",
+      "garde": null
+    },
+    {
+      "id": "lieu-funkymojoe-londres",
+      "categorie": "lieu",
+      "nom": "funkymojoe",
+      "ville": "Londres",
+      "pays": "GB",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2367507978",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-goguette-paris",
+      "categorie": "lieu",
+      "nom": "La Goguette",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/308204328",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-baiser-sale-paris",
+      "categorie": "lieu",
+      "nom": "Le Baiser Salé",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 58 Rue des Lombards.",
+      "source": "https://www.openstreetmap.org/node/677967538",
+      "garde": null
+    },
+    {
+      "id": "lieu-caveau-de-la-huchette-paris",
+      "categorie": "lieu",
+      "nom": "Caveau de la Huchette",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 5 Rue de la Huchette, site http://www.caveaudelahuchette.fr/.",
+      "source": "https://www.openstreetmap.org/node/1108414671",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-nuit-paris",
+      "categorie": "lieu",
+      "nom": "La Nuit",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 8 Boulevard de la Madeleine.",
+      "source": "https://www.openstreetmap.org/node/1227307229",
+      "garde": null
+    },
+    {
+      "id": "lieu-new-morning-paris",
+      "categorie": "lieu",
+      "nom": "New Morning",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.newmorning.com/.",
+      "source": "https://www.openstreetmap.org/node/1252437598",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-gibus-paris",
+      "categorie": "lieu",
+      "nom": "Le Gibus",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1635047339",
+      "garde": null
+    },
+    {
+      "id": "lieu-mixclub-paris",
+      "categorie": "lieu",
+      "nom": "MixClub",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.mixclub.fr/.",
+      "source": "https://www.openstreetmap.org/node/1803855315",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-pachanga-paris",
+      "categorie": "lieu",
+      "nom": "La Pachanga",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.lapachanga.fr/.",
+      "source": "https://www.openstreetmap.org/node/1902788158",
+      "garde": null
+    },
+    {
+      "id": "lieu-bombonera-a-la-tanguedia-paris",
+      "categorie": "lieu",
+      "nom": "Bombonera à la Tanguedia",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 3 Rue des Vignoles.",
+      "source": "https://www.openstreetmap.org/node/1980835275",
+      "garde": null
+    },
+    {
+      "id": "lieu-bam-karaoke-box-etoile-paris",
+      "categorie": "lieu",
+      "nom": "BAM Karaoke Box Etoile",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 69 Avenue de Wagram, site https://fr.bam-karaokebox.com/etablissement/etoile.",
+      "source": "https://www.openstreetmap.org/node/1987539590",
+      "garde": null
+    },
+    {
+      "id": "lieu-milonda-1905-paris",
+      "categorie": "lieu",
+      "nom": "MilOnda 1905",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1990799144",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-klub-paris",
+      "categorie": "lieu",
+      "nom": "Le Klub",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 14 Rue Saint-Denis, site http://www.leklub-paris.com.",
+      "source": "https://www.openstreetmap.org/node/2003145863",
+      "garde": null
+    },
+    {
+      "id": "lieu-911-paris",
+      "categorie": "lieu",
+      "nom": "911",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.villagerusse.fr/911-paris.",
+      "source": "https://www.openstreetmap.org/node/2180116943",
+      "garde": null
+    },
+    {
+      "id": "lieu-secret-square-paris",
+      "categorie": "lieu",
+      "nom": "Secret Square",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2733592143",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-balajo-paris",
+      "categorie": "lieu",
+      "nom": "Le Balajo",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 9 Rue de Lappe, site https://www.balajo.fr/.",
+      "source": "https://www.openstreetmap.org/node/3058148641",
+      "garde": null
+    },
+    {
+      "id": "lieu-les-caves-saint-sabin-paris",
+      "categorie": "lieu",
+      "nom": "Les Caves Saint-Sabin",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 50 Rue Saint-Sabin.",
+      "source": "https://www.openstreetmap.org/node/3072964545",
+      "garde": null
+    },
+    {
+      "id": "lieu-zigzag-club-paris",
+      "categorie": "lieu",
+      "nom": "Zigzag Club",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site http://zigzagclub.fr/.",
+      "source": "https://www.openstreetmap.org/node/3079806020",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-impact-paris",
+      "categorie": "lieu",
+      "nom": "L'Impact",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 18 Rue Greneta.",
+      "source": "https://www.openstreetmap.org/node/3429417881",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-haussman-paris",
+      "categorie": "lieu",
+      "nom": "Club Haussman",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/3702659241",
+      "garde": null
+    },
+    {
+      "id": "lieu-taken-club-paris",
+      "categorie": "lieu",
+      "nom": "Taken-Club",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.taken-club.fr/.",
+      "source": "https://www.openstreetmap.org/node/3703077368",
+      "garde": null
+    },
+    {
+      "id": "lieu-cherie-cherie-paris",
+      "categorie": "lieu",
+      "nom": "Chérie Chérie",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/3740240509",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-penthouse-club-paris-paris",
+      "categorie": "lieu",
+      "nom": "The Penthouse club Paris",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site http://thepenthouseclubparis.com.",
+      "source": "https://www.openstreetmap.org/node/3804195354",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-globo-paris",
+      "categorie": "lieu",
+      "nom": "Le Globo",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.leglobo.fr/.",
+      "source": "https://www.openstreetmap.org/node/3846860861",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-new-monocle-paris",
+      "categorie": "lieu",
+      "nom": "Le New Monocle",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4123949589",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-marbrerie-paris",
+      "categorie": "lieu",
+      "nom": "La Marbrerie",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://lamarbrerie.fr/.",
+      "source": "https://www.openstreetmap.org/node/4307291251",
+      "garde": null
+    },
+    {
+      "id": "lieu-chez-moune-paris",
+      "categorie": "lieu",
+      "nom": "Chez Moune",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4426841270",
+      "garde": null
+    },
+    {
+      "id": "lieu-chez-regine-paris",
+      "categorie": "lieu",
+      "nom": "Chez Régine",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4527150300",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-arc-paris",
+      "categorie": "lieu",
+      "nom": "L'Arc",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 12 Rue de Presbourg, site https://www.larc-paris.com/.",
+      "source": "https://www.openstreetmap.org/node/4529297857",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-tango-paris",
+      "categorie": "lieu",
+      "nom": "Le Tango",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 13 Rue au Maire, site https://tangoparis.com/.",
+      "source": "https://www.openstreetmap.org/node/4537714186",
+      "garde": null
+    },
+    {
+      "id": "lieu-castel-paris",
+      "categorie": "lieu",
+      "nom": "Castel",
+      "ville": "Paris",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 15 Rue Princesse, site https://castel.paris/.",
+      "source": "https://www.openstreetmap.org/node/4680082601",
+      "garde": null
+    },
+    {
+      "id": "lieu-fiesta-loca-lyon",
+      "categorie": "lieu",
+      "nom": "Fiesta Loca",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/246746973",
+      "garde": null
+    },
+    {
+      "id": "lieu-loft-club-lyon",
+      "categorie": "lieu",
+      "nom": "Loft Club",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.loftclub.fr/.",
+      "source": "https://www.openstreetmap.org/node/248737175",
+      "garde": null
+    },
+    {
+      "id": "lieu-kraspek-myzik-lyon",
+      "categorie": "lieu",
+      "nom": "Kraspek MyziK",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://kraspekmyzik.com.",
+      "source": "https://www.openstreetmap.org/node/2092729905",
+      "garde": null
+    },
+    {
+      "id": "lieu-vertige-x-lyon",
+      "categorie": "lieu",
+      "nom": "Vertige X",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.vertige-strip.fr.",
+      "source": "https://www.openstreetmap.org/node/2283833291",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-cour-des-grands-lyon",
+      "categorie": "lieu",
+      "nom": "La Cour des Grands",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 60 Montée de Choulans.",
+      "source": "https://www.openstreetmap.org/node/2543375734",
+      "garde": null
+    },
+    {
+      "id": "lieu-it-pub-bar-lyon",
+      "categorie": "lieu",
+      "nom": "It Pub Bar",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 20b Montée Saint-Sébastien.",
+      "source": "https://www.openstreetmap.org/node/2598279542",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-fox-club-latino-lyon",
+      "categorie": "lieu",
+      "nom": "Le Fox Club Latino",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site http://www.fox-club-latino.com/.",
+      "source": "https://www.openstreetmap.org/node/2606763436",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-avenue-45-lyon",
+      "categorie": "lieu",
+      "nom": "L'Avenue 45",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 45 Avenue Albert Einstein, site https://lavenue45.fr.",
+      "source": "https://www.openstreetmap.org/node/2684855938",
+      "garde": null
+    },
+    {
+      "id": "lieu-f-k-discoclub-lyon",
+      "categorie": "lieu",
+      "nom": "F&K Discoclub",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 13-14 Place Jules Ferry.",
+      "source": "https://www.openstreetmap.org/node/4401300223",
+      "garde": null
+    },
+    {
+      "id": "lieu-secret-dream-lyon",
+      "categorie": "lieu",
+      "nom": "Secret Dream",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4822124906",
+      "garde": null
+    },
+    {
+      "id": "lieu-raspoutine-lyon",
+      "categorie": "lieu",
+      "nom": "Raspoutine",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5403853443",
+      "garde": null
+    },
+    {
+      "id": "lieu-rock-n-eat-live-lyon",
+      "categorie": "lieu",
+      "nom": "Rock'n Eat Live",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 32 Quai Arloing.",
+      "source": "https://www.openstreetmap.org/node/5973017988",
+      "garde": null
+    },
+    {
+      "id": "lieu-dock-circus-lyon",
+      "categorie": "lieu",
+      "nom": "Dock Circus",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6232988392",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-saone-night-lyon",
+      "categorie": "lieu",
+      "nom": "Le Saône Night",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6954907666",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-salsa-lyon",
+      "categorie": "lieu",
+      "nom": "La Salsa",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/7610500464",
+      "garde": null
+    },
+    {
+      "id": "lieu-ambassade-lyon",
+      "categorie": "lieu",
+      "nom": "Ambassade",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/7858823356",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-grange-au-bouc-lyon",
+      "categorie": "lieu",
+      "nom": "La Grange au Bouc",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.lagrangeaubouc.com.",
+      "source": "https://www.openstreetmap.org/node/8098278960",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-etoile-tropicale-lyon",
+      "categorie": "lieu",
+      "nom": "L'Étoile Tropicale",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/8600222786",
+      "garde": null
+    },
+    {
+      "id": "lieu-we-club-lyon",
+      "categorie": "lieu",
+      "nom": "WË Club",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, Route du Génie.",
+      "source": "https://www.openstreetmap.org/node/9083459279",
+      "garde": null
+    },
+    {
+      "id": "lieu-mamy-rose-lyon",
+      "categorie": "lieu",
+      "nom": "Mamy Rose",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://mamyrose.fr/.",
+      "source": "https://www.openstreetmap.org/node/10758807921",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-maison-club-lyon",
+      "categorie": "lieu",
+      "nom": "La Maison (Club)",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://lamaisonrestaurant.fr/bar-club/.",
+      "source": "https://www.openstreetmap.org/node/11192705358",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-maze-lyon",
+      "categorie": "lieu",
+      "nom": "Le Maze",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.themaze.fr/le-club-w1.html.",
+      "source": "https://www.openstreetmap.org/node/11753228837",
+      "garde": null
+    },
+    {
+      "id": "lieu-queen-club-lyon",
+      "categorie": "lieu",
+      "nom": "Queen Club",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 3 Rue Terme.",
+      "source": "https://www.openstreetmap.org/node/13243754635",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-110-lyon",
+      "categorie": "lieu",
+      "nom": "Le 110",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 110 Quai Pierre Scize.",
+      "source": "https://www.openstreetmap.org/node/14116285904",
+      "garde": null
+    },
+    {
+      "id": "lieu-ldlc-arena-lyon",
+      "categorie": "lieu",
+      "nom": "LDLC Arena",
+      "ville": "Lyon",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 5 Avenue Simone Veil, site https://www.olvallee.fr/lieux/ldlc-arena.",
+      "source": "https://www.openstreetmap.org/way/1056671639",
+      "garde": null
+    },
+    {
+      "id": "lieu-espace-djeli-marseille",
+      "categorie": "lieu",
+      "nom": "Espace Djéli",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2010715832",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-endroit-marseille",
+      "categorie": "lieu",
+      "nom": "L'Endroit",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 8.",
+      "source": "https://www.openstreetmap.org/node/4387820793",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-dame-noir-dancing-marseille",
+      "categorie": "lieu",
+      "nom": "La Dame Noir Dancing",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 24.",
+      "source": "https://www.openstreetmap.org/node/4425058139",
+      "garde": null
+    },
+    {
+      "id": "lieu-barta-marseille",
+      "categorie": "lieu",
+      "nom": "Barta",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 83.",
+      "source": "https://www.openstreetmap.org/node/5519253226",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-cave-marseille",
+      "categorie": "lieu",
+      "nom": "La Cave",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.citemusique-marseille.com/salle/la-cave/.",
+      "source": "https://www.openstreetmap.org/node/5541149480",
+      "garde": null
+    },
+    {
+      "id": "lieu-manu-beach-marseille",
+      "categorie": "lieu",
+      "nom": "Manu Beach",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 9.",
+      "source": "https://www.openstreetmap.org/node/5809251855",
+      "garde": null
+    },
+    {
+      "id": "lieu-les-caves-de-vaufreges-marseille",
+      "categorie": "lieu",
+      "nom": "Les Caves de Vaufrèges",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5809589153",
+      "garde": null
+    },
+    {
+      "id": "lieu-piscine-des-caves-marseille",
+      "categorie": "lieu",
+      "nom": "Piscine des Caves",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5809591753",
+      "garde": null
+    },
+    {
+      "id": "lieu-trolleybus-marseille",
+      "categorie": "lieu",
+      "nom": "Trolleybus",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5930221609",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-27-marseille",
+      "categorie": "lieu",
+      "nom": "Club 27",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://club27fr.",
+      "source": "https://www.openstreetmap.org/node/8142694874",
+      "garde": null
+    },
+    {
+      "id": "lieu-les-studios-du-cours-marseille",
+      "categorie": "lieu",
+      "nom": "Les Studios Du Cours",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 76.",
+      "source": "https://www.openstreetmap.org/node/8902085017",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-palmeraie-le-bazar-marseille",
+      "categorie": "lieu",
+      "nom": "La Palmeraie - Le Bazar",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 90, site https://www.bazarmarseille.com/.",
+      "source": "https://www.openstreetmap.org/node/9176765756",
+      "garde": null
+    },
+    {
+      "id": "lieu-sing-or-die-marseille",
+      "categorie": "lieu",
+      "nom": "Sing or die",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 56 Rue Léon Bourgeois, site https://m.facebook.com/SingOrDieKaraoke/.",
+      "source": "https://www.openstreetmap.org/node/11945757084",
+      "garde": null
+    },
+    {
+      "id": "lieu-aria-marseille",
+      "categorie": "lieu",
+      "nom": "ARIA",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2 Rue Albert Manoukian.",
+      "source": "https://www.openstreetmap.org/node/13580343960",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-millenium-marseille",
+      "categorie": "lieu",
+      "nom": "Le Millenium",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/153536194",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-affranchi-marseille",
+      "categorie": "lieu",
+      "nom": "L'Affranchi",
+      "ville": "Marseille",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 212, site https://l-affranchi.com/.",
+      "source": "https://www.openstreetmap.org/way/157618363",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-kalinka-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Kalinka",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.lekalinka.com/.",
+      "source": "https://www.openstreetmap.org/node/246531001",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-moulin-de-toulouse-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Moulin de Toulouse",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/415750947",
+      "garde": null
+    },
+    {
+      "id": "lieu-node-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Node Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/631790714",
+      "garde": null
+    },
+    {
+      "id": "lieu-nocta-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Nocta Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/637743429",
+      "garde": null
+    },
+    {
+      "id": "lieu-downtown-factory-toulouse",
+      "categorie": "lieu",
+      "nom": "Downtown Factory",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 14 Boulevard Riquet, site https://www.downtown-factory.com.",
+      "source": "https://www.openstreetmap.org/node/1457651245",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-club-saint-germain-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Club Saint-Germain",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.facebook.com/leclubstgermain.",
+      "source": "https://www.openstreetmap.org/node/1722273690",
+      "garde": null
+    },
+    {
+      "id": "lieu-bogota-toulouse",
+      "categorie": "lieu",
+      "nom": "Bogota",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 17 Rue de Bayard.",
+      "source": "https://www.openstreetmap.org/node/1832787196",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-senso-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Senso",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2450406671",
+      "garde": null
+    },
+    {
+      "id": "lieu-b-routh-lounge-toulouse",
+      "categorie": "lieu",
+      "nom": "B-Routh Lounge",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2457772098",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-bazar-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Bazar Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2464788563",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-frigo-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Frigo Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.facebook.com/lefrigoclub/.",
+      "source": "https://www.openstreetmap.org/node/2993590482",
+      "garde": null
+    },
+    {
+      "id": "lieu-magma-toulouse",
+      "categorie": "lieu",
+      "nom": "Magma",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.magmaclub.fr/.",
+      "source": "https://www.openstreetmap.org/node/3340723486",
+      "garde": null
+    },
+    {
+      "id": "lieu-ice-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Ice Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.facebook.com/iceclubfr/.",
+      "source": "https://www.openstreetmap.org/node/3782719586",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-terrazza-toulouse",
+      "categorie": "lieu",
+      "nom": "La Terrazza",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4397810273",
+      "garde": null
+    },
+    {
+      "id": "lieu-urban-lab-toulouse",
+      "categorie": "lieu",
+      "nom": "Urban Lab",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 4 Impasse Didier Daurat.",
+      "source": "https://www.openstreetmap.org/node/4701040397",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-coup-d-etat-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Coup d'État",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 17 Allée de Brienne, site http://www.lecoupdetat.fr/.",
+      "source": "https://www.openstreetmap.org/node/5109980026",
+      "garde": null
+    },
+    {
+      "id": "lieu-hiboo-toulouse",
+      "categorie": "lieu",
+      "nom": "Hiboo",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5191827222",
+      "garde": null
+    },
+    {
+      "id": "lieu-pampa-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Pampa Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5191863323",
+      "garde": null
+    },
+    {
+      "id": "lieu-azul-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Azùl Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 37 Rue de l'Industrie.",
+      "source": "https://www.openstreetmap.org/node/5552404394",
+      "garde": null
+    },
+    {
+      "id": "lieu-purple-toulouse",
+      "categorie": "lieu",
+      "nom": "Purple",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2 Rue Castellane, site https://www.purepurple.fr/.",
+      "source": "https://www.openstreetmap.org/node/5553165392",
+      "garde": null
+    },
+    {
+      "id": "lieu-salle-de-boum-toulouse",
+      "categorie": "lieu",
+      "nom": "Salle de boum",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5804252043",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-madison-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Madison",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5887409910",
+      "garde": null
+    },
+    {
+      "id": "lieu-night-club-toulouse",
+      "categorie": "lieu",
+      "nom": "Night Club",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6000935051",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-etoile-toulouse",
+      "categorie": "lieu",
+      "nom": "L'étoile",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2 Avenue d'Atlanta, site http://www.etoile-toulouse.com/.",
+      "source": "https://www.openstreetmap.org/node/6128563756",
+      "garde": null
+    },
+    {
+      "id": "lieu-ubu-toulouse",
+      "categorie": "lieu",
+      "nom": "Ubu",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.ubuclub.fr/.",
+      "source": "https://www.openstreetmap.org/node/7364810643",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-cube-toulouse",
+      "categorie": "lieu",
+      "nom": "Le Cube",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9588734846",
+      "garde": null
+    },
+    {
+      "id": "lieu-temptation-toulouse",
+      "categorie": "lieu",
+      "nom": "Temptation",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9653811442",
+      "garde": null
+    },
+    {
+      "id": "lieu-silver-palace-toulouse",
+      "categorie": "lieu",
+      "nom": "Silver Palace",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/10028250761",
+      "garde": null
+    },
+    {
+      "id": "lieu-pink-palace-toulouse",
+      "categorie": "lieu",
+      "nom": "Pink palace",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6 Boulevard de Bonrepos, site http://www.pinkpalaceclub.fr/.",
+      "source": "https://www.openstreetmap.org/node/10608535032",
+      "garde": null
+    },
+    {
+      "id": "lieu-145-live-music-toulouse",
+      "categorie": "lieu",
+      "nom": "145 Live Music",
+      "ville": "Toulouse",
+      "pays": "FR",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://145live.fr.",
+      "source": "https://www.openstreetmap.org/node/10743172098",
+      "garde": null
+    },
+    {
+      "id": "lieu-nostalgia-bruxelles",
+      "categorie": "lieu",
+      "nom": "Nostalgia",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.nostalgia-club.be/.",
+      "source": "https://www.openstreetmap.org/node/4539678381",
+      "garde": null
+    },
+    {
+      "id": "lieu-birdy-bruxelles",
+      "categorie": "lieu",
+      "nom": "Birdy",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.birdybrussels.com/.",
+      "source": "https://www.openstreetmap.org/node/5115659181",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-upclub-bruxelles",
+      "categorie": "lieu",
+      "nom": "The UpClub",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5146193123",
+      "garde": null
+    },
+    {
+      "id": "lieu-bunker-98-bruxelles",
+      "categorie": "lieu",
+      "nom": "Bunker 98",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5306815408",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-144-bruxelles",
+      "categorie": "lieu",
+      "nom": "Le 144",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5978131955",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-you-bruxelles",
+      "categorie": "lieu",
+      "nom": "Le You",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/6254463049",
+      "garde": null
+    },
+    {
+      "id": "lieu-volta-bruxelles",
+      "categorie": "lieu",
+      "nom": "Volta",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/7518171478",
+      "garde": null
+    },
+    {
+      "id": "lieu-cercle-meme-bruxelles",
+      "categorie": "lieu",
+      "nom": "Cercle Mémé",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.cerclememe.be/accueil.",
+      "source": "https://www.openstreetmap.org/node/8675702412",
+      "garde": null
+    },
+    {
+      "id": "lieu-cercle-pharma-bruxelles",
+      "categorie": "lieu",
+      "nom": "Cercle Pharma",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/8675702413",
+      "garde": null
+    },
+    {
+      "id": "lieu-cercle-spix-bruxelles",
+      "categorie": "lieu",
+      "nom": "Cercle Spix",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/8692882105",
+      "garde": null
+    },
+    {
+      "id": "lieu-l-interdit-bruxelles",
+      "categorie": "lieu",
+      "nom": "L'Interdit",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9654650708",
+      "garde": null
+    },
+    {
+      "id": "lieu-bbb-studio-bruxelles",
+      "categorie": "lieu",
+      "nom": "BBB Studio",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/9689686005",
+      "garde": null
+    },
+    {
+      "id": "lieu-bloody-louis-bruxelles",
+      "categorie": "lieu",
+      "nom": "Bloody Louis",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.bloodylouis.be/.",
+      "source": "https://www.openstreetmap.org/node/9762478271",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-clave-bruxelles",
+      "categorie": "lieu",
+      "nom": "La Clave",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/10300102653",
+      "garde": null
+    },
+    {
+      "id": "lieu-mani-bruxelles",
+      "categorie": "lieu",
+      "nom": "Mani",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/10621845989",
+      "garde": null
+    },
+    {
+      "id": "lieu-after-room-bruxelles",
+      "categorie": "lieu",
+      "nom": "After Room",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/11513913840",
+      "garde": null
+    },
+    {
+      "id": "lieu-bazaar-bruxelles",
+      "categorie": "lieu",
+      "nom": "Bazaar",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/11734945055",
+      "garde": null
+    },
+    {
+      "id": "lieu-barrio-bruxelles",
+      "categorie": "lieu",
+      "nom": "Barrio",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.barrio-brussels.be/.",
+      "source": "https://www.openstreetmap.org/node/11816542728",
+      "garde": null
+    },
+    {
+      "id": "lieu-magasin-4-bruxelles",
+      "categorie": "lieu",
+      "nom": "Magasin 4",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://magasin4.be/.",
+      "source": "https://www.openstreetmap.org/node/11891485045",
+      "garde": null
+    },
+    {
+      "id": "lieu-blu-bruxelles-bruxelles",
+      "categorie": "lieu",
+      "nom": "Blu Bruxelles",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://blubruxelles.com/.",
+      "source": "https://www.openstreetmap.org/node/11953289450",
+      "garde": null
+    },
+    {
+      "id": "lieu-society-boiler-club-bruxelles",
+      "categorie": "lieu",
+      "nom": "Society Boiler Club",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/12551469672",
+      "garde": null
+    },
+    {
+      "id": "lieu-rotana-club-bruxelles",
+      "categorie": "lieu",
+      "nom": "Rotana Club",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/12567509075",
+      "garde": null
+    },
+    {
+      "id": "lieu-vk-vaartkapoen-concerts-bruxelles",
+      "categorie": "lieu",
+      "nom": "VK Vaartkapoen concerts",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.vaartkapoen.be/.",
+      "source": "https://www.openstreetmap.org/node/12584928618",
+      "garde": null
+    },
+    {
+      "id": "lieu-cactus-club-bruxelles",
+      "categorie": "lieu",
+      "nom": "Cactus Club",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://cactusclub.be/.",
+      "source": "https://www.openstreetmap.org/node/12862491100",
+      "garde": null
+    },
+    {
+      "id": "lieu-claridge-bruxelles",
+      "categorie": "lieu",
+      "nom": "Claridge",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/12895325282",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-grand-mambo-bruxelles",
+      "categorie": "lieu",
+      "nom": "Le Grand Mambo",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/13379157567",
+      "garde": null
+    },
+    {
+      "id": "lieu-b21-bruxelles",
+      "categorie": "lieu",
+      "nom": "B21",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/13527843601",
+      "garde": null
+    },
+    {
+      "id": "lieu-jam-sonor-bruxelles",
+      "categorie": "lieu",
+      "nom": "Jam Sonor",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://jamsonor.eu/.",
+      "source": "https://www.openstreetmap.org/node/14239042348",
+      "garde": null
+    },
+    {
+      "id": "lieu-ulb-plaine-batiment-j-salle-jefke-zaal-jefke-bruxelles",
+      "categorie": "lieu",
+      "nom": "ULB Plaine - Bâtiment J - Salle Jefke Zaal Jefke",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, du Triomphe, Université libre de Bruxelles Campus de la Plaine Boulevard, Accès 2, 1050 Ixelles, site http://ulb.be.",
+      "source": "https://www.openstreetmap.org/way/31364129",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-lautrec-bruxelles",
+      "categorie": "lieu",
+      "nom": "Club Lautrec",
+      "ville": "Bruxelles",
+      "pays": "BE",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 701 Leuvensesteenweg.",
+      "source": "https://www.openstreetmap.org/way/118702039",
+      "garde": null
+    },
+    {
+      "id": "lieu-sala-salamandra-barcelone",
+      "categorie": "lieu",
+      "nom": "Sala Salamandra",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 235 Avinguda del Carrilet.",
+      "source": "https://www.openstreetmap.org/node/1314468423",
+      "garde": null
+    },
+    {
+      "id": "lieu-draco-barcelone",
+      "categorie": "lieu",
+      "nom": "DRACO",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1502974123",
+      "garde": null
+    },
+    {
+      "id": "lieu-chica-club-barcelone",
+      "categorie": "lieu",
+      "nom": "Chica Club",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.chicabcn.cat.",
+      "source": "https://www.openstreetmap.org/node/1886635516",
+      "garde": null
+    },
+    {
+      "id": "lieu-hell-awaits-barcelone",
+      "categorie": "lieu",
+      "nom": "Hell awaits",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2056514582",
+      "garde": null
+    },
+    {
+      "id": "lieu-bonker-barcelone",
+      "categorie": "lieu",
+      "nom": "Bonker",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2056514584",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-astoria-barcelone",
+      "categorie": "lieu",
+      "nom": "Club Astoria",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 193 Carrer de París, site https://www.clubastoriabcn.com/.",
+      "source": "https://www.openstreetmap.org/node/2247748060",
+      "garde": null
+    },
+    {
+      "id": "lieu-antilla-latin-club-barcelone",
+      "categorie": "lieu",
+      "nom": "Antilla Latin Club",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 141 Carrer d'Aragó, site https://www.antillasalsa.com/.",
+      "source": "https://www.openstreetmap.org/node/2247754303",
+      "garde": null
+    },
+    {
+      "id": "lieu-boulevard-culture-club-barcelone",
+      "categorie": "lieu",
+      "nom": "Boulevard Culture Club",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 27 la Rambla.",
+      "source": "https://www.openstreetmap.org/node/2247772387",
+      "garde": null
+    },
+    {
+      "id": "lieu-harlem-jazz-club-barcelone",
+      "categorie": "lieu",
+      "nom": "Harlem Jazz Club",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 8 Carrer de la Comtessa de Sobradiel, site https://www.harlemjazzclub.es/.",
+      "source": "https://www.openstreetmap.org/node/2457874856",
+      "garde": null
+    },
+    {
+      "id": "lieu-black-box-barcelone",
+      "categorie": "lieu",
+      "nom": "Black Box",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 233 Carrer de la Diputació.",
+      "source": "https://www.openstreetmap.org/node/2498389550",
+      "garde": null
+    },
+    {
+      "id": "lieu-sala-de-fiestas-tango-barcelone",
+      "categorie": "lieu",
+      "nom": "Sala de Fiestas Tango",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 94 Carrer de la Diputació, site https://saladefiestastango.com/.",
+      "source": "https://www.openstreetmap.org/node/2522915521",
+      "garde": null
+    },
+    {
+      "id": "lieu-sutton-club-barcelone",
+      "categorie": "lieu",
+      "nom": "Sutton Club",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 13 Carrer Tuset, site https://www.suttonbarcelona.com/.",
+      "source": "https://www.openstreetmap.org/node/2910255021",
+      "garde": null
+    },
+    {
+      "id": "lieu-downtown-barcelona-barcelone",
+      "categorie": "lieu",
+      "nom": "Downtown Barcelona",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 17 Avinguda del Doctor Marañón, site https://downtownbarcelona.es/.",
+      "source": "https://www.openstreetmap.org/node/2923513235",
+      "garde": null
+    },
+    {
+      "id": "lieu-almo2bar-barcelone",
+      "categorie": "lieu",
+      "nom": "Almo2bar",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 59,61 Carrer de Bruniquer, site https://grupalmodobar.com/almo2bar/.",
+      "source": "https://www.openstreetmap.org/node/3158729112",
+      "garde": null
+    },
+    {
+      "id": "lieu-latin-palace-barcelone",
+      "categorie": "lieu",
+      "nom": "Latin Palace",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 2-4 Carrer de Ramon Trias Fargas.",
+      "source": "https://www.openstreetmap.org/node/3481112677",
+      "garde": null
+    },
+    {
+      "id": "lieu-nueva-epoca-barcelone",
+      "categorie": "lieu",
+      "nom": "Nueva Época",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 770 Gran Via de les Corts Catalanes.",
+      "source": "https://www.openstreetmap.org/node/3626838286",
+      "garde": null
+    },
+    {
+      "id": "lieu-otto-zutz-barcelone",
+      "categorie": "lieu",
+      "nom": "Otto Zutz",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 15 Carrer de Lincoln.",
+      "source": "https://www.openstreetmap.org/node/3631295923",
+      "garde": null
+    },
+    {
+      "id": "lieu-museum-barcelone",
+      "categorie": "lieu",
+      "nom": "Museum",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 178 Carrer de Sepúlveda.",
+      "source": "https://www.openstreetmap.org/node/3892711667",
+      "garde": null
+    },
+    {
+      "id": "lieu-safari-disco-club-barcelone",
+      "categorie": "lieu",
+      "nom": "Safari Disco Club",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 141-157 Carrer de Tarragona, site http://www.safaridiscoclub.com.",
+      "source": "https://www.openstreetmap.org/node/3961122030",
+      "garde": null
+    },
+    {
+      "id": "lieu-undeadarkclub-barcelone",
+      "categorie": "lieu",
+      "nom": "Undeadarkclub",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4712026039",
+      "garde": null
+    },
+    {
+      "id": "lieu-rainbow-dragon-barcelone",
+      "categorie": "lieu",
+      "nom": "Rainbow Dragon",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4773217122",
+      "garde": null
+    },
+    {
+      "id": "lieu-open-mind-barcelone",
+      "categorie": "lieu",
+      "nom": "Open Mind",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.openmindbcn.com/.",
+      "source": "https://www.openstreetmap.org/node/4958833022",
+      "garde": null
+    },
+    {
+      "id": "lieu-night-barcelona-barcelone",
+      "categorie": "lieu",
+      "nom": "Night Barcelona",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 161 Carrer de la Diputació, site https://www.nightbarcelona.net/.",
+      "source": "https://www.openstreetmap.org/node/4958833624",
+      "garde": null
+    },
+    {
+      "id": "lieu-berlin-dark-barcelone",
+      "categorie": "lieu",
+      "nom": "Berlin Dark",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 18 Passatge de Prunera, site https://www.berlindark.com/.",
+      "source": "https://www.openstreetmap.org/node/4958849921",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-black-room-barcelone",
+      "categorie": "lieu",
+      "nom": "The Black Room",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 4 Rambla de Catalunya.",
+      "source": "https://www.openstreetmap.org/node/4958889874",
+      "garde": null
+    },
+    {
+      "id": "lieu-continental-barcelone",
+      "categorie": "lieu",
+      "nom": "Continental",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 30-32 Carrer de la Providència.",
+      "source": "https://www.openstreetmap.org/node/5052323721",
+      "garde": null
+    },
+    {
+      "id": "lieu-caribe-caliente-barcelone",
+      "categorie": "lieu",
+      "nom": "Caribe Caliente",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5206544217",
+      "garde": null
+    },
+    {
+      "id": "lieu-zahara-cocktail-club-barcelone",
+      "categorie": "lieu",
+      "nom": "Zahara Cocktail Club",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5539845612",
+      "garde": null
+    },
+    {
+      "id": "lieu-razzmatazz-sales-2-3-barcelone",
+      "categorie": "lieu",
+      "nom": "Razzmatazz sales 2 & 3",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5554720357",
+      "garde": null
+    },
+    {
+      "id": "lieu-r33-barcelone",
+      "categorie": "lieu",
+      "nom": "R33",
+      "ville": "Barcelone",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, La Rambla, el Raval.",
+      "source": "https://www.openstreetmap.org/node/5663248080",
+      "garde": null
+    },
+    {
+      "id": "lieu-europa-latina-madrid",
+      "categorie": "lieu",
+      "nom": "Europa Latina",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/170992752",
+      "garde": null
+    },
+    {
+      "id": "lieu-joy-eslava-madrid",
+      "categorie": "lieu",
+      "nom": "Joy Eslava",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/178821203",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-ventura-madrid",
+      "categorie": "lieu",
+      "nom": "La Ventura",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/244766778",
+      "garde": null
+    },
+    {
+      "id": "lieu-liberty-madrid",
+      "categorie": "lieu",
+      "nom": "Liberty",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 31 Calle de Juan Bravo.",
+      "source": "https://www.openstreetmap.org/node/327475934",
+      "garde": null
+    },
+    {
+      "id": "lieu-disco-bar-noche-madrid",
+      "categorie": "lieu",
+      "nom": "Disco Bar Noche",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1634750452",
+      "garde": null
+    },
+    {
+      "id": "lieu-sala-copernico-madrid",
+      "categorie": "lieu",
+      "nom": "Sala Copérnico",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 67 Calle de Fernández de los Ríos, site https://salacopernico.es/.",
+      "source": "https://www.openstreetmap.org/node/1669117677",
+      "garde": null
+    },
+    {
+      "id": "lieu-obenque-madrid",
+      "categorie": "lieu",
+      "nom": "Obenque",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1772855220",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-gata-parda-madrid",
+      "categorie": "lieu",
+      "nom": "La Gata Parda",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2043757306",
+      "garde": null
+    },
+    {
+      "id": "lieu-elanuet-madrid",
+      "categorie": "lieu",
+      "nom": "Elanuet",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2086574286",
+      "garde": null
+    },
+    {
+      "id": "lieu-enjoy-rio-madrid",
+      "categorie": "lieu",
+      "nom": "Enjoy Río",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site http://www.enjoyrio.es/.",
+      "source": "https://www.openstreetmap.org/node/2135090297",
+      "garde": null
+    },
+    {
+      "id": "lieu-palmira-madrid",
+      "categorie": "lieu",
+      "nom": "Palmira",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2156454470",
+      "garde": null
+    },
+    {
+      "id": "lieu-maruja-madrid",
+      "categorie": "lieu",
+      "nom": "Maruja",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2475475924",
+      "garde": null
+    },
+    {
+      "id": "lieu-la-reina-madrid",
+      "categorie": "lieu",
+      "nom": "La Reina",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2514527320",
+      "garde": null
+    },
+    {
+      "id": "lieu-sala-tam-madrid",
+      "categorie": "lieu",
+      "nom": "Sala Tam",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 13 Paseo de los Olmos.",
+      "source": "https://www.openstreetmap.org/node/2524811546",
+      "garde": null
+    },
+    {
+      "id": "lieu-azucar-madrid",
+      "categorie": "lieu",
+      "nom": "Azucar",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 107 Calle de Atocha.",
+      "source": "https://www.openstreetmap.org/node/2546794623",
+      "garde": null
+    },
+    {
+      "id": "lieu-juglar-madrid",
+      "categorie": "lieu",
+      "nom": "Juglar",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 37 Calle de Lavapiés, site https://salajuglar.com/.",
+      "source": "https://www.openstreetmap.org/node/2556170940",
+      "garde": null
+    },
+    {
+      "id": "lieu-malaba-club-madrid",
+      "categorie": "lieu",
+      "nom": "Malaba Club",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 32 Calle Cardenal Cisneros, site https://malabaclub.com/.",
+      "source": "https://www.openstreetmap.org/node/2582170768",
+      "garde": null
+    },
+    {
+      "id": "lieu-sala-clamores-madrid",
+      "categorie": "lieu",
+      "nom": "Sala Clamores",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 14 Calle de Alburquerque, site https://www.salaclamores.com/.",
+      "source": "https://www.openstreetmap.org/node/2584027177",
+      "garde": null
+    },
+    {
+      "id": "lieu-barco-madrid",
+      "categorie": "lieu",
+      "nom": "BarCo",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 34 Calle del Barco, site https://www.barcobar.com/.",
+      "source": "https://www.openstreetmap.org/node/2626895117",
+      "garde": null
+    },
+    {
+      "id": "lieu-fuego-fuego-madrid",
+      "categorie": "lieu",
+      "nom": "Fuego Fuego",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2631189372",
+      "garde": null
+    },
+    {
+      "id": "lieu-el-intruso-madrid",
+      "categorie": "lieu",
+      "nom": "El Intruso",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 3 Calle de Augusto Figueroa, site https://www.intrusobar.com/.",
+      "source": "https://www.openstreetmap.org/node/2639591612",
+      "garde": null
+    },
+    {
+      "id": "lieu-el-junco-madrid",
+      "categorie": "lieu",
+      "nom": "El Junco",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 10 Plaza de Santa Bárbara, site https://www.eljunco.com/.",
+      "source": "https://www.openstreetmap.org/node/2661141667",
+      "garde": null
+    },
+    {
+      "id": "lieu-gabana-madrid",
+      "categorie": "lieu",
+      "nom": "Gabana",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 39 Calle de María de Molina, site https://www.gabana.es/.",
+      "source": "https://www.openstreetmap.org/node/2664863059",
+      "garde": null
+    },
+    {
+      "id": "lieu-que-guay-madrid",
+      "categorie": "lieu",
+      "nom": "Que Guay",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 33 Calle de Amaniel.",
+      "source": "https://www.openstreetmap.org/node/2671114636",
+      "garde": null
+    },
+    {
+      "id": "lieu-golden-madrid",
+      "categorie": "lieu",
+      "nom": "Golden",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 11 Plaza de los Mostenses.",
+      "source": "https://www.openstreetmap.org/node/2678581206",
+      "garde": null
+    },
+    {
+      "id": "lieu-cafe-populart-madrid",
+      "categorie": "lieu",
+      "nom": "Café Populart",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 22 Calle de las Huertas, site https://www.populart.es/.",
+      "source": "https://www.openstreetmap.org/node/2683390842",
+      "garde": null
+    },
+    {
+      "id": "lieu-sala-vesta-madrid",
+      "categorie": "lieu",
+      "nom": "Sala Vesta",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 29 Calle del Barquillo, site https://salavesta.com.",
+      "source": "https://www.openstreetmap.org/node/2688163583",
+      "garde": null
+    },
+    {
+      "id": "lieu-long-play-madrid",
+      "categorie": "lieu",
+      "nom": "Long Play",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2689502098",
+      "garde": null
+    },
+    {
+      "id": "lieu-marta-carino-madrid",
+      "categorie": "lieu",
+      "nom": "Marta, cariño!",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 4 Calle de Silva.",
+      "source": "https://www.openstreetmap.org/node/2694452206",
+      "garde": null
+    },
+    {
+      "id": "lieu-velvet-madrid",
+      "categorie": "lieu",
+      "nom": "Velvet",
+      "ville": "Madrid",
+      "pays": "ES",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 6 Calle de Jacometrezo, site https://www.velvetdisco.es/.",
+      "source": "https://www.openstreetmap.org/node/2696236496",
+      "garde": null
+    },
+    {
+      "id": "lieu-tokyo",
+      "categorie": "lieu",
+      "nom": "おんがくのじかん",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 4.",
+      "source": "https://www.openstreetmap.org/node/742346333",
+      "garde": null
+    },
+    {
+      "id": "lieu-moonstep-tokyo",
+      "categorie": "lieu",
+      "nom": "中野MOONSTEP",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 16, site https://nakano-dynamite.com/moonstep/.",
+      "source": "https://www.openstreetmap.org/node/1185877274",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-costa-der-sol-tokyo",
+      "categorie": "lieu",
+      "nom": "CLUB COSTA DER SOL",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1657336556",
+      "garde": null
+    },
+    {
+      "id": "lieu-the-annex-tokyo",
+      "categorie": "lieu",
+      "nom": "アネックス (The Annex)",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1965109838",
+      "garde": null
+    },
+    {
+      "id": "lieu-arty-farty-tokyo",
+      "categorie": "lieu",
+      "nom": "アーティ・ファーティ (ARTY FARTY)",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1965109867",
+      "garde": null
+    },
+    {
+      "id": "lieu-gc-tokyo",
+      "categorie": "lieu",
+      "nom": "GC",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/1982877282",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-axxcis-shinjuku-samurai-museum-tokyo",
+      "categorie": "lieu",
+      "nom": "club axxcis SHINJUKU - Samurai Museum",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 3, site https://www.axxcis.net/shinjuku/index.html.",
+      "source": "https://www.openstreetmap.org/node/2067993325",
+      "garde": null
+    },
+    {
+      "id": "lieu-lime-light-tokyo",
+      "categorie": "lieu",
+      "nom": "LIME LIGHT",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/2068066444",
+      "garde": null
+    },
+    {
+      "id": "lieu-duo-music-exchange-tokyo",
+      "categorie": "lieu",
+      "nom": "duo MUSIC EXCHANGE",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 8, site https://www.duomusicexchange.com/index.html.",
+      "source": "https://www.openstreetmap.org/node/2214619702",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-harlem-tokyo",
+      "categorie": "lieu",
+      "nom": "Club Harlem",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://www.harlem.co.jp/.",
+      "source": "https://www.openstreetmap.org/node/2246176829",
+      "garde": null
+    },
+    {
+      "id": "lieu-ruby-room-tokyo",
+      "categorie": "lieu",
+      "nom": "Ruby Room",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 17, site https://rubyroomtokyo.com.",
+      "source": "https://www.openstreetmap.org/node/2246253004",
+      "garde": null
+    },
+    {
+      "id": "lieu-ele-tokyo-tokyo",
+      "categorie": "lieu",
+      "nom": "ELE TOKYO",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 5, site http://www.eletokyo.com/.",
+      "source": "https://www.openstreetmap.org/node/2628346254",
+      "garde": null
+    },
+    {
+      "id": "lieu-jazz-bird-tokyo",
+      "categorie": "lieu",
+      "nom": "Jazz Bird",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://jazzbird.jp/.",
+      "source": "https://www.openstreetmap.org/node/2987623134",
+      "garde": null
+    },
+    {
+      "id": "lieu-high-tokyo",
+      "categorie": "lieu",
+      "nom": "高円寺HIGH",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/3099853803",
+      "garde": null
+    },
+    {
+      "id": "lieu-mogra-tokyo",
+      "categorie": "lieu",
+      "nom": "MOGRA",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://club-mogra.jp/.",
+      "source": "https://www.openstreetmap.org/node/4467166190",
+      "garde": null
+    },
+    {
+      "id": "lieu-gaspanic-tokyo",
+      "categorie": "lieu",
+      "nom": "Gaspanic",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4761166923",
+      "garde": null
+    },
+    {
+      "id": "lieu-odeon-tokyo-tokyo",
+      "categorie": "lieu",
+      "nom": "Odeon Tokyo",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/4761168726",
+      "garde": null
+    },
+    {
+      "id": "lieu-ambition-tokyo",
+      "categorie": "lieu",
+      "nom": "AMBITION",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5001731046",
+      "garde": null
+    },
+    {
+      "id": "lieu-spotify-o-west-tokyo",
+      "categorie": "lieu",
+      "nom": "Spotify O-WEST",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5010999142",
+      "garde": null
+    },
+    {
+      "id": "lieu-sawasdee-tokyo",
+      "categorie": "lieu",
+      "nom": "SAWASDEE",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5011374360",
+      "garde": null
+    },
+    {
+      "id": "lieu-reve-tokyo",
+      "categorie": "lieu",
+      "nom": "REVE",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5041243075",
+      "garde": null
+    },
+    {
+      "id": "lieu-qui-tokyo",
+      "categorie": "lieu",
+      "nom": "ライブスペースQui",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5042263447",
+      "garde": null
+    },
+    {
+      "id": "lieu-koara-tokyo",
+      "categorie": "lieu",
+      "nom": "Koara",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, 15, site http://www.koara-tokyo.com.",
+      "source": "https://www.openstreetmap.org/node/5044923323",
+      "garde": null
+    },
+    {
+      "id": "lieu-tk-nightclub-shibuya-tokyo",
+      "categorie": "lieu",
+      "nom": "TK NIGHTCLUB SHIBUYA",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap, site https://tk-nightclub.com.",
+      "source": "https://www.openstreetmap.org/node/5066862922",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-abyss-tokyo",
+      "categorie": "lieu",
+      "nom": "Club Abyss",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5143253077",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-juliet-tokyo",
+      "categorie": "lieu",
+      "nom": "Club Juliet",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5143253078",
+      "garde": null
+    },
+    {
+      "id": "lieu-dino-tokyo",
+      "categorie": "lieu",
+      "nom": "DINO",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5143253079",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-gold-gate-tokyo",
+      "categorie": "lieu",
+      "nom": "Club Gold Gate",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5143253082",
+      "garde": null
+    },
+    {
+      "id": "lieu-feria-tokyo",
+      "categorie": "lieu",
+      "nom": "Feria",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5174668722",
+      "garde": null
+    },
+    {
+      "id": "lieu-white-horse-tokyo",
+      "categorie": "lieu",
+      "nom": "White Horse",
+      "ville": "Tokyo",
+      "pays": "JP",
+      "pourquoi": "Boîte de nuit ou salle sur OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/node/5235891714",
+      "garde": null
+    }
+  ]
+}
