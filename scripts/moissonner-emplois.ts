@@ -54,8 +54,11 @@ const CODES_CNP = ['52119', '52113', '64301'];
 /* LES VILLES (13 decembre 2026). Mika : « cherche automatiquement [...] pour
    les villes ». Montreal a toute la liste sur deux pages ; les autres villes
    de SONAA au Canada ont les mots qui ramenent le plus, sur une page. Au
-   rythme de cinq secondes et demie par page, la passe dure une dizaine de
+   rythme mesure (onze secondes par page), la passe dure une vingtaine de
    minutes. Hors du Canada, aucune source gratuite et permise : rien. */
+const MOTS_PAGE_DEUX = ['barman', 'barmaid'];
+/* Une page met une dizaine de secondes, pause comprise : environ 110 pages,
+   une vingtaine de minutes. */
 const MOTS_VILLES = ['stagehand', 'technicien son', 'sound technician', 'lighting technician', 'bartender', 'barman', 'event', 'festival'];
 
 export function adressesGuichet(): string[] {
@@ -66,11 +69,13 @@ export function adressesGuichet(): string[] {
     /* Tout le Quebec, comme depuis le 8 decembre. */
     ...MOTS.map((m) => `${base}?searchstring=${encodeURIComponent(m)}&fprov=QC&sort=D`),
     ...CODES_CNP.map((c) => `${base}?fn21=${c}&fprov=QC&sort=D`),
-    /* Montreal, deux pages. */
-    ...[1, 2].flatMap((page) => [
-      ...MOTS.map((m) => `${base}?searchstring=${encodeURIComponent(m)}${lieu(montreal.recherche)}&sort=D&page=${page}`),
-      ...CODES_CNP.map((c) => `${base}?fn21=${c}${lieu(montreal.recherche)}&sort=D&page=${page}`),
-    ]),
+    /* Montreal : toute la liste, et une deuxieme page pour les seules
+       recherches qui remplissent la premiere (mesure du 13 decembre : bar et
+       code 64301 ; les autres rendent moins de vingt-cinq offres). */
+    ...MOTS.map((m) => `${base}?searchstring=${encodeURIComponent(m)}${lieu(montreal.recherche)}&sort=D`),
+    ...CODES_CNP.map((c) => `${base}?fn21=${c}${lieu(montreal.recherche)}&sort=D`),
+    ...MOTS_PAGE_DEUX.map((m) => `${base}?searchstring=${encodeURIComponent(m)}${lieu(montreal.recherche)}&sort=D&page=2`),
+    `${base}?fn21=64301${lieu(montreal.recherche)}&sort=D&page=2`,
     /* Les autres villes de SONAA au Canada. */
     ...VILLES_MOISSON.slice(1).flatMap((v) => [
       ...MOTS_VILLES.map((m) => `${base}?searchstring=${encodeURIComponent(m)}${lieu(v.recherche)}&sort=D`),

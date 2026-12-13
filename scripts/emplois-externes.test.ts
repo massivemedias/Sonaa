@@ -112,7 +112,7 @@ describe('emplois externes', () => {
     expect(a.some((u) => u.includes('fprov=QC'))).toBe(true);
     expect(a.some((u) => u.includes('locationstring=Montr%C3%A9al') && u.includes('page=2'))).toBe(true);
     expect(a.some((u) => u.includes('locationstring=Toronto'))).toBe(true);
-    /* Cinq secondes et demie par page : la passe doit tenir dans le delai du workflow. */
-    expect(a.length * 5.5).toBeLessThan(25 * 60);
+    /* Onze secondes par page, mesure du 13 decembre : la passe doit tenir dans le delai du workflow (35 min). */
+    expect(a.length * 11).toBeLessThan(28 * 60);
   });
 });

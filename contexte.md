@@ -398,11 +398,12 @@ chaque fiche club/salle.
 - `.github/workflows/emplois.yml` toutes les six heures (1 h 37, 7 h 37, 13 h 37, 19 h 37 UTC), écrit sur
   `main` et republie. Case « Offres d'emploi (Québec) » dans le Refresh de l'admin (Worker à redéployer ;
   d'ici là, la case Calendrier lance aussi la moisson).
-- 13 déc 2026 : moisson par ville. Tout le Québec, Montréal en détail (deux pages, avec Laval,
-  Longueuil, etc.), et les sept autres villes de SONAA au Canada (`VILLES_MOISSON` dans
+- 13 déc 2026 : moisson par ville. Tout le Québec, Montréal en détail (avec Laval, Longueuil,
+  etc.), et les sept autres villes de SONAA au Canada (`VILLES_MOISSON` dans
   `scripts/lib/emplois-externes.ts`). Chaque offre porte `province` et `villeSonaa`. La page ne
-  montre encore que le Québec ; le reste attend l'ouverture des autres villes. Passe d'environ
-  12 minutes (5,5 s par page), délai du workflow porté à 35 minutes.
+  montre encore que le Québec ; le reste attend l'ouverture des autres villes. Première passe
+  (13 déc) : 90 offres retenues, dont 6 à Montréal et 7 ailleurs au Québec ; le Guichet-Emplois
+  a peu d'offres de scène. Environ 118 pages à 11 s, une vingtaine de minutes, délai porté à 35.
 - 13 déc 2026 : menu Emplois (barre, hamburger, menu du compte, onglet du profil) seulement si la
   ville du calendrier est Montréal ou inconnue (`src/lib/emplois-ville.ts`). La page reste
   ouverte par son lien.
