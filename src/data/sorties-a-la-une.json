@@ -1,5 +1,5 @@
 {
- "labels": 2523,
+ "labels": 2526,
  "sorties": [
   {
    "titre": "All Ages",
@@ -42,12 +42,12 @@
    "slug": "zyx-records"
   },
   {
-   "titre": "Dirt Box",
-   "artiste": "Pig",
+   "titre": "Private Firmament / Lifelight",
+   "artiste": "Rotersand",
    "annee": 2026,
-   "image": "https://i.discogs.com/x-b1j9wxhWNoGJzdIuBYaoTnPauCrt-PXCXeLJFJjGE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDc5/NjA3LTE3OTUxMDA2/NzgtMzIxNi5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39079607",
-   "format": "9xFile, FLAC, EP, 24-",
+   "image": "https://i.discogs.com/EiyVUMFHqwGPqbJoxUK6qD-211i5jt3h3X7ugS-edNs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDAy/MTE1LTE3OTcwMjkz/NjAtNTM0Mi5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39402115",
+   "format": "4xFile, MP3, Single, 320",
    "label": "Metropolis",
    "slug": "metropolis"
   },
@@ -82,12 +82,12 @@
    "slug": "trax-records"
   },
   {
-   "titre": "Amiga",
-   "artiste": "Franzizca",
+   "titre": "Frenchman",
+   "artiste": "Nina Kraviz",
    "annee": 2026,
-   "image": "https://i.discogs.com/Op5Q7uh1DchqvuZ-Y8PSyh91lqdjkkSYTA6wXGZ1CYQ/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODAx/NTM4LTE3OTQzNDAy/OTItMTQ2OC5wbmc.jpeg",
-   "url": "https://www.discogs.com/release/38801538",
-   "format": "12\", EP",
+   "image": "https://i.discogs.com/46ftt9MvZeDbJb6bMHtdK32YFRkcbQzA2RmQiTWBhCk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDAw/Mzc4LTE3OTcwMTUz/ODctMjY0Ny5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39400378",
+   "format": "File, FLAC, 24-",
    "label": "трип",
    "slug": ""
   },
@@ -112,12 +112,12 @@
    "slug": "underground-resistance"
   },
   {
-   "titre": "Metasymmetry",
-   "artiste": "Dopplereffekt",
-   "annee": 2025,
-   "image": "https://i.discogs.com/LtXI7FkXrURSDsA0cXGiZSsIh1RnaF86kJJwAnRqY1E/rs:fit/g:sm/q:90/h:600/w:591/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1ODc5/MDU5LTE3NjU1NDc1/ODQtODA3OS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/35879059",
-   "format": "12\"",
+   "titre": "Silencio",
+   "artiste": "Moritz von Oswald",
+   "annee": 2026,
+   "image": "https://i.discogs.com/Z3fohHne-syAmgBMDWBa4ojrSW04UO0eKkgyFlK7DYE/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mzk2/ODQ3LTE3OTcwODUw/MTgtMTg3NS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39396847",
+   "format": "Cass, Album",
    "label": "Tresor",
    "slug": "tresor"
   },
