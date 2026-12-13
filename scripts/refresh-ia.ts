@@ -285,7 +285,10 @@ function ecartesAvant(): Set<string> {
 }
 
 async function lieuxParCartes(): Promise<void> {
-  const cle = process.env['GOOGLE_PLACES_API_KEY'] ?? '';
+  const brute = (process.env['GOOGLE_PLACES_API_KEY'] ?? '').trim();
+  /* Une cle Google tient sur une ligne, sans espace. */
+  const cle = /^[A-Za-z0-9_-]{20,100}$/.test(brute) ? brute : '';
+  if (brute && !cle) console.log('GOOGLE_PLACES_API_KEY mal formee : Google coupe.');
   rapport.push('## Lieux trouvés sur les cartes', '', `Sources : OpenStreetMap${cle ? ' et Google Places' : ' (Google Places coupé : secret GOOGLE_PLACES_API_KEY absent)'}.`, '');
   const ecartes = ecartesAvant();
   const connus = TOUS_LIEUX_ET_FESTIVALS.filter((l) => l.type === 'club');
@@ -302,7 +305,10 @@ async function lieuxParCartes(): Promise<void> {
       try {
         for (const recherche of RECHERCHES_GOOGLE) trouves.push(...(await lieuxGoogle(cle, v.nom.en, v.latitude, v.longitude, recherche)));
       } catch (e) {
-        erreurs.push(`Google : ${e instanceof Error ? e.message : String(e)}`);
+        /* JAMAIS LE TEXTE BRUT : une cle mal collee se retrouverait dans le
+           rapport public (13 decembre 2026). */
+        const m = e instanceof Error ? e.message : String(e);
+        erreurs.push(`Google : ${/header/i.test(m) ? 'clé GOOGLE_PLACES_API_KEY invalide' : m.slice(0, 120)}`);
       }
     }
     const neufs = nouveauxLieux(trouves, connus)
