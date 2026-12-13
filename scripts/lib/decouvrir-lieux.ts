@@ -101,6 +101,9 @@ export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_0
   /* LE SERVEUR PRINCIPAL REND SOUVENT 502 OU 429 (test du 13 decembre 2026 :
      7 villes sur 20) : trois serveurs, deux essais chacun, avec une pause. */
   let r: Response | null = null;
+  let json: {
+    elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[];
+  } | null = null;
   const erreurs: string[] = [];
   for (const serveur of SERVEURS_OVERPASS) {
     for (let essai = 0; essai < 2 && !r; essai += 1) {
@@ -111,8 +114,15 @@ export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_0
           body: `data=${encodeURIComponent(q)}`,
           signal: AbortSignal.timeout(90_000),
         });
-        /* Un serveur surcharge repond parfois 200 avec une erreur en XML. */
-        if (rep.ok && (rep.headers.get('content-type') ?? '').includes('json')) r = rep;
+        /* Un serveur surcharge repond parfois 200 avec une erreur en XML, et
+           les miroirs n'annoncent pas toujours du JSON : on essaie de le lire. */
+        const texte = rep.ok ? await rep.text() : '';
+        try {
+          if (rep.ok) json = JSON.parse(texte) as typeof json;
+        } catch {
+          /* pas du JSON */
+        }
+        if (json) r = rep;
         else erreurs.push(`${new URL(serveur).host} ${rep.status}`);
       } catch (e) {
         erreurs.push(`${new URL(serveur).host} ${e instanceof Error ? e.message : String(e)}`);
@@ -121,11 +131,9 @@ export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_0
     }
     if (r) break;
   }
-  if (!r) throw new Error(`Overpass : ${erreurs.join(', ')}`);
-  const json = (await r.json()) as {
-    elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[];
-  };
-  return json.elements.flatMap((e) => {
+  const lu = json as { elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[] } | null;
+  if (!r || !lu) throw new Error(`Overpass : ${erreurs.join(', ')}`);
+  return lu.elements.flatMap((e) => {
     const t = e.tags ?? {};
     const lat = e.lat ?? e.center?.lat;
     const lon = e.lon ?? e.center?.lon;
