@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleDeNom, dejaConnu, nouveauxLieux, type LieuCarte } from './lib/decouvrir-lieux.ts';
+import { cleDeNom, dejaConnu, estUnLieu, nouveauxLieux, type LieuCarte } from './lib/decouvrir-lieux.ts';
 
 const lieu = (nom: string, latitude: number, longitude: number, avis = 0, origine: 'google' | 'osm' = 'google'): LieuCarte => ({
   nom, latitude, longitude, adresse: null, site: null, avis, source: 'https://exemple.ca', origine,
@@ -21,5 +21,10 @@ describe('decouverte des lieux', () => {
       [],
     );
     expect(r.map((l) => l.nom)).toEqual(['Autre', 'Club Electric Avenue']);
+  });
+  it('ecarte les noms generiques et les karaokes', () => {
+    expect(estUnLieu('Boîte de nuit')).toBe(false);
+    expect(estUnLieu('Le Mic Karaoke Lounge')).toBe(false);
+    expect(estUnLieu('Turbo Haüs')).toBe(true);
   });
 });

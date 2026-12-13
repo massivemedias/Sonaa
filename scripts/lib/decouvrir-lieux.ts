@@ -71,11 +71,17 @@ export function dejaConnu(lieu: LieuCarte, connus: readonly LieuConnu[]): boolea
 
 /** Fusionne Google et OSM (un meme lieu vu deux fois garde la fiche Google),
     retire ce que l'atlas connait, trie par avis. */
+/* CE QUI N'EST PAS UN LIEU A SOIREES : noms generiques, karaokes, clubs de
+   danseuses, tournees de bars, evenements ponctuels (releve de Montreal,
+   13 decembre 2026). */
+const PAS_UN_LIEU = /^(boite de nuit|boîte de nuit|night ?club|club|bar|disco)$|karaok|pub crawl|bar crawl|festival|new year|nouvel an|studio rental|strip|danseuses|gentlemen|cabaret erotique|escort/i;
+export const estUnLieu = (nom: string): boolean => !PAS_UN_LIEU.test(nom.trim());
+
 export function nouveauxLieux(trouves: readonly LieuCarte[], connus: readonly LieuConnu[]): LieuCarte[] {
   const retenus: LieuCarte[] = [];
   const tries = [...trouves].sort((a, b) => (a.origine === b.origine ? b.avis - a.avis : a.origine === 'google' ? -1 : 1));
   for (const l of tries) {
-    if (!l.nom.trim() || dejaConnu(l, connus)) continue;
+    if (!l.nom.trim() || !estUnLieu(l.nom) || dejaConnu(l, connus)) continue;
     if (dejaConnu(l, retenus)) continue;
     retenus.push(l);
   }
@@ -192,6 +198,7 @@ export async function lieuxGoogle(cle: string, ville: string, latitude: number, 
       if (!p.displayName?.text || !p.location || p.businessStatus === 'CLOSED_PERMANENTLY') continue;
       /* Sans type impose, on ecarte ce qui n'est ni club, ni bar, ni salle. */
       const types = p.types ?? [];
+      if (types.some((t) => /adult_entertainment|karaoke|strip_club/.test(t))) continue;
       if (!recherche.type && !types.some((t) => /night_club|bar|event_venue|concert_hall|live_music|dance_hall|performing_arts/.test(t))) continue;
       /* La recherche deborde : on ne garde que le rayon de la ville. */
       if (distance(p.location, { latitude, longitude }) > 25_000) continue;

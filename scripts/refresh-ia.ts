@@ -291,7 +291,8 @@ async function lieuxParCartes(): Promise<void> {
   if (brute && !cle) console.log('GOOGLE_PLACES_API_KEY mal formee : Google coupe.');
   rapport.push('## Lieux trouvés sur les cartes', '', `Sources : OpenStreetMap${cle ? ' et Google Places' : ' (Google Places coupé : secret GOOGLE_PLACES_API_KEY absent)'}.`, '');
   const ecartes = ecartesAvant();
-  const connus = TOUS_LIEUX_ET_FESTIVALS.filter((l) => l.type === 'club');
+  /* Les festivals aussi : Igloofest sortait comme boite de nuit. */
+  const connus = TOUS_LIEUX_ET_FESTIVALS;
   let total = 0;
   for (const v of VILLES_CLUBS) {
     const trouves: LieuCarte[] = [];
