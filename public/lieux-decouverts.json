@@ -244,17 +244,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-club-list-amsterdam-amsterdam-nl",
-   "nom": "Club List Amsterdam",
-   "villeSlug": "amsterdam-nl",
-   "latitude": 52.36481,
-   "longitude": 4.88234,
-   "adresse": "Korte Leidsedwarsstraat 18, 1017 JC Amsterdam, Netherlands",
-   "source": "https://maps.google.com/?cid=16589337185577151918&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-club-lv-amsterdam-nl",
    "nom": "Club LV",
    "villeSlug": "amsterdam-nl",
@@ -263,17 +252,6 @@
    "adresse": "144 Middenweg",
    "source": "https://www.openstreetmap.org/node/2830230537",
    "origine": "osm",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-club-lv-sex-club-amsterdam-amsterdam-nl",
-   "nom": "Club LV Sex Club Amsterdam",
-   "villeSlug": "amsterdam-nl",
-   "latitude": 52.34796,
-   "longitude": 4.9393,
-   "adresse": "Middenweg 144, 1097 BV Amsterdam, Netherlands",
-   "source": "https://maps.google.com/?cid=9612880705378967824&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-13"
   },
   {
@@ -519,17 +497,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-ibiza-lounge-amsterdam-nightclub-leidseplein-amsterdam-nl",
-   "nom": "Ibiza Lounge Amsterdam | Nightclub Leidseplein",
-   "villeSlug": "amsterdam-nl",
-   "latitude": 52.36399,
-   "longitude": 4.88378,
-   "adresse": "Korte Leidsedwarsstraat 77, 1017 PW Amsterdam, Netherlands",
-   "source": "https://maps.google.com/?cid=6786389958007093927&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-jantjes-birthday-amsterdam-amsterdam-nl",
    "nom": "Jantjes Birthday Amsterdam",
    "villeSlug": "amsterdam-nl",
@@ -739,17 +706,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-sexclub-golden-key-amsterdam-nl",
-   "nom": "Sexclub Golden Key",
-   "villeSlug": "amsterdam-nl",
-   "latitude": 52.36109,
-   "longitude": 4.86809,
-   "adresse": "Overtoom 294, 1054 JC Amsterdam, Netherlands",
-   "source": "https://maps.google.com/?cid=3322464062839380330&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-sissi-s-amsterdam-amsterdam-nl",
    "nom": "Sissi's Amsterdam",
    "villeSlug": "amsterdam-nl",
@@ -835,17 +791,6 @@
    "adresse": "253B Schipholdijk",
    "source": "https://www.openstreetmap.org/node/7500604006",
    "origine": "osm",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-the-tequila-club-amsterdam-amsterdam-nl",
-   "nom": "The Tequila Club | Amsterdam",
-   "villeSlug": "amsterdam-nl",
-   "latitude": 52.36375,
-   "longitude": 4.88394,
-   "adresse": "Korte Leidsedwarsstraat 28, 1017 RC Amsterdam, Netherlands",
-   "source": "https://maps.google.com/?cid=12095630070527293798&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-13"
   },
   {
@@ -1219,17 +1164,6 @@
    "longitude": 2.1501,
    "adresse": "Carrer de Viladomat, 211, Eixample, 08015 Barcelona, Spain",
    "source": "https://maps.google.com/?cid=4699130237737275422&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-decode-barcelona-bar-musical-discoteca-barcelone-es",
-   "nom": "Decode Barcelona | Bar Musical | Discoteca",
-   "villeSlug": "barcelone-es",
-   "latitude": 41.39015,
-   "longitude": 2.1568,
-   "adresse": "Carrer d'Aribau, 97, Eixample, 08036 Barcelona, Spain",
-   "source": "https://maps.google.com/?cid=16978692551199438835&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -1740,17 +1674,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-marula-cafe-barcelona-barcelone-es",
-   "nom": "Marula Cafè | Barcelona",
-   "villeSlug": "barcelone-es",
-   "latitude": 41.38012,
-   "longitude": 2.17683,
-   "adresse": "Carrer dels Escudellers, 49, Ciutat Vella, 08002 Barcelona, Spain",
-   "source": "https://maps.google.com/?cid=13603168063413114286&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-matinee-barcelona-events-barcelone-es",
    "nom": "Matinée Barcelona Events",
    "villeSlug": "barcelone-es",
@@ -1850,17 +1773,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-nix-barcelona-discoteca-barcelone-es",
-   "nom": "Nix Barcelona | Discoteca",
-   "villeSlug": "barcelone-es",
-   "latitude": 41.38087,
-   "longitude": 2.1546,
-   "adresse": "Carrer de la Diputació, 94, Eixample, 08015 Barcelona, Spain",
-   "source": "https://maps.google.com/?cid=9564052754240099865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-nom-barcelona-barcelone-es",
    "nom": "Nom Barcelona",
    "villeSlug": "barcelone-es",
@@ -1923,17 +1835,6 @@
    "longitude": 2.1473,
    "adresse": "Carrer de Provença, 43, Eixample, 08029 Barcelona, Spain",
    "source": "https://maps.google.com/?cid=11734809573949231431&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-petardissimo-un-tardeo-alla-italiana-en-barcelona-barcelone-es",
-   "nom": "PETARDÍSSIMO | Un tardeo alla italiana en Barcelona",
-   "villeSlug": "barcelone-es",
-   "latitude": 41.38962,
-   "longitude": 2.17395,
-   "adresse": "Rda. de Sant Pere, 21, Eixample, 08010 Barcelona, Spain",
-   "source": "https://maps.google.com/?cid=15034535121558423605&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -2012,17 +1913,6 @@
    "adresse": "94 Carrer de la Diputació",
    "source": "https://www.openstreetmap.org/node/2522915521",
    "origine": "osm",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-sala-mambo-jambo-discoteca-barcelona-barcelone-es",
-   "nom": "Sala Mambo Jambo | Discoteca Barcelona",
-   "villeSlug": "barcelone-es",
-   "latitude": 41.40921,
-   "longitude": 2.16099,
-   "adresse": "Carrer de Ca l'Alegre de Dalt, 55, Gràcia, 08024 Barcelona, Spain",
-   "source": "https://maps.google.com/?cid=253395422787332703&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-13"
   },
   {
@@ -3852,17 +3742,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-teledisko-blau-holzmarkt-berlin-de",
-   "nom": "teledisko Blau | Holzmarkt",
-   "villeSlug": "berlin-de",
-   "latitude": 52.51122,
-   "longitude": 13.42686,
-   "adresse": "Holzmarktstraße 25, 10243 Berlin, Germany",
-   "source": "https://maps.google.com/?cid=373347403026000293&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-teledisko-green-berlin-de",
    "nom": "teledisko green",
    "villeSlug": "berlin-de",
@@ -3870,17 +3749,6 @@
    "longitude": 13.4544,
    "adresse": "Revaler Str. 99, 10245 Berlin-Bezirk Friedrichshain-Kreuzberg, Germany",
    "source": "https://maps.google.com/?cid=5746360826818458686&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-teledisko-white-uber-platz-berlin-de",
-   "nom": "teledisko White | Uber Platz",
-   "villeSlug": "berlin-de",
-   "latitude": 52.50497,
-   "longitude": 13.44218,
-   "adresse": "Uber Platz, 10243 Berlin, Germany",
-   "source": "https://maps.google.com/?cid=15085611459954831769&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -5047,17 +4915,6 @@
    "longitude": -87.63177,
    "adresse": "112 W Grand Ave, Chicago, IL 60654, USA",
    "source": "https://maps.google.com/?cid=4464821069749743978&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-bassline-2239-chicago-chicago-us",
-   "nom": "BASSLINE || 2239 - CHICAGO",
-   "villeSlug": "chicago-us",
-   "latitude": 41.85179,
-   "longitude": -87.6236,
-   "adresse": "2239 S Michigan Ave, Chicago, IL 60616, USA",
-   "source": "https://maps.google.com/?cid=10638987810230677240&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -6492,17 +6349,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-cult-soho-london-londres-gb",
-   "nom": "CULT | Soho, London",
-   "villeSlug": "londres-gb",
-   "latitude": 51.51134,
-   "longitude": -0.13412,
-   "adresse": "17-19 Great Windmill St, London W1D 7JZ, UK",
-   "source": "https://maps.google.com/?cid=11932442701358967668&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-dear-darling-londres-gb",
    "nom": "Dear Darling",
    "villeSlug": "londres-gb",
@@ -7258,17 +7104,6 @@
    "longitude": -0.13496,
    "adresse": "215, 217 Piccadilly, London W1J 9HN, UK",
    "source": "https://maps.google.com/?cid=17993540221401143911&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-rhino-at-the-windmill-soho-london-londres-gb",
-   "nom": "Rhino at the Windmill | Soho, London",
-   "villeSlug": "londres-gb",
-   "latitude": 51.51134,
-   "longitude": -0.13412,
-   "adresse": "17-19 Great Windmill St, London W1D 7JZ, UK",
-   "source": "https://maps.google.com/?cid=18009078690139572825&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -8809,17 +8644,6 @@
    "longitude": -118.33145,
    "adresse": "6510 Santa Monica Blvd, Los Angeles, CA 90038, USA",
    "source": "https://maps.google.com/?cid=3242046348464700109&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-penthouse-lounge-bar-nightclub-losangeles-us",
-   "nom": "Penthouse Lounge & Bar | Nightclub",
-   "villeSlug": "losangeles-us",
-   "latitude": 34.01281,
-   "longitude": -118.15975,
-   "adresse": "1347 S Atlantic Blvd, East Los Angeles, CA 90022, USA",
-   "source": "https://maps.google.com/?cid=14531068983578496012&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -11299,17 +11123,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-fox-the-club-discoteca-chueca-madrid-es",
-   "nom": "Fox The Club | Discoteca Chueca",
-   "villeSlug": "madrid-es",
-   "latitude": 40.42132,
-   "longitude": -3.70026,
-   "adresse": "Calle de Hortaleza, 22, Centro, 28004 Madrid, Spain",
-   "source": "https://maps.google.com/?cid=14108778490997681758&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-fucking-monday-madrid-madrid-es",
    "nom": "Fucking Monday Madrid",
    "villeSlug": "madrid-es",
@@ -11450,17 +11263,6 @@
    "adresse": "21 Calle de Cea Bermúdez",
    "source": "https://www.openstreetmap.org/node/10614982135",
    "origine": "osm",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-istar-discoteca-madrid-madrid-es",
-   "nom": "Ištar | Discoteca Madrid",
-   "villeSlug": "madrid-es",
-   "latitude": 40.42874,
-   "longitude": -3.68756,
-   "adresse": "C. de Serrano, 41, Salamanca, 28001 Madrid, Spain",
-   "source": "https://maps.google.com/?cid=5460363918247504145&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-13"
   },
   {
@@ -11735,17 +11537,6 @@
    "longitude": -3.76213,
    "adresse": "C. de Seseña, 32, Latina, 28024 Madrid, Spain",
    "source": "https://maps.google.com/?cid=4772930765236659975&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-liberty-supper-club-night-club-madrid-madrid-es",
-   "nom": "Liberty Supper Club | Night Club Madrid",
-   "villeSlug": "madrid-es",
-   "latitude": 40.4328,
-   "longitude": -3.67883,
-   "adresse": "Calle de Juan Bravo, 31, Salamanca, 28006 Madrid, Spain",
-   "source": "https://maps.google.com/?cid=10691801554276517803&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -12245,17 +12036,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-rubicon-discoteca-madrid-madrid-es",
-   "nom": "Rubicon | Discoteca Madrid",
-   "villeSlug": "madrid-es",
-   "latitude": 40.42251,
-   "longitude": -3.68984,
-   "adresse": "C. del Cid, 7, Salamanca, 28001 Madrid, Spain",
-   "source": "https://maps.google.com/?cid=16714985577480995687&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-sala-but-madrid-es",
    "nom": "Sala But",
    "villeSlug": "madrid-es",
@@ -12575,17 +12355,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-tardeo-madrid-el-tardeo-indie-hits-madrid-es",
-   "nom": "Tardeo Madrid | El Tardeo Indie & Hits",
-   "villeSlug": "madrid-es",
-   "latitude": 40.4173,
-   "longitude": -3.69833,
-   "adresse": "C. de Cedaceros, 7, Centro, Centro, 28014 Madrid, Spain",
-   "source": "https://maps.google.com/?cid=3641021046467725007&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-tc-castellana-madrid-es",
    "nom": "TC Castellana",
    "villeSlug": "madrid-es",
@@ -12795,17 +12564,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-victoria-night-club-madrid-madrid-es",
-   "nom": "Victoria | Night Club Madrid",
-   "villeSlug": "madrid-es",
-   "latitude": 40.42905,
-   "longitude": -3.68734,
-   "adresse": "C. de Serrano, 43, Salamanca, 28001 Madrid, Spain",
-   "source": "https://maps.google.com/?cid=15669348296524583391&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-x-private-club-madrid-es",
    "nom": "X Private Club",
    "villeSlug": "madrid-es",
@@ -12967,17 +12725,6 @@
    "longitude": 5.37385,
    "adresse": "23 Rue Saint-Saëns, 13001 Marseille, France",
    "source": "https://maps.google.com/?cid=13045406209945688773&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-chill-coooooocktail-bar-marseille-marseille-fr",
-   "nom": "Chill | Coooooocktail Bar | Marseille",
-   "villeSlug": "marseille-fr",
-   "latitude": 43.29227,
-   "longitude": 5.37221,
-   "adresse": "35c Cr Honoré d'Estienne d'Orves, 13001 Marseille, France",
-   "source": "https://maps.google.com/?cid=18317607230519958721&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -21452,17 +21199,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-espaco-vergueiro-casa-noturna-entretenimento-adulto-saopaulo-br",
-   "nom": "Espaço Vergueiro | Casa Noturna | Entretenimento Adulto",
-   "villeSlug": "saopaulo-br",
-   "latitude": -23.56347,
-   "longitude": -46.63924,
-   "adresse": "Rua Vergueiro, 170 - Liberdade, São Paulo - SP, 01504-001, Brazil",
-   "source": "https://maps.google.com/?cid=2722632151792878457&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-espaco-win-saopaulo-br",
    "nom": "Espaço Win",
    "villeSlug": "saopaulo-br",
@@ -23377,28 +23113,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-ibex-tokyo-hip-hop-reggae-afro-night-club-tokyo-jp",
-   "nom": "IBEX TOKYO | Hip-hop, Reggae, Afro Night Club",
-   "villeSlug": "tokyo-jp",
-   "latitude": 35.66308,
-   "longitude": 139.73316,
-   "adresse": "21 Taimei Bldg., 5F, 3-chōme-11-6 Roppongi, Minato City, Tokyo 106-0032, Japan",
-   "source": "https://maps.google.com/?cid=13669792935971226690&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-ibiza55-luxury-gentleman-s-club-tokyo-jp",
-   "nom": "Ibiza55 | LUXURY GENTLEMAN’S CLUB",
-   "villeSlug": "tokyo-jp",
-   "latitude": 35.69433,
-   "longitude": 139.70262,
-   "adresse": "Kai, Building 1F, 1-chōme-13-11 Kabukichō, Shinjuku City, Tokyo 160-0021, Japan",
-   "source": "https://maps.google.com/?cid=14682553530042384516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-icon-tokyo-jp",
    "nom": "Icon",
    "villeSlug": "tokyo-jp",
@@ -24759,17 +24473,6 @@
    "longitude": -79.38312,
    "adresse": "130 King St W, Toronto, ON M5X 2A2, Canada",
    "source": "https://maps.google.com/?cid=2587947340511232540&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-bovine-sex-club-toronto-ca",
-   "nom": "Bovine Sex Club",
-   "villeSlug": "toronto-ca",
-   "latitude": 43.64764,
-   "longitude": -79.40278,
-   "adresse": "542 Queen St W, Toronto, ON M5V 2B5, Canada",
-   "source": "https://maps.google.com/?cid=6919512097540002008&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
