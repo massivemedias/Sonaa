@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-13T02:14:27.381Z",
+ "fait": "2026-12-13T05:33:31.633Z",
  "offres": [
   {
    "id": "guichet-50916514",
@@ -1108,9 +1108,7 @@
    "expire": "2026-12-16"
   }
  ],
- "sources": {
-  "Guichet-Emplois": 90
- },
+ "sources": {},
  "villes": {
   "vancouver-ca": 12,
   "ON": 16,
@@ -1130,18 +1128,5 @@
   "PE": 1,
   "quebec-ca": 1
  },
- "pannes": [
-  {
-   "source": "guichet:searchstring=technicien%20son&locationstring=Montr%C3%A9al%2C%20QC&sort=D&page=2",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=event&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Winnipeg%2C%20MB&sort=D",
-   "raison": "This operation was aborted"
-  }
- ]
+ "pannes": []
 }
