@@ -83,17 +83,38 @@ export function nouveauxLieux(trouves: readonly LieuCarte[], connus: readonly Li
 }
 
 const AGENT = 'sonaa.ca/decouverte-lieux (+https://sonaa.ca)';
+const SERVEURS_OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+];
 
 /** OpenStreetMap : les boites de nuit et salles de musique a moins de 15 km. */
 export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_000): Promise<LieuCarte[]> {
   const q = `[out:json][timeout:60];(nwr["amenity"~"^(nightclub|music_venue)$"](around:${rayon},${latitude},${longitude}););out center tags;`;
-  const r = await fetch('https://overpass-api.de/api/interpreter', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': AGENT },
-    body: `data=${encodeURIComponent(q)}`,
-    signal: AbortSignal.timeout(90_000),
-  });
-  if (!r.ok) throw new Error(`Overpass ${r.status}`);
+  /* LE SERVEUR PRINCIPAL REND SOUVENT 502 OU 429 (test du 13 decembre 2026 :
+     7 villes sur 20) : trois serveurs, deux essais chacun, avec une pause. */
+  let r: Response | null = null;
+  const erreurs: string[] = [];
+  for (const serveur of SERVEURS_OVERPASS) {
+    for (let essai = 0; essai < 2 && !r; essai += 1) {
+      try {
+        const rep = await fetch(serveur, {
+          method: 'POST',
+          headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': AGENT },
+          body: `data=${encodeURIComponent(q)}`,
+          signal: AbortSignal.timeout(90_000),
+        });
+        if (rep.ok) r = rep;
+        else erreurs.push(`${new URL(serveur).host} ${rep.status}`);
+      } catch (e) {
+        erreurs.push(`${new URL(serveur).host} ${e instanceof Error ? e.message : String(e)}`);
+      }
+      if (!r) await new Promise((ok) => setTimeout(ok, 5000 * (essai + 1)));
+    }
+    if (r) break;
+  }
+  if (!r) throw new Error(`Overpass : ${erreurs.join(', ')}`);
   const json = (await r.json()) as {
     elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[];
   };
