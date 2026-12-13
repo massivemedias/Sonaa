@@ -1080,6 +1080,31 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     }
   },
   {
+    "id": "electric-avenue-montreal",
+    "nom": "Club Electric Avenue",
+    "type": "club",
+    "paysCode": "CA",
+    "villeSlug": "montreal-ca",
+    "ville": {
+      "fr": "Montréal",
+      "en": "Montreal"
+    },
+    "latitude": 45.4983,
+    "longitude": -73.5776,
+    "capacite": 400,
+    "styles": [
+      "Disco",
+      "Synth-pop",
+      "Hi-NRG",
+      "Italo Disco"
+    ],
+    "site": "https://clubelectricavenue.ca",
+    "description": {
+      "fr": "Discothèque rétro de la rue Crescent, au centre-ville : boule disco, plafond d'étoiles et piste de danse vouée aux années 1970, 80 et 90, du disco à la synth-pop.",
+      "en": "Retro discotheque on Crescent Street, downtown: mirror ball, starlit ceiling and a dancefloor devoted to the 1970s, 80s and 90s, from disco to synth-pop."
+    }
+  },
+  {
     "id": "newspeak-montreal",
     "nom": "Newspeak",
     "type": "club",

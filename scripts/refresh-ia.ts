@@ -34,10 +34,11 @@
  * gratuite des sites tourne. */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { TOUS_LIEUX_ET_FESTIVALS } from '../src/data/lieux-et-festivals.ts';
+import { TOUS_LIEUX_ET_FESTIVALS, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
+import { lieuxGoogle, lieuxOsm, nouveauxLieux, type LieuCarte } from './lib/decouvrir-lieux.ts';
 import { lireDatesJsonLd } from './lib/dates-festival.ts';
 import { editionValable, poserProchaineEdition, type ProchaineEdition } from './lib/prochaine-edition.ts';
 
@@ -262,6 +263,66 @@ async function proposer(categorie: Categorie, titre: string, consigne: string): 
   rapport.push('');
 }
 
+/* LES CARTES, GRATUITES (13 decembre 2026) : OpenStreetMap toujours, Google
+   Places si sa cle est posee. Tourne meme sans Claude, meme au cron. Au plus
+   30 propositions par ville, les plus commentees d'abord ; un lieu que Mika a
+   deja ecarte dans un refresh precedent ne revient pas. */
+const PAR_VILLE = 30;
+function ecartesAvant(): Set<string> {
+  const dossier = `${RACINE}docs/refresh`;
+  if (!existsSync(dossier)) return new Set();
+  const ids = new Set<string>();
+  for (const f of readdirSync(dossier).filter((n) => n.endsWith('.json'))) {
+    try {
+      const j = JSON.parse(readFileSync(`${dossier}/${f}`, 'utf-8')) as { propositions?: { id: string; garde: boolean | null }[] };
+      for (const p of j.propositions ?? []) if (p.garde === false) ids.add(p.id);
+    } catch {
+      /* fichier illisible : ignore */
+    }
+  }
+  return ids;
+}
+
+async function lieuxParCartes(): Promise<void> {
+  const cle = process.env['GOOGLE_PLACES_API_KEY'] ?? '';
+  rapport.push('## Lieux trouvés sur les cartes', '', `Sources : OpenStreetMap${cle ? ' et Google Places' : ' (Google Places coupé : secret GOOGLE_PLACES_API_KEY absent)'}.`, '');
+  const ecartes = ecartesAvant();
+  const connus = TOUS_LIEUX_ET_FESTIVALS.filter((l) => l.type === 'club');
+  let total = 0;
+  for (const v of VILLES_CLUBS) {
+    const trouves: LieuCarte[] = [];
+    const erreurs: string[] = [];
+    try {
+      trouves.push(...(await lieuxOsm(v.latitude, v.longitude)));
+    } catch (e) {
+      erreurs.push(`OSM : ${e instanceof Error ? e.message : String(e)}`);
+    }
+    if (cle) {
+      try {
+        trouves.push(...(await lieuxGoogle(cle, v.nom.en, v.latitude, v.longitude)));
+      } catch (e) {
+        erreurs.push(`Google : ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+    const neufs = nouveauxLieux(trouves, connus)
+      .filter((l) => l.source && !ecartes.has(ident('lieu', `${l.nom} ${v.nom.fr}`)))
+      .slice(0, PAR_VILLE);
+    rapport.push(`### ${v.nom.fr} : ${neufs.length} absents de l'atlas (${trouves.length} vus)${erreurs.length ? `, ${erreurs.join(' ; ')}` : ''}`, '');
+    for (const l of neufs) {
+      const id = ident('lieu', `${l.nom} ${v.nom.fr}`);
+      if (propositions.some((x) => x.id === id)) continue;
+      const pourquoi = `${l.origine === 'google' ? `Boîte de nuit sur Google Maps (${l.avis} avis)` : 'Boîte de nuit ou salle sur OpenStreetMap'}${l.adresse ? `, ${l.adresse}` : ''}${l.site ? `, site ${l.site}` : ''}.`;
+      rapport.push(`- [ ] **${l.nom}** : ${pourquoi} [source](${l.source})`);
+      propositions.push({ id, categorie: 'lieu', nom: l.nom, ville: v.nom.fr, pays: v.paysCode, pourquoi, source: l.source, garde: null });
+      total += 1;
+    }
+    rapport.push('');
+    /* Overpass demande de la retenue entre deux requetes. */
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  console.log(`Cartes : ${total} lieux proposes`);
+}
+
 async function principal(): Promise<void> {
   if (!AVEC_IA) console.log('Volet Claude coupe : seules les dates lues sur les sites sont posees (0 jeton).');
   const noms = (type: 'club' | 'festival'): string =>
@@ -280,6 +341,7 @@ async function principal(): Promise<void> {
         ),
     ]);
   }
+  if (PARTIES.has('lieux')) etapes.push(['lieux (cartes)', lieuxParCartes]);
   if (PARTIES.has('lieux') && AVEC_IA) {
     etapes.push([
       'lieux',
@@ -287,7 +349,7 @@ async function principal(): Promise<void> {
         proposer(
           'lieu',
           'Clubs et espaces de Montréal absents de l\'atlas',
-          `Aujourd'hui : ${AUJOURDHUI}. Voici les clubs deja dans l'atlas : ${noms('club')}.\n\nTrouve jusqu'a 10 clubs, bars ou espaces (lofts, entrepots, galeries loues pour des soirees) de Montreal ou de Quebec qui accueillent des soirees electroniques en ce moment et qui n'y sont pas, ou qui ont ouvert recemment. Signale aussi un lieu de la liste qui a ferme. Reponds par {"propositions": [{"nom": "...", "ville": "...", "pays": "Canada", "pourquoi": "une phrase en francais (ouverture, fermeture, type de lieu)", "source": "https://..."}]}.`,
+          `Aujourd'hui : ${AUJOURDHUI}. Voici les clubs deja dans l'atlas : ${noms('club')}.\n\nTrouve jusqu'a 10 clubs, bars ou espaces (lofts, entrepots, galeries loues pour des soirees) de Montreal ou de Quebec qui accueillent des soirees electroniques en ce moment, ou des discotheques qui font danser (commerciales, retro, latines, rue Crescent, Saint-Laurent), et qui n'y sont pas, ou qui ont ouvert recemment. Signale aussi un lieu de la liste qui a ferme. Reponds par {"propositions": [{"nom": "...", "ville": "...", "pays": "Canada", "pourquoi": "une phrase en francais (ouverture, fermeture, type de lieu)", "source": "https://..."}]}.`,
         ),
     ]);
   }

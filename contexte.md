@@ -16,6 +16,12 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
+- **Club Electric Avenue et découverte des lieux par les cartes poussés sur `main`, non publiés**
+  (13 déc 2026) : fiche `electric-avenue-montreal` (discothèque rétro, 1476 rue Crescent ; capacité
+  400 estimée). Le refresh balaie OpenStreetMap (gratuit) et Google Places (si le secret de dépôt
+  `GOOGLE_PLACES_API_KEY` existe) autour des 20 villes et propose dans Nouveautés chaque boîte de
+  nuit absente (`scripts/lib/decouvrir-lieux.ts`). À publier depuis le M5 par `npm run publier`.
+
 - **Emplois améliorés poussés sur `main`** (13 déc 2026) : menu Emplois caché hors de Montréal,
   CV ouvert à 38 métiers de l'événementiel, moisson par ville. Migration
   `20261213020000_emplois_metiers.sql` appliquée par Mika dans l'éditeur SQL le 13 déc 2026
@@ -203,6 +209,11 @@ décembre.
 ---
 
 ## ATLAS CLUBS, SALLES ET FESTIVALS (26 nov 2026)
+
+- 13 déc 2026 : pourquoi Club Electric Avenue manquait. L'atlas est fait à la main et la seule
+  découverte de lieux était dix propositions Claude cadrées sur l'électro underground. Ajout d'un
+  balayage des cartes (OSM toujours, Google Places avec clé), au plus 30 propositions par ville,
+  triées par nombre d'avis, sans revenir sur ce que Mika a écarté. Tourne aussi au cron, 0 jeton.
 
 - **28 nov 2026 (publié sur `main` par `npm run publier`)** : **760 festivals
   actifs** après 14 ajouts vérifiés (Rainbow Spirit ex Rainbow Serpent, Field Maneuvers, Meakusma,
@@ -449,6 +460,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 13 déc 2026, Claude Code : Club Electric Avenue ajouté, découverte des lieux par OpenStreetMap et Google Places dans le refresh ; poussé sur `main`, non publié.
 - 13 déc 2026, Claude Code : Emplois, menu à Montréal seulement, CV pour tous les métiers de l'événementiel, moisson par ville au Canada ; poussé sur `main`, migration `metiers` appliquée par Mika.
 - 11 déc 2026, Claude Code : image de partage de la marque (carte de repli FR et EN) avec le logotype Sonaa à la place du mot SONAA en lettres, le reste identique ; fusionnée par la PR #33, publiée au déploiement.
 - 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 47 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808` ; ce déploiement met aussi en ligne tout ce qui attendait depuis le 9 déc.
