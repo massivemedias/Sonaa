@@ -271,6 +271,26 @@
   margin-bottom: var(--espace-8);
   padding: 0;
 }
+.em-metiers {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: var(--espace-4) var(--espace-16);
+  align-items: baseline;
+  margin-top: var(--espace-8);
+  padding-top: var(--espace-8);
+  border-top: 1px solid var(--filet);
+}
+.em-metiers-titre {
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .em-metiers {
+    grid-template-columns: 1fr;
+  }
+}
 .em-miennes {
   margin-top: var(--espace-32);
 }

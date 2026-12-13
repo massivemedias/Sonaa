@@ -57,6 +57,7 @@ import {
 import { faApple, faFacebook, faGoogle } from '@fortawesome/free-brands-svg-icons';
 import { EVENEMENT_RECHERCHE } from './RechercheGlobale.tsx';
 import './auth-button.css';
+import { useEmploisVisibles } from '../lib/emplois-ville.ts';
 
 /* L'ENDROIT EXACT QUITTÉ, capturé AVANT tout départ.
 
@@ -124,6 +125,7 @@ const nomAffiche = (session: { user?: { email?: string; user_metadata?: Record<s
 
 export function AuthButton() {
   const { session, chargement } = useSession();
+  const emploisVisibles = useEmploisVisibles();
   const [ouvert, setOuvert] = useState(false);
   const [menu, setMenu] = useState(false);
   const [pseudo, setPseudo] = useState<string | null>(null);
@@ -535,6 +537,8 @@ export function AuthButton() {
               </a>
               {/* LES EMPLOIS, depuis le 8 decembre 2026 (ADR-130) : publier
                   une offre ou deposer son CV, sans chercher la page. */}
+              {emploisVisibles && (
+              <>
               <a href="#/emplois/publier" role="menuitem" onClick={() => setMenu(false)}>
                 <FaIcon icon={faBriefcase} className="authb-menu-icone" />
                 {t.emplois.menuPublier}
@@ -543,6 +547,8 @@ export function AuthButton() {
                 <FaIcon icon={faAddressCard} className="authb-menu-icone" />
                 {t.emplois.menuCv}
               </a>
+              </>
+              )}
               {PROPOSITIONS_OUVERTES && (
                 <a href="#/propositions" role="menuitem" onClick={() => setMenu(false)}>
                   <FaIcon icon={faLightbulb} className="authb-menu-icone" />

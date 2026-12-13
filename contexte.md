@@ -14,7 +14,12 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
-## ÉTAT DE PUBLICATION (11 déc 2026)
+## ÉTAT DE PUBLICATION (13 déc 2026)
+
+- **Emplois améliorés poussés sur `main`** (13 déc 2026) : menu Emplois caché hors de Montréal,
+  CV ouvert à 38 métiers de l'événementiel, moisson par ville. Migration
+  `20261213020000_emplois_metiers.sql` à coller par Mika dans l'éditeur SQL (le site enregistre
+  sans la colonne `metiers` en attendant). Voir la section des emplois moissonnés.
 
 - **Complétion des villes des labels publiée sur `main`** (11 déc 2026, `npm run publier`
   depuis une session cloud, feu vert de Mika) : 310 labels de plus ont leur ville ; la carte
@@ -393,6 +398,18 @@ chaque fiche club/salle.
 - `.github/workflows/emplois.yml` toutes les six heures (1 h 37, 7 h 37, 13 h 37, 19 h 37 UTC), écrit sur
   `main` et republie. Case « Offres d'emploi (Québec) » dans le Refresh de l'admin (Worker à redéployer ;
   d'ici là, la case Calendrier lance aussi la moisson).
+- 13 déc 2026 : moisson par ville. Tout le Québec, Montréal en détail (deux pages, avec Laval,
+  Longueuil, etc.), et les sept autres villes de SONAA au Canada (`VILLES_MOISSON` dans
+  `scripts/lib/emplois-externes.ts`). Chaque offre porte `province` et `villeSonaa`. La page ne
+  montre encore que le Québec ; le reste attend l'ouverture des autres villes. Passe d'environ
+  12 minutes (5,5 s par page), délai du workflow porté à 35 minutes.
+- 13 déc 2026 : menu Emplois (barre, hamburger, menu du compte, onglet du profil) seulement si la
+  ville du calendrier est Montréal ou inconnue (`src/lib/emplois-ville.ts`). La page reste
+  ouverte par son lien.
+- 13 déc 2026 : formulaire Mon CV ouvert à tous les métiers de l'événementiel (38 métiers groupés
+  par catégorie, `METIERS` dans `src/lib/emplois.ts`) ; « Nom » au lieu de « Nom ou nom
+  d'artiste » ; les catégories se déduisent des métiers. Colonne `metiers` : migration
+  `20261213020000_emplois_metiers.sql`, à coller dans l'éditeur SQL.
 
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
@@ -431,6 +448,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 13 déc 2026, Claude Code : Emplois, menu à Montréal seulement, CV pour tous les métiers de l'événementiel, moisson par ville au Canada ; poussé sur `main`, migration `metiers` à appliquer.
 - 11 déc 2026, Claude Code : image de partage de la marque (carte de repli FR et EN) avec le logotype Sonaa à la place du mot SONAA en lettres, le reste identique ; fusionnée par la PR #33, publiée au déploiement.
 - 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 47 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808` ; ce déploiement met aussi en ligne tout ce qui attendait depuis le 9 déc.
 - 11 déc 2026, Claude Code : clés Stripe du compte Sonaa posées en Secret dans le Worker (par Mika), contrôlées en ligne ; test `RefreshAdmin` remis à 490 000 jetons pour débloquer le déploiement Pages en échec depuis le 9 déc ; PR à fusionner, le déploiement publie ensuite.

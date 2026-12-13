@@ -13,7 +13,8 @@
  * ═══ LES SOURCES ═══
  *
  *   - Guichet-Emplois (Emploi et Developpement social Canada) : recherche
- *     par mots-cles et par code CNP, limitee au Quebec, triee par date. Le
+ *     par mots-cles et par code CNP, par ville de SONAA au Canada (13 dec.
+ *     2026) et sur tout le Quebec, triee par date. Le
  *     robots.txt demande cinq secondes entre deux pages ; on les respecte.
  *   - CITT/ICTS (Institut canadien des technologies scenographiques) : le
  *     flux RSS de son babillard, filtre sur le Quebec.
@@ -29,6 +30,10 @@ export interface OffreExterne {
   readonly poste: string;
   readonly organisation: string;
   readonly ville: string;
+  /** Code de province (QC, ON, BC...). Absent des offres d'avant le 13 dec. 2026 : QC. */
+  readonly province?: string;
+  /** La ville de SONAA la plus proche (slug du calendrier), si l'offre y est. */
+  readonly villeSonaa?: string | null;
   readonly categorie: Categorie;
   readonly benevole: boolean;
   /** AAAA-MM-JJ. */
@@ -126,7 +131,7 @@ export function lireGuichet(html: string): Brut[] {
         .filter((s) => s && !/^(nouveau|new|sur place|on site|candidature directe|direct apply|publi[ée]e? sur|posted on|t[ée]l[ée]travail|hybride|vedette|favori)/i.test(s));
       poste ??= morceaux[0] ?? null;
       date ??= morceaux.find((s) => lireDate(s) !== null) ?? null;
-      const iLieu = morceaux.findIndex((s) => /^(emplacement|location)\b/i.test(s) || /\((?:QC|Qc)\)/.test(s));
+      const iLieu = morceaux.findIndex((s) => /^(emplacement|location)\b/i.test(s) || PROVINCE_ENTRE_PARENTHESES.test(s));
       lieu ??= iLieu >= 0 ? morceaux[iLieu]! : null;
       const iDate = morceaux.findIndex((s) => lireDate(s) !== null);
       organisation ??= iDate >= 0 ? (morceaux[iDate + 1] ?? null) : null;
@@ -147,12 +152,57 @@ export function lireGuichet(html: string): Brut[] {
   return out;
 }
 
-/** « Montréal (QC) » vers « Montréal ». Vide si ce n'est pas au Quebec. */
-export function villeDuQuebec(lieu: string): string | null {
+const PROVINCES = ['QC', 'ON', 'BC', 'AB', 'MB', 'SK', 'NS', 'NB', 'NL', 'PE', 'YT', 'NT', 'NU'] as const;
+const PROVINCE_ENTRE_PARENTHESES = /\((?:QC|Qc|ON|BC|AB|MB|SK|NS|NB|NL|PE|YT|NT|NU)\)/;
+
+/** « Toronto (ON) » vers { ville: 'Toronto', province: 'ON' }. Null hors du Canada. */
+export function lieuCanadien(lieu: string): { ville: string; province: string } | null {
   const l = lieu.trim();
   if (!l) return null;
-  if (/\((?:QC|Qc|Québec|Quebec)\)|,\s*(?:QC|Québec|Quebec)\b/.test(l)) {
-    return l.replace(/\s*\((?:QC|Qc|Québec|Quebec)\)\s*$/, '').replace(/,\s*(?:QC|Québec|Quebec)\b.*$/, '').trim() || 'Québec';
+  const m = l.match(/^(.*?)\s*\(([A-Za-z]{2})\)\s*$/) ?? l.match(/^(.*?),\s*([A-Za-z]{2})\b/);
+  if (m) {
+    const province = m[2]!.toUpperCase();
+    if ((PROVINCES as readonly string[]).includes(province)) return { ville: m[1]!.trim() || province, province };
+  }
+  if (/\((?:Québec|Quebec)\)|,\s*(?:Québec|Quebec)\b/.test(l)) {
+    return { ville: l.replace(/\s*\((?:Québec|Quebec)\)\s*$/, '').replace(/,\s*(?:Québec|Quebec)\b.*$/, '').trim() || 'Québec', province: 'QC' };
+  }
+  return null;
+}
+
+/** « Montréal (QC) » vers « Montréal ». Vide si ce n'est pas au Quebec. */
+export function villeDuQuebec(lieu: string): string | null {
+  const c = lieuCanadien(lieu);
+  return c && c.province === 'QC' ? c.ville : null;
+}
+
+/* ═══ LES VILLES DE SONAA AU CANADA ═══ Le slug du calendrier, le texte que
+   le Guichet-Emplois comprend, et les villes voisines rattachees (une offre
+   a Laval sert Montreal). */
+export interface VilleMoisson {
+  readonly slug: string;
+  readonly recherche: string;
+  readonly province: string;
+  readonly voisines: readonly string[];
+}
+
+export const VILLES_MOISSON: readonly VilleMoisson[] = [
+  { slug: 'montreal-ca', recherche: 'Montréal, QC', province: 'QC', voisines: ['montreal', 'laval', 'longueuil', 'brossard', 'terrebonne', 'repentigny', 'boucherville', 'saint-laurent', 'verdun', 'lachine', 'pointe-claire', 'dorval', 'saint-lambert', 'mascouche', 'blainville', 'boisbriand', 'mirabel', 'chateauguay', 'la prairie', 'vaudreuil'] },
+  { slug: 'quebec-ca', recherche: 'Québec, QC', province: 'QC', voisines: ['quebec', 'levis', 'sainte-foy', 'charlesbourg', 'beauport', 'l\'ancienne-lorette', 'saint-augustin'] },
+  { slug: 'ottawa-ca', recherche: 'Ottawa, ON', province: 'ON', voisines: ['ottawa', 'gatineau', 'kanata', 'nepean', 'orleans'] },
+  { slug: 'toronto-ca', recherche: 'Toronto, ON', province: 'ON', voisines: ['toronto', 'mississauga', 'brampton', 'markham', 'vaughan', 'richmond hill', 'etobicoke', 'scarborough', 'north york'] },
+  { slug: 'vancouver-ca', recherche: 'Vancouver, BC', province: 'BC', voisines: ['vancouver', 'burnaby', 'richmond', 'surrey', 'north vancouver', 'new westminster', 'coquitlam'] },
+  { slug: 'calgary-ca', recherche: 'Calgary, AB', province: 'AB', voisines: ['calgary', 'airdrie'] },
+  { slug: 'winnipeg-ca', recherche: 'Winnipeg, MB', province: 'MB', voisines: ['winnipeg'] },
+  { slug: 'halifax-ca', recherche: 'Halifax, NS', province: 'NS', voisines: ['halifax', 'dartmouth', 'bedford'] },
+];
+
+/** La ville de SONAA d'une offre, par sa ville et sa province. */
+export function villeSonaaDe(ville: string, province: string): string | null {
+  const v = plier(ville);
+  for (const c of VILLES_MOISSON) {
+    if (c.province !== province) continue;
+    if (c.voisines.some((n) => v === n || v.startsWith(`${n} `) || v.startsWith(`${n}-`) || v.startsWith(`${n},`))) return c.slug;
   }
   return null;
 }
@@ -187,8 +237,9 @@ export function classer(poste: string, organisation: string): Categorie | null {
 const FAUX_AMIS = /\b(?:informatique|reseau|automobile|mecani|dentaire|pharmac|laboratoire|scene de crime|soudeu|electricien industriel|centre d'appels|comptab|logiciel|developpeu|infirmi|preposee? aux beneficiaires|entrepot|camionn|tournage)/;
 
 export function retenir(b: Brut, aujourdhui: string): OffreExterne | null {
-  const ville = villeDuQuebec(b.lieu);
-  if (!ville) return null;
+  const lieu = lieuCanadien(b.lieu);
+  if (!lieu) return null;
+  const { ville, province } = lieu;
   if (FAUX_AMIS.test(plier(b.poste))) return null;
   const categorie = classer(b.poste, b.organisation);
   if (!categorie) return null;
@@ -201,6 +252,8 @@ export function retenir(b: Brut, aujourdhui: string): OffreExterne | null {
     poste: (b.poste.charAt(0).toLocaleUpperCase('fr-CA') + b.poste.slice(1)).slice(0, 160),
     organisation: b.organisation.slice(0, 120),
     ville,
+    province,
+    villeSonaa: villeSonaaDe(ville, province),
     categorie,
     benevole: /\bbenevol/.test(plier(b.poste)),
     publie,

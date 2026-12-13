@@ -1,3 +1,6 @@
+import { METIERS, LISTE_METIERS, categoriesDesMetiers, metiersValides } from './emplois.ts';
+import { emploisDansLaVille } from './emplois-ville.ts';
+import { EMPLOIS_EN, EMPLOIS_FR } from '../langue/emplois.ts';
 import { describe, expect, it } from 'vitest';
 import {
   FILTRE_VIDE,
@@ -87,5 +90,28 @@ describe('emplois', () => {
 
   it('calcule la date d’expiration', () => {
     expect(dateDExpiration(30, new Date(2026, 11, 7))).toBe('2027-01-06');
+  });
+});
+
+describe('les metiers de l evenementiel et la ville du menu', () => {
+  it('chaque metier a une categorie et un libelle dans les deux langues', () => {
+    for (const m of LISTE_METIERS) {
+      expect(EMPLOIS_FR.metier[m]).toBeTruthy();
+      expect(EMPLOIS_EN.metier[m]).toBeTruthy();
+      expect(METIERS[m]).toBeTruthy();
+    }
+  });
+
+  it('deduit les categories des metiers, dans l ordre', () => {
+    expect(categoriesDesMetiers(['portier', 'son', 'barman', 'lumiere'])).toEqual(['bar', 'technique', 'securite']);
+    expect(categoriesDesMetiers([])).toEqual([]);
+    expect(metiersValides(['son', 'inconnu', 'son'])).toEqual(['son']);
+  });
+
+  it('le menu Emplois ne s ouvre qu a Montreal, ou quand on ne sait pas', () => {
+    expect(emploisDansLaVille({ slug: 'montreal-ca' })).toBe(true);
+    expect(emploisDansLaVille(null)).toBe(true);
+    expect(emploisDansLaVille({ slug: 'toronto-ca' })).toBe(false);
+    expect(emploisDansLaVille({ slug: 'berlin-de' })).toBe(false);
   });
 });

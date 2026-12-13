@@ -11,6 +11,66 @@ import { supabase } from './supabase.ts';
 export const CATEGORIES = ['bar', 'dj', 'technique', 'service', 'securite', 'production', 'communication', 'autre'] as const;
 export type Categorie = (typeof CATEGORIES)[number];
 
+/* LES METIERS DE L'EVENEMENTIEL (13 decembre 2026). Mika : « pas forcement
+   artiste mais aussi tous les gens qui travaillent dans l'evenementiel ».
+   Chaque metier appartient a une categorie : la personne coche ses metiers,
+   les categories (filtre, base) s'en deduisent. L'ordre est celui de
+   l'affichage, groupe par categorie. */
+export const METIERS = {
+  barman: 'bar',
+  barback: 'bar',
+  serveur: 'bar',
+  dj: 'dj',
+  musicien: 'dj',
+  vj: 'dj',
+  son: 'technique',
+  lumiere: 'technique',
+  video: 'technique',
+  regie: 'technique',
+  backline: 'technique',
+  greeur: 'technique',
+  scene: 'technique',
+  accueil: 'service',
+  billetterie: 'service',
+  vestiaire: 'service',
+  placier: 'service',
+  plonge: 'service',
+  portier: 'securite',
+  securite: 'securite',
+  secours: 'securite',
+  production: 'production',
+  regieGenerale: 'production',
+  booking: 'production',
+  logistique: 'production',
+  tournee: 'production',
+  decor: 'production',
+  coordBenevoles: 'production',
+  photo: 'communication',
+  captation: 'communication',
+  graphisme: 'communication',
+  reseaux: 'communication',
+  promotion: 'communication',
+  montage: 'autre',
+  runner: 'autre',
+  cuisine: 'autre',
+  entretien: 'autre',
+  benevole: 'autre',
+} as const satisfies Record<string, Categorie>;
+export type Metier = keyof typeof METIERS;
+export const LISTE_METIERS = Object.keys(METIERS) as Metier[];
+
+/** Les categories des metiers choisis, dans l'ordre de CATEGORIES. */
+export function categoriesDesMetiers(metiers: readonly string[]): Categorie[] {
+  const vues = new Set<Categorie>();
+  for (const m of metiers) if (m in METIERS) vues.add(METIERS[m as Metier]);
+  return CATEGORIES.filter((c) => vues.has(c));
+}
+
+/** Ne garde que les metiers connus, sans doublon. */
+export function metiersValides(l: readonly string[] | null | undefined): Metier[] {
+  return [...new Set((l ?? []).filter((m): m is Metier => m in METIERS))];
+}
+
 export const TYPES_ORG = ['club', 'salle', 'festival', 'bar', 'collectif', 'autre'] as const;
 export type TypeOrg = (typeof TYPES_ORG)[number];
 
@@ -57,6 +117,8 @@ export interface ProfilEmploi {
   readonly nom: string;
   readonly accroche: string | null;
   readonly categories: readonly Categorie[];
+  /** Absent tant que la migration 20261213020000 n'est pas passee. */
+  readonly metiers?: readonly string[] | null;
   readonly ville: string;
   readonly benevole: boolean;
   readonly disponibilites: string | null;
@@ -71,6 +133,7 @@ export interface BrouillonProfil {
   nom: string;
   accroche: string;
   categories: Categorie[];
+  metiers: Metier[];
   ville: string;
   benevole: boolean;
   disponibilites: string;
@@ -181,6 +244,8 @@ interface OffreMoissonnee {
   readonly poste: string;
   readonly organisation: string;
   readonly ville: string;
+  readonly province?: string;
+  readonly villeSonaa?: string | null;
   readonly categorie: Categorie;
   readonly benevole: boolean;
   readonly publie: string;
@@ -221,7 +286,13 @@ export async function lireMoisson(): Promise<Moisson> {
   return {
     fait: brut.fait ?? null,
     pannes: Array.isArray(brut.pannes) ? brut.pannes.length : 0,
-    offres: (brut.offres ?? []).filter((o) => o.expire >= aujourdhui && /^https:\/\//.test(o.lien)).map(depuisMoisson),
+    /* LE QUEBEC SEULEMENT A L'ECRAN pour l'instant : la page ne s'annonce
+       qu'a Montreal (lib/emplois-ville.ts). Le fichier garde aussi les
+       autres villes de SONAA au Canada, a jour, pour le jour ou elles
+       ouvriront. */
+    offres: (brut.offres ?? [])
+      .filter((o) => o.expire >= aujourdhui && /^https:\/\//.test(o.lien) && (o.province ?? 'QC') === 'QC')
+      .map(depuisMoisson),
   };
 }
 
@@ -281,9 +352,7 @@ export async function monProfil(compte: string): Promise<ProfilEmploi | null> {
 }
 
 export async function enregistrerProfil(compte: string, b: BrouillonProfil): Promise<void> {
-  const { error } = await base()
-    .from('profils_emploi')
-    .upsert({
+  const ligne = {
       compte,
       nom: b.nom.trim().slice(0, 80),
       accroche: nul(b.accroche, 120),
@@ -295,8 +364,18 @@ export async function enregistrerProfil(compte: string, b: BrouillonProfil): Pro
       liens: nul(b.liens, 500),
       contact: b.contact.trim().slice(0, 200),
       visible: b.visible,
-    });
-  if (error) throw new Error(error.message);
+    };
+  const metiers = metiersValides(b.metiers).slice(0, 20);
+  const { error } = await base().from('profils_emploi').upsert({ ...ligne, metiers });
+  if (!error) return;
+  /* La colonne metiers n'existe pas encore (migration pas passee) : on
+     enregistre sans, les categories portent l'essentiel. */
+  if (/metiers/.test(error.message)) {
+    const r = await base().from('profils_emploi').upsert(ligne);
+    if (r.error) throw new Error(r.error.message);
+    return;
+  }
+  throw new Error(error.message);
 }
 
 /* ═══ L'ADMIN ═══ La moderation lit tout, masque compris (RLS : is_moderator). */

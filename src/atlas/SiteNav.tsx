@@ -16,6 +16,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { t } from '../langue/langue.ts';
 import { BadgePanier } from '../marchand/BadgePanier.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
+import { useEmploisVisibles } from '../lib/emplois-ville.ts';
 import './site-nav.css';
 
 type SiteCourant =
@@ -143,6 +144,9 @@ export function SiteNav({ variant, extra }: Props) {
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
   const courant = courantDuSite(hash);
+  /* EMPLOIS : a Montreal seulement pour l'instant. Voir lib/emplois-ville.ts. */
+  const emplois = useEmploisVisibles();
+  const vues = emplois ? VUES : VUES.filter((v) => v.id !== 'emplois');
 
   /* LE PANIER PORTE SON COMPTE, les autres non : c'est la seule porte dont
      l'etat change sans qu'on la traverse. */
@@ -175,7 +179,7 @@ export function SiteNav({ variant, extra }: Props) {
         </span>
       ) : null}
       <span className="sitenav-groupe">
-        {VUES.map(lien)}
+        {vues.map(lien)}
       </span>
       <span className="sitenav-sep" aria-hidden="true">
         ·

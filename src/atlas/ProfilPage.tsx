@@ -81,6 +81,7 @@ import './sets.css';
 import './profil.css';
 /* le bouton « Se connecter » porte le style des boutons principaux */
 import './contribute.css';
+import { useEmploisVisibles } from '../lib/emplois-ville.ts';
 
 /* « 1024,0 Mo » est une facon de compter, pas une facon de lire. Au-dela du
    millier on passe au gigaoctet, comme le fait n'importe quel systeme. */
@@ -121,6 +122,7 @@ const ONGLETS = [
 
 export function ProfilPage() {
   const [pret, setPret] = useState(false);
+  const emploisVisibles = useEmploisVisibles();
   const [connecte, setConnecte] = useState(false);
   const [moi, setMoi] = useState<string | null>(null);
   const [artiste, setArtiste] = useState<Artiste | null>(null);
@@ -569,10 +571,14 @@ export function ProfilPage() {
         ))}
         {/* L'EMPLOI VIT SUR SA PAGE, mais se gere d'ici aussi : le CV et
             les offres sont a soi comme les mixtapes et les soirees. */}
+        {emploisVisibles && (
+        <>
         <a href="#/emplois/mon-cv" className="pf-onglet">
           <FaIcon icon={faBriefcase} className="pf-onglet-icone" />
           {t.emplois.ongletProfilSonaa}
         </a>
+        </>
+        )}
       </nav>
 
       {onglet === 'compte' && (

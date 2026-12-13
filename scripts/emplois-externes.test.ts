@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classer, depuisCitt, fusionner, lireDate, lireGuichet, retenir, villeDuQuebec, type OffreExterne } from './lib/emplois-externes.ts';
+import { classer, depuisCitt, fusionner, lieuCanadien, lireDate, lireGuichet, retenir, villeDuQuebec, villeSonaaDe, type OffreExterne } from './lib/emplois-externes.ts';
 import { adressesGuichet } from './moissonner-emplois.ts';
 
 /* La forme d'un resultat du Guichet-Emplois, telle que la page la sert. */
@@ -67,6 +67,17 @@ describe('emplois externes', () => {
     expect(villeDuQuebec('Gatineau, QC')).toBe('Gatineau');
   });
 
+  it('lit les villes du Canada et les rattache a une ville de SONAA', () => {
+    expect(lieuCanadien('Toronto (ON)')).toEqual({ ville: 'Toronto', province: 'ON' });
+    expect(lieuCanadien('Paris, France')).toBeNull();
+    expect(villeSonaaDe('Laval', 'QC')).toBe('montreal-ca');
+    expect(villeSonaaDe('Montréal', 'QC')).toBe('montreal-ca');
+    expect(villeSonaaDe('Lévis', 'QC')).toBe('quebec-ca');
+    expect(villeSonaaDe('Gatineau', 'QC')).toBeNull();
+    expect(villeSonaaDe('Burnaby', 'BC')).toBe('vancouver-ca');
+    expect(villeSonaaDe('Sherbrooke', 'QC')).toBeNull();
+  });
+
   it('lit les dates', () => {
     expect(lireDate('1er janvier 2027')).toBe('2027-01-01');
     expect(lireDate('Dec 8, 2026')).toBe('2026-12-08');
@@ -97,6 +108,11 @@ describe('emplois externes', () => {
   it('cherche au Quebec, par date', () => {
     const a = adressesGuichet();
     expect(a.length).toBeGreaterThan(10);
-    expect(a.every((u) => u.includes('fprov=QC') && u.includes('sort=D'))).toBe(true);
+    expect(a.every((u) => u.includes('sort=D'))).toBe(true);
+    expect(a.some((u) => u.includes('fprov=QC'))).toBe(true);
+    expect(a.some((u) => u.includes('locationstring=Montr%C3%A9al') && u.includes('page=2'))).toBe(true);
+    expect(a.some((u) => u.includes('locationstring=Toronto'))).toBe(true);
+    /* Cinq secondes et demie par page : la passe doit tenir dans le delai du workflow. */
+    expect(a.length * 5.5).toBeLessThan(25 * 60);
   });
 });

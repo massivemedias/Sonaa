@@ -1,7 +1,7 @@
 # LA MOISSON DES OFFRES D'EMPLOI (8 decembre 2026). Voir
 # scripts/moissonner-emplois.ts et docs/adr/ADR-131-emplois-moissonnes.md.
 #
-# Toutes les six heures, et a la demande (onglet Refresh de l'admin, case
+# Toutes les six heures (GitHub en saute souvent : au moins une par jour), et a la demande (onglet Refresh de l'admin, case
 # Emplois, ou bouton « Run workflow »). Gratuit : Guichet-Emplois et le
 # babillard CITT, sans cle ni jeton. Le fichier public/emplois-externes.json
 # est ecrit sur main et le site est republie, comme les news.
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   moissonner:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
 
       - name: Resume
         run: |
-          node -e "const l=require('./public/emplois-externes.json');console.log('### '+l.offres.length+' offres, sources '+JSON.stringify(l.sources)+', pannes '+l.pannes.length)" >> "$GITHUB_STEP_SUMMARY"
+          node -e "const l=require('./public/emplois-externes.json');console.log('### '+l.offres.length+' offres, sources '+JSON.stringify(l.sources)+', villes '+JSON.stringify(l.villes||{})+', pannes '+l.pannes.length)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commettre si le fichier a change
         id: commit

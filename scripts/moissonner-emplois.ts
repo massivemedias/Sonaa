@@ -1,5 +1,8 @@
 /* LA MOISSON DES OFFRES D'EMPLOI DE LA NUIT ET DE LA SCENE, AU QUEBEC.
  *
+ * Les villes : tout le Quebec, Montreal en detail, et les autres villes de
+ * SONAA au Canada (13 decembre 2026). Voir VILLES_MOISSON.
+ *
  * Usage : npm run moissonner:emplois            (ecrit public/emplois-externes.json)
  *         npm run moissonner:emplois -- --lire  (montre, n'ecrit rien)
  *
@@ -15,10 +18,10 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/flux-rss.ts';
-import { GUICHET, depuisCitt, fusionner, lireGuichet, retenir, type Brut, type OffreExterne } from './lib/emplois-externes.ts';
+import { GUICHET, VILLES_MOISSON, depuisCitt, villeSonaaDe, fusionner, lireGuichet, retenir, type Brut, type OffreExterne } from './lib/emplois-externes.ts';
 
 const SORTIE = fileURLToPath(new URL('../public/emplois-externes.json', import.meta.url));
-const AGENT = 'SonaaAtlas/1.0 (+https://sonaa.ca ; offres d emploi lues quatre fois par jour)';
+const AGENT = 'SonaaAtlas/1.0 (+https://sonaa.ca ; offres d emploi lues quelques fois par jour)';
 /** Le robots.txt du Guichet-Emplois demande cinq secondes. */
 const PAUSE_GUICHET_MS = 5_500;
 const DELAI_MS = 20_000;
@@ -48,11 +51,31 @@ const MOTS = [
 ];
 const CODES_CNP = ['52119', '52113', '64301'];
 
+/* LES VILLES (13 decembre 2026). Mika : « cherche automatiquement [...] pour
+   les villes ». Montreal a toute la liste sur deux pages ; les autres villes
+   de SONAA au Canada ont les mots qui ramenent le plus, sur une page. Au
+   rythme de cinq secondes et demie par page, la passe dure une dizaine de
+   minutes. Hors du Canada, aucune source gratuite et permise : rien. */
+const MOTS_VILLES = ['stagehand', 'technicien son', 'sound technician', 'lighting technician', 'bartender', 'barman', 'event', 'festival'];
+
 export function adressesGuichet(): string[] {
   const base = `${GUICHET}/jobsearch/rechercheemplois`;
+  const lieu = (v: string): string => `&locationstring=${encodeURIComponent(v)}`;
+  const montreal = VILLES_MOISSON[0]!;
   return [
+    /* Tout le Quebec, comme depuis le 8 decembre. */
     ...MOTS.map((m) => `${base}?searchstring=${encodeURIComponent(m)}&fprov=QC&sort=D`),
     ...CODES_CNP.map((c) => `${base}?fn21=${c}&fprov=QC&sort=D`),
+    /* Montreal, deux pages. */
+    ...[1, 2].flatMap((page) => [
+      ...MOTS.map((m) => `${base}?searchstring=${encodeURIComponent(m)}${lieu(montreal.recherche)}&sort=D&page=${page}`),
+      ...CODES_CNP.map((c) => `${base}?fn21=${c}${lieu(montreal.recherche)}&sort=D&page=${page}`),
+    ]),
+    /* Les autres villes de SONAA au Canada. */
+    ...VILLES_MOISSON.slice(1).flatMap((v) => [
+      ...MOTS_VILLES.map((m) => `${base}?searchstring=${encodeURIComponent(m)}${lieu(v.recherche)}&sort=D`),
+      ...CODES_CNP.map((c) => `${base}?fn21=${c}${lieu(v.recherche)}&sort=D`),
+    ]),
   ];
 }
 
@@ -80,6 +103,7 @@ interface Livre {
   readonly fait: string;
   readonly offres: readonly OffreExterne[];
   readonly sources: Readonly<Record<string, number>>;
+  readonly villes?: Readonly<Record<string, number>>;
   readonly pannes: readonly { source: string; raison: string }[];
 }
 
@@ -118,11 +142,17 @@ async function main(): Promise<void> {
     if (o && !nouvelles.has(o.id)) nouvelles.set(o.id, o);
   }
   for (const o of nouvelles.values()) sources[o.source] = (sources[o.source] ?? 0) + 1;
+  const parVille: Record<string, number> = {};
+  for (const o of nouvelles.values()) parVille[o.villeSonaa ?? o.province ?? 'QC'] = (parVille[o.villeSonaa ?? o.province ?? 'QC'] ?? 0) + 1;
+  console.log('Par ville :', JSON.stringify(parVille));
 
-  const anciennes: OffreExterne[] = existsSync(SORTIE)
+  /* Les offres d'avant le 13 decembre n'ont ni province ni ville de SONAA :
+     elles etaient toutes au Quebec. */
+  const anciennes: OffreExterne[] = (existsSync(SORTIE)
     ? ((JSON.parse(readFileSync(SORTIE, 'utf8')) as Partial<Livre>).offres ?? []) as OffreExterne[]
-    : [];
-  const offres = fusionner(anciennes, [...nouvelles.values()], aujourdhui);
+    : []
+  ).map((o) => (o.province ? o : { ...o, province: 'QC', villeSonaa: villeSonaaDe(o.ville, 'QC') }));
+  const offres = fusionner(anciennes, [...nouvelles.values()], aujourdhui, 900);
 
   console.log(`\n${bruts.length} offres lues, ${nouvelles.size} retenues aujourd'hui, ${offres.length} dans le fichier.`);
   for (const p of pannes) console.log(`PANNE ${p.source} : ${p.raison}`);
@@ -136,7 +166,12 @@ async function main(): Promise<void> {
     console.log('Aucune source lue : le fichier reste tel quel.');
     return;
   }
-  const livre: Livre = { fait: new Date().toISOString(), offres, sources, pannes };
+  const villes: Record<string, number> = {};
+  for (const o of offres) {
+    const k = o.villeSonaa ?? o.province ?? 'QC';
+    villes[k] = (villes[k] ?? 0) + 1;
+  }
+  const livre: Livre = { fait: new Date().toISOString(), offres, sources, villes, pannes };
   writeFileSync(SORTIE, `${JSON.stringify(livre, null, 1)}\n`);
 }
 

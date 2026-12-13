@@ -42,6 +42,11 @@ import {
   type Offre,
   type ProfilEmploi,
   type Remuneration,
+  type Metier,
+  METIERS,
+  LISTE_METIERS,
+  categoriesDesMetiers,
+  metiersValides,
   type TypeOrg,
 } from '../lib/emplois.ts';
 import { EnTeteSite } from './EnTeteSite.tsx';
@@ -277,9 +282,9 @@ function LigneProfil({ p, moderateur, onMasquer }: { p: ProfilEmploi; moderateur
         <h2 className="em-poste">{p.nom}</h2>
         <p className="em-meta">
           <span>{p.ville}</span>
-          {p.categories.map((c) => (
-            <span key={c}>{t.emplois.categorie[c]}</span>
-          ))}
+          {metiersValides(p.metiers).length > 0
+            ? metiersValides(p.metiers).map((m) => <span key={m}>{t.emplois.metier[m]}</span>)
+            : p.categories.map((c) => <span key={c}>{t.emplois.categorie[c]}</span>)}
           {p.benevole && <span className="em-benevole">{t.emplois.ouvertBenevolat}</span>}
         </p>
       </div>
@@ -487,23 +492,28 @@ function Publier({ compte }: { compte: string }) {
 function MonProfil({ compte }: { compte: string }) {
   const [profil, setProfil] = useState<ProfilEmploi | null | undefined>(undefined);
   const [cats, setCats] = useState<Categorie[]>([]);
+  const [mets, setMets] = useState<Metier[]>([]);
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'enregistre' | 'retire' | 'erreur' | 'categories'>('saisie');
   useEffect(() => {
     monProfil(compte).then(
       (p) => {
         setProfil(p);
         setCats(p ? [...p.categories] : []);
+        setMets(metiersValides(p?.metiers));
       },
       () => setProfil(null),
     );
   }, [compte]);
   if (profil === undefined) return <p className="sp-aide attente-ecran">{t.emplois.chargement}</p>;
 
-  const basculer = (c: Categorie) => setCats((l) => (l.includes(c) ? l.filter((x) => x !== c) : [...l, c]));
+  const basculer = (m: Metier) => setMets((l) => (l.includes(m) ? l.filter((x) => x !== m) : [...l, m]));
+  /* Un profil d'avant les metiers garde ses categories tant qu'aucun
+     metier n'est coche. */
+  const categories = mets.length > 0 ? categoriesDesMetiers(mets) : cats;
 
   const envoyer = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-    if (cats.length === 0) {
+    if (categories.length === 0) {
       setEtat('categories');
       return;
     }
@@ -512,7 +522,8 @@ function MonProfil({ compte }: { compte: string }) {
     enregistrerProfil(compte, {
       nom: String(f.get('nom') ?? ''),
       accroche: String(f.get('accroche') ?? ''),
-      categories: cats,
+      categories,
+      metiers: mets,
       ville: String(f.get('ville') ?? ''),
       benevole: f.get('benevole') === 'on',
       disponibilites: String(f.get('disponibilites') ?? ''),
@@ -533,6 +544,7 @@ function MonProfil({ compte }: { compte: string }) {
     void retirerProfil(compte).then(() => {
       setProfil(null);
       setCats([]);
+      setMets([]);
       setEtat('retire');
     });
   };
@@ -546,6 +558,7 @@ function MonProfil({ compte }: { compte: string }) {
         <label className="an-champ">
           <span>{t.emplois.champNom}</span>
           <input name="nom" required maxLength={80} defaultValue={profil?.nom ?? ''} autoComplete="name" />
+          <small className="em-aide">{t.emplois.aideNom}</small>
         </label>
         <label className="an-champ">
           <span>{t.emplois.champVille}</span>
@@ -557,14 +570,20 @@ function MonProfil({ compte }: { compte: string }) {
           <small className="em-aide">{t.emplois.aideAccroche}</small>
         </label>
         <fieldset className="an-champ an-large em-groupe">
-          <legend>{t.emplois.champCategories}</legend>
-          <div className="em-categories">
-            {CATEGORIES.map((c) => (
-              <button key={c} type="button" className="em-cat" aria-pressed={cats.includes(c)} onClick={() => basculer(c)}>
-                {t.emplois.categorie[c]}
-              </button>
-            ))}
-          </div>
+          <legend>{t.emplois.champMetiers}</legend>
+          <small className="em-aide">{t.emplois.aideMetiers}</small>
+          {CATEGORIES.map((c) => (
+            <div key={c} className="em-metiers">
+              <span className="em-metiers-titre">{t.emplois.categorie[c]}</span>
+              <div className="em-categories">
+                {LISTE_METIERS.filter((m) => METIERS[m] === c).map((m) => (
+                  <button key={m} type="button" className="em-cat" aria-pressed={mets.includes(m)} onClick={() => basculer(m)}>
+                    {t.emplois.metier[m]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
         </fieldset>
         <label className="an-champ an-large">
           <span>{t.emplois.champDisponibilites}</span>
