@@ -47,6 +47,10 @@ interface Fichier {
   readonly lieux: LieuDecouvert[];
 }
 
+/* Les noms et adresses des cartes portent parfois des tirets longs, que le
+   site refuse partout (check:tirets) : trait d'union simple. */
+const net = (s: string): string => s.replace(/\s*[\u2014\u2013]\s*/g, ' - ').replace(/\s+-\s*$/, '').replace(/\s+/g, ' ').trim();
+
 const slug = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -91,11 +95,11 @@ async function principal(): Promise<void> {
     for (const l of retenus) {
       neufs.push({
         id: `d-${slug(l.nom)}-${v.slug}`,
-        nom: l.nom,
+        nom: net(l.nom),
         villeSlug: v.slug,
         latitude: Number(l.latitude.toFixed(5)),
         longitude: Number(l.longitude.toFixed(5)),
-        adresse: l.adresse,
+        adresse: l.adresse ? net(l.adresse) : null,
         source: l.source,
         origine: l.origine,
         vu: AUJOURDHUI,
@@ -116,7 +120,7 @@ async function principal(): Promise<void> {
     if (ids.has(l.id) || l.vu < limite || !estUnLieu(l.nom)) continue;
     const carte: LieuCarte = { ...l, site: null, avis: 0 };
     if (dejaConnu(carte, TOUS_LIEUX_ET_FESTIVALS) || dejaConnu(carte, lieux.filter((x) => x.villeSlug === l.villeSlug))) continue;
-    lieux.push(l);
+    lieux.push({ ...l, nom: net(l.nom), adresse: l.adresse ? net(l.adresse) : null });
     ids.add(l.id);
   }
   lieux.sort((a, b) => a.villeSlug.localeCompare(b.villeSlug) || a.nom.localeCompare(b.nom));

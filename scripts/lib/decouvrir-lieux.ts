@@ -74,7 +74,7 @@ export function dejaConnu(lieu: LieuCarte, connus: readonly LieuConnu[]): boolea
 /* CE QUI N'EST PAS UN LIEU A SOIREES : noms generiques, karaokes, clubs de
    danseuses, tournees de bars, evenements ponctuels (releve de Montreal,
    13 decembre 2026). */
-const PAS_UN_LIEU = /^(boite de nuit|boîte de nuit|night ?club|club|bar|disco)$|karaok|pub crawl|bar crawl|festival|new year|nouvel an|studio rental|strip|danseuses|gentlemen|cabaret erotique|escort/i;
+const PAS_UN_LIEU = /^(boite de nuit|boîte de nuit|night ?club|club|bar|disco)$|karaok|pub crawl|bar crawl|festival|new year|nouvel an|studio rental|strip|danseuses|gentlemen|cabaret erotique|escort|sexy|party events|dj service|\bdj &|\brp\b/i;
 export const estUnLieu = (nom: string): boolean => !PAS_UN_LIEU.test(nom.trim());
 
 export function nouveauxLieux(trouves: readonly LieuCarte[], connus: readonly LieuConnu[]): LieuCarte[] {

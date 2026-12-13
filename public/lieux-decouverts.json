@@ -2856,7 +2856,7 @@
    "villeSlug": "berlin-de",
    "latitude": 52.51308,
    "longitude": 13.42287,
-   "adresse": "15—18 Holzmarktstraße",
+   "adresse": "15 - 18 Holzmarktstraße",
    "source": "https://www.openstreetmap.org/node/10621062970",
    "origine": "osm",
    "vu": "2026-12-13"
@@ -3175,7 +3175,7 @@
    "villeSlug": "berlin-de",
    "latitude": 52.51302,
    "longitude": 13.42278,
-   "adresse": "15—18 Holzmarktstraße",
+   "adresse": "15 - 18 Holzmarktstraße",
    "source": "https://www.openstreetmap.org/way/136852555",
    "origine": "osm",
    "vu": "2026-12-13"
@@ -6723,17 +6723,6 @@
    "vu": "2026-12-13"
   },
   {
-   "id": "d-jorge-andre-latin-dj-party-events-london-londres-gb",
-   "nom": "Jorge Andre – Latin DJ & Party Events London",
-   "villeSlug": "londres-gb",
-   "latitude": 51.51344,
-   "longitude": -0.12854,
-   "adresse": "Flat 9, London WC2H 9RZ, UK",
-   "source": "https://maps.google.com/?cid=11711553729430085391&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
    "id": "d-kadies-club-londres-gb",
    "nom": "Kadies Club",
    "villeSlug": "londres-gb",
@@ -9491,17 +9480,6 @@
    "longitude": 4.83309,
    "adresse": "8 Pl. des Terreaux, 69001 Lyon, France",
    "source": "https://maps.google.com/?cid=12227288533009217611&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-bus-paradise-lyon-cabaret-sexy-shows-prives-lyon-fr",
-   "nom": "Bus Paradise Lyon — Cabaret Sexy & Shows Privés",
-   "villeSlug": "lyon-fr",
-   "latitude": 45.78529,
-   "longitude": 4.85511,
-   "adresse": "44 Quai Charles de Gaulle, 69006 Lyon, France",
-   "source": "https://maps.google.com/?cid=12787979343962281150&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
@@ -13192,7 +13170,7 @@
   },
   {
    "id": "d-la-dame-noir-dancing-marseille-fr",
-   "nom": "La Dame Noir Dancing",
+   "nom": "La Dame Noir Dancing",
    "villeSlug": "marseille-fr",
    "latitude": 43.29288,
    "longitude": 5.36965,
@@ -13660,17 +13638,6 @@
    "longitude": 5.37599,
    "adresse": "138 Av. Pierre Mendès France, 13008 Marseille, France",
    "source": "https://maps.google.com/?cid=4398979526504417368&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-13"
-  },
-  {
-   "id": "d-star-academy-rp-marseille-fr",
-   "nom": "STAR ACADÉMY RP —",
-   "villeSlug": "marseille-fr",
-   "latitude": 43.30257,
-   "longitude": 5.36907,
-   "adresse": "13002 Marseille, France",
-   "source": "https://maps.google.com/?cid=1550937499900503960&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
   },
