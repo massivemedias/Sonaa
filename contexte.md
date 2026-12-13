@@ -24,11 +24,13 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
-- **Club Electric Avenue et découverte des lieux par les cartes poussés sur `main`, non publiés**
-  (13 déc 2026) : fiche `electric-avenue-montreal` (discothèque rétro, 1476 rue Crescent ; capacité
-  400 estimée). Le refresh balaie OpenStreetMap (gratuit) et Google Places (si le secret de dépôt
-  `GOOGLE_PLACES_API_KEY` existe) autour des 20 villes et propose dans Nouveautés chaque boîte de
-  nuit absente (`scripts/lib/decouvrir-lieux.ts`). À publier depuis le M5 par `npm run publier`.
+- **Club Electric Avenue et salles découvertes en ligne** (13 déc 2026, un push sur `main` déploie
+  seul par `deploy.yml`) : fiche `electric-avenue-montreal` (discothèque rétro, 1476 rue Crescent ;
+  capacité 400 estimée). Choix de Mika : « Ajout direct, fiches légères ». `npm run moissonner:lieux`
+  (`.github/workflows/lieux.yml`, chaque lundi et case Lieux du Refresh) balaie OpenStreetMap et
+  Google Places autour des 20 villes et écrit `public/lieux-decouverts.json` ; la page Atlas les
+  charge à la demande (`src/lib/lieux-decouverts.ts`), petits marqueurs pâles, badge « Repéré sur
+  les cartes », lien Google Maps, sans styles ni capacité. Un lieu monté en fiche complète en sort.
 
 - **Emplois améliorés poussés sur `main`** (13 déc 2026) : menu Emplois caché hors de Montréal,
   CV ouvert à 38 métiers de l'événementiel, moisson par ville. Migration
@@ -467,6 +469,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 13 déc 2026, Claude Code : salles découvertes (OSM, Google Places) ajoutées en fiches légères sur l'atlas des 20 villes, moisson hebdo `lieux.yml` ; poussé sur `main`.
 - 13 déc 2026, Claude Code : Club Electric Avenue ajouté, découverte des lieux par OpenStreetMap et Google Places dans le refresh ; poussé sur `main`, non publié.
 - 13 déc 2026, Claude Code : Emplois, menu à Montréal seulement, CV pour tous les métiers de l'événementiel, moisson par ville au Canada ; poussé sur `main`, migration `metiers` appliquée par Mika.
 - 11 déc 2026, Claude Code : image de partage de la marque (carte de repli FR et EN) avec le logotype Sonaa à la place du mot SONAA en lettres, le reste identique ; fusionnée par la PR #33, publiée au déploiement.

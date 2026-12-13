@@ -30,6 +30,7 @@ import { agenda, ouJeSuis, type OuJeSuis, type Soiree } from '../lib/agenda.ts';
 import { quandEnLettres } from '../lib/date-soiree.ts';
 import { fenetreDe } from '../lib/fenetre-agenda.ts';
 import { instagramEnPlusDuSite, siteEstInstagram } from '../lib/instagram-lieux.ts';
+import { chargerLieuxDecouverts, lienDecouvert } from '../lib/lieux-decouverts.ts';
 import { sansDoublons } from '../lib/sans-doublons.ts';
 import { soireesManuelles } from '../lib/soirees-manuelles.ts';
 import {
@@ -266,6 +267,19 @@ export function LieuxPage() {
   );
   const [requete, setRequete] = useState<string>('');
   const [selection, setSelection] = useState<LieuOuFestival | null>(null);
+  /* LES SALLES DECOUVERTES SUR LES CARTES (13 decembre 2026) : ~2 000 fiches
+     legeres chargees apres l'atlas fait main, sans le retarder. */
+  const [decouverts, setDecouverts] = useState<readonly LieuOuFestival[]>([]);
+  useEffect(() => {
+    let vivant = true;
+    void chargerLieuxDecouverts().then((l) => {
+      if (vivant) setDecouverts(l);
+    });
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  const tousLieux = useMemo(() => [...LIEUX_ET_FESTIVALS, ...decouverts], [decouverts]);
   const [cadreVisible, setCadreVisible] = useState<{
     ouest: number;
     sud: number;
@@ -347,12 +361,12 @@ export function LieuxPage() {
 
   useEffect(() => {
     for (const id of lieuxOuverts) {
-      const lieu = LIEUX_ET_FESTIVALS.find((l) => l.id === id);
+      const lieu = tousLieux.find((l) => l.id === id);
       if (lieu?.villeSlug) {
         chargerSoireesVille(lieu.villeSlug);
       }
     }
-  }, [lieuxOuverts, chargerSoireesVille]);
+  }, [lieuxOuverts, chargerSoireesVille, tousLieux]);
 
   const basculerLieu = (id: string): void => {
     setLieuxOuverts((prev) => {
@@ -389,12 +403,12 @@ export function LieuxPage() {
   }, []);
 
   const totalClubs = useMemo(
-    () => LIEUX_ET_FESTIVALS.filter((x) => x.type === 'club' && !x.estSalle).length,
-    []
+    () => tousLieux.filter((x) => x.type === 'club' && !x.estSalle).length,
+    [tousLieux]
   );
   const totalSalles = useMemo(
-    () => LIEUX_ET_FESTIVALS.filter((x) => x.type === 'club' && Boolean(x.estSalle)).length,
-    []
+    () => tousLieux.filter((x) => x.type === 'club' && Boolean(x.estSalle)).length,
+    [tousLieux]
   );
   const totalFestivals = useMemo(
     () => LIEUX_ET_FESTIVALS.filter((x) => x.type === 'festival').length,
@@ -414,7 +428,7 @@ export function LieuxPage() {
   const lieuxPourCarte = useMemo(() => {
     const q = normaliser(requete.trim());
     const qCompact = q.replace(/\b(and|et)\b/g, '').replace(/[\s\-'&.+]+/g, '');
-    return LIEUX_ET_FESTIVALS.filter((l) => {
+    return tousLieux.filter((l) => {
       if (!correspondAuFiltreType(l, filtreType)) return false;
       if (!q) return true;
       const pays = paysMap.get(l.paysCode);
@@ -436,7 +450,7 @@ export function LieuxPage() {
         texte.replace(/\b(and|et)\b/g, '').replace(/[\s\-'&.+]+/g, '').includes(qCompact)
       );
     });
-  }, [filtreType, requete, paysMap]);
+  }, [filtreType, requete, paysMap, tousLieux]);
 
   const lieuxFiltres = useMemo(() => {
     return lieuxPourCarte.filter((l) => {
@@ -597,7 +611,7 @@ export function LieuxPage() {
     marqueursRef.current.clear();
 
     const triesPourOrdre = [...lieuxPourCarte].sort((a, b) => {
-      const poids = (x: LieuOuFestival): number => (x.estSalle ? 0 : x.type === 'festival' ? 1 : 2);
+      const poids = (x: LieuOuFestival): number => (x.estSalle ? 0 : x.decouvert ? 0.5 : x.type === 'festival' ? 1 : 2);
       return poids(a) - poids(b);
     });
 
@@ -608,7 +622,7 @@ export function LieuxPage() {
           ? 'lx-pin-festival'
           : lieu.estSalle
             ? `lx-pin-salle${taille ? ` lx-pin-salle-${taille}` : ''}`
-            : 'lx-pin-club';
+            : `lx-pin-club${lieu.decouvert ? ' lx-pin-decouvert' : ''}`;
       const el = document.createElement('button');
       el.type = 'button';
       el.className = `lx-pin ${classePin}`;
@@ -688,7 +702,7 @@ export function LieuxPage() {
       });
       return;
     }
-    const duPays = LIEUX_ET_FESTIVALS.filter((l) => l.paysCode === code);
+    const duPays = tousLieux.filter((l) => l.paysCode === code);
     const carte = carteRef.current;
     if (!carte || duPays.length === 0) return;
     if (duPays.length === 1 && duPays[0]) {
@@ -1086,7 +1100,9 @@ export function LieuxPage() {
                     {selection.type === 'club'
                       ? selection.estSalle
                         ? t.lieuTypeSalle
-                        : t.lieuTypeClub
+                        : selection.decouvert
+                          ? t.lieuDecouvertBadge
+                          : t.lieuTypeClub
                       : t.lieuTypeFestival}
                   </span>
                   <button
@@ -1126,7 +1142,7 @@ export function LieuxPage() {
                     target="_blank"
                     rel="noreferrer noopener"
                   >
-                    {siteEstInstagram(selection.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
+                    {selection.decouvert ? lienDecouvert(selection.site) : siteEstInstagram(selection.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                   </a>
                   <LienInstagram lieu={selection} className="lx-lien-secondaire" />
                   {selection.villeSlug && villeMap.get(selection.villeSlug)?.aCalendrier && (
@@ -1255,12 +1271,16 @@ export function LieuxPage() {
                                   ))}
                                 </span>
                               )}
-                              <span className="lx-rang-jauge">
-                                <span className="lx-capacite">{t.lieuCapacite(club.capacite)}</span>
-                                <span className="lx-jauge-piste" aria-hidden="true">
-                                  <span className="lx-jauge-barre" style={{ width: `${pct}%` }} />
+                              {club.capacite > 0 ? (
+                                <span className="lx-rang-jauge">
+                                  <span className="lx-capacite">{t.lieuCapacite(club.capacite)}</span>
+                                  <span className="lx-jauge-piste" aria-hidden="true">
+                                    <span className="lx-jauge-barre" style={{ width: `${pct}%` }} />
+                                  </span>
                                 </span>
-                              </span>
+                              ) : (
+                                <span className="lx-rang-jauge lx-rang-decouvert">{t.lieuDecouvertBadge}</span>
+                              )}
                               <span className="lx-rang-chevron" aria-hidden="true">
                                 <svg
                                   viewBox="0 0 16 16"
@@ -1295,7 +1315,7 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {siteEstInstagram(club.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
+                                    {club.decouvert ? lienDecouvert(club.site) : siteEstInstagram(club.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
                                   <LienInstagram lieu={club} className="lx-lien-site" />
                                   {ville.aCalendrier && (
@@ -1479,7 +1499,7 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {siteEstInstagram(fest.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
+                                    {fest.decouvert ? lienDecouvert(fest.site) : siteEstInstagram(fest.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
                                   <LienInstagram lieu={fest} className="lx-lien-site" />
                                   {fest.villeSlug && villeMap.get(fest.villeSlug)?.aCalendrier && (
@@ -1642,7 +1662,7 @@ export function LieuxPage() {
                                     target="_blank"
                                     rel="noreferrer noopener"
                                   >
-                                    {siteEstInstagram(salle.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
+                                    {salle.decouvert ? lienDecouvert(salle.site) : siteEstInstagram(salle.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
                                   <LienInstagram lieu={salle} className="lx-lien-site" />
                                   <button

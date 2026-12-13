@@ -34,11 +34,10 @@
  * gratuite des sites tourne. */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { TOUS_LIEUX_ET_FESTIVALS, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
-import { lieuxGoogle, lieuxOsm, nouveauxLieux, RECHERCHES_GOOGLE, type LieuCarte } from './lib/decouvrir-lieux.ts';
+import { TOUS_LIEUX_ET_FESTIVALS } from '../src/data/lieux-et-festivals.ts';
 import { lireDatesJsonLd } from './lib/dates-festival.ts';
 import { editionValable, poserProchaineEdition, type ProchaineEdition } from './lib/prochaine-edition.ts';
 
@@ -263,73 +262,9 @@ async function proposer(categorie: Categorie, titre: string, consigne: string): 
   rapport.push('');
 }
 
-/* LES CARTES, GRATUITES (13 decembre 2026) : OpenStreetMap toujours, Google
-   Places si sa cle est posee. Tourne meme sans Claude, meme au cron. Au plus
-   150 propositions par ville (13 decembre 2026, Mika : « a New York y a beaucoup
-   plus de salles que ca »), les plus pertinentes pour Google d'abord ; un lieu que Mika a
-   deja ecarte dans un refresh precedent ne revient pas. */
-const PAR_VILLE = 150;
-function ecartesAvant(): Set<string> {
-  const dossier = `${RACINE}docs/refresh`;
-  if (!existsSync(dossier)) return new Set();
-  const ids = new Set<string>();
-  for (const f of readdirSync(dossier).filter((n) => n.endsWith('.json'))) {
-    try {
-      const j = JSON.parse(readFileSync(`${dossier}/${f}`, 'utf-8')) as { propositions?: { id: string; garde: boolean | null }[] };
-      for (const p of j.propositions ?? []) if (p.garde === false) ids.add(p.id);
-    } catch {
-      /* fichier illisible : ignore */
-    }
-  }
-  return ids;
-}
-
-async function lieuxParCartes(): Promise<void> {
-  const brute = (process.env['GOOGLE_PLACES_API_KEY'] ?? '').trim();
-  /* Une cle Google tient sur une ligne, sans espace. */
-  const cle = /^[A-Za-z0-9_-]{20,100}$/.test(brute) ? brute : '';
-  if (brute && !cle) console.log('GOOGLE_PLACES_API_KEY mal formee : Google coupe.');
-  rapport.push('## Lieux trouvés sur les cartes', '', `Sources : OpenStreetMap${cle ? ' et Google Places' : ' (Google Places coupé : secret GOOGLE_PLACES_API_KEY absent)'}.`, '');
-  const ecartes = ecartesAvant();
-  /* Les festivals aussi : Igloofest sortait comme boite de nuit. */
-  const connus = TOUS_LIEUX_ET_FESTIVALS;
-  let total = 0;
-  for (const v of VILLES_CLUBS) {
-    const trouves: LieuCarte[] = [];
-    const erreurs: string[] = [];
-    try {
-      trouves.push(...(await lieuxOsm(v.latitude, v.longitude)));
-    } catch (e) {
-      erreurs.push(`OSM : ${e instanceof Error ? e.message : String(e)}`);
-    }
-    if (cle) {
-      try {
-        for (const recherche of RECHERCHES_GOOGLE) trouves.push(...(await lieuxGoogle(cle, v.nom.en, v.latitude, v.longitude, recherche)));
-      } catch (e) {
-        /* JAMAIS LE TEXTE BRUT : une cle mal collee se retrouverait dans le
-           rapport public (13 decembre 2026). */
-        const m = e instanceof Error ? e.message : String(e);
-        erreurs.push(`Google : ${/header/i.test(m) ? 'clé GOOGLE_PLACES_API_KEY invalide' : m.slice(0, 120)}`);
-      }
-    }
-    const neufs = nouveauxLieux(trouves, connus)
-      .filter((l) => l.source && !ecartes.has(ident('lieu', `${l.nom} ${v.nom.fr}`)))
-      .slice(0, PAR_VILLE);
-    rapport.push(`### ${v.nom.fr} : ${neufs.length} absents de l'atlas (${trouves.length} vus)${erreurs.length ? `, ${erreurs.join(' ; ')}` : ''}`, '');
-    for (const l of neufs) {
-      const id = ident('lieu', `${l.nom} ${v.nom.fr}`);
-      if (propositions.some((x) => x.id === id)) continue;
-      const pourquoi = `${l.origine === 'google' ? 'Boîte de nuit ou salle sur Google Maps' : 'Boîte de nuit ou salle sur OpenStreetMap'}${l.adresse ? `, ${l.adresse}` : ''}${l.site ? `, site ${l.site}` : ''}.`;
-      rapport.push(`- [ ] **${l.nom}** : ${pourquoi} [source](${l.source})`);
-      propositions.push({ id, categorie: 'lieu', nom: l.nom, ville: v.nom.fr, pays: v.paysCode, pourquoi, source: l.source, garde: null });
-      total += 1;
-    }
-    rapport.push('');
-    /* Overpass demande de la retenue entre deux requetes. */
-    await new Promise((r) => setTimeout(r, 2000));
-  }
-  console.log(`Cartes : ${total} lieux proposes`);
-}
+/* LES CARTES (OpenStreetMap, Google Places) ne passent plus par ici depuis
+   le 13 decembre 2026 : leurs salles vont directement sur la carte par
+   scripts/moissonner-lieux.ts (Mika : « Ajout direct, fiches legeres »). */
 
 async function principal(): Promise<void> {
   if (!AVEC_IA) console.log('Volet Claude coupe : seules les dates lues sur les sites sont posees (0 jeton).');
@@ -349,7 +284,6 @@ async function principal(): Promise<void> {
         ),
     ]);
   }
-  if (PARTIES.has('lieux')) etapes.push(['lieux (cartes)', lieuxParCartes]);
   if (PARTIES.has('lieux') && AVEC_IA) {
     etapes.push([
       'lieux',

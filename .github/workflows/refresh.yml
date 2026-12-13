@@ -12,7 +12,7 @@
 #                  festivals absents (proposes), par recherche web ;
 #   - lieux      : les clubs et espaces de Montreal absents (proposes), les
 #                  boites de nuit des 20 villes vues sur OpenStreetMap et
-#                  Google Places et absentes de l'atlas (proposees), et
+#                  Google Places (posees sur main par lieux.yml), et
 #                  le compte Instagram des lieux des 20 villes (pose) ;
 #   - styles     : les styles absents de l'atlas (proposes) ;
 #   - calendrier : les soirees des billetteries, versees en base (pas de PR).
@@ -78,8 +78,6 @@ jobs:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      # Facultatif : sans lui, les lieux viennent d'OpenStreetMap seul.
-      GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -151,6 +149,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run emplois.yml --ref main
+
+      # ── Les salles decouvertes sur les cartes (13 decembre 2026) ─────
+      # Leur propre tache (lieux.yml), qui ecrit sur main et publie.
+      - name: Salles decouvertes (OpenStreetMap, Google Places)
+        if: contains(env.PARTIES, 'lieux')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run lieux.yml --ref main
 
       # ── L'Instagram des lieux (5 decembre 2026) ──────────────────────
       # Gratuit : lit le site officiel des lieux des 20 villes dont le compte

@@ -1607,6 +1607,11 @@ interface Dictionnaire {
   /** Dates de la prochaine edition annoncee, jours ISO AAAA-MM-JJ. */
   readonly lieuProchaineEdition: (debut: string, fin: string) => string;
   readonly lieuSiteOfficiel: string;
+  /** Salle trouvee sur les cartes (fiche legere) : sa phrase et son lien. */
+  readonly lieuDecouvertDesc: (adresse: string | null) => string;
+  readonly lieuDecouvertBadge: string;
+  readonly lieuVoirGoogleMaps: string;
+  readonly lieuVoirOpenStreetMap: string;
   /** Le compte Instagram du lieu, a cote de son site. */
   readonly lieuInstagram: string;
   readonly lieuVoirCalendrierVille: (ville: string) => string;
@@ -2850,10 +2855,15 @@ const FR: Dictionnaire = {
   lieuTypeClub: 'Club · Bar musical',
   lieuTypeSalle: 'Salle à louer',
   lieuTypeFestival: 'Festival',
-  lieuCapacite: (n) => `${n.toLocaleString('fr-CA')} places`,
+  lieuCapacite: (n) => (n > 0 ? `${n.toLocaleString('fr-CA')} places` : ''),
   lieuDepuis: (annee) => `Depuis ${annee}`,
   lieuProchaineEdition: (debut, fin) => `Prochaine édition : ${plageDeJours(debut, fin, 'fr-CA')}`,
   lieuSiteOfficiel: 'Site officiel',
+  lieuDecouvertDesc: (adresse) =>
+    `Boîte de nuit ou salle repérée sur les cartes${adresse ? `, ${adresse}` : ''}. Fiche à compléter : styles, capacité et soirées viendront.`,
+  lieuDecouvertBadge: 'Repéré sur les cartes',
+  lieuVoirGoogleMaps: 'Voir sur Google Maps',
+  lieuVoirOpenStreetMap: 'Voir sur OpenStreetMap',
   lieuInstagram: 'Instagram',
   lieuVoirCalendrierVille: (ville) => `Soirées à ${ville}`,
   lieuCentrerCarte: 'Voir sur la carte',
@@ -4469,10 +4479,15 @@ const EN: Dictionnaire = {
   lieuTypeClub: 'Club · Music bar',
   lieuTypeSalle: 'Rental venue',
   lieuTypeFestival: 'Festival',
-  lieuCapacite: (n) => `${n.toLocaleString('en-CA')} capacity`,
+  lieuCapacite: (n) => (n > 0 ? `${n.toLocaleString('en-CA')} capacity` : ''),
   lieuDepuis: (annee) => `Since ${annee}`,
   lieuProchaineEdition: (debut, fin) => `Next edition: ${plageDeJours(debut, fin, 'en-CA')}`,
   lieuSiteOfficiel: 'Official website',
+  lieuDecouvertDesc: (adresse) =>
+    `Nightclub or venue spotted on the maps${adresse ? `, ${adresse}` : ''}. Listing in progress: styles, capacity and events to come.`,
+  lieuDecouvertBadge: 'Spotted on the maps',
+  lieuVoirGoogleMaps: 'View on Google Maps',
+  lieuVoirOpenStreetMap: 'View on OpenStreetMap',
   lieuInstagram: 'Instagram',
   lieuVoirCalendrierVille: (ville) => `Nights in ${ville}`,
   lieuCentrerCarte: 'Show on map',

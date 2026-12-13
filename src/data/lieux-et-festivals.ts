@@ -40,6 +40,9 @@ export interface LieuOuFestival {
   readonly estSalle?: boolean;
   /** Festival ou lieu qui n'est plus actif : conserve en archive, masque du site et de la carte. */
   readonly inactif?: boolean;
+  /** Salle trouvee sur les cartes (OpenStreetMap, Google Places), fiche legere :
+      public/lieux-decouverts.json, src/lib/lieux-decouverts.ts. */
+  readonly decouvert?: boolean;
   readonly paysCode: string;
   /** Slug parmi les 20 villes de SONAA quand le lieu s'y trouve. */
   readonly villeSlug?: string;

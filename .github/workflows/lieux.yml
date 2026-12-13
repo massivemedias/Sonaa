@@ -1,0 +1,75 @@
+# LES SALLES DECOUVERTES SUR LES CARTES (13 decembre 2026).
+#
+# Mika : « on devrait voir cette salle, et on doit chercher partout ». Les
+# boites de nuit et salles des 20 villes, vues sur OpenStreetMap (gratuit) et
+# Google Places (cle GOOGLE_PLACES_API_KEY, champs Pro, sous le palier
+# gratuit) et absentes de l'atlas fait main, sont ecrites dans
+# public/lieux-decouverts.json, poussees sur main et publiees. Pas de PR :
+# Mika a choisi l'ajout direct en fiches legeres.
+#
+# Chaque lundi a 8 h 41 UTC, et depuis la case Lieux du bouton Refresh.
+
+name: Salles decouvertes
+
+on:
+  schedule:
+    - cron: '41 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: lieux
+  cancel-in-progress: false
+
+jobs:
+  moissonner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependances
+        run: npm ci
+
+      - name: Moissonner
+        run: npm run moissonner:lieux
+
+      - name: Resume
+        run: |
+          node -e "const l=require('./public/lieux-decouverts.json');console.log('### '+l.lieux.length+' salles decouvertes');for(const [v,e] of Object.entries(l.sources))console.log('- '+v+' : '+e)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commettre si le fichier a change
+        id: commit
+        run: |
+          if git diff --quiet -I '^ *"fait":' -I '^ *"vu":' -- public/lieux-decouverts.json && git ls-files --error-unmatch public/lieux-decouverts.json >/dev/null 2>&1; then
+            echo "change=non" >> "$GITHUB_OUTPUT"
+            echo "Rien de neuf."
+          else
+            git config user.name "moisson-lieux"
+            git config user.email "moisson-lieux@users.noreply.github.com"
+            git add public/lieux-decouverts.json
+            git commit -m "Lieux : salles decouvertes du $(date -u +%Y-%m-%d\ %H:%M) UTC"
+            for essai in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 20
+            done
+            echo "change=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publier
+        if: steps.commit.outputs.change == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
