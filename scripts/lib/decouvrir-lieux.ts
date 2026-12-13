@@ -141,9 +141,22 @@ export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_0
   });
 }
 
-/** Google Places (Text Search, API New) : jusqu'a 60 boites de nuit par
-    ville, trois pages de 20. Un appel Pro par page. */
-export async function lieuxGoogle(cle: string, ville: string, latitude: number, longitude: number): Promise<LieuCarte[]> {
+/* LES RECHERCHES GOOGLE PAR VILLE : une seule (« nightclub ») plafonnait a
+   60 resultats, trop peu pour New York ou Londres. Chacune rend jusqu'a 60
+   lieux (trois pages de 20), les doublons sont fusionnes ensuite.
+   COUT : seulement des champs Pro (pas de site ni de nombre d'avis, qui
+   passent en Enterprise). 4 recherches x 3 pages x 20 villes = 240 appels par
+   passe, 3 600 par mois au rythme du cron, sous le palier gratuit. */
+export const RECHERCHES_GOOGLE: readonly { readonly texte: string; readonly type?: string }[] = [
+  { texte: 'nightclub', type: 'night_club' },
+  { texte: 'dance club DJ', type: 'night_club' },
+  { texte: 'techno house club' },
+  { texte: 'discotheque' },
+];
+
+/** Google Places (Text Search, API New) : une recherche, jusqu'a trois pages
+    de 20. Le rang (ordre de pertinence Google) tient lieu de nombre d'avis. */
+export async function lieuxGoogle(cle: string, ville: string, latitude: number, longitude: number, recherche = RECHERCHES_GOOGLE[0]!): Promise<LieuCarte[]> {
   const sortie: LieuCarte[] = [];
   let page: string | undefined;
   for (let i = 0; i < 3; i += 1) {
@@ -152,12 +165,11 @@ export async function lieuxGoogle(cle: string, ville: string, latitude: number, 
       headers: {
         'content-type': 'application/json',
         'X-Goog-Api-Key': cle,
-        'X-Goog-FieldMask':
-          'places.displayName,places.formattedAddress,places.location,places.websiteUri,places.userRatingCount,places.googleMapsUri,places.businessStatus,nextPageToken',
+        'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.location,places.googleMapsUri,places.businessStatus,places.types,nextPageToken',
       },
       body: JSON.stringify({
-        textQuery: `nightclub ${ville}`,
-        includedType: 'night_club',
+        textQuery: `${recherche.texte} ${ville}`,
+        ...(recherche.type ? { includedType: recherche.type } : {}),
         pageSize: 20,
         locationBias: { circle: { center: { latitude, longitude }, radius: 20_000 } },
         ...(page ? { pageToken: page } : {}),
@@ -170,15 +182,17 @@ export async function lieuxGoogle(cle: string, ville: string, latitude: number, 
         displayName?: { text: string };
         formattedAddress?: string;
         location?: { latitude: number; longitude: number };
-        websiteUri?: string;
-        userRatingCount?: number;
         googleMapsUri?: string;
         businessStatus?: string;
+        types?: string[];
       }[];
       nextPageToken?: string;
     };
     for (const p of json.places ?? []) {
       if (!p.displayName?.text || !p.location || p.businessStatus === 'CLOSED_PERMANENTLY') continue;
+      /* Sans type impose, on ecarte ce qui n'est ni club, ni bar, ni salle. */
+      const types = p.types ?? [];
+      if (!recherche.type && !types.some((t) => /night_club|bar|event_venue|concert_hall|live_music|dance_hall|performing_arts/.test(t))) continue;
       /* La recherche deborde : on ne garde que le rayon de la ville. */
       if (distance(p.location, { latitude, longitude }) > 25_000) continue;
       sortie.push({
@@ -186,9 +200,10 @@ export async function lieuxGoogle(cle: string, ville: string, latitude: number, 
         latitude: p.location.latitude,
         longitude: p.location.longitude,
         adresse: p.formattedAddress ?? null,
-        site: p.websiteUri ?? null,
-        avis: p.userRatingCount ?? 0,
-        source: p.googleMapsUri ?? p.websiteUri ?? '',
+        site: null,
+        /* Plus haut = plus pertinent pour Google. */
+        avis: 1000 - (sortie.length + i * 20),
+        source: p.googleMapsUri ?? '',
         origine: 'google',
       });
     }

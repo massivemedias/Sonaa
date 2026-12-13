@@ -38,7 +38,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, write
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { TOUS_LIEUX_ET_FESTIVALS, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
-import { lieuxGoogle, lieuxOsm, nouveauxLieux, type LieuCarte } from './lib/decouvrir-lieux.ts';
+import { lieuxGoogle, lieuxOsm, nouveauxLieux, RECHERCHES_GOOGLE, type LieuCarte } from './lib/decouvrir-lieux.ts';
 import { lireDatesJsonLd } from './lib/dates-festival.ts';
 import { editionValable, poserProchaineEdition, type ProchaineEdition } from './lib/prochaine-edition.ts';
 
@@ -265,9 +265,10 @@ async function proposer(categorie: Categorie, titre: string, consigne: string): 
 
 /* LES CARTES, GRATUITES (13 decembre 2026) : OpenStreetMap toujours, Google
    Places si sa cle est posee. Tourne meme sans Claude, meme au cron. Au plus
-   30 propositions par ville, les plus commentees d'abord ; un lieu que Mika a
+   150 propositions par ville (13 decembre 2026, Mika : « a New York y a beaucoup
+   plus de salles que ca »), les plus pertinentes pour Google d'abord ; un lieu que Mika a
    deja ecarte dans un refresh precedent ne revient pas. */
-const PAR_VILLE = 30;
+const PAR_VILLE = 150;
 function ecartesAvant(): Set<string> {
   const dossier = `${RACINE}docs/refresh`;
   if (!existsSync(dossier)) return new Set();
@@ -299,7 +300,7 @@ async function lieuxParCartes(): Promise<void> {
     }
     if (cle) {
       try {
-        trouves.push(...(await lieuxGoogle(cle, v.nom.en, v.latitude, v.longitude)));
+        for (const recherche of RECHERCHES_GOOGLE) trouves.push(...(await lieuxGoogle(cle, v.nom.en, v.latitude, v.longitude, recherche)));
       } catch (e) {
         erreurs.push(`Google : ${e instanceof Error ? e.message : String(e)}`);
       }
@@ -311,7 +312,7 @@ async function lieuxParCartes(): Promise<void> {
     for (const l of neufs) {
       const id = ident('lieu', `${l.nom} ${v.nom.fr}`);
       if (propositions.some((x) => x.id === id)) continue;
-      const pourquoi = `${l.origine === 'google' ? `Boîte de nuit sur Google Maps (${l.avis} avis)` : 'Boîte de nuit ou salle sur OpenStreetMap'}${l.adresse ? `, ${l.adresse}` : ''}${l.site ? `, site ${l.site}` : ''}.`;
+      const pourquoi = `${l.origine === 'google' ? 'Boîte de nuit ou salle sur Google Maps' : 'Boîte de nuit ou salle sur OpenStreetMap'}${l.adresse ? `, ${l.adresse}` : ''}${l.site ? `, site ${l.site}` : ''}.`;
       rapport.push(`- [ ] **${l.nom}** : ${pourquoi} [source](${l.source})`);
       propositions.push({ id, categorie: 'lieu', nom: l.nom, ville: v.nom.fr, pays: v.paysCode, pourquoi, source: l.source, garde: null });
       total += 1;

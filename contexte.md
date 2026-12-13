@@ -216,8 +216,11 @@ décembre.
 
 - 13 déc 2026 : pourquoi Club Electric Avenue manquait. L'atlas est fait à la main et la seule
   découverte de lieux était dix propositions Claude cadrées sur l'électro underground. Ajout d'un
-  balayage des cartes (OSM toujours, Google Places avec clé), au plus 30 propositions par ville,
-  triées par nombre d'avis, sans revenir sur ce que Mika a écarté. Tourne aussi au cron, 0 jeton.
+  balayage des cartes (OSM toujours, Google Places avec clé), au plus 30 propositions par ville (puis 150),
+  sans revenir sur ce que Mika a écarté. Tourne aussi au cron, 0 jeton. Le même jour : clé Google
+  « Sonaa refresh lieux » (projet Google Cloud Massive, restreinte à Places API New) posée en secret
+  `GOOGLE_PLACES_API_KEY` ; quatre recherches Google par ville, champs Pro seulement (palier
+  gratuit), plafond levé à 150 propositions par ville.
 
 - **28 nov 2026 (publié sur `main` par `npm run publier`)** : **760 festivals
   actifs** après 14 ajouts vérifiés (Rainbow Spirit ex Rainbow Serpent, Field Maneuvers, Meakusma,
