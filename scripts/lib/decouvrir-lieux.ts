@@ -105,7 +105,8 @@ export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_0
           body: `data=${encodeURIComponent(q)}`,
           signal: AbortSignal.timeout(90_000),
         });
-        if (rep.ok) r = rep;
+        /* Un serveur surcharge repond parfois 200 avec une erreur en XML. */
+        if (rep.ok && (rep.headers.get('content-type') ?? '').includes('json')) r = rep;
         else erreurs.push(`${new URL(serveur).host} ${rep.status}`);
       } catch (e) {
         erreurs.push(`${new URL(serveur).host} ${e instanceof Error ? e.message : String(e)}`);
