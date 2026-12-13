@@ -18,8 +18,8 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 - **Emplois améliorés poussés sur `main`** (13 déc 2026) : menu Emplois caché hors de Montréal,
   CV ouvert à 38 métiers de l'événementiel, moisson par ville. Migration
-  `20261213020000_emplois_metiers.sql` à coller par Mika dans l'éditeur SQL (le site enregistre
-  sans la colonne `metiers` en attendant). Voir la section des emplois moissonnés.
+  `20261213020000_emplois_metiers.sql` appliquée par Mika dans l'éditeur SQL le 13 déc 2026
+  (colonne `metiers` vérifiée, ne pas rejouer). Voir la section des emplois moissonnés.
 
 - **Complétion des villes des labels publiée sur `main`** (11 déc 2026, `npm run publier`
   depuis une session cloud, feu vert de Mika) : 310 labels de plus ont leur ville ; la carte
@@ -449,7 +449,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 13 déc 2026, Claude Code : Emplois, menu à Montréal seulement, CV pour tous les métiers de l'événementiel, moisson par ville au Canada ; poussé sur `main`, migration `metiers` à appliquer.
+- 13 déc 2026, Claude Code : Emplois, menu à Montréal seulement, CV pour tous les métiers de l'événementiel, moisson par ville au Canada ; poussé sur `main`, migration `metiers` appliquée par Mika.
 - 11 déc 2026, Claude Code : image de partage de la marque (carte de repli FR et EN) avec le logotype Sonaa à la place du mot SONAA en lettres, le reste identique ; fusionnée par la PR #33, publiée au déploiement.
 - 11 déc 2026, Claude Code : complétion des villes relancée sur les données de `main`, 310 labels de plus ont leur ville (carte à 236 villes de 47 pays), six pièges de lecture corrigés ; publié par `npm run publier` depuis la branche `claude/stoic-noether-wde808` ; ce déploiement met aussi en ligne tout ce qui attendait depuis le 9 déc.
 - 11 déc 2026, Claude Code : clés Stripe du compte Sonaa posées en Secret dans le Worker (par Mika), contrôlées en ligne ; test `RefreshAdmin` remis à 490 000 jetons pour débloquer le déploiement Pages en échec depuis le 9 déc ; PR à fusionner, le déploiement publie ensuite.
