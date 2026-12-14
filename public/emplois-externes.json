@@ -1,6 +1,62 @@
 {
- "fait": "2026-12-13T05:33:31.633Z",
+ "fait": "2026-12-14T16:38:13.816Z",
  "offres": [
+  {
+   "id": "guichet-50921507",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50921507",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Red Shores Race Track & Casino",
+   "ville": "Charlottetown",
+   "province": "PE",
+   "villeSonaa": null,
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-14",
+   "expire": "2027-01-13"
+  },
+  {
+   "id": "guichet-50921986",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50921986",
+   "poste": "Barman/barmaid",
+   "organisation": "Mamattuk",
+   "ville": "Happy Valley-Goose Bay",
+   "province": "NL",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-14",
+   "expire": "2027-01-13"
+  },
+  {
+   "id": "guichet-50918446",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50918446",
+   "poste": "Barman/barmaid",
+   "organisation": "JOEY Burrard",
+   "ville": "Vancouver",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-13",
+   "expire": "2027-01-12"
+  },
+  {
+   "id": "guichet-50918976",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50918976",
+   "poste": "Barman/barmaid",
+   "organisation": "Alibi Room Gastown",
+   "ville": "Vancouver",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-13",
+   "expire": "2027-01-12"
+  },
   {
    "id": "guichet-50916514",
    "source": "Guichet-Emplois",
@@ -49,6 +105,20 @@
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50903299",
    "poste": "Barman/barmaid",
    "organisation": "Pho Ly",
+   "ville": "Toronto",
+   "province": "ON",
+   "villeSonaa": "toronto-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-11",
+   "expire": "2027-01-10"
+  },
+  {
+   "id": "guichet-50917942",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50917942",
+   "poste": "Barman/barmaid",
+   "organisation": "Oliver & Bonacini",
    "ville": "Toronto",
    "province": "ON",
    "villeSonaa": "toronto-ca",
@@ -1108,12 +1178,16 @@
    "expire": "2026-12-16"
   }
  ],
- "sources": {},
+ "sources": {
+  "Guichet-Emplois": 90
+ },
  "villes": {
-  "vancouver-ca": 12,
+  "PE": 2,
+  "NL": 2,
+  "vancouver-ca": 14,
   "ON": 16,
   "BC": 6,
-  "toronto-ca": 10,
+  "toronto-ca": 11,
   "AB": 7,
   "calgary-ca": 4,
   "montreal-ca": 5,
@@ -1124,9 +1198,24 @@
   "SK": 1,
   "ottawa-ca": 1,
   "NS": 2,
-  "NL": 1,
-  "PE": 1,
   "quebec-ca": 1
  },
- "pannes": []
+ "pannes": [
+  {
+   "source": "guichet:searchstring=technicien%20de%20sc%C3%A8ne&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=DJ&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=stagehand&locationstring=Halifax%2C%20NS&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=festival&locationstring=Halifax%2C%20NS&sort=D",
+   "raison": "This operation was aborted"
+  }
+ ]
 }
