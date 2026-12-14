@@ -1,26 +1,26 @@
 {
- "fait": "2026-12-14T01:37:50.169Z",
+ "fait": "2026-12-14T18:23:33.365Z",
  "sources": {
-  "montreal-ca": "65 retenus (osm 20, google 195)",
-  "toronto-ca": "97 retenus (osm 34, google 187)",
-  "newyork-us": "178 retenus (osm 104, google 231)",
-  "losangeles-us": "113 retenus (osm 48, google 206)",
-  "chicago-us": "89 retenus (osm 25, google 186)",
-  "miami-us": "99 retenus (osm 24, google 216)",
-  "mexico-mx": "76 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 164)",
-  "saopaulo-br": "148 retenus (osm 65, google 192)",
-  "londres-gb": "196 retenus (osm 150, google 189)",
-  "paris-fr": "154 retenus (osm 94, google 214)",
-  "lyon-fr": "98 retenus (osm 28, google 158)",
-  "marseille-fr": "72 retenus (osm 19, google 143)",
-  "toulouse-fr": "73 retenus (osm 40, google 136)",
-  "montpellier-fr": "59 retenus (osm 21, google 114)",
-  "berlin-de": "167 retenus (osm 144, google 198)",
-  "amsterdam-nl": "78 retenus (osm 45, google 173)",
-  "bruxelles-be": "85 retenus (osm 36, google 160)",
-  "barcelone-es": "118 retenus (osm 80, google 201)",
+  "montreal-ca": "62 retenus (osm 20, google 191)",
+  "toronto-ca": "92 retenus (osm 34, google 166)",
+  "newyork-us": "100 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 232)",
+  "losangeles-us": "112 retenus (osm 48, google 197)",
+  "chicago-us": "83 retenus (osm 25, google 179)",
+  "miami-us": "87 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 217)",
+  "mexico-mx": "98 retenus (osm 29, google 166)",
+  "saopaulo-br": "141 retenus (osm 65, google 180)",
+  "londres-gb": "201 retenus (osm 150, google 193)",
+  "paris-fr": "92 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 211)",
+  "lyon-fr": "102 retenus (osm 28, google 163)",
+  "marseille-fr": "78 retenus (osm 19, google 148)",
+  "toulouse-fr": "94 retenus (osm 40, google 159)",
+  "montpellier-fr": "57 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 109)",
+  "berlin-de": "167 retenus (osm 144, google 214)",
+  "amsterdam-nl": "60 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 184)",
+  "bruxelles-be": "84 retenus (osm 36, google 157)",
+  "barcelone-es": "115 retenus (osm 80, google 196)",
   "madrid-es": "213 retenus (osm 175, google 235)",
-  "tokyo-jp": "193 retenus (osm 167, google 221)"
+  "tokyo-jp": "191 retenus (osm 167, google 217)"
  },
  "lieux": [
   {
@@ -101,6 +101,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-bar-twentyseven-amsterdam-nl",
+   "nom": "Bar TwentySeven",
+   "villeSlug": "amsterdam-nl",
+   "latitude": 52.37249,
+   "longitude": 4.89333,
+   "adresse": "Dam 27, 1012 JS Amsterdam, Netherlands",
+   "source": "https://maps.google.com/?cid=17963816959866674225&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-bimhuis-amsterdam-nl",
    "nom": "BIMHUIS",
    "villeSlug": "amsterdam-nl",
@@ -152,6 +163,17 @@
    "longitude": 4.88417,
    "adresse": "Lange Leidsedwarsstraat 90-92, 1017 NM Amsterdam, Netherlands",
    "source": "https://maps.google.com/?cid=14377879612628676587&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-buddha-lounge-boat-amsterdam-amsterdam-nl",
+   "nom": "Buddha Lounge Boat Amsterdam",
+   "villeSlug": "amsterdam-nl",
+   "latitude": 52.37781,
+   "longitude": 4.8971,
+   "adresse": "Prins Hendrikkade 33A, 1012 MJ Amsterdam, Netherlands",
+   "source": "https://maps.google.com/?cid=11004587772166365915&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -362,6 +384,17 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/5752436078",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-coco-s-outback-amsterdam-nl",
+   "nom": "Coco's Outback",
+   "villeSlug": "amsterdam-nl",
+   "latitude": 52.36553,
+   "longitude": 4.89542,
+   "adresse": "Thorbeckeplein 8-12, 1017 CS Amsterdam, Netherlands",
+   "source": "https://maps.google.com/?cid=12293443205191874876&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -596,6 +629,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-luminair-amsterdam-nl",
+   "nom": "LuminAir",
+   "villeSlug": "amsterdam-nl",
+   "latitude": 52.37657,
+   "longitude": 4.90545,
+   "adresse": "Oosterdoksstraat 4, Level 11, 1011 DK Amsterdam, Netherlands",
+   "source": "https://maps.google.com/?cid=14918118575059213876&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-maia-amsterdam-nl",
    "nom": "Maïa",
    "villeSlug": "amsterdam-nl",
@@ -823,6 +867,17 @@
    "longitude": 4.89501,
    "adresse": "Nieuwezijds Kolk 6, 1012 PV Amsterdam, Netherlands",
    "source": "https://maps.google.com/?cid=7717129507089054156&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-mill-amsterdam-nl",
+   "nom": "The Mill",
+   "villeSlug": "amsterdam-nl",
+   "latitude": 52.36684,
+   "longitude": 4.89569,
+   "adresse": "Amstel 54, 1017 AB Amsterdam, Netherlands",
+   "source": "https://maps.google.com/?cid=5536393964145869769&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -1080,6 +1135,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-bobby-s-free-barcelone-es",
+   "nom": "Bobby's Free",
+   "villeSlug": "barcelone-es",
+   "latitude": 41.38985,
+   "longitude": 2.17067,
+   "adresse": "Carrer de Pau Claris, 85, Eixample, 08010 Barcelona, Spain",
+   "source": "https://maps.google.com/?cid=12002296508459342353&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-bombom-urban-club-barcelona-barcelone-es",
    "nom": "BomBom Urban Club Barcelona",
    "villeSlug": "barcelone-es",
@@ -1308,7 +1374,7 @@
    "adresse": "Carrer de Provença, 131, Eixample, 08036 Barcelona, Spain",
    "source": "https://maps.google.com/?cid=11623507345383600302&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-discoteca-merecumbe-barcelona-barcelone-es",
@@ -1517,7 +1583,7 @@
    "adresse": "Carrer de Felip II, 25, Sant Andreu, 08027 Barcelona, Spain",
    "source": "https://maps.google.com/?cid=9959575888134710318&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-illusion-barcelona-barcelone-es",
@@ -1600,11 +1666,11 @@
    "id": "d-la-fira-casanova-barcelone-es",
    "nom": "La Fira Casanova",
    "villeSlug": "barcelone-es",
-   "latitude": 41.3918,
-   "longitude": 2.14995,
-   "adresse": "Carrer de Casanova, 171, Eixample, 08036 Barcelona, Spain",
-   "source": "https://maps.google.com/?cid=9036407753863005827&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": 41.39189,
+   "longitude": 2.15005,
+   "adresse": "171 Carrer de Casanova",
+   "source": "https://www.openstreetmap.org/node/11690535934",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -1792,7 +1858,7 @@
    "adresse": "Carrer de l'Energia, 38-40, 08940 Cornellà de Llobregat, Barcelona, Spain",
    "source": "https://maps.google.com/?cid=12231397870899118590&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-maricon-ghetto-lgbt-bar-barcelone-es",
@@ -1824,6 +1890,17 @@
    "longitude": 2.16416,
    "adresse": "Carrer de la Diputació, 233, Eixample, 08007 Barcelona, Spain",
    "source": "https://maps.google.com/?cid=17548985756271735547&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-moeem-barcelona-barcelone-es",
+   "nom": "Moeem Barcelona",
+   "villeSlug": "barcelone-es",
+   "latitude": 41.38405,
+   "longitude": 2.16263,
+   "adresse": "Carrer de Muntaner, 11, Eixample, 08011 Barcelona, Spain",
+   "source": "https://maps.google.com/?cid=124099523843913134&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -1935,6 +2012,17 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/4958833022",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-open-swinger-club-barcelone-es",
+   "nom": "Open Swinger Club",
+   "villeSlug": "barcelone-es",
+   "latitude": 41.38596,
+   "longitude": 2.1542,
+   "adresse": "Carrer de València, 103, Eixample, 08011 Barcelona, Spain",
+   "source": "https://maps.google.com/?cid=17031846508701934022&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -2110,6 +2198,17 @@
    "longitude": 2.18029,
    "adresse": "Carrer dels Carders, 31, Ciutat Vella, 08003 Barcelona, Spain",
    "source": "https://maps.google.com/?cid=4334457817007018077&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-summum-nightbar-barcelone-es",
+   "nom": "SUMMUM Nightbar",
+   "villeSlug": "barcelone-es",
+   "latitude": 41.38879,
+   "longitude": 2.15902,
+   "adresse": "Carrer d'Aribau, 66, Eixample, 08011 Barcelona, Spain",
+   "source": "https://maps.google.com/?cid=5022420473193573178&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -2499,17 +2598,6 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-ballhaus-berlin-berlin-de",
-   "nom": "Ballhaus Berlin",
-   "villeSlug": "berlin-de",
-   "latitude": 52.53208,
-   "longitude": 13.38029,
-   "adresse": "102 Chausseestraße",
-   "source": "https://www.openstreetmap.org/node/910429971",
-   "origine": "osm",
-   "vu": "2026-12-14"
-  },
-  {
    "id": "d-ballhaus-spandau-berlin-de",
    "nom": "Ballhaus Spandau",
    "villeSlug": "berlin-de",
@@ -2562,7 +2650,7 @@
    "adresse": "Molkenmarkt 2, 10179 Berlin, Germany",
    "source": "https://maps.google.com/?cid=17595605681325927518&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-berndhain-berlin-de",
@@ -2634,11 +2722,11 @@
    "id": "d-bulbul-berlin-berlin-de",
    "nom": "Bulbul Berlin",
    "villeSlug": "berlin-de",
-   "latitude": 52.49933,
-   "longitude": 13.42425,
-   "adresse": "114 Skalitzer Straße",
-   "source": "https://www.openstreetmap.org/node/1941952571",
-   "origine": "osm",
+   "latitude": 52.49931,
+   "longitude": 13.42434,
+   "adresse": "Skalitzer Str. 114, 10999 Berlin, Germany",
+   "source": "https://maps.google.com/?cid=5490650532050642918&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -2661,6 +2749,17 @@
    "adresse": "27 Mariannenstraße",
    "source": "https://www.openstreetmap.org/node/4283150545",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-ck-ballhaus-berlin-berlin-de",
+   "nom": "CK Ballhaus Berlin",
+   "villeSlug": "berlin-de",
+   "latitude": 52.53206,
+   "longitude": 13.38029,
+   "adresse": "Chausseestraße 102, 10115 Berlin, Germany",
+   "source": "https://maps.google.com/?cid=1961434366148748606&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -3024,7 +3123,7 @@
    "adresse": "Fichtestraße 1, 10967 Berlin, Germany",
    "source": "https://maps.google.com/?cid=5875484122681535454&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-hole-berlin-de",
@@ -3585,7 +3684,7 @@
    "adresse": "Strausberger Pl. 1, 10243 Berlin-Bezirk Friedrichshain-Kreuzberg, Germany",
    "source": "https://maps.google.com/?cid=11076197872772316650&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-pragewerk-berlin-de",
@@ -4138,6 +4237,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-wildenbruch-berlin-de",
+   "nom": "Wildenbruch",
+   "villeSlug": "berlin-de",
+   "latitude": 52.48637,
+   "longitude": 13.44601,
+   "adresse": "Wildenbruchstr. 68, 12045 Berlin, Germany",
+   "source": "https://maps.google.com/?cid=8061217430763462293&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-yaam-berlin-de",
    "nom": "YAAM",
    "villeSlug": "berlin-de",
@@ -4182,6 +4292,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-akai-bruxelles-be",
+   "nom": "Akai",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.85582,
+   "longitude": 4.35771,
+   "adresse": "Av. du Boulevard 14, 1210 Saint-Josse-ten-Noode, Belgium",
+   "source": "https://maps.google.com/?cid=8055577917183913277&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-alix-brussels-bruxelles-be",
    "nom": "Alix Brussels",
    "villeSlug": "bruxelles-be",
@@ -4201,7 +4322,7 @@
    "adresse": "1000 Brussels, Belgium",
    "source": "https://maps.google.com/?cid=9072902222559624559&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-b21-bruxelles-be",
@@ -4293,13 +4414,13 @@
   },
   {
    "id": "d-blu-bruxelles-bruxelles-be",
-   "nom": "BLU Bruxelles",
+   "nom": "Blu Bruxelles",
    "villeSlug": "bruxelles-be",
-   "latitude": 50.81623,
-   "longitude": 4.30602,
-   "adresse": "Bd International 7, 1070 Bruxelles, Belgium",
-   "source": "https://maps.google.com/?cid=6467991655922881291&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": 50.81615,
+   "longitude": 4.30601,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/11953289450",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -4325,6 +4446,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-c-est-ma-tournee-bruxelles-be",
+   "nom": "C'est ma tournée",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.8464,
+   "longitude": 4.34928,
+   "adresse": "Rue du Lombard 2, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=16013381417060243615&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-cactus-club-bruxelles-be",
    "nom": "Cactus Club",
    "villeSlug": "bruxelles-be",
@@ -4332,6 +4464,17 @@
    "longitude": 4.42667,
    "adresse": "Bd du Souverain 147, 1160 Auderghem, Belgium",
    "source": "https://maps.google.com/?cid=17613140803104851027&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-casco-bruxelles-be",
+   "nom": "CASCO",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.84811,
+   "longitude": 4.35126,
+   "adresse": "Rue de la Bourse 42, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=14537761571362158204&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -4421,6 +4564,17 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/12895325282",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-club-144-bruxelles-be",
+   "nom": "Club 144",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.8295,
+   "longitude": 4.36216,
+   "adresse": "Av. Louise 144, 1050 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=9885518307228807693&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -4519,6 +4673,17 @@
    "longitude": 4.3537,
    "adresse": "Rue des Bouchers 10, 1000 Bruxelles, Belgium",
    "source": "https://maps.google.com/?cid=8480656090241205337&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-destiny-afro-lounge-nigerian-african-restaurant-brussels-belgium-bruxelles-be",
+   "nom": "Destiny Afro Lounge Nigerian / African restaurant Brussels Belgium",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.83722,
+   "longitude": 4.34219,
+   "adresse": "Bd du Midi 95, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=6961649362159222323&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -4710,6 +4875,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-la-reserve-bruxelles-be",
+   "nom": "La Reserve",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.84796,
+   "longitude": 4.35203,
+   "adresse": "Pt Rue au Beurre 2, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=11761898681026784159&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-lawren-s-brussels-bruxelles-be",
    "nom": "Lawren's Brussels",
    "villeSlug": "bruxelles-be",
@@ -4721,14 +4897,14 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-le-144-bruxelles-be",
-   "nom": "Le 144",
+   "id": "d-le-baroque-bruxelles-be",
+   "nom": "Le Baroque",
    "villeSlug": "bruxelles-be",
-   "latitude": 50.82948,
-   "longitude": 4.36212,
-   "adresse": null,
-   "source": "https://www.openstreetmap.org/node/5978131955",
-   "origine": "osm",
+   "latitude": 50.84643,
+   "longitude": 4.34935,
+   "adresse": "Rue du Marché au Charbon 44, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=4737896358765086259&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -4787,6 +4963,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-le-seventy-five-bruxelles-be",
+   "nom": "Le Seventy-five",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.84255,
+   "longitude": 4.35121,
+   "adresse": "Rue des Alexiens 75, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=8577438574268427200&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-le-you-bruxelles-be",
    "nom": "Le You",
    "villeSlug": "bruxelles-be",
@@ -4795,6 +4982,17 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/6254463049",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-level-bruxelles-be",
+   "nom": "LEVEL",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.82635,
+   "longitude": 4.35507,
+   "adresse": "Chau. de Charleroi 158, 1060 Saint-Gilles, Belgium",
+   "source": "https://maps.google.com/?cid=10008271416887407754&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -5004,7 +5202,7 @@
    "adresse": "Rue du Midi 135, 1000 Bruxelles, Belgium",
    "source": "https://maps.google.com/?cid=6754056692277571487&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-the-maze-brussels-bruxelles-be",
@@ -5279,7 +5477,7 @@
    "adresse": "400 E Randolph St 7th Floor, Chicago, IL 60601, USA",
    "source": "https://maps.google.com/?cid=4912994426951298595&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-club-x-speakeasy-chicago-us",
@@ -5289,6 +5487,17 @@
    "longitude": -87.62651,
    "adresse": "224 S Wabash Ave, Chicago, IL 60604, USA",
    "source": "https://maps.google.com/?cid=10443274458733825637&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-copper-club-chicago-us",
+   "nom": "Copper Club",
+   "villeSlug": "chicago-us",
+   "latitude": 41.88218,
+   "longitude": -87.62981,
+   "adresse": "70 W Madison St, Chicago, IL 60602, USA",
+   "source": "https://maps.google.com/?cid=12395468562520554379&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -5656,6 +5865,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-latin-bliss-chicago-us",
+   "nom": "Latin Bliss",
+   "villeSlug": "chicago-us",
+   "latitude": 41.98181,
+   "longitude": -87.69272,
+   "adresse": "5515 N Lincoln Ave, Chicago, IL 60625, USA",
+   "source": "https://maps.google.com/?cid=84294102993172463&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-lee-s-unleaded-blues-chicago-us",
    "nom": "Lee's Unleaded Blues",
    "villeSlug": "chicago-us",
@@ -5873,7 +6093,7 @@
    "adresse": "105 W Van Buren St, Chicago, IL 60605, USA",
    "source": "https://maps.google.com/?cid=7973996864127729989&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-slippery-slope-chicago-us",
@@ -6085,6 +6305,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-united-club-chicago-us",
+   "nom": "United Club",
+   "villeSlug": "chicago-us",
+   "latitude": 41.86235,
+   "longitude": -87.61565,
+   "adresse": "1410 Special Olympics Dr, Chicago, IL 60605, USA",
+   "source": "https://maps.google.com/?cid=3472582567295957688&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-university-club-of-chicago-chicago-us",
    "nom": "University Club of Chicago",
    "villeSlug": "chicago-us",
@@ -6170,17 +6401,17 @@
    "adresse": "1 Leicester Square, London WC2H 7NA, UK",
    "source": "https://maps.google.com/?cid=3028241371146303227&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-100-club-londres-gb",
    "nom": "100 Club",
    "villeSlug": "londres-gb",
    "latitude": 51.51611,
-   "longitude": -0.13534,
-   "adresse": "100 Oxford St, London W1D 1LL, UK",
-   "source": "https://maps.google.com/?cid=1271086877061106288&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "longitude": -0.13536,
+   "adresse": "100 Oxford Street",
+   "source": "https://www.openstreetmap.org/node/313349354",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -6316,6 +6547,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-archer-street-soho-londres-gb",
+   "nom": "Archer Street Soho",
+   "villeSlug": "londres-gb",
+   "latitude": 51.51149,
+   "longitude": -0.13396,
+   "adresse": "3-4 Archer St, London W1D 7AP, UK",
+   "source": "https://maps.google.com/?cid=6797385478870324637&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-area-londres-gb",
    "nom": "Area",
    "villeSlug": "londres-gb",
@@ -6412,7 +6654,7 @@
    "adresse": "140 Leadenhall St, London EC3V 4QT, UK",
    "source": "https://maps.google.com/?cid=12851340234257202383&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-bistrotheque-londres-gb",
@@ -6558,6 +6800,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-cellardoor-londres-gb",
+   "nom": "CellarDoor",
+   "villeSlug": "londres-gb",
+   "latitude": 51.5115,
+   "longitude": -0.11926,
+   "adresse": "Zero Aldwych, Wellington St, London WC2E 7DN, UK",
+   "source": "https://maps.google.com/?cid=1760581543606977195&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-charlie-londres-gb",
    "nom": "Charlie",
    "villeSlug": "londres-gb",
@@ -6577,6 +6830,17 @@
    "adresse": "30 Alie Street",
    "source": "https://www.openstreetmap.org/node/662188966",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-circe-s-rooftop-waterloo-londres-gb",
+   "nom": "Circe's Rooftop Waterloo",
+   "villeSlug": "londres-gb",
+   "latitude": 51.5027,
+   "longitude": -0.11024,
+   "adresse": "Mercury House, 117 Waterloo Rd, London SE1 8UL, UK",
+   "source": "https://maps.google.com/?cid=4337299278634058006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -6822,6 +7086,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-freedom-bar-londres-gb",
+   "nom": "Freedom Bar",
+   "villeSlug": "londres-gb",
+   "latitude": 51.51278,
+   "longitude": -0.13331,
+   "adresse": "60-66 Wardour St, London W1F 0TA, UK",
+   "source": "https://maps.google.com/?cid=1857643439657028069&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-funkymojoe-londres-gb",
    "nom": "funkymojoe",
    "villeSlug": "londres-gb",
@@ -6841,7 +7116,7 @@
    "adresse": "2a Kensington High St, London W8 4PT, UK",
    "source": "https://maps.google.com/?cid=6216838680668526137&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-glaziers-hall-londres-gb",
@@ -6877,13 +7152,24 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-heaven-londres-gb",
-   "nom": "Heaven",
+   "id": "d-halfway-to-heaven-londres-gb",
+   "nom": "Halfway To Heaven",
    "villeSlug": "londres-gb",
-   "latitude": 51.50813,
-   "longitude": -0.12403,
-   "adresse": "9, Villiers St, London WC2N 6NG, UK",
-   "source": "https://maps.google.com/?cid=18251098352115866540&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "latitude": 51.5085,
+   "longitude": -0.12656,
+   "adresse": "7 Duncannon St, London WC2N 4JF, UK",
+   "source": "https://maps.google.com/?cid=5575116511163855487&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-hippodrome-londres-gb",
+   "nom": "Hippodrome",
+   "villeSlug": "londres-gb",
+   "latitude": 51.51166,
+   "longitude": -0.12916,
+   "adresse": "Cranbourn Street, Leicester, Square, London WC2H 7JH, UK",
+   "source": "https://maps.google.com/?cid=1461494794372045372&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -7095,17 +7381,6 @@
    "source": "https://maps.google.com/?cid=13334548673039774539&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-13"
-  },
-  {
-   "id": "d-latin-krazy-thursdays-sway-bar-salsa-and-bachata-dance-classes-and-party-night-londres-gb",
-   "nom": "LATIN KRAZY THURSDAYS @ SWAY BAR , Salsa and Bachata Dance classes and Party night",
-   "villeSlug": "londres-gb",
-   "latitude": 51.51565,
-   "longitude": -0.12067,
-   "adresse": "SWAY BAR, 61-65 Great Queen St, London WC2B 5BZ, UK",
-   "source": "https://maps.google.com/?cid=15813800455896057169&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-14"
   },
   {
    "id": "d-le-fez-londres-gb",
@@ -7427,6 +7702,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-ormside-projects-londres-gb",
+   "nom": "ORMSIDE Projects",
+   "villeSlug": "londres-gb",
+   "latitude": 51.48378,
+   "longitude": -0.05545,
+   "adresse": "32 Ormside St, London SE15 1TR, UK",
+   "source": "https://maps.google.com/?cid=2873606175561978119&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-paloma-chelsea-londres-gb",
    "nom": "Paloma Chelsea",
    "villeSlug": "londres-gb",
@@ -7603,14 +7889,14 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-ronnie-scott-s-jazz-club-londres-gb",
-   "nom": "Ronnie Scott's Jazz Club",
+   "id": "d-ronnie-scott-s-londres-gb",
+   "nom": "Ronnie Scott's",
    "villeSlug": "londres-gb",
-   "latitude": 51.51345,
-   "longitude": -0.13152,
-   "adresse": "47 Frith Street",
-   "source": "https://www.openstreetmap.org/node/14178896026",
-   "origine": "osm",
+   "latitude": 51.51347,
+   "longitude": -0.13153,
+   "adresse": "47 Frith St, London W1D 4HT, UK",
+   "source": "https://maps.google.com/?cid=5158198841314979984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -7812,6 +8098,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-sway-bar-londres-gb",
+   "nom": "Sway Bar",
+   "villeSlug": "londres-gb",
+   "latitude": 51.51572,
+   "longitude": -0.12036,
+   "adresse": "61-65 Great Queen St, London WC2B 5BZ, UK",
+   "source": "https://maps.google.com/?cid=5301174044431371478&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-tabu-lounge-londres-gb",
    "nom": "Tabu Lounge",
    "villeSlug": "londres-gb",
@@ -7841,6 +8138,17 @@
    "longitude": -0.13008,
    "adresse": "21-24 Cockspur St, London SW1Y 5BN, UK",
    "source": "https://maps.google.com/?cid=2803055755218908026&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-40-elephants-londres-gb",
+   "nom": "The 40 Elephants",
+   "villeSlug": "londres-gb",
+   "latitude": 51.50643,
+   "longitude": -0.12615,
+   "adresse": "3-5 Great Scotland Yard, London SW1A 2HN, UK",
+   "source": "https://maps.google.com/?cid=7188722916702003306&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -7922,6 +8230,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-the-candlelight-club-londres-gb",
+   "nom": "The Candlelight Club",
+   "villeSlug": "londres-gb",
+   "latitude": 51.42663,
+   "longitude": -0.16693,
+   "adresse": "48A Mitcham Rd, London SW17 9NA, UK",
+   "source": "https://maps.google.com/?cid=1463039286089328316&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-the-carpet-shop-londres-gb",
    "nom": "The Carpet Shop",
    "villeSlug": "londres-gb",
@@ -7930,7 +8249,7 @@
    "adresse": "Arch 164, 115 Rye Ln, London SE15 4ST, UK",
    "source": "https://maps.google.com/?cid=13519673829922675259&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-the-cause-londres-gb",
@@ -8040,17 +8359,6 @@
    "adresse": "23 Lewisham Way",
    "source": "https://www.openstreetmap.org/node/1686457367",
    "origine": "osm",
-   "vu": "2026-12-14"
-  },
-  {
-   "id": "d-the-hippodrome-casino-london-londres-gb",
-   "nom": "The Hippodrome Casino London",
-   "villeSlug": "londres-gb",
-   "latitude": 51.51144,
-   "longitude": -0.12863,
-   "adresse": "Cranbourn St, Leicester Square, London WC2H 7JH, UK",
-   "source": "https://maps.google.com/?cid=8437879081880711736&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -8175,6 +8483,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-the-speakeasy-club-londres-gb",
+   "nom": "The Speakeasy Club",
+   "villeSlug": "londres-gb",
+   "latitude": 51.51648,
+   "longitude": -0.14184,
+   "adresse": "48 Margaret St, London W1W 8SE, UK",
+   "source": "https://maps.google.com/?cid=5902082639078297438&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-the-tabernacle-londres-gb",
    "nom": "The Tabernacle",
    "villeSlug": "londres-gb",
@@ -8281,17 +8600,6 @@
    "longitude": -0.15712,
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/4547084075",
-   "origine": "osm",
-   "vu": "2026-12-14"
-  },
-  {
-   "id": "d-top-secret-comedy-club-23-kingsway-londres-gb",
-   "nom": "Top Secret Comedy Club (23 Kingsway)",
-   "villeSlug": "londres-gb",
-   "latitude": 51.5142,
-   "longitude": -0.11841,
-   "adresse": "23 Kingsway",
-   "source": "https://www.openstreetmap.org/node/12794460301",
    "origine": "osm",
    "vu": "2026-12-14"
   },
@@ -8491,7 +8799,7 @@
    "adresse": "3680 Wilshire Blvd 5th Floor, Los Angeles, CA 90010, USA",
    "source": "https://maps.google.com/?cid=10450924882520670908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-av-nightclub-losangeles-us",
@@ -8546,7 +8854,7 @@
    "adresse": "1053 S Hill St, Los Angeles, CA 90015, USA",
    "source": "https://maps.google.com/?cid=2504149910804351244&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-boardner-s-by-la-belle-losangeles-us",
@@ -8857,6 +9165,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-globe-theatre-los-angeles-losangeles-us",
+   "nom": "Globe Theatre Los Angeles",
+   "villeSlug": "losangeles-us",
+   "latitude": 34.04409,
+   "longitude": -118.25424,
+   "adresse": "740 S Broadway, Los Angeles, CA 90014, USA",
+   "source": "https://maps.google.com/?cid=3831438431608389044&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-grand-performances-losangeles-us",
    "nom": "Grand Performances",
    "villeSlug": "losangeles-us",
@@ -9052,7 +9371,7 @@
    "adresse": "17104 Pioneer Blvd, Artesia, CA 90701, USA",
    "source": "https://maps.google.com/?cid=1337872826902811657&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-la-zona-rosa-losangeles-us",
@@ -9238,6 +9557,17 @@
    "longitude": -118.33145,
    "adresse": "6510 Santa Monica Blvd, Los Angeles, CA 90038, USA",
    "source": "https://maps.google.com/?cid=3242046348464700109&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-pattern-bar-losangeles-us",
+   "nom": "Pattern Bar",
+   "villeSlug": "losangeles-us",
+   "latitude": 34.04164,
+   "longitude": -118.25529,
+   "adresse": "100 W 9th St, Los Angeles, CA 90015, USA",
+   "source": "https://maps.google.com/?cid=10922575818616876887&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -9814,6 +10144,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-45th-avenue-terrasse-restaurant-club-lyon-fr",
+   "nom": "45th Avenue - Terrasse - Restaurant - Club",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.78433,
+   "longitude": 4.88746,
+   "adresse": "45 Av. Albert Einstein, 69100 Villeurbanne, France",
+   "source": "https://maps.google.com/?cid=5048010302298564340&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-97-club-lyon-lyon-fr",
    "nom": "97 CLUB LYON",
    "villeSlug": "lyon-fr",
@@ -9821,6 +10162,17 @@
    "longitude": 4.84066,
    "adresse": "45 Rue de Gerland, 69007 Lyon, France",
    "source": "https://maps.google.com/?cid=6481992462719805893&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-ambrosia-lyon-fr",
+   "nom": "Ambrosia",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.75445,
+   "longitude": 4.84759,
+   "adresse": "288 Rue Vendôme, 69003 Lyon, France",
+   "source": "https://maps.google.com/?cid=7378384454808220318&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -9866,7 +10218,7 @@
    "adresse": "46 Rue Malesherbes, 69006 Lyon, France",
    "source": "https://maps.google.com/?cid=14346481380349355549&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-bar-libertin-lyon-bada-bar-lyon-fr",
@@ -10078,6 +10430,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-el-chapeau-lyon-fr",
+   "nom": "El Chapeau",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76183,
+   "longitude": 4.83451,
+   "adresse": "16 Rue des Quatre Chapeaux, 69002 Lyon, France",
+   "source": "https://maps.google.com/?cid=9429482082204671327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-f-k-bistroclub-lyon-fr",
    "nom": "F&K Bistroclub",
    "villeSlug": "lyon-fr",
@@ -10119,7 +10482,7 @@
    "adresse": "1 Quai des Célestins, 69002 Lyon, France",
    "source": "https://maps.google.com/?cid=16798175740186160573&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-game-club-location-de-salle-lyon-fr",
@@ -10140,6 +10503,17 @@
    "longitude": 4.79467,
    "adresse": "68 Rue Fleury Jay, 69520 Grigny-sur-Rhône, France",
    "source": "https://maps.google.com/?cid=5561102594704520106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-guscave-lyon-fr",
+   "nom": "Guscave",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76166,
+   "longitude": 4.91691,
+   "adresse": "29 Rue Decomberousse, 69100 Villeurbanne, France",
+   "source": "https://maps.google.com/?cid=4091134426106853325&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -10287,6 +10661,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-l-evergreen-lyon-fr",
+   "nom": "L’Evergreen",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76568,
+   "longitude": 4.84429,
+   "adresse": "34 Av. Maréchal de Saxe, 69006 Lyon, France",
+   "source": "https://maps.google.com/?cid=17232794863985279469&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-la-barge-lyon-fr",
    "nom": "La Barge",
    "villeSlug": "lyon-fr",
@@ -10364,14 +10749,14 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-la-maison-lyon-fr",
-   "nom": "La Maison",
+   "id": "d-la-maison-club-lyon-fr",
+   "nom": "La Maison (Club)",
    "villeSlug": "lyon-fr",
-   "latitude": 45.73132,
-   "longitude": 4.82301,
-   "adresse": "4 Rue Jonas Salk, 69007 Lyon, France",
-   "source": "https://maps.google.com/?cid=528646769349338380&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": 45.73129,
+   "longitude": 4.823,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/11192705358",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -10415,6 +10800,17 @@
    "longitude": 4.83511,
    "adresse": "10 Rue Pizay, 69001 Lyon, France",
    "source": "https://maps.google.com/?cid=1261393719552150065&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-la-taverne-du-perroquet-lyon-lyon-fr",
+   "nom": "La Taverne du Perroquet Lyon",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76818,
+   "longitude": 4.83364,
+   "adresse": "18 Rue Sainte-Catherine, 69001 Lyon, France",
+   "source": "https://maps.google.com/?cid=850798962470981221&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -10518,6 +10914,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-le-rubis-lyon-fr",
+   "nom": "Le Rubis",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76507,
+   "longitude": 4.84434,
+   "adresse": "25 Rue Vauban, 69006 Lyon, France",
+   "source": "https://maps.google.com/?cid=11527199127710503322&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-le-select-lyon-chicha-terrasse-lyon-fr",
    "nom": "Le Select Lyon - Chicha Terrasse",
    "villeSlug": "lyon-fr",
@@ -10547,6 +10954,28 @@
    "longitude": 4.77604,
    "adresse": "9 Imp. du Château-Rouge, 69530 Brignais, France",
    "source": "https://maps.google.com/?cid=3604423996611681425&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-le-voxx-lyon-fr",
+   "nom": "Le Voxx",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76702,
+   "longitude": 4.83002,
+   "adresse": "1 Rue d'Algérie, 69001 Lyon, France",
+   "source": "https://maps.google.com/?cid=18350150317312145915&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-les-arcades-lyon-fr",
+   "nom": "Les Arcades",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76578,
+   "longitude": 4.83281,
+   "adresse": "18 Rue Paul Chenavard, 69001 Lyon, France",
+   "source": "https://maps.google.com/?cid=6225866489891107403&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -10848,6 +11277,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-the-white-rabbit-bar-et-boutique-de-jeux-lyon-6-lyon-fr",
+   "nom": "The White Rabbit - Bar et boutique de jeux - Lyon 6",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76376,
+   "longitude": 4.84435,
+   "adresse": "19, 21 Cr Lafayette, 69006 Lyon, France",
+   "source": "https://maps.google.com/?cid=14596231082858499336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-tilt-pub-club-massieux-lyon-fr",
    "nom": "Tilt! - Pub & Club - Massieux",
    "villeSlug": "lyon-fr",
@@ -10991,6 +11431,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-aura-disco-bar-madrid-es",
+   "nom": "Aura Disco & Bar",
+   "villeSlug": "madrid-es",
+   "latitude": 40.41234,
+   "longitude": -3.71364,
+   "adresse": "C. de Bailén, 39, Centro, 28005 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=4809741871591631525&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-avalon-madrid-es",
    "nom": "Avalon",
    "villeSlug": "madrid-es",
@@ -11082,11 +11533,11 @@
    "id": "d-bearbie-madrid-madrid-es",
    "nom": "Bearbie Madrid",
    "villeSlug": "madrid-es",
-   "latitude": 40.42115,
-   "longitude": -3.69978,
-   "adresse": "Plaza de Pedro Zerolo",
-   "source": "https://www.openstreetmap.org/node/6512876415",
-   "origine": "osm",
+   "latitude": 40.42105,
+   "longitude": -3.70203,
+   "adresse": "C. de Valverde, 10, Centro, 28004 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=2537399049425668742&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -11321,6 +11772,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-clubbers-tour-madrid-es",
+   "nom": "Clubbers Tour",
+   "villeSlug": "madrid-es",
+   "latitude": 40.41577,
+   "longitude": -3.70383,
+   "adresse": "C. de la Cruz, 33, Centro, 28012 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=13516723172435789929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-coco-madrid-madrid-es",
    "nom": "Cocó Madrid",
    "villeSlug": "madrid-es",
@@ -11384,6 +11846,17 @@
    "adresse": "16 Calle de Bailén",
    "source": "https://www.openstreetmap.org/node/2697589088",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-copernico-the-club-madrid-es",
+   "nom": "Copérnico The Club",
+   "villeSlug": "madrid-es",
+   "latitude": 40.43527,
+   "longitude": -3.71356,
+   "adresse": "C. de Fernández de los Ríos, 67, Chamberí, 28015 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=9278596083958530226&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -11483,7 +11956,7 @@
    "adresse": "P.º de Recoletos, 16, Salamanca, 28001 Madrid, Spain",
    "source": "https://maps.google.com/?cid=17829494227360559559&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-discoteca-la-patrona-v-i-p-madrid-madrid-es",
@@ -11581,6 +12054,17 @@
    "longitude": -3.70809,
    "adresse": "C. de San Felipe Neri, 4, Centro, 28013 Madrid, Spain",
    "source": "https://maps.google.com/?cid=8332111037444173441&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-el-12-club-madrid-es",
+   "nom": "El 12 CLUB",
+   "villeSlug": "madrid-es",
+   "latitude": 40.42078,
+   "longitude": -3.70017,
+   "adresse": "C. de las Infantas, 12, Centro, 28004 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=593661010883444051&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -12036,6 +12520,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-kube-madrid-madrid-es",
+   "nom": "Kube Madrid",
+   "villeSlug": "madrid-es",
+   "latitude": 40.45984,
+   "longitude": -3.69173,
+   "adresse": "C. del Poeta Joan Maragall, 38, Tetuán, 28020 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=11871200364753639686&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-kupula-discoteca-madrid-es",
    "nom": "kupula discoteca",
    "villeSlug": "madrid-es",
@@ -12256,6 +12751,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-lovo-cocktail-bar-madrid-madrid-es",
+   "nom": "Lovo Cocktail Bar Madrid",
+   "villeSlug": "madrid-es",
+   "latitude": 40.41501,
+   "longitude": -3.69961,
+   "adresse": "Calle de Echegaray, 20, Centro, 28014 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=15767251231068351269&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-lucy-in-the-sky-club-madrid-es",
    "nom": "Lucy In The Sky Club",
    "villeSlug": "madrid-es",
@@ -12421,6 +12927,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-mongo-bar-madrid-es",
+   "nom": "Mongo Bar",
+   "villeSlug": "madrid-es",
+   "latitude": 40.42512,
+   "longitude": -3.7043,
+   "adresse": "C. del Tesoro, 5, Centro, 28004 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=17050330499849841017&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-moondance-madrid-madrid-es",
    "nom": "Moondance Madrid",
    "villeSlug": "madrid-es",
@@ -12429,17 +12946,6 @@
    "adresse": "C. de la Aduana, 21, Centro, 28012 Madrid, Spain",
    "source": "https://maps.google.com/?cid=13438356007564825843&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-14"
-  },
-  {
-   "id": "d-morocco-madrid-es",
-   "nom": "Morocco",
-   "villeSlug": "madrid-es",
-   "latitude": 40.42211,
-   "longitude": -3.70738,
-   "adresse": "7 Calle del Marqués de Leganés",
-   "source": "https://www.openstreetmap.org/node/8074958152",
-   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -12795,17 +13301,6 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-sala-copernico-madrid-es",
-   "nom": "Sala Copérnico",
-   "villeSlug": "madrid-es",
-   "latitude": 40.43527,
-   "longitude": -3.71358,
-   "adresse": "67 Calle de Fernández de los Ríos",
-   "source": "https://www.openstreetmap.org/node/1669117677",
-   "origine": "osm",
-   "vu": "2026-12-14"
-  },
-  {
    "id": "d-sala-lemon-madrid-es",
    "nom": "Sala Lemon",
    "villeSlug": "madrid-es",
@@ -12836,6 +13331,17 @@
    "adresse": "36 Calle de Hilarión Eslava",
    "source": "https://www.openstreetmap.org/node/2981308483",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-sala-morocco-madrid-es",
+   "nom": "Sala Morocco",
+   "villeSlug": "madrid-es",
+   "latitude": 40.42209,
+   "longitude": -3.70737,
+   "adresse": "C. del Marqués de Leganés, 7, Centro, 28004 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=5080307516802532941&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -13122,7 +13628,7 @@
    "adresse": "C. del Duque de Osuna, 8, Centro, 28015 Madrid, Spain",
    "source": "https://maps.google.com/?cid=12596563257256532317&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-teresa-club-madrid-es",
@@ -13180,6 +13686,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-thundercat-club-madrid-es",
+   "nom": "ThunderCat Club",
+   "villeSlug": "madrid-es",
+   "latitude": 40.42625,
+   "longitude": -3.69574,
+   "adresse": "C. de Campoamor, 11, Centro, 28004 Madrid, Spain",
+   "source": "https://maps.google.com/?cid=14304983437095789058&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-tiffany-s-the-club-madrid-es",
    "nom": "Tiffany's The Club",
    "villeSlug": "madrid-es",
@@ -13199,7 +13716,7 @@
    "adresse": "C. de la Cruz, 26, Centro, Centro, 28012 Madrid, Spain",
    "source": "https://maps.google.com/?cid=7749621507826878114&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-tortilla-madrid-madrid-es",
@@ -13477,6 +13994,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-chicha-lux-marseille-fr",
+   "nom": "Chicha lux",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.29286,
+   "longitude": 5.38032,
+   "adresse": "61 Rue de la Palud, 13006 Marseille, France",
+   "source": "https://maps.google.com/?cid=13007134758927079763&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-club-27-marseille-fr",
    "nom": "Club 27",
    "villeSlug": "marseille-fr",
@@ -13528,6 +14056,17 @@
    "longitude": 5.38206,
    "adresse": "15 Rue Louis Maurel, 13006 Marseille, France",
    "source": "https://maps.google.com/?cid=6118651473460338457&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-dakota-lounge-marseille-fr",
+   "nom": "Dakota Lounge",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.29994,
+   "longitude": 5.38752,
+   "adresse": "43 Bd de la Libération, 13001 Marseille, France",
+   "source": "https://maps.google.com/?cid=1487997771383346967&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -13617,7 +14156,7 @@
    "adresse": "63 Pl. Jean Jaurès, 13006 Marseille, France",
    "source": "https://maps.google.com/?cid=15537906309487281327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-l-unic-bar-marseille-fr",
@@ -13628,7 +14167,7 @@
    "adresse": "11 Cr Jean Ballard, 13001 Marseille, France",
    "source": "https://maps.google.com/?cid=9005000078178330053&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-la-belle-etoile-marseille-fr",
@@ -13785,6 +14324,17 @@
    "vu": "2026-12-13"
   },
   {
+   "id": "d-le-miami-club-marseille-fr",
+   "nom": "LE MIAMI CLUB",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.29323,
+   "longitude": 5.45755,
+   "adresse": "1 Bd de la Cartonnerie, 13011 Marseille, France",
+   "source": "https://maps.google.com/?cid=3396215872902749472&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-le-millenium-marseille-fr",
    "nom": "Le Millenium",
    "villeSlug": "marseille-fr",
@@ -13814,6 +14364,17 @@
    "longitude": 5.44087,
    "adresse": "141 Rte Léon Lachamp, 13009 Marseille, France",
    "source": "https://maps.google.com/?cid=3439378260324874762&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-le-triangle-marseille-fr",
+   "nom": "Le triangle",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.30292,
+   "longitude": 5.36921,
+   "adresse": "79 Rue de la Joliette, 13002 Marseille, France",
+   "source": "https://maps.google.com/?cid=17659219802419122480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -13848,7 +14409,7 @@
    "adresse": "31 Cr Honoré d'Estienne d'Orves, 13001 Marseille, France",
    "source": "https://maps.google.com/?cid=13652442424916878683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-les-caves-de-vaufreges-marseille-fr",
@@ -13870,6 +14431,17 @@
    "adresse": "76",
    "source": "https://www.openstreetmap.org/node/8902085017",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-les-voutes-virgo-de-la-major-marseille-fr",
+   "nom": "Les voutes Virgo de la Major",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.29922,
+   "longitude": 5.36386,
+   "adresse": "17 Bd Jacques Saadé, 13002 Marseille, France",
+   "source": "https://maps.google.com/?cid=500838517870052391&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -14148,6 +14720,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-team-sorel-lounge-shisha-lounge-club-marseille-fr",
+   "nom": "Team Sorel Lounge (shisha lounge club)",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.31144,
+   "longitude": 5.3861,
+   "adresse": "13003 Marseille, France",
+   "source": "https://maps.google.com/?cid=5333891573801534866&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-the-dock-of-laughter-marseille-fr",
    "nom": "THE DOCK OF LAUGHTER",
    "villeSlug": "marseille-fr",
@@ -14156,7 +14739,18 @@
    "adresse": "16 Quai de Rive Neuve, 13007 Marseille, France",
    "source": "https://maps.google.com/?cid=2731339246500635824&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-metropolitan-pub-marseille-fr",
+   "nom": "The Metropolitan Pub",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.27376,
+   "longitude": 5.39354,
+   "adresse": "24 Bd Rabatau, 13008 Marseille, France",
+   "source": "https://maps.google.com/?cid=10664762328326637406&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
   },
   {
    "id": "d-the-zanzibar-marseille-marseille-fr",
@@ -14398,7 +14992,7 @@
    "adresse": "1189 Calzada de Tlalpan",
    "source": "https://www.openstreetmap.org/node/5003877421",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-casa-del-mosh-mexico-mx",
@@ -14420,7 +15014,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/7023169487",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-catwalk-mexico-mx",
@@ -14431,7 +15025,7 @@
    "adresse": "63 Avenida Tamaulipas",
    "source": "https://www.openstreetmap.org/node/2263374049",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-cigar-and-wine-club-mexico-mx",
@@ -14442,7 +15036,7 @@
    "adresse": "42 Julio Verne",
    "source": "https://www.openstreetmap.org/node/4318959376",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-club-opera-mexico-mx",
@@ -14497,7 +15091,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/way/526243614",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-cuarto-piso-mexico-mx",
@@ -14508,7 +15102,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/6777255888",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-cultural-roots-mexico-mx",
@@ -14530,7 +15124,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/4345106690",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-dallas-club-mexico-mx",
@@ -14552,7 +15146,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/6182614885",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-danz-theboxx-mexico-mx",
@@ -14629,7 +15223,7 @@
    "adresse": "37 A Avenida Taumaulipas",
    "source": "https://www.openstreetmap.org/node/4580006953",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-dragaret-mexico-mx",
@@ -14639,6 +15233,17 @@
    "longitude": -99.15985,
    "adresse": "Coahuila 92, Centro Urbano Pdte. Juárez, Roma Sur, Cuauhtémoc, 06760 Ciudad de México, CDMX, Mexico",
    "source": "https://maps.google.com/?cid=8773326677230506117&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-drom-social-room-mexico-mx",
+   "nom": "Drom Social Room",
+   "villeSlug": "mexico-mx",
+   "latitude": 19.34649,
+   "longitude": -99.18982,
+   "adresse": "Av. de la Paz 66-Planta Alta, San Ángel, Álvaro Obregón, 01000 Ciudad de México, CDMX, Mexico",
+   "source": "https://maps.google.com/?cid=7198131898411575415&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -14662,7 +15267,7 @@
    "adresse": "Oxford 11, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX, Mexico",
    "source": "https://maps.google.com/?cid=14976357701425894145&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-estereo-mexico-mx",
@@ -14706,7 +15311,7 @@
    "adresse": "17 Hidalgo",
    "source": "https://www.openstreetmap.org/node/4190993594",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-garden-mexico-mx",
@@ -14739,7 +15344,7 @@
    "adresse": "56 Calle Florencia",
    "source": "https://www.openstreetmap.org/node/11477735374",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-hyatt-regency-mexico-city-club-lounge-mexico-mx",
@@ -14871,7 +15476,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/way/1187692612",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-looloo-mexico-mx",
@@ -14882,7 +15487,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/6779508486",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-lucero-de-mis-noches-mexico-mx",
@@ -14893,7 +15498,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/9955918880",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-main-room-mexico-mx",
@@ -14904,7 +15509,7 @@
    "adresse": "90 Avenida Oaxaca",
    "source": "https://www.openstreetmap.org/node/4470120163",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-mama-rumba-mexico-mx",
@@ -14926,7 +15531,7 @@
    "adresse": "2351 Avenida Insurgentes Sur",
    "source": "https://www.openstreetmap.org/node/5010258209",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-mezontle-mexico-mx",
@@ -14948,7 +15553,7 @@
    "adresse": "81 Avenida Nuevo León",
    "source": "https://www.openstreetmap.org/node/5296550232",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-mon-star-mexico-mx",
@@ -14959,7 +15564,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/2682370960",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-montana-disco-retro-futura-mexico-mx",
@@ -14970,7 +15575,7 @@
    "adresse": "Hamburgo 172D, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX, Mexico",
    "source": "https://maps.google.com/?cid=16067914765926284549&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-mr-duck-mexico-mx",
@@ -14991,6 +15596,17 @@
    "longitude": -99.13564,
    "adresse": "C. de Venustiano Carranza 69-Loc 2, Centro Histórico de la Cdad. de México, Centro, Cuauhtémoc, 06000 Ciudad de México, CDMX, Mexico",
    "source": "https://maps.google.com/?cid=11270179021643774388&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-neon-discoteque-mexico-mx",
+   "nom": "NEON DISCOTEQUE",
+   "villeSlug": "mexico-mx",
+   "latitude": 19.34886,
+   "longitude": -99.18927,
+   "adresse": "Desierto de los Leones 52-Int. Lot.3, San Ángel, Álvaro Obregón, 01000 Ciudad de México, CDMX, Mexico",
+   "source": "https://maps.google.com/?cid=13732243372802740551&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -15091,7 +15707,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/12614277814",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-red-light-district-mexico-mx",
@@ -15146,7 +15762,7 @@
    "adresse": "115 Hidalgo",
    "source": "https://www.openstreetmap.org/way/1427820212",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-salon-solin-mexico-mx",
@@ -15278,7 +15894,7 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/2970540261",
    "origine": "osm",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-vinylbox-mexico-mx",
@@ -15490,6 +16106,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-candela-bar-brickell-miami-us",
+   "nom": "Candela Bar Brickell",
+   "villeSlug": "miami-us",
+   "latitude": 25.76499,
+   "longitude": -80.19394,
+   "adresse": "900 S Miami Ave, Miami, FL 33130, USA",
+   "source": "https://maps.google.com/?cid=14799845112938431749&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-cigar-club-miami-miami-us",
    "nom": "Cigar Club Miami",
    "villeSlug": "miami-us",
@@ -15674,7 +16301,7 @@
    "adresse": "805 S Miami Ave, Miami, FL 33130, USA",
    "source": "https://maps.google.com/?cid=2051385752013482434&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-gold-rush-cabaret-miami-us",
@@ -15695,6 +16322,17 @@
    "longitude": -80.20498,
    "adresse": "594 NW 23rd St, Miami, FL 33127, USA",
    "source": "https://maps.google.com/?cid=17558495116516248924&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-hoy-como-ayer-miami-us",
+   "nom": "Hoy Como Ayer",
+   "villeSlug": "miami-us",
+   "latitude": 25.7652,
+   "longitude": -80.2311,
+   "adresse": "2212 SW 8th St, Miami, FL 33135, USA",
+   "source": "https://maps.google.com/?cid=15575611162006922264&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -16037,7 +16675,7 @@
    "adresse": "3890 NW 36th St, Miami, FL 33142, USA",
    "source": "https://maps.google.com/?cid=15277851895747911473&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-promo-code-cruz-miami-us",
@@ -16136,7 +16774,7 @@
    "adresse": "2 Biscayne Blvd #3200, Miami, FL 33131, USA",
    "source": "https://maps.google.com/?cid=10479301417884478707&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-s47-lounge-miami-us",
@@ -16157,6 +16795,17 @@
    "longitude": -80.13122,
    "adresse": "900 Ocean Dr, Miami Beach, FL 33139, USA",
    "source": "https://maps.google.com/?cid=8190101944402827192&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-savage-labs-wynwood-miami-us",
+   "nom": "Savage Labs Wynwood",
+   "villeSlug": "miami-us",
+   "latitude": 25.80052,
+   "longitude": -80.20283,
+   "adresse": "2451 NW 5th Ave, Miami, FL 33127, USA",
+   "source": "https://maps.google.com/?cid=18107672310106011227&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -16315,6 +16964,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-the-lab-miami-miami-us",
+   "nom": "The LAB Miami",
+   "villeSlug": "miami-us",
+   "latitude": 25.80229,
+   "longitude": -80.2016,
+   "adresse": "2750 NW 3rd Ave #24, Miami, FL 33127, USA",
+   "source": "https://maps.google.com/?cid=16568744070620588521&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-the-lounge-at-sls-brickell-miami-us",
    "nom": "The Lounge at SLS Brickell",
    "villeSlug": "miami-us",
@@ -16322,6 +16982,17 @@
    "longitude": -80.19372,
    "adresse": "1300 S Miami Ave, Miami, FL 33130, USA",
    "source": "https://maps.google.com/?cid=2255276364389261643&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-miami-experience-boat-party-miami-us",
+   "nom": "The Miami Experience Boat Party",
+   "villeSlug": "miami-us",
+   "latitude": 25.77875,
+   "longitude": -80.18678,
+   "adresse": "401 Biscayne Blvd, Miami, FL 33132, USA",
+   "source": "https://maps.google.com/?cid=2256085376616274371&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -16480,6 +17151,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-alive-my-studio-montpellier-fr",
+   "nom": "Alive my Studio",
+   "villeSlug": "montpellier-fr",
+   "latitude": 43.64646,
+   "longitude": 3.95193,
+   "adresse": "125 Rue des Portes Domitiennes, 34740 Vendargues, France",
+   "source": "https://maps.google.com/?cid=5756642699597997847&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-aperture-montpellier-fr",
    "nom": "Aperture",
    "villeSlug": "montpellier-fr",
@@ -16521,7 +17203,7 @@
    "adresse": "21 Av. du Jeu de Mail, 34170 Castelnau-le-Lez, France",
    "source": "https://maps.google.com/?cid=15579681811243850264&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-bar-le-martin-s-club-montpellier-fr",
@@ -16719,7 +17401,7 @@
    "adresse": "816 Av. Georges Frêche, 34970 Lattes, France",
    "source": "https://maps.google.com/?cid=4829167144832062176&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-le-before-4-montpellier-fr",
@@ -16949,6 +17631,17 @@
    "longitude": 4.08803,
    "adresse": "18 All. de l'Épi, 34280 La Grande-Motte, France",
    "source": "https://maps.google.com/?cid=11587243547948270787&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-les-momes-montpellier-fr",
+   "nom": "Les Mômes",
+   "villeSlug": "montpellier-fr",
+   "latitude": 43.61109,
+   "longitude": 3.87755,
+   "adresse": "8 Pl. du Marché aux Fleurs, 34000 Montpellier, France",
+   "source": "https://maps.google.com/?cid=1296337776551591574&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -17632,7 +18325,7 @@
    "adresse": "1440 Rue de la Montagne, Montréal, QC H3G 1Z5, Canada",
    "source": "https://maps.google.com/?cid=16985138670458973770&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-medellin-bar-montreal-ca",
@@ -17764,7 +18457,7 @@
    "adresse": "690 R. Notre Dame O, Montréal, QC H3C 0S5, Canada",
    "source": "https://maps.google.com/?cid=7325593064845344172&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-salsatheque-montreal-ca",
@@ -17918,7 +18611,7 @@
    "adresse": "260 Meserole St, Brooklyn, NY 11206, USA",
    "source": "https://maps.google.com/?cid=8640555230124435678&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-9-bob-note-newyork-us",
@@ -18314,7 +19007,7 @@
    "adresse": "50 Bowery # Cellar, New York, NY 10013, USA",
    "source": "https://maps.google.com/?cid=1795622180375661934&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-deja-vu-new-york-newyork-us",
@@ -18647,6 +19340,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-inviteme-nyc-newyork-us",
+   "nom": "InviteMe NYC",
+   "villeSlug": "newyork-us",
+   "latitude": 40.74635,
+   "longitude": -73.97585,
+   "adresse": "228 E 36th St, New York, NY 10016, USA",
+   "source": "https://maps.google.com/?cid=12021316139171103640&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-jazz-gallery-newyork-us",
    "nom": "Jazz Gallery",
    "villeSlug": "newyork-us",
@@ -18688,7 +19392,7 @@
    "adresse": "147-02 Liberty Ave, Jamaica, NY 11435, USA",
    "source": "https://maps.google.com/?cid=7873540586152190143&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-joyface-newyork-us",
@@ -18779,6 +19483,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-level-3-nightclub-newyork-us",
+   "nom": "Level 3 Nightclub",
+   "villeSlug": "newyork-us",
+   "latitude": 40.76508,
+   "longitude": -73.99599,
+   "adresse": "605 W 48th St, New York, NY 10036, USA",
+   "source": "https://maps.google.com/?cid=17845903181177917806&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-little-sister-lounge-newyork-us",
    "nom": "Little Sister Lounge",
    "villeSlug": "newyork-us",
@@ -18864,7 +19579,7 @@
    "adresse": "113 Ludlow St, New York, NY 10002, USA",
    "source": "https://maps.google.com/?cid=4367039325920543314&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-mercury-lounge-newyork-us",
@@ -18930,7 +19645,7 @@
    "adresse": "38-34 31st St, Long Island City, NY 11101, USA",
    "source": "https://maps.google.com/?cid=17297088646526571771&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-music-for-a-while-newyork-us",
@@ -19436,7 +20151,7 @@
    "adresse": "230 5th Ave #504, New York, NY 10001, USA",
    "source": "https://maps.google.com/?cid=3093116826864910203&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-the-adam-space-newyork-us",
@@ -20118,7 +20833,7 @@
    "adresse": "14 Rue de la Huchette, 75005 Paris, France",
    "source": "https://maps.google.com/?cid=8707581769203431583&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-cafe-oz-paris-fr",
@@ -20151,7 +20866,7 @@
    "adresse": "33 bis Rue des Lombards, 75001 Paris, France",
    "source": "https://maps.google.com/?cid=12082317249513144908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-canela-club-paris-fr",
@@ -20751,11 +21466,11 @@
    "id": "d-le-baiser-sale-paris-fr",
    "nom": "Le Baiser Salé",
    "villeSlug": "paris-fr",
-   "latitude": 48.85985,
-   "longitude": 2.3478,
-   "adresse": "58 Rue des Lombards",
-   "source": "https://www.openstreetmap.org/node/677967538",
-   "origine": "osm",
+   "latitude": 48.85987,
+   "longitude": 2.34784,
+   "adresse": "58 Rue des Lombards, 75001 Paris, France",
+   "source": "https://maps.google.com/?cid=12503926612425010493&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -20821,6 +21536,17 @@
    "longitude": 2.34398,
    "adresse": "66 Rue Jean-Jacques Rousseau, 75001 Paris, France",
    "source": "https://maps.google.com/?cid=14872808572504937171&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-le-duc-des-lombards-paris-fr",
+   "nom": "Le Duc des Lombards",
+   "villeSlug": "paris-fr",
+   "latitude": 48.85971,
+   "longitude": 2.34861,
+   "adresse": "42 Rue des Lombards, 75001 Paris, France",
+   "source": "https://maps.google.com/?cid=7453459108451428964&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -21067,6 +21793,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-level-paris-club-paris-fr",
+   "nom": "Level Paris Club",
+   "villeSlug": "paris-fr",
+   "latitude": 48.87164,
+   "longitude": 2.30611,
+   "adresse": "49 Rue de Ponthieu, 75008 Paris, France",
+   "source": "https://maps.google.com/?cid=12023884562948133183&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-liebe-bar-electro-paris-fr",
    "nom": "Liebe - Bar Electro",
    "villeSlug": "paris-fr",
@@ -21243,6 +21980,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-o-sullivans-pigalle-paris-fr",
+   "nom": "O'Sullivans Pigalle",
+   "villeSlug": "paris-fr",
+   "latitude": 48.88421,
+   "longitude": 2.332,
+   "adresse": "92 Bd de Clichy, 75018 Paris, France",
+   "source": "https://maps.google.com/?cid=4145976443658751610&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-ouistiti-paris-fr",
    "nom": "Ouistiti",
    "villeSlug": "paris-fr",
@@ -21295,7 +22043,7 @@
    "adresse": "28 Rue du Cardinal Lemoine, 75005 Paris, France",
    "source": "https://maps.google.com/?cid=479504701277842911&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-petit-bain-paris-fr",
@@ -21452,6 +22200,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-sunset-sunside-paris-fr",
+   "nom": "Sunset/Sunside",
+   "villeSlug": "paris-fr",
+   "latitude": 48.8599,
+   "longitude": 2.34775,
+   "adresse": "60 Rue des Lombards, 75001 Paris, France",
+   "source": "https://maps.google.com/?cid=15883077763173947409&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-supersonic-paris-fr",
    "nom": "Supersonic",
    "villeSlug": "paris-fr",
@@ -21504,6 +22263,17 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/12729979687",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-tennessee-paris-paris-fr",
+   "nom": "Tennessee - Paris",
+   "villeSlug": "paris-fr",
+   "latitude": 48.85377,
+   "longitude": 2.33906,
+   "adresse": "12 Rue André Mazet, 75006 Paris, France",
+   "source": "https://maps.google.com/?cid=12334753294718543471&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -21944,7 +22714,7 @@
    "adresse": "Av. Paulista, 2073 - Consolação, São Paulo - SP, 01311-300, Brazil",
    "source": "https://maps.google.com/?cid=18148636488488398374&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-blue-space-saopaulo-br",
@@ -22043,6 +22813,17 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/185641290",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-cace-saopaulo-br",
+   "nom": "Cace",
+   "villeSlug": "saopaulo-br",
+   "latitude": -23.54425,
+   "longitude": -46.64136,
+   "adresse": "R. Br. de Itapetininga, 255 - República, São Paulo - SP, 01042-001, Brazil",
+   "source": "https://maps.google.com/?cid=18093830286596334596&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -22351,7 +23132,7 @@
    "adresse": "R. Treze de Maio, 112 - Bixiga, São Paulo - SP, 01327-000, Brazil",
    "source": "https://maps.google.com/?cid=16783161966741503896&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-dedalos-bar-saopaulo-br",
@@ -23165,7 +23946,7 @@
    "adresse": "R. Cel. Diogo, 1199 - Vila Monumento, São Paulo - SP, 01545-001, Brazil",
    "source": "https://maps.google.com/?cid=5790039914544290679&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-secrets-lounge-bar-e-club-saopaulo-br",
@@ -23226,11 +24007,11 @@
    "id": "d-spicy-club-saopaulo-br",
    "nom": "Spicy Club",
    "villeSlug": "saopaulo-br",
-   "latitude": -23.61139,
-   "longitude": -46.66817,
-   "adresse": null,
-   "source": "https://www.openstreetmap.org/node/11980252928",
-   "origine": "osm",
+   "latitude": -23.61136,
+   "longitude": -46.66814,
+   "adresse": "Alameda dos Pamaris, 42 - Moema, São Paulo - SP, 04086-020, Brazil",
+   "source": "https://maps.google.com/?cid=2499004488961623218&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -24676,13 +25457,13 @@
   },
   {
    "id": "d-koara-tokyo-jp",
-   "nom": "KOARA",
+   "nom": "Koara",
    "villeSlug": "tokyo-jp",
-   "latitude": 35.66391,
-   "longitude": 139.70011,
-   "adresse": "1-chōme-13-15 Jinnan, Shibuya, Tokyo 150-0041, Japan",
-   "source": "https://maps.google.com/?cid=2009861383596476736&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": 35.66394,
+   "longitude": 139.70012,
+   "adresse": "15",
+   "source": "https://www.openstreetmap.org/node/5044923323",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -25236,6 +26017,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-saloon-tokyo-jp",
+   "nom": "SALOON",
+   "villeSlug": "tokyo-jp",
+   "latitude": 35.64699,
+   "longitude": 139.70243,
+   "adresse": "Japan, 〒150-0021 Tokyo, Shibuya, Ebisunishi, 1-chōme−34−１７ Za-Houseビル B3F",
+   "source": "https://maps.google.com/?cid=5551283142644640336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-sawasdee-tokyo-jp",
    "nom": "SAWASDEE",
    "villeSlug": "tokyo-jp",
@@ -25332,7 +26124,7 @@
    "adresse": "Japan, 〒150-0043 Tokyo, Shibuya, Dōgenzaka, 1-chōme−18−８ プラザ仁科屋ビルB1F",
    "source": "https://maps.google.com/?cid=10229838029089012820&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-soup-tokyo-jp",
@@ -25409,7 +26201,7 @@
    "adresse": "Japan, 〒160-0021 Tokyo, Shinjuku City, Kabukichō, 1-chōme−23−１５ Suzuya Bldg, 10階",
    "source": "https://maps.google.com/?cid=10892126080473467579&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-suns-shimokitazawa-tokyo-jp",
@@ -25962,6 +26754,28 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-cambridge-club-toronto-ca",
+   "nom": "Cambridge Club",
+   "villeSlug": "toronto-ca",
+   "latitude": 43.65094,
+   "longitude": -79.3833,
+   "adresse": "100 Richmond St W 11th floor, Toronto, ON M5H 3K6, Canada",
+   "source": "https://maps.google.com/?cid=5726793605259022626&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-cameron-house-toronto-ca",
+   "nom": "Cameron House",
+   "villeSlug": "toronto-ca",
+   "latitude": 43.64862,
+   "longitude": -79.39758,
+   "adresse": "408 Queen Street West",
+   "source": "https://www.openstreetmap.org/node/6419914093",
+   "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-century-toronto-ca",
    "nom": "Century",
    "villeSlug": "toronto-ca",
@@ -26036,7 +26850,7 @@
    "adresse": "18 Portland St, Toronto, ON M5V 1C2, Canada",
    "source": "https://maps.google.com/?cid=987609083542243797&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-dnd-toronto-toronto-ca",
@@ -26190,7 +27004,7 @@
    "adresse": "15 Saskatchewan Rd, Toronto, ON M6K 3C3, Canada",
    "source": "https://maps.google.com/?cid=5625476356781114534&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-goldie-toronto-ca",
@@ -26344,7 +27158,7 @@
    "adresse": "1355 St Clair Ave W, Toronto, ON M6E 1C5, Canada",
    "source": "https://maps.google.com/?cid=4156818802101588183&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-last-call-toronto-ca",
@@ -26464,6 +27278,17 @@
    "longitude": -79.34909,
    "adresse": "725 Queen St E, Toronto, ON M4M 1H1, Canada",
    "source": "https://maps.google.com/?cid=15290548105417838322&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-nuvo-toronto-toronto-ca",
+   "nom": "Nuvo Toronto",
+   "villeSlug": "toronto-ca",
+   "latitude": 43.7761,
+   "longitude": -79.49342,
+   "adresse": "4749 Keele St, North York, ON M3J 2N9, Canada",
+   "source": "https://maps.google.com/?cid=12237213839631836534&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -26655,6 +27480,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-td-infinite-lounge-toronto-ca",
+   "nom": "TD Infinite Lounge",
+   "villeSlug": "toronto-ca",
+   "latitude": 43.64487,
+   "longitude": -79.38158,
+   "adresse": "100 The PATH - Union-VIA-GO, Toronto, ON M5J 1E6, Canada",
+   "source": "https://maps.google.com/?cid=13762499987939033012&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-teller-s-bistro-bar-toronto-ca",
    "nom": "Teller's Bistro & Bar",
    "villeSlug": "toronto-ca",
@@ -26673,17 +27509,6 @@
    "longitude": -79.38935,
    "adresse": "184 Pearl St, Toronto, ON M5H 1X9, Canada",
    "source": "https://maps.google.com/?cid=7649349636500218834&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-14"
-  },
-  {
-   "id": "d-the-cameron-house-toronto-ca",
-   "nom": "The Cameron House",
-   "villeSlug": "toronto-ca",
-   "latitude": 43.64864,
-   "longitude": -79.39757,
-   "adresse": "408 Queen St W, Toronto, ON M5V 2A7, Canada",
-   "source": "https://maps.google.com/?cid=4996953610705876004&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -26729,7 +27554,7 @@
    "adresse": "924 College St, Toronto, ON M6H 1A4, Canada",
    "source": "https://maps.google.com/?cid=16420961818412436533&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-the-fifth-social-club-toronto-ca",
@@ -26816,6 +27641,17 @@
    "longitude": -79.38806,
    "adresse": "380 University Ave, Toronto, ON M5G 1R6, Canada",
    "source": "https://maps.google.com/?cid=14225513062661823691&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-x-club-mermaid-lounge-pool-toronto-ca",
+   "nom": "The X Club / Mermaid Lounge Pool",
+   "villeSlug": "toronto-ca",
+   "latitude": 43.64284,
+   "longitude": -79.62497,
+   "adresse": "1625 Sismet Rd, Mississauga, ON L4W 1H9, Canada",
+   "source": "https://maps.google.com/?cid=5674047611566161961&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -26908,6 +27744,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-au-fut-toulouse-toulouse-fr",
+   "nom": "Au Fût Toulouse",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60576,
+   "longitude": 1.45244,
+   "adresse": "20 Rue Gabriel Péri, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=7245528765945158456&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-azul-club-toulouse-fr",
    "nom": "Azùl club",
    "villeSlug": "toulouse-fr",
@@ -26960,7 +27807,7 @@
    "adresse": "10 Rue du Pont Montaudran, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=3804633863713164934&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-bistroquet-toulouse-toulouse-fr",
@@ -26971,7 +27818,7 @@
    "adresse": "10 Rue Labeda, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=3575734840001170878&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-blastodice-toulouse-fr",
@@ -26992,6 +27839,17 @@
    "longitude": 1.44783,
    "adresse": "17 Rue de Bayard, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=2942284840739954660&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-bowling-center-toulouse-fr",
+   "nom": "Bowling Center",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.62185,
+   "longitude": 1.4355,
+   "adresse": "108 Bis Av. des Minimes, 31200 Toulouse, France",
+   "source": "https://maps.google.com/?cid=66094605422214114&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -27029,6 +27887,28 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-cafe-populaire-toulouse-fr",
+   "nom": "Café Populaire",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60434,
+   "longitude": 1.45144,
+   "adresse": "9 Rue de la Colombette, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=10612979742872749938&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-chez-tonton-toulouse-fr",
+   "nom": "Chez Tonton",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60383,
+   "longitude": 1.43521,
+   "adresse": "16 Pl. Saint-Pierre, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=11220878810282988654&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-complexe-la-voile-blanche-toulouse-fr",
    "nom": "Complexe La Voile Blanche",
    "villeSlug": "toulouse-fr",
@@ -27062,6 +27942,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-dada-toulouse-fr",
+   "nom": "DAda",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.61234,
+   "longitude": 1.4382,
+   "adresse": "27 Av. Honoré Serres, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=4504177135514145305&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-dancing-le-madison-restaurant-dansant-retro-disco-rock-salsa-toulouse-fr",
    "nom": "Dancing Le Madison, Restaurant dansant, Retro, Disco, Rock, Salsa,",
    "villeSlug": "toulouse-fr",
@@ -27069,6 +27960,17 @@
    "longitude": 1.41196,
    "adresse": "9 Rue Clément Ader, 31140 Aucamville, France",
    "source": "https://maps.google.com/?cid=5581950386330887363&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-delirium-cafe-toulouse-toulouse-fr",
+   "nom": "Delirium Café Toulouse",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60701,
+   "longitude": 1.45134,
+   "adresse": "54 All. Jean Jaurès, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=5756249217569052022&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -27114,7 +28016,7 @@
    "adresse": "4 Rue Charles de Rémusat, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=4944037771350388401&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-full-house-toulouse-fr",
@@ -27235,7 +28137,7 @@
    "adresse": "14 Pl. Saint-Pierre, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=11712969890715902412&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-la-fugue-toulouse-fr",
@@ -27268,7 +28170,7 @@
    "adresse": "14 Pl. Arnaud Bernard, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=11128793657997011327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-la-terrazza-toulouse-fr",
@@ -27315,6 +28217,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-le-bar-basque-toulouse-toulouse-fr",
+   "nom": "Le Bar Basque Toulouse",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.6037,
+   "longitude": 1.43608,
+   "adresse": "7 Pl. Saint-Pierre, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=11807835851063993644&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-le-bar-de-gaspard-a-maison-soclo-toulouse-fr",
    "nom": "Le bar de Gaspard à Maison Soclo",
    "villeSlug": "toulouse-fr",
@@ -27323,7 +28236,7 @@
    "adresse": "34B Rue Valade, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=10511994782560003466&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-le-bazar-toulouse-fr",
@@ -27356,7 +28269,7 @@
    "adresse": "5 Rue de la Fonderie, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=12079652404847564739&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-le-club-saint-germain-toulouse-fr",
@@ -27491,6 +28404,39 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-le-txus-toulouse-fr",
+   "nom": "Le Txus",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.61018,
+   "longitude": 1.44083,
+   "adresse": "9 Rue Saint-Charles, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=3462831637937294933&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-les-tricheurs-toulouse-fr",
+   "nom": "Les Tricheurs",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60275,
+   "longitude": 1.43733,
+   "adresse": "34 Rue des Blanchers, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=2078453094543217684&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-lev-ette-cafe-toulouse-toulouse-fr",
+   "nom": "LevЯette Café Toulouse",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60842,
+   "longitude": 1.45236,
+   "adresse": "65 All. Jean Jaurès, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=6543521794529251122&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-limelight-toulouse-fr",
    "nom": "Limelight",
    "villeSlug": "toulouse-fr",
@@ -27535,14 +28481,14 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-nocta-club-bar-toulouse-fr",
-   "nom": "Nocta Club & Bar",
+   "id": "d-nocta-club-toulouse-fr",
+   "nom": "Nocta Club",
    "villeSlug": "toulouse-fr",
-   "latitude": 43.6069,
-   "longitude": 1.45197,
-   "adresse": "24 Rue Nicolas Bachelier, 31000 Toulouse, France",
-   "source": "https://maps.google.com/?cid=16201959055946432883&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": 43.60689,
+   "longitude": 1.45194,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/637743429",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -27653,7 +28599,7 @@
    "adresse": "4 Rue Gabriel Péri, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=12942435045271031650&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-temptation-toulouse-fr",
@@ -27689,6 +28635,28 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-the-dry-dock-toulouse-fr",
+   "nom": "The Dry Dock",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60387,
+   "longitude": 1.44258,
+   "adresse": "41 Rue Léon Gambetta, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=1004395870858522825&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-george-and-dragon-toulouse-fr",
+   "nom": "The George and Dragon",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60751,
+   "longitude": 1.43948,
+   "adresse": "1 Pl. du Peyrou, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=1521605896918782583&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-the-house-toulouse-fr",
    "nom": "The House",
    "villeSlug": "toulouse-fr",
@@ -27696,6 +28664,17 @@
    "longitude": 1.45104,
    "adresse": "9 Rue Gabriel Péri, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=18233160606158436047&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-nasdrovia-bar-toulouse-fr",
+   "nom": "The Nasdrovia Bar",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.59841,
+   "longitude": 1.44444,
+   "adresse": "2 Rue Maletache, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=5226491229561104525&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -27718,6 +28697,17 @@
    "longitude": 1.42073,
    "adresse": "26 All. des Foulques, 31200 Toulouse, France",
    "source": "https://maps.google.com/?cid=185794986466863034&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-tuk-tuk-club-toulouse-toulouse-fr",
+   "nom": "TUK TUK CLUB Toulouse",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60029,
+   "longitude": 1.44148,
+   "adresse": "8 Rue de l'Écharpe, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=17830607607121501896&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
