@@ -1,6 +1,24 @@
 {
- "fait": "2026-12-13T04:39:15.073Z",
+ "fait": "2026-12-14T03:50:49.404Z",
  "articles": [
+  {
+   "source": "midnightrebels",
+   "titre": "9 Electronic Music Videos That MTV and TV Tried to Keep Off Air",
+   "lien": "https://midnightrebels.com/banned-electronic-music-videos-mtv/",
+   "date": "2026-12-13T19:32:09.000Z",
+   "image": "https://midnightrebels.com/wp-content/uploads/2026/01/MTV-Rewind-The-33000-Video-Archive-Restoring-Music-History-800x450.avif",
+   "resume": "In December 1997, MTV put The Prodigy’s “Smack My Bitch Up” into late night rotation. About two weeks later, the channel pulled it completely . With many of MTV’s music channels now switched off, it’s worth remembering…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "5 Great Vintage ‘Toy’ Synths That Punched Above Their Weight",
+   "lien": "https://www.gearnews.com/5-vintage-toy-synths/",
+   "date": "2026-12-13T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/Yamaha-VSS-200.jpg",
+   "resume": "A big price tag and brand don’t always mean a synth is better. Sometimes, so-called toy synths have what it takes! If there’s one thing that the electronic music revolution ushered in, it was the fact that it broadened…",
+   "integral": true
+  },
   {
    "source": "attack",
    "titre": "Jeff Mills, LEFTFIELD & Egyptian Lover Lead Bloc’s Return",
@@ -62,33 +80,6 @@
    "date": "2026-12-11T07:00:00.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/befaco-oneiroi-ft.jpg",
    "resume": "We discuss creating drones and explore some interesting and exciting tools specifically designed for a more immersive approach to sound creation. In this Article: Creating Drones: UVI Drone Creating Drones: SOMA Cosmos…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Plugins for Software Synths: Supercharge Your Synth Plugins",
-   "lien": "https://www.gearnews.com/plugins-for-software-synths-studio/",
-   "date": "2026-12-10T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/reason-rack-14-synth-effects-ft.jpg",
-   "resume": "We explore a selection of plugins for software synths that can turn even basic stock synth plugins into sound creation powerhouses in your DAW. In this Article: Plugins for Software Synths: XLN Audio RC-20 Retro Color…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "An Affordable Tube Synthesizer?! Plus Moog Trivia Cards, More: Synth Journal",
-   "lien": "https://www.gearnews.com/an-affordable-tube-synthesizer-synth-journal/",
-   "date": "2026-12-10T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/all-tube-synth-T.jpg",
-   "resume": "Eternal Engine’s Apparatus Mini may be the most affordable boutique tube synthesizer ever. That and much more in this week’s Synth Journal. Synth Journal Bob Moog Foundation The Legacy of Moog Instruments Kasser Synths…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Tomorrowland Thailand Fans Left Without Tickets as Supplier Faces Police Complaint",
-   "lien": "https://midnightrebels.com/tomorrowland-thailand-fans-without-tickets-supplier-police-complaint/",
-   "date": "2026-12-10T13:18:53.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/image.webp?resize=1080%2C1432&ssl=1",
-   "resume": "Tomorrowland’s first festival in Asia opens in Pattaya on December 11, and hundreds of ticket holders still do not have passes. A local events agency says the supplier it paid for those tickets stopped delivering and…",
    "integral": true
   },
   {
