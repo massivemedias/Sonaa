@@ -1,26 +1,26 @@
 {
- "fait": "2026-12-14T18:23:33.365Z",
+ "fait": "2026-12-14T18:44:40.662Z",
  "sources": {
-  "montreal-ca": "62 retenus (osm 20, google 191)",
-  "toronto-ca": "92 retenus (osm 34, google 166)",
-  "newyork-us": "100 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 232)",
-  "losangeles-us": "112 retenus (osm 48, google 197)",
-  "chicago-us": "83 retenus (osm 25, google 179)",
-  "miami-us": "87 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 217)",
-  "mexico-mx": "98 retenus (osm 29, google 166)",
-  "saopaulo-br": "141 retenus (osm 65, google 180)",
-  "londres-gb": "201 retenus (osm 150, google 193)",
-  "paris-fr": "92 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 211)",
-  "lyon-fr": "102 retenus (osm 28, google 163)",
-  "marseille-fr": "78 retenus (osm 19, google 148)",
-  "toulouse-fr": "94 retenus (osm 40, google 159)",
-  "montpellier-fr": "57 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 109)",
-  "berlin-de": "167 retenus (osm 144, google 214)",
-  "amsterdam-nl": "60 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 184)",
-  "bruxelles-be": "84 retenus (osm 36, google 157)",
-  "barcelone-es": "115 retenus (osm 80, google 196)",
-  "madrid-es": "213 retenus (osm 175, google 235)",
-  "tokyo-jp": "191 retenus (osm 167, google 217)"
+  "montreal-ca": "63 retenus (osm 20, google 191)",
+  "toronto-ca": "79 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 177)",
+  "newyork-us": "179 retenus (osm 104, google 230)",
+  "losangeles-us": "113 retenus (osm 48, google 198)",
+  "chicago-us": "67 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 180)",
+  "miami-us": "86 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 216)",
+  "mexico-mx": "95 retenus (osm 29, google 166)",
+  "saopaulo-br": "149 retenus (osm 65, google 191)",
+  "londres-gb": "193 retenus (osm 150, google 177)",
+  "paris-fr": "96 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 210)",
+  "lyon-fr": "84 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 160)",
+  "marseille-fr": "67 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 148)",
+  "toulouse-fr": "93 retenus (osm 41, google 154)",
+  "montpellier-fr": "57 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 114)",
+  "berlin-de": "74 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 214)",
+  "amsterdam-nl": "62 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 187)",
+  "bruxelles-be": "88 retenus (osm 36, google 162)",
+  "barcelone-es": "62 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 196)",
+  "madrid-es": "88 retenus (osm en panne (Overpass : overpass-api.de 502, overpass-api.de 502, overpass.kumi.systems 200, overpass.kumi.systems 200, overpass.private.coffee 200, overpass.private.coffee ), google 235)",
+  "tokyo-jp": "189 retenus (osm 167, google 218)"
  },
  "lieux": [
   {
@@ -321,6 +321,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-club-paradise-amsterdam-nl",
+   "nom": "Club Paradise",
+   "villeSlug": "amsterdam-nl",
+   "latitude": 52.38579,
+   "longitude": 4.92343,
+   "adresse": "Schaafstraat 26 A, 1021 KE Amsterdam, Netherlands",
+   "source": "https://maps.google.com/?cid=1184958508452467904&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-club-prime-amsterdam-nl",
    "nom": "Club Prime",
    "villeSlug": "amsterdam-nl",
@@ -460,6 +471,17 @@
    "longitude": 4.88985,
    "adresse": "Spuistraat 175, 1016 DB Amsterdam, Netherlands",
    "source": "https://maps.google.com/?cid=15264787047843117637&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-door-74-amsterdam-nl",
+   "nom": "Door 74",
+   "villeSlug": "amsterdam-nl",
+   "latitude": 52.36594,
+   "longitude": 4.8936,
+   "adresse": "Reguliersdwarsstraat 74, 1017 BN Amsterdam, Netherlands",
+   "source": "https://maps.google.com/?cid=2130254568417481713&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -945,7 +967,7 @@
    "adresse": "Amstel 194, 1017 AG Amsterdam, Netherlands",
    "source": "https://maps.google.com/?cid=3860678788094793762&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-za-amsterdam-nl",
@@ -2939,6 +2961,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-dream-club-berlin-de",
+   "nom": "Dream Club",
+   "villeSlug": "berlin-de",
+   "latitude": 52.53815,
+   "longitude": 13.60416,
+   "adresse": "Stendaler Str. 25, 12627 Berlin-Bezirk Marzahn-Hellersdorf, Germany",
+   "source": "https://maps.google.com/?cid=6808193382277529064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-dstrkt-club-berlin-former-anomalie-berlin-de",
    "nom": "DSTRKT Club Berlin (former Anomalie)",
    "villeSlug": "berlin-de",
@@ -3588,14 +3621,14 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-new-west-club-berlin-de",
-   "nom": "New West Club",
+   "id": "d-new-west-club-berlin-berlin-de",
+   "nom": "New West Club - Berlin",
    "villeSlug": "berlin-de",
-   "latitude": 52.50605,
-   "longitude": 13.31531,
-   "adresse": "134 Kantstraße",
-   "source": "https://www.openstreetmap.org/node/6441603779",
-   "origine": "osm",
+   "latitude": 52.50597,
+   "longitude": 13.31535,
+   "adresse": "Kantstraße 134, 10625 Berlin, Germany",
+   "source": "https://maps.google.com/?cid=8884390132253502885&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -3922,10 +3955,10 @@
    "nom": "SO36",
    "villeSlug": "berlin-de",
    "latitude": 52.50039,
-   "longitude": 13.42216,
-   "adresse": "190 Oranienstraße",
-   "source": "https://www.openstreetmap.org/node/4034138645",
-   "origine": "osm",
+   "longitude": 13.4221,
+   "adresse": "Oranienstraße 190, 10999 Berlin-Bezirk Friedrichshain-Kreuzberg, Germany",
+   "source": "https://maps.google.com/?cid=4492245237410638456&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -4464,6 +4497,17 @@
    "longitude": 4.42667,
    "adresse": "Bd du Souverain 147, 1160 Auderghem, Belgium",
    "source": "https://maps.google.com/?cid=17613140803104851027&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-cafe-central-bruxelles-be",
+   "nom": "Café Central.",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.84769,
+   "longitude": 4.34771,
+   "adresse": "Borgwal 14, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=10344883574417752935&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -5062,6 +5106,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-o-reilly-s-irish-pub-bruxelles-be",
+   "nom": "o'reilly's irish pub",
+   "villeSlug": "bruxelles-be",
+   "latitude": 50.84803,
+   "longitude": 4.34901,
+   "adresse": "Pl. de la Bourse 1, 1000 Bruxelles, Belgium",
+   "source": "https://maps.google.com/?cid=3219965743484755086&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-oken-bruxelles-be",
    "nom": "ökēn",
    "villeSlug": "bruxelles-be",
@@ -5520,17 +5575,6 @@
    "longitude": -87.60189,
    "adresse": "914 East 79th Street",
    "source": "https://www.openstreetmap.org/node/6154659398",
-   "origine": "osm",
-   "vu": "2026-12-14"
-  },
-  {
-   "id": "d-ela-nightclub-chicago-us",
-   "nom": "Ela Nightclub",
-   "villeSlug": "chicago-us",
-   "latitude": 41.89344,
-   "longitude": -87.63508,
-   "adresse": "222 West Ontario Street",
-   "source": "https://www.openstreetmap.org/node/6286203667",
    "origine": "osm",
    "vu": "2026-12-14"
   },
@@ -6349,6 +6393,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-vintage-bar-chicago-us",
+   "nom": "Vintage Bar",
+   "villeSlug": "chicago-us",
+   "latitude": 41.86916,
+   "longitude": -87.66352,
+   "adresse": "1449 W Taylor St, Chicago, IL 60607, USA",
+   "source": "https://maps.google.com/?cid=16504451277910020966&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-vintage-nightlife-productions-chicago-us",
    "nom": "Vintage nightlife productions",
    "villeSlug": "chicago-us",
@@ -6408,10 +6463,10 @@
    "nom": "100 Club",
    "villeSlug": "londres-gb",
    "latitude": 51.51611,
-   "longitude": -0.13536,
-   "adresse": "100 Oxford Street",
-   "source": "https://www.openstreetmap.org/node/313349354",
-   "origine": "osm",
+   "longitude": -0.13534,
+   "adresse": "100 Oxford St, London W1D 1LL, UK",
+   "source": "https://maps.google.com/?cid=1271086877061106288&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -7163,17 +7218,6 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-hippodrome-londres-gb",
-   "nom": "Hippodrome",
-   "villeSlug": "londres-gb",
-   "latitude": 51.51166,
-   "longitude": -0.12916,
-   "adresse": "Cranbourn Street, Leicester, Square, London WC2H 7JH, UK",
-   "source": "https://maps.google.com/?cid=1461494794372045372&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-14"
-  },
-  {
    "id": "d-horse-meat-disco-londres-gb",
    "nom": "Horse Meat Disco",
    "villeSlug": "londres-gb",
@@ -7724,14 +7768,14 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-paradise-club-londres-gb",
-   "nom": "Paradise Club",
+   "id": "d-paradise-london-londres-gb",
+   "nom": "Paradise London",
    "villeSlug": "londres-gb",
-   "latitude": 51.48693,
-   "longitude": -0.1229,
-   "adresse": "65 Albert Embankment, London SE1 7TP, UK",
-   "source": "https://maps.google.com/?cid=11209148237970762836&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": 51.48694,
+   "longitude": -0.12298,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/2686845554",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -8359,6 +8403,17 @@
    "adresse": "23 Lewisham Way",
    "source": "https://www.openstreetmap.org/node/1686457367",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-the-hippodrome-casino-london-londres-gb",
+   "nom": "The Hippodrome Casino London",
+   "villeSlug": "londres-gb",
+   "latitude": 51.51144,
+   "longitude": -0.12863,
+   "adresse": "Cranbourn St, Leicester Square, London WC2H 7JH, UK",
+   "source": "https://maps.google.com/?cid=8437879081880711736&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -10265,6 +10320,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-bonsoir-bienvenue-lyon-fr",
+   "nom": "Bonsoir Bienvenue",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.76525,
+   "longitude": 4.8363,
+   "adresse": "26 Rue Neuve, 69002 Lyon, France",
+   "source": "https://maps.google.com/?cid=9132533383903187203&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-boom-c-ur-lyon-fr",
    "nom": "BOOM CŒUR",
    "villeSlug": "lyon-fr",
@@ -11119,6 +11185,17 @@
    "longitude": 4.81457,
    "adresse": "47 Quai Rambaud, 69002 Lyon, France",
    "source": "https://maps.google.com/?cid=11931330187883888069&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-phoenix-bar-billard-bar-lyon-fr",
+   "nom": "Phoenix Bar - Billard Bar",
+   "villeSlug": "lyon-fr",
+   "latitude": 45.763,
+   "longitude": 4.8289,
+   "adresse": "15 Quai Romain Rolland, 69005 Lyon, France",
+   "source": "https://maps.google.com/?cid=13566537211275281505&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -13771,7 +13848,7 @@
    "adresse": "Calle de Fernández de la Hoz, 47, Chamberí, 28010 Madrid, Spain",
    "source": "https://maps.google.com/?cid=7362360145040367882&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-unas-chung-lee-madrid-es",
@@ -14716,6 +14793,17 @@
    "longitude": 5.35671,
    "adresse": "13007 Marseille, France",
    "source": "https://maps.google.com/?cid=5055736048631364437&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-t-a-t-a-euromed-marseille-fr",
+   "nom": "T.A.T.A Euromed",
+   "villeSlug": "marseille-fr",
+   "latitude": 43.30801,
+   "longitude": 5.36721,
+   "adresse": "25 Bd de Dunkerque, 13002 Marseille, France",
+   "source": "https://maps.google.com/?cid=8171623718616071971&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-14"
   },
@@ -18108,6 +18196,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-collectif-mtl-montreal-ca",
+   "nom": "Collectif MTL",
+   "villeSlug": "montreal-ca",
+   "latitude": 45.50564,
+   "longitude": -73.56769,
+   "adresse": "397A Rue Sainte-Catherine Ouest, Montréal, QC H3B 1A4, Canada",
+   "source": "https://maps.google.com/?cid=17501180824480878931&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-complexe-sky-montreal-ca",
    "nom": "Complexe Sky",
    "villeSlug": "montreal-ca",
@@ -18812,17 +18911,6 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-boom-newyork-us",
-   "nom": "BOOM",
-   "villeSlug": "newyork-us",
-   "latitude": 40.74087,
-   "longitude": -74.00814,
-   "adresse": "The Standard, High Line, 848 Washington St, New York, NY 10014, USA",
-   "source": "https://maps.google.com/?cid=10205561667816222723&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-14"
-  },
-  {
    "id": "d-bowery-ballroom-newyork-us",
    "nom": "Bowery Ballroom",
    "villeSlug": "newyork-us",
@@ -19428,6 +19516,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-la-boom-newyork-us",
+   "nom": "La Boom",
+   "villeSlug": "newyork-us",
+   "latitude": 40.75383,
+   "longitude": -73.90446,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/5446397521",
+   "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-la-caverna-newyork-us",
    "nom": "La Caverna",
    "villeSlug": "newyork-us",
@@ -19978,6 +20077,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-shadow-nightclub-newyork-us",
+   "nom": "Shadow Nightclub",
+   "villeSlug": "newyork-us",
+   "latitude": 40.77724,
+   "longitude": -73.97923,
+   "adresse": "246 Columbus Ave, New York, NY 10023, USA",
+   "source": "https://maps.google.com/?cid=16029377526966797275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-sif-newyork-us",
    "nom": "Sif",
    "villeSlug": "newyork-us",
@@ -20003,11 +20113,11 @@
    "id": "d-smalls-jazz-club-newyork-us",
    "nom": "Smalls Jazz Club",
    "villeSlug": "newyork-us",
-   "latitude": 40.73439,
-   "longitude": -74.00276,
-   "adresse": "183 W 10th St, New York, NY 10014, USA",
-   "source": "https://maps.google.com/?cid=763724467908973177&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": 40.73438,
+   "longitude": -74.00273,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/4483787091",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -20539,6 +20649,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-velvet-rope-ny-newyork-us",
+   "nom": "Velvet Rope NY",
+   "villeSlug": "newyork-us",
+   "latitude": 40.73964,
+   "longitude": -74.00587,
+   "adresse": "1 Little W 12th St, New York, NY 10014, USA",
+   "source": "https://maps.google.com/?cid=12011983307629330204&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-village-vanguard-newyork-us",
    "nom": "Village Vanguard",
    "villeSlug": "newyork-us",
@@ -20597,11 +20718,11 @@
    "id": "d-webster-hall-newyork-us",
    "nom": "Webster Hall",
    "villeSlug": "newyork-us",
-   "latitude": 40.73177,
-   "longitude": -73.98909,
-   "adresse": "125 East 11th Street",
-   "source": "https://www.openstreetmap.org/way/247857140",
-   "origine": "osm",
+   "latitude": 40.73182,
+   "longitude": -73.9891,
+   "adresse": "125 E 11th St, New York, NY 10003, USA",
+   "source": "https://maps.google.com/?cid=11464287343925068689&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -20943,7 +21064,7 @@
    "adresse": "67 Bd de la Bastille, 75012 Paris, France",
    "source": "https://maps.google.com/?cid=3678117477973905141&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-chez-prince-saint-germain-paris-fr",
@@ -21493,6 +21614,17 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/way/366020273",
    "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-le-bunker-paris-paris-fr",
+   "nom": "Le Bunker Paris",
+   "villeSlug": "paris-fr",
+   "latitude": 48.89244,
+   "longitude": 2.32538,
+   "adresse": "54 Rue Guy Môquet, 75017 Paris, France",
+   "source": "https://maps.google.com/?cid=12116721305159209357&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -22846,7 +22978,7 @@
    "adresse": "R. Treze de Maio, 134 - Bela Vista, São Paulo - SP, 01327-000, Brazil",
    "source": "https://maps.google.com/?cid=17456115180548586830&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-canto-da-ema-saopaulo-br",
@@ -22923,7 +23055,7 @@
    "adresse": "R. Treze de Maio, 112 - Bela Vista, São Paulo - SP, 01327-000, Brazil",
    "source": "https://maps.google.com/?cid=15086325859722235603&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-casa-barbosa-saopaulo-br",
@@ -23902,7 +24034,7 @@
    "adresse": "R. Treze de Maio, 825 A - Bela Vista, São Paulo - SP, 01326-010, Brazil",
    "source": "https://maps.google.com/?cid=5289770875485487737&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-rockwheels-kustom-bar-saopaulo-br",
@@ -23935,7 +24067,7 @@
    "adresse": "R. Girassol, 340 - Vila Madalena, São Paulo - SP, 05433-000, Brazil",
    "source": "https://maps.google.com/?cid=18326598785375609079&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-scandallo-lounge-saopaulo-br",
@@ -23990,7 +24122,7 @@
    "adresse": "R. Francisca Miquelina, 66 - Bela Vista, São Paulo - SP, 01316-000, Brazil",
    "source": "https://maps.google.com/?cid=3400436650915550309&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-solum-saopaulo-br",
@@ -24007,11 +24139,11 @@
    "id": "d-spicy-club-saopaulo-br",
    "nom": "Spicy Club",
    "villeSlug": "saopaulo-br",
-   "latitude": -23.61136,
-   "longitude": -46.66814,
-   "adresse": "Alameda dos Pamaris, 42 - Moema, São Paulo - SP, 04086-020, Brazil",
-   "source": "https://maps.google.com/?cid=2499004488961623218&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
+   "latitude": -23.61139,
+   "longitude": -46.66817,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/11980252928",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -24419,17 +24551,6 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/13738641389",
    "origine": "osm",
-   "vu": "2026-12-14"
-  },
-  {
-   "id": "d-arty-farty-tokyo-jp",
-   "nom": "Arty Farty",
-   "villeSlug": "tokyo-jp",
-   "latitude": 35.69044,
-   "longitude": 139.70727,
-   "adresse": "Japan, 〒160-0022 Tokyo, Shinjuku City, Shinjuku, 2-chōme−11−７ 第３３宮庭ビル ２階",
-   "source": "https://maps.google.com/?cid=4187202151413766381&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-14"
   },
   {
@@ -25882,7 +26003,7 @@
    "adresse": "Japan, 〒106-0032 Tokyo, Minato City, Roppongi, 7-chōme−14−２３ ラウンドクロス六本木 １階",
    "source": "https://maps.google.com/?cid=3758596494008275284&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-r3-club-lounge-tokyo-jp",
@@ -26454,6 +26575,17 @@
    "adresse": "Japan, 〒143-0021 Tokyo, Ota City, Kitamagome, 2-chōme−54−４ ZU Bldg 1F",
    "source": "https://maps.google.com/?cid=1793088656995612505&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-arty-farty-tokyo-jp",
+   "nom": "アーティ・ファーティ (ARTY FARTY)",
+   "villeSlug": "tokyo-jp",
+   "latitude": 35.69045,
+   "longitude": 139.70725,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/1965109867",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -27345,7 +27477,7 @@
    "adresse": "291 King St W 2nd Floor, Toronto, ON M5V 1J5, Canada",
    "source": "https://maps.google.com/?cid=16941553560605094192&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
-   "vu": "2026-12-13"
+   "vu": "2026-12-14"
   },
   {
    "id": "d-relax-lounge-toronto-ca",
@@ -28030,6 +28162,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-g-boy-toulouse-fr",
+   "nom": "G-boy",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.59781,
+   "longitude": 1.45686,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/9588734846",
+   "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-hiboo-club-toulouse-fr",
    "nom": "Hiboo Club",
    "villeSlug": "toulouse-fr",
@@ -28162,6 +28305,17 @@
    "vu": "2026-12-14"
   },
   {
+   "id": "d-la-rosa-negra-toulouse-fr",
+   "nom": "La Rosa Negra",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.60936,
+   "longitude": 1.44893,
+   "adresse": null,
+   "source": "https://www.openstreetmap.org/node/2450406617",
+   "origine": "osm",
+   "vu": "2026-12-14"
+  },
+  {
    "id": "d-la-station-toulouse-fr",
    "nom": "La Station",
    "villeSlug": "toulouse-fr",
@@ -28214,6 +28368,17 @@
    "adresse": "84 All. Jean Jaurès, 31000 Toulouse, France",
    "source": "https://maps.google.com/?cid=3702012508017147505&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
+   "vu": "2026-12-14"
+  },
+  {
+   "id": "d-le-bambou-toulouse-fr",
+   "nom": "Le Bambou",
+   "villeSlug": "toulouse-fr",
+   "latitude": 43.65397,
+   "longitude": 1.4227,
+   "adresse": "325 Avenue des États-Unis",
+   "source": "https://www.openstreetmap.org/node/2724392236",
+   "origine": "osm",
    "vu": "2026-12-14"
   },
   {
@@ -28275,9 +28440,9 @@
    "id": "d-le-club-saint-germain-toulouse-fr",
    "nom": "Le Club Saint-Germain",
    "villeSlug": "toulouse-fr",
-   "latitude": 43.60185,
+   "latitude": 43.60186,
    "longitude": 1.4438,
-   "adresse": null,
+   "adresse": "1 Rue du Puits-Vert",
    "source": "https://www.openstreetmap.org/node/1722273690",
    "origine": "osm",
    "vu": "2026-12-14"
@@ -28481,14 +28646,14 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-nocta-club-toulouse-fr",
-   "nom": "Nocta Club",
+   "id": "d-nocta-club-bar-toulouse-fr",
+   "nom": "Nocta Club & Bar",
    "villeSlug": "toulouse-fr",
-   "latitude": 43.60689,
-   "longitude": 1.45194,
-   "adresse": null,
-   "source": "https://www.openstreetmap.org/node/637743429",
-   "origine": "osm",
+   "latitude": 43.6069,
+   "longitude": 1.45197,
+   "adresse": "24 Rue Nicolas Bachelier, 31000 Toulouse, France",
+   "source": "https://maps.google.com/?cid=16201959055946432883&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "origine": "google",
    "vu": "2026-12-14"
   },
   {
