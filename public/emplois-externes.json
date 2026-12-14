@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-14T16:38:13.816Z",
+ "fait": "2026-12-14T18:34:31.335Z",
  "offres": [
   {
    "id": "guichet-50921507",
@@ -1179,7 +1179,7 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 90
+  "Guichet-Emplois": 91
  },
  "villes": {
   "PE": 2,
@@ -1202,11 +1202,79 @@
  },
  "pannes": [
   {
-   "source": "guichet:searchstring=technicien%20de%20sc%C3%A8ne&fprov=QC&sort=D",
+   "source": "guichet:searchstring=technicien%20son&fprov=QC&sort=D",
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=DJ&fprov=QC&sort=D",
+   "source": "guichet:fn21=64301&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=festival&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=billetterie&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:fn21=52113&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:searchstring=barman&locationstring=Montr%C3%A9al%2C%20QC&sort=D&page=2",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:fn21=64301&locationstring=Montr%C3%A9al%2C%20QC&sort=D&page=2",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:searchstring=technicien%20son&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:searchstring=lighting%20technician&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:searchstring=barman&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:searchstring=festival&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:fn21=52113&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:searchstring=sound%20technician&locationstring=Toronto%2C%20ON&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:fn21=52119&locationstring=Vancouver%2C%20BC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=stagehand&locationstring=Calgary%2C%20AB&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=stagehand&locationstring=Winnipeg%2C%20MB&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=technicien%20son&locationstring=Winnipeg%2C%20MB&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:fn21=52119&locationstring=Winnipeg%2C%20MB&sort=D",
+   "raison": "HTTP 503"
+  },
+  {
+   "source": "guichet:fn21=52113&locationstring=Winnipeg%2C%20MB&sort=D",
    "raison": "This operation was aborted"
   },
   {
@@ -1214,7 +1282,7 @@
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=festival&locationstring=Halifax%2C%20NS&sort=D",
+   "source": "guichet:searchstring=lighting%20technician&locationstring=Halifax%2C%20NS&sort=D",
    "raison": "This operation was aborted"
   }
  ]
