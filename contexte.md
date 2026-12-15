@@ -254,7 +254,7 @@ décembre.
 
 ### Ce qui tourne automatiquement aujourd'hui
 - **Resident Advisor** : lu en direct par le Worker Cloudflare `sonaa-sets.massivemedias.workers.dev`.
-- **Ticketmaster (20 villes)**, **Lepointdevente (Grand Montréal)** et **Salles de Montréal (`scripts/ingerer-salles-mtl.ts`)** : chaque nuit à 1 h 17 via `.github/workflows/moissons.yml`. L'adaptateur `salles-mtl` lit directement les flux JSON publics (HTTP 200 sans CAPTCHA) de **Newspeak**, **New City Gas** (WordPress REST `ncgevent`), **Ausgang Plaza**, **Bar Le Ritz PDB** et **Théâtre Fairmount**, filtre les soirées électroniques pour les salles généralistes, et verse en idempotent dans Supabase `soirees_manuelles` (`source = 'salles-mtl'`).
+- **Ticketmaster (20 villes)**, **Lepointdevente (Grand Montréal)** et **Salles de Montréal (`scripts/ingerer-salles-mtl.ts`)** : chaque nuit à 1 h 17 via `.github/workflows/moissons.yml`. L'adaptateur `salles-mtl` lit directement les flux JSON publics (HTTP 200 sans CAPTCHA) de **Newspeak**, **New City Gas** (WordPress REST `ncgevent`), **Ausgang Plaza**, **Bar Le Ritz PDB**, **Théâtre Fairmount** et **Le Ministère** (pages HTML et JSON-LD, tout sauf les podcasts, depuis le 15 déc 2026), filtre les soirées électroniques pour les salles généralistes, et verse en idempotent dans Supabase `soirees_manuelles` (`source = 'salles-mtl'`).
 - **Eventbrite**, **Shotgun (5 villes françaises)** et **Salles de Montréal (relais du matin)** : chaque matin à 6 h 43 sur le Mac de Mika via `scripts/mac/planifier.sh` (`launchd`, ADR-119) car Eventbrite et Shotgun bloquent les IP GitHub Actions.
 - **Facebook** : passe manuelle guidée dans `docs/ANTIGRAVITY.md` (aucune API publique).
 - **Bouton « Passées »** (28 nov 2026) : bascule dans la barre du calendrier, affiche les soirées des 60 derniers jours (RA et saisies), de la plus récente à la plus ancienne, sans toucher la liste à venir. Le menu « Quand » propose aussi les 60 jours passés, sous les jours à venir.
@@ -469,6 +469,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 15 déc 2026, Claude Code : Entrepôts Dominion ajouté à l'atlas, soirées du Ministère moissonnées chaque nuit, découverte des lieux élargie (salles d'événements, salles de concert, bars live, OSM et Google) ; poussé sur `main`.
 - 13 déc 2026, Claude Code : salles découvertes (OSM, Google Places) ajoutées en fiches légères sur l'atlas des 20 villes, moisson hebdo `lieux.yml` ; poussé sur `main`.
 - 13 déc 2026, Claude Code : Club Electric Avenue ajouté, découverte des lieux par OpenStreetMap et Google Places dans le refresh ; poussé sur `main`, non publié.
 - 13 déc 2026, Claude Code : Emplois, menu à Montréal seulement, CV pour tous les métiers de l'événementiel, moisson par ville au Canada ; poussé sur `main`, migration `metiers` appliquée par Mika.

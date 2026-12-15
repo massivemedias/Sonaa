@@ -46,7 +46,7 @@ const ALIAS_PAR_ID: Readonly<Record<string, readonly string[]>> = {
   'bar-datcha-montreal': ['Bar Datcha', 'Datcha'],
   'red-room-montreal': ['Le Red Room', 'Red Room'],
   'fairmount-theatre-montreal': ['Fairmount Theatre', 'Theatre Fairmount'],
-  'entrepots-dominion-montreal': ['Les Entrepots Dominion', 'Entrepots Dominion, Les', 'Entrepots Dominion'],
+  'entrepots-dominion-montreal': ['Les Entrepots Dominion', 'Entrepots Dominion, Les', 'Entrepots Dominion', 'Entrepot Dominion', 'Dominion Warehouses'],
   'olympia-montreal': ['L Olympia', 'Olympia de Montreal', 'Theatre Olympia'],
   'place-des-arts-montreal': ['Place des Arts', 'Esplanade de la Place des Arts'],
   'foufounes-electriques-montreal': ['Les Foufounes Electriques', 'Foufounes Electriques'],

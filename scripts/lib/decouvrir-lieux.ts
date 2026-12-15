@@ -7,8 +7,8 @@
  * commerciale ou retro n'y sortait jamais.
  *
  * Ici, on balaie les cartes autour de chacune des 20 villes :
- *   - OpenStreetMap (Overpass), gratuit et sans cle : amenity=nightclub et
- *     amenity=music_venue ;
+ *   - OpenStreetMap (Overpass), gratuit et sans cle : amenity=nightclub,
+ *     music_venue, events_venue, concert_hall, bars a live_music, leisure=dance ;
  *   - Google Places (Text Search, API New), si GOOGLE_PLACES_API_KEY est
  *     posee : type night_club, trie par nombre d'avis.
  * Chaque lieu absent de l'atlas devient une proposition de l'onglet
@@ -74,7 +74,7 @@ export function dejaConnu(lieu: LieuCarte, connus: readonly LieuConnu[]): boolea
 /* CE QUI N'EST PAS UN LIEU A SOIREES : noms generiques, karaokes, clubs de
    danseuses, tournees de bars, evenements ponctuels (releve de Montreal,
    13 decembre 2026). */
-const PAS_UN_LIEU = /^(boite de nuit|boîte de nuit|night ?club|club|bar|disco)$|karaok|pub crawl|bar crawl|festival|new year|nouvel an|studio rental|strip|danseuses|gentlemen|cabaret erotique|escort|sexy|\bsex\b|sexclub|party events|dj service|\bdj &|\brp\b|\||club ?list|\bguide\b|\btickets?\b|\bpromot(er|ion)s?\b/i;
+const PAS_UN_LIEU = /^(boite de nuit|boîte de nuit|night ?club|club|bar|disco)$|karaok|pub crawl|bar crawl|festival|new year|nouvel an|studio rental|strip|danseuses|gentlemen|cabaret erotique|escort|sexy|\bsex\b|sexclub|party events|dj service|\bdj &|\brp\b|\||club ?list|\bguide\b|\btickets?\b|\bpromot(er|ion)s?\b|wedding|mariage|banquet|salle de r[ée]ception|reception hall|conf[ée]rence|congr[eè]s|\bchurch\b|[ée]glise|golf/i;
 export const estUnLieu = (nom: string): boolean => !PAS_UN_LIEU.test(nom.trim());
 
 export function nouveauxLieux(trouves: readonly LieuCarte[], connus: readonly LieuConnu[]): LieuCarte[] {
@@ -97,7 +97,11 @@ const SERVEURS_OVERPASS = [
 
 /** OpenStreetMap : les boites de nuit et salles de musique a moins de 15 km. */
 export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_000): Promise<LieuCarte[]> {
-  const q = `[out:json][timeout:60];(nwr["amenity"~"^(nightclub|music_venue)$"](around:${rayon},${latitude},${longitude}););out center tags;`;
+  /* 15 decembre 2026 : Entrepots Dominion (amenity=events_venue) manquait.
+     On prend aussi les salles d'evenements, les salles de concert et les bars
+     a musique live. */
+  const autour = `(around:${rayon},${latitude},${longitude})`;
+  const q = `[out:json][timeout:90];(nwr["amenity"~"^(nightclub|music_venue|events_venue|concert_hall)$"]${autour};nwr["amenity"~"^(bar|pub)$"]["live_music"="yes"]${autour};nwr["leisure"="dance"]${autour};);out center tags;`;
   /* LE SERVEUR PRINCIPAL REND SOUVENT 502 OU 429 (test du 13 decembre 2026 :
      7 villes sur 20) : trois serveurs, deux essais chacun, avec une pause. */
   let r: Response | null = null;
@@ -160,12 +164,19 @@ export async function lieuxOsm(latitude: number, longitude: number, rayon = 15_0
    lieux (trois pages de 20), les doublons sont fusionnes ensuite.
    COUT : seulement des champs Pro (pas de site ni de nombre d'avis, qui
    passent en Enterprise). 4 recherches x 3 pages x 20 villes = 240 appels par
-   passe, 3 600 par mois au rythme du cron, sous le palier gratuit. */
+   passe, 3 600 par mois au rythme du cron, sous le palier gratuit.
+   15 DECEMBRE 2026 : Entrepots Dominion (type event_venue) et d'autres salles
+   n'etaient pas des night_club. Trois recherches de plus : 7 x 3 x 20 = 420
+   appels par passe, environ 1 800 par mois au rythme hebdomadaire, toujours
+   sous les 5 000 gratuits des champs Pro. */
 export const RECHERCHES_GOOGLE: readonly { readonly texte: string; readonly type?: string }[] = [
   { texte: 'nightclub', type: 'night_club' },
   { texte: 'dance club DJ', type: 'night_club' },
   { texte: 'techno house club' },
   { texte: 'discotheque' },
+  { texte: 'warehouse event venue party', type: 'event_venue' },
+  { texte: 'concert venue live music', type: 'concert_hall' },
+  { texte: 'live music bar venue' },
 ];
 
 /** Google Places (Text Search, API New) : une recherche, jusqu'a trois pages

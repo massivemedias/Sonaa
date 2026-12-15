@@ -15,6 +15,7 @@
  *   - Ausgang Plaza      (Squarespace ?format=json, filtre estElectronique)
  *   - Bar Le Ritz PDB    (Squarespace ?format=json, filtre estElectronique)
  *   - Theatre Fairmount  (Squarespace ?format=json, filtre estElectronique)
+ *   - Le Ministere       (pages HTML + JSON-LD, tout sauf podcasts)
  *
  * ═══ IDEMPOTENT ═══
  *
@@ -286,6 +287,80 @@ export function parserNewCityGas(
   return out;
 }
 
+
+/* ── Le Ministere (15 decembre 2026) ─────────────────────────────────────
+   Mika : « ya pas le ministere ». Ni Squarespace ni WordPress : une page
+   liste /evenements, puis une page par spectacle avec ses dates
+   (ul.event-dates), l'heure de debut et un JSON-LD Event pour l'affiche et
+   le prix. Le startDate du JSON-LD est faux (23 h 55), on lit la page.
+   Salle generaliste, mais Mika veut voir sa programmation : tout est garde
+   sauf les podcasts. */
+
+const MOIS_FR: Readonly<Record<string, number>> = {
+  janvier: 1, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6,
+  juillet: 7, aout: 8, septembre: 9, octobre: 10, novembre: 11, decembre: 12,
+};
+const sansAccents = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Les liens des fiches de spectacle de la page /evenements. */
+export function liensMinistere(html: string): string[] {
+  const vus = new Set<string>();
+  for (const m of html.matchAll(/href="(https:\/\/leministere\.ca\/evenements\/[a-z0-9-]+)"/g)) vus.add(m[1]!);
+  return [...vus];
+}
+
+/** Une fiche de spectacle du Ministere, une soiree par date de representation. */
+export function parserMinistere(html: string, lien: string, maintenantMs: number = Date.now()): FicheSalle[] {
+  const borneMin = maintenantMs - 6 * 3600 * 1000;
+  const borneMax = maintenantMs + HORIZON_JOURS * 86400 * 1000;
+  let ld: { name?: string; image?: string; description?: string; offers?: { price?: string; url?: string }[] } = {};
+  const bloc = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+  if (bloc) {
+    try {
+      ld = JSON.parse(bloc.replace(/[\u0000-\u001f]+/g, ' ')) as typeof ld;
+    } catch {
+      /* JSON-LD illisible : on garde la page */
+    }
+  }
+  const titre = nettoyerHtml(ld.name ?? /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '').replace(/\s+/g, ' ').trim();
+  if (!titre || /podcast/i.test(titre)) return [];
+  const genre = nettoyerHtml(/<dt>Genre<\/dt>\s*<dd>([\s\S]*?)<\/dd>/.exec(html)?.[1] ?? '');
+  if (/podcast/i.test(genre)) return [];
+  const heure = /<dt>D[^<]*but de l[^<]*<\/dt>\s*<dd>\s*(\d{1,2})\s*[hH:]\s*(\d{2})?/.exec(html);
+  const hh = (heure?.[1] ?? '20').padStart(2, '0');
+  const mm = heure?.[2] ?? '00';
+  const prixNum = Number(ld.offers?.[0]?.price);
+  const prix = Number.isFinite(prixNum) && prixNum > 0 ? `${prixNum} $` : null;
+  const description = nettoyerHtml(ld.description ?? '').slice(0, 600) || null;
+  const slug = lien.split('/').pop() ?? '';
+  const out: FicheSalle[] = [];
+  const zone = /<ul class="event-dates">([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? '';
+  for (const li of zone.matchAll(/<span class="day">(\d{1,2})<\/span>\s*<span class="month">([^<]+)<\/span>\s*<span class="year">(\d{4})<\/span>/g)) {
+    const mois = MOIS_FR[sansAccents(li[2]!.trim())];
+    if (!mois) continue;
+    const jour = `${li[3]}-${String(mois).padStart(2, '0')}-${li[1]!.padStart(2, '0')}`;
+    const debut = isoMontrealDepuisChaine(`${jour} ${hh}:${mm}`);
+    if (!debut) continue;
+    const ms = Date.parse(debut);
+    if (ms < borneMin || ms > borneMax) continue;
+    out.push({
+      ref: `ministere:${slug}:${jour}`,
+      lien,
+      titre,
+      debut,
+      fin: null,
+      lieu: 'Le Ministère',
+      adresse: '4521 boul. Saint-Laurent, Montreal, QC',
+      artistes: titre.split(/\s*[|+]\s*/).filter((x) => x.length >= 2 && !/hommage|tour \d{4}|pr[ée]sente/i.test(x)).slice(0, 6),
+      affiche: ld.image && /^https?:\/\//.test(ld.image) ? ld.image : null,
+      description,
+      organisateur: 'Le Ministère',
+      prix,
+    });
+  }
+  return out;
+}
+
 /* ── La moisson reseau ────────────────────────────────────────────────── */
 
 async function collecter(): Promise<FicheSalle[]> {
@@ -333,6 +408,29 @@ async function collecter(): Promise<FicheSalle[]> {
     }
   } catch (e) {
     console.log(`  New City Gas : ${(e as Error).message}`);
+  }
+
+  try {
+    const r = await fetch('https://leministere.ca/evenements', { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    let n = 0;
+    for (const lien of liensMinistere(await r.text())) {
+      try {
+        const p = await fetch(lien, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(15_000) });
+        if (!p.ok) continue;
+        for (const f of parserMinistere(await p.text(), lien)) {
+          if (vus.has(f.ref)) continue;
+          vus.add(f.ref);
+          toutes.push(f);
+          n += 1;
+        }
+      } catch {
+        /* une fiche en panne n'arrete pas les autres */
+      }
+    }
+    console.log(`  ${'Le Ministere'.padEnd(20)} : ${n} soiree(s) retenue(s)`);
+  } catch (e) {
+    console.log(`  Le Ministere : ${(e as Error).message}`);
   }
 
   return toutes;

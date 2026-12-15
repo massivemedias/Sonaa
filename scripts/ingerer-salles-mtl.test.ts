@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   extraireTitreSquarespace,
   isoMontrealDepuisMs,
+  liensMinistere,
   nettoyerHtml,
+  parserMinistere,
   parserNewCityGas,
   parserSquarespace,
   SALLES_SQUARESPACE,
@@ -103,5 +105,23 @@ describe('ingerer-salles-mtl', () => {
       prix: '35 $',
       artistes: ['Layton Giordani', 'Alex Stein', 'Local DJ'],
     });
+  });
+  it('lit une fiche du Ministere, une soiree par date, sans les podcasts', () => {
+    const now = Date.parse('2026-12-15T02:00:00Z');
+    const html = `<a href="https://leministere.ca/evenements/steve-veilleux" class="stretched-link"></a>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Event", "name": "STEVE VEILLEUX",
+  "description": "Folk-rock festif.", "image": "https://leministere.ca/a.jpg", "startDate": "2026-12-16T23:55:00-05:00",
+  "offers": [ { "@type": "Offer", "price": "40", "url": "https://lepointdevente.com/billets/x" } ] }
+</script>
+<dl> <dt>Genre</dt> <dd> Francophone </dd> </dl>
+<ul class="event-dates"> <li class=""> <span class="weekday">mercredi</span> <span class="day">16</span> <span class="month">décembre</span> <span class="year">2026</span> </li>
+<li class=""> <span class="weekday">jeudi</span> <span class="day">17</span> <span class="month">décembre</span> <span class="year">2026</span> </li> </ul>
+<dl> <dt>Début de l&#039;évenement</dt> <dd>20H00</dd> </dl>`;
+    expect(liensMinistere(html)).toEqual(['https://leministere.ca/evenements/steve-veilleux']);
+    const out = parserMinistere(html, 'https://leministere.ca/evenements/steve-veilleux', now);
+    expect(out.map((f) => f.debut)).toEqual(['2026-12-16T20:00:00-05:00', '2026-12-17T20:00:00-05:00']);
+    expect(out[0]).toMatchObject({ titre: 'STEVE VEILLEUX', lieu: 'Le Ministère', prix: '40 $', affiche: 'https://leministere.ca/a.jpg' });
+    expect(parserMinistere(html.replace('STEVE VEILLEUX', 'LE ROI EST NUL | PODCAST'), 'https://leministere.ca/evenements/x', now)).toEqual([]);
   });
 });

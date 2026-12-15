@@ -15098,6 +15098,27 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     }
   },
   {
+    "id": "entrepots-dominion-montreal",
+    "nom": "Entrepôts Dominion",
+    "type": "club",
+    "estSalle": true,
+    "paysCode": "CA",
+    "villeSlug": "montreal-ca",
+    "ville": {
+      "fr": "Montréal (Saint-Henri)",
+      "en": "Montreal (Saint-Henri)"
+    },
+    "latitude": 45.4762,
+    "longitude": -73.5793,
+    "capacite": 650,
+    "styles": [],
+    "site": "https://www.entrepotsdominion.com",
+    "description": {
+      "fr": "Ancien entrepôt industriel de la rue Saint-Ambroise, au bord du canal de Lachine, loué pour des soirées : grande salle de 650 personnes, petite salle et loft sous briques et hauts plafonds.",
+      "en": "Former industrial warehouse on Saint-Ambroise Street by the Lachine Canal, rented for parties: a 650-capacity main room, a small room and a loft under brick walls and high ceilings."
+    }
+  },
+  {
     "id": "xoyo-londres",
     "nom": "XOYO",
     "type": "club",
