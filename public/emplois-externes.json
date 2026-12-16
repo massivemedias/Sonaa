@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-16T09:12:11.110Z",
+ "fait": "2026-12-16T22:09:37.981Z",
  "offres": [
   {
    "id": "guichet-50934839",
@@ -28,6 +28,90 @@
    "benevole": false,
    "publie": "2026-12-16",
    "expire": "2027-01-15"
+  },
+  {
+   "id": "guichet-50936401",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50936401",
+   "poste": "Barman/barmaid",
+   "organisation": "Maison Selby",
+   "ville": "Toronto",
+   "province": "ON",
+   "villeSonaa": "toronto-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "guichet-50936419",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50936419",
+   "poste": "Barman/barmaid",
+   "organisation": "Biff's Bistro",
+   "ville": "Toronto",
+   "province": "ON",
+   "villeSonaa": "toronto-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "guichet-50937325",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50937325",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Hollyburn Country Club",
+   "ville": "West Vancouver",
+   "province": "BC",
+   "villeSonaa": null,
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "guichet-50937710",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50937710",
+   "poste": "Barman/barmaid",
+   "organisation": "Ciao Italia Restaurant",
+   "ville": "Ottawa",
+   "province": "ON",
+   "villeSonaa": "ottawa-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "citt-Adjoint_e_principal_e_de_billetterie_-_Festival_TransAmeriques",
+   "source": "CITT",
+   "lien": "https://www.citt.org/cgi/page.cgi/citt_news.html/Job_Board/Adjoint_e_principal_e_de_billetterie_-_Festival_TransAmeriques",
+   "poste": "Adjoint·e principal·e de billetterie",
+   "organisation": "Festival TransAmériques",
+   "ville": "Montréal",
+   "province": "QC",
+   "villeSonaa": "montreal-ca",
+   "categorie": "service",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "citt-Agent_e_la_billetterie_-_Festival_TransAmeriques",
+   "source": "CITT",
+   "lien": "https://www.citt.org/cgi/page.cgi/citt_news.html/Job_Board/Agent_e_la_billetterie_-_Festival_TransAmeriques",
+   "poste": "Agent·e à la billetterie",
+   "organisation": "Festival TransAmériques",
+   "ville": "Montréal",
+   "province": "QC",
+   "villeSonaa": "montreal-ca",
+   "categorie": "service",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
   },
   {
    "id": "guichet-50929578",
@@ -1417,23 +1501,24 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 90
+  "Guichet-Emplois": 89,
+  "CITT": 2
  },
  "villes": {
   "vancouver-ca": 17,
-  "BC": 8,
+  "BC": 9,
+  "toronto-ca": 13,
+  "ottawa-ca": 3,
+  "montreal-ca": 7,
   "NS": 3,
   "QC": 10,
   "winnipeg-ca": 3,
   "ON": 20,
-  "ottawa-ca": 2,
   "calgary-ca": 5,
   "PE": 2,
   "NL": 2,
   "SK": 2,
-  "toronto-ca": 11,
   "AB": 8,
-  "montreal-ca": 5,
   "YT": 1,
   "MB": 1,
   "quebec-ca": 1
