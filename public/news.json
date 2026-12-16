@@ -1,6 +1,69 @@
 {
- "fait": "2026-12-16T06:00:09.207Z",
+ "fait": "2026-12-16T21:13:04.787Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Glitch Plugins: Multipurpose Audio Woodchippers",
+   "lien": "https://www.gearnews.com/glitch-plugins-studio/",
+   "date": "2026-12-16T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/arturia-efx-fragments-ft.jpg",
+   "resume": "We explore a range of glitch plugins for transforming audio into textures and rhythmic patterns that can inspire and enhance your production process. In this Article: Glitch Plugins: Illformed Glitch² Glitch Plugins…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Carillons, Splinters, Amethysts and GUM! – Sounds and Presets",
+   "lien": "https://www.gearnews.com/carillons-splinters-sounds-presets-synths/",
+   "date": "2026-12-16T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/LangeJan.jpg",
+   "resume": "The bells of Xmas are ringing with the Lange Jan Carillon, plus a new bank for the exceptional Traveler synth. A really nice quartet of sounds for you this week, with a seasonal set of free bells from Edu Prado Sounds…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "These new plugins from PhotonDSP are 3D",
+   "lien": "https://musictech.com/news/gear/these-new-plugins-from-photondsp-are-3d/",
+   "date": "2026-12-16T16:43:37.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/photondsp-@2000x1500.jpg",
+   "resume": "Kyiv-based audio developer PhotonDSP has released two Windows VST3 plugins, 3D GammaDelay and 3D WideEngine, that present their processing as fully interactive 3D virtual devices inside a DAW. Both units can be rotated…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "SampleRadar: 50 free retro-inspired drum loops that'll take you back to the '70s",
+   "lien": "https://www.musicradar.com/music-tech/samples/sampleradar-50-free-retro-inspired-drum-loops-thatll-take-you-back-to-the-70s",
+   "date": "2026-12-16T12:55:19.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/4EguK7ecTzQJvpgzZU22ME-1920-80.png",
+   "resume": "We’ve shared plenty of drum samples over the years through SampleRadar, our long-running series of free music samples and sample packs, but historically these have leaned towards the more electronic end of the spectrum…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Anabel Arroyo Announces 2027 Tour Dates Across Europe & Asia",
+   "lien": "https://www.attackmagazine.com/news/anabel-arroyo-announces-2027-tour-dates-across-europe-asia/",
+   "date": "2026-12-16T12:12:28.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Anabel-Arroyo-TOUR-2027-1130x386.png",
+   "resume": "FOLD and Tech Couture resident Anabel Arroyo will play across Asia in January, with further club and festival dates in Europe running into July. Anabel Arroyo has announced her tour dates for the first half of 2027…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Elektron Digitakt II Forest Brown & Digitone II Forest Green: Barking Up the Right Tree",
+   "lien": "https://www.gearnews.com/elektron-digitakt-ii-forest-brown-synth/",
+   "date": "2026-12-16T11:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/elektron-urskog-edition-t.jpg",
+   "resume": "Touch wood with the Elektron Digitakt II Forest Brown and Digitone II Forest Green. Limited to 400 units each so you’d better chop chop! Elektron Digitakt II Forest Brown & Digitone II Forest Green They say the apple…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "The Best Electronic Drums of 2026: Amazing New Beginner Sets and Mighty Pro-Level Monster Kits",
+   "lien": "https://www.gearnews.com/best-electronic-drums-drums-1/",
+   "date": "2026-12-16T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/Bestelectronicdrums_teaser.jpg",
+   "resume": "2026 saw significant growth in electronic drum kits, both in sales and in on-stage visibility. We saw the best electronic drums on the biggest stages in nearly every genre, from pop to hip-hop to metal. So, what were…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Deal: GForce Software OB-EZ is Free! Plus Up to 70% Off Plugins and Bundles!",
@@ -17,42 +80,6 @@
    "date": "2026-12-16T04:25:30.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/u-he-tyrell-pro-beta-t.jpg",
    "resume": "u-he is making its TyrellN6 freeware synth into a professional model. Tyrell Pro has a mod matrix, more oscillator functions, an expanded effects section and more. Play with it now for free in public beta. u-he Tyrell…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Polyend Tracker CE Update 1.1.0 Brings Community Contributions to the Series, New Synth Engine, More",
-   "lien": "https://www.gearnews.com/polyend-tracker-synth/",
-   "date": "2026-12-16T02:23:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/11/polyend-tracker-ce-update-T.jpg",
-   "resume": "Own a Polyend Tracker? You’re going to want to download this update right now for OXIDE, the new sample-based synth engine, all the improvements, and the new effect plugins. Polyend Tracker Series Updates Polyend…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "AKAI MPC 3.11: Convert Audio to MIDI in Real Time and Loads More",
-   "lien": "https://www.gearnews.com/akai-mpc-3-synth/",
-   "date": "2026-12-16T01:14:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/11/akai-mpc-3-update-ft.jpg",
-   "resume": "Another MPC update already?! AKAI MPC 3.11 converts audio to MIDI – even live, turns loops into drum kits automatically, and loads more, including new drum model oscillators. It’s a big one! All About the AKAI MPC 3…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Arturia Mix VOCALS: Streamlined Low-Latency Vocal Production",
-   "lien": "https://www.gearnews.com/arturia-mix-vocals-studio/",
-   "date": "2026-12-15T18:30:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/arturia-mix-vocals-ft.jpg",
-   "resume": "The new Arturia Mix VOCALS packs a wide range of processing modules into an intuitive workflow, so even beginners can get a pro vocal sound. Arturia has expanded its Mix plugin series with Mix VOCALS, a specialized…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "SSL Smash & Trash Bundle, Pulsar Audio VM-Comp, Roland Cloud D-50: Save up to 77% on these plugin deals!",
-   "lien": "https://www.gearnews.com/ssl-smash-trash-bundle-plugin-deals/",
-   "date": "2026-12-15T17:30:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/PluginDeals_261215.jpg",
-   "resume": "Ah, destroying drum loops and mangling vocal loops: the joy of sound design these days. With the SSL Smash & Trash Bundle, Solid State Logic offers three of their more unusual effects to do exactly that – at a bargain…",
    "integral": true
   },
   {
@@ -80,15 +107,6 @@
    "date": "2026-12-15T14:52:31.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/Yv3ehsf6aLRuiAqpGGxsiU-1920-80.png",
    "resume": "Baby Audio has launched BA-Connect , a modular music creation platform that runs as both a plugin and standalone app, containing 51 modules that can be combined to create custom-built synths, effects chains, sequencers…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Baby Audio BA-Connect: A Powerful Modular Music Creation Environment",
-   "lien": "https://www.gearnews.com/baby-audio-ba-connect-synth/",
-   "date": "2026-12-15T13:21:57.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/baby-audio-ba-connect-ft2.jpg",
-   "resume": "Now in a free public beta version, Baby Audio BA-Connect lets you create instruments and effects as well as modulation and sequencing systems. Using a selection of 51 modules, including seven sound generators, 25…",
    "integral": true
   },
   {
@@ -200,57 +218,12 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "Universal Audio is now letting LUNA users create and share their own custom tools for its flagship DAW",
-   "lien": "https://musictech.com/news/gear/universal-audio-ua-universe/",
-   "date": "2026-12-10T12:19:20.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/ua-universe@2000x1500.jpg",
-   "resume": "Universal Audio has launched the public beta of UA Universe, a new platform which lets users of the company’s free DAW, Luna, create, publish and download custom tools, including those built with AI coding assistants…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“I have zero qualms about the performance of the Katana 15 HX for music production”: MSI Katana 15 HX B14WFK review",
-   "lien": "https://www.musicradar.com/music-tech/laptops-computers/msi-katana-15-hx-review",
-   "date": "2026-12-10T01:20:00.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/YFPTqUrxzq5XmBFa6uBvEE-1920-80.jpg",
-   "resume": "What is it? The gaming industry is now bigger than the film industry, and absolutely dwarfs the music industry. When it comes to laptops for music production , having a machine that can double up for navigating a DAW…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Behringer brings back the vintage drum machine behind Jean-Michel Jarre's Oxygène and Aphex Twin's Minipops 67",
-   "lien": "https://www.musicradar.com/music-tech/behringer-brings-back-the-vintage-drum-machine-behind-jean-michel-jarres-oxygene-and-aphex-twins-minipops-67",
-   "date": "2026-12-09T15:56:14.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/2Gmwf2cKXwhk9Sd2MunjGW-1920-80.png",
-   "resume": "Two of Behringer’s most eagerly anticipated gear releases have almost arrived, as the manufacturer makes its Mini Pops 7 drum machine and Polivoks synth available for pre-order, with units said to be shipping in several…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "Win An Erica Synths Razornator",
    "lien": "https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/",
    "date": "2026-12-09T14:17:35.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Competitions-Feat-Images-Erica-Synths-1130x387.png",
    "resume": "Want to win a Razornator, the five-voice stereo resonator from Erica Synths? Sure you do! There's one buried in the black sand below. Dig it up to enter. Attack has teamed up with Erica Synths to give one lucky reader…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Video game soundtrack genius Jesper Kyd on building a virtual Dune universe via modular synthesis and the legacy of his iconic Assassin’s Creed work",
-   "lien": "https://www.musicradar.com/artists/it-contains-a-sample-that-the-studio-sent-me-they-were-like-did-you-know-deserts-can-sing-video-game-soundtrack-genius-jesper-kyd-on-building-a-virtual-dune-universe-via-modular-synthesis-and-the-legacy-of-his-iconic-assassins-creed-work",
-   "date": "2026-12-09T13:24:52.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/25bThws2SBDBuJ7p2gsS4B-1920-80.png",
-   "resume": "In the world of video game soundtracking, the name Jesper Kyd has become synonymous with excellence. From initially dabbling with rudimentary synth chips and samples to concoct primitive Amiga scores as a teenager back…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“Sonically capable and decent value”: Donner DAM1000 review",
-   "lien": "https://www.musicradar.com/music-tech/mixers/donner-dam1000-review",
-   "date": "2026-12-09T13:07:19.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/CbE7zoevQQzeMkXGPYk7pQ-1920-80.jpg",
-   "resume": "What is it? Donner Music is an instrument and music technology brand that has established itself as a go-to option for reliable budget equipment. With a broad product line that incorporates guitars , basses , keyboards…",
    "integral": true
   },
   {
@@ -305,15 +278,6 @@
    "date": "2026-12-03T12:51:07.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-fabric-Residents-Series-1130x386.jpg",
    "resume": "fabric Records is launching a brand-new Residents Series, built to platform the talent the club has fostered from within its own booth. The first release, RESI001, is the Other Body EP from Tapefeed. Tapefeed is the duo…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Make Music From Maps With A Stranger Abroad",
-   "lien": "https://www.attackmagazine.com/news/make-music-from-maps-with-a-stranger-abroad/",
-   "date": "2026-12-02T13:04:34.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-Sound-Maps-_-Duets-2-1130x386.jpg",
-   "resume": "Dyski has opened sign-ups for Sound Maps | Duets, a free remote collaboration project that pairs musicians and sound artists in different parts of the world. Each pair receives a graphic score – a drawing to play from…",
    "integral": true
   },
   {
