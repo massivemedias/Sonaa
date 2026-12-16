@@ -1,6 +1,34 @@
 {
- "fait": "2026-12-15T15:07:56.090Z",
+ "fait": "2026-12-16T09:12:11.110Z",
  "offres": [
+  {
+   "id": "guichet-50934839",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50934839",
+   "poste": "Barman/barmaid",
+   "organisation": "Moxies",
+   "ville": "Vancouver",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "guichet-50934932",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50934932",
+   "poste": "Barman/barmaid",
+   "organisation": "Moxies",
+   "ville": "Kelowna",
+   "province": "BC",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
   {
    "id": "guichet-50929578",
    "source": "Guichet-Emplois",
@@ -25,6 +53,104 @@
    "province": "QC",
    "villeSonaa": null,
    "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "guichet-50930390",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50930390",
+   "poste": "Barman/barmaid",
+   "organisation": "Bistro Lenore",
+   "ville": "Sainte-Adèle",
+   "province": "QC",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "guichet-50930982",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50930982",
+   "poste": "Barman/barmaid",
+   "organisation": "Heather Curling Club",
+   "ville": "Winnipeg",
+   "province": "MB",
+   "villeSonaa": "winnipeg-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "guichet-50932197",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50932197",
+   "poste": "Barman/barmaid",
+   "organisation": "St.Louis Bar & Grill",
+   "ville": "Stouffville",
+   "province": "ON",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "guichet-50933226",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50933226",
+   "poste": "Barman/barmaid",
+   "organisation": "Folietta",
+   "ville": "Vancouver",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "guichet-50933234",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50933234",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Columbia Valley Tourism",
+   "ville": "Radium Hot Springs",
+   "province": "BC",
+   "villeSonaa": null,
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "guichet-50934461",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50934461",
+   "poste": "Technicien/technicienne du son",
+   "organisation": "Evertz Microsystems Limited",
+   "ville": "Ottawa",
+   "province": "ON",
+   "villeSonaa": "ottawa-ca",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
+   "id": "guichet-50934487",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50934487",
+   "poste": "Gréeur/gréeuse - construction",
+   "organisation": "Giusti Group of Companies",
+   "ville": "Calgary",
+   "province": "AB",
+   "villeSonaa": "calgary-ca",
+   "categorie": "technique",
    "benevole": false,
    "publie": "2026-12-15",
    "expire": "2027-01-14"
@@ -67,6 +193,20 @@
    "province": "BC",
    "villeSonaa": "vancouver-ca",
    "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-14",
+   "expire": "2027-01-13"
+  },
+  {
+   "id": "guichet-50930944",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50930944",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Cultural Festivals",
+   "ville": "Swift Current",
+   "province": "SK",
+   "villeSonaa": null,
+   "categorie": "production",
    "benevole": false,
    "publie": "2026-12-14",
    "expire": "2027-01-13"
@@ -380,6 +520,20 @@
    "expire": "2027-01-07"
   },
   {
+   "id": "guichet-50935028",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50935028",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Westerner Park",
+   "ville": "Red Deer",
+   "province": "AB",
+   "villeSonaa": null,
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-08",
+   "expire": "2027-01-07"
+  },
+  {
    "id": "guichet-50878640",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50878640",
@@ -504,6 +658,34 @@
    "expire": "2027-01-05",
    "province": "QC",
    "villeSonaa": null
+  },
+  {
+   "id": "guichet-50929960",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50929960",
+   "poste": "Barman/barmaid",
+   "organisation": "Chuck's Roadhouse",
+   "ville": "Lindsay",
+   "province": "ON",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-06",
+   "expire": "2027-01-05"
+  },
+  {
+   "id": "guichet-50930028",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50930028",
+   "poste": "Barman/barmaid",
+   "organisation": "Ce Soir Brasserie",
+   "ville": "Oakville",
+   "province": "ON",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-06",
+   "expire": "2027-01-05"
   },
   {
    "id": "guichet-50868195",
@@ -663,6 +845,20 @@
    "id": "guichet-50889213",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50889213",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "ADECCO",
+   "ville": "Pickering",
+   "province": "ON",
+   "villeSonaa": null,
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-02",
+   "expire": "2027-01-01"
+  },
+  {
+   "id": "guichet-50935162",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50935162",
    "poste": "Coordonnateur/coordonnatrice d'événements",
    "organisation": "ADECCO",
    "ville": "Pickering",
@@ -1221,51 +1417,26 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 88
+  "Guichet-Emplois": 90
  },
  "villes": {
+  "vancouver-ca": 17,
+  "BC": 8,
   "NS": 3,
-  "QC": 9,
+  "QC": 10,
+  "winnipeg-ca": 3,
+  "ON": 20,
+  "ottawa-ca": 2,
+  "calgary-ca": 5,
   "PE": 2,
   "NL": 2,
-  "vancouver-ca": 15,
-  "ON": 16,
-  "BC": 6,
+  "SK": 2,
   "toronto-ca": 11,
-  "AB": 7,
-  "calgary-ca": 4,
+  "AB": 8,
   "montreal-ca": 5,
   "YT": 1,
-  "winnipeg-ca": 2,
   "MB": 1,
-  "SK": 1,
-  "ottawa-ca": 1,
   "quebec-ca": 1
  },
- "pannes": [
-  {
-   "source": "guichet:searchstring=%C3%A9clairagiste&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=%C3%A9v%C3%A9nementiel&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=lighting%20technician&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=lighting%20technician&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  }
- ]
+ "pannes": []
 }
