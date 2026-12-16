@@ -8928,7 +8928,7 @@
     "titre": "Second Summer LP",
     "artiste": "Demuja",
     "annee": 2026,
-    "image": "https://i.discogs.com/sdCaQsUFrfEfATjTMMAl2-lzkZn_JZI8G2jIlZXIYo0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjg5/Njg1LTE3OTY5MDc2/MTQtOTU4OS5wbmc.jpeg",
+    "image": null,
     "url": "https://www.discogs.com/release/39289685",
     "format": "12\", EP"
    },
@@ -30037,10 +30037,10 @@
   "recentes": [
    {
     "titre": "OKI",
-    "artiste": "map.ache",
+    "artiste": "Map.ache",
     "annee": 2026,
-    "image": "https://i.discogs.com/LqnDrn4XkseL9ghEO7CCWFqpEWBnJnzJeRkArQsQmGQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDM3/ODE2LTE3OTczMzgw/NzQtNzYwNC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39437816",
+    "image": "https://i.discogs.com/6VNfLdNdRdTexA1nOiCXPw9z4ODv418WHf6DSRdHDJo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTUx/MTEwLTE3OTU2NDg3/NTYtODQ4MC5wbmc.jpeg",
+    "url": "https://www.discogs.com/release/39151110",
     "format": "12\", EP"
    },
    {
@@ -65310,7 +65310,7 @@
     "titre": "Dreaming",
     "artiste": "Hidden Spheres",
     "annee": 2026,
-    "image": null,
+    "image": "https://i.discogs.com/CBfzxCGmldvfW21Mx_IzUihf6ybTaeLo1ujQfPVfnJc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjIz/MjU3LTE3OTcwMTkx/ODUtMzg5NS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39223257",
     "format": "12\""
    },
@@ -75951,20 +75951,20 @@
     "format": "File, FLAC, Single, 24-"
    },
    {
-    "titre": "Holding On For You",
-    "artiste": "Liberty X",
-    "annee": 2025,
-    "image": "https://i.discogs.com/CRM085OAVt6JzWDWgg9Vm1Ar6n0s8e7YPirJBpEBoXs/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzOTMy/NDMzLTE3NDY3OTE3/MTctNDM3OC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/33932433",
-    "format": "8xFile, WAV, Single"
-   },
-   {
     "titre": "Got To Have Your Love",
     "artiste": "Liberty X",
     "annee": 2025,
     "image": "https://i.discogs.com/hDMuKcRmXMOH3i4sIMyMSrBvx2NJ-NiCqr7rq_6xlJ4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzOTMy/MzEzLTE3NDY3OTA3/MzItMjUwMC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/33932313",
     "format": "10xFile, WAV, Single"
+   },
+   {
+    "titre": "Just A Little",
+    "artiste": "Liberty X",
+    "annee": 2025,
+    "image": "https://i.discogs.com/Z0zAEoTMJnrsAJmIAjUNkjpOes4aXy_mpcZ4u13Nd3Q/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzOTMy/Mjc0LTE3NDY3OTAz/OTEtODQ3OS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/33932274",
+    "format": "4xFile, WAV, Single"
    }
   ],
   "recentesLe": "2026-12-16"
