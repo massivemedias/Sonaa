@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-17T18:59:40.497Z",
+ "fait": "2026-12-17T23:25:25.573Z",
  "offres": [
   {
    "id": "guichet-50941984",
@@ -39,6 +39,34 @@
    "province": "BC",
    "villeSonaa": "vancouver-ca",
    "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
+  {
+   "id": "guichet-50944630",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50944630",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Union of British Columbia Municipalities",
+   "ville": "Richmond",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
+  {
+   "id": "guichet-50946121",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50946121",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Metis Crossing Ventures Ltd.",
+   "ville": "Smoky Lake",
+   "province": "AB",
+   "villeSonaa": null,
+   "categorie": "production",
    "benevole": false,
    "publie": "2026-12-17",
    "expire": "2027-01-16"
@@ -1613,17 +1641,17 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 93,
+  "Guichet-Emplois": 85,
   "CITT": 2
  },
  "villes": {
   "NL": 3,
   "ON": 21,
-  "vancouver-ca": 18,
+  "vancouver-ca": 19,
+  "AB": 10,
   "BC": 9,
   "toronto-ca": 13,
   "ottawa-ca": 3,
-  "AB": 9,
   "montreal-ca": 7,
   "NS": 3,
   "QC": 8,
@@ -1641,11 +1669,15 @@
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=portier&fprov=QC&sort=D",
+   "source": "guichet:searchstring=%C3%A9clairagiste&fprov=QC&sort=D",
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=%C3%A9v%C3%A9nementiel&fprov=QC&sort=D",
+   "source": "guichet:searchstring=gr%C3%A9eur&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=portier&fprov=QC&sort=D",
    "raison": "This operation was aborted"
   },
   {
@@ -1657,11 +1689,15 @@
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=DJ&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=barmaid&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "source": "guichet:searchstring=gr%C3%A9eur&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=DJ&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
    "raison": "This operation was aborted"
   },
   {
@@ -1669,19 +1705,7 @@
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:fn21=64301&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=technicien%20son&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=event&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=lighting%20technician&locationstring=Toronto%2C%20ON&sort=D",
+   "source": "guichet:searchstring=barman&locationstring=Halifax%2C%20NS&sort=D",
    "raison": "This operation was aborted"
   }
  ]
