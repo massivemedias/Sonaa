@@ -1,6 +1,48 @@
 {
- "fait": "2026-12-17T07:58:39.888Z",
+ "fait": "2026-12-17T18:59:40.497Z",
  "offres": [
+  {
+   "id": "guichet-50941984",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50941984",
+   "poste": "Barman/barmaid",
+   "organisation": "Big Ben?s Pub",
+   "ville": "St. John's",
+   "province": "NL",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
+  {
+   "id": "guichet-50943701",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50943701",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Chippewas of Nawash Unceded First Nation",
+   "ville": "South Bruce Peninsula",
+   "province": "ON",
+   "villeSonaa": null,
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
+  {
+   "id": "guichet-50943746",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50943746",
+   "poste": "Gréeur/gréeuse - construction",
+   "organisation": "Coastal lifting solutions ltd",
+   "ville": "New Westminster",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
   {
    "id": "guichet-50934839",
    "source": "Guichet-Emplois",
@@ -1571,11 +1613,13 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 91,
+  "Guichet-Emplois": 93,
   "CITT": 2
  },
  "villes": {
-  "vancouver-ca": 17,
+  "NL": 3,
+  "ON": 21,
+  "vancouver-ca": 18,
   "BC": 9,
   "toronto-ca": 13,
   "ottawa-ca": 3,
@@ -1584,10 +1628,8 @@
   "NS": 3,
   "QC": 8,
   "winnipeg-ca": 9,
-  "ON": 20,
   "calgary-ca": 5,
   "PE": 2,
-  "NL": 2,
   "SK": 2,
   "YT": 1,
   "MB": 1,
@@ -1599,7 +1641,47 @@
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&fprov=QC&sort=D",
+   "source": "guichet:searchstring=portier&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=%C3%A9v%C3%A9nementiel&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=technicien%20son&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=sonorisation&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=DJ&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=barmaid&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=stagehand&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:fn21=64301&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=technicien%20son&locationstring=Ottawa%2C%20ON&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=event&locationstring=Ottawa%2C%20ON&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=lighting%20technician&locationstring=Toronto%2C%20ON&sort=D",
    "raison": "This operation was aborted"
   }
  ]
