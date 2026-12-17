@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-16T22:09:37.981Z",
+ "fait": "2026-12-17T07:58:39.888Z",
  "offres": [
   {
    "id": "guichet-50934839",
@@ -80,6 +80,34 @@
    "ville": "Ottawa",
    "province": "ON",
    "villeSonaa": "ottawa-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "guichet-50939207",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50939207",
+   "poste": "Barman/barmaid",
+   "organisation": "Ventura Room",
+   "ville": "Vancouver",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-16",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "guichet-50939502",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50939502",
+   "poste": "Barman/barmaid",
+   "organisation": "McLennan's Pub",
+   "ville": "Coaldale",
+   "province": "AB",
+   "villeSonaa": null,
    "categorie": "bar",
    "benevole": false,
    "publie": "2026-12-16",
@@ -912,6 +940,90 @@
    "expire": "2027-01-02"
   },
   {
+   "id": "guichet-50940260",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50940260",
+   "poste": "Barman/barmaid",
+   "organisation": "Moxies",
+   "ville": "Winnipeg",
+   "province": "MB",
+   "villeSonaa": "winnipeg-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-03",
+   "expire": "2027-01-02"
+  },
+  {
+   "id": "guichet-50940410",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50940410",
+   "poste": "Barman/barmaid",
+   "organisation": "Canad Inns",
+   "ville": "Winnipeg",
+   "province": "MB",
+   "villeSonaa": "winnipeg-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-03",
+   "expire": "2027-01-02"
+  },
+  {
+   "id": "guichet-50940551",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50940551",
+   "poste": "Barman/barmaid",
+   "organisation": "Moxies",
+   "ville": "Winnipeg",
+   "province": "MB",
+   "villeSonaa": "winnipeg-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-03",
+   "expire": "2027-01-02"
+  },
+  {
+   "id": "guichet-50940596",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50940596",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "NoN SUCH WINNIPEG",
+   "ville": "Winnipeg",
+   "province": "MB",
+   "villeSonaa": "winnipeg-ca",
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-03",
+   "expire": "2027-01-02"
+  },
+  {
+   "id": "guichet-50940599",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50940599",
+   "poste": "Barman/barmaid",
+   "organisation": "Chop - Winnipeg",
+   "ville": "Winnipeg",
+   "province": "MB",
+   "villeSonaa": "winnipeg-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-03",
+   "expire": "2027-01-02"
+  },
+  {
+   "id": "guichet-50940604",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50940604",
+   "poste": "Barman/barmaid",
+   "organisation": "Canad Inns",
+   "ville": "Winnipeg",
+   "province": "MB",
+   "villeSonaa": "winnipeg-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-03",
+   "expire": "2027-01-02"
+  },
+  {
    "id": "guichet-50853600",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50853600",
@@ -1456,52 +1568,10 @@
    "benevole": false,
    "publie": "2026-11-18",
    "expire": "2026-12-18"
-  },
-  {
-   "id": "guichet-50738753",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50738753",
-   "poste": "Technicien/technicienne du son",
-   "organisation": "Ville de Val-d'Or",
-   "ville": "Val-d'Or",
-   "province": "QC",
-   "villeSonaa": null,
-   "categorie": "technique",
-   "benevole": false,
-   "publie": "2026-11-16",
-   "expire": "2026-12-16"
-  },
-  {
-   "id": "guichet-50738765",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50738765",
-   "poste": "Technicien/technicienne du son",
-   "organisation": "Ville de Val-d'Or",
-   "ville": "Val-d'Or",
-   "province": "QC",
-   "villeSonaa": null,
-   "categorie": "technique",
-   "benevole": false,
-   "publie": "2026-11-16",
-   "expire": "2026-12-16"
-  },
-  {
-   "id": "guichet-50739764",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50739764",
-   "poste": "Technicien/technicienne en audiovisuel",
-   "organisation": "Sequel Productions Inc",
-   "ville": "Surrey",
-   "province": "BC",
-   "villeSonaa": "vancouver-ca",
-   "categorie": "technique",
-   "benevole": false,
-   "publie": "2026-11-16",
-   "expire": "2026-12-16"
   }
  ],
  "sources": {
-  "Guichet-Emplois": 89,
+  "Guichet-Emplois": 91,
   "CITT": 2
  },
  "villes": {
@@ -1509,19 +1579,28 @@
   "BC": 9,
   "toronto-ca": 13,
   "ottawa-ca": 3,
+  "AB": 9,
   "montreal-ca": 7,
   "NS": 3,
-  "QC": 10,
-  "winnipeg-ca": 3,
+  "QC": 8,
+  "winnipeg-ca": 9,
   "ON": 20,
   "calgary-ca": 5,
   "PE": 2,
   "NL": 2,
   "SK": 2,
-  "AB": 8,
   "YT": 1,
   "MB": 1,
   "quebec-ca": 1
  },
- "pannes": []
+ "pannes": [
+  {
+   "source": "guichet:searchstring=technicien%20son&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  }
+ ]
 }
