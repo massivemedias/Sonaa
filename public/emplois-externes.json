@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-17T23:25:25.573Z",
+ "fait": "2026-12-18T07:22:00.968Z",
  "offres": [
   {
    "id": "guichet-50941984",
@@ -67,6 +67,20 @@
    "province": "AB",
    "villeSonaa": null,
    "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
+  {
+   "id": "guichet-50949628",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50949628",
+   "poste": "Gréeur/gréeuse - construction",
+   "organisation": "Giusti Group of Companies",
+   "ville": "Calgary",
+   "province": "AB",
+   "villeSonaa": "calgary-ca",
+   "categorie": "technique",
    "benevole": false,
    "publie": "2026-12-17",
    "expire": "2027-01-16"
@@ -1641,7 +1655,7 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 85,
+  "Guichet-Emplois": 93,
   "CITT": 2
  },
  "villes": {
@@ -1649,6 +1663,7 @@
   "ON": 21,
   "vancouver-ca": 19,
   "AB": 10,
+  "calgary-ca": 6,
   "BC": 9,
   "toronto-ca": 13,
   "ottawa-ca": 3,
@@ -1656,57 +1671,11 @@
   "NS": 3,
   "QC": 8,
   "winnipeg-ca": 9,
-  "calgary-ca": 5,
   "PE": 2,
   "SK": 2,
   "YT": 1,
   "MB": 1,
   "quebec-ca": 1
  },
- "pannes": [
-  {
-   "source": "guichet:searchstring=technicien%20son&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=%C3%A9clairagiste&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=gr%C3%A9eur&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=portier&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=technicien%20son&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=sonorisation&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=gr%C3%A9eur&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=DJ&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=barman&locationstring=Halifax%2C%20NS&sort=D",
-   "raison": "This operation was aborted"
-  }
- ]
+ "pannes": []
 }
