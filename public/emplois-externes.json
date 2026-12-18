@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-18T07:22:00.968Z",
+ "fait": "2026-12-18T14:50:41.440Z",
  "offres": [
   {
    "id": "guichet-50941984",
@@ -1677,5 +1677,86 @@
   "MB": 1,
   "quebec-ca": 1
  },
- "pannes": []
+ "pannes": [
+  {
+   "source": "guichet:searchstring=%C3%A9clairagiste&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=DJ&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=portier&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=salle%20de%20spectacle&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=%C3%A9v%C3%A9nementiel&fprov=QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:fn21=52113&fprov=QC&sort=D",
+   "raison": "HTTP 503"
+  },
+  {
+   "source": "guichet:searchstring=technicien%20son&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=%C3%A9clairagiste&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "HTTP 503"
+  },
+  {
+   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "HTTP 503"
+  },
+  {
+   "source": "guichet:searchstring=r%C3%A9gisseur&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=technicien%20audiovisuel&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "HTTP 503"
+  },
+  {
+   "source": "guichet:searchstring=DJ&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:fn21=64301&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=bartender&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=bartender&locationstring=Toronto%2C%20ON&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=lighting%20technician&locationstring=Vancouver%2C%20BC&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=stagehand&locationstring=Calgary%2C%20AB&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:fn21=52119&locationstring=Calgary%2C%20AB&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=barman&locationstring=Winnipeg%2C%20MB&sort=D",
+   "raison": "This operation was aborted"
+  },
+  {
+   "source": "guichet:searchstring=lighting%20technician&locationstring=Halifax%2C%20NS&sort=D",
+   "raison": "This operation was aborted"
+  }
+ ]
 }
