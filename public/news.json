@@ -1,6 +1,51 @@
 {
- "fait": "2026-12-18T05:35:57.949Z",
+ "fait": "2026-12-18T17:46:09.928Z",
  "articles": [
+  {
+   "source": "musicradar",
+   "titre": "Kanye West and Marshall Jefferson settle lawsuit over uncleared Move Your Body sample",
+   "lien": "https://www.musicradar.com/artists/producers-engineers/kanye-west-settles-lawsuit-over-uncleared-move-your-body-sample",
+   "date": "2026-12-18T16:55:33.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/LwG9xYs4M2cYcRCir5RPPH-1920-80.jpg",
+   "resume": "It seems that Kanye West and Marshall Jefferson have agreed to a settlement in their lawsuit over an uncleared sample. You may recall that back in 2022, West was hit by a suit over Keep The Flowers, the track on his…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Work remotely with collaborators in Ableton in realtime with new tool, SameSet",
+   "lien": "https://musictech.com/news/gear/sameset-ableton-live/",
+   "date": "2026-12-18T16:07:45.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/sameset-hero@2000x1500.jpg",
+   "resume": "Anyone who has tried to make a track in Ableton with a remote collaborator knows the pain-staking routine. Bounce the stems, upload them somewhere, wait for the other person to download, then repeat when the idea…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Aphex Twin is releasing his first ever biography in 2027",
+   "lien": "https://musictech.com/news/music/aphex-twin-biography/",
+   "date": "2026-12-18T12:45:59.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2023/07/Aphex-Twin@2000x1500.jpg",
+   "resume": "If you ask a producer to list their biggest inspirations, there’s a high chance Aphex Twin will make the cut. From his off-kilter acid beats to his mind-bending dreamscapes, the devilish techno producer has had an…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Steinberg Cubasis 3.9: A Free Update Brings Stem Separation, Tape Saturation, and More",
+   "lien": "https://www.gearnews.com/steinberg-cubasis-studio/",
+   "date": "2026-12-18T12:08:47.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/steinberg-cubasis-3-9-ft1.jpg",
+   "resume": "Now in version 3.9, Steinberg Cubasis introduces a range of useful creative enhancements, workflow features, and iPhone Duo compatibility. Steinberg Cubasis: Steinberg Cubasis 3.9 Update Steinberg Cubasis 3.8 Update…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Colorful Tracking Gear: Adding Character In The Recording Phase",
+   "lien": "https://www.gearnews.com/colorful-tracking-gear-studio/",
+   "date": "2026-12-18T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/ua-fairchild-ft.jpg",
+   "resume": "We explore a selection of colorful tracking gear that can add harmonic texture and detail to your vocals, guitars, synths, and drums while recording. In this Article: Colorful Tracking Gear: Chandler Limited TG2 Mic…",
+   "integral": true
+  },
   {
    "source": "midnightrebels",
    "titre": "Maschine+ Opens Its Doors to Outside Plug-Ins and AI Agents",
@@ -119,24 +164,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Glitch Plugins: Multipurpose Audio Woodchippers",
-   "lien": "https://www.gearnews.com/glitch-plugins-studio/",
-   "date": "2026-12-16T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/arturia-efx-fragments-ft.jpg",
-   "resume": "We explore a range of glitch plugins for transforming audio into textures and rhythmic patterns that can inspire and enhance your production process. In this Article: Glitch Plugins: Illformed Glitch² Glitch Plugins…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Carillons, Splinters, Amethysts and GUM! – Sounds and Presets",
-   "lien": "https://www.gearnews.com/carillons-splinters-sounds-presets-synths/",
-   "date": "2026-12-16T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/LangeJan.jpg",
-   "resume": "The bells of Xmas are ringing with the Lange Jan Carillon, plus a new bank for the exceptional Traveler synth. A really nice quartet of sounds for you this week, with a seasonal set of free bells from Edu Prado Sounds…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "These new plugins from PhotonDSP are 3D",
    "lien": "https://musictech.com/news/gear/these-new-plugins-from-photondsp-are-3d/",
@@ -224,24 +251,6 @@
    "date": "2026-12-14T17:27:33.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/7Cy9xjo2Hi6CPUExhoJsWm-1920-80.jpg",
    "resume": "What is it? The Akai MPK Mini Plus II fits right in the middle of the MPK range in size terms, being a squared-off boxy thing that might just fit in a backpack. It comes in classic MPC colours – retro-style grey and…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“I’ve started using my talk box again, which I hadn’t touched for 15 years because it gave me PTSD”: Boys Noize on studio gear, modular synths and working with Trent Reznor",
-   "lien": "https://www.musicradar.com/artists/ive-started-using-my-talk-box-again-which-i-hadnt-touched-for-15-years-because-it-gave-me-ptsd-boys-noize-on-studio-gear-modular-synths-and-working-with-trent-reznor",
-   "date": "2026-12-14T15:05:29.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/cPZko2uZtU4zhuE7BfpVq4-1920-80.jpg",
-   "resume": "Prior to the release of Boys Noize's sixth studio album, 7LLVSION, Alex Ridha was struggling to find a new voice for the project. Feeling disillusioned by an industry that rewards follower counts over creativity, after…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Goyte sues Doechii for $10 million over allegedly uncleared sample on Anxiety",
-   "lien": "https://www.musicradar.com/artists/singers-songwriters/goyte-sues-doechii-for-usd10-million-over-allegedly-uncleared-sample-on-anxiety",
-   "date": "2026-12-14T12:49:15.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/pwFgpFrErWvMg8MHwkA3Q3-1920-80.jpg",
-   "resume": "The Australian musician Gotye is suing Doechii for not doing the decent thing and paying up for the use of a sample. The case appears to be an unusual one in that Doechi has already admitted that she used a significant…",
    "integral": true
   },
   {
