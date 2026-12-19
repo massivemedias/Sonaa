@@ -1,6 +1,20 @@
 {
- "fait": "2026-12-19T13:50:04.772Z",
+ "fait": "2026-12-19T18:07:35.808Z",
  "offres": [
+  {
+   "id": "guichet-50963278",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50963278",
+   "poste": "Barman/barmaid",
+   "organisation": "Bitters & Bloom Bar",
+   "ville": "Toronto",
+   "province": "ON",
+   "villeSonaa": "toronto-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-19",
+   "expire": "2027-01-18"
+  },
   {
    "id": "guichet-50951888",
    "source": "Guichet-Emplois",
@@ -1683,17 +1697,17 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 95,
+  "Guichet-Emplois": 96,
   "CITT": 2
  },
  "villes": {
+  "toronto-ca": 14,
   "BC": 11,
   "NL": 3,
   "ON": 20,
   "vancouver-ca": 20,
   "AB": 10,
   "calgary-ca": 6,
-  "toronto-ca": 13,
   "ottawa-ca": 3,
   "montreal-ca": 7,
   "NS": 3,
@@ -1707,15 +1721,19 @@
  },
  "pannes": [
   {
-   "source": "guichet:searchstring=barman&locationstring=Montr%C3%A9al%2C%20QC&sort=D&page=2",
+   "source": "guichet:searchstring=lighting%20technician&locationstring=Calgary%2C%20AB&sort=D",
    "raison": "This operation was aborted"
   },
   {
-   "source": "guichet:searchstring=stagehand&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
+   "source": "guichet:searchstring=event&locationstring=Calgary%2C%20AB&sort=D",
+   "raison": "fetch failed"
   },
   {
-   "source": "guichet:searchstring=lighting%20technician&locationstring=Ottawa%2C%20ON&sort=D",
+   "source": "guichet:searchstring=festival&locationstring=Calgary%2C%20AB&sort=D",
+   "raison": "fetch failed"
+  },
+  {
+   "source": "guichet:searchstring=lighting%20technician&locationstring=Winnipeg%2C%20MB&sort=D",
    "raison": "This operation was aborted"
   }
  ]
