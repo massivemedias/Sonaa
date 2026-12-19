@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-19T18:07:35.808Z",
+ "fait": "2026-12-19T22:44:14.302Z",
  "offres": [
   {
    "id": "guichet-50963278",
@@ -1697,7 +1697,7 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 96,
+  "Guichet-Emplois": 95,
   "CITT": 2
  },
  "villes": {
@@ -1719,22 +1719,5 @@
   "MB": 1,
   "quebec-ca": 1
  },
- "pannes": [
-  {
-   "source": "guichet:searchstring=lighting%20technician&locationstring=Calgary%2C%20AB&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=event&locationstring=Calgary%2C%20AB&sort=D",
-   "raison": "fetch failed"
-  },
-  {
-   "source": "guichet:searchstring=festival&locationstring=Calgary%2C%20AB&sort=D",
-   "raison": "fetch failed"
-  },
-  {
-   "source": "guichet:searchstring=lighting%20technician&locationstring=Winnipeg%2C%20MB&sort=D",
-   "raison": "This operation was aborted"
-  }
- ]
+ "pannes": []
 }
