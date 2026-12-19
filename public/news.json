@@ -1,6 +1,24 @@
 {
- "fait": "2026-12-18T17:46:09.928Z",
+ "fait": "2026-12-19T05:26:23.966Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Native Instruments Massive XL Update Brings MPE to the Bass Monster – And Now Half Price!",
+   "lien": "https://www.gearnews.com/native-instruments-massive-xl-synth/",
+   "date": "2026-12-18T20:19:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/10/native-instruments-massive-xl-t.jpg",
+   "resume": "Native Instruments updates Massive XL with MPE, a faster preset generator and more. Plus it’s 55% off right now. All About Native Instruments Massive XL Native Instruments Massive XL Update Half Off Now Massive X Gets…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Best Software Synths of 2026",
+   "lien": "https://www.gearnews.com/best-software-synths-of-2026-synth/",
+   "date": "2026-12-18T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/best-soft-synths-of-2026-T.jpg",
+   "resume": "Vibe coding hasn’t killed the plugin industry yet. These are the best software synths of 2026 – and boy do they sound amazing. 5 of the Best Software Synths of 2026 Best Software Synths of 2026 GForce Software…",
+   "integral": true
+  },
   {
    "source": "musicradar",
    "titre": "Kanye West and Marshall Jefferson settle lawsuit over uncleared Move Your Body sample",
@@ -143,24 +161,6 @@
    "date": "2026-12-17T11:41:35.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-The-Best-Feature-Images-TOTB-2026-Best-Gear-1130x548.png",
    "resume": "This is the hardware that mattered this year: the best gear of 2026. How do you define the gear trends of 2026? It’s hard because about halfway through the year a bomb called open source went off and completely changed…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Polyend Drums: Now Shipping and in Stock at Thomann!",
-   "lien": "https://www.gearnews.com/polyend-drums-drum-machine/",
-   "date": "2026-12-17T09:22:12.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/05/polyend-drums-t-new.jpg",
-   "resume": "Polyend Drums was surely the biggest show-stopper at Superbooth 26. If you’ve been waiting to get your hands on the flagship hybrid drum machine, we’ve got good news: it is now in stock at Thomann! All about Polyend…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "SSL 360 V2.2.12: Mixer-Like Control for Your Audio Interface",
-   "lien": "https://www.gearnews.com/ssl-360-studio/",
-   "date": "2026-12-17T08:57:01.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2022/11/ssl-360-v2-ft.jpg",
-   "resume": "In its latest update, SSL 360 adds integration for the SSL 12 and SSL 18 audio interfaces, covering a wide range of functions on the UF8 and UF1. All about SSL 360°: SSL 360 V2.2.12 SSL 360° V2.1 Update: Enhancements…",
    "integral": true
   },
   {
