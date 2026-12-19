@@ -87,6 +87,15 @@ export function hashDuChemin(chemin: string): string | null {
      /clubs/berlin-de/ ouvre l'atlas sur Berlin. */
   const club = c.match(/^\/clubs\/([a-z]+-[a-z]{2})\/$/);
   if (club) return `#/clubs?city=${club[1]}`;
+  /* UNE PAGE PAR LIEU ET PAR FESTIVAL, depuis le 19 decembre 2026 :
+     /clubs/<ville>/<lieu>/ et /festivals/<festival>/ ouvrent l'atlas sur la
+     fiche. Les noms de lieux et de festivals sont les plus cherches du
+     domaine (Igloofest, Piknic Electronik, Berghain). */
+  const lieu = c.match(/^\/clubs\/([a-z]+-[a-z]{2})\/([a-z0-9-]+)\/$/);
+  if (lieu) return `#/clubs?city=${lieu[1]}&lieu=${lieu[2]}`;
+  if (c === '/festivals/') return '#/clubs?type=festival';
+  const festival = c.match(/^\/festivals\/([a-z0-9-]+)\/$/);
+  if (festival) return `#/clubs?festival=${festival[1]}`;
   const label = c.match(/^\/labels\/([a-z0-9-]+)\/$/);
   if (label) return `#/labels/${label[1]}`;
   const style = (CHEMINS_STYLES as Record<string, string>)[c];
@@ -159,7 +168,13 @@ export function cheminDuHash(hash: string): string {
   if (marque) return `/news/marques/${marque[1] ? `${marque[1]}/` : ''}${marque[2] ? `${marque[2]}/` : ''}`;
   /* L'atlas ouvert sur une ville a sa page a lui : /clubs/<ville>/. */
   if (base === '#/clubs') {
-    const ville = new URLSearchParams(hash.split('?')[1] ?? '').get('city');
+    const q = new URLSearchParams(hash.split('?')[1] ?? '');
+    const ville = q.get('city');
+    const fest = q.get('festival');
+    const lieu = q.get('lieu');
+    if (fest && /^[a-z0-9-]+$/.test(fest)) return `/festivals/${fest}/`;
+    if (q.get('type') === 'festival') return '/festivals/';
+    if (lieu && ville && /^[a-z]+-[a-z]{2}$/.test(ville) && /^[a-z0-9-]+$/.test(lieu)) return `/clubs/${ville}/${lieu}/`;
     if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `/clubs/${ville}/`;
   }
   const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|emplois|clubs)(?:\/|$)/);

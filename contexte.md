@@ -216,6 +216,14 @@ décembre.
 
 ## ATLAS CLUBS, SALLES ET FESTIVALS (26 nov 2026)
 
+- **19 déc 2026, SEO** : une page par festival (`/festivals/<id>/`, données `Festival` quand la
+  prochaine édition est datée), une page par club ou salle (`/clubs/<ville>/<id>/`, `NightClub` ou
+  `MusicVenue`), et l'index `/festivals/` avec les éditions annoncées, en français et en anglais.
+  Environ 2 400 pages de plus. Motif : Semrush (base Canada) donne « igloofest » 22 200 recherches
+  par mois, « piknic electronik » 9 900, « berghain » 5 400, contre 90 pour « techno montreal ».
+  Titres de labels raccourcis, descriptions uniques, Instagram dans `sameAs`, IndexNow plafonné à
+  10 000 adresses (limite du protocole).
+
 - 13 déc 2026 : pourquoi Club Electric Avenue manquait. L'atlas est fait à la main et la seule
   découverte de lieux était dix propositions Claude cadrées sur l'électro underground. Ajout d'un
   balayage des cartes (OSM toujours, Google Places avec clé), au plus 30 propositions par ville (puis 150),
@@ -469,6 +477,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 19 déc 2026, Claude Code : SEO, pages festivals et clubs (~2 400 adresses), titres et descriptions des labels, Instagram en `sameAs` ; poussé sur `main`.
 - 15 déc 2026, Claude Code : Entrepôts Dominion ajouté à l'atlas, soirées du Ministère moissonnées chaque nuit, découverte des lieux élargie (salles d'événements, salles de concert, bars live, OSM et Google) ; poussé sur `main`.
 - 13 déc 2026, Claude Code : salles découvertes (OSM, Google Places) ajoutées en fiches légères sur l'atlas des 20 villes, moisson hebdo `lieux.yml` ; poussé sur `main`.
 - 13 déc 2026, Claude Code : Club Electric Avenue ajouté, découverte des lieux par OpenStreetMap et Google Places dans le refresh ; poussé sur `main`, non publié.

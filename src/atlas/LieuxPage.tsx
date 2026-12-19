@@ -255,7 +255,9 @@ function LienInstagram({ lieu, className }: { readonly lieu: LieuOuFestival; rea
 }
 
 export function LieuxPage() {
-  const [filtreType, setFiltreType] = useState<FiltreType>('tout');
+  const [filtreType, setFiltreType] = useState<FiltreType>(() =>
+    /[?&]type=festival(?:&|$)/.test(window.location.hash) ? 'festival' : 'tout'
+  );
   const [zoneCarte, setZoneCarte] = useState<ZoneCarte>('atlantique');
   /* LA CARTE EN PLEIN ECRAN, au telephone (14 novembre 2026) : comme une
      application de cartes, elle prend tout l'ecran le temps de chercher, et
@@ -266,7 +268,18 @@ export function LieuxPage() {
     () => trouverSlugVilleClub(villeDuLien()) || trouverSlugVilleClub(villeDeSession())
   );
   const [requete, setRequete] = useState<string>('');
-  const [selection, setSelection] = useState<LieuOuFestival | null>(null);
+  /* UNE FICHE OUVERTE PAR SON ADRESSE (19 decembre 2026) : /festivals/<id>/
+     et /clubs/<ville>/<id>/ arrivent ici avec ?festival= ou ?lieu=, et la
+     page s'ouvre sur ce lieu, centree dessus, comme la page pre-rendue. */
+  const [lieuDuLien] = useState<LieuOuFestival | null>(() => {
+    const h = window.location.hash;
+    const i = h.indexOf('?');
+    if (i < 0) return null;
+    const q = new URLSearchParams(h.slice(i + 1));
+    const id = q.get('festival') ?? q.get('lieu');
+    return id ? (LIEUX_ET_FESTIVALS.find((l) => l.id === id) ?? null) : null;
+  });
+  const [selection, setSelection] = useState<LieuOuFestival | null>(lieuDuLien);
   /* LES SALLES DECOUVERTES SUR LES CARTES (13 decembre 2026) : ~2 000 fiches
      legeres chargees apres l'atlas fait main, sans le retarder. */
   const [decouverts, setDecouverts] = useState<readonly LieuOuFestival[]>([]);
@@ -518,7 +531,9 @@ export function LieuxPage() {
         mouvementProgrammatiqueRef.current = false;
       });
       const vInit = VILLES_CLUBS.find((x) => x.slug === villeActive);
-      if (vInit) {
+      if (lieuDuLien) {
+        carte.jumpTo({ center: [lieuDuLien.longitude, lieuDuLien.latitude], zoom: lieuDuLien.type === 'festival' ? 6.5 : 14 });
+      } else if (vInit) {
         carte.jumpTo({ center: [vInit.longitude, vInit.latitude], zoom: 11.5 });
       } else {
         carte.fitBounds(CADRES_ZONES.atlantique, { padding: 28, duration: 0 });

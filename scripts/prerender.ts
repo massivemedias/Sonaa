@@ -1295,7 +1295,7 @@ if (existsSync(cheminNews)) {
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
-    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/labels/">Les labels</a></li><li><a href="/mixtapes/">Les mixtapes des DJs</a></li>${MARCHAND_ACTIF ? '<li><a href="/tracks/">Les tracks à acheter</a></li>' : ''}<li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
+    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/mixtapes/">Les mixtapes des DJs</a></li>${MARCHAND_ACTIF ? '<li><a href="/tracks/">Les tracks à acheter</a></li>' : ''}<li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
 
   ecrire({
     chemin: `${PREFIXE_ANGLAIS}/`,
@@ -1309,7 +1309,7 @@ if (existsSync(cheminNews)) {
       (prochainesEn
         ? `<h2>Upcoming events in ${h(montreal?.name ?? '')}</h2><ul>${prochainesEn}</ul><p><a href="${cheminEn(`/soirees/${montreal?.slug ?? ''}/`)}">Full calendar for ${h(montreal?.name ?? '')}</a></p>`
         : '') +
-      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/mixtapes/">DJ mixtapes</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
+      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/mixtapes/">DJ mixtapes</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -1475,8 +1475,12 @@ for (const f of FICHES_LABELS) {
     chemin: `/labels/${f.slug}/`,
     alterne: aPageEn ? cheminEn(`/labels/${f.slug}/`) : undefined,
     hash: `#/labels/${f.slug}`,
-    titre: `${f.nom} : label${lieuFr ? ` (${lieuFr})` : ''}${f.annee ? `, fondé en ${f.annee}` : ''}, ses disques les plus connus · SONAA`,
-    description: couper(premiere || `${f.nom} : son histoire, ses disques les plus connus et ses morceaux dans l’atlas des musiques électroniques.`, 158),
+    /* TITRES COURTS ET DESCRIPTIONS UNIQUES (19 decembre 2026). Les titres
+       passaient 65 signes et Google les reecrivait ; des centaines de
+       resumes commencent par la meme phrase generique, d'ou des
+       descriptions en double : le nom et les faits passent devant. */
+    titre: `${f.nom} : label${lieuFr ? ` (${lieuFr})` : ''}${f.annee ? `, ${f.annee}` : ''} · SONAA`,
+    description: couper(premiere && premiere.includes(f.nom) ? resume : `${f.nom}, label${faits ? ` (${faits})` : ''}. ${resume || 'Son histoire, ses disques les plus connus et ses morceaux dans l’atlas des musiques électroniques.'}`, 158),
     corps: `${entete(fil)}<h1>${h(f.nom)}</h1>${faits ? `<p>${h(faits)}.</p>` : ''}${resume ? `<p>${h(resume)}</p>` : ''}${
       morceaux.length > 0
         ? `<h2>Dans l’atlas</h2><ul>${morceaux.map((m) => `<li>${h(m.titre)}, ${h(m.artiste)}${m.annee ? ` (${m.annee})` : ''} : <a href="${h(m.chemin)}">${h(m.genre)}</a></li>`).join('')}</ul>`
@@ -1513,8 +1517,8 @@ for (const f of FICHES_LABELS) {
       langue: 'en',
       alterne: `/labels/${f.slug}/`,
       hash: `#/labels/${f.slug}`,
-      titre: `${f.nom}: record label${lieuEn ? ` (${lieuEn})` : ''}${f.annee ? `, founded in ${f.annee}` : ''}, history and key releases · SONAA`,
-      description: couper(premiereEn || `${f.nom}: label history, key releases and reference tracks in the SONAA electronic music atlas.`, 158),
+      titre: `${f.nom}: record label${lieuEn ? ` (${lieuEn})` : ''}${f.annee ? `, ${f.annee}` : ''} · SONAA`,
+      description: couper(premiereEn && premiereEn.includes(f.nom) ? f.resume.en : `${f.nom}, record label${faitsEn ? ` (${faitsEn})` : ''}. ${f.resume.en || 'Label history, key releases and reference tracks in the SONAA electronic music atlas.'}`, 158),
       corps: `${enteteEn(filEn)}<h1>${h(f.nom)}</h1>${faitsEn ? `<p>${h(faitsEn)}.</p>` : ''}<p>${h(f.resume.en)}</p>${
         morceaux.length > 0
           ? `<h2>In the atlas</h2><ul>${morceaux.map((m) => `<li>${h(m.titre)}, ${h(m.artiste)}${m.annee ? ` (${m.annee})` : ''}: <a href="${h(cheminEn(m.chemin))}">${h(m.genre)}</a></li>`).join('')}</ul>`
@@ -1780,14 +1784,14 @@ ecrire({
       const cs = clubsPre.filter((c) => c.villeSlug === v.slug);
       const lienCal = v.aCalendrier ? ` (<a href="/soirees/${v.slug}/">Calendrier des soirées</a>)` : '';
       return `<h3><a href="/clubs/${v.slug}/">${h(v.nom.fr)}</a>${lienCal}</h3><ul>${cs
-        .map((c) => `<li><strong>${h(c.nom)}</strong> (${c.capacite.toLocaleString('fr-CA')} places${c.annee ? `, depuis ${c.annee}` : ''}) : ${h(c.description.fr)}</li>`)
+        .map((c) => `<li><strong><a href="/clubs/${v.slug}/${c.id}/">${h(c.nom)}</a></strong> (${c.capacite.toLocaleString('fr-CA')} places${c.annee ? `, depuis ${c.annee}` : ''}) : ${h(c.description.fr)}</li>`)
         .join('')}</ul>`;
     }).join('') +
     `<h2>Les meilleurs festivals par pays (1 000+ personnes)</h2>` +
     PAYS_LIEUX.map((p) => {
       const fs = festivalsPre.filter((f) => f.paysCode === p.code);
       return `<h3>${h(p.nom.fr)}</h3><ul>${fs
-        .map((f) => `<li><strong>${h(f.nom)}</strong> (${h(f.ville.fr)}, ${f.capacite.toLocaleString('fr-CA')} places${f.mois ? `, ${h(f.mois.fr)}` : ''}) : ${h(f.description.fr)}</li>`)
+        .map((f) => `<li><strong><a href="/festivals/${f.id}/">${h(f.nom)}</a></strong> (${h(f.ville.fr)}, ${f.capacite.toLocaleString('fr-CA')} places${f.mois ? `, ${h(f.mois.fr)}` : ''}) : ${h(f.description.fr)}</li>`)
         .join('')}</ul>`;
     }).join(''),
   jsonld: [
@@ -1821,14 +1825,14 @@ ecrire({
       const pays = paysNomMap.get(v.paysCode);
       const lienCal = v.aCalendrier ? ` (<a href="${cheminEn(`/soirees/${v.slug}/`)}">Upcoming nights</a>)` : '';
       return `<h3><a href="${cheminEn(`/clubs/${v.slug}/`)}">${h(v.nom.en)}</a>${pays ? `, ${h(pays.nom.en)}` : ''}${lienCal}</h3><ul>${cs
-        .map((c) => `<li><strong>${h(c.nom)}</strong> (${c.capacite.toLocaleString('en-CA')} capacity${c.annee ? `, since ${c.annee}` : ''}): ${h(c.description.en)}</li>`)
+        .map((c) => `<li><strong><a href="${cheminEn(`/clubs/${v.slug}/${c.id}/`)}">${h(c.nom)}</a></strong> (${c.capacite.toLocaleString('en-CA')} capacity${c.annee ? `, since ${c.annee}` : ''}): ${h(c.description.en)}</li>`)
         .join('')}</ul>`;
     }).join('') +
     `<h2>Best festivals by country (1,000+ capacity)</h2>` +
     PAYS_LIEUX.map((p) => {
       const fs = festivalsPre.filter((f) => f.paysCode === p.code);
       return `<h3>${h(p.nom.en)}</h3><ul>${fs
-        .map((f) => `<li><strong>${h(f.nom)}</strong> (${h(f.ville.en)}, ${f.capacite.toLocaleString('en-CA')} capacity${f.mois ? `, ${h(f.mois.en)}` : ''}): ${h(f.description.en)}</li>`)
+        .map((f) => `<li><strong><a href="${cheminEn(`/festivals/${f.id}/`)}">${h(f.nom)}</a></strong> (${h(f.ville.en)}, ${f.capacite.toLocaleString('en-CA')} capacity${f.mois ? `, ${h(f.mois.en)}` : ''}): ${h(f.description.en)}</li>`)
         .join('')}</ul>`;
     }).join(''),
   jsonld: [
@@ -1876,9 +1880,9 @@ for (const v of VILLES_CLUBS) {
   const styles = [...new Set(clubs.flatMap((c) => c.styles))].slice(0, 4);
 
   const ligneFr = (c: (typeof clubsPre)[number]): string =>
-    `<li><strong>${c.site ? `<a href="${h(c.site)}" rel="noopener">${h(c.nom)}</a>` : h(c.nom)}</strong> (${h(c.ville.fr)}, ${c.capacite.toLocaleString('fr-CA')} places${c.annee ? `, depuis ${c.annee}` : ''}${c.styles.length ? ` · ${h(c.styles.join(', '))}` : ''}) : ${h(c.description.fr)}</li>`;
+    `<li><strong><a href="/clubs/${v.slug}/${c.id}/">${h(c.nom)}</a></strong> (${h(c.ville.fr)}, ${c.capacite.toLocaleString('fr-CA')} places${c.annee ? `, depuis ${c.annee}` : ''}${c.styles.length ? ` · ${h(c.styles.join(', '))}` : ''}) : ${h(c.description.fr)}</li>`;
   const ligneEn = (c: (typeof clubsPre)[number]): string =>
-    `<li><strong>${c.site ? `<a href="${h(c.site)}" rel="noopener">${h(c.nom)}</a>` : h(c.nom)}</strong> (${h(c.ville.en)}, ${c.capacite.toLocaleString('en-CA')} capacity${c.annee ? `, since ${c.annee}` : ''}${c.styles.length ? ` · ${h(c.styles.join(', '))}` : ''}): ${h(c.description.en)}</li>`;
+    `<li><strong><a href="${cheminEn(`/clubs/${v.slug}/${c.id}/`)}">${h(c.nom)}</a></strong> (${h(c.ville.en)}, ${c.capacite.toLocaleString('en-CA')} capacity${c.annee ? `, since ${c.annee}` : ''}${c.styles.length ? ` · ${h(c.styles.join(', '))}` : ''}): ${h(c.description.en)}</li>`;
 
   ecrire({
     chemin: cheminFr,
@@ -1895,7 +1899,7 @@ for (const v of VILLES_CLUBS) {
       `<p>${clubs.length} clubs et bars musicaux${salles.length ? `, ${salles.length} salles de concert` : ''}${fests.length ? ` et ${fests.length} festivals` : ''} à ${h(v.nom.fr)}${pays ? ` (${h(pays.nom.fr)})` : ''}, classés du plus grand au plus petit. ${v.aCalendrier ? `<a href="/soirees/${v.slug}/">Les soirées à venir à ${h(v.nom.fr)}</a>.` : ''}</p>` +
       (clubs.length ? `<h2>Les clubs et bars musicaux</h2><ol>${clubs.map(ligneFr).join('')}</ol>` : '') +
       (salles.length ? `<h2>Les salles de concert</h2><ul>${salles.map(ligneFr).join('')}</ul>` : '') +
-      (fests.length ? `<h2>Les festivals</h2><ul>${fests.map((f) => `<li><strong>${h(f.nom)}</strong> (${f.capacite.toLocaleString('fr-CA')} personnes${f.mois ? `, ${h(f.mois.fr)}` : ''}) : ${h(f.description.fr)}</li>`).join('')}</ul>` : '') +
+      (fests.length ? `<h2>Les festivals</h2><ul>${fests.map((f) => `<li><strong><a href="/festivals/${f.id}/">${h(f.nom)}</a></strong> (${f.capacite.toLocaleString('fr-CA')} personnes${f.mois ? `, ${h(f.mois.fr)}` : ''}) : ${h(f.description.fr)}</li>`).join('')}</ul>` : '') +
       `<h2>Les clubs dans les autres villes</h2><ul>${autres.map((x) => `<li><a href="/clubs/${x.slug}/">${h(x.nom.fr)}</a></li>`).join('')}</ul>` +
       `<p><a href="/clubs/">L’atlas complet des clubs et festivals</a> · <a href="${cheminAn}" hreflang="en">Clubs in ${h(v.nom.en)} (English)</a></p>`,
     jsonld: [
@@ -1927,7 +1931,7 @@ for (const v of VILLES_CLUBS) {
       `<p>${clubs.length} clubs and music bars${salles.length ? `, ${salles.length} concert venues` : ''}${fests.length ? ` and ${fests.length} festivals` : ''} in ${h(v.nom.en)}${pays ? ` (${h(pays.nom.en)})` : ''}, ranked by capacity. ${v.aCalendrier ? `<a href="${cheminEn(`/soirees/${v.slug}/`)}">Upcoming electronic music events in ${h(v.nom.en)}</a>.` : ''}</p>` +
       (clubs.length ? `<h2>Clubs and music bars</h2><ol>${clubs.map(ligneEn).join('')}</ol>` : '') +
       (salles.length ? `<h2>Concert venues</h2><ul>${salles.map(ligneEn).join('')}</ul>` : '') +
-      (fests.length ? `<h2>Festivals</h2><ul>${fests.map((f) => `<li><strong>${h(f.nom)}</strong> (${f.capacite.toLocaleString('en-CA')} capacity${f.mois ? `, ${h(f.mois.en)}` : ''}): ${h(f.description.en)}</li>`).join('')}</ul>` : '') +
+      (fests.length ? `<h2>Festivals</h2><ul>${fests.map((f) => `<li><strong><a href="${cheminEn(`/festivals/${f.id}/`)}">${h(f.nom)}</a></strong> (${f.capacite.toLocaleString('en-CA')} capacity${f.mois ? `, ${h(f.mois.en)}` : ''}): ${h(f.description.en)}</li>`).join('')}</ul>` : '') +
       `<h2>Clubs in other cities</h2><ul>${autres.map((x) => `<li><a href="${cheminEn(`/clubs/${x.slug}/`)}">${h(x.nom.en)}</a></li>`).join('')}</ul>` +
       `<p><a href="${cheminEn('/clubs/')}">The full atlas of clubs and festivals</a> · <a href="${cheminFr}" hreflang="fr">Clubs à ${h(v.nom.fr)} (français)</a></p>`,
     jsonld: [
@@ -1942,6 +1946,271 @@ for (const v of VILLES_CLUBS) {
       },
     ],
   });
+}
+
+/* ═══ UNE PAGE PAR FESTIVAL ET PAR LIEU (19 decembre 2026) ═══
+
+   Mika : « fais du SEO complet ». La recherche de mots-cles (Semrush, base
+   Canada, decembre 2026) dit ou sont les gens : « igloofest » 22 200
+   recherches par mois, « piknic electronik » 9 900, « berghain » 5 400,
+   « mutek » 3 600, contre 90 pour « techno montreal ». Ce sont les NOMS des
+   festivals et des clubs qu'on cherche, et l'atlas en tenait plus de mille
+   sans une seule adresse a leur nom : ils n'existaient que dans une liste.
+
+   Chaque festival a donc /festivals/<id>/ et chaque club ou salle
+   /clubs/<ville>/<id>/, en francais et en anglais. Les donnees structurees
+   disent Festival (un Event) seulement quand une prochaine edition est datee
+   avec sa source : un evenement sans date serait refuse par Google, et une
+   date inventee serait pire. Les autres fiches portent le lieu (Place). */
+
+const cheminDuStyleNomme = new Map<string, string>();
+for (const s of styles) {
+  const bout = s.chemin.split('/').filter(Boolean).pop();
+  if (bout && !cheminDuStyleNomme.has(bout)) cheminDuStyleNomme.set(bout, s.chemin);
+}
+const stylesEnLiens = (liste: readonly string[], langue: 'fr' | 'en'): string =>
+  liste
+    .map((st) => {
+      const c = cheminDuStyleNomme.get(slug(st));
+      return c ? `<a href="${h(langue === 'en' ? cheminEn(c) : c)}">${h(st)}</a>` : h(st);
+    })
+    .join(', ');
+const jourLisible = (iso: string, loc: 'fr-CA' | 'en-CA'): string =>
+  new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+const editionAVenirPre = (f: (typeof festivalsPre)[number]): { debut: string; fin: string; source: string } | null =>
+  f.prochaineEdition && f.prochaineEdition.fin >= aujourdhui ? f.prochaineEdition : null;
+const cheminFestival = (f: { id: string }): string => `/festivals/${f.id}/`;
+const cheminLieu = (c: { id: string; villeSlug?: string | undefined }): string => `/clubs/${c.villeSlug}/${c.id}/`;
+const normNom = (s: string): string => slug(s).replace(/-/g, '');
+
+/* L'ANNEE DU TITRE est celle des prochaines editions datees : en decembre,
+   on cherche deja « festivals 2027 ». */
+const editionsDatees = festivalsPre
+  .map((f) => ({ f, e: editionAVenirPre(f) }))
+  .filter((x): x is { f: (typeof festivalsPre)[number]; e: { debut: string; fin: string; source: string } } => x.e !== null)
+  .sort((a, b) => a.e.debut.localeCompare(b.e.debut));
+const anneesEditions = editionsDatees.map((x) => Number(x.e.debut.slice(0, 4)));
+const anneeFestivals = anneesEditions.length
+  ? [...new Set(anneesEditions)].sort((a, b) => anneesEditions.filter((y) => y === b).length - anneesEditions.filter((y) => y === a).length)[0]
+  : Number(aujourdhui.slice(0, 4));
+
+const festivalLd = (f: (typeof festivalsPre)[number], langue: 'fr' | 'en'): unknown => {
+  const e = editionAVenirPre(f);
+  const pays = paysNomMap.get(f.paysCode);
+  const lieu = {
+    '@type': 'Place',
+    name: f.ville[langue],
+    address: { '@type': 'PostalAddress', addressLocality: f.ville[langue], addressCountry: f.paysCode },
+    geo: { '@type': 'GeoCoordinates', latitude: f.latitude, longitude: f.longitude },
+  };
+  if (!e) {
+    return { '@context': 'https://schema.org', ...lieu, name: f.nom, description: f.description[langue], ...(f.site ? { url: f.site } : {}), ...(pays ? { containedInPlace: { '@type': 'Country', name: pays.nom[langue] } } : {}) };
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Festival',
+    name: `${f.nom} ${e.debut.slice(0, 4)}`,
+    startDate: e.debut,
+    endDate: e.fin,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: lieu,
+    description: f.description[langue],
+    url: ORIGINE + (langue === 'en' ? cheminEn(cheminFestival(f)) : cheminFestival(f)),
+    ...(f.site ? { sameAs: f.site } : {}),
+    ...(f.capacite ? { maximumAttendeeCapacity: f.capacite } : {}),
+    organizer: { '@type': 'Organization', name: f.nom, ...(f.site ? { url: f.site } : {}) },
+    image: [REPLI[langue]].filter(Boolean),
+  };
+};
+
+for (const f of festivalsPre) {
+  const pays = paysNomMap.get(f.paysCode);
+  const e = editionAVenirPre(f);
+  const voisins = festivalsPre.filter((x) => x.paysCode === f.paysCode && x.id !== f.id).sort((a, b) => b.capacite - a.capacite).slice(0, 12);
+  const clubsVille = f.villeSlug ? clubsPre.filter((c) => c.villeSlug === f.villeSlug).sort((a, b) => b.capacite - a.capacite).slice(0, 8) : [];
+  const villeClub = f.villeSlug ? VILLES_CLUBS.find((v) => v.slug === f.villeSlug) : undefined;
+  for (const langue of ['fr', 'en'] as const) {
+    const fr = langue === 'fr';
+    const L = (c: string): string => (fr ? c : cheminEn(c));
+    const chemin = L(cheminFestival(f));
+    const loc = fr ? 'fr-CA' : 'en-CA';
+    const fil = [
+      { nom: 'Festivals', href: L('/festivals/') },
+      { nom: f.nom, href: chemin },
+    ];
+    const quandTxt = e
+      ? fr
+        ? `du ${jourLisible(e.debut, loc)} au ${jourLisible(e.fin, loc)}`
+        : `from ${jourLisible(e.debut, loc)} to ${jourLisible(e.fin, loc)}`
+      : f.mois
+        ? fr ? `chaque année en ${f.mois.fr.toLowerCase()}` : `every year in ${f.mois.en}`
+        : null;
+    const faits = [
+      `${f.ville[langue]}${pays ? `, ${pays.nom[langue]}` : ''}`,
+      fr ? `${f.capacite.toLocaleString(loc)} personnes` : `${f.capacite.toLocaleString(loc)} capacity`,
+      f.annee ? (fr ? `depuis ${f.annee}` : `since ${f.annee}`) : null,
+      quandTxt,
+    ].filter(Boolean).join(' · ');
+    const titre = e
+      ? fr
+        ? `${f.nom} ${e.debut.slice(0, 4)} (${f.ville.fr}) : dates et infos · SONAA`
+        : `${f.nom} ${e.debut.slice(0, 4)} (${f.ville.en}): dates and info · SONAA`
+      : fr
+        ? `${f.nom} : festival électronique à ${f.ville.fr} · SONAA`
+        : `${f.nom}: electronic festival in ${f.ville.en} · SONAA`;
+    const description = couper(
+      e
+        ? fr
+          ? `${f.nom} ${e.debut.slice(0, 4)} ${quandTxt} à ${f.ville.fr}. ${f.description.fr}`
+          : `${f.nom} ${e.debut.slice(0, 4)} ${quandTxt} in ${f.ville.en}. ${f.description.en}`
+        : fr
+          ? `${f.nom}, festival à ${f.ville.fr}${pays ? ` (${pays.nom.fr})` : ''}. ${f.description.fr}`
+          : `${f.nom}, festival in ${f.ville.en}${pays ? ` (${pays.nom.en})` : ''}. ${f.description.en}`,
+      158
+    );
+    const corps =
+      `${(fr ? entete : enteteEn)(fil)}<h1>${h(f.nom)}</h1>` +
+      `<p>${h(faits)}.</p>` +
+      `<p>${h(f.description[langue])}</p>` +
+      (e
+        ? fr
+          ? `<h2>Prochaine édition</h2><p>${h(f.nom)} ${e.debut.slice(0, 4)} a lieu ${h(quandTxt ?? '')} à ${h(f.ville.fr)}. <a href="${h(e.source)}" rel="noopener">Source de l’annonce</a>.</p>`
+          : `<h2>Next edition</h2><p>${h(f.nom)} ${e.debut.slice(0, 4)} takes place ${h(quandTxt ?? '')} in ${h(f.ville.en)}. <a href="${h(e.source)}" rel="noopener">Announcement source</a>.</p>`
+        : '') +
+      (f.styles.length ? `<h2>${fr ? 'Les styles' : 'Styles'}</h2><p>${stylesEnLiens(f.styles, langue)}</p>` : '') +
+      (f.site ? `<p><a href="${h(f.site)}" rel="noopener">${fr ? 'Le site officiel' : 'Official website'}</a></p>` : '') +
+      (clubsVille.length && villeClub
+        ? `<h2>${fr ? `Les clubs à ${h(villeClub.nom.fr)}` : `Clubs in ${h(villeClub.nom.en)}`}</h2><ul>${clubsVille.map((c) => `<li><a href="${L(cheminLieu(c))}">${h(c.nom)}</a></li>`).join('')}</ul>`
+        : '') +
+      (voisins.length
+        ? `<h2>${fr ? `Les autres festivals${pays ? ` (${h(pays.nom.fr)})` : ''}` : `Other festivals${pays ? ` in ${h(pays.nom.en)}` : ''}`}</h2><ul>${voisins.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])})</li>`).join('')}</ul>`
+        : '') +
+      `<p><a href="${L('/festivals/')}">${fr ? 'Tous les festivals' : 'All festivals'}</a> · <a href="${fr ? cheminEn(cheminFestival(f)) : cheminFestival(f)}" hreflang="${fr ? 'en' : 'fr'}">${fr ? 'In English' : 'En français'}</a></p>`;
+    ecrire({
+      chemin,
+      ...(fr ? {} : { langue: 'en' as const }),
+      alterne: fr ? cheminEn(cheminFestival(f)) : cheminFestival(f),
+      hash: `#/clubs?festival=${f.id}`,
+      titre,
+      description,
+      corps,
+      jsonld: [filAriane(fil), festivalLd(f, langue)],
+    });
+  }
+}
+
+/* L'INDEX DES FESTIVALS : d'abord les prochaines editions datees, par date,
+   puis tous les festivals par pays. */
+for (const langue of ['fr', 'en'] as const) {
+  const fr = langue === 'fr';
+  const L = (c: string): string => (fr ? c : cheminEn(c));
+  const loc = fr ? 'fr-CA' : 'en-CA';
+  const chemin = L('/festivals/');
+  const fil = [{ nom: 'Festivals', href: chemin }];
+  const prochaines = editionsDatees
+    .map(({ f, e }) => `<li><a href="${L(cheminFestival(f))}">${h(f.nom)}</a> : ${h(jourLisible(e.debut, loc))}${e.fin !== e.debut ? ` ${fr ? 'au' : 'to'} ${h(jourLisible(e.fin, loc))}` : ''}, ${h(f.ville[langue])}${paysNomMap.get(f.paysCode) ? `, ${h(paysNomMap.get(f.paysCode)!.nom[langue])}` : ''}</li>`)
+    .join('');
+  const parPays = PAYS_LIEUX.map((p) => {
+    const fs = festivalsPre.filter((x) => x.paysCode === p.code).sort((a, b) => b.capacite - a.capacite);
+    if (!fs.length) return '';
+    return `<h3>${h(p.nom[langue])}</h3><ul>${fs.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])}${x.mois ? `, ${h(x.mois[langue])}` : ''})</li>`).join('')}</ul>`;
+  }).join('');
+  ecrire({
+    chemin,
+    ...(fr ? {} : { langue: 'en' as const }),
+    alterne: fr ? cheminEn('/festivals/') : '/festivals/',
+    hash: '#/clubs?type=festival',
+    titre: fr
+      ? `Festivals de musique électronique ${anneeFestivals} : ${festivalsPre.length} festivals · SONAA`
+      : `Electronic music festivals ${anneeFestivals}: ${festivalsPre.length} festivals · SONAA`,
+    description: couper(
+      fr
+        ? `Les ${festivalsPre.length} festivals de musique électronique de l’atlas, dans ${PAYS_LIEUX.length} pays : techno, house, trance, drum and bass. Les dates ${anneeFestivals} des ${editionsDatees.length} éditions déjà annoncées.`
+        : `${festivalsPre.length} electronic music festivals across ${PAYS_LIEUX.length} countries: techno, house, trance, drum and bass. ${anneeFestivals} dates for the ${editionsDatees.length} editions already announced.`,
+      158
+    ),
+    corps:
+      `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals de musique électronique ${anneeFestivals}` : `Electronic music festivals ${anneeFestivals}`}</h1>` +
+      `<p>${fr ? `${festivalsPre.length} festivals électroniques dans ${PAYS_LIEUX.length} pays, avec la carte, la capacité et le mois de chaque édition.` : `${festivalsPre.length} electronic festivals across ${PAYS_LIEUX.length} countries, with the map, capacity and month of each edition.`}</p>` +
+      (prochaines ? `<h2>${fr ? 'Les prochaines éditions annoncées' : 'Upcoming announced editions'}</h2><ol>${prochaines}</ol>` : '') +
+      `<h2>${fr ? 'Tous les festivals par pays' : 'All festivals by country'}</h2>${parPays}` +
+      `<p><a href="${L('/clubs/')}">${fr ? 'L’atlas des clubs' : 'The clubs atlas'}</a> · <a href="${fr ? cheminEn('/festivals/') : '/festivals/'}" hreflang="${fr ? 'en' : 'fr'}">${fr ? 'In English' : 'En français'}</a></p>`,
+    jsonld: [
+      filAriane(fil),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: fr ? `Festivals de musique électronique ${anneeFestivals}` : `Electronic music festivals ${anneeFestivals}`,
+        url: ORIGINE + chemin,
+        numberOfItems: editionsDatees.length,
+        itemListElement: editionsDatees.map(({ f }, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGINE + L(cheminFestival(f)), name: f.nom })),
+      },
+    ],
+  });
+}
+
+/* LA FICHE D'UN CLUB OU D'UNE SALLE. Les soirees a venir qui s'y jouent
+   (meme nom de lieu, meme ville) y sont listees : c'est ce qu'une personne
+   qui tape « Stereo Montreal » veut savoir. */
+for (const v of VILLES_CLUBS) {
+  const deLaVille = clubsPre.filter((c) => c.villeSlug === v.slug).sort((a, b) => b.capacite - a.capacite);
+  const villeBase = villesConnues.find((x) => x.slug === v.slug);
+  const soireesVille = villeBase ? soirees.filter((s) => s.ville_id === villeBase.id && s.lieu) : [];
+  const fests = festivalsPre.filter((f) => f.villeSlug === v.slug);
+  const pays = paysNomMap.get(v.paysCode);
+  for (const c of deLaVille) {
+    const cle = normNom(c.nom);
+    const ici = cle.length >= 4 ? soireesVille.filter((s) => normNom(s.lieu ?? '').includes(cle)).slice(0, 12) : [];
+    const autres = deLaVille.filter((x) => x.id !== c.id).slice(0, 12);
+    for (const langue of ['fr', 'en'] as const) {
+      const fr = langue === 'fr';
+      const L = (x: string): string => (fr ? x : cheminEn(x));
+      const loc = fr ? 'fr-CA' : 'en-CA';
+      const chemin = L(cheminLieu(c));
+      const nature = c.estSalle ? (fr ? 'salle de concert' : 'concert venue') : fr ? 'club' : 'club';
+      const fil = [
+        { nom: 'Clubs', href: L('/clubs/') },
+        { nom: v.nom[langue], href: L(`/clubs/${v.slug}/`) },
+        { nom: c.nom, href: chemin },
+      ];
+      const faits = [
+        `${fr ? (c.estSalle ? 'Salle de concert' : 'Club') : c.estSalle ? 'Concert venue' : 'Club'} · ${c.ville[langue]}${pays ? `, ${pays.nom[langue]}` : ''}`,
+        fr ? `${c.capacite.toLocaleString(loc)} places` : `${c.capacite.toLocaleString(loc)} capacity`,
+        c.annee ? (fr ? `depuis ${c.annee}` : `since ${c.annee}`) : null,
+      ].filter(Boolean).join(' · ');
+      const corps =
+        `${(fr ? entete : enteteEn)(fil)}<h1>${h(c.nom)}</h1>` +
+        `<p>${h(faits)}.</p><p>${h(c.description[langue])}</p>` +
+        (c.styles.length ? `<h2>${fr ? 'Les styles' : 'Styles'}</h2><p>${stylesEnLiens(c.styles, langue)}</p>` : '') +
+        (c.site ? `<p><a href="${h(c.site)}" rel="noopener">${fr ? 'Le site du lieu' : 'Venue website'}</a></p>` : '') +
+        (ici.length
+          ? `<h2>${fr ? `Les prochaines soirées au ${h(c.nom)}` : `Upcoming nights at ${h(c.nom)}`}</h2><ul>${ici.map((s) => `<li>${h(s.titre)} : ${h(quandLisible(s.debut, villeBase?.timezone ?? 'UTC', loc))}</li>`).join('')}</ul>`
+          : '') +
+        (v.aCalendrier ? `<p><a href="${L(`/soirees/${v.slug}/`)}">${fr ? `Toutes les soirées à ${h(v.nom.fr)}` : `All events in ${h(v.nom.en)}`}</a></p>` : '') +
+        (autres.length ? `<h2>${fr ? `Les autres clubs à ${h(v.nom.fr)}` : `Other clubs in ${h(v.nom.en)}`}</h2><ul>${autres.map((x) => `<li><a href="${L(cheminLieu(x))}">${h(x.nom)}</a></li>`).join('')}</ul>` : '') +
+        (fests.length ? `<h2>${fr ? 'Les festivals de la ville' : 'Festivals in the city'}</h2><ul>${fests.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a></li>`).join('')}</ul>` : '') +
+        `<p><a href="${L(`/clubs/${v.slug}/`)}">${fr ? `Tous les clubs à ${h(v.nom.fr)}` : `All clubs in ${h(v.nom.en)}`}</a> · <a href="${fr ? cheminEn(cheminLieu(c)) : cheminLieu(c)}" hreflang="${fr ? 'en' : 'fr'}">${fr ? 'In English' : 'En français'}</a></p>`;
+      ecrire({
+        chemin,
+        ...(fr ? {} : { langue: 'en' as const }),
+        alterne: fr ? cheminEn(cheminLieu(c)) : cheminLieu(c),
+        hash: `#/clubs?city=${v.slug}&lieu=${c.id}`,
+        titre: fr ? `${c.nom}, ${nature} à ${v.nom.fr} · SONAA` : `${c.nom}, ${nature} in ${v.nom.en} · SONAA`,
+        description: couper(`${c.nom} (${c.ville[langue]}${fr ? `, ${c.capacite.toLocaleString(loc)} places` : `, ${c.capacite.toLocaleString(loc)} capacity`}). ${c.description[langue]}`, 158),
+        corps,
+        jsonld: [
+          filAriane(fil),
+          {
+            '@context': 'https://schema.org',
+            ...(lieuLd(c, v, langue) as Record<string, unknown>),
+            '@id': ORIGINE + cheminLieu(c) + '#lieu',
+            ...(c.site ? { sameAs: c.site } : {}),
+          },
+        ],
+      });
+    }
+  }
 }
 
 /* ═══ LE PLAN DU SITE ET LES ROBOTS ═══ */
@@ -1967,7 +2236,7 @@ writeFileSync(
 /* LA LISTE POUR INDEXNOW : le deploiement la poste a Bing, Yandex, Naver et
    Seznam, qui partagent le protocole, a chaque publication. Google ne le suit
    pas ; lui lit le plan du site. */
-writeFileSync(join(DIST, 'indexnow.json'), JSON.stringify({ host: 'sonaa.ca', key: '64a555bdafa38ed40c635a4617d2200c', keyLocation: `${ORIGINE}/64a555bdafa38ed40c635a4617d2200c.txt`, urlList: urls.map((u) => ORIGINE + u) }), 'utf8');
+writeFileSync(join(DIST, 'indexnow.json'), JSON.stringify({ host: 'sonaa.ca', key: '64a555bdafa38ed40c635a4617d2200c', keyLocation: `${ORIGINE}/64a555bdafa38ed40c635a4617d2200c.txt`, urlList: urls.slice(0, 10000).map((u) => ORIGINE + u) }), 'utf8');
 
 /* LA TABLE DES MATIERES POUR LES ASSISTANTS IA (/llms.txt).
    ChatGPT (OAI-SearchBot, ChatGPT-User), Claude et Perplexity lisent ce
@@ -1999,6 +2268,8 @@ const lignesLlms: string[] = [
   `- [Electronic music record labels (EN)](${ORIGINE}/en/labels/)`,
   `- [Best electronic music clubs by city & 1,000+ festivals by country + world map (FR)](${ORIGINE}/clubs/)`,
   `- [Best electronic music clubs by city & 1,000+ festivals by country + world map (EN)](${ORIGINE}/en/clubs/)`,
+  `- [Electronic music festivals ${anneeFestivals}, one page per festival with dates (FR)](${ORIGINE}/festivals/)`,
+  `- [Electronic music festivals ${anneeFestivals}, one page per festival with dates (EN)](${ORIGINE}/en/festivals/)`,
   `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/)`,
   `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
   `- [Community mixtapes and DJ sets](${ORIGINE}/mixtapes/)`,
