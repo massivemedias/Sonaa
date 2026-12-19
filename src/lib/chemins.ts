@@ -125,6 +125,8 @@ export function hashDuChemin(chemin: string): string | null {
   if (c === '/mentions/') return '#/mentions';
   if (c === '/annoncer/') return '#/annoncer';
   if (c === '/emplois/') return '#/emplois';
+  /* Une offre ou une ville des emplois (19 decembre 2026) ouvre la liste. */
+  if (/^\/emplois\/[a-z0-9-]+\/$/.test(c) && !/^\/emplois\/(?:profils|publier|mon-profil|mon-cv)\/$/.test(c)) return '#/emplois';
   if (c === '/news/') return '#/news';
   /* LES NEWS PAR MARQUE, depuis le 27 octobre 2026 : /news/marques/,
      /news/marques/<marque>/ et /news/marques/<marque>/<machine>/. */

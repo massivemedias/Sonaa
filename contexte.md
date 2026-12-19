@@ -477,6 +477,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 19 déc 2026, Claude Code : SEO emplois, une page par offre publiée sur SONAA (JobPosting), une page par ville avec les offres moissonnées, /emplois/ en anglais ; poussé sur `main`.
 - 19 déc 2026, Claude Code : SEO, pages festivals et clubs (~2 400 adresses), titres et descriptions des labels, Instagram en `sameAs` ; poussé sur `main`.
 - 15 déc 2026, Claude Code : Entrepôts Dominion ajouté à l'atlas, soirées du Ministère moissonnées chaque nuit, découverte des lieux élargie (salles d'événements, salles de concert, bars live, OSM et Google) ; poussé sur `main`.
 - 13 déc 2026, Claude Code : salles découvertes (OSM, Google Places) ajoutées en fiches légères sur l'atlas des 20 villes, moisson hebdo `lieux.yml` ; poussé sur `main`.

@@ -34,6 +34,8 @@ describe('hashDuChemin', () => {
     expect(hashDuChemin('/en/clubs/berlin-de/')).toBe('#/clubs?city=berlin-de');
     expect(hashDuChemin('/soirees/montreal-ca/techno/')).toBe('#/calendrier?city=montreal-ca');
     expect(hashDuChemin('/soirees/')).toBe('#/calendrier');
+    expect(hashDuChemin('/emplois/montreal-ca/')).toBe('#/emplois');
+    expect(hashDuChemin('/en/emplois/montreal-ca/')).toBe('#/emplois');
   });
 
   /* LES ANCIENNES ADRESSES SONT DANS DES LIENS PARTAGES ET DANS L'INDEX DE
