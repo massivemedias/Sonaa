@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-19",
+  "consommation": {
+    "entree": 244365,
+    "sortie": 7073,
+    "recherches": 9,
+    "dollars": 0.12
+  },
+  "propositions": [
+    {
+      "id": "style-melbourne-bounce",
+      "categorie": "style",
+      "nom": "Melbourne Bounce",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre de l'electro house né à Melbourne (Australie) au début des années 2010, issu de la house néerlandaise et de l'electro house ; tempo standard d'environ 128 BPM, parfois jusqu'à 150 BPM ; artiste clé : Will Sparks, dont le titre « Ah Yeah! » (2012) est présenté comme l'origine du style.",
+      "source": "https://en.wikipedia.org/wiki/Electro-house",
+      "garde": null
+    },
+    {
+      "id": "style-sigilkore",
+      "categorie": "style",
+      "nom": "Sigilkore",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Microgenre hip-hop et électronique de l'internet né vers 2019 dans la scène SoundCloud, mêlant trap, phonk et hyperpop avec des effets de bitcrush et de pitch shifting ; tempo plus rapide que la trap standard, sans BPM précis dans la source ; artiste clé : Luci4, qui aurait forgé le terme.",
+      "source": "https://tsnvwrld.com/what-is-sigilkore-music/",
+      "garde": null
+    },
+    {
+      "id": "style-digicore",
+      "categorie": "style",
+      "nom": "Digicore",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Microgenre hip-hop et électronique de la fin des années 2010 aux débuts des années 2020, né d'une scène inspirée par le Drain Gang et lié à l'hyperpop ; s'appuie sur la trap, l'emo rap et la nightcore ; tempo non précisé dans la source ; artiste clé non identifié dans la source.",
+      "source": "https://en.wikipedia.org/wiki/Digicore",
+      "garde": null
+    }
+  ]
+}
