@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-20T13:59:10.278Z",
+ "fait": "2026-12-20T22:59:04.549Z",
  "offres": [
   {
    "id": "guichet-50963278",
@@ -1704,10 +1704,5 @@
   "YT": 1,
   "MB": 1
  },
- "pannes": [
-  {
-   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  }
- ]
+ "pannes": []
 }
