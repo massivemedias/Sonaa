@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-20T05:16:41.676Z",
+ "fait": "2026-12-20T17:24:46.961Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "STIMMVERK, VORLAN, loadNgo: Free Plugins of the Week",
+   "lien": "https://www.gearnews.com/stimmverk-free-plugins/",
+   "date": "2026-12-20T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/stimmverk-free-plugins-12-20-26.jpg",
+   "resume": "STIMMVERK is a unique vocal synth inspired by Kraftwerk’s robot voices, VORLAN is a free multi-engine synth, and loadNgo lets you quickly blend two cabinet IRs: Free Plugins of the Week! Free Plugins of the Week…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Native Instruments Massive XL Update Brings MPE to the Bass Monster – And Now Half Price!",
@@ -26,6 +35,24 @@
    "date": "2026-12-18T16:55:33.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/LwG9xYs4M2cYcRCir5RPPH-1920-80.jpg",
    "resume": "It seems that Kanye West and Marshall Jefferson have agreed to a settlement in their lawsuit over an uncleared sample. You may recall that back in 2022, West was hit by a suit over Keep The Flowers, the track on his…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Work remotely with collaborators in Ableton in realtime with new tool, SameSet",
+   "lien": "https://musictech.com/news/gear/sameset-ableton-live/",
+   "date": "2026-12-18T16:07:45.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/sameset-hero@2000x1500.jpg",
+   "resume": "Anyone who has tried to make a track in Ableton with a remote collaborator knows the pain-staking routine. Bounce the stems, upload them somewhere, wait for the other person to download, then repeat when the idea…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Aphex Twin is releasing his first ever biography in 2027",
+   "lien": "https://musictech.com/news/music/aphex-twin-biography/",
+   "date": "2026-12-18T12:45:59.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2023/07/Aphex-Twin@2000x1500.jpg",
+   "resume": "If you ask a producer to list their biggest inspirations, there’s a high chance Aphex Twin will make the cut. From his off-kilter acid beats to his mind-bending dreamscapes, the devilish techno producer has had an…",
    "integral": true
   },
   {
@@ -74,21 +101,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "The Best DJ Gear of 2026: 5 of the Top Turntables, Controllers and Mixers",
-   "lien": "https://www.gearnews.com/the-best-dj-gear-of-2026-dj/",
-   "date": "2026-12-17T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/best-dj-gear-of-2026-T.jpg",
-   "resume": "Whether you’re a seasoned pro or just getting started, you want the best you can get. This is the best DJ gear of 2026. All About the Best DJ Gear of 2026 The Best DJ Gear of 2026 Technics SL-1210MKX Hercules DJControl…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Movement MCS-II Lives Again, Plus 5 More Fresh & Exciting Music Tech Finds – Synth Journal",
-   "lien": "https://www.gearnews.com/movement-mcs-ii-lives-again-synth-journal-synths/",
-   "date": "2026-12-17T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/eMOTION.jpeg.jpg",
-   "resume": "The Movement MCS-II is one of the world’s rarest drum machines. Now available as software, we take a look at it and much more! We’ve got some very cool stuff in this week’s Synth Journal. Modular plugins seem to be all…",
+   "source": "musictech",
+   "titre": "The best new music plugins this week, free and paid",
+   "lien": "https://musictech.com/news/gear/new-plugins-this-week/",
+   "date": "2026-12-17T17:15:52.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/11/plugins-hero-new@2000x1500.jpg",
+   "resume": "Every week, we round up the most exciting new plugin releases — from virtual instruments and creative effects to mixing tools and workflow upgrades. There are tons of plugins released every week, both free and paid, so…",
    "integral": true
   },
   {
@@ -125,6 +143,15 @@
    "date": "2026-12-17T11:41:35.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-The-Best-Feature-Images-TOTB-2026-Best-Gear-1130x548.png",
    "resume": "This is the hardware that mattered this year: the best gear of 2026. How do you define the gear trends of 2026? It’s hard because about halfway through the year a bomb called open source went off and completely changed…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "These new plugins from PhotonDSP are 3D",
+   "lien": "https://musictech.com/news/gear/these-new-plugins-from-photondsp-are-3d/",
+   "date": "2026-12-16T16:43:37.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/photondsp-@2000x1500.jpg",
+   "resume": "Kyiv-based audio developer PhotonDSP has released two Windows VST3 plugins, 3D GammaDelay and 3D WideEngine, that present their processing as fully interactive 3D virtual devices inside a DAW. Both units can be rotated…",
    "integral": true
   },
   {
@@ -170,6 +197,24 @@
    "date": "2026-12-15T14:52:31.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/Yv3ehsf6aLRuiAqpGGxsiU-1920-80.png",
    "resume": "Baby Audio has launched BA-Connect , a modular music creation platform that runs as both a plugin and standalone app, containing 51 modules that can be combined to create custom-built synths, effects chains, sequencers…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "“The biggest launch in our company’s 7-year history”: Baby Audio’s BA-Connect lets you use its proprietary tech to design the “synth of your dreams”",
+   "lien": "https://musictech.com/news/gear/ba-connect-baby-audio/",
+   "date": "2026-12-15T12:45:29.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/Baby-Audio-BA-Connect.jpg",
+   "resume": "Ever wanted to design your own synth? Well, know you can. Baby Audio ’s BA-Connect comes as the easiest way of crafting the perfect synth sound, providing users with a toolbox of 51 unique modules that they can connect…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "You need to hear this 8-bit reimagining of Lamb of God’s Laid to Rest",
+   "lien": "https://musictech.com/news/music/you-need-to-hear-this-8-bit-reimagining-of-lamb-of-gods-laid-to-rest/",
+   "date": "2026-12-15T12:31:23.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/lamb-of-god-hero@2000x1500.jpg",
+   "resume": "Lamb of God are one of the greatest riff machines spawned from the New Wave of American Heavy Metal. And their crowning glory is no doubt Laid to Rest , the opening track of their landmark 2004 album, Ashes of the Wake…",
    "integral": true
   },
   {
@@ -309,10 +354,6 @@
   }
  ],
  "pannes": [
-  {
-   "id": "musictech",
-   "raison": "HTTP 502"
-  },
   {
    "id": "ni",
    "raison": "aucun article lu"
