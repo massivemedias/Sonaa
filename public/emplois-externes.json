@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-20T07:35:22.766Z",
+ "fait": "2026-12-20T13:59:10.278Z",
  "offres": [
   {
    "id": "guichet-50963278",
@@ -1706,67 +1706,7 @@
  },
  "pannes": [
   {
-   "source": "guichet:searchstring=DJ&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=%C3%A9v%C3%A9nementiel&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=billetterie&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:fn21=64301&fprov=QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=sonorisation&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:fn21=52113&locationstring=Montr%C3%A9al%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Qu%C3%A9bec%2C%20QC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=lighting%20technician&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:fn21=52113&locationstring=Ottawa%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:fn21=52119&locationstring=Toronto%2C%20ON&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Vancouver%2C%20BC&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Calgary%2C%20AB&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=event&locationstring=Calgary%2C%20AB&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:fn21=52113&locationstring=Calgary%2C%20AB&sort=D",
-   "raison": "This operation was aborted"
-  },
-  {
-   "source": "guichet:searchstring=stagehand&locationstring=Winnipeg%2C%20MB&sort=D",
+   "source": "guichet:searchstring=machiniste%20de%20sc%C3%A8ne&fprov=QC&sort=D",
    "raison": "This operation was aborted"
   }
  ]
