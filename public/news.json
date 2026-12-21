@@ -1,6 +1,60 @@
 {
- "fait": "2026-12-20T17:24:46.961Z",
+ "fait": "2026-12-21T21:09:27.430Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "The Best Channel Strip Plugins: Get That Console Experience in Your DAW",
+   "lien": "https://www.gearnews.com/best-channel-strip-plugins-studio/",
+   "date": "2026-12-21T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/softube-console-1-ft.jpg",
+   "resume": "We look at some of the best channel strip plugins that combine EQ, dynamics, and more for shaping each and every element in your mixes. In this Article: The Best Channel Strip Plugins: Shattered Glass Audio Code Red The…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Get UAD Topline Vocal Tune FREE!",
+   "lien": "https://www.gearnews.com/uad-topline-vocal-tune-studio/",
+   "date": "2026-12-21T16:42:49.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/uad-topline-vocal-tune-free.jpg",
+   "resume": "Until 31 December, you can get the UAD Topline Vocal Tune pitch correction plugin absolutely free—an essential tool to add to your DAW-based workflow. Topline Vocal Tune lets you create classic hard tune effects or…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "AlphaTheta DJM-A7 thrills me with its ease of use and no-nonsense feature set",
+   "lien": "https://musictech.com/reviews/dj/alphatheta-djm-a7/",
+   "date": "2026-12-21T13:38:42.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/alphatheta-djm-a7-hero@2000x1500.jpg",
+   "resume": "Following the release of the CDJ-1500X players , it was only a matter of time before AlphaTheta delivered a suitably sized mixer to sit between them. Enter the DJM-A7, a £1,369 mixer that looks and plays the part…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Jimmy Jam on sampling, AI and his new EastWest drum machine plugin",
+   "lien": "https://www.musicradar.com/artists/best-of-2026-after-the-grammys-i-was-stood-in-mcdonalds-waiting-in-line-and-a-guy-came-up-to-me-and-said-you-bought-me-my-house-jimmy-jam-on-sampling-ai-and-his-new-eastwest-drum-machine-plugin",
+   "date": "2026-12-21T10:00:00.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/pG9S6i6KBeJifkfHsncq8K-1920-80.jpg",
+   "resume": "BEST OF 2026: Join us for our traditional look back at our favourite news and features that topped MusicRadar's charts through 2026. Jimmy Jam is back. Not only appearing live in Vegas in a showcase of classic tunes…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Templo Devices 4 Track: The Portastudio Reborn?",
+   "lien": "https://www.gearnews.com/templo-devices-4-track-studio/",
+   "date": "2026-12-21T08:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/templo-devices-4-track-ft-128x71.jpg",
+   "resume": "The Templo Devices 4 Track is a portable multitrack recorder and looper inspired by the home recording revolution of the late 1970s and early 1980s. The Canadian boutique manufacturer is now accepting pre-orders for the…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "An Anonymous Archive Now Logs Berghain Track IDs",
+   "lien": "https://midnightrebels.com/berghain-track-id-archive/",
+   "date": "2026-12-21T06:04:57.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
+   "resume": "On December 17, DJ Mag reported that an anonymous compiler had built Klubnacht-ID, an online archive of track IDs from Berghain club nights. The material comes from the weekly identification threads on the…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "STIMMVERK, VORLAN, loadNgo: Free Plugins of the Week",
@@ -17,15 +71,6 @@
    "date": "2026-12-18T20:19:00.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/10/native-instruments-massive-xl-t.jpg",
    "resume": "Native Instruments updates Massive XL with MPE, a faster preset generator and more. Plus it’s 55% off right now. All About Native Instruments Massive XL Native Instruments Massive XL Update Half Off Now Massive X Gets…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Best Software Synths of 2026",
-   "lien": "https://www.gearnews.com/best-software-synths-of-2026-synth/",
-   "date": "2026-12-18T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/best-soft-synths-of-2026-T.jpg",
-   "resume": "Vibe coding hasn’t killed the plugin industry yet. These are the best software synths of 2026 – and boy do they sound amazing. 5 of the Best Software Synths of 2026 Best Software Synths of 2026 GForce Software…",
    "integral": true
   },
   {
@@ -56,24 +101,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Steinberg Cubasis 3.9: A Free Update Brings Stem Separation, Tape Saturation, and More",
-   "lien": "https://www.gearnews.com/steinberg-cubasis-studio/",
-   "date": "2026-12-18T12:08:47.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/steinberg-cubasis-3-9-ft1.jpg",
-   "resume": "Now in version 3.9, Steinberg Cubasis introduces a range of useful creative enhancements, workflow features, and iPhone Duo compatibility. Steinberg Cubasis: Steinberg Cubasis 3.9 Update Steinberg Cubasis 3.8 Update…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Colorful Tracking Gear: Adding Character In The Recording Phase",
-   "lien": "https://www.gearnews.com/colorful-tracking-gear-studio/",
-   "date": "2026-12-18T07:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/ua-fairchild-ft.jpg",
-   "resume": "We explore a selection of colorful tracking gear that can add harmonic texture and detail to your vocals, guitars, synths, and drums while recording. In this Article: Colorful Tracking Gear: Chandler Limited TG2 Mic…",
-   "integral": true
-  },
-  {
    "source": "midnightrebels",
    "titre": "Maschine+ Opens Its Doors to Outside Plug-Ins and AI Agents",
    "lien": "https://midnightrebels.com/maschine-plus-opens-to-plugins/",
@@ -89,15 +116,6 @@
    "date": "2026-12-17T19:52:25.000Z",
    "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/image-1.webp?resize=1160%2C772&ssl=1",
    "resume": "On December 14, Liverpool Riverside MP Kim Johnson’s call to object put the city’s proposed midnight drinking default in front of a wider audience, with days left to respond. The draft policy would shape what new venues…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "AlphaTheta Says Four Older Players Will Not Get the PRO DJ LINK Fix",
-   "lien": "https://midnightrebels.com/alphatheta-older-players-pro-dj-link/",
-   "date": "2026-12-17T19:30:09.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/03/AlphaThetas-Iron-Grip-How-Pioneer-DJ-Dominates-the-DJ-Equipment-Market.webp?fit=800%2C450&ssl=1",
-   "resume": "On December 10, AlphaTheta published its second update on the PRO DJ LINK vulnerability and named four older players that will not receive a fix. The CDJ-2000NXS2, CDJ-900NXS, XDJ-1000MK2 and XDJ-700 get no planned…",
    "integral": true
   },
   {
@@ -170,51 +188,6 @@
    "date": "2026-12-16T12:12:28.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Anabel-Arroyo-TOUR-2027-1130x386.png",
    "resume": "FOLD and Tech Couture resident Anabel Arroyo will play across Asia in January, with further club and festival dates in Europe running into July. Anabel Arroyo has announced her tour dates for the first half of 2027…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Arturia's Mix VOCALS is an all-in-one vocal processor that promises \"release-ready vocals in one click\"",
-   "lien": "https://www.musicradar.com/music-tech/arturias-mix-vocals-is-an-all-in-one-vocal-processor-that-promises-release-ready-vocals-in-one-click",
-   "date": "2026-12-15T16:35:44.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/Nr2yBhceEF4sordf2EJgs5-1920-80.png",
-   "resume": "Arturia has unveiled a new vocal processing plugin developed in partnership with Yoad Nevo, a multi-platinum producer and mixer known for working with Sia, Pet Shop Boys, Goldfrapp, Moby and more. Following last year's…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "“All the benefits of regular Launchpads”: Novation FLpad and FLpad Mini review",
-   "lien": "https://www.musicradar.com/music-tech/controllers/novation-flpad-and-flpad-mini-review",
-   "date": "2026-12-15T16:33:07.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/25kT5mAYU5bQchxXS7ZRa7-1920-80.jpg",
-   "resume": "What is it? Image-Line’s FL Studio began as Fruity Loops in 1998, evolving by 2003 to a sophisticated level. In conjunction with that development, a legal action from Kellogg's in the USA (yes, it’s true) triggered a…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Baby Audio’s BA-Connect lets you design the “synth of your dreams” with “51 modules and a blank canvas” – and it's free for a limited time",
-   "lien": "https://www.musicradar.com/music-tech/baby-audios-ba-connect-lets-you-design-the-synth-of-your-dreams-with-51-modules-and-a-blank-canvas-and-its-free-for-a-limited-time",
-   "date": "2026-12-15T14:52:31.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/Yv3ehsf6aLRuiAqpGGxsiU-1920-80.png",
-   "resume": "Baby Audio has launched BA-Connect , a modular music creation platform that runs as both a plugin and standalone app, containing 51 modules that can be combined to create custom-built synths, effects chains, sequencers…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "“The biggest launch in our company’s 7-year history”: Baby Audio’s BA-Connect lets you use its proprietary tech to design the “synth of your dreams”",
-   "lien": "https://musictech.com/news/gear/ba-connect-baby-audio/",
-   "date": "2026-12-15T12:45:29.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/Baby-Audio-BA-Connect.jpg",
-   "resume": "Ever wanted to design your own synth? Well, know you can. Baby Audio ’s BA-Connect comes as the easiest way of crafting the perfect synth sound, providing users with a toolbox of 51 unique modules that they can connect…",
-   "integral": true
-  },
-  {
-   "source": "musictech",
-   "titre": "You need to hear this 8-bit reimagining of Lamb of God’s Laid to Rest",
-   "lien": "https://musictech.com/news/music/you-need-to-hear-this-8-bit-reimagining-of-lamb-of-gods-laid-to-rest/",
-   "date": "2026-12-15T12:31:23.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/lamb-of-god-hero@2000x1500.jpg",
-   "resume": "Lamb of God are one of the greatest riff machines spawned from the New Wave of American Heavy Metal. And their crowning glory is no doubt Laid to Rest , the opening track of their landmark 2004 album, Ashes of the Wake…",
    "integral": true
   },
   {
