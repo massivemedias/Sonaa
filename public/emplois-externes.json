@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-21T22:07:38.930Z",
+ "fait": "2026-12-22T08:07:51.301Z",
  "offres": [
   {
    "id": "guichet-50969292",
@@ -1708,20 +1708,6 @@
    "benevole": false,
    "publie": "2026-11-23",
    "expire": "2026-12-23"
-  },
-  {
-   "id": "guichet-50773910",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50773910",
-   "poste": "Technicien/technicienne de plateau",
-   "organisation": "Atlas Structural Systems",
-   "ville": "Cornwall",
-   "province": "PE",
-   "villeSonaa": null,
-   "categorie": "technique",
-   "benevole": false,
-   "publie": "2026-11-21",
-   "expire": "2026-12-21"
   }
  ],
  "sources": {
@@ -1741,7 +1727,7 @@
   "NS": 3,
   "QC": 8,
   "winnipeg-ca": 9,
-  "PE": 2,
+  "PE": 1,
   "SK": 2,
   "YT": 1,
   "MB": 1
