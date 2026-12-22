@@ -1,5 +1,5 @@
 {
- "labels": 2573,
+ "labels": 2579,
  "sorties": [
   {
    "titre": "All Ages",
@@ -22,14 +22,24 @@
    "slug": "out-of-line"
   },
   {
-   "titre": "Only You EP",
-   "artiste": "Kloset",
+   "titre": "Nights Like This",
+   "artiste": "Above & Beyond",
    "annee": 2026,
-   "image": "https://i.discogs.com/1AaGzQoBbr59pmKAvW_o9Vq1usbF4eMmMpptusSPAWQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjg1/MzQ3LTE3OTY4MTEz/MjAtNDM0OS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39285347",
-   "format": "3xFile, MP3, EP, 320",
+   "image": "https://i.discogs.com/GAaro0PgHk6_2nkVeBi6Lwkq12KKac1zfM1IO_sadjU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTEw/NTc2LTE3OTM2MjEy/OTktOTA0MS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/38910576",
+   "format": "2xFile, FLAC, Single, Hi-",
    "label": "Anjunabeats",
    "slug": "anjunabeats"
+  },
+  {
+   "titre": "Best Of Volume 6",
+   "artiste": "Technobase.Fm",
+   "annee": 2026,
+   "image": "https://i.discogs.com/R6hwQlPpIuhR9t1Ytqk-VZD_t7pYaCR6UNkjlARsgEQ/rs:fit/g:sm/q:90/h:582/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDc3/Mzc1LTE3OTc2NzM1/MjQtNDEzOS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39477375",
+   "format": "LP",
+   "label": "ZYX Records",
+   "slug": "zyx-records"
   },
   {
    "titre": "Private Firmament / Lifelight",
@@ -60,16 +70,6 @@
    "format": "2xFile, FLAC, EP, Single",
    "label": "Hyperdub",
    "slug": "hyperdub"
-  },
-  {
-   "titre": "Best Of Volume 6",
-   "artiste": "Technobase.Fm",
-   "annee": 2026,
-   "image": "https://i.discogs.com/R6hwQlPpIuhR9t1Ytqk-VZD_t7pYaCR6UNkjlARsgEQ/rs:fit/g:sm/q:90/h:582/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDc3/Mzc1LTE3OTc2NzM1/MjQtNDEzOS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39477375",
-   "format": "LP",
-   "label": "ZYX Records",
-   "slug": "zyx-records"
   },
   {
    "titre": "START TO CHANGE (REMIXES)",
