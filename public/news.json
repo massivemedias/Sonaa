@@ -1,6 +1,42 @@
 {
- "fait": "2026-12-22T06:50:08.039Z",
+ "fait": "2026-12-22T19:27:22.290Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "EastWest Ancient Bundle, Zynaptiq Balance, Cableguys Snackback: Up to 77% off these 3 plugin deals!",
+   "lien": "https://www.gearnews.com/eastwest-ancient-bundle-deals/",
+   "date": "2026-12-22T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/PluginDeals_261222.jpg",
+   "resume": "The holidays are here, and it’s time to splurge. One last edition of our weekly plugin deals series, this time with the EastWest Ancient Bundle, Zynaptiq Balance (one of the best mixing tools out there), and Cableguys…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "The ID hunt just became far easier for Berghain attendees",
+   "lien": "https://musictech.com/news/music/the-id-hunt-just-became-far-easier-for-berghain-attendees/",
+   "date": "2026-12-22T15:48:50.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/berghain@2000x1500.jpg",
+   "resume": "A new independent archive is making it easier to find the music heard at Berlin’s Berghain, collecting more than 5,200 tracks identified by club attendees into one searchable place. Klubnacht ID draws on the weekly…",
+   "integral": true
+  },
+  {
+   "source": "musictech",
+   "titre": "Should you buy Native Instruments Massive XL?",
+   "lien": "https://musictech.com/reviews/plug-ins/native-instruments-massive-xl/",
+   "date": "2026-12-22T11:48:50.000Z",
+   "image": "https://musictech.com/wp-content/uploads/2026/12/native-instruments-massive-xl-revew-hero@2000x1500.jpg",
+   "resume": "[deals ids=”b6489c5d-ac87-451e-bef9-d99badba5477″] Following a long workout at the synth design gym, Native Instruments ‘ Massive is back in an all-new, XL-sized shirt, hoping to retake its former Super Synth crown from…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "1010music bento – New Beta Firmware Brings Further Enhancements",
+   "lien": "https://www.gearnews.com/1010music-bento-synths/",
+   "date": "2026-12-22T08:06:04.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2025/05/1010music-bento-hero-1.jpg",
+   "resume": "The bento just keeps on growing as a new beta firmware adds more features to make this already powerful unit even more so! [ UPDATE: December 22nd, 2026 ] After recently introducing a new plugin SDK, 1010music continue…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Acustica Audio BOY-8: Eight Huge Voices of Pinstripe Power",
@@ -71,15 +107,6 @@
    "date": "2026-12-21T06:04:57.000Z",
    "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
    "resume": "On December 17, DJ Mag reported that an anonymous compiler had built Klubnacht-ID, an online archive of track IDs from Berghain club nights. The material comes from the weekly identification threads on the…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "STIMMVERK, VORLAN, loadNgo: Free Plugins of the Week",
-   "lien": "https://www.gearnews.com/stimmverk-free-plugins/",
-   "date": "2026-12-20T07:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/stimmverk-free-plugins-12-20-26.jpg",
-   "resume": "STIMMVERK is a unique vocal synth inspired by Kraftwerk’s robot voices, VORLAN is a free multi-engine synth, and loadNgo lets you quickly blend two cabinet IRs: Free Plugins of the Week! Free Plugins of the Week…",
    "integral": true
   },
   {
@@ -173,24 +200,6 @@
    "integral": true
   },
   {
-   "source": "musictech",
-   "titre": "These new plugins from PhotonDSP are 3D",
-   "lien": "https://musictech.com/news/gear/these-new-plugins-from-photondsp-are-3d/",
-   "date": "2026-12-16T16:43:37.000Z",
-   "image": "https://musictech.com/wp-content/uploads/2026/12/photondsp-@2000x1500.jpg",
-   "resume": "Kyiv-based audio developer PhotonDSP has released two Windows VST3 plugins, 3D GammaDelay and 3D WideEngine, that present their processing as fully interactive 3D virtual devices inside a DAW. Both units can be rotated…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "SampleRadar: 50 free retro-inspired drum loops that'll take you back to the '70s",
-   "lien": "https://www.musicradar.com/music-tech/samples/sampleradar-50-free-retro-inspired-drum-loops-thatll-take-you-back-to-the-70s",
-   "date": "2026-12-16T12:55:19.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/4EguK7ecTzQJvpgzZU22ME-1920-80.png",
-   "resume": "We’ve shared plenty of drum samples over the years through SampleRadar, our long-running series of free music samples and sample packs, but historically these have leaned towards the more electronic end of the spectrum…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "Anabel Arroyo Announces 2027 Tour Dates Across Europe & Asia",
    "lien": "https://www.attackmagazine.com/news/anabel-arroyo-announces-2027-tour-dates-across-europe-asia/",
@@ -223,7 +232,7 @@
    "lien": "https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/",
    "date": "2026-12-09T14:17:35.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Competitions-Feat-Images-Erica-Synths-1130x387.png",
-   "resume": "Want to win a Razornator, the five-voice stereo resonator from Erica Synths? Sure you do! There's one buried in the black sand below. Dig it up to enter. Attack has teamed up with Erica Synths to give one lucky reader…",
+   "resume": "Want to win a Razornator, the five-voice stereo resonator from Erica Synths? Sure you do! There's one buried in the black sand below. Dig it up to enter. Update: 22nd December 2026 This competition has now closed, and…",
    "integral": true
   },
   {
