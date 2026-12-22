@@ -1,6 +1,24 @@
 {
- "fait": "2026-12-21T21:09:27.430Z",
+ "fait": "2026-12-22T06:50:08.039Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Acustica Audio BOY-8: Eight Huge Voices of Pinstripe Power",
+   "lien": "https://www.gearnews.com/acustica-audio-boy-8-synth/",
+   "date": "2026-12-22T01:57:41.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/acustica-audio-boy-8-T.jpg",
+   "resume": "Acustica Audio is back with another software synthesizer emulation, this time taking on the big Oberheim polys with BOY-8. Acustica Audio BOY-8 Nowhere in the promotional material does it say that BOY-8 , the latest…",
+   "integral": true
+  },
+  {
+   "source": "musicradar",
+   "titre": "Universal Audio is giving away a $99 pitch correction plugin completely free until New Year’s Eve - no strings attached",
+   "lien": "https://www.musicradar.com/music-tech/plugins/universal-audio-free-pitch-correction-plugin-deal",
+   "date": "2026-12-22T01:00:00.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/sHWqG77S9tWEek3KeCXfwn-1920-80.jpg",
+   "resume": "If you’re asked what your number one most-wanted VST plugin for Christmas is, it’s not likely that your first answer would be “vocal pitch correction! Vocal pitch correction!” But that’s just because you don’t know it…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "The Best Channel Strip Plugins: Get That Console Experience in Your DAW",
@@ -62,15 +80,6 @@
    "date": "2026-12-20T07:00:00.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/stimmverk-free-plugins-12-20-26.jpg",
    "resume": "STIMMVERK is a unique vocal synth inspired by Kraftwerk’s robot voices, VORLAN is a free multi-engine synth, and loadNgo lets you quickly blend two cabinet IRs: Free Plugins of the Week! Free Plugins of the Week…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Native Instruments Massive XL Update Brings MPE to the Bass Monster – And Now Half Price!",
-   "lien": "https://www.gearnews.com/native-instruments-massive-xl-synth/",
-   "date": "2026-12-18T20:19:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/10/native-instruments-massive-xl-t.jpg",
-   "resume": "Native Instruments updates Massive XL with MPE, a faster preset generator and more. Plus it’s 55% off right now. All About Native Instruments Massive XL Native Instruments Massive XL Update Half Off Now Massive X Gets…",
    "integral": true
   },
   {
