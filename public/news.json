@@ -1,6 +1,51 @@
 {
- "fait": "2026-12-23T06:14:20.753Z",
+ "fait": "2026-12-23T19:07:25.379Z",
  "articles": [
+  {
+   "source": "midnightrebels",
+   "titre": "SameSet Lets Two Producers Edit One Ableton Live Project at Once",
+   "lien": "https://midnightrebels.com/sameset-ableton-live-remote-collaboration/",
+   "date": "2026-12-23T18:49:59.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/Maschine-Opens-Its-Doors-to-Outside-Plug-Ins-and-AI-Agents.webp?fit=800%2C450&ssl=1",
+   "resume": "SameSet is an open beta app that lets two producers open the same Ableton Live project from different computers and edit it together. DJ Mag reported the launch on December 21. It runs on Mac and Windows and needs…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "1980s Rack Gear: Does It Sound Better Than Today’s Plugins?",
+   "lien": "https://www.gearnews.com/1980s-rack-gear-studio/",
+   "date": "2026-12-23T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/1980s-rack-gear-ft.jpg",
+   "resume": "We take a look back at 1980s rack gear, with a selection of effects that helped create some of your favorite records and some modern alternatives. In this Article: 1980s Rack Gear: Eventide H969 1980s Rack Gear: Korg…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "A Dazzle of Zebra Sounds and Presets",
+   "lien": "https://www.gearnews.com/dazzle-zebra-sounds-presets-synths/",
+   "date": "2026-12-23T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/zebra3EE_3.jpg",
+   "resume": "U-he’s Zebra engine is a remarkable thing. Now, Expressive E deliver 300 new MPE-centric presets for it in a superb bundle. We end this year’s series of Sounds and Presets columns with a double dazzle Zebra dip as…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "spktra: “I Like Picking Apart The Things I Love”",
+   "lien": "https://www.attackmagazine.com/features/introducing/spktra-i-like-picking-apart-the-things-i-love/",
+   "date": "2026-12-23T07:09:59.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-Introducing-Feat-Images-spktra-1130x386.png",
+   "resume": "Introducing is usually reserved for newcomers. spktra, however, is anything but. With over ten years in the game, he's now reintroducing himself on his own terms. Attack readers may recall spktra from when he went by…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "The Best Synths for Beginners 2027: Buying Your First Synth",
+   "lien": "https://www.gearnews.com/the-best-synths-for-beginners-1/",
+   "date": "2026-12-23T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2025/07/best-synths-for-beginners-2027-T.jpg",
+   "resume": "Ready to buy your first synth but don’t know what to get? We’re looking at some of the best synths for beginners to quicken your creative pulse and inspire your first case of GAS. The Best Synths for Beginners Buying…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Low Hiss Systems eSPI Mini: A Portable SP-1200 for Less Than $1000?!",
@@ -56,39 +101,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "1010music bento – New Beta Firmware Brings Further Enhancements",
-   "lien": "https://www.gearnews.com/1010music-bento-synths/",
-   "date": "2026-12-22T08:06:04.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2025/05/1010music-bento-hero-1.jpg",
-   "resume": "The bento just keeps on growing as a new beta firmware adds more features to make this already powerful unit even more so! [ UPDATE: December 22nd, 2026 ] After recently introducing a new plugin SDK, 1010music continue…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Acustica Audio BOY-8: Eight Huge Voices of Pinstripe Power",
-   "lien": "https://www.gearnews.com/acustica-audio-boy-8-synth/",
-   "date": "2026-12-22T01:57:41.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/acustica-audio-boy-8-T.jpg",
-   "resume": "Acustica Audio is back with another software synthesizer emulation, this time taking on the big Oberheim polys with BOY-8. Acustica Audio BOY-8 Nowhere in the promotional material does it say that BOY-8 , the latest…",
-   "integral": true
-  },
-  {
    "source": "musicradar",
    "titre": "Universal Audio is giving away a $99 pitch correction plugin completely free until New Year’s Eve - no strings attached",
    "lien": "https://www.musicradar.com/music-tech/plugins/universal-audio-free-pitch-correction-plugin-deal",
    "date": "2026-12-22T01:00:00.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/sHWqG77S9tWEek3KeCXfwn-1920-80.jpg",
    "resume": "If you’re asked what your number one most-wanted VST plugin for Christmas is, it’s not likely that your first answer would be “vocal pitch correction! Vocal pitch correction!” But that’s just because you don’t know it…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "The Best Channel Strip Plugins: Get That Console Experience in Your DAW",
-   "lien": "https://www.gearnews.com/best-channel-strip-plugins-studio/",
-   "date": "2026-12-21T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/softube-console-1-ft.jpg",
-   "resume": "We look at some of the best channel strip plugins that combine EQ, dynamics, and more for shaping each and every element in your mixes. In this Article: The Best Channel Strip Plugins: Shattered Glass Audio Code Red The…",
    "integral": true
   },
   {
@@ -155,15 +173,6 @@
    "integral": true
   },
   {
-   "source": "midnightrebels",
-   "titre": "Liverpool Weighs a Midnight Default for New Late Licences",
-   "lien": "https://midnightrebels.com/liverpool-midnight-licensing-plan/",
-   "date": "2026-12-17T19:52:25.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/image-1.webp?resize=1160%2C772&ssl=1",
-   "resume": "On December 14, Liverpool Riverside MP Kim Johnson’s call to object put the city’s proposed midnight drinking default in front of a wider audience, with days left to respond. The draft policy would shape what new venues…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "The best new music plugins this week, free and paid",
    "lien": "https://musictech.com/news/gear/new-plugins-this-week/",
@@ -179,15 +188,6 @@
    "date": "2026-12-17T16:35:34.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/jszMi9HM7hWTknVABoF7EC-1920-80.jpg",
    "resume": "Reverb, the online marketplace for new and used music gear, has published its annual list of the year’s bestselling products, giving us a glimpse into which synths , samplers , drum machines and grooveboxes have proved…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Native Instruments opens up Maschine+ to custom firmware, third-party plugins and AI control",
-   "lien": "https://www.musicradar.com/music-tech/native-instruments-opens-up-maschine-to-custom-firmware-third-party-plugins-and-ai-control",
-   "date": "2026-12-17T13:29:14.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/ZZY8Za2CX3YURAVaQoKvDF-1920-80.png",
-   "resume": "By far the biggest news in music tech this year has been the proliferation of AI-assisted, community-created firmware, a trend that’s empowered music-makers to reinvent what their synths, samplers and grooveboxes can…",
    "integral": true
   },
   {
@@ -269,15 +269,6 @@
    "date": "2026-12-07T23:22:37.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-JMJ-1-1130x386.png",
    "resume": "A century of electronic music, told through the instruments in Jean-Michel Jarre's archive. Machines: A History of Electronic Music, the pioneer's first book, is now in the Attack Store . Jean-Michel Jarre has written…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Max For Live Vs The Extensions SDK: What’s The Difference?",
-   "lien": "https://www.attackmagazine.com/technique/tutorials/max-for-live-vs-the-extensions-sdk-whats-the-difference/",
-   "date": "2026-12-07T21:27:49.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-Tutorials-Extensions-vs-M4L-2-1130x387.png",
-   "resume": "There are two ways to customise Ableton Live, but which one is best, and which should you choose for what? Ever since its introduction in 2009, Max for Live has been a staple for augmenting Ableton Live. From devices…",
    "integral": true
   },
   {
