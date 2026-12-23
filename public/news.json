@@ -1,6 +1,33 @@
 {
- "fait": "2026-12-22T19:27:22.290Z",
+ "fait": "2026-12-23T06:14:20.753Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Low Hiss Systems eSPI Mini: A Portable SP-1200 for Less Than $1000?!",
+   "lien": "https://www.gearnews.com/low-hiss-systems-espi-mini-synth/",
+   "date": "2026-12-23T00:25:48.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/low-hiss-systems-espi-mini-T-128x71.jpg",
+   "resume": "Low Hiss Systems’ eSPI Mini promises to let you take the SP-1200 workflow on the road, with a battery, analog filters, a 12-bit DAC and more. The catch? It’s still just a prototype. Low Hiss Systems eSPI Mini The E-mu…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Schmidt Vi: On Sale With Free Gifts!",
+   "lien": "https://www.gearnews.com/schmidt-vi-synth/",
+   "date": "2026-12-22T22:55:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/11/schmidt-vi-ujam-T.jpg",
+   "resume": "The Schmidt Vi plugin is now available from a number of different retailers, and depending on which you go with, you could get a sale price and some free plugins to boot! All About Schmidt Vi Buy Schmidt Vi, Get Free…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Acon Digital Mix and Mastering Suite 2: New Core Technology and 2 New Plugins",
+   "lien": "https://www.gearnews.com/acon-digital-mix-and-mastering-suite-studio/",
+   "date": "2026-12-22T21:01:53.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/acon-digital-mix-master-suite-2-ft.jpg",
+   "resume": "Inside Acon Digital Mix and Mastering Suite 2, you can find new processing tech under the hood along with some versatile new plugins for your workflow. The Mix and Mastering Suite is the first plugin collection from…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "EastWest Ancient Bundle, Zynaptiq Balance, Cableguys Snackback: Up to 77% off these 3 plugin deals!",
@@ -65,15 +92,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Get UAD Topline Vocal Tune FREE!",
-   "lien": "https://www.gearnews.com/uad-topline-vocal-tune-studio/",
-   "date": "2026-12-21T16:42:49.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/uad-topline-vocal-tune-free.jpg",
-   "resume": "Until 31 December, you can get the UAD Topline Vocal Tune pitch correction plugin absolutely free—an essential tool to add to your DAW-based workflow. Topline Vocal Tune lets you create classic hard tune effects or…",
-   "integral": true
-  },
-  {
    "source": "musictech",
    "titre": "AlphaTheta DJM-A7 thrills me with its ease of use and no-nonsense feature set",
    "lien": "https://musictech.com/reviews/dj/alphatheta-djm-a7/",
@@ -89,15 +107,6 @@
    "date": "2026-12-21T10:00:00.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/pG9S6i6KBeJifkfHsncq8K-1920-80.jpg",
    "resume": "BEST OF 2026: Join us for our traditional look back at our favourite news and features that topped MusicRadar's charts through 2026. Jimmy Jam is back. Not only appearing live in Vegas in a showcase of classic tunes…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Templo Devices 4 Track: The Portastudio Reborn?",
-   "lien": "https://www.gearnews.com/templo-devices-4-track-studio/",
-   "date": "2026-12-21T08:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/templo-devices-4-track-ft-128x71.jpg",
-   "resume": "The Templo Devices 4 Track is a portable multitrack recorder and looper inspired by the home recording revolution of the late 1970s and early 1980s. The Canadian boutique manufacturer is now accepting pre-orders for the…",
    "integral": true
   },
   {
