@@ -1,6 +1,20 @@
 {
- "fait": "2026-12-22T20:13:46.313Z",
+ "fait": "2026-12-23T08:00:39.357Z",
  "offres": [
+  {
+   "id": "guichet-50979678",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50979678",
+   "poste": "Barman/barmaid",
+   "organisation": "St. Louis Bar & Grill",
+   "ville": "Woodbridge",
+   "province": "ON",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-23",
+   "expire": "2027-01-22"
+  },
   {
    "id": "guichet-50977407",
    "source": "Guichet-Emplois",
@@ -11,6 +25,20 @@
    "province": "BC",
    "villeSonaa": "vancouver-ca",
    "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-22",
+   "expire": "2027-01-21"
+  },
+  {
+   "id": "guichet-50978075",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50978075",
+   "poste": "Surveillant/surveillante de plateau",
+   "organisation": "MVI - MultiVision Inc.",
+   "ville": "Scarborough",
+   "province": "ON",
+   "villeSonaa": "toronto-ca",
+   "categorie": "technique",
    "benevole": false,
    "publie": "2026-12-22",
    "expire": "2027-01-21"
@@ -464,6 +492,20 @@
    "expire": "2027-01-14"
   },
   {
+   "id": "guichet-50979914",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50979914",
+   "poste": "Technicien/technicienne du son",
+   "organisation": "Evertz Microsystems Limited",
+   "ville": "Ottawa",
+   "province": "ON",
+   "villeSonaa": "ottawa-ca",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-12-15",
+   "expire": "2027-01-14"
+  },
+  {
    "id": "guichet-50921507",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50921507",
@@ -831,6 +873,20 @@
    "id": "guichet-50935028",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50935028",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Westerner Park",
+   "ville": "Red Deer",
+   "province": "AB",
+   "villeSonaa": null,
+   "categorie": "production",
+   "benevole": false,
+   "publie": "2026-12-08",
+   "expire": "2027-01-07"
+  },
+  {
+   "id": "guichet-50980065",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50980065",
    "poste": "Coordonnateur/coordonnatrice d'événements",
    "organisation": "Westerner Park",
    "ville": "Red Deer",
@@ -1725,19 +1781,19 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 93,
+  "Guichet-Emplois": 92,
   "CITT": 2
  },
  "villes": {
+  "ON": 23,
   "vancouver-ca": 21,
+  "toronto-ca": 15,
   "montreal-ca": 8,
-  "ON": 22,
-  "toronto-ca": 14,
   "BC": 11,
   "NL": 3,
-  "AB": 10,
+  "AB": 11,
   "calgary-ca": 6,
-  "ottawa-ca": 3,
+  "ottawa-ca": 4,
   "NS": 3,
   "QC": 8,
   "winnipeg-ca": 9,
