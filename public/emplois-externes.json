@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-23T08:00:39.357Z",
+ "fait": "2026-12-23T19:54:16.223Z",
  "offres": [
   {
    "id": "guichet-50979678",
@@ -11,6 +11,20 @@
    "province": "ON",
    "villeSonaa": null,
    "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-23",
+   "expire": "2027-01-22"
+  },
+  {
+   "id": "guichet-50980464",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50980464",
+   "poste": "Décorateur/décoratrice en évènementiel",
+   "organisation": "NRZDECOR",
+   "ville": "Markham",
+   "province": "ON",
+   "villeSonaa": "toronto-ca",
+   "categorie": "production",
    "benevole": false,
    "publie": "2026-12-23",
    "expire": "2027-01-22"
@@ -1781,13 +1795,13 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 92,
+  "Guichet-Emplois": 91,
   "CITT": 2
  },
  "villes": {
   "ON": 23,
+  "toronto-ca": 16,
   "vancouver-ca": 21,
-  "toronto-ca": 15,
   "montreal-ca": 8,
   "BC": 11,
   "NL": 3,
