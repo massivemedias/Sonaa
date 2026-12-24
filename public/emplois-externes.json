@@ -1,6 +1,20 @@
 {
- "fait": "2026-12-24T08:03:10.974Z",
+ "fait": "2026-12-24T19:52:20.266Z",
  "offres": [
+  {
+   "id": "guichet-50986397",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50986397",
+   "poste": "Coordonnateur/coordonnatrice de la production - cinéma, diffusion et arts de la scène",
+   "organisation": "Difuze inc.",
+   "ville": "Montréal",
+   "province": "QC",
+   "villeSonaa": "montreal-ca",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-12-24",
+   "expire": "2027-01-23"
+  },
   {
    "id": "guichet-50979678",
    "source": "Guichet-Emplois",
@@ -1781,14 +1795,14 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 91,
+  "Guichet-Emplois": 92,
   "CITT": 2
  },
  "villes": {
+  "montreal-ca": 8,
   "ON": 23,
   "toronto-ca": 16,
   "vancouver-ca": 21,
-  "montreal-ca": 7,
   "BC": 11,
   "NL": 3,
   "AB": 11,
