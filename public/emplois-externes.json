@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-23T19:54:16.223Z",
+ "fait": "2026-12-24T08:03:10.974Z",
  "offres": [
   {
    "id": "guichet-50979678",
@@ -1778,20 +1778,6 @@
    "benevole": false,
    "publie": "2026-11-24",
    "expire": "2026-12-24"
-  },
-  {
-   "id": "guichet-50786215",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50786215",
-   "poste": "Barman/barmaid",
-   "organisation": "Centre Embassy Plaza",
-   "ville": "Laval",
-   "province": "QC",
-   "villeSonaa": "montreal-ca",
-   "categorie": "bar",
-   "benevole": false,
-   "publie": "2026-11-23",
-   "expire": "2026-12-23"
   }
  ],
  "sources": {
@@ -1802,7 +1788,7 @@
   "ON": 23,
   "toronto-ca": 16,
   "vancouver-ca": 21,
-  "montreal-ca": 8,
+  "montreal-ca": 7,
   "BC": 11,
   "NL": 3,
   "AB": 11,
