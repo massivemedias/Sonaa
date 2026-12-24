@@ -1,6 +1,24 @@
 {
- "fait": "2026-12-24T06:21:08.801Z",
+ "fait": "2026-12-24T18:55:15.853Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Unique Audio Plugins that Sound Like Nothing Else",
+   "lien": "https://www.gearnews.com/unique-audio-plugins-studio/",
+   "date": "2026-12-24T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/soundtoys-crystallizer-ft.jpg",
+   "resume": "Some plugins have been created to do things hardware simply can’t. Here is a range of unique audio plugins with special processing characteristics. In this Article: Unique Audio Plugins: Zynaptiq WORMHOLE Unique Audio…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Chromaphon X, Kaleidoscope, and a Digital Vinyl System for your Eurorack: Synth Journal",
+   "lien": "https://www.gearnews.com/chromaphon-x-kaleidoscope-synth-journal/",
+   "date": "2026-12-24T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/chromaphon-x-synth-journal-12-24-26.jpg",
+   "resume": "In this edition of Synth Journal, we check out the exciting new Chromaphon X performance groovebox scheduled for release in 2027. Also: a Digital Vinyl System for Eurorack and a big upgrade for Vadim Minkin’s generative…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Behringer Mutator: Relive the ‘90s With the Rebirth of a Legendary Stereo Filter Unit",
@@ -71,15 +89,6 @@
    "date": "2026-12-22T22:55:00.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/11/schmidt-vi-ujam-T.jpg",
    "resume": "The Schmidt Vi plugin is now available from a number of different retailers, and depending on which you go with, you could get a sale price and some free plugins to boot! All About Schmidt Vi Buy Schmidt Vi, Get Free…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Acon Digital Mix and Mastering Suite 2: New Core Technology and 2 New Plugins",
-   "lien": "https://www.gearnews.com/acon-digital-mix-and-mastering-suite-studio/",
-   "date": "2026-12-22T21:01:53.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/acon-digital-mix-master-suite-2-ft.jpg",
-   "resume": "Inside Acon Digital Mix and Mastering Suite 2, you can find new processing tech under the hood along with some versatile new plugins for your workflow. The Mix and Mastering Suite is the first plugin collection from…",
    "integral": true
   },
   {
@@ -179,15 +188,6 @@
    "date": "2026-12-17T17:15:52.000Z",
    "image": "https://musictech.com/wp-content/uploads/2026/11/plugins-hero-new@2000x1500.jpg",
    "resume": "Every week, we round up the most exciting new plugin releases — from virtual instruments and creative effects to mixing tools and workflow upgrades. There are tons of plugins released every week, both free and paid, so…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "This $50 synth just crashed Reverb’s 2026 bestsellers list – and it’s only been out for six months",
-   "lien": "https://www.musicradar.com/music-tech/this-usd50-synth-just-crashed-reverbs-2026-bestsellers-list-and-its-only-been-out-for-six-months",
-   "date": "2026-12-17T16:35:34.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/jszMi9HM7hWTknVABoF7EC-1920-80.jpg",
-   "resume": "Reverb, the online marketplace for new and used music gear, has published its annual list of the year’s bestselling products, giving us a glimpse into which synths , samplers , drum machines and grooveboxes have proved…",
    "integral": true
   },
   {
