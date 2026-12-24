@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-23T19:07:25.379Z",
+ "fait": "2026-12-24T06:21:08.801Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Behringer Mutator: Relive the ‘90s With the Rebirth of a Legendary Stereo Filter Unit",
+   "lien": "https://www.gearnews.com/behringer-mutator-studio/",
+   "date": "2026-12-24T01:16:12.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/behringer-mutator-ft.jpg",
+   "resume": "Rise from your rave with Behringer’s Mutator, a recreation of the classic 1990s hardware filter unit that pumped up records from Daft Punk to Massive Attack to… (gulp!) Nine Inch Nails! Behringer Mutator Back in the…",
+   "integral": true
+  },
   {
    "source": "midnightrebels",
    "titre": "SameSet Lets Two Producers Edit One Ableton Live Project at Once",
@@ -71,15 +80,6 @@
    "date": "2026-12-22T21:01:53.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/acon-digital-mix-master-suite-2-ft.jpg",
    "resume": "Inside Acon Digital Mix and Mastering Suite 2, you can find new processing tech under the hood along with some versatile new plugins for your workflow. The Mix and Mastering Suite is the first plugin collection from…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "EastWest Ancient Bundle, Zynaptiq Balance, Cableguys Snackback: Up to 77% off these 3 plugin deals!",
-   "lien": "https://www.gearnews.com/eastwest-ancient-bundle-deals/",
-   "date": "2026-12-22T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/PluginDeals_261222.jpg",
-   "resume": "The holidays are here, and it’s time to splurge. One last edition of our weekly plugin deals series, this time with the EastWest Ancient Bundle, Zynaptiq Balance (one of the best mixing tools out there), and Cableguys…",
    "integral": true
   },
   {
