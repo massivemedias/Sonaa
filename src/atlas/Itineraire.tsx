@@ -21,12 +21,10 @@ import {
   type Mode,
 } from '../lib/itineraire.ts';
 import { langue, t } from '../langue/langue.ts';
-import { lngLat } from './fond-de-carte.ts';
+import { lngLat, teintesPosees } from './fond-de-carte.ts';
+import { ecouterLeTheme } from '../lib/theme.ts';
 
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
-/* La teinte de l'accent, en clair : le dessin de la carte ne lit pas les
-   variables CSS. */
-const ACCENT = '#ffc503';
 const SOURCE = 'sonaa-itineraire';
 const REDEPART_KM = 0.3;
 
@@ -92,13 +90,22 @@ function useTrace(
       if (carte.getSource(SOURCE)) return;
       carte.addSource(SOURCE, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       /* Sous les noms de rues, pour qu'ils restent lisibles. */
+      const teintes = teintesPosees();
       const avant = carte.getLayer('highway_name_other') ? 'highway_name_other' : undefined;
-      carte.addLayer({ id: `${SOURCE}-bord`, type: 'line', source: SOURCE, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#121212', 'line-width': 9 } }, avant);
-      carte.addLayer({ id: SOURCE, type: 'line', source: SOURCE, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ACCENT, 'line-width': 5 } }, avant);
+      carte.addLayer({ id: `${SOURCE}-bord`, type: 'line', source: SOURCE, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': teintes.terre, 'line-width': 9 } }, avant);
+      carte.addLayer({ id: SOURCE, type: 'line', source: SOURCE, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': teintes.accent, 'line-width': 5 } }, avant);
     };
+    const repeindre = (): void => {
+      if (!carte.getLayer(SOURCE)) return;
+      const neuves = teintesPosees();
+      carte.setPaintProperty(`${SOURCE}-bord`, 'line-color', neuves.terre);
+      carte.setPaintProperty(SOURCE, 'line-color', neuves.accent);
+    };
+    const nePlusSuivre = ecouterLeTheme(repeindre);
     if (carte.isStyleLoaded()) poser();
     else carte.once('idle', poser);
     return () => {
+      nePlusSuivre();
       carte.off('idle', poser);
       if (!carte.getStyle()) return;
       for (const id of [SOURCE, `${SOURCE}-bord`]) if (carte.getLayer(id)) carte.removeLayer(id);

@@ -1,0 +1,908 @@
+/* LE THEME RETRO, celui de Sonaa Studio. Voir docs/adr/ADR-133-theme-retro.md.
+ *
+ * Mika, le 25 decembre 2026 : « tu vois les couleurs de retro pour Sonaa
+ * Studio, je voudrais que tu prennes les memes couleurs et que tu adaptes un
+ * theme pour sonaa.ca, garde celui deja present aussi, et dans le nouveau
+ * theme change aussi la font pour avoir un truc style Sonaa Studio, meme la
+ * forme des boutons ».
+ *
+ * ═══ D'OU VIENNENT LES VALEURS ═══
+ *
+ * De la palette « Retro » du Studio (src/ui/Look.cpp de Sonaa-Studio) : la
+ * fenetre #2b1a0f, le panneau #442c1c, le panneau leve #573a26, le puits
+ * #1d1209, la creme #ecd9b3, la moutarde #e2ab3b et le petrole #4a9c92. Les
+ * neuf teintes --cellule sont celles de ses pistes. Elles ne se reglent pas
+ * ici a l'oeil : si le Studio change, on recopie.
+ *
+ * ═══ COMMENT IL EST FAIT ═══
+ *
+ * Tout tient dans ce fichier, sous html[data-theme='retro'] que pose
+ * src/lib/theme.ts. Les jetons d'abord, puis la forme des choses : boutons
+ * pleins aux coins de 6 px, mots en minuscules, bandes de couleur en aplat.
+ * Aucune autre feuille ne connait ce theme, et il ne touche jamais au sombre.
+ *
+ * LES SELECTEURS PORTENT :root ET L'ATTRIBUT, soit deux classes de plus que
+ * les feuilles des composants, qui arrivent apres celle-ci avec leur page. */
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('../../public/fonts/google-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Google Sans Ext';
+  src: url('../../public/fonts/google-sans-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+181, U+186, U+18A, U+18F-190, U+192, U+198-199, U+1A0-1A1, U+1AF-1B0, U+1B3-1B4, U+1CD-1CE, U+1FA-1FF, U+218-21B, U+237, U+253-254, U+257, U+259, U+25B, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E44-1E45, U+1E62-1E63, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A3-20A4, U+20A9-20AB, U+20AD-20AE, U+20B1, U+20B4, U+20B8-20BA, U+20BD-20BE, U+20C1, U+2113;
+}
+
+:root[data-theme='retro'] {
+  /* La palette du Studio, sous ses noms a elle. */
+  --st-fenetre: #2b1a0f;
+  --st-panneau: #442c1c;
+  --st-leve: #573a26;
+  --st-puits: #1d1209;
+  --st-case: #2c1c11;
+  --st-bouton: #28190f;
+  --st-survol: #6e4c33;
+  --st-bord: #170d06;
+  --st-petrole: #4a9c92;
+  --st-allume-clair: #e9bb5a;
+
+  /* Les teintes des pistes, toutes lisibles sous une encre presque noire. */
+  --cellule-1: #cf5b43;
+  --cellule-2: #e39439;
+  --cellule-3: #d9bc5d;
+  --cellule-4: #98a55a;
+  --cellule-5: #4a9c92;
+  --cellule-6: #937fa5;
+  --cellule-7: #c0707f;
+  --cellule-8: #b08d66;
+
+  --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
+  --police-titre: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
+  --police-mono: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
+  --chasse-mono: 0px;
+  --serrage: 0px;
+
+  --creux: #1d1209;
+  --creux-2: #231509;
+  --creux-3: #28190f;
+  --fond: #442c1c;
+  --plaque: #3a2517;
+  --plaque-2: #442c1c;
+  --plaque-3: #4b3120;
+  --leve: #573a26;
+  --leve-2: #573a26;
+  --leve-3: #5f402a;
+  --leve-4: #6e4c33;
+  --filet-fantome: #3c2617;
+  --filet-fantome-2: #392415;
+  --filet: #301e12;
+  --filet-2: #2c1c11;
+  --filet-3: #28190f;
+  --filet-fort: #21140a;
+  --filet-fort-2: #1d1209;
+  --encre-effacee: #b59872;
+  --encre-effacee-2: #b89b75;
+  --encre-effacee-3: #bb9e78;
+  --encre-tierce: #bfa27c;
+  --encre-tierce-2: #c2a57f;
+  --encre-tierce-3: #c5a983;
+  --encre-douce: #c9ad86;
+  --encre-douce-2: #cdb28b;
+  --encre-douce-3: #d1b790;
+  --encre-moyenne: #d6be96;
+  --encre-moyenne-2: #dac39b;
+  --encre-moyenne-3: #dec8a0;
+  --encre-forte: #e2cda5;
+  --encre-forte-2: #e6d2ab;
+  --encre-forte-3: #e8d4ad;
+  --encre-forte-4: #ead6b0;
+  --encre: #ecd9b3;
+  --encre-2: #ecd9b3;
+  --encre-3: #ecd9b3;
+  --encre-4: #efdeba;
+  --encre-5: #f2e3c2;
+  --encre-vive: #f2e3c2;
+  --encre-vive-2: #f2e3c2;
+  --encre-vive-3: #f5e8cb;
+
+  --voile-02: rgb(236 217 179 / 0.02);
+  --voile-025: rgb(236 217 179 / 0.025);
+  --voile-03: rgb(236 217 179 / 0.03);
+  --voile-04: rgb(236 217 179 / 0.04);
+  --voile-05: rgb(236 217 179 / 0.05);
+  --voile-06: rgb(236 217 179 / 0.06);
+  --voile-07: rgb(236 217 179 / 0.07);
+  --voile-08: rgb(236 217 179 / 0.08);
+  --voile-09: rgb(236 217 179 / 0.09);
+  --voile-1: rgb(236 217 179 / 0.1);
+  --voile-12: rgb(236 217 179 / 0.12);
+  --voile-14: rgb(236 217 179 / 0.14);
+  --voile-16: rgb(236 217 179 / 0.16);
+  --voile-18: rgb(236 217 179 / 0.18);
+  --voile-24: rgb(236 217 179 / 0.24);
+  --voile-28: rgb(236 217 179 / 0.28);
+  --voile-3: rgb(236 217 179 / 0.3);
+  --voile-32: rgb(236 217 179 / 0.32);
+  --voile-34: rgb(236 217 179 / 0.34);
+  --voile-35: rgb(236 217 179 / 0.35);
+  --voile-38: rgb(236 217 179 / 0.38);
+  --voile-4: rgb(236 217 179 / 0.4);
+  --voile-42: rgb(236 217 179 / 0.42);
+  --voile-45: rgb(236 217 179 / 0.45);
+  --voile-5: rgb(236 217 179 / 0.5);
+  --voile-6: rgb(236 217 179 / 0.6);
+  --voile-68: rgb(236 217 179 / 0.68);
+  --voile-7: rgb(236 217 179 / 0.7);
+  --voile-72: rgb(236 217 179 / 0.72);
+  --voile-75: rgb(236 217 179 / 0.75);
+  --voile-78: rgb(236 217 179 / 0.78);
+  --voile-82: rgb(236 217 179 / 0.82);
+  --voile-84: rgb(236 217 179 / 0.84);
+  --voile-85: rgb(236 217 179 / 0.85);
+  --voile-86: rgb(236 217 179 / 0.86);
+  --voile-92: rgb(236 217 179 / 0.92);
+
+  --rideau-35: rgb(23 13 6 / 0.35);
+  --rideau-45: rgb(23 13 6 / 0.45);
+  --rideau-5: rgb(23 13 6 / 0.5);
+  --rideau-55: rgb(23 13 6 / 0.55);
+  --rideau-6: rgb(23 13 6 / 0.6);
+  --rideau-66: rgb(23 13 6 / 0.66);
+  --rideau-7: rgb(23 13 6 / 0.7);
+  --rideau-72: rgb(23 13 6 / 0.72);
+  --rideau-75: rgb(23 13 6 / 0.75);
+  --rideau-8: rgb(23 13 6 / 0.8);
+  --rideau-85: rgb(23 13 6 / 0.85);
+  --rideau-95: rgb(23 13 6 / 0.95);
+
+  --panneau-88: #573a26;
+  --panneau-9: #573a26;
+  --panneau-94: #573a26;
+  --panneau-96: #573a26;
+  --panneau-97: #573a26;
+  --panneau-98: #573a26;
+
+  --ink-secondary: #c9ad86;
+
+  --accent: #e2ab3b;
+  --sur-accent: #080605;
+  --accent-voile: rgb(226 171 59 / 0.18);
+  --accent-jaune: #e9bb5a;
+  --piste-1: #e2ab3b;
+  --piste-2: #a3b063;
+  --piste-3: #e39439;
+  --piste-4: #d9bc5d;
+  --piste-5: #b8a184;
+  --noir: 29 18 9;
+  --chroma-vive: 0.11;
+  --chroma-moyenne: 0.085;
+  --onde-a-venir: #7d5d40;
+  --onde-survolee: #b08d66;
+
+  /* A PLAT : pas de verre, pas de flou, pas d'ombre, pas de grain. Une barre
+     est une barre, avec un trait noir au bord, comme dans le Studio. */
+  --verre-fond: #2b1a0f;
+  --verre-fond-survol: #6e4c33;
+  --verre-filet: 0 0 0 1px #170d06;
+  --verre-flou: none;
+  --verre-opaque: #2b1a0f;
+  --ombre-flottante: 0 0 0 1px #170d06;
+  --ombre-flottante-haut: 0 0 0 1px #170d06;
+  --grain: none;
+  --grain-opacite: 0;
+
+  --rayon-carte: 6px;
+  --rayon-affiche: 4px;
+  --rayon-pilule: 6px;
+
+  /* Le Studio n'a pas de titres d'affiche : ils parlent plus bas ici. */
+  --titre-page: clamp(2rem, 4.4vw, 3.25rem);
+  --titre-section: clamp(1.75rem, 3.2vw, 2.4rem);
+  --titre-intertitre: clamp(1.35rem, 2.1vw, 1.75rem);
+  --titre-rangee: clamp(1.15rem, 1.6vw, 1.35rem);
+  --titre-intertitre-fin: 1.2rem;
+  --titre-rangee-fin: 1rem;
+}
+
+/* ═══ LES MOTS ═══ Aucune capitale forcee, aucune chasse condensee : le
+   Studio ecrit comme on parle, en gras. La regle est la seule du fichier a
+   viser tout le monde ; ce qui doit garder sa majuscule la reprend dessous.
+
+   ELLE POSE AUSSI LES COULEURS D'UN BOUTON AU REPOS, sur chaque element pour
+   qu'elles ne descendent pas de l'un a l'autre : un bouton range dans une
+   ligne choisie ne doit pas s'allumer avec elle. Le survol et le choix les
+   changent plus bas, et la seule regle des boutons les lit. */
+:root[data-theme='retro'] body * {
+  --bt-fond: var(--st-bouton);
+  --bt-encre: var(--encre);
+  font-stretch: 100%;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root[data-theme='retro'] :is(.cal-jour h3, .cal-ligne-jour, .cal-quand-survol, .ac-soiree-jour, .lx-soiree-date, .news-edition)::first-letter {
+  text-transform: uppercase;
+}
+:root[data-theme='retro'] .authb-initiale {
+  text-transform: uppercase;
+}
+:root[data-theme='retro'] :is(
+  .ac-titre, .ac-section-titre, .hero-titre, .credits-head h1, .sets-page > h1, .news-manchette h1,
+  .index-head h1, .sp-tete-set h1, .sp-tete-artiste h1, .pv-page-titre, .pv-hero-nom, .pv-tete-titre,
+  .lb-nom, .lb-titre, .lbc-lieu-nom, .lx-titre, .lx-bloc-titre, .lx-groupe-titre, .lx-carte-nom, .lx-fiche-nom,
+  .cal-tete-courte h2, .cal-jour h3, .ac-ecoute-titre, .sonaa-mm-label) {
+  line-height: 1.12;
+}
+
+/* Le logo est blanc : ici il prend la creme. */
+:root[data-theme='retro'] :is(.entete-logo, .pv-logo, .credits-head) > img {
+  filter: brightness(0.74) sepia(0.85);
+}
+
+/* ═══ LES BOUTONS ═══ Pleins, un trait noir au bord, 6 px aux coins, le mot
+   en gras. Ceux du sombre sont des mots soulignes ou des cadres vides : ils
+   prennent tous la meme forme ici, celle du Studio. */
+:root[data-theme='retro'] {
+  --bt-haut: 38px;
+}
+@media (max-width: 899px) {
+  :root[data-theme='retro'] {
+    --bt-haut: 44px;
+  }
+}
+:root[data-theme='retro'] body :is(button, a, summary, label):hover {
+  --bt-fond: var(--st-survol);
+}
+/* Allume : ce qui est choisi, et le geste principal d'une page. */
+:root[data-theme='retro'] body :is(
+  [aria-selected='true'], [aria-pressed='true'], [aria-current='page'], [data-pris='true'],
+  .cal-onglet-actif, .cal-vue-active, .news-filtre-actif, .prop-filtre-actif, .prop-vote-actif,
+  .ac-geste-plein, .hero-bouton-plein, .contrib-primaire, .fs-principal, .aj-principal, .an-envoyer,
+  .mav-envoyer, .mx-envoyer, .ps-principal, .pwa-bouton-principal, .bil-bouton, .cal-fiche-billets,
+  .lx-lien-action, .mq-suivre, .lecture-suite-bouton, .cours-ecouter, .ts-jouer, .search-vide-bouton,
+  .authb-principal, .sp-action:not(.sp-action-sobre), .ls-bouton, .tr-lien) {
+  --bt-fond: var(--accent);
+  --bt-encre: var(--sur-accent);
+}
+:root[data-theme='retro'] body :is(
+  [aria-selected='true'], [aria-pressed='true'], [aria-current='page'], [data-pris='true'],
+  .cal-onglet-actif, .cal-vue-active, .news-filtre-actif, .prop-filtre-actif, .prop-vote-actif,
+  .ac-geste-plein, .hero-bouton-plein, .contrib-primaire, .fs-principal, .aj-principal, .an-envoyer,
+  .mav-envoyer, .mx-envoyer, .ps-principal, .pwa-bouton-principal, .bil-bouton, .cal-fiche-billets,
+  .lx-lien-action, .mq-suivre, .lecture-suite-bouton, .cours-ecouter, .ts-jouer, .search-vide-bouton,
+  .authb-principal, .sp-action:not(.sp-action-sobre), .ls-bouton, .tr-lien):hover {
+  --bt-fond: var(--accent-jaune);
+}
+:root[data-theme='retro'] body :is(
+  .ac-geste, .ac-porte, .hero-bouton, .admin-mise-gestes button, .authb-principal,
+  .cal-onglet, .cal-vue, .cal-fiche-itineraire, .cal-fiche-billets, .iti-mode, .sp-styles button, .cs-ouvrir,
+  .cs-genres button, .chrono-selecteur button, .contrib-primaire, .contrib-secondaire,
+  .contrib-bouton, .prop-vote, .prop-filtre, .mod-fermeture-ligne button, .mod-item-actions button,
+  .cours-repere-lien, .cours-ecouter, .lb-liens a, .lb-style-actions button, .lb-style-actions a,
+  .lb-styles button, .lbg-qc, .lbg-tri button, .lbc-zone, .lbc-tout, .lbc-retour, .lx-fiche-fermer,
+  .lx-lien-action, .lx-lien-secondaire, .lx-mode, .lx-vue-monde, .mq-puce, .mq-voir-tout, .mq-genre, .mq-suivre,
+  .mx-action, .mx-artiste-voir, .mx-envoyer, .news-filtre, .news-source-filtrer, .pv-resultat-style, .pv-onglet,
+  .ps-bouton, .pwa-bouton, .pwa-bouton-principal, .ry-bouton, .search-genre-chip, .search-back,
+  .search-track-bouton, .search-style-lien, .search-vide-bouton, .sp-avatar-bouton, .sp-item-actions button,
+  .sp-action, .ls-bouton, .ts-etapes button, .ts-choix button, .ts-voie button, .ts-suivant, .ts-jouer,
+  .bil-compteur button, .bil-bouton, .bil-bouton-discret, .bil-onglets button, .em-onglet, .em-cat,
+  .pf-onglet, .st-periode-choix, .fs-principal, .fs-secondaire, .an-envoyer, .aj-principal, .mav-envoyer,
+  .hm-retour, .hm-zoom-reset, .lecture-suite-bouton, .tr-lien, .mq-vue) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: var(--bt-haut);
+  padding-block: 0;
+  padding-inline: 14px;
+  border: 1px solid var(--st-bord);
+  border-radius: var(--rayon-carte);
+  background: var(--bt-fond);
+  box-shadow: none;
+  color: var(--bt-encre);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  filter: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+:root[data-theme='retro'] body :is(button, a) [hidden],
+:root[data-theme='retro'] body :is(button, a)[hidden] {
+  display: none;
+}
+/* LES EXCEPTIONS DOUBLENT :root, pour passer devant la liste ci-dessus sans
+   dependre du plus long de ses selecteurs. Ceux qui ne portent qu'un signe
+   gardent leur largeur : pas de marge. */
+:root:root[data-theme='retro'] body :is(.prop-vote, .hm-retour, .search-back, .ls-bouton, .bil-compteur button) {
+  padding-inline: 0;
+}
+:root:root[data-theme='retro'] body :is(.admin-menu .pf-onglet, .ts-suivant) {
+  justify-content: flex-start;
+}
+/* Au telephone la carte ne montre pas ses raccourcis de region. */
+@media (max-width: 900px) {
+  :root:root[data-theme='retro'] body .lx-vue-monde:not(.lx-chercher-zone) {
+    display: none;
+  }
+}
+/* Leurs rangees : colles comme les cases d'une barre du Studio. */
+:root[data-theme='retro'] :is(
+  .lx-modes, .lx-zones-carte, .news-filtres, .lbg-tri, .lbc-zones, .lb-styles, .cal-vues, .cal-outils, .em-onglets,
+  .bil-onglets, .pv-onglets, .hero-actions, .mq-vues) {
+  gap: 6px;
+}
+:root[data-theme='retro'] :is(.mq-vues, .em-onglets) {
+  border-bottom: 0;
+}
+:root[data-theme='retro'] .mq-vue::after {
+  display: none;
+}
+/* Les petits ronds deviennent des cases aux coins doux. */
+:root[data-theme='retro'] :is(
+  .authb-loupe, .authb-compte, .authb-entrer, .sonaa-burger, .pv-retour, .pv-chercher-bouton, .cal-feuille-fermer,
+  .carte-fermer, .mini-bouton, .mini-pas, .mini-fermer, .mq-fenetre-fermer, .mx-reel-fermer, .loupe-fermer).authb-bouton,
+:root[data-theme='retro'] :is(
+  .pv-retour, .pv-chercher-bouton, .cal-feuille-fermer, .carte-fermer, .mini-bouton, .mini-pas, .mini-fermer,
+  .mq-fenetre-fermer, .mx-reel-fermer, .loupe-fermer, .authb-portrait) {
+  border-radius: var(--rayon-carte);
+}
+/* Son fond s'arrete a 6 px de son bord : les coins se comptent en plus. */
+:root:root[data-theme='retro'] .pv-retour {
+  border-radius: 12px;
+}
+:root[data-theme='retro'] :is(.pv-chercher-bouton, .cal-feuille-fermer, .carte-fermer, .mini-pas, .mini-fermer) {
+  border: 1px solid var(--st-bord);
+  background: var(--bt-fond);
+  color: var(--encre);
+}
+:root[data-theme='retro'] .mini-bouton {
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+
+/* ═══ LES CHAMPS ═══ Un puits sombre au lieu d'un trait sous le mot. */
+:root[data-theme='retro'] body :is(
+  .cal-recherche, .cal-chercher-champ, .cal-date select, .cal-ville, .mav-form input, .mav-form textarea,
+  .cs-recherche, .contrib-champ input, .contrib-champ select, .contrib-champ textarea, .prop-moderation input,
+  .mod-fermeture-ligne input, .an-champ input, .an-champ textarea, .an-champ select, .authb-panneau input,
+  .fs-lien-rangee input, .fs-champ input, .fs-champ select, .fs-champ textarea, .lx-select, .lx-recherche,
+  .lbg-chercher, .lbg-pays, .mq-chercher input, .mx-ecrire textarea, .pv-chercher-champ, .pf-reseau input,
+  .search-input, .sv-champ, .sp-label input, .sp-label textarea, .bil-champs input, .bil-champs textarea,
+  .bil-champs select, .bil-champ input, .bil-champ textarea, .bil-champ select, .rj-style select):not(
+  [type='checkbox'], [type='radio'], [type='range'], [type='color']) {
+  border: 1px solid var(--st-bord);
+  border-radius: var(--rayon-carte);
+  background-color: var(--st-puits);
+  color: var(--encre);
+}
+:root[data-theme='retro'] body :is(.lx-select, .lx-recherche, .lbg-chercher, .lbg-pays, .cal-ville, .sv-champ) {
+  padding-left: 12px;
+}
+:root[data-theme='retro'] body :is(.lx-recherche, .lbg-chercher) {
+  padding-right: 12px;
+}
+:root[data-theme='retro'] body :is(.lx-select, .lbg-pays) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e2ab3b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+}
+:root[data-theme='retro'] body :is(input, select, textarea)::placeholder {
+  color: var(--encre-effacee);
+}
+:root[data-theme='retro'] body :is(input, select, textarea):focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+:root[data-theme='retro'] .lx-selecteurs {
+  gap: 8px;
+}
+
+/* ═══ LA BARRE DU HAUT ═══ La fenetre du Studio, et ses pages en boutons.
+   La page ouverte est allumee, comme Session ou Track. */
+:root[data-theme='retro'] body .sitenav-lien {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: var(--rayon-carte);
+  background: var(--st-bouton);
+  color: var(--encre);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background 120ms ease, color 120ms ease;
+}
+:root[data-theme='retro'] body :is(.entete-site, .pv-tete) .sitenav-lien:not(:hover, [data-current='true'], [aria-current='page']) {
+  background: var(--st-panneau);
+}
+:root[data-theme='retro'] .sitenav-lien::after {
+  display: none;
+}
+:root[data-theme='retro'] body .sitenav-lien:hover {
+  background: var(--st-survol);
+}
+:root[data-theme='retro'] body .sitenav-lien:is([data-current='true'], [aria-current='page']) {
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+@media (max-width: 1179px) {
+  :root[data-theme='retro'] body .sitenav-lien {
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+}
+/* Le nom de la page, coupe a une lettre, ne dit plus rien : son titre est
+   juste dessous. */
+@media (min-width: 900px) and (max-width: 1179px) {
+  :root[data-theme='retro'] .pv-tete-titre {
+    display: none;
+  }
+}
+@media (min-width: 900px) and (max-width: 999px) {
+  :root[data-theme='retro'] body .sitenav-lien {
+    padding: 0 4px;
+  }
+}
+:root[data-theme='retro'] .authb-bouton {
+  --verre-fond: #442c1c;
+  font-weight: 700;
+}
+:root[data-theme='retro'] .authb-bouton:hover {
+  --verre-fond: #6e4c33;
+}
+:root[data-theme='retro'] .choixlangue-bouton[data-actif='true'] {
+  color: var(--accent);
+  text-decoration: none;
+}
+:root[data-theme='retro'] .authb-menu {
+  box-shadow: 0 0 0 1px var(--st-bord);
+}
+
+/* L'ombre que la barre prend en defilant n'a pas cours ici : tout est plat. */
+:root[data-theme='retro'] .entete-site {
+  animation: none;
+}
+
+/* ═══ LE PIED ═══ Il ferme la fenetre comme la barre du bas du Studio. */
+:root[data-theme='retro'] .pied {
+  border-top-color: var(--st-bord);
+  background: var(--st-fenetre);
+  /* Jusqu'aux bords et jusqu'en bas, quelle que soit la colonne qui le
+     porte ; la decoupe garde l'ombre hors du contenu. */
+  box-shadow: 0 0 0 100vmax var(--st-fenetre);
+  clip-path: inset(0 -100vmax -100vmax);
+}
+
+/* ═══ L'ACCUEIL ═══ Un panneau plein a gauche, les pochettes a droite comme
+   une grille de clips : plus aucun voile en degrade entre les deux. */
+:root[data-theme='retro'] .ac {
+  --ac-grand-titre: clamp(1.9rem, 3.8vw, 3rem);
+}
+:root[data-theme='retro'] .ac-titre {
+  font-size: clamp(2.6rem, min(5.6vw, 9vh), 4.75rem);
+}
+:root[data-theme='retro'] .ac-ligne {
+  padding-top: 0;
+  margin-top: 0;
+  padding-bottom: 0.12em;
+}
+:root[data-theme='retro'] .ac-hero {
+  min-height: auto;
+  padding-bottom: 72px;
+}
+:root[data-theme='retro'] .ac-mur-cadre {
+  left: 58%;
+  background: var(--st-fenetre);
+}
+:root[data-theme='retro'] .ac-mur {
+  inset: -30% -4px -30% 4px;
+  gap: 4px;
+}
+:root[data-theme='retro'] .ac-mur-bande {
+  gap: 4px;
+}
+:root[data-theme='retro'] .ac-hero-voile {
+  background: none;
+}
+/* Les portes sont les titres de pistes : une couleur chacune, l'encre
+   presque noire dessus, et le triangle d'un clip. */
+:root[data-theme='retro'] .ac-portes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  max-width: min(36rem, calc(58vw - 2 * var(--marge-page)));
+  border: 0;
+}
+:root[data-theme='retro'] .ac-portes > li {
+  border: 0;
+}
+:root[data-theme='retro'] .ac-porte-lien {
+  gap: 2px;
+  padding: 10px 12px 12px;
+  border-radius: 3px;
+  background: var(--cellule, var(--cellule-2));
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .ac-porte-lien::before {
+  width: 9px;
+  height: 10px;
+  margin-bottom: 8px;
+  background: var(--sur-accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: '';
+  counter-increment: none;
+}
+:root[data-theme='retro'] .ac-porte-lien:hover {
+  background: color-mix(in oklab, var(--cellule, var(--cellule-2)) 82%, #fff3d6);
+}
+:root[data-theme='retro'] .ac-porte-lien :is(.ac-porte-nom, .ac-porte-detail) {
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .ac-porte-nom {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+:root[data-theme='retro'] .ac-porte-detail {
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 1) { --cellule: var(--cellule-1); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 2) { --cellule: var(--cellule-2); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 3) { --cellule: var(--cellule-3); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 4) { --cellule: var(--cellule-4); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 5) { --cellule: var(--cellule-5); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 6) { --cellule: var(--cellule-6); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 7) { --cellule: var(--cellule-7); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 8) { --cellule: var(--cellule-8); }
+
+/* Le rang d'une section : le petit numero carre d'une piste. */
+:root[data-theme='retro'] .ac-section-mots::before {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  content: counter(ac-rang);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+:root[data-theme='retro'] .ac-section {
+  padding-top: var(--espace-64);
+}
+:root[data-theme='retro'] .ac-defile {
+  mask-image: none;
+}
+:root[data-theme='retro'] .ac-defile-nom {
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+}
+:root[data-theme='retro'] .ac-defile-rang-2 .ac-defile-nom {
+  color: var(--encre-effacee);
+  -webkit-text-stroke: 0;
+}
+
+/* ═══ LES FAMILLES ET LES STYLES ═══ La pochette nue, et le nom dans une
+   bande de la couleur de la famille : un titre de piste sur son clip. */
+:root[data-theme='retro'] .ac-famille {
+  padding: 0 12px 9px;
+}
+:root[data-theme='retro'] .ac-famille::after {
+  inset: auto 0 0;
+  height: 3.55rem;
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 68%, #b08a5c);
+}
+:root[data-theme='retro'] .ac-famille :is(.ac-famille-nom, .ac-famille-n) {
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .ac-famille-nom {
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+:root[data-theme='retro'] .ac-famille-n {
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+:root[data-theme='retro'] .ac-famille-n::before {
+  display: none;
+}
+:root[data-theme='retro'] .pv-tuile-famille::after {
+  display: none;
+}
+:root[data-theme='retro'] .pv-tuile-famille .pv-tuile-carte {
+  flex: 1 1 auto;
+  align-self: flex-end;
+  padding: 9px 12px 10px;
+  border-radius: 0;
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 68%, #b08a5c);
+}
+:root[data-theme='retro'] .pv-tuile-famille :is(.pv-tuile-nom, .pv-tuile-detail) {
+  color: var(--sur-accent);
+  opacity: 1;
+}
+:root[data-theme='retro'] .pv-tuile-famille .pv-tuile-nom {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+:root[data-theme='retro'] .pv-tuile-famille .pv-tuile-detail {
+  margin-top: 0;
+  font-size: 0.78rem;
+}
+:root[data-theme='retro'] .pv-tuile-famille .pv-tuile-detail::before {
+  display: none;
+}
+:root[data-theme='retro'] .pv-tuile-famille {
+  padding: 0;
+}
+/* Les styles d'une famille : des clips, au plat de sa couleur, serres comme
+   dans la grille de la Session. */
+:root[data-theme='retro'] .pv-grille-genres {
+  gap: 3px;
+  border-bottom: 0;
+}
+:root[data-theme='retro'] .pv-grille-genres .pv-tuile {
+  border-top: 0;
+}
+:root[data-theme='retro'] body .pv-tuile .pv-tuile-detail {
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) {
+  min-height: 84px;
+  padding: 0;
+}
+:root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-carte {
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte, 60)) 68%, #b08a5c);
+}
+:root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) :is(.pv-tuile-nom, .pv-tuile-detail) {
+  color: var(--sur-accent);
+  opacity: 1;
+}
+:root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-nom {
+  font-size: min(1.1rem, calc((100cqi - 24px) / (var(--mot, 8) * 0.62)));
+  line-height: 1.2;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='retro'] .pv-tuile:hover {
+    transform: none;
+  }
+  :root[data-theme='retro'] .pv-tuile-genre:hover .pv-tuile-carte {
+    background: color-mix(in oklab, oklch(0.78 0.13 var(--teinte, 60)) 68%, #cfa978);
+  }
+}
+
+:root[data-theme='retro'] .chrono-genre {
+  z-index: 1;
+  border-color: var(--st-bord);
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--hue)) 68%, #b08a5c);
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .chrono-genre * {
+  color: var(--sur-accent);
+}
+
+/* L'arbre en carres : les memes teintes vieillies, l'encre dessus. */
+:root[data-theme='retro'] .hm-pave {
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--hm-hue, 60)) 68%, #b08a5c);
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .hm-pave-sous {
+  background: color-mix(in oklab, oklch(0.75 0.12 var(--hm-hue, 60)) 68%, #bf9a6b);
+}
+:root[data-theme='retro'] .hm-pave:is(:hover, :focus-visible) {
+  background: color-mix(in oklab, oklch(0.82 0.13 var(--hm-hue, 60)) 68%, #dcb888);
+}
+:root[data-theme='retro'] .hm-nom {
+  font-weight: 700;
+  text-shadow: none;
+}
+
+/* La page d'un artiste : un bandeau plat, son nom sur la fenetre. */
+:root[data-theme='retro'] :is(.mx-artiste-banniere, .mx-profil-banniere:not(.mx-profil-banniere-repli)) {
+  background: var(--st-leve);
+}
+:root[data-theme='retro'] .mx-profil-banniere-repli {
+  background: var(--st-leve);
+}
+:root[data-theme='retro'] .mx-profil-banniere-repli::after {
+  display: none;
+}
+:root[data-theme='retro'] .mx-profil-portrait {
+  background: var(--st-fenetre);
+}
+:root[data-theme='retro'] :is(.mx-profil-mots h1 span, .mx-profil-lieu span) {
+  border-radius: 4px;
+  background: var(--st-fenetre);
+}
+
+/* La fiche d'un style ou d'un label : le texte sur le panneau, les pochettes
+   a cote, sans voile entre les deux des que l'ecran a la place. */
+:root[data-theme='retro'] :is(.pv-mosaique, .lb-fond) {
+  gap: 3px;
+}
+@media (min-width: 900px) {
+  :root[data-theme='retro'] :is(.pv-mosaique, .lb-fond) {
+    left: auto;
+    max-width: 52%;
+    overflow: hidden;
+  }
+  :root[data-theme='retro'] .pv-mosaique-voile,
+  :root[data-theme='retro'] .lb-fond::after {
+    display: none;
+  }
+  :root[data-theme='retro'] :is(.pv-hero-texte, .lb-tete-texte) {
+    max-width: 46%;
+  }
+}
+@media (max-width: 899px) {
+  :root[data-theme='retro'] .pv-mosaique-voile,
+  :root[data-theme='retro'] .lb-fond::after {
+    background: rgb(68 44 28 / 0.84);
+  }
+}
+
+/* Un label sans logo : ses initiales sur un aplat de sa teinte. */
+:root[data-theme='retro'] .lb-logo {
+  box-shadow: none;
+}
+:root[data-theme='retro'] .lb-logo-monogramme {
+  background: color-mix(in oklab, oklch(0.62 0.12 var(--lb-teinte, 40)) 62%, #a07a4e);
+  color: var(--sur-accent);
+}
+
+/* ═══ LE CALENDRIER ET LES CARTES ═══ */
+:root[data-theme='retro'] .cal-gen {
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--gen-teinte)) 68%, #b08a5c);
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .cal-gen[data-neutre='true'] {
+  background: var(--cellule-8);
+}
+:root[data-theme='retro'] .cal-gen .cal-gen-jour {
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .cal-quand-survol {
+  background: var(--st-fenetre);
+  color: var(--encre);
+}
+:root[data-theme='retro'] .cal-feuille {
+  background: var(--st-panneau);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='retro'] :is(.cal-soiree, .news-carte, .news-grand, .news-une):hover {
+    transform: none;
+  }
+}
+:root[data-theme='retro'] :is(.lbg-carte a:hover, .lbg-carte a:focus-visible) .lb-logo {
+  transform: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* ═══ CLUBS ET FESTIVALS ═══ Les trois sortes de lieux gardent chacune leur
+   teinte, prises aux pistes du Studio. */
+:root[data-theme='retro'] .page-lieux {
+  --lx-festival: #e8804f;
+  --lx-salle: #d98e9b;
+  --lx-salle-moyenne: #e8804f;
+  --lx-salle-grande: #d98e9b;
+}
+:root[data-theme='retro'] .lx-rang:not(.est-podium) .lx-rang-num {
+  color: var(--encre-effacee);
+}
+:root[data-theme='retro'] .lx-fiche-carte {
+  background: var(--st-leve);
+}
+:root[data-theme='retro'] .lx-jauge-piste {
+  background: var(--st-puits);
+}
+:root[data-theme='retro'] .lx-jauge-barre {
+  background: var(--st-petrole);
+}
+
+/* Les cartes : le noyer sous les rues, et les commandes en boutons. */
+:root[data-theme='retro'] .lbc-cadre {
+  background: var(--st-fenetre);
+}
+:root[data-theme='retro'] .maplibregl-ctrl-icon {
+  filter: invert(1) sepia(0.4);
+}
+:root[data-theme='retro'] .maplibregl-ctrl-group {
+  border-color: var(--st-bord);
+  background: var(--st-bouton);
+}
+:root[data-theme='retro'] :is(.carte-panneau, .carte-bulle) {
+  background: var(--st-leve);
+}
+
+/* ═══ LE MENU DU TELEPHONE ═══ Ses traits et ses encres sont ecrits en dur
+   dans sa feuille, pour le noir. */
+:root[data-theme='retro'] .sonaa-mmenu {
+  border-top-color: var(--st-bord);
+  background: var(--st-panneau);
+}
+:root[data-theme='retro'] :is(.sonaa-mm-pages, .sonaa-mm-foot) {
+  border-top-color: var(--filet-fort);
+}
+:root[data-theme='retro'] .sonaa-mm-page {
+  min-height: 52px;
+  border-bottom-color: var(--filet-fort);
+  color: var(--encre);
+}
+:root[data-theme='retro'] .sonaa-mm-page[data-active='1'] {
+  color: var(--accent);
+}
+:root[data-theme='retro'] .sonaa-mm-label {
+  font-size: 1.5rem;
+}
+:root[data-theme='retro'] .sonaa-mm-page:not([data-active='1']) :is(.sonaa-mm-num, .sonaa-mm-go) {
+  color: var(--encre-effacee);
+}
+:root[data-theme='retro'] .sonaa-mm-num {
+  align-self: center;
+  margin-top: 0;
+}
+:root[data-theme='retro'] :is(.sonaa-mm-kicker, .sonaa-mm-legal-lien) {
+  color: var(--ink-secondary);
+}
+:root[data-theme='retro'] .sonaa-mm-pill {
+  border: 1px solid var(--st-bord);
+  background: var(--st-bouton);
+  box-shadow: none;
+  color: var(--encre);
+  font-size: 0.86rem;
+}
+:root[data-theme='retro'] .sonaa-mm-pill[data-active='1'] {
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+:root[data-theme='retro'] .sonaa-mm-pill[data-active='1'] .sonaa-mm-pill-icone {
+  color: inherit;
+}
+:root[data-theme='retro'] .sonaa-mm-top .choixlangue {
+  border-color: var(--st-bord);
+  background: var(--st-bouton);
+}
+:root[data-theme='retro'] .sonaa-mm-top .choixlangue-barre {
+  background: var(--filet-fort);
+}
+
+/* La recherche : ses titres de groupe a l'aplomb des lignes. */
+:root[data-theme='retro'] .search-group-title {
+  padding-left: var(--espace-12);
+  font-size: 0.72rem;
+}
+
+/* ═══ LE TELEPHONE ═══ Les pochettes passent derriere le mot d'accueil : un
+   seul voile plat les tient a distance. */
+@media (max-width: 720px) {
+  :root[data-theme='retro'] .ac-mur-cadre {
+    left: 0;
+  }
+  :root[data-theme='retro'] .ac-hero-voile {
+    background: rgb(68 44 28 / 0.9);
+  }
+  :root[data-theme='retro'] .ac-portes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+  :root[data-theme='retro'] .ac-porte-lien {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 12px 12px;
+  }
+  :root[data-theme='retro'] .ac-porte-lien::before {
+    flex: none;
+    margin-bottom: 4px;
+  }
+  :root[data-theme='retro'] .ac-porte-detail {
+    margin-left: 0;
+    text-align: left;
+  }
+}

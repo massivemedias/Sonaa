@@ -22,7 +22,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ExpressionSpecification, GeoJSONSource, LngLatBoundsLike, Map as CarteGL } from 'maplibre-gl';
-import { creerCarte } from './fond-de-carte.ts';
+import { creerCarte, suivreLeTheme, teintesPosees } from './fond-de-carte.ts';
 import { LogoLabel } from './LogoLabel.tsx';
 import { nomDuPays, type EntreeLabel } from '../lib/labels.ts';
 import { lieuxDesLabels, type LieuDeLabels } from '../lib/villes-des-labels.ts';
@@ -59,7 +59,6 @@ const ZOOM_LISTE = 7.5;
 const ZOOM_RETOUR = 5;
 const ZOOM_RETOUR_PAYS = 4;
 const VILLES_EN_TETE = 15;
-const ACCENT = '#ffc503';
 
 /* LE RAYON D'UNE VILLE SUIT SON NOMBRE DE LABELS, par paliers : un label,
    deux, cinq, dix, trente, cent. Le decalage du nom, en em, suit le rayon. */
@@ -175,6 +174,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
         clusterProperties: { total: ['+', ['get', 'n']] },
       });
 
+      const teintes = teintesPosees();
       /* A l'echelle du monde, les villes proches se regroupent : le chiffre
          est la somme de leurs labels. */
       carte.addLayer({
@@ -183,10 +183,10 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
         source: SOURCE_ID,
         filter: ['has', 'point_count'],
         paint: {
-          'circle-color': ACCENT,
+          'circle-color': teintes.accent,
           'circle-radius': ['step', ['get', 'total'], 15, 10, 18, 50, 22, 200, 27],
           'circle-stroke-width': 2,
-          'circle-stroke-color': '#000000',
+          'circle-stroke-color': teintes.bord,
         },
       });
       carte.addLayer({
@@ -201,7 +201,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           'text-allow-overlap': true,
           'text-ignore-placement': true,
         },
-        paint: { 'text-color': '#000000' },
+        paint: { 'text-color': teintes.surAccent },
       });
       carte.addLayer({
         id: 'lbc-villes',
@@ -209,10 +209,10 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
         source: SOURCE_ID,
         filter: ['!', ['has', 'point_count']],
         paint: {
-          'circle-color': ACCENT,
+          'circle-color': teintes.accent,
           'circle-radius': RAYON_VILLE,
           'circle-stroke-width': 2,
-          'circle-stroke-color': '#000000',
+          'circle-stroke-color': teintes.bord,
         },
       });
       carte.addLayer({
@@ -227,7 +227,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           'text-allow-overlap': true,
           'text-ignore-placement': true,
         },
-        paint: { 'text-color': '#000000' },
+        paint: { 'text-color': teintes.surAccent },
       });
       /* Le nom de la ville a cote de son point. Les grandes villes passent
          d'abord quand deux noms se chevauchent. */
@@ -246,10 +246,21 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           'symbol-sort-key': ['*', -1, ['get', 'n']],
         },
         paint: {
-          'text-color': '#e7e7e7',
-          'text-halo-color': '#000000',
+          'text-color': teintes.encre,
+          'text-halo-color': teintes.bord,
           'text-halo-width': 1.5,
         },
+      });
+
+      suivreLeTheme(carte, () => {
+        const neuves = teintesPosees();
+        for (const id of ['lbc-grappes', 'lbc-villes']) {
+          carte?.setPaintProperty(id, 'circle-color', neuves.accent);
+          carte?.setPaintProperty(id, 'circle-stroke-color', neuves.bord);
+          carte?.setPaintProperty(`${id}-n`, 'text-color', neuves.surAccent);
+        }
+        carte?.setPaintProperty('lbc-villes-noms', 'text-color', neuves.encre);
+        carte?.setPaintProperty('lbc-villes-noms', 'text-halo-color', neuves.bord);
       });
 
       carte.on('click', 'lbc-grappes', (ev) => {

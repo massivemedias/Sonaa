@@ -11,11 +11,20 @@
     />
     <meta name="color-scheme" content="dark" />
 
-    <!-- SOMBRE, ET RIEN D'AUTRE, depuis le 1er octobre 2026 : Mika, « enleve
-         le bouton light mode, je veux juste un dark mode ». Il n'y a plus de
-         theme a poser avant la premiere peinture : la feuille de style ne
-         connait plus que le sombre. -->
+    <!-- DEUX THEMES depuis le 25 decembre 2026 : le sombre, qui reste celui de
+         depart et n'a pas besoin d'etre pose, et Retro, les couleurs de Sonaa
+         Studio (src/design/retro.css). Qui a choisi Retro doit le voir des la
+         premiere peinture, donc avant le bundle : meme cle que
+         src/lib/theme.ts. -->
     <meta name="theme-color" content="#000000" />
+    <script>
+      try {
+        if (localStorage.getItem('sonaa-theme') === 'retro') {
+          document.documentElement.dataset.theme = 'retro';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#2b1a0f');
+        }
+      } catch (e) {}
+    </script>
 
     <!-- AUCUNE IMAGE CASSEE NE S'AFFICHE, NULLE PART. Mika, le 30 septembre
          2026 : « je ne veux jamais voir ce genre de chose ». Toute image qui
@@ -68,6 +77,16 @@
       .prerendu img {
         max-width: 100%;
         height: auto;
+      }
+      /* L'ecran de chargement porte ses couleurs en ligne : seul !important
+         passe devant. Les memes valeurs que retro.css. */
+      html[data-theme='retro'],
+      html[data-theme='retro'] #sonaa-splash {
+        background: #442c1c !important;
+        color: #c9ad86 !important;
+      }
+      html[data-theme='retro'] #sonaa-splash div div {
+        background: #e2ab3b !important;
       }
     </style>
 

@@ -605,7 +605,7 @@ body:has(.pwa-bandeau) .pv-corps {
    mes sites » (DESIGN.md, section 10). La couleur de la famille passe dans
    l'annee, sous le nom. */
 .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-detail {
-  color: oklch(0.78 0.12 var(--teinte, 60));
+  color: oklch(0.78 var(--chroma-moyenne) var(--teinte, 60));
 }
 /* UN NOM DE GENRE PASSE A LA LIGNE ENTRE DEUX MOTS, JAMAIS AU MILIEU D'UN
    MOT (Mika, le 19 novembre 2026). Avec Google Sans Flex, plus large que la
@@ -662,7 +662,7 @@ body:has(.pwa-bandeau) .pv-corps {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.5) 58%, rgb(0 0 0 / 0.1) 100%);
+  background: linear-gradient(to top, rgb(var(--noir) / 0.94) 0%, rgb(var(--noir) / 0.5) 58%, rgb(var(--noir) / 0.1) 100%);
 }
 .pv-tuile-famille .pv-tuile-carte {
   justify-content: flex-end;
@@ -694,7 +694,7 @@ body:has(.pwa-bandeau) .pv-corps {
   height: 8px;
   margin-right: var(--espace-8);
   vertical-align: 0.05em;
-  background: oklch(0.72 0.15 var(--teinte));
+  background: oklch(0.72 var(--chroma-vive) var(--teinte));
 }
 .pv-tuile-famille .pv-tuile-detail {
   margin-top: var(--espace-8);
@@ -781,7 +781,7 @@ body:has(.pwa-bandeau) .pv-corps {
      dans la page, pour que la bande n'ait pas de bord dur. */
   background:
     linear-gradient(0deg, var(--fond) 0%, transparent 35%),
-    linear-gradient(90deg, var(--fond) 0%, rgb(0 0 0 / 0.6) 40%, rgb(0 0 0 / 0.2) 100%);
+    linear-gradient(90deg, var(--fond) 0%, rgb(var(--noir) / 0.6) 40%, rgb(var(--noir) / 0.2) 100%);
 }
 
 /* --- Les deux lectures : histoire et fabrication --- */
@@ -1008,7 +1008,7 @@ a.pv-label:focus-visible {
   content: '';
   width: 8px;
   height: 8px;
-  background: oklch(0.72 0.15 var(--pv-hue));
+  background: oklch(0.72 var(--chroma-vive) var(--pv-hue));
 }
 .pv-hero-famille:hover,
 .pv-hero-famille:focus-visible {
@@ -1679,7 +1679,7 @@ a.pv-label:focus-visible {
     color: var(--accent);
   }
   .pv-grille-genres .pv-tuile.pv-tuile-genre:hover .pv-tuile-detail {
-    color: oklch(0.78 0.12 var(--teinte, 60));
+    color: oklch(0.78 var(--chroma-moyenne) var(--teinte, 60));
     opacity: 1;
   }
 }
@@ -1690,5 +1690,5 @@ a.pv-label:focus-visible {
   color: var(--accent);
 }
 .pv-grille-genres .pv-tuile.pv-tuile-genre:focus-visible .pv-tuile-detail {
-  color: oklch(0.78 0.12 var(--teinte, 60));
+  color: oklch(0.78 var(--chroma-moyenne) var(--teinte, 60));
 }

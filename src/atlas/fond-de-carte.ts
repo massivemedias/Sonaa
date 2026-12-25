@@ -15,6 +15,7 @@
 import { Map as CarteGL, NavigationControl, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Point } from '../lib/carte.ts';
+import { ecouterLeTheme, themeEnCours, type Theme } from '../lib/theme.ts';
 import { t } from '../langue/langue.ts';
 
 /* LE DESSIN DES TUILES TOURNE DANS UN WORKER que MapLibre cherche a cote de
@@ -34,39 +35,130 @@ const STYLE = 'https://tiles.openfreemap.org/styles/dark';
    et le vert du style d'origine faisaient la carte de n'importe quel site
    (Mika : « les couleurs, ca fait trop IA »). L'eau est plus sombre que la
    terre, les parcs a peine plus chauds : seuls les lieux portent la couleur. */
-const RETOUCHES: Record<string, Record<string, unknown>> = {
-  background: { 'background-color': '#121212' },
-  water: { 'fill-color': '#050505' },
-  waterway: { 'line-color': '#050505' },
-  landuse_park: { 'fill-color': '#151515' },
-  landcover_wood: { 'fill-color': '#151515' },
-  landuse_residential: { 'fill-color': '#141414' },
-  building: { 'fill-color': '#1b1b1b' },
-  highway_path: { 'line-color': '#2a2a2a' },
-  highway_minor: { 'line-color': '#333333', 'line-opacity': 1 },
-  highway_major_casing: { 'line-color': '#1e1e1e' },
-  highway_major_inner: { 'line-color': '#484848' },
-  highway_major_subtle: { 'line-color': '#484848' },
-  highway_motorway_casing: { 'line-color': '#1e1e1e' },
-  highway_motorway_inner: { 'line-color': '#5a5a5a' },
-  highway_motorway_subtle: { 'line-color': '#5a5a5a' },
-  railway: { 'line-color': '#2c2c2c' },
-  railway_minor: { 'line-color': '#2c2c2c' },
-  railway_transit: { 'line-color': '#2c2c2c' },
-  highway_name_other: { 'text-color': '#999999', 'text-halo-color': '#121212', 'text-halo-width': 1.2 },
-  highway_name_motorway: { 'text-color': '#aaaaaa' },
-  water_name: { 'text-color': '#737373' },
+interface Plan {
+  readonly terre: string;
+  readonly eau: string;
+  readonly parc: string;
+  readonly quartier: string;
+  readonly bati: string;
+  readonly sentier: string;
+  readonly rue: string;
+  readonly bord: string;
+  readonly avenue: string;
+  readonly autoroute: string;
+  readonly rail: string;
+  readonly nomDeRue: string;
+  readonly nomDAutoroute: string;
+  readonly nomDeLEau: string;
+  readonly nomDeLieu: string;
+}
+const PLANS: Record<Theme, Plan> = {
+  sombre: {
+    terre: '#121212',
+    eau: '#050505',
+    parc: '#151515',
+    quartier: '#141414',
+    bati: '#1b1b1b',
+    sentier: '#2a2a2a',
+    rue: '#333333',
+    bord: '#1e1e1e',
+    avenue: '#484848',
+    autoroute: '#5a5a5a',
+    rail: '#2c2c2c',
+    nomDeRue: '#999999',
+    nomDAutoroute: '#aaaaaa',
+    nomDeLEau: '#737373',
+    nomDeLieu: '#c4c4c4',
+  },
+  /* RETRO : le noyer et la creme de Sonaa Studio. */
+  retro: {
+    terre: '#2b1a0f',
+    eau: '#1d1209',
+    parc: '#30200f',
+    quartier: '#2f1d11',
+    bati: '#382315',
+    sentier: '#4a3020',
+    rue: '#573a26',
+    bord: '#1d1209',
+    avenue: '#6e4c33',
+    autoroute: '#8a6344',
+    rail: '#442c1c',
+    nomDeRue: '#c2a57f',
+    nomDAutoroute: '#d2b891',
+    nomDeLEau: '#93754f',
+    nomDeLieu: '#ecd9b3',
+  },
 };
+
+const retouches = (p: Plan): Record<string, Record<string, unknown>> => ({
+  background: { 'background-color': p.terre },
+  water: { 'fill-color': p.eau },
+  waterway: { 'line-color': p.eau },
+  landuse_park: { 'fill-color': p.parc },
+  landcover_wood: { 'fill-color': p.parc },
+  landuse_residential: { 'fill-color': p.quartier },
+  building: { 'fill-color': p.bati },
+  highway_path: { 'line-color': p.sentier },
+  highway_minor: { 'line-color': p.rue, 'line-opacity': 1 },
+  highway_major_casing: { 'line-color': p.bord },
+  highway_major_inner: { 'line-color': p.avenue },
+  highway_major_subtle: { 'line-color': p.avenue },
+  highway_motorway_casing: { 'line-color': p.bord },
+  highway_motorway_inner: { 'line-color': p.autoroute },
+  highway_motorway_subtle: { 'line-color': p.autoroute },
+  railway: { 'line-color': p.rail },
+  railway_minor: { 'line-color': p.rail },
+  railway_transit: { 'line-color': p.rail },
+  highway_name_other: { 'text-color': p.nomDeRue, 'text-halo-color': p.terre, 'text-halo-width': 1.2 },
+  highway_name_motorway: { 'text-color': p.nomDAutoroute },
+  water_name: { 'text-color': p.nomDeLEau },
+});
 const PLACES = /^place_/;
 
+const retoucheDe = (id: string, p: Plan): Record<string, unknown> | null =>
+  retouches(p)[id] ?? (PLACES.test(id) ? { 'text-color': p.nomDeLieu, 'text-halo-color': p.terre } : null);
+
 function retoucher(style: StyleSpecification): StyleSpecification {
+  const plan = PLANS[themeEnCours()];
   return {
     ...style,
     layers: style.layers.map((couche) => {
-      const r = RETOUCHES[couche.id] ?? (PLACES.test(couche.id) ? { 'text-color': '#c4c4c4', 'text-halo-color': '#121212' } : null);
+      const r = retoucheDe(couche.id, plan);
       return r && 'paint' in couche ? ({ ...couche, paint: { ...couche.paint, ...r } } as typeof couche) : couche;
     }),
   };
+}
+
+/* CE QU'ON POSE SUR LE PLAN. MapLibre ne lit pas les variables CSS : les
+   teintes de l'accent, de l'encre et du bord sont donc ecrites ici, une fois
+   par theme, pour toutes les cartes. */
+interface Teintes {
+  readonly accent: string;
+  readonly surAccent: string;
+  readonly bord: string;
+  readonly encre: string;
+  readonly terre: string;
+}
+const TEINTES_POSEES: Record<Theme, Teintes> = {
+  sombre: { accent: '#ffc503', surAccent: '#000000', bord: '#000000', encre: '#e7e7e7', terre: '#121212' },
+  retro: { accent: '#e2ab3b', surAccent: '#080605', bord: '#170d06', encre: '#ecd9b3', terre: '#2b1a0f' },
+};
+export const teintesPosees = (): Teintes => TEINTES_POSEES[themeEnCours()];
+
+/** Rejoue `peindre` a chaque changement de theme, tant que la carte vit. */
+export function suivreLeTheme(m: CarteGL, peindre: () => void): void {
+  const arreter = ecouterLeTheme(peindre);
+  m.once('remove', arreter);
+}
+
+function repeindreLePlan(m: CarteGL): void {
+  const plan = PLANS[themeEnCours()];
+  for (const couche of m.getStyle()?.layers ?? []) {
+    const r = retoucheDe(couche.id, plan);
+    for (const [cle, valeur] of Object.entries(r ?? {})) {
+      m.setPaintProperty(couche.id, cle as 'fill-color', valeur as string);
+    }
+  }
 }
 
 /** [latitude, longitude] devient [longitude, latitude], l'ordre de MapLibre. */
@@ -105,6 +197,7 @@ export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 
     },
   });
   m.setStyle(STYLE, { diff: false, transformStyle: (_avant, apres) => retoucher(apres) });
+  suivreLeTheme(m, () => repeindreLePlan(m));
   m.touchZoomRotate.disableRotation();
   m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   return m;

@@ -40,6 +40,7 @@ import {
 } from '../lib/lecture-set.ts';
 import { peutEcouter } from '../lib/porte-ecoute.ts';
 import { t } from '../langue/langue.ts';
+import { ecouterLeTheme } from '../lib/theme.ts';
 
 /* Barres serrees, comme demande : 2 px de barre, 1 px d'ecart. A 800 barres
    cela fait 2400 px de dessin ideal, ramene a la largeur reelle par le
@@ -97,6 +98,10 @@ export function LecteurSet({ set, compact = false }: Props) {
     const donnees = onde.current;
     const avancee = duree > 0 ? position / duree : 0;
     const survolFrac = survol;
+    const jetons = getComputedStyle(document.documentElement);
+    const accent = jetons.getPropertyValue('--accent').trim();
+    const survolee = jetons.getPropertyValue('--onde-survolee').trim();
+    const aVenir = jetons.getPropertyValue('--onde-a-venir').trim();
 
     for (let i = 0; i < nBarres; i += 1) {
       /* On rechantillonne les 800 valeurs vers le nombre de barres qui tient
@@ -123,15 +128,12 @@ export function LecteurSet({ set, compact = false }: Props) {
       const y = (hauteurCss - h) / 2;
       const frac = (i + 0.5) / nBarres;
 
-      const accent = getComputedStyle(document.documentElement)
-        .getPropertyValue('--accent')
-        .trim();
       ctx.fillStyle =
         frac <= avancee
           ? accent || '#ffc503'
           : survolFrac !== null && frac <= survolFrac
-            ? 'oklch(0.52 0.03 260)'
-            : 'oklch(0.38 0.012 260)';
+            ? survolee
+            : aVenir;
       ctx.fillRect(x, y, LARGEUR_BARRE, h);
     }
   }, [position, duree, survol]);
@@ -145,6 +147,9 @@ export function LecteurSet({ set, compact = false }: Props) {
     window.addEventListener('resize', surRedimension);
     return () => window.removeEventListener('resize', surRedimension);
   }, [dessiner]);
+
+  /* La toile ne suit pas les jetons toute seule : on la repeint. */
+  useEffect(() => ecouterLeTheme(dessiner), [dessiner]);
 
   /* --- Le son ------------------------------------------------------------- */
 

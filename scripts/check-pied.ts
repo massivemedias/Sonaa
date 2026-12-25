@@ -127,6 +127,8 @@ for (const lang of LANGUES) {
     /* La langue rangee a la main : c'est le premier choix que lit langue.ts,
        avant l'adresse et avant le navigateur. */
     await contexte.addInitScript(`localStorage.setItem('sonaa-langue', '${lang}')`);
+    /* `SONAA_THEME=retro` mesure le theme Retro (ADR-133). */
+    if (process.env.SONAA_THEME === 'retro') await contexte.addInitScript(`localStorage.setItem('sonaa-theme', 'retro')`);
     const page = await contexte.newPage();
     await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle' });
     await page.waitForSelector('.pied-liens a', { timeout: 15000 });

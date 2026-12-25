@@ -519,6 +519,11 @@ interface Dictionnaire {
   readonly index: string;
   readonly navigationDuSite: string;
   readonly choixDeLangue: string;
+  readonly choixDuTheme: string;
+  readonly themeSombre: string;
+  readonly themeSombreAide: string;
+  readonly themeRetro: string;
+  readonly themeRetroAide: string;
   readonly villeLibelle: string;
   readonly nGenresSurTotal: (n: number, total: number) => string;
   readonly genresPrincipauxSur: (n: number, total: number) => string;
@@ -1761,6 +1766,11 @@ const FR: Dictionnaire = {
   index: 'Index',
   navigationDuSite: 'Navigation du site',
   choixDeLangue: 'Langue de l’interface',
+  choixDuTheme: 'Thème du site',
+  themeSombre: 'Sombre',
+  themeSombreAide: 'Thème sombre',
+  themeRetro: 'Rétro',
+  themeRetroAide: 'Thème rétro, les couleurs de Sonaa Studio',
   villeLibelle: "Ville",
   nGenresSurTotal: (n, total) => `${n} genre${n > 1 ? 's' : ''} sur ${total}`,
   genresPrincipauxSur: (n, total) => `Genres principaux (${n} sur ${total})`,
@@ -3406,6 +3416,11 @@ const EN: Dictionnaire = {
   index: 'Index',
   navigationDuSite: 'Site navigation',
   choixDeLangue: 'Interface language',
+  choixDuTheme: 'Site theme',
+  themeSombre: 'Dark',
+  themeSombreAide: 'Dark theme',
+  themeRetro: 'Retro',
+  themeRetroAide: 'Retro theme, the colours of Sonaa Studio',
   villeLibelle: "City",
   /* EN ANGLAIS, ZERO PREND LE PLURIEL : « 0 offshoots », la ou le francais
      ecrit « 0 dérivé ». La regle n'est donc pas la meme des deux cotes, et

@@ -526,7 +526,7 @@ a.lb-source {
   inset: 0;
   background:
     linear-gradient(0deg, var(--fond) 0%, transparent 35%),
-    linear-gradient(90deg, var(--fond) 0%, rgb(0 0 0 / 0.72) 45%, rgb(0 0 0 / 0.3) 100%);
+    linear-gradient(90deg, var(--fond) 0%, rgb(var(--noir) / 0.72) 45%, rgb(var(--noir) / 0.3) 100%);
 }
 .lb-fond img {
   flex: none;

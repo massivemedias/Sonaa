@@ -24,6 +24,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
+- **Thème Rétro publié sur `main`** (25 déc 2026, demande de Mika, ADR-133) : un second thème aux
+  couleurs, à la police (Google Sans) et aux boutons du thème Rétro de Sonaa Studio. Le sombre reste
+  celui de départ, inchangé. Choix par deux cases près de FR et EN, en haut du menu sur téléphone.
+  Tout est dans `src/design/retro.css` : un nouveau bouton s'ajoute à sa liste. Avis de Mika attendu.
+
 - **Tutos des sons du dark disco, de l’indie dance et du minimal tech publiés sur `main`** (25 déc 2026, demande de Mika, ADR-132) :
   dans « Produire ce style », un seul bouton pour le cours et le tuto. Kick, batterie, basse, synthés, montés
   étape par étape, à écouter seuls, avec le reste ou tous ensemble, FR et EN. Un style de plus = un
@@ -493,6 +498,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : thème Rétro, celui de Sonaa Studio, au choix du visiteur à côté du sombre (couleurs, police, boutons, cartes), ADR-133 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : rattrapage demandé par Mika ; liens Bandcamp morts réparés pour cinq labels et sorties vérifiées (18 labels, 74 sorties, travail du 28 nov resté sur sa branche) ; poussé sur `main`.
 - 25 déc 2026, Claude Code : le tuto des sons fondu dans « Produire ce style » (demande de Mika), et la plage de tempo lue aussi dans les cours en anglais ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto des sons du minimal tech (cinq sons, 29 étapes), avec le swing ; poussé sur `main`.

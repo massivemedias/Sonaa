@@ -43,6 +43,10 @@ const PORT = 4188;
    source des soirees refuse l'origine 127.0.0.1 et l'accueil n'a pas de
    cartes ; en ligne, elles sont mesurees avec le reste. */
 const ORIGINE = process.env.SONAA_URL ?? `http://127.0.0.1:${PORT}`;
+/* LE THEME RETRO SUR DEMANDE : `SONAA_THEME=retro` (ADR-133). Sans rien, le
+   sombre, qui est celui de depart. */
+const RETRO = process.env.SONAA_THEME === 'retro';
+const POSER_LE_THEME = `localStorage.setItem('sonaa-theme', '${RETRO ? 'retro' : 'sombre'}')`;
 const LARGEURS = [320, 375, 390, 430, 768, 1024, 1440, 1920] as const;
 const SEUIL_TELEPHONE = 900;
 const ENTETE_H = 56;
@@ -272,6 +276,7 @@ for (const page_ of PAGES) {
       reducedMotion: 'reduce',
     });
     await contexte.addInitScript(`localStorage.setItem('sonaa-langue', '${langue}')`);
+    await contexte.addInitScript(POSER_LE_THEME);
     /* Montreal, pour que l'accueil porte de vraies cartes de soirees : sans
        ville, un navigateur de controle ne voit que l'invitation a en choisir une. */
     await contexte.addInitScript(`localStorage.setItem('sonaa.calendar.city', 'montreal-ca')`);
@@ -304,8 +309,9 @@ for (const page_ of PAGES) {
       if (Math.abs(m.entete.hauteur - ENTETE_H) > 1) erreurs.push(`${ou} : la barre du haut fait ${m.entete.hauteur} px au lieu de ${ENTETE_H}`);
       if (m.entete.haut !== 0) erreurs.push(`${ou} : la barre du haut est a ${m.entete.haut} px du bord`);
       if (m.entete.position !== 'fixed' && m.entete.position !== 'absolute') erreurs.push(`${ou} : la barre du haut n'est pas fixee (${m.entete.position})`);
-      if (!/blur\(24px\)/.test(m.entete.flou)) erreurs.push(`${ou} : la barre du haut n'est pas en verre (${m.entete.flou})`);
-      if (m.entete.alpha >= 1) erreurs.push(`${ou} : la barre du haut est opaque, le verre ne passe pas`);
+      /* Retro est a plat, sans verre, par decision (ADR-133). */
+      if (!RETRO && !/blur\(24px\)/.test(m.entete.flou)) erreurs.push(`${ou} : la barre du haut n'est pas en verre (${m.entete.flou})`);
+      if (!RETRO && m.entete.alpha >= 1) erreurs.push(`${ou} : la barre du haut est opaque, le verre ne passe pas`);
       if (m.premierContenu !== null && m.premierContenu < ENTETE_H) erreurs.push(`${ou} : le contenu commence a ${m.premierContenu} px, sous la barre du haut`);
     }
     if (largeur < SEUIL_TELEPHONE) {
@@ -333,6 +339,7 @@ for (const page_ of PAGES) {
 let repli = '';
 {
   const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 } });
+  await contexte.addInitScript(POSER_LE_THEME);
   const page = await contexte.newPage();
   await page.goto(`${ORIGINE}/`, { waitUntil: 'load', timeout: 30000 });
   await page.waitForSelector('.entete-site', { timeout: 20000 });
@@ -387,6 +394,7 @@ let repli = '';
 let parcours = '';
 {
   const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await contexte.addInitScript(POSER_LE_THEME);
   const page = await contexte.newPage();
   await page.goto(`${ORIGINE}/#/news`, { waitUntil: 'load', timeout: 30000 });
   await page.waitForSelector('#sonaa-burger-top', { timeout: 20000 });

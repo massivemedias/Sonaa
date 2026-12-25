@@ -471,6 +471,16 @@
   --piste-5: #9a9a9a;
   --lueur-chaude: none;
   --accent-degrade: var(--accent-jaune);
+
+  /* CE QUE LE THEME RETRO CHANGE ET QUE LES FEUILLES ECRIVAIENT EN DUR : le
+     noir des voiles poses sur les images (un triplet, pour garder l'opacite
+     de chaque voile), et la vivacite des teintes de famille. */
+  --noir: 0 0 0;
+  --chroma-vive: 0.15;
+  --chroma-moyenne: 0.12;
+  /* L'onde d'une mixtape, dessinee sur une toile (LecteurSet.tsx). */
+  --onde-a-venir: oklch(0.38 0.012 260);
+  --onde-survolee: oklch(0.52 0.03 260);
   --verre-fond: rgb(18 18 18 / 0.76);
   --verre-fond-survol: rgb(28 28 28 / 0.86);
   --verre-filet: inset 0 0 0 1px rgb(231 231 231 / 0.1);

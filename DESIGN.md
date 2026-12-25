@@ -71,6 +71,10 @@ des métadonnées de panneau et deviennent la géométrie même de la carte.
 
 ## 3. Palette
 
+Cette charte décrit le thème sombre, celui de départ. Le thème Rétro, aux
+couleurs et aux formes de Sonaa Studio, est décrit par ADR-133 et vit dans
+`src/design/retro.css`.
+
 > **Remplacée le 28 septembre 2026 par [ADR-089](docs/adr/ADR-089-verre-depoli-sur-sable.md),
 > puis le 29 par [ADR-090](docs/adr/ADR-090-granite-sous-le-verre.md).**
 > **Depuis le 30 octobre 2026, [ADR-113](docs/adr/ADR-113-affiches-de-rythme.md) :** les couleurs

@@ -1,0 +1,85 @@
+/* LE CHOIX DU THEME. Deux cases de 18 px, coupees en deux aplats : le fond du
+   theme et sa couleur allumee. Les teintes sont ecrites en clair, parce
+   qu'une case montre SON theme, jamais celui qui est pose. */
+
+.choixtheme {
+  display: inline-flex;
+  align-items: center;
+}
+
+.choixtheme-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  padding: var(--espace-4) 3px;
+  border: 0;
+  background: none;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.choixtheme-case {
+  display: block;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgb(231 231 231 / 0.34);
+  border-radius: 3px;
+  background: linear-gradient(var(--case-fond) 62%, var(--case-allume) 62%);
+}
+.choixtheme-bouton[data-de='sombre'] {
+  --case-fond: #000000;
+  --case-allume: #ffc503;
+}
+.choixtheme-bouton[data-de='retro'] {
+  --case-fond: #6e4c33;
+  --case-allume: #e2ab3b;
+}
+
+/* LE THEME POSE SE VOIT A SON CADRE PLEIN, pas a sa couleur : les deux cases
+   ont deja les leurs. */
+.choixtheme-bouton:hover .choixtheme-case {
+  border-color: var(--ink-primary);
+}
+.choixtheme-bouton[aria-pressed='true'] .choixtheme-case {
+  border-color: var(--ink-primary);
+  outline: 1px solid var(--ink-primary);
+}
+.choixtheme-bouton:focus-visible .choixtheme-case {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choixtheme-mot {
+  display: none;
+}
+
+/* SUR TELEPHONE, IL VIT DANS LE MENU, comme la langue : la barre du haut n'a
+   pas la place. La, il porte ses mots et 44 px sous le doigt. */
+@media (max-width: 899px) {
+  .authb > .choixtheme {
+    display: none;
+  }
+  .choixtheme-bouton {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--espace-8);
+  }
+  .choixtheme-mot {
+    display: inline;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .choixtheme-bouton[aria-pressed='true'] {
+    color: var(--ink-primary);
+  }
+}
+
+/* SUR LA PAGE D'UN STYLE, la barre porte en plus la fleche de retour : entre
+   900 et 1240 px, les deux cases feraient passer le menu sous la loupe. Elles
+   s'y effacent, le choix reste sur toutes les autres pages. */
+@media (min-width: 900px) and (max-width: 1239px) {
+  body:has(.pv-retour) .authb > .choixtheme {
+    display: none;
+  }
+}

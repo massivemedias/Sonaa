@@ -91,8 +91,8 @@
     /* Plus dense jusqu'au bord des portes (ADR-125) : leurs petits libelles
        se posaient sur des pochettes claires a moitie voilees, et « 1 511
        labels » se lisait sur l'etiquette d'un disque. */
-    linear-gradient(to right, rgb(0 0 0 / 0.97) 0%, rgb(0 0 0 / 0.93) 48%, rgb(0 0 0 / 0.55) 70%, rgb(0 0 0 / 0.2) 100%),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.55) 0%, transparent 22%, transparent 60%, var(--fond) 96%);
+    linear-gradient(to right, rgb(var(--noir) / 0.97) 0%, rgb(var(--noir) / 0.93) 48%, rgb(var(--noir) / 0.55) 70%, rgb(var(--noir) / 0.2) 100%),
+    linear-gradient(to bottom, rgb(var(--noir) / 0.55) 0%, transparent 22%, transparent 60%, var(--fond) 96%);
 }
 
 .ac-hero-texte {
@@ -476,14 +476,14 @@ a:hover > .ac-cadre > .cal-gen {
      (ADR-125) : les formes de l'Atlas, pas les points lumineux */
   width: 0.18em;
   height: 0.18em;
-  background: oklch(0.72 0.15 var(--teinte));
+  background: oklch(0.72 var(--chroma-vive) var(--teinte));
 }
 .ac-defile-rang-2 .ac-defile-nom {
   color: transparent;
   -webkit-text-stroke: 1px var(--encre-douce);
 }
 .ac-defile-nom:hover {
-  color: oklch(0.78 0.15 var(--teinte));
+  color: oklch(0.78 var(--chroma-vive) var(--teinte));
   -webkit-text-stroke-color: transparent;
 }
 
@@ -529,7 +529,7 @@ a:hover > .ac-cadre > .cal-gen {
   z-index: -1;
   /* Un voile neutre, sans lavis ni bandeau de couleur en haut (ADR-125) :
      la couleur de la famille passe dans le carre devant le compte. */
-  background: linear-gradient(to top, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.42) 58%, rgb(0 0 0 / 0.1) 100%);
+  background: linear-gradient(to top, rgb(var(--noir) / 0.94) 0%, rgb(var(--noir) / 0.42) 58%, rgb(var(--noir) / 0.1) 100%);
 }
 .ac-famille-n::before {
   content: '';
@@ -538,7 +538,7 @@ a:hover > .ac-cadre > .cal-gen {
   height: 7px;
   margin-right: var(--espace-8);
   vertical-align: 0.05em;
-  background: oklch(0.72 0.15 var(--teinte));
+  background: oklch(0.72 var(--chroma-vive) var(--teinte));
 }
 .ac-famille:hover .ac-famille-image {
   scale: 1.07;
@@ -713,7 +713,7 @@ a:hover > .ac-cadre > .cal-gen {
   }
   .ac-hero-voile {
     background:
-      linear-gradient(to right, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.82) 100%),
+      linear-gradient(to right, rgb(var(--noir) / 0.94) 0%, rgb(var(--noir) / 0.82) 100%),
       linear-gradient(to bottom, transparent 60%, var(--fond) 96%);
   }
   .ac-portes {
