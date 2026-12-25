@@ -375,6 +375,16 @@
   color: var(--sur-accent);
 }
 
+/* Le bouton allume de l'atlas a la couleur du carre des clubs : la puce y
+   prend l'encre, sinon elle disparait. */
+:root[data-theme='retro'] body .lx-mode[aria-pressed='true'] .lx-puce {
+  background: currentcolor;
+}
+:root[data-theme='retro'] body .lx-mode[aria-pressed='true'] .lx-puce-espace {
+  border-color: currentcolor;
+  background: transparent;
+}
+
 /* ═══ LES CHAMPS ═══ Un puits sombre au lieu d'un trait sous le mot. */
 :root[data-theme='retro'] body :is(
   .cal-recherche, .cal-chercher-champ, .cal-date select, .cal-ville, .mav-form input, .mav-form textarea,
@@ -392,6 +402,11 @@
 }
 :root[data-theme='retro'] body :is(.lx-select, .lx-recherche, .lbg-chercher, .lbg-pays, .cal-ville, .sv-champ) {
   padding-left: 12px;
+}
+/* Ceux d'annoncer.css sont a un seul trait dans le sombre, donc sans marge de
+   cote : dans un puits, le mot toucherait le bord. */
+:root[data-theme='retro'] body .an-champ :is(input, textarea, select):not([type='checkbox'], [type='radio']) {
+  padding-inline: 12px;
 }
 :root[data-theme='retro'] body :is(.lx-recherche, .lbg-chercher) {
   padding-right: 12px;

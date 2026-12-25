@@ -37,7 +37,9 @@ export interface LieuConnu {
 
 /* LES MOTS QUI NE DISENT PAS QUEL LIEU C'EST : « Club Electric Avenue » et
    « Electric Avenue » sont le meme. */
-const MOTS_VIDES = /\b(club|nightclub|night club|discotheque|discothèque|disco bar|bar|the|le|la|les|de|du|des|montreal|montréal|mtl|lounge|salle)\b/gi;
+/* PAS DE \b : pour lui une lettre accentuee n'est pas une lettre, et « ĒLA »
+   perdait son « LA ». Le club de Chicago etait donc la deux fois. */
+const MOTS_VIDES = /(?<![\p{L}\p{N}])(club|nightclub|night club|discotheque|discothèque|disco bar|bar|the|le|la|les|de|du|des|montreal|montréal|mtl|lounge|salle)(?![\p{L}\p{N}])/giu;
 
 /** Le nom sans ses mots vides, aplati. */
 export const cleDeNom = (nom: string): string => {
@@ -67,6 +69,16 @@ export function dejaConnu(lieu: LieuCarte, connus: readonly LieuConnu[]): boolea
     const long = court === cle ? autre : cle;
     return court.length >= 4 && long.includes(court) && distance(lieu, c) < 300;
   });
+}
+
+/** Vrai si le lieu de la carte est un espace a louer de l'atlas
+    (src/data/espaces-a-louer.ts) : meme nom, ou un nom qui commence par le
+    sien (« La Nesra - Studio Evenementiel »), a moins de 1 500 m. Plus strict
+    que dejaConnu expres : Arena Club, dans les murs d'Arena Berlin, et La
+    Carpa, dans le Poble Espanyol, sont d'autres lieux et restent. */
+export function dejaEspace(lieu: LieuConnu, espaces: readonly LieuConnu[]): boolean {
+  const cle = cleDeNom(lieu.nom);
+  return espaces.some((e) => cle.startsWith(cleDeNom(e.nom)) && distance(lieu, e) < 1500);
 }
 
 /** Fusionne Google et OSM (un meme lieu vu deux fois garde la fiche Google),

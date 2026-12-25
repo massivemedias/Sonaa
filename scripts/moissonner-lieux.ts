@@ -21,7 +21,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { TOUS_LIEUX_ET_FESTIVALS, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
-import { dejaConnu, estUnLieu, lieuxGoogle, lieuxOsm, nouveauxLieux, RECHERCHES_GOOGLE, type LieuCarte } from './lib/decouvrir-lieux.ts';
+import { ESPACES_A_LOUER } from '../src/data/espaces-a-louer.ts';
+import { dejaConnu, dejaEspace, estUnLieu, lieuxGoogle, lieuxOsm, nouveauxLieux, RECHERCHES_GOOGLE, type LieuCarte } from './lib/decouvrir-lieux.ts';
 
 const SORTIE = fileURLToPath(new URL('../public/lieux-decouverts.json', import.meta.url));
 const LIRE = process.argv.includes('--lire');
@@ -91,7 +92,7 @@ async function principal(): Promise<void> {
       }
       etat.push(`google ${n}`);
     }
-    const retenus = nouveauxLieux(trouves, TOUS_LIEUX_ET_FESTIVALS).filter((l) => l.source);
+    const retenus = nouveauxLieux(trouves, TOUS_LIEUX_ET_FESTIVALS).filter((l) => l.source && !dejaEspace(l, ESPACES_A_LOUER));
     for (const l of retenus) {
       neufs.push({
         id: `d-${slug(l.nom)}-${v.slug}`,
@@ -119,6 +120,7 @@ async function principal(): Promise<void> {
   for (const l of avant?.lieux ?? []) {
     if (ids.has(l.id) || l.vu < limite || !estUnLieu(l.nom)) continue;
     const carte: LieuCarte = { ...l, site: null, avis: 0 };
+    if (dejaEspace(carte, ESPACES_A_LOUER)) continue;
     if (dejaConnu(carte, TOUS_LIEUX_ET_FESTIVALS) || dejaConnu(carte, lieux.filter((x) => x.villeSlug === l.villeSlug))) continue;
     lieux.push({ ...l, nom: net(l.nom), adresse: l.adresse ? net(l.adresse) : null });
     ids.add(l.id);

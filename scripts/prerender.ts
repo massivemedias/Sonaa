@@ -1339,6 +1339,24 @@ for (const langue of ['fr', 'en'] as const) {
   }
 }
 
+/* ═══ LES DEMOS POUR LES LABELS ═══ (ADR-134) Une vraie adresse pour
+   qu'un lien partage par un artiste ou un label s'ouvre sur elle. Les demos
+   elles-memes ne sont jamais pre-rendues : elles ne se lisent qu'avec un
+   compte. Le radar (/labels/radar/) n'a pas de page : il est prive, et la
+   404 de secours l'ouvre quand meme. */
+ecrire({
+  chemin: '/labels/demos/',
+  hash: '#/labels/demos',
+  titre: 'Envoyer une démo aux labels de musique électronique',
+  description: 'Déposez un morceau, choisissez vingt secondes : les labels vérifiés le trouvent par style et reçoivent votre contact quand ils le retiennent.',
+  corps:
+    `${entete([{ nom: 'Labels', href: '/labels/' }, { nom: 'Démos', href: '/labels/demos/' }])}<h1>Démos pour les labels</h1>` +
+    '<p>Les artistes déposent un morceau et choisissent un extrait de vingt secondes. Les labels vérifiés les trouvent par style, retiennent ce qui leur plaît et reçoivent alors le contact.</p>' +
+    '<h2>Pour les artistes</h2><p>Envoyez votre démo au radar, que tous les labels vérifiés parcourent, ou en privé à un label qui écoute sur SONAA. Vous voyez quand un label l’écoute et quand il la retient.</p>' +
+    '<h2>Pour les labels</h2><p>Chaque compte label est vérifié à la main. Le radar se filtre par style, BPM et tonalité ; retenir une démo débloque le morceau entier et le contact de l’artiste.</p>',
+  jsonld: [filAriane([{ nom: 'Labels', href: '/labels/' }, { nom: 'Démos', href: '/labels/demos/' }])],
+});
+
 /* ═══ LES NEWS, DEPUIS LA MOISSON ═══ Le fichier est refait deux fois par
    jour et le site republie avec : la page change a chaque passe, ce qui est
    exactement ce qu'un moteur aime. */

@@ -2488,17 +2488,6 @@
    "vu": "2026-12-25"
   },
   {
-   "id": "d-the-kromhouthal-amsterdam-nl",
-   "nom": "the Kromhouthal",
-   "villeSlug": "amsterdam-nl",
-   "latitude": 52.38331,
-   "longitude": 4.92045,
-   "adresse": "Gedempt Hamerkanaal 231, 1021 KP Amsterdam, Netherlands",
-   "source": "https://maps.google.com/?cid=1879140498433046471&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-25"
-  },
-  {
    "id": "d-the-location-amsterdam-nl",
    "nom": "The Location",
    "villeSlug": "amsterdam-nl",
@@ -9767,17 +9756,6 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/3298592393",
    "origine": "osm",
-   "vu": "2026-12-25"
-  },
-  {
-   "id": "d-kraftwerk-berlin-berlin-de",
-   "nom": "Kraftwerk Berlin",
-   "villeSlug": "berlin-de",
-   "latitude": 52.51049,
-   "longitude": 13.42023,
-   "adresse": "Köpenicker Str. 70, 10179 Berlin, Germany",
-   "source": "https://maps.google.com/?cid=15041700780318366598&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-25"
   },
   {
@@ -17416,17 +17394,6 @@
   },
   {
    "id": "d-ela-nightclub-chicago-us",
-   "nom": "Ela Nightclub",
-   "villeSlug": "chicago-us",
-   "latitude": 41.89344,
-   "longitude": -87.63508,
-   "adresse": "222 West Ontario Street",
-   "source": "https://www.openstreetmap.org/node/6286203667",
-   "origine": "osm",
-   "vu": "2026-12-25"
-  },
-  {
-   "id": "d-ela-nightclub-chicago-us",
    "nom": "ĒLA Nightclub",
    "villeSlug": "chicago-us",
    "latitude": 41.89341,
@@ -17456,17 +17423,6 @@
    "adresse": "4111 West Armitage Avenue",
    "source": "https://www.openstreetmap.org/node/5718053564",
    "origine": "osm",
-   "vu": "2026-12-25"
-  },
-  {
-   "id": "d-epiphany-center-for-the-arts-chicago-us",
-   "nom": "Epiphany Center for the Arts",
-   "villeSlug": "chicago-us",
-   "latitude": 41.87851,
-   "longitude": -87.66645,
-   "adresse": "201 S Ashland Ave, Chicago, IL 60607, USA",
-   "source": "https://maps.google.com/?cid=1093268040221900434&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-25"
   },
   {
@@ -18412,17 +18368,6 @@
    "longitude": -87.65202,
    "adresse": "3622 S Morgan St, Chicago, IL 60609, USA",
    "source": "https://maps.google.com/?cid=1351960546419838943&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-25"
-  },
-  {
-   "id": "d-morgan-mfg-chicago-us",
-   "nom": "Morgan MFG",
-   "villeSlug": "chicago-us",
-   "latitude": 41.88958,
-   "longitude": -87.65168,
-   "adresse": "401 N Morgan St Ste 100, Chicago, IL 60642, USA",
-   "source": "https://maps.google.com/?cid=11542035437399372811&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-25"
   },
@@ -22497,17 +22442,6 @@
    "vu": "2026-12-25"
   },
   {
-   "id": "d-magazine-london-londres-gb",
-   "nom": "Magazine London",
-   "villeSlug": "londres-gb",
-   "latitude": 51.50115,
-   "longitude": -0.00125,
-   "adresse": "11 Ordnance Crescent",
-   "source": "https://www.openstreetmap.org/way/831703104",
-   "origine": "osm",
-   "vu": "2026-12-25"
-  },
-  {
    "id": "d-maggie-s-club-londres-gb",
    "nom": "Maggie's Club",
    "villeSlug": "londres-gb",
@@ -25387,17 +25321,6 @@
    "adresse": null,
    "source": "https://www.openstreetmap.org/node/13196439621",
    "origine": "osm",
-   "vu": "2026-12-25"
-  },
-  {
-   "id": "d-tobacco-dock-londres-gb",
-   "nom": "Tobacco Dock",
-   "villeSlug": "londres-gb",
-   "latitude": 51.50888,
-   "longitude": -0.0588,
-   "adresse": "Wapping Ln, London E1W 2SF, UK",
-   "source": "https://maps.google.com/?cid=8058738141662772708&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
    "vu": "2026-12-25"
   },
   {
@@ -37237,17 +37160,6 @@
    "vu": "2026-12-25"
   },
   {
-   "id": "d-friche-la-belle-de-mai-marseille-fr",
-   "nom": "Friche la Belle de Mai",
-   "villeSlug": "marseille-fr",
-   "latitude": 43.31017,
-   "longitude": 5.39057,
-   "adresse": "41 Rue Jobin, 13003 Marseille, France",
-   "source": "https://maps.google.com/?cid=7898313606404068234&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-25"
-  },
-  {
    "id": "d-garage-comedy-club-marseille-fr",
    "nom": "GARAGE COMEDY CLUB",
    "villeSlug": "marseille-fr",
@@ -44079,17 +43991,6 @@
    "vu": "2026-12-14"
   },
   {
-   "id": "d-soho-studios-miami-miami-us",
-   "nom": "Soho Studios-Miami",
-   "villeSlug": "miami-us",
-   "latitude": 25.79742,
-   "longitude": -80.19708,
-   "adresse": "2136 Northwest 1st Avenue",
-   "source": "https://www.openstreetmap.org/way/435391266",
-   "origine": "osm",
-   "vu": "2026-12-25"
-  },
-  {
    "id": "d-south-beach-nightclubs-miami-us",
    "nom": "South Beach Nightclubs",
    "villeSlug": "miami-us",
@@ -47738,17 +47639,6 @@
    "longitude": -73.56674,
    "adresse": "1600 Rue Saint-Urbain, Montréal, QC H2X 1Y9, Canada",
    "source": "https://maps.google.com/?cid=9506702165398176748&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-25"
-  },
-  {
-   "id": "d-la-nesra-studio-evenementiel-montreal-ca",
-   "nom": "La Nesra - Studio Événementiel",
-   "villeSlug": "montreal-ca",
-   "latitude": 45.48551,
-   "longitude": -73.56945,
-   "adresse": "2020 Rue William, Montréal, QC H3J 1R9, Canada",
-   "source": "https://maps.google.com/?cid=7332684069481610508&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "origine": "google",
    "vu": "2026-12-25"
   },
@@ -60733,17 +60623,6 @@
    "vu": "2026-12-25"
   },
   {
-   "id": "d-arca-saopaulo-br",
-   "nom": "ARCA",
-   "villeSlug": "saopaulo-br",
-   "latitude": -23.54053,
-   "longitude": -46.73411,
-   "adresse": "Av. Manuel Bandeira, 360 - Vila Leopoldina, São Paulo - SP, 05317-020, Brazil",
-   "source": "https://maps.google.com/?cid=3147512366642602230&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-25"
-  },
-  {
    "id": "d-area-86-bar-rock-bar-com-musica-ao-vivo-saopaulo-br",
    "nom": "Area 86 Bar - Rock bar com música ao vivo",
    "villeSlug": "saopaulo-br",
@@ -69082,28 +68961,6 @@
    "vu": "2026-12-25"
   },
   {
-   "id": "d-warehouse-terrada-b-c-hall-tokyo-jp",
-   "nom": "Warehouse TERRADA B&C HALL",
-   "villeSlug": "tokyo-jp",
-   "latitude": 35.62278,
-   "longitude": 139.74729,
-   "adresse": "2-chōme-1-3 Higashishinagawa, Shinagawa City, Tokyo 140-0002, Japan",
-   "source": "https://maps.google.com/?cid=11332819947924220362&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-25"
-  },
-  {
-   "id": "d-warehouse-terrada-g-building-tokyo-jp",
-   "nom": "Warehouse TERRADA G Building",
-   "villeSlug": "tokyo-jp",
-   "latitude": 35.62107,
-   "longitude": 139.74864,
-   "adresse": "2-chōme-6-10 Higashishinagawa, Shinagawa City, Tokyo 140-0002, Japan",
-   "source": "https://maps.google.com/?cid=14782531412235274302&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-25"
-  },
-  {
    "id": "d-warp-shinjuku-tokyo-jp",
    "nom": "WARP SHINJUKU",
    "villeSlug": "tokyo-jp",
@@ -69828,17 +69685,6 @@
    "source": "https://www.openstreetmap.org/node/13628628260",
    "origine": "osm",
    "vu": "2026-12-25"
-  },
-  {
-   "id": "d-avant-garde-gallery-toronto-ca",
-   "nom": "Avant Garde Gallery",
-   "villeSlug": "toronto-ca",
-   "latitude": 43.69769,
-   "longitude": -79.38964,
-   "adresse": "218 Merton St, Toronto, ON M4S 1A1, Canada",
-   "source": "https://maps.google.com/?cid=10425904676219711801&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "origine": "google",
-   "vu": "2026-12-23"
   },
   {
    "id": "d-baby-s-toronto-ca",

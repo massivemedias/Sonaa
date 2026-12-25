@@ -86,6 +86,15 @@
   border-bottom: var(--rule-width) solid var(--rule-hairline);
   white-space: nowrap;
 }
+/* DES PHRASES ET NON DES CHIFFRES (comptes label et demos) : la preuve peut
+   faire dix lignes, et sans retour elle poussait les gestes hors de l'ecran. */
+.admin-table-texte td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.admin-table-texte audio {
+  max-width: 100%;
+}
 .admin-table th {
   font-family: var(--police-mono);
   font-size: 0.68rem;
