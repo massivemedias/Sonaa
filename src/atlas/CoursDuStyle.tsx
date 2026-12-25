@@ -223,6 +223,8 @@ interface Props {
   readonly genreId: string;
   /** Le tuto du corpus, quand il existe : il remplace les six rubriques. */
   readonly tuto?: readonly { readonly titre: string; readonly texte: string }[];
+  /** Ouvre le tuto de la basse, quand le style en a un. */
+  readonly versLaBasse?: (() => void) | undefined;
 }
 
 /* LES LIENS D'ACHAT D'UN OUTIL, en pilules cote a cote : la boutique
@@ -258,7 +260,7 @@ function AvisAffiliation({ achats }: { achats: readonly LienDAchat[] }) {
   );
 }
 
-export function CoursDuStyle({ genreId, tuto = [] }: Props) {
+export function CoursDuStyle({ genreId, tuto = [], versLaBasse }: Props) {
   const [cours, setCours] = useState<Cours | null | "chargement">("chargement");
   const [motif, setMotif] = useState<readonly PisteDeMotif[] | null>(null);
   useEffect(() => {
@@ -394,6 +396,11 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
             {texte.split("\n\n").map((para, j) => (
               <p key={String(j)}>{para}</p>
             ))}
+            {titre === t.coursBasse && versLaBasse && (
+              <button type="button" className="cours-vers-tuto" onClick={versLaBasse}>
+                {t.tutoBasseLien}
+              </button>
+            )}
           </section>
         ))}
 

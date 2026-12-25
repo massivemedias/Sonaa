@@ -24,6 +24,10 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
+- **Tuto de basse, premier exemple, pas publié** (25 déc 2026, branche `claude/project-thread-s0yszx`,
+  ADR-132) : bouton « Tuto basse » sur la page dark disco, une boucle montée en six étapes à
+  écouter. Attend l'avis de Mika avant `main` et avant les autres styles.
+
 - **Club Electric Avenue et salles découvertes en ligne** (13 déc 2026, un push sur `main` déploie
   seul par `deploy.yml`) : fiche `electric-avenue-montreal` (discothèque rétro, 1476 rue Crescent ;
   capacité 400 estimée). Choix de Mika : « Ajout direct, fiches légères ». `npm run moissonner:lieux`
@@ -477,6 +481,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : tuto de basse du dark disco (six étapes à écouter, notes, spectre mesuré, FR et EN), ADR-132 ; sur la branche `claude/project-thread-s0yszx`, attend l'avis de Mika.
 - 19 déc 2026, Claude Code : SEO emplois, une page par offre publiée sur SONAA (JobPosting), une page par ville avec les offres moissonnées, /emplois/ en anglais ; poussé sur `main`.
 - 19 déc 2026, Claude Code : SEO, pages festivals et clubs (~2 400 adresses), titres et descriptions des labels, Instagram en `sameAs` ; poussé sur `main`.
 - 15 déc 2026, Claude Code : Entrepôts Dominion ajouté à l'atlas, soirées du Ministère moissonnées chaque nuit, découverte des lieux élargie (salles d'événements, salles de concert, bars live, OSM et Google) ; poussé sur `main`.

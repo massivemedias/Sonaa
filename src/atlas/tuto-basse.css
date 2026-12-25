@@ -1,0 +1,332 @@
+/* LE TUTO DE LA BASSE. Voir TutoBasse.tsx.
+
+   Aucune boite : des rangees sur filets, comme le reste du site (ADR-125).
+   Sur ordinateur, les etapes a gauche et les deux dessins a droite, qui
+   restent a l'ecran ; sur telephone, les dessins passent devant. */
+
+.tb {
+  display: grid;
+  gap: var(--espace-32);
+}
+.tb-tete p {
+  max-width: 68ch;
+  margin: var(--espace-16) 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+.tb .tb-aide {
+  margin: var(--espace-8) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+@media (min-width: 1100px) {
+  .tb {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    column-gap: var(--espace-64);
+    align-items: start;
+  }
+  .tb-tete {
+    grid-column: 1 / -1;
+  }
+  .tb-planche {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: 80px;
+  }
+  .tb-texte {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+.tb-planche {
+  display: grid;
+  gap: var(--espace-24);
+  min-width: 0;
+}
+
+/* ═══ LES COMMANDES ═══ */
+.tb-commandes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-12) var(--espace-24);
+}
+.tb-jouer {
+  min-width: 11rem;
+  min-height: 44px;
+  padding: 0 var(--espace-16);
+  border: 0;
+  border-radius: var(--rayon-carte);
+  background: var(--accent);
+  color: var(--sur-accent);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tb-melange {
+  display: inline-flex;
+  gap: var(--espace-16);
+}
+/* Un choix est un mot souligne, jamais une pilule (ADR-125). */
+.tb-melange button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  cursor: pointer;
+}
+.tb-melange button[aria-pressed='true'] {
+  color: var(--ink-primary);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+}
+.tb-melange button:hover {
+  color: var(--ink-primary);
+}
+.tb-erreur {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-primary);
+}
+
+/* ═══ LES NOTES ═══ */
+.tb-partition {
+  display: grid;
+  gap: var(--espace-16);
+}
+.tb-rangee {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  height: 22px;
+}
+.tb-nom {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+.tb-nom::first-letter {
+  text-transform: uppercase;
+}
+.tb-nom small {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+/* LE FOND DIT LES SEIZE PAS : un filet par pas, plus marque sur le temps. */
+.tb-piste {
+  position: relative;
+  height: 100%;
+  border-bottom: 1px solid var(--voile-08);
+  background:
+    repeating-linear-gradient(to right, var(--voile-16) 0 1px, transparent 1px 25%),
+    repeating-linear-gradient(to right, var(--voile-06) 0 1px, transparent 1px 6.25%);
+}
+.tb-temps .tb-nom {
+  font-size: 0.6875rem;
+  color: var(--ink-secondary);
+}
+.tb-temps .tb-piste {
+  background: none;
+}
+.tb-temps .tb-piste span {
+  position: absolute;
+  bottom: 3px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.tb-note,
+.tb-kick {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.tb-kick {
+  width: 6.25%;
+  background: var(--encre-effacee);
+}
+.tb-note[data-joue='true'],
+.tb-kick[data-joue='true'] {
+  background: var(--encre-vive);
+}
+
+/* ═══ LE SPECTRE ═══ */
+.tb-spectre {
+  margin: 0;
+}
+.tb-spectre figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-4) var(--espace-16);
+  margin-bottom: var(--espace-8);
+  font-size: 0.8125rem;
+  color: var(--ink-primary);
+}
+.tb-legende {
+  display: inline-flex;
+  gap: var(--espace-16);
+  color: var(--ink-secondary);
+}
+.tb-legende span::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: var(--accent);
+}
+.tb-legende [data-courbe='kick']::before {
+  height: 10px;
+  background: var(--voile-16);
+}
+.tb-legende [data-courbe='avant']::before {
+  background: var(--encre-effacee);
+}
+.tb-spectre svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tb-spectre text {
+  font-size: 11px;
+  fill: var(--ink-secondary);
+}
+.tb-filet {
+  stroke: var(--voile-08);
+}
+.tb-sol {
+  stroke: var(--voile-34);
+}
+.tb-courbe-kick {
+  fill: var(--voile-16);
+}
+.tb-courbe-basse,
+.tb-courbe-avant {
+  fill: none;
+  stroke-linejoin: round;
+}
+.tb-courbe-basse {
+  stroke: var(--accent);
+  stroke-width: 2;
+  transition: d 200ms ease;
+}
+.tb-courbe-avant {
+  stroke: var(--encre-effacee);
+  stroke-width: 1.25;
+}
+
+/* ═══ LES ETAPES ═══ */
+.tb-texte {
+  min-width: 0;
+  max-width: 68ch;
+}
+.tb-etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tb-etapes > li {
+  padding: var(--espace-24) 0 var(--espace-32);
+  border-top: 1px solid var(--filet);
+}
+.tb h4 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espace-12);
+  margin: 0 0 var(--espace-8);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+.tb h4 span {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.tb-etapes p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+.tb-etapes dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8) var(--espace-24);
+  margin: var(--espace-16) 0;
+}
+.tb-etapes dt {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.tb-etapes dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+.tb-etapes .tb-oreille {
+  color: var(--ink-secondary);
+}
+.tb-oreille strong {
+  color: var(--ink-primary);
+}
+.tb-etapes button {
+  min-height: 44px;
+  margin-top: var(--espace-12);
+  padding: 0 var(--espace-16);
+  border: 1px solid var(--voile-16);
+  border-radius: var(--rayon-carte);
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tb-etapes button:hover {
+  border-color: var(--voile-34);
+}
+.tb-etapes button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+.tb-verifier {
+  padding: var(--espace-24) 0;
+  border-top: 1px solid var(--filet);
+}
+.tb-verifier ul {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+.tb-verifier li + li {
+  margin-top: var(--espace-8);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-courbe-basse {
+    transition: none;
+  }
+}

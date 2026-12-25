@@ -966,6 +966,21 @@ interface Dictionnaire {
   readonly coursMachinesTitre: string;
   readonly coursAutresOutils: string;
   readonly coursEcouterRepere: string;
+  readonly tutoBasse: string;
+  readonly tutoBasseTitre: string;
+  readonly tutoBasseMode: string;
+  readonly tutoBasseLien: string;
+  readonly tutoAvecBatterie: string;
+  readonly tutoBasseSeule: string;
+  readonly tutoEcouterEtape: (n: number) => string;
+  readonly tutoErreur: string;
+  readonly tutoALOreille: string;
+  readonly tutoSpectre: string;
+  readonly tutoSpectreAide: string;
+  readonly tutoCourbeBasse: string;
+  readonly tutoCourbeAvant: string;
+  readonly tutoVerifier: string;
+  readonly tutoProvenance: string;
   readonly instrKick: string;
   readonly instrCaisse: string;
   readonly instrClap: string;
@@ -2180,6 +2195,21 @@ const FR: Dictionnaire = {
   coursMachinesTitre: 'Les machines',
   coursAutresOutils: 'Logiciels et autres outils',
   coursEcouterRepere: 'Écouter',
+  tutoBasse: 'Tuto basse',
+  tutoBasseTitre: 'La basse, pas à pas',
+  tutoBasseMode: 'Lance la boucle, puis passe d’une étape à l’autre : le son change sans s’arrêter. Mets un casque, un téléphone ne joue pas le sub.',
+  tutoBasseLien: 'Construire cette basse pas à pas, avec le son',
+  tutoAvecBatterie: 'Avec la batterie',
+  tutoBasseSeule: 'Basse seule',
+  tutoEcouterEtape: (n) => `Écouter l’étape ${n}`,
+  tutoErreur: 'Le son ne s’est pas chargé. Vérifie ta connexion et réessaie.',
+  tutoALOreille: 'À l’oreille',
+  tutoSpectre: 'Où sonne la basse',
+  tutoSpectreAide: 'Mesuré sur la boucle de l’étape choisie, du plus grave au plus aigu.',
+  tutoCourbeBasse: 'Basse',
+  tutoCourbeAvant: 'Étape d’avant',
+  tutoVerifier: 'Avant de passer à la suite',
+  tutoProvenance: 'Basse fabriquée pour SONAA avec les réglages écrits ici, batterie d’une TR-808.',
   instrKick: 'Kick',
   instrCaisse: 'Caisse claire',
   instrClap: 'Clap',
@@ -3811,6 +3841,21 @@ const EN: Dictionnaire = {
   coursMachinesTitre: 'The machines',
   coursAutresOutils: 'Software and other tools',
   coursEcouterRepere: 'Listen',
+  tutoBasse: 'Bass tutorial',
+  tutoBasseTitre: 'The bass, step by step',
+  tutoBasseMode: 'Start the loop, then move from one step to the next: the sound changes without stopping. Use headphones, a phone does not play the sub.',
+  tutoBasseLien: 'Build this bass step by step, with sound',
+  tutoAvecBatterie: 'With drums',
+  tutoBasseSeule: 'Bass only',
+  tutoEcouterEtape: (n) => `Play step ${n}`,
+  tutoErreur: 'The sound did not load. Check your connection and try again.',
+  tutoALOreille: 'By ear',
+  tutoSpectre: 'Where the bass sits',
+  tutoSpectreAide: 'Measured on the loop of the selected step, from lowest to highest.',
+  tutoCourbeBasse: 'Bass',
+  tutoCourbeAvant: 'Previous step',
+  tutoVerifier: 'Before you move on',
+  tutoProvenance: 'Bass made for SONAA with the settings written here, drums from a TR-808.',
   instrKick: 'Kick',
   instrCaisse: 'Snare',
   instrClap: 'Clap',

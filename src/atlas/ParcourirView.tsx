@@ -48,6 +48,8 @@ import { contributionsActives } from '../lib/config.ts';
 import { aUnCours } from '../lib/cours.ts';
 import { nomDeMachine, useFamilleAnglaise, useTexteAnglais } from '../lib/anglais.ts';
 import { CoursDuStyle } from './CoursDuStyle.tsx';
+import { TutoBasse } from './TutoBasse.tsx';
+import { STYLES_AVEC_TUTO } from '../lib/tuto-basse.ts';
 import { LogoLabel } from './LogoLabel.tsx';
 import { labelsDuStyle, type EntreeLabel } from '../lib/labels.ts';
 import INDEX_LABELS from '../data/labels-index.json';
@@ -713,7 +715,7 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
   /* On revient a l'histoire en changeant de genre : rester sur l'onglet
      fabrication ferait arriver au milieu d'une recette sur un style qu'on
      vient a peine d'ouvrir. */
-  type Panneau = 'aucun' | 'artistes' | 'histoire' | 'cours';
+  type Panneau = 'aucun' | 'artistes' | 'histoire' | 'cours' | 'basse';
   const [panneau, setPanneau] = useState<Panneau>('aucun');
   useEffect(() => setPanneau('aucun'), [genre.id]);
   const bascule = (p: Panneau): void => setPanneau((x) => (x === p ? 'aucun' : p));
@@ -969,6 +971,11 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
             {t.produireCeStyle}
           </button>
         )}
+        {STYLES_AVEC_TUTO.has(genre.id) && (
+          <button className="pv-onglet" role="tab" aria-selected={panneau === 'basse'} onClick={() => bascule('basse')}>
+            {t.tutoBasse}
+          </button>
+        )}
       </div>
       {/* ═══ LES ARTISTES DE CE STYLE ═══
        *
@@ -1040,7 +1047,13 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
           1er octobre 2026 : le tuto (Acid House, Detroit Techno, ecrits
           depuis le livre scanne) remplace le texte du cours, mais garde ses
           schemas, ses machines et ses etapes. Voir CoursDuStyle.tsx. */}
-      {panneau === 'cours' && <CoursDuStyle genreId={genre.id} tuto={tuto} />}
+      {panneau === 'cours' && (
+        <CoursDuStyle genreId={genre.id} tuto={tuto} versLaBasse={STYLES_AVEC_TUTO.has(genre.id) ? () => setPanneau('basse') : undefined} />
+      )}
+
+      {/* LE TUTO DE LA BASSE, une boucle montee en six etapes qu'on ecoute.
+          Voir TutoBasse.tsx et ADR-132. */}
+      {panneau === 'basse' && <TutoBasse genreId={genre.id} />}
 
 
       {motDeLAuteur && (

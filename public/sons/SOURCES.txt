@@ -52,3 +52,9 @@ ligne avec DawDreamer ; ce sont des creations de SONAA, sans echantillon emprunt
   salle-courte, salle-longue (reponses impulsionnelles d'une reverberation zita).
   kick-dur (TR-909 Detroit saturee) et kick-caverne (TR-808 dans une salle zita)
   partent des batteries de la section 1.
+
+3. LES TUTOS DE BASSE (scripts/sons/basses.py, src/data/tutos-basse.json, ADR-132)
+Des boucles de deux mesures, creations de SONAA, sans echantillon emprunte pour la basse :
+  tuto-basse-<style>-etape<N>.wav   la basse a chaque etape du tuto
+  tuto-basse-<style>-batterie.wav   la batterie qui l'accompagne ; pour darkdisco,
+                                    les tr808-*.wav de la section 1.

@@ -478,3 +478,20 @@
   font-size: 0.6875rem;
   line-height: 1.5;
 }
+
+/* ═══ LE LIEN VERS LE TUTO DE LA BASSE ═══ sous la rubrique, quand le style
+   en a un. Voir TutoBasse.tsx. */
+.cours-vers-tuto {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
