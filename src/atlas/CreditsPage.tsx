@@ -131,7 +131,7 @@ export function CreditsPage() {
               <li key={f.id}>
                 <span
                   className="credits-dot"
-                  style={{ background: `oklch(0.72 0.15 ${f.hue})` }}
+                  style={{ '--teinte': f.hue } as React.CSSProperties}
                   aria-hidden="true"
                 />
                 {f.label}

@@ -18,9 +18,9 @@ export type Theme = 'sombre' | 'retro';
 /* La meme cle est ecrite en clair dans index.html. */
 const CLE_THEME = 'sonaa-theme';
 const EVENEMENT_THEME = 'sonaa-theme-change';
-/* La barre du navigateur sur telephone : le noir du site, ou le gris de la
+/* La barre du navigateur sur telephone : le noir du site, ou le brun de la
    barre du haut de Retro. */
-const BARRE: Record<Theme, string> = { sombre: '#000000', retro: '#101010' };
+const BARRE: Record<Theme, string> = { sombre: '#000000', retro: '#150e09' };
 
 export function themeEnCours(): Theme {
   return typeof document !== 'undefined' && document.documentElement.dataset['theme'] === 'retro' ? 'retro' : 'sombre';

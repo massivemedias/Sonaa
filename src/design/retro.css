@@ -8,15 +8,16 @@
  *
  * ═══ D'OU VIENNENT LES VALEURS ═══
  *
- * De deux images que Mika a envoyees le 25 decembre 2026, apres le premier
- * jour de Retro, dont le fond noyer (#442c1c) etait « un peu trop clair, un
- * peu trop brun ».
+ * De Mika, le 25 decembre 2026, en trois fois. Le premier fond, le noyer
+ * #442c1c, etait « un peu trop clair, un peu trop brun ». Le gris #191919 d'une
+ * image envoyee par lui, une fois en place : « non, ca va pas retro, ca doit
+ * etre brun dark et les couleurs que je t'ai donne ».
  *
- * L'une est le fond : #191919, gris neutre. Les autres gris en descendent, la
- * barre plus sombre, ce qui se leve plus clair. L'autre est une palette, ses
- * codes ecrits dessus : jaune #ffc857 (ce qui est allume), petrole #2a9d8f,
- * orange #ff7a00 et blanc casse #f1faee, d'ou sortent les encres. Son bleu
- * nuit #264653, trop sombre pour porter un mot, ne sert qu'a l'eau des cartes.
+ * Donc un brun tres sombre, #211710, aussi sombre que ce gris ; les autres
+ * bruns en descendent, la barre plus sombre, ce qui se leve plus clair. Et sa
+ * palette : jaune #ffc857 (ce qui est allume), petrole #2a9d8f, orange #ff7a00
+ * et blanc casse #f1faee, d'ou sortent les encres. Son bleu nuit #264653, trop
+ * sombre pour porter un mot, ne sert qu'a l'eau des cartes.
  *
  * Sonaa Studio porte les memes (« Retro » dans src/ui/Look.cpp de
  * Sonaa-Studio). Si l'un des deux change, on recopie dans l'autre.
@@ -50,26 +51,27 @@
 
 :root[data-theme='retro'] {
   /* La palette du Studio, sous ses noms a elle. */
-  --st-fenetre: #101010;
-  --st-panneau: #191919;
-  --st-leve: #242424;
-  --st-puits: #0c0c0c;
-  --st-case: #141414;
-  --st-bouton: #2b2b2b;
-  --st-survol: #3a3a3a;
-  --st-bord: #050505;
+  --st-fenetre: #150e09;
+  --st-panneau: #211710;
+  --st-leve: #2e2118;
+  --st-puits: #0f0a06;
+  --st-case: #1a120c;
+  --st-bouton: #382a1f;
+  --st-survol: #4a382a;
+  --st-bord: #080503;
   --st-petrole: #2a9d8f;
   --st-allume-clair: #ffd685;
 
-  /* Les teintes des pistes, toutes lisibles sous une encre presque noire. */
-  --cellule-1: #e0593e;
-  --cellule-2: #ff7a00;
-  --cellule-3: #ffc857;
-  --cellule-4: #8fae62;
-  --cellule-5: #2a9d8f;
-  --cellule-6: #6f93a8;
-  --cellule-7: #d0707c;
-  --cellule-8: #b9c2b4;
+  /* Les cases de l'accueil : les couleurs de la palette, puis leurs melanges
+     deux a deux, lisibles sous une encre presque noire, sauf le bleu nuit. */
+  --cellule-1: #ff7a00;
+  --cellule-2: #ffc857;
+  --cellule-3: #2a9d8f;
+  --cellule-4: #f1faee;
+  --cellule-5: color-mix(in oklab, #ff7a00 50%, #ffc857);
+  --cellule-6: #264653;
+  --cellule-7: color-mix(in oklab, #ffc857 50%, #2a9d8f);
+  --cellule-8: color-mix(in oklab, #264653 20%, #f1faee);
 
   --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   --police-titre: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
@@ -77,24 +79,24 @@
   --chasse-mono: 0px;
   --serrage: 0px;
 
-  --creux: #0c0c0c;
-  --creux-2: #101010;
-  --creux-3: #141414;
-  --fond: #191919;
-  --plaque: #141414;
-  --plaque-2: #191919;
-  --plaque-3: #1f1f1f;
-  --leve: #242424;
-  --leve-2: #242424;
-  --leve-3: #2b2b2b;
-  --leve-4: #333333;
-  --filet-fantome: #212121;
-  --filet-fantome-2: #232323;
-  --filet: #2c2c2c;
-  --filet-2: #2e2e2e;
-  --filet-3: #303030;
-  --filet-fort: #383838;
-  --filet-fort-2: #3c3c3c;
+  --creux: #0f0a06;
+  --creux-2: #150e09;
+  --creux-3: #1a120c;
+  --fond: #211710;
+  --plaque: #1a120c;
+  --plaque-2: #211710;
+  --plaque-3: #281c14;
+  --leve: #2e2118;
+  --leve-2: #2e2118;
+  --leve-3: #382a1f;
+  --leve-4: #3f2f23;
+  --filet-fantome: #2a1e16;
+  --filet-fantome-2: #2d2017;
+  --filet: #382a1f;
+  --filet-2: #392b20;
+  --filet-3: #3a2b20;
+  --filet-fort: #473528;
+  --filet-fort-2: #4d3b2c;
   --encre-effacee: #8b9188;
   --encre-effacee-2: #8f958c;
   --encre-effacee-3: #939990;
@@ -157,25 +159,25 @@
   --voile-86: rgb(230 237 226 / 0.86);
   --voile-92: rgb(230 237 226 / 0.92);
 
-  --rideau-35: rgb(5 5 5 / 0.35);
-  --rideau-45: rgb(5 5 5 / 0.45);
-  --rideau-5: rgb(5 5 5 / 0.5);
-  --rideau-55: rgb(5 5 5 / 0.55);
-  --rideau-6: rgb(5 5 5 / 0.6);
-  --rideau-66: rgb(5 5 5 / 0.66);
-  --rideau-7: rgb(5 5 5 / 0.7);
-  --rideau-72: rgb(5 5 5 / 0.72);
-  --rideau-75: rgb(5 5 5 / 0.75);
-  --rideau-8: rgb(5 5 5 / 0.8);
-  --rideau-85: rgb(5 5 5 / 0.85);
-  --rideau-95: rgb(5 5 5 / 0.95);
+  --rideau-35: rgb(8 5 3 / 0.35);
+  --rideau-45: rgb(8 5 3 / 0.45);
+  --rideau-5: rgb(8 5 3 / 0.5);
+  --rideau-55: rgb(8 5 3 / 0.55);
+  --rideau-6: rgb(8 5 3 / 0.6);
+  --rideau-66: rgb(8 5 3 / 0.66);
+  --rideau-7: rgb(8 5 3 / 0.7);
+  --rideau-72: rgb(8 5 3 / 0.72);
+  --rideau-75: rgb(8 5 3 / 0.75);
+  --rideau-8: rgb(8 5 3 / 0.8);
+  --rideau-85: rgb(8 5 3 / 0.85);
+  --rideau-95: rgb(8 5 3 / 0.95);
 
-  --panneau-88: #242424;
-  --panneau-9: #242424;
-  --panneau-94: #242424;
-  --panneau-96: #242424;
-  --panneau-97: #242424;
-  --panneau-98: #242424;
+  --panneau-88: #2e2118;
+  --panneau-9: #2e2118;
+  --panneau-94: #2e2118;
+  --panneau-96: #2e2118;
+  --panneau-97: #2e2118;
+  --panneau-98: #2e2118;
 
   --ink-secondary: #a8afa5;
 
@@ -184,25 +186,25 @@
   --accent-voile: rgb(255 200 87 / 0.18);
   --accent-jaune: #ffd685;
   --piste-1: #ffc857;
-  --piste-2: #8fae62;
+  --piste-2: #2a9d8f;
   --piste-3: #ff7a00;
-  --piste-4: #2a9d8f;
-  --piste-5: #b9c2b4;
-  --noir: 12 12 12;
+  --piste-4: #95b374;
+  --piste-5: #f1faee;
+  --noir: 15 10 6;
   --chroma-vive: 0.11;
   --chroma-moyenne: 0.085;
-  --onde-a-venir: #4b4e4a;
+  --onde-a-venir: #5e4b3a;
   --onde-survolee: #8b9188;
 
   /* A PLAT : pas de verre, pas de flou, pas d'ombre, pas de grain. Une barre
      est une barre, avec un trait noir au bord, comme dans le Studio. */
-  --verre-fond: #101010;
-  --verre-fond-survol: #3a3a3a;
-  --verre-filet: 0 0 0 1px #050505;
+  --verre-fond: #150e09;
+  --verre-fond-survol: #4a382a;
+  --verre-filet: 0 0 0 1px #080503;
   --verre-flou: none;
-  --verre-opaque: #101010;
-  --ombre-flottante: 0 0 0 1px #050505;
-  --ombre-flottante-haut: 0 0 0 1px #050505;
+  --verre-opaque: #150e09;
+  --ombre-flottante: 0 0 0 1px #080503;
+  --ombre-flottante-haut: 0 0 0 1px #080503;
   --grain: none;
   --grain-opacite: 0;
 
@@ -470,11 +472,11 @@
   }
 }
 :root[data-theme='retro'] .authb-bouton {
-  --verre-fond: #242424;
+  --verre-fond: #2e2118;
   font-weight: 700;
 }
 :root[data-theme='retro'] .authb-bouton:hover {
-  --verre-fond: #3a3a3a;
+  --verre-fond: #4a382a;
 }
 :root[data-theme='retro'] .choixlangue-bouton[data-actif='true'] {
   color: var(--accent);
@@ -580,6 +582,13 @@
 :root[data-theme='retro'] .ac-portes > li:nth-child(8n + 6) { --cellule: var(--cellule-6); }
 :root[data-theme='retro'] .ac-portes > li:nth-child(8n + 7) { --cellule: var(--cellule-7); }
 :root[data-theme='retro'] .ac-portes > li:nth-child(8n + 8) { --cellule: var(--cellule-8); }
+/* Le bleu nuit est le seul a demander une encre claire. */
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 6) :is(.ac-porte-lien, .ac-porte-nom, .ac-porte-detail) {
+  color: var(--encre-vive);
+}
+:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 6) .ac-porte-lien::before {
+  background: var(--encre-vive);
+}
 
 /* Sonaa Studio ferme la grille sur toute sa largeur. */
 :root[data-theme='retro'] .ac-portes > li:nth-child(7) {
@@ -646,6 +655,79 @@
   -webkit-text-stroke: 0;
 }
 
+/* ═══ LA COULEUR D'UNE FAMILLE ═══ Les quatorze familles ont chacune leur
+   teinte dans le corpus, un angle de 0 a 360. Ici cet angle se lit sur une
+   roue qui ne contient que la palette de Mika : orange, jaune, petrole, bleu
+   nuit et blanc casse, et ce qu'il y a entre deux. --clip en sort, pour
+   l'element qui porte l'angle ; tout ce qui montre une famille s'en sert. */
+:root[data-theme='retro'] {
+  --roue-0: color-mix(in oklab, #ff7a00 52%, #f1faee);
+  --roue-38: #ff7a00;
+  --roue-84: #ffc857;
+  --roue-135: color-mix(in oklab, #ffc857 50%, #2a9d8f);
+  --roue-196: #2a9d8f;
+  --roue-245: color-mix(in oklab, #264653 56%, #f1faee);
+  --roue-300: color-mix(in oklab, #264653 18%, #f1faee);
+  --roue-345: color-mix(in oklab, #ff7a00 22%, #f1faee);
+}
+:root[data-theme='retro'] :is(
+  .ac-famille, .ac-defile-nom, .pv-tuile-genre, .pv-hero-famille, .pv-machine, .pv-son, .pv-mot-titre,
+  .pv-resultat-famille, .chrono-genre, .chrono-column-header, .chrono-family-header, .chrono-liste-genre, .chrono-epoque-trait, .chrono-line line, .chrono-graft-dot, .hm-pave, .lb-logo-monogramme, .cal-gen, .index-dot,
+  .search-dot, .search-track-genre, .credits-dot) {
+  --angle: var(--lb-teinte, var(--gen-teinte, var(--hm-hue, var(--graft-hue, var(--hue, var(--teinte, var(--pv-hue, 60)))))));
+  --clip-a: color-mix(in oklab, var(--roue-38) calc(clamp(0, (var(--angle) - 0) / 38, 1) * 100%), var(--roue-0));
+  --clip-b: color-mix(in oklab, var(--roue-84) calc(clamp(0, (var(--angle) - 38) / 46, 1) * 100%), var(--clip-a));
+  --clip-c: color-mix(in oklab, var(--roue-135) calc(clamp(0, (var(--angle) - 84) / 51, 1) * 100%), var(--clip-b));
+  --clip-d: color-mix(in oklab, var(--roue-196) calc(clamp(0, (var(--angle) - 135) / 61, 1) * 100%), var(--clip-c));
+  --clip-e: color-mix(in oklab, var(--roue-245) calc(clamp(0, (var(--angle) - 196) / 49, 1) * 100%), var(--clip-d));
+  --clip-f: color-mix(in oklab, var(--roue-300) calc(clamp(0, (var(--angle) - 245) / 55, 1) * 100%), var(--clip-e));
+  --clip-g: color-mix(in oklab, var(--roue-345) calc(clamp(0, (var(--angle) - 300) / 45, 1) * 100%), var(--clip-f));
+  --clip: color-mix(in oklab, var(--roue-0) calc(clamp(0, (var(--angle) - 345) / 15, 1) * 100%), var(--clip-g));
+}
+/* Un navigateur qui ne calcule pas dans un melange garde une couleur sure. */
+@supports not (color: color-mix(in oklab, red calc(clamp(0, 0.5, 1) * 100%), blue)) {
+  :root[data-theme='retro'] :is(
+    .ac-famille, .ac-defile-nom, .pv-tuile-genre, .pv-hero-famille, .pv-machine, .pv-son, .pv-mot-titre,
+    .pv-resultat-famille, .chrono-genre, .chrono-column-header, .chrono-family-header, .chrono-liste-genre, .chrono-epoque-trait, .chrono-line line, .chrono-graft-dot, .hm-pave, .lb-logo-monogramme, .cal-gen, .index-dot,
+    .search-dot, .search-track-genre, .credits-dot) {
+    --clip: var(--roue-135);
+  }
+}
+:root[data-theme='retro'] :is(.ac-defile-nom i, .index-dot, .search-dot, .credits-dot),
+:root[data-theme='retro'] .pv-hero-famille::before,
+:root[data-theme='retro'] .chrono-family-header::before,
+:root[data-theme='retro'] .chrono-liste-genre[data-mixte='true']::before {
+  background: var(--clip);
+}
+:root[data-theme='retro'] :is(.ac-defile-nom:hover, .search-track-genre) {
+  color: var(--clip);
+}
+:root[data-theme='retro'] .pv-mot-titre {
+  color: color-mix(in oklab, var(--clip) 80%, #f1faee);
+}
+:root[data-theme='retro'] :is(.pv-machine, .pv-resultat-famille) {
+  background: color-mix(in oklab, var(--clip) 18%, transparent);
+  color: color-mix(in oklab, var(--clip) 34%, #f1faee);
+}
+:root[data-theme='retro'] .chrono-column-header {
+  border-bottom-color: var(--clip);
+  background: color-mix(in oklab, var(--clip) 16%, transparent);
+  color: color-mix(in oklab, var(--clip) 60%, #f1faee);
+}
+:root[data-theme='retro'] .chrono-line line {
+  stroke: color-mix(in oklab, var(--clip) 34%, transparent);
+}
+:root[data-theme='retro'] .chrono-graft-dot {
+  border-color: var(--sur-accent);
+  background: var(--clip);
+}
+:root[data-theme='retro'] .chrono-epoque-trait {
+  background: color-mix(in oklab, var(--clip) 50%, transparent);
+}
+:root[data-theme='retro'] .pv-son {
+  border-color: color-mix(in oklab, var(--clip) 36%, transparent);
+}
+
 /* ═══ LES FAMILLES ET LES STYLES ═══ La pochette nue, et le nom dans une
    bande de la couleur de la famille : un titre de piste sur son clip. */
 :root[data-theme='retro'] .ac-famille {
@@ -654,7 +736,7 @@
 :root[data-theme='retro'] .ac-famille::after {
   inset: auto 0 0;
   height: 3.55rem;
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 64%, #a5a18c);
+  background: var(--clip);
 }
 :root[data-theme='retro'] .ac-famille :is(.ac-famille-nom, .ac-famille-n) {
   color: var(--sur-accent);
@@ -678,7 +760,7 @@
   align-self: flex-end;
   padding: 9px 12px 10px;
   border-radius: 0;
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 64%, #a5a18c);
+  background: var(--clip);
 }
 :root[data-theme='retro'] .pv-tuile-famille :is(.pv-tuile-nom, .pv-tuile-detail) {
   color: var(--sur-accent);
@@ -718,7 +800,7 @@
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-carte {
   padding: 10px 12px;
   border-radius: 4px;
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte, 60)) 64%, #a5a18c);
+  background: var(--clip);
 }
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) :is(.pv-tuile-nom, .pv-tuile-detail) {
   color: var(--sur-accent);
@@ -733,30 +815,30 @@
     transform: none;
   }
   :root[data-theme='retro'] .pv-tuile-genre:hover .pv-tuile-carte {
-    background: color-mix(in oklab, oklch(0.78 0.13 var(--teinte, 60)) 64%, #c4c0aa);
+    background: color-mix(in oklab, var(--clip) 78%, #f1faee);
   }
 }
 
 :root[data-theme='retro'] .chrono-genre {
   z-index: 1;
   border-color: var(--st-bord);
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--hue)) 64%, #a5a18c);
+  background: var(--clip);
   color: var(--sur-accent);
 }
 :root[data-theme='retro'] .chrono-genre * {
   color: var(--sur-accent);
 }
 
-/* L'arbre en carres : les memes teintes vieillies, l'encre dessus. */
+/* L'arbre en carres : les memes couleurs, l'encre dessus. */
 :root[data-theme='retro'] .hm-pave {
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--hm-hue, 60)) 64%, #a5a18c);
+  background: var(--clip);
   color: var(--sur-accent);
 }
 :root[data-theme='retro'] .hm-pave-sous {
-  background: color-mix(in oklab, oklch(0.75 0.12 var(--hm-hue, 60)) 64%, #b3af9a);
+  background: color-mix(in oklab, var(--clip) 86%, #f1faee);
 }
 :root[data-theme='retro'] .hm-pave:is(:hover, :focus-visible) {
-  background: color-mix(in oklab, oklch(0.82 0.13 var(--hm-hue, 60)) 64%, #cfcbb6);
+  background: color-mix(in oklab, var(--clip) 62%, #f1faee);
 }
 :root[data-theme='retro'] .hm-nom {
   font-weight: 700;
@@ -803,7 +885,7 @@
 @media (max-width: 899px) {
   :root[data-theme='retro'] .pv-mosaique-voile,
   :root[data-theme='retro'] .lb-fond::after {
-    background: rgb(25 25 25 / 0.84);
+    background: rgb(33 23 16 / 0.84);
   }
 }
 
@@ -812,13 +894,13 @@
   box-shadow: none;
 }
 :root[data-theme='retro'] .lb-logo-monogramme {
-  background: color-mix(in oklab, oklch(0.62 0.12 var(--lb-teinte, 40)) 60%, #8d8a78);
+  background: var(--clip);
   color: var(--sur-accent);
 }
 
 /* ═══ LE CALENDRIER ET LES CARTES ═══ */
 :root[data-theme='retro'] .cal-gen {
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--gen-teinte)) 64%, #a5a18c);
+  background: var(--clip);
   color: var(--sur-accent);
 }
 :root[data-theme='retro'] .cal-gen[data-neutre='true'] {
@@ -845,12 +927,12 @@
 }
 
 /* ═══ CLUBS ET FESTIVALS ═══ Les trois sortes de lieux gardent chacune leur
-   teinte, prises aux pistes du Studio. */
+   teinte, prises a la palette. */
 :root[data-theme='retro'] .page-lieux {
   --lx-festival: #ff7a00;
-  --lx-salle: #d98e9b;
+  --lx-salle: #2a9d8f;
   --lx-salle-moyenne: #ff7a00;
-  --lx-salle-grande: #d98e9b;
+  --lx-salle-grande: #2a9d8f;
 }
 :root[data-theme='retro'] .lx-rang:not(.est-podium) .lx-rang-num {
   color: var(--encre-effacee);
@@ -865,7 +947,7 @@
   background: var(--st-petrole);
 }
 
-/* Les cartes : un gris sous les rues, et les commandes en boutons. */
+/* Les cartes : un brun sous les rues, et les commandes en boutons. */
 :root[data-theme='retro'] .lbc-cadre {
   background: var(--st-fenetre);
 }
@@ -945,7 +1027,7 @@
     left: 0;
   }
   :root[data-theme='retro'] .ac-hero-voile {
-    background: rgb(25 25 25 / 0.9);
+    background: rgb(33 23 16 / 0.9);
   }
   :root[data-theme='retro'] .ac-portes {
     grid-template-columns: repeat(2, minmax(0, 1fr));

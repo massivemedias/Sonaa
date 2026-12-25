@@ -214,6 +214,7 @@
   height: 0.5rem;
   border-radius: 50%;
   display: inline-block;
+  background: oklch(0.72 0.15 var(--teinte));
 }
 
 .credits-foot {

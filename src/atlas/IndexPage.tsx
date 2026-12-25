@@ -56,7 +56,7 @@ export function IndexPage() {
             <li key={mass.id}>
               <details>
                 <summary>
-                  <span className="index-dot" style={{ ['--h' as string]: String(mass.hue) }} />
+                  <span className="index-dot" style={{ ['--teinte' as string]: String(mass.hue) }} />
                   <span className="index-family-name">{mass.label}</span>
                   <span className="index-mono">{genres.length} genres</span>
                 </summary>

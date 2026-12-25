@@ -45,7 +45,8 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   couleurs, à la police (Google Sans) et aux boutons du thème Rétro de Sonaa Studio. Le sombre reste
   celui de départ, inchangé. Choix par deux cases près de FR et EN, en haut du menu sur téléphone.
   Tout est dans `src/design/retro.css` : un nouveau bouton s'ajoute à sa liste. Le même jour, fond
-  refait en gris #191919 et accents pris dans sa palette (« un peu trop clair un peu trop brun »).
+  refait en brun très foncé #211710, et partout les cinq couleurs de sa palette ou leurs mélanges
+  (« ça doit être brun dark et les couleurs que je t'ai donné »).
   Avis de Mika attendu.
 
 - **Tutos des sons du dark disco, de l’indie dance et du minimal tech publiés sur `main`** (25 déc 2026, demande de Mika, ADR-132) :
@@ -547,6 +548,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : Rétro en brun très foncé (#211710, à la place du gris #191919), familles, styles et cases dans la palette de Mika et ses mélanges, ADR-133 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : démos pour les labels (ADR-134) et espaces à louer remis sur le site du jour, essayés et publiés sur `main` ; relevé des cartes sans doublons (13 espaces, ĒLA Nightclub).
 - 25 déc 2026, Claude Code : Rétro plus sombre et sans brun, d'après deux images de Mika (fond #191919, jaune, orange, pétrole, blanc cassé), ADR-133 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : annonce de Sonaa Studio sur l'accueil, captures dans les deux thèmes et les deux langues, téléchargement prêt à allumer, ADR-135 ; poussée sur `main`.

@@ -525,7 +525,7 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
           onMouseEnter={() => setCursor(i)}
           onClick={() => act(item)}
         >
-          <span className="search-dot" style={{ background: `oklch(0.72 0.15 ${item.entry.hue})` }} aria-hidden="true" />
+          <span className="search-dot" style={{ '--teinte': item.entry.hue } as React.CSSProperties} aria-hidden="true" />
           <span className="search-label">{item.entry.label}</span>
           <span className="search-family">{item.entry.familyLabel}</span>
           {item.via && item.via !== item.entry.familyLabel && <span className="search-via">alias {item.via}</span>}
@@ -569,7 +569,7 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
                 role="link"
                 tabIndex={-1}
                 title={`Voir ${j.genreLabel} sur la carte`}
-                style={{ color: `oklch(0.78 0.15 ${j.hue})` }}
+                style={{ '--teinte': j.hue } as React.CSSProperties}
                 onClick={(e) => {
                   e.stopPropagation();
                   onPick(j.familyIndex, j.genreLocal);
