@@ -597,7 +597,7 @@
 }
 
 /* ═══ L'ANNONCE DE SONAA STUDIO ═══ Le site porte ici les couleurs du
-   logiciel : l'aplat est son jaune, l'onglet choisi le noir de sa fenetre.
+   logiciel : l'aplat est son jaune, l'onglet choisi le fond de sa fenetre.
    Les deux rapports se mesurent comme ceux d'annonce-studio.css, en Google
    Sans. */
 :root[data-theme='retro'] .as {

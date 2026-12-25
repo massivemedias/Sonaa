@@ -548,6 +548,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : captures de l'annonce de Sonaa Studio refaites sur la version 0.1.630 (Rétro brun très foncé, nouveau Limbo) ; poussées sur `main`.
 - 25 déc 2026, Claude Code : textes du Rétro en blanc cassé et beiges chauds, les mêmes que dans Sonaa Studio ; poussé sur `main`.
 - 25 déc 2026, Claude Code : Rétro en brun très foncé (#211710, à la place du gris #191919), familles, styles et cases dans la palette de Mika et ses mélanges, ADR-133 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : démos pour les labels (ADR-134) et espaces à louer remis sur le site du jour, essayés et publiés sur `main` ; relevé des cartes sans doublons (13 espaces, ĒLA Nightclub).
