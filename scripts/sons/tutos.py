@@ -209,6 +209,13 @@ def plongeon(n, frappes, pas, r):
     return 10 ** (-r['reduction'] * gain / 20)
 
 
+def instant(debut, pas, r):
+    """Le moment d'un pas, en secondes. Le swing retarde une double croche sur
+    deux : a 50 % elle est droite, a 66 % c'est un triolet."""
+    retard = 2 * r.get('swing', 50) / 100 - 1 if int(debut) % 2 else 0
+    return (debut + retard) * pas
+
+
 # ─── La synthese d'une voix seule ─────────────────────────────────────────
 
 
@@ -219,7 +226,7 @@ def partition(notes, n, pas, r):
     glissement = r.get('glissement', 0)
     tour = [*notes, [notes[0][0] + n / TAUX / pas, *notes[0][1:]]]
     for i, (debut, duree, midi, vel) in enumerate(notes):
-        a, b = round(debut * pas * TAUX), round(tour[i + 1][0] * pas * TAUX)
+        a, b = round(instant(debut, pas, r) * TAUX), round(instant(tour[i + 1][0], pas, r) * TAUX)
         ou = np.arange(a, b) % n
         t = np.arange(b - a) / TAUX
         hauteur = np.full(b - a, float(midi))
@@ -295,11 +302,11 @@ def polyphonie(notes, n, pas, r, onde):
         relache = r.get('relache', 12) / 1000 / 3
         long = int((tenue + relache * 7) * TAUX)
         t = np.arange(long) / TAUX
-        a = round(debut * pas * TAUX)
+        a = round(instant(debut, pas, r) * TAUX)
         enveloppe = np.minimum(1, t / max(r.get('attaque', 3) / 1000, 1e-4))
         if 'declin' in r:
             enveloppe = enveloppe * np.exp(-t / (r['declin'] / 1000 / 3))
-        enveloppe = enveloppe * np.where(t < tenue, 1, np.exp(-(t - tenue) / relache)) * vel / 127
+        enveloppe = enveloppe * np.exp(-np.maximum(t - tenue, 0) / relache) * vel / 127
         enveloppe[-200:] *= np.linspace(1, 0, 200)
         fc = None
         if 'coupure' in r:
@@ -350,7 +357,7 @@ def machine_kick(pistes, r, ctx):
 
 
 # LES COUPS : le fichier, le niveau, la place, l'accord en demi-tons, et s'il va
-# dans la salle. Une TR-808 et une LinnDrum, voir public/sons/SOURCES.txt.
+# dans la salle. TR-808, TR-909, LinnDrum et petits bois, voir public/sons/SOURCES.txt.
 COUPS = {
     'clap': ('tr808-clap', 0.26, 0, 0, True),
     'caisse': ('tr808-snare', 0.26, 0, 0, True),
@@ -366,6 +373,11 @@ COUPS = {
     'charleyLinn': ('lm2-hat', 0.14, 0.2, 0, False),
     'ouvertLinn': ('lm2-openhat', 0.13, 0.2, 0, False),
     'tambourin': ('lm2-tamb', 0.11, -0.25, 0, False),
+    'rim909': ('tr909-rim', 0.28, 0.05, 0, True),
+    'charley909': ('tr909-hat', 0.15, 0.2, 0, False),
+    'tomBas': ('tr808-tom', 0.2, -0.15, -5, True),
+    'clic': ('clic', 0.22, 0.4, 0, False),
+    'bois': ('vcsl-woodblock', 0.2, -0.5, 0, True),
 }
 
 
@@ -385,7 +397,7 @@ def machine_batterie(pistes, r, ctx):
     for p in pistes:
         fichier, niveau, place, accord, en_salle = COUPS[p['voix']]
         son = frappe(fichier, accord)
-        x = sum(en_rond(son * niveau * vel / 127, round(debut * pas * TAUX), n) for debut, vel in p['notes'])
+        x = sum(en_rond(son * niveau * vel / 127, round(instant(debut, pas, r) * TAUX), n) for debut, vel in p['notes'])
         angle = (place + 1) * np.pi / 4
         y = np.stack([x * np.cos(angle), x * np.sin(angle)]) * np.sqrt(2)
         sec += y
@@ -494,7 +506,7 @@ def etape(son, rang, ctx):
     y = MACHINES[son['machine']](motif, r, ctx)
     if 'reduction' in r:
         y = y * plongeon(ctx['n'], ctx['frappes'], ctx['pas'], r)
-    return y
+    return y * 10 ** (son.get('niveau', 0) / 20)
 
 
 BANDES = 30 * 2 ** (np.arange(0, 9 * 8 + 1) / 8)  # de 30 Hz a 15 kHz, huit par octave

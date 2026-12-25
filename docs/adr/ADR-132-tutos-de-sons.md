@@ -1,6 +1,6 @@
 # ADR-132 : les tutos de sons dans les pages de style
 
-Date : 25 décembre 2026. Statut : accepté ; dark disco, puis indie dance.
+Date : 25 décembre 2026. Statut : accepté ; dark disco, indie dance, minimal tech.
 
 ## Pourquoi
 
@@ -19,7 +19,7 @@ il ne les fait pas entendre, et personne n'apprend un filtre en le lisant.
   les sons), chacun au bon endroit du tuto. Rien n'est ajouté à la page tant
   qu'on n'a pas ouvert le tuto (ADR-126).
 - Un style est une boucle de deux mesures. Ses sons se construisent dans
-  l'ordre d'un morceau (kick, batterie, basse, séquence, nappe, lead), chacun
+  l'ordre d'un morceau (kick, batterie, basse, puis ses synthés), chacun
   en cinq ou six étapes. Chaque étape s'écoute seule ou avec les sons d'avant,
   et on passe de l'une à l'autre sans que la boucle s'arrête. Au bout,
   l'ensemble : les sons finis, qu'on coupe et qu'on remet.

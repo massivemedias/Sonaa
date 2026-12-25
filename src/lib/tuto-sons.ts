@@ -53,6 +53,8 @@ export interface SonDeTuto {
   readonly motifs: Readonly<Record<string, Motif>>;
   readonly etapes: readonly EtapeDeSon[];
   readonly verifier: readonly Bilingue[];
+  /** Plus ou moins fort que d'habitude dans ce style, en dB. Pour tutos.py. */
+  readonly niveau?: number;
 }
 
 export interface TutoDeStyle {

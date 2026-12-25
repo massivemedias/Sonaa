@@ -56,6 +56,6 @@ ligne avec DawDreamer ; ce sont des creations de SONAA, sans echantillon emprunt
 3. LES TUTOS DE SONS (scripts/sons/tutos.py, src/data/tutos/<style>.json, ADR-132)
 Des boucles de deux mesures, creations de SONAA, sans echantillon emprunte :
   tutos/<style>/<son>-<N>.mp3   un son du style a l'etape N de son tuto. La
-                                batterie part des tr808-*.wav et des lm2-*.wav
-                                de la section 1,
+                                batterie part des machines de la section 1, et
+                                du clic de la section 2,
                                 tout le reste est synthetise.
