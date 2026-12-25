@@ -349,17 +349,23 @@ def machine_kick(pistes, r, ctx):
     return sum(en_rond(y, round(debut * pas * TAUX), n) for debut, _ in pistes[0]['notes'])
 
 
-# Une TR-808 : le fichier, le niveau, la place, l'accord en demi-tons.
-TR808 = {
-    'clap': ('tr808-clap', 0.26, 0, 0),
-    'caisse': ('tr808-snare', 0.26, 0, 0),
-    'charley': ('tr808-hat', 0.16, 0.15, 0),
-    'ouvert': ('tr808-openhat', 0.13, 0.15, 0),
-    'shaker': ('tr808-maracas', 0.1, -0.3, 0),
-    'rim': ('tr808-rim', 0.16, -0.2, 0),
-    'tomAigu': ('tr808-tom', 0.25, -0.45, 5),
-    'tomMedium': ('tr808-tom', 0.26, 0.1, 0),
-    'tomGrave': ('tr808-tom', 0.27, 0.5, -5),
+# LES COUPS : le fichier, le niveau, la place, l'accord en demi-tons, et s'il va
+# dans la salle. Une TR-808 et une LinnDrum, voir public/sons/SOURCES.txt.
+COUPS = {
+    'clap': ('tr808-clap', 0.26, 0, 0, True),
+    'caisse': ('tr808-snare', 0.26, 0, 0, True),
+    'charley': ('tr808-hat', 0.16, 0.15, 0, False),
+    'ouvert': ('tr808-openhat', 0.13, 0.15, 0, False),
+    'shaker': ('tr808-maracas', 0.1, -0.3, 0, False),
+    'rim': ('tr808-rim', 0.16, -0.2, 0, True),
+    'tomAigu': ('tr808-tom', 0.25, -0.45, 5, True),
+    'tomMedium': ('tr808-tom', 0.26, 0.1, 0, True),
+    'tomGrave': ('tr808-tom', 0.27, 0.5, -5, True),
+    'cloche': ('tr808-cowbell', 0.09, -0.35, 0, False),
+    'caisseLinn': ('lm2-snare', 0.36, 0, 0, True),
+    'charleyLinn': ('lm2-hat', 0.14, 0.2, 0, False),
+    'ouvertLinn': ('lm2-openhat', 0.13, 0.2, 0, False),
+    'tambourin': ('lm2-tamb', 0.11, -0.25, 0, False),
 }
 
 
@@ -377,13 +383,13 @@ def machine_batterie(pistes, r, ctx):
     n, pas = ctx['n'], ctx['pas']
     sec, salle_ = np.zeros((2, n)), np.zeros((2, n))
     for p in pistes:
-        fichier, niveau, place, accord = TR808[p['voix']]
+        fichier, niveau, place, accord, en_salle = COUPS[p['voix']]
         son = frappe(fichier, accord)
         x = sum(en_rond(son * niveau * vel / 127, round(debut * pas * TAUX), n) for debut, vel in p['notes'])
         angle = (place + 1) * np.pi / 4
         y = np.stack([x * np.cos(angle), x * np.sin(angle)]) * np.sqrt(2)
         sec += y
-        if p['voix'].startswith('tom') or p['voix'] in ('clap', 'caisse', 'rim'):
+        if en_salle:
             salle_ += y
     y = sec
     if 'salle' in r:

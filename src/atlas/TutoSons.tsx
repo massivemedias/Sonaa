@@ -187,8 +187,8 @@ function Etapes({ son, etape, actif, choisir, arreter }: { son: SonDeTuto; etape
             </h4>
             <p>{dit(e.geste)}</p>
             <dl>
-              {e.reglages.map((r) => (
-                <div key={r.nom.fr}>
+              {e.reglages.map((r, j) => (
+                <div key={`${r.nom.fr}-${j}`}>
                   <dt>{dit(r.nom)}</dt>
                   <dd>{valeurEcrite(r)}</dd>
                 </div>

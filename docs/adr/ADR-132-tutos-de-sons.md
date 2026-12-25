@@ -1,6 +1,6 @@
 # ADR-132 : les tutos de sons dans les pages de style
 
-Date : 25 décembre 2026. Statut : accepté, premier style : le dark disco.
+Date : 25 décembre 2026. Statut : accepté ; dark disco, puis indie dance.
 
 ## Pourquoi
 

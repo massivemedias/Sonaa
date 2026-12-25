@@ -78,6 +78,7 @@ describe.each(tous)('le tuto des sons de %s', (id, tuto, mesures) => {
       for (const [k, v] of Object.entries(x)) voir(v, `${ou}.${k}`);
     };
     voir(tuto, id);
+    for (const r of tuto.sons.flatMap((s) => s.etapes.flatMap((e) => e.reglages))) if (typeof r.valeur === 'string') trous.push(r.nom.fr);
     expect(trous).toEqual([]);
   });
 });

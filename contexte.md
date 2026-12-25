@@ -24,7 +24,7 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
-- **Tuto des sons du dark disco publié sur `main`** (25 déc 2026, demande de Mika, ADR-132) :
+- **Tutos des sons du dark disco et de l’indie dance publiés sur `main`** (25 déc 2026, demande de Mika, ADR-132) :
   bouton « Tuto sons » sur la page du style. Kick, batterie, basse, séquence, nappe et lead, montés
   étape par étape, à écouter seuls, avec le reste ou tous ensemble, FR et EN. Un style de plus = un
   fichier dans `src/data/tutos/`, puis `scripts/sons/tutos.py`. Les autres styles restent à faire.
@@ -483,6 +483,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : tuto des sons de l’indie dance (six sons, 35 étapes), sur LinnDrum et TR-808 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto de tous les sons du dark disco (six sons, 35 étapes à écouter, l’ensemble), le tuto de basse en fait partie ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto de basse du dark disco (six étapes à écouter, notes, spectre mesuré, FR et EN), ADR-132 ; poussé sur `main`, feu vert de Mika.
 - 19 déc 2026, Claude Code : SEO emplois, une page par offre publiée sur SONAA (JobPosting), une page par ville avec les offres moissonnées, /emplois/ en anglais ; poussé sur `main`.
