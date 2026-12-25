@@ -1,13 +1,13 @@
 {
-  "bpm": 120,
+  "bpm": 118,
   "pas": 32,
   "intro": {
-    "fr": "La boucle de base du dark disco, son par son. Chacun se construit en quelques gestes, avec les réglages de n’importe quel synthé.",
-    "en": "The basic dark disco loop, one sound at a time. Each is built in a few moves, with controls found on any synth."
+    "fr": "Une boucle de dark disco, son par son. Une basse qui roule sur une seule note, une grosse caisse claire des années 80, des synthés sales. Chaque son se construit en quelques gestes, avec les réglages de n’importe quel synthé.",
+    "en": "A dark disco loop, one sound at a time. A bass rolling on a single note, a big eighties snare, dirty synths. Each sound is built in a few moves, with controls found on any synth."
   },
   "ensemble": {
-    "fr": "Les six sons finis tournent ensemble. Coupe-les, remets-les : dans un vrai morceau, ils entrent un par un, toutes les seize ou trente-deux mesures, et c’est ça qui fait la tension.",
-    "en": "The six finished sounds running together. Mute them, bring them back: in a real track they come in one by one, every sixteen or thirty-two bars, and that is where the tension comes from."
+    "fr": "Les six sons finis tournent ensemble. Coupe-les, remets-les : dans un vrai morceau, le kick, la caisse et la basse jouent presque tout le temps, et le reste entre et sort par blocs de huit ou seize mesures.",
+    "en": "The six finished sounds running together. Mute them, bring them back: in a real track the kick, the snare and the bass play almost all the time, and the rest comes and goes in blocks of eight or sixteen bars."
   },
   "sons": [
     {
@@ -15,84 +15,91 @@
       "machine": "kick",
       "nom": {"fr": "Kick", "en": "Kick"},
       "intro": {
-        "fr": "Rond et un peu long, à la façon d’une vieille boîte à rythmes. Une sinusoïde suffit pour le fabriquer.",
-        "en": "Round and slightly long, the way an old drum machine does it. One sine wave is enough to build it."
+        "fr": "Il porte tout le morceau. Il est grave, il tient plus d’un dixième de seconde sans baisser, puis il se coupe net pour laisser passer la basse.",
+        "en": "It carries the whole track. It sits low, holds for more than a tenth of a second without dropping, then cuts off to let the bass through."
       },
       "motifs": {"quatre": [{"voix": "kick", "nom": {"fr": "Kick", "en": "Kick"}, "grille": "9---"}]},
       "etapes": [
         {
           "motif": "quatre",
-          "titre": {"fr": "Pars d’une sinusoïde", "en": "Start from a sine wave"},
+          "titre": {"fr": "Choisis sa note", "en": "Pick its note"},
           "geste": {
-            "fr": "Une seule note, très grave, qui s’éteint. Pose-la sur chaque temps. À 49 Hz elle reste sous le ré de la basse, qui sonne à 73 Hz : les deux ne se marchent pas dessus.",
-            "en": "One very low note that dies away. Put it on every beat. At 49 Hz it stays under the D of the bass, which sits at 73 Hz, so the two do not step on each other."
+            "fr": "Une sinusoïde sur chaque temps, accordée sur la note du morceau. Ici mi, 41 Hz, la corde la plus grave d’une basse.",
+            "en": "A sine wave on every beat, tuned to the note of the track. Here E, 41 Hz, the lowest string on a bass."
           },
-          "ecoute": {
-            "fr": "Un ronflement sans attaque. On le sent, on ne l’entend pas frapper.",
-            "en": "A hum with no attack. You feel it, you do not hear it hit."
-          },
+          "ecoute": {"fr": "Une bosse grave, molle, sans attaque.", "en": "A low, soft bump with no attack."},
           "reglages": [
             {"nom": {"fr": "Onde", "en": "Wave"}, "valeur": {"fr": "sinusoïde", "en": "sine"}},
-            {"cle": "hauteur", "nom": {"fr": "Hauteur", "en": "Pitch"}, "valeur": 49, "unite": "Hz"},
-            {"cle": "declin", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 500, "unite": "ms"}
+            {"cle": "hauteur", "nom": {"fr": "Hauteur", "en": "Pitch"}, "valeur": 41.2, "unite": "Hz"},
+            {"cle": "declin", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 350, "unite": "ms"}
           ]
         },
         {
           "motif": "quatre",
-          "titre": {"fr": "Fais tomber la note", "en": "Make the pitch fall"},
+          "titre": {"fr": "Tiens-la, puis coupe", "en": "Hold it, then cut"},
           "geste": {
-            "fr": "Une enveloppe sur la hauteur : la note part haut et tombe en un éclair. C’est cette chute que l’oreille prend pour un coup. Plus longue, elle miaule. Plus courte, elle claque.",
-            "en": "An envelope on the pitch: the note starts high and drops in a flash. That fall is what the ear takes for a hit. Longer, it meows. Shorter, it clicks."
+            "fr": "Garde le volume au maximum un peu plus de 100 ms, puis ferme vite. Laisse seulement un fil de grave traîner derrière.",
+            "en": "Keep the volume at maximum for a little over 100 ms, then close fast. Leave only a thread of low end trailing behind."
           },
-          "ecoute": {"fr": "Le coup est là.", "en": "There is the punch."},
+          "ecoute": {
+            "fr": "Le kick devient un bloc : il pousse, et le silence d’après s’entend.",
+            "en": "The kick becomes a block: it pushes, and you can hear the silence after it."
+          },
           "reglages": [
-            {"cle": "depart", "nom": {"fr": "Départ", "en": "Start"}, "valeur": 260, "unite": "Hz"},
-            {"cle": "chute", "nom": {"fr": "Chute", "en": "Fall"}, "valeur": 70, "unite": "ms"}
+            {"cle": "tenue", "nom": {"fr": "Tenue", "en": "Hold"}, "valeur": 115, "unite": "ms"},
+            {"cle": "declin", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 96, "unite": "ms"},
+            {"cle": "queue", "nom": {"fr": "Queue", "en": "Tail"}, "valeur": 12, "unite": "%"}
           ]
         },
         {
           "motif": "quatre",
-          "titre": {"fr": "Pose un clic devant", "en": "Put a click in front"},
+          "titre": {"fr": "Fais-la tomber", "en": "Make it drop"},
           "geste": {
-            "fr": "Un souffle de bruit blanc de quelques millisecondes, sans aucun grave. Juste assez pour que le kick se repère derrière les autres sons.",
-            "en": "A few milliseconds of white noise with no low end at all. Just enough to spot the kick behind the other sounds."
+            "fr": "Une enveloppe sur la hauteur : la note part deux octaves plus haut et tombe en moins d’un dixième de seconde.",
+            "en": "An envelope on the pitch: the note starts two octaves up and drops in under a tenth of a second."
           },
-          "ecoute": {"fr": "Le début devient net, le corps ne change pas.", "en": "The front turns crisp, the body does not change."},
+          "ecoute": {"fr": "Le coup apparaît. On entend enfin une peau.", "en": "The hit shows up. You finally hear a skin."},
           "reglages": [
-            {"cle": "clic", "nom": {"fr": "Niveau du clic", "en": "Click level"}, "valeur": 18, "unite": "%"},
-            {"cle": "clicDuree", "nom": {"fr": "Durée", "en": "Length"}, "valeur": 8, "unite": "ms"},
-            {"cle": "clicGrave", "nom": {"fr": "Coupe-bas du clic", "en": "Click high-pass"}, "valeur": 1800, "unite": "Hz"}
+            {"cle": "depart", "nom": {"fr": "Départ", "en": "Start"}, "valeur": 175, "unite": "Hz"},
+            {"cle": "chute", "nom": {"fr": "Chute", "en": "Drop"}, "valeur": 66, "unite": "ms"}
           ]
         },
         {
           "motif": "quatre",
-          "titre": {"fr": "Sature un peu", "en": "Saturate a little"},
+          "titre": {"fr": "Sature-le", "en": "Saturate it"},
           "geste": {
-            "fr": "Une sinusoïde n’a qu’une fréquence, et une petite enceinte ne la joue pas. La saturation lui ajoute des harmoniques plus haut, là où tout le monde entend.",
-            "en": "A sine wave has a single frequency, and a small speaker cannot play it. Saturation adds harmonics higher up, where everyone can hear."
+            "fr": "Pousse l’entrée d’une saturation douce et redescends la sortie d’autant.",
+            "en": "Push the input of a soft saturation and pull the output down by as much."
           },
-          "ecoute": {"fr": "Plus épais, et il existe même sur un téléphone.", "en": "Thicker, and it exists even on a phone."},
-          "reglages": [{"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 9, "unite": "dB"}]
+          "ecoute": {
+            "fr": "Il s’entend aussi sur de petites enceintes, sans être plus fort.",
+            "en": "It now shows up on small speakers too, without being louder."
+          },
+          "reglages": [{"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 7, "unite": "dB"}]
         },
         {
           "motif": "quatre",
-          "titre": {"fr": "Raccourcis-le pour la basse", "en": "Shorten it for the bass"},
+          "titre": {"fr": "Ajoute le claquement", "en": "Add the click"},
           "geste": {
-            "fr": "La basse joue ses notes fortes entre les temps, 250 ms après chaque kick à ce tempo. Le kick doit avoir fini de parler à ce moment-là.",
-            "en": "The bass plays its strong notes between the beats, 250 ms after each kick at this tempo. The kick has to be done talking by then."
+            "fr": "Un bruit blanc très court par-dessus, après la saturation, pour qu’il reste pointu.",
+            "en": "A very short burst of white noise on top, after the saturation, so that it stays sharp."
           },
-          "ecoute": {"fr": "Il laisse un trou après chaque coup. La basse va s’y mettre.", "en": "It leaves a gap after each hit. The bass will sit there."},
-          "reglages": [{"cle": "declin", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 260, "unite": "ms"}]
+          "ecoute": {"fr": "Le kick se détache même quand tout le reste joue.", "en": "The kick stands out even when everything else is playing."},
+          "reglages": [
+            {"cle": "clic", "nom": {"fr": "Claquement", "en": "Click"}, "valeur": 60, "unite": "%"},
+            {"cle": "clicDuree", "nom": {"fr": "Durée", "en": "Length"}, "valeur": 3, "unite": "ms"},
+            {"cle": "clicGrave", "nom": {"fr": "Coupe-bas", "en": "High-pass"}, "valeur": 900, "unite": "Hz"}
+          ]
         }
       ],
       "verifier": [
         {
-          "fr": "Écoute-le très bas. Tu dois encore entendre le clic et le corps.",
-          "en": "Listen at very low volume. You should still hear both the click and the body."
+          "fr": "Entre deux kicks, il doit rester du silence. Si le grave se rejoint, raccourcis la tenue.",
+          "en": "There should be silence between two kicks. If the lows run together, shorten the hold."
         },
         {
-          "fr": "Change sa hauteur d’un demi-ton à la fois contre la basse, et garde celle où le bas reste stable.",
-          "en": "Move its pitch one semitone at a time against the bass, and keep the one where the low end stays steady."
+          "fr": "Mets un accordeur sur le kick : il doit donner la note de la basse.",
+          "en": "Put a tuner on the kick: it should read the same note as the bass."
         }
       ]
     },
@@ -101,578 +108,586 @@
       "machine": "batterie",
       "nom": {"fr": "Batterie", "en": "Drums"},
       "intro": {
-        "fr": "Des sons de TR-808 ou d’un clone, sans swing. Le dark disco avance droit : ce sont les forces et les toms qui font bouger, pas le décalage.",
-        "en": "Sounds from a TR-808 or a clone, with no swing. Dark disco walks straight: velocities and toms make it move, not the shuffle."
+        "fr": "Une seule grosse caisse claire des années 80, sur le 2 et le 4. Tout le reste se fait oublier.",
+        "en": "One big eighties snare on 2 and 4. Everything else stays out of the way."
       },
       "motifs": {
-        "clap": [{"voix": "clap", "nom": {"fr": "Clap", "en": "Clap"}, "grille": "----9-------9---"}],
-        "charleys": [
-          {"voix": "clap", "nom": {"fr": "Clap", "en": "Clap"}, "grille": "----9-------9---"},
-          {"voix": "charley", "nom": {"fr": "Charley", "en": "Hi-hat"}, "grille": "5-8-5---5-8-5---"},
-          {"voix": "ouvert", "nom": {"fr": "Ouvert", "en": "Open hat"}, "grille": "------8-------8-"}
+        "caisse": [{"voix": "couche", "nom": {"fr": "Caisse claire", "en": "Snare"}, "grille": "----9---"}],
+        "couches": [
+          {"voix": "couche", "nom": {"fr": "Caisse claire", "en": "Snare"}, "grille": "----9---"},
+          {"voix": "coucheClap", "nom": {"fr": "Clap", "en": "Clap"}, "grille": "----9---"},
+          {"voix": "coucheCorps", "nom": {"fr": "Corps, 150 Hz", "en": "Body, 150 Hz"}, "grille": "----9---"}
         ],
-        "shaker": [
-          {"voix": "clap", "nom": {"fr": "Clap", "en": "Clap"}, "grille": "----9-------9---"},
-          {"voix": "charley", "nom": {"fr": "Charley", "en": "Hi-hat"}, "grille": "5-8-5---5-8-5---"},
-          {"voix": "ouvert", "nom": {"fr": "Ouvert", "en": "Open hat"}, "grille": "------8-------8-"},
-          {"voix": "shaker", "nom": {"fr": "Shaker", "en": "Shaker"}, "grille": "4363436343634363"}
+        "charleys": [
+          {"voix": "couche", "nom": {"fr": "Caisse claire", "en": "Snare"}, "grille": "----9---"},
+          {"voix": "coucheClap", "nom": {"fr": "Clap", "en": "Clap"}, "grille": "----9---"},
+          {"voix": "coucheCorps", "nom": {"fr": "Corps, 150 Hz", "en": "Body, 150 Hz"}, "grille": "----9---"},
+          {"voix": "charleyCourt", "nom": {"fr": "Charley", "en": "Closed hat"}, "grille": "5896"},
+          {"voix": "ouvertCourt", "nom": {"fr": "Charley ouvert", "en": "Open hat"}, "grille": "--9-"}
         ],
         "toms": [
-          {"voix": "clap", "nom": {"fr": "Clap", "en": "Clap"}, "grille": "----9-------9---"},
-          {"voix": "charley", "nom": {"fr": "Charley", "en": "Hi-hat"}, "grille": "5-8-5---5-8-5---"},
-          {"voix": "ouvert", "nom": {"fr": "Ouvert", "en": "Open hat"}, "grille": "------8-------8-"},
-          {"voix": "shaker", "nom": {"fr": "Shaker", "en": "Shaker"}, "grille": "4363436343634363"},
-          {"voix": "tomAigu", "nom": {"fr": "Tom aigu", "en": "High tom"}, "grille": "----------7-------------7-7-----"},
-          {"voix": "tomMedium", "nom": {"fr": "Tom médium", "en": "Mid tom"}, "grille": "--------------7-------------7---"},
-          {"voix": "tomGrave", "nom": {"fr": "Tom grave", "en": "Low tom"}, "grille": "------------------------------8-"}
+          {"voix": "couche", "nom": {"fr": "Caisse claire", "en": "Snare"}, "grille": "----9---"},
+          {"voix": "coucheClap", "nom": {"fr": "Clap", "en": "Clap"}, "grille": "----9---"},
+          {"voix": "coucheCorps", "nom": {"fr": "Corps, 150 Hz", "en": "Body, 150 Hz"}, "grille": "----9---"},
+          {"voix": "charleyCourt", "nom": {"fr": "Charley", "en": "Closed hat"}, "grille": "5896"},
+          {"voix": "ouvertCourt", "nom": {"fr": "Charley ouvert", "en": "Open hat"}, "grille": "--9-"},
+          {"voix": "tomHaut", "nom": {"fr": "Tom aigu", "en": "High tom"}, "grille": "--------------------------9-----"},
+          {"voix": "tomMilieu", "nom": {"fr": "Tom médium", "en": "Mid tom"}, "grille": "---------------------------9----"},
+          {"voix": "tomSourd", "nom": {"fr": "Tom grave", "en": "Low tom"}, "grille": "------------------------------9-"}
         ]
       },
       "etapes": [
         {
-          "motif": "clap",
-          "titre": {"fr": "Le clap sur le 2 et le 4", "en": "The clap on 2 and 4"},
+          "motif": "caisse",
+          "titre": {"fr": "Pose la caisse claire", "en": "Place the snare"},
           "geste": {
-            "fr": "Un clap sec, seul, sur le deuxième et le quatrième temps. Pas de réverbération pour l’instant : on la mettra une fois, pour tout le monde.",
-            "en": "A dry clap, alone, on the second and fourth beats. No reverb yet: it will go on once, for everyone."
+            "fr": "Une caisse claire de LinnDrum, la boîte à rythmes des années 80, sur le 2 et le 4. Baisse-la de deux demi-tons.",
+            "en": "A snare from a LinnDrum, the eighties drum machine, on 2 and 4. Tune it down by two semitones."
           },
-          "ecoute": {"fr": "Le kick marche, le clap lui répond.", "en": "The kick walks, the clap answers."},
-          "reglages": [{"nom": {"fr": "Vélocité", "en": "Velocity"}, "valeur": 126}]
+          "ecoute": {"fr": "Sec et un peu maigre, c’est normal.", "en": "Dry and a little thin, as expected."},
+          "reglages": [
+            {"nom": {"fr": "Accord", "en": "Tuning"}, "valeur": -2},
+            {"nom": {"fr": "Temps", "en": "Beats"}, "valeur": {"fr": "2 et 4", "en": "2 and 4"}}
+          ]
+        },
+        {
+          "motif": "couches",
+          "titre": {"fr": "Empile trois couches", "en": "Stack three layers"},
+          "geste": {
+            "fr": "Au même instant, ajoute un clap de TR-808 pour la largeur du coup, et une sinusoïde très courte qui tombe à 150 Hz pour le corps. Écoute-les comme un seul son.",
+            "en": "At the same instant, add a TR-808 clap to widen the hit, and a very short sine that drops to 150 Hz for the body. Listen to them as one sound."
+          },
+          "ecoute": {"fr": "La caisse a maintenant un ventre et une peau.", "en": "The snare now has a belly and a skin."},
+          "reglages": [
+            {"nom": {"fr": "Clap", "en": "Clap"}, "valeur": {"fr": "TR-808", "en": "TR-808"}},
+            {"nom": {"fr": "Corps, déclin", "en": "Body, decay"}, "valeur": 150, "unite": "ms"}
+          ]
+        },
+        {
+          "motif": "couches",
+          "titre": {"fr": "Fais-la mordre", "en": "Make it bite"},
+          "geste": {
+            "fr": "Envoie les trois couches dans la même saturation, avec plus d’aigu à l’entrée.",
+            "en": "Send all three layers through the same saturation, with more top going in."
+          },
+          "ecoute": {"fr": "Les couches se collent, le coup crache.", "en": "The layers glue together and the hit spits."},
+          "reglages": [
+            {"cle": "eclat", "nom": {"fr": "Aigu, vers 5 kHz", "en": "Treble, around 5 kHz"}, "valeur": 5, "unite": "dB"},
+            {"cle": "mordant", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 7, "unite": "dB"}
+          ]
+        },
+        {
+          "motif": "couches",
+          "titre": {"fr": "Coupe la réverbe", "en": "Gate the reverb"},
+          "geste": {
+            "fr": "C’est le son des années 80 : une réverbe dense, presque aussi forte que le coup, qu’une porte ferme net au bout de 150 ms.",
+            "en": "This is the eighties sound: a dense reverb, almost as loud as the hit, that a gate slams shut after 150 ms."
+          },
+          "ecoute": {
+            "fr": "La caisse devient énorme, puis plus rien. Elle ne traîne pas sur le kick suivant.",
+            "en": "The snare becomes huge, then nothing. It never spills onto the next kick."
+          },
+          "reglages": [
+            {"cle": "porte", "nom": {"fr": "Porte", "en": "Gate"}, "valeur": 150, "unite": "ms"},
+            {"cle": "porteDose", "nom": {"fr": "Dose", "en": "Amount"}, "valeur": 72, "unite": "%"}
+          ]
         },
         {
           "motif": "charleys",
-          "titre": {"fr": "Les charleys en croches", "en": "Eighth-note hi-hats"},
+          "titre": {"fr": "Glisse les charleys derrière", "en": "Slip the hats behind"},
           "geste": {
-            "fr": "Fermés partout, plus forts entre les temps que dessus. Sur le contretemps du 2 et du 4, remplace le fermé par un ouvert.",
-            "en": "Closed everywhere, louder between the beats than on them. On the offbeat of 2 and 4, swap the closed one for an open one."
+            "fr": "Un charley très court en doubles croches, et un ouvert sur chaque contretemps, coupé à 130 ms. Garde-les bas : dans ce style, l’aigu vient surtout de la caisse et des synthés.",
+            "en": "A very short closed hat in sixteenths, and an open one on every offbeat, cut at 130 ms. Keep them low: in this style the top mostly comes from the snare and the synths."
           },
-          "ecoute": {"fr": "Ça tire vers l’avant sans aller plus vite.", "en": "It pulls forward without going faster."},
+          "ecoute": {"fr": "Ça avance, mais tu ne les remarques que si tu les coupes.", "en": "It moves, but you only notice them when you mute them."},
           "reglages": [
-            {"nom": {"fr": "Sur le temps", "en": "On the beat"}, "valeur": 70},
-            {"nom": {"fr": "Entre les temps", "en": "Between the beats"}, "valeur": 112},
-            {"nom": {"fr": "Ouvert", "en": "Open"}, "valeur": 112}
-          ]
-        },
-        {
-          "motif": "shaker",
-          "titre": {"fr": "Le shaker en doubles croches", "en": "Sixteenth-note shaker"},
-          "geste": {
-            "fr": "Un shaker sur les seize pas, bas dans le mix, d’une force différente à chaque pas. S’il se remarque, il est trop fort.",
-            "en": "A shaker on all sixteen steps, low in the mix, with a different velocity on each step. If you notice it, it is too loud."
-          },
-          "ecoute": {
-            "fr": "Un tapis qui frotte sous les charleys. Coupe-le : il manque.",
-            "en": "A layer that brushes under the hats. Mute it: something is missing."
-          },
-          "reglages": [{"nom": {"fr": "Vélocité", "en": "Velocity"}, "valeur": {"fr": "de 42 à 84", "en": "42 to 84"}}]
-        },
-        {
-          "motif": "toms",
-          "titre": {"fr": "Les toms en fin de mesure", "en": "Toms at the end of the bar"},
-          "geste": {
-            "fr": "C’est la couleur tribale du style. Deux coups dans la première mesure, quatre dans la deuxième, du plus aigu au plus grave, chacun à sa place entre la gauche et la droite.",
-            "en": "This is the tribal color of the style. Two hits in the first bar, four in the second, from highest to lowest, each at its own place between left and right."
-          },
-          "ecoute": {"fr": "La boucle respire sur deux mesures au lieu d’une.", "en": "The loop breathes over two bars instead of one."},
-          "reglages": [
-            {"nom": {"fr": "Tom aigu", "en": "High tom"}, "valeur": {"fr": "+5 demi-tons, à gauche", "en": "+5 semitones, left"}},
-            {"nom": {"fr": "Tom grave", "en": "Low tom"}, "valeur": {"fr": "-5 demi-tons, à droite", "en": "-5 semitones, right"}}
+            {"nom": {"fr": "Charley", "en": "Closed hat"}, "valeur": 60, "unite": "ms"},
+            {"nom": {"fr": "Charley ouvert", "en": "Open hat"}, "valeur": 130, "unite": "ms"}
           ]
         },
         {
           "motif": "toms",
-          "titre": {"fr": "Mets-les dans la même pièce", "en": "Put them in the same room"},
+          "titre": {"fr": "Tourne avec trois toms", "en": "Turn around with three toms"},
           "geste": {
-            "fr": "Une réverbération courte en envoi, pour le clap et les toms seulement. Coupe son grave, sinon elle embourbe la basse.",
-            "en": "One short reverb on a send, for the clap and the toms only. Cut its lows or it will muddy the bass."
+            "fr": "À la fin de la deuxième mesure seulement, trois toms qui descendent, un à droite, un au milieu, un à gauche, dans la même réverbe coupée.",
+            "en": "At the end of the second bar only, three toms going down, one right, one centre, one left, through the same gated reverb."
           },
-          "ecoute": {
-            "fr": "Les sons ne sont plus collés à l’enceinte, ils sont dans un lieu.",
-            "en": "The sounds no longer stick to the speaker, they are somewhere."
-          },
-          "reglages": [
-            {"cle": "salle", "nom": {"fr": "Durée de la réverbération", "en": "Reverb time"}, "valeur": 600, "unite": "ms"},
-            {"cle": "envoi", "nom": {"fr": "Envoi", "en": "Send"}, "valeur": 35, "unite": "%"},
-            {"nom": {"fr": "Coupe-bas de l’envoi", "en": "Send high-pass"}, "valeur": 200, "unite": "Hz"}
-          ]
-        },
-        {
-          "motif": "toms",
-          "titre": {"fr": "Colle et assombris", "en": "Glue it and darken it"},
-          "geste": {
-            "fr": "Tout dans un bus, sans le kick. Une saturation légère rapproche les sons, puis un plateau baisse l’extrême aigu. Un mix de dark disco est mat.",
-            "en": "Everything into one bus, without the kick. A light saturation brings the sounds closer, then a shelf lowers the very top. A dark disco mix is matte."
-          },
-          "ecoute": {"fr": "Un seul instrument au lieu de sept.", "en": "One instrument instead of seven."},
-          "reglages": [
-            {"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 6, "unite": "dB"},
-            {"cle": "aigu", "nom": {"fr": "Plateau aigu", "en": "High shelf"}, "valeur": 9000, "unite": "Hz"},
-            {"cle": "adoucir", "nom": {"fr": "Baisse", "en": "Cut"}, "valeur": 3, "unite": "dB"}
-          ]
+          "ecoute": {"fr": "La boucle a une fin, donc elle a un début.", "en": "The loop has an end, so it has a beginning."},
+          "reglages": [{"nom": {"fr": "Accords", "en": "Tunings"}, "valeur": {"fr": "+2, -3, -7 demi-tons", "en": "+2, -3, -7 semitones"}}]
         }
       ],
       "verifier": [
         {
-          "fr": "Coupe chaque son un par un. Celui qui ne manque à personne peut partir.",
-          "en": "Mute each sound one by one. The one nobody misses can go."
+          "fr": "Coupe la caisse claire : si le morceau s’écroule, elle est à sa place.",
+          "en": "Mute the snare: if the track collapses, it is doing its job."
         },
         {
-          "fr": "Baisse les charleys jusqu’à les perdre, puis remonte d’un cran. C’est leur place.",
-          "en": "Lower the hats until you lose them, then come back up a notch. That is where they belong."
+          "fr": "Écoute la fin de la réverbe avec le kick. Si elle déborde, ferme la porte plus tôt.",
+          "en": "Listen to the end of the reverb with the kick. If it spills over, close the gate earlier."
         }
       ]
     },
     {
       "id": "basse",
       "machine": "basse",
+      "niveau": -0.3,
       "nom": {"fr": "Basse", "en": "Bass"},
       "intro": {
-        "fr": "Elle roule au lieu de frapper : un riff court, en mineur, qui ne change presque jamais.",
-        "en": "It rolls instead of hitting: a short minor riff that almost never changes."
+        "fr": "Une seule note, en doubles croches, qui ne s’arrête jamais. Le mouvement ne vient pas de la mélodie, il vient du filtre et de la saturation.",
+        "en": "A single note in sixteenths that never stops. The movement does not come from the melody, it comes from the filter and the saturation."
       },
       "motifs": {
-        "droit": [
-          [0, 1.7, 38, 100], [2, 1.7, 38, 100], [4, 1.7, 38, 100], [6, 1.7, 38, 100], [8, 1.7, 38, 100],
-          [10, 1.7, 38, 100], [12, 1.7, 38, 100], [14, 1.7, 36, 100], [16, 1.7, 38, 100], [18, 1.7, 38, 100],
-          [20, 1.7, 38, 100], [22, 1.7, 38, 100], [24, 1.7, 38, 100], [26, 1.7, 41, 100], [28, 1.7, 38, 100],
-          [30, 1.7, 36, 100]
+        "plat": [
+          [0, 0.7, 28, 100], [1, 0.7, 28, 100], [2, 0.7, 28, 100], [3, 0.7, 28, 100], [4, 0.7, 28, 100],
+          [5, 0.7, 28, 100], [6, 0.7, 28, 100], [7, 0.7, 28, 100], [8, 0.7, 28, 100], [9, 0.7, 28, 100],
+          [10, 0.7, 28, 100], [11, 0.7, 28, 100], [12, 0.7, 28, 100], [13, 0.7, 28, 100], [14, 0.7, 28, 100],
+          [15, 0.7, 28, 100], [16, 0.7, 28, 100], [17, 0.7, 28, 100], [18, 0.7, 28, 100], [19, 0.7, 28, 100],
+          [20, 0.7, 28, 100], [21, 0.7, 28, 100], [22, 0.7, 28, 100], [23, 0.7, 28, 100], [24, 0.7, 28, 100],
+          [25, 0.7, 28, 100], [26, 0.7, 28, 100], [27, 0.7, 28, 100], [28, 0.7, 28, 100], [29, 0.7, 28, 100],
+          [30, 0.7, 31, 100], [31, 0.7, 26, 100]
         ],
-        "roule": [
-          [0, 0.9, 38, 70], [2, 1.9, 38, 120], [4, 0.9, 38, 70], [6, 0.9, 38, 120], [7, 0.8, 38, 90], [8, 0.9, 38, 70],
-          [10, 1.9, 38, 120], [12, 0.9, 38, 70], [14, 0.9, 36, 120], [15, 0.8, 36, 90], [16, 0.9, 38, 70],
-          [18, 1.9, 38, 120], [20, 0.9, 38, 70], [22, 0.9, 38, 120], [23, 0.8, 38, 90], [24, 0.9, 38, 70],
-          [26, 1.9, 41, 120], [28, 0.9, 38, 70], [30, 0.9, 36, 120], [31, 0.8, 36, 90]
+        "accents": [
+          [0, 0.7, 28, 60], [1, 0.7, 28, 72], [2, 0.7, 28, 110], [3, 0.7, 28, 85], [4, 0.7, 28, 60], [5, 0.7, 28, 72],
+          [6, 0.7, 28, 110], [7, 0.7, 28, 85], [8, 0.7, 28, 60], [9, 0.7, 28, 72], [10, 0.7, 28, 110], [11, 0.7, 28, 85],
+          [12, 0.7, 28, 60], [13, 0.7, 28, 72], [14, 0.7, 28, 110], [15, 0.7, 28, 85], [16, 0.7, 28, 60],
+          [17, 0.7, 28, 72], [18, 0.7, 28, 110], [19, 0.7, 28, 85], [20, 0.7, 28, 60], [21, 0.7, 28, 72],
+          [22, 0.7, 28, 110], [23, 0.7, 28, 85], [24, 0.7, 28, 60], [25, 0.7, 28, 72], [26, 0.7, 28, 110],
+          [27, 0.7, 28, 85], [28, 0.7, 28, 60], [29, 0.7, 28, 72], [30, 0.7, 31, 110], [31, 0.7, 26, 85]
         ]
       },
       "etapes": [
         {
-          "motif": "droit",
-          "titre": {"fr": "Écris le riff", "en": "Write the riff"},
+          "motif": "plat",
+          "titre": {"fr": "Reste sur une note", "en": "Stay on one note"},
           "geste": {
-            "fr": "Une dent de scie, aucun filtre, une seule voix. Des croches sur le ré, un do juste avant de revenir au 1, un fa dans la deuxième mesure. Le numéro d’octave change d’un logiciel à l’autre : fie-toi au numéro MIDI.",
-            "en": "One sawtooth, no filter, a single voice. Eighth notes on D, a C right before the 1 comes back, an F in the second bar. Octave numbers differ from one program to the next: trust the MIDI number."
+            "fr": "Une dent de scie, en doubles croches, chaque note tenue aux deux tiers. Du mi partout, puis sol et ré sur les deux dernières pour relancer la boucle. Le numéro d’octave change d’un logiciel à l’autre : fie-toi au numéro MIDI.",
+            "en": "One sawtooth, in sixteenths, each note held for two thirds of its length. E all the way, then G and D on the last two to restart the loop. Octave numbers differ from one program to the next: trust the MIDI number."
           },
-          "ecoute": {"fr": "Ça avance, mais c’est raide : toutes les notes pèsent pareil.", "en": "It moves, but it is stiff: every note weighs the same."},
+          "ecoute": {"fr": "Une mitraillette. C’est moche, garde-la.", "en": "A machine gun. It is ugly, keep it."},
           "reglages": [
             {"nom": {"fr": "Onde", "en": "Wave"}, "valeur": {"fr": "dent de scie", "en": "sawtooth"}},
-            {"nom": {"fr": "Ré", "en": "D"}, "valeur": {"fr": "MIDI 38, 73 Hz", "en": "MIDI 38, 73 Hz"}},
-            {"nom": {"fr": "Do", "en": "C"}, "valeur": {"fr": "MIDI 36, 65 Hz", "en": "MIDI 36, 65 Hz"}},
-            {"nom": {"fr": "Fa", "en": "F"}, "valeur": {"fr": "MIDI 41, 87 Hz", "en": "MIDI 41, 87 Hz"}}
+            {"nom": {"fr": "Mi", "en": "E"}, "valeur": {"fr": "MIDI 28, 41 Hz", "en": "MIDI 28, 41 Hz"}},
+            {"nom": {"fr": "Sol", "en": "G"}, "valeur": {"fr": "MIDI 31, 49 Hz", "en": "MIDI 31, 49 Hz"}},
+            {"nom": {"fr": "Ré", "en": "D"}, "valeur": {"fr": "MIDI 26, 37 Hz", "en": "MIDI 26, 37 Hz"}}
           ]
         },
         {
-          "motif": "roule",
-          "titre": {"fr": "Fais-la rouler", "en": "Make it roll"},
+          "motif": "plat",
+          "titre": {"fr": "Ajoute la deuxième scie", "en": "Add the second saw"},
           "geste": {
-            "fr": "Sur les temps, là où tombe le kick, raccourcis les notes de moitié et baisse leur vélocité. Entre les temps, joue-les fort et tiens-les. Ajoute une double croche juste avant le 3 et juste avant le 1.",
-            "en": "On the beats, where the kick lands, cut the notes in half and lower their velocity. Between the beats, play them hard and hold them. Add a sixteenth note right before the 3 and right before the 1."
+            "fr": "La même note sur un deuxième oscillateur, un peu désaccordé. Laisse les deux tourner librement : leur phase ne doit pas repartir à chaque note.",
+            "en": "The same note on a second oscillator, slightly detuned. Let both run free: their phase must not restart on every note."
           },
           "ecoute": {
-            "fr": "L’appui est passé entre les kicks. C’est ce qui fait rouler la basse.",
-            "en": "The weight has moved between the kicks. That is what makes the bass roll."
+            "fr": "Aucune note n’est plus tout à fait pareille. Le son remue tout seul.",
+            "en": "No two notes are quite the same any more. The sound moves on its own."
           },
           "reglages": [
-            {"nom": {"fr": "Vélocité sur le kick", "en": "Velocity on the kick"}, "valeur": 70},
-            {"nom": {"fr": "Entre les kicks", "en": "Between the kicks"}, "valeur": 120},
-            {"nom": {"fr": "Doubles croches", "en": "Sixteenths"}, "valeur": 90}
+            {"cle": "desaccord", "nom": {"fr": "Désaccord", "en": "Detune"}, "valeur": 18, "unite": "cents"},
+            {"nom": {"fr": "Phase", "en": "Phase"}, "valeur": {"fr": "libre", "en": "free running"}}
           ]
         },
         {
-          "motif": "roule",
+          "motif": "accents",
           "titre": {"fr": "Ferme le filtre", "en": "Close the filter"},
           "geste": {
-            "fr": "Un passe-bas à 24 dB par octave. À chaque note, une enveloppe l’ouvre puis le referme, et la vélocité dose l’ouverture. Un glissement court relie deux notes différentes.",
-            "en": "A 24 dB per octave low-pass. On each note an envelope opens it, then closes it, and velocity sets how far. A short glide links two different notes."
+            "fr": "Un passe-bas à 24 dB par octave, avec beaucoup de résonance. L’enveloppe l’ouvre et le referme en moins d’une double croche, et la vélocité dose l’ouverture : la note la plus forte est celle du contretemps, entre deux kicks.",
+            "en": "A 24 dB per octave low-pass with plenty of resonance. The envelope opens and closes it in less than a sixteenth, and velocity sets how far: the loudest note is the offbeat, between two kicks."
           },
-          "ecoute": {"fr": "L’aigu râpeux disparaît, chaque note garde une petite attaque.", "en": "The harsh top is gone, and each note keeps a small attack."},
+          "ecoute": {"fr": "Ça roule. Le contretemps sort du lot sans être plus haut.", "en": "It rolls. The offbeat stands out without going any higher."},
           "reglages": [
-            {"cle": "coupure", "nom": {"fr": "Coupure", "en": "Cutoff"}, "valeur": 400, "unite": "Hz"},
-            {"cle": "resonance", "nom": {"fr": "Résonance", "en": "Resonance"}, "valeur": 30, "unite": "%"},
-            {"cle": "sommet", "nom": {"fr": "L’enveloppe ouvre à", "en": "Envelope opens to"}, "valeur": 1200, "unite": "Hz"},
-            {"cle": "declinFiltre", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 180, "unite": "ms"},
-            {"cle": "glissement", "nom": {"fr": "Glissement", "en": "Glide"}, "valeur": 40, "unite": "ms"}
+            {"cle": "coupure", "nom": {"fr": "Coupure", "en": "Cutoff"}, "valeur": 360, "unite": "Hz"},
+            {"cle": "resonance", "nom": {"fr": "Résonance", "en": "Resonance"}, "valeur": 65, "unite": "%"},
+            {"cle": "sommet", "nom": {"fr": "L’enveloppe ouvre à", "en": "Envelope opens to"}, "valeur": 2200, "unite": "Hz"},
+            {"cle": "declinFiltre", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 85, "unite": "ms"},
+            {"nom": {"fr": "Vélocités", "en": "Velocities"}, "valeur": {"fr": "60, 72, 110, 85", "en": "60, 72, 110, 85"}}
           ]
         },
         {
-          "motif": "roule",
-          "titre": {"fr": "Pose le sub dessous", "en": "Put the sub underneath"},
+          "motif": "accents",
+          "titre": {"fr": "Écrase-la", "en": "Crush it"},
           "geste": {
-            "fr": "Copie les notes sur une deuxième piste : une sinusoïde à la même octave, en mono, sans filtre ni effet. Sur la première, coupe le bas pour que les deux ne se gênent pas. Une octave sous ce ré, tu tomberais à 37 Hz, plus bas que le kick : beaucoup d’enceintes ne le jouent plus.",
-            "en": "Copy the notes to a second track: a sine wave at the same octave, in mono, with no filter and no effects. On the first track, cut the lows so the two stay out of each other’s way. One octave below that D you would land at 37 Hz, lower than the kick: many speakers no longer play it."
-          },
-          "ecoute": {"fr": "Au casque, le bas devient rond et ne bouge plus.", "en": "On headphones, the low end turns round and steady."},
-          "reglages": [
-            {"nom": {"fr": "Sub", "en": "Sub"}, "valeur": {"fr": "sinusoïde, mono", "en": "sine, mono"}},
-            {"cle": "coupeBas", "nom": {"fr": "Coupe-bas, première piste", "en": "High-pass, first track"}, "valeur": 110, "unite": "Hz"}
-          ]
-        },
-        {
-          "motif": "roule",
-          "titre": {"fr": "Donne-lui du grain", "en": "Give it some grit"},
-          "geste": {
-            "fr": "Sature la première piste, jamais le sub. Pars d’une piste qui frôle 0 dB, monte l’entrée et redescends la sortie d’autant. Puis un peu de chorus derrière, pour la largeur.",
-            "en": "Saturate the first track, never the sub. Start from a track that peaks near 0 dB, push the input and pull the output down by as much. Then a touch of chorus after it, for width."
+            "fr": "Une grosse saturation asymétrique, type lampe ou pédale. Puis deux coups d’égaliseur : une bosse vers 520 Hz, là où la basse parle, et de l’aigu au-dessus de 2,5 kHz.",
+            "en": "Heavy asymmetric saturation, tube or pedal style. Then two EQ moves: a bump around 520 Hz, where the bass speaks, and more top above 2.5 kHz."
           },
           "ecoute": {
-            "fr": "Les notes tiennent jusqu’au bout au lieu de s’éteindre après l’attaque, et le riff se suit mieux sur de petites enceintes.",
-            "en": "Notes hold to the end instead of fading after the attack, and the riff is easier to follow on small speakers."
+            "fr": "C’est là que ça devient du dark disco : elle grogne et elle a une voix.",
+            "en": "This is where it turns into dark disco: it growls and it has a voice."
           },
           "reglages": [
-            {"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 18, "unite": "dB"},
-            {"cle": "chorus", "nom": {"fr": "Chorus", "en": "Chorus"}, "valeur": 20, "unite": "%"}
+            {"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 22, "unite": "dB"},
+            {"cle": "asymetrie", "nom": {"fr": "Asymétrie", "en": "Bias"}, "valeur": 15, "unite": "%"},
+            {"cle": "bosse", "nom": {"fr": "Bosse", "en": "Bump"}, "valeur": 520, "unite": "Hz"},
+            {"cle": "bosseGain", "nom": {"fr": "Gain", "en": "Gain"}, "valeur": 3, "unite": "dB"},
+            {"cle": "presence", "nom": {"fr": "Plateau aigu", "en": "High shelf"}, "valeur": 2500, "unite": "Hz"},
+            {"cle": "presenceGain", "nom": {"fr": "Gain", "en": "Gain"}, "valeur": 3, "unite": "dB"}
           ]
         },
         {
-          "motif": "roule",
+          "motif": "accents",
+          "titre": {"fr": "Tiens un sub dessous", "en": "Hold a sub underneath"},
+          "geste": {
+            "fr": "Coupe le bas de la basse saturée. À la place, une sinusoïde tenue sur le mi, sans une seule note jouée, avec son propre sidechain, très profond : elle disparaît sous le kick et revient entre les deux.",
+            "en": "Cut the lows of the crushed bass. In their place, a sine held on E, without a single note played, with its own very deep sidechain: it vanishes under the kick and comes back in between."
+          },
+          "ecoute": {
+            "fr": "Le bas respire à la noire. Le kick et le sub ne font plus qu’un.",
+            "en": "The low end breathes on every beat. Kick and sub become one thing."
+          },
+          "reglages": [
+            {"cle": "coupeBas", "nom": {"fr": "Coupe-bas de la basse", "en": "High-pass on the bass"}, "valeur": 75, "unite": "Hz"},
+            {"cle": "sub", "nom": {"fr": "Sub, sinusoïde", "en": "Sub, sine"}, "valeur": 41.2, "unite": "Hz"},
+            {"cle": "subReduction", "nom": {"fr": "Réduction du sub", "en": "Sub reduction"}, "valeur": 26, "unite": "dB"},
+            {"cle": "subRetour", "nom": {"fr": "Retour du sub", "en": "Sub release"}, "valeur": 190, "unite": "ms"}
+          ]
+        },
+        {
+          "motif": "accents",
+          "titre": {"fr": "Ouvre-la lentement", "en": "Open it slowly"},
+          "geste": {
+            "fr": "Fais monter la coupure d’une octave sur la boucle, puis redescendre. Dans un morceau, prends seize ou trente-deux mesures. Un chorus au-dessus de 250 Hz seulement : le bas reste en mono.",
+            "en": "Let the cutoff rise by an octave across the loop, then come back. In a track, take sixteen or thirty-two bars. A chorus above 250 Hz only: the lows stay in mono."
+          },
+          "ecoute": {"fr": "La même note, et pourtant il se passe quelque chose.", "en": "The same note, and still something is happening."},
+          "reglages": [
+            {"cle": "balayage", "nom": {"fr": "Balayage", "en": "Sweep"}, "valeur": 1.1, "unite": "oct"},
+            {"cle": "chorus", "nom": {"fr": "Chorus", "en": "Chorus"}, "valeur": 70, "unite": "%"},
+            {"cle": "monoSous", "nom": {"fr": "Mono sous", "en": "Mono below"}, "valeur": 250, "unite": "Hz"}
+          ]
+        },
+        {
+          "motif": "accents",
           "titre": {"fr": "Fais de la place au kick", "en": "Make room for the kick"},
           "geste": {
-            "fr": "Un compresseur sur les deux pistes, déclenché par le kick : c’est le sidechain. La basse plonge quand il frappe et elle est revenue avant le contretemps, 250 ms plus tard à ce tempo.",
-            "en": "A compressor on both tracks, triggered by the kick: that is sidechain. The bass dips when the kick hits and is back before the offbeat, 250 ms later at this tempo."
+            "fr": "Un compresseur déclenché par le kick : c’est le sidechain. La basse est revenue avant le contretemps, 254 ms plus tard à ce tempo.",
+            "en": "A compressor triggered by the kick: that is sidechain. The bass is back before the offbeat, 254 ms later at this tempo."
           },
-          "ecoute": {"fr": "Le kick passe devant sans que la basse ait l’air de pomper.", "en": "The kick steps forward without any obvious pumping."},
+          "ecoute": {"fr": "Le kick passe devant, la basse a l’air de tirer derrière.", "en": "The kick steps forward and the bass seems to pull from behind."},
           "reglages": [
-            {"cle": "reduction", "nom": {"fr": "Réduction", "en": "Reduction"}, "valeur": 6, "unite": "dB"},
-            {"cle": "plongeAttaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 1, "unite": "ms"},
+            {"cle": "reduction", "nom": {"fr": "Réduction", "en": "Reduction"}, "valeur": 7, "unite": "dB"},
+            {"cle": "plongeAttaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 2, "unite": "ms"},
+            {"cle": "plongeRetour", "nom": {"fr": "Retour", "en": "Release"}, "valeur": 150, "unite": "ms"}
+          ]
+        }
+      ],
+      "verifier": [
+        {"fr": "Passe le mix en mono. La basse doit rester aussi grosse.", "en": "Switch the mix to mono. The bass should stay just as big."},
+        {
+          "fr": "Écoute sur ton téléphone. Tu dois suivre chaque double croche : sinon, sature plus.",
+          "en": "Listen on your phone. You should be able to follow every sixteenth: if not, saturate more."
+        },
+        {
+          "fr": "Coupe le sub, puis remets-le. La différence doit se sentir plus que s’entendre.",
+          "en": "Mute the sub, then bring it back. You should feel the difference more than hear it."
+        }
+      ]
+    },
+    {
+      "id": "nappe",
+      "machine": "bourdon",
+      "nom": {"fr": "Bourdon", "en": "Drone"},
+      "intro": {
+        "fr": "Pas d’accords : deux notes tenues pendant toute la boucle, qui s’ouvrent et se referment derrière la basse.",
+        "en": "No chords: two notes held for the whole loop, opening and closing behind the bass."
+      },
+      "motifs": {"quinte": [[0, 32, 40, 100], [0, 32, 47, 70]]},
+      "etapes": [
+        {
+          "motif": "quinte",
+          "titre": {"fr": "Tiens une quinte", "en": "Hold a fifth"},
+          "geste": {
+            "fr": "Mi et si, une octave au-dessus de la basse. Ni majeur, ni mineur : c’est ce vide qui sonne froid.",
+            "en": "E and B, one octave above the bass. Neither major nor minor: that emptiness is what sounds cold."
+          },
+          "ecoute": {"fr": "Un orgue de cave.", "en": "An organ in a basement."},
+          "reglages": [
+            {"nom": {"fr": "Onde", "en": "Wave"}, "valeur": {"fr": "dent de scie", "en": "sawtooth"}},
+            {"nom": {"fr": "Notes", "en": "Notes"}, "valeur": {"fr": "mi et si, MIDI 40 et 47", "en": "E and B, MIDI 40 and 47"}}
+          ]
+        },
+        {
+          "motif": "quinte",
+          "titre": {"fr": "Désaccorde cinq voix", "en": "Detune five voices"},
+          "geste": {
+            "fr": "Cinq scies par note, étalées de gauche à droite et un peu fausses entre elles.",
+            "en": "Five saws per note, spread from left to right and slightly out of tune with each other."
+          },
+          "ecoute": {"fr": "Le son s’élargit et se met à bouger.", "en": "The sound widens and starts to move."},
+          "reglages": [
+            {"nom": {"fr": "Voix", "en": "Voices"}, "valeur": 5},
+            {"cle": "desaccord", "nom": {"fr": "Désaccord", "en": "Detune"}, "valeur": 28, "unite": "cents"}
+          ]
+        },
+        {
+          "motif": "quinte",
+          "titre": {"fr": "Ouvre et referme", "en": "Open and close"},
+          "geste": {
+            "fr": "Un passe-bas monte de deux octaves puis redescend, une seule fois par boucle. Décale-le pour qu’il ne s’ouvre pas en même temps que la basse.",
+            "en": "A low-pass rises two octaves and comes back, once per loop. Offset it so it does not open at the same time as the bass."
+          },
+          "ecoute": {"fr": "Une vague lente passe derrière la basse.", "en": "A slow wave goes by behind the bass."},
+          "reglages": [
+            {"cle": "coupure", "nom": {"fr": "Coupure", "en": "Cutoff"}, "valeur": 500, "unite": "Hz"},
+            {"cle": "resonance", "nom": {"fr": "Résonance", "en": "Resonance"}, "valeur": 40, "unite": "%"},
+            {"cle": "balayage", "nom": {"fr": "Balayage", "en": "Sweep"}, "valeur": 2, "unite": "oct"},
+            {"cle": "avance", "nom": {"fr": "Décalage du LFO", "en": "LFO offset"}, "valeur": 35, "unite": "%"}
+          ]
+        },
+        {
+          "motif": "quinte",
+          "titre": {"fr": "Salis-le", "en": "Dirty it up"},
+          "geste": {"fr": "Sature, puis coupe tout le bas : cette place est prise.", "en": "Saturate, then cut all the lows: that space is taken."},
+          "ecoute": {"fr": "Il râpe un peu et laisse la basse tranquille.", "en": "It rasps a little and leaves the bass alone."},
+          "reglages": [
+            {"cle": "coupeBas", "nom": {"fr": "Coupe-bas", "en": "High-pass"}, "valeur": 180, "unite": "Hz"},
+            {"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 16, "unite": "dB"}
+          ]
+        },
+        {
+          "motif": "quinte",
+          "titre": {"fr": "Souffle dessus", "en": "Blow on it"},
+          "geste": {
+            "fr": "Mélange du bruit blanc, qui s’ouvre et se referme avec le filtre.",
+            "en": "Mix in white noise that opens and closes with the filter."
+          },
+          "ecoute": {"fr": "Un air froid, comme une bande usée.", "en": "Cold air, like a worn tape."},
+          "reglages": [{"cle": "souffle", "nom": {"fr": "Bruit", "en": "Noise"}, "valeur": 50, "unite": "%"}]
+        },
+        {
+          "motif": "quinte",
+          "titre": {"fr": "Mets-le loin", "en": "Push it back"},
+          "geste": {
+            "fr": "Une réverbe de cinq secondes, des côtés plus forts, et un sidechain lent qui le fait respirer avec le kick.",
+            "en": "A five-second reverb, louder sides, and a slow sidechain that makes it breathe with the kick."
+          },
+          "ecoute": {"fr": "Il n’est plus devant toi, il est autour.", "en": "It is no longer in front of you, it is around you."},
+          "reglages": [
+            {"cle": "reverb", "nom": {"fr": "Réverbe", "en": "Reverb"}, "valeur": 5, "unite": "s"},
+            {"cle": "reverbDose", "nom": {"fr": "Dose", "en": "Amount"}, "valeur": 100, "unite": "%"},
+            {"cle": "largeur", "nom": {"fr": "Largeur", "en": "Width"}, "valeur": 140, "unite": "%"},
+            {"cle": "reduction", "nom": {"fr": "Réduction", "en": "Reduction"}, "valeur": 9, "unite": "dB"},
+            {"cle": "plongeAttaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 2, "unite": "ms"},
+            {"cle": "plongeRetour", "nom": {"fr": "Retour", "en": "Release"}, "valeur": 260, "unite": "ms"}
+          ]
+        }
+      ],
+      "verifier": [
+        {"fr": "Coupe-le : le morceau doit perdre son décor, pas son rythme.", "en": "Mute it: the track should lose its scenery, not its rhythm."},
+        {"fr": "S’il couvre la caisse claire, baisse le bruit.", "en": "If it covers the snare, turn the noise down."}
+      ]
+    },
+    {
+      "id": "lead",
+      "machine": "lead",
+      "niveau": -1,
+      "nom": {"fr": "Synthé", "en": "Synth"},
+      "intro": {
+        "fr": "Une phrase courte et méchante, avec des trous. Elle répond à la basse, elle ne chante pas.",
+        "en": "A short, mean phrase with gaps in it. It answers the bass, it does not sing."
+      },
+      "motifs": {
+        "phrase": [[2, 1.5, 64, 112], [6, 2.5, 67, 122], [10, 1.4, 65, 106], [12, 3.5, 64, 112], [22, 1.5, 62, 104], [26, 1.2, 62, 92], [28, 3.6, 59, 114]]
+      },
+      "etapes": [
+        {
+          "motif": "phrase",
+          "titre": {"fr": "Écris peu de notes", "en": "Write few notes"},
+          "geste": {
+            "fr": "Sept notes en deux mesures, jamais sur un kick sauf deux. Le fa, juste au-dessus du mi, donne la couleur sombre : c’est le mode phrygien.",
+            "en": "Seven notes in two bars, only two of them on a kick. The F, right above the E, gives the dark colour: that is the Phrygian mode."
+          },
+          "ecoute": {"fr": "Ça menace, et ça laisse la place.", "en": "It threatens, and it leaves room."},
+          "reglages": [
+            {"nom": {"fr": "Onde", "en": "Wave"}, "valeur": {"fr": "dent de scie", "en": "sawtooth"}},
+            {"nom": {"fr": "Notes", "en": "Notes"}, "valeur": {"fr": "mi, sol, fa, ré, si", "en": "E, G, F, D, B"}}
+          ]
+        },
+        {
+          "motif": "phrase",
+          "titre": {"fr": "Durcis l’onde", "en": "Harden the wave"},
+          "geste": {
+            "fr": "Deux oscillateurs un peu désaccordés, et une onde carrée mélangée à la scie.",
+            "en": "Two slightly detuned oscillators, and a square wave mixed into the saw."
+          },
+          "ecoute": {"fr": "Plus creux, plus nasal.", "en": "Hollower, more nasal."},
+          "reglages": [
+            {"cle": "desaccord", "nom": {"fr": "Désaccord", "en": "Detune"}, "valeur": 14, "unite": "cents"},
+            {"cle": "carree", "nom": {"fr": "Carrée", "en": "Square"}, "valeur": 70, "unite": "%"}
+          ]
+        },
+        {
+          "motif": "phrase",
+          "titre": {"fr": "Fais claquer le filtre", "en": "Snap the filter"},
+          "geste": {
+            "fr": "Beaucoup de résonance, et une enveloppe qui ouvre grand puis referme en un tiers de seconde.",
+            "en": "Plenty of resonance, and an envelope that opens wide then closes in a third of a second."
+          },
+          "ecoute": {"fr": "Chaque note dit « ouah ».", "en": "Every note says “wow”."},
+          "reglages": [
+            {"cle": "coupure", "nom": {"fr": "Coupure", "en": "Cutoff"}, "valeur": 900, "unite": "Hz"},
+            {"cle": "resonance", "nom": {"fr": "Résonance", "en": "Resonance"}, "valeur": 55, "unite": "%"},
+            {"cle": "sommet", "nom": {"fr": "L’enveloppe ouvre à", "en": "Envelope opens to"}, "valeur": 5000, "unite": "Hz"},
+            {"cle": "declinFiltre", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 330, "unite": "ms"}
+          ]
+        },
+        {
+          "motif": "phrase",
+          "titre": {"fr": "Passe-le dans une pédale", "en": "Run it through a pedal"},
+          "geste": {
+            "fr": "Une distorsion franche, le bas coupé, une bosse vers 1,5 kHz et de l’aigu.",
+            "en": "Proper distortion, lows cut, a bump around 1.5 kHz and more top."
+          },
+          "ecoute": {"fr": "Il passe devant sans monter le volume.", "en": "It steps forward without turning up."},
+          "reglages": [
+            {"cle": "coupeBas", "nom": {"fr": "Coupe-bas", "en": "High-pass"}, "valeur": 400, "unite": "Hz"},
+            {"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 24, "unite": "dB"},
+            {"cle": "asymetrie", "nom": {"fr": "Asymétrie", "en": "Bias"}, "valeur": 20, "unite": "%"},
+            {"cle": "bosse", "nom": {"fr": "Bosse", "en": "Bump"}, "valeur": 1500, "unite": "Hz"},
+            {"cle": "bosseGain", "nom": {"fr": "Gain", "en": "Gain"}, "valeur": 3, "unite": "dB"},
+            {"cle": "presence", "nom": {"fr": "Plateau aigu", "en": "High shelf"}, "valeur": 3000, "unite": "Hz"},
+            {"cle": "presenceGain", "nom": {"fr": "Gain", "en": "Gain"}, "valeur": 4, "unite": "dB"}
+          ]
+        },
+        {
+          "motif": "phrase",
+          "titre": {"fr": "Laisse l’écho finir la phrase", "en": "Let the echo finish the phrase"},
+          "geste": {
+            "fr": "Un écho à la croche pointée, soit trois doubles croches, et un chorus devant.",
+            "en": "A dotted eighth echo, which is three sixteenths, with a chorus before it."
+          },
+          "ecoute": {"fr": "Les trous se remplissent tout seuls, à contretemps.", "en": "The gaps fill themselves in, off the beat."},
+          "reglages": [
+            {"cle": "chorus", "nom": {"fr": "Chorus", "en": "Chorus"}, "valeur": 60, "unite": "%"},
+            {"cle": "delay", "nom": {"fr": "Écho", "en": "Echo"}, "valeur": 381, "unite": "ms"},
+            {"cle": "delayRetour", "nom": {"fr": "Retour", "en": "Feedback"}, "valeur": 45, "unite": "%"},
+            {"cle": "delayDose", "nom": {"fr": "Dose", "en": "Amount"}, "valeur": 38, "unite": "%"}
+          ]
+        },
+        {
+          "motif": "phrase",
+          "titre": {"fr": "Place-le dans la pièce", "en": "Place it in the room"},
+          "geste": {
+            "fr": "Une réverbe de deux secondes, plus courte que celle du bourdon, et un sidechain léger.",
+            "en": "A two-second reverb, shorter than the one on the drone, and a light sidechain."
+          },
+          "ecoute": {"fr": "Devant la basse, mais dans le même lieu.", "en": "In front of the bass, but in the same place."},
+          "reglages": [
+            {"cle": "reverb", "nom": {"fr": "Réverbe", "en": "Reverb"}, "valeur": 2.2, "unite": "s"},
+            {"cle": "reverbDose", "nom": {"fr": "Dose", "en": "Amount"}, "valeur": 28, "unite": "%"},
+            {"cle": "largeur", "nom": {"fr": "Largeur", "en": "Width"}, "valeur": 130, "unite": "%"},
+            {"cle": "reduction", "nom": {"fr": "Réduction", "en": "Reduction"}, "valeur": 3, "unite": "dB"},
+            {"cle": "plongeAttaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 2, "unite": "ms"},
             {"cle": "plongeRetour", "nom": {"fr": "Retour", "en": "Release"}, "valeur": 120, "unite": "ms"}
           ]
         }
       ],
       "verifier": [
         {
-          "fr": "Passe le mix en mono. Si la basse maigrit, baisse le chorus.",
-          "en": "Switch the mix to mono. If the bass gets thinner, turn the chorus down."
+          "fr": "Chante-la après une seule écoute. Si tu n’y arrives pas, enlève des notes.",
+          "en": "Hum it after one listen. If you cannot, take notes out."
         },
         {
-          "fr": "Écoute sur ton téléphone. Si le riff disparaît, sature un peu plus la première piste.",
-          "en": "Listen on your phone. If the riff disappears, saturate the first track a little more."
-        },
-        {
-          "fr": "Baisse le volume au minimum. Tu dois encore entendre le kick et la basse, pas l’un sans l’autre.",
-          "en": "Turn the volume right down. You should still hear both the kick and the bass, not one without the other."
+          "fr": "Dans un morceau, ne la joue pas tout le temps : quatre mesures oui, quatre mesures non.",
+          "en": "In a track, do not play it all the time: four bars on, four bars off."
         }
       ]
     },
     {
-      "id": "sequence",
-      "machine": "sequence",
-      "nom": {"fr": "Séquence", "en": "Sequence"},
+      "id": "guitare",
+      "machine": "corde",
+      "nom": {"fr": "Guitare", "en": "Guitar"},
       "intro": {
-        "fr": "Un arpège en croches sur une octave, hérité de la cold wave. Il tourne sans jamais attirer l’attention.",
-        "en": "An eighth-note arpeggio over one octave, inherited from cold wave. It keeps turning without ever asking for attention."
+        "fr": "Des notes seules, jouées au médiator et noyées dans l’écho. C’est l’héritage de la cold wave.",
+        "en": "Single notes, played with a pick and drowned in echo. That is the cold wave heritage."
       },
       "motifs": {
         "arpege": [
-          [0, 1.8, 62, 100], [2, 1.8, 65, 80], [4, 1.8, 69, 90], [6, 1.8, 74, 110], [8, 1.8, 69, 90], [10, 1.8, 65, 80],
-          [12, 1.8, 69, 90], [14, 1.8, 65, 80], [16, 1.8, 62, 100], [18, 1.8, 65, 80], [20, 1.8, 70, 90],
-          [22, 1.8, 74, 110], [24, 1.8, 70, 90], [26, 1.8, 65, 80], [28, 1.8, 70, 90], [30, 1.8, 65, 80]
+          [0, 3.2, 52, 120], [3, 3.2, 59, 84], [6, 3.2, 64, 96], [8, 3.2, 67, 108], [11, 3.2, 59, 72], [14, 3.2, 64, 90],
+          [16, 3.2, 52, 120], [19, 3.2, 59, 84], [22, 3.2, 62, 102], [24, 3.2, 64, 108], [27, 3.2, 59, 72],
+          [30, 2, 55, 84]
         ]
       },
       "etapes": [
         {
           "motif": "arpege",
-          "titre": {"fr": "Écris l’arpège", "en": "Write the arpeggio"},
+          "titre": {"fr": "Joue des notes seules", "en": "Play single notes"},
           "geste": {
-            "fr": "Les trois notes de l’accord de ré mineur et le ré du dessus, en montant puis en descendant. Dans la deuxième mesure, le la monte d’un demi-ton, au si♭. Une seule note change et tout s’assombrit.",
-            "en": "The three notes of a D minor chord plus the D above, going up then down. In the second bar the A moves up a semitone, to B♭. One note changes and everything gets darker."
+            "fr": "Un arpège de mi mineur au médiator, espacé de trois, trois, puis deux doubles croches. Pas de guitare ? Un son de corde pincée fait l’affaire.",
+            "en": "An E minor arpeggio with a pick, spaced three, three, then two sixteenths apart. No guitar? A plucked string sound will do."
           },
-          "ecoute": {"fr": "Une sonnerie. Les notes sont bonnes, le son ne l’est pas.", "en": "A ringtone. The notes are right, the sound is not."},
+          "ecoute": {"fr": "Sec et timide.", "en": "Dry and shy."},
           "reglages": [
-            {"nom": {"fr": "Onde", "en": "Wave"}, "valeur": {"fr": "carrée", "en": "square"}},
-            {"nom": {"fr": "Notes", "en": "Notes"}, "valeur": {"fr": "MIDI 62 à 74", "en": "MIDI 62 to 74"}},
-            {"nom": {"fr": "Valeur", "en": "Value"}, "valeur": {"fr": "croches", "en": "eighth notes"}}
+            {"nom": {"fr": "Notes", "en": "Notes"}, "valeur": {"fr": "mi, sol, si, ré", "en": "E, G, B, D"}},
+            {"nom": {"fr": "Espacement", "en": "Spacing"}, "valeur": {"fr": "3, 3, 2 doubles croches", "en": "3, 3, 2 sixteenths"}}
           ]
         },
         {
           "motif": "arpege",
-          "titre": {"fr": "Pince les notes", "en": "Pluck the notes"},
+          "titre": {"fr": "Branche l’ampli", "en": "Plug in the amp"},
           "geste": {
-            "fr": "L’enveloppe de volume tombe à zéro toute seule, sans attendre que la note soit relâchée. Aucun maintien.",
-            "en": "The volume envelope falls to zero on its own, without waiting for the note to be released. No sustain."
+            "fr": "Un ampli à peine poussé. Coupe le bas pour la basse et l’extrême aigu, comme un haut-parleur de guitare.",
+            "en": "An amp that is barely pushed. Cut the lows for the bass and the very top, like a guitar speaker does."
           },
-          "ecoute": {"fr": "Des gouttes séparées par du vide.", "en": "Drops with empty space between them."},
+          "ecoute": {"fr": "Les notes durent plus longtemps et se tiennent.", "en": "The notes last longer and hold together."},
           "reglages": [
-            {"cle": "attaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 2, "unite": "ms"},
-            {"cle": "declin", "nom": {"fr": "Déclin", "en": "Decay"}, "valeur": 260, "unite": "ms"},
-            {"nom": {"fr": "Maintien", "en": "Sustain"}, "valeur": 0, "unite": "%"}
+            {"cle": "coupeBas", "nom": {"fr": "Coupe-bas", "en": "High-pass"}, "valeur": 200, "unite": "Hz"},
+            {"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 9, "unite": "dB"},
+            {"cle": "coupeHaut", "nom": {"fr": "Coupe-haut", "en": "Low-pass"}, "valeur": 6500, "unite": "Hz"}
           ]
         },
         {
           "motif": "arpege",
-          "titre": {"fr": "Ferme le filtre", "en": "Close the filter"},
-          "geste": {
-            "fr": "Un passe-bas à 24 dB par octave que l’enveloppe ouvre un instant sur chaque note. La vélocité dose l’ouverture : la note du haut brille plus que les autres.",
-            "en": "A 24 dB per octave low-pass that the envelope opens for an instant on each note. Velocity sets how far: the top note shines more than the others."
-          },
-          "ecoute": {"fr": "La sonnerie est partie. Reste un pincement froid.", "en": "The ringtone is gone. A cold pluck remains."},
+          "titre": {"fr": "Fais briller le médiator", "en": "Bring out the pick"},
+          "geste": {"fr": "Une bosse large autour de 2,8 kHz.", "en": "A wide bump around 2.8 kHz."},
+          "ecoute": {"fr": "On entend l’ongle sur la corde.", "en": "You hear the pick on the string."},
           "reglages": [
-            {"cle": "coupure", "nom": {"fr": "Coupure", "en": "Cutoff"}, "valeur": 600, "unite": "Hz"},
-            {"cle": "resonance", "nom": {"fr": "Résonance", "en": "Resonance"}, "valeur": 35, "unite": "%"},
-            {"cle": "sommet", "nom": {"fr": "L’enveloppe ouvre à", "en": "Envelope opens to"}, "valeur": 3200, "unite": "Hz"},
-            {"cle": "declinFiltre", "nom": {"fr": "Déclin du filtre", "en": "Filter decay"}, "valeur": 150, "unite": "ms"}
+            {"cle": "bosse", "nom": {"fr": "Bosse", "en": "Bump"}, "valeur": 2800, "unite": "Hz"},
+            {"cle": "bosseGain", "nom": {"fr": "Gain", "en": "Gain"}, "valeur": 7, "unite": "dB"}
           ]
         },
         {
           "motif": "arpege",
-          "titre": {"fr": "Renvoie-la avec un delay", "en": "Send it back with a delay"},
+          "titre": {"fr": "Trempe-la dans le chorus", "en": "Soak it in chorus"},
           "geste": {
-            "fr": "Un écho à la noire pointée, qui passe de gauche à droite. Trois croches de retard : chaque note revient sous une autre et l’arpège répond à lui-même.",
-            "en": "A dotted quarter-note echo that moves from left to right. Three eighth notes late: each note comes back under another one and the arpeggio answers itself."
+            "fr": "Un chorus presque à fond. Sur une guitare seule, c’est trop ; ici, c’est le style.",
+            "en": "A chorus almost all the way up. On a guitar alone it is too much; here it is the style."
           },
-          "ecoute": {"fr": "Deux fois plus de notes, sans en écrire une de plus.", "en": "Twice the notes, without writing a single one more."},
-          "reglages": [
-            {"cle": "delay", "nom": {"fr": "Temps", "en": "Time"}, "valeur": 750, "unite": "ms"},
-            {"cle": "delayRetour", "nom": {"fr": "Retour", "en": "Feedback"}, "valeur": 50, "unite": "%"},
-            {"cle": "delayDose", "nom": {"fr": "Dosage", "en": "Mix"}, "valeur": 45, "unite": "%"}
-          ]
+          "ecoute": {"fr": "Elle devient liquide et froide.", "en": "It turns liquid and cold."},
+          "reglages": [{"cle": "chorus", "nom": {"fr": "Chorus", "en": "Chorus"}, "valeur": 90, "unite": "%"}]
         },
         {
           "motif": "arpege",
-          "titre": {"fr": "Fais respirer le filtre", "en": "Let the filter breathe"},
+          "titre": {"fr": "Noie-la", "en": "Drown it"},
           "geste": {
-            "fr": "Un LFO très lent sur la coupure, un aller-retour sur les deux mesures. Le motif est toujours le même, l’oreille croit qu’il change.",
-            "en": "A very slow LFO on the cutoff, one full cycle over the two bars. The pattern never changes, the ear believes it does."
-          },
-          "ecoute": {"fr": "Ça s’ouvre au milieu et ça se referme.", "en": "It opens in the middle and closes again."},
-          "reglages": [
-            {"nom": {"fr": "LFO", "en": "LFO"}, "valeur": {"fr": "un tour en 2 mesures", "en": "one cycle per 2 bars"}},
-            {"cle": "balayage", "nom": {"fr": "Course, en octaves", "en": "Range, in octaves"}, "valeur": 0.8}
-          ]
-        },
-        {
-          "motif": "arpege",
-          "titre": {"fr": "Range-la derrière", "en": "Tuck it behind"},
-          "geste": {
-            "fr": "Coupe tout ce qui descend dans la zone de la basse, puis un sidechain léger pour que le kick la traverse.",
-            "en": "Cut everything that reaches down into the bass range, then a light sidechain so the kick can cut through."
+            "fr": "Le même écho que le synthé, puis une réverbe de trois secondes, et des côtés plus forts.",
+            "en": "The same echo as the synth, then a three-second reverb, and louder sides."
           },
           "ecoute": {
-            "fr": "Seule, elle semble maigre. Avec le reste, elle est à sa place.",
-            "en": "Alone, it sounds thin. With the rest, it is where it belongs."
+            "fr": "Tu ne sais plus quelle note est jouée et laquelle est un écho.",
+            "en": "You can no longer tell which note is played and which is an echo."
           },
           "reglages": [
-            {"cle": "coupeBas", "nom": {"fr": "Coupe-bas", "en": "High-pass"}, "valeur": 250, "unite": "Hz"},
-            {"cle": "reduction", "nom": {"fr": "Réduction", "en": "Reduction"}, "valeur": 4, "unite": "dB"},
-            {"cle": "plongeAttaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 1, "unite": "ms"},
-            {"cle": "plongeRetour", "nom": {"fr": "Retour", "en": "Release"}, "valeur": 140, "unite": "ms"}
+            {"cle": "delay", "nom": {"fr": "Écho", "en": "Echo"}, "valeur": 381, "unite": "ms"},
+            {"cle": "delayRetour", "nom": {"fr": "Retour", "en": "Feedback"}, "valeur": 40, "unite": "%"},
+            {"cle": "delayDose", "nom": {"fr": "Dose", "en": "Amount"}, "valeur": 30, "unite": "%"},
+            {"cle": "reverb", "nom": {"fr": "Réverbe", "en": "Reverb"}, "valeur": 3.2, "unite": "s"},
+            {"cle": "reverbDose", "nom": {"fr": "Dose", "en": "Amount"}, "valeur": 55, "unite": "%"},
+            {"cle": "largeur", "nom": {"fr": "Largeur", "en": "Width"}, "valeur": 140, "unite": "%"}
           ]
         }
       ],
       "verifier": [
         {
-          "fr": "Écoute dix fois la boucle. Si l’arpège t’agace, ferme le filtre ou baisse-le.",
-          "en": "Listen to the loop ten times. If the arpeggio gets on your nerves, close the filter or turn it down."
+          "fr": "Baisse-la jusqu’à ne plus l’entendre, puis remonte d’un cheveu. C’est son niveau.",
+          "en": "Turn it down until you no longer hear it, then bring it up by a hair. That is its level."
         },
-        {"fr": "Coupe le delay : si le motif s’écroule, il était trop fort.", "en": "Mute the delay: if the pattern falls apart, it was too loud."}
-      ]
-    },
-    {
-      "id": "nappe",
-      "machine": "nappe",
-      "nom": {"fr": "Nappe", "en": "Pad"},
-      "intro": {
-        "fr": "Deux accords froids qui tiennent tout le morceau. Elle ne se joue pas pour être écoutée, elle fait la lumière de la pièce.",
-        "en": "Two cold chords that hold the whole track. It is not there to be listened to, it lights the room."
-      },
-      "motifs": {"accords": [[0, 15.6, 57, 100], [0, 15.6, 62, 100], [0, 15.6, 65, 100], [16, 15.6, 58, 100], [16, 15.6, 62, 100], [16, 15.6, 65, 100]]},
-      "etapes": [
-        {
-          "motif": "accords",
-          "titre": {"fr": "Deux accords, une note qui bouge", "en": "Two chords, one moving note"},
-          "geste": {
-            "fr": "Ré mineur, puis si♭ majeur. Garde le ré et le fa, monte seulement le la d’un demi-ton. Ne joue pas la tonique dans le grave : la basse s’en occupe.",
-            "en": "D minor, then B♭ major. Keep the D and the F, only move the A up a semitone. Do not play the root down low: the bass takes care of it."
-          },
-          "ecoute": {"fr": "Un orgue brutal. La couleur est déjà là.", "en": "A harsh organ. The color is already there."},
-          "reglages": [
-            {"nom": {"fr": "Onde", "en": "Wave"}, "valeur": {"fr": "dent de scie", "en": "sawtooth"}},
-            {"nom": {"fr": "Mesure 1", "en": "Bar 1"}, "valeur": {"fr": "MIDI 57, 62, 65", "en": "MIDI 57, 62, 65"}},
-            {"nom": {"fr": "Mesure 2", "en": "Bar 2"}, "valeur": {"fr": "MIDI 58, 62, 65", "en": "MIDI 58, 62, 65"}}
-          ]
-        },
-        {
-          "motif": "accords",
-          "titre": {"fr": "Efface l’attaque", "en": "Remove the attack"},
-          "geste": {
-            "fr": "L’accord monte doucement et s’éteint après la fin de la note. Les deux accords se croisent au lieu de se suivre.",
-            "en": "The chord fades in and dies away after the note ends. The two chords overlap instead of following each other."
-          },
-          "ecoute": {"fr": "On n’entend plus où il commence.", "en": "You no longer hear where it starts."},
-          "reglages": [
-            {"cle": "attaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 350, "unite": "ms"},
-            {"cle": "relache", "nom": {"fr": "Relâchement", "en": "Release"}, "valeur": 900, "unite": "ms"}
-          ]
-        },
-        {
-          "motif": "accords",
-          "titre": {"fr": "Assombris", "en": "Darken it"},
-          "geste": {
-            "fr": "Un passe-bas à 24 dB par octave, assez fermé, presque sans résonance. C’est lui qui décide si la nappe est chaude ou froide : monte la coupure et elle gèle.",
-            "en": "A 24 dB per octave low-pass, fairly closed, with almost no resonance. It decides whether the pad is warm or cold: raise the cutoff and it freezes."
-          },
-          "ecoute": {"fr": "Le bourdonnement s’en va, l’harmonie reste.", "en": "The buzz leaves, the harmony stays."},
-          "reglages": [
-            {"cle": "coupure", "nom": {"fr": "Coupure", "en": "Cutoff"}, "valeur": 1100, "unite": "Hz"},
-            {"cle": "resonance", "nom": {"fr": "Résonance", "en": "Resonance"}, "valeur": 10, "unite": "%"}
-          ]
-        },
-        {
-          "motif": "accords",
-          "titre": {"fr": "Élargis", "en": "Widen it"},
-          "geste": {
-            "fr": "Un deuxième oscillateur à peine désaccordé, puis un chorus léger. Le désaccord fait bouger, le chorus écarte.",
-            "en": "A second oscillator, barely detuned, then a light chorus. Detuning makes it move, chorus spreads it out."
-          },
-          "ecoute": {
-            "fr": "L’accord ne tient plus en place, il ondule d’un côté à l’autre.",
-            "en": "The chord no longer stands still, it drifts from side to side."
-          },
-          "reglages": [
-            {"cle": "desaccord", "nom": {"fr": "Désaccord", "en": "Detune"}, "valeur": 9, "unite": "cents"},
-            {"cle": "chorus", "nom": {"fr": "Chorus", "en": "Chorus"}, "valeur": 35, "unite": "%"}
-          ]
-        },
-        {
-          "motif": "accords",
-          "titre": {"fr": "Éloigne-la", "en": "Push it away"},
-          "geste": {
-            "fr": "Une réverbération longue en envoi, et un coupe-bas sur la nappe pour laisser tout le bas au kick et à la basse.",
-            "en": "A long reverb on a send, and a high-pass on the pad to leave the whole low end to the kick and the bass."
-          },
-          "ecoute": {"fr": "Elle vient du fond d’un hangar.", "en": "It comes from the back of a warehouse."},
-          "reglages": [
-            {"cle": "reverb", "nom": {"fr": "Durée de la réverbération", "en": "Reverb time"}, "valeur": 4, "unite": "s"},
-            {"cle": "reverbDose", "nom": {"fr": "Envoi", "en": "Send"}, "valeur": 60, "unite": "%"},
-            {"cle": "coupeBas", "nom": {"fr": "Coupe-bas", "en": "High-pass"}, "valeur": 220, "unite": "Hz"}
-          ]
-        },
-        {
-          "motif": "accords",
-          "titre": {"fr": "Fais-la pencher avec le kick", "en": "Make it lean with the kick"},
-          "geste": {
-            "fr": "Le sidechain, avec un retour long cette fois : la nappe se creuse à chaque temps et remonte jusqu’au suivant.",
-            "en": "Sidechain, with a long release this time: the pad dips on every beat and climbs back until the next one."
-          },
-          "ecoute": {"fr": "Elle respire au tempo. C’est le balancement du style.", "en": "It breathes in time. That is the sway of the style."},
-          "reglages": [
-            {"cle": "reduction", "nom": {"fr": "Réduction", "en": "Reduction"}, "valeur": 7, "unite": "dB"},
-            {"cle": "plongeAttaque", "nom": {"fr": "Attaque", "en": "Attack"}, "valeur": 5, "unite": "ms"},
-            {"cle": "plongeRetour", "nom": {"fr": "Retour", "en": "Release"}, "valeur": 380, "unite": "ms"}
-          ]
-        }
-      ],
-      "verifier": [
-        {
-          "fr": "Coupe-la au bout d’une minute. Si la pièce s’éteint, elle est au bon niveau.",
-          "en": "Mute it after a minute. If the room goes dark, its level is right."
-        },
-        {"fr": "Passe en mono : si elle disparaît presque, baisse le chorus.", "en": "Switch to mono: if it almost vanishes, turn the chorus down."}
-      ]
-    },
-    {
-      "id": "lead",
-      "machine": "lead",
-      "nom": {"fr": "Lead", "en": "Lead"},
-      "intro": {
-        "fr": "Acide, nasal, et rare. Six notes en deux mesures, et beaucoup d’espace autour.",
-        "en": "Acid, nasal, and rare. Six notes in two bars, and a lot of space around them."
-      },
-      "motifs": {"phrase": [[6, 3.6, 69, 110], [10, 1.6, 67, 90], [12, 5, 65, 110], [22, 3.6, 70, 110], [26, 1.6, 69, 90], [28, 3.6, 62, 110]]},
-      "etapes": [
-        {
-          "motif": "phrase",
-          "titre": {"fr": "Peu de notes", "en": "Few notes"},
-          "geste": {
-            "fr": "Une phrase de trois notes, puis la même qui répond un peu plus haut et retombe sur le ré. Elle entre après le 2 : jamais sur le 1, il est au kick et à la basse.",
-            "en": "A three-note phrase, then the same one answering a little higher and landing on D. It comes in after beat 2: never on the 1, which belongs to the kick and the bass."
-          },
-          "ecoute": {"fr": "Une mélodie de jouet. Attends la suite.", "en": "A toy melody. Wait for it."},
-          "reglages": [
-            {"nom": {"fr": "Onde", "en": "Wave"}, "valeur": {"fr": "dent de scie", "en": "sawtooth"}},
-            {"nom": {"fr": "Notes", "en": "Notes"}, "valeur": {"fr": "MIDI 62 à 70", "en": "MIDI 62 to 70"}},
-            {"nom": {"fr": "Voix", "en": "Voices"}, "valeur": {"fr": "une seule", "en": "one"}}
-          ]
-        },
-        {
-          "motif": "phrase",
-          "titre": {"fr": "Fais glisser les notes", "en": "Slide the notes"},
-          "geste": {
-            "fr": "Le portamento : chaque note part de la précédente et rejoint sa hauteur.",
-            "en": "Portamento: each note starts from the previous one and slides to its own pitch."
-          },
-          "ecoute": {"fr": "Ça se met à parler.", "en": "It starts to talk."},
-          "reglages": [{"cle": "glissement", "nom": {"fr": "Glissement", "en": "Glide"}, "valeur": 90, "unite": "ms"}]
-        },
-        {
-          "motif": "phrase",
-          "titre": {"fr": "Serre-le entre deux filtres", "en": "Squeeze it between two filters"},
-          "geste": {
-            "fr": "Un coupe-bas et un passe-bas l’un derrière l’autre, tous les deux avec de la résonance. Il ne reste que le milieu : c’est ça, un son nasal. L’enveloppe ouvre le passe-bas à chaque note.",
-            "en": "A high-pass and a low-pass one after the other, both with resonance. Only the middle is left: that is what nasal means. The envelope opens the low-pass on each note."
-          },
-          "ecoute": {"fr": "Une voix pincée, avec un « ouin » au début des notes.", "en": "A pinched voice, with a “wah” at the start of the notes."},
-          "reglages": [
-            {"cle": "grave", "nom": {"fr": "Coupe-bas", "en": "High-pass"}, "valeur": 450, "unite": "Hz"},
-            {"cle": "coupure", "nom": {"fr": "Passe-bas", "en": "Low-pass"}, "valeur": 1000, "unite": "Hz"},
-            {"cle": "resonance", "nom": {"fr": "Résonance", "en": "Resonance"}, "valeur": 55, "unite": "%"},
-            {"cle": "sommet", "nom": {"fr": "L’enveloppe ouvre à", "en": "Envelope opens to"}, "valeur": 2600, "unite": "Hz"},
-            {"cle": "declinFiltre", "nom": {"fr": "Déclin du filtre", "en": "Filter decay"}, "valeur": 400, "unite": "ms"}
-          ]
-        },
-        {
-          "motif": "phrase",
-          "titre": {"fr": "Fais-le crier", "en": "Make it scream"},
-          "geste": {
-            "fr": "Une saturation franche après les filtres. Elle attrape la résonance et la transforme en grain.",
-            "en": "A firm saturation after the filters. It grabs the resonance and turns it into grit."
-          },
-          "ecoute": {"fr": "Il passe devant sans monter le volume.", "en": "It steps forward without turning up the volume."},
-          "reglages": [{"cle": "saturation", "nom": {"fr": "Saturation, gain d’entrée", "en": "Saturation, input gain"}, "valeur": 15, "unite": "dB"}]
-        },
-        {
-          "motif": "phrase",
-          "titre": {"fr": "Un vibrato qui arrive tard", "en": "A vibrato that comes late"},
-          "geste": {
-            "fr": "Comme un chanteur : la note se pose droite, puis elle tremble. Un vibrato dès le début fait orgue de foire.",
-            "en": "Like a singer: the note lands straight, then it trembles. Vibrato from the start sounds like a fairground organ."
-          },
-          "ecoute": {"fr": "Les notes longues vivent, les courtes ne bougent pas.", "en": "Long notes come alive, short ones do not move."},
-          "reglages": [
-            {"cle": "vibrato", "nom": {"fr": "Vitesse", "en": "Rate"}, "valeur": 5.5, "unite": "Hz"},
-            {"cle": "vibratoCents", "nom": {"fr": "Profondeur", "en": "Depth"}, "valeur": 22, "unite": "cents"},
-            {"cle": "vibratoApres", "nom": {"fr": "Il arrive après", "en": "Starts after"}, "valeur": 220, "unite": "ms"}
-          ]
-        },
-        {
-          "motif": "phrase",
-          "titre": {"fr": "Envoie-le au loin", "en": "Send it far away"},
-          "geste": {
-            "fr": "Un écho à la noire et la même réverbération longue que la nappe. Deux sons dans la même pièce tiennent ensemble sans effort.",
-            "en": "A quarter-note echo and the same long reverb as the pad. Two sounds in the same room hold together without effort."
-          },
-          "ecoute": {"fr": "Il remplit les trous de la phrase tout seul.", "en": "It fills the gaps in the phrase by itself."},
-          "reglages": [
-            {"cle": "delay", "nom": {"fr": "Temps du delay", "en": "Delay time"}, "valeur": 500, "unite": "ms"},
-            {"cle": "delayRetour", "nom": {"fr": "Retour", "en": "Feedback"}, "valeur": 45, "unite": "%"},
-            {"cle": "delayDose", "nom": {"fr": "Dosage du delay", "en": "Delay mix"}, "valeur": 40, "unite": "%"},
-            {"cle": "reverb", "nom": {"fr": "Réverbération", "en": "Reverb"}, "valeur": 4, "unite": "s"},
-            {"cle": "reverbDose", "nom": {"fr": "Envoi", "en": "Send"}, "valeur": 35, "unite": "%"}
-          ]
-        }
-      ],
-      "verifier": [
-        {
-          "fr": "Coupe-le pendant seize mesures, puis ramène-le. S’il ne fait rien en revenant, la phrase est trop présente.",
-          "en": "Mute it for sixteen bars, then bring it back. If nothing happens when it returns, the phrase is overused."
-        },
-        {"fr": "Chante-le. Si tu n’y arrives pas, enlève une note.", "en": "Sing it. If you cannot, remove a note."}
+        {"fr": "Coupe le synthé : la guitare doit suffire à faire l’ambiance.", "en": "Mute the synth: the guitar should be enough to set the mood."}
       ]
     }
   ],
   "sources": [
+    "Pardon Moi, Power To The People (Damon Jee Remix)",
     "Attack Magazine, Ten Production Tips For Better Basslines (attackmagazine.com)",
-    "MusicRadar, 6 steps to creating a perfect layered bass sound (musicradar.com)",
-    "MusicRadar, How to synthesize an analogue-style kick from scratch (musicradar.com)",
-    "MusicRadar, How to create an ’80s Juno-style pad sound (musicradar.com)",
-    "MusicRadar, How to create a Jupiter-style synth arpeggio (musicradar.com)",
-    "Attack Magazine, Beat Dissected: Dirty Indie Dance (attackmagazine.com)"
+    "MusicRadar, How to synthesize an analogue-style kick from scratch (musicradar.com)"
   ]
 }

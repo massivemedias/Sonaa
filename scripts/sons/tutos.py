@@ -45,9 +45,11 @@ BORD_DE_BOUCLE = 0.25  # la meme valeur que dans src/lib/tuto-sons.ts
 
 # LE NIVEAU DE CHAQUE SON DANS L'ENSEMBLE, en intensite percue (dB). Le kick et
 # la batterie gardent leurs cretes : ce sont eux qui donnent l'echelle.
-NIVEAU = {'basse': -14.5, 'sequence': -23.5, 'nappe': -23.0, 'lead': -21.0}
+NIVEAU = {'basse': -14.5, 'sequence': -23.5, 'nappe': -23.0, 'lead': -21.0, 'bourdon': -25.7, 'corde': -24.5}
 SUB = 0.18
+SUB_TENU = 0.11
 KICK = 0.62
+CAISSE = 0.36
 SEUL = -16.0  # un son ecoute seul remonte a ce niveau
 
 
@@ -90,6 +92,20 @@ def plateau_aigu(fc, db):
     return h
 
 
+def coupe_haut(fc, ordre=2):
+    return lambda f: 1 / np.sqrt(1 + (f / fc) ** (2 * ordre))
+
+
+def bosse(fc, db):
+    """Une cloche large d'une octave, sans dephasage."""
+    return lambda f: 10 ** (db / 20 * np.exp(-2 * np.log2(np.maximum(f, 1) / fc) ** 2))
+
+
+def presence(fc, db):
+    """Un plateau aigu en pente douce : la moitie du gain a fc."""
+    return lambda f: 10 ** (db / 20 / (1 + (fc / np.maximum(f, 1e-9)) ** 2))
+
+
 def en_rond(morceau, debut, n):
     """Pose un son dans la boucle ; ce qui depasse revient au debut."""
     x = np.zeros(n)
@@ -126,18 +142,20 @@ def stereo(x):
 # ─── Les effets ───────────────────────────────────────────────────────────
 
 
-def saturer(x, gain_db):
-    """Une tangente hyperbolique, calculee a quatre fois la cadence."""
+def saturer(x, gain_db, asymetrie=0):
+    """Une tangente hyperbolique, calculee a quatre fois la cadence. Asymetrique,
+    elle ecrase plus un cote que l'autre : les harmoniques paires arrivent."""
     if x.ndim == 2:
-        return np.stack([saturer(v, gain_db) for v in x])
+        return np.stack([saturer(v, gain_db, asymetrie) for v in x])
     n = len(x)
     s = np.fft.rfft(x)
     grand = np.zeros(2 * n + 1, complex)
     grand[: len(s)] = s
     haut = np.fft.irfft(grand, 4 * n) * 4
     crete = np.abs(haut).max()
-    haut = np.tanh(haut / crete * 10 ** (gain_db / 20))
-    return np.fft.irfft(np.fft.rfft(haut)[: n // 2 + 1], n) / 4
+    haut = np.tanh(haut / crete * 10 ** (gain_db / 20) + asymetrie / 100)
+    y = np.fft.irfft(np.fft.rfft(haut)[: n // 2 + 1], n) / 4
+    return y - y.mean() if asymetrie else y
 
 
 def chorus(x, dose):
@@ -195,6 +213,29 @@ def reverberation(x, secondes, dose, grave=300):
     f = np.fft.rfftfreq(n, 1 / TAUX)
     entree = np.fft.rfft(y.mean(0)) * coupe_bas(grave, 2)(f)
     return y + dose / 100 * np.fft.irfft(entree * np.fft.rfft(ir), n)
+
+
+def salle_a_porte(x, duree):
+    """La reverbe a porte des annees 80 : dense, presque plate, puis coupee net
+    au bout de `duree` ms."""
+    y = stereo(x)
+    n = y.shape[1]
+    t = np.arange(int((duree + 40) / 1000 * TAUX)) / TAUX
+    fin = duree / 1000
+    forme = np.minimum(1, t / 0.004) * np.where(t < fin, 1 - 0.35 * t / fin, 0.65 * np.exp(-(t - fin) / 0.0133))
+    entree = np.fft.rfft(y.mean(0))
+    cotes = []
+    for graine in (3, 4):
+        r = np.random.default_rng(graine).standard_normal(len(t)) * forme
+        cotes.append(np.fft.irfft(entree * np.fft.rfft(en_rond(r / np.sqrt(np.sum(r**2)), 0, n)), n))
+    y = np.stack(cotes)
+    return filtre_rond(filtre_rond(y, coupe_bas(250, 2)), coupe_haut(11000))
+
+
+def elargir(x, pour_cent):
+    """Ce qui differe entre les deux cotes, plus fort ; le milieu ne bouge pas."""
+    milieu, cote = x.mean(0), (x[0] - x[1]) / 2 * pour_cent / 100
+    return np.stack([milieu + cote, milieu - cote])
 
 
 def plongeon(n, frappes, pas, r):
@@ -257,9 +298,41 @@ def scie(freq, phase):
     return y * 2 / np.pi
 
 
+def unisson(freq, voix, cents, large=0, carree=0):
+    """La meme note sur plusieurs dents de scie un peu desaccordees, dont la phase
+    est libre : elles se renforcent et s'annulent, le son bat et remue. Chacune
+    fait un nombre entier de tours dans la boucle, qui se referme donc sans clic."""
+    n, fois = len(freq), 8
+    f = np.arange(n // 2 + 1) * TAUX / n
+    sorties = np.zeros((2, n))
+    depart = np.random.default_rng(5).random(voix)
+    for k in range(voix):
+        place = (k / max(voix - 1, 1) - 0.5) * 2
+        phase = np.concatenate([[0], np.cumsum(freq * 2 ** (place * cents / 2400))]) / TAUX
+        phase = phase * round(phase[-1]) / phase[-1] + depart[k]
+        # huit fois la cadence, puis plus rien au-dessus de 15 kHz
+        fin = (phase[:-1, None] + np.diff(phase)[:, None] * np.arange(fois) / fois).ravel()
+        onde = 1 - 2 * (fin % 1)
+        if carree:
+            onde = onde - carree / 100 * (1 - 2 * (fin * 2 % 1)) / 2
+        y = np.fft.irfft(np.fft.rfft(onde)[: n // 2 + 1] * np.clip((15000 - f) / 1500, 0, 1) / fois, n)
+        angle = (large * place + 1) * np.pi / 4
+        sorties += np.stack([y * np.cos(angle), y * np.sin(angle)]) * np.sqrt(2 / voix)
+    return sorties
+
+
+def vague(n, r):
+    """Une montee et une descente par boucle, de `balayage` octaves. `avance` la
+    fait partir plus loin, pour que deux sons ne s'ouvrent pas ensemble."""
+    tour = np.arange(n) / n + r.get('avance', 0) / 100
+    return 2 ** (r.get('balayage', 0) * (0.5 - 0.5 * np.cos(2 * np.pi * tour)))
+
+
 def echelle(x, fc, k):
     """Un passe-bas en echelle, quatre poles, 24 dB par octave, resonance k
     (4 = il siffle seul). Deux tours : le second part de la fin du premier."""
+    if x.ndim == 2:
+        return np.stack([echelle(v, fc, k) for v in x])
     g = np.tan(np.pi * np.minimum(fc, 18000) / TAUX)
     gg = (g / (1 + g)).tolist()
     xs = x.tolist()
@@ -338,20 +411,28 @@ def polyphonie(notes, n, pas, r, onde):
 def machine_kick(pistes, r, ctx):
     """Une sinusoide qui tombe, un clic devant, un peu de saturation."""
     n, pas = ctx['n'], ctx['pas']
-    long = int(min(1.2, r['declin'] / 1000 * 2.4) * TAUX)
+    long = int(min(1.2, (r['declin'] + r.get('tenue', 0)) / 1000 * 2.4) * TAUX)
     t = np.arange(long) / TAUX
     f = np.full(long, float(r['hauteur']))
     if 'depart' in r:
         f = r['hauteur'] * (r['depart'] / r['hauteur']) ** np.exp(-t / (r['chute'] / 1000 / 3))
     y = np.sin(2 * np.pi * np.concatenate([[0], np.cumsum(f[:-1])]) / TAUX)
-    y *= np.exp(-t / (r['declin'] / 1000 / 3)) * np.minimum(1, t / 0.0008)
+    # un kick de boite moderne ne fond pas : il TIENT, puis il se coupe
+    corps = np.exp(-np.maximum(t - r.get('tenue', 0) / 1000, 0) / (r['declin'] / 1000 / 3))
+    queue = r.get('queue', 0) / 100
+    y *= (corps * (1 - queue) + queue * np.exp(-t / 0.16)) * np.minimum(1, t / 0.0008)
     y[-400:] *= np.linspace(1, 0, 400)
-    if 'clic' in r:
-        bruit = np.random.default_rng(7).standard_normal(long) * np.exp(-t / (r['clicDuree'] / 1000 / 3))
-        bruit = filtre_rond(bruit, coupe_bas(r['clicGrave'], 2))
-        y += bruit / np.abs(bruit).max() * r['clic'] / 100
-    if 'saturation' in r:
-        y = saturer(np.concatenate([y, np.zeros(2000)]), r['saturation'])
+    y = np.concatenate([y, np.zeros(2000)])
+    # L'ORDRE DES ETAPES EST CELUI DU SIGNAL : un clic ajoute apres la
+    # saturation reste pointu, ajoute avant il s'ecrase avec le reste
+    for cle in r:
+        if cle == 'clic':
+            bruit = np.random.default_rng(7).standard_normal(long) * np.exp(-t / (r['clicDuree'] / 1000 / 3))
+            bruit = filtre_rond(bruit, coupe_bas(r['clicGrave'], 2))
+            y[:long] += bruit / np.abs(bruit).max() * r['clic'] / 100
+        if cle == 'saturation':
+            y = saturer(y, r['saturation'])
+            y /= np.abs(y).max()
     y = y / np.abs(y).max() * KICK
     return sum(en_rond(y, round(debut * pas * TAUX), n) for debut, _ in pistes[0]['notes'])
 
@@ -378,11 +459,27 @@ COUPS = {
     'tomBas': ('tr808-tom', 0.2, -0.15, -5, True),
     'clic': ('clic', 0.22, 0.4, 0, False),
     'bois': ('vcsl-woodblock', 0.2, -0.5, 0, True),
+    # la caisse des annees 80 : trois couches qui frappent comme une seule
+    'couche': ('lm2-snare', 0.3, 0, -2, True),
+    'coucheClap': ('tr808-clap', 0.28, 0, 0, True),
+    'coucheCorps': ('corps', 0.2, 0, 0, True),
+    'charleyCourt': ('lm2-hat', 0.15, 0.25, 0, False),
+    'ouvertCourt': ('lm2-openhat', 0.15, -0.2, 0, False),
+    'tomHaut': ('tr808-tom', 0.17, 0.35, 2, True),
+    'tomMilieu': ('tr808-tom', 0.18, -0.1, -3, True),
+    'tomSourd': ('tr808-tom', 0.2, -0.4, -7, True),
 }
+COUCHES = ('couche', 'coucheClap', 'coucheCorps')
+# un coup raccourci, en secondes
+COURTS = {'charleyCourt': 0.06, 'ouvertCourt': 0.13}
 
 
 @lru_cache(maxsize=32)
 def frappe(fichier, demi_tons):
+    if fichier == 'corps':
+        # le corps d'une caisse : une note qui tombe de 220 a 150 Hz
+        t = np.arange(int(0.35 * TAUX)) / TAUX
+        return np.sin(2 * np.pi * np.cumsum(150 + 70 * np.exp(-t / 0.018)) / TAUX) * np.exp(-t / 0.05)
     son = lire(SONS / f'{fichier}.wav', TAUX)
     son = son / np.abs(son).max()
     if demi_tons:
@@ -393,16 +490,29 @@ def frappe(fichier, demi_tons):
 
 def machine_batterie(pistes, r, ctx):
     n, pas = ctx['n'], ctx['pas']
-    sec, salle_ = np.zeros((2, n)), np.zeros((2, n))
+    sec, salle_, caisse = np.zeros((2, n)), np.zeros((2, n)), np.zeros(n)
     for p in pistes:
         fichier, niveau, place, accord, en_salle = COUPS[p['voix']]
         son = frappe(fichier, accord)
+        if p['voix'] in COURTS:
+            son = son[: int(COURTS[p['voix']] * TAUX)]
+            son = son * np.linspace(1, 0, len(son))
         x = sum(en_rond(son * niveau * vel / 127, round(instant(debut, pas, r) * TAUX), n) for debut, vel in p['notes'])
+        if p['voix'] in COUCHES:
+            caisse += x
+            continue
         angle = (place + 1) * np.pi / 4
         y = np.stack([x * np.cos(angle), x * np.sin(angle)]) * np.sqrt(2)
         sec += y
         if en_salle:
             salle_ += y
+    if caisse.any():
+        if 'eclat' in r:
+            caisse = saturer(filtre_rond(caisse, presence(5000, r['eclat'])), r['mordant'])
+        sec += caisse / np.abs(caisse).max() * CAISSE
+    if 'porte' in r:
+        coupee = salle_a_porte(caisse, r['porte'])
+        sec += coupee / np.abs(coupee).max() * CAISSE * r['porteDose'] / 100 + salle_a_porte(salle_, r['porte'])
     y = sec
     if 'salle' in r:
         y = y + reverberation(salle_, r['salle'] / 1000, r['envoi'], 200) - salle_
@@ -417,31 +527,55 @@ def machine_batterie(pistes, r, ctx):
 def machine_basse(notes, r, ctx):
     n, pas = ctx['n'], ctx['pas']
     freq, phase, porte, force, depuis = partition(notes, n, pas, r)
-    x = scie(freq, phase)
+    x = unisson(freq, 2, r['desaccord']).mean(0) if 'desaccord' in r else scie(freq, phase)
     if 'coupure' in r:
-        x = echelle(x, ouverture(r, force, depuis), 4 * r['resonance'] / 100)
+        x = echelle(x, ouverture(r, force, depuis) * vague(n, r), 4 * r['resonance'] / 100)
     x = x * porte * force
-    if 'coupeBas' in r:
+    if 'coupeBas' in r and 'sub' not in r:
         x = filtre_rond(x, coupe_bas(r['coupeBas']))
     if 'saturation' in r:
-        x = saturer(x, r['saturation'])
+        x = saturer(x, r['saturation'], r.get('asymetrie', 0))
+    # saturee d'abord, coupee ensuite : le grave que la saturation refait s'en va
+    if 'sub' in r:
+        x = filtre_rond(x, coupe_bas(r['coupeBas']))
+    x = egaliser(x, r)
     # LE MEME NIVEAU A CHAQUE ETAPE pour la premiere piste : plus fort
     # sonnerait mieux sans rien apprendre.
-    if 'chorus' in r:
+    if 'monoSous' in r:
+        dessous = filtre_rond(x, coupe_haut(r['monoSous']))
+        x = stereo(dessous) + chorus(x - dessous, r['chorus'])
+    elif 'chorus' in r:
         x = chorus(x, r['chorus'])
     x = au_niveau(x, NIVEAU['basse'] - (1 if 'coupeBas' in r else 0))
-    if 'coupeBas' in r:
+    if 'sub' in r:
+        # il ne suit pas les notes : il tient la tonique et s'efface sous le kick
+        s = np.sin(2 * np.pi * round(r['sub'] * n / TAUX) * np.arange(n) / n)
+        creux = {'reduction': r['subReduction'], 'plongeAttaque': 2, 'plongeRetour': r['subRetour']}
+        x = x + s * SUB_TENU * plongeon(n, ctx['frappes'], pas, creux)
+    elif 'coupeBas' in r:
         s = np.sin(2 * np.pi * phase) * porte * np.sqrt(force)
         x = x + s / efficace(s) * SUB
     return x
 
 
+def egaliser(x, r):
+    if 'bosse' in r:
+        x = filtre_rond(x, bosse(r['bosse'], r['bosseGain']))
+    if 'presence' in r:
+        x = filtre_rond(x, presence(r['presence'], r['presenceGain']))
+    if 'coupeHaut' in r:
+        x = filtre_rond(x, coupe_haut(r['coupeHaut']))
+    return x
+
+
 def effets(x, r, ctx, niveau):
-    """La suite commune aux synthes : coupe-bas, saturation, chorus, echo, salle."""
+    """La suite commune aux synthes : coupe-bas, saturation, egaliseur, chorus,
+    echo, salle, largeur."""
     if 'coupeBas' in r:
         x = filtre_rond(x, coupe_bas(r['coupeBas']))
     if 'saturation' in r:
-        x = saturer(x, r['saturation'])
+        x = saturer(x, r['saturation'], r.get('asymetrie', 0))
+    x = egaliser(x, r)
     if 'chorus' in r:
         x = chorus(x, r['chorus'])
     # LE SON SEC GARDE SON NIVEAU, l'espace s'ajoute autour
@@ -451,6 +585,8 @@ def effets(x, r, ctx, niveau):
         x = delay(sec, r['delay'] / 1000, r['delayRetour'], r['delayDose'])
     if 'reverb' in r:
         x = stereo(x) + reverberation(sec, r['reverb'], r['reverbDose']) - stereo(sec)
+    if 'largeur' in r:
+        x = elargir(stereo(x), r['largeur'])
     return x
 
 
@@ -464,11 +600,54 @@ def machine_nappe(notes, r, ctx):
 
 def machine_lead(notes, r, ctx):
     freq, phase, porte, force, depuis = partition(notes, ctx['n'], ctx['pas'], r)
-    x = scie(freq, phase)
+    x = unisson(freq, 2, r['desaccord'], carree=r.get('carree', 0)).mean(0) if 'desaccord' in r else scie(freq, phase)
     if 'coupure' in r:
         x = echelle(x, ouverture(r, force, depuis), 4 * r['resonance'] / 100)
+    if 'grave' in r:
         x = filtre_rond(x, coupe_bas_resonant(r['grave'], r['resonance']))
     return effets(x * porte * force, r, ctx, NIVEAU['lead'])
+
+
+def machine_bourdon(notes, r, ctx):
+    """Des notes tenues d'un bout a l'autre de la boucle, et du souffle autour."""
+    n = ctx['n']
+    x = np.zeros((2, n))
+    for i, (_, _, midi, vel) in enumerate(notes):
+        cents = r.get('desaccord', 0)
+        x += unisson(np.full(n, frequence(midi)), 5 if cents else 1, cents, large=(-1) ** i) * vel / 127
+    ouvert = vague(n, r)
+    if 'coupure' in r:
+        x = echelle(x, r['coupure'] * ouvert, 4 * r['resonance'] / 100)
+    if 'souffle' in r:
+        # le souffle s'ouvre avec le filtre ; il passe apres la saturation
+        rng = np.random.default_rng(4)
+        air = np.stack([filtre_rond(rng.standard_normal(n), coupe_bas(1500, 2)) for _ in range(2)])
+        air = filtre_rond(air, coupe_haut(9000)) * (0.2 + 0.8 * (ouvert - 1) / (ouvert.max() - 1))
+        x = saturer(filtre_rond(x, coupe_bas(r['coupeBas'])), r['saturation'])
+        x = x + air / efficace(air) * efficace(x) * r['souffle'] / 100
+        r = {cle: v for cle, v in r.items() if cle not in ('coupeBas', 'saturation')}
+    return effets(x, r, ctx, NIVEAU['bourdon'])
+
+
+def machine_corde(notes, r, ctx):
+    """Une corde pincee au mediator : chaque harmonique s'eteint a son rythme, les
+    aigues d'abord, et la raideur les ecarte un peu. L'endroit ou on pince la
+    corde et celui du micro en effacent certaines."""
+    n, pas = ctx['n'], ctx['pas']
+    tout = np.zeros(n)
+    for debut, duree, midi, vel in notes:
+        t = np.arange(int(duree * pas * TAUX)) / TAUX
+        f = float(frequence(midi))
+        y = np.zeros(len(t))
+        for h in range(1, int(12000 / f)):
+            poids = np.sin(np.pi * h * 0.13) * np.sin(np.pi * h * 0.22) / h
+            y += poids * np.exp(-t * (1 + (h / 9) ** 1.5) / 1.6) * np.sin(2 * np.pi * f * h * np.sqrt(1 + 6e-5 * h * h) * t)
+        ongle = np.random.default_rng(int(debut)).standard_normal(len(t)) * np.exp(-t / 0.004)
+        ongle = filtre_rond(filtre_rond(ongle, coupe_bas(1500, 2)), coupe_haut(6000))
+        y = (y / np.abs(y).max() + 0.3 * ongle / np.abs(ongle).max()) * np.minimum(1, t / 0.0007)
+        y[-800:] *= np.linspace(1, 0, 800)
+        tout += en_rond(y * vel / 127, round(debut * pas * TAUX), n)
+    return effets(tout, r, ctx, NIVEAU['corde'])
 
 
 MACHINES = {
@@ -478,6 +657,8 @@ MACHINES = {
     'sequence': machine_sequence,
     'nappe': machine_nappe,
     'lead': machine_lead,
+    'bourdon': machine_bourdon,
+    'corde': machine_corde,
 }
 
 

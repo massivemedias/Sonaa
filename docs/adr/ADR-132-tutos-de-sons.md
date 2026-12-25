@@ -42,6 +42,14 @@ il ne les fait pas entendre, et personne n'apprend un filtre en le lisant.
   la boucle reste exacte.
 - Les niveaux sont réglés à la mesure (intensité perçue, crêtes, spectre). Ils
   n'ont pas été écoutés par une oreille humaine avant Mika.
+- On part des morceaux, pas des textes sur le style. La première boucle du dark
+  disco avait été écrite d'après des articles. Mika : « absolument pas du tout »,
+  et ses références, le remix de Damon Jee de Power To The People et les
+  morceaux de Curses. La seconde a été réglée en mesurant ces morceaux : tempo,
+  tenue du kick, porte de la caisse claire, équilibre par tiers d'octave,
+  largeur. On mesure un style, on ne recopie jamais un riff, et ses fichiers
+  n'entrent ni dans le dépôt ni sur le site. Mika écoute la boucle AVANT la mise
+  en ligne : il a choisi celle-ci entre deux.
 
 ## Ajouter un style
 

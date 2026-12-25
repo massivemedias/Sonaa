@@ -53,6 +53,9 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   dans « Produire ce style », un seul bouton pour le cours et le tuto. Kick, batterie, basse, synthés, montés
   étape par étape, à écouter seuls, avec le reste ou tous ensemble, FR et EN. Un style de plus = un
   fichier dans `src/data/tutos/`, puis `scripts/sons/tutos.py`. Les autres styles restent à faire.
+  Le dark disco a été refait le même jour : Mika a rejeté la première boucle, la nouvelle est réglée en
+  mesurant ses références (Damon Jee, Curses) et il l'a choisie avant la mise en ligne. L'indie dance et
+  le minimal tech restent à refaire de la même façon.
   Plus tard (Mika) : des modèles de sons à télécharger avec des clips.
 
 - **Club Electric Avenue et salles découvertes en ligne** (13 déc 2026, un push sur `main` déploie
@@ -548,6 +551,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : dark disco refait d'après les références de Mika (118 BPM, basse sur une note, caisse à réverbe coupée, bourdon, synthé, guitare ; 35 étapes), cours accordé en FR et EN ; choisi par Mika à l'écoute, poussé sur `main`.
 - 25 déc 2026, Claude Code : captures de l'annonce de Sonaa Studio refaites sur la version 0.1.630 (Rétro brun très foncé, nouveau Limbo) ; poussées sur `main`.
 - 25 déc 2026, Claude Code : textes du Rétro en blanc cassé et beiges chauds, les mêmes que dans Sonaa Studio ; poussé sur `main`.
 - 25 déc 2026, Claude Code : Rétro en brun très foncé (#211710, à la place du gris #191919), familles, styles et cases dans la palette de Mika et ses mélanges, ADR-133 ; poussé sur `main`.
