@@ -22,7 +22,18 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 - Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
-## ÉTAT DE PUBLICATION (13 déc 2026)
+## ÉTAT DE PUBLICATION (25 déc 2026)
+
+- **Démos pour les labels publiées sur `main`** (25 déc 2026, « Les deux » de Mika, ADR-134) :
+  l'artiste dépose un morceau et choisit vingt secondes, les labels vérifiés les trouvent par style
+  et reçoivent le contact de ceux qu'ils retiennent. Une demande de compte label attend la
+  vérification de Mika dans `#/admin/labels`. Voir la section des démos.
+- **Espaces à louer publiés sur `main`** (25 déc 2026, même accord, demandés par Mika le 28 nov) :
+  44 lofts, entrepôts, galeries et centres d'art de 19 villes, loués pour une soirée comme Le Livart
+  (`src/data/espaces-a-louer.ts`, montés par `LieuxPage.tsx`). Filtre à part, carré évidé sur la
+  carte, section 03 de la liste avec adresse et genre. Le Livart et les Entrepôts Dominion quittent les salles ;
+  l'ancien filtre des salles à louer s'appelle « Salles de spectacle ». Le relevé des cartes du lundi
+  ne les double plus (`dejaEspace`). Sources et doutes : `docs/recherches/2026-11-28-espaces-a-louer.md`.
 
 - **Thème Rétro publié sur `main`** (25 déc 2026, demande de Mika, ADR-133) : un second thème aux
   couleurs, à la police (Google Sans) et aux boutons du thème Rétro de Sonaa Studio. Le sombre reste
@@ -99,9 +110,6 @@ Plus ancien :
   Pages). Recharger avec `?nocache=1`.
 - **En attente depuis le 5 septembre 2026** : `claude/check-app-status-01H3QrBXLzaoFc4cruoVJ4mX`,
   389 commits du jeu SONAA DJ Tycoon, jamais fusionnés.
-- **En attente du feu vert de Mika** (question posée le 25 déc 2026) : les démos pour les labels
-  façon LabelRadar (`claude/magical-maxwell-nhd7uq`, base déjà appliquée sur Supabase le 12 déc) et
-  les espaces à louer de l'atlas (`claude/project-thread-u7sc41`, PR #4, 35 lieux absents de `main`).
 - **Relevé des branches du 25 déc 2026** : rien d'autre n'attend. Les branches `refresh/...` sont les
   propositions du bouton REFRESH, à accepter dans l'admin ; les autres sont déjà sur `main` ou dépassées.
 - **Une session cloud peut publier** depuis `566f1af` : `check:mobile` ne bloque plus sur le
@@ -477,8 +485,41 @@ chaque fiche club/salle.
 
 ---
 
+## DÉMOS POUR LES LABELS, FAÇON LABELRADAR (25 nov et 12 déc 2026, publiées le 25 déc 2026)
+
+Mika : « que les gens puissent poster leurs tracks et qu'elles soient disponibles pour
+que les labels aillent la chercher selon le style ».
+
+- **Appliquée sur Supabase le 12 déc 2026** : `supabase/migrations/20261125120000_demos_pour_les_labels.sql`
+  (tables `labels_comptes`, `demos`, `demo_envois`, `demo_decisions`, fonctions
+  `radar_demos`, `decider_demo`, `suivi_de_mes_demos`, `labels_ouverts`, `admin_labels_comptes`,
+  `admin_demos`). Essai dans une transaction annulée : 19 contrôles de sécurité sur 19.
+  Vérifié après application : sécurité active sur les 4 tables, seule `labels_ouverts`
+  est lisible sans connexion.
+- Règles : une démo n'est jamais publique ; seuls les labels vérifiés par Mika l'écoutent ;
+  extrait de 20 s choisi par l'artiste ; contact de l'artiste rendu seulement quand le label
+  la retient ; 10 démos par compte, 5 par semaine, 20 envois privés par mois.
+- **Interface écrite le 12 déc 2026** (ADR-134) : trois onglets sous la page des labels,
+  `#/labels/demos` (déposer, page pré-rendue `/labels/demos/`), `#/labels/demos/miennes`
+  (suivi) et `#/labels/radar` (radar du label vérifié, demande de compte). Deux liens sous
+  le chapeau de l'annuaire, et « Ce label écoute ses démos sur SONAA » sur la fiche d'un
+  label vérifié. Onglets admin `#/admin/labels` (vérifier ou refuser) et `#/admin/demos`.
+- Le radar filtre par famille de styles, BPM, tonalité Camelot, état et envois privés.
+  L'extrait de 20 s se place sur l'onde ; retenir débloque le morceau entier et le contact.
+- Essayées le 25 déc 2026 en deux moitiés. Les règles sur la vraie base, avec quatre comptes
+  d'essai dans une transaction annulée : demande de label, vérification, radar, retenir, contact,
+  plafonds, refus d'un étranger ; rien n'y est resté. Le parcours entier dans Chromium, sombre et
+  Rétro, ordinateur et téléphone, avec une base simulée. Jamais encore un vrai compte de bout en bout.
+- Reste : courriel à l'artiste quand un label le retient (il faut une route de la
+  passerelle qui n'écrive pas qu'à Mika).
+
+---
+
 ## ARBITRAGES EN ATTENTE
 
+- Démos : sans perte jusqu'à 200 Mo, ou MP3 seulement comme LabelRadar.
+- Démos : l'artiste voit-il les labels qui ont passé sa démo, ou seulement ceux qui l'ont
+  écoutée ou retenue.
 - Billetterie : lancement fondateurs à 0 % jusqu'au 31 mars 2027 ou non (le taux de
   2,5 % + 0,35 $ est posé en base, modifiable sans code).
 - Dépôt Sonaa sur le M5 : le sortir d'iCloud vers `~/Dev/Sonaa` (publication rapide, plus de
@@ -500,6 +541,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : démos pour les labels (ADR-134) et espaces à louer remis sur le site du jour, essayés et publiés sur `main` ; relevé des cartes sans doublons (13 espaces, ĒLA Nightclub).
 - 25 déc 2026, Claude Code : Rétro plus sombre et sans brun, d'après deux images de Mika (fond #191919, jaune, orange, pétrole, blanc cassé), ADR-133 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : thème Rétro, celui de Sonaa Studio, au choix du visiteur à côté du sombre (couleurs, police, boutons, cartes), ADR-133 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : rattrapage demandé par Mika ; liens Bandcamp morts réparés pour cinq labels et sorties vérifiées (18 labels, 74 sorties, travail du 28 nov resté sur sa branche) ; poussé sur `main`.
