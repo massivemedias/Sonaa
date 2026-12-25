@@ -966,18 +966,24 @@ interface Dictionnaire {
   readonly coursMachinesTitre: string;
   readonly coursAutresOutils: string;
   readonly coursEcouterRepere: string;
-  readonly tutoBasse: string;
-  readonly tutoBasseTitre: string;
-  readonly tutoBasseMode: string;
-  readonly tutoBasseLien: string;
-  readonly tutoAvecBatterie: string;
-  readonly tutoBasseSeule: string;
+  readonly tutoSons: string;
+  readonly tutoSonsTitre: string;
+  readonly tutoSonsMode: string;
+  readonly tutoLienRythme: string;
+  readonly tutoLienBasse: string;
+  readonly tutoLienSons: string;
+  readonly tutoEnsemble: string;
+  readonly tutoEnsembleAide: string;
+  readonly tutoAvecLeReste: string;
+  readonly tutoSeul: string;
   readonly tutoEcouterEtape: (n: number) => string;
+  readonly tutoSuivant: (nom: string) => string;
+  readonly tutoToutEnsemble: string;
   readonly tutoErreur: string;
   readonly tutoALOreille: string;
   readonly tutoSpectre: string;
   readonly tutoSpectreAide: string;
-  readonly tutoCourbeBasse: string;
+  readonly tutoLeReste: string;
   readonly tutoCourbeAvant: string;
   readonly tutoVerifier: string;
   readonly tutoProvenance: string;
@@ -2195,21 +2201,27 @@ const FR: Dictionnaire = {
   coursMachinesTitre: 'Les machines',
   coursAutresOutils: 'Logiciels et autres outils',
   coursEcouterRepere: 'Écouter',
-  tutoBasse: 'Tuto basse',
-  tutoBasseTitre: 'La basse, pas à pas',
-  tutoBasseMode: 'Lance la boucle, puis passe d’une étape à l’autre : le son change sans s’arrêter. Mets un casque, un téléphone ne joue pas le sub.',
-  tutoBasseLien: 'Construire cette basse pas à pas, avec le son',
-  tutoAvecBatterie: 'Avec la batterie',
-  tutoBasseSeule: 'Basse seule',
+  tutoSons: 'Tuto sons',
+  tutoSonsTitre: 'Les sons, pas à pas',
+  tutoSonsMode: 'Choisis un son, lance la boucle, puis passe d’une étape à l’autre\u00a0: ça change sans s’arrêter. Mets un casque, un téléphone ne joue pas le grave.',
+  tutoLienRythme: 'Construire cette rythmique pas à pas, avec le son',
+  tutoLienBasse: 'Construire cette basse pas à pas, avec le son',
+  tutoLienSons: 'Construire ces sons pas à pas, à l’écoute',
+  tutoEnsemble: 'Ensemble',
+  tutoEnsembleAide: 'Clique le nom d’un son pour le couper.',
+  tutoAvecLeReste: 'Avec le reste',
+  tutoSeul: 'Seul',
   tutoEcouterEtape: (n) => `Écouter l’étape ${n}`,
+  tutoSuivant: (nom) => `Son suivant : ${nom}`,
+  tutoToutEnsemble: 'Écouter les sons ensemble',
   tutoErreur: 'Le son ne s’est pas chargé. Vérifie ta connexion et réessaie.',
   tutoALOreille: 'À l’oreille',
-  tutoSpectre: 'Où sonne la basse',
-  tutoSpectreAide: 'Mesuré sur la boucle de l’étape choisie, du plus grave au plus aigu.',
-  tutoCourbeBasse: 'Basse',
+  tutoSpectre: 'Du grave à l’aigu',
+  tutoSpectreAide: 'Mesuré sur la boucle de l’étape choisie.',
+  tutoLeReste: 'Le reste',
   tutoCourbeAvant: 'Étape d’avant',
   tutoVerifier: 'Avant de passer à la suite',
-  tutoProvenance: 'Basse fabriquée pour SONAA avec les réglages écrits ici, batterie d’une TR-808.',
+  tutoProvenance: 'Sons fabriqués pour SONAA avec les réglages écrits ici, batterie d’une TR-808.',
   instrKick: 'Kick',
   instrCaisse: 'Caisse claire',
   instrClap: 'Clap',
@@ -3841,21 +3853,27 @@ const EN: Dictionnaire = {
   coursMachinesTitre: 'The machines',
   coursAutresOutils: 'Software and other tools',
   coursEcouterRepere: 'Listen',
-  tutoBasse: 'Bass tutorial',
-  tutoBasseTitre: 'The bass, step by step',
-  tutoBasseMode: 'Start the loop, then move from one step to the next: the sound changes without stopping. Use headphones, a phone does not play the sub.',
-  tutoBasseLien: 'Build this bass step by step, with sound',
-  tutoAvecBatterie: 'With drums',
-  tutoBasseSeule: 'Bass only',
+  tutoSons: 'Sound tutorial',
+  tutoSonsTitre: 'The sounds, step by step',
+  tutoSonsMode: 'Pick a sound, start the loop, then move from one step to the next: it changes without stopping. Use headphones, a phone does not play the low end.',
+  tutoLienRythme: 'Build this rhythm step by step, with sound',
+  tutoLienBasse: 'Build this bass step by step, with sound',
+  tutoLienSons: 'Build these sounds step by step, by ear',
+  tutoEnsemble: 'All together',
+  tutoEnsembleAide: 'Click the name of a sound to mute it.',
+  tutoAvecLeReste: 'With the rest',
+  tutoSeul: 'Solo',
   tutoEcouterEtape: (n) => `Play step ${n}`,
+  tutoSuivant: (nom) => `Next sound: ${nom}`,
+  tutoToutEnsemble: 'Hear the sounds together',
   tutoErreur: 'The sound did not load. Check your connection and try again.',
   tutoALOreille: 'By ear',
-  tutoSpectre: 'Where the bass sits',
-  tutoSpectreAide: 'Measured on the loop of the selected step, from lowest to highest.',
-  tutoCourbeBasse: 'Bass',
+  tutoSpectre: 'From low to high',
+  tutoSpectreAide: 'Measured on the loop of the selected step.',
+  tutoLeReste: 'The rest',
   tutoCourbeAvant: 'Previous step',
   tutoVerifier: 'Before you move on',
-  tutoProvenance: 'Bass made for SONAA with the settings written here, drums from a TR-808.',
+  tutoProvenance: 'Sounds made for SONAA with the settings written here, drums from a TR-808.',
   instrKick: 'Kick',
   instrCaisse: 'Snare',
   instrClap: 'Clap',

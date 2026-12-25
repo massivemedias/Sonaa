@@ -1,0 +1,60 @@
+# ADR-132 : les tutos de sons dans les pages de style
+
+Date : 25 décembre 2026. Statut : accepté, premier style : le dark disco.
+
+## Pourquoi
+
+Mika, le 25 décembre 2026, d'abord : « infrabasse, basses qui roulent, sub
+bass, de style musical en particulier ... on pourrait avoir des tutos sur le
+site de Sonaa dans la partie style ». Puis, une fois la basse en ligne : « pas
+forcément juste basse, tous les sons en fait ».
+
+Le cours de chaque style décrit déjà ses sons. Il dit à quoi ils ressemblent,
+il ne les fait pas entendre, et personne n'apprend un filtre en le lisant.
+
+## Ce qui est décidé
+
+- Un bouton « Tuto sons » sur la page du style, à côté de « Produire ce
+  style », et un lien sous trois rubriques du cours (la rythmique, la basse,
+  les sons), chacun au bon endroit du tuto. Rien n'est ajouté à la page tant
+  qu'on n'a pas ouvert le tuto (ADR-126).
+- Un style est une boucle de deux mesures. Ses sons se construisent dans
+  l'ordre d'un morceau (kick, batterie, basse, séquence, nappe, lead), chacun
+  en cinq ou six étapes. Chaque étape s'écoute seule ou avec les sons d'avant,
+  et on passe de l'une à l'autre sans que la boucle s'arrête. Au bout,
+  l'ensemble : les sons finis, qu'on coupe et qu'on remet.
+- Ce qu'on lit est ce qu'on entend. Les notes et les réglages d'un style sont
+  dans `src/data/tutos/<style>.json` ; `scripts/sons/tutos.py` les lit,
+  fabrique les boucles et mesure leur spectre. Changer une valeur change la
+  page, le son et la courbe.
+- Les réglages valent pour n'importe quel synthé : des hertz, des
+  millisecondes, des décibels, des numéros de note MIDI. Aucun logiciel n'est
+  nommé.
+- Les sons sont des fichiers (ADR-122), jamais une synthèse du navigateur. En
+  MP3, parce qu'un style en compte plus de trente : 2 Mo au lieu de 18. Chaque
+  fichier porte un quart de seconde de sa propre boucle de chaque côté, et le
+  navigateur répète la fenêtre du milieu : l'encodeur peut ajouter son silence,
+  la boucle reste exacte.
+- Les niveaux sont réglés à la mesure (intensité perçue, crêtes, spectre). Ils
+  n'ont pas été écoutés par une oreille humaine avant Mika.
+
+## Ajouter un style
+
+1. `src/data/tutos/<style>.json`, en français et en anglais, sous
+   l'identifiant du style dans le corpus. Un réglage qui agit sur le son porte
+   une `cle` ; les clés de chaque machine se lisent dans `tutos.py`.
+2. `python scripts/sons/tutos.py <style>` (numpy et ffmpeg), qui écrit
+   `public/sons/tutos/<style>/` et `src/data/tutos-mesures/<style>.json`.
+3. Rien d'autre : le bouton existe dès que le fichier existe, et
+   `src/lib/tuto-sons.test.ts` vérifie le reste.
+
+Les notes sont en `[pas, durée, note MIDI, vélocité]`, en doubles croches, et
+la batterie en grilles d'un caractère par pas : la même écriture pourra servir
+aux modèles à télécharger que Mika veut plus tard.
+
+## Écarté
+
+- Une vidéo : elle ne se compare pas d'un clic, et elle se refait en entier
+  pour une valeur changée.
+- Un synthé dans la page : ce serait la synthèse du navigateur, retirée par
+  ADR-122.

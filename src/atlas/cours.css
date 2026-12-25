@@ -479,8 +479,8 @@
   line-height: 1.5;
 }
 
-/* ═══ LE LIEN VERS LE TUTO DE LA BASSE ═══ sous la rubrique, quand le style
-   en a un. Voir TutoBasse.tsx. */
+/* ═══ LE LIEN VERS LE TUTO DES SONS ═══ sous la rubrique, quand le style
+   en a un. Voir TutoSons.tsx. */
 .cours-vers-tuto {
   min-height: 44px;
   padding: 0;

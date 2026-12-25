@@ -48,8 +48,8 @@ import { contributionsActives } from '../lib/config.ts';
 import { aUnCours } from '../lib/cours.ts';
 import { nomDeMachine, useFamilleAnglaise, useTexteAnglais } from '../lib/anglais.ts';
 import { CoursDuStyle } from './CoursDuStyle.tsx';
-import { TutoBasse } from './TutoBasse.tsx';
-import { STYLES_AVEC_TUTO } from '../lib/tuto-basse.ts';
+import { TutoSons, type EntreeDuTuto } from './TutoSons.tsx';
+import { STYLES_AVEC_TUTO } from '../lib/tuto-sons.ts';
 import { LogoLabel } from './LogoLabel.tsx';
 import { labelsDuStyle, type EntreeLabel } from '../lib/labels.ts';
 import INDEX_LABELS from '../data/labels-index.json';
@@ -715,10 +715,19 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
   /* On revient a l'histoire en changeant de genre : rester sur l'onglet
      fabrication ferait arriver au milieu d'une recette sur un style qu'on
      vient a peine d'ouvrir. */
-  type Panneau = 'aucun' | 'artistes' | 'histoire' | 'cours' | 'basse';
+  type Panneau = 'aucun' | 'artistes' | 'histoire' | 'cours' | 'sons';
   const [panneau, setPanneau] = useState<Panneau>('aucun');
+  /* La rubrique du cours qui a ouvert le tuto, s'il vient d'elle. */
+  const [entreeDuTuto, setEntreeDuTuto] = useState<EntreeDuTuto | undefined>();
   useEffect(() => setPanneau('aucun'), [genre.id]);
-  const bascule = (p: Panneau): void => setPanneau((x) => (x === p ? 'aucun' : p));
+  const bascule = (p: Panneau): void => {
+    setEntreeDuTuto(undefined);
+    setPanneau((x) => (x === p ? 'aucun' : p));
+  };
+  const versLesSons = (e: EntreeDuTuto): void => {
+    setEntreeDuTuto(e);
+    setPanneau('sons');
+  };
   const cetteListe = lecture.listeId === genre.id;
   const enCours = cetteListe && (lecture.etat === 'joue' || lecture.etat === 'chargement');
 
@@ -972,8 +981,8 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
           </button>
         )}
         {STYLES_AVEC_TUTO.has(genre.id) && (
-          <button className="pv-onglet" role="tab" aria-selected={panneau === 'basse'} onClick={() => bascule('basse')}>
-            {t.tutoBasse}
+          <button className="pv-onglet" role="tab" aria-selected={panneau === 'sons'} onClick={() => bascule('sons')}>
+            {t.tutoSons}
           </button>
         )}
       </div>
@@ -1048,12 +1057,12 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
           depuis le livre scanne) remplace le texte du cours, mais garde ses
           schemas, ses machines et ses etapes. Voir CoursDuStyle.tsx. */}
       {panneau === 'cours' && (
-        <CoursDuStyle genreId={genre.id} tuto={tuto} versLaBasse={STYLES_AVEC_TUTO.has(genre.id) ? () => setPanneau('basse') : undefined} />
+        <CoursDuStyle genreId={genre.id} tuto={tuto} versLesSons={STYLES_AVEC_TUTO.has(genre.id) ? versLesSons : undefined} />
       )}
 
-      {/* LE TUTO DE LA BASSE, une boucle montee en six etapes qu'on ecoute.
-          Voir TutoBasse.tsx et ADR-132. */}
-      {panneau === 'basse' && <TutoBasse genreId={genre.id} />}
+      {/* LE TUTO DES SONS, une boucle montee son par son, a l'ecoute. Voir
+          TutoSons.tsx et ADR-132. */}
+      {panneau === 'sons' && <TutoSons genreId={genre.id} entree={entreeDuTuto} />}
 
 
       {motDeLAuteur && (

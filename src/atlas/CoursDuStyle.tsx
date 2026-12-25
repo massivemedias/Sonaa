@@ -37,6 +37,7 @@ import { NOM_DE_BOUTIQUE, liensDAchat, type LienDAchat } from "../lib/affiliatio
 import MACHINES from "../data/machines.json";
 import "./cours.css";
 import { Encart } from "./Encart.tsx";
+import type { EntreeDuTuto } from './TutoSons.tsx';
 
 interface Photo {
   readonly fichier: string;
@@ -223,8 +224,26 @@ interface Props {
   readonly genreId: string;
   /** Le tuto du corpus, quand il existe : il remplace les six rubriques. */
   readonly tuto?: readonly { readonly titre: string; readonly texte: string }[];
-  /** Ouvre le tuto de la basse, quand le style en a un. */
-  readonly versLaBasse?: (() => void) | undefined;
+  /** Ouvre le tuto des sons, quand le style en a un. */
+  readonly versLesSons?: ((entree: EntreeDuTuto) => void) | undefined;
+}
+
+/* TROIS RUBRIQUES MENENT AU TUTO DES SONS, chacune a son endroit. */
+const VERS_LE_TUTO: readonly (readonly [string, EntreeDuTuto, string])[] = [
+  [t.coursRythme, 'rythme', t.tutoLienRythme],
+  [t.coursBasse, 'basse', t.tutoLienBasse],
+  [t.coursSons, 'sons', t.tutoLienSons],
+];
+
+function LienVersLeTuto({ rubrique, ouvrir }: { rubrique: string; ouvrir: (entree: EntreeDuTuto) => void }) {
+  const lien = VERS_LE_TUTO.find(([titre]) => titre === rubrique);
+  if (!lien) return null;
+  const [, entree, texte] = lien;
+  return (
+    <button type="button" className="cours-vers-tuto" onClick={() => ouvrir(entree)}>
+      {texte}
+    </button>
+  );
 }
 
 /* LES LIENS D'ACHAT D'UN OUTIL, en pilules cote a cote : la boutique
@@ -260,7 +279,7 @@ function AvisAffiliation({ achats }: { achats: readonly LienDAchat[] }) {
   );
 }
 
-export function CoursDuStyle({ genreId, tuto = [], versLaBasse }: Props) {
+export function CoursDuStyle({ genreId, tuto = [], versLesSons }: Props) {
   const [cours, setCours] = useState<Cours | null | "chargement">("chargement");
   const [motif, setMotif] = useState<readonly PisteDeMotif[] | null>(null);
   useEffect(() => {
@@ -396,11 +415,7 @@ export function CoursDuStyle({ genreId, tuto = [], versLaBasse }: Props) {
             {texte.split("\n\n").map((para, j) => (
               <p key={String(j)}>{para}</p>
             ))}
-            {titre === t.coursBasse && versLaBasse && (
-              <button type="button" className="cours-vers-tuto" onClick={versLaBasse}>
-                {t.tutoBasseLien}
-              </button>
-            )}
+            {versLesSons && <LienVersLeTuto rubrique={titre} ouvrir={versLesSons} />}
           </section>
         ))}
 

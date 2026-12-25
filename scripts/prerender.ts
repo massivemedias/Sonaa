@@ -28,7 +28,7 @@
  * et le script le dit. Rien n'est invente. */
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { TAILLE_CARTE, fabriquerCarte } from './lib/image-de-partage.ts';
@@ -42,7 +42,7 @@ import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { EMPLOIS_EN, EMPLOIS_FR } from '../src/langue/emplois.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
-import type { TutoDeBasse } from '../src/lib/tuto-basse.ts';
+import type { Reglage, TutoDeStyle } from '../src/lib/tuto-sons.ts';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 const NB_GENRES = STRUCTURES.reduce((n, s) => n + s.genres.length, 0);
@@ -71,23 +71,29 @@ function motifEnTexte(id: string, langue: 'fr' | 'en'): string {
   const mesure = langue === 'fr' ? 'mesure' : 'bar';
   return `<h2>${titre}</h2><p>${m.bpm} BPM, ${mesure} ${h(m.mesure)}${langue === 'fr' ? ' :' : ':'} ${h(m.resume[langue].toLowerCase())}. ${h(m.racine[langue])}</p><pre>${h(lignes.join('\n'))}</pre>`;
 }
-/* LE TUTO DE LA BASSE, EN TEXTE (ADR-132) : les memes gestes et les memes
+/* LE TUTO DES SONS, EN TEXTE (ADR-132) : les memes gestes et les memes
    reglages que sur la page, sans les sons. */
-const TUTOS_BASSE = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/tutos-basse.json', import.meta.url)), 'utf8')) as Record<string, TutoDeBasse>;
-function tutoDeBasseEnTexte(id: string, langue: 'fr' | 'en'): string {
-  const tuto = TUTOS_BASSE[id];
+const DOSSIER_TUTOS = fileURLToPath(new URL('../src/data/tutos/', import.meta.url));
+const TUTOS = new Map(readdirSync(DOSSIER_TUTOS).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`${DOSSIER_TUTOS}${f}`, 'utf8')) as TutoDeStyle]));
+function tutoEnTexte(id: string, langue: 'fr' | 'en'): string {
+  const tuto = TUTOS.get(id);
   if (!tuto) return '';
-  const etapes = tuto.etapes.map((e) => {
-    const reglages = e.reglages.map((r) => {
-      const valeur = typeof r.valeur === 'number' ? `${r.valeur}${r.unite ? `${r.unite === '%' && langue === 'en' ? '' : ' '}${r.unite}` : ''}` : r.valeur[langue];
-      return `${r.nom[langue]}${langue === 'fr' ? ' :' : ':'} ${valeur}`;
+  const deuxPoints = langue === 'fr' ? ' :' : ':';
+  const valeur = (r: Reglage): string => {
+    if (typeof r.valeur !== 'number') return r.valeur[langue];
+    const n = r.valeur.toLocaleString(langue === 'fr' ? 'fr-CA' : 'en-CA');
+    return r.unite ? `${n}${r.unite === '%' && langue === 'en' ? '' : ' '}${r.unite}` : n;
+  };
+  const sons = tuto.sons.map((s) => {
+    const etapes = s.etapes.map((e) => {
+      const reglages = e.reglages.map((r) => `${r.nom[langue]}${deuxPoints} ${valeur(r)}`);
+      return `<li><strong>${h(e.titre[langue])}</strong>. ${h(e.geste[langue])} ${h(e.ecoute[langue])} (${h(reglages.join(langue === 'fr' ? ' ; ' : '; '))})</li>`;
     });
-    return `<li><strong>${h(e.titre[langue])}</strong>. ${h(e.geste[langue])} ${h(e.ecoute[langue])} (${h(reglages.join(langue === 'fr' ? ' ; ' : '; '))})</li>`;
+    return `<h3>${h(s.nom[langue])}</h3><p>${h(s.intro[langue])}</p><ol>${etapes.join('')}</ol><ul>${s.verifier.map((v) => `<li>${h(v[langue])}</li>`).join('')}</ul>`;
   });
   return (
-    `<h2>${langue === 'fr' ? 'La basse, pas à pas' : 'The bass, step by step'}</h2><p>${h(tuto.intro[langue])} ${tuto.bpm} BPM.</p><ol>${etapes.join('')}</ol>` +
-    `<ul>${tuto.verifier.map((v) => `<li>${h(v[langue])}</li>`).join('')}</ul>` +
-    `<p>Sources${langue === 'fr' ? ' :' : ':'} ${h(tuto.sources.join(' · '))}</p>`
+    `<h2>${langue === 'fr' ? 'Les sons, pas à pas' : 'The sounds, step by step'}</h2><p>${h(tuto.intro[langue])} ${tuto.bpm} BPM.</p>${sons.join('')}` +
+    `<p>${h(tuto.ensemble[langue])}</p><p>Sources${deuxPoints} ${h(tuto.sources.join(' · '))}</p>`
   );
 }
 const ARTISTES = (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/artistes.json', import.meta.url)), 'utf8')) as { parGenre: Record<string, string[]> }).parGenre;
@@ -409,7 +415,7 @@ for (const s of styles) {
       motifEnTexte(g.id, 'fr') +
       (artistes.length ? `<h2>Artistes du style</h2><p>${h(artistes.slice(0, 30).join(', '))}</p>` : '') +
       (cours ? `<h2>Produire ce style</h2><p>Un cours écrit pour SONAA, en français, à partir des sources citées : un point de départ, pas une recette.</p>${rubriques}` : '') +
-      tutoDeBasseEnTexte(g.id, 'fr') +
+      tutoEnTexte(g.id, 'fr') +
       (filiation ? `<h2>La filiation</h2>${filiation}` : '') +
       faq +
       (voisins.length ? `<h2>Dans la même famille</h2><ul>${voisins.map((v) => `<li><a href="${cheminDuGenre.get(v.id) ?? '#'}">${h(v.label)}</a></li>`).join('')}</ul>` : '') +
@@ -560,7 +566,7 @@ for (const s of styles) {
       (fiche ? `<h2>At a glance</h2><ul>${fiche}</ul>` : '') +
       motifEnTexte(g.id, 'en') +
       `<h2>Producing ${h(g.label)}</h2><p>${h(en.production)}</p>${rubriquesEn}` +
-      tutoDeBasseEnTexte(g.id, 'en') +
+      tutoEnTexte(g.id, 'en') +
       (filiationEn ? `<h2>Lineage</h2>${filiationEn}` : '') +
       (artistes.length ? `<h2>Artists</h2><p>${h(artistes.slice(0, 30).join(', '))}</p>` : '') +
       `<h2>Frequently asked</h2>${questions.map(([q, r]) => `<h3>${h(q)}</h3><p>${h(r)}</p>`).join('')}` +

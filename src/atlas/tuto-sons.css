@@ -1,60 +1,71 @@
-/* LE TUTO DE LA BASSE. Voir TutoBasse.tsx.
+/* LE TUTO DES SONS. Voir TutoSons.tsx.
 
    Aucune boite : des rangees sur filets, comme le reste du site (ADR-125).
    Sur ordinateur, les etapes a gauche et les deux dessins a droite, qui
    restent a l'ecran ; sur telephone, les dessins passent devant. */
 
-.tb {
+.ts {
   display: grid;
   gap: var(--espace-32);
+  scroll-margin-top: 88px;
 }
-.tb-tete p {
+.ts-tete p {
   max-width: 68ch;
   margin: var(--espace-16) 0 0;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--ink-primary);
 }
-.tb .tb-aide {
+.ts .ts-aide {
   margin: var(--espace-8) 0 0;
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--ink-secondary);
 }
 @media (min-width: 1100px) {
-  .tb {
+  .ts {
     grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
     column-gap: var(--espace-64);
     align-items: start;
   }
-  .tb-tete {
+  .ts-tete {
     grid-column: 1 / -1;
   }
-  .tb-planche {
+  .ts-planche {
     grid-column: 2;
     grid-row: 2;
     position: sticky;
     top: 80px;
   }
-  .tb-texte {
+  .ts-texte {
     grid-column: 1;
     grid-row: 2;
   }
+  /* Une batterie entiere tient a l'ecran avec son spectre. */
+  .ts-partition[data-dense='true'] .ts-rangee {
+    height: 19px;
+  }
+  /* L'ensemble n'a pas d'etapes a lire a cote : il prend toute la largeur. */
+  .ts[data-ensemble='true'] :is(.ts-planche, .ts-texte) {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
 }
-.tb-planche {
+.ts-planche {
   display: grid;
   gap: var(--espace-24);
   min-width: 0;
 }
 
 /* ═══ LES COMMANDES ═══ */
-.tb-commandes {
+.ts-commandes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espace-12) var(--espace-24);
 }
-.tb-jouer {
+.ts-jouer {
   min-width: 11rem;
   min-height: 44px;
   padding: 0 var(--espace-16);
@@ -67,12 +78,22 @@
   font-weight: 700;
   cursor: pointer;
 }
-.tb-melange {
+.ts-choix {
   display: inline-flex;
-  gap: var(--espace-16);
+  flex-wrap: wrap;
+  gap: 0 var(--espace-16);
+}
+/* Les sons du style, en plus grand : c'est le premier choix de la page. */
+.ts-sons {
+  gap: 0 var(--espace-24);
+  margin-top: var(--espace-16);
+}
+.ts-sons.ts-sons button {
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 /* Un choix est un mot souligne, jamais une pilule (ADR-125). */
-.tb-melange button {
+.ts-choix button {
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -85,48 +106,48 @@
   text-decoration-thickness: 2px;
   cursor: pointer;
 }
-.tb-melange button[aria-pressed='true'] {
+.ts-choix button[aria-pressed='true'] {
   color: var(--ink-primary);
   text-decoration-line: underline;
   text-decoration-color: var(--accent);
 }
-.tb-melange button:hover {
+.ts-choix button:hover {
   color: var(--ink-primary);
 }
-.tb-erreur {
+.ts-erreur {
   margin: 0;
   font-size: 0.875rem;
   color: var(--ink-primary);
 }
 
 /* ═══ LES NOTES ═══ */
-.tb-partition {
+.ts-partition {
   display: grid;
   gap: var(--espace-16);
 }
-.tb-rangee {
+.ts-rangee {
   display: grid;
   grid-template-columns: 5rem minmax(0, 1fr);
   align-items: center;
   height: 22px;
 }
-.tb-nom {
+.ts-nom {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--ink-primary);
   white-space: nowrap;
 }
-.tb-nom::first-letter {
+.ts-nom::first-letter {
   text-transform: uppercase;
 }
-.tb-nom small {
+.ts-nom small {
   font-size: 0.6875rem;
   font-weight: 400;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
 /* LE FOND DIT LES SEIZE PAS : un filet par pas, plus marque sur le temps. */
-.tb-piste {
+.ts-piste {
   position: relative;
   height: 100%;
   border-bottom: 1px solid var(--voile-08);
@@ -134,42 +155,81 @@
     repeating-linear-gradient(to right, var(--voile-16) 0 1px, transparent 1px 25%),
     repeating-linear-gradient(to right, var(--voile-06) 0 1px, transparent 1px 6.25%);
 }
-.tb-temps .tb-nom {
+.ts-temps .ts-nom {
   font-size: 0.6875rem;
   color: var(--ink-secondary);
 }
-.tb-temps .tb-piste {
+.ts-temps .ts-piste {
   background: none;
 }
-.tb-temps .tb-piste span {
+.ts-temps .ts-piste span {
   position: absolute;
   bottom: 3px;
   font-size: 0.6875rem;
   font-weight: 700;
   color: var(--ink-secondary);
 }
-.tb-note,
-.tb-kick {
+.ts-note {
   position: absolute;
   top: 4px;
   bottom: 4px;
   border-radius: 1px;
   background: var(--accent);
 }
-.tb-kick {
-  width: 6.25%;
+[data-kick='true'] .ts-note {
   background: var(--encre-effacee);
 }
-.tb-note[data-joue='true'],
-.tb-kick[data-joue='true'] {
+.ts-piste .ts-note[data-joue='true'] {
   background: var(--encre-vive);
 }
 
+/* ═══ L'ENSEMBLE ═══ une bande par son, toute la boucle d'un trait. */
+.ts-voie {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  height: 56px;
+  border-bottom: 1px solid var(--filet);
+}
+.ts-voie button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.ts-voie button:hover {
+  color: var(--accent);
+}
+.ts-voie .ts-piste {
+  height: 40px;
+  border-bottom: 0;
+  background: repeating-linear-gradient(to right, var(--voile-16) 0 1px, transparent 1px 12.5%);
+}
+.ts-voie .ts-note {
+  bottom: auto;
+  height: 5px;
+  margin-top: -2.5px;
+}
+.ts-voie[data-muet='true'] button {
+  color: var(--ink-secondary);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+.ts-voie[data-muet='true'] .ts-piste {
+  opacity: 0.25;
+}
+
 /* ═══ LE SPECTRE ═══ */
-.tb-spectre {
+.ts-spectre {
   margin: 0;
 }
-.tb-spectre figcaption {
+.ts-spectre figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -178,12 +238,12 @@
   font-size: 0.8125rem;
   color: var(--ink-primary);
 }
-.tb-legende {
+.ts-legende {
   display: inline-flex;
   gap: var(--espace-16);
   color: var(--ink-secondary);
 }
-.tb-legende span::before {
+.ts-legende span::before {
   content: '';
   display: inline-block;
   width: 14px;
@@ -192,62 +252,68 @@
   vertical-align: middle;
   background: var(--accent);
 }
-.tb-legende [data-courbe='kick']::before {
+.ts-legende [data-courbe='reste']::before {
   height: 10px;
   background: var(--voile-16);
 }
-.tb-legende [data-courbe='avant']::before {
+.ts-legende [data-courbe='avant']::before {
   background: var(--encre-effacee);
 }
-.tb-spectre svg {
+.ts-spectre svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-.tb-spectre text {
+.ts-spectre text {
   font-size: 11px;
   fill: var(--ink-secondary);
 }
-.tb-filet {
+.ts-filet {
   stroke: var(--voile-08);
 }
-.tb-sol {
+.ts-sol {
   stroke: var(--voile-34);
 }
-.tb-courbe-kick {
+.ts-courbe-reste {
   fill: var(--voile-16);
 }
-.tb-courbe-basse,
-.tb-courbe-avant {
+.ts-courbe-son,
+.ts-courbe-avant {
   fill: none;
   stroke-linejoin: round;
 }
-.tb-courbe-basse {
+.ts-courbe-son {
   stroke: var(--accent);
   stroke-width: 2;
   transition: d 200ms ease;
 }
-.tb-courbe-avant {
+.ts-courbe-avant {
   stroke: var(--encre-effacee);
   stroke-width: 1.25;
 }
 
 /* ═══ LES ETAPES ═══ */
-.tb-texte {
+.ts .ts-intro {
+  margin: 0 0 var(--espace-24);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+.ts-texte {
   min-width: 0;
   max-width: 68ch;
 }
-.tb-etapes {
+.ts-etapes {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.tb-etapes > li {
+.ts-etapes > li {
   padding: var(--espace-24) 0 var(--espace-32);
   border-top: 1px solid var(--filet);
 }
-.tb h4 {
+.ts h4 {
   display: flex;
   align-items: baseline;
   gap: var(--espace-12);
@@ -257,40 +323,40 @@
   line-height: 1.25;
   color: var(--ink-primary);
 }
-.tb h4 span {
+.ts h4 span {
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-.tb-etapes p {
+.ts-etapes p {
   margin: 0;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--ink-primary);
 }
-.tb-etapes dl {
+.ts-etapes dl {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8) var(--espace-24);
   margin: var(--espace-16) 0;
 }
-.tb-etapes dt {
+.ts-etapes dt {
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
-.tb-etapes dd {
+.ts-etapes dd {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
 }
-.tb-etapes .tb-oreille {
+.ts-etapes .ts-oreille {
   color: var(--ink-secondary);
 }
-.tb-oreille strong {
+.ts-oreille strong {
   color: var(--ink-primary);
 }
-.tb-etapes button {
+.ts-etapes button {
   min-height: 44px;
   margin-top: var(--espace-12);
   padding: 0 var(--espace-16);
@@ -303,30 +369,45 @@
   font-weight: 600;
   cursor: pointer;
 }
-.tb-etapes button:hover {
+.ts-etapes button:hover {
   border-color: var(--voile-34);
 }
-.tb-etapes button[aria-pressed='true'] {
+.ts-etapes button[aria-pressed='true'] {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--sur-accent);
 }
-.tb-verifier {
+.ts-suivant {
+  min-height: 44px;
+  margin-bottom: var(--espace-16);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.ts-verifier {
   padding: var(--espace-24) 0;
   border-top: 1px solid var(--filet);
 }
-.tb-verifier ul {
+.ts-verifier ul {
   margin: 0;
   padding-left: 1.1em;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--ink-primary);
 }
-.tb-verifier li + li {
+.ts-verifier li + li {
   margin-top: var(--espace-8);
 }
 @media (prefers-reduced-motion: reduce) {
-  .tb-courbe-basse {
+  .ts-courbe-son {
     transition: none;
   }
 }
