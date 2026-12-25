@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-24T18:55:15.853Z",
+ "fait": "2026-12-25T06:24:05.285Z",
  "articles": [
+  {
+   "source": "midnightrebels",
+   "titre": "Juan Atkins Is Remembered in a Detroit Ceremony Now Shared Online",
+   "lien": "https://midnightrebels.com/juan-atkins-celebration-of-life-recording/",
+   "date": "2026-12-24T19:58:54.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/03/Roland-808-and-909-The-Failed-Drum-Machines-That-Defined-Underground-Club-Culture.png2_.webp?fit=800%2C450&ssl=1",
+   "resume": "Metroplex Records has shared a recording of the two-hour Celebration of Life held for Juan Atkins on November 22 at The Lincoln Factory in Detroit. Atkins died in Mexico City aged 64, a loss reported at the time . The…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Unique Audio Plugins that Sound Like Nothing Else",
@@ -170,15 +179,6 @@
    "date": "2026-12-18T12:45:59.000Z",
    "image": "https://musictech.com/wp-content/uploads/2023/07/Aphex-Twin@2000x1500.jpg",
    "resume": "If you ask a producer to list their biggest inspirations, there’s a high chance Aphex Twin will make the cut. From his off-kilter acid beats to his mind-bending dreamscapes, the devilish techno producer has had an…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Maschine+ Opens Its Doors to Outside Plug-Ins and AI Agents",
-   "lien": "https://midnightrebels.com/maschine-plus-opens-to-plugins/",
-   "date": "2026-12-17T20:01:27.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/01/The-End-of-an-Era-Native-Instruments-Private-Equity-and-the-Crisis-of-Music-Tech.webp?fit=800%2C450&ssl=1",
-   "resume": "On December 16, Native Instruments released Maschine+ 2.4.0, a free firmware update that lets owners load outside plug-ins, rewrite controller behaviour and hand the machine to an AI agent. Standalone grooveboxes…",
    "integral": true
   },
   {
