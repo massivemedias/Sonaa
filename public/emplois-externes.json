@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-25T08:16:44.479Z",
+ "fait": "2026-12-25T19:39:43.027Z",
  "offres": [
   {
    "id": "guichet-50986397",
@@ -170,6 +170,20 @@
    "expire": "2027-01-17"
   },
   {
+   "id": "guichet-50990849",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50990849",
+   "poste": "Barman/barmaid",
+   "organisation": "Four Points by Sheraton Kelowna Airport",
+   "ville": "Kelowna",
+   "province": "BC",
+   "villeSonaa": null,
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-18",
+   "expire": "2027-01-17"
+  },
+  {
    "id": "guichet-50941984",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50941984",
@@ -257,6 +271,34 @@
    "id": "guichet-50954345",
    "source": "Guichet-Emplois",
    "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50954345",
+   "poste": "Barman/barmaid",
+   "organisation": "The Canadian Brewhouse",
+   "ville": "Richmond",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "bar",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
+  {
+   "id": "guichet-50990869",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50990869",
+   "poste": "Gréeur/gréeuse - construction",
+   "organisation": "Giusti Group of Companies",
+   "ville": "Calgary",
+   "province": "AB",
+   "villeSonaa": "calgary-ca",
+   "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-12-17",
+   "expire": "2027-01-16"
+  },
+  {
+   "id": "guichet-50990904",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50990904",
    "poste": "Barman/barmaid",
    "organisation": "The Canadian Brewhouse",
    "ville": "Richmond",
@@ -1767,18 +1809,18 @@
   }
  ],
  "sources": {
-  "Guichet-Emplois": 91,
+  "Guichet-Emplois": 92,
   "CITT": 2
  },
  "villes": {
   "montreal-ca": 8,
-  "vancouver-ca": 22,
+  "vancouver-ca": 23,
   "ON": 22,
   "toronto-ca": 14,
-  "BC": 11,
+  "BC": 12,
   "NL": 3,
   "AB": 11,
-  "calgary-ca": 6,
+  "calgary-ca": 7,
   "ottawa-ca": 4,
   "NS": 3,
   "QC": 8,
