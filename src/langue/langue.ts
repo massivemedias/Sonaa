@@ -966,12 +966,8 @@ interface Dictionnaire {
   readonly coursMachinesTitre: string;
   readonly coursAutresOutils: string;
   readonly coursEcouterRepere: string;
-  readonly tutoSons: string;
   readonly tutoSonsTitre: string;
   readonly tutoSonsMode: string;
-  readonly tutoLienRythme: string;
-  readonly tutoLienBasse: string;
-  readonly tutoLienSons: string;
   readonly tutoEnsemble: string;
   readonly tutoEnsembleAide: string;
   readonly tutoAvecLeReste: string;
@@ -986,6 +982,7 @@ interface Dictionnaire {
   readonly tutoLeReste: string;
   readonly tutoCourbeAvant: string;
   readonly tutoVerifier: string;
+  readonly tutoAllerPlusLoin: string;
   readonly tutoProvenance: string;
   readonly instrKick: string;
   readonly instrCaisse: string;
@@ -2201,12 +2198,8 @@ const FR: Dictionnaire = {
   coursMachinesTitre: 'Les machines',
   coursAutresOutils: 'Logiciels et autres outils',
   coursEcouterRepere: 'Écouter',
-  tutoSons: 'Tuto sons',
   tutoSonsTitre: 'Les sons, pas à pas',
   tutoSonsMode: 'Choisis un son, lance la boucle, puis passe d’une étape à l’autre\u00a0: ça change sans s’arrêter. Mets un casque, un téléphone ne joue pas le grave.',
-  tutoLienRythme: 'Construire cette rythmique pas à pas, avec le son',
-  tutoLienBasse: 'Construire cette basse pas à pas, avec le son',
-  tutoLienSons: 'Construire ces sons pas à pas, à l’écoute',
   tutoEnsemble: 'Ensemble',
   tutoEnsembleAide: 'Clique le nom d’un son pour le couper.',
   tutoAvecLeReste: 'Avec le reste',
@@ -2221,6 +2214,7 @@ const FR: Dictionnaire = {
   tutoLeReste: 'Le reste',
   tutoCourbeAvant: 'Étape d’avant',
   tutoVerifier: 'Avant de passer à la suite',
+  tutoAllerPlusLoin: 'Pour aller plus loin',
   tutoProvenance: 'Sons fabriqués pour SONAA avec les réglages écrits ici, sur des coups de boîtes à rythmes libres de droits.',
   instrKick: 'Kick',
   instrCaisse: 'Caisse claire',
@@ -3853,12 +3847,8 @@ const EN: Dictionnaire = {
   coursMachinesTitre: 'The machines',
   coursAutresOutils: 'Software and other tools',
   coursEcouterRepere: 'Listen',
-  tutoSons: 'Sound tutorial',
   tutoSonsTitre: 'The sounds, step by step',
   tutoSonsMode: 'Pick a sound, start the loop, then move from one step to the next: it changes without stopping. Use headphones, a phone does not play the low end.',
-  tutoLienRythme: 'Build this rhythm step by step, with sound',
-  tutoLienBasse: 'Build this bass step by step, with sound',
-  tutoLienSons: 'Build these sounds step by step, by ear',
   tutoEnsemble: 'All together',
   tutoEnsembleAide: 'Click the name of a sound to mute it.',
   tutoAvecLeReste: 'With the rest',
@@ -3873,6 +3863,7 @@ const EN: Dictionnaire = {
   tutoLeReste: 'The rest',
   tutoCourbeAvant: 'Previous step',
   tutoVerifier: 'Before you move on',
+  tutoAllerPlusLoin: 'Going further',
   tutoProvenance: 'Sounds made for SONAA with the settings written here, with royalty-free drum machine hits.',
   instrKick: 'Kick',
   instrCaisse: 'Snare',

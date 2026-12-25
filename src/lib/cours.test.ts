@@ -14,6 +14,12 @@ describe('tempoDuCours', () => {
     expect(tempoDuCours('Il n’y a pas de tempo au sens dance : la musique concrète... 120 BPM')).toBeNull();
     expect(tempoDuCours('Pas de tempo, et le temps se compte en minutes.')).toBeNull();
   });
+
+  it('lit la meme plage dans le cours en anglais', () => {
+    expect(tempoDuCours('Dark disco is a chug: 115 to 125 BPM, most tracks between 118 and 122.')).toEqual([115, 125]);
+    expect(tempoDuCours('Psycore starts around 180 BPM and climbs to 200, 220.')).toEqual([180, 200]);
+    expect(tempoDuCours('There is no fixed tempo, and that is the point. Take a base of 130 to 140 BPM')).toBeNull();
+  });
 });
 
 describe('photoDeMachine', () => {

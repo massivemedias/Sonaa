@@ -25,7 +25,7 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
 - **Tutos des sons du dark disco, de l’indie dance et du minimal tech publiés sur `main`** (25 déc 2026, demande de Mika, ADR-132) :
-  bouton « Tuto sons » sur la page du style. Kick, batterie, basse, synthés, montés
+  dans « Produire ce style », un seul bouton pour le cours et le tuto. Kick, batterie, basse, synthés, montés
   étape par étape, à écouter seuls, avec le reste ou tous ensemble, FR et EN. Un style de plus = un
   fichier dans `src/data/tutos/`, puis `scripts/sons/tutos.py`. Les autres styles restent à faire.
   Plus tard (Mika) : des modèles de sons à télécharger avec des clips.
@@ -483,6 +483,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : le tuto des sons fondu dans « Produire ce style » (demande de Mika), et la plage de tempo lue aussi dans les cours en anglais ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto des sons du minimal tech (cinq sons, 29 étapes), avec le swing ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto des sons de l’indie dance (six sons, 35 étapes), sur LinnDrum et TR-808 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto de tous les sons du dark disco (six sons, 35 étapes à écouter, l’ensemble), le tuto de basse en fait partie ; poussé sur `main`.

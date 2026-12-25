@@ -14,10 +14,15 @@ il ne les fait pas entendre, et personne n'apprend un filtre en le lisant.
 
 ## Ce qui est décidé
 
-- Un bouton « Tuto sons » sur la page du style, à côté de « Produire ce
-  style », et un lien sous trois rubriques du cours (la rythmique, la basse,
-  les sons), chacun au bon endroit du tuto. Rien n'est ajouté à la page tant
-  qu'on n'a pas ouvert le tuto (ADR-126).
+- Un seul bouton, « Produire ce style » : le tuto est le milieu du cours.
+  Le premier jour il avait le sien, « Tuto sons », juste à côté. Mika, en les
+  voyant : « ce serait bien de merge les deux ». Le cours se lit donc dans
+  l'ordre où on produit : le tempo, les sons pas à pas, l'arrangement, le mix,
+  puis les machines, les outils et les morceaux à écouter.
+- Rien ne se dit deux fois. Le texte du cours sur la rythmique se lit sous les
+  étapes de la batterie, celui sur la basse sous la basse, celui sur les sons
+  sous l'ensemble. La petite grille de batterie et « Pour commencer » ne se
+  montrent que dans les styles sans tuto, où elles restent le seul exemple.
 - Un style est une boucle de deux mesures. Ses sons se construisent dans
   l'ordre d'un morceau (kick, batterie, basse, puis ses synthés), chacun
   en cinq ou six étapes. Chaque étape s'écoute seule ou avec les sons d'avant,
@@ -45,7 +50,7 @@ il ne les fait pas entendre, et personne n'apprend un filtre en le lisant.
    une `cle` ; les clés de chaque machine se lisent dans `tutos.py`.
 2. `python scripts/sons/tutos.py <style>` (numpy et ffmpeg), qui écrit
    `public/sons/tutos/<style>/` et `src/data/tutos-mesures/<style>.json`.
-3. Rien d'autre : le bouton existe dès que le fichier existe, et
+3. Rien d'autre : le tuto entre dans le cours dès que le fichier existe, et
    `src/lib/tuto-sons.test.ts` vérifie le reste.
 
 Les notes sont en `[pas, durée, note MIDI, vélocité]`, en doubles croches, et

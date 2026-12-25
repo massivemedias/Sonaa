@@ -479,19 +479,31 @@
   line-height: 1.5;
 }
 
-/* ═══ LE LIEN VERS LE TUTO DES SONS ═══ sous la rubrique, quand le style
-   en a un. Voir TutoSons.tsx. */
-.cours-vers-tuto {
-  min-height: 44px;
+/* ═══ LE COURS AVEC SES SONS ═══ le tempo, le tuto des sons, puis la suite,
+   sur les deux memes colonnes que le tuto. Sans boites : des filets separent,
+   comme dans le tuto. Voir TutoSons.tsx et ADR-132. */
+.cours-complet {
+  display: grid;
+  gap: var(--espace-64);
+  margin-top: var(--espace-16);
+}
+.cours-complet .cours {
+  margin: 0;
+}
+.cours-complet .cours-section-titre {
+  font-size: 1.5rem;
+}
+.cours-complet .cours-bloc {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
+}
+@media (min-width: 1100px) {
+  .cours-complet .cours {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    gap: var(--espace-64);
+  }
+  .cours-complet .cours-machines-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

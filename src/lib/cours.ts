@@ -101,9 +101,9 @@ export function motifDuGenre(genreId: string): Promise<readonly PisteDeMotif[] |
     (ambient, drone) : on ne dessine pas une regle pour un temps libre. */
 export function tempoDuCours(texte: string): readonly [number, number] | null {
   const premiere = texte.split(/[.:]/)[0] ?? '';
-  if (/pas de tempo|aucun tempo|temps libre/i.test(premiere)) return null;
+  if (/pas de tempo|aucun tempo|temps libre|no (?:\w+ )?tempo/i.test(premiere)) return null;
   const plage =
-    /(\d{2,3})\s*(?:à|et|-)\s*(\d{2,3})\s*BPM/i.exec(texte) ?? /(\d{2,3})\s*BPM[^.]{0,60}?\sà\s*(\d{2,3})\b/i.exec(texte);
+    /(\d{2,3})\s*(?:à|et|to|and|-)\s*(\d{2,3})\s*BPM/i.exec(texte) ?? /(\d{2,3})\s*BPM[^.]{0,60}?\s(?:à|to)\s*(\d{2,3})\b/i.exec(texte);
   if (plage) {
     const a = Number(plage[1]);
     const b = Number(plage[2]);

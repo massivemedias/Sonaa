@@ -37,7 +37,8 @@ import { NOM_DE_BOUTIQUE, liensDAchat, type LienDAchat } from "../lib/affiliatio
 import MACHINES from "../data/machines.json";
 import "./cours.css";
 import { Encart } from "./Encart.tsx";
-import type { EntreeDuTuto } from './TutoSons.tsx';
+import { TutoSons } from './TutoSons.tsx';
+import { STYLES_AVEC_TUTO } from '../lib/tuto-sons.ts';
 
 interface Photo {
   readonly fichier: string;
@@ -224,25 +225,27 @@ interface Props {
   readonly genreId: string;
   /** Le tuto du corpus, quand il existe : il remplace les six rubriques. */
   readonly tuto?: readonly { readonly titre: string; readonly texte: string }[];
-  /** Ouvre le tuto des sons, quand le style en a un. */
-  readonly versLesSons?: ((entree: EntreeDuTuto) => void) | undefined;
 }
 
-/* TROIS RUBRIQUES MENENT AU TUTO DES SONS, chacune a son endroit. */
-const VERS_LE_TUTO: readonly (readonly [string, EntreeDuTuto, string])[] = [
-  [t.coursRythme, 'rythme', t.tutoLienRythme],
-  [t.coursBasse, 'basse', t.tutoLienBasse],
-  [t.coursSons, 'sons', t.tutoLienSons],
-];
-
-function LienVersLeTuto({ rubrique, ouvrir }: { rubrique: string; ouvrir: (entree: EntreeDuTuto) => void }) {
-  const lien = VERS_LE_TUTO.find(([titre]) => titre === rubrique);
-  if (!lien) return null;
-  const [, entree, texte] = lien;
+function Rubrique({ rang, titre, texte }: { rang: number; titre: string; texte: string }) {
   return (
-    <button type="button" className="cours-vers-tuto" onClick={() => ouvrir(entree)}>
-      {texte}
-    </button>
+    <section className="cours-section">
+      <TitreDeRubrique rang={rang} titre={titre} />
+      {texte.split("\n\n").map((para, j) => (
+        <p key={String(j)}>{para}</p>
+      ))}
+    </section>
+  );
+}
+
+function TitreDeRubrique({ rang, titre }: { rang: number; titre: string }) {
+  return (
+    <h3 className="cours-section-titre">
+      <span className="cours-numero" aria-hidden="true">
+        {String(rang).padStart(2, "0")}
+      </span>
+      {titre}
+    </h3>
   );
 }
 
@@ -279,7 +282,7 @@ function AvisAffiliation({ achats }: { achats: readonly LienDAchat[] }) {
   );
 }
 
-export function CoursDuStyle({ genreId, tuto = [], versLesSons }: Props) {
+export function CoursDuStyle({ genreId, tuto = [] }: Props) {
   const [cours, setCours] = useState<Cours | null | "chargement">("chargement");
   const [motif, setMotif] = useState<readonly PisteDeMotif[] | null>(null);
   useEffect(() => {
@@ -339,7 +342,8 @@ export function CoursDuStyle({ genreId, tuto = [], versLesSons }: Props) {
 
   if (cours === "chargement")
     return <p className="pv-cours-note">{t.chargement}</p>;
-  if (!cours && tuto.length === 0)
+  const avecLesSons = STYLES_AVEC_TUTO.has(genreId);
+  if (!cours && tuto.length === 0 && !avecLesSons)
     return <p className="pv-cours-note">{t.coursEnPreparation}</p>;
 
   /* LES RUBRIQUES : celles du tuto s'il y en a, sinon les six du cours. */
@@ -356,8 +360,123 @@ export function CoursDuStyle({ genreId, tuto = [], versLesSons }: Props) {
             [t.coursMix, cours.mix],
           ]
         : [];
-  const bpm = tempo ? Math.round((tempo[0] + tempo[1]) / 2) : 120;
 
+  /* CE QUI SE LIT PAREIL AVEC OU SANS LE TUTO DES SONS : les machines d'un
+     cote, la suite du texte de l'autre. */
+  const machines = outils.photos.length > 0 && (
+    <div className="cours-bloc cours-machines">
+      <h3 className="cours-bloc-titre">{t.coursMachinesTitre}</h3>
+      <ul className="cours-machines-liste">
+        {outils.photos.map((o) => (
+          <li key={o.nom} className="cours-machine">
+            <img
+              src={`${import.meta.env.BASE_URL}${o.photo.fichier}`}
+              alt={o.nom}
+              loading="lazy"
+            />
+            <div className="cours-machine-texte">
+              <span className="cours-machine-nom">{o.nom}</span>
+              <span className="cours-machine-pourquoi">
+                {o.pourquoi}
+              </span>
+              {o.achats.length > 0 && <Achats achats={o.achats} />}
+              <a
+                className="cours-machine-credit"
+                href={o.photo.source}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                {o.photo.auteur === 'auteur non indique' ? t.auteurNonIndique : o.photo.auteur} · {o.photo.licence}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <AvisAffiliation achats={outils.photos.flatMap((o) => o.achats)} />
+    </div>
+  );
+  const suite = cours && (
+    <>
+      {outils.autres.length > 0 && (
+        <section className="cours-section">
+          <h3 className="cours-section-titre">{t.coursAutresOutils}</h3>
+          <ul className="cours-outils">
+            {outils.autres.map((o) => (
+              <li key={o.nom}>
+                <span className="cours-outil-nom">{o.nom}</span>
+                <span className="cours-outil-type">
+                  {NOM_OUTIL[o.type] ?? o.type}
+                </span>
+                <span className="cours-outil-pourquoi">{o.pourquoi}</span>
+                {o.achats.length > 0 && <Achats achats={o.achats} />}
+              </li>
+            ))}
+          </ul>
+          <AvisAffiliation achats={outils.autres.flatMap((o) => o.achats)} />
+        </section>
+      )}
+
+      <section className="cours-section">
+        <h3 className="cours-section-titre">{t.coursReperes}</h3>
+        <ul className="cours-reperes">
+          {cours.reperes.map((r, i) => (
+            <Repere key={String(i)} texte={r} />
+          ))}
+        </ul>
+      </section>
+
+      <p className="cours-sources">
+        {t.coursSources} :{" "}
+        {[...cours.sources, ...(cours.sourcesOutils ?? [])]
+          .filter((x, i, a) => a.indexOf(x) === i)
+          .join(" · ")}
+      </p>
+    </>
+  );
+
+  /* LE TUTO DES SONS EST LE MILIEU DU COURS, quand le style en a un. Mika, le
+     25 decembre 2026 : « ce serait bien de merge les deux ». Il remplace la
+     petite grille de batterie et « Pour commencer », qui disaient la meme
+     chose sans la faire entendre ; la rythmique, la basse et les sons se
+     lisent sous les etapes du son dont ils parlent. */
+  if (avecLesSons) {
+    const avant = cours && tuto.length === 0 ? 1 : 0;
+    const apres = rubriques.slice(tuto.length > 0 ? 0 : 4);
+    return (
+      <article className="cours-complet">
+        {cours && avant > 0 && (
+          <div className="cours">
+            <aside className="cours-planche">
+              <RegleTempo tempo={tempo} />
+            </aside>
+            <div className="cours-texte">
+              <p className="cours-avis">{t.coursAvis}</p>
+              <Rubrique rang={1} titre={t.coursTempo} texte={cours.tempo} />
+            </div>
+          </div>
+        )}
+        <TutoSons
+          genreId={genreId}
+          titre={<TitreDeRubrique rang={avant + 1} titre={t.tutoSonsTitre} />}
+          textes={avant > 0 && cours ? cours : undefined}
+        />
+        <div className="cours">
+          <aside className="cours-planche">
+            {machines}
+            <Encart emplacement="cours" contexte={{ style: genreId }} />
+          </aside>
+          <div className="cours-texte">
+            {apres.map(([titre, texte], i) => (
+              <Rubrique key={titre} rang={avant + 2 + i} titre={titre} texte={texte} />
+            ))}
+            {suite}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  const bpm = tempo ? Math.round((tempo[0] + tempo[1]) / 2) : 120;
   return (
     <article className="cours">
       {cours && (
@@ -366,38 +485,7 @@ export function CoursDuStyle({ genreId, tuto = [], versLesSons }: Props) {
           {motif && motif.length > 0 && (
             <GrilleRythmique pistes={motif} bpm={bpm} />
           )}
-          {outils.photos.length > 0 && (
-            <div className="cours-bloc cours-machines">
-              <h3 className="cours-bloc-titre">{t.coursMachinesTitre}</h3>
-              <ul className="cours-machines-liste">
-                {outils.photos.map((o) => (
-                  <li key={o.nom} className="cours-machine">
-                    <img
-                      src={`${import.meta.env.BASE_URL}${o.photo.fichier}`}
-                      alt={o.nom}
-                      loading="lazy"
-                    />
-                    <div className="cours-machine-texte">
-                      <span className="cours-machine-nom">{o.nom}</span>
-                      <span className="cours-machine-pourquoi">
-                        {o.pourquoi}
-                      </span>
-                      {o.achats.length > 0 && <Achats achats={o.achats} />}
-                      <a
-                        className="cours-machine-credit"
-                        href={o.photo.source}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                      >
-                        {o.photo.auteur === 'auteur non indique' ? t.auteurNonIndique : o.photo.auteur} · {o.photo.licence}
-                      </a>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <AvisAffiliation achats={outils.photos.flatMap((o) => o.achats)} />
-            </div>
-          )}
+          {machines}
           <Encart emplacement="cours" contexte={{ style: genreId }} />
         </aside>
       )}
@@ -405,72 +493,24 @@ export function CoursDuStyle({ genreId, tuto = [], versLesSons }: Props) {
       <div className="cours-texte">
         {tuto.length === 0 && <p className="cours-avis">{t.coursAvis}</p>}
         {rubriques.map(([titre, texte], i) => (
-          <section className="cours-section" key={titre}>
-            <h3 className="cours-section-titre">
-              <span className="cours-numero" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {titre}
-            </h3>
-            {texte.split("\n\n").map((para, j) => (
-              <p key={String(j)}>{para}</p>
-            ))}
-            {versLesSons && <LienVersLeTuto rubrique={titre} ouvrir={versLesSons} />}
-          </section>
+          <Rubrique key={titre} rang={i + 1} titre={titre} texte={texte} />
         ))}
-
         {cours && (
-          <>
-            <section className="cours-section">
-              <h3 className="cours-section-titre">{t.coursEtapes}</h3>
-              <ol className="cours-etapes">
-                {cours.etapes.map((e, i) => (
-                  <li key={String(i)}>
-                    <span className="cours-etape-numero" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <span>{e}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            {outils.autres.length > 0 && (
-              <section className="cours-section">
-                <h3 className="cours-section-titre">{t.coursAutresOutils}</h3>
-                <ul className="cours-outils">
-                  {outils.autres.map((o) => (
-                    <li key={o.nom}>
-                      <span className="cours-outil-nom">{o.nom}</span>
-                      <span className="cours-outil-type">
-                        {NOM_OUTIL[o.type] ?? o.type}
-                      </span>
-                      <span className="cours-outil-pourquoi">{o.pourquoi}</span>
-                      {o.achats.length > 0 && <Achats achats={o.achats} />}
-                    </li>
-                  ))}
-                </ul>
-                <AvisAffiliation achats={outils.autres.flatMap((o) => o.achats)} />
-              </section>
-            )}
-
-            <section className="cours-section">
-              <h3 className="cours-section-titre">{t.coursReperes}</h3>
-              <ul className="cours-reperes">
-                {cours.reperes.map((r, i) => (
-                  <Repere key={String(i)} texte={r} />
-                ))}
-              </ul>
-            </section>
-
-            <p className="cours-sources">
-              {t.coursSources} :{" "}
-              {[...cours.sources, ...(cours.sourcesOutils ?? [])]
-                .filter((x, i, a) => a.indexOf(x) === i)
-                .join(" · ")}
-            </p>
-          </>
+          <section className="cours-section">
+            <h3 className="cours-section-titre">{t.coursEtapes}</h3>
+            <ol className="cours-etapes">
+              {cours.etapes.map((e, i) => (
+                <li key={String(i)}>
+                  <span className="cours-etape-numero" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span>{e}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
+        {suite}
       </div>
     </article>
   );

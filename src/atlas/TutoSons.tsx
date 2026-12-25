@@ -1,13 +1,17 @@
 /* LE TUTO DES SONS D'UN STYLE. Voir lib/tuto-sons.ts pour le son et la
    provenance, ADR-132 pour la decision.
 
+   IL VIT DANS « PRODUIRE CE STYLE » (Mika, le 25 decembre 2026 : « ce serait
+   bien de merge les deux »). Le cours lui donne ses textes sur la rythmique,
+   la basse et les sons : chacun se lit sous les etapes du son dont il parle.
+
    Une ligne de mots choisit le son, le dernier les joue tous. A gauche les
    etapes, a droite ce qu'elles changent : les notes, posees entre les kicks,
    et la place du son dans le spectre. Les deux dessins suivent l'etape
    choisie et restent a l'ecran pendant qu'on lit. Sur telephone, ils passent
    devant, et chaque etape garde son bouton d'ecoute. */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLecteurPartage } from '../lecture/LecteurContexte.tsx';
 import { t } from '../langue/langue.ts';
 import {
@@ -33,14 +37,18 @@ import './tuto-sons.css';
 
 const PAS_PAR_MESURE = 16;
 
-/** La rubrique du cours d'ou l'on vient. */
-export type EntreeDuTuto = 'rythme' | 'basse' | 'sons';
+/** Ce que le cours dit de ces sons. */
+interface TextesDuCours {
+  readonly rythme: string;
+  readonly basse: string;
+  readonly sons: string;
+}
 
-const sonDepuis = (tuto: TutoDeStyle, entree: EntreeDuTuto | undefined): string => {
-  const machine = (m: readonly string[]): string | undefined => tuto.sons.find((s) => m.includes(s.machine))?.id;
-  const voulu = entree === 'basse' ? machine(['basse']) : entree === 'sons' ? machine(['sequence', 'nappe', 'lead']) : undefined;
-  return voulu ?? tuto.sons[0]?.id ?? ENSEMBLE;
-};
+/* La rythmique se lit avec la batterie, la basse avec la basse. Le texte des
+   sons parle aussi des voix et des guitares, que la boucle n'a pas : il se lit
+   avec l'ensemble. */
+const texteDuCours = (textes: TextesDuCours, machine: string | undefined): string | undefined =>
+  machine === undefined ? textes.sons : machine === 'batterie' ? textes.rythme : machine === 'basse' ? textes.basse : undefined;
 
 /* ═══ LES NOTES ═══ Une rangee par voix ou par hauteur jouee, le kick
    dessous. La longueur d'un trait est la duree de la note, sa force est sa
@@ -215,7 +223,14 @@ function Etapes({ son, etape, actif, choisir, arreter }: { son: SonDeTuto; etape
   );
 }
 
-export function TutoSons({ genreId, entree }: { genreId: string; entree?: EntreeDuTuto | undefined }) {
+interface Props {
+  readonly genreId: string;
+  /** Le titre de la rubrique, avec son numero dans le cours. */
+  readonly titre: ReactNode;
+  readonly textes?: TextesDuCours | undefined;
+}
+
+export function TutoSons({ genreId, titre, textes }: Props) {
   const [donnees, setDonnees] = useState<{ tuto: TutoDeStyle; mesures: MesuresDuStyle } | null>(null);
   const [vue, setVue] = useState<Vue>({ son: '', etapes: {}, avecLeReste: true, muets: [] });
   const [lecteur, setLecteur] = useState<'arret' | 'charge' | 'joue'>('arret');
@@ -236,21 +251,14 @@ export function TutoSons({ genreId, entree }: { genreId: string; entree?: Entree
     let vivant = true;
     void tutoDuStyle(genreId).then((d) => {
       if (!vivant || !d) return;
-      setVue({ son: sonDepuis(d.tuto, entree), etapes: {}, avecLeReste: true, muets: [] });
+      setVue({ son: d.tuto.sons[0]?.id ?? ENSEMBLE, etapes: {}, avecLeReste: true, muets: [] });
       setDonnees(d);
     });
     return () => {
       vivant = false;
       arreter();
     };
-  }, [genreId, entree, arreter]);
-
-  /* ON ARRIVE D'UNE RUBRIQUE DU COURS, souvent au milieu d'une longue page :
-     le tuto se montre par son debut. */
-  const pret = donnees !== null;
-  useEffect(() => {
-    if (pret && entree) haut.current?.scrollIntoView({ block: 'start' });
-  }, [pret, entree]);
+  }, [genreId, arreter]);
 
   /* CE QUI JOUE SUIT CE QUI EST CHOISI, sans jamais s'arreter. */
   const actif = lecteur !== 'arret';
@@ -299,6 +307,7 @@ export function TutoSons({ genreId, entree }: { genreId: string; entree?: Entree
   const etape = vue.etapes[vue.son] ?? 0;
   const courbes = mesures.sons[vue.son];
   const premier = tuto.sons[0];
+  const duCours = textes && texteDuCours(textes, son?.machine);
 
   const jouer = (): void => {
     if (actif) return;
@@ -315,9 +324,9 @@ export function TutoSons({ genreId, entree }: { genreId: string; entree?: Entree
   const couper = (id: string): void => setVue((v) => ({ ...v, muets: v.muets.includes(id) ? v.muets.filter((x) => x !== id) : [...v.muets, id] }));
 
   return (
-    <article className="ts" ref={haut} data-ensemble={!son}>
+    <section className="ts" ref={haut} data-ensemble={!son}>
       <header className="ts-tete">
-        <h3 className="pv-titre-liste">{t.tutoSonsTitre}</h3>
+        {titre}
         <p>{dit(tuto.intro)}</p>
         <p className="ts-aide">{t.tutoSonsMode}</p>
         <nav className="ts-choix ts-sons" aria-label={t.tutoSonsTitre}>
@@ -371,6 +380,12 @@ export function TutoSons({ genreId, entree }: { genreId: string; entree?: Entree
 
       <div className="ts-texte">
         {son ? <Etapes son={son} etape={etape} actif={actif} choisir={choisirEtape} arreter={arreter} /> : <p className="ts-intro">{dit(tuto.ensemble)}</p>}
+        {duCours && (
+          <section className="ts-verifier">
+            <h4>{t.tutoAllerPlusLoin}</h4>
+            <p>{duCours}</p>
+          </section>
+        )}
         {son && (
           <button
             type="button"
@@ -387,6 +402,6 @@ export function TutoSons({ genreId, entree }: { genreId: string; entree?: Entree
           {t.tutoProvenance} {t.coursSources} : {tuto.sources.join(' · ')}
         </p>
       </div>
-    </article>
+    </section>
   );
 }
