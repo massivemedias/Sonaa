@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-24T19:52:20.266Z",
+ "fait": "2026-12-25T08:16:44.479Z",
  "offres": [
   {
    "id": "guichet-50986397",
@@ -11,6 +11,20 @@
    "province": "QC",
    "villeSonaa": "montreal-ca",
    "categorie": "technique",
+   "benevole": false,
+   "publie": "2026-12-24",
+   "expire": "2027-01-23"
+  },
+  {
+   "id": "guichet-50988228",
+   "source": "Guichet-Emplois",
+   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50988228",
+   "poste": "Coordonnateur/coordonnatrice d'événements",
+   "organisation": "Noble Restaurant | The Hills at Portal Golf Club",
+   "ville": "Surrey",
+   "province": "BC",
+   "villeSonaa": "vancouver-ca",
+   "categorie": "production",
    "benevole": false,
    "publie": "2026-12-24",
    "expire": "2027-01-23"
@@ -1750,59 +1764,17 @@
    "benevole": false,
    "publie": "2026-11-25",
    "expire": "2026-12-25"
-  },
-  {
-   "id": "guichet-50794861",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50794861",
-   "poste": "Coordonnateur/coordonnatrice d'événements",
-   "organisation": "The Métis Nation of Ontario",
-   "ville": "Toronto",
-   "province": "ON",
-   "villeSonaa": "toronto-ca",
-   "categorie": "production",
-   "benevole": false,
-   "publie": "2026-11-24",
-   "expire": "2026-12-24"
-  },
-  {
-   "id": "guichet-50794862",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50794862",
-   "poste": "Coordonnateur/coordonnatrice d'événements",
-   "organisation": "The Métis Nation of Ontario",
-   "ville": "Blind River",
-   "province": "ON",
-   "villeSonaa": null,
-   "categorie": "production",
-   "benevole": false,
-   "publie": "2026-11-24",
-   "expire": "2026-12-24"
-  },
-  {
-   "id": "guichet-50795252",
-   "source": "Guichet-Emplois",
-   "lien": "https://www.guichetemplois.gc.ca/rechercheemplois/offredemploi/50795252",
-   "poste": "Coordonnateur/coordonnatrice d'événements",
-   "organisation": "The Métis Nation of Ontario",
-   "ville": "Toronto",
-   "province": "ON",
-   "villeSonaa": "toronto-ca",
-   "categorie": "production",
-   "benevole": false,
-   "publie": "2026-11-24",
-   "expire": "2026-12-24"
   }
  ],
  "sources": {
-  "Guichet-Emplois": 92,
+  "Guichet-Emplois": 91,
   "CITT": 2
  },
  "villes": {
   "montreal-ca": 8,
-  "ON": 23,
-  "toronto-ca": 16,
-  "vancouver-ca": 21,
+  "vancouver-ca": 22,
+  "ON": 22,
+  "toronto-ca": 14,
   "BC": 11,
   "NL": 3,
   "AB": 11,
