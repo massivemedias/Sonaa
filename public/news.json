@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-25T06:24:05.285Z",
+ "fait": "2026-12-25T18:49:03.843Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "The Best Hardware Synths of 2026: Bangers All Year Long",
+   "lien": "https://www.gearnews.com/the-best-hardware-synths-of-2026-synth/",
+   "date": "2026-12-25T18:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/best-hardware-synths-of-2026-T.jpg",
+   "resume": "In a year of some real bangers, these are the synthesizers that we’re still going on about months later. These are the best hardware synths of 2026. The Best Hardware Synths of 2026 Bangers All Year Long Behringer JT-2…",
+   "integral": true
+  },
   {
    "source": "midnightrebels",
    "titre": "Juan Atkins Is Remembered in a Detroit Ceremony Now Shared Online",
@@ -71,33 +80,6 @@
    "date": "2026-12-23T07:09:59.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-Introducing-Feat-Images-spktra-1130x386.png",
    "resume": "Introducing is usually reserved for newcomers. spktra, however, is anything but. With over ten years in the game, he's now reintroducing himself on his own terms. Attack readers may recall spktra from when he went by…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "The Best Synths for Beginners 2027: Buying Your First Synth",
-   "lien": "https://www.gearnews.com/the-best-synths-for-beginners-1/",
-   "date": "2026-12-23T07:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2025/07/best-synths-for-beginners-2027-T.jpg",
-   "resume": "Ready to buy your first synth but don’t know what to get? We’re looking at some of the best synths for beginners to quicken your creative pulse and inspire your first case of GAS. The Best Synths for Beginners Buying…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Low Hiss Systems eSPI Mini: A Portable SP-1200 for Less Than $1000?!",
-   "lien": "https://www.gearnews.com/low-hiss-systems-espi-mini-synth/",
-   "date": "2026-12-23T00:25:48.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/low-hiss-systems-espi-mini-T-128x71.jpg",
-   "resume": "Low Hiss Systems’ eSPI Mini promises to let you take the SP-1200 workflow on the road, with a battery, analog filters, a 12-bit DAC and more. The catch? It’s still just a prototype. Low Hiss Systems eSPI Mini The E-mu…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Schmidt Vi: On Sale With Free Gifts!",
-   "lien": "https://www.gearnews.com/schmidt-vi-synth/",
-   "date": "2026-12-22T22:55:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/11/schmidt-vi-ujam-T.jpg",
-   "resume": "The Schmidt Vi plugin is now available from a number of different retailers, and depending on which you go with, you could get a sale price and some free plugins to boot! All About Schmidt Vi Buy Schmidt Vi, Get Free…",
    "integral": true
   },
   {
