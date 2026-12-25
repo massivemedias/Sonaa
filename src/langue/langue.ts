@@ -1487,6 +1487,21 @@ interface Dictionnaire {
   readonly accueilPorteAtlas: (n: number) => string;
   readonly accueilMixtapesTitre: string;
   readonly accueilNStyles: (n: number) => string;
+  /* L'ANNONCE DE SONAA STUDIO, voir src/accueil/AnnonceStudio.tsx. */
+  readonly studioPorte: string;
+  readonly studioPorteBientot: string;
+  readonly studioBientot: string;
+  readonly studioSurMac: string;
+  readonly studioPhrase: string;
+  readonly studioPrevenir: string;
+  readonly studioPrevenirSujet: string;
+  readonly studioTelecharger: (version: string) => string;
+  readonly studioOnglets: string;
+  readonly studioEcrans: Record<
+    'live' | 'track' | 'clips' | 'decks' | 'plugins',
+    { readonly nom: string; readonly detail: string; readonly image: string }
+  >;
+  readonly studioFaits: readonly string[];
   readonly heroAffiches: string;
   readonly tracksChapeau: string;
   readonly tracksBientot: string;
@@ -2763,6 +2778,50 @@ const FR: Dictionnaire = {
   accueilPorteAtlas: (n) => `Les clubs de ${n} villes`,
   accueilMixtapesTitre: 'Mixtapes en haute qualité',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
+  studioPorte: 'Le logiciel pour produire, sur Mac',
+  studioPorteBientot: 'Le logiciel pour produire, bientôt sur Mac',
+  studioBientot: 'Bientôt sur Mac',
+  studioSurMac: 'Sur Mac',
+  studioPhrase:
+    'L’atlas explique comment se produit chaque style. Sonaa Studio sert à le faire : ' +
+    'un logiciel de musique complet, de la première boucle au morceau exporté.',
+  studioPrevenir: 'Me prévenir à la sortie',
+  studioPrevenirSujet: 'Sonaa Studio, prévenez-moi à la sortie',
+  studioTelecharger: (v) => `Télécharger la version ${v}`,
+  studioOnglets: 'Les écrans de Sonaa Studio',
+  studioEcrans: {
+    live: {
+      nom: 'Live',
+      detail: 'Des clips qu’on lance, scène par scène',
+      image: 'Sonaa Studio, la vue Live : une piste par colonne, un clip par case, la console en dessous',
+    },
+    track: {
+      nom: 'Track',
+      detail: 'Le morceau monté de gauche à droite, avec son automation',
+      image: 'Sonaa Studio, la vue Track : l’arrangement d’un morceau, de l’intro à l’outro, avec ses courbes',
+    },
+    clips: {
+      nom: 'Clips',
+      detail: 'Les 257 styles de l’atlas en clips prêts à glisser',
+      image: 'Sonaa Studio, la banque de clips ouverte sur le dark disco, et les notes d’une basse',
+    },
+    decks: {
+      nom: 'Decks',
+      detail: 'Deux platines calées au tempo, dans une piste',
+      image: 'Sonaa Studio, les platines : deux morceaux calés, la table de mixage et les effets',
+    },
+    plugins: {
+      nom: 'Plugins',
+      detail: 'Plus de 40 instruments et effets, et les vôtres',
+      image: 'Sonaa Studio, le synthé Limbo ouvert en grand au-dessus de la session',
+    },
+  },
+  studioFaits: [
+    'Mac Apple ou Intel, macOS 11 et plus',
+    'Accueille vos plugins VST3, Audio Units et CLAP',
+    'Exporte en WAV, AIFF et FLAC',
+    'En français, en anglais et en espagnol',
+  ],
   heroAffiches: 'Les prochaines soirées',
   tracksChapeau:
     'Les morceaux des artistes de SONAA, achetés directement à celles et ceux qui les ont faits.',
@@ -4416,6 +4475,50 @@ const EN: Dictionnaire = {
   accueilPorteAtlas: (n) => `Clubs in ${n} cities`,
   accueilMixtapesTitre: 'High quality mixtapes',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
+  studioPorte: 'Software for making it, on Mac',
+  studioPorteBientot: 'Software for making it, coming soon to Mac',
+  studioBientot: 'Coming soon to Mac',
+  studioSurMac: 'For Mac',
+  studioPhrase:
+    'The atlas explains how each style is produced. Sonaa Studio is for doing it: ' +
+    'a complete music production app, from the first loop to the exported track.',
+  studioPrevenir: 'Tell me when it’s out',
+  studioPrevenirSujet: 'Sonaa Studio, tell me when it’s out',
+  studioTelecharger: (v) => `Download version ${v}`,
+  studioOnglets: 'Sonaa Studio screens',
+  studioEcrans: {
+    live: {
+      nom: 'Live',
+      detail: 'Clips you launch, scene by scene',
+      image: 'Sonaa Studio, the Live view: one track per column, one clip per slot, the mixer below',
+    },
+    track: {
+      nom: 'Track',
+      detail: 'The whole tune laid out left to right, automation included',
+      image: 'Sonaa Studio, the Track view: a tune arranged from intro to outro, with its curves',
+    },
+    clips: {
+      nom: 'Clips',
+      detail: 'All 257 styles of the atlas as clips ready to drag in',
+      image: 'Sonaa Studio, the clip library open on dark disco, with the notes of a bass line',
+    },
+    decks: {
+      nom: 'Decks',
+      detail: 'Two tempo-matched decks inside a track',
+      image: 'Sonaa Studio, the decks: two synced tunes, the DJ mixer and the effects',
+    },
+    plugins: {
+      nom: 'Plugins',
+      detail: 'More than 40 instruments and effects, plus your own',
+      image: 'Sonaa Studio, the Limbo synth opened full size above the session',
+    },
+  },
+  studioFaits: [
+    'Apple or Intel Mac, macOS 11 and later',
+    'Hosts your VST3, Audio Units and CLAP plugins',
+    'Exports to WAV, AIFF and FLAC',
+    'In English, French and Spanish',
+  ],
   heroAffiches: 'The nights coming up',
   tracksChapeau: 'Tracks by SONAA artists, bought straight from the people who made them.',
   tracksBientot: 'Coming soon',

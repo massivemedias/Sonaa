@@ -88,7 +88,9 @@ const FAUTES = [
   'ferme', 'fermee',
 ];
 
-const MOTIF = new RegExp(`\\b(${FAUTES.join('|')})\\b`, 'gi');
+/* Pas de \b : il ne connait que l'ASCII, et coupait « vôtres » apres le ô pour
+   y lire « tres ». */
+const MOTIF = new RegExp(`(?<![\\p{L}\\p{N}_])(${FAUTES.join('|')})(?![\\p{L}\\p{N}_])`, 'giu');
 
 /* L'anglais n'a pas d'accents a rendre. Ces mots-outils ne se rencontrent
    pas dans une phrase francaise, et leur presence suffit a classer le

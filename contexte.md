@@ -24,6 +24,12 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (13 déc 2026)
 
+- **Annonce de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-135) : une affiche
+  juste sous l'ouverture de l'accueil, avec de vraies captures du logiciel, dans le thème et la langue
+  du visiteur, et une septième entrée dans l'ouverture. « Bientôt sur Mac », sans prix ni date, bouton
+  qui écrit à bonjour@sonaa.ca. Le jour de la sortie, après le « publie » de Mika : remplir
+  `TELECHARGEMENT_STUDIO` dans `src/lib/studio.ts`, rien d'autre. Avis de Mika attendu.
+
 - **Thème Rétro publié sur `main`** (25 déc 2026, demande de Mika, ADR-133) : un second thème aux
   couleurs, à la police (Google Sans) et aux boutons du thème Rétro de Sonaa Studio. Le sombre reste
   celui de départ, inchangé. Choix par deux cases près de FR et EN, en haut du menu sur téléphone.
@@ -501,6 +507,7 @@ Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a cha
 est la publication.
 
 - 25 déc 2026, Claude Code : Rétro plus sombre et sans brun, d'après deux images de Mika (fond #191919, jaune, orange, pétrole, blanc cassé), ADR-133 ; poussé sur `main`.
+- 25 déc 2026, Claude Code : annonce de Sonaa Studio sur l'accueil, captures dans les deux thèmes et les deux langues, téléchargement prêt à allumer, ADR-135 ; poussée sur `main`.
 - 25 déc 2026, Claude Code : thème Rétro, celui de Sonaa Studio, au choix du visiteur à côté du sombre (couleurs, police, boutons, cartes), ADR-133 ; poussé sur `main`.
 - 25 déc 2026, Claude Code : rattrapage demandé par Mika ; liens Bandcamp morts réparés pour cinq labels et sorties vérifiées (18 labels, 74 sorties, travail du 28 nov resté sur sa branche) ; poussé sur `main`.
 - 25 déc 2026, Claude Code : le tuto des sons fondu dans « Produire ce style » (demande de Mika), et la plage de tempo lue aussi dans les cours en anglais ; poussé sur `main`.

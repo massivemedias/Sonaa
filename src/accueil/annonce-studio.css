@@ -1,0 +1,221 @@
+/* L'ANNONCE DE SONAA STUDIO. Voir AnnonceStudio.tsx et ADR-135.
+ *
+ * UN APLAT, UN NOM, UN ECRAN. L'aplat va d'un bord a l'autre dans la couleur
+ * du site et s'arrete net au tiers de la capture, qui a l'air posee dessus :
+ * ni ombre, ni cadre d'ordinateur, ni degrade (ADR-112, ADR-117). L'onglet
+ * choisi est du noir de l'ecran et le touche : on voit qu'il lui appartient. */
+
+.as {
+  --as-encre: var(--sur-accent);
+  --as-filet: color-mix(in oklab, var(--sur-accent) 32%, transparent);
+  --as-choisi: #101010;
+  --as-choisi-encre: var(--accent);
+  /* jusqu'ou l'aplat descend derriere la capture */
+  --as-bas: 34%;
+  /* l'ancre s'arrete sous la barre fixe */
+  scroll-margin-top: var(--entete-h);
+}
+.as-bande {
+  background: var(--accent);
+  color: var(--as-encre);
+}
+.as-colonne {
+  box-sizing: border-box;
+  max-width: var(--largeur-page);
+  margin: 0 auto;
+  padding: 0 var(--marge-page);
+}
+.as-bande > .as-colonne {
+  padding-top: clamp(36px, 7vh, 64px);
+}
+
+/* DEUX LIGNES JUSTIFIEES, du premier au dernier pixel de la colonne : le nom
+   au plus gras, l'etat au plus maigre, chacun a la taille qui remplit la
+   largeur, au telephone comme sur grand ecran. MESURE le 25 decembre 2026 : dans
+   la condensee, « Sonaa Studio » fait 6,52 fois son corps, « Bientot sur Mac »
+   6,41 et « Coming soon to Mac » 8,44 ; un rien de plus, pour ne jamais
+   deborder. Changer un de ces mots demande de le remesurer. */
+.as-titre {
+  --as-largeur: calc(min(100vw, var(--largeur-page)) - 2 * var(--marge-page));
+  --as-nom: 6.6;
+  --as-etat: 6.5;
+  margin: 0;
+  font-size: calc(var(--as-largeur) / var(--as-nom));
+  line-height: 0.82;
+  white-space: nowrap;
+}
+.as-titre:lang(en) {
+  --as-etat: 8.55;
+}
+.as-titre > span {
+  display: block;
+}
+.as-titre > .as-quand {
+  /* le chapeau de « BIENTÔT » passe entre les deux lignes sans toucher */
+  margin-top: 0.17em;
+  font-size: calc(var(--as-largeur) / var(--as-etat));
+  font-weight: 400;
+}
+
+.as-mots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--espace-24) var(--espace-48);
+  margin: clamp(24px, 4vh, 40px) 0;
+}
+.as-phrase {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.42;
+}
+/* sur l'aplat, le bouton plein du site serait jaune sur jaune */
+.as .as-geste {
+  border-color: transparent;
+  background: var(--as-choisi);
+  color: var(--as-choisi-encre);
+  white-space: nowrap;
+}
+.as .as-geste:hover {
+  border-color: transparent;
+  background: #2b2b2b;
+}
+
+.as-onglets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--as-filet);
+}
+.as-onglet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: var(--espace-16) var(--espace-16) var(--espace-24);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.as-onglet + .as-onglet {
+  border-left: 1px solid var(--as-filet);
+}
+.as-onglet:hover {
+  background: color-mix(in oklab, var(--sur-accent) 10%, transparent);
+}
+.as-onglet[aria-selected='true'] {
+  background: var(--as-choisi);
+  color: var(--as-choisi-encre);
+}
+.as-onglet:focus-visible {
+  outline: 2px solid var(--as-encre);
+  outline-offset: -4px;
+}
+.as-onglet[aria-selected='true']:focus-visible {
+  outline-color: var(--as-choisi-encre);
+}
+.as-onglet-nom {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  line-height: 1;
+}
+.as-onglet-detail {
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* L'ECRAN, moitie sur l'aplat, moitie sur la page : deux aplats, pas un
+   fondu, les deux arrets sont au meme endroit. */
+.as-scene {
+  background: linear-gradient(to bottom, var(--accent) var(--as-bas), transparent var(--as-bas));
+}
+.as-ecran > picture {
+  display: block;
+  background: var(--as-choisi);
+  animation: as-paraitre 260ms ease-out;
+}
+.as-ecran img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.as-legende {
+  display: none;
+}
+@keyframes as-paraitre {
+  from {
+    opacity: 0.35;
+  }
+}
+
+.as-faits {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espace-24);
+  margin-top: var(--espace-24);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.as-mention {
+  margin-top: var(--espace-16);
+  font-size: 0.75rem;
+  color: var(--ink-tertiary, var(--encre-tierce));
+}
+
+@media (max-width: 720px) {
+  .as {
+    --as-bas: 50%;
+  }
+  .as-mots {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  /* cinq noms sur une ligne ; la phrase de l'onglet choisi passe sous
+     l'ecran */
+  .as-onglets {
+    display: flex;
+    justify-content: space-between;
+  }
+  .as-onglet {
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 9px;
+  }
+  .as-onglet + .as-onglet {
+    border-left: 0;
+  }
+  .as-onglet-nom {
+    font-size: clamp(1rem, 4.7vw, 1.5rem);
+  }
+  .as-onglet-detail {
+    display: none;
+  }
+  .as-legende {
+    display: block;
+    margin-top: var(--espace-12);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-primary);
+  }
+  .as-faits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espace-4);
+    margin-top: var(--espace-16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-ecran > picture {
+    animation: none;
+  }
+}

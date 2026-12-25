@@ -201,6 +201,10 @@
 .ac-portes > li:nth-child(n + 5) {
   border-top: 1px solid var(--filet-fort);
 }
+/* La septieme, Sonaa Studio, prend les deux cases qui restaient vides. */
+.ac-portes > li:nth-child(7) {
+  grid-column: span 2;
+}
 .ac-porte-lien {
   display: flex;
   flex-direction: column;
@@ -719,6 +723,9 @@ a:hover > .ac-cadre > .cal-gen {
   .ac-portes {
     margin-top: var(--espace-32);
     grid-template-columns: minmax(0, 1fr);
+  }
+  .ac-portes > li:nth-child(7) {
+    grid-column: auto;
   }
   .ac-portes > li + li {
     border-left: 0;

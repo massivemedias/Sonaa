@@ -13,6 +13,7 @@
  *   MurDePochettes.tsx ; c'etait le spectre des styles jusqu'au
  *   10 octobre 2026, Mika : « j'aime pas la presentation de la premiere
  *   page, il faut quelque chose de plus attrayant »),
+ *   l'annonce de Sonaa Studio (AnnonceStudio.tsx, depuis le 25 decembre 2026),
  *   les prochaines soirees de la ville,
  *   les styles : les 219 noms qui defilent, puis les familles en pochettes,
  *   les dernieres sorties des labels,
@@ -33,8 +34,10 @@ import { ImageDeSoiree } from '../atlas/AfficheGeneree.tsx';
 import { dateCourte, heureInsecable, quandEnLettres } from '../lib/date-soiree.ts';
 import { heureLocale } from '../lib/villes.ts';
 import { setsPublics, urlPochette, type SetDJ } from '../lib/sets.ts';
+import { ANCRE_STUDIO, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
 import { SOURCES } from '../data/news-sources.ts';
 import A_LA_UNE from '../data/sorties-a-la-une.json';
+import { AnnonceStudio } from './AnnonceStudio.tsx';
 import { DefileDesStyles } from './DefileDesStyles.tsx';
 import { MurDePochettes } from './MurDePochettes.tsx';
 import { pochetteDeLaFamille } from './pochettes.ts';
@@ -168,6 +171,8 @@ export function Accueil() {
                 { href: '#/labels', nom: t.navLabels, detail: t.accueilPorteLabels(NOMBRE.format(nLabels)) },
                 { href: '#/clubs', nom: t.accueilPorteAtlasNom, detail: t.accueilPorteAtlas(nVilles) },
                 { href: '#/mixtapes', nom: t.lesMixtapes, detail: t.accueilPorteMixtapes },
+                /* La septieme ne quitte pas la page : elle descend a l'annonce. */
+                { href: `#${ANCRE_STUDIO}`, nom: 'Sonaa Studio', detail: TELECHARGEMENT_STUDIO ? t.studioPorte : t.studioPorteBientot },
               ].map((p, i) => (
                 <li key={p.href} style={{ ['--rang' as string]: i }}>
                   <a className="ac-porte-lien" href={p.href}>
@@ -179,6 +184,8 @@ export function Accueil() {
             </ul>
           </div>
         </section>
+
+        <AnnonceStudio />
 
         {/* ═══ LES SOIREES ═══ Chaque affiche glisse dans son cadre pendant
             que la carte traverse l'ecran (voir accueil.css). */}

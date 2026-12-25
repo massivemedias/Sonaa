@@ -566,6 +566,43 @@
 :root[data-theme='retro'] .ac-portes > li:nth-child(8n + 7) { --cellule: var(--cellule-7); }
 :root[data-theme='retro'] .ac-portes > li:nth-child(8n + 8) { --cellule: var(--cellule-8); }
 
+/* Sonaa Studio ferme la grille sur toute sa largeur. */
+:root[data-theme='retro'] .ac-portes > li:nth-child(7) {
+  grid-column: 1 / -1;
+}
+
+/* ═══ L'ANNONCE DE SONAA STUDIO ═══ Le site porte ici les couleurs du
+   logiciel : l'aplat est son jaune, l'onglet choisi le noir de sa fenetre.
+   Les deux rapports se mesurent comme ceux d'annonce-studio.css, en Google
+   Sans. */
+:root[data-theme='retro'] .as {
+  --as-choisi: var(--st-fenetre);
+  --as-choisi-encre: var(--encre-vive);
+}
+:root[data-theme='retro'] .as-titre {
+  --as-nom: 6.05;
+  --as-etat: 7.25;
+  font-weight: 700;
+  line-height: 0.96;
+}
+:root[data-theme='retro'] .as-titre:lang(en) {
+  --as-etat: 9.65;
+}
+:root[data-theme='retro'] .as-titre > span:first-child {
+  letter-spacing: -0.03em;
+}
+:root[data-theme='retro'] .as-onglet {
+  border-radius: 6px 6px 0 0;
+}
+:root[data-theme='retro'] .as-geste {
+  --bt-fond: var(--st-fenetre);
+  --bt-encre: var(--encre-vive);
+}
+:root[data-theme='retro'] .as-onglet-nom {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
 /* Le rang d'une section : le petit numero carre d'une piste. */
 :root[data-theme='retro'] .ac-section-mots::before {
   display: inline-grid;
@@ -911,5 +948,8 @@
   :root[data-theme='retro'] .ac-porte-detail {
     margin-left: 0;
     text-align: left;
+  }
+  :root[data-theme='retro'] .as-onglet-nom {
+    font-size: clamp(0.95rem, 4.5vw, 1.4rem);
   }
 }
