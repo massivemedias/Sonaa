@@ -18,7 +18,7 @@
  * dans le corpus au moment de l'affichage, par le nom du label. Un morceau
  * ajoute au corpus apparait donc ici sans nouvelle moisson. */
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { FAMILIES, STRUCTURES, type Track } from './structures.ts';
 import { ProceduralCover } from './ProceduralCover.tsx';
 import { LogoLabel } from './LogoLabel.tsx';
@@ -35,10 +35,30 @@ import { slug } from '../lib/chemins.ts';
 import INDEX from '../data/labels-index.json';
 import SORTIES_UNE from '../data/sorties-a-la-une.json';
 import { langue, t } from '../langue/langue.ts';
+import { labelsOuverts } from '../lib/demos.ts';
+import type { VueDemos } from './DemosPage.tsx';
 import './credits.css';
 import './label.css';
 
 const ENTREES = INDEX as readonly EntreeLabel[];
+
+/* LES DEMOS VIVENT SOUS #/labels (ADR-134) et ne se chargent qu'a la
+   demande : le formulaire, le radar et le choix des styles n'ont rien a
+   faire dans l'annuaire que la plupart des gens ouvrent pour lire. */
+const DemosPage = lazy(() => import('./DemosPage.tsx').then((m) => ({ default: m.DemosPage })));
+
+function vueDemos(hash: string): VueDemos | null {
+  if (/^#\/labels\/radar(?:[/?#]|$)/.test(hash)) return 'radar';
+  if (/^#\/labels\/demos\/miennes(?:[/?#]|$)/.test(hash)) return 'miennes';
+  if (/^#\/labels\/demos(?:[/?#]|$)/.test(hash)) return 'deposer';
+  return null;
+}
+
+/* LES LABELS QUI ECOUTENT LEURS DEMOS ICI, lus une fois par visite : la
+   fiche d'un label le dit, et propose de lui en envoyer une. */
+let ouvertsEnCours: Promise<ReadonlySet<string>> | null = null;
+const slugsOuverts = (): Promise<ReadonlySet<string>> =>
+  (ouvertsEnCours ??= labelsOuverts().then((l) => new Set(l.map((x) => x.label_slug))));
 const SLUGS_ENTREES = new Set(ENTREES.map((e) => e.s));
 /* Les dernieres sorties des labels connus, voir scripts/lib/actu-labels.ts
    (sortiesALaUne) ; les memes que sur l'accueil, filtrees aux labels electroniques. */
@@ -185,6 +205,15 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
     document.title = `${fiche.nom} · SONAA`;
   }, [fiche.nom]);
 
+  const [ecoute, setEcoute] = useState(false);
+  useEffect(() => {
+    let vivant = true;
+    void slugsOuverts().then((s) => vivant && setEcoute(s.has(fiche.slug)));
+    return () => {
+      vivant = false;
+    };
+  }, [fiche.slug]);
+
   const resume = langue === 'en' ? (fiche.resume.en ?? fiche.resume.fr) : (fiche.resume.fr ?? fiche.resume.en);
   const langueDuResume = langue === 'en' ? (fiche.resume.en ? 'en' : 'fr') : fiche.resume.fr ? 'fr' : 'en';
   const wiki = langueDuResume === 'fr' ? (fiche.wiki.fr ?? fiche.wiki.en) : (fiche.wiki.en ?? fiche.wiki.fr);
@@ -230,6 +259,11 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
             <a href={`#/labels?carte=${fiche.slug}`}>{t.labelVoirSurCarte}</a>
           )}
         </p>
+        {ecoute && (
+          <p className="lb-demos">
+            {t.demos.ficheEcoute} <a href={`#/labels/demos?label=${fiche.slug}`}>{t.demos.ficheEnvoyer}</a>
+          </p>
+        )}
         {fiche.logo?.source === 'commons' && fiche.logo.credit && fiche.logo.page && (
           <a className="lb-credit-logo" href={fiche.logo.page} target="_blank" rel="noreferrer noopener">
             {t.labelLogoCredit(fiche.logo.credit)}
@@ -490,6 +524,10 @@ function Galerie() {
       <header className="lb-tete lbg-tete">
         <h1 className="lb-nom">{t.lesLabels}</h1>
         <p className="lb-faits">{t.labelsChapeau(ENTREES.length)}</p>
+        <p className="lb-demos">
+          <a href="#/labels/demos">{t.demos.porteDeposer}</a>
+          <a href="#/labels/radar">{t.demos.porteRadar}</a>
+        </p>
         <div className="lbg-outils">
           <input
             type="search"
@@ -581,11 +619,13 @@ export function LabelPage() {
   const [slugCourant, setSlugCourant] = useState<string | null>(lireSlug);
   const [styleCourant, setStyleCourant] = useState<string | null>(lireStyle);
   const [fiche, setFiche] = useState<FicheLabel | null | 'chargement'>('chargement');
+  const [vue, setVue] = useState<VueDemos | null>(() => vueDemos(window.location.hash));
 
   useEffect(() => {
     const suivre = (): void => {
       setSlugCourant(lireSlug());
       setStyleCourant(lireStyle());
+      setVue(vueDemos(window.location.hash));
     };
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
@@ -593,7 +633,7 @@ export function LabelPage() {
 
   useEffect(() => {
     let vivant = true;
-    if (!slugCourant) {
+    if (!slugCourant || vueDemos(window.location.hash)) {
       setFiche(null);
       return;
     }
@@ -611,7 +651,11 @@ export function LabelPage() {
     <>
       <EnTeteSite />
       <main className="credits lb-page">
-        {!slugCourant ? (
+        {vue ? (
+          <Suspense fallback={<p className="lb-note">{t.chargement}</p>}>
+            <DemosPage vue={vue} />
+          </Suspense>
+        ) : !slugCourant ? (
           <Galerie />
         ) : fiche === 'chargement' ? (
           <p className="lb-note">{t.chargement}</p>

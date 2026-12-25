@@ -1,0 +1,237 @@
+/* LES DEMOS POUR LES LABELS (ADR-134). La structure vient des emplois et
+   des champs d'annoncer.css : une liste sous des filets, des filtres
+   soulignes, des champs a un seul trait. Rien ici n'est une boite, une
+   pilule ou une bordure collee a un seul bord (DESIGN.md section 10). */
+
+.dm-etapes {
+  max-width: 68ch;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+.dm-etapes li + li {
+  margin-top: var(--espace-4);
+}
+.dm-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* ═══ LE FICHIER ═══ La zone de depot a la forme de celle des mixtapes,
+   ecrite ici pour ne pas charger sets.css dans la page des labels. */
+.dm-zone {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-4);
+  padding: var(--espace-32) var(--espace-16);
+  border: 1px dashed var(--voile-18);
+  border-radius: var(--rayon-carte);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.dm-zone input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.dm-zone:hover,
+.dm-zone:focus-within {
+  border-color: var(--voile-32);
+}
+.dm-zone.zd-survol {
+  border-style: solid;
+  border-color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 8%, transparent);
+}
+.dm-zone-texte {
+  color: var(--ink-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.dm-fichier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+.dm-fichier-nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espace-4) var(--espace-16);
+  margin: 0;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ═══ LE LECTEUR ═══ Le bouton rond est celui des mixtapes : le meme geste
+   pour le meme son, partout sur le site. */
+.dm-lecteur {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+}
+.dm-jouer {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--sur-accent);
+  cursor: pointer;
+}
+.dm-jouer svg {
+  width: 18px;
+  height: 18px;
+}
+.dm-lecteur-corps {
+  flex: 1;
+  min-width: 0;
+}
+.dm-onde {
+  display: block;
+  width: 100%;
+  height: 56px;
+  cursor: col-resize;
+  touch-action: manipulation;
+}
+.dm-onde:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.dm-temps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-8);
+  margin: var(--espace-4) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.dm-extrait {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.dm-erreur {
+  margin: var(--espace-4) 0 0;
+  color: var(--accent-jaune);
+  font-size: 0.8125rem;
+}
+
+/* ═══ LE FORMULAIRE ═══ */
+.dm-form .an-champ select,
+.dm-filtres .an-champ select {
+  padding: var(--espace-8) 0;
+  border: 0;
+  border-bottom: 1px solid var(--filet-fort);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 1rem;
+}
+/* Un nombre et une liste cote a cote : la meme hauteur, sinon leurs traits
+   ne tombent pas sur la meme ligne. */
+.dm-form .an-champ :is(input[type='number'], select),
+.dm-filtres .an-champ :is(input, select) {
+  box-sizing: border-box;
+  height: 2.75rem;
+}
+.dm-destinations {
+  gap: var(--espace-8);
+}
+.dm-destinations legend {
+  color: var(--ink-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.dm-sous-titre {
+  margin: var(--espace-8) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+.dm-suggestions {
+  margin-top: var(--espace-8);
+}
+.dm-reglage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* ═══ LE SUIVI ET LE RADAR ═══ */
+/* Le nom du label en intertitre, comme les sections de l'annuaire. */
+.dm-radar-titre {
+  margin: var(--espace-8) 0 0;
+  color: var(--encre-vive);
+  font-family: var(--police-titre);
+  font-size: var(--titre-intertitre);
+  font-stretch: 62%;
+  font-weight: 850;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.dm-suivi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  margin: 0;
+  padding: 0;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  list-style: none;
+}
+.dm-suivi-bon {
+  color: var(--ink-primary);
+}
+.dm-mot {
+  display: block;
+  color: var(--ink-primary);
+  font-style: italic;
+}
+.dm-ajout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+.dm-ajout select {
+  min-height: 36px;
+  padding: 0 var(--espace-4);
+  border: 0;
+  border-bottom: 1px solid var(--filet-fort);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+}
+.dm-ajout select option,
+.dm .an-champ select option {
+  background: var(--fond, #000);
+}
+.dm-message {
+  max-width: 48ch;
+}
+.em-lien.dm-choisie {
+  color: var(--accent);
+  font-weight: 700;
+}

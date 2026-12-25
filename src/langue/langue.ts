@@ -24,6 +24,7 @@
 
 import { langueDuChemin } from '../lib/chemins.ts';
 import { EMPLOIS_EN, EMPLOIS_FR, type TexteEmplois } from './emplois.ts';
+import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 
 export type Langue = 'fr' | 'en';
 
@@ -483,6 +484,8 @@ interface DictBillets {
 interface Dictionnaire {
   /** La section Emplois, ecrite dans emplois.ts. */
   readonly emplois: TexteEmplois;
+  /** Les demos pour les labels, ecrites dans demos.ts. */
+  readonly demos: TexteDemos;
   readonly parcourir: string;
   readonly revenir: string;
   readonly chercherUnGenre: string;
@@ -1652,6 +1655,16 @@ interface Dictionnaire {
   readonly lieuSalleTaillePetite: string;
   readonly lieuSalleTailleMoyenne: string;
   readonly lieuSalleTailleGrande: string;
+  /* Espaces a louer pour des soirees electroniques (28 novembre 2026). */
+  readonly espacesSeulement: (n: number) => string;
+  readonly espacesSectionTitre: string;
+  readonly espacesSectionSousTitre: string;
+  readonly espacesBadge: string;
+  readonly lieuTypeEspace: string;
+  readonly lieuNEspaces: (n: number) => string;
+  readonly lieuCapaciteNonPubliee: string;
+  readonly lieuSourceVerifiee: string;
+  readonly lieuGenresEspace: Readonly<Record<string, string>>;
   readonly lieuProchainesSoirees: string;
   readonly lieuNSoireesAVenir: (n: number) => string;
   readonly lieuChargementSoirees: string;
@@ -1736,6 +1749,7 @@ function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): st
 
 const FR: Dictionnaire = {
   emplois: EMPLOIS_FR,
+  demos: DEMOS_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
   chercherUnGenre: 'Chercher un genre',
@@ -2883,7 +2897,7 @@ const FR: Dictionnaire = {
   clubsTout: 'Tout',
   clubsSeulement: (n) => `Clubs & bars musicaux (${n})`,
   festivalsSeulement: (n) => `Festivals (${n})`,
-  sallesSeulement: (n) => `Salles à louer (${n})`,
+  sallesSeulement: (n) => `Salles de spectacle (${n})`,
   clubsCarteMondiale: 'Carte interactive mondiale · Clubs, bars musicaux & festivals',
   clubsCarteVueMonde: 'Monde',
   clubsZoneAtlantique: 'Am. du Nord & Europe',
@@ -2896,10 +2910,10 @@ const FR: Dictionnaire = {
   clubsSectionSousTitre: (nVilles) => `Sélection des clubs, afterhours et bars musicaux électroniques de référence dans ${nVilles} villes, avec leurs prochaines soirées à l’affiche.`,
   festivalsSectionTitre: 'Les meilleurs festivals par pays (1 000+ personnes)',
   festivalsSectionSousTitre: (nPays) => `Grands rassemblements de musique électronique de plus de 1 000 personnes dans ${nPays} pays.`,
-  sallesSectionTitre: 'Salles à louer et salles de spectacle par ville',
-  sallesSectionSousTitre: 'Espaces événementiels, entrepôts et salles de concert disponibles en location pour les promoteurs et productions.',
+  sallesSectionTitre: 'Salles de spectacle par ville',
+  sallesSectionSousTitre: 'Salles de concert et de spectacle qui accueillent aussi des soirées électroniques, avec leurs prochaines dates.',
   lieuTypeClub: 'Club · Bar musical',
-  lieuTypeSalle: 'Salle à louer',
+  lieuTypeSalle: 'Salle de spectacle',
   lieuTypeFestival: 'Festival',
   lieuCapacite: (n) => (n > 0 ? `${n.toLocaleString('fr-CA')} places` : ''),
   lieuDepuis: (annee) => `Depuis ${annee}`,
@@ -2919,12 +2933,31 @@ const FR: Dictionnaire = {
   lieuReinitialiserFiltres: 'Réinitialiser les filtres',
   lieuNClubs: (n) => `${n} club${n > 1 ? 's' : ''} & bar${n > 1 ? 's' : ''} musica${n > 1 ? 'ux' : 'l'}`,
   lieuNClubsSeuls: (n) => `${n} club${n > 1 ? 's' : ''} & bar${n > 1 ? 's' : ''}`,
-  lieuNSallesSeules: (n) => `${n} salle${n > 1 ? 's' : ''} à louer`,
+  lieuNSallesSeules: (n) => `${n} salle${n > 1 ? 's' : ''} de spectacle`,
   lieuSallesSecondairesTitre: (n) => `Salles à louer & salles de spectacle (${n})`,
-  lieuSallesSecondairesBadge: 'Location & salles',
   lieuSalleTaillePetite: 'Moins de 500 places',
   lieuSalleTailleMoyenne: '500 à 1 999 places',
   lieuSalleTailleGrande: '2 000 places et plus',
+  lieuSallesSecondairesBadge: 'Salles',
+  espacesSeulement: (n) => `Espaces à louer (${n})`,
+  espacesSectionTitre: 'Espaces à louer pour des soirées, par ville',
+  espacesSectionSousTitre: 'Lofts, entrepôts, galeries et centres d’art que l’on loue pour une nuit, et où les collectifs montent leurs soirées techno, house et afters. Adresse et location vérifiées ; capacité seulement quand elle est publiée.',
+  espacesBadge: 'Location',
+  lieuTypeEspace: 'Espace à louer',
+  lieuNEspaces: (n) => `${n} espace${n > 1 ? 's' : ''} à louer`,
+  lieuCapaciteNonPubliee: 'Capacité non publiée',
+  lieuSourceVerifiee: 'Source vérifiée',
+  lieuGenresEspace: {
+    loft: 'Loft',
+    entrepot: 'Entrepôt',
+    galerie: 'Galerie',
+    'centre-art': 'Centre d’art',
+    'espace-evenementiel': 'Espace événementiel',
+    usine: 'Ancienne usine',
+    eglise: 'Ancienne église',
+    theatre: 'Théâtre',
+    autre: 'Lieu atypique',
+  },
   lieuProchainesSoirees: 'Prochaines soirées',
   lieuNSoireesAVenir: (n) => `${n} soirée${n > 1 ? 's' : ''} à venir`,
   lieuChargementSoirees: 'Chargement des prochaines soirées…',
@@ -3386,6 +3419,7 @@ const FR: Dictionnaire = {
 
 const EN: Dictionnaire = {
   emplois: EMPLOIS_EN,
+  demos: DEMOS_EN,
   parcourir: 'Browse',
   revenir: 'Back',
   chercherUnGenre: 'Search a genre',
@@ -4530,7 +4564,7 @@ const EN: Dictionnaire = {
   clubsTout: 'All',
   clubsSeulement: (n) => `Clubs & music bars (${n})`,
   festivalsSeulement: (n) => `Festivals (${n})`,
-  sallesSeulement: (n) => `Rental venues (${n})`,
+  sallesSeulement: (n) => `Concert halls (${n})`,
   clubsCarteMondiale: 'Interactive world map · Clubs, music bars & festivals',
   clubsCarteVueMonde: 'World',
   clubsZoneAtlantique: 'N. America & Europe',
@@ -4543,10 +4577,10 @@ const EN: Dictionnaire = {
   clubsSectionSousTitre: (nVilles) => `Curated electronic music clubs, afterhours and music bars across ${nVilles} cities, with their upcoming nights.`,
   festivalsSectionTitre: 'Best festivals by country (1,000+ capacity)',
   festivalsSectionSousTitre: (nPays) => `Major electronic music festivals with a capacity of 1,000+ attendees across ${nPays} countries.`,
-  sallesSectionTitre: 'Rental venues and concert halls by city',
-  sallesSectionSousTitre: 'Event spaces, warehouses and concert halls available for rental by promoters and productions.',
+  sallesSectionTitre: 'Concert halls by city',
+  sallesSectionSousTitre: 'Concert and performance halls that also host electronic nights, with their upcoming dates.',
   lieuTypeClub: 'Club · Music bar',
-  lieuTypeSalle: 'Rental venue',
+  lieuTypeSalle: 'Concert hall',
   lieuTypeFestival: 'Festival',
   lieuCapacite: (n) => (n > 0 ? `${n.toLocaleString('en-CA')} capacity` : ''),
   lieuDepuis: (annee) => `Since ${annee}`,
@@ -4566,12 +4600,31 @@ const EN: Dictionnaire = {
   lieuReinitialiserFiltres: 'Reset filters',
   lieuNClubs: (n) => `${n} club${n === 1 ? '' : 's'} & music bar${n === 1 ? '' : 's'}`,
   lieuNClubsSeuls: (n) => `${n} club${n === 1 ? '' : 's'} & bar${n === 1 ? '' : 's'}`,
-  lieuNSallesSeules: (n) => `${n} rental venue${n === 1 ? '' : 's'}`,
+  lieuNSallesSeules: (n) => `${n} concert hall${n === 1 ? '' : 's'}`,
   lieuSallesSecondairesTitre: (n) => `Rental venues & concert halls (${n})`,
-  lieuSallesSecondairesBadge: 'Rental & venue info',
   lieuSalleTaillePetite: 'Under 500 capacity',
   lieuSalleTailleMoyenne: '500 to 1,999 capacity',
   lieuSalleTailleGrande: '2,000+ capacity',
+  lieuSallesSecondairesBadge: 'Halls',
+  espacesSeulement: (n) => `Venues for hire (${n})`,
+  espacesSectionTitre: 'Venues for hire for parties, by city',
+  espacesSectionSousTitre: 'Lofts, warehouses, galleries and art centres rented for a night, where collectives throw their techno, house and after-hours parties. Address and rental checked; capacity only when published.',
+  espacesBadge: 'For hire',
+  lieuTypeEspace: 'Venue for hire',
+  lieuNEspaces: (n) => `${n} venue${n === 1 ? '' : 's'} for hire`,
+  lieuCapaciteNonPubliee: 'Capacity not published',
+  lieuSourceVerifiee: 'Verified source',
+  lieuGenresEspace: {
+    loft: 'Loft',
+    entrepot: 'Warehouse',
+    galerie: 'Gallery',
+    'centre-art': 'Art centre',
+    'espace-evenementiel': 'Event space',
+    usine: 'Former factory',
+    eglise: 'Former church',
+    theatre: 'Theatre',
+    autre: 'Unusual venue',
+  },
   lieuProchainesSoirees: 'Upcoming nights',
   lieuNSoireesAVenir: (n) => `${n} upcoming night${n === 1 ? '' : 's'}`,
   lieuChargementSoirees: 'Loading upcoming nights…',
