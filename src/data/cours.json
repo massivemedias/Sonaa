@@ -4495,22 +4495,22 @@
     ]
   },
   "darkdisco": {
-    "tempo": "Le dark disco est un chug : 115 à 125 BPM, la plupart des pistes entre 118 et 122. Le feel est lourd et régulier, sans swing, ou avec 52 % au plus. Règle 120 BPM. La différence avec l'indie dance n'est pas le tempo mais l'absence de montée euphorique : la piste avance en plateau, hypnotique, sombre, sans refrain qui explose. La signature rythmique est un quatre temps avec des percussions en croches qui martèlent, des toms, et une basse qui répète un riff en mineur sur toute la durée.",
-    "rythme": "Un clone de TR-808 tient le kick, rond et un peu long, sur les quatre temps. La caisse claire ou le clap sur 2 et 4 est sec, souvent une 808 avec un peu de saturation. Les charleys sont fermés en croches, avec un ouvert sur le contretemps du 2 et du 4 pour la marche. Les toms 808 jouent des motifs de croches sur la deuxième moitié de la mesure, et ils reviennent souvent : c'est la couleur tribale du genre. Un shaker ou une cabasa en doubles croches, un rimshot sur des contretemps. Dans ton DAW, un Drum Rack de samples 808 avec du Drum Buss pour le poids, et des toms qui bougent en panoramique.",
-    "basse": "La basse est souvent jouée sur une basse électrique ou sur un Korg MS-20, puis traitée : saturation, chorus, compression forte. Le riff est en croches ou en doubles croches avec des notes tenues, en mineur, sur deux ou quatre mesures, et il ne change presque jamais. Un motif typique : fondamentale répétée en croches, une septième mineure sur le « et » du 4, retour. Le son MS-20 : dent de scie, filtre passe-bas à 400 Hz avec de la résonance, un peu de glide. Sur une basse électrique, joue au médiator, compresse à 6:1 avec une attaque rapide, puis un chorus et une saturation d'ampli. Elle double le kick sur les temps et remplit les contretemps, plus proche du rock que du funk.",
-    "sons": "Les synthés sont froids, hérités de la cold wave : un lead MS-20 acide et nasal, des nappes Juno-106 en accords mineurs sans chorus ou avec peu, des arpèges en croches sur une octave. Les voix sont parlées, graves, réverbérées, parfois en français ou en allemand. Des guitares avec beaucoup de delay et de réverbération, jouées en notes simples. Les delays longs, à la noire ou à la noire pointée avec 50 % de feedback, et les réverbérations de 4 à 6 secondes créent l'espace sombre. Aujourd'hui : Korg MS-20 virtuel ou Ableton Analog, TAL-U-NO-LX, Echo et Hybrid Reverb d'Ableton, et un clone de 808 pour la rythmique.",
+    "tempo": "Le dark disco est un chug : 115 à 125 BPM, la plupart des pistes entre 116 et 122. Le feel est lourd et régulier, sans swing, ou avec 52 % au plus. Règle 118 BPM. La différence avec l'indie dance n'est pas le tempo mais l'absence de montée euphorique : la piste avance en plateau, hypnotique, sombre, sans refrain qui explose. La signature rythmique est un quatre temps, une grosse caisse claire sur le 2 et le 4, et une basse qui tient une seule note, ou un riff très court en mineur, sur toute la durée.",
+    "rythme": "Le kick est grave et tenu, un bon dixième de seconde, puis il se coupe net. La caisse claire sur 2 et 4 est le son du genre : une LinnDrum doublée d'un clap de 808, saturées ensemble, dans une réverbe à porte des années 80 qui se ferme avant le kick suivant, ou dans une longue réverbe sombre. Les charleys restent derrière, en doubles croches très courtes, avec un ouvert sur les contretemps. Les toms ne tournent pas tout le temps : deux ou trois coups à la fin d'une phrase, et ils reviennent. Un shaker, un tambourin ou un rimshot peuvent entrer plus tard. Dans ton DAW, un Drum Rack de samples LinnDrum et 808, un Saturator sur la caisse et les toms qui bougent en panoramique.",
+    "basse": "C'est elle qui fait le genre, et elle a deux façons de jouer. Soit elle roule : une seule note en doubles croches, deux dents de scie désaccordées sur un synthé type Korg MS-20, un passe-bas vers 400 Hz avec beaucoup de résonance, une enveloppe très courte, puis une saturation franche. Soit elle répond : une note grave tenue à chaque contretemps, entre les kicks. Elle peut aussi se jouer sur une basse électrique, au médiator, compressée à 6:1 avec une attaque rapide, puis un chorus et une saturation d'ampli. Dans tous les cas elle ne change presque jamais, à part une ou deux notes pour relancer la boucle : ce qui bouge, c'est le filtre, qui s'ouvre sur seize ou trente-deux mesures. Un sub séparé tient le bas entre les kicks.",
+    "sons": "Les synthés sont froids et sales, hérités de la cold wave : une phrase courte et nasale au MS-20, saturée, avec beaucoup de trous ; des notes tenues ou des quintes derrière, plutôt que de vrais accords. Les voix sont parlées, graves, réverbérées, parfois en français ou en allemand. Des guitares avec beaucoup de chorus, de delay et de réverbération, jouées en notes simples. Les delays longs, à la noire ou à la croche pointée avec 40 à 50 % de feedback, et les réverbérations de 4 à 6 secondes créent l'espace sombre. Aujourd'hui : Korg MS-20 virtuel ou Ableton Analog, TAL-U-NO-LX, Echo et Hybrid Reverb d'Ableton, et des samples de LinnDrum et de 808 pour la rythmique.",
     "arrangement": "Une piste de dark disco est un outil de DJ : 6 à 7 minutes, en plateau. Intro de 32 mesures avec kick, charleys et basse, puis les toms à la mesure 17. Section principale de 32 à 48 mesures où le riff tourne et où les synthés entrent un par un. Break au milieu de 16 mesures : le kick s'arrête, restent la basse et un delay qui monte en feedback, une voix parlée passe. Le retour se fait sans drop massif, juste le kick qui revient avec un tom. Seconde section, outro de 32 mesures. Il n'y a ni refrain ni montée euphorique : la tension vient de ce qui entre et de ce qui reste, et de l'hypnose du riff.",
-    "mix": "Le mix dark disco est sombre et lourd. Le kick et la basse partagent le bas : kick à 50 Hz, basse coupée sous 45 Hz et saturée pour qu'elle existe dans les 100 à 300 Hz. Les charleys sont adoucis, baisse tout au-dessus de 10 kHz d'un ou deux dB. Les toms prennent une réverbération courte. Les synthés et les voix partent dans des delays longs et des réverbérations de 4 secondes, en envoi. Sature le bus batterie et la basse avec une émulation de bande ou un Saturator en mode analog clip. Compresse le master à 2:1 avec un compresseur de bus. Garde le bas en mono, ouvre les delays très larges. Vise -9 LUFS.",
+    "mix": "Le mix dark disco est sombre et lourd. Le kick et la basse partagent le bas : kick entre 40 et 50 Hz, basse saturée coupée vers 75 Hz pour qu'elle existe surtout autour de 500 Hz, et un sub à part qui s'efface sous le kick. L'aigu ne vient pas des charleys mais de la caisse claire et de la saturation des synthés. Les synthés, les guitares et les voix partent dans des delays longs et des réverbérations de 4 secondes, en envoi. Sature le bus batterie et la basse avec une émulation de bande ou un Saturator en mode analog clip. Compresse le master à 2:1 avec un compresseur de bus. Garde le bas en mono, ouvre les delays très larges. Vise -9 LUFS.",
     "etapes": [
-      "Règle 120 BPM sans swing, charge des samples de 808 dans un Drum Rack avec un Drum Buss pour le poids.",
-      "Programme kick sur les temps, clap sur 2 et 4, charleys en croches avec un ouvert sur les contretemps, toms 808 en croches sur la fin de mesure.",
-      "Enregistre ou programme un riff de basse en croches sur MS-20 virtuel ou basse électrique, en mineur, puis sature, compresse à 6:1 et ajoute un chorus.",
-      "Ajoute un lead MS-20 acide, une nappe Juno en accords mineurs, une voix parlée avec un delay à la noire pointée à 50 % de feedback.",
+      "Règle 118 BPM sans swing, charge des samples de LinnDrum et de 808 dans un Drum Rack.",
+      "Programme un kick tenu sur les temps, une grosse caisse claire saturée sur 2 et 4 avec une réverbe à porte, des charleys discrets, et deux ou trois toms à la fin de la phrase.",
+      "Programme une basse sur une seule note en doubles croches, deux scies désaccordées, filtre résonant et enveloppe courte, puis sature-la fort et tiens un sub dessous.",
+      "Ajoute une quinte tenue derrière, une phrase courte et sale au MS-20, une guitare dans l'écho, une voix parlée si tu en as une.",
       "Construis 6 minutes en plateau : intro de 32 mesures, section principale, break sans kick avec delay qui monte, retour sans drop, outro.",
-      "Mixe sombre : adoucis les aigus, sature le bus batterie et la basse, réverbérations longues en envoi, bas en mono."
+      "Mixe sombre : sature le bus batterie et la basse, réverbérations longues en envoi, bas en mono."
     ],
     "reperes": [
-      "Pardon Moi : Power To The People (Damon Jee Remix) (2017) : le morceau fondateur, basse chug et synthés froids sans montée.",
+      "Pardon Moi : Power To The People (Damon Jee Remix) (2017) : le morceau fondateur, à 118 BPM, une basse qui roule sur une note et une caisse claire énorme.",
       "Darlyn Vlys : Modelo 303 (2020) : le plateau hypnotique et les toms 808 qui reviennent.",
       "Red Axes : Sun My Sweet Sun (2020) : la guitare réverbérée et la voix parlée sur un chug régulier.",
       "Damon Jee : Revolte (2022) : le riff de basse traité, lourd et saturé, sur 120 BPM."
@@ -4523,17 +4523,17 @@
       {
         "nom": "Korg MS-20",
         "type": "machine",
-        "pourquoi": "Basse et lead acides et nasals : dent de scie, passe-bas à 400 Hz avec résonance, un peu de glide ; le MS-20 mini ou la Korg Collection le remplacent."
+        "pourquoi": "La basse qui roule et la phrase nasale : dent de scie, passe-bas vers 400 Hz avec beaucoup de résonance ; le MS-20 mini ou la Korg Collection le remplacent."
       },
       {
         "nom": "Roland TR-808",
         "type": "machine",
-        "pourquoi": "Le kick rond et un peu long, le clap sec saturé et les toms tribaux en croches ; aujourd'hui TR-8S, Roland Cloud TR-808 ou D16 Nepheton 2."
+        "pourquoi": "Le clap qui double la caisse claire et les toms de fin de phrase ; aujourd'hui TR-8S, Roland Cloud TR-808 ou D16 Nepheton 2."
       },
       {
         "nom": "Roland Juno-106",
         "type": "machine",
-        "pourquoi": "Les nappes froides en accords mineurs, chorus réduit, et les arpèges en croches sur une octave, hérités de la cold wave."
+        "pourquoi": "Les notes tenues et les quintes froides derrière la basse, héritées de la cold wave."
       },
       {
         "nom": "TAL-U-NO-LX",
@@ -4543,12 +4543,12 @@
       {
         "nom": "Ableton Echo",
         "type": "plugin",
-        "pourquoi": "Les delays longs à la noire ou à la noire pointée avec 50 % de feedback, en envoi sur les synthés, les voix et les guitares."
+        "pourquoi": "Les delays longs à la noire ou à la croche pointée avec 40 à 50 % de feedback, en envoi sur les synthés, les voix et les guitares."
       },
       {
-        "nom": "Ableton Hybrid Reverb",
-        "type": "plugin",
-        "pourquoi": "Les réverbérations de 4 à 6 secondes qui creusent l'espace sombre, en envoi, avec les delays ouverts très larges."
+        "nom": "LinnDrum",
+        "type": "machine",
+        "pourquoi": "La grosse caisse claire des années 80 sur le 2 et le 4, baissée de deux demi-tons, saturée, dans une réverbe à porte ; des samples suffisent."
       },
       {
         "nom": "Fender Precision Bass",
@@ -4558,7 +4558,7 @@
       {
         "nom": "Ableton Live",
         "type": "daw",
-        "pourquoi": "Drum Buss pour le poids des 808, Saturator en mode analog clip sur la basse et le bus batterie, toms qui bougent en panoramique."
+        "pourquoi": "Saturator en mode analog clip sur la basse et la caisse, Hybrid Reverb pour les réverbérations de 4 à 6 secondes, toms qui bougent en panoramique."
       }
     ],
     "sourcesOutils": [

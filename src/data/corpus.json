@@ -2850,8 +2850,8 @@
    ],
    "confidence": "debated",
    "bpm": [
-    120,
-    128
+    115,
+    125
    ],
    "major": true,
    "note": "Terrain de Mika, a corriger. Greffe EBM posee par defaut, la famille industrial n'existe pas dans ce corpus v1 : la greffe est donc declaree mais non resolue.",

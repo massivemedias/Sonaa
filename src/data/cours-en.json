@@ -3061,30 +3061,30 @@
   },
   "darkdisco": {
     "arrangement": "A dark disco track is a DJ tool: 6 to 7 minutes, on a plateau. 32-bar intro with kick, hi-hats and bass, then the toms at bar 17. Main section of 32 to 48 bars where the riff loops and the synths come in one by one. 16-bar breakdown in the middle: the kick stops, the bass remains along with a delay whose feedback rises, a spoken vocal passes through. The return happens without a massive drop, just the kick coming back with a tom. Second section, 32-bar outro. There is no chorus and no euphoric build-up: the tension comes from what enters and what remains, and from the hypnosis of the riff.",
-    "basse": "The bass is often played on an electric bass or on a Korg MS-20, then processed: saturation, chorus, heavy compression. The riff is in eighth or sixteenth notes with held notes, in minor, over two or four bars, and it almost never changes. A typical pattern: root repeated in eighth notes, a minor seventh on the \"and\" of 4, back again. The MS-20 sound: sawtooth, low-pass filter at 400 Hz with resonance, a little glide. On an electric bass, play with a pick, compress at 6:1 with a fast attack, then chorus and amp saturation. It doubles the kick on the beats and fills the offbeats, closer to rock than to funk.",
+    "basse": "The bass makes the genre, and it has two ways of playing. Either it rolls: a single note in sixteenths, two detuned sawtooths on a Korg MS-20 style synth, a low-pass around 400 Hz with plenty of resonance, a very short envelope, then heavy saturation. Or it answers: a low note held on every offbeat, between the kicks. It can also be played on an electric bass, with a pick, compressed at 6:1 with a fast attack, then chorus and amp saturation. Either way it almost never changes, apart from one or two notes that restart the loop: what moves is the filter, which opens over sixteen or thirty-two bars. A separate sub holds the low end between the kicks.",
     "etapes": [
-      "Set 120 BPM with no swing, load 808 samples into a Drum Rack with a Drum Buss for weight.",
-      "Program the kick on the beats, clap on 2 and 4, eighth-note hi-hats with an open one on the offbeats, 808 toms in eighth notes at the end of the bar.",
-      "Record or program an eighth-note bass riff on a virtual MS-20 or an electric bass, in minor, then saturate, compress at 6:1 and add a chorus.",
-      "Add an acid MS-20 lead, a Juno pad in minor chords, a spoken vocal with a dotted-quarter delay at 50% feedback.",
+      "Set 118 BPM with no swing, load LinnDrum and 808 samples into a Drum Rack.",
+      "Program a held kick on the beats, a big saturated snare on 2 and 4 with a gated reverb, discreet hi-hats, and two or three toms at the end of the phrase.",
+      "Program a bass on a single note in sixteenths, two detuned saws, resonant filter and short envelope, then saturate it hard and hold a sub underneath.",
+      "Add a held fifth behind it, a short dirty MS-20 phrase, a guitar in the echo, a spoken vocal if you have one.",
       "Build 6 minutes on a plateau: 32-bar intro, main section, breakdown without kick with a rising delay, return without a drop, outro.",
-      "Mix dark: soften the highs, saturate the drum bus and the bass, long reverbs on sends, low end in mono."
+      "Mix dark: saturate the drum bus and the bass, long reverbs on sends, low end in mono."
     ],
-    "mix": "The dark disco mix is dark and heavy. The kick and the bass share the low end: kick at 50 Hz, bass cut below 45 Hz and saturated so it exists in the 100 to 300 Hz range. The hi-hats are softened, pull everything above 10 kHz down by one or two dB. The toms get a short reverb. The synths and vocals go into long delays and 4-second reverbs, on sends. Saturate the drum bus and the bass with a tape emulation or a Saturator in analog clip mode. Compress the master at 2:1 with a bus compressor. Keep the low end in mono, open the delays very wide. Aim for -9 LUFS.",
+    "mix": "The dark disco mix is dark and heavy. The kick and the bass share the low end: kick between 40 and 50 Hz, saturated bass cut around 75 Hz so that it mostly lives around 500 Hz, and a separate sub that ducks out under the kick. The top does not come from the hi-hats but from the snare and the saturation on the synths. The synths, guitars and vocals go into long delays and 4-second reverbs, on sends. Saturate the drum bus and the bass with a tape emulation or a Saturator in analog clip mode. Compress the master at 2:1 with a bus compressor. Keep the low end in mono, open the delays very wide. Aim for -9 LUFS.",
     "outils": [
       {
         "nom": "Korg MS-20",
-        "pourquoi": "Acid, nasal bass and lead: sawtooth, low-pass at 400 Hz with resonance, a little glide; the MS-20 mini or the Korg Collection can replace it.",
+        "pourquoi": "The rolling bass and the nasal phrase: sawtooth, low-pass around 400 Hz with plenty of resonance; the MS-20 mini or the Korg Collection can replace it.",
         "type": "machine"
       },
       {
         "nom": "Roland TR-808",
-        "pourquoi": "The round, slightly long kick, the dry saturated clap and the tribal eighth-note toms; today TR-8S, Roland Cloud TR-808 or D16 Nepheton 2.",
+        "pourquoi": "The clap that doubles the snare and the toms at the end of the phrase; today TR-8S, Roland Cloud TR-808 or D16 Nepheton 2.",
         "type": "machine"
       },
       {
         "nom": "Roland Juno-106",
-        "pourquoi": "Cold pads in minor chords, reduced chorus, and eighth-note arpeggios over one octave, inherited from cold wave.",
+        "pourquoi": "The held notes and cold fifths behind the bass, inherited from cold wave.",
         "type": "machine"
       },
       {
@@ -3094,13 +3094,13 @@
       },
       {
         "nom": "Ableton Echo",
-        "pourquoi": "Long delays at a quarter note or dotted quarter with 50% feedback, on sends for the synths, vocals and guitars.",
+        "pourquoi": "Long delays at a quarter note or dotted eighth with 40 to 50% feedback, on sends for the synths, vocals and guitars.",
         "type": "plugin"
       },
       {
-        "nom": "Ableton Hybrid Reverb",
-        "pourquoi": "The 4 to 6 second reverbs that carve out the dark space, on sends, with the delays opened very wide.",
-        "type": "plugin"
+        "nom": "LinnDrum",
+        "pourquoi": "The big eighties snare on 2 and 4, tuned down two semitones, saturated, in a gated reverb; samples are enough.",
+        "type": "machine"
       },
       {
         "nom": "Fender Precision Bass",
@@ -3109,18 +3109,18 @@
       },
       {
         "nom": "Ableton Live",
-        "pourquoi": "Drum Buss for the weight of the 808s, Saturator in analog clip mode on the bass and the drum bus, toms moving in the stereo field.",
+        "pourquoi": "Saturator in analog clip mode on the bass and the snare, Hybrid Reverb for the 4 to 6 second reverbs, toms moving in the stereo field.",
         "type": "daw"
       }
     ],
     "reperes": [
-      "Pardon Moi: Power To The People (Damon Jee Remix) (2017): the founding track, chug bass and cold synths with no build-up.",
+      "Pardon Moi: Power To The People (Damon Jee Remix) (2017): the founding track, at 118 BPM, a bass rolling on one note and an enormous snare.",
       "Darlyn Vlys: Modelo 303 (2020): the hypnotic plateau and the recurring 808 toms.",
       "Red Axes: Sun My Sweet Sun (2020): the reverberated guitar and the spoken vocal over a steady chug.",
       "Damon Jee: Revolte (2022): the processed bass riff, heavy and saturated, at 120 BPM."
     ],
-    "rythme": "A TR-808 clone holds the kick, round and a little long, on all four beats. The snare or clap on 2 and 4 is dry, often an 808 with a little saturation. The hi-hats are closed eighth notes, with an open one on the offbeat of 2 and 4 for drive. The 808 toms play eighth-note patterns on the second half of the bar, and they come back often: that is the tribal color of the genre. A shaker or cabasa in sixteenth notes, a rimshot on offbeats. In your DAW, a Drum Rack of 808 samples with Drum Buss for weight, and toms that move in the stereo field.",
-    "sons": "The synths are cold, inherited from cold wave: an acid, nasal MS-20 lead, Juno-106 pads in minor chords with no chorus or little, eighth-note arpeggios over one octave. The vocals are spoken, low, reverberated, sometimes in French or German. Guitars with lots of delay and reverb, played in single notes. Long delays, at a quarter note or dotted quarter with 50% feedback, and 4 to 6 second reverbs create the dark space. Today: a virtual Korg MS-20 or Ableton Analog, TAL-U-NO-LX, Ableton's Echo and Hybrid Reverb, and an 808 clone for the rhythm section.",
+    "rythme": "The kick is low and held, a good tenth of a second, then it cuts off. The snare on 2 and 4 is the sound of the genre: a LinnDrum doubled with an 808 clap, saturated together, in an eighties gated reverb that closes before the next kick, or in a long dark reverb. The hi-hats stay behind, as very short sixteenths, with an open one on the offbeats. The toms do not play all the time: two or three hits at the end of a phrase, and they come back. A shaker, a tambourine or a rimshot can come in later. In your DAW, a Drum Rack of LinnDrum and 808 samples, a Saturator on the snare, and toms that move in the stereo field.",
+    "sons": "The synths are cold and dirty, inherited from cold wave: a short, nasal MS-20 phrase, saturated, with plenty of gaps; held notes or fifths behind it, rather than real chords. The vocals are spoken, low, reverberated, sometimes in French or German. Guitars with lots of chorus, delay and reverb, played in single notes. Long delays, at a quarter note or dotted eighth with 40 to 50% feedback, and 4 to 6 second reverbs create the dark space. Today: a virtual Korg MS-20 or Ableton Analog, TAL-U-NO-LX, Ableton's Echo and Hybrid Reverb, and LinnDrum and 808 samples for the rhythm section.",
     "sources": [
       "general knowledge",
       "Beatportal, A Guide to Dance Music's Devious New Genre, Dark Disco (beatportal.com)"
@@ -3130,7 +3130,7 @@
       "MusicTech (Best Roland Juno emulation plugins)",
       "Samplesound (Indie and Dark Disco Tools)"
     ],
-    "tempo": "Dark disco is a chug: 115 to 125 BPM, most tracks between 118 and 122. The feel is heavy and steady, no swing, or 52% at most. Set 120 BPM. Indie dance runs at similar tempos, but here there is no euphoric build-up: the track moves forward on a plateau, hypnotic, dark, with no exploding chorus. The rhythm is a four-on-the-floor with pounding eighth-note percussion, toms, and a bass that repeats a minor riff for the whole duration."
+    "tempo": "Dark disco is a chug: 115 to 125 BPM, most tracks between 116 and 122. The feel is heavy and steady, no swing, or 52% at most. Set 118 BPM. Indie dance runs at similar tempos, but here there is no euphoric build-up: the track moves forward on a plateau, hypnotic, dark, with no exploding chorus. The rhythm is a four-on-the-floor with a big snare on 2 and 4, and a bass that holds a single note, or a very short minor riff, for the whole duration."
   },
   "darkelectro": {
     "arrangement": "Count on 5 to 7 minutes, with a long intro: 30 seconds of pad, samples and whispered voice before the first kick. Song structure: whispered verse, chorus with the lead melody and sometimes a more shouted voice, second verse, chorus, then an instrumental bridge where the pad and the arpeggio loop alone for 16 bars. Transitions are made with reverb: cut the kick and let the tails fill 2 bars before bringing it back. The ending returns to the intro: pad alone, last sample. Don't rush the setup.",
