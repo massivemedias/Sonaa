@@ -70,23 +70,23 @@ const PLANS: Record<Theme, Plan> = {
     nomDeLEau: '#737373',
     nomDeLieu: '#c4c4c4',
   },
-  /* RETRO : le noyer et la creme de Sonaa Studio. */
+  /* RETRO : le gris et le blanc casse de Sonaa Studio. */
   retro: {
-    terre: '#2b1a0f',
-    eau: '#1d1209',
-    parc: '#30200f',
-    quartier: '#2f1d11',
-    bati: '#382315',
-    sentier: '#4a3020',
-    rue: '#573a26',
-    bord: '#1d1209',
-    avenue: '#6e4c33',
-    autoroute: '#8a6344',
-    rail: '#442c1c',
-    nomDeRue: '#c2a57f',
-    nomDAutoroute: '#d2b891',
-    nomDeLEau: '#93754f',
-    nomDeLieu: '#ecd9b3',
+    terre: '#141414',
+    eau: '#13232a',
+    parc: '#171a15',
+    quartier: '#171717',
+    bati: '#1e1e1e',
+    sentier: '#272727',
+    rue: '#2e2e2e',
+    bord: '#0c0c0c',
+    avenue: '#3d3d3d',
+    autoroute: '#4d5350',
+    rail: '#262626',
+    nomDeRue: '#9ba198',
+    nomDAutoroute: '#c0c8bd',
+    nomDeLEau: '#6c736b',
+    nomDeLieu: '#e6ede2',
   },
 };
 
@@ -141,7 +141,7 @@ interface Teintes {
 }
 const TEINTES_POSEES: Record<Theme, Teintes> = {
   sombre: { accent: '#ffc503', surAccent: '#000000', bord: '#000000', encre: '#e7e7e7', terre: '#121212' },
-  retro: { accent: '#e2ab3b', surAccent: '#080605', bord: '#170d06', encre: '#ecd9b3', terre: '#2b1a0f' },
+  retro: { accent: '#ffc857', surAccent: '#080605', bord: '#050505', encre: '#e6ede2', terre: '#141414' },
 };
 export const teintesPosees = (): Teintes => TEINTES_POSEES[themeEnCours()];
 

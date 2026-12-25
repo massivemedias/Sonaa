@@ -32,8 +32,8 @@
   --case-allume: #ffc503;
 }
 .choixtheme-bouton[data-de='retro'] {
-  --case-fond: #6e4c33;
-  --case-allume: #e2ab3b;
+  --case-fond: #2a9d8f;
+  --case-allume: #ffc857;
 }
 
 /* LE THEME POSE SE VOIT A SON CADRE PLEIN, pas a sa couleur : les deux cases

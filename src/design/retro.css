@@ -8,11 +8,18 @@
  *
  * ═══ D'OU VIENNENT LES VALEURS ═══
  *
- * De la palette « Retro » du Studio (src/ui/Look.cpp de Sonaa-Studio) : la
- * fenetre #2b1a0f, le panneau #442c1c, le panneau leve #573a26, le puits
- * #1d1209, la creme #ecd9b3, la moutarde #e2ab3b et le petrole #4a9c92. Les
- * neuf teintes --cellule sont celles de ses pistes. Elles ne se reglent pas
- * ici a l'oeil : si le Studio change, on recopie.
+ * De deux images que Mika a envoyees le 25 decembre 2026, apres le premier
+ * jour de Retro, dont le fond noyer (#442c1c) etait « un peu trop clair, un
+ * peu trop brun ».
+ *
+ * L'une est le fond : #191919, gris neutre. Les autres gris en descendent, la
+ * barre plus sombre, ce qui se leve plus clair. L'autre est une palette, ses
+ * codes ecrits dessus : jaune #ffc857 (ce qui est allume), petrole #2a9d8f,
+ * orange #ff7a00 et blanc casse #f1faee, d'ou sortent les encres. Son bleu
+ * nuit #264653, trop sombre pour porter un mot, ne sert qu'a l'eau des cartes.
+ *
+ * Sonaa Studio porte les memes (« Retro » dans src/ui/Look.cpp de
+ * Sonaa-Studio). Si l'un des deux change, on recopie dans l'autre.
  *
  * ═══ COMMENT IL EST FAIT ═══
  *
@@ -43,26 +50,26 @@
 
 :root[data-theme='retro'] {
   /* La palette du Studio, sous ses noms a elle. */
-  --st-fenetre: #2b1a0f;
-  --st-panneau: #442c1c;
-  --st-leve: #573a26;
-  --st-puits: #1d1209;
-  --st-case: #2c1c11;
-  --st-bouton: #28190f;
-  --st-survol: #6e4c33;
-  --st-bord: #170d06;
-  --st-petrole: #4a9c92;
-  --st-allume-clair: #e9bb5a;
+  --st-fenetre: #101010;
+  --st-panneau: #191919;
+  --st-leve: #242424;
+  --st-puits: #0c0c0c;
+  --st-case: #141414;
+  --st-bouton: #2b2b2b;
+  --st-survol: #3a3a3a;
+  --st-bord: #050505;
+  --st-petrole: #2a9d8f;
+  --st-allume-clair: #ffd685;
 
   /* Les teintes des pistes, toutes lisibles sous une encre presque noire. */
-  --cellule-1: #cf5b43;
-  --cellule-2: #e39439;
-  --cellule-3: #d9bc5d;
-  --cellule-4: #98a55a;
-  --cellule-5: #4a9c92;
-  --cellule-6: #937fa5;
-  --cellule-7: #c0707f;
-  --cellule-8: #b08d66;
+  --cellule-1: #e0593e;
+  --cellule-2: #ff7a00;
+  --cellule-3: #ffc857;
+  --cellule-4: #8fae62;
+  --cellule-5: #2a9d8f;
+  --cellule-6: #6f93a8;
+  --cellule-7: #d0707c;
+  --cellule-8: #b9c2b4;
 
   --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   --police-titre: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
@@ -70,132 +77,132 @@
   --chasse-mono: 0px;
   --serrage: 0px;
 
-  --creux: #1d1209;
-  --creux-2: #231509;
-  --creux-3: #28190f;
-  --fond: #442c1c;
-  --plaque: #3a2517;
-  --plaque-2: #442c1c;
-  --plaque-3: #4b3120;
-  --leve: #573a26;
-  --leve-2: #573a26;
-  --leve-3: #5f402a;
-  --leve-4: #6e4c33;
-  --filet-fantome: #3c2617;
-  --filet-fantome-2: #392415;
-  --filet: #301e12;
-  --filet-2: #2c1c11;
-  --filet-3: #28190f;
-  --filet-fort: #21140a;
-  --filet-fort-2: #1d1209;
-  --encre-effacee: #b59872;
-  --encre-effacee-2: #b89b75;
-  --encre-effacee-3: #bb9e78;
-  --encre-tierce: #bfa27c;
-  --encre-tierce-2: #c2a57f;
-  --encre-tierce-3: #c5a983;
-  --encre-douce: #c9ad86;
-  --encre-douce-2: #cdb28b;
-  --encre-douce-3: #d1b790;
-  --encre-moyenne: #d6be96;
-  --encre-moyenne-2: #dac39b;
-  --encre-moyenne-3: #dec8a0;
-  --encre-forte: #e2cda5;
-  --encre-forte-2: #e6d2ab;
-  --encre-forte-3: #e8d4ad;
-  --encre-forte-4: #ead6b0;
-  --encre: #ecd9b3;
-  --encre-2: #ecd9b3;
-  --encre-3: #ecd9b3;
-  --encre-4: #efdeba;
-  --encre-5: #f2e3c2;
-  --encre-vive: #f2e3c2;
-  --encre-vive-2: #f2e3c2;
-  --encre-vive-3: #f5e8cb;
+  --creux: #0c0c0c;
+  --creux-2: #101010;
+  --creux-3: #141414;
+  --fond: #191919;
+  --plaque: #141414;
+  --plaque-2: #191919;
+  --plaque-3: #1f1f1f;
+  --leve: #242424;
+  --leve-2: #242424;
+  --leve-3: #2b2b2b;
+  --leve-4: #333333;
+  --filet-fantome: #212121;
+  --filet-fantome-2: #232323;
+  --filet: #2c2c2c;
+  --filet-2: #2e2e2e;
+  --filet-3: #303030;
+  --filet-fort: #383838;
+  --filet-fort-2: #3c3c3c;
+  --encre-effacee: #8b9188;
+  --encre-effacee-2: #8f958c;
+  --encre-effacee-3: #939990;
+  --encre-tierce: #979d94;
+  --encre-tierce-2: #9ba198;
+  --encre-tierce-3: #9fa59c;
+  --encre-douce: #a8afa5;
+  --encre-douce-2: #aeb5ab;
+  --encre-douce-3: #b4bbb1;
+  --encre-moyenne: #bac1b7;
+  --encre-moyenne-2: #c0c8bd;
+  --encre-moyenne-3: #c7cec3;
+  --encre-forte: #cfd6cb;
+  --encre-forte-2: #d5dcd1;
+  --encre-forte-3: #dae1d6;
+  --encre-forte-4: #dfe6db;
+  --encre: #e6ede2;
+  --encre-2: #e6ede2;
+  --encre-3: #e6ede2;
+  --encre-4: #ebf2e7;
+  --encre-5: #f1faee;
+  --encre-vive: #f1faee;
+  --encre-vive-2: #f1faee;
+  --encre-vive-3: #f1faee;
 
-  --voile-02: rgb(236 217 179 / 0.02);
-  --voile-025: rgb(236 217 179 / 0.025);
-  --voile-03: rgb(236 217 179 / 0.03);
-  --voile-04: rgb(236 217 179 / 0.04);
-  --voile-05: rgb(236 217 179 / 0.05);
-  --voile-06: rgb(236 217 179 / 0.06);
-  --voile-07: rgb(236 217 179 / 0.07);
-  --voile-08: rgb(236 217 179 / 0.08);
-  --voile-09: rgb(236 217 179 / 0.09);
-  --voile-1: rgb(236 217 179 / 0.1);
-  --voile-12: rgb(236 217 179 / 0.12);
-  --voile-14: rgb(236 217 179 / 0.14);
-  --voile-16: rgb(236 217 179 / 0.16);
-  --voile-18: rgb(236 217 179 / 0.18);
-  --voile-24: rgb(236 217 179 / 0.24);
-  --voile-28: rgb(236 217 179 / 0.28);
-  --voile-3: rgb(236 217 179 / 0.3);
-  --voile-32: rgb(236 217 179 / 0.32);
-  --voile-34: rgb(236 217 179 / 0.34);
-  --voile-35: rgb(236 217 179 / 0.35);
-  --voile-38: rgb(236 217 179 / 0.38);
-  --voile-4: rgb(236 217 179 / 0.4);
-  --voile-42: rgb(236 217 179 / 0.42);
-  --voile-45: rgb(236 217 179 / 0.45);
-  --voile-5: rgb(236 217 179 / 0.5);
-  --voile-6: rgb(236 217 179 / 0.6);
-  --voile-68: rgb(236 217 179 / 0.68);
-  --voile-7: rgb(236 217 179 / 0.7);
-  --voile-72: rgb(236 217 179 / 0.72);
-  --voile-75: rgb(236 217 179 / 0.75);
-  --voile-78: rgb(236 217 179 / 0.78);
-  --voile-82: rgb(236 217 179 / 0.82);
-  --voile-84: rgb(236 217 179 / 0.84);
-  --voile-85: rgb(236 217 179 / 0.85);
-  --voile-86: rgb(236 217 179 / 0.86);
-  --voile-92: rgb(236 217 179 / 0.92);
+  --voile-02: rgb(230 237 226 / 0.02);
+  --voile-025: rgb(230 237 226 / 0.025);
+  --voile-03: rgb(230 237 226 / 0.03);
+  --voile-04: rgb(230 237 226 / 0.04);
+  --voile-05: rgb(230 237 226 / 0.05);
+  --voile-06: rgb(230 237 226 / 0.06);
+  --voile-07: rgb(230 237 226 / 0.07);
+  --voile-08: rgb(230 237 226 / 0.08);
+  --voile-09: rgb(230 237 226 / 0.09);
+  --voile-1: rgb(230 237 226 / 0.1);
+  --voile-12: rgb(230 237 226 / 0.12);
+  --voile-14: rgb(230 237 226 / 0.14);
+  --voile-16: rgb(230 237 226 / 0.16);
+  --voile-18: rgb(230 237 226 / 0.18);
+  --voile-24: rgb(230 237 226 / 0.24);
+  --voile-28: rgb(230 237 226 / 0.28);
+  --voile-3: rgb(230 237 226 / 0.3);
+  --voile-32: rgb(230 237 226 / 0.32);
+  --voile-34: rgb(230 237 226 / 0.34);
+  --voile-35: rgb(230 237 226 / 0.35);
+  --voile-38: rgb(230 237 226 / 0.38);
+  --voile-4: rgb(230 237 226 / 0.4);
+  --voile-42: rgb(230 237 226 / 0.42);
+  --voile-45: rgb(230 237 226 / 0.45);
+  --voile-5: rgb(230 237 226 / 0.5);
+  --voile-6: rgb(230 237 226 / 0.6);
+  --voile-68: rgb(230 237 226 / 0.68);
+  --voile-7: rgb(230 237 226 / 0.7);
+  --voile-72: rgb(230 237 226 / 0.72);
+  --voile-75: rgb(230 237 226 / 0.75);
+  --voile-78: rgb(230 237 226 / 0.78);
+  --voile-82: rgb(230 237 226 / 0.82);
+  --voile-84: rgb(230 237 226 / 0.84);
+  --voile-85: rgb(230 237 226 / 0.85);
+  --voile-86: rgb(230 237 226 / 0.86);
+  --voile-92: rgb(230 237 226 / 0.92);
 
-  --rideau-35: rgb(23 13 6 / 0.35);
-  --rideau-45: rgb(23 13 6 / 0.45);
-  --rideau-5: rgb(23 13 6 / 0.5);
-  --rideau-55: rgb(23 13 6 / 0.55);
-  --rideau-6: rgb(23 13 6 / 0.6);
-  --rideau-66: rgb(23 13 6 / 0.66);
-  --rideau-7: rgb(23 13 6 / 0.7);
-  --rideau-72: rgb(23 13 6 / 0.72);
-  --rideau-75: rgb(23 13 6 / 0.75);
-  --rideau-8: rgb(23 13 6 / 0.8);
-  --rideau-85: rgb(23 13 6 / 0.85);
-  --rideau-95: rgb(23 13 6 / 0.95);
+  --rideau-35: rgb(5 5 5 / 0.35);
+  --rideau-45: rgb(5 5 5 / 0.45);
+  --rideau-5: rgb(5 5 5 / 0.5);
+  --rideau-55: rgb(5 5 5 / 0.55);
+  --rideau-6: rgb(5 5 5 / 0.6);
+  --rideau-66: rgb(5 5 5 / 0.66);
+  --rideau-7: rgb(5 5 5 / 0.7);
+  --rideau-72: rgb(5 5 5 / 0.72);
+  --rideau-75: rgb(5 5 5 / 0.75);
+  --rideau-8: rgb(5 5 5 / 0.8);
+  --rideau-85: rgb(5 5 5 / 0.85);
+  --rideau-95: rgb(5 5 5 / 0.95);
 
-  --panneau-88: #573a26;
-  --panneau-9: #573a26;
-  --panneau-94: #573a26;
-  --panneau-96: #573a26;
-  --panneau-97: #573a26;
-  --panneau-98: #573a26;
+  --panneau-88: #242424;
+  --panneau-9: #242424;
+  --panneau-94: #242424;
+  --panneau-96: #242424;
+  --panneau-97: #242424;
+  --panneau-98: #242424;
 
-  --ink-secondary: #c9ad86;
+  --ink-secondary: #a8afa5;
 
-  --accent: #e2ab3b;
+  --accent: #ffc857;
   --sur-accent: #080605;
-  --accent-voile: rgb(226 171 59 / 0.18);
-  --accent-jaune: #e9bb5a;
-  --piste-1: #e2ab3b;
-  --piste-2: #a3b063;
-  --piste-3: #e39439;
-  --piste-4: #d9bc5d;
-  --piste-5: #b8a184;
-  --noir: 29 18 9;
+  --accent-voile: rgb(255 200 87 / 0.18);
+  --accent-jaune: #ffd685;
+  --piste-1: #ffc857;
+  --piste-2: #8fae62;
+  --piste-3: #ff7a00;
+  --piste-4: #2a9d8f;
+  --piste-5: #b9c2b4;
+  --noir: 12 12 12;
   --chroma-vive: 0.11;
   --chroma-moyenne: 0.085;
-  --onde-a-venir: #7d5d40;
-  --onde-survolee: #b08d66;
+  --onde-a-venir: #4b4e4a;
+  --onde-survolee: #8b9188;
 
   /* A PLAT : pas de verre, pas de flou, pas d'ombre, pas de grain. Une barre
      est une barre, avec un trait noir au bord, comme dans le Studio. */
-  --verre-fond: #2b1a0f;
-  --verre-fond-survol: #6e4c33;
-  --verre-filet: 0 0 0 1px #170d06;
+  --verre-fond: #101010;
+  --verre-fond-survol: #3a3a3a;
+  --verre-filet: 0 0 0 1px #050505;
   --verre-flou: none;
-  --verre-opaque: #2b1a0f;
-  --ombre-flottante: 0 0 0 1px #170d06;
-  --ombre-flottante-haut: 0 0 0 1px #170d06;
+  --verre-opaque: #101010;
+  --ombre-flottante: 0 0 0 1px #050505;
+  --ombre-flottante-haut: 0 0 0 1px #050505;
   --grain: none;
   --grain-opacite: 0;
 
@@ -241,9 +248,9 @@
   line-height: 1.12;
 }
 
-/* Le logo est blanc : ici il prend la creme. */
+/* Le logo est blanc : ici il prend l'encre. */
 :root[data-theme='retro'] :is(.entete-logo, .pv-logo, .credits-head) > img {
-  filter: brightness(0.74) sepia(0.85);
+  filter: brightness(0.92);
 }
 
 /* ═══ LES BOUTONS ═══ Pleins, un trait noir au bord, 6 px aux coins, le mot
@@ -390,7 +397,7 @@
   padding-right: 12px;
 }
 :root[data-theme='retro'] body :is(.lx-select, .lbg-pays) {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e2ab3b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffc857' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6'/%3E%3C/svg%3E");
   background-position: right 10px center;
 }
 :root[data-theme='retro'] body :is(input, select, textarea)::placeholder {
@@ -417,7 +424,7 @@
   transition: background 120ms ease, color 120ms ease;
 }
 :root[data-theme='retro'] body :is(.entete-site, .pv-tete) .sitenav-lien:not(:hover, [data-current='true'], [aria-current='page']) {
-  background: var(--st-panneau);
+  background: var(--st-leve);
 }
 :root[data-theme='retro'] .sitenav-lien::after {
   display: none;
@@ -448,11 +455,11 @@
   }
 }
 :root[data-theme='retro'] .authb-bouton {
-  --verre-fond: #442c1c;
+  --verre-fond: #242424;
   font-weight: 700;
 }
 :root[data-theme='retro'] .authb-bouton:hover {
-  --verre-fond: #6e4c33;
+  --verre-fond: #3a3a3a;
 }
 :root[data-theme='retro'] .choixlangue-bouton[data-actif='true'] {
   color: var(--accent);
@@ -536,7 +543,7 @@
   counter-increment: none;
 }
 :root[data-theme='retro'] .ac-porte-lien:hover {
-  background: color-mix(in oklab, var(--cellule, var(--cellule-2)) 82%, #fff3d6);
+  background: color-mix(in oklab, var(--cellule, var(--cellule-2)) 82%, #ffffff);
 }
 :root[data-theme='retro'] .ac-porte-lien :is(.ac-porte-nom, .ac-porte-detail) {
   color: var(--sur-accent);
@@ -595,7 +602,7 @@
 :root[data-theme='retro'] .ac-famille::after {
   inset: auto 0 0;
   height: 3.55rem;
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 68%, #b08a5c);
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 64%, #a5a18c);
 }
 :root[data-theme='retro'] .ac-famille :is(.ac-famille-nom, .ac-famille-n) {
   color: var(--sur-accent);
@@ -619,7 +626,7 @@
   align-self: flex-end;
   padding: 9px 12px 10px;
   border-radius: 0;
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 68%, #b08a5c);
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte)) 64%, #a5a18c);
 }
 :root[data-theme='retro'] .pv-tuile-famille :is(.pv-tuile-nom, .pv-tuile-detail) {
   color: var(--sur-accent);
@@ -659,7 +666,7 @@
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-carte {
   padding: 10px 12px;
   border-radius: 4px;
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte, 60)) 68%, #b08a5c);
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--teinte, 60)) 64%, #a5a18c);
 }
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) :is(.pv-tuile-nom, .pv-tuile-detail) {
   color: var(--sur-accent);
@@ -674,14 +681,14 @@
     transform: none;
   }
   :root[data-theme='retro'] .pv-tuile-genre:hover .pv-tuile-carte {
-    background: color-mix(in oklab, oklch(0.78 0.13 var(--teinte, 60)) 68%, #cfa978);
+    background: color-mix(in oklab, oklch(0.78 0.13 var(--teinte, 60)) 64%, #c4c0aa);
   }
 }
 
 :root[data-theme='retro'] .chrono-genre {
   z-index: 1;
   border-color: var(--st-bord);
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--hue)) 68%, #b08a5c);
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--hue)) 64%, #a5a18c);
   color: var(--sur-accent);
 }
 :root[data-theme='retro'] .chrono-genre * {
@@ -690,14 +697,14 @@
 
 /* L'arbre en carres : les memes teintes vieillies, l'encre dessus. */
 :root[data-theme='retro'] .hm-pave {
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--hm-hue, 60)) 68%, #b08a5c);
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--hm-hue, 60)) 64%, #a5a18c);
   color: var(--sur-accent);
 }
 :root[data-theme='retro'] .hm-pave-sous {
-  background: color-mix(in oklab, oklch(0.75 0.12 var(--hm-hue, 60)) 68%, #bf9a6b);
+  background: color-mix(in oklab, oklch(0.75 0.12 var(--hm-hue, 60)) 64%, #b3af9a);
 }
 :root[data-theme='retro'] .hm-pave:is(:hover, :focus-visible) {
-  background: color-mix(in oklab, oklch(0.82 0.13 var(--hm-hue, 60)) 68%, #dcb888);
+  background: color-mix(in oklab, oklch(0.82 0.13 var(--hm-hue, 60)) 64%, #cfcbb6);
 }
 :root[data-theme='retro'] .hm-nom {
   font-weight: 700;
@@ -744,7 +751,7 @@
 @media (max-width: 899px) {
   :root[data-theme='retro'] .pv-mosaique-voile,
   :root[data-theme='retro'] .lb-fond::after {
-    background: rgb(68 44 28 / 0.84);
+    background: rgb(25 25 25 / 0.84);
   }
 }
 
@@ -753,13 +760,13 @@
   box-shadow: none;
 }
 :root[data-theme='retro'] .lb-logo-monogramme {
-  background: color-mix(in oklab, oklch(0.62 0.12 var(--lb-teinte, 40)) 62%, #a07a4e);
+  background: color-mix(in oklab, oklch(0.62 0.12 var(--lb-teinte, 40)) 60%, #8d8a78);
   color: var(--sur-accent);
 }
 
 /* ═══ LE CALENDRIER ET LES CARTES ═══ */
 :root[data-theme='retro'] .cal-gen {
-  background: color-mix(in oklab, oklch(0.7 0.13 var(--gen-teinte)) 68%, #b08a5c);
+  background: color-mix(in oklab, oklch(0.7 0.13 var(--gen-teinte)) 64%, #a5a18c);
   color: var(--sur-accent);
 }
 :root[data-theme='retro'] .cal-gen[data-neutre='true'] {
@@ -788,9 +795,9 @@
 /* ═══ CLUBS ET FESTIVALS ═══ Les trois sortes de lieux gardent chacune leur
    teinte, prises aux pistes du Studio. */
 :root[data-theme='retro'] .page-lieux {
-  --lx-festival: #e8804f;
+  --lx-festival: #ff7a00;
   --lx-salle: #d98e9b;
-  --lx-salle-moyenne: #e8804f;
+  --lx-salle-moyenne: #ff7a00;
   --lx-salle-grande: #d98e9b;
 }
 :root[data-theme='retro'] .lx-rang:not(.est-podium) .lx-rang-num {
@@ -806,12 +813,12 @@
   background: var(--st-petrole);
 }
 
-/* Les cartes : le noyer sous les rues, et les commandes en boutons. */
+/* Les cartes : un gris sous les rues, et les commandes en boutons. */
 :root[data-theme='retro'] .lbc-cadre {
   background: var(--st-fenetre);
 }
 :root[data-theme='retro'] .maplibregl-ctrl-icon {
-  filter: invert(1) sepia(0.4);
+  filter: invert(0.92);
 }
 :root[data-theme='retro'] .maplibregl-ctrl-group {
   border-color: var(--st-bord);
@@ -886,7 +893,7 @@
     left: 0;
   }
   :root[data-theme='retro'] .ac-hero-voile {
-    background: rgb(68 44 28 / 0.9);
+    background: rgb(25 25 25 / 0.9);
   }
   :root[data-theme='retro'] .ac-portes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
