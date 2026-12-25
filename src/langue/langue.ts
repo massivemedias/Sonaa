@@ -25,6 +25,7 @@
 import { langueDuChemin } from '../lib/chemins.ts';
 import { EMPLOIS_EN, EMPLOIS_FR, type TexteEmplois } from './emplois.ts';
 import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
+import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
 
 export type Langue = 'fr' | 'en';
 
@@ -486,6 +487,8 @@ interface Dictionnaire {
   readonly emplois: TexteEmplois;
   /** Les demos pour les labels, ecrites dans demos.ts. */
   readonly demos: TexteDemos;
+  /** La page de Sonaa Studio, ecrite dans studio-page.ts. */
+  readonly studioPage: TexteStudioPage;
   readonly parcourir: string;
   readonly revenir: string;
   readonly chercherUnGenre: string;
@@ -1493,8 +1496,6 @@ interface Dictionnaire {
   /* L'ANNONCE DE SONAA STUDIO, voir src/accueil/AnnonceStudio.tsx. */
   readonly studioPorte: string;
   readonly studioPorteBientot: string;
-  readonly studioBientot: string;
-  readonly studioSurMac: string;
   readonly studioPhrase: string;
   readonly studioPrevenir: string;
   readonly studioPrevenirSujet: string;
@@ -1765,6 +1766,7 @@ function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): st
 const FR: Dictionnaire = {
   emplois: EMPLOIS_FR,
   demos: DEMOS_FR,
+  studioPage: STUDIO_PAGE_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
   chercherUnGenre: 'Chercher un genre',
@@ -2793,9 +2795,7 @@ const FR: Dictionnaire = {
   accueilMixtapesTitre: 'Mixtapes en haute qualité',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   studioPorte: 'Le logiciel pour produire, sur Mac',
-  studioPorteBientot: 'Le logiciel pour produire, bientôt sur Mac',
-  studioBientot: 'Bientôt sur Mac',
-  studioSurMac: 'Sur Mac',
+  studioPorteBientot: 'Le logiciel pour produire, bientôt sur Mac et Windows',
   studioPhrase:
     'L’atlas explique comment se produit chaque style. Sonaa Studio sert à le faire : ' +
     'un logiciel de musique complet, de la première boucle au morceau exporté.',
@@ -2826,13 +2826,13 @@ const FR: Dictionnaire = {
     },
     plugins: {
       nom: 'Plugins',
-      detail: 'Plus de 40 instruments et effets, et les vôtres',
+      detail: '45 instruments et effets, et les vôtres',
       image: 'Sonaa Studio, le synthé Limbo ouvert en grand au-dessus de la session',
     },
   },
   studioFaits: [
-    'Mac Apple ou Intel, macOS 11 et plus',
-    'Accueille vos plugins VST3, Audio Units et CLAP',
+    'Mac Apple ou Intel, macOS 11 et plus ; PC sous Windows 10 ou 11',
+    'Accueille vos plugins VST3 et CLAP, et Audio Units sur Mac',
     'Exporte en WAV, AIFF et FLAC',
     'En français, en anglais et en espagnol',
   ],
@@ -3479,6 +3479,7 @@ const FR: Dictionnaire = {
 const EN: Dictionnaire = {
   emplois: EMPLOIS_EN,
   demos: DEMOS_EN,
+  studioPage: STUDIO_PAGE_EN,
   parcourir: 'Browse',
   revenir: 'Back',
   chercherUnGenre: 'Search a genre',
@@ -4510,9 +4511,7 @@ const EN: Dictionnaire = {
   accueilMixtapesTitre: 'High quality mixtapes',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   studioPorte: 'Software for making it, on Mac',
-  studioPorteBientot: 'Software for making it, coming soon to Mac',
-  studioBientot: 'Coming soon to Mac',
-  studioSurMac: 'For Mac',
+  studioPorteBientot: 'Software for making it, coming soon to Mac and Windows',
   studioPhrase:
     'The atlas explains how each style is produced. Sonaa Studio is for doing it: ' +
     'a complete music production app, from the first loop to the exported track.',
@@ -4543,13 +4542,13 @@ const EN: Dictionnaire = {
     },
     plugins: {
       nom: 'Plugins',
-      detail: 'More than 40 instruments and effects, plus your own',
+      detail: '45 instruments and effects, plus your own',
       image: 'Sonaa Studio, the Limbo synth opened full size above the session',
     },
   },
   studioFaits: [
-    'Apple or Intel Mac, macOS 11 and later',
-    'Hosts your VST3, Audio Units and CLAP plugins',
+    'Apple or Intel Mac, macOS 11 and later; PC with Windows 10 or 11',
+    'Hosts your VST3 and CLAP plugins, plus Audio Units on Mac',
     'Exports to WAV, AIFF and FLAC',
     'In English, French and Spanish',
   ],

@@ -1,0 +1,35 @@
+/* LE TITRE DE SONAA STUDIO. Voir TitreStudio.tsx et ADR-136.
+ *
+ * LA TAILLE SE CALCULE SUR LA COLONNE, pas sur la fenetre : le meme titre
+ * tient dans l'annonce de l'accueil et d'un bord a l'autre de sa page. */
+.stt {
+  container-type: inline-size;
+}
+.stt-titre {
+  margin: 0;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+.stt-nom,
+.stt-etat {
+  display: block;
+  font-size: calc(100cqw / var(--ts-l));
+}
+.stt-etat {
+  /* le chapeau de « BIENTÔT » passe entre les deux lignes sans toucher */
+  margin-top: 0.2em;
+  font-weight: 400;
+}
+/* AU TELEPHONE, UNE LIGNE PAR MORCEAU : sur une seule, l'etat ne ferait plus
+   que vingt pixels de haut. */
+@container (max-width: 640px) {
+  .stt-etat {
+    margin-top: 0;
+    font-size: inherit;
+  }
+  .stt-morceau {
+    display: block;
+    margin-top: 0.17em;
+    font-size: calc(100cqw / var(--ts-l));
+  }
+}

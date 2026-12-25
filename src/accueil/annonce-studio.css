@@ -29,34 +29,6 @@
   padding-top: clamp(36px, 7vh, 64px);
 }
 
-/* DEUX LIGNES JUSTIFIEES, du premier au dernier pixel de la colonne : le nom
-   au plus gras, l'etat au plus maigre, chacun a la taille qui remplit la
-   largeur, au telephone comme sur grand ecran. MESURE le 25 decembre 2026 : dans
-   la condensee, « Sonaa Studio » fait 6,52 fois son corps, « Bientot sur Mac »
-   6,41 et « Coming soon to Mac » 8,44 ; un rien de plus, pour ne jamais
-   deborder. Changer un de ces mots demande de le remesurer. */
-.as-titre {
-  --as-largeur: calc(min(100vw, var(--largeur-page)) - 2 * var(--marge-page));
-  --as-nom: 6.6;
-  --as-etat: 6.5;
-  margin: 0;
-  font-size: calc(var(--as-largeur) / var(--as-nom));
-  line-height: 0.82;
-  white-space: nowrap;
-}
-.as-titre:lang(en) {
-  --as-etat: 8.55;
-}
-.as-titre > span {
-  display: block;
-}
-.as-titre > .as-quand {
-  /* le chapeau de « BIENTÔT » passe entre les deux lignes sans toucher */
-  margin-top: 0.17em;
-  font-size: calc(var(--as-largeur) / var(--as-etat));
-  font-weight: 400;
-}
-
 .as-mots {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -71,6 +43,11 @@
   font-weight: 500;
   line-height: 1.42;
 }
+.as-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+}
 /* sur l'aplat, le bouton plein du site serait jaune sur jaune */
 .as .as-geste {
   border-color: transparent;
@@ -81,6 +58,14 @@
 .as .as-geste:hover {
   border-color: transparent;
   background: #2b2b2b;
+}
+.as .as-geste-second {
+  border-color: var(--as-encre);
+  color: var(--as-encre);
+  white-space: nowrap;
+}
+.as .as-geste-second:hover {
+  background: color-mix(in oklab, var(--sur-accent) 12%, transparent);
 }
 
 .as-onglets {

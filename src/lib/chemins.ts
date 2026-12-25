@@ -124,6 +124,7 @@ export function hashDuChemin(chemin: string): string | null {
   if (c === '/confidentialite/') return '#/confidentialite';
   if (c === '/mentions/') return '#/mentions';
   if (c === '/annoncer/') return '#/annoncer';
+  if (c === '/studio/') return '#/studio';
   if (c === '/emplois/') return '#/emplois';
   /* Une offre ou une ville des emplois (19 decembre 2026) ouvre la liste. */
   if (/^\/emplois\/[a-z0-9-]+\/$/.test(c) && !/^\/emplois\/(?:profils|publier|mon-profil|mon-cv)\/$/.test(c)) return '#/emplois';
@@ -179,7 +180,7 @@ export function cheminDuHash(hash: string): string {
     if (lieu && ville && /^[a-z]+-[a-z]{2}$/.test(ville) && /^[a-z0-9-]+$/.test(lieu)) return `/clubs/${ville}/${lieu}/`;
     if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `/clubs/${ville}/`;
   }
-  const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|emplois|clubs)(?:\/|$)/);
+  const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|emplois|clubs|studio)(?:\/|$)/);
   if (simple) return `/${simple[1]}/`;
   return '/';
 }

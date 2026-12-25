@@ -105,7 +105,7 @@ describe('cheminDuHash', () => {
   });
 
   it('fait l aller retour avec hashDuChemin', () => {
-    for (const chemin of ['/festivals/', '/festivals/igloofest/', '/clubs/berlin-de/berghain-berlin/', '/labels/', '/labels/f-communications/', '/news/', '/news/marques/elektron/analog-rytm/', '/tracks/', '/mentions/', '/annoncer/']) {
+    for (const chemin of ['/festivals/', '/festivals/igloofest/', '/clubs/berlin-de/berghain-berlin/', '/labels/', '/labels/f-communications/', '/news/', '/news/marques/elektron/analog-rytm/', '/tracks/', '/mentions/', '/annoncer/', '/studio/']) {
       expect(cheminDuHash(hashDuChemin(chemin) ?? '')).toBe(chemin);
     }
   });

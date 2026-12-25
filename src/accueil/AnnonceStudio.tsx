@@ -12,6 +12,8 @@
  * memes : en Retro sur le site, on voit le Studio en Retro. Seule la capture
  * choisie se charge ; les autres partent quand la souris approche.
  *
+ * LA SUITE EST SUR SA PAGE (#/studio, ADR-136) : tous les plugins en images.
+ *
  * AUCUNE PROMESSE EN L'AIR : ni prix, ni date. L'etat (bientot, ou a
  * telecharger) vient de src/lib/studio.ts. */
 
@@ -20,6 +22,7 @@ import { Apparition } from '../design/mouvement.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { ANCRE_STUDIO, lienPrevenir, MENTION_VST, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
 import { useTheme, type Theme } from '../lib/theme.ts';
+import { TitreStudio } from '../studio/TitreStudio.tsx';
 import './annonce-studio.css';
 
 const ECRANS = ['live', 'track', 'clips', 'decks', 'plugins'] as const;
@@ -58,20 +61,23 @@ export function AnnonceStudio() {
     <section className="as" id={ANCRE_STUDIO} ref={racine} aria-labelledby="as-titre">
       <div className="as-bande">
         <div className="as-colonne">
-          <h2 className="as-titre" id="as-titre">
-            <span>Sonaa Studio</span> <span className="as-quand">{TELECHARGEMENT_STUDIO ? t.studioSurMac : t.studioBientot}</span>
-          </h2>
+          <TitreStudio niveau={2} id="as-titre" />
           <Apparition className="as-mots">
             <p className="as-phrase">{t.studioPhrase}</p>
-            {TELECHARGEMENT_STUDIO ? (
-              <a className="ac-geste as-geste" href={TELECHARGEMENT_STUDIO.url}>
-                {t.studioTelecharger(TELECHARGEMENT_STUDIO.version)}
+            <div className="as-gestes">
+              <a className="ac-geste as-geste" href="#/studio">
+                {t.studioPage.voirPage}
               </a>
-            ) : (
-              <a className="ac-geste as-geste" href={lienPrevenir(t.studioPrevenirSujet)}>
-                {t.studioPrevenir}
-              </a>
-            )}
+              {TELECHARGEMENT_STUDIO ? (
+                <a className="ac-geste as-geste-second" href={TELECHARGEMENT_STUDIO.url}>
+                  {t.studioTelecharger(TELECHARGEMENT_STUDIO.version)}
+                </a>
+              ) : (
+                <a className="ac-geste as-geste-second" href={lienPrevenir(t.studioPrevenirSujet)}>
+                  {t.studioPrevenir}
+                </a>
+              )}
+            </div>
           </Apparition>
           <div className="as-onglets" role="tablist" aria-label={t.studioOnglets} onKeyDown={auClavier}>
             {ECRANS.map((e) => (

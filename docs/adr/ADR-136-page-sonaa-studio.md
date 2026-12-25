@@ -1,0 +1,52 @@
+# ADR-136 : la page de Sonaa Studio
+
+Date : 25 décembre 2026. Statut : accepté ; l'avis de Mika à l'écran est attendu.
+
+## Pourquoi
+
+Mika, le 25 décembre 2026 : « bientôt disponible sur Mac et Windows, et mets
+tous les plugins intéressants là-dedans, fais une belle page attirante ».
+L'ADR-135 repoussait la page à la sortie : cette demande la remplace sur ce point.
+
+## Ce qui est décidé
+
+- Une adresse, `/studio/` et `/en/studio/`, pré-rendue, avec son image de
+  partage. L'accueil y mène par « Voir tous les plugins », et la septième
+  entrée de l'ouverture aussi.
+- Le nom puis « Bientôt disponible sur Mac et Windows » vont d'un bord à l'autre
+  de l'affiche. Le corps des lettres se calcule sur la largeur du bloc et sur
+  des proportions mesurées (`TitreStudio.tsx`) : l'accueil et la page partagent
+  ce titre. Changer un mot, c'est remesurer sa proportion.
+- Les 45 plugins sont une programmation de festival, en quatre rangs de taille
+  (`src/studio/plugins.ts`). Dessous, la rangée du logiciel : les 45 appareils à
+  leur vraie taille, l'un après l'autre. Un nom y mène, et la défiler allume le nom.
+- Puis un chapitre par famille, avec les faces ouvertes en grand : Live et
+  Track, Synthés, Batteries, Platines, Effets. Enfin une fiche, « Dans la boîte ».
+- Aucune carte, aucune pilule, aucun dégradé : un aplat, la nuit, et de vraies
+  captures. Elles suivent le thème et la langue, et ne se chargent qu'en approchant.
+- Ni prix ni date. L'interrupteur reste `TELECHARGEMENT_STUDIO` ; une fois
+  rempli, le titre dit « Disponible sur Mac » et le bouton télécharge. Windows
+  y entrera quand un paquet Windows existera.
+
+## Ce qui reste vrai seulement si on le tient
+
+- Les chiffres (45 plugins, 301 sons, 257 styles) viennent du dépôt du Studio,
+  relevés le 25 décembre 2026. Un plugin de plus : son rang dans
+  `plugins.ts`, sa phrase dans les deux langues, ses captures.
+- Windows : l'app se compile et s'ouvre dans Wine, elle n'a jamais été essayée
+  sur un vrai PC. La page dit « bientôt », jamais « disponible ».
+- Vintage est recadré : la gauche de sa face porte des noms de marques à l'envers.
+- Drum Box, et jamais son ancien nom : c'est celui d'une machine d'Elektron.
+
+## Refaire les captures
+
+Un sous-dossier `plugins/` à côté des écrans de l'ADR-135, en images
+`<plugin>[-grand]-<sombre|retro>-<fr|en>.png` prises à deux fois la taille, puis
+`npx tsx scripts/captures-studio.ts <dossier>` : il écrit les WebP et leurs
+mesures dans `src/studio/captures.json`.
+
+## Écarté
+
+- Une grille de 45 vignettes avec un nom et un texte chacune : c'est la page que
+  tout le monde fait, et personne ne la lit.
+- Mettre les captures en cache d'avance : 12 Mo pour qui n'ouvre jamais la page.

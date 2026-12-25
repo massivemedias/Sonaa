@@ -39,4 +39,6 @@ si le thème Rétro du Studio change, sinon l'écran jure avec la page.
   dans la confidentialité, pour quelques semaines d'attente.
 - Renvoyer vers l'Instagram du site : le compte a été suspendu le 6 décembre
   2026, et rien ne dit qu'il est rouvert.
-- Une page à part : elle viendra quand il y aura quelque chose à télécharger.
+- Une page à part : elle viendra quand il y aura quelque chose à télécharger. Demandée par Mika
+  le jour même, elle existe : voir l'ADR-136, qui change aussi « Bientôt sur Mac »
+  en « Bientôt disponible sur Mac et Windows ».

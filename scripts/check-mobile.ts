@@ -52,7 +52,7 @@ const SEUIL_TELEPHONE = 900;
 const ENTETE_H = 56;
 const CIBLE_MIN = 44;
 
-/* LES ONZE PAGES : chacune avec le selecteur qui prouve qu'elle est rendue.
+/* LES DOUZE PAGES : chacune avec le selecteur qui prouve qu'elle est rendue.
    Les pages pre-rendues sont visitees par leur chemin, les autres par leur
    ancre. L'accueil est a la racine depuis le 8 octobre 2026, le calendrier
    a sa propre ancre. */
@@ -69,6 +69,9 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   /* La page d'un label, depuis le 1er octobre 2026 : le nom en tres grand
      et deux colonnes, a verifier sous 400 px. */
   { nom: 'label', chemin: '/labels/f-communications/', attend: '.lb-nom' },
+  /* Sonaa Studio (ADR-136) : un titre et une affiche regles au pixel, a
+     verifier aux deux bouts. */
+  { nom: 'studio', chemin: '/studio/', attend: '.stu-programme' },
 ];
 
 /* UN BUILD SANS SUPABASE, faute de `.env` (une session cloud, par exemple).

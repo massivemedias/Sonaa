@@ -34,7 +34,7 @@ import { ImageDeSoiree } from '../atlas/AfficheGeneree.tsx';
 import { dateCourte, heureInsecable, quandEnLettres } from '../lib/date-soiree.ts';
 import { heureLocale } from '../lib/villes.ts';
 import { setsPublics, urlPochette, type SetDJ } from '../lib/sets.ts';
-import { ANCRE_STUDIO, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
+import { TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
 import { SOURCES } from '../data/news-sources.ts';
 import A_LA_UNE from '../data/sorties-a-la-une.json';
 import { AnnonceStudio } from './AnnonceStudio.tsx';
@@ -172,7 +172,7 @@ export function Accueil() {
                 { href: '#/clubs', nom: t.accueilPorteAtlasNom, detail: t.accueilPorteAtlas(nVilles) },
                 { href: '#/mixtapes', nom: t.lesMixtapes, detail: t.accueilPorteMixtapes },
                 /* La septieme ne quitte pas la page : elle descend a l'annonce. */
-                { href: `#${ANCRE_STUDIO}`, nom: 'Sonaa Studio', detail: TELECHARGEMENT_STUDIO ? t.studioPorte : t.studioPorteBientot },
+                { href: '#/studio', nom: 'Sonaa Studio', detail: TELECHARGEMENT_STUDIO ? t.studioPorte : t.studioPorteBientot },
               ].map((p, i) => (
                 <li key={p.href} style={{ ['--rang' as string]: i }}>
                   <a className="ac-porte-lien" href={p.href}>

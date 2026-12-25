@@ -54,8 +54,10 @@
    n'a aucun retrait, et les marges negatives ci-dessus le faisaient deborder
    de vingt pixels de chaque cote. Sur iPhone, la page entiere s'elargissait
    d'autant et le bouton « Plus » de la barre du bas sortait de l'ecran (vu
-   le 8 novembre 2026). Le retrait interieur, lui, reste celui de la colonne. */
-.page-lieux > .pied {
+   le 8 novembre 2026). Le retrait interieur, lui, reste celui de la colonne.
+   La page de Sonaa Studio (ADR-136) est faite pareil. */
+.page-lieux > .pied,
+.stu > .pied {
   margin-left: 0;
   margin-right: 0;
 }

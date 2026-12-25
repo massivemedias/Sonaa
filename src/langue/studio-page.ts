@@ -1,0 +1,232 @@
+/* LES LIBELLES DE LA PAGE SONAA STUDIO, en francais et en anglais.
+ *
+ * Ils entrent dans le dictionnaire de langue.ts par une seule cle,
+ * `studioPage`, comme les demos et les emplois. Voir
+ * docs/adr/ADR-136-page-sonaa-studio.md.
+ *
+ * CHAQUE CHIFFRE VIENT DU LOGICIEL : les plugins de son navigateur, les sons
+ * de sa banque, les styles de ses clips. En changer un ici sans regarder
+ * la-bas ferait mentir la page. */
+
+import type { SlugPlugin } from '../studio/plugins.ts';
+
+interface Chapitre {
+  readonly titre: string;
+  readonly texte: string;
+}
+
+export interface TexteStudioPage {
+  readonly onglet: string;
+  readonly phrase: string;
+  readonly voirPage: string;
+  readonly programme: string;
+  readonly rangee: string;
+  readonly precedent: string;
+  readonly suivant: string;
+  readonly plugins: Record<SlugPlugin, string>;
+  readonly vues: Chapitre;
+  readonly synthes: Chapitre;
+  readonly batteries: Chapitre;
+  readonly platines: Chapitre;
+  readonly effets: Chapitre;
+  readonly boiteTitre: string;
+  readonly boite: readonly (readonly [string, string])[];
+}
+
+export const STUDIO_PAGE_FR: TexteStudioPage = {
+  onglet: 'Sonaa Studio, bientôt disponible sur Mac et Windows',
+  phrase:
+    'Un studio de musique électronique dans une seule fenêtre : 45 instruments et effets faits maison, ' +
+    'des clips pour chaque style de l’atlas, et de la place pour vos plugins.',
+  voirPage: 'Voir tous les plugins',
+  programme: 'Les 45 plugins de Sonaa Studio',
+  rangee: 'Les plugins, à leur vraie taille',
+  precedent: 'Plugin précédent',
+  suivant: 'Plugin suivant',
+  plugins: {
+    limbo: 'Des nappes et des drones qui changent pendant des minutes.',
+    wave: 'Tables d’ondes, FM, samples et grains : quatre oscillateurs et 245 tables.',
+    bass: 'Quatorze styles de basses, de l’italo au dubstep. Un clic, et le son est prêt.',
+    touch: 'Chaque doigt a son propre son. Fait pour les claviers MPE, il se joue aussi sans.',
+    'drum-box': 'Seize pistes, 64 pas, huit effets, et des kits par style.',
+    decks: 'Deux platines, un mixer et un looper dans une piste.',
+    arp: 'Tenez un accord : il en fait une suite, avec son synthé et ses effets.',
+    patch: 'Reliez des modules à la souris et fabriquez votre instrument.',
+    tandem: 'Le synthé de tous les jours : deux oscillateurs, deux filtres, tout sous les yeux.',
+    vintage: 'Six synthés d’époque, chacun avec ses ondes et ses filtres.',
+    filter: 'Un égaliseur qui bouge : 24 filtres, quatre LFO et trois façons de traiter la phase.',
+    disto: 'Trois étages et 22 circuits, de la lampe tiède au signal en ruine.',
+    reverb: 'De la petite pièce à la cathédrale, et une gated reverb pour les caisses.',
+    sampler: 'Un son joué au clavier, d’un coup, ou coupé en tranches.',
+    comp: 'Quatre compresseurs à la suite, chacun avec son caractère.',
+    hell: 'Un écho qui change de hauteur à chaque tour.',
+    delay: 'Des échos de bande calés au tempo, jusqu’au gel.',
+    multiband: 'Cinq bandes, et un seuil à tirer dans chacune.',
+    vocoder: 'La forme d’une voix, posée sur un accord.',
+    resonator: 'Votre son fait vibrer des cordes, des tubes ou des cloches accordés.',
+    editor: 'Un morceau entier : sa boucle, ses quatre voix, au tempo de la session.',
+    repeat: 'Il attrape un bout du son et le rejoue sur la grille.',
+    punch: 'Plus d’attaque, ou moins de queue.',
+    duck: 'La basse s’efface sous le kick, selon la courbe que vous dessinez.',
+    kick: 'Une grosse caisse calculée : hauteur, claquement, longueur.',
+    snare: 'Une caisse claire calculée, du rim sec au bruit long.',
+    hat: 'Des charleys, blancs, roses ou métalliques.',
+    clap: 'Des mains plus ou moins ensemble, et leur salle.',
+    tom: 'Des toms qui tombent, de la peau au laser.',
+    cymbal: 'Crash, ride et splash, du métal qui tient.',
+    bell: 'Cloches, claves et cowbells.',
+    perc: 'Des percussions FM, du bongo au zap.',
+    'one-shot': 'Un son, une frappe, et neuf effets dans sa lecture.',
+    tuner: 'Vos playlists, écoutées dans une piste.',
+    chorus: 'Six machines, du chorus discret au haut-parleur qui tourne.',
+    phaser: 'Phaser et flanger, et deux modes qui montent ou descendent sans fin.',
+    autopan: 'Le son va de gauche à droite, calé au tempo.',
+    autoshift: 'Une voix juste, transposée, ou franchement robot.',
+    notes: 'Une note devient un accord, une gamme ou un écho.',
+    gate: 'Une porte qui s’ouvre au volume, ou sur des notes.',
+    clipper: 'Il coupe les crêtes et ne touche à rien d’autre.',
+    limiter: 'Le dernier étage : rien ne passe le plafond.',
+    scope: 'L’onde, le cercle, le spectre et le relief de ce que vous entendez.',
+    utility: 'Largeur, phase, gain, basses en mono : ce qu’il faut partout.',
+    'patch-fx': 'Le même atelier que Patch, pour fabriquer un effet.',
+  },
+  vues: {
+    titre: 'Live et Track',
+    texte:
+      'Dans Live, vous lancez des clips et vous cherchez. Dans Track, vous montez le morceau de l’intro à ' +
+      'l’outro, avec son automation et ses prises. La touche Tab passe de l’un à l’autre, et la musique continue.',
+  },
+  synthes: {
+    titre: 'Synthés',
+    texte:
+      'Huit synthés, du drone qui évolue pendant dix minutes à la basse prête en un clic. ' +
+      'Wave, Tandem et Touch lisent le MPE : chaque doigt a son geste.',
+  },
+  batteries: {
+    titre: 'Batteries',
+    texte:
+      'Une boîte à rythmes de seize pistes, avec ses kits par style. Et huit pièces à prendre une par une, ' +
+      'calculées en direct, sans un seul sample.',
+  },
+  platines: {
+    titre: 'Platines',
+    texte:
+      'Decks pose deux platines dans une piste, et ce que vous mixez s’enregistre dans le morceau. ' +
+      'Editor tire des boucles d’un titre entier. Sampler joue le reste au clavier.',
+  },
+  effets: {
+    titre: 'Effets',
+    texte:
+      'Vingt-trois effets où tout se tire à la souris, et où la courbe à l’écran est celle qu’on entend. ' +
+      'Chaque réglage peut suivre un LFO, une enveloppe ou une autre piste.',
+  },
+  boiteTitre: 'Dans la boîte',
+  boite: [
+    ['Ordinateur', 'Mac Apple ou Intel, macOS 11 et plus. PC sous Windows 10 ou 11, 64 bits.'],
+    ['Vos plugins', 'VST3 et CLAP, et Audio Units sur Mac.'],
+    ['Sons', '301 sons et boucles, tous joués par les instruments de Sonaa Studio.'],
+    ['Clips', 'Les 257 styles de l’atlas, de la batterie à l’ambiance, à glisser dans une piste.'],
+    ['Machines', 'Vos synthés et boîtes à rythmes jouent en MIDI, calés sur la session.'],
+    ['Export', 'WAV, AIFF et FLAC, en un fichier ou piste par piste.'],
+    ['Langues', 'Français, anglais et espagnol.'],
+  ],
+};
+
+export const STUDIO_PAGE_EN: TexteStudioPage = {
+  onglet: 'Sonaa Studio, coming soon to Mac and Windows',
+  phrase:
+    'An electronic music studio in a single window: 45 instruments and effects of our own, ' +
+    'clips for every style in the atlas, and room for your plugins.',
+  voirPage: 'See all the plugins',
+  programme: 'The 45 Sonaa Studio plugins',
+  rangee: 'The plugins, at their real size',
+  precedent: 'Previous plugin',
+  suivant: 'Next plugin',
+  plugins: {
+    limbo: 'Pads and drones that keep changing for minutes.',
+    wave: 'Wavetables, FM, samples and grains: four oscillators and 245 tables.',
+    bass: 'Fourteen bass styles, from italo to dubstep. One click and the sound is ready.',
+    touch: 'Every finger gets its own sound. Made for MPE keyboards, playable without one.',
+    'drum-box': 'Sixteen tracks, 64 steps, eight effects, and kits by style.',
+    decks: 'Two decks, a mixer and a looper inside a track.',
+    arp: 'Hold a chord and it turns it into a sequence, with its own synth and effects.',
+    patch: 'Wire modules together with the mouse and build your own instrument.',
+    tandem: 'The everyday synth: two oscillators, two filters, everything in view.',
+    vintage: 'Six synths from another era, each with its own waves and filters.',
+    filter: 'An equalizer that moves: 24 filters, four LFOs and three phase modes.',
+    disto: 'Three stages and 22 circuits, from a warm tube to a ruined signal.',
+    reverb: 'From a small room to a cathedral, plus a gated reverb for snares.',
+    sampler: 'One sound played on the keys, in one shot, or cut into slices.',
+    comp: 'Four compressors in a row, each with its own character.',
+    hell: 'An echo that shifts pitch on every pass.',
+    delay: 'Tape echoes locked to the tempo, all the way to freeze.',
+    multiband: 'Five bands, and a threshold to drag in each one.',
+    vocoder: 'The shape of a voice, laid over a chord.',
+    resonator: 'Your sound sets tuned strings, tubes or bells ringing.',
+    editor: 'A whole track: its loop, its four stems, at the tempo of the session.',
+    repeat: 'It grabs a piece of the sound and replays it on the grid.',
+    punch: 'More attack, or less tail.',
+    duck: 'The bass steps aside for the kick, along the curve you draw.',
+    kick: 'A synthesized kick: pitch, click, length.',
+    snare: 'A synthesized snare, from a dry rim to a long noise.',
+    hat: 'Hi-hats, white, pink or metallic.',
+    clap: 'Hands more or less together, and the room around them.',
+    tom: 'Falling toms, from skin to laser.',
+    cymbal: 'Crash, ride and splash, metal that holds.',
+    bell: 'Bells, claves and cowbells.',
+    perc: 'FM percussion, from bongo to zap.',
+    'one-shot': 'One sound, one hit, and nine effects in its playback.',
+    tuner: 'Your playlists, played inside a track.',
+    chorus: 'Six machines, from a discreet chorus to a spinning speaker.',
+    phaser: 'Phaser and flanger, and two modes that rise or fall forever.',
+    autopan: 'The sound travels left to right, locked to the tempo.',
+    autoshift: 'A voice in tune, transposed, or plainly robotic.',
+    notes: 'One note becomes a chord, a scale or an echo.',
+    gate: 'A gate that opens on volume, or on notes.',
+    clipper: 'It cuts the peaks and touches nothing else.',
+    limiter: 'The last stage: nothing gets past the ceiling.',
+    scope: 'The wave, circle, spectrum and relief of what you hear.',
+    utility: 'Width, phase, gain, mono bass: what every track needs.',
+    'patch-fx': 'The same workshop as Patch, for building an effect.',
+  },
+  vues: {
+    titre: 'Live and Track',
+    texte:
+      'In Live, you launch clips and look for ideas. In Track, you lay the tune out from intro to outro, with its ' +
+      'automation and its takes. The Tab key switches between them and the music keeps going.',
+  },
+  synthes: {
+    titre: 'Synths',
+    texte:
+      'Eight synths, from a drone that evolves for ten minutes to a bass that is ready in one click. ' +
+      'Wave, Tandem and Touch read MPE: every finger has its own gesture.',
+  },
+  batteries: {
+    titre: 'Drums',
+    texte:
+      'A sixteen-track drum machine with kits by style. And eight pieces to pick one by one, ' +
+      'synthesized on the spot, without a single sample.',
+  },
+  platines: {
+    titre: 'Decks',
+    texte:
+      'Decks puts two turntables inside a track, and whatever you mix is recorded into the tune. ' +
+      'Editor pulls loops out of a whole song. Sampler plays the rest on the keys.',
+  },
+  effets: {
+    titre: 'Effects',
+    texte:
+      'Twenty-three effects where everything drags with the mouse, and the curve on screen is the one you hear. ' +
+      'Any setting can follow an LFO, an envelope or another track.',
+  },
+  boiteTitre: 'In the box',
+  boite: [
+    ['Computer', 'Apple or Intel Mac, macOS 11 and later. PC with Windows 10 or 11, 64-bit.'],
+    ['Your plugins', 'VST3 and CLAP, plus Audio Units on Mac.'],
+    ['Sounds', '301 sounds and loops, all played by Sonaa Studio’s own instruments.'],
+    ['Clips', 'All 257 styles of the atlas, from drums to ambience, ready to drop into a track.'],
+    ['Hardware', 'Your synths and drum machines play over MIDI, in time with the session.'],
+    ['Export', 'WAV, AIFF and FLAC, as one file or track by track.'],
+    ['Languages', 'English, French and Spanish.'],
+  ],
+};

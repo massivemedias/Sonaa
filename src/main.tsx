@@ -86,6 +86,10 @@ const AnnoncerPage = lazy(() =>
 const EmploisPage = lazy(() =>
   import('./atlas/EmploisPage.tsx').then((module) => ({ default: module.EmploisPage }))
 );
+/* SONAA STUDIO (ADR-136) : le logiciel et ses quarante-cinq plugins. */
+const StudioPage = lazy(() =>
+  import('./studio/StudioPage.tsx').then((module) => ({ default: module.StudioPage }))
+);
 const CreditsPage = lazy(() =>
   import('./atlas/CreditsPage.tsx').then((module) => ({ default: module.CreditsPage }))
 );
@@ -213,7 +217,7 @@ if (!rootElement) {
   throw new Error('Élément racine introuvable.');
 }
 
-type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'emplois';
+type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'emplois' | 'studio';
 
 const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/index')) return 'index';
@@ -234,6 +238,7 @@ const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/annoncer')) return 'annoncer';
   if (/^#\/(billets?|organisateur|porte)\b/.test(window.location.hash)) return 'billetterie';
   if (window.location.hash.startsWith('#/emplois')) return 'emplois';
+  if (window.location.hash.startsWith('#/studio')) return 'studio';
   /* MIXTAPES, ET #/sets QUI Y MENE TOUJOURS. La section s'appelait Sons
      jusqu'au 17 septembre 2026 ; son ancienne ancre reste vivante, parce
      qu'elle est dans des liens partages et dans les pages deja indexees.
@@ -350,6 +355,8 @@ function App() {
           <AnnoncerPage />
         ) : route === 'emplois' ? (
           <EmploisPage />
+        ) : route === 'studio' ? (
+          <StudioPage />
         ) : (
           <ParcourirView />
         )}

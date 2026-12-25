@@ -41,7 +41,9 @@ import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, li
 import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { EMPLOIS_EN, EMPLOIS_FR } from '../src/langue/emplois.ts';
+import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { TELECHARGEMENT_STUDIO } from '../src/lib/studio.ts';
+import { AFFICHE, type SlugPlugin } from '../src/studio/plugins.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
 import type { Reglage, TutoDeStyle } from '../src/lib/tuto-sons.ts';
 
@@ -1215,6 +1217,35 @@ ecrire({
   jsonld: [filAriane([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])],
 });
 
+/* ═══ SONAA STUDIO ═══ La page du logiciel (ADR-136), dans les deux langues :
+   les 45 plugins, chacun avec sa phrase, sortent des textes de la page. Le
+   nom affiche est celui de l'affiche, `AFFICHE`. */
+const nomsStudio: readonly (readonly [SlugPlugin, string])[] = AFFICHE.flat();
+for (const langue of ['fr', 'en'] as const) {
+  const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
+  const etat = langue === 'fr'
+    ? (TELECHARGEMENT_STUDIO ? 'disponible sur Mac' : 'bientôt disponible sur Mac et Windows')
+    : (TELECHARGEMENT_STUDIO ? 'available for Mac' : 'coming soon to Mac and Windows');
+  const chemin = langue === 'fr' ? '/studio/' : cheminEn('/studio/');
+  const fil = [{ nom: 'Sonaa Studio', href: chemin }];
+  ecrire({
+    chemin,
+    langue: langue === 'en' ? 'en' : undefined,
+    alterne: langue === 'fr' ? cheminEn('/studio/') : '/studio/',
+    hash: '#/studio',
+    titre: `Sonaa Studio, ${etat} · SONAA`,
+    description: x.phrase,
+    image: `${ORIGINE}/studio/partage-${langue}.jpg`,
+    imageTaille: [1200, 630],
+    corps:
+      `${(langue === 'fr' ? entete : enteteEn)(fil)}<h1>Sonaa Studio, ${etat}</h1><p>${h(x.phrase)}</p>` +
+      [x.vues, x.synthes, x.batteries, x.platines, x.effets].map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.texte)}</p>`).join('') +
+      `<h2>${h(x.programme)}</h2><ul>${nomsStudio.map(([slug, nom]) => `<li><strong>${h(nom)}</strong> ${h(x.plugins[slug])}</li>`).join('')}</ul>` +
+      `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>`,
+    jsonld: [filAriane(fil)],
+  });
+}
+
 /* ═══ LES EMPLOIS ═══ Les offres des salles et la banque de profils
    (ADR-130). Les profils ne sont jamais pre-rendus, ils ne se lisent
    qu'avec un compte.
@@ -1450,7 +1481,7 @@ if (existsSync(cheminNews)) {
      l'ecran, juste apres l'ouverture (ADR-135). */
   const corps =
     `<h1>Ce soir, on sort où ?</h1><p>Les soirées électro de votre ville, et de quoi comprendre ce qu’on y entend : l’histoire des ${NB_GENRES} styles de la musique électronique, les sorties des labels, les news du studio, et Track ID pour nommer le morceau qui joue.</p>` +
-    `<h2>Sonaa Studio, ${TELECHARGEMENT_STUDIO ? 'sur Mac' : 'bientôt sur Mac'}</h2><p>L’atlas explique comment se produit chaque style. Sonaa Studio sert à le faire : un logiciel de musique complet, de la première boucle au morceau exporté. Mac Apple ou Intel, macOS 11 et plus.</p>` +
+    `<h2>Sonaa Studio, ${TELECHARGEMENT_STUDIO ? 'disponible sur Mac' : 'bientôt disponible sur Mac et Windows'}</h2><p>L’atlas explique comment se produit chaque style. Sonaa Studio sert à le faire : un logiciel de musique complet, de la première boucle au morceau exporté. <a href="/studio/">Voir ses 45 plugins</a></p>` +
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
@@ -1465,7 +1496,7 @@ if (existsSync(cheminNews)) {
     description: `The complete electronic music calendar: tonight and upcoming club nights in your city, by style, plus the genealogical atlas of ${NB_GENRES} genres and production guides.`,
     corps:
       `<h1>Where are we going out tonight?</h1><p>Electronic music events in your city, and everything to understand what you hear: the history of ${NB_GENRES} electronic music styles, record labels, studio gear news, and Track ID.</p>` +
-      `<h2>Sonaa Studio, ${TELECHARGEMENT_STUDIO ? 'for Mac' : 'coming soon to Mac'}</h2><p>The atlas explains how each style is produced. Sonaa Studio is for doing it: a complete music production app, from the first loop to the exported track. Apple or Intel Mac, macOS 11 and later.</p>` +
+      `<h2>Sonaa Studio, ${TELECHARGEMENT_STUDIO ? 'available for Mac' : 'coming soon to Mac and Windows'}</h2><p>The atlas explains how each style is produced. Sonaa Studio is for doing it: a complete music production app, from the first loop to the exported track. <a href="${cheminEn('/studio/')}">See its 45 plugins</a></p>` +
       (prochainesEn
         ? `<h2>Upcoming events in ${h(montreal?.name ?? '')}</h2><ul>${prochainesEn}</ul><p><a href="${cheminEn(`/soirees/${montreal?.slug ?? ''}/`)}">Full calendar for ${h(montreal?.name ?? '')}</a></p>`
         : '') +
