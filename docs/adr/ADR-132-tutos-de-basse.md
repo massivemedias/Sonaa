@@ -1,6 +1,6 @@
 # ADR-132 : les tutos de basse dans les pages de style
 
-Date : 25 décembre 2026. Statut : proposé, un premier exemple (dark disco) attend l'avis de Mika.
+Date : 25 décembre 2026. Statut : accepté, premier exemple sur le dark disco.
 
 ## Pourquoi
 
