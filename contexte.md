@@ -92,6 +92,11 @@ Plus ancien :
   Pages). Recharger avec `?nocache=1`.
 - **En attente depuis le 5 septembre 2026** : `claude/check-app-status-01H3QrBXLzaoFc4cruoVJ4mX`,
   389 commits du jeu SONAA DJ Tycoon, jamais fusionnés.
+- **En attente du feu vert de Mika** (question posée le 25 déc 2026) : les démos pour les labels
+  façon LabelRadar (`claude/magical-maxwell-nhd7uq`, base déjà appliquée sur Supabase le 12 déc) et
+  les espaces à louer de l'atlas (`claude/project-thread-u7sc41`, PR #4, 35 lieux absents de `main`).
+- **Relevé des branches du 25 déc 2026** : rien d'autre n'attend. Les branches `refresh/...` sont les
+  propositions du bouton REFRESH, à accepter dans l'admin ; les autres sont déjà sur `main` ou dépassées.
 - **Une session cloud peut publier** depuis `566f1af` : `check:mobile` ne bloque plus sur le
   calendrier quand le build n'a pas les variables Supabase. `check:pied` dépend du réseau
   et peut échouer sur un délai dépassé : le relancer avant de conclure à un vrai défaut.
@@ -142,8 +147,13 @@ morceaux par style).
   `src/data/labels-sorties-verifiees.json`, que la moisson Discogs ne touche pas, fondu par
   `avecSortiesVerifiees` (`src/lib/labels.ts`) devant les sorties Discogs. 11 labels, 44 sorties
   relevées sur Bandcamp (AlpaKa MuziK, Lazy Days, SOAME, Moderna, Jump Source, Voyage Funktastique,
-  La Crème, Chiwawa, OCTOV, Ritmo Fatale, Atomnation). Bandcamp mort pour Ärder, Kohlenstoff, Tech
-  Safari, Muses of Eden et SPF Infini : leur champ `site` est à revoir.
+  La Crème, Chiwawa, OCTOV, Ritmo Fatale, Atomnation). Complété le 28 nov 2026 (sur
+  `main` depuis le 25 déc) : 18 labels, 74 sorties. Liens corrigés : Ärder
+  (`arder.bandcamp.com`), Kohlenstoff (`berline.bandcamp.com`), Tech Safari
+  (`beatspace-techsafari.bandcamp.com`, vitrine officielle tenue par Beatspace), Muses of Eden
+  (`musesofeden1.bandcamp.com`, réédite Jean-Pierre Labrèche). SPF Infini n'a pas de Bandcamp
+  (série de TDJ sur Collection Disques Durs) : `site` vidé, sorties relevées sur Bleep. Malka Tuti
+  et Lumière Noire avaient un bon lien, leurs sorties 2026 sont ajoutées.
 - **Correction de `NAFF`** (`naff`) : maison mère replacée de Toronto à Montréal, Québec.
 - **222 labels généralistes / majors** masqués par le drapeau réversible `horsElectronique: true`
   (aucune suppression).
@@ -483,6 +493,7 @@ chaque fiche club/salle.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 25 déc 2026, Claude Code : rattrapage demandé par Mika ; liens Bandcamp morts réparés pour cinq labels et sorties vérifiées (18 labels, 74 sorties, travail du 28 nov resté sur sa branche) ; poussé sur `main`.
 - 25 déc 2026, Claude Code : le tuto des sons fondu dans « Produire ce style » (demande de Mika), et la plage de tempo lue aussi dans les cours en anglais ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto des sons du minimal tech (cinq sons, 29 étapes), avec le swing ; poussé sur `main`.
 - 25 déc 2026, Claude Code : tuto des sons de l’indie dance (six sons, 35 étapes), sur LinnDrum et TR-808 ; poussé sur `main`.
