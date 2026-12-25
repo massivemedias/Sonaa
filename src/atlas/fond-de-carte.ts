@@ -83,10 +83,10 @@ const PLANS: Record<Theme, Plan> = {
     avenue: '#4e3c2d',
     autoroute: '#5f4a38',
     rail: '#31241a',
-    nomDeRue: '#9ba198',
-    nomDAutoroute: '#c0c8bd',
-    nomDeLEau: '#6c736b',
-    nomDeLieu: '#e6ede2',
+    nomDeRue: '#aea596',
+    nomDAutoroute: '#cfcfc1',
+    nomDeLEau: '#7d7265',
+    nomDeLieu: '#f1faee',
   },
 };
 
@@ -141,7 +141,7 @@ interface Teintes {
 }
 const TEINTES_POSEES: Record<Theme, Teintes> = {
   sombre: { accent: '#ffc503', surAccent: '#000000', bord: '#000000', encre: '#e7e7e7', terre: '#121212' },
-  retro: { accent: '#ffc857', surAccent: '#080605', bord: '#080503', encre: '#e6ede2', terre: '#1a120c' },
+  retro: { accent: '#ffc857', surAccent: '#080605', bord: '#080503', encre: '#f1faee', terre: '#1a120c' },
 };
 export const teintesPosees = (): Teintes => TEINTES_POSEES[themeEnCours()];
 

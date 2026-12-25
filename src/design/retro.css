@@ -16,8 +16,9 @@
  * Donc un brun tres sombre, #211710, aussi sombre que ce gris ; les autres
  * bruns en descendent, la barre plus sombre, ce qui se leve plus clair. Et sa
  * palette : jaune #ffc857 (ce qui est allume), petrole #2a9d8f, orange #ff7a00
- * et blanc casse #f1faee, d'ou sortent les encres. Son bleu nuit #264653, trop
- * sombre pour porter un mot, ne sert qu'a l'eau des cartes.
+ * et blanc casse #f1faee (le texte ; les textes doux sont des beiges chauds,
+ * comme dans le Studio). Son bleu nuit #264653 porte une case de l'accueil, et
+ * fonce l'eau des cartes.
  *
  * Sonaa Studio porte les memes (« Retro » dans src/ui/Look.cpp de
  * Sonaa-Studio). Si l'un des deux change, on recopie dans l'autre.
@@ -97,67 +98,67 @@
   --filet-3: #3a2b20;
   --filet-fort: #473528;
   --filet-fort-2: #4d3b2c;
-  --encre-effacee: #8b9188;
-  --encre-effacee-2: #8f958c;
-  --encre-effacee-3: #939990;
-  --encre-tierce: #979d94;
-  --encre-tierce-2: #9ba198;
-  --encre-tierce-3: #9fa59c;
-  --encre-douce: #a8afa5;
-  --encre-douce-2: #aeb5ab;
-  --encre-douce-3: #b4bbb1;
-  --encre-moyenne: #bac1b7;
-  --encre-moyenne-2: #c0c8bd;
-  --encre-moyenne-3: #c7cec3;
-  --encre-forte: #cfd6cb;
-  --encre-forte-2: #d5dcd1;
-  --encre-forte-3: #dae1d6;
-  --encre-forte-4: #dfe6db;
-  --encre: #e6ede2;
-  --encre-2: #e6ede2;
-  --encre-3: #e6ede2;
-  --encre-4: #ebf2e7;
+  --encre-effacee: #988c7d;
+  --encre-effacee-2: #9e9283;
+  --encre-effacee-3: #a3998a;
+  --encre-tierce: #a89f90;
+  --encre-tierce-2: #aea596;
+  --encre-tierce-3: #b4ac9d;
+  --encre-douce: #b9b2a3;
+  --encre-douce-2: #bfb9aa;
+  --encre-douce-3: #c4c0b2;
+  --encre-moyenne: #cac8ba;
+  --encre-moyenne-2: #cfcfc1;
+  --encre-moyenne-3: #d5d6c8;
+  --encre-forte: #dbddd0;
+  --encre-forte-2: #e0e4d8;
+  --encre-forte-3: #e6ecdf;
+  --encre-forte-4: #ebf3e6;
+  --encre: #f1faee;
+  --encre-2: #f1faee;
+  --encre-3: #f1faee;
+  --encre-4: #f1faee;
   --encre-5: #f1faee;
   --encre-vive: #f1faee;
   --encre-vive-2: #f1faee;
   --encre-vive-3: #f1faee;
 
-  --voile-02: rgb(230 237 226 / 0.02);
-  --voile-025: rgb(230 237 226 / 0.025);
-  --voile-03: rgb(230 237 226 / 0.03);
-  --voile-04: rgb(230 237 226 / 0.04);
-  --voile-05: rgb(230 237 226 / 0.05);
-  --voile-06: rgb(230 237 226 / 0.06);
-  --voile-07: rgb(230 237 226 / 0.07);
-  --voile-08: rgb(230 237 226 / 0.08);
-  --voile-09: rgb(230 237 226 / 0.09);
-  --voile-1: rgb(230 237 226 / 0.1);
-  --voile-12: rgb(230 237 226 / 0.12);
-  --voile-14: rgb(230 237 226 / 0.14);
-  --voile-16: rgb(230 237 226 / 0.16);
-  --voile-18: rgb(230 237 226 / 0.18);
-  --voile-24: rgb(230 237 226 / 0.24);
-  --voile-28: rgb(230 237 226 / 0.28);
-  --voile-3: rgb(230 237 226 / 0.3);
-  --voile-32: rgb(230 237 226 / 0.32);
-  --voile-34: rgb(230 237 226 / 0.34);
-  --voile-35: rgb(230 237 226 / 0.35);
-  --voile-38: rgb(230 237 226 / 0.38);
-  --voile-4: rgb(230 237 226 / 0.4);
-  --voile-42: rgb(230 237 226 / 0.42);
-  --voile-45: rgb(230 237 226 / 0.45);
-  --voile-5: rgb(230 237 226 / 0.5);
-  --voile-6: rgb(230 237 226 / 0.6);
-  --voile-68: rgb(230 237 226 / 0.68);
-  --voile-7: rgb(230 237 226 / 0.7);
-  --voile-72: rgb(230 237 226 / 0.72);
-  --voile-75: rgb(230 237 226 / 0.75);
-  --voile-78: rgb(230 237 226 / 0.78);
-  --voile-82: rgb(230 237 226 / 0.82);
-  --voile-84: rgb(230 237 226 / 0.84);
-  --voile-85: rgb(230 237 226 / 0.85);
-  --voile-86: rgb(230 237 226 / 0.86);
-  --voile-92: rgb(230 237 226 / 0.92);
+  --voile-02: rgb(241 250 238 / 0.02);
+  --voile-025: rgb(241 250 238 / 0.025);
+  --voile-03: rgb(241 250 238 / 0.03);
+  --voile-04: rgb(241 250 238 / 0.04);
+  --voile-05: rgb(241 250 238 / 0.05);
+  --voile-06: rgb(241 250 238 / 0.06);
+  --voile-07: rgb(241 250 238 / 0.07);
+  --voile-08: rgb(241 250 238 / 0.08);
+  --voile-09: rgb(241 250 238 / 0.09);
+  --voile-1: rgb(241 250 238 / 0.1);
+  --voile-12: rgb(241 250 238 / 0.12);
+  --voile-14: rgb(241 250 238 / 0.14);
+  --voile-16: rgb(241 250 238 / 0.16);
+  --voile-18: rgb(241 250 238 / 0.18);
+  --voile-24: rgb(241 250 238 / 0.24);
+  --voile-28: rgb(241 250 238 / 0.28);
+  --voile-3: rgb(241 250 238 / 0.3);
+  --voile-32: rgb(241 250 238 / 0.32);
+  --voile-34: rgb(241 250 238 / 0.34);
+  --voile-35: rgb(241 250 238 / 0.35);
+  --voile-38: rgb(241 250 238 / 0.38);
+  --voile-4: rgb(241 250 238 / 0.4);
+  --voile-42: rgb(241 250 238 / 0.42);
+  --voile-45: rgb(241 250 238 / 0.45);
+  --voile-5: rgb(241 250 238 / 0.5);
+  --voile-6: rgb(241 250 238 / 0.6);
+  --voile-68: rgb(241 250 238 / 0.68);
+  --voile-7: rgb(241 250 238 / 0.7);
+  --voile-72: rgb(241 250 238 / 0.72);
+  --voile-75: rgb(241 250 238 / 0.75);
+  --voile-78: rgb(241 250 238 / 0.78);
+  --voile-82: rgb(241 250 238 / 0.82);
+  --voile-84: rgb(241 250 238 / 0.84);
+  --voile-85: rgb(241 250 238 / 0.85);
+  --voile-86: rgb(241 250 238 / 0.86);
+  --voile-92: rgb(241 250 238 / 0.92);
 
   --rideau-35: rgb(8 5 3 / 0.35);
   --rideau-45: rgb(8 5 3 / 0.45);
@@ -179,7 +180,7 @@
   --panneau-97: #2e2118;
   --panneau-98: #2e2118;
 
-  --ink-secondary: #a8afa5;
+  --ink-secondary: #b9b2a3;
 
   --accent: #ffc857;
   --sur-accent: #080605;
@@ -194,7 +195,7 @@
   --chroma-vive: 0.11;
   --chroma-moyenne: 0.085;
   --onde-a-venir: #5e4b3a;
-  --onde-survolee: #8b9188;
+  --onde-survolee: #9f9485;
 
   /* A PLAT : pas de verre, pas de flou, pas d'ombre, pas de grain. Une barre
      est une barre, avec un trait noir au bord, comme dans le Studio. */

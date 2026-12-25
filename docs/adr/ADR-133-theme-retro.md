@@ -28,7 +28,9 @@ la font pour avoir un truc style Sonaa Studio, même la forme des boutons ».
   un brun aussi sombre que ce gris, #211710, dont descendent les autres.
 - Les seules couleurs sont celles de sa palette et leurs mélanges : jaune
   #FFC857 (ce qui est allumé), orange #FF7A00, pétrole #2A9D8F, bleu nuit
-  #264653 et blanc cassé #F1FAEE (les encres). Si le Studio change, on recopie.
+  #264653 et blanc cassé #F1FAEE (le texte ;
+  les textes doux sont des beiges chauds, #B9B2A3). Si le Studio change, on
+  recopie.
 - La police est Google Sans (400 à 700), la même que dans le Studio, servie par
   le site. Licence OFL dans `public/fonts/google-sans-OFL.txt`.
 - La forme vient du Studio : boutons pleins à coins de 6 px avec un trait
