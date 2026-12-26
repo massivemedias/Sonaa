@@ -36,10 +36,10 @@ export interface TexteStudioPage {
 
 export const STUDIO_PAGE_FR: TexteStudioPage = {
   phrase:
-    'Un studio de musique électronique dans une seule fenêtre\u00a0: 45 instruments et effets faits maison, ' +
+    'Un studio de musique électronique dans une seule fenêtre\u00a0: 46 instruments et effets faits maison, ' +
     'des clips pour chaque style de l’atlas, et de la place pour vos plugins.',
-  menuTout: 'Les 45 plugins',
-  programme: 'Les 45 plugins de Sonaa Studio',
+  menuTout: 'Les 46 plugins',
+  programme: 'Les 46 plugins de Sonaa Studio',
   familles: {
     synthes: 'Synthés',
     batteries: 'Batteries',
@@ -58,9 +58,10 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     bass: 'Quatorze styles de basses, de l’italo au dubstep. Un clic, et le son est prêt.',
     touch: 'Chaque doigt a son propre son. Fait pour les claviers MPE, il se joue aussi sans.',
     'drum-box': 'Seize pistes, 64 pas, huit effets, et des kits par style.',
+    cargo: 'Soixante-quatre pads, et dans chacun un instrument et ses effets.',
     decks: 'Deux platines, un mixer et un looper dans une piste.',
     arp: 'Tenez un accord\u00a0: il en fait une suite, avec son synthé et ses effets.',
-    patch: 'Reliez des modules à la souris et fabriquez votre instrument.',
+    patch: 'Reliez des modules et fabriquez votre instrument, jusqu’aux images qui bougent avec le son.',
     tandem: 'Le synthé de tous les jours\u00a0: deux oscillateurs, deux filtres, tout sous les yeux.',
     vintage: 'Six synthés d’époque, chacun avec ses ondes et ses filtres.',
     filter: 'Un égaliseur qui bouge\u00a0: 24 filtres, quatre LFO et trois façons de traiter la phase.',
@@ -114,8 +115,8 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   batteries: {
     titre: 'Batteries',
     texte:
-      'Une boîte à rythmes de seize pistes, avec ses kits par style. Et huit pièces à prendre une par une, ' +
-      'calculées en direct, sans un seul sample.',
+      'Drum Box, c’est la boîte à rythmes et ses seize pistes. Cargo, c’est votre kit à vous\u00a0: ce que vous ' +
+      'voulez sur chaque pad, à partir de 25 kits. Et huit pièces à prendre une par une, sans un seul sample.',
   },
   platines: {
     titre: 'Platines',
@@ -143,10 +144,10 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
 
 export const STUDIO_PAGE_EN: TexteStudioPage = {
   phrase:
-    'An electronic music studio in a single window: 45 instruments and effects of our own, ' +
+    'An electronic music studio in a single window: 46 instruments and effects of our own, ' +
     'clips for every style in the atlas, and room for your plugins.',
-  menuTout: 'All 45 plugins',
-  programme: 'The 45 Sonaa Studio plugins',
+  menuTout: 'All 46 plugins',
+  programme: 'The 46 Sonaa Studio plugins',
   familles: {
     synthes: 'Synths',
     batteries: 'Drums',
@@ -165,9 +166,10 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     bass: 'Fourteen bass styles, from italo to dubstep. One click and the sound is ready.',
     touch: 'Every finger gets its own sound. Made for MPE keyboards, playable without one.',
     'drum-box': 'Sixteen tracks, 64 steps, eight effects, and kits by style.',
+    cargo: 'Sixty-four pads, each with its own instrument and effects.',
     decks: 'Two decks, a mixer and a looper inside a track.',
     arp: 'Hold a chord and it turns it into a sequence, with its own synth and effects.',
-    patch: 'Wire modules together with the mouse and build your own instrument.',
+    patch: 'Wire modules together and build your own instrument, right up to visuals that move with the sound.',
     tandem: 'The everyday synth: two oscillators, two filters, everything in view.',
     vintage: 'Six synths from another era, each with its own waves and filters.',
     filter: 'An equalizer that moves: 24 filters, four LFOs and three phase modes.',
@@ -221,8 +223,8 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   batteries: {
     titre: 'Drums',
     texte:
-      'A sixteen-track drum machine with kits by style. And eight pieces to pick one by one, ' +
-      'synthesized on the spot, without a single sample.',
+      'Drum Box is the drum machine, with its sixteen tracks. Cargo is your own kit: whatever you want on every pad, ' +
+      'starting from 25 kits. And eight pieces to pick one by one, without a single sample.',
   },
   platines: {
     titre: 'Decks',

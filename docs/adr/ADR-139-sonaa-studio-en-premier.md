@@ -15,7 +15,7 @@ toutes les infos de Sonaa Studio ! » Puis, le même soir, à propos de la sorti
   et les sept entrées de l'accueil. Son sous-menu mène aux chapitres de sa page
   (`#/studio/synthes`, `#/studio/boite`...).
 - **Première page** : l'ouverture de l'accueil porte son nom, sa sortie et son
-  bouton. Dessous viennent ses écrans, ses 45 plugins, la rangée d'appareils, ses
+  bouton. Dessous viennent ses écrans, ses 46 plugins, la rangée d'appareils, ses
   chapitres et sa fiche. Les soirées, les styles, les labels, les mixtapes et les
   news suivent, inchangés ; « Ce soir, on sort où ? » titre les soirées.
 - **Rien n'est en double** : l'accueil et la page `/studio/` partagent

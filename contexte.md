@@ -49,7 +49,7 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   `src/lib/studio.ts`, rien d'autre. L'annonce du 25 déc 2026 (ADR-135) en fait maintenant partie.
 
 - **Page de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-136) : `/studio/` et
-  `/en/studio/`, « Bêta gratuite le 1er janvier sur Mac, Windows bientôt », les 45 plugins en sept familles (les sept bandes
+  `/en/studio/`, « Bêta gratuite le 1er janvier sur Mac, Windows bientôt », les 46 plugins en sept familles (les sept bandes
   du ruban en Rétro) puis à leur vraie taille, et leurs faces en grand par famille. L'accueil dit la même chose et y mène. Textes
   dans `src/langue/studio-page.ts`, liste dans `src/studio/plugins.ts`. Avis de Mika attendu.
 - **Logo de Sonaa Studio posé** (26 déc 2026, choisi par Mika, ADR-140) : le logo Sonaa intact et
@@ -540,6 +540,7 @@ Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a cha
 est la publication.
 
 - 26 déc 2026, Claude Code : logo de Sonaa Studio (ADR-140), le logo Sonaa et « Studio » dessous, sur l'accueil et sa page ; poussé sur `main`.
+- 26 déc 2026, Claude Code : Cargo, 46e plugin de la page de Sonaa Studio ; toutes ses captures et ses images de partage refaites sur la version 1.1 du jour (nouveaux Decks et Drum Box, nouveau brun du Rétro, nouveau logo) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : la sortie du 1er janvier annoncée pour Mac, « Windows bientôt », titres, fiche, images de partage (choix de Mika) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Sonaa Studio en première page et premier lien, bêta gratuite annoncée pour le 1er janvier, et emplois retirés du site (menu, pages, moisson ; données gardées), ADR-139 ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Caprasimo pour les titres du Rétro, annonce et page de Sonaa Studio refaites dans le style du ruban, sans aplat jaune dans les deux thèmes (ADR-133, ADR-135, ADR-136) ; poussé sur `main`.

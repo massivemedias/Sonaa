@@ -18,11 +18,11 @@ L'ADR-135 repoussait la page à la sortie : cette demande la remplace sur ce poi
   de leur colonne. Le corps des lettres se calcule sur la largeur du bloc et sur
   des proportions mesurées (`TitreStudio.tsx`) : l'accueil et la page partagent
   ce titre. Changer un mot, c'est remesurer sa proportion.
-- Les 45 plugins sont rangés en sept familles, une ligne chacune
+- Les 46 plugins sont rangés en sept familles, une ligne chacune
   (`FAMILLES_STUDIO`, `src/studio/plugins.ts`). En Rétro, ces lignes sont les sept
   bandes du ruban de l'accueil (ADR-133). Une affiche de festival en quatre rangs
   sur un aplat jaune les a précédées d'un jour, refusée par Mika. Dessous, la
-  rangée du logiciel : les 45 appareils à leur vraie taille, l'un après l'autre.
+  rangée du logiciel : les 46 appareils à leur vraie taille, l'un après l'autre.
   Un nom y mène, et la défiler allume le nom.
 - Puis un chapitre par famille, avec les faces ouvertes en grand : Live et
   Track, Synthés, Batteries, Platines, Effets. Enfin une fiche, « Dans la boîte ».
@@ -38,8 +38,8 @@ L'ADR-135 repoussait la page à la sortie : cette demande la remplace sur ce poi
 
 ## Ce qui reste vrai seulement si on le tient
 
-- Les chiffres (45 plugins, 301 sons, 257 styles) viennent du dépôt du Studio,
-  relevés le 25 décembre 2026. Un plugin de plus : sa famille dans
+- Les chiffres (46 plugins depuis Cargo, 301 sons, 257 styles) viennent du dépôt
+  du Studio, relevés le 26 décembre 2026. Un plugin de plus : sa famille dans
   `plugins.ts`, sa phrase dans les deux langues, ses captures.
 - Windows : l'app se compile et s'ouvre dans Wine, elle n'a jamais été essayée
   sur un vrai PC. La page dit « bientôt », jamais « disponible ».

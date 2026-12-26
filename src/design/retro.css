@@ -731,13 +731,19 @@
   content: none;
 }
 @media (min-width: 900px) and (max-width: 1099px) {
-  /* neuf noms tiennent avant le virage, ici aussi */
+  /* dix noms tiennent avant le virage, ici aussi */
   :root[data-theme='retro'] .as-scene .stu-famille-nom {
     flex-basis: 122px;
     font-size: 1.25rem;
   }
   :root[data-theme='retro'] .as-scene .stu-nom {
     font-size: 1rem;
+  }
+}
+@media (min-width: 900px) and (max-width: 1000px) {
+  :root[data-theme='retro'] .as-scene .stu-nom {
+    padding-inline: 0.3em;
+    font-size: 0.92rem;
   }
 }
 :root[data-theme='retro'] .as-onglets {

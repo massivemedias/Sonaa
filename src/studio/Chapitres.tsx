@@ -75,13 +75,14 @@ export function ChapitresDuStudio() {
     <>
       <Chapitre cle="synthes">
         <Rangee noms={['limbo-grand']} />
-        <Rangee noms={['wave-grand', 'touch-grand']} />
+        <Rangee noms={['wave-grand', 'tandem-grand']} />
         <Rangee noms={['bass']} />
+        <Rangee noms={['touch-grand', 'vintage']} />
         <Rangee noms={['arp-grand', 'patch-grand']} />
-        <Rangee noms={['tandem-grand']} />
       </Chapitre>
       <Chapitre cle="batteries">
         <Rangee noms={['drum-box-grand']} />
+        <Rangee noms={['cargo-grand']} />
         <Rangee noms={['kick', 'snare', 'hat', 'clap']} muette />
         <Rangee noms={['tom', 'cymbal', 'bell', 'perc']} muette />
       </Chapitre>

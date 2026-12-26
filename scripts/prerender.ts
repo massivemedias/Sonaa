@@ -1217,7 +1217,7 @@ ecrire({
 });
 
 /* ═══ SONAA STUDIO ═══ La page du logiciel (ADR-136), dans les deux langues :
-   les 45 plugins, chacun avec sa phrase, sortent des textes de la page. Le
+   les 46 plugins, chacun avec sa phrase, sortent des textes de la page. Le
    nom affiche est celui de `PLUGINS`. */
 const nomsStudio = PLUGINS;
 

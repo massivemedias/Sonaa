@@ -31,6 +31,7 @@ export const FAMILLES_STUDIO = [
     'batteries',
     [
       ['drum-box', 'Drum Box'],
+      ['cargo', 'Cargo'],
       ['kick', 'Kick'],
       ['snare', 'Snare'],
       ['hat', 'Hat'],
