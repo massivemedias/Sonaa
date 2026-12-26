@@ -42,8 +42,8 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 - **Sonaa Studio en première page et premier lien publié sur `main`** (26 déc 2026, demande de Mika,
   ADR-139) : premier du menu avec un sous-menu, ouverture de l'accueil, allégée le même jour (ADR-141). Sortie annoncée :
-  bêta gratuite le 2 janvier 2027 sur Mac, « Windows bientôt » (date, prix et ordre de Mika : Windows après un
-  essai sur un vrai PC). Avis de Mika attendu.
+  bêta gratuite le 2 janvier 2027 sur Mac et Windows (Mika, 26 déc 2026 : « Sur windows Aussi le 2!! » ; la version
+  Windows n'a pas encore tourné sur un vrai PC). Avis de Mika attendu.
   Au jour de la sortie, après le « publie » de Mika : remplir `TELECHARGEMENT_STUDIO` dans
   `src/lib/studio.ts`, rien d'autre. L'annonce du 25 déc 2026 (ADR-135) en fait maintenant partie.
 
@@ -56,7 +56,7 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   accepté d'infolettre. Avis de Mika attendu.
 
 - **Page de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-136) : `/studio/` et
-  `/en/studio/`, « Bêta gratuite le 2 janvier sur Mac, Windows bientôt », les 46 plugins en sept familles (les sept bandes
+  `/en/studio/`, « Bêta gratuite le 2 janvier sur Mac et Windows », les 46 plugins en sept familles (les sept bandes
   du ruban en Rétro) puis à leur vraie taille, et leurs faces en grand par famille. L'accueil dit la même chose et y mène. Textes
   dans `src/langue/studio-page.ts`, liste dans `src/studio/plugins.ts`. Avis de Mika attendu.
 - **Logo de Sonaa Studio posé** (26 déc 2026, choisi par Mika, ADR-140) : le logo Sonaa intact et
@@ -546,6 +546,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : Sonaa Studio annoncé le 2 janvier sur Mac et Windows (Mika), titres, fenêtre « Me prévenir », fiche et images de partage ; poussé sur `main`.
 - 26 déc 2026, Claude Code : accueil allégé avec « En savoir plus », une affiche par plugin sur la page de Sonaa Studio, captures refaites avec ses nouveaux Rétro, petite fenêtre « Me prévenir » et sa liste dans l'admin (ADR-141) ; puis les thèmes montrés chacun dans sa fenêtre, à la demande de Mika ; poussé sur `main`.
 - 26 déc 2026, Claude Code : logo de Sonaa Studio (ADR-140), le logo Sonaa et « Studio » dessous, sur l'accueil et sa page ; poussé sur `main`.
 - 26 déc 2026, Claude Code : sortie de Sonaa Studio repoussée au 2 janvier 2027 (Mika), titres et images de partage ; poussé sur `main`.

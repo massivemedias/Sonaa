@@ -167,7 +167,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   },
   fenetre: {
     titre: 'On vous écrit à la sortie.',
-    texte: 'Mac le 2 janvier, Windows bientôt. La bêta est gratuite, et le lien arrive dans votre boîte.',
+    texte: 'Le 2 janvier, sur Mac et Windows. La bêta est gratuite, et le lien arrive dans votre boîte.',
     jours: (n) => (n === 1 ? 'jour avant la sortie' : 'jours avant la sortie'),
     adresse: 'Votre adresse courriel',
     bouton: 'Me prévenir',
@@ -230,7 +230,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   },
   boiteTitre: 'Dans la boîte',
   boite: [
-    ['Ordinateur', 'Mac Apple ou Intel, macOS 11 et plus. Windows bientôt.'],
+    ['Ordinateur', 'Mac Apple ou Intel (macOS 11 et plus), ou PC sous Windows.'],
     ['Vos plugins', 'VST3 et CLAP, et Audio Units sur Mac.'],
     ['Sons', '301 sons et boucles, tous joués par les instruments de Sonaa Studio.'],
     ['Clips', 'Les 257 styles de l’atlas, de la batterie à l’ambiance, à glisser dans une piste.'],
@@ -334,7 +334,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   },
   fenetre: {
     titre: 'We’ll write when it’s out.',
-    texte: 'Mac on January 2, Windows soon. The beta is free, and the link lands in your inbox.',
+    texte: 'January 2, on Mac and Windows. The beta is free, and the link lands in your inbox.',
     jours: (n) => (n === 1 ? 'day until release' : 'days until release'),
     adresse: 'Your email address',
     bouton: 'Tell me',
@@ -397,7 +397,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   },
   boiteTitre: 'In the box',
   boite: [
-    ['Computer', 'Apple or Intel Mac, macOS 11 and later. Windows soon.'],
+    ['Computer', 'Apple or Intel Mac (macOS 11 and later), or a Windows PC.'],
     ['Your plugins', 'VST3 and CLAP, plus Audio Units on Mac.'],
     ['Sounds', '301 sounds and loops, all played by Sonaa Studio’s own instruments.'],
     ['Clips', 'All 257 styles of the atlas, from drums to ambience, ready to drop into a track.'],

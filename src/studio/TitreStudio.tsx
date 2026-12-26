@@ -10,7 +10,8 @@
  *
  * LA DATE ET LE PRIX sont de Mika, le 26 decembre 2026 : « release le 1er
  * janvier, gratuitement, version beta », puis « Mac le 1er, Windows plus tard »,
- * et le meme jour, le 2 janvier : Drum Box se reconstruit, et l'attente sert. */
+ * le meme jour, le 2 janvier : Drum Box se reconstruit, et l'attente sert ; puis
+ * « Sur windows Aussi le 2!! ». */
 
 import type { CSSProperties } from 'react';
 import { langue } from '../langue/langue.ts';
@@ -28,8 +29,8 @@ interface Etat {
 
 const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   bientot: {
-    fr: { ligne: [20.8, 26.05], morceaux: [['Bêta gratuite le 2 janvier', [10.11, 12.6]], ['sur Mac, Windows bientôt', [10.52, 13.22]]] },
-    en: { ligne: [18.96, 23.53], morceaux: [['Free beta on January 2', [9.03, 11.6]], ['for Mac, Windows soon', [9.75, 11.72]]] },
+    fr: { ligne: [18.43, 23.03], morceaux: [['Bêta gratuite le 2 janvier', [10.11, 12.6]], ['sur Mac et Windows', [8.15, 10.2]]] },
+    en: { ligne: [18.17, 22.77], morceaux: [['Free beta on January 2', [9.03, 11.6]], ['for Mac and Windows', [8.96, 10.96]]] },
   },
   sorti: {
     fr: { ligne: [8.76, 10.9], morceaux: [['Bêta gratuite sur Mac', [8.76, 10.9]]] },
