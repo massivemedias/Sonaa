@@ -46,3 +46,6 @@ Mika de cliquer « Tout remettre » une fois publié, sinon ses réglages masque
   l'accueil à l'appui. Le ruban de `/studio/` a de nouveau Caprasimo et l'encre du site ; les six
   polices sont retirées. Au téléphone, sept bandes de 46 px au lieu de mille pixels de noms : un
   appui ouvre une famille sur ses plugins (`Programme.tsx`), et un nom amène sa face dans la rangée.
+- 26 décembre 2026, 17 h 57 : troisième export. Titan One pour tous les noms de familles, clairs sur
+  les deux oranges, brun foncé ensuite (`retro.css`). « Outils » n'y était pas : même police. Écartés :
+  #bb8368 sur Dynamique, le même 1,04 qu'à 15 h 48, et `--police-titre`, toujours Caprasimo sans ses lettres accentuées.

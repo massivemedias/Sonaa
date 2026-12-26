@@ -73,6 +73,15 @@
   unicode-range: U+100-130, U+132-148, U+14A-151, U+154-15F, U+162-177, U+179-17E, U+18F, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+237, U+1E62-1E65, U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+20BA;
 }
 
+/* Titan One : les noms des sept familles, sur le ruban de Sonaa Studio. */
+@font-face {
+  font-family: 'Titan One';
+  src: url('../../public/fonts/titan-one.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root[data-theme='retro'] {
   /* La palette du Studio, sous ses noms a elle. */
   --st-fenetre: #150e09;
@@ -658,8 +667,7 @@
 :root[data-theme='retro'] .ac-porte-lien:hover::before {
   border-color: color-mix(in oklab, var(--cellule) 80%, #ffffff);
 }
-:root[data-theme='retro'] .ac-porte-lien :is(.ac-porte-nom, .ac-porte-detail),
-:root[data-theme='retro'] .stu-famille-nom {
+:root[data-theme='retro'] .ac-porte-lien :is(.ac-porte-nom, .ac-porte-detail) {
   color: inherit;
 }
 :root[data-theme='retro'] :is(.ac-porte-nom, .stu-famille-nom) {
@@ -684,6 +692,47 @@
 :root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(7) {
   --cellule: var(--cellule-6);
   --encre-bande: var(--encre-vive);
+}
+
+/* LES NOMS DES SEPT FAMILLES DE SONAA STUDIO, regles par Mika dans l'atelier de
+   design (le 26 decembre 2026, ADR-143) : Titan One, clair sur les deux oranges,
+   brun fonce ensuite. --nom-taille est une part de la taille du ruban : elle suit
+   l'ecran. « Outils » n'etait pas regle : la meme police, son encre claire. */
+:root[data-theme='retro'] .stu-famille-nom {
+  --nom-corps: clamp(1.4rem, calc(var(--bande) * 0.47), 2.2rem);
+  color: var(--nom-encre, inherit);
+  font-family: 'Titan One', var(--police-titre);
+  font-size: calc(var(--nom-corps) * var(--nom-taille, 1));
+}
+:root[data-theme='retro'] .stu-famille:nth-child(1) {
+  --nom-encre: var(--encre-vive);
+  --nom-taille: 1.093;
+}
+:root[data-theme='retro'] .stu-famille:nth-child(1) .stu-famille-nom {
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+}
+:root[data-theme='retro'] .stu-famille:nth-child(2) {
+  --nom-encre: var(--encre-vive);
+}
+:root[data-theme='retro'] .stu-famille:nth-child(3) {
+  --encre-bande: #342f2d;
+  --nom-encre: #37312f;
+  --nom-taille: 1.006;
+}
+:root[data-theme='retro'] .stu-famille:nth-child(4) {
+  --nom-encre: #37312f;
+  --nom-taille: 0.891;
+}
+:root[data-theme='retro'] .stu-famille:nth-child(5) {
+  --nom-encre: #37312f;
+}
+/* L'atelier disait #bb8368 pour les plugins de cette bande : illisible sur le
+   petrole, ils prennent l'encre de leur titre. */
+:root[data-theme='retro'] .stu-famille:nth-child(6) {
+  --encre-bande: #232729;
+  --nom-encre: #232729;
+  --nom-taille: 0.891;
 }
 
 /* ═══ L'ANNONCE DE SONAA STUDIO ═══ La suite de l'ouverture : meme brun, meme
@@ -1285,8 +1334,8 @@
     content: none;
   }
   :root[data-theme='retro'] .stu-famille-nom {
+    --nom-corps: 1.4rem;
     flex: none;
-    font-size: 1.4rem;
   }
   :root[data-theme='retro'] .stu-fin .stu-tete {
     max-width: none;
