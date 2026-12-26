@@ -43,13 +43,13 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 - **Sonaa Studio en première page et premier lien publié sur `main`** (26 déc 2026, demande de Mika,
   ADR-139) : premier du menu avec un sous-menu, ouverture de l'accueil, puis tous ses écrans, plugins et
   chapitres, partagés avec `/studio/` (`src/studio/Programme.tsx`, `Chapitres.tsx`). Sortie annoncée :
-  bêta gratuite le 1er janvier 2027 sur Mac, « Windows bientôt » (date, prix et ordre de Mika : Windows après un
+  bêta gratuite le 2 janvier 2027 sur Mac, « Windows bientôt » (date, prix et ordre de Mika : Windows après un
   essai sur un vrai PC). Avis de Mika attendu.
   Au jour de la sortie, après le « publie » de Mika : remplir `TELECHARGEMENT_STUDIO` dans
   `src/lib/studio.ts`, rien d'autre. L'annonce du 25 déc 2026 (ADR-135) en fait maintenant partie.
 
 - **Page de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-136) : `/studio/` et
-  `/en/studio/`, « Bêta gratuite le 1er janvier sur Mac, Windows bientôt », les 46 plugins en sept familles (les sept bandes
+  `/en/studio/`, « Bêta gratuite le 2 janvier sur Mac, Windows bientôt », les 46 plugins en sept familles (les sept bandes
   du ruban en Rétro) puis à leur vraie taille, et leurs faces en grand par famille. L'accueil dit la même chose et y mène. Textes
   dans `src/langue/studio-page.ts`, liste dans `src/studio/plugins.ts`. Avis de Mika attendu.
 - **Logo de Sonaa Studio posé** (26 déc 2026, choisi par Mika, ADR-140) : le logo Sonaa intact et
@@ -540,6 +540,7 @@ Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a cha
 est la publication.
 
 - 26 déc 2026, Claude Code : logo de Sonaa Studio (ADR-140), le logo Sonaa et « Studio » dessous, sur l'accueil et sa page ; poussé sur `main`.
+- 26 déc 2026, Claude Code : sortie de Sonaa Studio repoussée au 2 janvier 2027 (Mika), titres et images de partage ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Cargo, 46e plugin de la page de Sonaa Studio ; toutes ses captures et ses images de partage refaites sur la version 1.1 du jour (nouveaux Decks et Drum Box, nouveau brun du Rétro, nouveau logo) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : la sortie du 1er janvier annoncée pour Mac, « Windows bientôt », titres, fiche, images de partage (choix de Mika) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Sonaa Studio en première page et premier lien, bêta gratuite annoncée pour le 1er janvier, et emplois retirés du site (menu, pages, moisson ; données gardées), ADR-139 ; poussé sur `main`.

@@ -9,7 +9,8 @@
  * telephone, ou la police est un rien plus large.
  *
  * LA DATE ET LE PRIX sont de Mika, le 26 decembre 2026 : « release le 1er
- * janvier, gratuitement, version beta », puis « Mac le 1er, Windows plus tard ». */
+ * janvier, gratuitement, version beta », puis « Mac le 1er, Windows plus tard »,
+ * et le meme jour, le 2 janvier : Drum Box se reconstruit, et l'attente sert. */
 
 import type { CSSProperties } from 'react';
 import { langue } from '../langue/langue.ts';
@@ -27,8 +28,8 @@ interface Etat {
 
 const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   bientot: {
-    fr: { ligne: [21.6, 27.1], morceaux: [['Bêta gratuite le 1er janvier', [10.88, 13.68]], ['sur Mac, Windows bientôt', [10.52, 13.22]]] },
-    en: { ligne: [18.86, 23.53], morceaux: [['Free beta on January 1', [8.92, 11.6]], ['for Mac, Windows soon', [9.75, 11.72]]] },
+    fr: { ligne: [20.8, 26.05], morceaux: [['Bêta gratuite le 2 janvier', [10.11, 12.6]], ['sur Mac, Windows bientôt', [10.52, 13.22]]] },
+    en: { ligne: [18.96, 23.53], morceaux: [['Free beta on January 2', [9.03, 11.6]], ['for Mac, Windows soon', [9.75, 11.72]]] },
   },
   sorti: {
     fr: { ligne: [8.76, 10.9], morceaux: [['Bêta gratuite sur Mac', [8.76, 10.9]]] },

@@ -1,7 +1,7 @@
 /* SONAA STUDIO SUR LE SITE. Voir docs/adr/ADR-135-annonce-sonaa-studio.md.
  *
  * L'ANNONCE A DEUX ETATS, et un seul endroit les separe : cette constante.
- * Nulle, le site annonce la beta gratuite du 1er janvier 2027 et propose
+ * Nulle, le site annonce la beta gratuite du 2 janvier 2027 et propose
  * d'ecrire pour etre prevenu. Remplie, le meme bouton telecharge le paquet, et
  * la date s'en va. Rien d'autre n'est a toucher.
  *
@@ -23,7 +23,7 @@ export const TELECHARGEMENT_STUDIO: Telechargement | null = null;
     La meme phrase en grand : src/studio/TitreStudio.tsx. */
 export const etatDuStudio = (langue: 'fr' | 'en'): string => {
   if (TELECHARGEMENT_STUDIO) return langue === 'fr' ? 'bêta gratuite sur Mac' : 'free beta for Mac';
-  return langue === 'fr' ? 'bêta gratuite le 1er janvier 2027 sur Mac, Windows bientôt' : 'free beta on January 1, 2027 for Mac, Windows soon';
+  return langue === 'fr' ? 'bêta gratuite le 2 janvier 2027 sur Mac, Windows bientôt' : 'free beta on January 2, 2027 for Mac, Windows soon';
 };
 
 /** Un nom propre : le meme dans les deux langues. */
