@@ -36,7 +36,7 @@ export interface TexteStudioPage {
 export const STUDIO_PAGE_FR: TexteStudioPage = {
   onglet: 'Sonaa Studio, bientôt disponible sur Mac et Windows',
   phrase:
-    'Un studio de musique électronique dans une seule fenêtre : 45 instruments et effets faits maison, ' +
+    'Un studio de musique électronique dans une seule fenêtre\u00a0: 45 instruments et effets faits maison, ' +
     'des clips pour chaque style de l’atlas, et de la place pour vos plugins.',
   voirPage: 'Voir tous les plugins',
   programme: 'Les 45 plugins de Sonaa Studio',
@@ -45,16 +45,16 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   suivant: 'Plugin suivant',
   plugins: {
     limbo: 'Des nappes et des drones qui changent pendant des minutes.',
-    wave: 'Tables d’ondes, FM, samples et grains : quatre oscillateurs et 245 tables.',
+    wave: 'Tables d’ondes, FM, samples et grains\u00a0: quatre oscillateurs et 245 tables.',
     bass: 'Quatorze styles de basses, de l’italo au dubstep. Un clic, et le son est prêt.',
     touch: 'Chaque doigt a son propre son. Fait pour les claviers MPE, il se joue aussi sans.',
     'drum-box': 'Seize pistes, 64 pas, huit effets, et des kits par style.',
     decks: 'Deux platines, un mixer et un looper dans une piste.',
-    arp: 'Tenez un accord : il en fait une suite, avec son synthé et ses effets.',
+    arp: 'Tenez un accord\u00a0: il en fait une suite, avec son synthé et ses effets.',
     patch: 'Reliez des modules à la souris et fabriquez votre instrument.',
-    tandem: 'Le synthé de tous les jours : deux oscillateurs, deux filtres, tout sous les yeux.',
+    tandem: 'Le synthé de tous les jours\u00a0: deux oscillateurs, deux filtres, tout sous les yeux.',
     vintage: 'Six synthés d’époque, chacun avec ses ondes et ses filtres.',
-    filter: 'Un égaliseur qui bouge : 24 filtres, quatre LFO et trois façons de traiter la phase.',
+    filter: 'Un égaliseur qui bouge\u00a0: 24 filtres, quatre LFO et trois façons de traiter la phase.',
     disto: 'Trois étages et 22 circuits, de la lampe tiède au signal en ruine.',
     reverb: 'De la petite pièce à la cathédrale, et une gated reverb pour les caisses.',
     sampler: 'Un son joué au clavier, d’un coup, ou coupé en tranches.',
@@ -64,11 +64,11 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     multiband: 'Cinq bandes, et un seuil à tirer dans chacune.',
     vocoder: 'La forme d’une voix, posée sur un accord.',
     resonator: 'Votre son fait vibrer des cordes, des tubes ou des cloches accordés.',
-    editor: 'Un morceau entier : sa boucle, ses quatre voix, au tempo de la session.',
+    editor: 'Un morceau entier\u00a0: sa boucle, ses quatre voix, au tempo de la session.',
     repeat: 'Il attrape un bout du son et le rejoue sur la grille.',
     punch: 'Plus d’attaque, ou moins de queue.',
     duck: 'La basse s’efface sous le kick, selon la courbe que vous dessinez.',
-    kick: 'Une grosse caisse calculée : hauteur, claquement, longueur.',
+    kick: 'Une grosse caisse calculée\u00a0: hauteur, claquement, longueur.',
     snare: 'Une caisse claire calculée, du rim sec au bruit long.',
     hat: 'Des charleys, blancs, roses ou métalliques.',
     clap: 'Des mains plus ou moins ensemble, et leur salle.',
@@ -85,9 +85,9 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     notes: 'Une note devient un accord, une gamme ou un écho.',
     gate: 'Une porte qui s’ouvre au volume, ou sur des notes.',
     clipper: 'Il coupe les crêtes et ne touche à rien d’autre.',
-    limiter: 'Le dernier étage : rien ne passe le plafond.',
+    limiter: 'Le dernier étage\u00a0: rien ne passe le plafond.',
     scope: 'L’onde, le cercle, le spectre et le relief de ce que vous entendez.',
-    utility: 'Largeur, phase, gain, basses en mono : ce qu’il faut partout.',
+    utility: 'Largeur, phase, gain, basses en mono\u00a0: ce qu’il faut partout.',
     'patch-fx': 'Le même atelier que Patch, pour fabriquer un effet.',
   },
   vues: {
@@ -100,7 +100,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     titre: 'Synthés',
     texte:
       'Huit synthés, du drone qui évolue pendant dix minutes à la basse prête en un clic. ' +
-      'Wave, Tandem et Touch lisent le MPE : chaque doigt a son geste.',
+      'Wave, Tandem et Touch lisent le MPE\u00a0: chaque doigt a son geste.',
   },
   batteries: {
     titre: 'Batteries',
