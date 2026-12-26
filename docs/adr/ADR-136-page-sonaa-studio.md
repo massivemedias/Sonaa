@@ -22,6 +22,10 @@ L'ADR-135 repoussait la page à la sortie : cette demande la remplace sur ce poi
   leur vraie taille, l'un après l'autre. Un nom y mène, et la défiler allume le nom.
 - Puis un chapitre par famille, avec les faces ouvertes en grand : Live et
   Track, Synthés, Batteries, Platines, Effets. Enfin une fiche, « Dans la boîte ».
+- Le nom porte le logo d'origine, la calligraphie de la barre du logiciel, puis
+  « Studio » dans la police des titres (`src/studio/NomStudio.tsx`). Mika, le même
+  soir : « et mets le logo originale Sonaa Studio ». Sur l'accueil, sur la page et
+  dans l'entrée du menu ; jamais redessiné, seulement à l'encre du fond.
 - Aucune carte, aucune pilule, aucun dégradé : un aplat, la nuit, et de vraies
   captures. Elles suivent le thème et la langue, et ne se chargent qu'en approchant.
 - Ni prix ni date. L'interrupteur reste `TELECHARGEMENT_STUDIO` ; une fois

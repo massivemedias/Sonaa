@@ -1,0 +1,29 @@
+/* LE NOM DE SONAA STUDIO : le logo, puis « Studio ». Voir NomStudio.tsx.
+ *
+ * TOUT EST EN FOIS LE CORPS, pour tenir aussi bien dans une bande de l'accueil
+ * que d'un bord a l'autre de sa page. Les lettres du logo posent sur la meme
+ * ligne que « Studio » : elles finissent a 69 % de sa hauteur, le reste est la
+ * boucle du dessous. */
+.nst {
+  --nst-h: 1.52em;
+  display: inline-block;
+  line-height: 0;
+  white-space: nowrap;
+}
+.nst-logo {
+  display: inline-block;
+  width: calc(var(--nst-h) * 1800 / 783);
+  height: var(--nst-h);
+  margin-right: 0.18em;
+  background: currentColor;
+  mask: url('/brand/sonaa-logo.png') center / 100% 100% no-repeat;
+  vertical-align: calc(var(--nst-h) * -0.31);
+}
+/* lu par les lecteurs d'ecran, jamais vu */
+.nst-lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

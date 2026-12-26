@@ -36,7 +36,14 @@ la font pour avoir un truc style Sonaa Studio, même la forme des boutons ».
 - La forme vient du Studio : boutons pleins à coins de 6 px avec un trait
   sombre au bord, menu en boutons dont la page ouverte est allumée, champs en
   puits, mots en minuscules, tout à plat (ni verre, ni ombre, ni dégradé). Les
-  entrées de l'accueil, les familles et les styles sont des clips de couleur.
+  familles et les styles sont des clips de couleur.
+- Les sept entrées de l'accueil sont les sept bandes d'un ruban, comme sur
+  l'affiche années soixante-dix que Mika a envoyée le même jour : elles partent
+  du bord gauche, tournent et sortent en haut de l'écran, rangées du chaud au
+  froid. Elles remplacent une grille de cases de couleur (« c'est moche, tout en
+  vrac, beurk, j'aime bien ce type de couleurs, parfait ça »). Le mur de
+  pochettes, lui, reste au thème sombre. Sous 900 px, les bandes vont droit d'un
+  bord à l'autre.
 - La teinte d'une famille est un angle dans le corpus. Rétro le lit sur une
   roue qui ne contient que cette palette (`--clip`, calculé en CSS à partir de
   `--teinte`), donc une famille de plus trouve sa couleur toute seule. L'encre

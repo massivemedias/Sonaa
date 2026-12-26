@@ -140,6 +140,7 @@
      mono, « je n'aime pas cette police ». La mono reste aux libelles. */
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.55;
+  text-wrap: balance;
   color: var(--encre-moyenne);
   animation: ac-fondu 700ms 420ms both;
 }
@@ -238,6 +239,18 @@
   font-size: clamp(1.5rem, 2.2vw, 1.75rem);
   line-height: 1;
   transition: color 160ms ease;
+}
+/* le logo de Sonaa Studio deborde de sa ligne sans l'agrandir ni la decaler */
+.ac-porte-nom .nst {
+  line-height: 1;
+}
+.ac-porte-nom .nst-logo {
+  margin-block: calc(var(--nst-h) * -0.69) calc(var(--nst-h) * -0.31);
+  vertical-align: 0;
+}
+:root:not([data-theme='retro']) .ac-porte-nom .nst {
+  /* la place de ses boucles, dessus et dessous */
+  margin: 0.24em 0 0.3em;
 }
 .ac-porte-lien:hover .ac-porte-nom,
 .ac-porte-lien:focus-visible .ac-porte-nom {

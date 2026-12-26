@@ -16,15 +16,15 @@
   font-size: calc(100cqw / var(--ts-l));
 }
 .stt-etat {
-  /* le chapeau de « BIENTÔT » passe entre les deux lignes sans toucher */
-  margin-top: 0.2em;
+  /* le chapeau de « BIENTÔT » passe sous la boucle du logo sans la toucher */
+  margin-top: 0.3em;
   font-weight: 400;
 }
 /* AU TELEPHONE, UNE LIGNE PAR MORCEAU : sur une seule, l'etat ne ferait plus
    que vingt pixels de haut. */
 @container (max-width: 640px) {
   .stt-etat {
-    margin-top: 0;
+    margin-top: 3cqw;
     font-size: inherit;
   }
   .stt-morceau {

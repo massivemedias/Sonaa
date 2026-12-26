@@ -40,6 +40,8 @@ import A_LA_UNE from '../data/sorties-a-la-une.json';
 import { AnnonceStudio } from './AnnonceStudio.tsx';
 import { DefileDesStyles } from './DefileDesStyles.tsx';
 import { MurDePochettes } from './MurDePochettes.tsx';
+import { NomStudio } from '../studio/NomStudio.tsx';
+import { useTheme } from '../lib/theme.ts';
 import { pochetteDeLaFamille } from './pochettes.ts';
 import { useSoireesAVenir } from './soirees-a-venir.ts';
 import '../atlas/calendrier.css';
@@ -126,6 +128,7 @@ export function Accueil() {
     };
   }, []);
 
+  const theme = useTheme();
   const nStyles = useMemo(() => FAMILIES.reduce((n, f) => n + f.count, 0), []);
   /* Le nombre de labels vient du petit fichier de l'accueil, pas de
      l'index entier, qui pese 370 Ko. */
@@ -140,7 +143,7 @@ export function Accueil() {
         {/* ═══ L'OUVERTURE ═══ Le mur de pochettes derriere, le titre
             devant, centre. Voir MurDePochettes.tsx. */}
         <section className="ac-hero" aria-labelledby="ac-titre">
-          <MurDePochettes />
+          {theme !== 'retro' && <MurDePochettes />}
           <div className="ac-hero-voile" aria-hidden="true" />
           <div className="ac-hero-texte">
             <h1 className="ac-titre" id="ac-titre">
@@ -172,7 +175,7 @@ export function Accueil() {
                 { href: '#/clubs', nom: t.accueilPorteAtlasNom, detail: t.accueilPorteAtlas(nVilles) },
                 { href: '#/mixtapes', nom: t.lesMixtapes, detail: t.accueilPorteMixtapes },
                 /* La septieme ne quitte pas la page : elle descend a l'annonce. */
-                { href: '#/studio', nom: 'Sonaa Studio', detail: TELECHARGEMENT_STUDIO ? t.studioPorte : t.studioPorteBientot },
+                { href: '#/studio', nom: <NomStudio />, detail: TELECHARGEMENT_STUDIO ? t.studioPorte : t.studioPorteBientot },
               ].map((p, i) => (
                 <li key={p.href} style={{ ['--rang' as string]: i }}>
                   <a className="ac-porte-lien" href={p.href}>
