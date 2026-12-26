@@ -915,6 +915,15 @@ interface Dictionnaire {
   readonly auteurNonIndique: string;
   readonly lesLabels: string;
   readonly navLabels: string;
+  /* Les sous-menus de la barre du haut : voir sous-menus.ts. */
+  readonly menuToutesLesDates: string;
+  readonly menuParMarque: string;
+  readonly menuAnnuaire: string;
+  readonly menuClubs: string;
+  readonly menuFestivals: string;
+  readonly menuSalles: string;
+  readonly menuEspaces: string;
+  readonly menuEcouter: string;
   readonly labelsChercher: string;
   readonly labelsTriConnus: string;
   readonly labelsTriAlpha: string;
@@ -2176,6 +2185,14 @@ const FR: Dictionnaire = {
   auteurNonIndique: 'auteur non indiqué',
   lesLabels: 'Les labels',
   navLabels: 'Labels',
+  menuToutesLesDates: 'Toutes les dates',
+  menuParMarque: 'Par marque',
+  menuAnnuaire: 'Tous les labels',
+  menuClubs: 'Clubs',
+  menuFestivals: 'Festivals',
+  menuSalles: 'Salles de spectacle',
+  menuEspaces: 'Espaces à louer',
+  menuEcouter: 'Écouter les mixtapes',
   labelsChercher: 'Chercher un label',
   labelsTriConnus: 'Les plus connus',
   labelsTriAlpha: 'De A à Z',
@@ -3893,6 +3910,14 @@ const EN: Dictionnaire = {
   auteurNonIndique: 'author not stated',
   lesLabels: 'Labels',
   navLabels: 'Labels',
+  menuToutesLesDates: 'All dates',
+  menuParMarque: 'By brand',
+  menuAnnuaire: 'All labels',
+  menuClubs: 'Clubs',
+  menuFestivals: 'Festivals',
+  menuSalles: 'Concert venues',
+  menuEspaces: 'Spaces for rent',
+  menuEcouter: 'Listen to mixtapes',
   labelsChercher: 'Search a label',
   labelsTriConnus: 'Best known',
   labelsTriAlpha: 'A to Z',

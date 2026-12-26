@@ -53,7 +53,12 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   Tout est dans `src/design/retro.css` : un nouveau bouton s'ajoute à sa liste. Le même jour, fond
   refait en brun très foncé #211710, et partout les cinq couleurs de sa palette ou leurs mélanges
   (« ça doit être brun dark et les couleurs que je t'ai donné »).
-  Avis de Mika attendu.
+  Le ruban de l'accueil est « vraiment bon » (Mika, 26 déc). Le même jour, ses titres passent en
+  Sonaa Titre, de grosses lettres larges (« la police est bof »). Avis attendu sur la police.
+
+- **Menu du haut en simples mots, avec sous-menus publié sur `main`** (26 déc 2026, demande de Mika, ADR-137) :
+  plus aucun bouton, dans les deux thèmes ; un sous-menu s'ouvre au survol et mène à une page déjà
+  réglée (Ce week-end, Festivals, DJing). Contenu dans `src/atlas/sous-menus.ts`. Avis de Mika attendu.
 
 - **Tutos des sons du dark disco, de l’indie dance et du minimal tech publiés sur `main`** (25 déc 2026, demande de Mika, ADR-132) :
   dans « Produire ce style », un seul bouton pour le cours et le tuto. Kick, batterie, basse, synthés, montés
@@ -558,6 +563,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : police des titres du Rétro (Sonaa Titre), menu du haut sans boutons et sous-menus au survol dans les deux thèmes, ADR-133 et ADR-137 ; poussé sur `main`.
 - 26 déc 2026, Claude Code : minimal tech refait (124 BPM droit, une seule note de basse découpée par le kick, un charley, gouttes, bips, nappe ; 31 étapes), cours accordé en FR et EN ; boucle choisie par Mika à l'écoute, poussé sur `main`.
 - 25 déc 2026, Claude Code : dark disco refait d'après les références de Mika (118 BPM, basse sur une note, caisse à réverbe coupée, bourdon, synthé, guitare ; 35 étapes), cours accordé en FR et EN ; choisi par Mika à l'écoute, poussé sur `main`.
 - 25 déc 2026, Claude Code : captures de l'annonce de Sonaa Studio refaites sur la version 0.1.630 (Rétro brun très foncé, nouveau Limbo) ; poussées sur `main`.

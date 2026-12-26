@@ -69,6 +69,7 @@ import { MettreEnAvant } from './MettreEnAvant.tsx';
 import { BoutonBillets } from './BoutonBillets.tsx';
 import { confirmerMise, enAvantDabord, misesEnAvant, sessionDeLAdresse } from '../lib/mise-en-avant.ts';
 import { useSession } from '../lib/useSession.ts';
+import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
 import {
   agenda,
   noterStyles,
@@ -97,6 +98,9 @@ const CarteDesSoirees = lazy(() =>
 const ItineraireSoiree = lazy(() =>
   import('./ItineraireSoiree.tsx').then((module) => ({ default: module.ItineraireSoiree }))
 );
+/* Les jours que le sous-menu de la barre sait demander : voir sous-menus.ts. */
+const QUANDS = ['aujourdhui', 'weekend', 'suite'] as const;
+
 const CLE_CARTE = 'sonaa.calendrier.carte';
 import { langue, t } from '../langue/langue.ts';
 
@@ -502,7 +506,7 @@ export function CalendrierPage() {
 
   const [styles, setStyles] = useState<string[]>(() => stylesSuivis());
   const [styleActif, setStyleActif] = useState<string | null>(null);
-  const [vue, setVue] = useState<Vue>('aujourdhui');
+  const [vue, setVue] = useState<Vue>(() => parametreDuLien('quand', QUANDS) ?? 'aujourdhui');
   const [recherche, setRecherche] = useState('');
   /* Le terme qui declenche VRAIMENT une requete, en retard sur la frappe :
      sans cela, taper « stereo » lancerait six recherches sur trois mois. */
@@ -512,6 +516,12 @@ export function CalendrierPage() {
   const [soirees, setSoirees] = useState<Soiree[] | null>(null);
   /* Le bouton « Passees » : voir l'effet qui les lit, sous `charger`. */
   const [voirPassees, setVoirPassees] = useState(false);
+  /* Le sous-menu de la barre choisit le jour : #/calendrier?quand=weekend. */
+  useParametreDuLien('quand', QUANDS, (q) => {
+    setVoirPassees(false);
+    setVue(q ?? 'aujourdhui');
+    setDateChoisie(null);
+  });
   const [passees, setPassees] = useState<Soiree[] | null>(null);
   const [chargementPassees, setChargementPassees] = useState(false);
   /* UNE SEULE A LA FOIS, ET C'EST UN CHOIX. Plusieurs panneaux ouverts dans

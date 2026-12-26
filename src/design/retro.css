@@ -50,6 +50,28 @@
   unicode-range: U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+181, U+186, U+18A, U+18F-190, U+192, U+198-199, U+1A0-1A1, U+1AF-1B0, U+1B3-1B4, U+1CD-1CE, U+1FA-1FF, U+218-21B, U+237, U+253-254, U+257, U+259, U+25B, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E44-1E45, U+1E62-1E63, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A3-20A4, U+20A9-20AB, U+20AD-20AE, U+20B1, U+20B4, U+20B8-20BA, U+20BD-20BE, U+20C1, U+2113;
 }
 
+/* LA POLICE DES TITRES : grasse et large. Mika, le 25 decembre 2026, devant
+   les titres en Google Sans : « la police est bof ». C'est Mona Sans (OFL),
+   ramenee a une seule largeur, 112, et aux graisses 500 a 900 : 37 ko au lieu
+   de 97. Elle porte notre nom parce que sa licence reserve « Mona » a la
+   version d'origine. Voir public/fonts/sonaa-titre-OFL.txt. */
+@font-face {
+  font-family: 'Sonaa Titre';
+  src: url('../../public/fonts/sonaa-titre-latin.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Sonaa Titre Ext';
+  src: url('../../public/fonts/sonaa-titre-latin-ext.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+100-130, U+132-137, U+139-148, U+14A-14D, U+150-151, U+154-17E, U+192, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+218-21B, U+237, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+20A9-20AA, U+20B8-20BA, U+20BF, U+2113;
+}
+
 :root[data-theme='retro'] {
   /* La palette du Studio, sous ses noms a elle. */
   --st-fenetre: #150e09;
@@ -75,7 +97,7 @@
   --cellule-8: color-mix(in oklab, #264653 20%, #f1faee);
 
   --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
-  --police-titre: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
+  --police-titre: 'Sonaa Titre', 'Sonaa Titre Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   --police-mono: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   --chasse-mono: 0px;
   --serrage: 0px;
@@ -249,6 +271,21 @@
   .lb-nom, .lb-titre, .lbc-lieu-nom, .lx-titre, .lx-bloc-titre, .lx-groupe-titre, .lx-carte-nom, .lx-fiche-nom,
   .cal-tete-courte h2, .cal-jour h3, .ac-ecoute-titre, .sonaa-mm-label) {
   line-height: 1.12;
+}
+
+/* LES TITRES SONT GRAS ET SERRES. La liste est celle du titre d'affiche dans
+   base.css : une classe ajoutee la-bas s'ajoute ici. */
+:root[data-theme='retro'] body :is(
+  .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .as-onglet-nom, .stu-nom, .stu-chapitre-titre,
+  .hero-titre, .credits-head h1, .news-manchette h1, .sp-tete-set h1, .sp-tete-artiste h1,
+  .index-head h1, .sets-page > h1, .cal-jour h3, .cal-tete-courte h2, .sonaa-mm-label,
+  .cal-carte-intertitre, .lx-titre, .pv-tete-titre, .pv-hero-nom, .pv-tuile-nom, .lb-nom, .cal-gen-jour,
+  .lx-bloc-titre, .lx-groupe-titre, .lx-rang-num, .lx-carte-nom, .lx-fiche-nom),
+:root[data-theme='retro'] body .nst-mot {
+  font-weight: 850;
+  /* ses chiffres alignes ont un zero barre, comme un terminal */
+  font-variant-numeric: normal;
+  letter-spacing: -0.02em;
 }
 
 /* Le logo est blanc : ici il prend l'encre. */
@@ -429,35 +466,43 @@
   gap: 8px;
 }
 
-/* ═══ LA BARRE DU HAUT ═══ La fenetre du Studio, et ses pages en boutons.
-   La page ouverte est allumee, comme Session ou Track. */
+/* ═══ LA BARRE DU HAUT ═══ Des mots, sans bouton autour. Mika, le 25 decembre
+   2026 : « le menu je preferais sans bouton, le lien direct ». La loupe et le
+   compte suivent : une seule ligne, rien d'encadre. La page ouverte a la
+   couleur allumee, et le trait de site-nav.css. */
+:root[data-theme='retro'] {
+  --menu-fond: var(--st-fenetre);
+}
 :root[data-theme='retro'] body .sitenav-lien {
-  min-height: 32px;
-  padding: 0 11px;
-  border-radius: var(--rayon-carte);
-  background: var(--st-bouton);
+  background: none;
   color: var(--encre);
-  font-size: 0.78rem;
-  font-weight: 700;
-  transition: background 120ms ease, color 120ms ease;
-}
-:root[data-theme='retro'] body :is(.entete-site, .pv-tete) .sitenav-lien:not(:hover, [data-current='true'], [aria-current='page']) {
-  background: var(--st-leve);
-}
-:root[data-theme='retro'] .sitenav-lien::after {
-  display: none;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 :root[data-theme='retro'] body .sitenav-lien:hover {
-  background: var(--st-survol);
+  color: var(--encre-vive);
 }
 :root[data-theme='retro'] body .sitenav-lien:is([data-current='true'], [aria-current='page']) {
-  background: var(--accent);
-  color: var(--sur-accent);
+  color: var(--accent);
 }
-@media (max-width: 1179px) {
+:root[data-theme='retro'] body .sitenav-sous-lien {
+  color: var(--encre);
+  font-size: 0.95rem;
+}
+:root[data-theme='retro'] body .sitenav-sous-lien:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+@media (max-width: 1279px) {
   :root[data-theme='retro'] body .sitenav-lien {
-    padding: 0 8px;
-    font-size: 0.72rem;
+    padding: 0 9px;
+    font-size: 0.86rem;
+  }
+  :root[data-theme='retro'] body .sitenav-lien::after {
+    right: 9px;
+    left: 9px;
+  }
+  :root[data-theme='retro'] body .sitenav-sous-lien {
+    padding-left: 9px;
   }
 }
 /* Le nom de la page, coupe a une lettre, ne dit plus rien : son titre est
@@ -469,15 +514,24 @@
 }
 @media (min-width: 900px) and (max-width: 999px) {
   :root[data-theme='retro'] body .sitenav-lien {
-    padding: 0 4px;
+    padding: 0 5px;
+    font-size: 0.8rem;
+  }
+  :root[data-theme='retro'] body .sitenav-lien::after {
+    right: 5px;
+    left: 5px;
   }
 }
-:root[data-theme='retro'] .authb-bouton {
-  --verre-fond: #2e2118;
-  font-weight: 700;
+:root[data-theme='retro'] .authb .authb-bouton:not([data-open='1']) {
+  --verre-fond: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--encre);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
-:root[data-theme='retro'] .authb-bouton:hover {
-  --verre-fond: #4a382a;
+:root[data-theme='retro'] .authb .authb-bouton:not([data-open='1']):hover {
+  color: var(--accent);
 }
 :root[data-theme='retro'] .choixlangue-bouton[data-actif='true'] {
   color: var(--accent);
@@ -508,12 +562,18 @@
   --ac-grand-titre: clamp(1.9rem, 3.8vw, 3rem);
 }
 :root[data-theme='retro'] .ac-titre {
-  font-size: clamp(2.6rem, min(5.6vw, 9vh), 4.75rem);
+  font-size: clamp(2.6rem, min(8.9vw, 11.7vh), 8.5rem);
+}
+:root[data-theme='retro'] body .ac-titre,
+:root[data-theme='retro'] body .ac-titre * {
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 :root[data-theme='retro'] .ac-ligne {
-  padding-top: 0;
-  margin-top: 0;
-  padding-bottom: 0.12em;
+  /* l'accent de « où » et la virgule restent dans la fenetre de leur ligne */
+  padding: 0.14em 0.04em 0.24em 0;
+  margin: -0.14em 0 -0.24em;
 }
 :root[data-theme='retro'] .ac-hero {
   min-height: auto;
@@ -536,7 +596,7 @@
    centre, donc le ruban garde sa largeur. Il ne prend pas la souris : son
    interieur couvrirait le titre. */
 :root[data-theme='retro'] .ac-hero {
-  --bande: clamp(44px, min(7.4vh, 5vw), 74px);
+  --bande: clamp(44px, min(7.2vh, 5vw), 74px);
   --virage: clamp(48px, 5vw, 96px);
   --ruban-bord: clamp(0px, 12vw - 100px, 120px);
 }
@@ -610,9 +670,8 @@
 }
 :root[data-theme='retro'] .ac-porte-nom {
   flex: 0 0 clamp(196px, 21vw, 330px);
-  font-size: clamp(1.45rem, calc(var(--bande) * 0.44), 2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, calc(var(--bande) * 0.45), 2.1rem);
+  font-weight: 900;
 }
 :root[data-theme='retro'] .ac-porte-detail {
   font-size: 1rem;
@@ -633,8 +692,16 @@
 
 /* ═══ L'ANNONCE DE SONAA STUDIO ═══ Le site porte ici les couleurs du
    logiciel : l'aplat est son jaune, l'onglet choisi le fond de sa fenetre.
-   Le titre, partage avec sa page, a ses largeurs en Google Sans dans
-   TitreStudio.tsx. */
+   Le titre, partage avec sa page, a ses largeurs dans TitreStudio.tsx. */
+:root[data-theme='retro'] body .stt-titre {
+  letter-spacing: -0.02em;
+}
+/* L'etat reste en Google Sans, maigre sous un nom gras. */
+:root[data-theme='retro'] body .stt-etat,
+:root[data-theme='retro'] body .stt-etat * {
+  font-family: var(--police);
+  letter-spacing: 0;
+}
 :root[data-theme='retro'] .as {
   --as-choisi: var(--st-fenetre);
   --as-choisi-encre: var(--encre-vive);
@@ -677,12 +744,25 @@
 }
 :root[data-theme='retro'] .stu-nom {
   border-radius: 4px;
-  font-weight: 700;
+}
+/* La police est plus large que celle du sombre : un rang tient encore sur sa
+   ligne. */
+@media (min-width: 641px) {
+  :root[data-theme='retro'] .stu-rang-1 {
+    font-size: 4.1cqw;
+  }
+  :root[data-theme='retro'] .stu-rang-2 {
+    font-size: 3.05cqw;
+  }
+  :root[data-theme='retro'] .stu-rang-3 {
+    font-size: 2.3cqw;
+  }
+  :root[data-theme='retro'] .stu-rang-4 {
+    font-size: 1.95cqw;
+  }
 }
 :root[data-theme='retro'] .stu-chapitre-titre {
-  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.4rem, 5.8vw, 4.8rem);
   line-height: 1;
 }
 
@@ -1085,6 +1165,9 @@
   :root[data-theme='retro'] .ac-hero {
     --bande: 56px;
   }
+  :root[data-theme='retro'] .ac-titre {
+    font-size: clamp(2.9rem, 14.4vw, 6.75rem);
+  }
   :root[data-theme='retro'] .ac-chapeau {
     max-width: 34rem;
   }
@@ -1101,7 +1184,7 @@
   }
   :root[data-theme='retro'] .ac-porte-nom {
     flex: none;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
   :root[data-theme='retro'] .ac-porte-detail {
     margin-left: 0;
