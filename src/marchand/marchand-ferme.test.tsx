@@ -43,30 +43,32 @@ describe('la couche marchande fermee', () => {
     expect(MARCHAND_ACTIF).toBe(false);
   });
 
-  it('ne rend ni Tracks ni Panier dans la rangee du bureau', () => {
+  /* « Tracks » est depuis le 26 decembre 2026 le nom de la section des sons
+     (ADR-143) : la page de vente, elle, s'appelle Boutique. */
+  it('ne rend ni Boutique ni Panier dans la rangee du bureau', () => {
     render(<SiteNav variant="page" />);
     const liens = screen.getAllByRole('link');
     const adresses = liens.map((l) => l.getAttribute('href'));
-    expect(adresses).not.toContain('#/tracks');
+    expect(adresses).not.toContain('#/boutique');
     expect(adresses).not.toContain('#/panier');
     const mots = liens.map((l) => l.textContent ?? '');
-    expect(mots).not.toContain(t.lesTracks);
+    expect(mots).not.toContain(t.laBoutique);
     expect(mots).not.toContain(t.lePanier);
   });
 
-  it('ne rend ni Tracks ni Panier dans le menu du telephone', () => {
+  it('ne rend ni Boutique ni Panier dans le menu du telephone', () => {
     menuDeplie();
     const adresses = screen.queryAllByRole('link').map((l) => l.getAttribute('href'));
     /* Le menu doit bien etre ouvert, sinon l'absence ne prouve rien. */
     expect(adresses.length).toBeGreaterThan(0);
-    expect(adresses).not.toContain('#/tracks');
+    expect(adresses).not.toContain('#/boutique');
     expect(adresses).not.toContain('#/panier');
   });
 
   it('rend chaque page principale une seule fois dans le menu du telephone', () => {
     menuDeplie();
     const adresses = screen.getAllByRole('link').map((l) => l.getAttribute('href'));
-    for (const page of ['#/calendrier', '#/parcourir', '#/labels', '#/clubs', '#/mixtapes', '#/news']) {
+    for (const page of ['#/calendrier', '#/parcourir', '#/labels', '#/clubs', '#/tracks', '#/news']) {
       expect(adresses.filter((a) => a === page)).toHaveLength(1);
     }
     /* la carte en trois dimensions est supprimee */

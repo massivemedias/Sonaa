@@ -137,6 +137,12 @@ export const BARRES = 800;
     partout et ne dirait rien nulle part. */
 export const GENRES_MAX = 5;
 
+export type Nature = 'mixtape' | 'morceau';
+
+/** L'ancre de la page d'un son : chacun a l'adresse de sa nature. */
+export const ancreDuSet = (s: { readonly id: string; readonly nature?: Nature }): string =>
+  `#/${s.nature === 'morceau' ? 'tracks' : 'mixtapes'}/${s.id}`;
+
 export interface SetDJ {
   readonly id: string;
   readonly titre: string;
@@ -155,6 +161,10 @@ export interface SetDJ {
   /** Une ligne par morceau ; « 12:34 » en tete de ligne devient un lien. */
   readonly tracklist?: string | null;
   readonly publie?: boolean;
+  /** Une mixtape, ou un morceau (ADR-143). */
+  readonly nature?: Nature;
+  /** Publie depuis Sonaa Studio, ou depose sur le site. */
+  readonly origine?: 'site' | 'studio';
   readonly artiste_nom?: string | null;
   readonly artiste_avatar?: string | null;
 }
@@ -938,6 +948,9 @@ export async function creerSet(champs: {
   taille_o?: number | null;
   onde?: string | null;
   genre_ids?: string[] | null;
+  nature: Nature;
+  /** Quand la personne a confirme avoir les droits sur ce son. */
+  droits_le: string;
   publie: boolean;
 }): Promise<string> {
   if (!supabase) throw new Error('base indisponible');
@@ -958,7 +971,7 @@ export async function mesMixtapes(): Promise<SetDJ[]> {
   if (!id) return [];
   const { data } = await supabase
     .from('dj_sets')
-    .select('id, titre, description, audio_path, audio_aac_path, cover_path, duree_s, onde, ecoutes, created_at, user_id, genre_ids, publie, tracklist')
+    .select('id, titre, description, audio_path, audio_aac_path, cover_path, duree_s, onde, ecoutes, created_at, user_id, genre_ids, publie, tracklist, nature, origine')
     .eq('user_id', id)
     .order('created_at', { ascending: false });
   return (data as SetDJ[] | null) ?? [];
@@ -977,7 +990,13 @@ export async function setsPublics(): Promise<SetDJ[]> {
 export async function unSetPublic(id: string): Promise<SetDJ | null> {
   if (!supabase) return null;
   const { data } = await supabase.from('sets_publics').select('*').eq('id', id).maybeSingle();
-  return (data as SetDJ | null) ?? null;
+  if (data) return data as SetDJ;
+  /* UN SON PRIVE S'OUVRE POUR SON AUTEUR, et pour lui seul : la vue ne montre
+     que ce qui est public, la table ne lui rend que ses propres lignes. */
+  const prive = (await mesMixtapes()).find((s) => s.id === id);
+  if (!prive) return null;
+  const a = await monArtiste();
+  return { ...prive, artiste_nom: a?.nom ?? null, artiste_avatar: a?.avatar_path ?? null };
 }
 
 /** Les artistes qui ont au moins un set publie. */
@@ -1042,6 +1061,7 @@ export async function modifierSet(
     genre_ids?: string[] | null;
     cover_path?: string | null;
     tracklist?: string | null;
+    nature?: Nature;
   },
   ancienneCover?: string | null
 ): Promise<void> {

@@ -1,4 +1,5 @@
-/* Routes #/mixtapes et #/mixtapes/<identifiant> : la liste, et une mixtape.
+/* Routes #/tracks et #/tracks/<identifiant> : la liste, et un son, mixtape ou
+   morceau. #/mixtapes/<identifiant> ouvre la meme page.
 
    LA LISTE MONTRE LES FORMES D'ONDE SANS TELECHARGER UN SEUL OCTET D'AUDIO.
    C'est la raison d'etre des 800 valeurs stockees dans la ligne : dix sets
@@ -13,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { contributionsActives } from '../lib/supabase.ts';
 import {
+  ancreDuSet,
   artistesPublics,
   likesDesSets,
   mmss,
@@ -42,9 +44,9 @@ import './sets.css';
 
 /* TROIS ECRANS SOUS UNE SEULE ROUTE.
 
-   #/mixtapes            la liste des artistes qui ont depose
+   #/tracks              la liste : tout, les morceaux ou les mixtapes
    #/mixtapes/a/<compte> tout ce qu'un artiste a publie
-   #/mixtapes/<uuid>     une mixtape, avec son grand lecteur
+   #/mixtapes/<uuid>     un son, avec son grand lecteur
 
    Pourquoi l'entree n'est plus la liste des sets mais celle des ARTISTES :
    une liste de fichiers tries par date ne dit pas qui fait quoi. Ce qu'on
@@ -54,15 +56,15 @@ type Ecran =
   | { readonly k: 'artiste'; readonly compte: string }
   | { readonly k: 'set'; readonly id: string };
 
-/* LES DEUX PREFIXES MENENT ICI. La section s'appelle Mixtapes depuis le
-   17 septembre 2026 ; #/sets etait son nom public depuis le 2 septembre et
-   vit dans des liens partages et dans les pages deja indexees par Google.
-   Une adresse publiee ne se retire pas. */
+/* LES TROIS PREFIXES MENENT ICI. La section s'appelle Tracks depuis le
+   26 decembre 2026 (ADR-143) ; #/mixtapes et #/sets, ses noms d'avant, vivent
+   dans des liens partages et dans les pages deja indexees par Google. Une
+   adresse publiee ne se retire pas. */
 function ecranDeLAdresse(): Ecran {
   const h = window.location.hash;
-  const artiste = h.match(/^#\/(?:mixtapes|sets)\/a\/([0-9a-f-]{36})/i);
+  const artiste = h.match(/^#\/(?:tracks|mixtapes|sets)\/a\/([0-9a-f-]{36})/i);
   if (artiste?.[1]) return { k: 'artiste', compte: artiste[1] };
-  const set = h.match(/^#\/(?:mixtapes|sets)\/([0-9a-f-]{36})/i);
+  const set = h.match(/^#\/(?:tracks|mixtapes|sets)\/([0-9a-f-]{36})/i);
   if (set?.[1]) return { k: 'set', id: set[1] };
   return { k: 'artistes' };
 }
@@ -95,11 +97,33 @@ export function SetsPage() {
    et six sur un telephone, ce qui laisse le reste de la page visible sans
    couper l'acces aux autres. */
 const ARTISTES_VISIBLES = 18;
+const SONS_VISIBLES = 12;
+
+/* TOUT, LES MORCEAUX, LES MIXTAPES. Le choix vit dans l'adresse
+   (#/tracks?type=morceaux) : le menu y mene, et il se partage. */
+const TRIS = [
+  { cle: '', nature: null, libelle: t.tracksTout },
+  { cle: 'morceaux', nature: 'morceau', libelle: t.tracksMorceaux },
+  { cle: 'mixtapes', nature: 'mixtape', libelle: t.tracksMixtapes },
+] as const;
+const triDeLAdresse = (): string => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('type') ?? '';
 
 function ListeDesArtistes() {
   const [artistes, setArtistes] = useState<ArtistePublic[] | null>(null);
-  const [derniers, setDerniers] = useState<SetDJ[]>([]);
+  const [derniers, setDerniers] = useState<SetDJ[] | null>(null);
   const [tous, setTous] = useState(false);
+  const [cle, setCle] = useState(triDeLAdresse);
+  const [combien, setCombien] = useState(SONS_VISIBLES);
+  useEffect(() => {
+    const suivre = (): void => {
+      setCle(triDeLAdresse());
+      setCombien(SONS_VISIBLES);
+    };
+    window.addEventListener('hashchange', suivre);
+    return () => window.removeEventListener('hashchange', suivre);
+  }, []);
+  const tri = TRIS.find((x) => x.cle === cle) ?? TRIS[0];
+  const montres = (derniers ?? []).filter((s) => !tri.nature || (s.nature ?? 'mixtape') === tri.nature);
 
   useEffect(() => {
     let vivant = true;
@@ -107,7 +131,7 @@ function ListeDesArtistes() {
       const [a, s] = await Promise.all([artistesPublics(), setsPublics()]);
       if (!vivant) return;
       setArtistes(a);
-      setDerniers(s.slice(0, 12));
+      setDerniers(s);
     })();
     return () => {
       vivant = false;
@@ -121,7 +145,7 @@ function ListeDesArtistes() {
       <main className="credits sets-page">
         <header className="tete-affiche" data-fond="creme">
           <AfficheDePage de="mixtapes" />
-          <h1>{t.lesMixtapes}</h1>
+          <h1>{t.lesTracks}</h1>
           <p>{t.baseIndisponible}</p>
         </header>
         <PiedDePage />
@@ -136,14 +160,43 @@ function ListeDesArtistes() {
       <main className="credits sets-page">
       <header className="tete-affiche" data-fond="creme">
           <AfficheDePage de="mixtapes" />
-      <h1>{t.lesMixtapes}</h1>
+      <h1>{t.lesTracks}</h1>
       {/* LE CHAPEAU QUI MANQUAIT. La page ouvrait sur un titre puis une grille
           de portraits, sans une phrase pour dire ce qu'on ecoute ici : elle
           etait la seule des cinq sections dans ce cas. */}
       <p className="sp-lede intro-page">{t.ledeMixtapes}</p>
       </header>
 
-      <h2 className="sp-sous-titre sp-sous-titre-premier">{t.lesArtistes}</h2>
+      {/* LES SONS D'ABORD, LES ARTISTES ENSUITE (ADR-143) : on vient ecouter,
+          et le choix entre morceaux et mixtapes porte sur les sons. */}
+      <nav className="sp-tris" aria-label={t.lesTracks}>
+        {TRIS.map((x) => (
+          <a key={x.cle} href={x.cle ? `#/tracks?type=${x.cle}` : '#/tracks'} aria-current={x === tri ? 'page' : undefined}>
+            {x.libelle}
+          </a>
+        ))}
+        <a className="sp-tris-geste" href="#/profil/sets">
+          {t.deposerUneMixtape}
+        </a>
+      </nav>
+      {derniers === null ? (
+        <p className="sp-aide attente-ecran">{t.chargement}</p>
+      ) : montres.length === 0 ? (
+        <p className="sp-aide sp-vide">{tri.nature === 'morceau' ? t.tracksAucunMorceau : t.aucuneMixtapePubliee}</p>
+      ) : (
+        <ul className="sp-liste">
+          {montres.slice(0, combien).map((s) => (
+            <ListeUnSet set={s} key={s.id} />
+          ))}
+        </ul>
+      )}
+      {montres.length > combien && (
+        <button className="sp-lien" onClick={() => setCombien((n) => n + SONS_VISIBLES)}>
+          {t.voirPlusDeTracks}
+        </button>
+      )}
+
+      <h2 className="sp-sous-titre">{t.lesArtistes}</h2>
 
       {artistes === null ? (
         /* la place d'un ecran est gardee : sans elle, le pied s'affichait au
@@ -174,20 +227,6 @@ function ListeDesArtistes() {
         </>
       )}
 
-      {/* UNE GRILLE DE VISAGES NE S'ECOUTE PAS. Sans cette section, la page
-          d'entree du monde des artistes ne contient aucun son : il faudrait
-          cliquer deux fois pour entendre quoi que ce soit. Les douze derniers
-          sets donnent une raison de rester. */}
-      {derniers.length > 0 && (
-        <>
-          <h2 className="sp-sous-titre">{t.dernieresMixtapes}</h2>
-          <ul className="sp-liste">
-            {derniers.map((s) => (
-              <ListeUnSet set={s} key={s.id} />
-            ))}
-          </ul>
-        </>
-      )}
       <PiedDePage />
     </main>
     </>
@@ -254,7 +293,7 @@ function PageDUnArtiste({ compte }: { compte: string }) {
         <main className="credits sets-page">
           <h1>{t.artisteIntrouvable}</h1>
           <p className="sp-aide">
-            <a href="#/mixtapes">{t.retourAuxArtistes}</a>
+            <a href="#/tracks">{t.retourAuxArtistes}</a>
           </p>
         </main>
       </>
@@ -300,7 +339,7 @@ function PageDUnArtiste({ compte }: { compte: string }) {
         <div className="mx-grille">
           <section className="mx-principal" aria-labelledby="mx-ses-mixtapes">
             <h2 id="mx-ses-mixtapes" className="mx-bloc-titre">
-              {t.lesMixtapes}
+              {t.lesTracks}
             </h2>
             <ul className="sp-liste">
               {sets.map((s) => (
@@ -312,7 +351,7 @@ function PageDUnArtiste({ compte }: { compte: string }) {
           <aside className="mx-colonne">
             <dl className="mx-chiffres">
               <div>
-                <dt>{t.lesMixtapes}</dt>
+                <dt>{t.lesTracks}</dt>
                 <dd>{artiste.n_sets}</dd>
               </div>
               <div>
@@ -350,7 +389,7 @@ function PageDUnArtiste({ compte }: { compte: string }) {
 function RetourAuxMixtapes({ libelle }: { libelle: string }) {
   return (
     <p className="mx-retour">
-      <a href="#/mixtapes">
+      <a href="#/tracks">
         <FaIcon icon={faArrowLeft} className="mx-retour-icone" />
         {libelle}
       </a>
@@ -368,7 +407,7 @@ export function ListeUnSet({ set, sansArtiste }: { set: SetDJ; sansArtiste?: boo
           <Vignette set={set} />
           <div>
             <h3>
-              <a href={`#/mixtapes/${set.id}`}>{set.titre}</a>
+              <a href={ancreDuSet(set)}>{set.titre}</a>
             </h3>
             <p className="sp-aide">
               {!sansArtiste && (
@@ -377,6 +416,7 @@ export function ListeUnSet({ set, sansArtiste }: { set: SetDJ; sansArtiste?: boo
                   {' · '}
                 </>
               )}
+              {set.nature === 'morceau' ? '' : `${t.natureMixtape} · `}
               {set.duree_s ? `${mmss(set.duree_s)} · ` : ''}
               {t.nEcoutes(set.ecoutes)}
             </p>
@@ -484,7 +524,7 @@ function PageDUnSet({ id }: { id: string }) {
         <main className="credits sets-page">
           <h1>{t.mixtapeIntrouvable}</h1>
           <p className="sp-aide">
-            <a href="#/mixtapes">{t.retourAuxMixtapes}</a>
+            <a href="#/tracks">{t.retourAuxMixtapes}</a>
           </p>
         </main>
       </>
@@ -498,7 +538,7 @@ function PageDUnSet({ id }: { id: string }) {
     <>
       <EnTeteSite />
       <main className="credits sets-page mx-page">
-        <RetourAuxMixtapes libelle={t.lesMixtapesTitre} />
+        <RetourAuxMixtapes libelle={t.lesTracks} />
 
         {/* PLUS DE SURTITRE NI DE POCHETTE FLOUTEE EN FOND (ADR-125) : le mot
             « Mixtape » au-dessus du titre etait un surtitre de gabarit, et le
@@ -511,10 +551,20 @@ function PageDUnSet({ id }: { id: string }) {
               {set.artiste_nom ?? t.artisteSansNom}
             </a>
             <p className="mx-meta">
-              {[set.duree_s ? mmss(set.duree_s) : null, t.nEcoutes(set.ecoutes), DATE.format(new Date(set.created_at))]
+              {[set.nature === 'morceau' ? t.natureMorceau : t.natureMixtape, set.duree_s ? mmss(set.duree_s) : null, t.nEcoutes(set.ecoutes), DATE.format(new Date(set.created_at))]
                 .filter(Boolean)
                 .join(' · ')}
             </p>
+            {set.origine === 'studio' && (
+              <p className="mx-origine">
+                <a href="#/studio">{t.faitAvecStudio}</a>
+              </p>
+            )}
+            {set.publie === false && (
+              <p className="mx-prive">
+                {t.sonPrive} <a href="#/profil/sets">{t.sonPriveGerer}</a>
+              </p>
+            )}
             {styles.length > 0 && (
               <ul className="mx-styles">
                 {styles.map((g) => (

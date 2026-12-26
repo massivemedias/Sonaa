@@ -15,7 +15,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { FaIcon } from './FaIcon.tsx';
 import { faPlay, faPause, faXmark, faBackwardStep, faForwardStep } from '@fortawesome/free-solid-svg-icons';
 import { arreterLeSet, basculerLeSet, chercherDansLeSet, useLectureSet } from '../lib/lecture-set.ts';
-import { mmss, urlAvatar, urlPochette } from '../lib/sets.ts';
+import { ancreDuSet, mmss, urlAvatar, urlPochette } from '../lib/sets.ts';
 import { useLecteurPartage } from '../lecture/LecteurContexte.tsx';
 import { FAMILIES, STRUCTURES } from './structures.ts';
 import { t } from '../langue/langue.ts';
@@ -195,10 +195,10 @@ export function MiniLecteur() {
   return (
     <div className="mini" role="region" aria-label={t.lectureEnCours} data-joue={lecture.joue}>
       <Filet position={lecture.position} duree={lecture.duree} chercher={chercherDansLeSet} libelle={t.avancerDansLaMixtape} />
-      <a className="mini-pochette" href={`#/mixtapes/${set.id}`} aria-hidden="true" tabIndex={-1}>
+      <a className="mini-pochette" href={ancreDuSet(set)} aria-hidden="true" tabIndex={-1}>
         {image ? <img src={image} alt="" /> : <span className="mini-pochette-vide" />}
       </a>
-      <a className="mini-texte" href={`#/mixtapes/${set.id}`}>
+      <a className="mini-texte" href={ancreDuSet(set)}>
         <strong>{set.titre}</strong>
         <span>{set.artiste_nom ?? t.artisteSansNom}</span>
       </a>

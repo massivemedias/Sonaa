@@ -22,6 +22,7 @@ import { useSession } from '../lib/useSession.ts';
 import { EVENEMENT_CONNEXION } from '../lib/porte-ecoute.ts';
 import {
   aimerLeSet,
+  ancreDuSet,
   commentairesDuSet,
   commenterLeSet,
   jAimeCeSet,
@@ -118,7 +119,7 @@ export function BoutonJaime({ set }: { set: SetDJ }) {
    pre-rendue (/mixtapes/<id>/), qui porte la pochette, le titre et la
    description pour l'apercu de Facebook. */
 export function adresseDuSet(set: SetDJ): string {
-  return `https://sonaa.ca/mixtapes/${set.id}/`;
+  return `https://sonaa.ca/${set.nature === 'morceau' ? 'tracks' : 'mixtapes'}/${set.id}/`;
 }
 
 export function BoutonPartager({ url, titre, set }: { url: string; titre: string; set?: SetDJ }) {
@@ -376,7 +377,7 @@ export function CarteArtiste({ compte, sets }: { compte: string; sets: readonly 
       </a>
       <dl className="mx-chiffres">
         <div>
-          <dt>{t.lesMixtapes}</dt>
+          <dt>{t.lesTracks}</dt>
           <dd>{a.n_sets}</dd>
         </div>
         <div>
@@ -435,7 +436,7 @@ export function AutresMixtapes({ set }: { set: SetDJ }) {
           const image = urlPochette(s.cover_path) ?? urlAvatar(s.artiste_avatar);
           return (
             <li key={s.id}>
-              <a href={`#/mixtapes/${s.id}`}>
+              <a href={ancreDuSet(s)}>
                 <span className="mx-autre-image">{image ? <img src={image} alt="" loading="lazy" /> : null}</span>
                 <span className="mx-autre-titre">{s.titre}</span>
                 <span className="mx-autre-artiste">

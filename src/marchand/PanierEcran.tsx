@@ -20,7 +20,7 @@ import './panier.css';
     aux tracks, qui sont l'endroit d'ou l'on remplit un panier. */
 function fermer(): void {
   if (window.history.length > 1) window.history.back();
-  else window.location.hash = '#/tracks';
+  else window.location.hash = '#/boutique';
 }
 
 export function PanierEcran() {
@@ -59,8 +59,8 @@ export function PanierEcran() {
             <div className="pn-vide">
               <p className="pn-vide-mot">{t.panierVide}</p>
               <p className="pn-vide-aide">{t.panierVideAide}</p>
-              <a className="pn-lien" href="#/tracks">
-                {t.lesTracks}
+              <a className="pn-lien" href="#/boutique">
+                {t.laBoutique}
               </a>
             </div>
           ) : (

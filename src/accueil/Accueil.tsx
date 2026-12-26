@@ -33,7 +33,7 @@ import { langue, t } from '../langue/langue.ts';
 import { ImageDeSoiree } from '../atlas/AfficheGeneree.tsx';
 import { dateCourte, heureInsecable, quandEnLettres } from '../lib/date-soiree.ts';
 import { heureLocale } from '../lib/villes.ts';
-import { setsPublics, urlPochette, type SetDJ } from '../lib/sets.ts';
+import { ancreDuSet, setsPublics, urlPochette, type SetDJ } from '../lib/sets.ts';
 import { SOURCES } from '../data/news-sources.ts';
 import A_LA_UNE from '../data/sorties-a-la-une.json';
 import { AnnonceStudio } from './AnnonceStudio.tsx';
@@ -174,7 +174,7 @@ export function Accueil() {
                 { href: '#/parcourir', nom: t.lesStyles, detail: t.accueilPorteStyles(nStyles) },
                 { href: '#/labels', nom: t.navLabels, detail: t.accueilPorteLabels(NOMBRE.format(nLabels)) },
                 { href: '#/clubs', nom: t.accueilPorteAtlasNom, detail: t.accueilPorteAtlas(nVilles) },
-                { href: '#/mixtapes', nom: t.lesMixtapes, detail: t.accueilPorteMixtapes },
+                { href: '#/tracks', nom: t.lesTracks, detail: t.accueilPorteMixtapes },
               ].map((p, i) => (
                 <li key={p.href} style={{ ['--rang' as string]: i }}>
                   <a className="ac-porte-lien" href={p.href}>
@@ -296,7 +296,7 @@ export function Accueil() {
             id="ac-mixtapes"
             titre={t.accueilMixtapesTitre}
             sous={t.accueilMixtapesSous}
-            lien="#/mixtapes"
+            lien="#/tracks"
             libelle={t.accueilToutesLesMixtapes}
           >
             <ul className="ac-mixtapes">
@@ -304,7 +304,7 @@ export function Accueil() {
                 const pochette = urlPochette(m.cover_path);
                 return (
                   <Apparition as="li" i={i} key={m.id} className="ac-mixtape">
-                    <a href={`#/mixtapes/${m.id}`}>
+                    <a href={ancreDuSet(m)}>
                       {pochette ? <img src={pochette} alt="" loading="lazy" /> : <span className="ac-sortie-vide" aria-hidden="true" />}
                       <span className="ac-mixtape-titre">{m.titre}</span>
                       {m.artiste_nom && <span className="ac-mixtape-artiste">{m.artiste_nom}</span>}

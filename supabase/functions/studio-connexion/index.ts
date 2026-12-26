@@ -1,0 +1,78 @@
+/* RELIER SONAA STUDIO A UN COMPTE DE SONAA. Voir ADR-143.
+ *
+ * Le logiciel n'a jamais de mot de passe. Il ouvre sonaa.ca dans le
+ * navigateur, la personne y est deja connectee, elle dit oui, et le site
+ * renvoie un code au logiciel par 127.0.0.1 (RFC 8252). Le logiciel echange
+ * ce code ici contre une session a lui.
+ *
+ * DEUX GESTES :
+ *   autoriser : la page, avec la session de la personne, demande un code.
+ *   echanger  : le logiciel donne le code et le secret dont la page n'a vu
+ *               que l'empreinte (PKCE). Un code vole ne sert donc a rien.
+ *
+ * Un code vit deux minutes et ne sert qu'une fois : il est efface AVANT
+ * d'etre verifie. La base n'en garde que l'empreinte.
+ *
+ * Deployee sans verify_jwt : `echanger` vient d'un logiciel qui n'a pas
+ * encore de session, et `autoriser` verifie la sienne ici. */
+
+import { createClient } from 'jsr:@supabase/supabase-js@2';
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+const json = (body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+const base64url = (o: Uint8Array): string =>
+  btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const empreinte = async (s: string): Promise<string> =>
+  base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))));
+
+const URL_BASE = Deno.env.get('SUPABASE_URL') ?? '';
+const SANS_ETAT = { auth: { persistSession: false, autoRefreshToken: false } };
+const service = createClient(URL_BASE, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '', SANS_ETAT);
+
+async function autoriser(req: Request, defi: unknown): Promise<Response> {
+  const jeton = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+  if (typeof defi !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(defi)) return json({ erreur: 'defi' }, 400);
+  const { data, error } = await service.auth.getUser(jeton);
+  if (error || !data.user) return json({ erreur: 'connexion' }, 401);
+  const code = base64url(crypto.getRandomValues(new Uint8Array(32)));
+  await service.from('studio_codes').delete().lt('expire', new Date().toISOString());
+  const pose = await service.from('studio_codes').insert({ code_hash: await empreinte(code), user_id: data.user.id, defi });
+  return pose.error ? json({ erreur: 'base' }, 500) : json({ code });
+}
+
+async function echanger(code: unknown, secret: unknown): Promise<Response> {
+  if (typeof code !== 'string' || typeof secret !== 'string' || code.length > 100 || secret.length > 200) return json({ erreur: 'code' }, 400);
+  const { data: ligne } = await service.from('studio_codes').delete().eq('code_hash', await empreinte(code)).select('user_id, defi, expire').maybeSingle();
+  if (!ligne || new Date(ligne.expire).getTime() < Date.now() || ligne.defi !== (await empreinte(secret))) return json({ erreur: 'code' }, 400);
+  const { data: compte } = await service.auth.admin.getUserById(ligne.user_id);
+  const courriel = compte.user?.email;
+  if (!courriel) return json({ erreur: 'compte' }, 400);
+  /* Une session neuve, a part de celle du navigateur : se deconnecter du site
+     ne deconnecte pas le logiciel. generateLink n'envoie aucun courriel. */
+  const lien = await service.auth.admin.generateLink({ type: 'magiclink', email: courriel });
+  const jeton = lien.data.properties?.hashed_token;
+  if (lien.error || !jeton) return json({ erreur: 'session' }, 500);
+  const public_ = createClient(URL_BASE, Deno.env.get('SUPABASE_ANON_KEY') ?? '', SANS_ETAT);
+  const { data, error } = await public_.auth.verifyOtp({ token_hash: jeton, type: 'magiclink' });
+  if (error || !data.session || data.session.user.id !== ligne.user_id) return json({ erreur: 'session' }, 500);
+  return json({ access_token: data.session.access_token, refresh_token: data.session.refresh_token, expires_in: data.session.expires_in, user_id: ligne.user_id });
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+  if (req.method !== 'POST') return json({ erreur: 'methode' }, 405);
+  try {
+    const corps = (await req.json()) as Record<string, unknown>;
+    if (corps.action === 'autoriser') return await autoriser(req, corps.defi);
+    if (corps.action === 'echanger') return await echanger(corps.code, corps.secret);
+    return json({ erreur: 'action' }, 400);
+  } catch {
+    return json({ erreur: 'demande' }, 400);
+  }
+});

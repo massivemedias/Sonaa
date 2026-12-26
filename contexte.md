@@ -24,6 +24,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **« Mixtapes » s'appelle « Tracks », publié sur `main`** (26 déc 2026, nom choisi par Mika, ADR-143) : la
+  section tient les morceaux et les mixtapes. On dépose en public ou en privé, avec sa pochette ou une pochette
+  dessinée par l'assistant (douze dessins aux couleurs du Rétro, sans IA ni coût). Les vieilles adresses marchent.
+  La page `#/studio/connexion` et la fonction `studio-connexion` relient Sonaa Studio à un compte du site.
+
 - **Un seul design, celui du ruban, publié sur `main`** (26 déc 2026, demande de Mika, ADR-142) : « j'ai trouvé
   mon design pour Sonaa ! [...] mets ce genre de design partout dans le site avec les mêmes couleurs, supprime
   l'autre thème ». Le thème sombre et les deux carrés du choix sont partis. Chaque page ouvre sur une grande
@@ -551,6 +556,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : « Mixtapes » devient « Tracks », morceaux et mixtapes, dépôt public ou privé, assistant de pochette, connexion de Sonaa Studio (Mika, ADR-143) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : le grain des affiches sur tous les en-têtes et les rubans du site, le ruban de la page Styles recollé (Mika, ADR-142) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : sur la page de Sonaa Studio, les dessins des affiches se tracent au rythme du défilement (Mika, ADR-141) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : le design du ruban partout, une affiche en tête de chaque page, thème sombre supprimé (Mika, ADR-142) ; poussé sur `main`.

@@ -69,8 +69,8 @@ export function MenuHamburger() {
     { id: 'parcourir', label: t.lesStyles, href: '#/parcourir' },
     { id: 'labels', label: t.navLabels, href: '#/labels' },
     { id: 'clubs', label: t.clubsMenu, href: '#/clubs' },
-    { id: 'mixtapes', label: t.lesMixtapes, href: '#/mixtapes' },
-    ...(MARCHAND_ACTIF ? [{ id: 'tracks', label: t.lesTracks, href: '#/tracks' }] : []),
+    { id: 'tracks', label: t.lesTracks, href: '#/tracks' },
+    ...(MARCHAND_ACTIF ? [{ id: 'boutique', label: t.laBoutique, href: '#/boutique' }] : []),
     { id: 'news', label: t.leNews, href: '#/news' },
   ];
 
