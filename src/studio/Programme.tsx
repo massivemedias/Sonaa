@@ -10,6 +10,7 @@ import { t } from '../langue/langue.ts';
 import { NomsEnCourbe, useBandes, type GestesDuNom } from './NomsEnCourbe.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, PLUGINS, type FamilleStudio, type SlugPlugin } from './plugins.ts';
 import './studio.css';
+import './noms-des-familles.css';
 
 /* AU TELEPHONE LES NOMS SE LISENT, ILS NE SE TOUCHENT PAS : ils sont trop serres
    pour le doigt, et la rangee est juste dessous, a glisser. */

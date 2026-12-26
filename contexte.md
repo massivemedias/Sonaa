@@ -30,7 +30,7 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   La page `#/studio/connexion` et la fonction `studio-connexion` relient Sonaa Studio à un compte du site.
 - **L'atelier de design publié sur `main`** (26 déc 2026, demande de Mika, ADR-143) : un bouton « Design » en
   bas à gauche, pour un compte administrateur seulement. Mika y règle polices, tailles et couleurs en direct, puis
-  copie un prompt ; l'appliquer dans le vrai code est le travail de Claude. Son export est attendu.
+  copie un prompt ; l'appliquer dans le vrai code est le travail de Claude. Premier export appliqué le même jour.
 
 - **Un seul design, celui du ruban, publié sur `main`** (26 déc 2026, demande de Mika, ADR-142) : « j'ai trouvé
   mon design pour Sonaa ! [...] mets ce genre de design partout dans le site avec les mêmes couleurs, supprime
@@ -559,6 +559,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : premier export de l'atelier appliqué, une police et une encre par famille sur le ruban de `/studio/`. Publié.
 - 26 déc 2026, Claude Code : la cible de l'atelier (bouton, bloc allumé, bandes du ruban). Publié.
 - 26 déc 2026, Claude Code : « Mixtapes » devient « Tracks », morceaux et mixtapes, dépôt public ou privé, assistant de pochette, connexion de Sonaa Studio (Mika, ADR-144) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : l'atelier de design (`src/atelier/`, ADR-143), les sept couleurs du ruban écrites une

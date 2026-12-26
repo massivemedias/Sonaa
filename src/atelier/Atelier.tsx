@@ -27,7 +27,8 @@ type Variable = keyof typeof T.couleurs;
 const VARIABLES = Object.keys(T.couleurs) as Variable[];
 
 const premiere = (pile: string): string => (pile.split(',')[0] ?? '').trim().replace(/^['"]|['"]$/g, '');
-const pileDe = (nom: string): string => `'${nom.replace(/['"\\;{}]/g, '')}', ${REPLI}`;
+const pileDe = (nom: string): string =>
+  nom === 'Caprasimo' ? `'Caprasimo', 'Sonaa Titre Ext', ${REPLI}` : `'${nom.replace(/['"\\;{}]/g, '')}', ${REPLI}`;
 
 /** Une police de Google arrive au premier usage. La deuxieme demande, avec ses
     graisses, echoue sans mal pour celles qui n'en ont qu'une. */

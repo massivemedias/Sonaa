@@ -33,3 +33,9 @@ les deux polices. « Copier le prompt » donne la liste des changements, avant e
 Les valeurs vont dans les feuilles du site, jamais dans l'atelier. Une taille en px vaut
 pour la largeur de fenêtre écrite en tête du prompt : la rendre fluide (`clamp`). Prévenir
 Mika de cliquer « Tout remettre » une fois publié, sinon ses réglages masquent la suite.
+
+## Exports appliqués
+
+- 26 décembre 2026, 14 h 58 : les noms des familles sur le ruban de `/studio/`, une police
+  et une encre par bande (`src/studio/noms-des-familles.css`). `--police-titre` n'a pas bougé :
+  l'export la disait changée, mais c'était la même Caprasimo, sans ses lettres accentuées.

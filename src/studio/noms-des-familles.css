@@ -1,0 +1,71 @@
+/* LES NOMS DES SEPT FAMILLES, sur le ruban de Sonaa Studio. Mika, le 26 decembre
+ * 2026, avec l'atelier de design (ADR-143) : une police et une encre par bande,
+ * la couleur de la bande tres foncee plutot que le noir. « Outils » garde celles
+ * du site. Une taille est une part de la taille du ruban : elle suit l'ecran. */
+
+@font-face {
+  font-family: 'Titan One';
+  src: url('../../public/fonts/titan-one.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ultra';
+  src: url('../../public/fonts/ultra.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Shrikhand';
+  src: url('../../public/fonts/shrikhand.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('../../public/fonts/dela-gothic-one.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('../../public/fonts/archivo-black.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rammetto One';
+  src: url('../../public/fonts/rammetto-one.woff2') format('woff2');
+  font-display: swap;
+}
+
+.stu-famille:nth-child(1) {
+  --nom-police: 'Titan One';
+  --nom-encre: #4c352a;
+  --nom-taille: 1.093;
+  --nom-espace: -0.005em;
+}
+.stu-famille:nth-child(2) {
+  --nom-police: 'Ultra';
+  --nom-encre: #47291a;
+}
+.stu-famille:nth-child(3) {
+  --nom-police: 'Shrikhand';
+  --nom-encre: #3d1f10;
+}
+.stu-famille:nth-child(4) {
+  --nom-police: 'Dela Gothic One';
+  --nom-encre: #4e2e1d;
+  --nom-taille: 0.891;
+}
+.stu-famille:nth-child(5) {
+  --nom-police: 'Archivo Black';
+  --nom-encre: #321c10;
+}
+.stu-famille:nth-child(6) {
+  --nom-police: 'Rammetto One';
+  --nom-encre: #1f3b47;
+  --nom-taille: 0.891;
+}
+:root[data-theme='retro'] .stu-famille > .stu-famille-nom {
+  color: var(--nom-encre, inherit);
+  font-family: var(--nom-police, 'Caprasimo'), var(--police-titre);
+  font-size: calc(clamp(1.4rem, var(--bande) * 0.47, 2.2rem) * var(--nom-taille, 1));
+  font-weight: 400;
+  letter-spacing: var(--nom-espace, -0.012em);
+}
