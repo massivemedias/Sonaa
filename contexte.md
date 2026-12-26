@@ -24,6 +24,8 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **Images de l'infolettre de Sonaa Studio** (26 déc 2026, demande de Mika) : `public/infolettre/studio/`, lues par le
+  courriel de sortie. Ne pas les renommer ni les effacer après l'envoi. Le site ne montre rien de neuf ; rien n'est envoyé.
 - **Référencement complet et 130 pages Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-146) :
   12 guides FR/EN (`src/studio/seo-guides.ts`, `src/langue/studio-seo.ts`), 7 pages familles et 46 fiches
   plugins par langue, FAQ et JSON-LD `SoftwareApplication` / `FAQPage` / `ItemList` / `Organization`,
