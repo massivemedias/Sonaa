@@ -553,7 +553,7 @@
 :root[data-theme='retro'] .ac-portes {
   display: block;
   max-width: none;
-  margin-top: clamp(28px, 5vh, 64px);
+  margin-top: clamp(28px, 4.8vh, 64px);
   border: 0;
 }
 :root[data-theme='retro'] .ac-portes > li {
