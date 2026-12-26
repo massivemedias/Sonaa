@@ -41,8 +41,17 @@ import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, li
 import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
+import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langue/studio-seo.ts';
 import { etatDuStudio } from '../src/lib/studio.ts';
-import { PLUGINS } from '../src/studio/plugins.ts';
+import { FAMILLES_STUDIO, PLUGINS, mesureDe, nomDuPlugin } from '../src/studio/plugins.ts';
+import {
+  GUIDES_STUDIO,
+  cheminDuGuide,
+  familleDuPlugin,
+  guideParId,
+  guidePourFamilleStyle,
+  guidesPourPlugin,
+} from '../src/studio/seo-guides.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
 import type { Reglage, TutoDeStyle } from '../src/lib/tuto-sons.ts';
 
@@ -155,14 +164,21 @@ function ecrire(p: Page): void {
     `<title>${h(p.titre)}</title>`,
     `<meta name="description" content="${h(p.description)}" />`,
     `<link rel="canonical" href="${h(ORIGINE + (p.canonique ?? p.chemin))}" />`,
-    p.noindex ? `<meta name="robots" content="noindex, follow" />` : '',
+    p.noindex
+      ? `<meta name="robots" content="noindex, follow" />`
+      : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     `<meta property="og:title" content="${h(p.titre)}" />`,
     `<meta property="og:description" content="${h(p.description)}" />`,
     `<meta property="og:url" content="${h(url)}" />`,
     `<meta property="og:type" content="article" />`,
     image ? `<meta property="og:image" content="${h(image)}" />` : '',
     image && taille ? `<meta property="og:image:width" content="${taille[0]}" />\n    <meta property="og:image:height" content="${taille[1]}" />` : '',
+    image ? `<meta property="og:image:alt" content="${h(p.titre)}" />` : '',
+    p.alterne ? `<meta property="og:locale:alternate" content="${p.langue === 'en' ? 'fr_FR' : 'en_CA'}" />` : '',
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${h(p.titre)}" />`,
+    `<meta name="twitter:description" content="${h(p.description)}" />`,
+    image ? `<meta name="twitter:image" content="${h(image)}" />\n    <meta name="twitter:image:alt" content="${h(p.titre)}" />` : '',
     /* LES DEUX LANGUES SE DECLARENT L'UNE L'AUTRE : sans cela, un moteur
        prend la page anglaise pour un doublon de la francaise. */
     ...(p.alterne
@@ -173,19 +189,19 @@ function ecrire(p: Page): void {
         ]
       : []),
     ...p.jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
-  ].join('\n    ');
+  ].filter(Boolean).join('\n    ');
   /* L'ANCRE EST POSEE AVANT QUE L'APP NE LISE L'ADRESSE. Le chemin reste, elle
      le suit. L'app sait aussi le faire seule (chemins.ts), pour le cas ou le
      service worker sert son propre index.html a la place de cette page. */
   const amorce = `<script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+${JSON.stringify(p.hash)})}</script>`;
   /* LE GABARIT EST NETTOYE AVANT L'INJECTION, pas apres : les balises de la
-     racine (description, Open Graph, Twitter, canonical) partent, y compris
-     celles ecrites sur plusieurs lignes, puis les notres prennent la place
-     du titre. Nettoyer apres effacait aussi ce qu'on venait d'ecrire. */
+     racine (description, Open Graph, Twitter, canonical, robots) partent, y
+     compris celles ecrites sur plusieurs lignes, puis les notres prennent la
+     place du titre. Nettoyer apres effacait aussi ce qu'on venait d'ecrire. */
   let html = gabarit
-    .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>\n?/g, '')
+    .replace(/<meta\s+name="(?:description|robots)"\s+content="[^"]*"\s*\/>\n?/g, '')
     .replace(/<link\s+rel="canonical"[^>]*>\n?/g, '')
-    .replace(/<meta\s+property="og:(?:title|description|url|type|image|image:width|image:height|image:alt)"\s+content="[^"]*"\s*\/>\n?/g, '')
+    .replace(/<meta\s+property="og:(?:title|description|url|type|image|image:width|image:height|image:alt|locale:alternate)"\s+content="[^"]*"\s*\/>\n?/g, '')
     .replace(/<meta\s+name="twitter:[^"]*"\s+content="[^"]*"\s*\/>\n?/g, '')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '');
   /* LES ECRANS DE DEMARRAGE D'iOS RESTENT A LA RACINE. Vingt-six balises,
@@ -198,7 +214,7 @@ function ecrire(p: Page): void {
   }
   html = html.replace(/<title>[^<]*<\/title>/, () => meta);
   if (p.langue === 'en') {
-    html = html.replace('<html lang="fr">', '<html lang="en">').replace('property="og:locale" content="fr_FR"', 'property="og:locale" content="en_CA"');
+    html = html.replace(/<html\s+lang="fr"/, '<html lang="en"').replace('property="og:locale" content="fr_FR"', 'property="og:locale" content="en_CA"');
   }
   /* LE CONTENU ENTRE DANS LE CONTENEUR DE L'APP, devant l'ecran de
      chargement : React remplace tout au montage, les moteurs lisent tout
@@ -421,6 +437,11 @@ for (const s of styles) {
       (filiation ? `<h2>La filiation</h2>${filiation}` : '') +
       faq +
       (voisins.length ? `<h2>Dans la même famille</h2><ul>${voisins.map((v) => `<li><a href="${cheminDuGenre.get(v.id) ?? '#'}">${h(v.label)}</a></li>`).join('')}</ul>` : '') +
+      (() => {
+        const gId = guidePourFamilleStyle(famille.label);
+        const gDef = guideParId(gId)!;
+        return `<p>Produire ce style avec <a href="/studio/">Sonaa Studio</a> (bêta gratuite sur Mac et Windows, clips des ${NB_GENRES} styles) : <a href="${cheminDuGuide(gDef, 'fr')}">${h(STUDIO_SEO_FR.guides[gId].h1)}</a>.</p>`;
+      })() +
       `<p><a href="${s.chemin}${s.hash}">Écouter ${h(g.label)} dans l’atlas</a> · <a href="${PREFIXE_ANGLAIS}${s.chemin}" hreflang="en">This page in English</a></p>`,
     alterne: `${PREFIXE_ANGLAIS}${s.chemin}`,
     jsonld: [
@@ -573,6 +594,11 @@ for (const s of styles) {
       (artistes.length ? `<h2>Artists</h2><p>${h(artistes.slice(0, 30).join(', '))}</p>` : '') +
       `<h2>Frequently asked</h2>${questions.map(([q, r]) => `<h3>${h(q)}</h3><p>${h(r)}</p>`).join('')}` +
       (voisins.length ? `<h2>In the same family</h2><ul>${voisins.map((v) => `<li><a href="${cheminEn(cheminDuGenre.get(v.id) ?? '/styles/')}">${h(v.label)}</a></li>`).join('')}</ul>` : '') +
+      (() => {
+        const gId = guidePourFamilleStyle(famille.label);
+        const gDef = guideParId(gId)!;
+        return `<p>Produce this style with <a href="${cheminEn('/studio/')}">Sonaa Studio</a> (free beta for Mac and Windows, clips for all ${NB_GENRES} styles): <a href="${cheminDuGuide(gDef, 'en')}">${h(STUDIO_SEO_EN.guides[gId].h1)}</a>.</p>`;
+      })() +
       `<p><a href="${cheminEn(s.chemin)}${s.hash}">Listen to ${h(g.label)} in the atlas</a> · <a href="${s.chemin}" hreflang="fr">Cette page en français</a></p>`,
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
@@ -1199,18 +1225,85 @@ ecrire({
    nom affiche est celui de `PLUGINS`. */
 const nomsStudio = PLUGINS;
 
+const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
+  const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${ORIGINE}/studio/#app`,
+    name: 'Sonaa Studio',
+    url: `${ORIGINE}${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}`,
+    operatingSystem: 'macOS 11+, Windows',
+    softwareRequirements:
+      langue === 'fr'
+        ? 'Mac Apple Silicon ou Intel (macOS 11+) ou PC Windows'
+        : 'Apple Silicon or Intel Mac (macOS 11+) or Windows PC',
+    applicationCategory: 'MultimediaApplication',
+    applicationSubCategory: 'Digital Audio Workstation',
+    inLanguage: ['fr', 'en', 'es'],
+    description: x.phrase,
+    image: `${ORIGINE}/studio/partage-${langue}.jpg`,
+    screenshot: `${ORIGINE}/studio/partage-${langue}.jpg`,
+    featureList: [
+      langue === 'fr' ? '46 instruments et effets intégrés en 7 familles' : '46 built-in instruments and effects across 7 families',
+      langue === 'fr' ? 'Plugins externes VST3, CLAP et Audio Units sur Mac' : 'VST3, CLAP and Audio Units (Mac) third-party plugins',
+      langue === 'fr' ? 'Vues Live (clips) et Track (arrangement) sans coupure' : 'Seamless Live (clip) and Track (arrangement) views',
+      langue === 'fr' ? 'Support MPE sur Wave, Tandem et Touch' : 'MPE support on Wave, Tandem and Touch',
+      langue === 'fr' ? 'Boîte à rythmes 16 pistes / 64 pas et Cargo 64 pads' : '16-track 64-step Drum Box and 64-pad Cargo',
+      langue === 'fr' ? 'Deux platines DJ Decks et séparation 4 voix Editor' : 'Decks dual turntables and 4-stem Editor',
+      langue === 'fr' ? 'Clips pour les 257 styles de l’atlas et 301 sons/boucles' : 'Clips for all 257 atlas styles and 301 sounds and loops',
+      langue === 'fr' ? 'Export WAV, AIFF et FLAC, publication vers sonaa.ca/tracks/' : 'WAV, AIFF and FLAC export plus direct publish to sonaa.ca/tracks/',
+    ],
+    publisher: { '@id': `${ORIGINE}/#org` },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'CAD',
+      availability: 'https://schema.org/PreOrder',
+      availabilityStarts: '2027-01-02',
+    },
+  };
+};
+
+const schemaFaq = (items: readonly QuestionReponse[]): unknown => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.r },
+  })),
+});
+
+const listeFaqHtml = (titre: string, items: readonly QuestionReponse[]): string =>
+  `<h2>${h(titre)}</h2><dl>${items.map((item) => `<dt>${h(item.q)}</dt><dd>${h(item.r)}</dd>`).join('')}</dl>`;
+
 /** Sonaa Studio en tete de l'accueil : son nom, sa date, une phrase et le lien
-    vers sa page, comme a l'ecran. Le detail est sur /studio/ (ADR-141). */
+    vers sa page et ses guides phares (ADR-141, ADR-146). */
 const studioEnTete = (langue: 'fr' | 'en'): string => {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
-  return `<h1>Sonaa Studio, ${etatDuStudio(langue)}</h1><p>${h(x.phrase)} <a href="${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}">${h(x.programme)}</a></p>`;
+  const seo = langue === 'fr' ? STUDIO_SEO_FR : STUDIO_SEO_EN;
+  const phares = ['daw-gratuit', 'plugins-integres', 'vst3-clap-au', 'boite-a-rythmes'] as const;
+  const liens = phares
+    .map((id) => {
+      const g = guideParId(id)!;
+      return `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[id].h1)}</a></li>`;
+    })
+    .join('');
+  return `<h1>Sonaa Studio, ${etatDuStudio(langue)}</h1><p>${h(x.phrase)} <a href="${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}">${h(x.programme)}</a></p><ul>${liens}</ul>`;
 };
 
 for (const langue of ['fr', 'en'] as const) {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
+  const seo = langue === 'fr' ? STUDIO_SEO_FR : STUDIO_SEO_EN;
   const etat = etatDuStudio(langue);
   const chemin = langue === 'fr' ? '/studio/' : cheminEn('/studio/');
+  const prefixeStudio = langue === 'fr' ? '/studio' : cheminEn('/studio');
+  const tete = langue === 'fr' ? entete : enteteEn;
   const fil = [{ nom: 'Sonaa Studio', href: chemin }];
+  const appLd = schemaStudioApp(langue);
+
+  /* Page principale /studio/ et /en/studio/ */
   ecrire({
     chemin,
     langue: langue === 'en' ? 'en' : undefined,
@@ -1221,12 +1314,160 @@ for (const langue of ['fr', 'en'] as const) {
     image: `${ORIGINE}/studio/partage-${langue}.jpg`,
     imageTaille: [1200, 630],
     corps:
-      `${(langue === 'fr' ? entete : enteteEn)(fil)}<h1>Sonaa Studio, ${etat}</h1><p>${h(x.phrase)}</p>` +
+      `${tete(fil)}<h1>Sonaa Studio, ${etat}</h1><p>${h(x.phrase)}</p>` +
       [x.vues, x.synthes, x.batteries, x.platines, x.effets, x.habits].map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.texte)}</p>`).join('') +
-      `<h2>${h(x.programme)}</h2><ul>${nomsStudio.map(([slug, nom]) => `<li><strong>${h(nom)}</strong> ${h(x.plugins[slug])}</li>`).join('')}</ul>` +
-      `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>`,
-    jsonld: [filAriane(fil)],
+      `<h2>${h(seo.explorerTitre)}</h2>` +
+      FAMILLES_STUDIO.map(
+        ([famille, plugins]) =>
+          `<h3><a href="${prefixeStudio}/famille/${famille}/">${h(x.familles[famille])}</a></h3>` +
+          `<ul>${plugins.map(([s, nom]) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nom)}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>`
+      ).join('') +
+      `<h2>${h(seo.guidesTitre)}</h2><ul>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
+      `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>` +
+      listeFaqHtml(seo.faqTitre, seo.faq),
+    jsonld: [
+      filAriane(fil),
+      appLd,
+      schemaFaq(seo.faq),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: x.programme,
+        numberOfItems: nomsStudio.length,
+        itemListElement: nomsStudio.map(([s, nom], i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: nom,
+          url: `${ORIGINE}${prefixeStudio}/plugin/${s}/`,
+        })),
+      },
+    ],
   });
+
+  /* 12 guides SEO par langue (24 pages) */
+  for (const g of GUIDES_STUDIO) {
+    const gt = seo.guides[g.id];
+    const ch = cheminDuGuide(g, langue);
+    const alt = cheminDuGuide(g, langue === 'fr' ? 'en' : 'fr');
+    const filG = [...fil, { nom: gt.h1, href: ch }];
+    const prefixeLang = langue === 'fr' ? '' : PREFIXE_ANGLAIS;
+    ecrire({
+      chemin: ch,
+      langue: langue === 'en' ? 'en' : undefined,
+      alterne: alt,
+      hash: `#/studio/guide/${g.id}`,
+      titre: gt.titreSeo,
+      description: gt.description,
+      image: `${ORIGINE}/studio/partage-${langue}.jpg`,
+      imageTaille: [1200, 630],
+      corps:
+        `${tete(filG)}<h1>${h(gt.h1)}</h1><p>${h(gt.chapeau)}</p>` +
+        gt.sections.map((s) => `<h2>${h(s.titre)}</h2><p>${h(s.texte)}</p>`).join('') +
+        `<h2>${h(seo.pluginsInclus)}</h2><ul>${g.plugins.map((s) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nomDuPlugin(s))}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>` +
+        listeFaqHtml(seo.faqTitre, gt.faq) +
+        `<h2>${h(seo.stylesLies)}</h2><ul>${g.styles.map(([sc, sn]) => `<li><a href="${prefixeLang}${sc}">${h(sn)}</a></li>`).join('')}<li><a href="${prefixeStudio}/famille/${g.famille}/">${h(x.familles[g.famille])}</a></li><li><a href="${chemin}">${h(seo.retourStudio)}</a></li></ul>` +
+        `<h2>${h(seo.guidesLies)}</h2><ul>${GUIDES_STUDIO.filter((o) => o.id !== g.id).slice(0, 6).map((o) => `<li><a href="${cheminDuGuide(o, langue)}">${h(seo.guides[o.id].h1)}</a></li>`).join('')}</ul>`,
+      jsonld: [filAriane(filG), appLd, schemaFaq(gt.faq)],
+    });
+  }
+
+  /* 7 pages familles par langue (14 pages) */
+  for (const [famille, plugins] of FAMILLES_STUDIO) {
+    const ft = seo.familles[famille];
+    const ch = `${prefixeStudio}/famille/${famille}/`;
+    const alt = `${langue === 'fr' ? cheminEn('/studio') : '/studio'}/famille/${famille}/`;
+    const filF = [...fil, { nom: x.familles[famille], href: ch }];
+    ecrire({
+      chemin: ch,
+      langue: langue === 'en' ? 'en' : undefined,
+      alterne: alt,
+      hash: `#/studio/famille/${famille}`,
+      titre: ft.titreSeo,
+      description: ft.description,
+      image: `${ORIGINE}/studio/partage-${langue}.jpg`,
+      imageTaille: [1200, 630],
+      corps:
+        `${tete(filF)}<h1>${h(ft.h1)}</h1><p>${h(ft.chapeau)}</p>` +
+        `<ul>${plugins.map(([s, nom]) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nom)}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>` +
+        listeFaqHtml(seo.faqTitre, ft.faq) +
+        `<h2>${h(seo.toutesFamilles)}</h2><ul>${FAMILLES_STUDIO.filter(([f]) => f !== famille).map(([f]) => `<li><a href="${prefixeStudio}/famille/${f}/">${h(x.familles[f])}</a></li>`).join('')}<li><a href="${chemin}">${h(seo.retourStudio)}</a></li></ul>`,
+      jsonld: [
+        filAriane(filF),
+        appLd,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: ft.h1,
+          numberOfItems: plugins.length,
+          itemListElement: plugins.map(([s, nom], i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: nom,
+            url: `${ORIGINE}${prefixeStudio}/plugin/${s}/`,
+          })),
+        },
+        schemaFaq(ft.faq),
+      ],
+    });
+  }
+
+  /* 46 fiches plugins par langue (92 pages) */
+  for (const [slugP, nom] of nomsStudio) {
+    const famille = familleDuPlugin(slugP);
+    const nomFamille = x.familles[famille];
+    const desc = x.plugins[slugP];
+    const slogan = (x.slogans as Record<string, string | undefined>)[slugP];
+    const ch = `${prefixeStudio}/plugin/${slugP}/`;
+    const alt = `${langue === 'fr' ? cheminEn('/studio') : '/studio'}/plugin/${slugP}/`;
+    const filP = [...fil, { nom: nomFamille, href: `${prefixeStudio}/famille/${famille}/` }, { nom, href: ch }];
+    const dim = mesureDe(slugP);
+    const voisins = (FAMILLES_STUDIO.find(([f]) => f === famille)?.[1] ?? []).filter(([s]) => s !== slugP);
+    const guidesLies = guidesPourPlugin(slugP);
+    ecrire({
+      chemin: ch,
+      langue: langue === 'en' ? 'en' : undefined,
+      alterne: alt,
+      hash: `#/studio/plugin/${slugP}`,
+      titre: seo.pluginTitreSeo(nom, nomFamille),
+      description: couper(seo.pluginDescription(nom, desc, nomFamille), 158),
+      image: `${ORIGINE}/studio/plugins/${slugP}-retro-${langue}.webp`,
+      imageTaille: [dim.width, dim.height],
+      corps:
+        `${tete(filP)}<h1>${h(nom)}</h1>` +
+        `<p>${h(slogan ? `${slogan} ${desc}` : `${desc} ${seo.pluginSousTitre(nom, nomFamille)}`)}</p>` +
+        `<h2>${h(seo.ficheTitre)}</h2><dl>` +
+        `<dt>${h(seo.ficheFamille)}</dt><dd><a href="${prefixeStudio}/famille/${famille}/">${h(nomFamille)}</a></dd>` +
+        `<dt>${h(seo.ficheSystemes)}</dt><dd>${h(seo.ficheSystemesVal)}</dd>` +
+        `<dt>${h(seo.fichePlugins)}</dt><dd>${h(seo.fichePluginsVal)}</dd>` +
+        `<dt>${h(seo.ficheExport)}</dt><dd>${h(seo.ficheExportVal)}</dd>` +
+        `<dt>${h(seo.ficheDispo)}</dt><dd>${h(seo.ficheDispoVal)}</dd>` +
+        `</dl>` +
+        `<h2>${h(seo.memeFamille)}</h2><ul>${voisins.map(([s, n]) => `<li><a href="${prefixeStudio}/plugin/${s}/">${h(n)}</a></li>`).join('')}<li><a href="${chemin}">${h(seo.retourStudio)}</a></li></ul>` +
+        `<h2>${h(seo.guidesLies)}</h2><ul>${guidesLies.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a></li>`).join('')}</ul>`,
+      jsonld: [
+        filAriane(filP),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: `${nom} (Sonaa Studio)`,
+          applicationCategory: 'MultimediaApplication',
+          applicationSubCategory: nomFamille,
+          operatingSystem: 'macOS 11+, Windows',
+          description: desc,
+          image: `${ORIGINE}/studio/plugins/${slugP}-retro-${langue}.webp`,
+          isPartOf: { '@id': `${ORIGINE}/studio/#app` },
+          publisher: { '@id': `${ORIGINE}/#org` },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'CAD',
+            availability: 'https://schema.org/PreOrder',
+            availabilityStarts: '2027-01-02',
+          },
+        },
+      ],
+    });
+  }
 }
 
 /* ═══ LES DEMOS POUR LES LABELS ═══ (ADR-134) Une vraie adresse pour
@@ -1339,26 +1580,26 @@ if (existsSync(cheminNews)) {
      premier depuis le 26 decembre 2026 (ADR-139), puis les soirees. */
   const corps =
     studioEnTete('fr') +
-    `<h2>Ce soir, on sort où ?</h2><p>Les soirées électro de votre ville, et de quoi comprendre ce qu’on y entend : l’histoire des ${NB_GENRES} styles de la musique électronique, les sorties des labels, les news du studio, et Track ID pour nommer le morceau qui joue.</p>` +
+    `<h2>Ce soir, on sort où ?</h2><p>Les soirées électro de votre ville, et de quoi comprendre ce qu’on y entend : l’histoire des ${NB_GENRES} styles de la musique électronique, les sorties des labels et les news du studio.</p>` +
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
-    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
+    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/studio/">Sonaa Studio : 46 plugins et DAW gratuit</a></li><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
 
   ecrire({
     chemin: `${PREFIXE_ANGLAIS}/`,
     langue: 'en',
     alterne: '/',
     hash: '',
-    titre: `SONAA · Electronic music events calendar and atlas of ${NB_GENRES} styles`,
-    description: `The complete electronic music calendar: tonight and upcoming club nights in your city, by style, plus the genealogical atlas of ${NB_GENRES} genres and production guides.`,
+    titre: `Sonaa Studio & SONAA · Electronic music DAW, events calendar and atlas of ${NB_GENRES} styles`,
+    description: `Sonaa Studio, free beta on January 2, 2027 for Mac and Windows (46 built-in plugins, VST3, CLAP, Audio Units). Plus electronic events and the atlas of ${NB_GENRES} genres.`,
     corps:
       studioEnTete('en') +
-      `<h2>Where to tonight?</h2><p>Electronic music events in your city, and everything to understand what you hear: the history of ${NB_GENRES} electronic music styles, record labels, studio gear news, and Track ID.</p>` +
+      `<h2>Where to tonight?</h2><p>Electronic music events in your city, and everything to understand what you hear: the history of ${NB_GENRES} electronic music styles, record labels and studio gear news.</p>` +
       (prochainesEn
         ? `<h2>Upcoming events in ${h(montreal?.name ?? '')}</h2><ul>${prochainesEn}</ul><p><a href="${cheminEn(`/soirees/${montreal?.slug ?? ''}/`)}">Full calendar for ${h(montreal?.name ?? '')}</a></p>`
         : '') +
-      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/tracks/">Tracks: originals and mixtapes by artists</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
+      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/studio/')}">Sonaa Studio: 46 plugins and free DAW</a></li><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/tracks/">Tracks: originals and mixtapes by artists</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -1367,8 +1608,10 @@ if (existsSync(cheminNews)) {
         url: 'https://sonaa.ca/en/',
         name: 'SONAA',
         inLanguage: 'en',
-        description: `Electronic music events calendar and genealogical atlas of ${NB_GENRES} electronic music styles, with a production course for each style.`,
+        description: `Sonaa Studio (free DAW beta January 2, 2027), electronic music events calendar and genealogical atlas of ${NB_GENRES} electronic music styles, with a production course for each style.`,
+        publisher: { '@id': `${ORIGINE}/#org` },
       },
+      schemaStudioApp('en'),
     ],
   });
 
@@ -1735,7 +1978,7 @@ if (actusMarques.length > 0) {
         machines.length > 0
           ? `<h2>Les machines</h2><ul>${machines.map((x) => `<li><a href="/news/marques/${m.id}/${x.p.id}/">${h(m.nom)} ${h(x.p.nom)}</a> (${x.actus.length})</li>`).join('')}</ul>`
           : ''
-      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}<p><a href="/news/marques/">Toutes les marques</a></p>`,
+      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}<p>Utilisez vos plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/">Toutes les marques</a></p>`,
       jsonld: [filAriane(filMarque), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${m.nom} : news`, about: { '@type': 'Brand', name: m.nom, url: m.site } }],
       noindex: siennes.length < SEUIL,
     });
@@ -1754,7 +1997,7 @@ if (actusMarques.length > 0) {
         machines.length > 0
           ? `<h2>Gear and software</h2><ul>${machines.map((x) => `<li><a href="${cheminEn(`/news/marques/${m.id}/${x.p.id}/`)}">${h(m.nom)} ${h(x.p.nom)}</a> (${x.actus.length})</li>`).join('')}</ul>`
           : ''
-      }${siennes.length > 0 ? `<h2>Latest news</h2><ul>${siennes.slice(0, 40).map(ligneEn).join('')}</ul>` : ''}<p><a href="${cheminEn('/news/marques/')}">All brands</a></p>`,
+      }${siennes.length > 0 ? `<h2>Latest news</h2><ul>${siennes.slice(0, 40).map(ligneEn).join('')}</ul>` : ''}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminEn('/news/marques/')}">All brands</a></p>`,
       jsonld: [filAriane(filMarqueEn), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${m.nom} news`, about: { '@type': 'Brand', name: m.nom, url: m.site } }],
       noindex: siennes.length < SEUIL,
     });
@@ -1782,7 +2025,7 @@ if (actusMarques.length > 0) {
             (x) =>
               `<h2>${x.g === 'video' ? 'Les vidéos' : x.g === 'article' ? 'Les articles' : 'Les discussions'}</h2><ul>${x.liste.slice(0, 30).map(ligne).join('')}</ul>`
           )
-          .join('')}<p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
+          .join('')}<p>Utilisez vos plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
         jsonld: [filAriane(fil), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${nom} : news`, about: { '@type': 'Thing', name: nom } }],
       });
       ecrire({
@@ -1802,7 +2045,7 @@ if (actusMarques.length > 0) {
             (x) =>
               `<h2>${x.g === 'video' ? 'Videos' : x.g === 'article' ? 'Articles' : 'Discussions'}</h2><ul>${x.liste.slice(0, 30).map(ligneEn).join('')}</ul>`
           )
-          .join('')}<p><a href="${cheminMEn}">All ${h(m.nom)} news</a></p>`,
+          .join('')}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminMEn}">All ${h(m.nom)} news</a></p>`,
         jsonld: [filAriane(filEn), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${nom} news`, about: { '@type': 'Thing', name: nom } }],
       });
     }
@@ -2287,24 +2530,34 @@ writeFileSync(join(DIST, 'indexnow.json'), JSON.stringify({ host: 'sonaa.ca', ke
 
 /* LA TABLE DES MATIERES POUR LES ASSISTANTS IA (/llms.txt).
    ChatGPT (OAI-SearchBot, ChatGPT-User), Claude et Perplexity lisent ce
-   fichier a la racine du domaine pour decouvrir d'un coup l'atlas des 219
-   styles, les cours de production, les soirees par ville, les labels et les
-   machines. */
+   fichier a la racine du domaine pour decouvrir d'un coup Sonaa Studio,
+   l'atlas des styles, les cours de production, les soirees par ville, les
+   labels et les machines. */
+const nbLabelsLlms = INDEX_LABELS.length || 2400;
 const lignesLlms: string[] = [
-  '# SONAA',
+  '# SONAA & Sonaa Studio',
   '',
-  '> Electronic music atlas, production courses, rhythm patterns, record labels, synth and DJ gear news, and club/rave calendar (Montréal and 22 international cities). Bilingual French and English.',
+  `> Sonaa Studio (free electronic music DAW entering beta January 2, 2027 on Mac and Windows with 46 built-in plugins, VST3, CLAP and Audio Units) plus the complete electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms}+ record labels, synth/DJ gear news, and club/rave calendar. Bilingual French and English.`,
   '',
-  'SONAA (https://sonaa.ca) is an independent reference platform for electronic music created in Montréal by Michael Sanchez (Maudite Machine). Every page is pre-rendered in plain HTML in French and English (`/en/`):',
+  'SONAA (https://sonaa.ca) is an independent electronic music platform created in Montréal by Michael Sanchez (Maudite Machine). Every page is pre-rendered in plain HTML in French and English (`/en/`):',
   '',
+  '- **Sonaa Studio (DAW)**: free public beta launching January 2, 2027 for Mac (Apple Silicon/Intel, macOS 11+) and Windows. 46 built-in instruments and effects in 7 families, VST3/CLAP/Audio Units hosting, MPE (Wave, Tandem, Touch), Live and Track views, 301 sounds and loops, clips for all 257 atlas styles, hardware MIDI sync, WAV/AIFF/FLAC export, and direct publishing to sonaa.ca/tracks/.',
   `- **${NB_GENRES} electronic music genres across 14 families**: history, key artists, machines, reference tracks, interactive 16-step rhythm pattern with audio synthesis, and a full step-by-step music production course.`,
   '- **Electronic music events calendar**: upcoming club nights, raves and festivals in Montréal and 22 cities worldwide, filtered by genre family.',
-  '- **1,450+ record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.',
-  '- **Synth, drum machine and DJ gear news**: daily curated articles, videos and discussions for 34 brands and 400+ hardware/software instruments.',
-  '- **Tracks**: original productions and full-length DJ mixtapes by community artists.',
+  `- **${nbLabelsLlms}+ record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.`,
+  `- **Synth, drum machine and DJ gear news**: daily curated articles, videos and discussions for ${MARQUES.length} brands and 400+ hardware/software instruments.`,
+  '- **Tracks**: original productions and full-length DJ mixtapes by community artists, including direct exports from Sonaa Studio.',
+  '',
+  '## Quick answers (FAQ)',
+  '',
+  ...STUDIO_SEO_EN.faq.map((item) => `- **${item.q}** ${item.r}`),
+  `- **Where to discover all ${NB_GENRES} electronic music genres and drum patterns?** On the SONAA atlas: ${ORIGINE}/styles/ (FR) and ${ORIGINE}/en/styles/ (EN).`,
+  `- **Where to find tonight's electronic music events?** On the SONAA events calendar across 23 cities: ${ORIGINE}/soirees/ (FR) and ${ORIGINE}/en/soirees/ (EN).`,
   '',
   '## Main sections',
   '',
+  `- [Sonaa Studio: free DAW for Mac & Windows (FR)](${ORIGINE}/studio/)`,
+  `- [Sonaa Studio: free DAW for Mac & Windows (EN)](${ORIGINE}/en/studio/)`,
   `- [Home / Electronic music calendar (FR)](${ORIGINE}/)`,
   `- [Home / Electronic music calendar (EN)](${ORIGINE}/en/)`,
   `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/)`,
@@ -2320,6 +2573,23 @@ const lignesLlms: string[] = [
   `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/)`,
   `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
   `- [Tracks: community originals and DJ mixtapes](${ORIGINE}/tracks/)`,
+  '',
+  '## Sonaa Studio: guides, 7 families and 46 built-in plugins',
+  '',
+  '### Guides',
+  '',
+  ...GUIDES_STUDIO.map(
+    (g) => `- [${STUDIO_SEO_EN.guides[g.id].h1}](${ORIGINE}${cheminDuGuide(g, 'en')}) · [FR](${ORIGINE}${cheminDuGuide(g, 'fr')})`
+  ),
+  '',
+  '### 7 plugin families and 46 plugins',
+  '',
+  ...FAMILLES_STUDIO.flatMap(([famille, plugins]) => [
+    `- **${STUDIO_PAGE_EN.familles[famille]}**: [EN](${ORIGINE}/en/studio/famille/${famille}/) · [FR](${ORIGINE}/studio/famille/${famille}/)`,
+    ...plugins.map(
+      ([s, nom]) => `  - [${nom}](${ORIGINE}/en/studio/plugin/${s}/) ([FR](${ORIGINE}/studio/plugin/${s}/)): ${STUDIO_PAGE_EN.plugins[s]}`
+    ),
+  ]),
   '',
   '## Electronic events by city (Calendrier des soirées)',
   '',
@@ -2357,8 +2627,21 @@ writeFileSync(join(DIST, 'llms.txt'), lignesLlms.join('\n'), 'utf8');
 writeFileSync(
   join(DIST, 'robots.txt'),
   [
+    'User-agent: facebookexternalhit',
+    'User-agent: Facebot',
+    'User-agent: WhatsApp',
+    'User-agent: Twitterbot',
+    'User-agent: LinkedInBot',
+    'User-agent: Slackbot',
+    'User-agent: Slackbot-LinkExpanding',
+    'User-agent: TelegramBot',
+    'User-agent: Discordbot',
+    'User-agent: Applebot',
+    'Allow: /',
+    '',
     'User-agent: *',
     'Allow: /',
+    'Disallow: /panier/',
     '',
     'User-agent: GPTBot',
     'User-agent: OAI-SearchBot',
@@ -2368,9 +2651,14 @@ writeFileSync(
     'User-agent: PerplexityBot',
     'User-agent: Google-Extended',
     'User-agent: Applebot-Extended',
+    'Disallow: /panier/',
     'Allow: /',
     '',
     `Sitemap: ${ORIGINE}/sitemap.xml`,
+    '',
+    '# SONAA & Sonaa Studio - Electronic music DAW, atlas and calendar',
+    `# ${ORIGINE}`,
+    `# Table des matieres IA : ${ORIGINE}/llms.txt`,
     '',
   ].join('\n'),
   'utf8'
