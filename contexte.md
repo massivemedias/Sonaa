@@ -40,15 +40,15 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   l'ancien filtre des salles à louer s'appelle « Salles de spectacle ». Le relevé des cartes du lundi
   ne les double plus (`dejaEspace`). Sources et doutes : `docs/recherches/2026-11-28-espaces-a-louer.md`.
 
-- **Annonce de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-135) : une affiche
+- **Annonce de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-135) :
   juste sous l'ouverture de l'accueil, avec de vraies captures du logiciel, dans le thème et la langue
   du visiteur, et une septième entrée dans l'ouverture. « Bientôt disponible sur Mac et Windows », sans prix ni date, bouton
   qui écrit à bonjour@sonaa.ca. Le jour de la sortie, après le « publie » de Mika : remplir
   `TELECHARGEMENT_STUDIO` dans `src/lib/studio.ts`, rien d'autre. Avis de Mika attendu.
 
 - **Page de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-136) : `/studio/` et
-  `/en/studio/`, « Bientôt disponible sur Mac et Windows », les 45 plugins en affiche de festival puis à
-  leur vraie taille, et leurs faces en grand par famille. L'accueil dit la même chose et y mène. Textes
+  `/en/studio/`, « Bientôt disponible sur Mac et Windows », les 45 plugins en sept familles (les sept bandes
+  du ruban en Rétro) puis à leur vraie taille, et leurs faces en grand par famille. L'accueil dit la même chose et y mène. Textes
   dans `src/langue/studio-page.ts`, liste dans `src/studio/plugins.ts`. Le nom porte le logo d'origine
   (`src/studio/NomStudio.tsx`), sur la page comme sur l'accueil. Avis de Mika attendu.
 
@@ -58,10 +58,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   Tout est dans `src/design/retro.css` : un nouveau bouton s'ajoute à sa liste. Le même jour, fond
   refait en brun très foncé #211710, et partout les cinq couleurs de sa palette ou leurs mélanges
   (« ça doit être brun dark et les couleurs que je t'ai donné »).
-  Le ruban de l'accueil est « vraiment bon » (Mika, 26 déc). Le même jour, ses titres passent en
-  Sonaa Titre, de grosses lettres larges (« la police est bof »). Avis attendu sur la police.
+  Le ruban de l'accueil est « vraiment bon » (Mika, 26 déc). Ses titres sont
+  en Caprasimo, choisie par Mika le même jour. L'annonce et la page de Sonaa Studio continuent ce
+  ruban ; plus jamais d'aplat jaune (« un truc jaune dégueulasse »). Avis de Mika attendu.
 
-- **Menu du haut en simples mots, avec sous-menus publié sur `main`** (26 déc 2026, demande de Mika, ADR-137) :
+- **Menu du haut en simples mots, avec sous-menus publié sur `main`** (26 déc 2026, demande de Mika, ADR-138) :
   plus aucun bouton, dans les deux thèmes ; un sous-menu s'ouvre au survol et mène à une page déjà
   réglée (Ce week-end, Festivals, DJing). Contenu dans `src/atlas/sous-menus.ts`. Avis de Mika attendu.
 
@@ -565,12 +566,13 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
-- 25 déc 2026 au soir, Claude Code : logo épaissi partout (ADR-137), choisi par Mika après neuf
-  tours de nouveaux logos refusés. Publié.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 26 déc 2026, Claude Code : police des titres du Rétro (Sonaa Titre), menu du haut sans boutons et sous-menus au survol dans les deux thèmes, ADR-133 et ADR-137 ; poussé sur `main`.
+- 26 déc 2026, Claude Code : Caprasimo pour les titres du Rétro, annonce et page de Sonaa Studio refaites dans le style du ruban, sans aplat jaune dans les deux thèmes (ADR-133, ADR-135, ADR-136) ; poussé sur `main`.
+- 25 déc 2026 au soir, Claude Code : logo épaissi partout (ADR-137), choisi par Mika après neuf
+  tours de nouveaux logos refusés. Publié.
+- 26 déc 2026, Claude Code : police des titres du Rétro (Sonaa Titre), menu du haut sans boutons et sous-menus au survol dans les deux thèmes, ADR-133 et ADR-138 ; poussé sur `main`.
 - 26 déc 2026, Claude Code : minimal tech refait (124 BPM droit, une seule note de basse découpée par le kick, un charley, gouttes, bips, nappe ; 31 étapes), cours accordé en FR et EN ; boucle choisie par Mika à l'écoute, poussé sur `main`.
 - 25 déc 2026, Claude Code : dark disco refait d'après les références de Mika (118 BPM, basse sur une note, caisse à réverbe coupée, bourdon, synthé, guitare ; 35 étapes), cours accordé en FR et EN ; choisi par Mika à l'écoute, poussé sur `main`.
 - 25 déc 2026, Claude Code : captures de l'annonce de Sonaa Studio refaites sur la version 0.1.630 (Rétro brun très foncé, nouveau Limbo) ; poussées sur `main`.

@@ -1,51 +1,51 @@
 /* LA PAGE DE SONAA STUDIO. Voir StudioPage.tsx et ADR-136.
  *
- * L'AFFICHE EST UN APLAT, LE RESTE EST LA NUIT. Le nom et la programmation
- * tiennent toute la largeur de l'ecran, dans la couleur du site ; la rangee
- * d'appareils passe dessous, noire, d'un bord a l'autre, a la taille du
- * logiciel. Puis les captures se suivent sans cadre : ni ombre, ni carte. */
+ * TOUT EST SUR LA NUIT, comme l'accueil : le nom, les sept familles, puis la
+ * rangee d'appareils, d'un bord a l'autre, a la taille du logiciel. Puis les
+ * captures se suivent sans cadre : ni ombre, ni carte. En Retro les familles
+ * sont les bandes d'un ruban : voir retro.css. */
 
 .stu {
-  --stu-encre: var(--sur-accent);
   --stu-nuit: #101010;
-  --stu-nuit-encre: var(--accent);
-  padding-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px));
 }
-/* l'ombre de la barre, invisible sur le noir, salirait l'aplat */
+/* l'ombre de la barre, invisible sur le noir, salirait les couleurs du ruban */
 body:has(.stu) .entete-site {
   box-shadow: var(--verre-filet);
 }
 .stu-large {
   box-sizing: border-box;
-  /* pas plus large que ce que la hauteur permet : la rangee d'appareils doit
-     se voir sans defiler */
-  max-width: min(1840px, 168vh);
+  max-width: var(--largeur-page);
   margin-inline: auto;
   padding-inline: var(--marge-page);
 }
 
-/* ═══ L'AFFICHE ═══ */
-.stu-bande {
-  background: var(--accent);
-  color: var(--stu-encre);
+/* ═══ L'OUVERTURE ═══ les marges et la colonne de celle de l'accueil */
+.stu-ouverture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: max(88px, calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-32))) var(--marge-page) var(--espace-32);
 }
-.stu-bande > .stu-large {
-  padding-top: clamp(20px, 3vh, 36px);
-  padding-bottom: clamp(14px, 1.8vh, 22px);
+.stu-colonne {
+  max-width: calc(var(--largeur-page) - 2 * var(--marge-page));
+  margin-inline: auto;
+}
+.stu-tete {
+  max-width: 47rem;
 }
 .stu-mots {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--espace-16) var(--espace-48);
-  margin: clamp(16px, 2.4vh, 28px) 0 clamp(12px, 1.8vh, 20px);
+  gap: var(--espace-16) var(--espace-32);
+  margin-top: clamp(16px, 2.6vh, 28px);
 }
 .stu-phrase {
-  max-width: 46rem;
+  max-width: 27rem;
   margin: 0;
-  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
-  font-weight: 500;
-  line-height: 1.4;
+  color: var(--ink-secondary);
+  font-size: 1.1rem;
+  line-height: 1.5;
   text-wrap: balance;
 }
 .stu-geste {
@@ -54,8 +54,8 @@ body:has(.stu) .entete-site {
   align-items: center;
   min-height: 52px;
   padding: 0 1.6rem;
-  background: var(--stu-nuit);
-  color: var(--stu-nuit-encre);
+  background: var(--accent);
+  color: var(--sur-accent);
   font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
@@ -63,44 +63,41 @@ body:has(.stu) .entete-site {
   transition: background 160ms ease;
 }
 .stu-geste:hover {
-  background: #2b2b2b;
+  background: color-mix(in oklab, var(--accent) 84%, #ffffff);
 }
 
-/* LA PROGRAMMATION. Chaque rang va d'un bord a l'autre, y compris sa derniere
-   ligne : c'est ce qui en fait une affiche et non une liste. */
-.stu-programme {
-  container-type: inline-size;
+/* LES SEPT FAMILLES : un nom, puis ses plugins. */
+.stu-familles {
+  margin: clamp(24px, 4.4vh, 48px) 0 0;
+  padding: 0;
+  list-style: none;
 }
-.stu-rang {
-  /* le mot, pas sa case, touche le bord */
-  margin: 0 -0.14em;
-  text-align: justify;
-  text-align-last: justify;
-  text-wrap: balance;
+.stu-famille {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-top: 1px solid var(--filet-fort);
+}
+.stu-famille-nom {
+  flex: 0 0 clamp(170px, 17vw, 250px);
+  color: var(--accent);
+  font-size: 1.7rem;
   line-height: 1;
 }
-.stu-rang-1 {
-  font-size: 4.62cqw;
-}
-.stu-rang-2 {
-  font-size: 3.4cqw;
-}
-.stu-rang-3 {
-  font-size: 2.5cqw;
-}
-.stu-rang-4 {
-  font-size: 2.05cqw;
+.stu-famille-plugins {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.4em;
 }
 .stu-nom {
-  display: inline-block;
   margin: 0;
-  padding: 0.07em 0.14em 0.09em;
+  padding: 0.3em 0.4em;
   border: 0;
-  border-radius: 0;
   background: none;
   color: inherit;
-  font-size: inherit;
-  line-height: 1;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.2;
   white-space: nowrap;
 }
 button.stu-nom {
@@ -108,12 +105,12 @@ button.stu-nom {
   transition: background 120ms ease, color 120ms ease;
 }
 .stu-nom:is([aria-pressed='true'], [data-choisi]) {
-  background: var(--stu-nuit);
-  color: var(--stu-nuit-encre);
+  background: var(--ink-primary);
+  color: var(--stu-nuit);
 }
 button.stu-nom:focus-visible {
-  outline: 2px solid var(--stu-encre);
-  outline-offset: 2px;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 
 /* ═══ LA RANGEE D'APPAREILS ═══ */
@@ -164,7 +161,7 @@ button.stu-nom:focus-visible {
 }
 .stu-chaine {
   /* le premier plugin s'aligne sur le bord des noms */
-  --stu-bord: max(var(--marge-page), calc((100% - min(1840px, 168vh)) / 2 + var(--marge-page)));
+  --stu-bord: max(var(--marge-page), calc((100% - var(--largeur-page)) / 2 + var(--marge-page)));
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -208,7 +205,7 @@ button.stu-nom:focus-visible {
 .stu-chapitre-titre {
   margin: 0;
   color: var(--accent);
-  font-size: clamp(3.4rem, 9vw, 7.4rem);
+  font-size: clamp(3.4rem, 6.4vw, 5.8rem);
   line-height: 0.92;
 }
 .stu-mur {
@@ -264,14 +261,13 @@ button.stu-nom:focus-visible {
   color: var(--ink-secondary);
 }
 
-/* ═══ LA FIN ═══ l'aplat du haut, et le geste */
+/* ═══ LA FIN ═══ le nom encore, et le geste */
 .stu-fin {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin-top: clamp(64px, 10.5vh, 120px);
-  background: var(--accent);
-  color: var(--stu-encre);
-}
-.stu-fin > .stu-large {
-  padding-block: clamp(24px, 5vh, 48px);
+  padding-block: var(--espace-32);
 }
 .stu-fin .stu-geste {
   margin-top: clamp(20px, 3.8vh, 40px);
@@ -286,6 +282,18 @@ button.stu-nom:focus-visible {
   .stu-mots {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .stu-famille {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--espace-12) 0;
+  }
+  .stu-famille-nom {
+    flex: none;
+    font-size: 1.4rem;
+  }
+  .stu-nom {
+    font-size: 1rem;
   }
   .stu-legende p {
     /* la place de deux lignes : la rangee ne saute pas d'un plugin a l'autre */
@@ -303,18 +311,6 @@ button.stu-nom:focus-visible {
   }
 }
 @media (max-width: 640px) {
-  .stu-rang-1 {
-    font-size: 11.4cqw;
-  }
-  .stu-rang-2 {
-    font-size: 9cqw;
-  }
-  .stu-rang-3 {
-    font-size: 7.1cqw;
-  }
-  .stu-rang-4 {
-    font-size: 5.3cqw;
-  }
   /* UNE FENETRE DE BUREAU REDUITE A 335 PIXELS NE SE LIT PAS : au telephone on
      en montre le coin gauche, a une taille ou l'on voit les reglages. */
   .stu-vue:not(.stu-vue-piste) > img {

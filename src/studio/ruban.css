@@ -1,0 +1,52 @@
+/* LE RUBAN QUI SERPENTE. Voir Ruban.tsx et docs/adr/ADR-133-theme-retro.md.
+ *
+ * CHAQUE BANDE EST FAITE DE DEUX TRAITS, sans rien mesurer a l'ecran : `::after`
+ * vient de la gauche, en bas, et tourne vers le haut ; `::before` prend la
+ * suite au milieu et tourne vers la droite. Les virages ont le meme centre,
+ * donc le ruban garde sa largeur.
+ *
+ * CE QUI L'ACCUEILLE dit --rb, l'epaisseur d'une bande, et au besoin --rx, la
+ * place laissee a droite de la montee : au depart, ce qu'il faut pour qu'elle
+ * passe derriere la fenetre de l'accueil. Il lui faut une hauteur de 17,2
+ * bandes et 56 pixels, sinon les virages s'ecrasent. Ici : --rv, le rayon du
+ * virage le plus serre, et --rh, d'ou part la sortie en haut. */
+.ruban {
+  display: none;
+}
+:root[data-theme='retro'] .ruban {
+  --rv: calc(var(--rb) * 1.6);
+  --rh: 28px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ruban > i {
+  --reste: calc(6 - var(--n));
+}
+.ruban > i::before,
+.ruban > i::after {
+  position: absolute;
+  box-sizing: border-box;
+  border: 0 solid var(--bande-couleur);
+  content: '';
+}
+/* deux pixels sur la bande d'avant, pour qu'aucun fond ne passe entre deux */
+.ruban > i::after {
+  top: 50%;
+  right: calc(var(--rx, max(16%, 50% - 540px)) + var(--reste) * var(--rb));
+  bottom: calc(var(--reste) * var(--rb));
+  left: 0;
+  border-width: 0 calc(var(--rb) + 2px) calc(var(--rb) + 2px) 0;
+  border-bottom-right-radius: calc(var(--rv) + (var(--n) + 1) * var(--rb));
+}
+.ruban > i::before {
+  top: calc(var(--rh) + var(--n) * var(--rb));
+  right: 0;
+  bottom: 50%;
+  left: calc(100% - var(--rx, max(16%, 50% - 540px)) - (var(--reste) + 1) * var(--rb) - 2px);
+  border-width: calc(var(--rb) + 2px) 0 0 calc(var(--rb) + 2px);
+  border-top-left-radius: calc(var(--rv) + (var(--reste) + 1) * var(--rb));
+}

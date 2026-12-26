@@ -1,9 +1,9 @@
-/* LES PLUGINS DE SONAA STUDIO, dans l'ordre de l'affiche. Voir
+/* LES PLUGINS DE SONAA STUDIO, par famille. Voir
  * docs/adr/ADR-136-page-sonaa-studio.md.
  *
- * LE RANG EST CELUI D'UNE AFFICHE DE FESTIVAL : le premier est ce qu'on
- * vient voir, le dernier ce qu'on decouvre sur place. Il regle la taille du
- * nom, et l'ordre de la rangee dessous. Les noms ne se traduisent pas.
+ * SEPT FAMILLES, PARCE QUE LE RUBAN A SEPT BANDES : en Retro, chacune est une
+ * bande. Dans une famille, ce qu'on vient voir passe d'abord ; l'ordre est
+ * aussi celui de la rangee dessous. Les noms ne se traduisent pas.
  *
  * LES CAPTURES viennent du logiciel, une par plugin, par theme et par langue
  * (scripts/captures-studio.ts) ; leurs mesures sont relevees par ce script
@@ -13,66 +13,96 @@ import { langue } from '../langue/langue.ts';
 import type { Theme } from '../lib/theme.ts';
 import mesures from './captures.json';
 
-export const AFFICHE = [
+export const FAMILLES_STUDIO = [
   [
-    ['limbo', 'Limbo'],
-    ['wave', 'Wave'],
-    ['bass', 'Bass'],
-    ['touch', 'Touch'],
-    ['drum-box', 'Drum Box'],
-    ['decks', 'Decks'],
+    'synthes',
+    [
+      ['limbo', 'Limbo'],
+      ['wave', 'Wave'],
+      ['bass', 'Bass'],
+      ['touch', 'Touch'],
+      ['tandem', 'Tandem'],
+      ['vintage', 'Vintage'],
+      ['arp', 'Arp'],
+      ['patch', 'Patch'],
+    ],
   ],
   [
-    ['arp', 'Arp'],
-    ['patch', 'Patch'],
-    ['tandem', 'Tandem'],
-    ['vintage', 'Vintage'],
-    ['filter', 'Filter'],
-    ['disto', 'Disto'],
-    ['reverb', 'Reverb'],
-    ['sampler', 'Sampler'],
+    'batteries',
+    [
+      ['drum-box', 'Drum Box'],
+      ['kick', 'Kick'],
+      ['snare', 'Snare'],
+      ['hat', 'Hat'],
+      ['clap', 'Clap'],
+      ['tom', 'Tom'],
+      ['cymbal', 'Cymbal'],
+      ['bell', 'Bell'],
+      ['perc', 'Perc'],
+    ],
   ],
   [
-    ['comp', 'Comp'],
-    ['hell', 'Hell'],
-    ['delay', 'Delay'],
-    ['multiband', 'Multiband'],
-    ['vocoder', 'Vocoder'],
-    ['resonator', 'Resonator'],
-    ['editor', 'Editor'],
-    ['repeat', 'Repeat'],
-    ['punch', 'Punch'],
-    ['duck', 'Duck'],
+    'platines',
+    [
+      ['decks', 'Decks'],
+      ['sampler', 'Sampler'],
+      ['editor', 'Editor'],
+      ['one-shot', 'One Shot'],
+      ['tuner', 'Tuner'],
+    ],
   ],
   [
-    ['kick', 'Kick'],
-    ['snare', 'Snare'],
-    ['hat', 'Hat'],
-    ['clap', 'Clap'],
-    ['tom', 'Tom'],
-    ['cymbal', 'Cymbal'],
-    ['bell', 'Bell'],
-    ['perc', 'Perc'],
-    ['one-shot', 'One Shot'],
-    ['tuner', 'Tuner'],
-    ['chorus', 'Chorus'],
-    ['phaser', 'Phaser'],
-    ['autopan', 'Autopan'],
-    ['autoshift', 'Autoshift'],
-    ['notes', 'Notes'],
-    ['gate', 'Gate'],
-    ['clipper', 'Clipper'],
-    ['limiter', 'Limiter'],
-    ['scope', 'Scope'],
-    ['utility', 'Utility'],
-    ['patch-fx', 'Patch FX'],
+    'timbre',
+    [
+      ['filter', 'Filter'],
+      ['disto', 'Disto'],
+      ['hell', 'Hell'],
+      ['vocoder', 'Vocoder'],
+      ['resonator', 'Resonator'],
+      ['autoshift', 'Autoshift'],
+    ],
+  ],
+  [
+    'espace',
+    [
+      ['reverb', 'Reverb'],
+      ['delay', 'Delay'],
+      ['chorus', 'Chorus'],
+      ['phaser', 'Phaser'],
+      ['autopan', 'Autopan'],
+      ['repeat', 'Repeat'],
+    ],
+  ],
+  [
+    'dynamique',
+    [
+      ['comp', 'Comp'],
+      ['multiband', 'Multiband'],
+      ['punch', 'Punch'],
+      ['duck', 'Duck'],
+      ['gate', 'Gate'],
+      ['clipper', 'Clipper'],
+      ['limiter', 'Limiter'],
+    ],
+  ],
+  [
+    'outils',
+    [
+      ['notes', 'Notes'],
+      ['scope', 'Scope'],
+      ['utility', 'Utility'],
+      ['patch-fx', 'Patch FX'],
+    ],
   ],
 ] as const;
 
-export type SlugPlugin = (typeof AFFICHE)[number][number][0];
+export type FamilleStudio = (typeof FAMILLES_STUDIO)[number][0];
+export type SlugPlugin = (typeof FAMILLES_STUDIO)[number][1][number][0];
 type NomDeCapture = keyof typeof mesures;
 
-export const PLUGINS: readonly (readonly [SlugPlugin, string])[] = AFFICHE.flat();
+export const PLUGINS: readonly (readonly [SlugPlugin, string])[] = FAMILLES_STUDIO.flatMap(
+  (famille): readonly (readonly [SlugPlugin, string])[] => famille[1]
+);
 export const nomDuPlugin = (slug: SlugPlugin): string => PLUGINS.find(([s]) => s === slug)?.[1] ?? slug;
 
 /** Largeur et hauteur d'une capture en pixels CSS, a la taille du logiciel. */

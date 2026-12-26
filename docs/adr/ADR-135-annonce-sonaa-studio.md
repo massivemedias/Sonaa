@@ -12,8 +12,8 @@ attend l'accord d'Apple, puis le « publie » de Mika.
 
 - L'annonce est la première chose sous l'ouverture de l'accueil, et la septième
   entrée de l'ouverture y mène. `sonaa.ca/#sonaa-studio` se partage telle quelle.
-- C'est une affiche : un aplat de la couleur du site, le nom sur toute la
-  largeur, puis de vraies captures du logiciel, sans maquette d'ordinateur. Cinq
+- Elle est posée sur le fond du site, jamais sur un aplat de couleur (refusé par
+  Mika le 26 décembre 2026, voir l'ADR-133) : le nom, puis de vraies captures du logiciel, sans maquette d'ordinateur. Cinq
   onglets posés sur l'écran : Live, Track, Clips, Decks, Plugins.
 - Les captures suivent le thème et la langue du visiteur : en Rétro, on voit le
   Studio en Rétro. Une seule se charge, les autres quand la souris approche ; au

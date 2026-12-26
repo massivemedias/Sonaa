@@ -43,7 +43,7 @@ import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { EMPLOIS_EN, EMPLOIS_FR } from '../src/langue/emplois.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { TELECHARGEMENT_STUDIO } from '../src/lib/studio.ts';
-import { AFFICHE, type SlugPlugin } from '../src/studio/plugins.ts';
+import { PLUGINS } from '../src/studio/plugins.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
 import type { Reglage, TutoDeStyle } from '../src/lib/tuto-sons.ts';
 
@@ -1219,8 +1219,8 @@ ecrire({
 
 /* ═══ SONAA STUDIO ═══ La page du logiciel (ADR-136), dans les deux langues :
    les 45 plugins, chacun avec sa phrase, sortent des textes de la page. Le
-   nom affiche est celui de l'affiche, `AFFICHE`. */
-const nomsStudio: readonly (readonly [SlugPlugin, string])[] = AFFICHE.flat();
+   nom affiche est celui de `PLUGINS`. */
+const nomsStudio = PLUGINS;
 for (const langue of ['fr', 'en'] as const) {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
   const etat = langue === 'fr'

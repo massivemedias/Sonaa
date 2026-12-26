@@ -268,7 +268,7 @@ h3 {
    1. LE TITRE D'AFFICHE : condensee grasse, en capitales. Les titres de page,
       de section, de bloc, et les noms qu'on lit de loin. */
 body :is(
-  .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .as-onglet-nom, .stt-titre, .stu-nom, .stu-chapitre-titre,
+  .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .as-onglet-nom, .stt-titre, .stu-famille-nom, .stu-chapitre-titre,
   .hero-titre, .credits-head h1, .news-manchette h1, .sp-tete-set h1, .sp-tete-artiste h1,
   .index-head h1, .sets-page > h1, .cal-jour h3, .cal-tete-courte h2, .sonaa-mm-label,
   .cal-carte-intertitre, .lx-titre, .pv-tete-titre, .pv-hero-nom, .pv-tuile-nom, .lb-nom, .cal-gen-jour,

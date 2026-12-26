@@ -14,20 +14,23 @@ L'ADR-135 repoussait la page à la sortie : cette demande la remplace sur ce poi
   partage. L'accueil y mène par « Voir tous les plugins », et la septième
   entrée de l'ouverture aussi.
 - Le nom puis « Bientôt disponible sur Mac et Windows » vont d'un bord à l'autre
-  de l'affiche. Le corps des lettres se calcule sur la largeur du bloc et sur
+  de leur colonne. Le corps des lettres se calcule sur la largeur du bloc et sur
   des proportions mesurées (`TitreStudio.tsx`) : l'accueil et la page partagent
   ce titre. Changer un mot, c'est remesurer sa proportion.
-- Les 45 plugins sont une programmation de festival, en quatre rangs de taille
-  (`src/studio/plugins.ts`). Dessous, la rangée du logiciel : les 45 appareils à
-  leur vraie taille, l'un après l'autre. Un nom y mène, et la défiler allume le nom.
+- Les 45 plugins sont rangés en sept familles, une ligne chacune
+  (`FAMILLES_STUDIO`, `src/studio/plugins.ts`). En Rétro, ces lignes sont les sept
+  bandes du ruban de l'accueil (ADR-133). Une affiche de festival en quatre rangs
+  sur un aplat jaune les a précédées d'un jour, refusée par Mika. Dessous, la
+  rangée du logiciel : les 45 appareils à leur vraie taille, l'un après l'autre.
+  Un nom y mène, et la défiler allume le nom.
 - Puis un chapitre par famille, avec les faces ouvertes en grand : Live et
   Track, Synthés, Batteries, Platines, Effets. Enfin une fiche, « Dans la boîte ».
 - Le nom porte le logo d'origine, la calligraphie de la barre du logiciel, puis
   « Studio » dans la police des titres (`src/studio/NomStudio.tsx`). Mika, le même
   soir : « et mets le logo originale Sonaa Studio ». Sur l'accueil, sur la page et
   dans l'entrée du menu ; jamais redessiné, seulement à l'encre du fond.
-- Aucune carte, aucune pilule, aucun dégradé : un aplat, la nuit, et de vraies
-  captures. Elles suivent le thème et la langue, et ne se chargent qu'en approchant.
+- Aucune carte, aucune pilule, aucun dégradé, aucun fond de couleur : la nuit, le
+  ruban et de vraies captures. Elles suivent le thème et la langue, et ne se chargent qu'en approchant.
 - Ni prix ni date. L'interrupteur reste `TELECHARGEMENT_STUDIO` ; une fois
   rempli, le titre dit « Disponible sur Mac » et le bouton télécharge. Windows
   y entrera quand un paquet Windows existera.
@@ -35,7 +38,7 @@ L'ADR-135 repoussait la page à la sortie : cette demande la remplace sur ce poi
 ## Ce qui reste vrai seulement si on le tient
 
 - Les chiffres (45 plugins, 301 sons, 257 styles) viennent du dépôt du Studio,
-  relevés le 25 décembre 2026. Un plugin de plus : son rang dans
+  relevés le 25 décembre 2026. Un plugin de plus : sa famille dans
   `plugins.ts`, sa phrase dans les deux langues, ses captures.
 - Windows : l'app se compile et s'ouvre dans Wine, elle n'a jamais été essayée
   sur un vrai PC. La page dit « bientôt », jamais « disponible ».
@@ -48,6 +51,10 @@ Un sous-dossier `plugins/` à côté des écrans de l'ADR-135, en images
 `<plugin>[-grand]-<sombre|retro>-<fr|en>.png` prises à deux fois la taille, puis
 `npx tsx scripts/captures-studio.ts <dossier>` : il écrit les WebP et leurs
 mesures dans `src/studio/captures.json`.
+
+L'image de partage (`public/studio/partage-fr.jpg` et `partage-en.jpg`) est le haut
+de cette page en Rétro, en 1200 x 630. Les familles y sont écrites : à refaire quand
+l'une d'elles change.
 
 ## Écarté
 

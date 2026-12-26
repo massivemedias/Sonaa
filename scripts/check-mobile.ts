@@ -71,7 +71,7 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'label', chemin: '/labels/f-communications/', attend: '.lb-nom' },
   /* Sonaa Studio (ADR-136) : un titre et une affiche regles au pixel, a
      verifier aux deux bouts. */
-  { nom: 'studio', chemin: '/studio/', attend: '.stu-programme' },
+  { nom: 'studio', chemin: '/studio/', attend: '.stu-familles' },
 ];
 
 /* UN BUILD SANS SUPABASE, faute de `.env` (une session cloud, par exemple).

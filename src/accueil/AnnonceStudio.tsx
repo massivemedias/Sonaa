@@ -3,10 +3,10 @@
  * Mika, le 25 decembre 2026 : « prepare sonaa.ca, je veux l'annonce en page
  * d'accueil, avec Sonaa Studio ». Voir docs/adr/ADR-135-annonce-sonaa-studio.md.
  *
- * UNE AFFICHE, PUIS LE LOGICIEL TEL QU'IL EST. Un aplat de la couleur du
- * site, le nom en tres grand, et dessous une vraie capture : pas une maquette,
+ * LE NOM, PUIS LE LOGICIEL TEL QU'IL EST : une vraie capture, pas une maquette,
  * pas un ordinateur dessine autour. Les cinq onglets sont poses sur l'ecran et
- * changent la capture.
+ * changent la capture. En Retro, le ruban de l'ouverture continue et passe
+ * derriere la fenetre ; il remplace un aplat jaune que Mika a refuse.
  *
  * L'ECRAN SUIT LE THEME ET LA LANGUE du visiteur, puisque le logiciel a les
  * memes : en Retro sur le site, on voit le Studio en Retro. Seule la capture
@@ -17,11 +17,12 @@
  * AUCUNE PROMESSE EN L'AIR : ni prix, ni date. L'etat (bientot, ou a
  * telecharger) vient de src/lib/studio.ts. */
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Apparition } from '../design/mouvement.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { ANCRE_STUDIO, lienPrevenir, MENTION_VST, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
 import { useTheme, type Theme } from '../lib/theme.ts';
+import { Ruban } from '../studio/Ruban.tsx';
 import { TitreStudio } from '../studio/TitreStudio.tsx';
 import './annonce-studio.css';
 
@@ -59,28 +60,31 @@ export function AnnonceStudio() {
   const mots = t.studioEcrans[ecran];
   return (
     <section className="as" id={ANCRE_STUDIO} ref={racine} aria-labelledby="as-titre">
-      <div className="as-bande">
+      <div className="as-scene">
+        <Ruban />
         <div className="as-colonne">
+          <div className="as-tete">
           <TitreStudio niveau={2} id="as-titre" />
           <Apparition className="as-mots">
             <p className="as-phrase">{t.studioPhrase}</p>
             <div className="as-gestes">
-              <a className="ac-geste as-geste" href="#/studio">
+              <a className="ac-geste ac-geste-plein" href="#/studio">
                 {t.studioPage.voirPage}
               </a>
               {TELECHARGEMENT_STUDIO ? (
-                <a className="ac-geste as-geste-second" href={TELECHARGEMENT_STUDIO.url}>
+                <a className="ac-geste" href={TELECHARGEMENT_STUDIO.url}>
                   {t.studioTelecharger(TELECHARGEMENT_STUDIO.version)}
                 </a>
               ) : (
-                <a className="ac-geste as-geste-second" href={lienPrevenir(t.studioPrevenirSujet)}>
+                <a className="ac-geste" href={lienPrevenir(t.studioPrevenirSujet)}>
                   {t.studioPrevenir}
                 </a>
               )}
             </div>
           </Apparition>
+          </div>
           <div className="as-onglets" role="tablist" aria-label={t.studioOnglets} onKeyDown={auClavier}>
-            {ECRANS.map((e) => (
+            {ECRANS.map((e, rang) => (
               <button
                 key={e}
                 ref={(n) => {
@@ -91,6 +95,7 @@ export function AnnonceStudio() {
                 role="tab"
                 id={`as-onglet-${e}`}
                 className="as-onglet"
+                style={{ '--rang': rang } as CSSProperties}
                 aria-selected={e === ecran}
                 aria-controls="as-ecran"
                 tabIndex={e === ecran ? 0 : -1}
@@ -103,8 +108,6 @@ export function AnnonceStudio() {
             ))}
           </div>
         </div>
-      </div>
-      <div className="as-scene">
         <figure className="as-colonne as-ecran" id="as-ecran" role="tabpanel" aria-labelledby={`as-onglet-${ecran}`}>
           <picture key={`${ecran}-${theme}`}>
             <source media="(max-width: 720px)" srcSet={capture(ecran, theme, true)} width={1080} height={1200} />

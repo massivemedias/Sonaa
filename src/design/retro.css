@@ -50,26 +50,27 @@
   unicode-range: U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+181, U+186, U+18A, U+18F-190, U+192, U+198-199, U+1A0-1A1, U+1AF-1B0, U+1B3-1B4, U+1CD-1CE, U+1FA-1FF, U+218-21B, U+237, U+253-254, U+257, U+259, U+25B, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E44-1E45, U+1E62-1E63, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A3-20A4, U+20A9-20AB, U+20AD-20AE, U+20B1, U+20B4, U+20B8-20BA, U+20BD-20BE, U+20C1, U+2113;
 }
 
-/* LA POLICE DES TITRES : grasse et large. Mika, le 25 decembre 2026, devant
-   les titres en Google Sans : « la police est bof ». C'est Mona Sans (OFL),
-   ramenee a une seule largeur, 112, et aux graisses 500 a 900 : 37 ko au lieu
-   de 97. Elle porte notre nom parce que sa licence reserve « Mona » a la
-   version d'origine. Voir public/fonts/sonaa-titre-OFL.txt. */
+/* LA POLICE DES TITRES : Caprasimo (OFL), choisie par Mika le 25 decembre 2026
+   sur une planche de huit, apres deux refus (« la police est bof », « jaime
+   pas »). Elle n'a qu'une graisse ; on la declare pour toutes, sinon le
+   navigateur l'epaissirait lui-meme.
+   IL LUI MANQUE les lettres d'Europe centrale (« Ołówek ») : elles viennent de
+   Fraunces au plus gras et au plus doux, dessinee par la meme main, sous notre
+   nom puisqu'elle est modifiee. Voir les deux licences dans public/fonts/. */
 @font-face {
-  font-family: 'Sonaa Titre';
-  src: url('../../public/fonts/sonaa-titre-latin.woff2') format('woff2');
-  font-weight: 500 900;
+  font-family: 'Caprasimo';
+  src: url('../../public/fonts/caprasimo.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
   font-family: 'Sonaa Titre Ext';
-  src: url('../../public/fonts/sonaa-titre-latin-ext.woff2') format('woff2');
-  font-weight: 500 900;
+  src: url('../../public/fonts/titre-ext.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+100-130, U+132-137, U+139-148, U+14A-14D, U+150-151, U+154-17E, U+192, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+218-21B, U+237, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+20A9-20AA, U+20B8-20BA, U+20BF, U+2113;
+  unicode-range: U+100-130, U+132-148, U+14A-151, U+154-15F, U+162-177, U+179-17E, U+18F, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+237, U+1E62-1E65, U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+20BA;
 }
 
 :root[data-theme='retro'] {
@@ -97,7 +98,7 @@
   --cellule-8: color-mix(in oklab, #264653 20%, #f1faee);
 
   --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
-  --police-titre: 'Sonaa Titre', 'Sonaa Titre Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
+  --police-titre: 'Caprasimo', 'Sonaa Titre Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   --police-mono: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   --chasse-mono: 0px;
   --serrage: 0px;
@@ -276,16 +277,14 @@
 /* LES TITRES SONT GRAS ET SERRES. La liste est celle du titre d'affiche dans
    base.css : une classe ajoutee la-bas s'ajoute ici. */
 :root[data-theme='retro'] body :is(
-  .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .as-onglet-nom, .stu-nom, .stu-chapitre-titre,
+  .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .as-onglet-nom, .stu-famille-nom, .stu-chapitre-titre, .stt-titre,
   .hero-titre, .credits-head h1, .news-manchette h1, .sp-tete-set h1, .sp-tete-artiste h1,
   .index-head h1, .sets-page > h1, .cal-jour h3, .cal-tete-courte h2, .sonaa-mm-label,
   .cal-carte-intertitre, .lx-titre, .pv-tete-titre, .pv-hero-nom, .pv-tuile-nom, .lb-nom, .cal-gen-jour,
   .lx-bloc-titre, .lx-groupe-titre, .lx-rang-num, .lx-carte-nom, .lx-fiche-nom),
 :root[data-theme='retro'] body .nst-mot {
-  font-weight: 850;
-  /* ses chiffres alignes ont un zero barre, comme un terminal */
-  font-variant-numeric: normal;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
 
 /* Le logo est blanc : ici il prend l'encre. */
@@ -314,7 +313,7 @@
   .ac-geste-plein, .hero-bouton-plein, .contrib-primaire, .fs-principal, .aj-principal, .an-envoyer,
   .mav-envoyer, .mx-envoyer, .ps-principal, .pwa-bouton-principal, .bil-bouton, .cal-fiche-billets,
   .lx-lien-action, .mq-suivre, .lecture-suite-bouton, .cours-ecouter, .ts-jouer, .search-vide-bouton,
-  .authb-principal, .sp-action:not(.sp-action-sobre), .ls-bouton, .tr-lien) {
+  .stu-geste, .authb-principal, .sp-action:not(.sp-action-sobre), .ls-bouton, .tr-lien) {
   --bt-fond: var(--accent);
   --bt-encre: var(--sur-accent);
 }
@@ -324,7 +323,7 @@
   .ac-geste-plein, .hero-bouton-plein, .contrib-primaire, .fs-principal, .aj-principal, .an-envoyer,
   .mav-envoyer, .mx-envoyer, .ps-principal, .pwa-bouton-principal, .bil-bouton, .cal-fiche-billets,
   .lx-lien-action, .mq-suivre, .lecture-suite-bouton, .cours-ecouter, .ts-jouer, .search-vide-bouton,
-  .authb-principal, .sp-action:not(.sp-action-sobre), .ls-bouton, .tr-lien):hover {
+  .stu-geste, .authb-principal, .sp-action:not(.sp-action-sobre), .ls-bouton, .tr-lien):hover {
   --bt-fond: var(--accent-jaune);
 }
 :root[data-theme='retro'] body :is(
@@ -562,13 +561,12 @@
   --ac-grand-titre: clamp(1.9rem, 3.8vw, 3rem);
 }
 :root[data-theme='retro'] .ac-titre {
-  font-size: clamp(2.6rem, min(8.9vw, 11.7vh), 8.5rem);
+  font-size: clamp(2.6rem, min(8.9vw, 11.9vh), 8.6rem);
 }
 :root[data-theme='retro'] body .ac-titre,
 :root[data-theme='retro'] body .ac-titre * {
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  letter-spacing: -0.015em;
 }
 :root[data-theme='retro'] .ac-ligne {
   /* l'accent de « où » et la virgule restent dans la fenetre de leur ligne */
@@ -583,19 +581,20 @@
   display: none;
 }
 
-/* ═══ LE RUBAN DE L'ACCUEIL ═══ Les sept portes sont les sept bandes d'un
+/* ═══ LE RUBAN ═══ Les sept portes de l'accueil sont les sept bandes d'un
    ruban, comme sur l'affiche annees soixante-dix que Mika a envoyee. Mika, le
    25 decembre 2026, devant la grille de cases d'avant : « c'est moche, tout en
    vrac, beurk, j'aime bien ce type de couleurs, parfait ca ». Les couleurs sont
    restees, rangees du chaud au froid ; il n'y a plus ni case ni intervalle.
-   Le mur de pochettes laisse la place : il reste au theme sombre.
+   Le mur de pochettes laisse la place : il reste au theme sombre. La page de
+   Sonaa Studio a le meme : ses sept bandes sont ses familles de plugins.
 
-   CHAQUE BANDE EST UN SEUL TRAIT, dessine par `.ac-porte-lien::before` : il part
+   CHAQUE BANDE EST UN SEUL TRAIT, dessine par `::before` : il part
    du bord gauche, tourne, et sort en haut de l'ecran. Son bord droit et son bord
    bas font l'epaisseur, son coin fait le virage ; les coins ont tous le meme
    centre, donc le ruban garde sa largeur. Il ne prend pas la souris : son
    interieur couvrirait le titre. */
-:root[data-theme='retro'] .ac-hero {
+:root[data-theme='retro'] :is(.ac-hero, .stu-ouverture) {
   --bande: clamp(44px, min(7.2vh, 5vw), 74px);
   --virage: clamp(48px, 5vw, 96px);
   --ruban-bord: clamp(0px, 12vw - 100px, 120px);
@@ -606,32 +605,35 @@
   position: static;
   animation: none;
 }
-:root[data-theme='retro'] .ac-chapeau {
-  /* jamais contre le ruban qui monte a droite */
-  max-width: min(34rem, calc(100vw - var(--ruban-bord) - 7 * var(--bande) - 3 * var(--marge-page)));
+:root[data-theme='retro'] :is(.ac-chapeau, .stu-tete) {
+  /* jamais contre le ruban qui monte a droite, et qui s'epaissit sur un ecran
+     haut */
+  --gauche: max(0px, (100vw - var(--largeur-page)) / 2);
+  max-width: min(var(--large, 34rem), calc(100vw - var(--gauche) - var(--ruban-bord) - 7 * var(--bande) - 2.4 * var(--marge-page)));
 }
-:root[data-theme='retro'] .ac-portes {
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) {
   display: block;
   max-width: none;
   margin-top: clamp(28px, 4.8vh, 64px);
   border: 0;
 }
-:root[data-theme='retro'] .ac-portes > li {
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li {
   border: 0;
   /* pas de deplacement ici : il ferait de la bande le repere de son trait */
   animation: none;
 }
-:root[data-theme='retro'] .ac-porte-lien {
+:root[data-theme='retro'] :is(.ac-porte-lien, .stu-famille) {
   --reste: calc(6 - var(--rang));
   flex-direction: row;
   align-items: center;
   gap: 0;
   height: var(--bande);
+  min-height: 0;
   padding: 0;
   background: none;
   color: var(--encre-bande, var(--sur-accent));
 }
-:root[data-theme='retro'] .ac-porte-lien::before {
+:root[data-theme='retro'] :is(.ac-porte-lien, .stu-famille)::before {
   position: absolute;
   z-index: -1;
   top: 0;
@@ -658,63 +660,60 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-theme='retro'] .ac-porte-lien::before {
+  :root[data-theme='retro'] :is(.ac-porte-lien, .stu-famille)::before {
     animation: none;
   }
 }
 :root[data-theme='retro'] .ac-porte-lien:hover::before {
   border-color: color-mix(in oklab, var(--cellule) 80%, #ffffff);
 }
-:root[data-theme='retro'] .ac-porte-lien :is(.ac-porte-nom, .ac-porte-detail) {
+:root[data-theme='retro'] .ac-porte-lien :is(.ac-porte-nom, .ac-porte-detail),
+:root[data-theme='retro'] .stu-famille-nom {
   color: inherit;
 }
-:root[data-theme='retro'] .ac-porte-nom {
+:root[data-theme='retro'] :is(.ac-porte-nom, .stu-famille-nom) {
   flex: 0 0 clamp(196px, 21vw, 330px);
-  font-size: clamp(1.4rem, calc(var(--bande) * 0.45), 2.1rem);
-  font-weight: 900;
+  font-size: clamp(1.4rem, calc(var(--bande) * 0.47), 2.2rem);
+}
+/* neuf noms de plugins tiennent avant le virage */
+:root[data-theme='retro'] .stu-famille-nom {
+  flex-basis: clamp(154px, 15vw, 290px);
 }
 :root[data-theme='retro'] .ac-porte-detail {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.3;
 }
-:root[data-theme='retro'] .ac-portes > li:nth-child(1) { --cellule: var(--cellule-1); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(2) { --cellule: var(--cellule-5); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(3) { --cellule: var(--cellule-2); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(4) { --cellule: var(--cellule-4); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(5) { --cellule: var(--cellule-7); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(6) { --cellule: var(--cellule-3); }
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(1) { --cellule: var(--cellule-1); }
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(2) { --cellule: var(--cellule-5); }
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(3) { --cellule: var(--cellule-2); }
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(4) { --cellule: var(--cellule-4); }
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(5) { --cellule: var(--cellule-7); }
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(6) { --cellule: var(--cellule-3); }
 /* Le bleu nuit est le seul a demander une encre claire. */
-:root[data-theme='retro'] .ac-portes > li:nth-child(7) {
+:root[data-theme='retro'] :is(.ac-portes, .stu-familles) > li:nth-child(7) {
   --cellule: var(--cellule-6);
   --encre-bande: var(--encre-vive);
 }
 
-/* ═══ L'ANNONCE DE SONAA STUDIO ═══ Le site porte ici les couleurs du
-   logiciel : l'aplat est son jaune, l'onglet choisi le fond de sa fenetre.
-   Le titre, partage avec sa page, a ses largeurs dans TitreStudio.tsx. */
+/* ═══ L'ANNONCE DE SONAA STUDIO ═══ La suite de l'ouverture : meme brun, meme
+   police, et le ruban qui serpente derriere la fenetre. Un aplat jaune y a
+   vecu un soir : « pourquoi tu fais un truc jaune degueulasse » (Mika, le 25
+   decembre 2026). Le titre, partage avec sa page, a ses largeurs dans
+   TitreStudio.tsx. */
+:root[data-theme='retro'] .ruban > i:nth-child(1) { --bande-couleur: var(--cellule-1); }
+:root[data-theme='retro'] .ruban > i:nth-child(2) { --bande-couleur: var(--cellule-5); }
+:root[data-theme='retro'] .ruban > i:nth-child(3) { --bande-couleur: var(--cellule-2); }
+:root[data-theme='retro'] .ruban > i:nth-child(4) { --bande-couleur: var(--cellule-4); }
+:root[data-theme='retro'] .ruban > i:nth-child(5) { --bande-couleur: var(--cellule-7); }
+:root[data-theme='retro'] .ruban > i:nth-child(6) { --bande-couleur: var(--cellule-3); }
+:root[data-theme='retro'] .ruban > i:nth-child(7) { --bande-couleur: var(--cellule-6); }
 :root[data-theme='retro'] body .stt-titre {
-  letter-spacing: -0.02em;
-}
-/* L'etat reste en Google Sans, maigre sous un nom gras. */
-:root[data-theme='retro'] body .stt-etat,
-:root[data-theme='retro'] body .stt-etat * {
-  font-family: var(--police);
+  color: var(--encre-vive);
   letter-spacing: 0;
-}
-:root[data-theme='retro'] .as {
-  --as-choisi: var(--st-fenetre);
-  --as-choisi-encre: var(--encre-vive);
-}
-:root[data-theme='retro'] .stt-titre {
-  font-weight: 700;
-  line-height: 0.96;
 }
 :root[data-theme='retro'] :is(.stt-nom, .stt-etat) {
   font-size: calc(100cqw / var(--ts-l-retro));
-}
-:root[data-theme='retro'] .stt-nom {
-  letter-spacing: -0.03em;
 }
 @container (max-width: 640px) {
   :root[data-theme='retro'] .stt-etat {
@@ -724,42 +723,43 @@
     font-size: calc(100cqw / var(--ts-l-retro));
   }
 }
+:root[data-theme='retro'] :is(.as-scene, .stu-fin) {
+  --rb: clamp(14px, 2.1vw, 34px);
+  /* la place du ruban sous ce qu'il porte, et celle de ses deux virages */
+  padding-bottom: calc(7 * var(--rb) + var(--espace-48));
+  min-height: calc(17.6 * var(--rb) + 60px);
+}
+:root[data-theme='retro'] :is(.as-tete, .stu-fin .stu-tete) {
+  max-width: min(47rem, 62%);
+}
+:root[data-theme='retro'] .as-onglets {
+  gap: 4px;
+  border: 0;
+  background: var(--surface-plate);
+}
 :root[data-theme='retro'] .as-onglet {
+  border: 0;
   border-radius: 6px 6px 0 0;
 }
-:root[data-theme='retro'] :is(.as-geste, .stu-geste) {
-  --bt-fond: var(--st-fenetre);
-  --bt-encre: var(--encre-vive);
-}
 :root[data-theme='retro'] .as-onglet-nom {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.35rem;
 }
 
 /* ═══ LA PAGE DE SONAA STUDIO ═══ La rangee d'appareils est le brun de la
    fenetre, comme dans le logiciel. */
 :root[data-theme='retro'] .stu {
   --stu-nuit: var(--st-fenetre);
-  --stu-nuit-encre: var(--encre-vive);
+}
+:root[data-theme='retro'] .stu-ouverture {
+  --large: 47rem;
+  padding-bottom: 0;
 }
 :root[data-theme='retro'] .stu-nom {
   border-radius: 4px;
 }
-/* La police est plus large que celle du sombre : un rang tient encore sur sa
-   ligne. */
-@media (min-width: 641px) {
-  :root[data-theme='retro'] .stu-rang-1 {
-    font-size: 4.1cqw;
-  }
-  :root[data-theme='retro'] .stu-rang-2 {
-    font-size: 3.05cqw;
-  }
-  :root[data-theme='retro'] .stu-rang-3 {
-    font-size: 2.3cqw;
-  }
-  :root[data-theme='retro'] .stu-rang-4 {
-    font-size: 1.95cqw;
-  }
+:root[data-theme='retro'] .stu-nom:is([aria-pressed='true'], [data-choisi]) {
+  background: var(--encre-bande, var(--sur-accent));
+  color: var(--cellule);
 }
 :root[data-theme='retro'] .stu-chapitre-titre {
   font-size: clamp(2.4rem, 5.8vw, 4.8rem);
@@ -1162,7 +1162,7 @@
 /* ═══ LE TELEPHONE ET LA TABLETTE ═══ Le ruban n'a pas la place de tourner :
    ses bandes vont d'un bord a l'autre. */
 @media (max-width: 899px) {
-  :root[data-theme='retro'] .ac-hero {
+  :root[data-theme='retro'] :is(.ac-hero, .stu-ouverture) {
     --bande: 56px;
   }
   :root[data-theme='retro'] .ac-titre {
@@ -1184,7 +1184,46 @@
   }
   :root[data-theme='retro'] .ac-porte-nom {
     flex: none;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+  }
+  /* les plugins d'une famille prennent deux ou trois lignes : la bande a leur
+     hauteur, et deborde d'un bord a l'autre de l'ecran */
+  :root[data-theme='retro'] .stu-tete {
+    max-width: none;
+  }
+  :root[data-theme='retro'] .stu-famille {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    margin: 0 calc(-1 * var(--marge-page));
+    gap: var(--espace-4);
+    padding: var(--espace-16) var(--marge-page) var(--espace-12);
+    background: var(--cellule);
+  }
+  :root[data-theme='retro'] .stu-famille::before {
+    content: none;
+  }
+  :root[data-theme='retro'] .stu-famille-nom {
+    flex: none;
+    font-size: 1.4rem;
+  }
+  :root[data-theme='retro'] :is(.as-tete, .stu-fin .stu-tete) {
+    max-width: none;
+  }
+  /* la sortie du haut couvrirait le titre : il ne reste que l'entree, sous la
+     fenetre */
+  :root[data-theme='retro'] .ruban > i::before {
+    content: none;
+  }
+  :root[data-theme='retro'] .as-legende {
+    margin: 0;
+    padding: var(--espace-12) 0;
+    background: var(--surface-plate);
+  }
+  /* rien ne cache la montee, a la fin de la page : les bandes vont tout droit */
+  :root[data-theme='retro'] .stu-fin {
+    --rx: -100%;
+    min-height: 0;
   }
   :root[data-theme='retro'] .ac-porte-detail {
     margin-left: 0;

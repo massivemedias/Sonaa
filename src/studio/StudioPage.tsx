@@ -2,28 +2,30 @@
  *
  * Mika, le 25 decembre 2026 : « bientot disponible sur Mac et Windows, et mets
  * tous les plugins interessants la-dedans, fais une belle page attirante ».
+ * Puis, devant une affiche sur aplat jaune : « pourquoi tu continues pas dans
+ * un trip de l'image 1 », l'accueil en Retro et son ruban.
  *
- * UNE AFFICHE DE FESTIVAL, PARCE QUE SONAA EN EST PLEIN. Les quarante-cinq
- * plugins y sont la programmation, tetes d'affiche en grand, le reste en
- * rangs de plus en plus serres. Dessous passe la rangee d'appareils du
- * logiciel, chaque plugin a sa vraie taille : choisir un nom y amene le sien,
- * et faire defiler la rangee change le nom allume.
+ * ELLE OUVRE DONC COMME L'ACCUEIL : le nom sur la nuit, puis les sept familles
+ * de plugins, qui sont en Retro les sept bandes du meme ruban. Dessous passe la
+ * rangee d'appareils du logiciel, chaque plugin a sa vraie taille : choisir un
+ * nom y amene le sien, et faire defiler la rangee change le nom allume.
  *
  * RIEN N'EST REDESSINE : toutes les images sortent du logiciel, dans le theme
  * et la langue du visiteur. Ni prix, ni date (src/lib/studio.ts). */
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { lienPrevenir, MENTION_VST, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
 import { useTheme } from '../lib/theme.ts';
-import { AFFICHE, captureDe, mesureDe, nomDuPlugin, PLUGINS, type NomDeCapture, type SlugPlugin } from './plugins.ts';
+import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, PLUGINS, type NomDeCapture, type SlugPlugin } from './plugins.ts';
+import { Ruban } from './Ruban.tsx';
 import { TitreStudio } from './TitreStudio.tsx';
 import './studio.css';
 
-/* AU TELEPHONE LES NOMS SE LISENT, ILS NE SE TOUCHENT PAS : les derniers rangs
-   sont trop fins pour le doigt, et la rangee est juste dessous, a glisser. */
+/* AU TELEPHONE LES NOMS SE LISENT, ILS NE SE TOUCHENT PAS : ils sont trop serres
+   pour le doigt, et la rangee est juste dessous, a glisser. */
 const GRAND = '(min-width: 900px)';
 const ecouterLaLargeur = (suite: () => void): (() => void) => {
   const m = window.matchMedia(GRAND);
@@ -52,9 +54,15 @@ function Affiche() {
   const chaine = useRef<HTMLUListElement>(null);
   const cases = useRef(new Map<SlugPlugin, HTMLLIElement>());
   /* Pendant qu'elle va chercher un plugin, la rangee en croise d'autres : ils
-     n'allument pas leur nom. */
+     n'allument pas leur nom. D'un bout a l'autre, le trajet prend le temps que
+     le navigateur veut : c'est l'arrivee qui y met fin, ou la main du visiteur,
+     ou quatre secondes. */
   const enRoute = useRef(0);
+  const cible = useRef(0);
   const survol = useRef(0);
+  /* Un clic fait remonter la page : un autre nom arrive sous la souris sans
+     qu'elle ait bouge, il ne compte pas. */
+  const clic = useRef(0);
 
   const choisir = useCallback((slug: SlugPlugin, montrer = false) => {
     setChoisi(slug);
@@ -62,8 +70,9 @@ function Affiche() {
     const place = cases.current.get(slug);
     if (!liste || !place) return;
     const premiere = cases.current.get(PLUGINS[0]?.[0] ?? 'limbo');
-    enRoute.current = Date.now() + 1200;
-    liste.scrollTo({ left: place.offsetLeft - (premiere?.offsetLeft ?? 0), behavior: sansMouvement() ? 'auto' : 'smooth' });
+    cible.current = Math.min(place.offsetLeft - (premiere?.offsetLeft ?? 0), liste.scrollWidth - liste.clientWidth);
+    enRoute.current = Date.now() + 4000;
+    liste.scrollTo({ left: cible.current, behavior: sansMouvement() ? 'auto' : 'smooth' });
     if (montrer) liste.scrollIntoView({ block: 'nearest', behavior: sansMouvement() ? 'auto' : 'smooth' });
   }, []);
 
@@ -71,7 +80,11 @@ function Affiche() {
      bord droit, au bout : chaque plugin a son tour, meme les derniers. */
   const suivre = (): void => {
     const liste = chaine.current;
-    if (!liste || Date.now() < enRoute.current) return;
+    if (!liste) return;
+    if (Date.now() < enRoute.current) {
+      if (Math.abs(liste.scrollLeft - cible.current) < 2) enRoute.current = Date.now() + 150;
+      return;
+    }
     const course = liste.scrollWidth - liste.clientWidth;
     const repere = liste.scrollLeft + liste.clientWidth * (course > 0 ? liste.scrollLeft / course : 0);
     let trouve: SlugPlugin = 'limbo';
@@ -80,6 +93,10 @@ function Affiche() {
       if (place && place.offsetLeft <= repere) trouve = slug;
     }
     setChoisi(trouve);
+  };
+
+  const lacher = (): void => {
+    enRoute.current = 0;
   };
 
   useEffect(() => () => window.clearTimeout(survol.current), []);
@@ -91,27 +108,36 @@ function Affiche() {
 
   return (
     <section className="stu-affiche">
-      <div className="stu-bande">
-        <div className="stu-large">
-          <TitreStudio niveau={1} />
-          <div className="stu-mots">
-            <p className="stu-phrase">{t.studioPage.phrase}</p>
-            <Geste />
+      <div className="stu-ouverture">
+        <div className="stu-colonne">
+          <div className="stu-tete">
+            <TitreStudio niveau={1} />
+            <div className="stu-mots">
+              <p className="stu-phrase">{t.studioPage.phrase}</p>
+              <Geste />
+            </div>
           </div>
-          <div className="stu-programme" role="group" aria-label={t.studioPage.programme}>
-            {AFFICHE.map((noms, n) => (
-              <p key={n} className={`stu-rang stu-rang-${n + 1}`}>
-                {noms.map(([slug, nom]) => (
-                  <span key={slug}>
-                    {grand ? (
+          <ul className="stu-familles" aria-label={t.studioPage.programme}>
+            {FAMILLES_STUDIO.map(([famille, noms], rangFamille) => (
+              <li key={famille} className="stu-famille" style={{ '--rang': rangFamille } as CSSProperties}>
+                <span className="stu-famille-nom">{t.studioPage.familles[famille]}</span>
+                <span className="stu-famille-plugins">
+                  {noms.map(([slug, nom]) =>
+                    grand ? (
                       <button
+                        key={slug}
                         type="button"
                         className="stu-nom"
                         aria-pressed={slug === choisi}
-                        onClick={() => choisir(slug, true)}
+                        onClick={() => {
+                          clic.current = Date.now();
+                          window.clearTimeout(survol.current);
+                          choisir(slug, true);
+                        }}
                         onPointerEnter={(e) => {
                           if (e.pointerType !== 'mouse') return;
                           window.clearTimeout(survol.current);
+                          if (Date.now() - clic.current < 1200) return;
                           survol.current = window.setTimeout(() => choisir(slug), 130);
                         }}
                         onPointerLeave={() => window.clearTimeout(survol.current)}
@@ -119,15 +145,15 @@ function Affiche() {
                         {nom}
                       </button>
                     ) : (
-                      <span className="stu-nom" data-choisi={slug === choisi || undefined}>
+                      <span key={slug} className="stu-nom" data-choisi={slug === choisi || undefined}>
                         {nom}
                       </span>
-                    )}{' '}
-                  </span>
-                ))}
-              </p>
+                    )
+                  )}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
       <div className="stu-rangee">
@@ -148,7 +174,15 @@ function Affiche() {
             </button>
           </div>
         </div>
-        <ul className="stu-chaine" ref={chaine} onScroll={suivre} tabIndex={0} aria-label={t.studioPage.rangee}>
+        <ul
+          className="stu-chaine"
+          ref={chaine}
+          onScroll={suivre}
+          onWheel={lacher}
+          onPointerDown={lacher}
+          tabIndex={0}
+          aria-label={t.studioPage.rangee}
+        >
           {PLUGINS.map(([slug, nom], i) => (
             <li
               key={slug}
@@ -273,9 +307,12 @@ export function StudioPage() {
           </dl>
         </section>
         <div className="stu-fin">
+          <Ruban />
           <div className="stu-large">
-            <TitreStudio niveau={2} />
-            <Geste />
+            <div className="stu-tete">
+              <TitreStudio niveau={2} />
+              <Geste />
+            </div>
           </div>
         </div>
         <p className="stu-large stu-mention" lang="en">

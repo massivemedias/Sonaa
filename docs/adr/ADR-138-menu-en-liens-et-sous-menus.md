@@ -1,4 +1,4 @@
-# ADR-137 : le menu du haut en simples mots, et ses sous-menus
+# ADR-138 : le menu du haut en simples mots, et ses sous-menus
 
 Date : 26 décembre 2026. Statut : accepté ; l'avis de Mika à l'écran est attendu.
 

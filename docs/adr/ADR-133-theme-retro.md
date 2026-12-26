@@ -33,17 +33,20 @@ la font pour avoir un truc style Sonaa Studio, même la forme des boutons ».
   recopie.
 - Le texte est en Google Sans (400 à 700), la même que dans le Studio, servie par
   le site. Licence OFL dans `public/fonts/google-sans-OFL.txt`.
-- Les titres ont leur police depuis le 26 décembre 2026 (« la police est bof ») :
-  Sonaa Titre, de grosses lettres grasses et larges. C'est Mona Sans (OFL)
-  coupée à une largeur de 112, graisses 500 à 900, renommée parce que son nom
-  est réservé ; licence dans `public/fonts/sonaa-titre-OFL.txt`. Un nouveau
-  titre s'ajoute à la liste « LES TITRES » de `retro.css`. Son zéro est barré
-  quand on demande des chiffres alignés : la liste le coupe.
+- Les titres sont en Caprasimo (OFL), de grosses lettres rondes à empattements,
+  choisie par Mika le 26 décembre 2026 sur une planche de huit polices (« j'aime
+  bien celui-là »). Deux polices avant elle ont été refusées : Google Sans en
+  gras (« la police est bof »), puis Mona Sans élargie (« j'aime pas »). Elle n'a
+  qu'une graisse, déclarée pour toutes, sinon le navigateur l'épaissit. Elle a
+  les accents du français, pas ceux de l'Europe centrale (Ł, š, ő) : ils viennent
+  de « Sonaa Titre Ext », un extrait de Fraunces (OFL) réglé pour lui
+  ressembler. Licences dans `public/fonts/`. Un nouveau titre s'ajoute à la liste
+  « LES TITRES » de `retro.css`.
 - La forme vient du Studio : boutons pleins à coins de 6 px avec un trait
   sombre au bord, champs en
   puits, mots en minuscules, tout à plat (ni verre, ni ombre, ni dégradé). Les
   familles et les styles sont des clips de couleur. Le menu du haut, lui, est
-  en simples mots (ADR-137).
+  en simples mots (ADR-138).
 - Les sept entrées de l'accueil sont les sept bandes d'un ruban, comme sur
   l'affiche années soixante-dix que Mika a envoyée le même jour : elles partent
   du bord gauche, tournent et sortent en haut de l'écran, rangées du chaud au
@@ -51,6 +54,12 @@ la font pour avoir un truc style Sonaa Studio, même la forme des boutons ».
   vrac, beurk, j'aime bien ce type de couleurs, parfait ça »). Le mur de
   pochettes, lui, reste au thème sombre. Sous 900 px, les bandes vont droit d'un
   bord à l'autre.
+- Sonaa Studio continue ce ruban (26 décembre 2026). Sur sa page, les sept bandes
+  portent les sept familles de plugins ; sous l'annonce de l'accueil et à la fin
+  de la page, un ruban en S passe derrière ce qu'il porte (`Ruban.tsx`). Un aplat
+  jaune y a vécu un soir : « je vois pas du tout pourquoi tu continues pas dans
+  un trip de l'image 1, et pourquoi tu fais un truc jaune dégueulasse ». Le jaune
+  reste la couleur d'un titre, d'un bouton ou d'une bande, jamais celle d'un fond.
 - La teinte d'une famille est un angle dans le corpus. Rétro le lit sur une
   roue qui ne contient que cette palette (`--clip`, calculé en CSS à partir de
   `--teinte`), donc une famille de plus trouve sa couleur toute seule. L'encre

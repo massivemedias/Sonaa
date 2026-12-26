@@ -8,7 +8,7 @@
  * de sa banque, les styles de ses clips. En changer un ici sans regarder
  * la-bas ferait mentir la page. */
 
-import type { SlugPlugin } from '../studio/plugins.ts';
+import type { FamilleStudio, SlugPlugin } from '../studio/plugins.ts';
 
 interface Chapitre {
   readonly titre: string;
@@ -20,6 +20,7 @@ export interface TexteStudioPage {
   readonly phrase: string;
   readonly voirPage: string;
   readonly programme: string;
+  readonly familles: Record<FamilleStudio, string>;
   readonly rangee: string;
   readonly precedent: string;
   readonly suivant: string;
@@ -40,6 +41,15 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     'des clips pour chaque style de l’atlas, et de la place pour vos plugins.',
   voirPage: 'Voir tous les plugins',
   programme: 'Les 45 plugins de Sonaa Studio',
+  familles: {
+    synthes: 'Synthés',
+    batteries: 'Batteries',
+    platines: 'Platines',
+    timbre: 'Timbre',
+    espace: 'Espace',
+    dynamique: 'Dynamique',
+    outils: 'Outils',
+  },
   rangee: 'Les plugins, à leur vraie taille',
   precedent: 'Plugin précédent',
   suivant: 'Plugin suivant',
@@ -139,6 +149,15 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     'clips for every style in the atlas, and room for your plugins.',
   voirPage: 'See all the plugins',
   programme: 'The 45 Sonaa Studio plugins',
+  familles: {
+    synthes: 'Synths',
+    batteries: 'Drums',
+    platines: 'Decks',
+    timbre: 'Tone',
+    espace: 'Space',
+    dynamique: 'Dynamics',
+    outils: 'Tools',
+  },
   rangee: 'The plugins, at their real size',
   precedent: 'Previous plugin',
   suivant: 'Next plugin',

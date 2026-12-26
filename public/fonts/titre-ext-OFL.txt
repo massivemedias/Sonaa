@@ -1,13 +1,12 @@
-Sonaa Titre est une version modifiée de Mona Sans : une seule largeur (112), les
-graisses 500 à 900, coupée en deux fichiers (latin et latin étendu).
-Sonaa Titre is a Modified Version of Mona Sans: a single width (112), weights
-500 to 900, split into two files (Latin and Latin Extended).
+Sonaa Titre Ext est une version modifiee de Fraunces : graisse 900, SOFT 100, opsz 144,
+reduite aux lettres accentuees que Caprasimo n a pas. / Sonaa Titre Ext is a Modified Version
+of Fraunces: weight 900, SOFT 100, opsz 144, limited to the accented letters missing from Caprasimo.
 
-Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans), with Reserved Font Name "Mona"
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
