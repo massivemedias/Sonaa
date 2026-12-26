@@ -699,7 +699,7 @@
   color: var(--encre-vive);
   letter-spacing: 0;
 }
-:root[data-theme='retro'] :is(.stt-nom, .stt-etat) {
+:root[data-theme='retro'] .stt-etat {
   font-size: calc(100cqw / var(--ts-l-retro));
 }
 @container (max-width: 640px) {

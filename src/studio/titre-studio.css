@@ -10,14 +10,20 @@
   line-height: 0.82;
   white-space: nowrap;
 }
-.stt-nom,
+/* LE LOGO DE SONAA STUDIO, choisi par Mika le 26 decembre 2026 : celui de
+   Sonaa, intact, et « Studio » dessous. Un trace, le meme dans les deux themes,
+   a l'encre de la page. Son cadre fait 1800 sur 1086. */
+.stt-logo {
+  display: block;
+  width: min(100%, 25rem);
+  aspect-ratio: 1800 / 1086;
+  background: currentColor;
+  mask: url('/brand/sonaa-studio.svg') left center / 100% 100% no-repeat;
+}
 .stt-etat {
   display: block;
   font-size: calc(100cqw / var(--ts-l));
-}
-.stt-etat {
-  /* le chapeau de « BIENTÔT » passe sous la boucle du logo sans la toucher */
-  margin-top: 0.3em;
+  margin-top: 0.75em;
   color: var(--accent);
   font-weight: 400;
 }
@@ -25,7 +31,7 @@
    que vingt pixels de haut. */
 @container (max-width: 640px) {
   .stt-etat {
-    margin-top: 3cqw;
+    margin-top: 5cqw;
     font-size: inherit;
   }
   .stt-morceau {

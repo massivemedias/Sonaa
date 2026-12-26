@@ -174,6 +174,12 @@ Les versions servies sont dans `public/brand/` :
 projet) et `sonaa-logo-circle.png` (1024 carré, source de tout ce qui est
 carré ou rond).
 
+**Le logo de Sonaa Studio (Mika, 26 décembre 2026, ADR-140).** Le logotype
+intact, et « Studio » en Caprasimo dessous, au bord droit de sa boucle :
+`sonaa-studio.svg`, un tracé d'une couleur, le même dans les deux thèmes. Le
+symbole du logiciel est le S de Caprasimo, moutarde sur bleu nuit, jamais sur de
+l'orange.
+
 **Couleur.** L'encre est le blanc cassé `#FBFBFB` de la source, avec un canal
 alpha progressif sur les bords des traits. Aucune recoloration à l'usage : le
 logo est déjà à la bonne couleur, et la seule teinte du projet qui lui soit

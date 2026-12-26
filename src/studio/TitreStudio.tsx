@@ -1,5 +1,6 @@
-/* LE TITRE DE SONAA STUDIO, le meme sur l'accueil et sur sa page : deux lignes
- * qui vont du premier au dernier pixel de leur colonne, le nom et l'etat. Voir titre-studio.css et ADR-136.
+/* LE TITRE DE SONAA STUDIO, le meme sur l'accueil et sur sa page : son logo
+ * (ADR-140), puis l'etat, qui va du premier au dernier pixel de sa colonne.
+ * Voir titre-studio.css et ADR-136.
  *
  * CHAQUE LIGNE PORTE SA LARGEUR, en fois son corps, mesuree dans la police de
  * chaque theme le 25 decembre 2026 (sombre, puis Retro). La taille s'en deduit
@@ -12,8 +13,8 @@
 
 import type { CSSProperties } from 'react';
 import { langue } from '../langue/langue.ts';
-import { TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
-import { NomStudio } from './NomStudio.tsx';
+import { NOM_STUDIO, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
+import './nom-studio.css';
 import './titre-studio.css';
 
 type Largeurs = readonly [sombre: number, retro: number];
@@ -24,7 +25,6 @@ interface Etat {
   readonly morceaux: readonly (readonly [string, Largeurs])[];
 }
 
-const NOM: Largeurs = [6.92, 7.04];
 const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   bientot: {
     fr: { ligne: [19.1, 24.1], morceaux: [['Bêta gratuite le 1er janvier', [10.88, 13.68]], ['sur Mac et Windows', [8.14, 10.21]]] },
@@ -44,9 +44,8 @@ export function TitreStudio({ niveau, id }: { readonly niveau: 1 | 2; readonly i
   return (
     <div className="stt">
       <Titre className="stt-titre" id={id}>
-        <span className="stt-nom" style={largeurs(NOM)}>
-          <NomStudio />
-        </span>{' '}
+        <span className="nst-lu">{NOM_STUDIO}, </span>
+        <span className="stt-logo" aria-hidden="true" />
         <span className="stt-etat" style={largeurs(etat.ligne)}>
           {etat.morceaux.map(([mots, l], i) => (
             <span key={mots}>
