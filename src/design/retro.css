@@ -702,7 +702,7 @@
 :root[data-theme='retro'] .stt-etat {
   font-size: calc(100cqw / var(--ts-l-retro));
 }
-@container (max-width: 640px) {
+@container (max-width: 560px) {
   :root[data-theme='retro'] .stt-etat {
     font-size: inherit;
   }
