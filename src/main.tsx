@@ -18,6 +18,7 @@ import { cheminAligne, hashDuChemin } from './lib/chemins.ts';
 import { demarrerMesure } from './lib/mesure.ts';
 import { PwaLayer } from './atlas/PwaLayer.tsx';
 import { AuthButton } from './atlas/AuthButton.tsx';
+import { PorteAtelier } from './atelier/Porte.tsx';
 import { ouvrirLeStyle } from './atlas/ouvrir-genre.ts';
 
 /* LA PURGE PASSE AVANT TOUT LE RESTE, ET ELLE N'ÉTAIT APPELÉE NULLE PART.
@@ -370,6 +371,8 @@ function App() {
       {/* Hors du Suspense : un bandeau « hors ligne » doit pouvoir s'afficher
           même si le chunk de la page en cours n'a pas pu être chargé. */}
       <PwaLayer />
+      {/* Le panneau de design de Mika, pour un administrateur seulement (ADR-143). */}
+      <PorteAtelier />
     </LecteurProvider>
     </MotionRacine>
   </StrictMode>

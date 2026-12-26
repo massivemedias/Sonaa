@@ -1,0 +1,34 @@
+# ADR-143 : l'atelier de design
+
+Date : 26 décembre 2026. Statut : accepté.
+
+## Pourquoi
+
+Mika, le 26 décembre 2026, devant les titres de l'accueil qu'il trouve trop foncés :
+« pourrais-tu faire un panneau couleur ou sélection de font, juste pour moi, pour que je
+puisse faire mes settings et exporter un prompt pour corriger [...] un petit truc qui se
+lance en bas à gauche, rétractable, avec un bouton sélection de bloc ».
+
+## Ce que c'est
+
+Un bouton « Design » en bas à gauche (`src/atelier/`). Il ne se télécharge et ne
+s'affiche que si `is_moderator` répond oui. On choisit un bloc, lui seul ou tous ses
+pareils, et la page change à l'instant : police, taille, graisse, espacements, couleurs,
+marge, coins. « Tout le site » règle les sept couleurs du ruban, les fonds, les encres et
+les deux polices. « Copier le prompt » donne la liste des changements, avant et après.
+
+## Comment
+
+- Une seule feuille de style, posée en dernier dans la page. Rien n'est envoyé : les
+  réglages restent dans le navigateur de Mika (`sonaa-atelier`).
+- Les polices de Google ne se chargent que quand il en essaie une. Une police adoptée
+  entre dans `public/fonts/`, avec sa licence, comme les autres.
+- La couleur d'une bande du ruban est `--cellule`, portée par son `li` (`porteur`).
+- Les sept couleurs du ruban sont écrites une fois, `--ruban-1` à `--ruban-7` dans
+  `retro.css` ; l'accueil, les affiches, `/studio/` et le pied les lisent.
+
+## Appliquer un export
+
+Les valeurs vont dans les feuilles du site, jamais dans l'atelier. Une taille en px vaut
+pour la largeur de fenêtre écrite en tête du prompt : la rendre fluide (`clamp`). Prévenir
+Mika de cliquer « Tout remettre » une fois publié, sinon ses réglages masquent la suite.
