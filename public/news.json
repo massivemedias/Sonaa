@@ -1,6 +1,42 @@
 {
- "fait": "2026-12-25T18:49:03.843Z",
+ "fait": "2026-12-26T17:44:18.679Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "My Favourite 2026 Highlights in the World of Synths",
+   "lien": "https://www.gearnews.com/my-2026-highlights-in-the-world-of-synths/",
+   "date": "2026-12-26T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/bestof2026.jpg",
+   "resume": "As 2026 draws to a close, I take a look back at my highlights of the year in the world of synths! How on earth can we be at the end of 2026 already? I mean, it was just last week that we were soaking up one of the…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "Dance Music Marketing Now Rewards the Loudest Claim, Not the True One",
+   "lien": "https://midnightrebels.com/dj-marketing-loudest-claim-wins/",
+   "date": "2026-12-26T10:55:29.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/09/Sven-Vaths-Argy-Comment-and-the-Debate-Over-Camera-Ready-DJing.webp?fit=800%2C450&ssl=1",
+   "resume": "“Nobody did this before me” is now one of the most profitable sentences in dance music. It costs nothing to post, it takes a second to read, and it can travel further than the record it is meant to sell. Every DJ is now…",
+   "integral": true
+  },
+  {
+   "source": "attack",
+   "titre": "Mostra Barcelona 2027 Full Line-Up Confirmed",
+   "lien": "https://www.attackmagazine.com/news/mostra-barcelona-2027-full-line-up-confirmed/",
+   "date": "2026-12-26T07:14:48.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-MOSTRA-2027-1130x386.png",
+   "resume": "Moritz von Oswald Trio, Mike Parker and PLO Man b2b DJ Spence join Mostra Barcelona's sixth edition in March 2027 . Mostra Barcelona has completed the line-up for its sixth edition, which runs from 11 to 14 March 2027…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Best Free Plugins of 2026: 10 Freebies Worth Downloading",
+   "lien": "https://www.gearnews.com/best-free-plugins-freeware-2026/",
+   "date": "2026-12-26T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/best-free-plugins-2026.jpg",
+   "resume": "As the year draws to a close, we look back at the best gear of 2026. I’m the writer of the weekly freeware column here at GEARNEWS, so naturally, it’s my job to present you with the round-up of the best free plugins of…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "The Best Hardware Synths of 2026: Bangers All Year Long",
@@ -65,15 +101,6 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "A Dazzle of Zebra Sounds and Presets",
-   "lien": "https://www.gearnews.com/dazzle-zebra-sounds-presets-synths/",
-   "date": "2026-12-23T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/zebra3EE_3.jpg",
-   "resume": "U-he’s Zebra engine is a remarkable thing. Now, Expressive E deliver 300 new MPE-centric presets for it in a superb bundle. We end this year’s series of Sounds and Presets columns with a double dazzle Zebra dip as…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "spktra: “I Like Picking Apart The Things I Love”",
    "lien": "https://www.attackmagazine.com/features/introducing/spktra-i-like-picking-apart-the-things-i-love/",
@@ -125,24 +152,6 @@
    "date": "2026-12-21T10:00:00.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/pG9S6i6KBeJifkfHsncq8K-1920-80.jpg",
    "resume": "BEST OF 2026: Join us for our traditional look back at our favourite news and features that topped MusicRadar's charts through 2026. Jimmy Jam is back. Not only appearing live in Vegas in a showcase of classic tunes…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "An Anonymous Archive Now Logs Berghain Track IDs",
-   "lien": "https://midnightrebels.com/berghain-track-id-archive/",
-   "date": "2026-12-21T06:04:57.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/not-underground-featured.webp?fit=800%2C533&ssl=1",
-   "resume": "On December 17, DJ Mag reported that an anonymous compiler had built Klubnacht-ID, an online archive of track IDs from Berghain club nights. The material comes from the weekly identification threads on the…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Kanye West and Marshall Jefferson settle lawsuit over uncleared Move Your Body sample",
-   "lien": "https://www.musicradar.com/artists/producers-engineers/kanye-west-settles-lawsuit-over-uncleared-move-your-body-sample",
-   "date": "2026-12-18T16:55:33.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/LwG9xYs4M2cYcRCir5RPPH-1920-80.jpg",
-   "resume": "It seems that Kanye West and Marshall Jefferson have agreed to a settlement in their lawsuit over an uncleared sample. You may recall that back in 2022, West was hit by a suit over Keep The Flowers, the track on his…",
    "integral": true
   },
   {
@@ -242,15 +251,6 @@
    "date": "2026-12-08T21:10:09.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-Algoriddim-2-1130x386.png",
    "resume": "Algoriddim has released djay Pro 6 for Mac and Windows, built around a new and powerful music analysis system called TrackSense . The system identifies the sections of each track, such as intros, verses, choruses…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Jean-Michel Jarre’s Machines: A History Of Electronic Music Told Through His Instruments",
-   "lien": "https://www.attackmagazine.com/news/jean-michel-jarre-machines-history-of-electronic-music-book/",
-   "date": "2026-12-07T23:22:37.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-JMJ-1-1130x386.png",
-   "resume": "A century of electronic music, told through the instruments in Jean-Michel Jarre's archive. Machines: A History of Electronic Music, the pioneer's first book, is now in the Attack Store . Jean-Michel Jarre has written…",
    "integral": true
   },
   {
