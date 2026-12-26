@@ -1221,14 +1221,11 @@ ecrire({
    nom affiche est celui de `PLUGINS`. */
 const nomsStudio = PLUGINS;
 
-/** Sonaa Studio en tete de l'accueil : ce que la page montre, en mots. */
+/** Sonaa Studio en tete de l'accueil : son nom, sa date, une phrase et le lien
+    vers sa page, comme a l'ecran. Le detail est sur /studio/ (ADR-141). */
 const studioEnTete = (langue: 'fr' | 'en'): string => {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
-  return (
-    `<h1>Sonaa Studio, ${etatDuStudio(langue)}</h1><p>${h(x.phrase)} <a href="${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}">${h(x.programme)}</a></p>` +
-    [x.vues, x.synthes, x.batteries, x.platines, x.effets].map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.texte)}</p>`).join('') +
-    `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>`
-  );
+  return `<h1>Sonaa Studio, ${etatDuStudio(langue)}</h1><p>${h(x.phrase)} <a href="${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}">${h(x.programme)}</a></p>`;
 };
 
 for (const langue of ['fr', 'en'] as const) {
@@ -1247,7 +1244,7 @@ for (const langue of ['fr', 'en'] as const) {
     imageTaille: [1200, 630],
     corps:
       `${(langue === 'fr' ? entete : enteteEn)(fil)}<h1>Sonaa Studio, ${etat}</h1><p>${h(x.phrase)}</p>` +
-      [x.vues, x.synthes, x.batteries, x.platines, x.effets].map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.texte)}</p>`).join('') +
+      [x.vues, x.synthes, x.batteries, x.platines, x.effets, x.habits].map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.texte)}</p>`).join('') +
       `<h2>${h(x.programme)}</h2><ul>${nomsStudio.map(([slug, nom]) => `<li><strong>${h(nom)}</strong> ${h(x.plugins[slug])}</li>`).join('')}</ul>` +
       `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>`,
     jsonld: [filAriane(fil)],
