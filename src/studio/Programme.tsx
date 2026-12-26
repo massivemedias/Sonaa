@@ -10,10 +10,10 @@ import { t } from '../langue/langue.ts';
 import { NomsEnCourbe, useBandes, type GestesDuNom } from './NomsEnCourbe.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, PLUGINS, type FamilleStudio, type SlugPlugin } from './plugins.ts';
 import './studio.css';
-import './noms-des-familles.css';
 
-/* AU TELEPHONE LES NOMS SE LISENT, ILS NE SE TOUCHENT PAS : ils sont trop serres
-   pour le doigt, et la rangee est juste dessous, a glisser. */
+/* AU TELEPHONE LE RUBAN RESTE UN RUBAN : sept bandes minces, un nom chacune. Un
+   appui en ouvre une sur ses plugins et referme l'autre (Mika, le 26 decembre
+   2026 : « quelque chose de mieux et moins large pour la vue mobile »). */
 const GRAND = '(min-width: 900px)';
 const ecouterLaLargeur = (suite: () => void): (() => void) => {
   const m = window.matchMedia(GRAND);
@@ -90,10 +90,9 @@ export function useProgramme(): Programme {
 
 /** Les sept familles : en Retro, les sept bandes d'un ruban. Les plugins d'une
  * famille se montrent quand la souris vient sur elle (Mika, le 26 decembre
- * 2026) ; au doigt, un appui l'ouvre ; au telephone, ils se lisent toujours. */
+ * 2026) ; au doigt, un appui l'ouvre. */
 export function Familles({ programme: { choisi, choisir } }: { readonly programme: Programme }) {
-  const grand = useGrandEcran();
-  const enRuban = grand;
+  const enRuban = useGrandEcran();
   const liste = useRef<HTMLUListElement>(null);
   const bandes = useBandes(liste, enRuban);
   const [ouverte, setOuverte] = useState<FamilleStudio | null>(null);
@@ -129,30 +128,42 @@ export function Familles({ programme: { choisi, choisir } }: { readonly programm
             data-ouverte={ouverte === famille || undefined}
             style={{ '--rang': rangFamille } as CSSProperties}
             onPointerEnter={(e) => {
-              if (e.pointerType === 'mouse') setOuverte(famille);
+              if (enRuban && e.pointerType === 'mouse') setOuverte(famille);
             }}
             onPointerLeave={(e) => {
-              if (e.pointerType === 'mouse') setOuverte(null);
+              if (enRuban && e.pointerType === 'mouse') setOuverte(null);
             }}
-            onClick={() => setOuverte(famille)}
+            onClick={enRuban ? () => setOuverte(famille) : undefined}
           >
-            <span className="stu-famille-nom">{t.studioPage.familles[famille]}</span>
             {enRuban ? (
-              bande && <NomsEnCourbe id={famille} noms={noms} bande={bande} choisi={choisi} gestes={gestes} />
+              <>
+                <span className="stu-famille-nom">{t.studioPage.familles[famille]}</span>
+                {bande && <NomsEnCourbe id={famille} noms={noms} bande={bande} choisi={choisi} gestes={gestes} />}
+              </>
             ) : (
-              <span className="stu-famille-plugins">
-                {noms.map(([slug, nom]) =>
-                  grand ? (
-                    <button key={slug} type="button" className="stu-nom" aria-pressed={slug === choisi} {...gestes(slug)}>
-                      {nom}
-                    </button>
-                  ) : (
-                    <span key={slug} className="stu-nom" data-choisi={slug === choisi || undefined}>
-                      {nom}
-                    </span>
-                  )
-                )}
-              </span>
+              <>
+                <button
+                  type="button"
+                  className="stu-famille-ouvrir"
+                  aria-expanded={ouverte === famille}
+                  aria-controls={`stu-plugins-${famille}`}
+                  onClick={() => setOuverte(ouverte === famille ? null : famille)}
+                >
+                  <span className="stu-famille-nom">{t.studioPage.familles[famille]}</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M4 7l6 6 6-6" />
+                  </svg>
+                </button>
+                <div className="stu-famille-pli" id={`stu-plugins-${famille}`}>
+                  <div className="stu-famille-plugins">
+                    {noms.map(([slug, nom]) => (
+                      <button key={slug} type="button" className="stu-nom" aria-pressed={slug === choisi} onClick={() => choisir(slug, true)}>
+                        {nom}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
             )}
           </li>
         );

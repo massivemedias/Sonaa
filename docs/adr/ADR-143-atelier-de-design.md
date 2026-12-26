@@ -37,8 +37,12 @@ Mika de cliquer « Tout remettre » une fois publié, sinon ses réglages masque
 ## Exports appliqués
 
 - 26 décembre 2026, 14 h 58 : les noms des familles sur le ruban de `/studio/`, une police
-  et une encre par bande (`src/studio/noms-des-familles.css`). `--police-titre` n'a pas bougé :
+  et une encre par bande. `--police-titre` n'a pas bougé :
   l'export la disait changée, mais c'était la même Caprasimo, sans ses lettres accentuées.
 - 26 décembre 2026, 15 h 48 : encres plus foncées, et celles des noms de plugins de Platines et de
   Dynamique. Le terre cuite de Dynamique (#bb8368) avait un contraste de 1,04 sur sa bande :
   Mika l'a vu (« grave erreur de couleur »), il est devenu #232729, l'encre de son titre.
+- 26 décembre 2026, 17 h 31 : Mika revient sur ces deux exports, « remets comme ça », capture de
+  l'accueil à l'appui. Le ruban de `/studio/` a de nouveau Caprasimo et l'encre du site ; les six
+  polices sont retirées. Au téléphone, sept bandes de 46 px au lieu de mille pixels de noms : un
+  appui ouvre une famille sur ses plugins (`Programme.tsx`), et un nom amène sa face dans la rangée.

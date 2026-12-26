@@ -1211,19 +1211,75 @@
     flex: none;
     font-size: 1.4rem;
   }
-  /* les plugins d'une famille prennent deux ou trois lignes : la bande a leur
-     hauteur, et deborde d'un bord a l'autre de l'ecran */
   :root[data-theme='retro'] .stu-tete {
     max-width: none;
   }
+  /* sept bandes minces, d'un bord a l'autre ; celle qu'on touche s'ouvre sur ses
+     plugins, en colonnes, les memes d'une bande a l'autre */
   :root[data-theme='retro'] .stu-famille {
-    flex-direction: column;
-    align-items: flex-start;
+    display: block;
     height: auto;
     margin: 0 calc(-1 * var(--marge-page));
-    gap: var(--espace-4);
-    padding: var(--espace-16) var(--marge-page) var(--espace-12);
+    padding: 0;
     background: var(--cellule);
+  }
+  .stu-famille-ouvrir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 0 var(--marge-page);
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .stu-famille-ouvrir > svg {
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    transition: transform 200ms ease;
+  }
+  .stu-famille-ouvrir[aria-expanded='true'] > svg {
+    transform: rotate(180deg);
+  }
+  .stu-famille-pli {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 200ms ease, visibility 200ms;
+  }
+  .stu-famille-ouvrir[aria-expanded='true'] + .stu-famille-pli {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .stu-famille-pli > .stu-famille-plugins {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+    min-height: 0;
+    margin: 0;
+    padding: 0 calc(var(--marge-page) - 0.4em);
+    overflow: hidden;
+  }
+  .stu-famille-plugins > .stu-nom {
+    justify-self: start;
+    min-height: 44px;
+  }
+  .stu-famille-plugins::after {
+    grid-column: 1 / -1;
+    height: 8px;
+    content: '';
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stu-famille-ouvrir > svg,
+    .stu-famille-pli {
+      transition: none;
+    }
   }
   :root[data-theme='retro'] .stu-famille::before {
     content: none;
