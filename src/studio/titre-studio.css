@@ -1,9 +1,12 @@
 /* LE TITRE DE SONAA STUDIO. Voir TitreStudio.tsx et ADR-136.
  *
  * LA TAILLE SE CALCULE SUR LA COLONNE, pas sur la fenetre : le meme titre
- * tient dans l'annonce de l'accueil et d'un bord a l'autre de sa page. */
+ * tient dans l'annonce de l'accueil et d'un bord a l'autre de sa page.
+ * L'ETAT A UN PLAFOND, --stt-corps : « c un peu ecrit trop gros » (Mika, le 26
+ * decembre 2026). Il ne remplit plus la colonne que si elle est etroite. */
 .stt {
   container-type: inline-size;
+  --stt-corps: 1.35rem;
 }
 .stt-titre {
   margin: 0;
@@ -15,14 +18,14 @@
    a l'encre de la page. Son cadre fait 1800 sur 1086. */
 .stt-logo {
   display: block;
-  width: min(100%, 25rem);
+  width: min(64%, 16rem);
   aspect-ratio: 1800 / 1086;
   background: currentColor;
   mask: url('/brand/sonaa-studio.svg') left center / 100% 100% no-repeat;
 }
 .stt-etat {
   display: block;
-  font-size: calc(100cqw / var(--ts-l));
+  font-size: min(100cqw / var(--ts-l), var(--stt-corps));
   margin-top: 1em;
   color: var(--accent);
   font-weight: 400;
@@ -36,7 +39,7 @@
   }
   .stt-morceau {
     display: block;
-    margin-top: 0.17em;
-    font-size: calc(100cqw / var(--ts-l));
+    margin-top: 0.3em;
+    font-size: min(100cqw / var(--ts-l), var(--stt-corps));
   }
 }

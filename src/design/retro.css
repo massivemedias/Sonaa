@@ -703,14 +703,14 @@
   letter-spacing: 0;
 }
 :root[data-theme='retro'] .stt-etat {
-  font-size: calc(100cqw / var(--ts-l-retro));
+  font-size: min(100cqw / var(--ts-l-retro), var(--stt-corps));
 }
 @container (max-width: 560px) {
   :root[data-theme='retro'] .stt-etat {
     font-size: inherit;
   }
   :root[data-theme='retro'] .stt-morceau {
-    font-size: calc(100cqw / var(--ts-l-retro));
+    font-size: min(100cqw / var(--ts-l-retro), var(--stt-corps));
   }
 }
 :root[data-theme='retro'] .stu-fin {
