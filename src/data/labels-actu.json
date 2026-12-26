@@ -87,7 +87,7 @@
     "format": "File, FLAC, Single, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "1605": {
   "recentes": [
@@ -216,6 +216,51 @@
   ],
   "recentesLe": "2026-12-21"
  },
+ "100-electronica": {
+  "recentes": [
+   {
+    "titre": "Liteware",
+    "artiste": "FM Skyline",
+    "annee": 2026,
+    "image": "https://i.discogs.com/5tROgnfsioTvvykctMMlUDxKFvnn5VJM4RsYIhtX-x8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTk5/MDY1LTE3OTYwODY0/NTMtMzkxNS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39199065",
+    "format": "LP, Album, Ltd, Iri"
+   },
+   {
+    "titre": "DarkLIVE 202X",
+    "artiste": "Death's Dynamic Shroud*",
+    "annee": 2026,
+    "image": "https://i.discogs.com/JQQjfU_ICaaG4zxgyrm-mHWF1u7p9l7fl8wbIx7zKGs/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODE4/Mjg3LTE3OTQ3Nzg3/NzMtODMzNC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/38818287",
+    "format": "CDr, Album"
+   },
+   {
+    "titre": "DarkLIVE 202X",
+    "artiste": "Death's Dynamic Shroud.wmv",
+    "annee": 2026,
+    "image": "https://i.discogs.com/eLwa8JDHglQiXbhOmXElsZNjdq-aMa5c_9FMKDY7U8E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Nzkw/NTE2LTE3OTI2Mzk1/MzUtNTM0NC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/38790516",
+    "format": "18xFile, FLAC, Album"
+   },
+   {
+    "titre": "Forget Your Future",
+    "artiste": "Negative Gemini",
+    "annee": 2026,
+    "image": "https://i.discogs.com/m0tyuCTTtHZ8BIQ5K2mYO5-M9jubJ2yCpF_NmxdqrWI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjA5/MzgyLTE3OTEwODE0/MTMtMTIyNi5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/38609382",
+    "format": "LP, Ltd, Tra"
+   },
+   {
+    "titre": "Magical Thinking",
+    "artiste": "FM Skyline",
+    "annee": 2026,
+    "image": "https://i.discogs.com/p8qI66ZoH_L2nd2QwKncMwuQmt0zUnDGWxyvCFdddso/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NDk2/NjM5LTE3OTAwNTg3/NDMtMjQ0Mi5wbmc.jpeg",
+    "url": "https://www.discogs.com/release/38496639",
+    "format": "LP, Album, Ltd"
+   }
+  ],
+  "recentesLe": "2026-12-26"
+ },
  "100-silk": {
   "recentes": [
    {
@@ -259,7 +304,7 @@
     "format": "Cass"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "1080p": {
   "recentes": [
@@ -349,7 +394,7 @@
     "format": "LP, Album, Ltd"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "16inch": {
   "recentes": [
@@ -1342,7 +1387,7 @@
     "format": "4xFile, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "a-et-m-records": {
   "recentes": [
@@ -2319,7 +2364,7 @@
     "format": "8xFile, MP3, MiniAlbum, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "airplay-records": {
   "recentes": [
@@ -2377,7 +2422,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "akbal-music": {
   "recentes": [
@@ -2983,7 +3028,7 @@
     "format": "3xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "alpha-pup": {
   "recentes": [
@@ -3337,7 +3382,7 @@
     "format": "Cass, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "ambiances-magnetiques": {
   "recentes": [
@@ -3562,7 +3607,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "amsterdam-trance-records": {
   "recentes": [
@@ -3890,7 +3935,7 @@
     "format": "2xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "andre-records": {
   "recentes": [
@@ -4025,7 +4070,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "anjunabeats": {
   "recentes": [
@@ -4210,20 +4255,28 @@
  "ant-zen": {
   "recentes": [
    {
-    "titre": "Enemy",
-    "artiste": "Control",
-    "annee": 2026,
-    "image": "https://i.discogs.com/Glc5ptwo2DfR2tixtR8oxXyXA4W5ODK_LjAljug08N0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjA2/Njk0LTE3OTY0OTIy/ODYtMzAyMi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39206694",
-    "format": "6xFile, MP3, Album, 320"
-   },
-   {
     "titre": "Trinity (Live In Adelaide)",
     "artiste": "Lustmord",
     "annee": 2026,
-    "image": "https://i.discogs.com/_Xt4jtFo2LfK8N5CSzoPjEZWRecNxezwf57igb2BIQ8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDY1/ODk3LTE3OTUzNjM3/MTYtNjcwMC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39065897",
-    "format": "File, WAV, Album, Tour, 24-"
+    "image": null,
+    "url": "https://www.discogs.com/release/39510131",
+    "format": "File, FLAC, Album, Tour"
+   },
+   {
+    "titre": "Vessel",
+    "artiste": "Michael Idehall",
+    "annee": 2026,
+    "image": null,
+    "url": "https://www.discogs.com/release/39510002",
+    "format": "10xFile, FLAC, Album"
+   },
+   {
+    "titre": "Enemy",
+    "artiste": "Control",
+    "annee": 2026,
+    "image": null,
+    "url": "https://www.discogs.com/release/39509981",
+    "format": "6xFile, FLAC, Album"
    },
    {
     "titre": "C0r®upted Frequencies Entry 1",
@@ -4240,17 +4293,9 @@
     "image": "https://i.discogs.com/DEw2VbQ6h51edtpdva4txJ_9YgbPafUcIFPVNxkyBcg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Mzg4/OTcyLTE3ODkwMjA0/NjUtOTgyNi5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38388972",
     "format": "11xFile, FLAC, Album, 24-"
-   },
-   {
-    "titre": "Electronic Spasm",
-    "artiste": "Kommando",
-    "annee": 2026,
-    "image": "https://i.discogs.com/iarl5nMm1DJ-BlN4-aW7FCGFlPrw6BmufN-nFuPK8f0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTI4/OTQ2LTE3OTMxMjkx/MTEtMjY1Mi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/37928946",
-    "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "antena-discos": {
   "recentes": [
@@ -4549,7 +4594,7 @@
     "format": "8-Trk, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "apollon-international": {
   "recentes": [
@@ -5184,6 +5229,14 @@
  "armind": {
   "recentes": [
    {
+    "titre": "In And Out Of Love (Remixes EP)",
+    "artiste": "Armin van Buuren ft Sharon den Adel",
+    "annee": 2026,
+    "image": "https://i.discogs.com/tAEiTg1VZiK3gHpQ3fjMII_hkfj1Cyp4eyYItELpOQY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTEx/ODUzLTE3OTc5NjE5/NzktNDk0MC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39511853",
+    "format": "7xFile, FLAC, 16-"
+   },
+   {
     "titre": "Scope",
     "artiste": "Simon Patterson",
     "annee": 2026,
@@ -5214,17 +5267,9 @@
     "image": "https://i.discogs.com/f6XmbL8O0VzUzLCajRqms2ujV5O3Mncon-tqm1EfV-0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjU1/OTg3LTE3OTE0OTM4/NjktNTIzNy5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38655987",
     "format": "File, MP3, 320"
-   },
-   {
-    "titre": "Empty Space",
-    "artiste": "Key4050 & Bo Bruce",
-    "annee": 2026,
-    "image": "https://i.discogs.com/iRlnrU7ZKZrL5SpfXVEoQr12dTatNRIAeU8zuh7l2xM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Mzg4/MzE4LTE3ODkwMDc3/NzItMTU3Mi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38388318",
-    "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "art-for-their-good": {
   "recentes": [
@@ -5449,7 +5494,7 @@
     "format": "6xFile, FLAC, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "asia-records": {
   "recentes": [
@@ -5494,7 +5539,7 @@
     "format": "3xFile, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "asl-singles-club": {
   "recentes": [
@@ -6322,7 +6367,7 @@
     "format": "4xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "audiogenic": {
   "recentes": [
@@ -7007,28 +7052,28 @@
  "axis": {
   "recentes": [
    {
+    "titre": "Drifter",
+    "artiste": "Jeff Mills",
+    "annee": 2026,
+    "image": "https://i.discogs.com/4ogzkOQtnEHVGojcIttqS-pohoy4U2hzN_mFVARw9vg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTI5/ODY4LTE3OTgxMTQy/NzctNjA3Mi5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39529868",
+    "format": "4xFile, FLAC, 24b"
+   },
+   {
+    "titre": "Gamma Rays (c.1995)",
+    "artiste": "Jeff Mills",
+    "annee": 2026,
+    "image": "https://i.discogs.com/WdptkyDajU_7W4ulKVxSoswoEUzSxiQapZebIVsqz2U/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTI3/MzAwLTE3OTgwODgz/NzMtNzI5OS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39527300",
+    "format": "4xFile, WAV, 16b"
+   },
+   {
     "titre": "The Forbidden Planet",
     "artiste": "Tomorrow Comes The Harvest",
     "annee": 2026,
     "image": "https://i.discogs.com/MkjOMv1qAbWpQUzlH-5k7_oCHaRYrTCYI8nXf_5qVFI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTU3/Njc0LTE3OTc1MTU5/NDItMjYxMi5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39157674",
     "format": "CD, Album + DVD-V"
-   },
-   {
-    "titre": "Gamma Rays (C.1995)",
-    "artiste": "Jeff Mills",
-    "annee": 2026,
-    "image": "https://i.discogs.com/5cBaOcd6WAv_V3m1hlOVQAPRWghUkCKX8Ig3e6hZXiU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDYz/MzA1LTE3OTQ5NDU2/NjAtMTAxNi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39063305",
-    "format": "4xFile, FLAC, EP, 24-"
-   },
-   {
-    "titre": "Drifter",
-    "artiste": "Jeff Mills",
-    "annee": 2026,
-    "image": "https://i.discogs.com/vzLcZBqEZMLr8-2KJpwqzTgrswVuscnvKC1octiSdbs/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODM0/MzEwLTE3OTMwMzQ3/NzAtNzA4MC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38834310",
-    "format": "4xFile, MP3, EP, 320"
    },
    {
     "titre": "Drifter",
@@ -7047,7 +7092,7 @@
     "format": "11xFile, FLAC, Album, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "axis-records": {
   "recentes": [
@@ -7925,7 +7970,7 @@
     "format": "7xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "basic-channel": {
   "recentes": [
@@ -8015,7 +8060,7 @@
     "format": "12\", Maxi, Ltd, Pur"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "basic-recordings": {
   "recentes": [
@@ -8060,7 +8105,7 @@
     "format": "12\", Promo, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "basic-unit-productions": {
   "recentes": [
@@ -8195,7 +8240,7 @@
     "format": "4xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "bass-jamz": {
   "recentes": [
@@ -8240,7 +8285,7 @@
     "format": "File, AIFF, FLAC, MP3, WAV, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "bassbin": {
   "recentes": [
@@ -8600,7 +8645,7 @@
     "format": "5xFile, FLAC, 24b"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "bcm-records": {
   "recentes": [
@@ -9079,7 +9124,7 @@
     "format": "16xFile, FLAC, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "belle-antique": {
   "recentes": [
@@ -9370,7 +9415,7 @@
     "format": "CD, Ltd, Jew"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "bib-22-records": {
   "recentes": [
@@ -9698,7 +9743,7 @@
     "format": "6xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "binary": {
   "recentes": [
@@ -9833,7 +9878,7 @@
     "format": "File, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "bit-music": {
   "recentes": [
@@ -10058,7 +10103,7 @@
     "format": "File, MP3, Single, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "bite": {
   "recentes": [
@@ -11262,7 +11307,7 @@
     "format": "11xFile, WAV, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "blue-tunes-records": {
   "recentes": [
@@ -11770,7 +11815,7 @@
     "format": "12\", TP, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "bootshaus-music": {
   "recentes": [
@@ -12123,7 +12168,7 @@
     "format": "CD, P/Mixed, Promo, Smplr"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "boy-better-know": {
   "recentes": [
@@ -12665,7 +12710,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "broken-flag": {
   "recentes": [
@@ -12710,7 +12755,7 @@
     "format": "DVD-V + CD, Album + Ltd, Num"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "broken-records": {
   "recentes": [
@@ -13369,7 +13414,7 @@
     "format": "LP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "byte-records": {
   "recentes": [
@@ -13689,7 +13734,7 @@
     "format": "2xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "calypso-records": {
   "recentes": [
@@ -13837,7 +13882,7 @@
     "format": "CD, Album, Dlx, Ltd, 7\" "
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "caposile-music": {
   "recentes": [
@@ -14392,7 +14437,7 @@
     "format": "12\", EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "cellar-tapes": {
   "recentes": [
@@ -14892,7 +14937,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "chaos-records": {
   "recentes": [
@@ -15130,7 +15175,7 @@
     "format": "4xFile, FLAC, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "chill-records": {
   "recentes": [
@@ -15188,7 +15233,7 @@
     "format": "File, FLAC, Single, 24b"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "chimik-communications": {
   "recentes": [
@@ -15315,7 +15360,7 @@
     "format": "CD, Single, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "chinese-man-records": {
   "recentes": [
@@ -16221,7 +16266,7 @@
     "format": "File, MP3, Single, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "close-to-human-music": {
   "recentes": [
@@ -16647,7 +16692,7 @@
     "format": "4xFile, MP3"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "clubscene-records": {
   "recentes": [
@@ -16962,7 +17007,7 @@
     "format": "LP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "cold-rush-records": {
   "recentes": [
@@ -17253,7 +17298,7 @@
     "format": "LP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "come-organisation": {
   "recentes": [
@@ -17613,7 +17658,7 @@
     "format": "CD, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "cooltempo": {
   "recentes": [
@@ -17769,7 +17814,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "counterbalance": {
   "recentes": [
@@ -17859,7 +17904,7 @@
     "format": "LP, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "cr2-records": {
   "recentes": [
@@ -18245,7 +18290,7 @@
     "format": "2xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "crowsnest-audio": {
   "recentes": [
@@ -18740,7 +18785,7 @@
     "format": "2xLP, Album, Ltd, Cle"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "cyclotron": {
   "recentes": [
@@ -19338,7 +19383,7 @@
     "format": "10xFile, MP3, Maxi"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "danza-nativa": {
   "recentes": [
@@ -19724,7 +19769,7 @@
     "format": "File, FLAC, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "de-tuned": {
   "recentes": [
@@ -20039,7 +20084,7 @@
     "format": "LP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "deco-records": {
   "recentes": [
@@ -20444,7 +20489,7 @@
     "format": "13xFile, WAV, Album, 16-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "dependent": {
   "recentes": [
@@ -20748,7 +20793,7 @@
     "format": "2xLP, Pic"
    },
    {
-    "titre": "Die Walküre [SHM-SACD] [Limited Release]",
+    "titre": "Die Walküre",
     "artiste": "Richard Wagner",
     "annee": 2026,
     "image": "https://i.discogs.com/UmQJTAWVl8Zf2xMbFtui_kWq73hE6sJSFY8ueRn293o/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI0/OTMxLTE3OTYzMjY0/MjMtMzc3OS5qcGVn.jpeg",
@@ -20780,7 +20825,7 @@
     "format": "15xFile, FLAC, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "deviant": {
   "recentes": [
@@ -21063,7 +21108,7 @@
     "format": "CD, Mixed"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "digital-diamonds": {
   "recentes": [
@@ -21325,7 +21370,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "dindisc": {
   "recentes": [
@@ -21895,7 +21940,7 @@
     "format": "CD, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "discomagic-records": {
   "recentes": [
@@ -21985,7 +22030,7 @@
     "format": "7\", Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "discos-konfort": {
   "recentes": [
@@ -22030,7 +22075,7 @@
     "format": "4xFile, MP3, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "discos-pegaos": {
   "recentes": [
@@ -22337,7 +22382,7 @@
     "format": "2xLP, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "distinct-ive": {
   "recentes": [
@@ -22517,7 +22562,7 @@
     "format": "CD, Mixed, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "divine": {
   "recentes": [
@@ -23102,7 +23147,7 @@
     "format": "12\", W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "dragonfly-records": {
   "recentes": [
@@ -23462,7 +23507,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "duke-productions": {
   "recentes": [
@@ -24224,7 +24269,7 @@
     "format": "CDr, Album, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "eatbrain": {
   "recentes": [
@@ -24409,6 +24454,14 @@
  "ecran-net-label": {
   "recentes": [
    {
+    "titre": "Minisplit",
+    "artiste": "Amateur Ant + Rose Sobchak",
+    "annee": 2026,
+    "image": "https://i.discogs.com/V_KtQS8WnXnRpqj7Md4zsN3XyOACkZn5TM_KXYqWzRs/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDgx/NDA0LTE3OTc2OTYz/MjctOTk2My5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39481404",
+    "format": "2xFile, FLAC"
+   },
+   {
     "titre": "Sistemacity",
     "artiste": "Rose Sobchak & Dead Poo",
     "annee": 2026,
@@ -24439,17 +24492,9 @@
     "image": "https://i.discogs.com/_3Bc4uBtJC_7OcGI0vEwrnVbOFm3DX5pqDPnoWcDN58/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcz/ODM3LTE3OTY3MDQz/MTUtNTE2OS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39273837",
     "format": "3xFile, FLAC"
-   },
-   {
-    "titre": "Fragments Of The Robe",
-    "artiste": "Rose Sobchak",
-    "annee": 2026,
-    "image": "https://i.discogs.com/DdQfPqYFCM7kkXDr1KvLAcdGl4gt_Wwq0zGFCJvNc-k/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcz/ODM0LTE3OTY3MDQz/MTEtMzYxOC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39273834",
-    "format": "5xFile, FLAC, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "ed-banger-records": {
   "recentes": [
@@ -24728,7 +24773,7 @@
     "format": "Acetate, 12\", Sin"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "einmusika-recordings": {
   "recentes": [
@@ -24908,7 +24953,7 @@
     "format": "14xFile, MP3, Album, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "electronic-music-foundation": {
   "recentes": [
@@ -25752,7 +25797,7 @@
     "format": "2x12\", Album, TP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "epic": {
   "recentes": [
@@ -25797,7 +25842,7 @@
     "format": "File, AAC, Single, 256"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "epiteth-rec": {
   "recentes": [
@@ -26297,7 +26342,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "evolution-records": {
   "recentes": [
@@ -27339,7 +27384,7 @@
     "format": "Box, Album, Ltd + 2xCD"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "fayer": {
   "recentes": [
@@ -28072,7 +28117,7 @@
     "format": "Cass, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "flying-rhino-records": {
   "recentes": [
@@ -28122,7 +28167,7 @@
  "foehn-records": {
   "recentes": [
    {
-    "titre": "A Thousand Loops of Samba Graffiti",
+    "titre": "A Thousand Loops Of Samba Graffiti",
     "artiste": "Emak Bakia",
     "annee": 2026,
     "image": "https://i.discogs.com/Mv2M8H-HSINGUktwIOKerv2CzfEcjBV1KK2OJH9dR_g/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTY0/NDkzLTE3OTU3ODUx/NjItMjY2My5qcGVn.jpeg",
@@ -28162,7 +28207,7 @@
     "format": "LP, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "fokuz-recordings": {
   "recentes": [
@@ -28342,7 +28387,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "force-inc-music-works": {
   "recentes": [
@@ -28477,7 +28522,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "forestdelic-records": {
   "recentes": [
@@ -28927,7 +28972,7 @@
     "format": "12\", W/Lbl, Sti"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "freerange": {
   "recentes": [
@@ -29292,7 +29337,7 @@
     "format": "12\", Smplr, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "fsoe-recordings": {
   "recentes": [
@@ -30136,7 +30181,7 @@
     "format": "7\", Single, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "ganja-records": {
   "recentes": [
@@ -30464,7 +30509,7 @@
     "format": "4xFile, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "geometric-lullaby": {
   "recentes": [
@@ -30509,7 +30554,7 @@
     "format": "Cass, Album, Ltd"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "gern-blandsten": {
   "recentes": [
@@ -31166,7 +31211,7 @@
     "format": "LP, Album, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "golden-child-entertainment-ltd": {
   "recentes": [
@@ -31354,9 +31399,9 @@
     "titre": "Tide/Turn",
     "artiste": "Jasmine Myra",
     "annee": 2026,
-    "image": "https://i.discogs.com/XzFs1g2Z4sh6PnZEjZS3_7Gi0GcSV48w81TLQXhpcSE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjM4/ODk5LTE3OTY0NjM5/MzAtOTMzMS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39238899",
-    "format": "12\", EP"
+    "image": null,
+    "url": "https://www.discogs.com/release/39492435",
+    "format": "4xFile, ALAC, EP"
    },
    {
     "titre": "Moments Brighter Than The Sun",
@@ -31391,7 +31436,7 @@
     "format": "LP, Album, Sig"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "good-boy-records": {
   "recentes": [
@@ -31571,7 +31616,7 @@
     "format": "12\", W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "gop-tun": {
   "recentes": [
@@ -31706,7 +31751,7 @@
     "format": "13xFile, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "grand-royal": {
   "recentes": [
@@ -31854,7 +31899,7 @@
     "format": "File, MP3, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "groove-chronicles": {
   "recentes": [
@@ -32259,7 +32304,7 @@
     "format": "2xFile, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hakuna-kulala": {
   "recentes": [
@@ -32304,7 +32349,7 @@
     "format": "13xFile, MP3, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "halcyon": {
   "recentes": [
@@ -32394,7 +32439,7 @@
     "format": "12\", EP, TP, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "handmade-birds": {
   "recentes": [
@@ -32619,7 +32664,7 @@
     "format": "2xFile, FLAC, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hardgroove": {
   "recentes": [
@@ -32844,7 +32889,7 @@
     "format": "12\", MiniAlbum"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "harthouse": {
   "recentes": [
@@ -32979,7 +33024,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "heat-recordings": {
   "recentes": [
@@ -33024,7 +33069,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "heavenly": {
   "recentes": [
@@ -33855,7 +33900,7 @@
     "format": "2xLP, Album, Ltd"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hitnex-trax": {
   "recentes": [
@@ -34035,7 +34080,7 @@
     "format": "LP, Album, TP, Gre"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hom-mega-productions": {
   "recentes": [
@@ -34080,7 +34125,7 @@
     "format": "3xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "home-entertainment": {
   "recentes": [
@@ -34252,7 +34297,7 @@
     "format": "3xFile, FLAC, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hope-recordings": {
   "recentes": [
@@ -34387,7 +34432,7 @@
     "format": "3xLP, Album, Pin"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hot-creations": {
   "recentes": [
@@ -34432,7 +34477,7 @@
     "format": "2xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hot-mix-5-records": {
   "recentes": [
@@ -34793,7 +34838,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "humidex": {
   "recentes": [
@@ -34912,7 +34957,7 @@
     "format": "File, MP3, Single, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "hushush": {
   "recentes": [
@@ -35579,7 +35624,7 @@
     "format": "12\", EP, Tra"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "icon-records": {
   "recentes": [
@@ -35945,7 +35990,7 @@
     "format": "12\", Maxi"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "in-dust-we-trust": {
   "recentes": [
@@ -36299,6 +36344,14 @@
  "infacted-recordings": {
   "recentes": [
    {
+    "titre": "Scheinwelt",
+    "artiste": "Pseudokrupp Project",
+    "annee": 2026,
+    "image": "https://i.discogs.com/6rpswmWZDjajBFqs68blLkqtCL-D1gy8cuuMT_U4LTA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDg4/NzkwLTE3OTc3NjYy/MTctNzIwMC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39488790",
+    "format": "2xFile, FLAC, Single, 24-"
+   },
+   {
     "titre": "Welt:Ende",
     "artiste": "[:S.I.T.D:]*",
     "annee": 2026,
@@ -36329,17 +36382,9 @@
     "image": "https://i.discogs.com/Z5wL1huq8JCFS6BXzup7u4R6wsVmX7UOb20XFAnhCrQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Nzc5/Mzg5LTE3OTI1Mjcx/OTktOTYzMS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38779389",
     "format": "File, WAV, Single"
-   },
-   {
-    "titre": "Wir Hatten Doch Träume",
-    "artiste": "Xotox",
-    "annee": 2026,
-    "image": "https://i.discogs.com/8HVZ3v6DKYy61B6PbdvVreJvF7BkO6tXOdnIzf7Yr0Y/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjU3/MjY4LTE3OTE1MDc4/MzQtMTM1Mi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38657268",
-    "format": "3xFile, FLAC, EP, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "infiltration": {
   "recentes": [
@@ -37068,7 +37113,7 @@
     "format": "File, ALAC, 24 "
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "internal": {
   "recentes": [
@@ -37158,7 +37203,7 @@
     "format": "3xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "international-feel": {
   "recentes": [
@@ -37293,7 +37338,7 @@
     "format": "File, MP3, Single, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "intr-version-records": {
   "recentes": [
@@ -37653,7 +37698,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "island-records": {
   "recentes": [
@@ -37859,7 +37904,7 @@
     "format": "5xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "jack-trax": {
   "recentes": [
@@ -38404,6 +38449,14 @@
  "joe-gibbs-record-globe": {
   "recentes": [
    {
+    "titre": "Su-Su-Pan Rasta / I Am Just A Dread",
+    "artiste": "Naggo Morris / Jacob Miller",
+    "annee": 2026,
+    "image": "https://i.discogs.com/I6H3qcHIcXoOrsLu18RbMPYNOT5yI7SFUNCiJde-wJw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDg4/ODI5LTE3OTc4MDU5/NDAtOTAzNy5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39488829",
+    "format": "10\""
+   },
+   {
     "titre": "Right Fight",
     "artiste": "Dennis Brown",
     "annee": 2025,
@@ -38434,17 +38487,9 @@
     "image": "https://i.discogs.com/m33In0uzThWExS96wYBEvp8RMz81pJB3SzYiQqHzETo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NTky/MjkyLTE1Nzc3NjQw/NzktODkyOC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/14592292",
     "format": "7\""
-   },
-   {
-    "titre": "Praise Him / Babylon Happening",
-    "artiste": "Horace Andy / Jah Mike",
-    "annee": 2019,
-    "image": "https://i.discogs.com/ipf0dK82NPGw2oXflrrhl83o-jP7GLFWhlwsY6HjrhM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNTkz/NzkzLTE1NTcyMjY2/NTEtMzI1Ni5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/13593793",
-    "format": "10\", EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "josie": {
   "recentes": [
@@ -38912,7 +38957,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kalahari-oyster-cult": {
   "news": [
@@ -39018,7 +39063,7 @@
     "format": "18xFile, FLAC, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kalimari-musique": {
   "recentes": [
@@ -39063,7 +39108,7 @@
     "format": "4xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kanibalz-digitalz": {
   "recentes": [
@@ -39243,7 +39288,7 @@
     "format": "CD, Mini, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kaoz-theory": {
   "recentes": [
@@ -39841,10 +39886,18 @@
     "format": "LP, TP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "king-street-sounds": {
   "recentes": [
+   {
+    "titre": "La Montée",
+    "artiste": "Dual Beat, Kieloh, Dexter Troy",
+    "annee": 2025,
+    "image": "https://i.discogs.com/19xfRe6BTuDxSKpg4Yrj_Q3NIWzAT6Eaa5Ak-N_Shuw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTQz/MDMyLTE3OTgyODcy/MTYtNjkwOS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39543032",
+    "format": "3xFile, MP3, Single, 320"
+   },
    {
     "titre": "Live in New York  1975",
     "artiste": "Tower Of Power",
@@ -39876,17 +39929,9 @@
     "image": "https://i.discogs.com/2td06Up4J0WSESfTLOZeKVTryx6AVgW0KsMyXXHVhBM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjQ5/MjQ5LTE3OTE0NDY2/ODItMTA1MC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38649249",
     "format": "19xFile, FLAC, Album"
-   },
-   {
-    "titre": "Right Now",
-    "artiste": "Masaki Morii & Aaron K. Gray",
-    "annee": 2020,
-    "image": "https://i.discogs.com/B9Jw7Y7YNVH0Y4P1H70Nmygr6VXqxnyDszYZqfVVpKw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMzgw/ODE4LTE3MjI1OTE3/OTUtNjc4OS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/31380818",
-    "format": "2xFile, FLAC, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kitsune": {
   "recentes": [
@@ -40021,7 +40066,7 @@
     "format": "12xFile, AAC, Album, 256"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kiwi-rekords": {
   "recentes": [
@@ -40156,7 +40201,7 @@
     "format": "12\", Promo, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "klf-communications": {
   "recentes": [
@@ -40583,7 +40628,7 @@
     "format": "6xFile, AIFF, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kompakt": {
   "recentes": [
@@ -40809,7 +40854,7 @@
     "format": "11xFile, MP3, Album, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "koyote-records": {
   "recentes": [
@@ -41092,7 +41137,7 @@
     "format": "File, MP3, Single, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kupuri-music": {
   "recentes": [
@@ -41137,7 +41182,7 @@
     "format": "4xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "kurate-music": {
   "recentes": [
@@ -41354,7 +41399,7 @@
     "format": "7xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "la-rama-records": {
   "recentes": [
@@ -41412,7 +41457,7 @@
     "format": "Cass, Mixed, Mixtape"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "la-vida": {
   "recentes": [
@@ -41576,7 +41621,7 @@
     "format": "12\", Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "lakeshore-records": {
   "recentes": [
@@ -41666,7 +41711,7 @@
     "format": "3xLP, TP, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "large-music": {
   "recentes": [
@@ -41711,7 +41756,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "late-music": {
   "recentes": [
@@ -41801,7 +41846,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "laton": {
   "recentes": [
@@ -42375,7 +42420,7 @@
     "format": "CDr, Album, Num, Promo, Wat"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "lethal-theory": {
   "recentes": [
@@ -43318,7 +43363,7 @@
     "format": "5xFile, FLAC"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "logic-records": {
   "recentes": [
@@ -43543,7 +43588,7 @@
     "format": "CD, Single, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "lost-children-net-label": {
   "recentes": [
@@ -43769,6 +43814,51 @@
    }
   ],
   "recentesLe": "2026-12-23"
+ },
+ "lovely-music": {
+  "recentes": [
+   {
+    "titre": "Dangerous Women: Early Works 1985-2005",
+    "artiste": "Laetitia Sonami",
+    "annee": 2025,
+    "image": "https://i.discogs.com/EVDWTZDL0vv80IJNNEa8muTxchjFetp1_A8uF3t0wy0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NTM5/OTMxLTE3NTI1MjAy/ODYtNjAwNy5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/34539931",
+    "format": "2xCD"
+   },
+   {
+    "titre": "Foreign Experiences",
+    "artiste": "Robert Ashley",
+    "annee": 2020,
+    "image": "https://i.discogs.com/2u9N-aBJh2MoaeloBe6v2X_8iFTe-GNGtCRpSSvvtPw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3Mzgx/MTA3LTE3Njg5NTk1/NTgtOTcwNC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/17381107",
+    "format": "CD, Album"
+   },
+   {
+    "titre": "Improvement (Don Leaves Linda)",
+    "artiste": "Robert Ashley",
+    "annee": 2019,
+    "image": "https://i.discogs.com/8wguv_OT3_SMCbTCn65spZFc4AfjJE1MIWVW3sfmopg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NDMy/NjYyLTE1NzQ0MzEy/NTAtMTc0OS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/14432662",
+    "format": "2xCD, Album"
+   },
+   {
+    "titre": "Crash",
+    "artiste": "Robert Ashley",
+    "annee": 2016,
+    "image": "https://i.discogs.com/pRpSlsiYdwXq-neXQi09prLRHFSnkcT5lOR4cH0_WY4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NjUx/NDYtMTQ1MjU0Nzk3/NS0yOTQ2LmpwZWc.jpeg",
+    "url": "https://www.discogs.com/release/7965146",
+    "format": "2xCD"
+   },
+   {
+    "titre": "Atalanta (Acts Of God) Volume II",
+    "artiste": "Robert Ashley",
+    "annee": 2010,
+    "image": "https://i.discogs.com/8uwlV7PihEeG6B5JWly2SYUicnoluWYleuJgZTYPBTE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1ODI1/NzItMTI5MTU4ODk2/NS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/2582572",
+    "format": "2xCD"
+   }
+  ],
+  "recentesLe": "2026-12-26"
  },
  "low-down-deep-recordings": {
   "recentes": [
@@ -44128,7 +44218,7 @@
     "format": "2xFile, FLAC, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "lupulo-records": {
   "recentes": [
@@ -44464,7 +44554,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "madorasindahouse": {
   "recentes": [
@@ -46490,7 +46580,7 @@
     "format": "12\", Promo, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "memory-records": {
   "recentes": [
@@ -46728,7 +46818,7 @@
     "format": "5xFile, FLAC, EP, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "metalheadz": {
   "recentes": [
@@ -46908,7 +46998,7 @@
     "format": "LP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "metroplex": {
   "recentes": [
@@ -47297,7 +47387,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "midnight-cult": {
   "recentes": [
@@ -47424,7 +47514,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "mile-end-records": {
   "recentes": [
@@ -47514,7 +47604,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "mille-plateaux": {
   "recentes": [
@@ -47911,7 +48001,7 @@
     "format": "Cass, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "mister-saturday-night-records": {
   "recentes": [
@@ -48014,7 +48104,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "mnrk-music-group": {
   "recentes": [
@@ -48186,7 +48276,7 @@
     "format": "2xFile, MP3, Single, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "moblack-records": {
   "recentes": [
@@ -48321,7 +48411,7 @@
     "format": "7xFile, FLAC, Album, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "modismo": {
   "recentes": [
@@ -48546,7 +48636,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "monkey-dub-recording": {
   "recentes": [
@@ -49251,12 +49341,12 @@
     "titre": "Uncontrollable Thoughts",
     "artiste": "Anushka Chkheidze + Robert Lippok",
     "annee": 2025,
-    "image": "https://i.discogs.com/X7p91RSX2GsN9XS6LI-zggsBwDNTLp_7HaxnrlFD8DA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NjQ5/MTEyLTE3NjMwMTg5/MzUtMzk0NS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/35649112",
-    "format": "CD, Album"
+    "image": "https://i.discogs.com/N55abmfNFsSPV07Y689UIEEca_RTLT2yVPN-Yjufv4A/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTg1/NTY2LTE3NjI0MzUy/MjQtNjA5OC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/35585566",
+    "format": "LP, Album, Yel"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "mosaert": {
   "recentes": [
@@ -49539,7 +49629,7 @@
     "format": "4xFile, FLAC, EP, 24/"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "moveltraxx": {
   "recentes": [
@@ -49875,7 +49965,7 @@
     "format": "12\", Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "multidimensional-music": {
   "recentes": [
@@ -50235,7 +50325,7 @@
     "format": "8xFile, FLAC, 16-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "music-on-vinyl": {
   "recentes": [
@@ -50727,7 +50817,7 @@
     "format": "8xFile, FLAC, Album, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "naafi": {
   "recentes": [
@@ -50817,7 +50907,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "names-you-can-trust": {
   "recentes": [
@@ -50907,10 +50997,26 @@
     "format": "File, WAV, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "napalm-records": {
   "recentes": [
+   {
+    "titre": "The Reckoning",
+    "artiste": "Angelus Apatrida",
+    "annee": 2026,
+    "image": "https://i.discogs.com/zagQNudiA5xwQuKpQcGthokx71cQfQDmwJZuHM3eq38/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTEy/MzIxLTE3OTc5NjUy/NjgtNDAzNi5wbmc.jpeg",
+    "url": "https://www.discogs.com/release/39512321",
+    "format": "12\", EP, Etch, Ltd, Bla"
+   },
+   {
+    "titre": "Evidence Of Immortality",
+    "artiste": "Conan",
+    "annee": 2026,
+    "image": "https://i.discogs.com/R6550LeNYYlEwJx6CJll3chqvBOgrv5vlppfdfAhIis/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDgy/NzEyLTE3OTc3MDQ3/MzktMjU4My5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39482712",
+    "format": "LP + LP, S/Sided, Etch + Album, Ltd, Gre"
+   },
    {
     "titre": "Season Of Bloodshed",
     "artiste": "Æther Realm",
@@ -50934,25 +51040,9 @@
     "image": "https://i.discogs.com/iDUDi3TVx_E0kHdfWqaI7Xl1_-Akpk-1mNYyyE6wJGY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjYx/MTc0LTE3OTcxNjU0/MjAtNDcyNS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39261174",
     "format": "7\", Single, Ltd, Num, Pic"
-   },
-   {
-    "titre": "The Reckoning",
-    "artiste": "Angelus Apatrida",
-    "annee": 2026,
-    "image": "https://i.discogs.com/iPLl32OVcqb8cwvDxd1nrP8e6mzbhpV1RDNOUOyzJgw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTIy/Mjk1LTE3OTU0MjA5/MDQtNjMzNC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39122295",
-    "format": "12\", EP, Etch, Gre"
-   },
-   {
-    "titre": "Teutonic Titans 1976 - 2026",
-    "artiste": "Accept",
-    "annee": 2026,
-    "image": "https://i.discogs.com/WycacqRRp80dFV4E9tvVblpQi3Ob3BayopksCfoIf3s/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzQw/NDE0LTE3ODg1ODMz/NzUtNTY5NS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38340414",
-    "format": "2xCD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "narada": {
   "recentes": [
@@ -51042,7 +51132,7 @@
     "format": "CDr, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "nec-records": {
   "recentes": [
@@ -51256,6 +51346,14 @@
  "nettwerk": {
   "recentes": [
    {
+    "titre": "A Body Of Voices",
+    "artiste": "The Album Leaf",
+    "annee": 2026,
+    "image": "https://i.discogs.com/hN9fmKUdxF0t-j5KVIov1qOkLdkRodwBaQiP4Z3cE-M/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDky/ODk0LTE3OTc3OTUy/MDYtOTg4Ni5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39492894",
+    "format": "11xFile, MP3, Album, 320"
+   },
+   {
     "titre": "On the Quay",
     "artiste": "Sundots",
     "annee": 2026,
@@ -51270,14 +51368,6 @@
     "image": "https://i.discogs.com/8hRPFMcY2aNFLhVCpjES_9haq-7k0H72Y9Cj9YuYf98/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjQ2/MjAxLTE3OTY1MTU1/NTAtODA4Ny5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39246201",
     "format": "CD, Album, Dlx"
-   },
-   {
-    "titre": "A Body Of Voices",
-    "artiste": "The Album Leaf",
-    "annee": 2026,
-    "image": "https://i.discogs.com/z9URmZD8TnUKJFtpRbijR7cGiLOta6FQUw-0os53YEo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjQz/Nzk1LTE3OTY0OTg4/MDUtMzA2OC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39243795",
-    "format": "LP, Album, Vio"
    },
    {
     "titre": "It's Not Real",
@@ -51296,7 +51386,7 @@
     "format": "CDr, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "network-23": {
   "recentes": [
@@ -51730,8 +51820,8 @@
     "titre": "Everybody Dance Now",
     "artiste": "Crazy Frog",
     "annee": 2009,
-    "image": "https://i.discogs.com/Pf7Xbz58ecD4hPpOfMNFQGyNWwgItAImmSVmVXb5T7o/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyODAy/Mjc4LTE1NDIyMzA4/MjUtMzU3Ny5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/12802278",
+    "image": "https://i.discogs.com/BS4imRvuQ7jxrxssmWxUwwgzsUnaZxP_ZNJHxzl5NtM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTM5/NjAzLTE3OTgyMTQw/NjktNzg2Mi5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39539603",
     "format": "CD, Album"
    },
    {
@@ -51751,7 +51841,7 @@
     "format": "CDr, Maxi, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "nexus-media": {
   "recentes": [
@@ -51886,7 +51976,7 @@
     "format": "4xFile, FLAC, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "night-mode": {
   "recentes": [
@@ -52437,7 +52527,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "noise-poison-records": {
   "recentes": [
@@ -52527,7 +52617,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "noisemaker": {
   "recentes": [
@@ -53313,7 +53403,7 @@
     "format": "File, MP3, Single, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "nukleuz": {
   "recentes": [
@@ -54067,7 +54157,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "ophelia": {
   "recentes": [
@@ -54337,7 +54427,7 @@
     "format": "Cass"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "orange-mountain-music": {
   "recentes": [
@@ -55282,7 +55372,7 @@
     "format": "12\", S/Sided, Ltd, Cle"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "p572": {
   "recentes": [
@@ -55462,7 +55552,7 @@
     "format": "File, AAC, Single, VBR"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "pan": {
   "recentes": [
@@ -55732,7 +55822,7 @@
     "format": "7\", Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "parkwood-entertainment": {
   "recentes": [
@@ -56536,7 +56626,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "perc-trax": {
   "recentes": [
@@ -56626,7 +56716,7 @@
     "format": "2xFile, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "perfecto": {
   "recentes": [
@@ -57351,7 +57441,7 @@
     "format": "12\", Promo, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "planet-dog": {
   "recentes": [
@@ -57441,7 +57531,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "planet-mu": {
   "recentes": [
@@ -57597,7 +57687,7 @@
     "format": "3xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "playaz-recordings": {
   "recentes": [
@@ -57642,7 +57732,7 @@
     "format": "4xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "playground-records": {
   "recentes": [
@@ -57888,7 +57978,7 @@
     "format": "CDr, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "plus100-records": {
   "recentes": [
@@ -58023,7 +58113,7 @@
     "format": "5xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "pod": {
   "recentes": [
@@ -58843,7 +58933,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "power-of-voice-communications": {
   "recentes": [
@@ -58978,7 +59068,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "press-play-recordings": {
   "recentes": [
@@ -59335,7 +59425,7 @@
     "format": "12\", EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "private-music": {
   "recentes": [
@@ -59515,7 +59605,7 @@
     "format": "Cass, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "productions-supermusique": {
   "recentes": [
@@ -59888,7 +59978,7 @@
     "format": "File, FLAC, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "psychik-genocide": {
   "recentes": [
@@ -60743,7 +60833,7 @@
     "format": "12\", EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "ram-records": {
   "recentes": [
@@ -61746,7 +61836,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "red-delicious-records": {
   "recentes": [
@@ -62648,7 +62738,7 @@
     "format": "7\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "revealed-recordings": {
   "recentes": [
@@ -62738,7 +62828,7 @@
     "format": "12\", Maxi"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "rham": {
   "recentes": [
@@ -63386,7 +63476,7 @@
     "format": "11xFile, FLAC, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "rosso-corsa-records": {
   "recentes": [
@@ -64016,7 +64106,7 @@
     "format": "2xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "rupture-london": {
   "recentes": [
@@ -64307,7 +64397,7 @@
     "format": "File, WAV, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "safe-trip": {
   "recentes": [
@@ -64397,7 +64487,7 @@
     "format": "LP, Album, Ltd, Pur"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "sam-records": {
   "recentes": [
@@ -64577,7 +64667,7 @@
     "format": "6xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "sangoma-records": {
   "recentes": [
@@ -65069,7 +65159,7 @@
     "format": "7\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "science": {
   "recentes": [
@@ -65331,7 +65421,7 @@
     "format": "4xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "second-state": {
   "recentes": [
@@ -65511,7 +65601,7 @@
     "format": "11xFile, FLAC, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "semantica-records": {
   "recentes": [
@@ -65736,7 +65826,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "seven-villas": {
   "recentes": [
@@ -66276,7 +66366,7 @@
     "format": "3xFile, WAV"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "siamese": {
   "recentes": [
@@ -66440,7 +66530,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "silent-season": {
   "recentes": [
@@ -67054,7 +67144,7 @@
     "format": "4xFile, FLAC"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "slugz-music": {
   "recentes": [
@@ -67128,7 +67218,7 @@
     "format": "12\", Ltd, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "smallville-records": {
   "recentes": [
@@ -67366,7 +67456,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "smugglers-way": {
   "recentes": [
@@ -67612,7 +67702,7 @@
     "format": "LP, Album, Two"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "soleilmoon-recordings": {
   "recentes": [
@@ -68300,7 +68390,7 @@
     "format": "CD, Mixed"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "sound-of-scandinavia": {
   "recentes": [
@@ -68660,7 +68750,7 @@
     "format": "4xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "source-direct-recordings": {
   "recentes": [
@@ -69050,7 +69140,7 @@
     "format": "2xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "speedsadd": {
   "recentes": [
@@ -69124,7 +69214,7 @@
     "format": "2xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "spinnin-deep": {
   "recentes": [
@@ -69214,7 +69304,7 @@
     "format": "File, FLAC, Single, 24-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "spinnin-remixes": {
   "recentes": [
@@ -70328,7 +70418,7 @@
     "format": "12\", W/Lbl, Sta"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "stockhausen-verlag": {
   "recentes": [
@@ -70643,7 +70733,7 @@
     "format": "2xCDr, Promo, Smplr"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "streetwise": {
   "recentes": [
@@ -70947,7 +71037,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "sub-pop": {
   "recentes": [
@@ -71712,7 +71802,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "sudbeat": {
   "recentes": [
@@ -72781,7 +72871,7 @@
     "format": "LP, S/Sided, Etch, Ltd, Cle"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "take-me-to-the-hospital": {
   "recentes": [
@@ -72884,7 +72974,7 @@
     "format": "10\", Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tantrumm-records": {
   "recentes": [
@@ -72974,7 +73064,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "target-records": {
   "recentes": [
@@ -73241,7 +73331,7 @@
     "format": "File, FLAC"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tech-itch-recordings": {
   "recentes": [
@@ -73331,7 +73421,7 @@
     "format": "File, WAV, Single"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "technicolour": {
   "recentes": [
@@ -74154,7 +74244,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "the-books-of-bokonon": {
   "recentes": [
@@ -74212,7 +74302,7 @@
     "format": "12\", EP, TP, W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "the-null-corporation": {
   "recentes": [
@@ -74384,7 +74474,7 @@
     "format": "12\", W/Lbl"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "theracords": {
   "recentes": [
@@ -75149,7 +75239,7 @@
     "format": "12\", EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tip-records": {
   "recentes": [
@@ -75239,7 +75329,7 @@
     "format": "2xLP, Album, MP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "titanic-records": {
   "recentes": [
@@ -75284,7 +75374,7 @@
     "format": "2xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tk-records": {
   "recentes": [
@@ -75432,7 +75522,7 @@
     "format": "4xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tomlab": {
   "recentes": [
@@ -75522,7 +75612,7 @@
     "format": "7\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tone-casualties": {
   "recentes": [
@@ -75572,6 +75662,30 @@
  "toolroom-records": {
   "recentes": [
    {
+    "titre": "Anything And Everything (Haskell Remix)",
+    "artiste": "CASSIMM",
+    "annee": 2026,
+    "image": "https://i.discogs.com/xm7BETYNZcNVIDxxs-Pj1_bxmosF4Ibz_hm-iw866mc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTIx/MTM1LTE3OTgwMzY5/OTAtMjI1MS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39521135",
+    "format": "File, MP3, 320"
+   },
+   {
+    "titre": "Got This",
+    "artiste": "Who Is Mary Smith?, Otto Knows, Deniz Koyu",
+    "annee": 2026,
+    "image": "https://i.discogs.com/hqdG_VYXxd6K3yBND0pO3bQyICti32ghtjeqQ_-7-js/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTIx/MDk5LTE3OTgwMzY3/NjQtMTEzNi5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39521099",
+    "format": "File, MP3, 320"
+   },
+   {
+    "titre": "Believe",
+    "artiste": "Draxx (ITA)*, Nick Francis",
+    "annee": 2026,
+    "image": "https://i.discogs.com/decomSArH89VlykVs3ZGt4pvBtq-qRxruyG448EA0to/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTIx/MDcyLTE3OTgwMzY2/NjMtMzk1NC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39521072",
+    "format": "File, MP3, 320"
+   },
+   {
     "titre": "Yebisah",
     "artiste": "Mark Knight",
     "annee": 2026,
@@ -75586,33 +75700,9 @@
     "image": "https://i.discogs.com/A_GssHYFC4EuwmUVlVb_ojmy59acNpoAxHciuayy6p0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjIx/MDIyLTE3OTcyNzM3/MTMtNTIzMC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39221022",
     "format": "12\", EP"
-   },
-   {
-    "titre": "Get Some Lovin'",
-    "artiste": "Alaia & Gallo",
-    "annee": 2026,
-    "image": "https://i.discogs.com/HMR8b43V07pHWTN_dz1-3OweoyArb2qBZB2D6GicSmw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTA3/OTU4LTE3OTUyODQ2/ODQtNzUwNC5wbmc.jpeg",
-    "url": "https://www.discogs.com/release/39107958",
-    "format": "File, MP3, 320"
-   },
-   {
-    "titre": "Say What?",
-    "artiste": "Essel, Shera",
-    "annee": 2026,
-    "image": "https://i.discogs.com/ShiPDE3zHDKZxMP3tuJHOyrdQ7U3qmxxPVFSWvr_hR8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTA3/OTAxLTE3OTUyODQ0/MTYtMTQ3My5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39107901",
-    "format": "File, MP3, 320"
-   },
-   {
-    "titre": "Feelings",
-    "artiste": "Junior Jack, Mark Knight, James Hurr",
-    "annee": 2026,
-    "image": "https://i.discogs.com/OYmxDZdAMz934QoP_Qox7C1Uux8y5YNhEySXzoTpUe0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTA3/ODM1LTE3OTUyODM5/NTEtMzMyNy5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39107835",
-    "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "top-dawg-entertainment": {
   "recentes": [
@@ -76406,7 +76496,7 @@
     "format": "4xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tratratrax": {
   "recentes": [
@@ -76938,7 +77028,7 @@
     "format": "3xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tripoli-trax": {
   "recentes": [
@@ -77073,7 +77163,7 @@
     "format": "File, MP3, vbr"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "tru-thoughts": {
   "recentes": [
@@ -77573,6 +77663,14 @@
  "twisted-records": {
   "recentes": [
    {
+    "titre": "Get Your Hands Off My Man (Fire Island Remixes)",
+    "artiste": "Junior Vasquez",
+    "annee": 2011,
+    "image": "https://i.discogs.com/HW58w9wVCv7lK7Zm8KVle2Ji1dfxzbwc1NsoB_MYxrI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgxMTk3/NzQtMTQ1NTQ5ODQ3/NC01MDQ2LmpwZWc.jpeg",
+    "url": "https://www.discogs.com/release/8119774",
+    "format": "3xFile, WAV"
+   },
+   {
     "titre": "Bottom Heavy 2008",
     "artiste": "Danny Tenaglia",
     "annee": 2008,
@@ -77603,17 +77701,9 @@
     "image": "https://i.discogs.com/CR4dPLkSzK5ILW6sISh3xv1Ou0PE8c9hetRw8mK23UI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4MDA4/OS0xNDExNjU1OTkz/LTYyNjYuanBlZw.jpeg",
     "url": "https://www.discogs.com/release/780089",
     "format": "12\""
-   },
-   {
-    "titre": "Hot Flash",
-    "artiste": "Lorant*",
-    "annee": 2006,
-    "image": "https://i.discogs.com/xZEB3ueuyH88jLrIf5p9ofW7xajfbD2KUTIRcBdfeTI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcxOTM5/MC0xMTUxNjU3NDE3/LmpwZWc.jpeg",
-    "url": "https://www.discogs.com/release/719390",
-    "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "u-can-t-stop-the-rave-records": {
   "recentes": [
@@ -77830,7 +77920,7 @@
     "format": "CD, Maxi, Promo"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "ultra-music": {
   "recentes": [
@@ -78055,7 +78145,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "umor-rex": {
   "recentes": [
@@ -78145,7 +78235,7 @@
     "format": "4xFile, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "underground": {
   "recentes": [
@@ -78498,7 +78588,7 @@
     "format": "8xCass, Mixed"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "unity-promotions": {
   "recentes": [
@@ -78527,7 +78617,7 @@
     "format": "12\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "universal-music": {
   "recentes": [
@@ -79102,7 +79192,7 @@
     "format": "7\""
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "urban": {
   "recentes": [
@@ -79237,7 +79327,7 @@
     "format": "12\", EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "uxmal-records": {
   "recentes": [
@@ -79578,6 +79668,14 @@
  "vega-records": {
   "recentes": [
    {
+    "titre": "This Is The Time Of Year / It Won't Be The Same Without You",
+    "artiste": "2SoulFusion* Presents Ascension Featuring Rahsaan Patterson, Ada Dyer, Cindy Mizelle, Audrey Wheeler, Martha Redbone / Elements Of Life Featuring Rahsaan Patterson",
+    "annee": 2026,
+    "image": "https://i.discogs.com/9bjsPHUrtiyDC33OUZwdnY9BM3BbGBI7c4usBcfa4wA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTI5/NTQ0LTE3OTgxMTI0/NTQtMzM4Mi5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39529544",
+    "format": "9xFile, MP3, Single, 320"
+   },
+   {
     "titre": "Giant Steps (Louie Vega's Gary Bartz Vibration Mix)",
     "artiste": "Elements Of Life Featuring Ivan Renta & Axel Tosca",
     "annee": 2026,
@@ -79608,17 +79706,9 @@
     "image": "https://i.discogs.com/T0EcvONCIjmywk7GSP2LnMGy24e-fv4AHmTH661F2iA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODIz/NjA2LTE3OTUyMzcx/MzgtNTc1Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38823606",
     "format": "5x12\", Smplr"
-   },
-   {
-    "titre": "Shout!",
-    "artiste": "2SoulFusion* Presents Ascension Featuring Dames Brown & Dawn Tallman",
-    "annee": 2026,
-    "image": "https://i.discogs.com/5y_2FAiw9GAefn_Llj_iPqhtwuD1j38OrYleKiSvd4s/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Nzky/NDI0LTE3OTI5NDU2/ODUtODQzOC5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38792424",
-    "format": "12\", Tra"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "velvet-inc": {
   "recentes": [
@@ -79663,7 +79753,7 @@
     "format": "2xLP, TP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "verdicchio-music-publishing": {
   "recentes": [
@@ -79753,7 +79843,7 @@
     "format": "File, MP3, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "versatile-records": {
   "recentes": [
@@ -80049,7 +80139,7 @@
     "format": "12\", EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "vinyl-on-demand": {
   "recentes": [
@@ -80242,7 +80332,7 @@
     "format": "12\", TP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "visage-musique": {
   "recentes": [
@@ -80287,7 +80377,7 @@
     "format": "12\", Ltd, Cle"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "vision-recordings": {
   "recentes": [
@@ -80571,14 +80661,6 @@
  "vp-records": {
   "recentes": [
    {
-    "titre": "Lottery 4.0",
-    "artiste": "Shaggy Feat. Jeremih, Rick Ross, Skillibeng",
-    "annee": 2026,
-    "image": "https://i.discogs.com/C-vknABbN1-DtHeIvt03pxvwenNA0TPUZzLSsMnc9GA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDY4/NTczLTE3OTc1OTM3/NDMtMTc0MS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39468573",
-    "format": "2xFile, FLAC, Single, 24-"
-   },
-   {
     "titre": "Stand On Business",
     "artiste": "Sean Paul",
     "annee": 2026,
@@ -80609,9 +80691,17 @@
     "image": "https://i.discogs.com/N5CONiYPvucx7tO4cszAqP9rAiANdoPz1X_0uTtn0Mc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MTYz/MzE1LTE3ODY4ODcx/ODYtNDQ0MS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38163315",
     "format": "8xFile, FLAC, 24-"
+   },
+   {
+    "titre": "Torch Of Freedom",
+    "artiste": "Keith Hudson",
+    "annee": 2026,
+    "image": "https://i.discogs.com/6RGCoaXNMIp5npAUc6PT6rSFH4trnjNj2-hP-eg5kpw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MTA1/MzQ5LTE3ODYzMTky/ODYtMjYyNC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/38105349",
+    "format": "2xLP, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "vrstl-records": {
   "recentes": [
@@ -80656,7 +80746,7 @@
     "format": "6xFile, FLAC"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "vulture-music": {
   "recentes": [
@@ -80950,7 +81040,7 @@
     "format": "7xFile, FLAC, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "warner-bros-records": {
   "recentes": [
@@ -81603,7 +81693,7 @@
     "format": "CD"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "west-end-records": {
   "recentes": [
@@ -82050,7 +82140,7 @@
     "format": "3xFile, MP3, EP, 320"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "wildstar-records": {
   "recentes": [
@@ -82317,7 +82407,7 @@
     "format": "LP, Album, Ltd"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "wrap-records": {
   "recentes": [
@@ -82407,7 +82497,7 @@
     "format": "2xFile, FLAC, 16-"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "x-kalay": {
   "recentes": [
@@ -82752,7 +82842,7 @@
     "format": "Cass, Mixed, Mixtape, Promo, C90"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "yard-music": {
   "recentes": [
@@ -82802,6 +82892,14 @@
  "year0001": {
   "recentes": [
    {
+    "titre": "Emerald City / Fantastique Voyage Remixes",
+    "artiste": "NGHTCRWLR",
+    "annee": 2026,
+    "image": "https://i.discogs.com/RUGCfJiTt5V9YXLMg-5i1yqsSrd4LhfLeWKPdn1RhX4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDg4/ODIzLTE3OTc3NjY0/NTMtNzQ2OS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39488823",
+    "format": "2xFile, FLAC, 24-"
+   },
+   {
     "titre": "Illegal Hit (Out Of Bounds) Collaborations",
     "artiste": "Yttling Jazz",
     "annee": 2026,
@@ -82832,17 +82930,9 @@
     "image": "https://i.discogs.com/kmWWFeDz-qGxrPUvIgYc-jGO-opbF41sv9mZlp5Hrkg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NDA3/ODYzLTE3ODkyMDEz/ODAtMjgxNy5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38407863",
     "format": "17xFile, MP3, Album, 320"
-   },
-   {
-    "titre": "Limbo",
-    "artiste": "Namasenda",
-    "annee": 2026,
-    "image": "https://i.discogs.com/dR8tsAsxyPxUChangh24rF7huX6E_tCx0XxdaD8DON8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3Mjkw/NDI2LTE3NzgzMDA1/MjAtNzI0MC5wbmc.jpeg",
-    "url": "https://www.discogs.com/release/37290426",
-    "format": "LP, Album, Cle"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "yellow-dog-records": {
   "recentes": [
@@ -83035,7 +83125,7 @@
     "format": "2x12\", Album, Ltd, Cre"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "yoshitoshi-recordings": {
   "recentes": [
@@ -83080,7 +83170,7 @@
     "format": "3xFile, WAV, EP"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "young-turks": {
   "recentes": [
@@ -83609,7 +83699,7 @@
     "format": "CD, Album"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
  },
  "ztt": {
   "recentes": [
@@ -83640,16 +83730,8 @@
   ],
   "recentesLe": "2026-12-24"
  },
- "zyx-records": {
+ "zyx-music": {
   "recentes": [
-   {
-    "titre": "Best Of Volume 6",
-    "artiste": "Technobase.Fm",
-    "annee": 2026,
-    "image": "https://i.discogs.com/33DtFPf6w8gLvKuT9DkkwX_eHPSiQ1312FXrQ1Pt5xg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDc3/Mzc1LTE3OTc2NzM1/MjQtNDEzOS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/39477375",
-    "format": "LP"
-   },
    {
     "titre": "Urban Skies",
     "artiste": "Kebu",
@@ -83667,7 +83749,28 @@
     "format": "LP, Ltd, Whi + CD, Ltd"
    }
   ],
-  "recentesLe": "2026-12-19"
+  "recentesLe": "2026-12-26"
+ },
+ "zyx-records": {
+  "recentes": [
+   {
+    "titre": "Urban Skies",
+    "artiste": "Kebu",
+    "annee": 2026,
+    "image": "https://i.discogs.com/EpXYOOdHDSroK0pQnrc0r9l8mjOkzFkjR7M7H1pw3yk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NzA5/ODk4LTE3ODIzMTk2/OTMtNDIwNS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/37709898",
+    "format": "2xLP, Album, TP"
+   },
+   {
+    "titre": "World Of Trance 02 (Limited Vinyl Edition)",
+    "artiste": "Talla 2XLC",
+    "annee": 2026,
+    "image": "https://i.discogs.com/x2MSE6qVfNELPiABX4gvhSr1EVVC1wngBin6wbqwO0I/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2MTU3/MjEzLTE3Njg1NzI4/ODgtNDg0NS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/36157213",
+    "format": "LP, Ltd, Whi + CD, Ltd"
+   }
+  ],
+  "recentesLe": "2026-12-26"
  },
  "zzk-records": {
   "recentes": [
