@@ -60,7 +60,6 @@
     "completer:villes-labels": "tsx --env-file-if-exists=.env scripts/completer-villes-labels.ts",
     "moissonner:actu-labels": "tsx --env-file-if-exists=.env scripts/moissonner-actu-labels.ts",
     "moissonner:instagram": "tsx scripts/moissonner-instagram.ts",
-    "moissonner:emplois": "tsx scripts/moissonner-emplois.ts",
     "moissonner:lieux": "tsx scripts/moissonner-lieux.ts",
     "ingerer:eventbrite": "tsx scripts/ingerer-eventbrite.ts",
     "ingerer:lepointdevente": "tsx scripts/ingerer-lepointdevente.ts",

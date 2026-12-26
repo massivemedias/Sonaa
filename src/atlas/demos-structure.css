@@ -1,6 +1,8 @@
-/* LA SECTION EMPLOIS. Une liste sous des filets, des onglets et des filtres
-   soulignes, sans boite, sans pilule, sans bordure collee a un seul bord
-   (DESIGN.md section 10). Les champs viennent de annoncer.css. */
+/* LA CHARPENTE DES DEMOS ET DU RADAR : une liste sous des filets, des onglets
+   et des filtres soulignes, sans boite, sans pilule, sans bordure collee a un
+   seul bord (DESIGN.md section 10). Les champs viennent de annoncer.css. Elle a
+   ete ecrite pour les emplois, partis du site le 26 decembre 2026 (ADR-139) :
+   d'ou son prefixe. */
 
 .em-onglets {
   display: flex;
@@ -170,41 +172,11 @@
 .em-etat {
   color: var(--accent-jaune);
 }
-.em-accroche {
-  margin: 0;
-  color: var(--ink-primary);
-}
 .em-texte {
   max-width: 72ch;
   margin: 0;
   color: var(--ink-primary);
   white-space: pre-line;
-}
-.em-texte-court {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  color: var(--ink-secondary);
-}
-.em-details {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-8);
-  margin: 0;
-}
-.em-details dt {
-  color: var(--ink-secondary);
-  font-size: 0.75rem;
-}
-.em-details dd {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-.em-url {
-  color: var(--ink-primary);
-  overflow-wrap: anywhere;
 }
 .em-contact {
   margin: 0;
@@ -249,19 +221,6 @@
 }
 
 /* ═══ LES FORMULAIRES ═══ */
-.emplois .an-champ select {
-  padding: var(--espace-8) 0;
-  border: 0;
-  border-bottom: 1px solid var(--filet-fort);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink-primary);
-  font: inherit;
-  font-size: 1rem;
-}
-.emplois .an-champ select option {
-  background: var(--fond, #000);
-}
 .em-groupe {
   margin: 0;
   padding: 0;
@@ -271,26 +230,8 @@
   margin-bottom: var(--espace-8);
   padding: 0;
 }
-.em-metiers {
-  display: grid;
-  grid-template-columns: minmax(9rem, 14rem) 1fr;
-  gap: var(--espace-4) var(--espace-16);
-  align-items: baseline;
-  margin-top: var(--espace-8);
-  padding-top: var(--espace-8);
-  border-top: 1px solid var(--filet);
-}
-.em-metiers-titre {
-  color: var(--ink-secondary);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 @media (max-width: 640px) {
-  .em-metiers {
-    grid-template-columns: 1fr;
   }
-}
 .em-miennes {
   margin-top: var(--espace-32);
 }
@@ -299,7 +240,7 @@
   font-size: 1rem;
 }
 
-/* LES DEUX PORTES : publier une offre, deposer son CV. */
+/* LES PORTES : des liens cote a cote. */
 .em-portes {
   display: flex;
   flex-wrap: wrap;

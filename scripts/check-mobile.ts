@@ -57,7 +57,7 @@ const CIBLE_MIN = 44;
    ancre. L'accueil est a la racine depuis le 8 octobre 2026, le calendrier
    a sa propre ancre. */
 const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
-  { nom: 'accueil', chemin: '/', attend: '.ac-titre' },
+  { nom: 'accueil', chemin: '/', attend: '.ac-portes' },
   { nom: 'calendrier', chemin: '/#/calendrier', attend: '.hero-titre' },
   { nom: 'styles', chemin: '/styles/', attend: '.pv-tuile' },
   { nom: 'genre', chemin: '/styles/techno/dub-techno/', attend: '.pv-fiche' },

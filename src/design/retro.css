@@ -511,14 +511,14 @@
     display: none;
   }
 }
-@media (min-width: 900px) and (max-width: 999px) {
+@media (min-width: 900px) and (max-width: 1079px) {
   :root[data-theme='retro'] body .sitenav-lien {
-    padding: 0 5px;
+    padding: 0 4px;
     font-size: 0.8rem;
   }
   :root[data-theme='retro'] body .sitenav-lien::after {
-    right: 5px;
-    left: 5px;
+    right: 4px;
+    left: 4px;
   }
 }
 :root[data-theme='retro'] .authb .authb-bouton:not([data-open='1']) {
@@ -560,19 +560,6 @@
 :root[data-theme='retro'] .ac {
   --ac-grand-titre: clamp(1.9rem, 3.8vw, 3rem);
 }
-:root[data-theme='retro'] .ac-titre {
-  font-size: clamp(2.6rem, min(8.9vw, 11.9vh), 8.6rem);
-}
-:root[data-theme='retro'] body .ac-titre,
-:root[data-theme='retro'] body .ac-titre * {
-  line-height: 1;
-  letter-spacing: -0.015em;
-}
-:root[data-theme='retro'] .ac-ligne {
-  /* l'accent de « où » et la virgule restent dans la fenetre de leur ligne */
-  padding: 0.14em 0.04em 0.24em 0;
-  margin: -0.14em 0 -0.24em;
-}
 :root[data-theme='retro'] .ac-hero {
   min-height: auto;
   padding-bottom: 0;
@@ -605,11 +592,11 @@
   position: static;
   animation: none;
 }
-:root[data-theme='retro'] :is(.ac-chapeau, .stu-tete) {
+:root[data-theme='retro'] .stu-tete {
   /* jamais contre le ruban qui monte a droite, et qui s'epaissit sur un ecran
      haut */
   --gauche: max(0px, (100vw - var(--largeur-page)) / 2);
-  max-width: min(var(--large, 34rem), calc(100vw - var(--gauche) - var(--ruban-bord) - 7 * var(--bande) - 2.4 * var(--marge-page)));
+  max-width: min(47rem, calc(100vw - var(--gauche) - var(--ruban-bord) - 7 * var(--bande) - 2.4 * var(--marge-page)));
 }
 :root[data-theme='retro'] :is(.ac-portes, .stu-familles) {
   display: block;
@@ -723,7 +710,7 @@
     font-size: calc(100cqw / var(--ts-l-retro));
   }
 }
-:root[data-theme='retro'] :is(.as-scene, .stu-fin) {
+:root[data-theme='retro'] .stu-fin {
   --rb: clamp(14px, 2.1vw, 34px);
   /* la place du ruban sous ce qu'il porte, et celle de ses deux virages */
   padding-bottom: calc(7 * var(--rb) + var(--espace-48));
@@ -731,6 +718,27 @@
 }
 :root[data-theme='retro'] :is(.as-tete, .stu-fin .stu-tete) {
   max-width: min(47rem, 62%);
+}
+/* Dans l'annonce, ses bandes portent les familles de plugins : elles sont a la
+   hauteur des noms, et la montee est au ras de la fenetre qui la cache. */
+:root[data-theme='retro'] .as-scene {
+  --rb: clamp(42px, 4.3vw, 54px);
+  --rx: calc(max(0px, (100% - var(--largeur-page)) / 2) + var(--marge-page));
+  --bande: var(--rb);
+  padding-bottom: 0;
+}
+:root[data-theme='retro'] .as-scene .stu-famille::before {
+  content: none;
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  /* neuf noms tiennent avant le virage, ici aussi */
+  :root[data-theme='retro'] .as-scene .stu-famille-nom {
+    flex-basis: 122px;
+    font-size: 1.25rem;
+  }
+  :root[data-theme='retro'] .as-scene .stu-nom {
+    font-size: 1rem;
+  }
 }
 :root[data-theme='retro'] .as-onglets {
   gap: 4px;
@@ -751,7 +759,6 @@
   --stu-nuit: var(--st-fenetre);
 }
 :root[data-theme='retro'] .stu-ouverture {
-  --large: 47rem;
   padding-bottom: 0;
 }
 :root[data-theme='retro'] .stu-nom {
@@ -1165,12 +1172,6 @@
   :root[data-theme='retro'] :is(.ac-hero, .stu-ouverture) {
     --bande: 56px;
   }
-  :root[data-theme='retro'] .ac-titre {
-    font-size: clamp(2.9rem, 14.4vw, 6.75rem);
-  }
-  :root[data-theme='retro'] .ac-chapeau {
-    max-width: 34rem;
-  }
   :root[data-theme='retro'] .ac-porte-lien {
     justify-content: space-between;
     gap: var(--espace-16);
@@ -1214,6 +1215,10 @@
      fenetre */
   :root[data-theme='retro'] .ruban > i::before {
     content: none;
+  }
+  /* les familles portent deja leur couleur, d'un bord a l'autre */
+  :root[data-theme='retro'] .as-scene .ruban {
+    display: none;
   }
   :root[data-theme='retro'] .as-legende {
     margin: 0;

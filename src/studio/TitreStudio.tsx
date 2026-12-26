@@ -5,7 +5,10 @@
  * chaque theme le 25 decembre 2026 (sombre, puis Retro). La taille s'en deduit
  * en CSS, sans rien mesurer a l'ecran : le titre est juste des la premiere
  * peinture. Changer un de ces mots demande de le remesurer, au corps du
- * telephone, ou la police est un rien plus large. */
+ * telephone, ou la police est un rien plus large.
+ *
+ * LA DATE ET LE PRIX sont de Mika, le 26 decembre 2026 : « release le 1er
+ * janvier, gratuitement, version beta ». */
 
 import type { CSSProperties } from 'react';
 import { langue } from '../langue/langue.ts';
@@ -24,12 +27,12 @@ interface Etat {
 const NOM: Largeurs = [6.92, 7.04];
 const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   bientot: {
-    fr: { ligne: [15.68, 19.85], morceaux: [['Bientôt disponible', [7.41, 9.39]], ['sur Mac et Windows', [8.11, 10.21]]] },
-    en: { ligne: [14.02, 17.26], morceaux: [['Coming soon', [5.44, 6.53]], ['to Mac and Windows', [8.42, 10.49]]] },
+    fr: { ligne: [19.1, 24.1], morceaux: [['Bêta gratuite le 1er janvier', [10.88, 13.68]], ['sur Mac et Windows', [8.14, 10.21]]] },
+    en: { ligne: [17.96, 22.78], morceaux: [['Free beta on January 1', [8.92, 11.6]], ['for Mac and Windows', [8.95, 10.96]]] },
   },
   sorti: {
-    fr: { ligne: [7.68, 9.67], morceaux: [['Disponible sur Mac', [7.68, 9.67]]] },
-    en: { ligne: [7.18, 8.82], morceaux: [['Available for Mac', [7.18, 8.82]]] },
+    fr: { ligne: [8.76, 10.9], morceaux: [['Bêta gratuite sur Mac', [8.76, 10.9]]] },
+    en: { ligne: [7.15, 8.73], morceaux: [['Free beta for Mac', [7.15, 8.73]]] },
   },
 };
 

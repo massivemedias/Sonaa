@@ -1,7 +1,7 @@
 /* LES LIBELLES DE LA PAGE SONAA STUDIO, en francais et en anglais.
  *
  * Ils entrent dans le dictionnaire de langue.ts par une seule cle,
- * `studioPage`, comme les demos et les emplois. Voir
+ * `studioPage`, comme les demos. Voir
  * docs/adr/ADR-136-page-sonaa-studio.md.
  *
  * CHAQUE CHIFFRE VIENT DU LOGICIEL : les plugins de son navigateur, les sons
@@ -16,9 +16,9 @@ interface Chapitre {
 }
 
 export interface TexteStudioPage {
-  readonly onglet: string;
   readonly phrase: string;
-  readonly voirPage: string;
+  /** La premiere ligne de son sous-menu. */
+  readonly menuTout: string;
   readonly programme: string;
   readonly familles: Record<FamilleStudio, string>;
   readonly rangee: string;
@@ -35,11 +35,10 @@ export interface TexteStudioPage {
 }
 
 export const STUDIO_PAGE_FR: TexteStudioPage = {
-  onglet: 'Sonaa Studio, bientôt disponible sur Mac et Windows',
   phrase:
     'Un studio de musique électronique dans une seule fenêtre\u00a0: 45 instruments et effets faits maison, ' +
     'des clips pour chaque style de l’atlas, et de la place pour vos plugins.',
-  voirPage: 'Voir tous les plugins',
+  menuTout: 'Les 45 plugins',
   programme: 'Les 45 plugins de Sonaa Studio',
   familles: {
     synthes: 'Synthés',
@@ -143,11 +142,10 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
 };
 
 export const STUDIO_PAGE_EN: TexteStudioPage = {
-  onglet: 'Sonaa Studio, coming soon to Mac and Windows',
   phrase:
     'An electronic music studio in a single window: 45 instruments and effects of our own, ' +
     'clips for every style in the atlas, and room for your plugins.',
-  voirPage: 'See all the plugins',
+  menuTout: 'All 45 plugins',
   programme: 'The 45 Sonaa Studio plugins',
   familles: {
     synthes: 'Synths',

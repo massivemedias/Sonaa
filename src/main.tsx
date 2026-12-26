@@ -82,10 +82,6 @@ const BilletteriePage = lazy(() =>
 const AnnoncerPage = lazy(() =>
   import('./atlas/AnnoncerPage.tsx').then((module) => ({ default: module.AnnoncerPage }))
 );
-/* LES EMPLOIS (ADR-130) : offres des salles et banque de profils. */
-const EmploisPage = lazy(() =>
-  import('./atlas/EmploisPage.tsx').then((module) => ({ default: module.EmploisPage }))
-);
 /* SONAA STUDIO (ADR-136) : le logiciel et ses quarante-cinq plugins. */
 const StudioPage = lazy(() =>
   import('./studio/StudioPage.tsx').then((module) => ({ default: module.StudioPage }))
@@ -217,7 +213,7 @@ if (!rootElement) {
   throw new Error('Élément racine introuvable.');
 }
 
-type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'emplois' | 'studio';
+type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'studio';
 
 const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/index')) return 'index';
@@ -237,7 +233,9 @@ const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/admin')) return 'admin';
   if (window.location.hash.startsWith('#/annoncer')) return 'annoncer';
   if (/^#\/(billets?|organisateur|porte)\b/.test(window.location.hash)) return 'billetterie';
-  if (window.location.hash.startsWith('#/emplois')) return 'emplois';
+  /* LES EMPLOIS ONT QUITTE LE SITE le 26 decembre 2026 (ADR-139) : un vieux
+     lien ouvre l'accueil. */
+  if (window.location.hash.startsWith('#/emplois')) return 'accueil';
   if (window.location.hash.startsWith('#/studio')) return 'studio';
   /* MIXTAPES, ET #/sets QUI Y MENE TOUJOURS. La section s'appelait Sons
      jusqu'au 17 septembre 2026 ; son ancienne ancre reste vivante, parce
@@ -353,8 +351,6 @@ function App() {
           <BilletteriePage />
         ) : route === 'annoncer' ? (
           <AnnoncerPage />
-        ) : route === 'emplois' ? (
-          <EmploisPage />
         ) : route === 'studio' ? (
           <StudioPage />
         ) : (

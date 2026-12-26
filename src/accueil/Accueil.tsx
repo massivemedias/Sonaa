@@ -13,7 +13,10 @@
  *   MurDePochettes.tsx ; c'etait le spectre des styles jusqu'au
  *   10 octobre 2026, Mika : « j'aime pas la presentation de la premiere
  *   page, il faut quelque chose de plus attrayant »),
- *   l'annonce de Sonaa Studio (AnnonceStudio.tsx, depuis le 25 decembre 2026),
+ *   Sonaa Studio en entier (AnnonceStudio.tsx) : le nom dans l'ouverture, puis
+ *   ses ecrans, ses plugins et sa fiche. Mika, le 26 decembre 2026 : « je veux
+ *   que tu mettes en premiere page et premier lien toutes les infos de Sonaa
+ *   Studio » (ADR-139),
  *   les prochaines soirees de la ville,
  *   les styles : les 219 noms qui defilent, puis les familles en pochettes,
  *   les dernieres sorties des labels,
@@ -34,13 +37,14 @@ import { ImageDeSoiree } from '../atlas/AfficheGeneree.tsx';
 import { dateCourte, heureInsecable, quandEnLettres } from '../lib/date-soiree.ts';
 import { heureLocale } from '../lib/villes.ts';
 import { setsPublics, urlPochette, type SetDJ } from '../lib/sets.ts';
-import { TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
 import { SOURCES } from '../data/news-sources.ts';
 import A_LA_UNE from '../data/sorties-a-la-une.json';
 import { AnnonceStudio } from './AnnonceStudio.tsx';
 import { DefileDesStyles } from './DefileDesStyles.tsx';
 import { MurDePochettes } from './MurDePochettes.tsx';
+import { GesteStudio } from '../studio/GesteStudio.tsx';
 import { NomStudio } from '../studio/NomStudio.tsx';
+import { TitreStudio } from '../studio/TitreStudio.tsx';
 import { useTheme } from '../lib/theme.ts';
 import { pochetteDeLaFamille } from './pochettes.ts';
 import { useSoireesAVenir } from './soirees-a-venir.ts';
@@ -140,23 +144,22 @@ export function Accueil() {
     <>
       <EnTeteSite />
       <main className="ac">
-        {/* ═══ L'OUVERTURE ═══ Le mur de pochettes derriere, le titre
-            devant, centre. Voir MurDePochettes.tsx. */}
+        {/* ═══ L'OUVERTURE ═══ Sonaa Studio, en premiere page depuis le
+            26 decembre 2026 (ADR-139). Le mur de pochettes reste derriere, au
+            theme sombre. */}
         <section className="ac-hero" aria-labelledby="ac-titre">
           {theme !== 'retro' && <MurDePochettes />}
           <div className="ac-hero-voile" aria-hidden="true" />
           <div className="ac-hero-texte">
-            <h1 className="ac-titre" id="ac-titre">
-              <span className="ac-ligne">
-                <span>{t.accueilTitre1}</span>
-              </span>
-              <span className="ac-ligne">
-                <span>{t.accueilTitre2}</span>
-              </span>
-            </h1>
-            <p className="ac-chapeau">{t.accueilChapeau}</p>
+            <div className="stu-tete">
+              <TitreStudio niveau={1} id="ac-titre" />
+              <div className="stu-mots">
+                <p className="stu-phrase">{t.studioPage.phrase}</p>
+                <GesteStudio />
+              </div>
+            </div>
             {/* ═══ LES SEPT PORTES ═══ Tout le menu, dans l'ordre de la barre du
-                haut, depuis le 14 novembre 2026. Mika : « il n'y a pas tout le
+                haut, depuis le 14 novembre 2026, Sonaa Studio en tete. Mika : « il n'y a pas tout le
                 menu directement en entrant, il le faut » : News et l'atlas
                 manquaient. Mika, le 10 octobre 2026 : « axe le site
                 comme une plateforme d'atterrissage pour la musique
@@ -168,14 +171,13 @@ export function Accueil() {
                 (ADR-112). */}
             <ul className="ac-portes">
               {[
+                { href: '#/studio', nom: <NomStudio />, detail: t.studioPorte },
                 { href: '#/calendrier', nom: t.leCalendrier, detail: ville ? t.accueilCeSoirA(ville.name) : t.accueilPorteVilles(nVilles) },
                 { href: '#/news', nom: t.accueilPorteNewsNom, detail: t.accueilPorteNews },
                 { href: '#/parcourir', nom: t.lesStyles, detail: t.accueilPorteStyles(nStyles) },
                 { href: '#/labels', nom: t.navLabels, detail: t.accueilPorteLabels(NOMBRE.format(nLabels)) },
                 { href: '#/clubs', nom: t.accueilPorteAtlasNom, detail: t.accueilPorteAtlas(nVilles) },
                 { href: '#/mixtapes', nom: t.lesMixtapes, detail: t.accueilPorteMixtapes },
-                /* La septieme ne quitte pas la page : elle descend a l'annonce. */
-                { href: '#/studio', nom: <NomStudio />, detail: TELECHARGEMENT_STUDIO ? t.studioPorte : t.studioPorteBientot },
               ].map((p, i) => (
                 <li key={p.href} style={{ ['--rang' as string]: i }}>
                   <a className="ac-porte-lien" href={p.href}>

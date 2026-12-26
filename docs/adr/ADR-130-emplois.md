@@ -1,6 +1,6 @@
 # ADR-130 : les emplois, offres des salles et banque de profils
 
-Date : 7 décembre 2026. Statut : accepté.
+Date : 7 décembre 2026. Statut : retiré le 26 décembre 2026, voir ADR-139.
 
 ## Pourquoi
 

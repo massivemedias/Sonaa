@@ -1,9 +1,9 @@
 /* SONAA STUDIO SUR LE SITE. Voir docs/adr/ADR-135-annonce-sonaa-studio.md.
  *
  * L'ANNONCE A DEUX ETATS, et un seul endroit les separe : cette constante.
- * Nulle, l'accueil dit « bientôt » et propose d'ecrire pour etre prevenu de la
- * sortie. Remplie, le meme bouton telecharge le paquet, et la porte de
- * l'accueil ne dit plus bientot. Rien d'autre n'est a toucher.
+ * Nulle, le site annonce la beta gratuite du 1er janvier 2027 et propose
+ * d'ecrire pour etre prevenu. Remplie, le meme bouton telecharge le paquet, et
+ * la date s'en va. Rien d'autre n'est a toucher.
  *
  * NE LA REMPLIR QU'APRES LE « PUBLIE » DE MIKA, avec l'adresse d'un paquet
  * signe et essaye : un lien mort sur l'accueil serait pire que pas de lien.
@@ -16,8 +16,15 @@ export interface Telechargement {
 
 export const TELECHARGEMENT_STUDIO: Telechargement | null = null;
 
-/** L'ancre de l'annonce : sonaa.ca/#sonaa-studio se partage telle quelle. */
-export const ANCRE_STUDIO = 'sonaa-studio';
+/** Ou en est la sortie, pour les titres des pages et leurs textes sans script.
+    La meme phrase en grand : src/studio/TitreStudio.tsx. */
+export const etatDuStudio = (langue: 'fr' | 'en'): string => {
+  if (TELECHARGEMENT_STUDIO) return langue === 'fr' ? 'bêta gratuite sur Mac' : 'free beta for Mac';
+  return langue === 'fr' ? 'bêta gratuite le 1er janvier 2027 sur Mac et Windows' : 'free beta on January 1, 2027 for Mac and Windows';
+};
+
+/** Un nom propre : le meme dans les deux langues. */
+export const NOM_STUDIO = 'Sonaa Studio';
 
 /* UN COURRIEL, PAS UN FORMULAIRE NI L'INSTAGRAM. Une liste d'adresses
    demanderait une table et une ligne de plus dans la confidentialite ; le

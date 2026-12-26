@@ -23,7 +23,6 @@
    traduit sans que la compilation le refuse. */
 
 import { langueDuChemin } from '../lib/chemins.ts';
-import { EMPLOIS_EN, EMPLOIS_FR, type TexteEmplois } from './emplois.ts';
 import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
 
@@ -483,8 +482,6 @@ interface DictBillets {
 }
 
 interface Dictionnaire {
-  /** La section Emplois, ecrite dans emplois.ts. */
-  readonly emplois: TexteEmplois;
   /** Les demos pour les labels, ecrites dans demos.ts. */
   readonly demos: TexteDemos;
   /** La page de Sonaa Studio, ecrite dans studio-page.ts. */
@@ -1383,7 +1380,7 @@ interface Dictionnaire {
   readonly refreshTitre: string;
   readonly refreshExplication: string;
   readonly refreshQuoi: string;
-  readonly refreshPartie: (p: 'labels' | 'artistes' | 'calendrier' | 'emplois' | 'festivals' | 'lieux' | 'styles') => string;
+  readonly refreshPartie: (p: 'labels' | 'artistes' | 'calendrier' | 'festivals' | 'lieux' | 'styles') => string;
   readonly refreshCout: (jetons: number, dollars: number) => string;
   readonly refreshAccepter: string;
   readonly refreshAnnuler: string;
@@ -1470,9 +1467,6 @@ interface Dictionnaire {
   readonly heroChoisirVille: string;
   /* L'ACCUEIL, voir src/accueil/Accueil.tsx. */
   readonly accueilOnglet: string;
-  readonly accueilTitre1: string;
-  readonly accueilTitre2: string;
-  readonly accueilChapeau: string;
   readonly accueilCeSoirA: (ville: string) => string;
   readonly accueilExplorer: (n: number) => string;
   readonly accueilStylesMot: string;
@@ -1504,8 +1498,6 @@ interface Dictionnaire {
   readonly accueilNStyles: (n: number) => string;
   /* L'ANNONCE DE SONAA STUDIO, voir src/accueil/AnnonceStudio.tsx. */
   readonly studioPorte: string;
-  readonly studioPorteBientot: string;
-  readonly studioPhrase: string;
   readonly studioPrevenir: string;
   readonly studioPrevenirSujet: string;
   readonly studioTelecharger: (version: string) => string;
@@ -1514,7 +1506,6 @@ interface Dictionnaire {
     'live' | 'track' | 'clips' | 'decks' | 'plugins',
     { readonly nom: string; readonly detail: string; readonly image: string }
   >;
-  readonly studioFaits: readonly string[];
   readonly heroAffiches: string;
   readonly tracksChapeau: string;
   readonly tracksBientot: string;
@@ -1773,7 +1764,6 @@ function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): st
 }
 
 const FR: Dictionnaire = {
-  emplois: EMPLOIS_FR,
   demos: DEMOS_FR,
   studioPage: STUDIO_PAGE_FR,
   parcourir: 'Parcourir',
@@ -2668,7 +2658,7 @@ const FR: Dictionnaire = {
     'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, soirées des billetteries, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
   refreshQuoi: 'Quoi rafraîchir',
   refreshPartie: (p) =>
-    ({ labels: 'Labels et sorties', artistes: 'Artistes', calendrier: 'Calendrier des soirées', emplois: 'Offres d’emploi (Québec)', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
+    ({ labels: 'Labels et sorties', artistes: 'Artistes', calendrier: 'Calendrier des soirées', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh en cours',
   refreshCout: (jetons, dollars) =>
@@ -2780,15 +2770,12 @@ const FR: Dictionnaire = {
   heroVilleAutre: 'Changer de ville',
   heroChoisirVille: 'Choisir votre ville',
   accueilOnglet: 'Soirées, styles, labels et news de la musique électronique',
-  accueilTitre1: 'Ce soir,',
-  accueilTitre2: 'on sort où ?',
-  accueilChapeau: 'Les soirées électro de votre ville, et de quoi comprendre ce qu’on y entend.',
   accueilCeSoirA: (v) => `Ce soir à ${v}`,
   accueilExplorer: (n) => `Explorer les ${n} styles`,
   accueilStylesMot: 'styles',
   accueilLabelsMot: 'labels',
   accueilVillesMot: 'villes',
-  accueilSoireesTitre: 'Ce qui se joue',
+  accueilSoireesTitre: 'Ce soir, on sort où ?',
   accueilSoireesSous: (v) => `Les prochaines soirées à ${v}.`,
   accueilSoireesSansVille: 'Choisissez votre ville pour voir ce qui se joue ce soir.',
   accueilToutLeCalendrier: 'Tout le calendrier',
@@ -2811,11 +2798,7 @@ const FR: Dictionnaire = {
   accueilPorteAtlas: (n) => `Les clubs de ${n} villes`,
   accueilMixtapesTitre: 'Mixtapes en haute qualité',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
-  studioPorte: 'Le logiciel pour produire, sur Mac',
-  studioPorteBientot: 'Le logiciel pour produire, bientôt sur Mac et Windows',
-  studioPhrase:
-    'L’atlas explique comment se produit chaque style. Sonaa Studio sert à le faire : ' +
-    'un logiciel de musique complet, de la première boucle au morceau exporté.',
+  studioPorte: '45 instruments et effets',
   studioPrevenir: 'Me prévenir à la sortie',
   studioPrevenirSujet: 'Sonaa Studio, prévenez-moi à la sortie',
   studioTelecharger: (v) => `Télécharger la version ${v}`,
@@ -2847,12 +2830,6 @@ const FR: Dictionnaire = {
       image: 'Sonaa Studio, le synthé Limbo ouvert en grand au-dessus de la session',
     },
   },
-  studioFaits: [
-    'Mac Apple ou Intel, macOS 11 et plus ; PC sous Windows 10 ou 11',
-    'Accueille vos plugins VST3 et CLAP, et Audio Units sur Mac',
-    'Exporte en WAV, AIFF et FLAC',
-    'En français, en anglais et en espagnol',
-  ],
   heroAffiches: 'Les prochaines soirées',
   tracksChapeau:
     'Les morceaux des artistes de SONAA, achetés directement à celles et ceux qui les ont faits.',
@@ -3494,7 +3471,6 @@ const FR: Dictionnaire = {
 };
 
 const EN: Dictionnaire = {
-  emplois: EMPLOIS_EN,
   demos: DEMOS_EN,
   studioPage: STUDIO_PAGE_EN,
   parcourir: 'Browse',
@@ -4392,7 +4368,7 @@ const EN: Dictionnaire = {
     'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, ticketing parties, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
   refreshQuoi: 'What to refresh',
   refreshPartie: (p) =>
-    ({ labels: 'Labels and releases', artistes: 'Artists', calendrier: 'Party calendar', emplois: 'Jobs (Quebec)', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
+    ({ labels: 'Labels and releases', artistes: 'Artists', calendrier: 'Party calendar', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh running',
   refreshCout: (jetons, dollars) =>
@@ -4504,15 +4480,12 @@ const EN: Dictionnaire = {
   heroVilleAutre: 'Change city',
   heroChoisirVille: 'Choose your city',
   accueilOnglet: 'Electronic music nights, styles, labels and news',
-  accueilTitre1: 'Where to',
-  accueilTitre2: 'tonight?',
-  accueilChapeau: 'Electronic music nights in your city, and the background on what you hear there.',
   accueilCeSoirA: (v) => `Tonight in ${v}`,
   accueilExplorer: (n) => `Explore the ${n} styles`,
   accueilStylesMot: 'styles',
   accueilLabelsMot: 'labels',
   accueilVillesMot: 'cities',
-  accueilSoireesTitre: 'What’s on',
+  accueilSoireesTitre: 'Where to tonight?',
   accueilSoireesSous: (v) => `The next nights in ${v}.`,
   accueilSoireesSansVille: 'Choose your city to see what is on tonight.',
   accueilToutLeCalendrier: 'The whole calendar',
@@ -4535,11 +4508,7 @@ const EN: Dictionnaire = {
   accueilPorteAtlas: (n) => `Clubs in ${n} cities`,
   accueilMixtapesTitre: 'High quality mixtapes',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
-  studioPorte: 'Software for making it, on Mac',
-  studioPorteBientot: 'Software for making it, coming soon to Mac and Windows',
-  studioPhrase:
-    'The atlas explains how each style is produced. Sonaa Studio is for doing it: ' +
-    'a complete music production app, from the first loop to the exported track.',
+  studioPorte: '45 instruments and effects',
   studioPrevenir: 'Tell me when it’s out',
   studioPrevenirSujet: 'Sonaa Studio, tell me when it’s out',
   studioTelecharger: (v) => `Download version ${v}`,
@@ -4571,12 +4540,6 @@ const EN: Dictionnaire = {
       image: 'Sonaa Studio, the Limbo synth opened full size above the session',
     },
   },
-  studioFaits: [
-    'Apple or Intel Mac, macOS 11 and later; PC with Windows 10 or 11',
-    'Hosts your VST3 and CLAP plugins, plus Audio Units on Mac',
-    'Exports to WAV, AIFF and FLAC',
-    'In English, French and Spanish',
-  ],
   heroAffiches: 'The nights coming up',
   tracksChapeau: 'Tracks by SONAA artists, bought straight from the people who made them.',
   tracksBientot: 'Coming soon',

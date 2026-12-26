@@ -1,6 +1,6 @@
-/* L'ANNONCE DE SONAA STUDIO. Voir AnnonceStudio.tsx et ADR-135.
+/* SONAA STUDIO SUR L'ACCUEIL. Voir AnnonceStudio.tsx, ADR-135 et ADR-139.
  *
- * UN NOM, UN ECRAN, sur le fond de la page : ni aplat, ni ombre, ni cadre
+ * SES ECRANS, sur le fond de la page : ni aplat, ni ombre, ni cadre
  * d'ordinateur, ni degrade (ADR-112, ADR-117). L'onglet choisi est de la
  * couleur du site et touche l'ecran : on voit qu'il lui appartient. En Retro,
  * le ruban passe derriere : voir retro.css. */
@@ -8,13 +8,11 @@
 .as {
   --as-choisi: var(--accent);
   --as-choisi-encre: var(--sur-accent);
-  /* l'ancre s'arrete sous la barre fixe */
-  scroll-margin-top: var(--entete-h);
 }
 .as-scene {
   position: relative;
   isolation: isolate;
-  padding-top: clamp(36px, 7vh, 64px);
+  padding-block: clamp(36px, 7vh, 64px) var(--espace-32);
 }
 .as-colonne {
   box-sizing: border-box;
@@ -22,27 +20,16 @@
   margin: 0 auto;
   padding: 0 var(--marge-page);
 }
-.as-mots {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--espace-24) var(--espace-48);
-  margin: clamp(24px, 4vh, 40px) 0;
+.as-tete {
+  max-width: 47rem;
+  margin-bottom: clamp(24px, 4vh, 40px);
 }
-.as-phrase {
+.as-tete > p {
   max-width: 40rem;
-  margin: 0;
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  font-weight: 500;
-  line-height: 1.42;
-}
-.as-gestes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espace-8);
-}
-.as-gestes > a {
-  white-space: nowrap;
+  margin: var(--espace-16) 0 0;
+  color: var(--ink-secondary);
+  font-size: 1.06rem;
+  line-height: 1.5;
 }
 
 .as-onglets {
@@ -112,28 +99,7 @@
   }
 }
 
-.as-faits {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--espace-24);
-  margin-top: var(--espace-24);
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: var(--ink-secondary);
-}
-
-.as-mention {
-  margin-top: var(--espace-16);
-  font-size: 0.75rem;
-  color: var(--ink-tertiary, var(--encre-tierce));
-}
-
 @media (max-width: 720px) {
-  .as-mots {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-  }
   /* cinq noms sur une ligne ; la phrase de l'onglet choisi passe sous
      l'ecran */
   .as-onglets {
@@ -161,11 +127,6 @@
     font-weight: 600;
     line-height: 1.4;
     color: var(--ink-primary);
-  }
-  .as-faits {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--espace-4);
-    margin-top: var(--espace-16);
   }
 }
 @media (prefers-reduced-motion: reduce) {

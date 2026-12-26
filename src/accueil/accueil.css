@@ -103,47 +103,6 @@
   align-items: flex-start;
   text-align: left;
 }
-.ac-titre {
-  margin: 0;
-  font-size: clamp(3.6rem, min(10.5vw, 17vh), 10.5rem);
-  font-weight: 800;
-  line-height: 0.84;
-  color: var(--encre-vive);
-}
-/* LE TITRE MONTE DE SOUS SA LIGNE : chaque ligne est une fenetre, le texte
-   y entre par le bas. */
-.ac-ligne {
-  display: block;
-  overflow: hidden;
-  /* la fenetre s'ouvre au-dessus des capitales : l'accent de « OÙ » y
-     depassait et etait coupe avec l'interligne serre de la condensee */
-  padding-top: 0.16em;
-  margin-top: -0.16em;
-  padding-bottom: 0.08em;
-}
-.ac-ligne > span {
-  display: inline-block;
-  animation: ac-monte 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.ac-ligne:nth-child(2) > span {
-  animation-delay: 140ms;
-  color: var(--accent);
-}
-/* PLUS DE DEGRADE DANS LE TITRE. Mika, le 28 octobre 2026 : « que le site
-   paraisse un peu moins IA ». Le texte en degrade est la signature des
-   pages generees ; la seconde ligne reste d'un orange franc, le jaune vit
-   ailleurs (le trait du menu, les liens d'achat). */
-.ac-chapeau {
-  max-width: 34rem;
-  margin: var(--espace-24) 0 0;
-  /* EN INTER, PAS EN MONO : Mika, le 11 novembre 2026, devant la phrase en
-     mono, « je n'aime pas cette police ». La mono reste aux libelles. */
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.55;
-  text-wrap: balance;
-  color: var(--encre-moyenne);
-  animation: ac-fondu 700ms 420ms both;
-}
 .ac-geste {
   display: inline-flex;
   align-items: center;
@@ -196,14 +155,14 @@
 .ac-portes > li + li {
   border-left: 1px solid var(--filet-fort);
 }
-.ac-portes > li:nth-child(4n + 1) {
+.ac-portes > li:nth-child(4) {
   border-left: 0;
 }
-.ac-portes > li:nth-child(n + 5) {
+.ac-portes > li:nth-child(n + 4) {
   border-top: 1px solid var(--filet-fort);
 }
-/* La septieme, Sonaa Studio, prend les deux cases qui restaient vides. */
-.ac-portes > li:nth-child(7) {
+/* La premiere, Sonaa Studio, prend deux cases : les sept en font huit. */
+.ac-portes > li:first-child {
   grid-column: span 2;
 }
 .ac-porte-lien {
@@ -262,14 +221,6 @@
   color: var(--ink-secondary);
 }
 
-@keyframes ac-monte {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: none;
-  }
-}
 @keyframes ac-fondu {
   from {
     opacity: 0;
@@ -718,10 +669,6 @@ a:hover > .ac-cadre > .cal-gen {
   .ac-mur-col:nth-child(n + 6) {
     display: none;
   }
-  .ac-chapeau {
-    margin-top: var(--espace-16);
-    font-size: 0.95rem;
-  }
   /* Au telephone, une liste en colonne, un lien par ligne, le filet
      passe dessus. */
   /* le mur passe derriere tout le texte, et le voile s'epaissit d'autant */
@@ -737,7 +684,7 @@ a:hover > .ac-cadre > .cal-gen {
     margin-top: var(--espace-32);
     grid-template-columns: minmax(0, 1fr);
   }
-  .ac-portes > li:nth-child(7) {
+  .ac-portes > li:first-child {
     grid-column: auto;
   }
   .ac-portes > li + li {
@@ -877,8 +824,6 @@ a:hover > .ac-cadre > .cal-gen {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ac-ligne > span,
-  .ac-chapeau,
   .ac-portes > li,
   .ac-mur-bande,
   .ac-defile-piste {

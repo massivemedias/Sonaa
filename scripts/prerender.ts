@@ -40,9 +40,8 @@ import { MARCHAND_ACTIF } from '../src/config.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, lieuMaisonMere, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../src/lib/labels.ts';
 import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
-import { EMPLOIS_EN, EMPLOIS_FR } from '../src/langue/emplois.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
-import { TELECHARGEMENT_STUDIO } from '../src/lib/studio.ts';
+import { etatDuStudio } from '../src/lib/studio.ts';
 import { PLUGINS } from '../src/studio/plugins.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
 import type { Reglage, TutoDeStyle } from '../src/lib/tuto-sons.ts';
@@ -1221,11 +1220,20 @@ ecrire({
    les 45 plugins, chacun avec sa phrase, sortent des textes de la page. Le
    nom affiche est celui de `PLUGINS`. */
 const nomsStudio = PLUGINS;
+
+/** Sonaa Studio en tete de l'accueil : ce que la page montre, en mots. */
+const studioEnTete = (langue: 'fr' | 'en'): string => {
+  const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
+  return (
+    `<h1>Sonaa Studio, ${etatDuStudio(langue)}</h1><p>${h(x.phrase)} <a href="${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}">${h(x.programme)}</a></p>` +
+    [x.vues, x.synthes, x.batteries, x.platines, x.effets].map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.texte)}</p>`).join('') +
+    `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>`
+  );
+};
+
 for (const langue of ['fr', 'en'] as const) {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
-  const etat = langue === 'fr'
-    ? (TELECHARGEMENT_STUDIO ? 'disponible sur Mac' : 'bientôt disponible sur Mac et Windows')
-    : (TELECHARGEMENT_STUDIO ? 'available for Mac' : 'coming soon to Mac and Windows');
+  const etat = etatDuStudio(langue);
   const chemin = langue === 'fr' ? '/studio/' : cheminEn('/studio/');
   const fil = [{ nom: 'Sonaa Studio', href: chemin }];
   ecrire({
@@ -1244,130 +1252,6 @@ for (const langue of ['fr', 'en'] as const) {
       `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>`,
     jsonld: [filAriane(fil)],
   });
-}
-
-/* ═══ LES EMPLOIS ═══ Les offres des salles et la banque de profils
-   (ADR-130). Les profils ne sont jamais pre-rendus, ils ne se lisent
-   qu'avec un compte.
-
-   19 decembre 2026, SEO : « bartender jobs montreal » se cherche 390 fois
-   par mois au Canada (Semrush). Chaque offre publiee sur SONAA a desormais
-   sa page, /emplois/<id>/, avec les donnees JobPosting que lit Google pour
-   emploi : c'est la seule facon d'entrer dans son encart d'offres. Les
-   offres moissonnees (Guichet-Emplois, CITT) sont listees en liens vers
-   leur source, sans JobPosting : on n'a pas leur description complete,
-   et Google l'exige. Chaque ville du calendrier qui a des offres a sa page,
-   /emplois/<ville>/. */
-interface OffreEmploi { id: string; cree: string; organisation: string; type_org: string; poste: string; categorie: string; remuneration: string; ville: string; description: string; expire: string }
-interface OffreExterne { id: string; source: string; lien: string; poste: string; organisation: string; ville: string; province: string; villeSonaa: string | null; categorie: string; benevole: boolean; publie: string; expire: string }
-const offresSonaa = (await lire<OffreEmploi>('offres_emploi?select=id,cree,organisation,type_org,poste,categorie,remuneration,ville,description,expire&order=cree.desc&limit=200')).filter((o) => /^[0-9a-f-]{36}$/.test(o.id));
-const cheminExternes = fileURLToPath(new URL('../public/emplois-externes.json', import.meta.url));
-const offresExternes: OffreExterne[] = existsSync(cheminExternes)
-  ? ((JSON.parse(readFileSync(cheminExternes, 'utf8')) as { offres?: OffreExterne[] }).offres ?? []).filter((o) => o.expire >= aujourdhui)
-  : [];
-const nomCategorie = (c: string, langue: 'fr' | 'en'): string => ((langue === 'fr' ? EMPLOIS_FR : EMPLOIS_EN).categorie as Record<string, string>)[c] ?? c;
-const ligneExterne = (o: OffreExterne, langue: 'fr' | 'en'): string =>
-  `<li><a href="${h(o.lien)}" rel="noopener nofollow">${h(o.poste)}</a>, ${h(o.organisation)} (${h(o.ville)}${o.province && !/^[a-z]+-[a-z]{2}$/.test(o.province) ? `, ${h(o.province)}` : ''}) · ${h(nomCategorie(o.categorie, langue))} · ${h(o.source)}</li>`;
-const ligneSonaa = (o: OffreEmploi, langue: 'fr' | 'en'): string =>
-  `<li><a href="${langue === 'fr' ? `/emplois/${o.id}/` : cheminEn(`/emplois/${o.id}/`)}">${h(o.poste)}</a>, ${h(o.organisation)} (${h(o.ville)}) · ${h(nomCategorie(o.categorie, langue))}</li>`;
-/* Les villes viennent des offres elles-memes : Vancouver ou Winnipeg ont
-   des offres sans etre dans l'atlas des clubs. Le nom est celui de l'atlas
-   quand il existe, sinon celui que porte l'offre. */
-const villesEmplois = [...new Set(offresExternes.map((o) => o.villeSonaa).filter((x): x is string => Boolean(x && /^[a-z-]+-[a-z]{2}$/.test(x))))].map((slugV) => {
-  const club = VILLES_CLUBS.find((v) => v.slug === slugV);
-  const brut = villesConnues.find((v) => v.slug === slugV)?.name ?? slugV.slice(0, -3).split('-').map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join(' ');
-  const nom = club?.nom ?? { fr: brut, en: brut };
-  return { slug: slugV, nom, aClubs: Boolean(club) };
-});
-
-for (const langue of ['fr', 'en'] as const) {
-  const fr = langue === 'fr';
-  const L = (c: string): string => (fr ? c : cheminEn(c));
-  const fil = [{ nom: fr ? 'Emplois' : 'Jobs', href: L('/emplois/') }];
-  const n = offresSonaa.length + offresExternes.length;
-  ecrire({
-    chemin: L('/emplois/'),
-    ...(fr ? {} : { langue: 'en' as const }),
-    alterne: fr ? cheminEn('/emplois/') : '/emplois/',
-    hash: '#/emplois',
-    titre: fr ? `Emplois en bar, club et festival : ${n} offres · SONAA` : `Bar, club and festival jobs: ${n} openings · SONAA`,
-    description: fr
-      ? `${n} offres dans la nuit et la musique électronique au Canada : barman, DJ, son, porte, service, production. Les salles publient, vous déposez votre profil.`
-      : `${n} nightlife and electronic music jobs in Canada: bartender, DJ, sound, door, service, production. Venues post openings, you post your profile.`,
-    corps:
-      `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? 'Emplois dans la nuit et la musique électronique' : 'Nightlife and electronic music jobs'}</h1>` +
-      (fr
-        ? '<p>Les salles, les clubs et les festivals cherchent du monde : bar, DJ, son, porte, service, bénévoles. Et celles et ceux qui veulent travailler la nuit déposent leur profil.</p>'
-        : '<p>Venues, clubs and festivals are hiring: bar, DJ, sound, door, service, volunteers. And people who want to work nights post their profile.</p>') +
-      (offresSonaa.length ? `<h2>${fr ? 'Les offres publiées sur SONAA' : 'Openings posted on SONAA'}</h2><ul>${offresSonaa.map((o) => ligneSonaa(o, langue)).join('')}</ul>` : '') +
-      (villesEmplois.length ? `<h2>${fr ? 'Par ville' : 'By city'}</h2><ul>${villesEmplois.map((v) => `<li><a href="${L(`/emplois/${v.slug}/`)}">${h(v.nom[langue])}</a></li>`).join('')}</ul>` : '') +
-      (offresExternes.length ? `<h2>${fr ? 'Les offres repérées ailleurs' : 'Openings found elsewhere'}</h2><ul>${offresExternes.map((o) => ligneExterne(o, langue)).join('')}</ul>` : '') +
-      (fr
-        ? '<h2>Publier une offre</h2><p>Un membre connecté publie au nom de sa salle, de son festival ou de son collectif. L’offre est en ligne tout de suite et disparaît seule à la date choisie.</p><h2>Déposer son profil</h2><p>Le profil n’est visible que des membres connectés, jamais des moteurs de recherche.</p>'
-        : '<h2>Post an opening</h2><p>A signed-in member posts on behalf of their venue, festival or collective. It goes live right away and disappears on its own at the chosen date.</p><h2>Post your profile</h2><p>Profiles are only visible to signed-in members, never to search engines.</p>'),
-    jsonld: [filAriane(fil)],
-  });
-
-  for (const v of villesEmplois) {
-    const ici = offresExternes.filter((o) => o.villeSonaa === v.slug);
-    const chemin = L(`/emplois/${v.slug}/`);
-    const filV = [...fil, { nom: v.nom[langue], href: chemin }];
-    const cats = [...new Set(ici.map((o) => nomCategorie(o.categorie, langue).toLowerCase()))].slice(0, 3).join(', ');
-    ecrire({
-      chemin,
-      ...(fr ? {} : { langue: 'en' as const }),
-      alterne: fr ? cheminEn(`/emplois/${v.slug}/`) : `/emplois/${v.slug}/`,
-      hash: '#/emplois',
-      titre: fr ? `Emplois bar et nuit à ${v.nom.fr} : ${ici.length} offre${ici.length > 1 ? 's' : ''} · SONAA` : `Bartender and nightlife jobs in ${v.nom.en}: ${ici.length} opening${ici.length > 1 ? 's' : ''} · SONAA`,
-      /* Moins de trois offres, la page est trop mince pour l'index. */
-      noindex: ici.length < 3,
-      description: couper(
-        fr
-          ? `${ici.length} offre${ici.length > 1 ? 's' : ''} d’emploi à ${v.nom.fr} dans les bars, clubs et salles (${cats}), mises à jour chaque jour. Postes de barman, son, production et service.`
-          : `${ici.length} job opening${ici.length > 1 ? 's' : ''} in ${v.nom.en} bars, clubs and venues (${cats}), updated daily. Bartender, sound, production and service roles.`,
-        158
-      ),
-      corps:
-        `${(fr ? entete : enteteEn)(filV)}<h1>${fr ? `Emplois bar et nuit à ${h(v.nom.fr)}` : `Bartender and nightlife jobs in ${h(v.nom.en)}`}</h1>` +
-        `<p>${fr ? `Les offres en cours à ${h(v.nom.fr)}, relevées chaque jour.` : `Current openings in ${h(v.nom.en)}, checked daily.`}</p>` +
-        `<ul>${ici.map((o) => ligneExterne(o, langue)).join('')}</ul>` +
-        `<p>${v.aClubs ? `<a href="${L(`/clubs/${v.slug}/`)}">${fr ? `Les clubs à ${h(v.nom.fr)}` : `Clubs in ${h(v.nom.en)}`}</a> · ` : ''}<a href="${L('/emplois/')}">${fr ? 'Tous les emplois' : 'All jobs'}</a></p>`,
-      jsonld: [filAriane(filV)],
-    });
-  }
-
-  for (const o of offresSonaa) {
-    const chemin = L(`/emplois/${o.id}/`);
-    const filO = [...fil, { nom: o.poste, href: chemin }];
-    ecrire({
-      chemin,
-      ...(fr ? {} : { langue: 'en' as const }),
-      alterne: fr ? cheminEn(`/emplois/${o.id}/`) : `/emplois/${o.id}/`,
-      hash: '#/emplois',
-      titre: fr ? `${o.poste}, ${o.organisation} (${o.ville}) · SONAA` : `${o.poste}, ${o.organisation} (${o.ville}) · SONAA`,
-      description: couper(`${o.poste}, ${o.organisation}, ${o.ville}. ${o.description}`, 158),
-      corps:
-        `${(fr ? entete : enteteEn)(filO)}<h1>${h(o.poste)}</h1>` +
-        `<p>${h(o.organisation)} · ${h(o.ville)} · ${h(nomCategorie(o.categorie, langue))} · ${fr ? `jusqu’au ${h(jourLisible(o.expire, 'fr-CA'))}` : `until ${h(jourLisible(o.expire, 'en-CA'))}`}</p>` +
-        `<p>${h(o.description).replace(/\n+/g, '</p><p>')}</p>` +
-        `<p>${fr ? 'Pour postuler, ouvrez l’offre dans SONAA.' : 'To apply, open the job on SONAA.'} <a href="${L('/emplois/')}">${fr ? 'Tous les emplois' : 'All jobs'}</a></p>`,
-      jsonld: [
-        filAriane(filO),
-        {
-          '@context': 'https://schema.org',
-          '@type': 'JobPosting',
-          title: o.poste,
-          description: `<p>${h(o.description).replace(/\n+/g, '</p><p>')}</p>`,
-          datePosted: o.cree.slice(0, 10),
-          validThrough: `${o.expire}T23:59:59-05:00`,
-          ...(o.remuneration === 'benevole' ? { employmentType: 'VOLUNTEER' } : {}),
-          hiringOrganization: { '@type': 'Organization', name: o.organisation },
-          jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: o.ville, addressCountry: 'CA' } },
-          url: ORIGINE + chemin,
-        },
-      ],
-    });
-  }
 }
 
 /* ═══ LES DEMOS POUR LES LABELS ═══ (ADR-134) Une vraie adresse pour
@@ -1474,14 +1358,13 @@ if (existsSync(cheminNews)) {
         .join('')
     : '';
 
-  /* LE MEME TITRE QUE L'ACCUEIL (src/accueil/Accueil.tsx), depuis le
-     8 octobre 2026 : ce bloc se lit avant le script, et l'accueil le
-     remplace ensuite. Qu'ils commencent par la meme phrase evite de voir
-     une page devenir une autre. Sonaa Studio y tient la meme place qu'a
-     l'ecran, juste apres l'ouverture (ADR-135). */
+  /* LE MEME TITRE QUE L'ACCUEIL (src/accueil/Accueil.tsx) : ce bloc se lit
+     avant le script, et l'accueil le remplace ensuite. Qu'ils commencent par
+     la meme phrase evite de voir une page devenir une autre. Sonaa Studio en
+     premier depuis le 26 decembre 2026 (ADR-139), puis les soirees. */
   const corps =
-    `<h1>Ce soir, on sort où ?</h1><p>Les soirées électro de votre ville, et de quoi comprendre ce qu’on y entend : l’histoire des ${NB_GENRES} styles de la musique électronique, les sorties des labels, les news du studio, et Track ID pour nommer le morceau qui joue.</p>` +
-    `<h2>Sonaa Studio, ${TELECHARGEMENT_STUDIO ? 'disponible sur Mac' : 'bientôt disponible sur Mac et Windows'}</h2><p>L’atlas explique comment se produit chaque style. Sonaa Studio sert à le faire : un logiciel de musique complet, de la première boucle au morceau exporté. <a href="/studio/">Voir ses 45 plugins</a></p>` +
+    studioEnTete('fr') +
+    `<h2>Ce soir, on sort où ?</h2><p>Les soirées électro de votre ville, et de quoi comprendre ce qu’on y entend : l’histoire des ${NB_GENRES} styles de la musique électronique, les sorties des labels, les news du studio, et Track ID pour nommer le morceau qui joue.</p>` +
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
@@ -1495,8 +1378,8 @@ if (existsSync(cheminNews)) {
     titre: `SONAA · Electronic music events calendar and atlas of ${NB_GENRES} styles`,
     description: `The complete electronic music calendar: tonight and upcoming club nights in your city, by style, plus the genealogical atlas of ${NB_GENRES} genres and production guides.`,
     corps:
-      `<h1>Where are we going out tonight?</h1><p>Electronic music events in your city, and everything to understand what you hear: the history of ${NB_GENRES} electronic music styles, record labels, studio gear news, and Track ID.</p>` +
-      `<h2>Sonaa Studio, ${TELECHARGEMENT_STUDIO ? 'available for Mac' : 'coming soon to Mac and Windows'}</h2><p>The atlas explains how each style is produced. Sonaa Studio is for doing it: a complete music production app, from the first loop to the exported track. <a href="${cheminEn('/studio/')}">See its 45 plugins</a></p>` +
+      studioEnTete('en') +
+      `<h2>Where to tonight?</h2><p>Electronic music events in your city, and everything to understand what you hear: the history of ${NB_GENRES} electronic music styles, record labels, studio gear news, and Track ID.</p>` +
       (prochainesEn
         ? `<h2>Upcoming events in ${h(montreal?.name ?? '')}</h2><ul>${prochainesEn}</ul><p><a href="${cheminEn(`/soirees/${montreal?.slug ?? ''}/`)}">Full calendar for ${h(montreal?.name ?? '')}</a></p>`
         : '') +

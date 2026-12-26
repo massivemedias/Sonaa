@@ -19,7 +19,6 @@ import { PiedDePage } from './PiedDePage.tsx';
 import { SoireesAdmin } from './SoireesAdmin.tsx';
 import { MisesAdmin } from './MisesAdmin.tsx';
 import { AnnoncesAdmin } from './AnnoncesAdmin.tsx';
-import { EmploisAdmin } from './EmploisAdmin.tsx';
 import { DemosAdmin, LabelsAdmin } from './DemosAdmin.tsx';
 import { RefreshAdmin } from './RefreshAdmin.tsx';
 import { NouveautesAdmin } from './NouveautesAdmin.tsx';
@@ -40,7 +39,7 @@ import './admin.css';
    des affiches de rythme et l'index des labels. */
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
-type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'emplois' | 'labels' | 'demos';
+type Onglet = 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
 
 const lireOnglet = (): Onglet => {
   const h = window.location.hash;
@@ -54,7 +53,6 @@ const lireOnglet = (): Onglet => {
   if (h.startsWith('#/admin/refresh')) return 'refresh';
   if (h.startsWith('#/admin/nouveautes')) return 'nouveautes';
   if (h.startsWith('#/admin/annonces')) return 'annonces';
-  if (h.startsWith('#/admin/emplois')) return 'emplois';
   if (h.startsWith('#/admin/labels')) return 'labels';
   if (h.startsWith('#/admin/demos')) return 'demos';
   return 'membres';
@@ -65,8 +63,6 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   /* LE BOUTON REFRESH, depuis le 28 novembre 2026 : voir RefreshAdmin.tsx. */
   { id: 'refresh', label: () => t.adminRefresh },
   { id: 'nouveautes', label: () => t.adminNouveautes },
-  /* LES EMPLOIS, depuis le 8 decembre 2026 : voir EmploisAdmin.tsx. */
-  { id: 'emplois', label: () => t.emplois.admin.onglet },
   /* LES DEMOS POUR LES LABELS, depuis le 12 decembre 2026 : la
      verification des comptes label et les demos deposees. Voir
      DemosAdmin.tsx et ADR-134. */
@@ -160,7 +156,6 @@ export function AdminPage() {
               {onglet === 'soirees' && <SoireesAdmin />}
               {onglet === 'mises' && <MisesAdmin />}
               {onglet === 'annonces' && <AnnoncesAdmin />}
-              {onglet === 'emplois' && <EmploisAdmin />}
               {onglet === 'labels' && <LabelsAdmin />}
               {onglet === 'demos' && <DemosAdmin />}
               {onglet === 'reel' && (

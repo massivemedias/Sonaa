@@ -1,6 +1,7 @@
 # ADR-136 : la page de Sonaa Studio
 
-Date : 25 décembre 2026. Statut : accepté ; l'avis de Mika à l'écran est attendu.
+Date : 25 décembre 2026. Statut : accepté, complété par ADR-139 (l'accueil montre les
+mêmes choses, et la sortie a une date).
 
 ## Pourquoi
 

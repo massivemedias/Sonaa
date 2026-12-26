@@ -1,7 +1,7 @@
 /* LES LIBELLES DES DEMOS POUR LES LABELS, en francais et en anglais.
  *
  * Ils vivent dans leur fichier et entrent dans le dictionnaire de langue.ts
- * par une seule cle, `demos`, comme les emplois : deux cents lignes ajoutees
+ * par une seule cle, `demos`, comme la page de Sonaa Studio : deux cents lignes ajoutees
  * au meme endroit de langue.ts par deux branches font un conflit a chaque
  * fusion. Voir docs/adr/ADR-134-demos-pour-les-labels.md. */
 

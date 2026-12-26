@@ -40,14 +40,15 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   l'ancien filtre des salles à louer s'appelle « Salles de spectacle ». Le relevé des cartes du lundi
   ne les double plus (`dejaEspace`). Sources et doutes : `docs/recherches/2026-11-28-espaces-a-louer.md`.
 
-- **Annonce de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-135) :
-  juste sous l'ouverture de l'accueil, avec de vraies captures du logiciel, dans le thème et la langue
-  du visiteur, et une septième entrée dans l'ouverture. « Bientôt disponible sur Mac et Windows », sans prix ni date, bouton
-  qui écrit à bonjour@sonaa.ca. Le jour de la sortie, après le « publie » de Mika : remplir
-  `TELECHARGEMENT_STUDIO` dans `src/lib/studio.ts`, rien d'autre. Avis de Mika attendu.
+- **Sonaa Studio en première page et premier lien publié sur `main`** (26 déc 2026, demande de Mika,
+  ADR-139) : premier du menu avec un sous-menu, ouverture de l'accueil, puis tous ses écrans, plugins et
+  chapitres, partagés avec `/studio/` (`src/studio/Programme.tsx`, `Chapitres.tsx`). Sortie annoncée :
+  bêta gratuite le 1er janvier 2027 sur Mac et Windows (date et prix de Mika). Avis de Mika attendu.
+  Au jour de la sortie, après le « publie » de Mika : remplir `TELECHARGEMENT_STUDIO` dans
+  `src/lib/studio.ts`, rien d'autre. L'annonce du 25 déc 2026 (ADR-135) en fait maintenant partie.
 
 - **Page de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-136) : `/studio/` et
-  `/en/studio/`, « Bientôt disponible sur Mac et Windows », les 45 plugins en sept familles (les sept bandes
+  `/en/studio/`, « Bêta gratuite le 1er janvier sur Mac et Windows », les 45 plugins en sept familles (les sept bandes
   du ruban en Rétro) puis à leur vraie taille, et leurs faces en grand par famille. L'accueil dit la même chose et y mène. Textes
   dans `src/langue/studio-page.ts`, liste dans `src/studio/plugins.ts`. Le nom porte le logo d'origine
   (`src/studio/NomStudio.tsx`), sur la page comme sur l'accueil. Avis de Mika attendu.
@@ -83,11 +84,6 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   Google Places autour des 20 villes et écrit `public/lieux-decouverts.json` ; la page Atlas les
   charge à la demande (`src/lib/lieux-decouverts.ts`), petits marqueurs pâles, badge « Repéré sur
   les cartes », lien Google Maps, sans styles ni capacité. Un lieu monté en fiche complète en sort.
-
-- **Emplois améliorés poussés sur `main`** (13 déc 2026) : menu Emplois caché hors de Montréal,
-  CV ouvert à 38 métiers de l'événementiel, moisson par ville. Migration
-  `20261213020000_emplois_metiers.sql` appliquée par Mika dans l'éditeur SQL le 13 déc 2026
-  (colonne `metiers` vérifiée, ne pas rejouer). Voir la section des emplois moissonnés.
 
 - **Complétion des villes des labels publiée sur `main`** (11 déc 2026, `npm run publier`
   depuis une session cloud, feu vert de Mika) : 310 labels de plus ont leur ville ; la carte
@@ -462,42 +458,13 @@ chaque fiche club/salle.
 
 ---
 
-## EMPLOIS : OFFRES ET BANQUE DE PROFILS (7 déc 2026, publié par les PR #21 et #23)
+## EMPLOIS : RETIRÉS LE 26 DÉC 2026
 
-- Section `/emplois/` (ADR-130) : offres publiées par les salles, clubs, festivals et collectifs
-  (lisibles sans compte), et banque de profils/CV (membres connectés seulement, jamais indexée).
-- Code : `src/atlas/EmploisPage.tsx`, `src/atlas/emplois.css`, `src/lib/emplois.ts` (+ tests),
-  `src/langue/emplois.ts`. Migration `supabase/migrations/20261207180000_emplois.sql`, à appliquer
-  après celle de la billetterie (`20261207120000`).
-- Migration appliquée en prod le 8 déc 2026 (éditeur SQL).
-- 8 déc 2026 (branche `claude/project-thread-i8euqe`) : accès simples, « Publier une offre d'emploi » et
-  « Déposer mon CV » dans le menu du compte, onglet Emploi dans la page profil, deux boutons en tête de
-  `#/emplois/` (alias `#/emplois/mon-cv`). Onglet Emplois dans l'admin (`EmploisAdmin.tsx`) : nouveautés
-  depuis la dernière visite, masquer ou rétablir, état de la moisson. Courriel à Mika à chaque offre ou CV
-  (migration `20261208210000_emplois_notifier.sql`, à coller dans l'éditeur SQL).
-
----
-
-## EMPLOIS MOISSONNÉS AU QUÉBEC (8 déc 2026, branche `claude/project-thread-i8euqe`)
-
-- ADR-131. `scripts/moissonner-emplois.ts` lit le Guichet-Emplois et le babillard CITT, gratuitement,
-  garde la scène, le son, le DJ, le bar et la nuit au Québec, et écrit `public/emplois-externes.json`.
-- `.github/workflows/emplois.yml` toutes les six heures (1 h 37, 7 h 37, 13 h 37, 19 h 37 UTC), écrit sur
-  `main` et republie. Case « Offres d'emploi (Québec) » dans le Refresh de l'admin (Worker à redéployer ;
-  d'ici là, la case Calendrier lance aussi la moisson).
-- 13 déc 2026 : moisson par ville. Tout le Québec, Montréal en détail (avec Laval, Longueuil,
-  etc.), et les sept autres villes de SONAA au Canada (`VILLES_MOISSON` dans
-  `scripts/lib/emplois-externes.ts`). Chaque offre porte `province` et `villeSonaa`. La page ne
-  montre encore que le Québec ; le reste attend l'ouverture des autres villes. Première passe
-  (13 déc) : 90 offres retenues, dont 6 à Montréal et 7 ailleurs au Québec ; le Guichet-Emplois
-  a peu d'offres de scène. Environ 118 pages à 11 s, une vingtaine de minutes, délai porté à 35.
-- 13 déc 2026 : menu Emplois (barre, hamburger, menu du compte, onglet du profil) seulement si la
-  ville du calendrier est Montréal ou inconnue (`src/lib/emplois-ville.ts`). La page reste
-  ouverte par son lien.
-- 13 déc 2026 : formulaire Mon CV ouvert à tous les métiers de l'événementiel (38 métiers groupés
-  par catégorie, `METIERS` dans `src/lib/emplois.ts`) ; « Nom » au lieu de « Nom ou nom
-  d'artiste » ; les catégories se déduisent des métiers. Colonne `metiers` : migration
-  `20261213020000_emplois_metiers.sql`, à coller dans l'éditeur SQL.
+- Demande de Mika : « enlève tout de Emploi ». Menu, pages, profil, administration, plan du site et
+  moisson des offres sont partis (ADR-139). Le code est dans l'historique git.
+- Les tables et ce qui y a été déposé (offres, CV) restent dans Supabase, à effacer seulement s'il le
+  demande. Le Worker garde l'ancienne permission de lancer la moisson jusqu'à son prochain
+  redéploiement ; elle ne mène plus à rien.
 
 ## RAPPELS DE PUBLICATION ET GARDE-FOUS
 
@@ -569,6 +536,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : Sonaa Studio en première page et premier lien, bêta gratuite annoncée pour le 1er janvier, et emplois retirés du site (menu, pages, moisson ; données gardées), ADR-139 ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Caprasimo pour les titres du Rétro, annonce et page de Sonaa Studio refaites dans le style du ruban, sans aplat jaune dans les deux thèmes (ADR-133, ADR-135, ADR-136) ; poussé sur `main`.
 - 25 déc 2026 au soir, Claude Code : logo épaissi partout (ADR-137), choisi par Mika après neuf
   tours de nouveaux logos refusés. Publié.

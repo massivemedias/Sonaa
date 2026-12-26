@@ -32,7 +32,7 @@ import { ZoneDepot } from './ZoneDepot.tsx';
 import { DemoLecteur } from './DemoLecteur.tsx';
 import { RadarLabels } from './RadarLabels.tsx';
 import './annoncer.css';
-import './emplois.css';
+import './demos-structure.css';
 import './demos.css';
 
 export type VueDemos = 'deposer' | 'miennes' | 'radar';

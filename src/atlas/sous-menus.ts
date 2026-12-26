@@ -24,6 +24,16 @@ export const FAMILLES_DU_MENU: readonly string[] = [
 ];
 
 export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
+  /* Les chapitres de sa page : l'adresse y descend (StudioPage.tsx). */
+  studio: [
+    { href: '#/studio', label: t.studioPage.menuTout },
+    { href: '#/studio/vues', label: t.studioPage.vues.titre },
+    { href: '#/studio/synthes', label: t.studioPage.synthes.titre },
+    { href: '#/studio/batteries', label: t.studioPage.batteries.titre },
+    { href: '#/studio/platines', label: t.studioPage.platines.titre },
+    { href: '#/studio/effets', label: t.studioPage.effets.titre },
+    { href: '#/studio/boite', label: t.studioPage.boiteTitre },
+  ],
   calendrier: [
     { href: '#/calendrier?quand=aujourdhui', label: t.ceSoir },
     { href: '#/calendrier?quand=weekend', label: t.finDeSemaineOnglet },
@@ -52,12 +62,6 @@ export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
   mixtapes: [
     { href: '#/mixtapes', label: t.menuEcouter },
     { href: '#/profil/sets', label: t.deposerUneMixtape },
-  ],
-  emplois: [
-    { href: '#/emplois', label: t.emplois.ongletOffres },
-    { href: '#/emplois/profils', label: t.emplois.ongletProfils },
-    { href: '#/emplois/publier', label: t.emplois.ongletPublier },
-    { href: '#/emplois/mon-cv', label: t.emplois.ongletMonProfil },
   ],
   profil: [
     { href: '#/profil', label: t.ongletCompte },

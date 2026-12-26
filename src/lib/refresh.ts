@@ -9,7 +9,7 @@ import { supabase } from './supabase.ts';
 
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev';
 
-export const PARTIES_REFRESH = ['labels', 'artistes', 'calendrier', 'emplois', 'festivals', 'lieux', 'styles'] as const;
+export const PARTIES_REFRESH = ['labels', 'artistes', 'calendrier', 'festivals', 'lieux', 'styles'] as const;
 export type PartieRefresh = (typeof PARTIES_REFRESH)[number];
 
 /* CE QU'UNE PASSE VA COUTER, AFFICHE AVANT LE BOUTON ACCEPTER (2 decembre
@@ -23,8 +23,6 @@ const COUT: Readonly<Record<PartieRefresh, { readonly jetons: number; readonly d
   labels: { jetons: 0, dollars: 0 },
   artistes: { jetons: 0, dollars: 0 },
   calendrier: { jetons: 0, dollars: 0 },
-  /* Les offres d'emploi au Quebec : Guichet-Emplois et CITT, gratuites. */
-  emplois: { jetons: 0, dollars: 0 },
   festivals: { jetons: 250_000, dollars: 0.15 },
   lieux: { jetons: 120_000, dollars: 0.08 },
   styles: { jetons: 120_000, dollars: 0.08 },

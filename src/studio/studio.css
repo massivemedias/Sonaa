@@ -203,6 +203,8 @@ button.stu-nom:focus-visible {
   line-height: 1.5;
 }
 .stu-chapitre-titre {
+  /* le sous-menu de la barre y descend : le titre s'arrete sous elle */
+  scroll-margin-top: calc(var(--entete-h) + var(--espace-48));
   margin: 0;
   color: var(--accent);
   font-size: clamp(3.4rem, 6.4vw, 5.8rem);

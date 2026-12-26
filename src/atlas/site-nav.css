@@ -237,3 +237,27 @@
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+
+/* « SONAA STUDIO » EN TETE (ADR-139) : huit mots tiennent sur une ligne en se
+   serrant, et sous 1000 px le profil reste au bouton du compte, juste a cote. */
+@media (max-width: 1079px) {
+  .sitenav-overlay,
+  .sitenav-overlay .sitenav-groupe {
+    gap: 0;
+  }
+  .sitenav-overlay .sitenav-lien {
+    padding: 0 6px;
+  }
+  .sitenav-overlay .sitenav-lien::after {
+    right: 6px;
+    left: 6px;
+  }
+  .sitenav-overlay .sitenav-sous-lien {
+    padding-left: 6px;
+  }
+}
+@media (max-width: 999px) {
+  .sitenav-overlay .sitenav-groupe ~ .sitenav-groupe {
+    display: none;
+  }
+}

@@ -16,7 +16,7 @@ import { useCallback, useEffect, useRef, useState, type FocusEvent, type Pointer
 import { t } from '../langue/langue.ts';
 import { BadgePanier } from '../marchand/BadgePanier.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
-import { useEmploisVisibles } from '../lib/emplois-ville.ts';
+import { NOM_STUDIO } from '../lib/studio.ts';
 import { SOUS_MENUS } from './sous-menus.ts';
 import './site-nav.css';
 
@@ -24,7 +24,7 @@ type SiteCourant =
   | 'parcourir'
   | 'labels'
   | 'clubs'
-  | 'emplois'
+  | 'studio'
   | 'mixtapes'
   | 'tracks'
   | 'panier'
@@ -61,6 +61,8 @@ type SiteCourant =
  * hamburger de l'en-tete qui porte toute la navigation, et cette rangee est
  * cachee par la feuille de style. Voir MenuHamburger.tsx et ADR-116. */
 const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
+  /* SONAA STUDIO EN PREMIER, le 26 decembre 2026 (Mika, ADR-139). */
+  { href: '#/studio', id: 'studio', label: NOM_STUDIO },
   { href: '#/calendrier', id: 'calendrier', label: t.leCalendrier },
   { href: '#/news', id: 'news', label: t.leNews },
   { href: '#/parcourir', id: 'parcourir', label: t.lesStyles },
@@ -70,8 +72,6 @@ const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
   { href: '#/labels', id: 'labels', label: t.navLabels },
   { href: '#/clubs', id: 'clubs', label: t.clubsMenu },
   { href: '#/mixtapes', id: 'mixtapes', label: t.lesMixtapes },
-  /* LES EMPLOIS, depuis le 7 decembre 2026 (ADR-130). */
-  { href: '#/emplois', id: 'emplois', label: t.emplois.menu },
   /* TRACKS NE S'ANNONCE PAS TANT QUE RIEN NE SE VEND. Voir src/config.ts :
      la porte se ferme, la route et la page restent. */
   ...(MARCHAND_ACTIF ? [{ href: '#/tracks', id: 'tracks' as const, label: t.lesTracks }] : []),
@@ -116,13 +116,11 @@ export function courantDuSite(hash: string): SiteCourant {
   if (hash.startsWith('#/parcourir')) return 'parcourir';
   if (hash.startsWith('#/labels')) return 'labels';
   if (hash.startsWith('#/clubs')) return 'clubs';
-  if (hash.startsWith('#/emplois')) return 'emplois';
   /* L'ADMINISTRATION N'EST AUCUNE PORTE DU MENU. Elle tombait dans le repli
      ci-dessous, et le menu soulignait « Styles » pendant qu'on gerait les
      membres (vu le 23 novembre 2026). */
   if (hash.startsWith('#/admin')) return 'autre';
-  /* Sonaa Studio s'ouvre depuis l'accueil, il n'est pas dans le menu. */
-  if (hash.startsWith('#/studio')) return 'autre';
+  if (hash.startsWith('#/studio')) return 'studio';
   /* La racine est l'accueil, comme dans main.tsx : les deux doivent dire
      la meme chose, sinon le menu allume « Styles » sur la page d'accueil.
      L'accueil n'est pas dans le menu ; le logo y mene. */
@@ -181,9 +179,6 @@ export function SiteNav({ variant, extra }: Props) {
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
   const courant = courantDuSite(hash);
-  /* EMPLOIS : a Montreal seulement pour l'instant. Voir lib/emplois-ville.ts. */
-  const emplois = useEmploisVisibles();
-  const vues = emplois ? VUES : VUES.filter((v) => v.id !== 'emplois');
 
   const { ouvert, dans } = useSousMenu();
 
@@ -261,7 +256,7 @@ export function SiteNav({ variant, extra }: Props) {
         </span>
       ) : null}
       <span className="sitenav-groupe">
-        {vues.map(lien)}
+        {VUES.map(lien)}
       </span>
       <span className="sitenav-sep" aria-hidden="true">
         ·

@@ -1,6 +1,7 @@
 # ADR-135 : l'annonce de Sonaa Studio sur l'accueil
 
-Date : 25 décembre 2026. Statut : accepté ; l'avis de Mika à l'écran est attendu.
+Date : 25 décembre 2026. Statut : remplacé en partie par ADR-139, le 26 décembre 2026
+(Sonaa Studio ouvre l'accueil, avec sa date et son prix).
 
 ## Pourquoi
 

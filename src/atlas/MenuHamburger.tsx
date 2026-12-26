@@ -22,15 +22,14 @@ import { ChoixTheme } from './ChoixTheme.tsx';
 import { courantDuSite } from './SiteNav.tsx';
 import { EVENEMENT_RECHERCHE } from './RechercheGlobale.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
+import { NOM_STUDIO } from '../lib/studio.ts';
 import { t } from '../langue/langue.ts';
-import { useEmploisVisibles } from '../lib/emplois-ville.ts';
 import './menu-hamburger.css';
 
 export const EVENEMENT_BASCULER_MENU = 'sonaa:basculer-menu';
 
 export function MenuHamburger() {
   const [ouvert, setOuvert] = useState(false);
-  const emploisVisibles = useEmploisVisibles();
   const boutonRef = useRef<HTMLButtonElement | null>(null);
   const courant = courantDuSite(window.location.hash);
 
@@ -66,6 +65,7 @@ export function MenuHamburger() {
   }, [ouvert, fermer]);
 
   const pagesPrincipales: readonly { id: string; label: string; href: string }[] = [
+    { id: 'studio', label: NOM_STUDIO, href: '#/studio' },
     { id: 'calendrier', label: t.leCalendrier, href: '#/calendrier' },
     { id: 'parcourir', label: t.lesStyles, href: '#/parcourir' },
     { id: 'labels', label: t.navLabels, href: '#/labels' },
@@ -73,8 +73,6 @@ export function MenuHamburger() {
     { id: 'mixtapes', label: t.lesMixtapes, href: '#/mixtapes' },
     ...(MARCHAND_ACTIF ? [{ id: 'tracks', label: t.lesTracks, href: '#/tracks' }] : []),
     { id: 'news', label: t.leNews, href: '#/news' },
-    /* EMPLOIS : a Montreal seulement pour l'instant (lib/emplois-ville.ts). */
-    ...(emploisVisibles ? [{ id: 'emplois', label: t.emplois.menu, href: '#/emplois' }] : []),
   ];
 
   const pastilles: readonly {

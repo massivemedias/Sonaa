@@ -1,6 +1,6 @@
 # ADR-131 : les offres d'emploi moissonnées au Québec
 
-Date : 8 décembre 2026. Statut : accepté.
+Date : 8 décembre 2026. Statut : retiré le 26 décembre 2026, voir ADR-139.
 
 ## Pourquoi
 
