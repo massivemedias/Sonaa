@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { ancreEnClair } from '../lib/chemins.ts';
 import { lireDemande } from './demande-de-connexion.ts';
 
 const defi = 'a'.repeat(43);
@@ -14,4 +15,11 @@ it('refuse un lien incomplet ou trafique', () => {
   for (const q of ['', `port=80&defi=${defi}&etat=abcdefgh`, `port=5000@evil.com&defi=${defi}&etat=abcdefgh`, 'port=5000&defi=court&etat=abcdefgh', `port=5000&defi=${defi}&etat=a%2Fb%3Fcccc`]) {
     expect(lireDemande(lien(q))).toBeNull();
   }
+});
+
+/* Les premieres versions de l'app chiffrent toute l'ancre. */
+it('comprend une ancre chiffree', () => {
+  const clair = lien(`port=60152&defi=${defi}&etat=abcdefgh12`);
+  expect(ancreEnClair(`#${encodeURIComponent(clair.slice(1))}`)).toBe(clair);
+  for (const a of ['', '#/studio', '#%2F%E0%A4%A']) expect(ancreEnClair(a)).toBeNull();
 });

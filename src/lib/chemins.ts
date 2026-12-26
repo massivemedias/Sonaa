@@ -198,3 +198,11 @@ export function cheminAligne(hash: string, cheminActuel: string): string {
   const voulu = cheminDuHash(hash);
   return cheminDuHash(hashDuChemin(cheminActuel) ?? '') === voulu ? cheminActuel : voulu;
 }
+
+/* UNE ANCRE CHIFFREE. Les Sonaa Studio jusqu'a la 1.1.889 ouvrent
+   #%2Fstudio%2Fconnexion%3Fport..., et l'app ne route que sur #/. Rend
+   l'ancre en clair, ou null si elle n'a pas a changer. */
+export function ancreEnClair(ancre: string): string | null {
+  if (!/^#%2f/i.test(ancre)) return null;
+  try { return decodeURIComponent(ancre); } catch { return null; }
+}

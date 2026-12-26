@@ -14,7 +14,7 @@ import { MotionRacine } from './design/mouvement.tsx';
 import { LecteurProvider } from './lecture/LecteurContexte.tsx';
 import { MARCHAND_ACTIF } from './config.ts';
 import { compterLaVisite, enregistrerLeServiceWorker, purgerSiDemande } from './lib/pwa.ts';
-import { cheminAligne, hashDuChemin } from './lib/chemins.ts';
+import { ancreEnClair, cheminAligne, hashDuChemin } from './lib/chemins.ts';
 import { demarrerMesure } from './lib/mesure.ts';
 import { PwaLayer } from './atlas/PwaLayer.tsx';
 import { AuthButton } from './atlas/AuthButton.tsx';
@@ -33,6 +33,9 @@ import { ouvrirLeStyle } from './atlas/ouvrir-genre.ts';
    Elle s'exécute AVANT l'enregistrement du worker, sinon on réinstallerait
    celui qu'on vient de retirer. Le chemin normal, lui, reste entièrement
    synchrone : le worker doit prendre la main le plus tôt possible. */
+/* Une ancre chiffree par l'app se remet en clair avant toute lecture. */
+const enClair = ancreEnClair(window.location.hash);
+if (enClair) window.history.replaceState(null, '', window.location.pathname + window.location.search + enClair);
 compterLaVisite();
 /* La mesure des pages vues, pour les statistiques : voir lib/mesure.ts. */
 demarrerMesure();
