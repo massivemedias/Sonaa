@@ -568,6 +568,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : le titre Sonaa Studio de l'accueil et de /studio/ est plus petit (logo de 16 rem au plus, ligne de la date plafonnée à 1,35 rem au lieu de remplir la colonne). Publié.
 - 26 déc 2026, Claude Code : le lien « Relier Sonaa Studio » ouvert par l'app arrivait chiffré et le site ne le reconnaissait pas, il le lit maintenant (`ancreEnClair`). Publié.
 - 26 déc 2026, Antigravity : référencement complet de `sonaa.ca` et 130 nouvelles pages Sonaa Studio (guides, familles, plugins, JSON-LD, `llms.txt`, `robots.txt`, correctif `lang="en"`, maillage styles et marques, ADR-146). Publié.
 - 26 déc 2026, Claude Code : un compte demandé pour télécharger Sonaa Studio, boutons Mac et Windows prêts pour le 2 janvier (ADR-145). Publié, invisible tant que `TELECHARGEMENT_STUDIO` est nul.
