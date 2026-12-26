@@ -18,9 +18,15 @@ l'app ».
 
 Il ouvre toujours sur Sonaa Studio (ADR-139), mais n'en dit plus que l'essentiel :
 le nom, la sortie, une phrase, « Me prévenir à la sortie », « En savoir plus », et
-une image, la même session coupée en quatre thèmes. Les écrans, les 46 plugins et
+une image, la fenêtre du logiciel dans un seul thème. Les écrans, les 46 plugins et
 les affiches ne vivent que sur `/studio/`. Ceci remplace la partie « Première
 page » d'ADR-139.
+
+**Une capture montre toujours le logiciel tel qu'il est.** La première version
+coupait la même session en biais dans quatre thèmes. Mika, le même jour :
+« attention à ça parce que ça induit en erreur même si c'est joli ». Jamais
+plusieurs thèmes dans une même fenêtre : la dernière affiche de `/studio/` en
+montre quatre entières, chacune avec son nom.
 
 ## Les affiches
 

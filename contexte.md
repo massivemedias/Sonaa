@@ -546,7 +546,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 26 déc 2026, Claude Code : accueil allégé avec « En savoir plus », une affiche par plugin sur la page de Sonaa Studio, captures refaites avec ses nouveaux Rétro, petite fenêtre « Me prévenir » et sa liste dans l'admin (ADR-141) ; poussé sur `main`.
+- 26 déc 2026, Claude Code : accueil allégé avec « En savoir plus », une affiche par plugin sur la page de Sonaa Studio, captures refaites avec ses nouveaux Rétro, petite fenêtre « Me prévenir » et sa liste dans l'admin (ADR-141) ; puis les thèmes montrés chacun dans sa fenêtre, à la demande de Mika ; poussé sur `main`.
 - 26 déc 2026, Claude Code : logo de Sonaa Studio (ADR-140), le logo Sonaa et « Studio » dessous, sur l'accueil et sa page ; poussé sur `main`.
 - 26 déc 2026, Claude Code : sortie de Sonaa Studio repoussée au 2 janvier 2027 (Mika), titres et images de partage ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Cargo, 46e plugin de la page de Sonaa Studio ; toutes ses captures et ses images de partage refaites sur la version 1.1 du jour (nouveaux Decks et Drum Box, nouveau brun du Rétro, nouveau logo) ; poussé sur `main`.

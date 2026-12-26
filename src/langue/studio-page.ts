@@ -29,7 +29,8 @@ export interface TexteStudioPage {
   /** La phrase de son affiche : elle vend, `plugins` explique. */
   readonly slogans: Record<NomDeMotif, string>;
   readonly pieces: Chapitre;
-  readonly habits: Chapitre & { readonly image: string };
+  /** Les quatre themes, sous le nom que le logiciel leur donne. */
+  readonly habits: Chapitre & { readonly noms: readonly [string, string, string, string] };
   /** La petite fenetre « Me prevenir » (src/studio/Prevenir.tsx). */
   readonly fenetre: {
     readonly titre: string;
@@ -161,8 +162,8 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   pieces: { titre: 'Et huit pièces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell et Perc, sans un seul sample.' },
   habits: {
     titre: 'Quatre Rétro',
-    texte: 'Brun et ruban, bleu nuit, crème ou vert sapin. L’habit se change dans un menu, sans arrêter la musique.',
-    image: 'La même session de Sonaa Studio dans ses quatre thèmes Rétro, côte à côte',
+    texte: 'La même session, quatre habits. Vous choisissez le vôtre dans un menu, sans arrêter la musique.',
+    noms: ['Brun et ruban', 'Bleu nuit', 'Crème', 'Vert sapin'],
   },
   fenetre: {
     titre: 'On vous écrit à la sortie.',
@@ -328,8 +329,8 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   pieces: { titre: 'Plus eight pieces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell and Perc, without a single sample.' },
   habits: {
     titre: 'Four Retros',
-    texte: 'Brown and ribbon, midnight blue, cream or pine green. Change the look from a menu, without stopping the music.',
-    image: 'The same Sonaa Studio session in its four Retro themes, side by side',
+    texte: 'The same session, four looks. Pick yours from a menu, without stopping the music.',
+    noms: ['Brown and ribbon', 'Night blue', 'Cream', 'Fir green'],
   },
   fenetre: {
     titre: 'We’ll write when it’s out.',

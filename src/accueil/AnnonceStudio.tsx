@@ -6,23 +6,17 @@
  * sur la page de presentation de l'app ». Ses ecrans, ses 46 plugins et ses
  * affiches ne vivent donc que sur #/studio (ADR-141).
  *
- * UNE VRAIE CAPTURE : la meme session dans les quatre themes Retro du logiciel,
- * coupee en quatre (scripts/captures-studio.ts). */
+ * UN SEUL THEME, LA FENETRE TELLE QU'ELLE EST : la meme session coupee en
+ * biais dans quatre themes etait jolie, mais on croyait que le logiciel
+ * ressemblait a ca (Mika, le meme jour : « ca induit en erreur »). */
 
-import { langue, t } from '../langue/langue.ts';
+import { Ecran } from '../studio/Ecran.tsx';
 import './annonce-studio.css';
 
 export function AnnonceStudio() {
   return (
     <a className="as" href="#/studio">
-      <img
-        src={`${import.meta.env.BASE_URL}studio/affiches/themes-${langue}.webp`}
-        alt={t.studioPage.habits.image}
-        width={2200}
-        height={1375}
-        loading="lazy"
-        decoding="async"
-      />
+      <Ecran ecran="live" />
     </a>
   );
 }

@@ -23,14 +23,7 @@
   outline-offset: 4px;
 }
 @media (max-width: 720px) {
-  /* une fenetre de bureau reduite a 350 pixels ne se lit pas : on la montre
-     plus grande que l'ecran, par son milieu, la ou les quatre se touchent */
   .as {
     padding: 0;
-  }
-  .as img {
-    height: 88vw;
-    object-fit: cover;
-    object-position: 46% 0;
   }
 }

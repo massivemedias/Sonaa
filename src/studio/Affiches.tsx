@@ -109,8 +109,10 @@ function Pieces() {
   );
 }
 
-/** Les quatre Retro du logiciel : la meme fenetre, coupee en quatre
-    (scripts/captures-studio.ts). */
+/** Les quatre Retro du logiciel, une fenetre entiere chacun, avec son nom. Une
+    seule image coupee en quatre faisait croire a une app a rayures (Mika). */
+const RETRO = ['ruban', 'retronuit', 'retrocreme', 'retro2'] as const;
+
 function Habits() {
   const mots = t.studioPage.habits;
   return (
@@ -119,7 +121,14 @@ function Habits() {
         <h3 className="aff-nom">{mots.titre}</h3>
         <p className="aff-slogan">{mots.texte}</p>
       </div>
-      <img src={`${import.meta.env.BASE_URL}studio/affiches/themes-${langue}.webp`} alt={mots.image} width={2200} height={1375} loading="lazy" decoding="async" />
+      <ul>
+        {RETRO.map((cle, i) => (
+          <li key={cle}>
+            <img src={`${import.meta.env.BASE_URL}studio/affiches/theme-${cle}-${langue}.webp`} alt={`Sonaa Studio, ${mots.noms[i]}`} width={1400} height={875} loading="lazy" decoding="async" />
+            <span>{mots.noms[i]}</span>
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }

@@ -5,9 +5,9 @@
  * et la langue du visiteur. */
 
 import type { ReactNode } from 'react';
-import { langue, t } from '../langue/langue.ts';
-import { useTheme } from '../lib/theme.ts';
+import { t } from '../langue/langue.ts';
 import { MurDAffiches } from './Affiches.tsx';
+import { Ecran } from './Ecran.tsx';
 import './studio.css';
 
 export function Chapitre({ cle, children }: { readonly cle: 'vues' | 'synthes' | 'batteries' | 'platines' | 'effets'; readonly children: ReactNode }) {
@@ -26,16 +26,11 @@ export function Chapitre({ cle, children }: { readonly cle: 'vues' | 'synthes' |
 }
 
 export function Vues({ ecrans }: { readonly ecrans: readonly ('live' | 'track' | 'clips')[] }) {
-  const theme = useTheme();
-  const fichier = (ecran: string, bout = ''): string => `${import.meta.env.BASE_URL}studio/${ecran}-${theme}-${langue}${bout}.webp`;
   return (
     <div className="stu-mur">
       {ecrans.map((ecran) => (
         <figure key={ecran} className="stu-vue">
-          <picture>
-            <source media="(max-width: 720px)" srcSet={fichier(ecran, '-tel')} width={1080} height={1200} />
-            <img src={fichier(ecran)} alt={t.studioEcrans[ecran].image} width={2160} height={1350} loading="lazy" decoding="async" />
-          </picture>
+          <Ecran ecran={ecran} />
           <figcaption>
             <strong>{t.studioEcrans[ecran].nom}</strong> {t.studioEcrans[ecran].detail}.
           </figcaption>

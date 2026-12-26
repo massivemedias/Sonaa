@@ -51,26 +51,17 @@ await Promise.all(
   ),
 );
 
-/* ═══ LES QUATRE RETRO ═══ La meme fenetre, coupee en quatre bandes en biais,
-   une par theme : elles se suivent, donc on voit que c'est la meme session. */
-const QUATRE = ['ruban', 'retronuit', 'retrocreme', 'retro2'] as const;
-for (const langue of LANGUES) {
-  const sources = QUATRE.map((cle) => `${dossier}/live-${cle}-${langue}.png`);
-  if (!sources.every(existsSync)) continue;
-  const { width: l = 0, height: h = 0 } = await sharp(sources[0]).metadata();
-  const biais = h * 0.16;
-  const bandes = await Promise.all(
-    sources.map((source, i) => {
-      const x = (n: number): number => (l * n) / 4;
-      const bord = (n: number, haut: boolean): number => (n === 0 ? 0 : n === 4 ? l : x(n) + (haut ? biais : -biais));
-      const forme = `<svg width="${l}" height="${h}"><path d="M${bord(i, true)} 0H${bord(i + 1, true)}L${bord(i + 1, false)} ${h}H${bord(i, false)}Z"/></svg>`;
-      return sharp(source).ensureAlpha().composite([{ input: Buffer.from(forme), blend: 'dest-in' }]).png().toBuffer();
+/* ═══ LES QUATRE RETRO ═══ La meme session, une fenetre entiere par theme.
+   Jamais plusieurs themes dans une meme fenetre : on croirait que le logiciel
+   ressemble a ca (Mika, le 26 decembre 2026). */
+await Promise.all(
+  ['ruban', 'retronuit', 'retrocreme', 'retro2'].flatMap((cle) =>
+    LANGUES.map(async (langue) => {
+      const source = `${dossier}/live-${cle}-${langue}.png`;
+      if (existsSync(source)) await sharp(source).resize({ width: 1400 }).webp({ quality: 80, effort: 6 }).toFile(`${SORTIE}affiches/theme-${cle}-${langue}.webp`);
     }),
-  );
-  const [fond, ...suite] = bandes;
-  const montee = await sharp(fond).composite(suite.map((input) => ({ input }))).png().toBuffer();
-  await sharp(montee).resize({ width: LARGEUR_MAX }).webp({ quality: 80, effort: 6 }).toFile(`${SORTIE}affiches/themes-${langue}.webp`);
-}
+  ),
+);
 
 /* ═══ UN PLUGIN, UNE IMAGE ═══ Deux pixels d'image par pixel CSS : la rangee
    de la page les montre a la taille du logiciel. Leurs mesures vont dans
