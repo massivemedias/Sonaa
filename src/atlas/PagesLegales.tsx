@@ -18,6 +18,7 @@
  * par diverger sur la mise en page. */
 
 import { useEffect } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { t } from '../langue/langue.ts';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
@@ -38,7 +39,8 @@ function PageLegale({ titre, sections }: { titre: string; sections: readonly (st
     <>
       <EnTeteSite />
       <main className="credits">
-        <header className="credits-head">
+        <header className="credits-head tete-affiche" data-titre="long">
+          <AfficheDePage de="ruban" />
           <h1>{titre}</h1>
           <p className="credits-lede">{t.juridiqueEnRedaction}</p>
         </header>

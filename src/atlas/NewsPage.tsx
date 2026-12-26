@@ -41,6 +41,7 @@
  */
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { Apparition } from '../design/mouvement.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
@@ -484,7 +485,8 @@ export function NewsPage() {
         })()}
         {!urlEnLecture && vueMarques && (
           <>
-            <header className="news-manchette mq-manchette">
+            <header className="news-manchette mq-manchette tete-affiche" data-fond="nuit">
+          <AfficheDePage de="news" />
               <h1>{t.leNews}</h1>
             </header>
             <VuesNews actif={vueMarques.k === 'suivis' ? 'suivis' : 'marques'} />
@@ -495,7 +497,8 @@ export function NewsPage() {
         {!urlEnLecture && !vueMarques && <>
         {/* LA MANCHETTE : le titre, la date de l'edition, et une ligne qui
             dit ce que c'est. Comme en haut d'un journal. */}
-        <header className="news-manchette">
+        <header className="news-manchette tete-affiche" data-fond="nuit">
+          <AfficheDePage de="news" />
           <h1>{t.leNews}</h1>
           <p className="news-edition">{dateDeLEdition()}</p>
           <p className="news-lede intro-page">{t.ledeNews}</p>

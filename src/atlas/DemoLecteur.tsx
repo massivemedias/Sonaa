@@ -147,7 +147,7 @@ export function DemoLecteur({ src, onde, duree, extrait, verrou = false, onPlace
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, l, h);
     const styles = getComputedStyle(document.documentElement);
-    const accent = styles.getPropertyValue('--accent').trim() || '#ffc503';
+    const accent = styles.getPropertyValue('--accent').trim() || '#ffc857';
     const pas = LARGEUR_BARRE + ECART;
     const n = Math.max(1, Math.floor(l / pas));
     const avancee = duree > 0 ? position / duree : 0;

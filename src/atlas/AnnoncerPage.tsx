@@ -11,6 +11,7 @@
  * l'onglet Annonces de l'admin. Aucune adresse de courriel n'est publiee. */
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { EMPLACEMENTS } from '../lib/encarts.ts';
 import { deposerDemande, statsPubliques, type StatsPubliques } from '../lib/annonces.ts';
@@ -108,7 +109,8 @@ export function AnnoncerPage() {
     <>
       <EnTeteSite />
       <main className="credits annoncer">
-        <header className="credits-head">
+        <header className="credits-head tete-affiche" data-fond="nuit" data-titre="long">
+          <AfficheDePage de="news" />
           <h1>{t.annoncerTitre}</h1>
           <p className="credits-lede">{t.annoncerLede}</p>
         </header>

@@ -22,7 +22,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ExpressionSpecification, GeoJSONSource, LngLatBoundsLike, Map as CarteGL } from 'maplibre-gl';
-import { creerCarte, suivreLeTheme, teintesPosees } from './fond-de-carte.ts';
+import { creerCarte, TEINTES_POSEES } from './fond-de-carte.ts';
 import { LogoLabel } from './LogoLabel.tsx';
 import { nomDuPays, type EntreeLabel } from '../lib/labels.ts';
 import { lieuxDesLabels, type LieuDeLabels } from '../lib/villes-des-labels.ts';
@@ -174,7 +174,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
         clusterProperties: { total: ['+', ['get', 'n']] },
       });
 
-      const teintes = teintesPosees();
+      const teintes = TEINTES_POSEES;
       /* A l'echelle du monde, les villes proches se regroupent : le chiffre
          est la somme de leurs labels. */
       carte.addLayer({
@@ -250,17 +250,6 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           'text-halo-color': teintes.bord,
           'text-halo-width': 1.5,
         },
-      });
-
-      suivreLeTheme(carte, () => {
-        const neuves = teintesPosees();
-        for (const id of ['lbc-grappes', 'lbc-villes']) {
-          carte?.setPaintProperty(id, 'circle-color', neuves.accent);
-          carte?.setPaintProperty(id, 'circle-stroke-color', neuves.bord);
-          carte?.setPaintProperty(`${id}-n`, 'text-color', neuves.surAccent);
-        }
-        carte?.setPaintProperty('lbc-villes-noms', 'text-color', neuves.encre);
-        carte?.setPaintProperty('lbc-villes-noms', 'text-halo-color', neuves.bord);
       });
 
       carte.on('click', 'lbc-grappes', (ev) => {

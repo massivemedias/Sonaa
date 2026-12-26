@@ -22,9 +22,9 @@ export const LARGEUR_REEL = 1080;
 export const HAUTEUR_DU_REEL = 1920;
 
 const SANS = "'Google Sans Flex Variable', system-ui, -apple-system, sans-serif";
-const FOND = '#000000';
-const CREME = '#e7e7e7';
-const AMBRE = '#ffc503';
+const FOND = '#211710';
+const CREME = '#f1faee';
+const AMBRE = '#ffc857';
 const MARGE_REEL = 72;
 const HAUT_UTILE = 270;
 

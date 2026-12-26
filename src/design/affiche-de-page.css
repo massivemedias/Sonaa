@@ -1,0 +1,370 @@
+/* L'EN-TETE EN AFFICHE. Voir AfficheDePage.tsx et ADR-142.
+ *
+ * L'EN-TETE SORT DE SA COLONNE par des marges negatives, de la meme formule que
+ * celle qui la dessine : `--bord` est ce qui separe la colonne du bord de
+ * l'ecran, `--sous` ce qui separe l'en-tete de la barre du haut. Une page a
+ * l'autre mise en page redit ces deux-la, et rien d'autre. */
+
+.tete-affiche {
+  --bord: max(var(--marge-page), calc((100vw - var(--largeur-page)) / 2));
+  --sous: var(--espace-24);
+  --fond-affiche: #211710;
+  --encre-affiche: #f1faee;
+  --douce-affiche: #d9c9b2;
+  --m1: #ff7a00;
+  --m2: #ffa031;
+  --m3: #ffc857;
+  --m4: #f1faee;
+  --m5: #a9b572;
+  --m6: #2a9d8f;
+  --m7: #264653;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--fond-affiche);
+}
+.tete-affiche[data-fond='nuit'] {
+  --fond-affiche: #16303b;
+  --douce-affiche: #c6d3cd;
+  --m7: #c8431b;
+}
+.tete-affiche[data-fond='sapin'] {
+  --fond-affiche: #17443c;
+  --douce-affiche: #cbd8c6;
+  --m6: #0d2f2a;
+  --m7: #c8431b;
+}
+.tete-affiche[data-fond='creme'] {
+  --fond-affiche: #f0dfb9;
+  --encre-affiche: #211710;
+  --douce-affiche: #59422f;
+  --m4: #211710;
+  --m7: #c8431b;
+}
+
+/* Le selecteur double sa classe et porte :root : les en-tetes ont chacun leur
+   feuille, chargee apres celle-ci avec leur page. */
+:root[data-theme] body .tete-affiche.tete-affiche {
+  display: flex;
+  box-sizing: border-box;
+  max-width: none;
+  min-height: clamp(300px, 27vw, 440px);
+  margin: calc(-1 * var(--sous)) calc(-1 * var(--bord)) var(--espace-32);
+  padding: var(--espace-32) var(--bord) var(--espace-48);
+  border: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+}
+:root[data-theme] body .tete-affiche.tete-affiche > :not(.ap) {
+  max-width: min(34rem, 44%);
+}
+:root[data-theme] body .tete-affiche.tete-affiche :is(h1, h2) {
+  max-width: min(46rem, 52%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--encre-affiche);
+  font-family: var(--police-titre);
+  font-size: clamp(3rem, 7.05vw, 6.6rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+/* un titre qui est une phrase */
+:root[data-theme] body .tete-affiche.tete-affiche[data-titre='long'] :is(h1, h2) {
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+  line-height: 0.98;
+}
+:root[data-theme] body .tete-affiche.tete-affiche > p {
+  margin: 1.1em 0 0;
+  color: var(--douce-affiche);
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+:root[data-theme] body .tete-affiche.tete-affiche > p + p {
+  margin-top: 0.6em;
+}
+:root[data-theme] body .tete-affiche.tete-affiche > p a {
+  color: var(--encre-affiche);
+}
+
+.ap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 56%;
+  height: 94%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ap-bande {
+  fill: none;
+  stroke-dasharray: 1;
+  animation: ap-trace 1000ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--rang) * 45ms);
+}
+.ap-rond {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ap-gonfle 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--rang) * 45ms);
+}
+.ap-monte {
+  animation: ap-monte 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--rang) * 35ms);
+}
+.ap-trou {
+  fill: var(--fond-affiche);
+}
+.ap-filet {
+  fill: none;
+  stroke: var(--fond-affiche);
+  stroke-width: 9;
+}
+@keyframes ap-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ap-gonfle {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes ap-monte {
+  from {
+    transform: translateY(420px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-bande,
+  .ap-rond,
+  .ap-monte {
+    animation: none;
+  }
+}
+
+/* LES PAGES QUI ONT UNE AUTRE COLONNE. */
+.page-lieux .tete-affiche {
+  --bord: max(28px, calc((100vw - 1480px) / 2 + 28px));
+  --sous: 28px;
+}
+.pv-corps .tete-affiche {
+  --sous: var(--espace-16);
+}
+
+/* UNE FICHE MONTRE SES VRAIES POCHETTES a la place d'une figure : le style, le
+   label. Le ruban, debout, les tient a cote des mots. */
+.tete-pochettes {
+  --rayure: clamp(7px, 0.85vw, 13px);
+  --ruban-debout: linear-gradient(
+    90deg,
+    var(--m1) 0 calc(100% / 7),
+    var(--m2) 0 calc(200% / 7),
+    var(--m3) 0 calc(300% / 7),
+    var(--m4) 0 calc(400% / 7),
+    var(--m5) 0 calc(500% / 7),
+    var(--m6) 0 calc(600% / 7),
+    var(--m7) 0
+  );
+}
+:root[data-theme] body .tete-affiche.tete-affiche > .tete-pochettes {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  display: flex;
+  box-sizing: border-box;
+  width: 50%;
+  max-width: none;
+  padding-left: calc(7 * var(--rayure));
+  background: var(--ruban-debout) 0 0 / calc(7 * var(--rayure)) 100% no-repeat;
+  flex-direction: row;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tete-pochettes img {
+  flex: none;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+:root[data-theme] .tete-affiche .tete-pochettes :is(.pv-mosaique-voile),
+:root[data-theme] .tete-affiche .tete-pochettes::after {
+  display: none;
+}
+
+/* le nom d'un style : son mot le plus long tient toujours dans sa colonne */
+:root[data-theme] body .pv-hero.tete-affiche .pv-hero-nom {
+  max-width: none;
+  margin: var(--espace-12) 0 var(--espace-16);
+  font-size: min(6rem, calc(44cqi / (var(--mot) * 0.62)));
+}
+:root[data-theme] body .pv-hero.tete-affiche .pv-hero-texte {
+  max-width: 46%;
+  padding: 0;
+}
+
+/* un portrait ou un logo a cote du nom */
+:root[data-theme] body :is(.pf-tete, .lb-tete-fiche).tete-affiche.tete-affiche {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--espace-32);
+}
+:root[data-theme] body .lb-tete-fiche.tete-affiche .lb-tete-texte {
+  max-width: 34%;
+}
+:root[data-theme] body :is(.pf-tete, .lb-tete-fiche).tete-affiche.tete-affiche.tete-affiche :is(h1, h2) {
+  max-width: none;
+  font-size: min(clamp(2.2rem, 4.5vw, 4.4rem), calc(min(30vw, 26rem) / (var(--mot, 8) * 0.66)));
+  overflow-wrap: break-word;
+}
+
+:root[data-theme] body .lb-tete-fiche.tete-affiche .lb-logo {
+  width: clamp(6rem, 8.5vw, 8.5rem);
+  height: clamp(6rem, 8.5vw, 8.5rem);
+}
+
+/* LE CALENDRIER : les prochaines soirees tiennent debout devant les arches. */
+:root[data-theme] body .hero.tete-affiche.tete-affiche {
+  min-height: clamp(400px, 37vw, 600px);
+}
+:root[data-theme] body .hero.tete-affiche .hero-mots {
+  max-width: 40%;
+}
+:root[data-theme] body .hero.tete-affiche :is(h1, h2) {
+  max-width: none;
+  margin-bottom: var(--espace-16);
+}
+:root[data-theme] body .hero.tete-affiche .hero-phrase {
+  color: var(--douce-affiche);
+}
+@media (min-width: 900px) {
+  :root[data-theme] body .hero.tete-affiche > .hero-collage {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 56%;
+    max-width: none;
+    gap: 0;
+    align-items: end;
+  }
+  /* les arches se posent SUR la rangee, et non derriere elle */
+  .hero.tete-affiche:has(> .hero-collage) > .ap {
+    bottom: 12.4vw;
+    height: 25vw;
+  }
+  .hero.tete-affiche .hero-affiche {
+    border-radius: 0;
+  }
+}
+
+/* LE RUBAN AU PIED DE CHAQUE PAGE, couche. */
+:root[data-theme] .pied {
+  --bande: 7px;
+  margin-top: var(--espace-64, 64px);
+  padding-top: calc(7 * var(--bande));
+  border-top: 0;
+  background-image: linear-gradient(
+    180deg,
+    #ff7a00 0 calc(100% / 7),
+    #ffa031 0 calc(200% / 7),
+    #ffc857 0 calc(300% / 7),
+    #f1faee 0 calc(400% / 7),
+    #a9b572 0 calc(500% / 7),
+    #2a9d8f 0 calc(600% / 7),
+    #264653 0
+  );
+  background-repeat: no-repeat;
+  background-size: 100% calc(7 * var(--bande));
+}
+
+/* l'en-tete se mesure en 100vw : la barre de defilement ne doit rien elargir */
+html {
+  overflow-x: clip;
+}
+
+/* AU TELEPHONE : les mots en haut, la figure dessous, posee au pied. */
+@media (max-width: 899px) {
+  :root[data-theme] body .tete-affiche.tete-affiche {
+    min-height: 0;
+    margin-bottom: var(--espace-24);
+    padding-top: var(--espace-24);
+    padding-bottom: calc(38vw + var(--espace-48));
+  }
+  :root[data-theme] body .tete-affiche.tete-affiche > :not(.ap),
+  :root[data-theme] body .tete-affiche.tete-affiche :is(h1, h2) {
+    max-width: none;
+  }
+  :root[data-theme] body .tete-affiche.tete-affiche :is(h1, h2) {
+    font-size: clamp(2.9rem, 14.5vw, 5rem);
+  }
+  :root[data-theme] body .tete-affiche.tete-affiche[data-titre='long'] :is(h1, h2) {
+    font-size: clamp(2.2rem, 10.5vw, 3.6rem);
+  }
+  .ap {
+    width: 100%;
+    height: 38vw;
+  }
+  .page-lieux .tete-affiche {
+    --bord: 14px;
+    --sous: 24px;
+  }
+  /* les pochettes au pied, sur un ruban couche */
+  :root[data-theme] body .tete-affiche.tete-affiche > .tete-pochettes {
+    inset: auto 0 0;
+    width: 100%;
+    height: calc(38vw + 35px);
+    padding: 35px 0 0;
+    background: linear-gradient(
+        180deg,
+        var(--m1) 0 calc(100% / 7),
+        var(--m2) 0 calc(200% / 7),
+        var(--m3) 0 calc(300% / 7),
+        var(--m4) 0 calc(400% / 7),
+        var(--m5) 0 calc(500% / 7),
+        var(--m6) 0 calc(600% / 7),
+        var(--m7) 0
+      )
+      0 0 / 100% 35px no-repeat;
+  }
+  :root[data-theme] body .tete-affiche.tete-affiche:has(> .tete-pochettes) {
+    padding-bottom: calc(38vw + 35px + var(--espace-24));
+  }
+  :root[data-theme] body .pv-hero.tete-affiche .pv-hero-texte,
+  :root[data-theme] body .lb-tete-fiche.tete-affiche .lb-tete-texte,
+  :root[data-theme] body .hero.tete-affiche .hero-mots {
+    max-width: none;
+  }
+  :root[data-theme] body .pv-hero.tete-affiche .pv-hero-nom {
+    font-size: min(4.4rem, calc(92cqi / (var(--mot) * 0.62)));
+  }
+  :root[data-theme] body :is(.pf-tete, .lb-tete-fiche).tete-affiche.tete-affiche {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-16);
+  }
+  :root[data-theme] body :is(.pf-tete, .lb-tete-fiche).tete-affiche.tete-affiche.tete-affiche :is(h1, h2) {
+    font-size: min(clamp(2.2rem, 10vw, 3.4rem), calc(88vw / (var(--mot, 8) * 0.62)));
+  }
+  /* la rangee d'affiches defile, les arches derriere elle */
+  :root[data-theme] body .hero.tete-affiche.tete-affiche {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  :root[data-theme] body .hero.tete-affiche > .hero-collage {
+    align-self: stretch;
+    max-width: none;
+    margin: 26vw calc(-1 * var(--bord)) 0;
+    padding-inline: var(--bord);
+  }
+  .hero.tete-affiche:has(> .hero-collage) > .ap {
+    bottom: 41.6vw;
+  }
+}

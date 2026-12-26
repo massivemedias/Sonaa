@@ -7,7 +7,6 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react';
 import { t } from '../langue/langue.ts';
-import { useTheme } from '../lib/theme.ts';
 import { NomsEnCourbe, useBandes, type GestesDuNom } from './NomsEnCourbe.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, PLUGINS, type FamilleStudio, type SlugPlugin } from './plugins.ts';
 import './studio.css';
@@ -93,7 +92,7 @@ export function useProgramme(): Programme {
  * 2026) ; au doigt, un appui l'ouvre ; au telephone, ils se lisent toujours. */
 export function Familles({ programme: { choisi, choisir } }: { readonly programme: Programme }) {
   const grand = useGrandEcran();
-  const enRuban = useTheme() === 'retro' && grand;
+  const enRuban = grand;
   const liste = useRef<HTMLUListElement>(null);
   const bandes = useBandes(liste, enRuban);
   const [ouverte, setOuverte] = useState<FamilleStudio | null>(null);
@@ -164,7 +163,6 @@ export function Familles({ programme: { choisi, choisir } }: { readonly programm
 /** La rangee d'appareils : elle se voit des l'ouverture de la page. */
 export function RangeeDAppareils({ programme }: { readonly programme: Programme }) {
   const { choisi, pas, suivre, lacher, chaine, cases } = programme;
-  const theme = useTheme();
   return (
     <div className="stu-rangee">
       <div className="stu-large stu-legende">
@@ -201,7 +199,7 @@ export function RangeeDAppareils({ programme }: { readonly programme: Programme 
               else cases.current.delete(slug);
             }}
           >
-            <img src={captureDe(slug, theme)} alt={`${nom}. ${t.studioPage.plugins[slug]}`} {...mesureDe(slug)} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+            <img src={captureDe(slug)} alt={`${nom}. ${t.studioPage.plugins[slug]}`} {...mesureDe(slug)} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
           </li>
         ))}
       </ul>

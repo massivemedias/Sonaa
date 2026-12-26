@@ -3,7 +3,7 @@
  *
  * Mika, le 25 decembre 2026, devant l'accueil en Retro puis l'annonce de Sonaa
  * Studio sur un aplat jaune : « pourquoi tu continues pas dans un trip de
- * l'image 1 ». IL N'EXISTE QU'EN RETRO : le theme sombre n'a pas de ruban. */
+ * l'image 1 ». */
 
 import type { CSSProperties } from 'react';
 import './ruban.css';

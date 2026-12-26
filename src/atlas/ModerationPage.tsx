@@ -17,6 +17,7 @@ import { useMemo } from 'react';
 import { contributionsActives } from '../lib/supabase.ts';
 import { useFil } from '../lib/useFil.ts';
 import { ProposalCard } from './ProposalCard.tsx';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import './credits.css';
@@ -42,7 +43,8 @@ export function ModerationPage() {
       <>
         <EnTeteSite />
         <main className="credits">
-          <header className="credits-head">
+          <header className="credits-head tete-affiche">
+          <AfficheDePage de="ruban" />
             <h1>{t.moderation}</h1>
           </header>
           <div className="credits-body">
@@ -64,7 +66,8 @@ export function ModerationPage() {
         Aller au contenu
       </a>
 
-      <header className="credits-head">
+      <header className="credits-head tete-affiche">
+          <AfficheDePage de="ruban" />
         {/* PLUS DE LOGO ICI : la barre du haut en porte un. */}
         <h1>{t.moderation}</h1>
       </header>

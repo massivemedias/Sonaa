@@ -9,6 +9,7 @@
    fiche. Voir docs/adr/ADR-134-demos-pour-les-labels.md. */
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { t } from '../langue/langue.ts';
 import { supabase } from '../lib/supabase.ts';
 import { useSession } from '../lib/useSession.ts';
@@ -51,7 +52,8 @@ export function DemosPage({ vue }: { vue: VueDemos }) {
 
   return (
     <section className="lb lbg dm">
-      <header className="lb-tete lbg-tete">
+      <header className="lb-tete lbg-tete tete-affiche" data-fond="sapin" data-titre="long">
+          <AfficheDePage de="labels" />
         <p className="lb-surtitre">
           <a href="#/labels">{t.lesLabels}</a>
         </p>

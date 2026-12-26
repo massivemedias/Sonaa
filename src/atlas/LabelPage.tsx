@@ -24,6 +24,7 @@ import { ProceduralCover } from './ProceduralCover.tsx';
 import { LogoLabel } from './LogoLabel.tsx';
 import { FaIcon } from './FaIcon.tsx';
 import { faPause, faPlay } from '@fortawesome/free-solid-svg-icons';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { useLecteurPartage } from '../lecture/LecteurContexte.tsx';
@@ -224,11 +225,13 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
 
   return (
     <article className="lb">
-      <header className="lb-tete lb-tete-fiche">
+      <header className="lb-tete lb-tete-fiche tete-affiche" data-fond="sapin" data-titre="long">
         {/* LE FOND DE LA TETE : ses pochettes les plus connues, floutees.
             Le label se reconnait a ses disques avant de se lire. */}
-        {fiche.sorties.some((s) => s.image) && (
-          <div className="lb-fond" aria-hidden="true">
+        {!fiche.sorties.some((s) => s.image) ? (
+          <AfficheDePage de="labels" />
+        ) : (
+          <div className="lb-fond tete-pochettes" aria-hidden="true">
             {fiche.sorties
               .filter((s) => s.image)
               .slice(0, 4)
@@ -242,7 +245,10 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
         <p className="lb-surtitre">
           <a href="#/labels">{t.lesLabels}</a>
         </p>
-        <h1 className="lb-nom">{fiche.nom}</h1>
+        {/* `--mot` : le plus long mot tient toujours dans sa colonne */}
+        <h1 className="lb-nom" style={{ '--mot': Math.max(...fiche.nom.split(/\s+/).map((m) => m.length)) } as React.CSSProperties}>
+          {fiche.nom}
+        </h1>
         {faits.length > 0 && <p className="lb-faits">{faits.join(' · ')}</p>}
         <p className="lb-liens">
           {fiche.site && (
@@ -521,13 +527,15 @@ function Galerie() {
 
   return (
     <section className="lb lbg">
-      <header className="lb-tete lbg-tete">
+      <header className="lb-tete lbg-tete tete-affiche" data-fond="sapin">
+          <AfficheDePage de="labels" />
         <h1 className="lb-nom">{t.lesLabels}</h1>
         <p className="lb-faits">{t.labelsChapeau(ENTREES.length)}</p>
         <p className="lb-demos">
           <a href="#/labels/demos">{t.demos.porteDeposer}</a>
           <a href="#/labels/radar">{t.demos.porteRadar}</a>
         </p>
+      </header>
         <div className="lbg-outils">
           <input
             type="search"
@@ -565,7 +573,6 @@ function Galerie() {
             ))}
           </select>
         </div>
-      </header>
 
       <CarteLabels toutes={ENTREES} entrees={liste} filtreActif={Boolean(terme || pays)} slugCible={slugCible} />
 

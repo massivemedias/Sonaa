@@ -18,7 +18,6 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FaIcon } from './FaIcon.tsx';
 import { ChoixLangue } from './ChoixLangue.tsx';
-import { ChoixTheme } from './ChoixTheme.tsx';
 import { courantDuSite } from './SiteNav.tsx';
 import { EVENEMENT_RECHERCHE } from './RechercheGlobale.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
@@ -132,7 +131,6 @@ export function MenuHamburger() {
             aria-label={t.navigationDuSite}
           >
             <div className="sonaa-mm-top">
-              <ChoixTheme />
               <ChoixLangue />
             </div>
 

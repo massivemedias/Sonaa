@@ -40,7 +40,6 @@ import { monPseudonyme, suisJeModerateur } from '../lib/proposals.ts';
 import { monArtiste, urlAvatar } from '../lib/sets.ts';
 import { t } from '../langue/langue.ts';
 import { ChoixLangue } from './ChoixLangue.tsx';
-import { ChoixTheme } from './ChoixTheme.tsx';
 import { MenuHamburger } from './MenuHamburger.tsx';
 import { FaIcon } from './FaIcon.tsx';
 import {
@@ -477,9 +476,6 @@ export function AuthButton() {
       >
         <FaIcon icon={faMagnifyingGlass} />
       </button>
-      {/* LE CHOIX DU THEME, revenu le 25 decembre 2026 avec Retro : voir
-          docs/adr/ADR-133-theme-retro.md. */}
-      <ChoixTheme />
       <ChoixLangue />
       {connecte && confirmation && (
         <p className="authb-confirmation" role="status">{confirmation}</p>

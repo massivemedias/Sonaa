@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="retro">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,20 +11,10 @@
     />
     <meta name="color-scheme" content="dark" />
 
-    <!-- DEUX THEMES depuis le 25 decembre 2026 : le sombre, qui reste celui de
-         depart et n'a pas besoin d'etre pose, et Retro, les couleurs de Sonaa
-         Studio (src/design/retro.css). Qui a choisi Retro doit le voir des la
-         premiere peinture, donc avant le bundle : meme cle que
-         src/lib/theme.ts. -->
-    <meta name="theme-color" content="#000000" />
-    <script>
-      try {
-        if (localStorage.getItem('sonaa-theme') === 'retro') {
-          document.documentElement.dataset.theme = 'retro';
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#150e09');
-        }
-      } catch (e) {}
-    </script>
+    <!-- UN SEUL THEME depuis le 26 decembre 2026 : Retro, les couleurs de
+         Sonaa Studio (src/design/retro.css, ADR-142). L'attribut de <html>
+         le porte ; il n'y a plus de choix. -->
+    <meta name="theme-color" content="#150e09" />
 
     <!-- AUCUNE IMAGE CASSEE NE S'AFFICHE, NULLE PART. Mika, le 30 septembre
          2026 : « je ne veux jamais voir ce genre de chose ». Toute image qui
@@ -78,15 +68,9 @@
         max-width: 100%;
         height: auto;
       }
-      /* L'ecran de chargement porte ses couleurs en ligne : seul !important
-         passe devant. Les memes valeurs que retro.css. */
-      html[data-theme='retro'],
-      html[data-theme='retro'] #sonaa-splash {
-        background: #211710 !important;
-        color: #b9b2a3 !important;
-      }
-      html[data-theme='retro'] #sonaa-splash div div {
-        background: #ffc857 !important;
+      html {
+        background: #211710;
+        color: #b9b2a3;
       }
     </style>
 
@@ -248,8 +232,8 @@
           align-items: center;
           justify-content: center;
           gap: 18px;
-          background: #000000;
-          color: #9e9e9e;
+          background: #211710;
+          color: #b9b2a3;
           font-family: system-ui, sans-serif;
           font-size: 12px;
           letter-spacing: 0.14em;
@@ -262,7 +246,7 @@
           style="
             width: 120px;
             height: 2px;
-            background: #262626;
+            background: #382a1f;
             overflow: hidden;
             border-radius: 1px;
           "
@@ -271,7 +255,7 @@
             style="
               width: 40%;
               height: 100%;
-              background: #ffc503;
+              background: #ffc857;
               animation: sonaa-load 1.1s ease-in-out infinite alternate;
             "
           ></div>

@@ -38,63 +38,6 @@
   isolation: isolate;
 }
 
-/* LE MUR. Des colonnes de pochettes, inclinees de huit degres, qui
-   debordent l'ecran de tous cotes pour que l'inclinaison ne decouvre aucun
-   coin. */
-.ac-mur-cadre {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-}
-.ac-mur {
-  position: absolute;
-  /* A DROITE ET DROIT depuis ADR-117 : le titre tient la gauche, comme
-     l'affiche tient la sienne sur Kraken. */
-  inset: -30% -6% -30% 36%;
-  display: flex;
-  justify-content: flex-start;
-  gap: 14px;
-}
-.ac-mur-col {
-  flex: 0 0 clamp(120px, 12.5vw, 210px);
-}
-.ac-mur-bande {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  animation: ac-derive var(--d) linear infinite;
-}
-.ac-mur-bande img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--rayon-affiche);
-  background: var(--voile-05);
-}
-/* La bande porte deux fois la colonne : a la moitie (plus un demi
-   intervalle), elle est revenue au meme dessin. */
-@keyframes ac-derive {
-  to {
-    transform: translateY(calc(-50% - 7px));
-  }
-}
-
-/* LE VOILE. Sombre au milieu, la ou se lit le titre, plus clair sur les
-   bords, ou le mur se voit ; fondu vers la page en bas. */
-.ac-hero-voile {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    /* Plus dense jusqu'au bord des portes (ADR-125) : leurs petits libelles
-       se posaient sur des pochettes claires a moitie voilees, et « 1 511
-       labels » se lisait sur l'etiquette d'un disque. */
-    linear-gradient(to right, rgb(var(--noir) / 0.97) 0%, rgb(var(--noir) / 0.93) 48%, rgb(var(--noir) / 0.55) 70%, rgb(var(--noir) / 0.2) 100%),
-    linear-gradient(to bottom, rgb(var(--noir) / 0.55) 0%, transparent 22%, transparent 60%, var(--fond) 96%);
-}
-
 .ac-hero-texte {
   width: 100%;
   max-width: calc(var(--largeur-page) - 2 * var(--marge-page));
@@ -206,10 +149,6 @@
 .ac-porte-nom .nst-logo {
   margin-block: calc(var(--nst-h) * -0.69) calc(var(--nst-h) * -0.31);
   vertical-align: 0;
-}
-:root:not([data-theme='retro']) .ac-porte-nom .nst {
-  /* la place de ses boucles, dessus et dessous */
-  margin: 0.24em 0 0.3em;
 }
 .ac-porte-lien:hover .ac-porte-nom,
 .ac-porte-lien:focus-visible .ac-porte-nom {
@@ -661,25 +600,8 @@ a:hover > .ac-cadre > .cal-gen {
     padding: 88px var(--marge-page) 112px;
     padding-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-32));
   }
-  /* Cinq colonnes au telephone : au-dela, les pochettes deviennent des
-     timbres. */
-  .ac-mur-col {
-    flex-basis: 30vw;
-  }
-  .ac-mur-col:nth-child(n + 6) {
-    display: none;
-  }
   /* Au telephone, une liste en colonne, un lien par ligne, le filet
      passe dessus. */
-  /* le mur passe derriere tout le texte, et le voile s'epaissit d'autant */
-  .ac-mur {
-    inset: -30% -20% -30% 8%;
-  }
-  .ac-hero-voile {
-    background:
-      linear-gradient(to right, rgb(var(--noir) / 0.94) 0%, rgb(var(--noir) / 0.82) 100%),
-      linear-gradient(to bottom, transparent 60%, var(--fond) 96%);
-  }
   .ac-portes {
     margin-top: var(--espace-32);
     grid-template-columns: minmax(0, 1fr);
@@ -731,26 +653,6 @@ a:hover > .ac-cadre > .cal-gen {
   @supports (animation-timeline: scroll()) {
     /* Les colonnes du mur montent a des vitesses differentes pendant que
        l'ouverture sort de l'ecran, et le mur s'approche. */
-    .ac-mur-col {
-      animation: ac-px-col linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    @keyframes ac-px-col {
-      to {
-        translate: 0 var(--v);
-      }
-    }
-    .ac-mur {
-      animation: ac-px-mur linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    @keyframes ac-px-mur {
-      to {
-        scale: 1.12;
-      }
-    }
     /* Le titre s'eloigne plus vite que le mur : il monte et s'efface. */
     .ac-hero-texte {
       animation: ac-px-texte linear both;
@@ -825,7 +727,6 @@ a:hover > .ac-cadre > .cal-gen {
 
 @media (prefers-reduced-motion: reduce) {
   .ac-portes > li,
-  .ac-mur-bande,
   .ac-defile-piste {
     animation: none;
   }

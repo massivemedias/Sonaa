@@ -26,8 +26,8 @@ const PORT = 4189;
    cartes de soirees et de mixtapes, que le site construit sans base n'a pas. */
 const ORIGINE = process.env.SONAA_URL ?? `http://127.0.0.1:${PORT}`;
 const LARGEURS = [390, 1440] as const;
-/* LE SOMBRE SEUL depuis le 1er octobre 2026 : le theme clair a ete retire. */
-const THEMES = ['sombre'] as const;
+/* LE RETRO SEUL depuis le 26 decembre 2026 (ADR-142). */
+const THEMES = ['retro'] as const;
 const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'accueil', chemin: '/', attend: '.hero-titre' },
   { nom: 'styles', chemin: '/styles/', attend: '.pv-tuile' },
@@ -174,7 +174,6 @@ for (const theme of THEMES) {
   for (const page_ of PAGES) {
     for (const largeur of LARGEURS) {
       const contexte = await navigateur.newContext({ viewport: { width: largeur, height: largeur < 900 ? 844 : 900 } });
-      await contexte.addInitScript(`localStorage.setItem('sonaa-theme', '${theme}')`);
       /* Montreal, pour que l'accueil porte de vraies cartes de soirees : sans
          ville, un navigateur de controle ne voit que l'invitation a en choisir une. */
       await contexte.addInitScript(`localStorage.setItem('sonaa.calendar.city', 'montreal-ca')`);

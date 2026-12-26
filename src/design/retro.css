@@ -25,10 +25,10 @@
  *
  * ═══ COMMENT IL EST FAIT ═══
  *
- * Tout tient dans ce fichier, sous html[data-theme='retro'] que pose
- * src/lib/theme.ts. Les jetons d'abord, puis la forme des choses : boutons
+ * C'EST LE SEUL THEME DU SITE depuis le 26 decembre 2026 (ADR-142). Il tient
+ * dans ce fichier, sous html[data-theme='retro'], ecrit dans index.html. Les jetons d'abord, puis la forme des choses : boutons
  * pleins aux coins de 6 px, mots en minuscules, bandes de couleur en aplat.
- * Aucune autre feuille ne connait ce theme, et il ne touche jamais au sombre.
+ * Les grandes affiches en tete de page : affiche-de-page.css.
  *
  * LES SELECTEURS PORTENT :root ET L'ATTRIBUT, soit deux classes de plus que
  * les feuilles des composants, qui arrivent apres celle-ci avec leur page. */
@@ -564,17 +564,13 @@
   min-height: auto;
   padding-bottom: 0;
 }
-:root[data-theme='retro'] .ac-hero-voile {
-  display: none;
-}
 
 /* ═══ LE RUBAN ═══ Les sept portes de l'accueil sont les sept bandes d'un
    ruban, comme sur l'affiche annees soixante-dix que Mika a envoyee. Mika, le
    25 decembre 2026, devant la grille de cases d'avant : « c'est moche, tout en
    vrac, beurk, j'aime bien ce type de couleurs, parfait ca ». Les couleurs sont
    restees, rangees du chaud au froid ; il n'y a plus ni case ni intervalle.
-   Le mur de pochettes laisse la place : il reste au theme sombre. La page de
-   Sonaa Studio a le meme : ses sept bandes sont ses familles de plugins.
+   La page de Sonaa Studio a le meme : ses sept bandes sont ses familles de plugins.
 
    CHAQUE BANDE EST UN SEUL TRAIT, dessine par `::before` : il part
    du bord gauche, tourne, et sort en haut de l'ecran. Son bord droit et son bord

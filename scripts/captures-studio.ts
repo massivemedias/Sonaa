@@ -8,7 +8,7 @@
  * taille, parce qu'une fenetre de bureau reduite a 350 pixels ne se lit pas.
  *
  * Usage : npx tsx scripts/captures-studio.ts <dossier des PNG>
- * Noms attendus : live-ruban-fr.png, track-live-en.png, etc., la cle du theme
+ * Noms attendus : live-ruban-fr.png, track-ruban-en.png, etc., la cle du theme
  * dans le logiciel au milieu ; et, dans un sous-dossier plugins,
  * limbo-ruban-fr.png (sa face dans la piste) et limbo-grand-retrocreme-fr.png
  * (agrandi, pour son affiche). Un des lots peut manquer. */
@@ -30,8 +30,8 @@ const COIN: Record<string, { readonly left: number; readonly top: number }> = {
 };
 
 const LARGEUR_MAX = 2200;
-/** Les themes du site, et ceux du logiciel qui leur vont. */
-const THEMES = { sombre: 'live', retro: 'ruban' } as const;
+/** Le theme du site, et celui du logiciel qui lui va. */
+const THEMES = { retro: 'ruban' } as const;
 const LANGUES = ['fr', 'en'] as const;
 
 for (const d of ['plugins', 'affiches']) mkdirSync(`${SORTIE}${d}`, { recursive: true });

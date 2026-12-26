@@ -24,6 +24,7 @@
  * plutot que de disparaitre et de laisser croire a un oubli. */
 
 import { t } from '../langue/langue.ts';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { Apparition } from '../design/mouvement.tsx';
 import type { Soiree } from '../lib/agenda.ts';
 import { ImageDeSoiree } from './AfficheGeneree.tsx';
@@ -70,7 +71,8 @@ export function HeroAccueil({
   enAttente = false,
 }: Props) {
   return (
-    <section className="hero" aria-label={t.heroTitre}>
+    <section className="hero tete-affiche" data-titre="long" aria-label={t.heroTitre}>
+      <AfficheDePage de="calendrier" />
       <Apparition className="hero-mots">
         <h1 className="hero-titre">{t.heroTitre}</h1>
         <p className="hero-phrase">{t.heroPhrase}</p>

@@ -40,7 +40,6 @@ import {
 } from '../lib/lecture-set.ts';
 import { peutEcouter } from '../lib/porte-ecoute.ts';
 import { t } from '../langue/langue.ts';
-import { ecouterLeTheme } from '../lib/theme.ts';
 
 /* Barres serrees, comme demande : 2 px de barre, 1 px d'ecart. A 800 barres
    cela fait 2400 px de dessin ideal, ramene a la largeur reelle par le
@@ -130,7 +129,7 @@ export function LecteurSet({ set, compact = false }: Props) {
 
       ctx.fillStyle =
         frac <= avancee
-          ? accent || '#ffc503'
+          ? accent || '#ffc857'
           : survolFrac !== null && frac <= survolFrac
             ? survolee
             : aVenir;
@@ -147,9 +146,6 @@ export function LecteurSet({ set, compact = false }: Props) {
     window.addEventListener('resize', surRedimension);
     return () => window.removeEventListener('resize', surRedimension);
   }, [dessiner]);
-
-  /* La toile ne suit pas les jetons toute seule : on la repeint. */
-  useEffect(() => ecouterLeTheme(dessiner), [dessiner]);
 
   /* --- Le son ------------------------------------------------------------- */
 

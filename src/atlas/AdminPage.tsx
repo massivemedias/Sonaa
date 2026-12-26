@@ -14,6 +14,7 @@
  * existait : SoireesAdmin et CommentsModeration ne sont pas reecrits. */
 
 import { Suspense, lazy, useEffect, useState } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { SoireesAdmin } from './SoireesAdmin.tsx';
@@ -125,7 +126,10 @@ export function AdminPage() {
     <>
       <EnTeteSite />
       <main className="credits sets-page admin">
-        <h1>{t.adminTitre}</h1>
+        <header className="tete-affiche" data-titre="long">
+          <AfficheDePage de="ruban" />
+          <h1>{t.adminTitre}</h1>
+        </header>
         {moderateur === null ? (
           <p className="sp-aide">{t.chargement}</p>
         ) : !moderateur ? (

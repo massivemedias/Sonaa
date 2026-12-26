@@ -12,6 +12,7 @@ import { reprendreIntention, seDeconnecter } from '../lib/auth.ts';
 import { useFil } from '../lib/useFil.ts';
 import { ContributeDialog } from './ContributeDialog.tsx';
 import { LABEL_DE_GENRE, ProposalCard } from './ProposalCard.tsx';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import './credits.css';
@@ -82,7 +83,8 @@ export function PropositionsPage() {
       <>
         <EnTeteSite />
         <main className="credits">
-        <header className="credits-head">
+        <header className="credits-head tete-affiche">
+          <AfficheDePage de="ruban" />
           <h1>Propositions</h1>
         </header>
         <div className="credits-body">
@@ -105,7 +107,8 @@ export function PropositionsPage() {
         Aller au contenu
       </a>
 
-      <header className="credits-head">
+      <header className="credits-head tete-affiche">
+          <AfficheDePage de="ruban" />
         {/* PLUS DE LOGO ICI : la barre du haut en porte un. Meme raison
             qu'aux credits, deux logos a quarante pixels ne disent pas deux
             fois le nom du site. */}

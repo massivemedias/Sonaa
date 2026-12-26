@@ -22,7 +22,12 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 - Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
-## ÉTAT DE PUBLICATION (25 déc 2026)
+## ÉTAT DE PUBLICATION (26 déc 2026)
+
+- **Un seul design, celui du ruban, publié sur `main`** (26 déc 2026, demande de Mika, ADR-142) : « j'ai trouvé
+  mon design pour Sonaa ! [...] mets ce genre de design partout dans le site avec les mêmes couleurs, supprime
+  l'autre thème ». Le thème sombre et les deux carrés du choix sont partis. Chaque page ouvre sur une grande
+  affiche (`src/design/AfficheDePage.tsx`), et le ruban ferme chaque page au-dessus du pied.
 
 - **Logo épaissi publié partout** (25 déc 2026 au soir, « je préfère 1 épaissi pour tout ! remplace
   partout » de Mika, ADR-137) : le logotype d'origine, traits plus gras. Site, icônes, écrans de

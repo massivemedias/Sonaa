@@ -38,6 +38,7 @@
  */
 
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { Apparition } from '../design/mouvement.tsx';
@@ -1201,7 +1202,8 @@ export function CalendrierPage() {
             <h2>{t.leCalendrier}</h2>
           </header>
         ) : (
-          <header className="credits-head">
+          <header className="credits-head tete-affiche">
+          <AfficheDePage de="calendrier" />
             <h1>{t.leCalendrier}</h1>
             <p className="credits-lede intro-page">{t.ledeCalendrier}</p>
           </header>

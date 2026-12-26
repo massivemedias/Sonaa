@@ -27,6 +27,7 @@ import {
 } from '../lib/sets.ts';
 import { LecteurSet } from './LecteurSet.tsx';
 import { Loupe } from './Loupe.tsx';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { FaIcon } from './FaIcon.tsx';
@@ -118,8 +119,11 @@ function ListeDesArtistes() {
       <>
       <EnTeteSite />
       <main className="credits sets-page">
-        <h1>{t.lesArtistes}</h1>
-        <p>{t.baseIndisponible}</p>
+        <header className="tete-affiche" data-fond="creme">
+          <AfficheDePage de="mixtapes" />
+          <h1>{t.lesMixtapes}</h1>
+          <p>{t.baseIndisponible}</p>
+        </header>
         <PiedDePage />
       </main>
     </>
@@ -130,11 +134,14 @@ function ListeDesArtistes() {
     <>
       <EnTeteSite />
       <main className="credits sets-page">
+      <header className="tete-affiche" data-fond="creme">
+          <AfficheDePage de="mixtapes" />
       <h1>{t.lesMixtapes}</h1>
       {/* LE CHAPEAU QUI MANQUAIT. La page ouvrait sur un titre puis une grille
           de portraits, sans une phrase pour dire ce qu'on ecoute ici : elle
           etait la seule des cinq sections dans ce cas. */}
       <p className="sp-lede intro-page">{t.ledeMixtapes}</p>
+      </header>
 
       <h2 className="sp-sous-titre sp-sous-titre-premier">{t.lesArtistes}</h2>
 

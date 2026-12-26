@@ -15,7 +15,6 @@
 import { Map as CarteGL, NavigationControl, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Point } from '../lib/carte.ts';
-import { ecouterLeTheme, themeEnCours, type Theme } from '../lib/theme.ts';
 import { t } from '../langue/langue.ts';
 
 /* LE DESSIN DES TUILES TOURNE DANS UN WORKER que MapLibre cherche a cote de
@@ -52,42 +51,23 @@ interface Plan {
   readonly nomDeLEau: string;
   readonly nomDeLieu: string;
 }
-const PLANS: Record<Theme, Plan> = {
-  sombre: {
-    terre: '#121212',
-    eau: '#050505',
-    parc: '#151515',
-    quartier: '#141414',
-    bati: '#1b1b1b',
-    sentier: '#2a2a2a',
-    rue: '#333333',
-    bord: '#1e1e1e',
-    avenue: '#484848',
-    autoroute: '#5a5a5a',
-    rail: '#2c2c2c',
-    nomDeRue: '#999999',
-    nomDAutoroute: '#aaaaaa',
-    nomDeLEau: '#737373',
-    nomDeLieu: '#c4c4c4',
-  },
-  /* RETRO : le brun et le blanc casse de Sonaa Studio. */
-  retro: {
-    terre: '#1a120c',
-    eau: '#13232a',
-    parc: '#1c1a0f',
-    quartier: '#1e150e',
-    bati: '#271c14',
-    sentier: '#32251b',
-    rue: '#392b20',
-    bord: '#0f0a06',
-    avenue: '#4e3c2d',
-    autoroute: '#5f4a38',
-    rail: '#31241a',
-    nomDeRue: '#aea596',
-    nomDAutoroute: '#cfcfc1',
-    nomDeLEau: '#7d7265',
-    nomDeLieu: '#f1faee',
-  },
+/* Le brun et le blanc casse de Sonaa Studio. */
+const PLAN: Plan = {
+  terre: '#1a120c',
+  eau: '#13232a',
+  parc: '#1c1a0f',
+  quartier: '#1e150e',
+  bati: '#271c14',
+  sentier: '#32251b',
+  rue: '#392b20',
+  bord: '#0f0a06',
+  avenue: '#4e3c2d',
+  autoroute: '#5f4a38',
+  rail: '#31241a',
+  nomDeRue: '#aea596',
+  nomDAutoroute: '#cfcfc1',
+  nomDeLEau: '#7d7265',
+  nomDeLieu: '#f1faee',
 };
 
 const retouches = (p: Plan): Record<string, Record<string, unknown>> => ({
@@ -119,11 +99,10 @@ const retoucheDe = (id: string, p: Plan): Record<string, unknown> | null =>
   retouches(p)[id] ?? (PLACES.test(id) ? { 'text-color': p.nomDeLieu, 'text-halo-color': p.terre } : null);
 
 function retoucher(style: StyleSpecification): StyleSpecification {
-  const plan = PLANS[themeEnCours()];
   return {
     ...style,
     layers: style.layers.map((couche) => {
-      const r = retoucheDe(couche.id, plan);
+      const r = retoucheDe(couche.id, PLAN);
       return r && 'paint' in couche ? ({ ...couche, paint: { ...couche.paint, ...r } } as typeof couche) : couche;
     }),
   };
@@ -131,7 +110,7 @@ function retoucher(style: StyleSpecification): StyleSpecification {
 
 /* CE QU'ON POSE SUR LE PLAN. MapLibre ne lit pas les variables CSS : les
    teintes de l'accent, de l'encre et du bord sont donc ecrites ici, une fois
-   par theme, pour toutes les cartes. */
+   pour toutes les cartes. */
 interface Teintes {
   readonly accent: string;
   readonly surAccent: string;
@@ -139,27 +118,7 @@ interface Teintes {
   readonly encre: string;
   readonly terre: string;
 }
-const TEINTES_POSEES: Record<Theme, Teintes> = {
-  sombre: { accent: '#ffc503', surAccent: '#000000', bord: '#000000', encre: '#e7e7e7', terre: '#121212' },
-  retro: { accent: '#ffc857', surAccent: '#080605', bord: '#080503', encre: '#f1faee', terre: '#1a120c' },
-};
-export const teintesPosees = (): Teintes => TEINTES_POSEES[themeEnCours()];
-
-/** Rejoue `peindre` a chaque changement de theme, tant que la carte vit. */
-export function suivreLeTheme(m: CarteGL, peindre: () => void): void {
-  const arreter = ecouterLeTheme(peindre);
-  m.once('remove', arreter);
-}
-
-function repeindreLePlan(m: CarteGL): void {
-  const plan = PLANS[themeEnCours()];
-  for (const couche of m.getStyle()?.layers ?? []) {
-    const r = retoucheDe(couche.id, plan);
-    for (const [cle, valeur] of Object.entries(r ?? {})) {
-      m.setPaintProperty(couche.id, cle as 'fill-color', valeur as string);
-    }
-  }
-}
+export const TEINTES_POSEES: Teintes = { accent: '#ffc857', surAccent: '#080605', bord: '#080503', encre: '#f1faee', terre: '#1a120c' };
 
 /** [latitude, longitude] devient [longitude, latitude], l'ordre de MapLibre. */
 export const lngLat = (p: Point): [number, number] => [p[1], p[0]];
@@ -197,7 +156,6 @@ export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 
     },
   });
   m.setStyle(STYLE, { diff: false, transformStyle: (_avant, apres) => retoucher(apres) });
-  suivreLeTheme(m, () => repeindreLePlan(m));
   m.touchZoomRotate.disableRotation();
   m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   return m;

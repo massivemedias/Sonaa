@@ -52,7 +52,7 @@ describe('les motifs rythmiques', () => {
 
 describe('les teintes de piste', () => {
   it('sont celles des jetons --piste-1 a --piste-5', () => {
-    const css = readFileSync('src/design/tokens.css', 'utf8');
+    const css = readFileSync('src/design/retro.css', 'utf8');
     const jetons = [1, 2, 3, 4, 5].map((i) => css.match(new RegExp(`--piste-${i}: (#[0-9a-f]{6});`))?.[1]);
     expect(jetons).toEqual([...TEINTES]);
   });

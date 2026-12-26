@@ -9,10 +9,7 @@
  * devient une page qui montre, de haut en bas, un extrait vivant de chaque
  * section, chacun avec sa porte vers la page entiere :
  *
- *   un mur de pochettes de l'atlas, en parallaxe (l'ouverture, voir
- *   MurDePochettes.tsx ; c'etait le spectre des styles jusqu'au
- *   10 octobre 2026, Mika : « j'aime pas la presentation de la premiere
- *   page, il faut quelque chose de plus attrayant »),
+ *   le ruban, dont les sept bandes sont les sept portes du site (l'ouverture),
  *   Sonaa Studio en entier (AnnonceStudio.tsx) : le nom dans l'ouverture, puis
  *   ses ecrans, ses plugins et sa fiche. Mika, le 26 decembre 2026 : « je veux
  *   que tu mettes en premiere page et premier lien toutes les infos de Sonaa
@@ -41,11 +38,9 @@ import { SOURCES } from '../data/news-sources.ts';
 import A_LA_UNE from '../data/sorties-a-la-une.json';
 import { AnnonceStudio } from './AnnonceStudio.tsx';
 import { DefileDesStyles } from './DefileDesStyles.tsx';
-import { MurDePochettes } from './MurDePochettes.tsx';
 import { GesteStudio } from '../studio/GesteStudio.tsx';
 import { NomStudio } from '../studio/NomStudio.tsx';
 import { TitreStudio } from '../studio/TitreStudio.tsx';
-import { useTheme } from '../lib/theme.ts';
 import { pochetteDeLaFamille } from './pochettes.ts';
 import { useSoireesAVenir } from './soirees-a-venir.ts';
 import '../atlas/calendrier.css';
@@ -132,7 +127,6 @@ export function Accueil() {
     };
   }, []);
 
-  const theme = useTheme();
   const nStyles = useMemo(() => FAMILIES.reduce((n, f) => n + f.count, 0), []);
   /* Le nombre de labels vient du petit fichier de l'accueil, pas de
      l'index entier, qui pese 370 Ko. */
@@ -145,11 +139,8 @@ export function Accueil() {
       <EnTeteSite />
       <main className="ac">
         {/* ═══ L'OUVERTURE ═══ Sonaa Studio, en premiere page depuis le
-            26 decembre 2026 (ADR-139). Le mur de pochettes reste derriere, au
-            theme sombre. */}
+            26 decembre 2026 (ADR-139). */}
         <section className="ac-hero" aria-labelledby="ac-titre">
-          {theme !== 'retro' && <MurDePochettes />}
-          <div className="ac-hero-voile" aria-hidden="true" />
           <div className="ac-hero-texte">
             <div className="stu-tete">
               <TitreStudio niveau={1} id="ac-titre" />

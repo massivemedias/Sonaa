@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Marker, type Map as CarteMapLibre } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { creerCarte } from './fond-de-carte.ts';
@@ -935,7 +936,8 @@ export function LieuxPage() {
     <div className="page-credits page-lieux">
       <EnTeteSite />
       <main id="contenu-principal" className="lx-main">
-        <header className="lx-entete">
+        <header className="lx-entete tete-affiche" data-fond="nuit" data-titre="long">
+          <AfficheDePage de="atlas" />
           <p className="lx-surtitre">{t.clubsCarteMondiale}</p>
           <h1 className="lx-titre">{t.clubsEtFestivalsTitre}</h1>
           <p className="lx-chapeau">

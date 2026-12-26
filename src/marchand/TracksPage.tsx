@@ -12,6 +12,7 @@
  * se croisent jamais dans une meme liste. */
 
 import { useEffect } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { t } from '../langue/langue.ts';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
@@ -27,7 +28,8 @@ export function TracksPage() {
     <>
       <EnTeteSite />
       <main className="credits">
-        <header className="credits-head">
+        <header className="credits-head tete-affiche" data-fond="creme">
+          <AfficheDePage de="mixtapes" />
           <h1>{t.lesTracks}</h1>
           <p className="credits-lede intro-page">{t.tracksChapeau}</p>
         </header>

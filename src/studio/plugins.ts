@@ -5,12 +5,11 @@
  * bande. Dans une famille, ce qu'on vient voir passe d'abord ; l'ordre est
  * aussi celui de la rangee dessous. Les noms ne se traduisent pas.
  *
- * LES CAPTURES viennent du logiciel, une par plugin, par theme et par langue
+ * LES CAPTURES viennent du logiciel, une par plugin et par langue
  * (scripts/captures-studio.ts) ; leurs mesures sont relevees par ce script
  * dans captures.json, pour que la page ne saute pas quand elles arrivent. */
 
 import { langue } from '../langue/langue.ts';
-import type { Theme } from '../lib/theme.ts';
 import mesures from './captures.json';
 
 export const FAMILLES_STUDIO = [
@@ -111,6 +110,6 @@ export const mesureDe = (nom: NomDeCapture): { readonly width: number; readonly 
   const [width = 0, height = 0] = mesures[nom];
   return { width, height };
 };
-export const captureDe = (nom: NomDeCapture, theme: Theme): string =>
-  `${import.meta.env.BASE_URL}studio/plugins/${nom}-${theme}-${langue}.webp`;
+export const captureDe = (nom: NomDeCapture): string =>
+  `${import.meta.env.BASE_URL}studio/plugins/${nom}-retro-${langue}.webp`;
 export type { NomDeCapture };

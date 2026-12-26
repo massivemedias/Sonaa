@@ -1,4 +1,4 @@
-/* LES CAPTURES DE LA REFONTE ADR-089 : quatre pages, deux themes, deux
+/* LES CAPTURES DE LA REFONTE ADR-089 : quatre pages, deux
  * largeurs, seize images, sur le site construit.
  *
  * Accueil, fiche de genre, liste des news, surcouche du micro (ouverte par
@@ -44,7 +44,7 @@ const PAGES = [
 
 const navigateur = await chromium.launch({ channel: 'chrome', headless: true });
 const CHROME_ORDINAIRE = (await navigateur.newPage().then(async (p) => { const ua = await p.evaluate('navigator.userAgent'); await p.close(); return ua; })).replace('HeadlessChrome', 'Chrome');
-for (const theme of ['sombre']) {
+for (const theme of ['retro']) {
   for (const largeur of [390, 1440]) {
     for (const p of PAGES) {
       /* L'IDENTITE D'UN CHROME ORDINAIRE : images.ra.co refuse ses affiches a
@@ -52,7 +52,6 @@ for (const theme of ['sombre']) {
          septembre 2026), et les captures montraient des cadres vides la ou
          un visiteur voit les affiches. */
       const contexte = await navigateur.newContext({ viewport: { width: largeur, height: largeur < 900 ? 844 : 900 }, deviceScaleFactor: 2, userAgent: CHROME_ORDINAIRE });
-      await contexte.addInitScript(`localStorage.setItem('sonaa-theme', '${theme}')`);
       /* Montreal, pour que l'accueil porte de vraies cartes de soirees : sans
          ville, un navigateur de controle ne voit que l'invitation a en choisir une. */
       await contexte.addInitScript(`localStorage.setItem('sonaa.calendar.city', 'montreal-ca')`);

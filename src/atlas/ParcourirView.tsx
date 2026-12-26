@@ -37,10 +37,10 @@ import {
   faPause
 } from '@fortawesome/free-solid-svg-icons';
 import { FaIcon } from './FaIcon.tsx';
-import { Apparition } from '../design/mouvement.tsx';
 import { SiteNav } from './SiteNav.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { ContributeActions } from './ContributeActions.tsx';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { artistesDuGenre, moissonFaiteLe } from '../lib/artistes.ts';
 import { setsDunGenre, type SetDJ } from '../lib/sets.ts';
@@ -54,6 +54,9 @@ import { labelsDuStyle, type EntreeLabel } from '../lib/labels.ts';
 import INDEX_LABELS from '../data/labels-index.json';
 import './parcourir.css';
 import { pochetteDeLaFamille } from '../accueil/pochettes.ts';
+
+/* Le fond de l'affiche d'un style suit sa famille, a tour de role. */
+const FONDS_DE_FAMILLE = ['nuit', 'sapin', 'brun'] as const;
 
 /* --- L'adresse ------------------------------------------------------------ */
 
@@ -185,10 +188,11 @@ function BandeauImages({ tracks, hue }: { tracks: readonly Track[]; hue: number 
     .slice(0, 4)
     .map((t) => t.cover);
 
-  if (images.length < 2) return null;
+  /* sans pochettes a montrer, la figure des styles tient la place */
+  if (images.length < 2) return <AfficheDePage de="styles" />;
 
   return (
-    <div className="pv-mosaique" aria-hidden="true" data-n={images.length}>
+    <div className="pv-mosaique tete-pochettes" aria-hidden="true" data-n={images.length}>
       {images.map((src, i) => (
         <img key={src + String(i)} src={src} alt="" draggable={false} loading="lazy" />
       ))}
@@ -393,12 +397,13 @@ export function ParcourirView() {
                 bandeau doublait ce bouton. Les trois chiffres passent dans le
                 titre et le chapeau, comme sur l'accueil : le nombre se lit
                 dans une phrase, pas dans une case. */}
-            <Apparition className="pv-page-tete">
+            <header className="pv-page-tete tete-affiche" data-titre="long">
+              <AfficheDePage de="styles" />
               <h1 className="pv-page-titre">{t.accueilStylesTitre(TOUS.length, FAMILIES.length)}</h1>
               <p className="pv-page-chapeau">
                 {t.stylesChapeau(N_MORCEAUX.toLocaleString(langue === 'fr' ? 'fr-CA' : 'en-CA'))}
               </p>
-            </Apparition>
+            </header>
             {/* ═══ LA MEME TUILE QUE POUR UN GENRE, SANS UNE LIGNE DE PLUS ═══
 
                 Mika, le 22 septembre 2026, apres trois dessins tentes en une
@@ -451,10 +456,11 @@ export function ParcourirView() {
           <>
             {/* LE NOM DE LA FAMILLE EN GRAND, au-dessus de ses genres : la barre
                 du haut le portait seule, en petit (ADR-125). */}
-            <Apparition className="pv-page-tete">
+            <header className="pv-page-tete tete-affiche">
+              <AfficheDePage de="styles" />
               <h2 className="pv-page-titre">{familleCourante.label}</h2>
               <p className="pv-intro">{t.genresAppuyez(familleCourante.count)}</p>
-            </Apparition>
+            </header>
             <div className="pv-grille pv-grille-genres" style={{ ['--teinte' as string]: familleCourante.hue }}>
               {/* UNE TUILE DE PLUS POUR UN NOM QU'ON CHERCHE. Mika, le 14 septembre
                   2026 : Deep Techno et Hypnotic Techno sont le meme genre, mais
@@ -727,7 +733,8 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
           regle dessus pour ne jamais couper « Electroacoustique » au
           telephone (ADR-125), comme les tuiles de la grille. */}
       <section
-        className="pv-hero"
+        className="pv-hero tete-affiche"
+        data-fond={FONDS_DE_FAMILLE[FAMILIES.indexOf(famille) % FONDS_DE_FAMILLE.length]}
         style={{ '--pv-hue': famille.hue, '--mot': lettresDuMot(genre.label) } as React.CSSProperties}
       >
         <BandeauImages tracks={tracks} hue={famille.hue} />

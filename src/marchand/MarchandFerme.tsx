@@ -20,6 +20,7 @@
  * existent, testes, et reviennent en remettant le drapeau a `true`. */
 
 import { useEffect } from 'react';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { t } from '../langue/langue.ts';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
@@ -52,7 +53,8 @@ export function MarchandFerme() {
     <>
       <EnTeteSite />
       <main className="credits">
-        <header className="credits-head">
+        <header className="credits-head tete-affiche" data-fond="creme">
+          <AfficheDePage de="mixtapes" />
           <h1>{t.tracksBientot}</h1>
           <p className="credits-lede intro-page">{t.marchandFermeTexte}</p>
         </header>

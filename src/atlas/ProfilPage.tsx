@@ -61,6 +61,7 @@ import { ZoneDepot } from './ZoneDepot.tsx';
 import { ChoixStyles } from './ChoixStyles.tsx';
 import { StatsArtiste } from './Statistiques.tsx';
 import { ModifierSet } from './ModifierSet.tsx';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { SelecteurVille } from './SelecteurVille.tsx';
 import { MesSoirees } from './MesSoirees.tsx';
@@ -439,8 +440,11 @@ export function ProfilPage() {
       <>
       <EnTeteSite />
       <main className="credits sets-page">
-        <h1>{t.monProfil}</h1>
-        <p>{t.baseIndisponible}</p>
+        <header className="tete-affiche" data-fond="sapin">
+          <AfficheDePage de="profil" />
+          <h1>{t.monProfil}</h1>
+          <p>{t.baseIndisponible}</p>
+        </header>
         <PiedDePage />
       </main>
     </>
@@ -452,8 +456,11 @@ export function ProfilPage() {
       <>
       <EnTeteSite />
       <main className="credits sets-page">
-        <h1>{t.monProfil}</h1>
-        <p>{t.chargement}</p>
+        <header className="tete-affiche" data-fond="sapin">
+          <AfficheDePage de="profil" />
+          <h1>{t.monProfil}</h1>
+          <p>{t.chargement}</p>
+        </header>
         <PiedDePage />
       </main>
     </>
@@ -465,8 +472,11 @@ export function ProfilPage() {
       <>
       <EnTeteSite />
       <main className="credits sets-page">
-        <h1>{t.monProfil}</h1>
-        <p>{t.connexionRequiseProfil}</p>
+        <header className="tete-affiche" data-fond="sapin">
+          <AfficheDePage de="profil" />
+          <h1>{t.monProfil}</h1>
+          <p>{t.connexionRequiseProfil}</p>
+        </header>
         {/* LE BOUTON EST ICI, PAS SEULEMENT EN HAUT A DROITE. Depuis le menu
             on arrive sur cette page sans compte, et un texte qui dit
             « connectez-vous » sans rien a presser renvoie chercher ou. Il
@@ -529,7 +539,8 @@ export function ProfilPage() {
       {/* ═══ L'EN-TETE ═══ Le portrait est la zone de depot de la photo,
           comme avant dans le bloc d'identite : on lache sur ce qu'on
           remplace. */}
-      <header className="pf-tete">
+      <header className="pf-tete tete-affiche" data-fond="sapin" data-titre="long">
+          <AfficheDePage de="profil" />
         <ZoneDepot className="zd-avatar pf-portrait" accept={FORMATS_IMAGE} onFichier={(f) => void changerAvatar(f)}>
           {urlAvatar(avatarPath) ? (
             <img src={urlAvatar(avatarPath) ?? ''} alt="" />

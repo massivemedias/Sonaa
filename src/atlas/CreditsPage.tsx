@@ -9,6 +9,7 @@
    pas une. */
 
 import { FAMILIES, STRUCTURES } from './structures.ts';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import './credits.css';
@@ -25,7 +26,8 @@ export function CreditsPage() {
       </a>
 
 
-      <header className="credits-head">
+      <header className="credits-head tete-affiche">
+          <AfficheDePage de="ruban" />
         {/* PLUS DE LOGO ICI : la barre du haut en porte un, et deux logos a
             quarante pixels l'un de l'autre ne disent pas deux fois le nom du
             site, ils disent qu'on a oublie d'en retirer un. */}
