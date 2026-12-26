@@ -1,6 +1,6 @@
 /* LES NOMS DES SEPT FAMILLES, sur le ruban de Sonaa Studio. Mika, le 26 decembre
  * 2026, avec l'atelier de design (ADR-143) : une police et une encre par bande,
- * la couleur de la bande tres foncee plutot que le noir. « Outils » garde celles
+ * un brun tres fonce plutot que le noir. « Outils » garde celles
  * du site. Une taille est une part de la taille du ruban : elle suit l'ecran. */
 
 @font-face {
@@ -36,31 +36,37 @@
 
 .stu-famille:nth-child(1) {
   --nom-police: 'Titan One';
-  --nom-encre: #4c352a;
+  --nom-encre: #332e2e;
   --nom-taille: 1.093;
   --nom-espace: -0.005em;
 }
 .stu-famille:nth-child(2) {
   --nom-police: 'Ultra';
-  --nom-encre: #47291a;
+  --nom-encre: #362e2b;
 }
 .stu-famille:nth-child(3) {
+  --famille-encre: #342f2d;
   --nom-police: 'Shrikhand';
-  --nom-encre: #3d1f10;
+  --nom-encre: #362e2b;
 }
 .stu-famille:nth-child(4) {
   --nom-police: 'Dela Gothic One';
-  --nom-encre: #4e2e1d;
+  --nom-encre: #312a26;
   --nom-taille: 0.891;
 }
 .stu-famille:nth-child(5) {
   --nom-police: 'Archivo Black';
-  --nom-encre: #321c10;
+  --nom-encre: #362e2b;
 }
 .stu-famille:nth-child(6) {
+  --famille-encre: #bb8368;
   --nom-police: 'Rammetto One';
-  --nom-encre: #1f3b47;
+  --nom-encre: #232729;
   --nom-taille: 0.891;
+}
+/* Les noms des plugins de la bande. */
+:root[data-theme='retro'] .stu-famille:is(:nth-child(3), :nth-child(6)) {
+  color: var(--famille-encre);
 }
 :root[data-theme='retro'] .stu-famille > .stu-famille-nom {
   color: var(--nom-encre, inherit);
