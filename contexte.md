@@ -563,6 +563,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : un compte demandé pour télécharger Sonaa Studio, boutons Mac et Windows prêts pour le 2 janvier (ADR-145). Publié, invisible tant que `TELECHARGEMENT_STUDIO` est nul.
 - 26 déc 2026, Antigravity : déploiement GitHub Actions passé sur Node 22 (`.github/workflows/deploy.yml`) et ménage des anciennes PR et branches fusionnées. Publié.
 - 26 déc 2026, Claude Code : premier export de l'atelier appliqué, une police et une encre par famille sur le ruban de `/studio/`. Publié.
 - 26 déc 2026, Claude Code : la cible de l'atelier (bouton, bloc allumé, bandes du ruban). Publié.
