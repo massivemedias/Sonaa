@@ -11,6 +11,7 @@
 import type { CSSProperties } from 'react';
 import { langue } from '../langue/langue.ts';
 import { TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
+import { NomStudio } from './NomStudio.tsx';
 import './titre-studio.css';
 
 type Largeurs = readonly [sombre: number, retro: number];
@@ -21,7 +22,7 @@ interface Etat {
   readonly morceaux: readonly (readonly [string, Largeurs])[];
 }
 
-const NOM: Largeurs = [6.51, 5.88];
+const NOM: Largeurs = [6.92, 6.76];
 const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   bientot: {
     fr: { ligne: [15.68, 17.42], morceaux: [['Bientôt disponible', [7.41, 8.07]], ['sur Mac et Windows', [8.11, 9.13]]] },
@@ -42,7 +43,7 @@ export function TitreStudio({ niveau, id }: { readonly niveau: 1 | 2; readonly i
     <div className="stt">
       <Titre className="stt-titre" id={id}>
         <span className="stt-nom" style={largeurs(NOM)}>
-          Sonaa Studio
+          <NomStudio />
         </span>{' '}
         <span className="stt-etat" style={largeurs(etat.ligne)}>
           {etat.morceaux.map(([mots, l], i) => (

@@ -517,83 +517,118 @@
 }
 :root[data-theme='retro'] .ac-hero {
   min-height: auto;
-  padding-bottom: 72px;
-}
-:root[data-theme='retro'] .ac-mur-cadre {
-  left: 58%;
-  background: var(--st-fenetre);
-}
-:root[data-theme='retro'] .ac-mur {
-  inset: -30% -4px -30% 4px;
-  gap: 4px;
-}
-:root[data-theme='retro'] .ac-mur-bande {
-  gap: 4px;
+  padding-bottom: 0;
 }
 :root[data-theme='retro'] .ac-hero-voile {
-  background: none;
+  display: none;
 }
-/* Les portes sont les titres de pistes : une couleur chacune, l'encre
-   presque noire dessus, et le triangle d'un clip. */
+
+/* ═══ LE RUBAN DE L'ACCUEIL ═══ Les sept portes sont les sept bandes d'un
+   ruban, comme sur l'affiche annees soixante-dix que Mika a envoyee. Mika, le
+   25 decembre 2026, devant la grille de cases d'avant : « c'est moche, tout en
+   vrac, beurk, j'aime bien ce type de couleurs, parfait ca ». Les couleurs sont
+   restees, rangees du chaud au froid ; il n'y a plus ni case ni intervalle.
+   Le mur de pochettes laisse la place : il reste au theme sombre.
+
+   CHAQUE BANDE EST UN SEUL TRAIT, dessine par `.ac-porte-lien::before` : il part
+   du bord gauche, tourne, et sort en haut de l'ecran. Son bord droit et son bord
+   bas font l'epaisseur, son coin fait le virage ; les coins ont tous le meme
+   centre, donc le ruban garde sa largeur. Il ne prend pas la souris : son
+   interieur couvrirait le titre. */
+:root[data-theme='retro'] .ac-hero {
+  --bande: clamp(44px, min(7.4vh, 5vw), 74px);
+  --virage: clamp(48px, 5vw, 96px);
+  --ruban-bord: clamp(0px, 12vw - 100px, 120px);
+}
+:root[data-theme='retro'] .ac-hero-texte {
+  /* le repere des traits est l'ouverture entiere : ni place, ni glissement au
+     defilement ici */
+  position: static;
+  animation: none;
+}
+:root[data-theme='retro'] .ac-chapeau {
+  /* jamais contre le ruban qui monte a droite */
+  max-width: min(34rem, calc(100vw - var(--ruban-bord) - 7 * var(--bande) - 3 * var(--marge-page)));
+}
 :root[data-theme='retro'] .ac-portes {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3px;
-  max-width: min(36rem, calc(58vw - 2 * var(--marge-page)));
+  display: block;
+  max-width: none;
+  margin-top: clamp(28px, 5vh, 64px);
   border: 0;
 }
 :root[data-theme='retro'] .ac-portes > li {
   border: 0;
+  /* pas de deplacement ici : il ferait de la bande le repere de son trait */
+  animation: none;
 }
 :root[data-theme='retro'] .ac-porte-lien {
-  gap: 2px;
-  padding: 10px 12px 12px;
-  border-radius: 3px;
-  background: var(--cellule, var(--cellule-2));
-  color: var(--sur-accent);
+  --reste: calc(6 - var(--rang));
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  height: var(--bande);
+  padding: 0;
+  background: none;
+  color: var(--encre-bande, var(--sur-accent));
 }
 :root[data-theme='retro'] .ac-porte-lien::before {
-  width: 9px;
-  height: 10px;
-  margin-bottom: 8px;
-  background: var(--sur-accent);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: calc(var(--ruban-bord) + var(--reste) * var(--bande));
+  bottom: calc(var(--reste) * var(--bande));
+  left: 0;
+  border: 0 solid var(--cellule);
+  /* deux pixels sur la bande d'avant : sans eux, le fond passait entre deux */
+  border-width: 0 calc(var(--bande) + 2px) calc(var(--bande) + 2px) 0;
+  border-bottom-right-radius: calc(var(--virage) + (var(--rang) + 1) * var(--bande));
   content: '';
   counter-increment: none;
+  pointer-events: none;
+  transition: border-color 160ms ease;
+  animation: ruban-deroule 1100ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--rang) * 60ms);
 }
-:root[data-theme='retro'] .ac-porte-lien:hover {
-  background: color-mix(in oklab, var(--cellule, var(--cellule-2)) 82%, #ffffff);
+@keyframes ruban-deroule {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='retro'] .ac-porte-lien::before {
+    animation: none;
+  }
+}
+:root[data-theme='retro'] .ac-porte-lien:hover::before {
+  border-color: color-mix(in oklab, var(--cellule) 80%, #ffffff);
 }
 :root[data-theme='retro'] .ac-porte-lien :is(.ac-porte-nom, .ac-porte-detail) {
-  color: var(--sur-accent);
+  color: inherit;
 }
 :root[data-theme='retro'] .ac-porte-nom {
-  font-size: 1.05rem;
+  flex: 0 0 clamp(196px, 21vw, 330px);
+  font-size: clamp(1.45rem, calc(var(--bande) * 0.44), 2rem);
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 :root[data-theme='retro'] .ac-porte-detail {
-  font-size: 0.74rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.3;
 }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 1) { --cellule: var(--cellule-1); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 2) { --cellule: var(--cellule-2); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 3) { --cellule: var(--cellule-3); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 4) { --cellule: var(--cellule-4); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 5) { --cellule: var(--cellule-5); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 6) { --cellule: var(--cellule-6); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 7) { --cellule: var(--cellule-7); }
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 8) { --cellule: var(--cellule-8); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(1) { --cellule: var(--cellule-1); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(2) { --cellule: var(--cellule-5); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(3) { --cellule: var(--cellule-2); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(4) { --cellule: var(--cellule-4); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(5) { --cellule: var(--cellule-7); }
+:root[data-theme='retro'] .ac-portes > li:nth-child(6) { --cellule: var(--cellule-3); }
 /* Le bleu nuit est le seul a demander une encre claire. */
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 6) :is(.ac-porte-lien, .ac-porte-nom, .ac-porte-detail) {
-  color: var(--encre-vive);
-}
-:root[data-theme='retro'] .ac-portes > li:nth-child(8n + 6) .ac-porte-lien::before {
-  background: var(--encre-vive);
-}
-
-/* Sonaa Studio ferme la grille sur toute sa largeur. */
 :root[data-theme='retro'] .ac-portes > li:nth-child(7) {
-  grid-column: 1 / -1;
+  --cellule: var(--cellule-6);
+  --encre-bande: var(--encre-vive);
 }
 
 /* ═══ L'ANNONCE DE SONAA STUDIO ═══ Le site porte ici les couleurs du
@@ -1044,31 +1079,53 @@
   font-size: 0.72rem;
 }
 
-/* ═══ LE TELEPHONE ═══ Les pochettes passent derriere le mot d'accueil : un
-   seul voile plat les tient a distance. */
-@media (max-width: 720px) {
-  :root[data-theme='retro'] .ac-mur-cadre {
-    left: 0;
+/* ═══ LE TELEPHONE ET LA TABLETTE ═══ Le ruban n'a pas la place de tourner :
+   ses bandes vont d'un bord a l'autre. */
+@media (max-width: 899px) {
+  :root[data-theme='retro'] .ac-hero {
+    --bande: 56px;
   }
-  :root[data-theme='retro'] .ac-hero-voile {
-    background: rgb(33 23 16 / 0.9);
-  }
-  :root[data-theme='retro'] .ac-portes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: none;
+  :root[data-theme='retro'] .ac-chapeau {
+    max-width: 34rem;
   }
   :root[data-theme='retro'] .ac-porte-lien {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 12px 12px;
+    justify-content: space-between;
+    gap: var(--espace-16);
   }
   :root[data-theme='retro'] .ac-porte-lien::before {
+    top: auto;
+    right: 0;
+    height: var(--bande);
+    border-width: 0 0 calc(var(--bande) + 1px);
+    border-radius: 0;
+  }
+  :root[data-theme='retro'] .ac-porte-nom {
     flex: none;
-    margin-bottom: 4px;
+    font-size: 1.35rem;
   }
   :root[data-theme='retro'] .ac-porte-detail {
     margin-left: 0;
-    text-align: left;
+    font-size: 0.84rem;
+    text-align: right;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 720px) {
+  :root[data-theme='retro'] .ac-porte-detail {
+    max-width: 11.5rem;
+  }
+  @media (max-width: 374px) {
+    /* trois lignes au plus dans une bande */
+    :root[data-theme='retro'] .ac-porte-lien {
+      gap: var(--espace-8);
+    }
+    :root[data-theme='retro'] .ac-porte-nom {
+      font-size: 1.2rem;
+    }
+    :root[data-theme='retro'] .ac-porte-detail {
+      font-size: 0.74rem;
+      line-height: 1.2;
+    }
   }
   :root[data-theme='retro'] .as-onglet-nom {
     font-size: clamp(0.95rem, 4.5vw, 1.4rem);
