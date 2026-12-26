@@ -24,6 +24,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (25 déc 2026)
 
+- **Logo épaissi publié partout** (25 déc 2026 au soir, « je préfère 1 épaissi pour tout ! remplace
+  partout » de Mika, ADR-137) : le logotype d'origine, traits plus gras. Site, icônes, écrans de
+  lancement, images de partage, page du Studio, et le logiciel de son côté. Le tracé est
+  `SonaaLogo.svg` ; tout le reste sort de `scripts/build-brand.sh`.
+
 - **Démos pour les labels publiées sur `main`** (25 déc 2026, « Les deux » de Mika, ADR-134) :
   l'artiste dépose un morceau et choisit vingt secondes, les labels vérifiés les trouvent par style
   et reçoivent le contact de ceux qu'ils retiennent. Une demande de compte label attend la
@@ -555,6 +560,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 25 déc 2026 au soir, Claude Code : logo épaissi partout (ADR-137), choisi par Mika après neuf
+  tours de nouveaux logos refusés. Publié.
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 

@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Déclinaisons de l'identité, générées depuis les DEUX sources livrées.
+# Déclinaisons de l'identité, générées depuis les DEUX sources du dépôt.
 #
-# Sources, à la racine du dépôt, jamais modifiées :
+# Le logotype epaissi, choisi par Mika le 25 decembre 2026 (ADR-137). Son trace
+# est SonaaLogo.svg ; les deux images en sortent, au cadre des anciennes.
+#
+# Sources, à la racine du dépôt :
 #   SonaaLogo.png        9260 x 4028, le logotype seul, blanc casse sur
 #                        transparence. Le fond transparent et les lettres
 #                        opaques sont ce qui fait marcher le masque du

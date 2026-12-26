@@ -159,12 +159,15 @@ doit être contrôlée par un `grep` sur `background` dans `proto.css`.
 
 ## 3 bis. Identité
 
-**Deux fichiers, et deux seulement.** Les sources livrées par Mika vivent à la
-racine du dépôt, intactes : `SonaaLogo.png` (9260 par 4028, logotype seul,
-blanc cassé sur transparence) et `SonaaLogoCircle.png` (4617 carré, le même
-logotype blanc dans un disque noir opaque, transparent hors du disque). Toutes
-les déclinaisons publiées sont dérivées de ces deux fichiers, jamais
-redessinées.
+**Le logo épaissi, partout (Mika, 25 décembre 2026, ADR-137).** Le logotype
+d'origine, mêmes lettres et mêmes boucles, les traits épaissis d'un cran : les
+déliés ne se perdent plus en petit. La source est un tracé, `SonaaLogo.svg`, à la
+racine du dépôt. Deux images en sortent, au cadre exact des anciennes :
+`SonaaLogo.png` (9260 par 4028, logotype seul, blanc cassé sur transparence) et
+`SonaaLogoCircle.png` (4617 carré, le même logotype blanc dans un disque noir
+opaque, transparent hors du disque). Toutes les déclinaisons publiées sont
+dérivées de ces fichiers, jamais redessinées, et l'ancien logotype fin ne se
+montre plus nulle part.
 
 Les versions servies sont dans `public/brand/` :
 `sonaa-logo.png` (1800 px de large, le logotype, seul fichier de logotype du
@@ -252,9 +255,7 @@ d'autre. Opacité 0,72 au repos : il ne concurrence pas la carte, qui est le
 sujet.
 
 **Le balayage lumineux.** Un point net traverse le mot de gauche à droite en
-1,5 seconde, au chargement, toutes les 14 à 16 secondes, et au survol. Le PNG
-n'a pas de tracé vectoriel : vectoriser une calligraphie à pleins et déliés
-produirait des centaines de points de contrôle à corriger à la main. Le choix
+1,5 seconde, au chargement, toutes les 14 à 16 secondes, et au survol. Le choix
 retenu est le **masque en dégradé respectant la transparence** : une colonne
 brillante balaie horizontalement, masquée par le logotype lui-même, si bien que
 la lumière n'existe que sur les pixels du glyphe et semble suivre le trait.

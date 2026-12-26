@@ -23,6 +23,8 @@
 # en forme de mot. Les onglets des ecrans Retina prennent la version 32 px,
 # ou « Sonaa » se lit. Les traits sont epaissis avant la reduction, un peu
 # plus pour les petites tailles, sinon le blanc fin se dissout dans le noir.
+# Depuis le 26 decembre 2026 le logotype lui-meme est epaissi (ADR-137) : il
+# faut ajouter neuf pixels de moins qu'avant, et plus rien aux grandes icones.
 #
 # Les icones d'application (Apple, Android) gardent une marge : le systeme
 # arrondit les coins, et l'icone « maskable » doit tenir dans le cercle de
@@ -49,24 +51,28 @@ magick "$TMP/base.png" -crop 1600x890+200+0 +repage "$TMP/mot.png"
 
 # icone TAILLE LARGEUR_DU_MOT EPAISSISSEMENT FICHIER
 icone() {
-  magick "$TMP/mot.png" -channel A -morphology Dilate "Disk:$3" +channel \
-    -filter Lanczos -resize "$2x$2" \
+  if [ "$3" -gt 0 ]; then
+    magick "$TMP/mot.png" -channel A -morphology Dilate "Disk:$3" +channel "$TMP/epais.png"
+  else
+    cp "$TMP/mot.png" "$TMP/epais.png"
+  fi
+  magick "$TMP/epais.png" -filter Lanczos -resize "$2x$2" \
     -background "$FOND" -gravity center -extent "$1x$1" -alpha remove -strip "$4"
 }
 
 # Les favicons : le mot de bord a bord.
-icone 16 16 40 "$TMP/16.png"
-icone 32 32 22 "$TMP/32.png"
-icone 48 48 14 "$TMP/48.png"
+icone 16 16 31 "$TMP/16.png"
+icone 32 32 13 "$TMP/32.png"
+icone 48 48 5 "$TMP/48.png"
 cp "$TMP/16.png" "$SORTIE/favicon-16.png"
 cp "$TMP/32.png" "$SORTIE/favicon-32.png"
 magick "$TMP/16.png" "$TMP/32.png" "$TMP/48.png" "$SORTIE/favicon.ico"
 
 # Les icones d'application : une marge, le systeme arrondit les coins.
-icone 180 158 4 "$SORTIE/apple-touch-icon.png"
-icone 192 168 4 "$SORTIE/icon-192.png"
-icone 512 448 2 "$SORTIE/icon-512.png"
-icone 512 380 2 "$SORTIE/icon-maskable-512.png"
+icone 180 158 0 "$SORTIE/apple-touch-icon.png"
+icone 192 168 0 "$SORTIE/icon-192.png"
+icone 512 448 0 "$SORTIE/icon-512.png"
+icone 512 380 0 "$SORTIE/icon-maskable-512.png"
 
 rm -f "$SORTIE/favicon.svg"
 
