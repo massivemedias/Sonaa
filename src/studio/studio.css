@@ -54,16 +54,52 @@ body:has(.stu) .entete-site {
   align-items: center;
   min-height: 52px;
   padding: 0 1.6rem;
+  border: 0;
   background: var(--accent);
   color: var(--sur-accent);
+  font-family: inherit;
   font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: background 160ms ease;
 }
 .stu-geste:hover {
   background: color-mix(in oklab, var(--accent) 84%, #ffffff);
+}
+
+/* LES DEUX GESTES DE L'ACCUEIL, sous la phrase : le premier est plein, le second
+   n'a que son trait. */
+.stu-mots:has(> .stu-gestes) {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.stu-mots:has(> .stu-gestes) > .stu-phrase {
+  max-width: 36rem;
+}
+.stu-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+}
+.stu-savoir {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border: 2px solid var(--ink-primary);
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease;
+}
+.stu-savoir:hover {
+  background: var(--ink-primary);
+  color: var(--surface-plate);
 }
 
 /* LES SEPT FAMILLES : un nom, puis ses plugins. */

@@ -7,7 +7,7 @@
  *
  * CE QUI L'ACCUEILLE dit --rb, l'epaisseur d'une bande, et au besoin --rx, la
  * place laissee a droite de la montee : au depart, ce qu'il faut pour qu'elle
- * passe derriere la fenetre de l'accueil. Il lui faut une hauteur de 17,2
+ * passe derriere ce qu'on pose dessus. Il lui faut une hauteur de 17,2
  * bandes et 56 pixels, sinon les virages s'ecrasent. Ici : --rv, le rayon du
  * virage le plus serre, et --rh, d'ou part la sortie en haut. */
 .ruban {

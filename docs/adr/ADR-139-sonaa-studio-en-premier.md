@@ -11,6 +11,8 @@ toutes les infos de Sonaa Studio ! » Puis, le même soir, à propos de la sorti
 
 ## Sonaa Studio d'abord
 
+Depuis le même jour, l'accueil n'en garde que l'essentiel : voir ADR-141.
+
 - **Premier lien** : « Sonaa Studio » ouvre le menu du haut, celui du téléphone
   et les sept entrées de l'accueil. Son sous-menu mène aux chapitres de sa page
   (`#/studio/synthes`, `#/studio/boite`...).

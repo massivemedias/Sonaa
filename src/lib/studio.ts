@@ -2,7 +2,7 @@
  *
  * L'ANNONCE A DEUX ETATS, et un seul endroit les separe : cette constante.
  * Nulle, le site annonce la beta gratuite du 2 janvier 2027 et propose
- * d'ecrire pour etre prevenu. Remplie, le meme bouton telecharge le paquet, et
+ * de laisser son adresse pour etre prevenu. Remplie, le meme bouton telecharge le paquet, et
  * la date s'en va. Rien d'autre n'est a toucher.
  *
  * MAC D'ABORD, WINDOWS PLUS TARD : choix de Mika, le 26 decembre 2026. Windows
@@ -26,13 +26,18 @@ export const etatDuStudio = (langue: 'fr' | 'en'): string => {
   return langue === 'fr' ? 'bêta gratuite le 2 janvier 2027 sur Mac, Windows bientôt' : 'free beta on January 2, 2027 for Mac, Windows soon';
 };
 
+/** Les jours qui restent avant la sortie, a l'heure de Montreal. Zero et moins
+    une fois le jour venu : la fenetre se tait alors sur la date. */
+export const joursAvantLaSortie = (maintenant: Date): number => {
+  const ici = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(maintenant);
+  return Math.round((Date.parse('2027-01-02') - Date.parse(ici)) / 86_400_000);
+};
+
 /** Un nom propre : le meme dans les deux langues. */
 export const NOM_STUDIO = 'Sonaa Studio';
 
-/* UN COURRIEL, PAS UN FORMULAIRE NI L'INSTAGRAM. Une liste d'adresses
-   demanderait une table et une ligne de plus dans la confidentialite ; le
-   compte @sonaa.ca a ete suspendu a sa creation, le 6 decembre 2026, et rien
-   ne dit qu'il est rouvert. L'adresse, elle, arrive deja a bon port. */
+/* LE COURRIEL D'AVANT, quand la base manque : la petite fenetre
+   (src/studio/Prevenir.tsx) a pris sa place le 26 decembre 2026 (ADR-141). */
 export const lienPrevenir = (sujet: string): string =>
   `mailto:bonjour@sonaa.ca?subject=${encodeURIComponent(sujet)}`;
 

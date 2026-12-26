@@ -277,7 +277,7 @@
 /* LES TITRES SONT GRAS ET SERRES. La liste est celle du titre d'affiche dans
    base.css : une classe ajoutee la-bas s'ajoute ici. */
 :root[data-theme='retro'] body :is(
-  .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .as-onglet-nom, .stu-famille-nom, .stu-chapitre-titre, .stt-titre,
+  .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .stu-famille-nom, .stu-chapitre-titre, .stt-titre,
   .hero-titre, .credits-head h1, .news-manchette h1, .sp-tete-set h1, .sp-tete-artiste h1,
   .index-head h1, .sets-page > h1, .cal-jour h3, .cal-tete-courte h2, .sonaa-mm-label,
   .cal-carte-intertitre, .lx-titre, .pv-tete-titre, .pv-hero-nom, .pv-tuile-nom, .lb-nom, .cal-gen-jour,
@@ -340,7 +340,7 @@
   .sp-action, .ls-bouton, .ts-etapes button, .ts-choix button, .ts-voie button, .ts-suivant, .ts-jouer,
   .bil-compteur button, .bil-bouton, .bil-bouton-discret, .bil-onglets button, .em-onglet, .em-cat,
   .pf-onglet, .st-periode-choix, .fs-principal, .fs-secondaire, .an-envoyer, .aj-principal, .mav-envoyer,
-  .hm-retour, .hm-zoom-reset, .lecture-suite-bouton, .tr-lien, .mq-vue, .stu-geste) {
+  .hm-retour, .hm-zoom-reset, .lecture-suite-bouton, .tr-lien, .mq-vue, .stu-geste, .stu-savoir) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -716,49 +716,9 @@
   padding-bottom: calc(7 * var(--rb) + var(--espace-48));
   min-height: calc(17.6 * var(--rb) + 60px);
 }
-:root[data-theme='retro'] :is(.as-tete, .stu-fin .stu-tete) {
+:root[data-theme='retro'] .stu-fin .stu-tete {
   max-width: min(47rem, 62%);
 }
-/* Dans l'annonce, ses bandes portent les familles de plugins : elles sont a la
-   hauteur des noms, et la montee est au ras de la fenetre qui la cache. */
-:root[data-theme='retro'] .as-scene {
-  --rb: clamp(42px, 4.3vw, 54px);
-  --rx: calc(max(0px, (100% - var(--largeur-page)) / 2) + var(--marge-page));
-  --bande: var(--rb);
-  padding-bottom: 0;
-}
-:root[data-theme='retro'] .as-scene .stu-famille::before {
-  content: none;
-}
-@media (min-width: 900px) and (max-width: 1099px) {
-  /* dix noms tiennent avant le virage, ici aussi */
-  :root[data-theme='retro'] .as-scene .stu-famille-nom {
-    flex-basis: 122px;
-    font-size: 1.25rem;
-  }
-  :root[data-theme='retro'] .as-scene .stu-nom {
-    font-size: 1rem;
-  }
-}
-@media (min-width: 900px) and (max-width: 1000px) {
-  :root[data-theme='retro'] .as-scene .stu-nom {
-    padding-inline: 0.3em;
-    font-size: 0.92rem;
-  }
-}
-:root[data-theme='retro'] .as-onglets {
-  gap: 4px;
-  border: 0;
-  background: var(--surface-plate);
-}
-:root[data-theme='retro'] .as-onglet {
-  border: 0;
-  border-radius: 6px 6px 0 0;
-}
-:root[data-theme='retro'] .as-onglet-nom {
-  font-size: 1.35rem;
-}
-
 /* ═══ LA PAGE DE SONAA STUDIO ═══ La rangee d'appareils est le brun de la
    fenetre, comme dans le logiciel. */
 :root[data-theme='retro'] .stu {
@@ -1214,22 +1174,13 @@
     flex: none;
     font-size: 1.4rem;
   }
-  :root[data-theme='retro'] :is(.as-tete, .stu-fin .stu-tete) {
+  :root[data-theme='retro'] .stu-fin .stu-tete {
     max-width: none;
   }
   /* la sortie du haut couvrirait le titre : il ne reste que l'entree, sous la
      fenetre */
   :root[data-theme='retro'] .ruban > i::before {
     content: none;
-  }
-  /* les familles portent deja leur couleur, d'un bord a l'autre */
-  :root[data-theme='retro'] .as-scene .ruban {
-    display: none;
-  }
-  :root[data-theme='retro'] .as-legende {
-    margin: 0;
-    padding: var(--espace-12) 0;
-    background: var(--surface-plate);
   }
   /* rien ne cache la montee, a la fin de la page : les bandes vont tout droit */
   :root[data-theme='retro'] .stu-fin {
@@ -1259,8 +1210,5 @@
       font-size: 0.74rem;
       line-height: 1.2;
     }
-  }
-  :root[data-theme='retro'] .as-onglet-nom {
-    font-size: clamp(0.95rem, 4.5vw, 1.4rem);
   }
 }

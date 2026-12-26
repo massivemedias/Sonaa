@@ -1,0 +1,355 @@
+/* LES AFFICHES DE SONAA STUDIO. Voir Affiches.tsx, Motifs.tsx et ADR-141.
+ *
+ * LES COULEURS SONT ICI ET NULLE PART AILLEURS : les sept du ruban, plus la
+ * rouille et le sapin de l'affiche que Mika adore. Chaque fond range les sept
+ * autrement, pour qu'aucune bande ne disparaisse dessus. */
+
+.affiches {
+  --ruban-1: #ff7a00;
+  --ruban-2: #ffa031;
+  --ruban-3: #ffc857;
+  --ruban-4: #f1faee;
+  --ruban-5: #a9b572;
+  --ruban-6: #2a9d8f;
+  --ruban-7: #264653;
+  --rouille: #c8431b;
+  --police-affiche: 'Caprasimo', 'Sonaa Titre Ext', Georgia, serif;
+}
+.aff {
+  --fond: #211710;
+  --encre: #f1faee;
+  --doux: #d9c9b2;
+  --m1: var(--ruban-1);
+  --m2: var(--ruban-2);
+  --m3: var(--ruban-3);
+  --m4: var(--ruban-4);
+  --m5: var(--ruban-5);
+  --m6: var(--ruban-6);
+  --m7: var(--ruban-7);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--encre);
+  container-type: inline-size;
+}
+.aff[data-fond='nuit'] {
+  --fond: #16303b;
+  --doux: #c6d3cd;
+  --m7: var(--rouille);
+}
+.aff[data-fond='sapin'] {
+  --fond: #17443c;
+  --doux: #cbd8c6;
+  --m6: #0d2f2a;
+  --m7: var(--rouille);
+}
+.aff[data-fond='creme'] {
+  --fond: #f0dfb9;
+  --encre: #211710;
+  --doux: #59422f;
+  --m4: #211710;
+  --m7: var(--rouille);
+}
+
+/* LE GRAIN DU PAPIER, sur le dessin et le fond, jamais sur la face du plugin.
+   Un seul carreau de bruit, que le navigateur calcule une fois. */
+.aff::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .6' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .04 0 0 0 0 .02 0 0 0 -2.2 1.28'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.32;
+  content: '';
+}
+.mo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+.mo-bande {
+  fill: none;
+}
+.mo-trou {
+  fill: var(--fond);
+}
+.mo-reflet {
+  fill: #ffffff;
+  opacity: 0.16;
+}
+.mo-tole {
+  fill: none;
+  stroke: #211710;
+  stroke-width: 5;
+  opacity: 0.34;
+}
+
+/* ═══ LES MOTS ═══ */
+.aff-mots {
+  padding: 8.2cqw 7cqw 0;
+}
+.aff-nom {
+  margin: 0;
+  font-family: var(--police-affiche);
+  /* « Limbo » et « Multiband » remplissent la meme place, sans se couper */
+  font-size: min(20cqw, 128cqw / var(--lettres));
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.84;
+  text-transform: none;
+}
+.aff-slogan {
+  max-width: 17em;
+  margin: 0.62em 0 0;
+  font-family: var(--police-affiche);
+  font-size: clamp(1.35rem, 4.3cqw, 2.1rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.aff-detail {
+  max-width: 30em;
+  margin: 0.7em 0 0;
+  color: var(--doux);
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+/* LA FACE PART DU BORD GAUCHE DU TEXTE, sort par la droite, et tient au pied. */
+.aff-scene {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-top: 3.4cqw;
+  padding-top: 40cqw;
+}
+.aff-face {
+  position: relative;
+  flex: none;
+  margin: 0 0 0 7cqw;
+  overflow: hidden;
+}
+.aff-face img {
+  display: block;
+  width: 118%;
+  max-width: none;
+  height: auto;
+}
+
+/* ═══ LE MUR ═══ deux affiches de front, ou une seule qui prend tout */
+.aff-mur {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .aff-mur {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .aff-large,
+  .aff-pieces {
+    grid-column: 1 / -1;
+  }
+}
+.aff-large {
+  min-height: 53.75vw;
+  flex-direction: row;
+}
+.aff-large .aff-mots {
+  position: relative;
+  z-index: 1;
+  width: 38cqw;
+  flex: none;
+  padding: 4.2cqw 0 3cqw 4.4cqw;
+}
+.aff-large .aff-nom {
+  font-size: min(14.4cqw, 74cqw / var(--lettres));
+}
+.aff-large .aff-slogan {
+  max-width: 11em;
+  font-size: clamp(1.7rem, 2.9cqw, 3.4rem);
+}
+.aff-large .aff-detail {
+  max-width: 21em;
+  font-size: clamp(1.02rem, 1.25cqw, 1.4rem);
+}
+.aff-large .aff-face {
+  min-width: 0;
+  flex: 1;
+  align-self: flex-end;
+  max-height: 34cqw;
+  margin: 19cqw 0 0;
+}
+.aff-large .aff-face img {
+  width: 116%;
+}
+/* une face large et basse : en gros, sur toute la largeur, au pied */
+.aff-large[data-socle] {
+  flex-direction: column;
+}
+.aff-large[data-socle] .aff-face {
+  align-self: stretch;
+  flex: none;
+  margin: auto 0 0 4.4cqw;
+}
+.aff-large[data-socle] .aff-face img {
+  width: 108%;
+}
+
+/* ═══ LA BANDE D'UNE FAMILLE ═══ celle du ruban, qui reste sous le menu */
+.aff-bande {
+  position: sticky;
+  top: calc(var(--entete-h) + env(safe-area-inset-top, 0px) - 1px);
+  z-index: 5;
+  scroll-margin-top: calc(var(--entete-h) - 1px);
+  background: var(--bande-couleur);
+  color: #211710;
+}
+.aff-bande > .stu-large {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-32);
+  min-height: 72px;
+}
+.aff-bande h2 {
+  flex: none;
+  margin: 0;
+  color: inherit;
+  font-family: var(--police-affiche);
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+.aff-bande p {
+  max-width: 44rem;
+  margin: 0 auto 0 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+:root .affiches .aff-bande .stu-geste {
+  --bt-fond: #211710;
+  min-height: 44px;
+  background: #211710;
+  color: #f1faee;
+}
+@media (max-width: 899px) {
+  .aff-bande > .stu-large {
+    justify-content: space-between;
+    min-height: 56px;
+  }
+  .aff-bande h2 {
+    font-size: 1.5rem;
+  }
+  .aff-bande p {
+    display: none;
+  }
+}
+
+/* ═══ LES HUIT PIECES ═══ */
+.aff-pieces ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 8cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+.aff-pieces img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 900px) {
+  .aff-pieces {
+    flex-direction: row;
+    align-items: center;
+  }
+  .aff-pieces .aff-mots {
+    width: 32cqw;
+    flex: none;
+    padding: 3cqw 3cqw 3cqw 4.4cqw;
+  }
+  .aff-pieces .aff-nom {
+    font-size: 7.4cqw;
+  }
+  .aff-pieces .aff-slogan {
+    font-size: clamp(1.2rem, 1.9cqw, 2.2rem);
+  }
+  .aff-pieces ul {
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+  }
+}
+
+/* ═══ LES QUATRE RETRO ═══ la fenetre entiere, d'un bord a l'autre */
+.aff-habits img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 6cqw;
+}
+@media (min-width: 900px) {
+  .aff-habits .aff-mots {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    align-items: end;
+    gap: 4cqw;
+    padding: 5cqw 4.4cqw 0;
+  }
+  .aff-habits .aff-nom {
+    font-size: 9.6cqw;
+  }
+  .aff-habits .aff-slogan {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(1.2rem, 2cqw, 2.2rem);
+    line-height: 1.16;
+  }
+  .aff-habits img {
+    margin-top: 4cqw;
+  }
+}
+
+/* ═══ L'ARRIVEE ═══ le dessin se deroule une fois, quand l'affiche entre */
+@media (prefers-reduced-motion: no-preference) {
+  .aff:not(.aff-pieces) .mo-bande {
+    stroke-dasharray: 1.002;
+    stroke-dashoffset: 1.002;
+  }
+  .aff .mo-rond {
+    opacity: 0;
+    transform: scale(0.72);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .aff .mo-monte {
+    transform: translateY(70%);
+    transform-box: fill-box;
+  }
+  .aff .mo-tombe {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+  .aff .mo-tourne {
+    transform: rotate(-150deg);
+  }
+  .aff[data-vue] :is(.mo-bande, .mo-rond, .mo-monte, .mo-tombe, .mo-tourne) {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+    transition:
+      stroke-dashoffset 1300ms cubic-bezier(0.3, 0.7, 0.2, 1),
+      transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 260ms ease;
+    transition-delay: calc(var(--rang, 0) * 55ms);
+  }
+}

@@ -285,7 +285,7 @@ body :is(
       a chiffres tabulaires et capitales aerees. */
 body :is(
   .ac-porte-detail, .ac-porte, .ac-article-source, .ac-sortie-label, .ac-famille-n,
-  .ac-geste, .stu-geste, .hero-bouton, .hero-ville-mot, .sitenav-lien,
+  .ac-geste, .stu-geste, .stu-savoir, .hero-bouton, .hero-ville-mot, .sitenav-lien,
   .sonaa-mm-num, .sonaa-mm-kicker, .sonaa-mm-pill, .sonaa-mm-legal-lien,
   .news-edition, .cal-ligne-quand, .cal-origine, .cal-vue, .cal-ville-mot, .credits-foot a,
   .authb-entrer-mot, .authb-principal, .contrib-primaire, .cal-gen-semaine, .cal-gen-heure, .cal-gen-mois,

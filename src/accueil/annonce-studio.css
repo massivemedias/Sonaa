@@ -1,136 +1,36 @@
-/* SONAA STUDIO SUR L'ACCUEIL. Voir AnnonceStudio.tsx, ADR-135 et ADR-139.
+/* SONAA STUDIO SUR L'ACCUEIL. Voir AnnonceStudio.tsx et ADR-141.
  *
- * SES ECRANS, sur le fond de la page : ni aplat, ni ombre, ni cadre
- * d'ordinateur, ni degrade (ADR-112, ADR-117). L'onglet choisi est de la
- * couleur du site et touche l'ecran : on voit qu'il lui appartient. En Retro,
- * le ruban passe derriere : voir retro.css. */
+ * LA FENETRE DU LOGICIEL, a la largeur de la page : ni cadre, ni ombre, ni
+ * ordinateur dessine autour (ADR-112). */
 
 .as {
-  --as-choisi: var(--accent);
-  --as-choisi-encre: var(--sur-accent);
-}
-.as-scene {
-  position: relative;
-  isolation: isolate;
-  padding-block: clamp(36px, 7vh, 64px) var(--espace-32);
-}
-.as-colonne {
+  display: block;
   box-sizing: border-box;
   max-width: var(--largeur-page);
-  margin: 0 auto;
+  margin: clamp(32px, 7vh, 72px) auto 0;
   padding: 0 var(--marge-page);
 }
-.as-tete {
-  max-width: 47rem;
-  margin-bottom: clamp(24px, 4vh, 40px);
-}
-.as-tete > p {
-  max-width: 40rem;
-  margin: var(--espace-16) 0 0;
-  color: var(--ink-secondary);
-  font-size: 1.06rem;
-  line-height: 1.5;
-}
-
-.as-onglets {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid var(--filet-fort);
-}
-.as-onglet {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--espace-8);
-  margin: 0;
-  padding: var(--espace-16) var(--espace-16) var(--espace-24);
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--ink-primary);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease;
-}
-.as-onglet + .as-onglet {
-  border-left: 1px solid var(--filet-fort);
-}
-.as-onglet:hover {
-  background: var(--voile-04);
-}
-.as-onglet[aria-selected='true'] {
-  background: var(--as-choisi);
-  color: var(--as-choisi-encre);
-}
-.as-onglet:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -4px;
-}
-.as-onglet[aria-selected='true']:focus-visible {
-  outline-color: var(--as-choisi-encre);
-}
-.as-onglet-nom {
-  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
-  line-height: 1;
-}
-.as-onglet-detail {
-  font-size: 0.86rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.as-ecran > picture {
-  display: block;
-  background: #101010;
-  animation: as-paraitre 260ms ease-out;
-}
-.as-ecran img {
+.as img {
   display: block;
   width: 100%;
   height: auto;
 }
-.as-legende {
-  display: none;
+.as:focus-visible {
+  outline: none;
 }
-@keyframes as-paraitre {
-  from {
-    opacity: 0.35;
-  }
+.as:focus-visible img {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
-
 @media (max-width: 720px) {
-  /* cinq noms sur une ligne ; la phrase de l'onglet choisi passe sous
-     l'ecran */
-  .as-onglets {
-    display: flex;
-    justify-content: space-between;
+  /* une fenetre de bureau reduite a 350 pixels ne se lit pas : on la montre
+     plus grande que l'ecran, par son milieu, la ou les quatre se touchent */
+  .as {
+    padding: 0;
   }
-  .as-onglet {
-    justify-content: center;
-    min-height: 48px;
-    padding: 0 9px;
-  }
-  .as-onglet + .as-onglet {
-    border-left: 0;
-  }
-  .as-onglet-nom {
-    font-size: clamp(1rem, 4.7vw, 1.5rem);
-  }
-  .as-onglet-detail {
-    display: none;
-  }
-  .as-legende {
-    display: block;
-    margin-top: var(--espace-12);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--ink-primary);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .as-ecran > picture {
-    animation: none;
+  .as img {
+    height: 88vw;
+    object-fit: cover;
+    object-position: 46% 0;
   }
 }

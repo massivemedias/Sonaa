@@ -155,7 +155,13 @@ export function Accueil() {
               <TitreStudio niveau={1} id="ac-titre" />
               <div className="stu-mots">
                 <p className="stu-phrase">{t.studioPage.phrase}</p>
-                <GesteStudio />
+                {/* TOUT LE RESTE EST SUR SA PAGE (Mika, le 26 decembre 2026). */}
+                <div className="stu-gestes">
+                  <GesteStudio />
+                  <a className="stu-savoir" href="#/studio">
+                    {t.studioSavoir}
+                  </a>
+                </div>
               </div>
             </div>
             {/* ═══ LES SEPT PORTES ═══ Tout le menu, dans l'ordre de la barre du

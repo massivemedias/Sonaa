@@ -1,0 +1,344 @@
+/* LES DESSINS DES AFFICHES DE SONAA STUDIO : un par plugin, et chacun dit ce
+ * que fait le sien. Voir docs/adr/ADR-141-affiches-et-liste-d-attente.md.
+ *
+ * LA GRAMMAIRE EST CELLE DU RUBAN : des bandes epaisses, a plat, dans les memes
+ * sept couleurs (affiches.css), et deux affiches n'ont jamais la meme figure.
+ * Deux formats, parce qu'une affiche large recadree en hauteur perd son
+ * dessin : LARGE pour celle qui prend l'ecran, HAUTE pour deux cote a cote et
+ * pour le telephone.
+ *
+ * LA PLACE DU NOM RESTE LIBRE : en haut a gauche. Tout est calcule, rien n'est
+ * mesure a l'ecran. */
+
+import type { CSSProperties, ReactNode } from 'react';
+
+const TOURS = [0, 1, 2, 3, 4, 5, 6] as const;
+/** La couleur d'une bande : --m1 a --m7, posees par le fond de l'affiche. */
+const c = (n: number): string => `var(--m${(((n % 7) + 7) % 7) + 1})`;
+const n1 = (x: number): string => String(Math.round(x * 10) / 10);
+
+/** Une bande : un trait epais qui se deroule quand l'affiche arrive. */
+function Bande({ d, e, k, rang = k }: { readonly d: string; readonly e: number; readonly k: number; readonly rang?: number }) {
+  return <path className="mo-bande" d={d} pathLength={1} style={{ stroke: c(k), strokeWidth: e + 1.5, '--rang': rang } as CSSProperties} />;
+}
+
+/** Des disques l'un dans l'autre, du plus grand au plus petit. */
+function Disques({ x, y, r, ecart, de = 0, n = 7 }: { readonly x: number; readonly y: number; readonly r: number; readonly ecart: number; readonly de?: number; readonly n?: number }) {
+  return (
+    <>
+      {TOURS.slice(0, n).map((k) => (
+        <circle key={k} className="mo-rond" cx={x} cy={y} r={r - k * ecart} style={{ fill: c(k + de), '--rang': k } as CSSProperties} />
+      ))}
+    </>
+  );
+}
+
+type Dessin = (haut: boolean) => ReactNode;
+
+/* LIMBO : un astre qui se couche, et son reflet qui n'en finit ecart. */
+const limbo: Dessin = (haut) => {
+  const [x, y, r, ecart] = haut ? [450, 870, 420, 54] : [1100, 520, 480, 60];
+  return (
+    <>
+      <clipPath id={`mo-limbo-${haut}`}>
+        <rect x="0" y="0" width="1600" height={y} />
+      </clipPath>
+      <g clipPath={`url(#mo-limbo-${haut})`}>
+        <Disques x={x} y={y} r={r} ecart={ecart} />
+      </g>
+      {TOURS.map((k) => (
+        <rect key={k} className="mo-rond" x={x - r + k * ecart * 0.72} y={y + 10 + k * 54} width={2 * (r - k * ecart * 0.72)} height={44 - k * 4} style={{ fill: c(k), '--rang': k } as CSSProperties} />
+      ))}
+    </>
+  );
+};
+
+/* WAVE : une onde, a sept hauteurs. */
+const wave: Dessin = (haut) => {
+  const [e, y, a, l] = haut ? [46, 520, 96, 560] : [52, 250, 150, 520];
+  return TOURS.map((k) => {
+    const h = y + k * e;
+    let d = `M${-l / 2} ${h}`;
+    for (let x = -l / 2, s = 1; x < 1900; x += l / 2, s = -s) d += `C${x + l * 0.18} ${h + s * a} ${x + l * 0.32} ${h + s * a} ${x + l / 2} ${h}`;
+    return <Bande key={k} k={k} e={e * 1.24} d={d} />;
+  });
+};
+
+/* BASS : ca roule. Des demi-tours enchaines, au ras du sol. */
+const bass: Dessin = (haut) => {
+  const [e, r, y, x0] = haut ? [40, 200, 700, 130] : [42, 190, 330, 850];
+  return TOURS.slice(0, 5).map((k) => {
+    const d = (k - 2) * e;
+    let p = `M${x0 - r - d} 1500V${y}`;
+    for (let i = 0; i < 6; i++) {
+      const rayon = i % 2 === 0 ? r + d : r - d;
+      p += `a${rayon} ${rayon} 0 0 ${i % 2 === 0 ? 1 : 0} ${2 * rayon} 0`;
+    }
+    return <Bande key={k} k={4 - k} rang={k} e={e} d={p} />;
+  });
+};
+
+/* TOUCH : cinq doigts, chacun ses empreintes. */
+const touch: Dessin = (haut) => {
+  const l = haut ? 176 : 200;
+  const x0 = haut ? 12 : 600;
+  const tops = haut ? [690, 520, 450, 505, 640] : [330, 150, 70, 140, 300];
+  return tops.map((y, i) => (
+    <g key={i}>
+      {TOURS.slice(0, 4).map((k) => {
+        const m = k * 24;
+        const w = l - 14 - 2 * m;
+        return (
+          <path
+            key={k}
+            className="mo-monte"
+            d={`M${x0 + i * l + m} 1500V${y + w / 2 + m}a${w / 2} ${w / 2} 0 0 1 ${w} 0V1500Z`}
+            style={{ fill: c(i + k * 2), '--rang': i } as CSSProperties}
+          />
+        );
+      })}
+    </g>
+  ));
+};
+
+/* TANDEM : deux roues, une chaine. */
+const tandem: Dessin = (haut) => {
+  const [xa, xb, y, r, e] = haut ? [245, 655, 670, 178, 32] : [820, 1330, 330, 240, 42];
+  return (
+    <>
+      {[0, 1].map((k) => {
+        const q = r + 30 + (1 - k) * e;
+        return <path key={k} className="mo-rond" d={`M${xa} ${y - q}H${xb}a${q} ${q} 0 0 1 0 ${2 * q}H${xa}a${q} ${q} 0 0 1 0 ${-2 * q}Z`} style={{ fill: c(k === 0 ? 5 : 3), '--rang': k } as CSSProperties} />;
+      })}
+      <Disques x={xa} y={y} r={r + 30 - e * 0.5} ecart={e} n={6} />
+      <Disques x={xb} y={y} r={r + 30 - e * 0.5} ecart={e} de={2} n={6} />
+    </>
+  );
+};
+
+/* VINTAGE : le ruban des chaines hi-fi, avec ses deux virages. */
+const vintage: Dessin = (haut) => {
+  const [e, x, y] = haut ? [44, 130, 880] : [54, 760, 620];
+  return TOURS.map((k) => {
+    const [serre, large] = [60 + k * e, 60 + (6 - k) * e];
+    const d = haut
+      ? `M${x - (6 - k) * e + 200} 1500V${y}a${large} ${large} 0 0 1 ${large} ${-large}H960`
+      : `M${x - (6 - k) * e} 1500V${y}a${large} ${large} 0 0 1 ${large} ${-large}h150a${serre} ${serre} 0 0 0 ${serre} ${-serre}V-60`;
+    return <Bande key={k} k={k} e={e} d={d} />;
+  });
+};
+
+/* ARP : un escalier, une marche par note. */
+const arp: Dessin = (haut) => {
+  const [e, ecart, h, x0, y0] = haut ? [30, 180, 96, -60, 1010] : [32, 230, 124, 240, 860];
+  return TOURS.map((k) => {
+    let d = `M${x0 + k * e - ecart} ${y0 + k * e}`;
+    for (let i = 0; i < 8; i++) d += `h${ecart}v${-h}`;
+    return <Bande key={k} k={k} e={e} d={`${d}h${ecart}`} />;
+  });
+};
+
+/* PATCH : des cables, d'une prise a l'autre. */
+const patch: Dessin = (haut) => {
+  const prises: readonly (readonly [number, number, number, number, number])[] = haut
+    ? [[80, 560, 560, 480, 230], [250, 500, 820, 560, 300], [70, 740, 420, 560, 150], [330, 700, 830, 440, 260], [150, 860, 690, 690, 210], [560, 820, 840, 780, 160], [60, 1010, 440, 860, 160]]
+    : [[660, 110, 1240, 90, 330], [800, 250, 1520, 150, 380], [560, 640, 1080, 210, 300], [120, 760, 900, 90, 160], [980, 330, 1420, 300, 240], [330, 860, 760, 480, 260], [1330, 60, 1560, 420, 200]];
+  const e = haut ? 26 : 32;
+  return prises.map(([xa, ya, xb, yb, mou], k) => (
+    <g key={k}>
+      <Bande k={k} e={e} d={`M${xa} ${ya}C${xa} ${ya + mou} ${xb} ${yb + mou} ${xb} ${yb}`} />
+      {[[xa, ya], [xb, yb]].map(([x, y]) => (
+        <g key={`${x}`}>
+          <circle cx={x} cy={y} r={e * 1.5} style={{ fill: c(k) }} />
+          <circle cx={x} cy={y} r={e * 0.62} className="mo-trou" />
+        </g>
+      ))}
+    </g>
+  ));
+};
+
+/* DRUM BOX : les pas d'une boite a rythmes, chacun sa figure. */
+const FIGURES = '0312504132041350221403512043152040312541';
+const drumBox: Dessin = (haut) => {
+  const t = haut ? 150 : 136;
+  const [x0, y0, cols, rangs] = haut ? [0, 450, 6, 7] : [784, 0, 6, 7];
+  return Array.from({ length: cols * rangs }, (_, i) => {
+    const x = x0 + (i % cols) * t;
+    const y = y0 + Math.floor(i / cols) * t;
+    const f = FIGURES[(i * 7 + Math.floor(i / cols)) % FIGURES.length];
+    const [fond, encre] = [c(i * 3 + Math.floor(i / cols)), c(i * 3 + Math.floor(i / cols) + 2 + (i % 3))];
+    const figure =
+      f === '0' ? <circle cx={x + t / 2} cy={y + t / 2} r={t / 2} />
+      : f === '1' ? <path d={`M${x} ${y}h${t}a${t} ${t} 0 0 1 ${-t} ${t}Z`} />
+      : f === '2' ? <path d={`M${x} ${y + t}v${-t}a${t} ${t} 0 0 1 ${t} ${t}Z`} />
+      : f === '3' ? <path d={`M${x} ${y + t / 2}a${t / 2} ${t / 2} 0 0 1 ${t} 0ZM${x} ${y + t}a${t / 2} ${t / 2} 0 0 1 ${t} 0Z`} />
+      : f === '4' ? <circle cx={x + t / 2} cy={y + t / 2} r={t / 4} />
+      : <path d={`M${x + t} ${y}v${t}h${-t}a${t} ${t} 0 0 1 ${t} ${-t}Z`} />;
+    return (
+      <g key={i} className="mo-rond" style={{ '--rang': (i * 5) % 11 } as CSSProperties}>
+        <rect x={x} y={y} width={t + 1} height={t + 1} style={{ fill: fond }} />
+        <g style={{ fill: encre }}>{figure}</g>
+      </g>
+    );
+  });
+};
+
+/* CARGO : des conteneurs empiles, il en rentre toujours un. */
+const cargo: Dessin = (haut) => {
+  const h = haut ? 118 : 122;
+  const rangs: readonly (readonly number[])[] = haut
+    ? [[0, 330, 300, 270], [120, 420, 360], [0, 250, 380, 270], [60, 380, 260, 200], [0, 300, 340, 260], [0, 420, 300, 180]]
+    : [[1010, 330, 260], [820, 260, 380, 140], [700, 420, 250, 230], [610, 300, 360, 330], [40, 380, 300, 410, 260, 210], [0, 300, 420, 260, 380, 240]];
+  const bas = haut ? 1180 : 860;
+  return rangs.flatMap(([x0 = 0, ...larges], j) => {
+    let x = x0;
+    return larges.map((l, i) => {
+      const [gx, y] = [x, bas - (rangs.length - j) * h];
+      x += l;
+      return (
+        <g key={`${j}-${i}`} className="mo-tombe" style={{ '--rang': (rangs.length - j) * 2 + i } as CSSProperties}>
+          <rect x={gx + 3} y={y + 3} width={l - 6} height={h - 6} style={{ fill: c(j * 3 + i * 2 + 1) }} />
+          <path className="mo-tole" d={Array.from({ length: Math.floor((l - 50) / 26) }, (_, q) => `M${gx + 34 + q * 26} ${y + 22}v${h - 44}`).join('')} />
+        </g>
+      );
+    });
+  });
+};
+
+/* DECKS : deux disques, et la lumiere dessus. */
+const decks: Dessin = (haut) => {
+  const disques: readonly (readonly [number, number, number, number, number])[] = haut
+    ? [[640, 700, 400, 50, 0], [60, 980, 260, 32, 3]]
+    : [[1290, 190, 600, 74, 0], [230, 900, 270, 34, 3]];
+  const reflet = (x: number, y: number, r: number): string =>
+    [20, 200].map((a) => {
+      const p = (q: number): string => `${n1(x + r * Math.cos((q * Math.PI) / 180))} ${n1(y + r * Math.sin((q * Math.PI) / 180))}`;
+      return `M${x} ${y}L${p(a)}A${r} ${r} 0 0 1 ${p(a + 26)}Z`;
+    }).join('');
+  return disques.map(([x, y, r, ecart, de]) => (
+    <g key={x}>
+      <g className="mo-tourne" style={{ transformOrigin: `${x}px ${y}px` }}>
+        <Disques x={x} y={y} r={r} ecart={ecart} de={de} />
+        <path d={reflet(x, y, r)} className="mo-reflet" />
+      </g>
+      <circle cx={x} cy={y} r={ecart * 0.42} className="mo-trou" />
+    </g>
+  ));
+};
+
+/* SAMPLER : un son coupe en tranches, et rejoue dans le desordre. */
+const sampler: Dessin = (haut) => {
+  const [x, y, r, ecart, l] = haut ? [450, 800, 330, 48, 110] : [1120, 420, 400, 58, 134];
+  return [-3, -2, -1, 0, 1, 2].map((k) => (
+    <g key={k} className="mo-tombe" style={{ '--rang': k + 3 } as CSSProperties}>
+      <clipPath id={`mo-tranche-${haut}-${k}`}>
+        <rect x={x + k * l} y="-300" width={l - 9} height="1900" />
+      </clipPath>
+      <g clipPath={`url(#mo-tranche-${haut}-${k})`}>
+        <Disques x={x} y={y + [40, -70, 60, -30, 80, -50][k + 3]!} r={r} ecart={ecart} />
+      </g>
+    </g>
+  ));
+};
+
+/* EDITOR : un morceau entre, ses quatre voix sortent. */
+const editor: Dessin = (haut) => {
+  const [e, x, y, fin, ecart] = haut ? [54, 60, 690, 960, 150] : [64, 560, 470, 1640, 200];
+  return [0, 1, 2, 3].map((k) => {
+    const [a, b] = [y + (k - 1.5) * e, y + (k - 1.5) * ecart - (haut ? 20 : 60)];
+    return <Bande key={k} k={[0, 2, 5, 3][k] ?? 0} rang={k} e={e} d={`M-60 ${a}H${x}C${x + 200} ${a} ${x + 130} ${b} ${x + 350} ${b}H${fin}`} />;
+  });
+};
+
+/* FILTER : tout passe, puis plus rien. */
+const filter: Dessin = (haut) => {
+  const [e, y, x] = haut ? [44, 590, 420] : [54, 360, 1000];
+  return [...TOURS, 7].map((k) => {
+    const h = y + k * e;
+    const s = h - 130 + k * 6;
+    return (
+      <path
+        key={k}
+        className="mo-monte"
+        d={`M-60 ${h}H${x - 220}C${x - 90} ${h} ${x - 70} ${s} ${x + 20 - k * 4} ${s}S${x + 150 - k * 14} ${h + 80} ${x + 400 - k * 40} 1500H-60Z`}
+        style={{ fill: k === 7 ? 'var(--fond)' : c(k), '--rang': k * 0.6 } as CSSProperties}
+      />
+    );
+  });
+};
+
+/* DISTO : une onde tranquille qui finit en dents de scie. */
+const disto: Dessin = (haut) => {
+  const [e, y, l] = haut ? [38, 600, 110] : [46, 270, 150];
+  return TOURS.map((k) => {
+    const h = y + k * e;
+    let d = `M-80 ${h}`;
+    for (let i = 0; i < 14; i++) d += `L${-80 + (i + 1) * l} ${n1(h + (i % 2 ? 1 : -1) * Math.min(180, 6 + i * i * (haut ? 3.6 : 2.6)))}`;
+    return <Bande key={k} k={k} e={e} d={d} />;
+  });
+};
+
+/* REVERB : des voutes, l'une derriere l'autre. */
+const reverb: Dessin = (haut) => {
+  const [x, y, l, ecart] = haut ? [450, 450, 420, 54] : [1100, 30, 500, 64];
+  return TOURS.map((k) => {
+    const w = l - k * ecart;
+    const t = y + k * ecart * 0.86;
+    return <path key={k} className="mo-monte" d={`M${x - w} 1500V${t + w * 1.1}Q${x - w} ${t + w * 0.36} ${x} ${t}Q${x + w} ${t + w * 0.36} ${x + w} ${t + w * 1.1}V1500Z`} style={{ fill: c(k), '--rang': k } as CSSProperties} />;
+  });
+};
+
+/* HELL : un echo qui descend a chaque tour. */
+const hell: Dessin = (haut) => {
+  const [x0, y0, r0, dx, dy] = haut ? [170, 600, 150, 122, 88] : [700, 170, 220, 180, 104];
+  return TOURS.map((k) => {
+    const r = r0 * (1 - k * 0.085);
+    return (
+      <g key={k} className="mo-tombe" style={{ '--rang': k } as CSSProperties}>
+        <circle cx={x0 + k * dx} cy={y0 + k * dy} r={r} style={{ fill: c(k) }} />
+        <circle cx={x0 + k * dx} cy={y0 + k * dy} r={r * 0.62} style={{ fill: c(k + 6) }} />
+        <circle cx={x0 + k * dx} cy={y0 + k * dy} r={r * 0.3} style={{ fill: c(k + 1) }} />
+      </g>
+    );
+  });
+};
+
+/* COMP : le ruban serre, et tout tient dans la main. */
+const comp: Dessin = (haut) => {
+  const [y, large, serre, x] = haut ? [690, 70, 14, 450] : [400, 92, 18, 1060];
+  const bord = (k: number): readonly [number, number] => [y + (k - 3.5) * large, y + (k - 3.5) * serre];
+  const l = haut ? 330 : 420;
+  return TOURS.map((k) => {
+    const [[a, b], [a2, b2]] = [bord(k), bord(k + 1)];
+    return (
+      <path
+        key={k}
+        className="mo-rond"
+        d={`M-80 ${a}H${x - l}C${x - l / 3} ${a} ${x - l / 3} ${b} ${x} ${b}S${x + l / 3} ${a} ${x + l} ${a}H1700V${a2 + 1}H${x + l}C${x + l / 3} ${a2 + 1} ${x + l / 3} ${b2 + 1} ${x} ${b2 + 1}S${x - l / 3} ${a2 + 1} ${x - l} ${a2 + 1}H-80Z`}
+        style={{ fill: c(k), '--rang': k } as CSSProperties}
+      />
+    );
+  });
+};
+
+const DESSINS = {
+  limbo, wave, bass, touch, tandem, vintage, arp, patch,
+  'drum-box': drumBox, cargo, decks, sampler, editor,
+  filter, disto, reverb, hell, comp,
+} satisfies Record<string, Dessin>;
+export type NomDeMotif = keyof typeof DESSINS;
+
+/** Ou commence chaque dessin en hauteur, sur ses 900 de large (mesure a l'ecran). */
+const HAUT_DE = {
+  limbo: 425, wave: 395, bass: 375, touch: 425, tandem: 405, vintage: 505, arp: 420, patch: 380,
+  'drum-box': 450, cargo: 450, decks: 280, sampler: 425, editor: 395,
+  filter: 435, disto: 380, reverb: 425, hell: 425, comp: 420,
+} satisfies Record<NomDeMotif, number>;
+
+export function Motif({ nom, haut }: { readonly nom: NomDeMotif; readonly haut: boolean }) {
+  return (
+    <svg className="mo" viewBox={haut ? `0 ${HAUT_DE[nom]} 900 10` : '0 0 1600 860'} preserveAspectRatio={haut ? 'xMidYMin' : 'xMidYMax slice'} aria-hidden="true">
+      {DESSINS[nom](haut)}
+    </svg>
+  );
+}

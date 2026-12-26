@@ -1501,9 +1501,9 @@ interface Dictionnaire {
   readonly studioPrevenir: string;
   readonly studioPrevenirSujet: string;
   readonly studioTelecharger: (version: string) => string;
-  readonly studioOnglets: string;
+  readonly studioSavoir: string;
   readonly studioEcrans: Record<
-    'live' | 'track' | 'clips' | 'decks' | 'plugins',
+    'live' | 'track' | 'clips',
     { readonly nom: string; readonly detail: string; readonly image: string }
   >;
   readonly heroAffiches: string;
@@ -2802,7 +2802,7 @@ const FR: Dictionnaire = {
   studioPrevenir: 'Me prévenir à la sortie',
   studioPrevenirSujet: 'Sonaa Studio, prévenez-moi à la sortie',
   studioTelecharger: (v) => `Télécharger la version ${v}`,
-  studioOnglets: 'Les écrans de Sonaa Studio',
+  studioSavoir: 'En savoir plus',
   studioEcrans: {
     live: {
       nom: 'Live',
@@ -2818,16 +2818,6 @@ const FR: Dictionnaire = {
       nom: 'Clips',
       detail: 'Les 257 styles de l’atlas en clips prêts à glisser',
       image: 'Sonaa Studio, la banque de clips ouverte sur le dark disco, et les notes d’une basse',
-    },
-    decks: {
-      nom: 'Decks',
-      detail: 'Deux platines calées au tempo, dans une piste',
-      image: 'Sonaa Studio, les platines : deux morceaux calés, la table de mixage et les effets',
-    },
-    plugins: {
-      nom: 'Plugins',
-      detail: '46 instruments et effets, et les vôtres',
-      image: 'Sonaa Studio, le synthé Limbo ouvert en grand au-dessus de la session',
     },
   },
   heroAffiches: 'Les prochaines soirées',
@@ -2860,7 +2850,7 @@ const FR: Dictionnaire = {
   confidentialiteTitre: 'Politique de confidentialité',
   confidentialiteCollecte: 'Ce qui est collecté',
   confidentialiteCollecteCorps:
-    'Si vous choisissez une ville dans votre profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec votre adresse courriel. Elle n’est jamais publiée, et vous pouvez la retirer à tout moment depuis votre profil. Sans ville choisie, votre compte n’est rattaché à aucune ville.',
+    'Si vous choisissez une ville dans votre profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec votre adresse courriel. Elle n’est jamais publiée, et vous pouvez la retirer à tout moment depuis votre profil. Sans ville choisie, votre compte n’est rattaché à aucune ville. Si vous laissez votre adresse courriel pour être prévenu de Sonaa Studio, SONAA la garde avec la langue du site, la date et la phrase que vous avez acceptée. Elle sert à l’annonce de la sortie et aux nouvelles de Sonaa Studio, seule la modération la voit, et chaque envoi porte un lien pour vous désabonner. Pour la faire effacer, écrivez à bonjour@sonaa.ca.',
   confidentialiteUsage: 'À quoi cela sert',
   confidentialiteConservation: 'Combien de temps',
   confidentialiteDroits: 'Vos droits',
@@ -4512,7 +4502,7 @@ const EN: Dictionnaire = {
   studioPrevenir: 'Tell me when it’s out',
   studioPrevenirSujet: 'Sonaa Studio, tell me when it’s out',
   studioTelecharger: (v) => `Download version ${v}`,
-  studioOnglets: 'Sonaa Studio screens',
+  studioSavoir: 'Learn more',
   studioEcrans: {
     live: {
       nom: 'Live',
@@ -4528,16 +4518,6 @@ const EN: Dictionnaire = {
       nom: 'Clips',
       detail: 'All 257 styles of the atlas as clips ready to drag in',
       image: 'Sonaa Studio, the clip library open on dark disco, with the notes of a bass line',
-    },
-    decks: {
-      nom: 'Decks',
-      detail: 'Two tempo-matched decks inside a track',
-      image: 'Sonaa Studio, the decks: two synced tunes, the DJ mixer and the effects',
-    },
-    plugins: {
-      nom: 'Plugins',
-      detail: '46 instruments and effects, plus your own',
-      image: 'Sonaa Studio, the Limbo synth opened full size above the session',
     },
   },
   heroAffiches: 'The nights coming up',
@@ -4569,7 +4549,7 @@ const EN: Dictionnaire = {
   confidentialiteTitre: 'Privacy policy',
   confidentialiteCollecte: 'What is collected',
   confidentialiteCollecteCorps:
-    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city.',
+    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city. If you leave your email address to hear about Sonaa Studio, SONAA keeps it with the site language, the date and the sentence you agreed to. It is used for the release announcement and Sonaa Studio news, only the moderators see it, and every email carries an unsubscribe link. To have it erased, write to bonjour@sonaa.ca.',
   confidentialiteUsage: 'What it is used for',
   confidentialiteConservation: 'How long it is kept',
   confidentialiteDroits: 'Your rights',

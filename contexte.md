@@ -41,12 +41,19 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
   ne les double plus (`dejaEspace`). Sources et doutes : `docs/recherches/2026-11-28-espaces-a-louer.md`.
 
 - **Sonaa Studio en première page et premier lien publié sur `main`** (26 déc 2026, demande de Mika,
-  ADR-139) : premier du menu avec un sous-menu, ouverture de l'accueil, puis tous ses écrans, plugins et
-  chapitres, partagés avec `/studio/` (`src/studio/Programme.tsx`, `Chapitres.tsx`). Sortie annoncée :
+  ADR-139) : premier du menu avec un sous-menu, ouverture de l'accueil, allégée le même jour (ADR-141). Sortie annoncée :
   bêta gratuite le 2 janvier 2027 sur Mac, « Windows bientôt » (date, prix et ordre de Mika : Windows après un
   essai sur un vrai PC). Avis de Mika attendu.
   Au jour de la sortie, après le « publie » de Mika : remplir `TELECHARGEMENT_STUDIO` dans
   `src/lib/studio.ts`, rien d'autre. L'annonce du 25 déc 2026 (ADR-135) en fait maintenant partie.
+
+- **Une affiche par plugin et la liste d'attente du Studio publiées sur `main`** (26 déc 2026, demandes de
+  Mika, ADR-141) : l'accueil ne garde que l'essentiel du Studio (nom, sortie, une image, « En savoir plus »).
+  Sur `/studio/`, 18 plugins ont chacun leur affiche (figure, couleurs, nom en
+  grand, vraie face), captures refaites en 1.1.833 avec les nouveaux Rétro du logiciel et la nouvelle Drum Box. « Me prévenir à la
+  sortie » ouvre une petite fenêtre avec un champ courriel ; la liste est dans l'admin, « Liste du Studio »,
+  avec le lien de désabonnement de chacun. Aucun envoi sans l'accord de Mika ; les membres du site n'ont pas
+  accepté d'infolettre. Avis de Mika attendu.
 
 - **Page de Sonaa Studio publiée sur `main`** (25 déc 2026, demande de Mika, ADR-136) : `/studio/` et
   `/en/studio/`, « Bêta gratuite le 2 janvier sur Mac, Windows bientôt », les 46 plugins en sept familles (les sept bandes
@@ -539,6 +546,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : accueil allégé avec « En savoir plus », une affiche par plugin sur la page de Sonaa Studio, captures refaites avec ses nouveaux Rétro, petite fenêtre « Me prévenir » et sa liste dans l'admin (ADR-141) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : logo de Sonaa Studio (ADR-140), le logo Sonaa et « Studio » dessous, sur l'accueil et sa page ; poussé sur `main`.
 - 26 déc 2026, Claude Code : sortie de Sonaa Studio repoussée au 2 janvier 2027 (Mika), titres et images de partage ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Cargo, 46e plugin de la page de Sonaa Studio ; toutes ses captures et ses images de partage refaites sur la version 1.1 du jour (nouveaux Decks et Drum Box, nouveau brun du Rétro, nouveau logo) ; poussé sur `main`.

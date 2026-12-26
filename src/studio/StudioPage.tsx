@@ -9,13 +9,13 @@
  * de plugins, qui sont en Retro les sept bandes du meme ruban, et la rangee
  * d'appareils du logiciel (Programme.tsx).
  *
- * L'ACCUEIL MONTRE LES MEMES CHOSES depuis le 26 decembre 2026 (ADR-139) : tout
- * ce qui est commun vit dans Programme.tsx et Chapitres.tsx.
+ * TOUT EST ICI, ET ICI SEULEMENT : l'accueil n'a que le nom, la sortie, une
+ * image et un bouton « En savoir plus » (Mika, le 26 decembre 2026, ADR-141).
  *
  * RIEN N'EST REDESSINE : toutes les images sortent du logiciel, dans le theme
  * et la langue du visiteur. */
 
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
@@ -38,6 +38,10 @@ const allerAuChapitre = (glisser: boolean): void => {
   else if (glisser) window.scrollTo({ top: 0, behavior });
 };
 
+/* LE LIEN DE DESABONNEMENT DE CHAQUE ENVOI : #/studio/stop/<jeton>. */
+const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: m.FenetreStop })));
+const jetonDuStop = (): string | null => /^#\/studio\/stop\/([0-9a-f-]{36})$/i.exec(window.location.hash)?.[1] ?? null;
+
 function Ouverture() {
   const programme = useProgramme();
   return (
@@ -54,15 +58,17 @@ function Ouverture() {
           <Familles programme={programme} />
         </div>
       </div>
-      <RangeeDAppareils programme={programme} pressee />
+      <RangeeDAppareils programme={programme} />
     </section>
   );
 }
 
 export function StudioPage() {
+  const [stop, setStop] = useState(jetonDuStop);
   useEffect(() => {
     document.title = `${NOM_STUDIO}, ${etatDuStudio(langue)} · SONAA`;
     const auChangement = (): void => {
+      setStop(jetonDuStop());
       if (window.location.hash.startsWith('#/studio')) allerAuChapitre(true);
     };
     allerAuChapitre(false);
@@ -93,6 +99,11 @@ export function StudioPage() {
         </p>
         <PiedDePage />
       </main>
+      {stop && (
+        <Suspense fallback={null}>
+          <FenetreStop jeton={stop} onFermer={() => setStop(null)} />
+        </Suspense>
+      )}
     </>
   );
 }

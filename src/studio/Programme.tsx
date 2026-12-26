@@ -2,9 +2,8 @@
  * d'appareils du logiciel, chaque plugin a sa vraie taille. Choisir un nom y
  * amene le sien, et faire defiler la rangee change le nom allume.
  *
- * LES DEUX MOITIES SONT A PART parce que sa page et l'accueil ne les posent pas
- * au meme endroit (ADR-136, ADR-139) ; `useProgramme` tient le plugin choisi
- * pour les deux. */
+ * LES DEUX MOITIES SONT A PART : la colonne des noms, puis la rangee d'un bord a
+ * l'autre (ADR-136) ; `useProgramme` tient le plugin choisi pour les deux. */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react';
 import { t } from '../langue/langue.ts';
@@ -137,8 +136,8 @@ export function Familles({ programme: { choisi, choisir } }: { readonly programm
   );
 }
 
-/** La rangee d'appareils. `pressee` : elle se voit des l'ouverture de la page. */
-export function RangeeDAppareils({ programme, pressee = false }: { readonly programme: Programme; readonly pressee?: boolean }) {
+/** La rangee d'appareils : elle se voit des l'ouverture de la page. */
+export function RangeeDAppareils({ programme }: { readonly programme: Programme }) {
   const { choisi, pas, suivre, lacher, chaine, cases } = programme;
   const theme = useTheme();
   return (
@@ -177,7 +176,7 @@ export function RangeeDAppareils({ programme, pressee = false }: { readonly prog
               else cases.current.delete(slug);
             }}
           >
-            <img src={captureDe(slug, theme)} alt={`${nom}. ${t.studioPage.plugins[slug]}`} {...mesureDe(slug)} loading={pressee && i < 3 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+            <img src={captureDe(slug, theme)} alt={`${nom}. ${t.studioPage.plugins[slug]}`} {...mesureDe(slug)} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
           </li>
         ))}
       </ul>

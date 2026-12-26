@@ -8,6 +8,7 @@
  * de sa banque, les styles de ses clips. En changer un ici sans regarder
  * la-bas ferait mentir la page. */
 
+import type { NomDeMotif } from '../studio/Motifs.tsx';
 import type { FamilleStudio, SlugPlugin } from '../studio/plugins.ts';
 
 interface Chapitre {
@@ -25,6 +26,43 @@ export interface TexteStudioPage {
   readonly precedent: string;
   readonly suivant: string;
   readonly plugins: Record<SlugPlugin, string>;
+  /** La phrase de son affiche : elle vend, `plugins` explique. */
+  readonly slogans: Record<NomDeMotif, string>;
+  readonly pieces: Chapitre;
+  readonly habits: Chapitre & { readonly image: string };
+  /** La petite fenetre « Me prevenir » (src/studio/Prevenir.tsx). */
+  readonly fenetre: {
+    readonly titre: string;
+    readonly texte: string;
+    /** Sous le nombre de jours, ecrit en grand. */
+    readonly jours: (n: number) => string;
+    readonly adresse: string;
+    readonly bouton: string;
+    readonly envoi: string;
+    /** L'accord. La changer demande de changer ACCORD dans src/lib/prevenir.ts. */
+    readonly accord: string;
+    readonly merciTitre: string;
+    readonly merciTexte: (adresse: string) => string;
+    readonly erreurAdresse: string;
+    readonly erreurReseau: string;
+    readonly fermer: string;
+    readonly stopTitre: string;
+    readonly stopTexte: string;
+    readonly stopBouton: string;
+    readonly stopFait: string;
+    readonly stopFaitTexte: string;
+  };
+  /** Son onglet dans l'admin. */
+  readonly attente: {
+    readonly onglet: string;
+    readonly compte: (n: number) => string;
+    readonly regle: string;
+    readonly vide: string;
+    readonly langue: string;
+    readonly copier: string;
+    readonly copie: string;
+    readonly csv: string;
+  };
   readonly vues: Chapitre;
   readonly synthes: Chapitre;
   readonly batteries: Chapitre;
@@ -100,6 +138,65 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     utility: 'Largeur, phase, gain, basses en mono\u00a0: ce qu’il faut partout.',
     'patch-fx': 'Le même atelier que Patch, pour fabriquer un effet.',
   },
+  slogans: {
+    limbo: 'Un accord, et dix minutes de voyage.',
+    wave: 'Des ondes à tordre.',
+    bass: 'Le grave, tout de suite.',
+    touch: 'Cinq doigts, cinq sons.',
+    tandem: 'Le premier qu’on ouvre.',
+    vintage: 'Le vieux son, sans la poussière.',
+    arp: 'Il joue le reste.',
+    patch: 'Le synthé qui n’existe pas encore.',
+    'drum-box': 'La boîte qui cogne.',
+    cargo: 'Chargez, tout rentre.',
+    decks: 'Mixez dans votre morceau.',
+    sampler: 'Coupez, mélangez, rejouez.',
+    editor: 'Sortez la voix. Gardez la boucle.',
+    filter: 'Il ne tient pas en place.',
+    disto: 'Du tiède au détruit.',
+    reverb: 'Plus grand que la pièce.',
+    hell: 'Chaque tour tombe plus bas.',
+    comp: 'Serrez fort, ça tient.',
+  },
+  pieces: { titre: 'Et huit pièces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell et Perc, sans un seul sample.' },
+  habits: {
+    titre: 'Quatre Rétro',
+    texte: 'Brun et ruban, bleu nuit, crème ou vert sapin. L’habit se change dans un menu, sans arrêter la musique.',
+    image: 'La même session de Sonaa Studio dans ses quatre thèmes Rétro, côte à côte',
+  },
+  fenetre: {
+    titre: 'On vous écrit à la sortie.',
+    texte: 'Mac le 2 janvier, Windows bientôt. La bêta est gratuite, et le lien arrive dans votre boîte.',
+    jours: (n) => (n === 1 ? 'jour avant la sortie' : 'jours avant la sortie'),
+    adresse: 'Votre adresse courriel',
+    bouton: 'Me prévenir',
+    envoi: 'Un instant',
+    accord:
+      'En cliquant, vous acceptez de recevoir par courriel l’annonce de la sortie et les nouvelles de Sonaa Studio, ' +
+      'envoyées par SONAA, à Montréal (bonjour@sonaa.ca). Chaque envoi a son lien pour vous désabonner.',
+    merciTitre: 'C’est noté.',
+    merciTexte: (adresse) => `Le jour de la sortie, un courriel part vers ${adresse}.`,
+    erreurAdresse: 'Cette adresse ne semble pas complète.',
+    erreurReseau: 'Ça n’a pas marché. Réessayez dans un instant, ou écrivez à bonjour@sonaa.ca.',
+    fermer: 'Fermer',
+    stopTitre: 'Ne plus recevoir nos courriels\u00a0?',
+    stopTexte: 'Votre adresse sort de la liste de Sonaa Studio.',
+    stopBouton: 'Me désabonner',
+    stopFait: 'C’est fait.',
+    stopFaitTexte: 'Vous ne recevrez plus rien de cette liste.',
+  },
+  attente: {
+    onglet: 'Liste du Studio',
+    compte: (n) => (n < 2 ? `${n} personne attend Sonaa Studio` : `${n} personnes attendent Sonaa Studio`),
+    regle:
+      'Elles ont accepté de recevoir l’annonce de la sortie et les nouvelles du Studio, rien d’autre. ' +
+      'Chaque envoi doit porter le lien de désabonnement de la personne\u00a0: il est dans le fichier.',
+    vide: 'Personne pour l’instant.',
+    langue: 'Langue',
+    copier: 'Copier les adresses',
+    copie: 'Copié',
+    csv: 'Télécharger le fichier (CSV)',
+  },
   vues: {
     titre: 'Live et Track',
     texte:
@@ -116,7 +213,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     titre: 'Batteries',
     texte:
       'Drum Box, c’est la boîte à rythmes et ses seize pistes. Cargo, c’est votre kit à vous\u00a0: ce que vous ' +
-      'voulez sur chaque pad, à partir de 25 kits. Et huit pièces à prendre une par une, sans un seul sample.',
+      'voulez sur chaque pad, à partir de 37 kits. Et huit pièces à prendre une par une, sans un seul sample.',
   },
   platines: {
     titre: 'Platines',
@@ -208,6 +305,65 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     utility: 'Width, phase, gain, mono bass: what every track needs.',
     'patch-fx': 'The same workshop as Patch, for building an effect.',
   },
+  slogans: {
+    limbo: 'One chord, and ten minutes of travel.',
+    wave: 'Waves to bend.',
+    bass: 'Low end, right away.',
+    touch: 'Five fingers, five sounds.',
+    tandem: 'The first one you open.',
+    vintage: 'The old sound, minus the dust.',
+    arp: 'It plays the rest.',
+    patch: 'The synth that doesn’t exist yet.',
+    'drum-box': 'The box that hits hard.',
+    cargo: 'Load it up, it all fits.',
+    decks: 'Mix inside your track.',
+    sampler: 'Slice it, shuffle it, play it back.',
+    editor: 'Pull out the vocal. Keep the loop.',
+    filter: 'It won’t sit still.',
+    disto: 'From warm to wrecked.',
+    reverb: 'Bigger than the room.',
+    hell: 'Every pass falls lower.',
+    comp: 'Squeeze hard, it holds.',
+  },
+  pieces: { titre: 'Plus eight pieces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell and Perc, without a single sample.' },
+  habits: {
+    titre: 'Four Retros',
+    texte: 'Brown and ribbon, midnight blue, cream or pine green. Change the look from a menu, without stopping the music.',
+    image: 'The same Sonaa Studio session in its four Retro themes, side by side',
+  },
+  fenetre: {
+    titre: 'We’ll write when it’s out.',
+    texte: 'Mac on January 2, Windows soon. The beta is free, and the link lands in your inbox.',
+    jours: (n) => (n === 1 ? 'day until release' : 'days until release'),
+    adresse: 'Your email address',
+    bouton: 'Tell me',
+    envoi: 'One moment',
+    accord:
+      'By clicking, you agree to receive the release announcement and Sonaa Studio news by email, ' +
+      'sent by SONAA, in Montreal (bonjour@sonaa.ca). Every email has its own unsubscribe link.',
+    merciTitre: 'Got it.',
+    merciTexte: (adresse) => `On release day, an email goes out to ${adresse}.`,
+    erreurAdresse: 'This address looks incomplete.',
+    erreurReseau: 'That didn’t work. Try again in a moment, or write to bonjour@sonaa.ca.',
+    fermer: 'Close',
+    stopTitre: 'Stop getting our emails?',
+    stopTexte: 'Your address comes off the Sonaa Studio list.',
+    stopBouton: 'Unsubscribe',
+    stopFait: 'Done.',
+    stopFaitTexte: 'You won’t get anything else from this list.',
+  },
+  attente: {
+    onglet: 'Studio list',
+    compte: (n) => (n === 1 ? '1 person is waiting for Sonaa Studio' : `${n} people are waiting for Sonaa Studio`),
+    regle:
+      'They agreed to get the release announcement and Studio news, nothing else. ' +
+      'Every email must carry the person’s own unsubscribe link: it is in the file.',
+    vide: 'Nobody yet.',
+    langue: 'Language',
+    copier: 'Copy the addresses',
+    copie: 'Copied',
+    csv: 'Download the file (CSV)',
+  },
   vues: {
     titre: 'Live and Track',
     texte:
@@ -224,7 +380,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     titre: 'Drums',
     texte:
       'Drum Box is the drum machine, with its sixteen tracks. Cargo is your own kit: whatever you want on every pad, ' +
-      'starting from 25 kits. And eight pieces to pick one by one, without a single sample.',
+      'starting from 37 kits. And eight pieces to pick one by one, without a single sample.',
   },
   platines: {
     titre: 'Decks',
