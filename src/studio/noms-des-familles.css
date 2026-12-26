@@ -59,7 +59,7 @@
   --nom-encre: #362e2b;
 }
 .stu-famille:nth-child(6) {
-  --famille-encre: #bb8368;
+  --famille-encre: #232729;
   --nom-police: 'Rammetto One';
   --nom-encre: #232729;
   --nom-taille: 0.891;
@@ -74,4 +74,23 @@
   font-size: calc(clamp(1.4rem, var(--bande) * 0.47, 2.2rem) * var(--nom-taille, 1));
   font-weight: 400;
   letter-spacing: var(--nom-espace, -0.012em);
+}
+
+/* AU TELEPHONE, LES NOMS SE RANGENT EN COLONNES, les memes d'une bande a l'autre.
+ * Ecrits a la suite, chacun commencait ou le mot d'avant finissait : « ca fait
+ * brouillon » (Mika, le 26 decembre 2026). */
+@media (max-width: 899px) {
+  :root[data-theme='retro'] .stu-famille {
+    gap: 10px;
+    padding-block: 20px 16px;
+  }
+  .stu-famille > .stu-famille-plugins {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+    align-self: stretch;
+  }
+  .stu-famille-plugins > .stu-nom {
+    justify-self: start;
+    padding-block: 0.42em;
+  }
 }

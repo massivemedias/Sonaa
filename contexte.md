@@ -572,6 +572,7 @@ est la publication.
 - 26 déc 2026, Antigravity : référencement complet de `sonaa.ca` et 130 nouvelles pages Sonaa Studio (guides, familles, plugins, JSON-LD, `llms.txt`, `robots.txt`, correctif `lang="en"`, maillage styles et marques, ADR-146). Publié.
 - 26 déc 2026, Claude Code : un compte demandé pour télécharger Sonaa Studio, boutons Mac et Windows prêts pour le 2 janvier (ADR-145). Publié, invisible tant que `TELECHARGEMENT_STUDIO` est nul.
 - 26 déc 2026, Antigravity : déploiement GitHub Actions passé sur Node 22 (`.github/workflows/deploy.yml`) et ménage des anciennes PR et branches fusionnées. Publié.
+- 26 déc 2026, Claude Code : `/studio/` au téléphone, noms des plugins en colonnes (Mika : « ça fait brouillon »), encre de Dynamique lisible. Publié.
 - 26 déc 2026, Claude Code : deuxième export de l'atelier appliqué, encres du ruban de `/studio/`. Publié.
 - 26 déc 2026, Claude Code : premier export de l'atelier appliqué, une police et une encre par famille sur le ruban de `/studio/`. Publié.
 - 26 déc 2026, Claude Code : la cible de l'atelier (bouton, bloc allumé, bandes du ruban). Publié.
