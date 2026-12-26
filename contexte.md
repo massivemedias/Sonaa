@@ -551,6 +551,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : sur la page de Sonaa Studio, les dessins des affiches se tracent au rythme du défilement (Mika, ADR-141) ; poussé sur `main`.
+- 26 déc 2026, Claude Code : le design du ruban partout, une affiche en tête de chaque page, thème sombre supprimé (Mika, ADR-142) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : page de Sonaa Studio, les noms des plugins se montrent au survol et suivent le virage de leur bande (Mika, ADR-136) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : Sonaa Studio annoncé le 2 janvier sur Mac et Windows (Mika), titres, fenêtre « Me prévenir », fiche et images de partage ; poussé sur `main`.
 - 26 déc 2026, Claude Code : accueil allégé avec « En savoir plus », une affiche par plugin sur la page de Sonaa Studio, captures refaites avec ses nouveaux Rétro, petite fenêtre « Me prévenir » et sa liste dans l'admin (ADR-141) ; puis les thèmes montrés chacun dans sa fenêtre, à la demande de Mika ; poussé sur `main`.

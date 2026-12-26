@@ -49,7 +49,7 @@ function Affiche({ nom, fond, image, seule = false, socle = false }: Affiche) {
   useEffect(() => {
     const el = boite.current;
     if (!el || vue) return;
-    const guet = new IntersectionObserver(([e]) => e?.isIntersecting && setVue(true), { rootMargin: '0px 0px -18% 0px' });
+    const guet = new IntersectionObserver(([e]) => e?.isIntersecting && setVue(true), { rootMargin: '0px 0px -45% 0px' });
     guet.observe(el);
     return () => guet.disconnect();
   }, [vue]);

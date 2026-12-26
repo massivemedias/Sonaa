@@ -71,3 +71,12 @@ montre quatre entières, chacune avec son nom.
 
 `npx tsx scripts/captures-studio.ts <dossier>` : la table `AFFICHES` dit dans quel
 thème du logiciel chaque affiche se montre.
+
+## Les dessins suivent le défilement
+
+Mika, le 26 décembre 2026 : « quand on scroll sur la page on a pas le temps de voir
+la petite animation [...] peut-être que cette animation doit se faire en parallax au
+scroll ». Chaque dessin se trace donc avec la main (`view-timeline`, fin
+d'`affiches.css`) : il commence quand l'affiche est bien entrée, il est entier quand
+elle est au milieu de l'écran. Un navigateur sans ces animations le joue une fois,
+plus tard et plus lentement.

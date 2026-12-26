@@ -106,18 +106,18 @@
 .ap-bande {
   fill: none;
   stroke-dasharray: 1;
-  animation: ap-trace 1000ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--rang) * 45ms);
+  animation: ap-trace 1400ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(250ms + var(--rang) * 60ms);
 }
 .ap-rond {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ap-gonfle 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--rang) * 45ms);
+  animation: ap-gonfle 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(250ms + var(--rang) * 60ms);
 }
 .ap-monte {
-  animation: ap-monte 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--rang) * 35ms);
+  animation: ap-monte 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(250ms + var(--rang) * 45ms);
 }
 .ap-trou {
   fill: var(--fond-affiche);
@@ -263,6 +263,11 @@
   .hero.tete-affiche .hero-affiche {
     border-radius: 0;
   }
+}
+
+/* la rangee reste sous ses arches : pas d'eventail au defilement ici */
+.hero.tete-affiche .hero-affiche.hero-affiche {
+  animation: none;
 }
 
 /* LE RUBAN AU PIED DE CHAQUE PAGE, couche. */
