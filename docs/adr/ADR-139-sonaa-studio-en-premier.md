@@ -22,7 +22,9 @@ toutes les infos de Sonaa Studio ! » Puis, le même soir, à propos de la sorti
   `src/studio/Programme.tsx` (familles, rangée) et `src/studio/Chapitres.tsx`.
 - **En Rétro**, le ruban de l'annonce entre en haut à droite, passe derrière la
   fenêtre, et ses sept bandes portent les sept familles de plugins.
-- **La sortie** : « Bêta gratuite le 1er janvier sur Mac et Windows ». La phrase
+- **La sortie** : « Bêta gratuite le 1er janvier sur Mac, Windows bientôt ». Mika a
+  tranché le même jour : « Mac le 1er, Windows plus tard », Windows sortant après
+  un essai sur un vrai PC. La phrase
   des titres de page est `etatDuStudio` (`src/lib/studio.ts`), celle de l'écran
   est dans `src/studio/TitreStudio.tsx`. Remplir `TELECHARGEMENT_STUDIO` met le
   téléchargement et retire la date, seulement après le « publie » de Mika.

@@ -131,7 +131,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   },
   boiteTitre: 'Dans la boîte',
   boite: [
-    ['Ordinateur', 'Mac Apple ou Intel, macOS 11 et plus. PC sous Windows 10 ou 11, 64 bits.'],
+    ['Ordinateur', 'Mac Apple ou Intel, macOS 11 et plus. Windows bientôt.'],
     ['Vos plugins', 'VST3 et CLAP, et Audio Units sur Mac.'],
     ['Sons', '301 sons et boucles, tous joués par les instruments de Sonaa Studio.'],
     ['Clips', 'Les 257 styles de l’atlas, de la batterie à l’ambiance, à glisser dans une piste.'],
@@ -238,7 +238,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   },
   boiteTitre: 'In the box',
   boite: [
-    ['Computer', 'Apple or Intel Mac, macOS 11 and later. PC with Windows 10 or 11, 64-bit.'],
+    ['Computer', 'Apple or Intel Mac, macOS 11 and later. Windows soon.'],
     ['Your plugins', 'VST3 and CLAP, plus Audio Units on Mac.'],
     ['Sounds', '301 sounds and loops, all played by Sonaa Studio’s own instruments.'],
     ['Clips', 'All 257 styles of the atlas, from drums to ambience, ready to drop into a track.'],

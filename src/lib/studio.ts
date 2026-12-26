@@ -5,6 +5,9 @@
  * d'ecrire pour etre prevenu. Remplie, le meme bouton telecharge le paquet, et
  * la date s'en va. Rien d'autre n'est a toucher.
  *
+ * MAC D'ABORD, WINDOWS PLUS TARD : choix de Mika, le 26 decembre 2026. Windows
+ * sort apres un essai sur un vrai PC ; d'ici la, le site dit « Windows bientot ».
+ *
  * NE LA REMPLIR QU'APRES LE « PUBLIE » DE MIKA, avec l'adresse d'un paquet
  * signe et essaye : un lien mort sur l'accueil serait pire que pas de lien.
  * Exemple : { url: 'https://sonaa.ca/studio/Sonaa-Studio.pkg', version: '1.0' } */
@@ -20,7 +23,7 @@ export const TELECHARGEMENT_STUDIO: Telechargement | null = null;
     La meme phrase en grand : src/studio/TitreStudio.tsx. */
 export const etatDuStudio = (langue: 'fr' | 'en'): string => {
   if (TELECHARGEMENT_STUDIO) return langue === 'fr' ? 'bêta gratuite sur Mac' : 'free beta for Mac';
-  return langue === 'fr' ? 'bêta gratuite le 1er janvier 2027 sur Mac et Windows' : 'free beta on January 1, 2027 for Mac and Windows';
+  return langue === 'fr' ? 'bêta gratuite le 1er janvier 2027 sur Mac, Windows bientôt' : 'free beta on January 1, 2027 for Mac, Windows soon';
 };
 
 /** Un nom propre : le meme dans les deux langues. */
