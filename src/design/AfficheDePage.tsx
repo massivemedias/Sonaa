@@ -46,11 +46,12 @@ const FIGURES = {
       <circle cx={650} cy={400} r={38} className="ap-trou" />
     </>
   ),
-  /* STYLES : un tronc, et chaque branche s'en va a sa hauteur. */
+  /* STYLES : le ruban d'un seul tenant, qui monte et tourne. Les bandes se
+     touchent et leurs virages ont le meme centre : ecartees, elles avaient
+     l'air cassees (Mika, le 26 decembre 2026). */
   styles: SEPT.map((k) => {
-    const x = 300 + k * 36;
-    const y = 46 + k * 52;
-    return <Bande key={k} k={k} e={36} d={`M${x} 460V${y + 44}a44 44 0 0 1 44 -44H1500`} />;
+    const r = 58 + (6 - k) * 46;
+    return <Bande key={k} k={k} e={46} d={`M${578 - r} 460V${384}a${r} ${r} 0 0 1 ${r} ${-r}H1500`} />;
   }),
   /* LABELS : des disques. */
   labels: (

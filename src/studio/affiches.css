@@ -56,12 +56,12 @@
 }
 
 /* LE GRAIN DU PAPIER, sur le dessin et le fond, jamais sur la face du plugin.
-   Un seul carreau de bruit, que le navigateur calcule une fois. */
+   Le carreau est dans design/grain.css, pour tout le site. */
 .aff::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .6' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .04 0 0 0 0 .02 0 0 0 -2.2 1.28'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
+  background: var(--papier);
   opacity: 0.32;
   content: '';
 }

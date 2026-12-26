@@ -9,6 +9,7 @@ import './design/v2.css';
 import './design/verre.css';
 import './design/parallaxe.css';
 import './design/retro.css';
+import './design/grain.css';
 import { MotionRacine } from './design/mouvement.tsx';
 import { LecteurProvider } from './lecture/LecteurContexte.tsx';
 import { MARCHAND_ACTIF } from './config.ts';

@@ -551,6 +551,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : le grain des affiches sur tous les en-têtes et les rubans du site, le ruban de la page Styles recollé (Mika, ADR-142) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : sur la page de Sonaa Studio, les dessins des affiches se tracent au rythme du défilement (Mika, ADR-141) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : le design du ruban partout, une affiche en tête de chaque page, thème sombre supprimé (Mika, ADR-142) ; poussé sur `main`.
 - 26 déc 2026, Claude Code : page de Sonaa Studio, les noms des plugins se montrent au survol et suivent le virage de leur bande (Mika, ADR-136) ; poussé sur `main`.

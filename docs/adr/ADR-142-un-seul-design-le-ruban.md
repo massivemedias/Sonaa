@@ -27,7 +27,7 @@ de l'écran à l'autre. Au téléphone la figure passe au pied de l'affiche.
 | --- | --- | --- |
 | Calendrier | sept arches, les prochaines soirées dessous | brun |
 | News, annoncer | un signal | nuit |
-| Styles, une famille | un tronc et ses branches | brun |
+| Styles, une famille | le ruban qui monte et tourne | brun |
 | Labels, démos | des disques | sapin |
 | Atlas | un globe | nuit |
 | Mixtapes | une cassette | crème |
@@ -38,6 +38,16 @@ La fiche d'un style ou d'un label montre ses vraies pochettes (`tete-pochettes`)
 tenues par le ruban debout. Sans pochette, la figure de sa rubrique.
 
 Les sept couleurs sont celles du ruban, à plat. Jamais d'aplat jaune en fond.
+
+## Le grain
+
+Mika, le même jour : « j'adore le fait qu'il y ait un peu de grain partout ». Le grain
+des affiches de Sonaa Studio (`--papier`, `src/design/grain.css`) couvre aussi les en-têtes, le ruban de
+l'accueil, celui de `/studio/` et celui du pied ; jamais les mots, une pochette ou une
+face de plugin.
+
+Les bandes d'un ruban se touchent toujours, et leurs virages ont le même centre :
+écartées, « le design est cassé » (Mika).
 
 ## Le reste
 
