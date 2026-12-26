@@ -33,8 +33,8 @@ const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
     en: { ligne: [18.17, 22.77], morceaux: [['Free beta on January 2', [9.03, 11.6]], ['for Mac and Windows', [8.96, 10.96]]] },
   },
   sorti: {
-    fr: { ligne: [8.76, 10.9], morceaux: [['Bêta gratuite sur Mac', [8.76, 10.9]]] },
-    en: { ligne: [7.15, 8.73], morceaux: [['Free beta for Mac', [7.15, 8.73]]] },
+    fr: { ligne: [13.7, 17.14], morceaux: [['Bêta gratuite', [5.37, 6.73]], ['sur Mac et Windows', [8.15, 10.2]]] },
+    en: { ligne: [12.9, 15.87], morceaux: [['Free beta', [3.83, 4.7]], ['for Mac and Windows', [8.96, 10.96]]] },
   },
 };
 

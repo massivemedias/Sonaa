@@ -1542,7 +1542,11 @@ interface Dictionnaire {
   readonly studioPorte: string;
   readonly studioPrevenir: string;
   readonly studioPrevenirSujet: string;
-  readonly studioTelecharger: (version: string) => string;
+  readonly studioTelecharger: { readonly mac: string; readonly windows: string };
+  readonly studioCompte: string;
+  readonly studioVersion: (version: string) => string;
+  readonly studioApres: string;
+  readonly studioWindows: string;
   readonly studioSavoir: string;
   readonly studioEcrans: Record<
     'live' | 'track' | 'clips',
@@ -2449,7 +2453,7 @@ const FR: Dictionnaire = {
   studioConnexion: {
     titre: 'Relier Sonaa Studio',
     question: (nom) => `Relier Sonaa Studio au compte de ${nom} ?`,
-    explication: 'Le logiciel ouvert sur cet ordinateur pourra publier des tracks à votre nom. Ne dites oui que si vous venez de le demander dans Sonaa Studio.',
+    explication: 'Sonaa Studio s’ouvrira avec votre compte et pourra publier des tracks à votre nom, quand vous le demandez. Ne dites oui que si vous venez de le demander dans Sonaa Studio.',
     oui: 'Oui, relier',
     non: 'Non',
     connexion: 'Connectez-vous à SONAA pour relier Sonaa Studio à votre compte.',
@@ -2883,7 +2887,11 @@ const FR: Dictionnaire = {
   studioPorte: '46 instruments et effets',
   studioPrevenir: 'Me prévenir à la sortie',
   studioPrevenirSujet: 'Sonaa Studio, prévenez-moi à la sortie',
-  studioTelecharger: (v) => `Télécharger la version ${v}`,
+  studioTelecharger: { mac: 'Télécharger pour Mac', windows: 'Télécharger pour Windows' },
+  studioCompte: 'Un compte SONAA gratuit suffit pour télécharger Sonaa Studio. Le même compte l’ouvre au premier lancement.',
+  studioVersion: (v) => `Version ${v}, gratuite. Au premier lancement, Sonaa Studio se relie à votre compte.`,
+  studioApres: 'Ouvrez le fichier téléchargé, puis lancez Sonaa Studio : il se relie à votre compte.',
+  studioWindows: 'Windows peut dire que l’éditeur est inconnu : cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».',
   studioSavoir: 'En savoir plus',
   studioEcrans: {
     live: {
@@ -2932,7 +2940,7 @@ const FR: Dictionnaire = {
   confidentialiteTitre: 'Politique de confidentialité',
   confidentialiteCollecte: 'Ce qui est collecté',
   confidentialiteCollecteCorps:
-    'Si vous choisissez une ville dans votre profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec votre adresse courriel. Elle n’est jamais publiée, et vous pouvez la retirer à tout moment depuis votre profil. Sans ville choisie, votre compte n’est rattaché à aucune ville. Si vous laissez votre adresse courriel pour être prévenu de Sonaa Studio, SONAA la garde avec la langue du site, la date et la phrase que vous avez acceptée. Elle sert à l’annonce de la sortie et aux nouvelles de Sonaa Studio, seule la modération la voit, et chaque envoi porte un lien pour vous désabonner. Pour la faire effacer, écrivez à bonjour@sonaa.ca.',
+    'Si vous choisissez une ville dans votre profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec votre adresse courriel. Elle n’est jamais publiée, et vous pouvez la retirer à tout moment depuis votre profil. Sans ville choisie, votre compte n’est rattaché à aucune ville. Si vous laissez votre adresse courriel pour être prévenu de Sonaa Studio, SONAA la garde avec la langue du site, la date et la phrase que vous avez acceptée. Elle sert à l’annonce de la sortie et aux nouvelles de Sonaa Studio, seule la modération la voit, et chaque envoi porte un lien pour vous désabonner. Télécharger Sonaa Studio et l’ouvrir la première fois demande un compte ; le logiciel garde sur votre ordinateur de quoi le reconnaître, et n’envoie de votre musique que ce que vous publiez. Pour faire effacer votre adresse, écrivez à bonjour@sonaa.ca.',
   confidentialiteUsage: 'À quoi cela sert',
   confidentialiteConservation: 'Combien de temps',
   confidentialiteDroits: 'Vos droits',
@@ -4190,7 +4198,7 @@ const EN: Dictionnaire = {
   studioConnexion: {
     titre: 'Connect Sonaa Studio',
     question: (nom) => `Connect Sonaa Studio to ${nom}’s account?`,
-    explication: 'The app open on this computer will be able to publish tracks under your name. Only say yes if you just asked for it in Sonaa Studio.',
+    explication: 'Sonaa Studio will open with your account and will be able to publish tracks under your name, when you ask it to. Only say yes if you just asked for it in Sonaa Studio.',
     oui: 'Yes, connect',
     non: 'No',
     connexion: 'Sign in to SONAA to connect Sonaa Studio to your account.',
@@ -4623,7 +4631,11 @@ const EN: Dictionnaire = {
   studioPorte: '46 instruments and effects',
   studioPrevenir: 'Tell me when it’s out',
   studioPrevenirSujet: 'Sonaa Studio, tell me when it’s out',
-  studioTelecharger: (v) => `Download version ${v}`,
+  studioTelecharger: { mac: 'Download for Mac', windows: 'Download for Windows' },
+  studioCompte: 'A free SONAA account is all you need to download Sonaa Studio. The same account opens it the first time.',
+  studioVersion: (v) => `Version ${v}, free. The first time it opens, Sonaa Studio connects to your account.`,
+  studioApres: 'Open the downloaded file, then start Sonaa Studio: it connects to your account.',
+  studioWindows: 'Windows may say the publisher is unknown: click “More info”, then “Run anyway”.',
   studioSavoir: 'Learn more',
   studioEcrans: {
     live: {
@@ -4671,7 +4683,7 @@ const EN: Dictionnaire = {
   confidentialiteTitre: 'Privacy policy',
   confidentialiteCollecte: 'What is collected',
   confidentialiteCollecteCorps:
-    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city. If you leave your email address to hear about Sonaa Studio, SONAA keeps it with the site language, the date and the sentence you agreed to. It is used for the release announcement and Sonaa Studio news, only the moderators see it, and every email carries an unsubscribe link. To have it erased, write to bonjour@sonaa.ca.',
+    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city. If you leave your email address to hear about Sonaa Studio, SONAA keeps it with the site language, the date and the sentence you agreed to. It is used for the release announcement and Sonaa Studio news, only the moderators see it, and every email carries an unsubscribe link. Downloading Sonaa Studio and opening it the first time requires an account; the app keeps what it needs to recognise it on your computer, and sends none of your music except what you publish. To have your address erased, write to bonjour@sonaa.ca.',
   confidentialiteUsage: 'What it is used for',
   confidentialiteConservation: 'How long it is kept',
   confidentialiteDroits: 'Your rights',

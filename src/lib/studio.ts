@@ -12,19 +12,35 @@
  *
  * NE LA REMPLIR QU'APRES LE « PUBLIE » DE MIKA, avec l'adresse d'un paquet
  * signe et essaye : un lien mort sur l'accueil serait pire que pas de lien.
- * Exemple : { url: 'https://sonaa.ca/studio/Sonaa-Studio.pkg', version: '1.0' } */
+ * Exemple : { version: '1.1.900', mac: 'https://...pkg', windows: 'https://...exe' }
+ *
+ * IL FAUT UN COMPTE POUR TELECHARGER (Mika, le 26 decembre 2026, ADR-145) : le
+ * bouton ouvre la connexion a qui n'en a pas (GesteStudio.tsx), et le logiciel
+ * demande le meme compte a sa premiere ouverture. Ce fichier ne cache rien :
+ * l'adresse des paquets reste publique, c'est le logiciel qui tient la porte. */
 
+export type Systeme = 'mac' | 'windows';
 export interface Telechargement {
-  readonly url: string;
   readonly version: string;
+  readonly mac: string;
+  readonly windows: string;
 }
+
+/** Le systeme du visiteur, pour lui montrer d'abord le bon paquet. Nul sur un
+    telephone, une tablette ou Linux : les deux paquets y sont proposes. */
+export const systemeDe = (agent: string, doigts = 0): Systeme | null => {
+  if (/iPhone|iPad|iPod|Android|Mobile/i.test(agent)) return null;
+  if (/Windows/i.test(agent)) return 'windows';
+  /* un iPad se presente comme un Mac, mais aucun Mac n'a d'ecran tactile */
+  return /Macintosh/i.test(agent) && doigts < 2 ? 'mac' : null;
+};
 
 export const TELECHARGEMENT_STUDIO: Telechargement | null = null;
 
 /** Ou en est la sortie, pour les titres des pages et leurs textes sans script.
     La meme phrase en grand : src/studio/TitreStudio.tsx. */
 export const etatDuStudio = (langue: 'fr' | 'en'): string => {
-  if (TELECHARGEMENT_STUDIO) return langue === 'fr' ? 'bêta gratuite sur Mac' : 'free beta for Mac';
+  if (TELECHARGEMENT_STUDIO) return langue === 'fr' ? 'bêta gratuite sur Mac et Windows' : 'free beta for Mac and Windows';
   return langue === 'fr' ? 'bêta gratuite le 2 janvier 2027 sur Mac et Windows' : 'free beta on January 2, 2027 for Mac and Windows';
 };
 

@@ -24,6 +24,10 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **Un compte pour télécharger Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-145) : prêt pour le
+  2 janvier, invisible d'ici là. Sans compte, le bouton ouvre la connexion ; avec, il télécharge, Mac ou Windows selon le
+  visiteur. Le logiciel demande le même compte à sa première ouverture, par `#/studio/connexion`. Le jour de la sortie,
+  remplir `TELECHARGEMENT_STUDIO` (version, mac, windows) dans `src/lib/studio.ts`, rien d'autre.
 - **« Mixtapes » s'appelle « Tracks », publié sur `main`** (26 déc 2026, nom choisi par Mika, ADR-144) : la
   section tient les morceaux et les mixtapes. On dépose en public ou en privé, avec sa pochette ou une pochette
   dessinée par l'assistant (douze dessins aux couleurs du Rétro, sans IA ni coût). Les vieilles adresses marchent.

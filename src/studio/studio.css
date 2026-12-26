@@ -69,6 +69,36 @@ body:has(.stu) .entete-site {
   background: color-mix(in oklab, var(--accent) 84%, #ffffff);
 }
 
+/* LES DEUX PAQUETS : celui du visiteur en plein, l'autre en simple lien. */
+.stu-paquets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-12);
+  max-width: 34rem;
+}
+.stu-autre {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.stu-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
 /* LES DEUX GESTES DE L'ACCUEIL, sous la phrase : le premier est plein, le second
    n'a que son trait. */
 .stu-mots:has(> .stu-gestes) {
@@ -81,6 +111,7 @@ body:has(.stu) .entete-site {
 .stu-gestes {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--espace-12);
 }
 .stu-savoir {
