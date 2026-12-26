@@ -38,6 +38,7 @@ import { instagramEnPlusDuSite, siteEstInstagram } from '../lib/instagram-lieux.
 import { chargerLieuxDecouverts, lienDecouvert } from '../lib/lieux-decouverts.ts';
 import { sansDoublons } from '../lib/sans-doublons.ts';
 import { soireesManuelles } from '../lib/soirees-manuelles.ts';
+import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
 import {
   heureLocale,
   noterVilleDeSession,
@@ -52,6 +53,8 @@ import './credits.css';
 import './lieux.css';
 
 type FiltreType = 'tout' | 'club' | 'festival' | 'salle' | 'location';
+/** Ce que le sous-menu de la barre sait demander : #/clubs?type=salle. */
+const TYPES_DU_LIEN = ['club', 'festival', 'salle', 'location'] as const;
 type ZoneCarte = 'atlantique' | 'amerique' | 'europe' | 'monde';
 
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
@@ -272,9 +275,7 @@ function LienInstagram({ lieu, className }: { readonly lieu: LieuOuFestival; rea
 }
 
 export function LieuxPage() {
-  const [filtreType, setFiltreType] = useState<FiltreType>(() =>
-    /[?&]type=festival(?:&|$)/.test(window.location.hash) ? 'festival' : 'tout'
-  );
+  const [filtreType, setFiltreType] = useState<FiltreType>(() => parametreDuLien('type', TYPES_DU_LIEN) ?? 'tout');
   const [zoneCarte, setZoneCarte] = useState<ZoneCarte>('atlantique');
   /* LA CARTE EN PLEIN ECRAN, au telephone (14 novembre 2026) : comme une
      application de cartes, elle prend tout l'ecran le temps de chercher, et
@@ -834,6 +835,25 @@ export function LieuxPage() {
     });
   };
 
+  const voirLesFestivals = (): void => {
+    interactionUtilisateurRef.current = true;
+    setFiltreType('festival');
+    if (villeActive) {
+      setVilleActive('');
+      setCadreVisible(null);
+      if (!paysActif) {
+        setZoneCarte('monde');
+        lancerMouvementCarte((carte) => {
+          carte.fitBounds(CADRES_ZONES.monde, { padding: 28, duration: 650 });
+        });
+      }
+    }
+  };
+  useParametreDuLien('type', TYPES_DU_LIEN, (type) => {
+    if (type === 'festival') voirLesFestivals();
+    else setFiltreType(type ?? 'tout');
+  });
+
   const obtenirSoireesDuLieu = (lieu: LieuOuFestival): Soiree[] => {
     const slug = lieu.villeSlug ?? '';
     const deLaVille = slug ? soireesParVille[slug] : undefined;
@@ -957,20 +977,7 @@ export function LieuxPage() {
               type="button"
               className="lx-mode lx-mode-festival"
               aria-pressed={filtreType === 'festival'}
-              onClick={() => {
-                interactionUtilisateurRef.current = true;
-                setFiltreType('festival');
-                if (villeActive) {
-                  setVilleActive('');
-                  setCadreVisible(null);
-                  if (!paysActif) {
-                    setZoneCarte('monde');
-                    lancerMouvementCarte((carte) => {
-                      carte.fitBounds(CADRES_ZONES.monde, { padding: 28, duration: 650 });
-                    });
-                  }
-                }
-              }}
+              onClick={voirLesFestivals}
             >
               <span className="lx-puce lx-puce-festival" aria-hidden="true" />
               {t.festivalsSeulement(totalFestivals)}

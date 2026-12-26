@@ -12,11 +12,12 @@
    les VUES d'abord (où l'on lit le corpus), les PAGES ensuite (où l'on
    s'informe). L'état actif est un attribut, pas une couleur seule. */
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
 import { t } from '../langue/langue.ts';
 import { BadgePanier } from '../marchand/BadgePanier.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
 import { useEmploisVisibles } from '../lib/emplois-ville.ts';
+import { SOUS_MENUS } from './sous-menus.ts';
 import './site-nav.css';
 
 type SiteCourant =
@@ -138,6 +139,40 @@ interface Props {
   extra?: ReactNode;
 }
 
+/* LE TEMPS D'OUVRIR, ET CELUI DE FERMER. Une souris qui traverse la barre ne
+   deroule rien ; une fois un menu ouvert, le voisin s'ouvre tout de suite. En
+   sortant, il reste le temps d'un geste un peu large. */
+const DELAI_OUVRIR = 90;
+const DELAI_FERMER = 180;
+
+/** Quel sous-menu est ouvert. La souris et le clavier seulement : au doigt, un
+    appui suit le lien, et la page porte ses propres onglets. */
+function useSousMenu() {
+  const [ouvert, setOuvert] = useState<SiteCourant | null>(null);
+  const minuterie = useRef(0);
+  const dans = useCallback((id: SiteCourant | null, delai: number): void => {
+    window.clearTimeout(minuterie.current);
+    if (delai === 0) setOuvert(id);
+    else minuterie.current = window.setTimeout(() => setOuvert(id), delai);
+  }, []);
+  useEffect(() => () => window.clearTimeout(minuterie.current), []);
+  useEffect(() => {
+    if (!ouvert) return undefined;
+    const auClavier = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') dans(null, 0);
+    };
+    window.addEventListener('keydown', auClavier);
+    return () => window.removeEventListener('keydown', auClavier);
+  }, [ouvert, dans]);
+  return { ouvert, dans } as const;
+}
+
+/** Reprendre un reglage deja dans l'adresse : l'ancre ne change pas, donc le
+    navigateur ne dit rien, et le clic serait mort. */
+const redire = (href: string): void => {
+  if (window.location.hash === href) window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: window.location.href, newURL: window.location.href }));
+};
+
 export function SiteNav({ variant, extra }: Props) {
   const [hash, setHash] = useState(() => window.location.hash);
   useEffect(() => {
@@ -150,17 +185,24 @@ export function SiteNav({ variant, extra }: Props) {
   const emplois = useEmploisVisibles();
   const vues = emplois ? VUES : VUES.filter((v) => v.id !== 'emplois');
 
+  const { ouvert, dans } = useSousMenu();
+
   /* LE PANIER PORTE SON COMPTE, les autres non : c'est la seule porte dont
      l'etat change sans qu'on la traverse. */
   const lien = (item: { href: string; id: SiteCourant; label: string }) => {
     const actif = item.id === courant;
-    return (
+    /* LE PIED DES PAGES N'A PAS DE SOUS-MENU : il est en bas, rien ne peut
+       s'y derouler vers le bas. */
+    const sous = variant === 'overlay' ? SOUS_MENUS[item.id] : undefined;
+    const mot = (
       <a
         key={item.id}
         href={item.href}
         className="sitenav-lien"
         aria-current={actif ? 'page' : undefined}
+        aria-expanded={sous ? ouvert === item.id : undefined}
         data-current={actif}
+        onClick={() => dans(null, 0)}
       >
         {item.label}
         {/* LE COMPTE N'EST NI AFFICHE NI LU quand la vente est fermee : sans
@@ -169,6 +211,44 @@ export function SiteNav({ variant, extra }: Props) {
             garde ce qu'il contient, personne ne le regarde. */}
         {MARCHAND_ACTIF && item.id === 'panier' && <BadgePanier />}
       </a>
+    );
+    if (!sous) return mot;
+    return (
+      <span
+        key={item.id}
+        className="sitenav-porte"
+        onPointerEnter={(e: PointerEvent) => {
+          if (e.pointerType === 'mouse') dans(item.id, ouvert ? 0 : DELAI_OUVRIR);
+        }}
+        onPointerLeave={(e: PointerEvent) => {
+          if (e.pointerType === 'mouse') dans(null, DELAI_FERMER);
+        }}
+        onFocus={(e: FocusEvent) => {
+          if (e.target.matches(':focus-visible')) dans(item.id, 0);
+        }}
+        onBlur={(e: FocusEvent) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) dans(null, 0);
+        }}
+      >
+        {mot}
+        {ouvert === item.id && (
+          <span className="sitenav-sous" data-long={sous.length > 8 ? '1' : undefined}>
+            {sous.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                className="sitenav-sous-lien"
+                onClick={() => {
+                  redire(s.href);
+                  dans(null, 0);
+                }}
+              >
+                {s.label}
+              </a>
+            ))}
+          </span>
+        )}
+      </span>
     );
   };
 

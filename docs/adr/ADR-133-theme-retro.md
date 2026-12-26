@@ -31,12 +31,19 @@ la font pour avoir un truc style Sonaa Studio, même la forme des boutons ».
   #264653 et blanc cassé #F1FAEE (le texte ;
   les textes doux sont des beiges chauds, #B9B2A3). Si le Studio change, on
   recopie.
-- La police est Google Sans (400 à 700), la même que dans le Studio, servie par
+- Le texte est en Google Sans (400 à 700), la même que dans le Studio, servie par
   le site. Licence OFL dans `public/fonts/google-sans-OFL.txt`.
+- Les titres ont leur police depuis le 26 décembre 2026 (« la police est bof ») :
+  Sonaa Titre, de grosses lettres grasses et larges. C'est Mona Sans (OFL)
+  coupée à une largeur de 112, graisses 500 à 900, renommée parce que son nom
+  est réservé ; licence dans `public/fonts/sonaa-titre-OFL.txt`. Un nouveau
+  titre s'ajoute à la liste « LES TITRES » de `retro.css`. Son zéro est barré
+  quand on demande des chiffres alignés : la liste le coupe.
 - La forme vient du Studio : boutons pleins à coins de 6 px avec un trait
-  sombre au bord, menu en boutons dont la page ouverte est allumée, champs en
+  sombre au bord, champs en
   puits, mots en minuscules, tout à plat (ni verre, ni ombre, ni dégradé). Les
-  familles et les styles sont des clips de couleur.
+  familles et les styles sont des clips de couleur. Le menu du haut, lui, est
+  en simples mots (ADR-137).
 - Les sept entrées de l'accueil sont les sept bandes d'un ruban, comme sur
   l'affiche années soixante-dix que Mika a envoyée le même jour : elles partent
   du bord gauche, tournent et sortent en haut de l'écran, rangées du chaud au

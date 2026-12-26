@@ -48,6 +48,7 @@ import { LectureArticle } from './LectureArticle.tsx';
 import { ColonneLecture, type ArticleVoisin } from './ColonneLecture.tsx';
 import { lireVueMarques, MarquesNews, VuesNews } from './MarquesNews.tsx';
 import { SOURCES, type Categorie } from '../data/news-sources.ts';
+import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
 import { langue, t } from '../langue/langue.ts';
 import './credits.css';
 import './news.css';
@@ -369,8 +370,13 @@ function FilMagazine({ articles, titre, fin }: { articles: readonly Article[]; t
 export function NewsPage() {
   const [livre, setLivre] = useState<Livre | null>(null);
   const [panne, setPanne] = useState(false);
-  const [filtre, setFiltre] = useState<Filtre>('tout');
+  const [filtre, setFiltre] = useState<Filtre>(() => parametreDuLien('rayon', RUBRIQUES) ?? 'tout');
   const [sourceChoisie, setSourceChoisie] = useState<string | null>(null);
+  /* Le sous-menu de la barre ouvre un rayon : #/news?rayon=djing. */
+  useParametreDuLien('rayon', RUBRIQUES, (r) => {
+    setFiltre(r ?? 'tout');
+    setSourceChoisie(null);
+  });
   /* UNE IMAGE QUI NE SE CHARGE PAS EMPORTE SA TUILE. La moisson a verifie
      l'adresse, pas le droit de l'afficher ici : un site peut refuser qu'on
      montre son image ailleurs que chez lui. La regle est la meme qu'a la

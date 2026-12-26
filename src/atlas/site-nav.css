@@ -90,7 +90,8 @@
   color: var(--ink-primary);
 }
 .sitenav-lien:hover::after,
-.sitenav-lien:focus-visible::after {
+.sitenav-lien:focus-visible::after,
+.sitenav-lien[aria-expanded='true']::after {
   transform: scaleX(1);
 }
 /* Aucun contour : le trait dit ou est le focus du clavier. */
@@ -115,6 +116,64 @@
 @media (prefers-reduced-motion: reduce) {
   .sitenav-lien::after {
     transition: none;
+  }
+}
+
+/* ═══ LES SOUS-MENUS ═══ Mika, le 25 decembre 2026 : « des menus deroulants
+   auto ». Au survol, la barre se prolonge sous le mot : la meme nuit qu'elle,
+   opaque, a angles droits, sans cadre ni filet. Rien que des mots, a l'aplomb
+   de celui qui les ouvre. La porte fait toute la hauteur de la barre : la
+   souris descend du mot a la liste sans jamais sortir des deux. */
+.sitenav-porte {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--entete-h);
+}
+.sitenav-sous {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: grid;
+  min-width: calc(100% + var(--espace-24));
+  box-sizing: border-box;
+  padding: var(--espace-8) 0 var(--espace-12);
+  background: var(--menu-fond, #0b0b0b);
+  animation: sitenav-descend 170ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sitenav-sous[data-long] {
+  grid-template-columns: auto auto;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+}
+@keyframes sitenav-descend {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.sitenav-sous-lien {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--espace-24) 0 var(--espace-12);
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 120ms ease;
+}
+.sitenav-sous-lien:hover,
+.sitenav-sous-lien:focus-visible {
+  outline: none;
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitenav-sous {
+    animation: none;
   }
 }
 
@@ -151,6 +210,9 @@
   .sitenav-lien::after {
     left: 8px;
     right: 8px;
+  }
+  .sitenav-sous-lien {
+    padding-left: 8px;
   }
 }
 

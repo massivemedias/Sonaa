@@ -22,7 +22,7 @@ interface Etat {
   readonly morceaux: readonly (readonly [string, Largeurs])[];
 }
 
-const NOM: Largeurs = [6.92, 6.76];
+const NOM: Largeurs = [6.92, 7.07];
 const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   bientot: {
     fr: { ligne: [15.68, 17.42], morceaux: [['Bientôt disponible', [7.41, 8.07]], ['sur Mac et Windows', [8.11, 9.13]]] },
