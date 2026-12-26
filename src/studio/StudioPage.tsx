@@ -24,7 +24,10 @@ import { Chapitre, ChapitresDuStudio, Vues } from './Chapitres.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { Familles, RangeeDAppareils, useProgramme } from './Programme.tsx';
 import { Ruban } from './Ruban.tsx';
+import { SectionsSeoStudio } from './StudioPagesSeo.tsx';
+import { familleEstValide, guideParId, pluginEstValide, type GuideStudioId } from './seo-guides.ts';
 import { TitreStudio } from './TitreStudio.tsx';
+import type { FamilleStudio, SlugPlugin } from './plugins.ts';
 import './studio.css';
 
 /* LES ADRESSES DU MENU : #/studio/synthes descend au chapitre des synthes, et
@@ -42,7 +45,29 @@ const allerAuChapitre = (glisser: boolean): void => {
 const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: m.FenetreStop })));
 /* SONAA STUDIO DEMANDE UN COMPTE : #/studio/connexion (ADR-144). */
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
-const veutSeRelier = (): boolean => window.location.hash.startsWith('#/studio/connexion');
+const StudioGuidePage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioGuidePage })));
+const StudioFamillePage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioFamillePage })));
+const StudioPluginPage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioPluginPage })));
+
+type SousRouteStudio =
+  | { readonly genre: 'principal' }
+  | { readonly genre: 'connexion' }
+  | { readonly genre: 'guide'; readonly id: GuideStudioId }
+  | { readonly genre: 'famille'; readonly famille: FamilleStudio }
+  | { readonly genre: 'plugin'; readonly slug: SlugPlugin };
+
+const lireSousRoute = (): SousRouteStudio => {
+  const hash = window.location.hash;
+  if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
+  const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
+  if (guide && guideParId(guide)) return { genre: 'guide', id: guide as GuideStudioId };
+  const famille = /^#\/studio\/famille\/([a-z-]+)(?:\/|$|\?)/.exec(hash)?.[1];
+  if (famille && familleEstValide(famille)) return { genre: 'famille', famille };
+  const plugin = /^#\/studio\/plugin\/([a-z-]+)(?:\/|$|\?)/.exec(hash)?.[1];
+  if (plugin && pluginEstValide(plugin)) return { genre: 'plugin', slug: plugin };
+  return { genre: 'principal' };
+};
+
 const jetonDuStop = (): string | null => /^#\/studio\/stop\/([0-9a-f-]{36})$/i.exec(window.location.hash)?.[1] ?? null;
 
 function Ouverture() {
@@ -67,13 +92,43 @@ function Ouverture() {
 }
 
 export function StudioPage() {
-  return veutSeRelier() ? (
-    <Suspense fallback={null}>
-      <StudioConnexion />
-    </Suspense>
-  ) : (
-    <PageDuStudio />
-  );
+  const [vue, setVue] = useState<SousRouteStudio>(lireSousRoute);
+  useEffect(() => {
+    const auChangement = (): void => {
+      setVue(lireSousRoute());
+    };
+    window.addEventListener('hashchange', auChangement);
+    return () => window.removeEventListener('hashchange', auChangement);
+  }, []);
+  if (vue.genre === 'connexion') {
+    return (
+      <Suspense fallback={null}>
+        <StudioConnexion />
+      </Suspense>
+    );
+  }
+  if (vue.genre === 'guide') {
+    return (
+      <Suspense fallback={null}>
+        <StudioGuidePage id={vue.id} />
+      </Suspense>
+    );
+  }
+  if (vue.genre === 'famille') {
+    return (
+      <Suspense fallback={null}>
+        <StudioFamillePage famille={vue.famille} />
+      </Suspense>
+    );
+  }
+  if (vue.genre === 'plugin') {
+    return (
+      <Suspense fallback={null}>
+        <StudioPluginPage slug={vue.slug} />
+      </Suspense>
+    );
+  }
+  return <PageDuStudio />;
 }
 
 function PageDuStudio() {
@@ -98,6 +153,7 @@ function PageDuStudio() {
           <Vues ecrans={['track', 'clips']} />
         </Chapitre>
         <ChapitresDuStudio />
+        <SectionsSeoStudio />
         <div className="stu-fin">
           <Ruban />
           <div className="stu-large">

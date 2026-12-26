@@ -24,6 +24,11 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **Référencement complet et 130 pages Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-146) :
+  12 guides FR/EN (`src/studio/seo-guides.ts`, `src/langue/studio-seo.ts`), 7 pages familles et 46 fiches
+  plugins par langue, FAQ et JSON-LD `SoftwareApplication` / `FAQPage` / `ItemList` / `Organization`,
+  correctif `lang="en"` sur les pages anglaises, retrait de `Track ID` de l'accueil, maillage depuis les
+  257 styles et les pages marques/machines, `llms.txt` et `robots.txt` refondus sur le modèle de `massivemedias.com`.
 - **Un compte pour télécharger Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-145) : prêt pour le
   2 janvier, invisible d'ici là. Sans compte, le bouton ouvre la connexion ; avec, il télécharge, Mac ou Windows selon le
   visiteur. Le logiciel demande le même compte à sa première ouverture, par `#/studio/connexion`. Le jour de la sortie,
@@ -563,6 +568,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Antigravity : référencement complet de `sonaa.ca` et 130 nouvelles pages Sonaa Studio (guides, familles, plugins, JSON-LD, `llms.txt`, `robots.txt`, correctif `lang="en"`, maillage styles et marques, ADR-146). Publié.
 - 26 déc 2026, Claude Code : un compte demandé pour télécharger Sonaa Studio, boutons Mac et Windows prêts pour le 2 janvier (ADR-145). Publié, invisible tant que `TELECHARGEMENT_STUDIO` est nul.
 - 26 déc 2026, Antigravity : déploiement GitHub Actions passé sur Node 22 (`.github/workflows/deploy.yml`) et ménage des anciennes PR et branches fusionnées. Publié.
 - 26 déc 2026, Claude Code : deuxième export de l'atelier appliqué, encres du ruban de `/studio/`. Publié.

@@ -25,6 +25,7 @@
 import { langueDuChemin } from '../lib/chemins.ts';
 import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
+import { STUDIO_SEO_EN, STUDIO_SEO_FR, type StudioSeoDict } from './studio-seo.ts';
 
 export type Langue = 'fr' | 'en';
 
@@ -486,6 +487,8 @@ interface Dictionnaire {
   readonly demos: TexteDemos;
   /** La page de Sonaa Studio, ecrite dans studio-page.ts. */
   readonly studioPage: TexteStudioPage;
+  /** Les guides, familles et FAQ SEO de Sonaa Studio (studio-seo.ts). */
+  readonly studioSeo: StudioSeoDict;
   readonly parcourir: string;
   readonly revenir: string;
   readonly chercherUnGenre: string;
@@ -1811,6 +1814,7 @@ function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): st
 const FR: Dictionnaire = {
   demos: DEMOS_FR,
   studioPage: STUDIO_PAGE_FR,
+  studioSeo: STUDIO_SEO_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
   chercherUnGenre: 'Chercher un genre',
@@ -3552,6 +3556,7 @@ const FR: Dictionnaire = {
 const EN: Dictionnaire = {
   demos: DEMOS_EN,
   studioPage: STUDIO_PAGE_EN,
+  studioSeo: STUDIO_SEO_EN,
   parcourir: 'Browse',
   revenir: 'Back',
   chercherUnGenre: 'Search a genre',

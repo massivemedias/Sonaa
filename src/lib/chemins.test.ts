@@ -106,9 +106,35 @@ describe('cheminDuHash', () => {
   });
 
   it('fait l aller retour avec hashDuChemin', () => {
-    for (const chemin of ['/festivals/', '/festivals/igloofest/', '/clubs/berlin-de/berghain-berlin/', '/labels/', '/labels/f-communications/', '/news/', '/news/marques/elektron/analog-rytm/', '/tracks/', '/mentions/', '/annoncer/', '/studio/']) {
+    for (const chemin of [
+      '/festivals/',
+      '/festivals/igloofest/',
+      '/clubs/berlin-de/berghain-berlin/',
+      '/labels/',
+      '/labels/f-communications/',
+      '/news/',
+      '/news/marques/elektron/analog-rytm/',
+      '/tracks/',
+      '/mentions/',
+      '/annoncer/',
+      '/studio/',
+      '/studio/daw-gratuit-mac-windows/',
+      '/studio/famille/synthes/',
+      '/studio/plugin/drum-box/',
+    ]) {
       expect(cheminDuHash(hashDuChemin(chemin) ?? '')).toBe(chemin);
     }
+  });
+
+  it('traduit les pages SEO Sonaa Studio en francais et en anglais', () => {
+    expect(hashDuChemin('/en/studio/free-daw-mac-windows/')).toBe('#/studio/guide/daw-gratuit');
+    expect(hashDuChemin('/studio/daw-gratuit-mac-windows/')).toBe('#/studio/guide/daw-gratuit');
+    expect(hashDuChemin('/en/studio/famille/batteries/')).toBe('#/studio/famille/batteries');
+    expect(hashDuChemin('/en/studio/plugin/drum-box/')).toBe('#/studio/plugin/drum-box');
+    expect(hashDuChemin('/studio/famille/inexistante/')).toBeNull();
+    expect(hashDuChemin('/studio/plugin/inexistant/')).toBeNull();
+    expect(cheminDuHash('#/studio/guide/daw-gratuit')).toBe('/studio/daw-gratuit-mac-windows/');
+    expect(cheminAligne('#/studio/guide/daw-gratuit', '/en/studio/free-daw-mac-windows/')).toBe('/en/studio/free-daw-mac-windows/');
   });
 
   it('rend la racine pour le calendrier et pour une ancre sans page', () => {

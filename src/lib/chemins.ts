@@ -27,6 +27,7 @@
  * (scripts/generer-chemins-styles.ts). Le corpus reste dans le morceau que la
  * page des styles charge a la demande. */
 import CHEMINS_STYLES from '../data/chemins-styles.json';
+import { familleEstValide, guideParId, guideParSlug, pluginEstValide } from '../studio/seo-guides.ts';
 
 export const ORIGINE = 'https://sonaa.ca';
 
@@ -129,6 +130,17 @@ export function hashDuChemin(chemin: string): string | null {
   if (c === '/mentions/') return '#/mentions';
   if (c === '/annoncer/') return '#/annoncer';
   if (c === '/studio/') return '#/studio';
+  /* LES PAGES SEO DE SONAA STUDIO (ADR-146) : guides, familles et fiches
+     plugins. Une seule table partagee avec scripts/prerender.ts. */
+  const studioFamille = c.match(/^\/studio\/famille\/([a-z-]+)\/$/);
+  if (studioFamille && familleEstValide(studioFamille[1] ?? '')) return `#/studio/famille/${studioFamille[1]}`;
+  const studioPlugin = c.match(/^\/studio\/plugin\/([a-z-]+)\/$/);
+  if (studioPlugin && pluginEstValide(studioPlugin[1] ?? '')) return `#/studio/plugin/${studioPlugin[1]}`;
+  const studioGuide = c.match(/^\/studio\/([a-z0-9-]+)\/$/);
+  if (studioGuide) {
+    const g = guideParSlug(studioGuide[1] ?? '');
+    if (g) return `#/studio/guide/${g.id}`;
+  }
   /* Les emplois ont quitte le site (ADR-139) : leurs vieilles adresses, encore
      dans des moteurs, ouvrent l'accueil. */
   if (c.startsWith('/emplois/')) return '#/';
@@ -185,6 +197,15 @@ export function cheminDuHash(hash: string): string {
     if (q.get('type') === 'festival') return '/festivals/';
     if (lieu && ville && /^[a-z]+-[a-z]{2}$/.test(ville) && /^[a-z0-9-]+$/.test(lieu)) return `/clubs/${ville}/${lieu}/`;
     if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `/clubs/${ville}/`;
+  }
+  const studioFamille = base.match(/^#\/studio\/famille\/([a-z-]+)(?:\/|$)/);
+  if (studioFamille && familleEstValide(studioFamille[1] ?? '')) return `/studio/famille/${studioFamille[1]}/`;
+  const studioPlugin = base.match(/^#\/studio\/plugin\/([a-z-]+)(?:\/|$)/);
+  if (studioPlugin && pluginEstValide(studioPlugin[1] ?? '')) return `/studio/plugin/${studioPlugin[1]}/`;
+  const studioGuide = base.match(/^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$)/);
+  if (studioGuide) {
+    const g = guideParId(studioGuide[1] ?? '');
+    if (g) return `/studio/${g.slugFr}/`;
   }
   const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|clubs|studio)(?:\/|$)/);
   if (simple) return `/${simple[1]}/`;
