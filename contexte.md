@@ -555,6 +555,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : la cible de l'atelier (bouton, bloc allumé, bandes du ruban). Publié.
 - 26 déc 2026, Claude Code : l'atelier de design (`src/atelier/`, ADR-143), les sept couleurs du ruban écrites une
   seule fois dans `retro.css`. Publié.
 - 26 déc 2026, Claude Code : le grain des affiches sur tous les en-têtes et les rubans du site, le ruban de la page Styles recollé (Mika, ADR-142) ; poussé sur `main`.

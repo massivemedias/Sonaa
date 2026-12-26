@@ -14,7 +14,8 @@ lance en bas à gauche, rétractable, avec un bouton sélection de bloc ».
 Un bouton « Design » en bas à gauche (`src/atelier/`). Il ne se télécharge et ne
 s'affiche que si `is_moderator` répond oui. On choisit un bloc, lui seul ou tous ses
 pareils, et la page change à l'instant : police, taille, graisse, espacements, couleurs,
-marge, coins. « Tout le site » règle les sept couleurs du ruban, les fonds, les encres et
+marge, coins. La cible reste allumée d'un bloc à l'autre ; une bande du ruban se prend tout le long
+de son virage (`bandeSous`). « Tout le site » règle les sept couleurs du ruban, les fonds, les encres et
 les deux polices. « Copier le prompt » donne la liste des changements, avant et après.
 
 ## Comment

@@ -11,7 +11,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import { T } from '../langue/atelier.ts';
 import { deplacer, feuille, lire, nombre, prompt, ranger, regler, reglerLeSite, VIDE, type Reglages } from './reglages.ts';
-import { enHexa, mots, pareils, porteur, seul, sousLaSouris } from './viser.ts';
+import { enHexa, mots, pareils, porteur, seul, sousLaSouris, traceDe } from './viser.ts';
 import './atelier.css';
 
 const REPLI = "'Google Sans', 'Google Sans Ext', system-ui, sans-serif";
@@ -91,6 +91,16 @@ function Couleur({ nom, valeur, palette, change, onValeur, onRemettre }: {
   );
 }
 
+/** La cible, comme celle de l'inspecteur du navigateur. */
+function Mire() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+      <circle cx="12" cy="12" r="6.5" />
+      <path d="M12 1.5v7M12 15.5v7M1.5 12h7M15.5 12h7" />
+    </svg>
+  );
+}
+
 function Nom({ nom, change, onRemettre }: { nom: string; change: boolean; onRemettre: () => void }) {
   return (
     <div className="atelier-nom">
@@ -162,6 +172,8 @@ export function Atelier() {
   const passe = useRef<Reglages[]>([]);
   const dernier = useRef({ cle: '', quand: 0 });
   const zone = useRef<HTMLTextAreaElement>(null);
+  const cadreVise = useRef<HTMLDivElement>(null);
+  const nomVise = useRef<HTMLDivElement>(null);
 
   /* Avant la peinture : la page suit la main. */
   useLayoutEffect(() => {
@@ -181,7 +193,7 @@ export function Atelier() {
   useEffect(() => {
     const suivre = new MutationObserver(() => {
       const style = document.getElementById('atelier-reglages');
-      if (style && document.head.lastElementChild !== style && document.head.lastElementChild?.id !== 'atelier-vise') document.head.append(style);
+      if (style && document.head.lastElementChild !== style && !/^atelier-/.test(document.head.lastElementChild?.id ?? '')) document.head.append(style);
     });
     suivre.observe(document.head, { childList: true });
     const partir = (): void => setEl(null);
@@ -210,19 +222,48 @@ export function Atelier() {
 
   const cadre = el && el.isConnected ? (tous ? pareils(el) : seul(el)) : null;
 
-  /* CHOISIR. La souris est prise a la page : un lien clique ne s'ouvre pas. */
+  /* LA CIBLE. La souris est prise a la page : un lien clique ne s'ouvre pas.
+     Elle reste allumee d'un bloc a l'autre, jusqu'a Echap ou un clic dessus. */
   useEffect(() => {
     if (!choix) return;
     let vise: Element | null = null;
+    poser('atelier-vise', '*{pointer-events:auto!important}html:root body *{cursor:crosshair!important}html:root body .atelier *{cursor:pointer!important}');
     const contour = (e: Element | null): void => {
       vise = e;
-      poser('atelier-vise', `*{pointer-events:auto!important;cursor:crosshair!important}${e ? `html:root ${seul(e)}{outline:3px solid #ff7a00!important;outline-offset:2px!important}` : ''}`);
+      const c = cadreVise.current;
+      if (!c) return;
+      c.hidden = !e;
+      if (nomVise.current) nomVise.current.hidden = !e;
+      if (!e) return;
+      /* Une bande s'eclaire tout le long de son virage. */
+      const t = traceDe(e);
+      const b = e.getBoundingClientRect();
+      Object.assign(
+        c.style,
+        t
+          ? {
+              left: `${t.gauche}px`, top: `${t.haut}px`, width: `${t.droite - t.gauche}px`, height: `${t.bas - t.haut}px`,
+              borderWidth: `0 ${t.large}px ${t.large}px 0`, borderBottomRightRadius: `${t.rayon}px`,
+            }
+          : { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px`, borderWidth: '', borderBottomRightRadius: '' }
+      );
+      c.classList.toggle('atelier-vise-bande', t !== null);
+      if (nomVise.current) nomVise.current.textContent = mots(e);
     };
     const chezNous = (e: Event): boolean => e.target instanceof Element && e.target.closest('.atelier') !== null;
     const bouge = (e: PointerEvent): void => {
       const sous = chezNous(e) ? null : sousLaSouris(e.clientX, e.clientY);
       if (sous !== vise) contour(sous);
+      /* Le nom suit la souris : un grand bloc a son bord hors de l'ecran. */
+      const n = nomVise.current;
+      if (n) {
+        n.hidden = !sous;
+        n.style.left = `${Math.min(e.clientX + 16, window.innerWidth - n.offsetWidth - 8)}px`;
+        n.style.top = `${e.clientY > 60 ? e.clientY - 38 : e.clientY + 24}px`;
+      }
     };
+    /* La page glisse sous le cadre : il se repose au prochain mouvement. */
+    const glisse = (): void => contour(null);
     const garder = (e: Event): void => {
       if (chezNous(e)) return;
       e.preventDefault();
@@ -235,9 +276,12 @@ export function Atelier() {
       if (sous) {
         setEl(sous);
         setTous(false);
-        setDroite(sous.getBoundingClientRect().left < 340);
+        /* Le panneau change de bord seulement s'il cachait le bloc. */
+        const b = sous.getBoundingClientRect();
+        const aGauche = b.left < 340;
+        const aDroite = b.right > window.innerWidth - 340;
+        if (aGauche !== aDroite) setDroite(aGauche);
       }
-      setChoix(false);
     };
     const touche = (e: KeyboardEvent): void => {
       if (e.key !== 'Escape') return;
@@ -246,11 +290,14 @@ export function Atelier() {
     };
     contour(null);
     window.addEventListener('pointermove', bouge, true);
+    window.addEventListener('scroll', glisse, true);
     for (const n of ['pointerdown', 'pointerup', 'mousedown', 'mouseup']) window.addEventListener(n, garder, true);
     window.addEventListener('click', clic, true);
     window.addEventListener('keydown', touche, true);
     return () => {
+      contour(null);
       window.removeEventListener('pointermove', bouge, true);
+      window.removeEventListener('scroll', glisse, true);
       for (const n of ['pointerdown', 'pointerup', 'mousedown', 'mouseup']) window.removeEventListener(n, garder, true);
       window.removeEventListener('click', clic, true);
       window.removeEventListener('keydown', touche, true);
@@ -261,14 +308,15 @@ export function Atelier() {
   /* Le bloc pris se montre une seconde, puis le trait s'en va : il cacherait
      ce qu'on regle. */
   useEffect(() => {
-    if (!cadre || choix) return;
-    poser('atelier-vise', `html:root ${cadre}{outline:3px solid #ff7a00!important;outline-offset:2px!important}`);
-    const fin = window.setTimeout(() => document.getElementById('atelier-vise')?.remove(), 1200);
+    if (!cadre) return;
+    poser('atelier-pris', `html:root ${cadre}{outline:3px solid #ff7a00!important;outline-offset:2px!important}`);
+    const oter = (): void => document.getElementById('atelier-pris')?.remove();
+    const fin = window.setTimeout(oter, 1200);
     return () => {
       window.clearTimeout(fin);
-      if (!choix) document.getElementById('atelier-vise')?.remove();
+      oter();
     };
-  }, [cadre, choix]);
+  }, [cadre]);
 
   useEffect(() => {
     if (texte && !texte.copie) zone.current?.select();
@@ -293,21 +341,34 @@ export function Atelier() {
 
   const total = nombre(r);
 
-  if (!ouvert) {
-    return createPortal(
-      <div className="atelier atelier-ferme">
-        <button type="button" className="atelier-ouvrir" onClick={() => setOuvert(true)}>{T.ouvrir}</button>
-      </div>,
-      document.body
-    );
-  }
+  const cible = (
+    <button type="button" className="atelier-choisir" aria-pressed={choix} title={T.choisir} onClick={() => setChoix(!choix)}>
+      <Mire />
+      {choix ? T.choisis : T.choisir}
+    </button>
+  );
+  const vise = (
+    <>
+      <div ref={cadreVise} className="atelier atelier-vise" aria-hidden="true" hidden />
+      <div ref={nomVise} className="atelier atelier-nom-vise" aria-hidden="true" hidden />
+    </>
+  );
 
-  /* Pendant le choix, rien qu'une barre : la page doit se voir en entier. */
-  if (choix) {
+  /* Replie, ou la cible allumee sans bloc encore : rien qu'une barre, la page
+     doit se voir en entier. */
+  if (!ouvert || (choix && !cadre)) {
     return createPortal(
-      <div className="atelier atelier-ferme">
-        <button type="button" className="atelier-choisir" aria-pressed="true" onClick={() => setChoix(false)}>{T.choisis}</button>
-      </div>,
+      <>
+        <div className="atelier atelier-ferme">
+          <button type="button" className="atelier-choisir" aria-pressed={choix} aria-label={T.choisir} title={T.choisir}
+            onClick={() => { setOuvert(true); setChoix(!choix); }}>
+            <Mire />
+            {choix && T.choisis}
+          </button>
+          {!choix && <button type="button" className="atelier-ouvrir" onClick={() => setOuvert(true)}>{T.ouvrir}</button>}
+        </div>
+        {vise}
+      </>,
       document.body
     );
   }
@@ -386,16 +447,17 @@ export function Atelier() {
   };
 
   return createPortal(
+    <>
     <div className={droite ? 'atelier atelier-droite' : 'atelier'} role="region" aria-label={T.ouvrir}>
       <header className="atelier-tete">
         <strong>{T.ouvrir}</strong>
         <span>
           <button type="button" onClick={() => setDroite(!droite)}>{droite ? T.aGauche : T.aDroite}</button>
-          <button type="button" onClick={() => setOuvert(false)}>{T.replier}</button>
+          <button type="button" onClick={() => { setChoix(false); setOuvert(false); }}>{T.replier}</button>
         </span>
       </header>
+      {cible}
       <div className="atelier-corps">
-        <button type="button" className="atelier-choisir" onClick={() => setChoix(true)}>{T.choisir}</button>
         {bloc()}
         <details className="atelier-site" open={!el || undefined}>
           <summary>{T.site}</summary>
@@ -431,7 +493,9 @@ export function Atelier() {
           </>
         )}
       </footer>
-    </div>,
+    </div>
+    {vise}
+    </>,
     document.body
   );
 }

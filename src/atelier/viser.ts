@@ -27,10 +27,55 @@ export function seul(el: Element): string {
 /** Un bloc qui ne peint rien laisse voir celui d'en dessous : les affiches
     ont des cadres vides poses sur leurs dessins. */
 function peint(e: Element): boolean {
+  /* Les noms en courbe : un cadre vide grand comme l'ouverture. */
+  if (e.matches('.stu-courbe')) return false;
   if (e.closest('a, button, .stu-famille') || /^(img|video|canvas|input|path|circle|rect|ellipse|line|polygon|polyline|text)$/.test(e.localName)) return true;
   if ([...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim())) return true;
   const s = getComputedStyle(e);
   return s.backgroundImage !== 'none' || enHexa(s.backgroundColor) !== null;
+}
+
+/** LA BANDE DU RUBAN sous la souris, virage compris. Elle est le bord droit et
+    bas d'un `::before` grand comme l'ouverture (retro.css) : la page ne sait pas
+    dire qu'on la touche, on le mesure. */
+interface Trace {
+  readonly li: Element;
+  readonly gauche: number;
+  readonly haut: number;
+  readonly droite: number;
+  readonly bas: number;
+  readonly large: number;
+  readonly rayon: number;
+}
+
+export function traceDe(li: Element): Trace | null {
+  const e = li.matches('.ac-portes > li, .stu-familles > li') ? (li.matches('.stu-famille') ? li : li.querySelector('.ac-porte-lien')) : null;
+  const cadre = e?.closest('.ac-hero, .stu-ouverture')?.getBoundingClientRect();
+  if (!e || !cadre) return null;
+  const s = getComputedStyle(e, '::before');
+  if (s.borderRightStyle !== 'solid') return null;
+  return {
+    li,
+    gauche: cadre.left,
+    haut: cadre.top,
+    droite: cadre.right - parseFloat(s.right),
+    bas: cadre.bottom - parseFloat(s.bottom),
+    large: parseFloat(s.borderRightWidth) || 0,
+    rayon: parseFloat(s.borderBottomRightRadius) || 0,
+  };
+}
+
+function bandeSous(x: number, y: number): Element | null {
+  for (const li of document.querySelectorAll('.ac-portes > li, .stu-familles > li')) {
+    const t = traceDe(li);
+    if (!t || y < t.haut || x < t.gauche) continue;
+    const dans = (retrait: number): boolean => {
+      const [d, b, r] = [t.droite - retrait, t.bas - retrait, Math.max(0, t.rayon - retrait)];
+      return x <= d && y <= b && (x <= d - r || y <= b - r || Math.hypot(x - d + r, y - b + r) <= r);
+    };
+    if (dans(0) && !dans(t.large)) return li;
+  }
+  return null;
 }
 
 /** Ce que la souris montre, dessins compris ; ni l'atelier, ni l'invisible. */
@@ -43,7 +88,11 @@ export function sousLaSouris(x: number, y: number): Element | null {
         e !== document.documentElement &&
         (!('checkVisibility' in e) || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
     );
-  return pile.find(peint) ?? pile[0] ?? null;
+  const bande = bandeSous(x, y);
+  const dessus = pile.find(peint) ?? pile[0] ?? null;
+  /* Un mot pose sur la bande passe avant elle ; l'ouverture, derriere, non. */
+  if (bande && (!dessus || dessus.contains(bande) || dessus.matches('a, .stu-famille'))) return bande;
+  return dessus;
 }
 
 export function mots(el: Element): string {
