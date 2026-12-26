@@ -1,4 +1,4 @@
-/* L'ASSISTANT QUI DESSINE UNE POCHETTE. Voir dessins.ts et ADR-143.
+/* L'ASSISTANT QUI DESSINE UNE POCHETTE. Voir dessins.ts et ADR-144.
  *
  * On dit a quoi ressemble le son, ou on choisit un dessin et un fond, et six
  * propositions se dessinent. Un clic en prend une : elle va tout de suite dans

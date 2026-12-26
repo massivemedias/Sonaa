@@ -1,4 +1,4 @@
-/* RELIER SONAA STUDIO A UN COMPTE DE SONAA. Voir ADR-143.
+/* RELIER SONAA STUDIO A UN COMPTE DE SONAA. Voir ADR-144.
  *
  * Le logiciel n'a jamais de mot de passe. Il ouvre sonaa.ca dans le
  * navigateur, la personne y est deja connectee, elle dit oui, et le site

@@ -1,4 +1,4 @@
-/* LES POCHETTES QUE SONAA DESSINE. Voir docs/adr/ADR-143-tracks.md.
+/* LES POCHETTES QUE SONAA DESSINE. Voir docs/adr/ADR-144-tracks.md.
  *
  * Mika, le 26 decembre 2026 : « mettre un cover ou meme le generer eux meme
  * avec un assistant, qui design un truc aux couleurs de retro ».
@@ -7,7 +7,7 @@
  * grammaire des affiches du site (design/AfficheDePage.tsx) et ses couleurs.
  * Une pochette est une graine : la meme graine refait la meme image.
  *
- * SONAA STUDIO DESSINE LES MEMES (src/ui/Sleeve.cpp de son depot) : memes
+ * SONAA STUDIO DESSINE LES MEMES (src/sonaa/Cover.cpp de son depot) : memes
  * figures, memes noms, memes couleurs. Une figure de plus va des deux cotes. */
 
 export const FIGURES = ['soleil', 'ruban', 'arches', 'vagues', 'disque', 'rayons', 'collines', 'fleur', 'colonnes', 'tunnel', 'globe', 'virages'] as const;

@@ -8,16 +8,16 @@
 .tete-affiche {
   --bord: max(var(--marge-page), calc((100vw - var(--largeur-page)) / 2));
   --sous: var(--espace-24);
-  --fond-affiche: #211710;
-  --encre-affiche: #f1faee;
+  --fond-affiche: var(--fond);
+  --encre-affiche: var(--encre-vive);
   --douce-affiche: #d9c9b2;
-  --m1: #ff7a00;
-  --m2: #ffa031;
-  --m3: #ffc857;
-  --m4: #f1faee;
-  --m5: #a9b572;
-  --m6: #2a9d8f;
-  --m7: #264653;
+  --m1: var(--ruban-1);
+  --m2: var(--ruban-2);
+  --m3: var(--ruban-3);
+  --m4: var(--ruban-4);
+  --m5: var(--ruban-5);
+  --m6: var(--ruban-6);
+  --m7: var(--ruban-7);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -278,13 +278,13 @@
   border-top: 0;
   background-image: linear-gradient(
     180deg,
-    #ff7a00 0 calc(100% / 7),
-    #ffa031 0 calc(200% / 7),
-    #ffc857 0 calc(300% / 7),
-    #f1faee 0 calc(400% / 7),
-    #a9b572 0 calc(500% / 7),
-    #2a9d8f 0 calc(600% / 7),
-    #264653 0
+    var(--ruban-1) 0 calc(100% / 7),
+    var(--ruban-2) 0 calc(200% / 7),
+    var(--ruban-3) 0 calc(300% / 7),
+    var(--ruban-4) 0 calc(400% / 7),
+    var(--ruban-5) 0 calc(500% / 7),
+    var(--ruban-6) 0 calc(600% / 7),
+    var(--ruban-7) 0
   );
   background-repeat: no-repeat;
   background-size: 100% calc(7 * var(--bande));

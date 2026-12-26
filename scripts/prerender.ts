@@ -984,7 +984,7 @@ if (sets.length > 0) {
 
   /* ═══ TRACKS, ET SES ANCIENS NOMS QUI Y MENENT ═══
    *
-   * Tracks depuis le 26 decembre 2026 (ADR-143) : la liste est a /tracks/, un
+   * Tracks depuis le 26 decembre 2026 (ADR-144) : la liste est a /tracks/, un
    * morceau a /tracks/<id>/, une mixtape garde /mixtapes/<id>/. La section
    * s'appelait Sons jusqu'au 17 septembre 2026, puis Mixtapes. Ses 4 adresses
    * etaient dans le plan du site soumis a Google et a Bing trois jours plus
@@ -1096,7 +1096,7 @@ if (sets.length > 0) {
 }
 
 /* ═══ LA COUCHE MARCHANDE ═══ Sa page s'appelle #/boutique depuis le
-   26 decembre 2026, quand /tracks/ est devenu la section des sons (ADR-143).
+   26 decembre 2026, quand /tracks/ est devenu la section des sons (ADR-144).
    Elle n'a pas de page pre-rendue : la vente n'existe pas, et rien ne doit
    laisser croire a un moteur qu'on y achete quelque chose (Mika, le
    21 septembre 2026). Le jour ou MARCHAND_ACTIF passe a `true`, lui ecrire la

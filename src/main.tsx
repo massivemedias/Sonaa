@@ -18,6 +18,7 @@ import { cheminAligne, hashDuChemin } from './lib/chemins.ts';
 import { demarrerMesure } from './lib/mesure.ts';
 import { PwaLayer } from './atlas/PwaLayer.tsx';
 import { AuthButton } from './atlas/AuthButton.tsx';
+import { PorteAtelier } from './atelier/Porte.tsx';
 import { ouvrirLeStyle } from './atlas/ouvrir-genre.ts';
 
 /* LA PURGE PASSE AVANT TOUT LE RESTE, ET ELLE N'ÉTAIT APPELÉE NULLE PART.
@@ -239,7 +240,7 @@ const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/emplois')) return 'accueil';
   if (window.location.hash.startsWith('#/studio')) return 'studio';
   /* TRACKS, ET SES DEUX ANCIENS NOMS QUI Y MENENT TOUJOURS : #/sets, puis
-     #/mixtapes jusqu'au 26 decembre 2026 (ADR-143). Ils sont dans des liens
+     #/mixtapes jusqu'au 26 decembre 2026 (ADR-144). Ils sont dans des liens
      partages et dans les pages deja indexees. Une adresse publiee ne se
      retire pas, elle se redirige. */
   if (/^#\/(tracks|mixtapes|sets)/.test(window.location.hash)) return 'tracks';
@@ -370,6 +371,8 @@ function App() {
       {/* Hors du Suspense : un bandeau « hors ligne » doit pouvoir s'afficher
           même si le chunk de la page en cours n'a pas pu être chargé. */}
       <PwaLayer />
+      {/* Le panneau de design de Mika, pour un administrateur seulement (ADR-143). */}
+      <PorteAtelier />
     </LecteurProvider>
     </MotionRacine>
   </StrictMode>

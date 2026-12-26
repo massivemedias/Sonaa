@@ -171,7 +171,7 @@ export function ProfilPage() {
   const [enModif, setEnModif] = useState<string | null>(null);
   const [stockage, setStockage] = useState<Stockage | null>(null);
   const [genres, setGenres] = useState<string[]>([]);
-  /* MORCEAU OU MIXTAPE, PUBLIC OU PRIVE, ET LES DROITS (ADR-143). La nature
+  /* MORCEAU OU MIXTAPE, PUBLIC OU PRIVE, ET LES DROITS (ADR-144). La nature
      n'est pas devinee : rien n'est coche, la personne le dit. */
   const [nature, setNature] = useState<Nature | null>(null);
   const [publique, setPublique] = useState(true);
@@ -429,7 +429,7 @@ export function ProfilPage() {
         onde,
         nature,
         droits_le: new Date().toISOString(),
-        /* EN LIGNE DES LE DEPOT, SAUF SI ON A CHOISI PRIVE (ADR-143). Mika, le
+        /* EN LIGNE DES LE DEPOT, SAUF SI ON A CHOISI PRIVE (ADR-144). Mika, le
            14 septembre 2026 : Alexandre avait depose son set et personne ne le
            voyait, faute d'avoir appuye sur Publier. Public reste le depart. */
         publie: publique,

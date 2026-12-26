@@ -57,7 +57,7 @@ type Ecran =
   | { readonly k: 'set'; readonly id: string };
 
 /* LES TROIS PREFIXES MENENT ICI. La section s'appelle Tracks depuis le
-   26 decembre 2026 (ADR-143) ; #/mixtapes et #/sets, ses noms d'avant, vivent
+   26 decembre 2026 (ADR-144) ; #/mixtapes et #/sets, ses noms d'avant, vivent
    dans des liens partages et dans les pages deja indexees par Google. Une
    adresse publiee ne se retire pas. */
 function ecranDeLAdresse(): Ecran {
@@ -167,7 +167,7 @@ function ListeDesArtistes() {
       <p className="sp-lede intro-page">{t.ledeMixtapes}</p>
       </header>
 
-      {/* LES SONS D'ABORD, LES ARTISTES ENSUITE (ADR-143) : on vient ecouter,
+      {/* LES SONS D'ABORD, LES ARTISTES ENSUITE (ADR-144) : on vient ecouter,
           et le choix entre morceaux et mixtapes porte sur les sons. */}
       <nav className="sp-tris" aria-label={t.lesTracks}>
         {TRIS.map((x) => (

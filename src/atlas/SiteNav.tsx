@@ -71,7 +71,7 @@ const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
      Voir LabelPage.tsx. */
   { href: '#/labels', id: 'labels', label: t.navLabels },
   { href: '#/clubs', id: 'clubs', label: t.clubsMenu },
-  /* TRACKS : les mixtapes et les morceaux (Mika, 26 decembre 2026, ADR-143). */
+  /* TRACKS : les mixtapes et les morceaux (Mika, 26 decembre 2026, ADR-144). */
   { href: '#/tracks', id: 'tracks', label: t.lesTracks },
   /* LA BOUTIQUE NE S'ANNONCE PAS TANT QUE RIEN NE SE VEND. Voir src/config.ts :
      la porte se ferme, la route et la page restent. */

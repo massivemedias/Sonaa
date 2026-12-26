@@ -161,7 +161,7 @@ export interface SetDJ {
   /** Une ligne par morceau ; « 12:34 » en tete de ligne devient un lien. */
   readonly tracklist?: string | null;
   readonly publie?: boolean;
-  /** Une mixtape, ou un morceau (ADR-143). */
+  /** Une mixtape, ou un morceau (ADR-144). */
   readonly nature?: Nature;
   /** Publie depuis Sonaa Studio, ou depose sur le site. */
   readonly origine?: 'site' | 'studio';

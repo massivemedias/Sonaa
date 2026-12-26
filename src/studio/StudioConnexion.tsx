@@ -1,5 +1,5 @@
 /* RELIER SONAA STUDIO A SON COMPTE : #/studio/connexion?port=..&defi=..&etat=..
- * Voir docs/adr/ADR-143-tracks.md et supabase/functions/studio-connexion.
+ * Voir docs/adr/ADR-144-tracks.md et supabase/functions/studio-connexion.
  *
  * Le logiciel ouvre cette page dans le navigateur. La personne, connectee ici,
  * dit oui ; la page demande un code et le rend au logiciel par 127.0.0.1, la

@@ -117,7 +117,7 @@ export function hashDuChemin(chemin: string): string | null {
   if (artiste) return `#/mixtapes/a/${artiste[1]}`;
   const mixtape = c.match(/^\/(?:mixtapes|sons)\/([0-9a-f-]{36})\/$/);
   if (mixtape) return `#/mixtapes/${mixtape[1]}`;
-  /* LA SECTION S'APPELLE TRACKS depuis le 26 decembre 2026 (Mika, ADR-143) :
+  /* LA SECTION S'APPELLE TRACKS depuis le 26 decembre 2026 (Mika, ADR-144) :
      elle tient les mixtapes et les morceaux. La liste est a /tracks/, un
      morceau a /tracks/<id>/ ; une mixtape garde son adresse. */
   const morceau = c.match(/^\/tracks\/([0-9a-f-]{36})\/$/);

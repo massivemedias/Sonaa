@@ -754,7 +754,7 @@
 }
 
 /* Les choix d'un depot : morceau ou mixtape, public ou prive, et les droits
-   (ChoixDuSon.tsx, ADR-143). */
+   (ChoixDuSon.tsx, ADR-144). */
 .sp-radios {
   padding: 0;
   border: 0;

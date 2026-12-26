@@ -86,16 +86,24 @@
   --st-petrole: #2a9d8f;
   --st-allume-clair: #ffd685;
 
-  /* Les cases de l'accueil : les couleurs de la palette, puis leurs melanges
-     deux a deux, lisibles sous une encre presque noire, sauf le bleu nuit. */
-  --cellule-1: #ff7a00;
-  --cellule-2: #ffc857;
-  --cellule-3: #2a9d8f;
-  --cellule-4: #f1faee;
-  --cellule-5: color-mix(in oklab, #ff7a00 50%, #ffc857);
-  --cellule-6: #264653;
-  --cellule-7: color-mix(in oklab, #ffc857 50%, #2a9d8f);
-  --cellule-8: color-mix(in oklab, #264653 20%, #f1faee);
+  /* LES SEPT COULEURS DU RUBAN, ecrites ici et nulle part ailleurs : l'accueil,
+     les affiches, la page du Studio et le pied les lisent. */
+  --ruban-1: #ff7a00;
+  --ruban-2: #ffa031;
+  --ruban-3: #ffc857;
+  --ruban-4: #f1faee;
+  --ruban-5: #a9b572;
+  --ruban-6: #2a9d8f;
+  --ruban-7: #264653;
+
+  --cellule-1: var(--ruban-1);
+  --cellule-2: var(--ruban-3);
+  --cellule-3: var(--ruban-6);
+  --cellule-4: var(--ruban-4);
+  --cellule-5: var(--ruban-2);
+  --cellule-6: var(--ruban-7);
+  --cellule-7: var(--ruban-5);
+  --cellule-8: color-mix(in oklab, var(--ruban-7) 20%, var(--ruban-4));
 
   --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   --police-titre: 'Caprasimo', 'Sonaa Titre Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;

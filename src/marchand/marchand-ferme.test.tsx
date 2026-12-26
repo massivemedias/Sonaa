@@ -44,7 +44,7 @@ describe('la couche marchande fermee', () => {
   });
 
   /* « Tracks » est depuis le 26 decembre 2026 le nom de la section des sons
-     (ADR-143) : la page de vente, elle, s'appelle Boutique. */
+     (ADR-144) : la page de vente, elle, s'appelle Boutique. */
   it('ne rend ni Boutique ni Panier dans la rangee du bureau', () => {
     render(<SiteNav variant="page" />);
     const liens = screen.getAllByRole('link');

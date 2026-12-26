@@ -1,23 +1,15 @@
 /* LES AFFICHES DE SONAA STUDIO. Voir Affiches.tsx, Motifs.tsx et ADR-141.
  *
- * LES COULEURS SONT ICI ET NULLE PART AILLEURS : les sept du ruban, plus la
+ * LES COULEURS : les sept du ruban, ecrites dans retro.css, plus la
  * rouille et le sapin de l'affiche que Mika adore. Chaque fond range les sept
  * autrement, pour qu'aucune bande ne disparaisse dessus. */
 
 .affiches {
-  --ruban-1: #ff7a00;
-  --ruban-2: #ffa031;
-  --ruban-3: #ffc857;
-  --ruban-4: #f1faee;
-  --ruban-5: #a9b572;
-  --ruban-6: #2a9d8f;
-  --ruban-7: #264653;
   --rouille: #c8431b;
-  --police-affiche: 'Caprasimo', 'Sonaa Titre Ext', Georgia, serif;
+  --police-affiche: var(--police-titre);
 }
 .aff {
-  --fond: #211710;
-  --encre: #f1faee;
+  --encre: var(--encre-vive);
   --doux: #d9c9b2;
   --m1: var(--ruban-1);
   --m2: var(--ruban-2);
