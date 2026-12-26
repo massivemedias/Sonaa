@@ -1,4 +1,4 @@
-/* LA PAGE QUE RENDENT #/tracks ET #/panier TANT QUE RIEN NE SE VEND.
+/* LA PAGE QUE RENDENT #/boutique ET #/panier TANT QUE RIEN NE SE VEND.
  *
  * Voir src/config.ts : quand MARCHAND_ACTIF est `false`, les deux adresses
  * repondent toujours, mais elles ne rendent plus la section de vente ni

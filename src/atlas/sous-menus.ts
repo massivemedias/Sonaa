@@ -59,8 +59,10 @@ export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
     { href: '#/clubs?type=salle', label: t.menuSalles },
     { href: '#/clubs?type=location', label: t.menuEspaces },
   ],
-  mixtapes: [
-    { href: '#/mixtapes', label: t.menuEcouter },
+  tracks: [
+    { href: '#/tracks', label: t.menuEcouter },
+    { href: '#/tracks?type=morceaux', label: t.tracksMorceaux },
+    { href: '#/tracks?type=mixtapes', label: t.tracksMixtapes },
     { href: '#/profil/sets', label: t.deposerUneMixtape },
   ],
   profil: [

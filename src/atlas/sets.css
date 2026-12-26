@@ -753,6 +753,84 @@
   width: 16rem;
 }
 
+/* Les choix d'un depot : morceau ou mixtape, public ou prive, et les droits
+   (ChoixDuSon.tsx, ADR-144). */
+.sp-radios {
+  padding: 0;
+  border: 0;
+}
+.sp-radios legend {
+  padding: 0 0 var(--espace-4);
+  font-size: 0.8125rem;
+  color: var(--encre-douce-2);
+}
+.sp-case {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-12);
+  padding: var(--espace-8) 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.sp-case input,
+.poch-case input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.sp-case strong {
+  margin-right: var(--espace-4);
+  font-weight: 700;
+  color: var(--encre-vive);
+}
+.sp-pochette-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+  margin-top: var(--espace-12);
+}
+.sp-pochette-gestes .sp-lien {
+  margin: 0;
+}
+
+/* --- Tout, les morceaux, les mixtapes ------------------------------------- */
+
+/* De simples mots, comme le menu du haut (ADR-138). */
+.sp-tris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espace-32);
+  margin: var(--espace-16) 0 var(--espace-24);
+  font-family: var(--police-titre);
+  font-size: var(--titre-intertitre-fin);
+}
+.sp-tris a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+.sp-tris a:hover,
+.sp-tris a[aria-current] {
+  color: var(--accent);
+}
+.sp-tris .sp-tris-geste {
+  margin-left: auto;
+  font-family: var(--police-texte, inherit);
+  font-size: 0.9375rem;
+  color: var(--encre-vive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* --- La modification d'un set --------------------------------------------- */
 
 .sp-modif {

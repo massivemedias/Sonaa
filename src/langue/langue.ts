@@ -1100,7 +1100,55 @@ interface Dictionnaire {
   readonly connexionEchouee: string;
 
   /* ── Les sets DJ ── */
-  readonly lesMixtapesTitre: string;
+  /* TRACKS : les mixtapes et les morceaux (Mika, 26 decembre 2026, ADR-144). */
+  readonly laBoutique: string;
+  readonly tracksTout: string;
+  readonly tracksMorceaux: string;
+  readonly tracksMixtapes: string;
+  readonly natureMorceau: string;
+  readonly natureMixtape: string;
+  readonly tracksAucunMorceau: string;
+  readonly voirPlusDeTracks: string;
+  readonly faitAvecStudio: string;
+  readonly sonPrive: string;
+  readonly sonPriveGerer: string;
+  readonly choisirNature: string;
+  readonly natureMorceauAide: string;
+  readonly natureMixtapeAide: string;
+  readonly quiPeutEcouter: string;
+  readonly visibilitePublic: string;
+  readonly visibilitePublicAide: string;
+  readonly visibilitePrive: string;
+  readonly visibilitePriveAide: string;
+  readonly droitsSurLeSon: string;
+  readonly sonDeposePrive: string;
+  readonly pochetteDessiner: string;
+  readonly pochetteAssistant: {
+    readonly titre: string;
+    readonly question: string;
+    readonly exemple: string;
+    readonly ecrire: string;
+    readonly dessins: string;
+    readonly couleurs: string;
+    readonly auHasard: string;
+    readonly dautres: string;
+    readonly avecTitre: string;
+    readonly proposition: (n: number, dessin: string) => string;
+    readonly figures: Readonly<Record<string, string>>;
+    readonly fonds: Readonly<Record<string, string>>;
+  };
+  readonly studioConnexion: {
+    readonly titre: string;
+    readonly question: (nom: string) => string;
+    readonly explication: string;
+    readonly oui: string;
+    readonly non: string;
+    readonly connexion: string;
+    readonly enCours: string;
+    readonly refuse: string;
+    readonly rate: string;
+    readonly lienAbime: string;
+  };
   readonly monProfil: string;
   /* LE PROFIL ET LE MENU DU COMPTE, refaits le 18 octobre 2026. */
   readonly voirMaPagePublique: string;
@@ -1445,7 +1493,6 @@ interface Dictionnaire {
   readonly changementsNonEnregistres: string;
   readonly retirerLeStyle: (nom: string) => string;
   readonly lesArtistes: string;
-  readonly lesMixtapes: string;
   /* LA PAGE DES MIXTAPES N'AVAIT PAS DE CHAPEAU, la seule des cinq sections
      dans ce cas. Elle ouvrait sur un titre puis une grille de portraits, sans
      une phrase pour dire ce qu'on ecoute ici ni qui l'a depose. */
@@ -1573,7 +1620,6 @@ interface Dictionnaire {
   readonly lesStyles: string;
   readonly leCalendrier: string;
   readonly leJeu: string;
-  readonly dernieresMixtapes: string;
   readonly descriptionFacultative: string;
   readonly deposer: string;
   readonly etapeOnde: string;
@@ -2024,7 +2070,7 @@ const FR: Dictionnaire = {
   hier: "hier",
   nomDunGenreOuArtiste: "Un genre, un artiste…",
   ongletCompte: "Compte",
-  ongletMixtapes: "Mixtapes",
+  ongletMixtapes: 'Tracks',
   ongletEvenements: "Événements",
   mesPropositions: "Mes propositions",
   ajouterUneSoiree: "Ajouter un événement",
@@ -2172,7 +2218,7 @@ const FR: Dictionnaire = {
   menuFestivals: 'Festivals',
   menuSalles: 'Salles de spectacle',
   menuEspaces: 'Espaces à louer',
-  menuEcouter: 'Écouter les mixtapes',
+  menuEcouter: 'Tout écouter',
   labelsChercher: 'Chercher un label',
   labelsTriConnus: 'Les plus connus',
   labelsTriAlpha: 'De A à Z',
@@ -2317,12 +2363,12 @@ const FR: Dictionnaire = {
   enregistrerMotDePasse: 'Enregistrer le mot de passe',
   motDePasseChange: 'Mot de passe enregistré. Tu es connecté.',
   lienReinitParti: 'Un courriel vient de partir : ouvre-le pour choisir un nouveau mot de passe.',
-  usageEcoute: 'Connecte-toi pour écouter les mixtapes et les morceaux. C’est gratuit, et ça prend dix secondes.',
+  usageEcoute: 'Connecte-toi pour écouter les tracks et les morceaux de l’atlas. C’est gratuit, et ça prend dix secondes.',
   adminMenu: 'Admin',
   adminTitre: 'Administration',
   adminReserve: 'Cette page est réservée à l’administration du site.',
   adminMembres: 'Membres',
-  adminMixtapes: 'Mixtapes',
+  adminMixtapes: 'Tracks',
   adminSoirees: 'Soirées',
   adminCommentaires: 'Commentaires',
   adminArtistes: 'Artistes demandés',
@@ -2331,11 +2377,11 @@ const FR: Dictionnaire = {
   adminDerniereConnexion: 'Dernière connexion',
   adminMoyen: 'Connexion',
   adminArtiste: 'Artiste',
-  adminNMixtapes: (n, publies) => `${n} mixtape${n > 1 ? 's' : ''}, ${publies} publiée${publies > 1 ? 's' : ''}`,
+  adminNMixtapes: (n, publies) => `${n} son${n > 1 ? 's' : ''}, dont ${publies} public${publies > 1 ? 's' : ''}`,
   adminNSoirees: (n) => `${n} soirée${n > 1 ? 's' : ''}`,
   adminJamais: 'jamais',
-  adminToutesLesMixtapes: 'Toutes les mixtapes, publiées ou non, avec qui les a déposées.',
-  adminAucuneMixtape: 'Aucune mixtape déposée pour l’instant.',
+  adminToutesLesMixtapes: 'Tous les sons, publics ou privés, avec qui les a déposés.',
+  adminAucuneMixtape: 'Aucun son déposé pour l’instant.',
   adminDeposePar: 'déposé par',
   adminConfirmerRetrait: (titre) => `Retirer « ${titre} » définitivement ? Le fichier audio sera effacé.`,
   adminDemandesIntro:
@@ -2364,7 +2410,54 @@ const FR: Dictionnaire = {
   connexionEchouee:
     'La connexion n’a pas abouti. Rien n’a été enregistré. Vous pouvez recommencer ci-dessous.',
 
-  lesMixtapesTitre: 'Les mixtapes',
+  laBoutique: 'Boutique',
+  tracksTout: 'Tout',
+  tracksMorceaux: 'Morceaux',
+  tracksMixtapes: 'Mixtapes',
+  natureMorceau: 'Morceau',
+  natureMixtape: 'Mixtape',
+  tracksAucunMorceau: 'Aucun morceau pour l’instant. Le premier peut être le vôtre.',
+  voirPlusDeTracks: 'En voir plus',
+  faitAvecStudio: 'Fait avec Sonaa Studio',
+  sonPrive: 'Ce son est privé : personne d’autre ne peut ouvrir cette page.',
+  sonPriveGerer: 'Le rendre public',
+  choisirNature: 'C’est quoi ?',
+  natureMorceauAide: 'Une production à vous.',
+  natureMixtapeAide: 'Un set mixé de plusieurs morceaux.',
+  quiPeutEcouter: 'Qui peut l’écouter ?',
+  visibilitePublic: 'Tout le monde',
+  visibilitePublicAide: 'Il est dans Tracks tout de suite.',
+  visibilitePrive: 'Moi, et personne d’autre',
+  visibilitePriveAide: 'Il reste dans votre profil. Vous le publiez quand vous voulez.',
+  droitsSurLeSon: 'J’ai le droit de publier ce son : il est de moi, ou j’ai l’accord de ses auteurs.',
+  sonDeposePrive: 'C’est déposé, et privé. Vous le publiez d’ici quand vous voulez.',
+  pochetteDessiner: 'Dessiner une pochette',
+  pochetteAssistant: {
+    titre: 'Dessiner une pochette',
+    question: 'Votre son, il ressemble à quoi ?',
+    exemple: 'un coucher de soleil, la nuit',
+    ecrire: 'Cliquez sur celle que vous aimez.',
+    dessins: 'Le dessin',
+    couleurs: 'Le fond',
+    auHasard: 'Au choix',
+    dautres: 'D’autres idées',
+    avecTitre: 'Écrire le titre dessus',
+    proposition: (n, dessin) => `Proposition ${n} : ${dessin}`,
+    figures: { soleil: 'Soleil', ruban: 'Ruban', arches: 'Arches', vagues: 'Vagues', disque: 'Disque', rayons: 'Rayons', collines: 'Collines', fleur: 'Fleur', colonnes: 'Colonnes', tunnel: 'Tunnel', globe: 'Globe', virages: 'Virages' },
+    fonds: { brun: 'Brun', nuit: 'Nuit', sapin: 'Sapin', creme: 'Crème', orange: 'Orange' },
+  },
+  studioConnexion: {
+    titre: 'Relier Sonaa Studio',
+    question: (nom) => `Relier Sonaa Studio au compte de ${nom} ?`,
+    explication: 'Le logiciel ouvert sur cet ordinateur pourra publier des tracks à votre nom. Ne dites oui que si vous venez de le demander dans Sonaa Studio.',
+    oui: 'Oui, relier',
+    non: 'Non',
+    connexion: 'Connectez-vous à SONAA pour relier Sonaa Studio à votre compte.',
+    enCours: 'Je relie...',
+    refuse: 'Rien n’est relié. Vous pouvez fermer cette page.',
+    rate: 'Ça n’a pas marché. Recommencez depuis Sonaa Studio.',
+    lienAbime: 'Ce lien n’est pas complet. Recommencez depuis Sonaa Studio.',
+  },
   monProfil: 'Mon profil',
   voirMaPagePublique: 'Voir ma page publique',
   villeAide:
@@ -2379,10 +2472,10 @@ const FR: Dictionnaire = {
     'SONAA est réservé à la musique électronique. Choisissez au moins un style de l’atlas : ' +
     'un set ou une track hors des styles de l’atlas sera supprimé.',
   styleRequis: 'Choisissez au moins un style de l’atlas pour déposer.',
-  mesMixtapesMenu: 'Mes mixtapes',
+  mesMixtapesMenu: 'Mes tracks',
   membreSonaa: 'Membre de SONAA',
   moderateurBadge: 'Modérateur',
-  compteRequisMixtape: 'Créez un compte pour aimer et commenter les mixtapes. C’est gratuit et ça prend dix secondes.',
+  compteRequisMixtape: 'Créez un compte pour aimer et commenter les tracks. C’est gratuit et ça prend dix secondes.',
   statsInconnu: 'Inconnu',
   statsMobile: 'Téléphone',
   statsTablette: 'Tablette',
@@ -2396,7 +2489,7 @@ const FR: Dictionnaire = {
     accueil: 'Accueil',
     mixtape: 'Mixtape',
     artiste: 'Page d’artiste',
-    mixtapes: 'Mixtapes',
+    mixtapes: 'Tracks',
     marques: 'News par marque',
     suivis: 'Mes machines',
     lecture: 'Lecture d’un article',
@@ -2425,13 +2518,13 @@ const FR: Dictionnaire = {
   statsVilles: 'Villes',
   statsAppareils: 'Appareils',
   statsLangues: 'Langues du navigateur',
-  statsMixtapesEcoutees: 'Mixtapes les plus écoutées (auditeurs)',
+  statsMixtapesEcoutees: 'Tracks les plus écoutées (auditeurs)',
   statsMinutesCourt: (m) => `· ${m} min`,
   statsHeures: 'Pages vues selon l’heure (Montréal)',
   statsPagesVuesMot: 'pages vues',
   statsDetailHeure: (v) => `${v} page${v > 1 ? 's' : ''} vue${v > 1 ? 's' : ''}`,
-  statsMesEcoutes: 'Les écoutes de mes mixtapes',
-  statsNoteArtiste: 'Mesuré depuis le 27 octobre 2026, sans cookie ni adresse IP gardée. Un auditeur est une personne d’un jour ; seules les secondes vraiment écoutées comptent, pas les sauts dans la mixtape. Personne ne voit ces chiffres à part toi.',
+  statsMesEcoutes: 'Les écoutes de mes tracks',
+  statsNoteArtiste: 'Mesuré depuis le 27 octobre 2026, sans cookie ni adresse IP gardée. Un auditeur est une personne d’un jour ; seules les secondes vraiment écoutées comptent, pas les sauts dans le son. Personne ne voit ces chiffres à part toi.',
   statsEcoutesTotal: 'Écoutes (depuis le dépôt)',
   statsAuditeurs: 'Auditeurs',
   statsMinutesEcoutees: 'Minutes écoutées',
@@ -2443,8 +2536,8 @@ const FR: Dictionnaire = {
   statsAuditeursMot: 'auditeurs',
   statsDetailEcoute: (a, m) => `${a} auditeur${a > 1 ? 's' : ''}, ${m} min écoutée${m > 1 ? 's' : ''}`,
   statsSourcesEcoute: 'D’où viennent les auditeurs',
-  statsParMixtape: 'Par mixtape',
-  statsMixtape: 'Mixtape',
+  statsParMixtape: 'Par son',
+  statsMixtape: 'Titre',
   adminStats: 'Statistiques',
   ongletStats: 'Statistiques',
   formatSansPerte: (f) => `Sans perte (${f})`,
@@ -2514,16 +2607,16 @@ const FR: Dictionnaire = {
   commentairesMixtape: (n) => (n === 0 ? 'Commentaires' : `${n} commentaire${n > 1 ? 's' : ''}`),
   ecrireUnCommentaire: 'Écrire un commentaire…',
   aCetInstant: (x) => `À ${x} du mix`,
-  commentaireAstuceInstant: 'Lancez la mixtape pour commenter un instant précis.',
+  commentaireAstuceInstant: 'Lancez le son pour commenter un instant précis.',
   publierCommentaire: 'Publier',
   aucunCommentaireMixtape: 'Aucun commentaire pour l’instant. Soyez le premier.',
   ecoutesMot: 'Écoutes',
   jAimeMot: 'J’aime',
   voirLeProfil: 'Voir le profil',
-  dAutresMixtapes: 'D’autres mixtapes',
+  dAutresMixtapes: 'À écouter ensuite',
   reelTitre: 'Créer un reel',
   reelAide:
-    'Une vidéo verticale d’une minute, avec la pochette, le titre, la description et un extrait de la mixtape. ' +
+    'Une vidéo verticale d’une minute, avec la pochette, le titre, la description et un extrait du son. ' +
     'Elle se fabrique en direct : comptez une minute, et gardez cet onglet ouvert.',
   reelDebut: (x) => `L’extrait commence à ${x}`,
   reelFond: 'Fond',
@@ -2551,31 +2644,31 @@ const FR: Dictionnaire = {
   identifiantExemple: '@identifiant',
   siteExemple: 'monsite.com',
   raExemple: 'nom-sur-ra',
-  baseIndisponible: "Le dépôt de mixtapes n'est pas actif sur cette version du site.",
-  connexionRequiseProfil: 'Connectez-vous pour créer votre profil et déposer une mixtape.',
+  baseIndisponible: "Le dépôt de sons n'est pas actif sur cette version du site.",
+  connexionRequiseProfil: 'Connectez-vous pour créer votre profil et déposer un son.',
   identitePublique: 'Mon identité publique',
   changerLaPhoto: 'Changer la photo',
   photoLimite: 'JPEG, PNG ou WebP, 30 Mo au plus. Elle est allégée au dépôt.',
   nomDArtiste: 'Nom d’artiste',
-  nomDArtistePlaceholder: 'Le nom qui s’affichera sous vos mixtapes',
+  nomDArtistePlaceholder: 'Le nom qui s’affichera sous vos tracks',
   presentation: 'Présentation',
   enregistrer: 'Enregistrer',
   creerMonProfil: 'Créer mon profil',
-  nomRequis: 'Il faut un nom pour signer une mixtape.',
+  nomRequis: 'Il faut un nom pour signer un son.',
   profilEnregistre: 'Profil enregistré.',
   photoEnregistree: 'Photo enregistrée.',
   artisteSansNom: 'Sans nom',
   formatImageRefuse: 'Format refusé. JPEG, PNG ou WebP seulement.',
   imageTropLourde: (taille) => `Image de ${taille} : la limite est de 2 Mo.`,
-  deposerUneMixtape: 'Déposer une mixtape',
+  deposerUneMixtape: 'Déposer un son',
   limitesDepot: (max) =>
     `FLAC, WAV, MP3, M4A ou OGG, ${max} au plus par fichier, soit environ douze heures ` +
     `de FLAC sans perte ou six heures de WAV. Votre fichier est gardé tel quel ; l’écoute en ligne passe ` +
     `par une copie AAC à 192 kbit/s, plus légère à charger. ` +
-    `La mixtape est en ligne dès le dépôt ; vous pouvez la dépublier à tout moment.`,
+    `Public ou privé, vous choisissez plus bas, et vous pouvez changer à tout moment.`,
   fichierAudio: 'Fichier audio',
   titreDeLaMixtape: 'Titre',
-  genresDeLaMixtape: (n) => `Styles, pour la ranger dans l’atlas (${n} au plus)`,
+  genresDeLaMixtape: (n) => `Styles, pour le ranger dans l’atlas (${n} au plus)`,
   choisirLesStyles: 'Choisir des styles',
   changerLesStyles: 'Changer les styles',
   fermerLesStyles: 'Fermer',
@@ -2681,16 +2774,16 @@ const FR: Dictionnaire = {
   adminReel: 'Reel du jeudi',
   reelDuJeudi: (jeudi) => `Le reel du jeudi ${jeudi}`,
   reelChapeau: (ville, dates) =>
-    `Les soirées de la fin de semaine à ${ville} (${dates}), les news de la semaine, les mixtapes les plus écoutées et le label de la semaine. Décochez ce qui ne doit pas y être, puis fabriquez la vidéo.`,
+    `Les soirées de la fin de semaine à ${ville} (${dates}), les news de la semaine, les tracks les plus écoutées et le label de la semaine. Décochez ce qui ne doit pas y être, puis fabriquez la vidéo.`,
   reelDates: (du, au) => `du ${du} au ${au}`,
   reelOuverture: 'Agenda',
   reelSoirees: 'Soirées',
   reelNews: 'News',
-  reelMixtapes: 'Mixtapes',
+  reelMixtapes: 'Tracks',
   reelLabel: 'Label',
   reelStyle: 'Style :',
   reelFin: 'Calendrier complet',
-  reelFinSous: 'Soirées, mixtapes et 257 styles',
+  reelFinSous: 'Soirées, tracks et 257 styles',
   reelChargement: 'Préparation du reel…',
   reelRien: 'Rien cette semaine.',
   reelChoixStyle: 'Le style qui joue',
@@ -2746,10 +2839,9 @@ const FR: Dictionnaire = {
   changementsNonEnregistres: 'Modifications non enregistrées',
   retirerLeStyle: (nom) => `Retirer ${nom}`,
   lesArtistes: 'Artistes',
-  lesMixtapes: 'Mixtapes',
   ledeMixtapes:
-    'Les sets déposés par les membres, longs et continus, à écouter en entier. ' +
-    'Chaque mixtape dit qui l’a faite et dans quels styles elle se tient.',
+    'Les morceaux et les mixtapes des membres, à écouter en entier. ' +
+    'Chaque son dit qui l’a fait et dans quels styles il se tient.',
   lesTracks: 'Tracks',
   heroTitre: 'Ne manque plus une soirée',
   heroPhrase:
@@ -2776,17 +2868,17 @@ const FR: Dictionnaire = {
   accueilLabelsSous: 'Les dernières sorties des labels de l’atlas, relevées chez Discogs.',
   accueilNewsSous: 'Machines, logiciels, studios et scène, relevés deux fois par jour.',
   accueilToutesLesNews: 'Toutes les news',
-  accueilMixtapesSous: 'Des sets déposés en WAV par les DJs, à écouter ici en haute qualité.',
-  accueilToutesLesMixtapes: 'Toutes les mixtapes',
+  accueilMixtapesSous: 'Des mixtapes et des morceaux déposés par les artistes, à écouter ici en haute qualité.',
+  accueilToutesLesMixtapes: 'Toutes les tracks',
   accueilPorteVilles: (n) => `Les soirées de ${n} villes`,
   accueilPorteStyles: (n) => `${n} styles et leur histoire`,
   accueilPorteLabels: (n) => `${n} labels et leurs sorties`,
-  accueilPorteMixtapes: 'Des sets en haute qualité',
+  accueilPorteMixtapes: 'Mixtapes et morceaux',
   accueilPorteNewsNom: 'News',
   accueilPorteNews: 'L’actu du studio et des scènes',
   accueilPorteAtlasNom: 'Atlas',
   accueilPorteAtlas: (n) => `Les clubs de ${n} villes`,
-  accueilMixtapesTitre: 'Mixtapes en haute qualité',
+  accueilMixtapesTitre: 'Tracks',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   studioPorte: '46 instruments et effets',
   studioPrevenir: 'Me prévenir à la sortie',
@@ -2865,15 +2957,15 @@ const FR: Dictionnaire = {
   confidentialiteCourt: 'Confidentialité',
   mentionsCourt: 'Mentions',
   piedAjouterEvenement: 'Ajouter un événement',
-  piedDeposerMixtape: 'Déposer une mixtape',
+  piedDeposerMixtape: 'Déposer un son',
   stockageUtilise: (u, max) => `${u} utilisés sur ${max}.`,
   stockageSansLimite: (u) => `${u} déposés, sans limite sur ce compte.`,
   voirTousLesArtistes: (n) => `Voir les ${n} artistes`,
-  nMixtapes: (n) => (n <= 1 ? `${n} mixtape` : `${n} mixtapes`),
-  aucunArtiste: 'Personne n’a encore publié de mixtape.',
-  mixtapesDeLaCommunaute: 'Mixtapes déposées dans ce style',
-  voirLArtiste: 'Voir toutes ses mixtapes',
-  artisteIntrouvable: 'Cet artiste n’a pas de mixtape publiée.',
+  nMixtapes: (n) => (n <= 1 ? `${n} son` : `${n} sons`),
+  aucunArtiste: 'Personne n’a encore publié de son.',
+  mixtapesDeLaCommunaute: 'Tracks déposées dans ce style',
+  voirLArtiste: 'Voir toutes ses tracks',
+  artisteIntrouvable: 'Cet artiste n’a pas de son public.',
   retourAuxArtistes: 'Revenir aux artistes',
   lesStyles: 'Styles',
   /* « Calendrier » en francais depuis le 29 octobre 2026 : Mika veut le menu
@@ -2881,7 +2973,6 @@ const FR: Dictionnaire = {
      7 septembre). */
   leCalendrier: 'Calendrier',
   leJeu: 'Jeu',
-  dernieresMixtapes: 'Dernières mixtapes',
   descriptionFacultative: 'Description, si vous voulez',
   deposer: 'Déposer',
   etapeOnde: 'Lecture de la forme d’onde…',
@@ -2890,31 +2981,31 @@ const FR: Dictionnaire = {
   etapeLigne: 'Enregistrement…',
   formatAudioRefuse: 'Format refusé. MP3, M4A, AAC, OGG ou WAV seulement.',
   audioTropLourd: (taille, max) =>
-    `Fichier de ${taille} : la limite est de ${max}. Réencodez en 128 kbps, ou coupez la mixtape en deux.`,
-  mixtapeDeposee: 'Mixtape déposée et en ligne dans Mixtapes.',
-  mesMixtapes: (n) => (n === 0 ? 'Mes mixtapes' : n === 1 ? '1 mixtape déposée' : `${n} mixtapes déposées`),
+    `Fichier de ${taille} : la limite est de ${max}. Réencodez en 128 kbps, ou coupez-le en deux.`,
+  mixtapeDeposee: 'C’est en ligne dans Tracks.',
+  mesMixtapes: (n) => (n === 0 ? 'Mes tracks' : n === 1 ? '1 son déposé' : `${n} sons déposés`),
   aucuneMixtapeDeposee: 'Rien de déposé pour l’instant.',
   aucuneMixtapePubliee: 'Aucune mixtape publiée pour l’instant.',
   dureeInconnue: 'Durée inconnue',
-  publie: 'Publié',
-  brouillon: 'Brouillon',
+  publie: 'Public',
+  brouillon: 'Privé',
   nEcoutes: (n) => (n <= 1 ? `${n} écoute` : `${n} écoutes`),
-  publier: 'Publier',
-  depublier: 'Dépublier',
+  publier: 'Rendre public',
+  depublier: 'Rendre privé',
   supprimer: 'Supprimer',
   confirmerSuppression: (titre) => `Supprimer « ${titre} » et son fichier, définitivement ?`,
-  mixtapeIntrouvable: 'Cette mixtape n’existe pas, ou n’est plus publiée.',
-  retourAuxMixtapes: 'Revenir aux mixtapes',
+  mixtapeIntrouvable: 'Ce son n’existe pas, ou n’est plus public.',
+  retourAuxMixtapes: 'Revenir à Tracks',
   mixtapeIllisible: 'Le fichier n’a pas pu être lu.',
-  avancerDansLaMixtape: 'Avancer dans la mixtape',
+  avancerDansLaMixtape: 'Avancer dans le son',
   uniteMo: 'Mo',
   uniteGo: 'Go',
   deposerOuCliquer: 'Déposer ou cliquer',
-  deposerLeFichier: 'Glissez votre mixtape ici, ou cliquez',
+  deposerLeFichier: 'Glissez votre son ici, ou cliquez',
   formatsAcceptes: 'FLAC ou WAV sans perte, ou MP3, M4A, OGG',
   sansPerte: 'sans perte',
   aiffRefuse:
-    'AIFF et ALAC ne sont lus ni par Chrome ni par Firefox : la mixtape serait muette pour ' +
+    'AIFF et ALAC ne sont lus ni par Chrome ni par Firefox : le son serait muet pour ' +
     'presque tout le monde. Exportez en FLAC, qui est sans perte lui aussi, plus léger, ' +
     'et lu partout.',
   sansPerteTropLourd: (taille, max, minutesWav, minutesFlac) =>
@@ -3719,7 +3810,7 @@ const EN: Dictionnaire = {
   hier: "yesterday",
   nomDunGenreOuArtiste: "A genre, an artist…",
   ongletCompte: "Account",
-  ongletMixtapes: "Mixtapes",
+  ongletMixtapes: 'Tracks',
   ongletEvenements: "Events",
   mesPropositions: "My proposals",
   ajouterUneSoiree: "Add an event",
@@ -3868,7 +3959,7 @@ const EN: Dictionnaire = {
   menuFestivals: 'Festivals',
   menuSalles: 'Concert venues',
   menuEspaces: 'Spaces for rent',
-  menuEcouter: 'Listen to mixtapes',
+  menuEcouter: 'Listen to everything',
   labelsChercher: 'Search a label',
   labelsTriConnus: 'Best known',
   labelsTriAlpha: 'A to Z',
@@ -4013,12 +4104,12 @@ const EN: Dictionnaire = {
   enregistrerMotDePasse: 'Save the password',
   motDePasseChange: 'Password saved. You are signed in.',
   lienReinitParti: 'An email is on its way: open it to choose a new password.',
-  usageEcoute: 'Sign in to listen to mixtapes and tracks. It is free, and it takes ten seconds.',
+  usageEcoute: 'Sign in to listen to member tracks and the atlas. It is free, and it takes ten seconds.',
   adminMenu: 'Admin',
   adminTitre: 'Administration',
   adminReserve: 'This page is reserved to the site administration.',
   adminMembres: 'Members',
-  adminMixtapes: 'Mixtapes',
+  adminMixtapes: 'Tracks',
   adminSoirees: 'Events',
   adminCommentaires: 'Comments',
   adminArtistes: 'Requested artists',
@@ -4027,11 +4118,11 @@ const EN: Dictionnaire = {
   adminDerniereConnexion: 'Last sign-in',
   adminMoyen: 'Sign-in',
   adminArtiste: 'Artist',
-  adminNMixtapes: (n, publies) => `${n} mixtape${n === 1 ? '' : 's'}, ${publies} published`,
+  adminNMixtapes: (n, publies) => `${n} track${n === 1 ? '' : 's'}, ${publies} public`,
   adminNSoirees: (n) => `${n} event${n === 1 ? '' : 's'}`,
   adminJamais: 'never',
-  adminToutesLesMixtapes: 'Every mixtape, published or not, with who uploaded it.',
-  adminAucuneMixtape: 'No mixtape uploaded yet.',
+  adminToutesLesMixtapes: 'Every track, public or private, with who uploaded it.',
+  adminAucuneMixtape: 'No track uploaded yet.',
   adminDeposePar: 'uploaded by',
   adminConfirmerRetrait: (titre) => `Remove “${titre}” for good? The audio file will be deleted.`,
   adminDemandesIntro:
@@ -4060,7 +4151,54 @@ const EN: Dictionnaire = {
   connexionEchouee:
     'Sign-in did not complete. Nothing was saved. You can try again below.',
 
-  lesMixtapesTitre: 'Mixtapes',
+  laBoutique: 'Shop',
+  tracksTout: 'All',
+  tracksMorceaux: 'Originals',
+  tracksMixtapes: 'Mixtapes',
+  natureMorceau: 'Original',
+  natureMixtape: 'Mixtape',
+  tracksAucunMorceau: 'No originals yet. The first one could be yours.',
+  voirPlusDeTracks: 'See more',
+  faitAvecStudio: 'Made with Sonaa Studio',
+  sonPrive: 'This track is private: only you can open this page.',
+  sonPriveGerer: 'Make it public',
+  choisirNature: 'What is it?',
+  natureMorceauAide: 'Something you produced.',
+  natureMixtapeAide: 'A set mixed from several tracks.',
+  quiPeutEcouter: 'Who can listen?',
+  visibilitePublic: 'Everyone',
+  visibilitePublicAide: 'It goes into Tracks right away.',
+  visibilitePrive: 'Only me',
+  visibilitePriveAide: 'It stays in your profile. Publish it whenever you want.',
+  droitsSurLeSon: 'I have the right to publish this: it is mine, or its authors agreed.',
+  sonDeposePrive: 'It is uploaded, and private. Publish it from here whenever you want.',
+  pochetteDessiner: 'Design a cover',
+  pochetteAssistant: {
+    titre: 'Design a cover',
+    question: 'What does your track look like?',
+    exemple: 'a sunset, at night',
+    ecrire: 'Click the one you like.',
+    dessins: 'The drawing',
+    couleurs: 'The background',
+    auHasard: 'Any',
+    dautres: 'More ideas',
+    avecTitre: 'Write the title on it',
+    proposition: (n, dessin) => `Idea ${n}: ${dessin}`,
+    figures: { soleil: 'Sun', ruban: 'Ribbon', arches: 'Arches', vagues: 'Waves', disque: 'Record', rayons: 'Rays', collines: 'Hills', fleur: 'Flower', colonnes: 'Columns', tunnel: 'Tunnel', globe: 'Globe', virages: 'Bends' },
+    fonds: { brun: 'Brown', nuit: 'Night', sapin: 'Pine', creme: 'Cream', orange: 'Orange' },
+  },
+  studioConnexion: {
+    titre: 'Connect Sonaa Studio',
+    question: (nom) => `Connect Sonaa Studio to ${nom}’s account?`,
+    explication: 'The app open on this computer will be able to publish tracks under your name. Only say yes if you just asked for it in Sonaa Studio.',
+    oui: 'Yes, connect',
+    non: 'No',
+    connexion: 'Sign in to SONAA to connect Sonaa Studio to your account.',
+    enCours: 'Connecting...',
+    refuse: 'Nothing was connected. You can close this page.',
+    rate: 'It did not work. Try again from Sonaa Studio.',
+    lienAbime: 'This link is incomplete. Try again from Sonaa Studio.',
+  },
   monProfil: 'My profile',
   voirMaPagePublique: 'See my public page',
   villeAide:
@@ -4075,10 +4213,10 @@ const EN: Dictionnaire = {
     'SONAA is for electronic music only. Pick at least one style from the atlas: ' +
     'a set or track outside the atlas styles will be removed.',
   styleRequis: 'Pick at least one style from the atlas to upload.',
-  mesMixtapesMenu: 'My mixtapes',
+  mesMixtapesMenu: 'My tracks',
   membreSonaa: 'SONAA member',
   moderateurBadge: 'Moderator',
-  compteRequisMixtape: 'Create an account to like and comment on mixtapes. It is free and takes ten seconds.',
+  compteRequisMixtape: 'Create an account to like and comment on tracks. It is free and takes ten seconds.',
   statsInconnu: 'Unknown',
   statsMobile: 'Phone',
   statsTablette: 'Tablet',
@@ -4092,7 +4230,7 @@ const EN: Dictionnaire = {
     accueil: 'Home',
     mixtape: 'Mixtape',
     artiste: 'Artist page',
-    mixtapes: 'Mixtapes',
+    mixtapes: 'Tracks',
     marques: 'News by brand',
     suivis: 'My gear',
     lecture: 'Article reader',
@@ -4121,13 +4259,13 @@ const EN: Dictionnaire = {
   statsVilles: 'Cities',
   statsAppareils: 'Devices',
   statsLangues: 'Browser languages',
-  statsMixtapesEcoutees: 'Most played mixtapes (listeners)',
+  statsMixtapesEcoutees: 'Most played tracks (listeners)',
   statsMinutesCourt: (m) => `· ${m} min`,
   statsHeures: 'Page views by hour (Montreal)',
   statsPagesVuesMot: 'page views',
   statsDetailHeure: (v) => `${v} page view${v > 1 ? 's' : ''}`,
-  statsMesEcoutes: 'Plays of my mixtapes',
-  statsNoteArtiste: 'Measured since October 27, 2026, with no cookie and no IP address kept. A listener is a person on a given day; only seconds actually heard count, not jumps within the mixtape. Nobody but you sees these numbers.',
+  statsMesEcoutes: 'Plays of my tracks',
+  statsNoteArtiste: 'Measured since October 27, 2026, with no cookie and no IP address kept. A listener is a person on a given day; only seconds actually heard count, not jumps within the track. Nobody but you sees these numbers.',
   statsEcoutesTotal: 'Plays (since upload)',
   statsAuditeurs: 'Listeners',
   statsMinutesEcoutees: 'Minutes listened',
@@ -4139,8 +4277,8 @@ const EN: Dictionnaire = {
   statsAuditeursMot: 'listeners',
   statsDetailEcoute: (a, m) => `${a} listener${a > 1 ? 's' : ''}, ${m} min listened`,
   statsSourcesEcoute: 'Where listeners come from',
-  statsParMixtape: 'By mixtape',
-  statsMixtape: 'Mixtape',
+  statsParMixtape: 'By track',
+  statsMixtape: 'Title',
   adminStats: 'Statistics',
   ongletStats: 'Statistics',
   formatSansPerte: (f) => `Lossless (${f})`,
@@ -4210,16 +4348,16 @@ const EN: Dictionnaire = {
   commentairesMixtape: (n) => (n === 0 ? 'Comments' : `${n} comment${n > 1 ? 's' : ''}`),
   ecrireUnCommentaire: 'Write a comment…',
   aCetInstant: (x) => `At ${x} in the mix`,
-  commentaireAstuceInstant: 'Play the mixtape to comment on a precise moment.',
+  commentaireAstuceInstant: 'Play the track to comment on a precise moment.',
   publierCommentaire: 'Post',
   aucunCommentaireMixtape: 'No comments yet. Be the first.',
   ecoutesMot: 'Plays',
   jAimeMot: 'Likes',
   voirLeProfil: 'See profile',
-  dAutresMixtapes: 'More mixtapes',
+  dAutresMixtapes: 'Listen next',
   reelTitre: 'Make a reel',
   reelAide:
-    'A one minute vertical video with the cover, the title, the description and an excerpt of the mixtape. ' +
+    'A one minute vertical video with the cover, the title, the description and an excerpt of the track. ' +
     'It is made in real time: allow one minute, and keep this tab open.',
   reelDebut: (x) => `The excerpt starts at ${x}`,
   reelFond: 'Background',
@@ -4247,27 +4385,27 @@ const EN: Dictionnaire = {
   identifiantExemple: '@handle',
   siteExemple: 'mysite.com',
   raExemple: 'name-on-ra',
-  baseIndisponible: 'Mixtape uploads are not enabled on this build of the site.',
-  connexionRequiseProfil: 'Sign in to create your profile and upload a mixtape.',
+  baseIndisponible: 'Track uploads are not enabled on this build of the site.',
+  connexionRequiseProfil: 'Sign in to create your profile and upload a track.',
   identitePublique: 'My public identity',
   changerLaPhoto: 'Change photo',
   photoLimite: 'JPEG, PNG or WebP, 30 MB max. It is made lighter on upload.',
   nomDArtiste: 'Artist name',
-  nomDArtistePlaceholder: 'The name shown under your mixtapes',
+  nomDArtistePlaceholder: 'The name shown under your tracks',
   presentation: 'About you',
   enregistrer: 'Save',
   creerMonProfil: 'Create my profile',
-  nomRequis: 'A mixtape needs a name to sign it.',
+  nomRequis: 'A track needs a name to sign it.',
   profilEnregistre: 'Profile saved.',
   photoEnregistree: 'Photo saved.',
   artisteSansNom: 'Unnamed',
   formatImageRefuse: 'Format refused. JPEG, PNG or WebP only.',
   imageTropLourde: (taille) => `Image is ${taille}: the limit is 2 MB.`,
-  deposerUneMixtape: 'Upload a mixtape',
+  deposerUneMixtape: 'Upload a track',
   limitesDepot: (max) =>
     `FLAC, WAV, MP3, M4A or OGG, ${max} max per file, about twelve hours of lossless FLAC or six hours of WAV. ` +
     `Your file is kept as it is; online playback uses a 192 kbit/s AAC copy that loads faster. ` +
-    `The mixtape is live as soon as it is uploaded; you can unpublish it at any time.`,
+    `Public or private, you choose below, and you can change it at any time.`,
   fichierAudio: 'Audio file',
   titreDeLaMixtape: 'Title',
   genresDeLaMixtape: (n) => `Styles, to file it in the atlas (${n} max)`,
@@ -4376,16 +4514,16 @@ const EN: Dictionnaire = {
   adminReel: 'Thursday reel',
   reelDuJeudi: (jeudi) => `The reel for Thursday ${jeudi}`,
   reelChapeau: (ville, dates) =>
-    `This weekend’s nights in ${ville} (${dates}), the week’s news, the most played mixtapes and the label of the week. Untick what should not be in it, then make the video.`,
+    `This weekend’s nights in ${ville} (${dates}), the week’s news, the most played tracks and the label of the week. Untick what should not be in it, then make the video.`,
   reelDates: (du, au) => `${du} to ${au}`,
   reelOuverture: 'Lineup',
   reelSoirees: 'Nights',
   reelNews: 'News',
-  reelMixtapes: 'Mixtapes',
+  reelMixtapes: 'Tracks',
   reelLabel: 'Label',
   reelStyle: 'Style:',
   reelFin: 'Full calendar',
-  reelFinSous: 'Nights, mixtapes and 257 styles',
+  reelFinSous: 'Nights, tracks and 257 styles',
   reelChargement: 'Preparing the reel…',
   reelRien: 'Nothing this week.',
   reelChoixStyle: 'The style that plays',
@@ -4441,10 +4579,9 @@ const EN: Dictionnaire = {
   changementsNonEnregistres: 'Unsaved changes',
   retirerLeStyle: (nom) => `Remove ${nom}`,
   lesArtistes: 'Artists',
-  lesMixtapes: 'Mixtapes',
   ledeMixtapes:
-    'Long, continuous sets uploaded by members, to be heard from start to finish. ' +
-    'Every mixtape says who made it and which styles it sits in.',
+    'Originals and mixtapes by members, to be heard from start to finish. ' +
+    'Every track says who made it and which styles it sits in.',
   lesTracks: 'Tracks',
   heroTitre: 'Never miss a night',
   heroPhrase:
@@ -4471,17 +4608,17 @@ const EN: Dictionnaire = {
   accueilLabelsSous: 'The latest releases from the atlas labels, gathered from Discogs.',
   accueilNewsSous: 'Machines, software, studios and the scene, gathered twice a day.',
   accueilToutesLesNews: 'All the news',
-  accueilMixtapesSous: 'Sets uploaded as WAV by DJs, to play here in high quality.',
-  accueilToutesLesMixtapes: 'All mixtapes',
+  accueilMixtapesSous: 'Mixtapes and originals uploaded by artists, to play here in high quality.',
+  accueilToutesLesMixtapes: 'All tracks',
   accueilPorteVilles: (n) => `Nights in ${n} cities`,
   accueilPorteStyles: (n) => `${n} styles and their history`,
   accueilPorteLabels: (n) => `${n} labels and their releases`,
-  accueilPorteMixtapes: 'High quality DJ sets',
+  accueilPorteMixtapes: 'Mixtapes and originals',
   accueilPorteNewsNom: 'News',
   accueilPorteNews: 'Studio and scene news',
   accueilPorteAtlasNom: 'Atlas',
   accueilPorteAtlas: (n) => `Clubs in ${n} cities`,
-  accueilMixtapesTitre: 'High quality mixtapes',
+  accueilMixtapesTitre: 'Tracks',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
   studioPorte: '46 instruments and effects',
   studioPrevenir: 'Tell me when it’s out',
@@ -4559,20 +4696,19 @@ const EN: Dictionnaire = {
   confidentialiteCourt: 'Privacy',
   mentionsCourt: 'Legal',
   piedAjouterEvenement: 'Add an event',
-  piedDeposerMixtape: 'Upload a mixtape',
+  piedDeposerMixtape: 'Upload a track',
   stockageUtilise: (u, max) => `${u} used of ${max}.`,
   stockageSansLimite: (u) => `${u} uploaded, no limit on this account.`,
   voirTousLesArtistes: (n) => `See all ${n} artists`,
-  nMixtapes: (n) => (n <= 1 ? `${n} mixtape` : `${n} mixtapes`),
-  aucunArtiste: 'Nobody has published a mixtape yet.',
-  mixtapesDeLaCommunaute: 'Mixtapes uploaded in this style',
-  voirLArtiste: 'See all their mixtapes',
-  artisteIntrouvable: 'This artist has no published mixtape.',
+  nMixtapes: (n) => (n <= 1 ? `${n} track` : `${n} tracks`),
+  aucunArtiste: 'Nobody has published a track yet.',
+  mixtapesDeLaCommunaute: 'Tracks uploaded in this style',
+  voirLArtiste: 'See all their tracks',
+  artisteIntrouvable: 'This artist has no public track.',
   retourAuxArtistes: 'Back to artists',
   lesStyles: 'Styles',
   leCalendrier: 'Calendar',
   leJeu: 'Game',
-  dernieresMixtapes: 'Latest mixtapes',
   descriptionFacultative: 'Description, if you like',
   deposer: 'Upload',
   etapeOnde: 'Reading the waveform…',
@@ -4582,30 +4718,30 @@ const EN: Dictionnaire = {
   formatAudioRefuse: 'Format refused. MP3, M4A, AAC, OGG or WAV only.',
   audioTropLourd: (taille, max) =>
     `File is ${taille}: the limit is ${max}. Re-encode at 128 kbps, or split the set in two.`,
-  mixtapeDeposee: 'Mixtape uploaded and live in Mixtapes.',
-  mesMixtapes: (n) => (n === 0 ? 'My mixtapes' : n === 1 ? '1 mixtape uploaded' : `${n} mixtapes uploaded`),
+  mixtapeDeposee: 'It is live in Tracks.',
+  mesMixtapes: (n) => (n === 0 ? 'My tracks' : n === 1 ? '1 track uploaded' : `${n} tracks uploaded`),
   aucuneMixtapeDeposee: 'Nothing uploaded yet.',
   aucuneMixtapePubliee: 'No published mixtapes yet.',
   dureeInconnue: 'Unknown length',
-  publie: 'Published',
-  brouillon: 'Draft',
+  publie: 'Public',
+  brouillon: 'Private',
   nEcoutes: (n) => (n <= 1 ? `${n} play` : `${n} plays`),
-  publier: 'Publish',
-  depublier: 'Unpublish',
+  publier: 'Make public',
+  depublier: 'Make private',
   supprimer: 'Delete',
   confirmerSuppression: (titre) => `Delete “${titre}” and its file, permanently?`,
-  mixtapeIntrouvable: 'This mixtape does not exist, or is no longer published.',
-  retourAuxMixtapes: 'Back to mixtapes',
+  mixtapeIntrouvable: 'This track does not exist, or is no longer public.',
+  retourAuxMixtapes: 'Back to Tracks',
   mixtapeIllisible: 'The file could not be played.',
-  avancerDansLaMixtape: 'Seek in the mixtape',
+  avancerDansLaMixtape: 'Seek in the track',
   uniteMo: 'MB',
   uniteGo: 'GB',
   deposerOuCliquer: 'Drop or click',
-  deposerLeFichier: 'Drag your mixtape here, or click',
+  deposerLeFichier: 'Drag your track here, or click',
   formatsAcceptes: 'FLAC or WAV lossless, or MP3, M4A, OGG',
   sansPerte: 'lossless',
   aiffRefuse:
-    'AIFF and ALAC play in neither Chrome nor Firefox: the mixtape would be silent for ' +
+    'AIFF and ALAC play in neither Chrome nor Firefox: the track would be silent for ' +
     'almost everyone. Export to FLAC, which is lossless too, smaller, and plays everywhere.',
   sansPerteTropLourd: (taille, max, minutesWav, minutesFlac) =>
     `File is ${taille}, and the limit is ${max}. That covers about ` +

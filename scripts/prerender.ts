@@ -137,7 +137,7 @@ interface Page {
   noindex?: boolean | undefined;
   /* UNE AUTRE PAGE FAIT AUTORITE. Les anciennes adresses /sons/ restent
      servies, parce qu'elles sont indexees et partagees, mais elles disent
-     elles-memes que la bonne adresse est /mixtapes/. Elles sortent du plan du
+     elles-memes que la bonne adresse est /tracks/. Elles sortent du plan du
      site : un plan ne liste que des canoniques. */
   canonique?: string | undefined;
 }
@@ -607,7 +607,7 @@ interface Soiree {
 }
 interface Ville { id: string; slug: string; name: string; country_code: string; timezone: string; ra_area_id: number | null }
 interface ArtisteDuSite { user_id: string; nom: string; bio: string | null; lieu: string | null; avatar_path: string | null; banniere_path: string | null; liens: Record<string, string> | null; n_sets: number }
-interface Set { id: string; user_id: string; titre: string; description: string | null; duree_s: number | null; cover_path: string | null; artiste_nom: string | null; created_at: string; genre_ids: string[] | null }
+interface Set { id: string; user_id: string; titre: string; description: string | null; duree_s: number | null; cover_path: string | null; artiste_nom: string | null; created_at: string; genre_ids: string[] | null; nature: string | null }
 
 async function lire<T>(chemin: string): Promise<T[]> {
   if (!SUPABASE_URL || !SUPABASE_KEY) return [];
@@ -935,7 +935,7 @@ if (soirees.length > 0) {
   }
 }
 
-const sets = await lire<Set>('sets_publics?select=id,user_id,titre,description,duree_s,cover_path,artiste_nom,created_at,genre_ids&order=created_at.desc&limit=500');
+const sets = await lire<Set>('sets_publics?select=id,user_id,titre,description,duree_s,cover_path,artiste_nom,created_at,genre_ids,nature&order=created_at.desc&limit=500');
 if (sets.length > 0) {
   const pochette = (c: string | null): string | undefined =>
     c ? `${SUPABASE_URL}/storage/v1/object/public/covers/${c}` : undefined;
@@ -982,20 +982,22 @@ if (sets.length > 0) {
     if (image) imagesDePartage.set(s.id, image);
   });
 
-  /* ═══ MIXTAPES, ET /sons/ QUI Y MENE ═══
+  /* ═══ TRACKS, ET SES ANCIENS NOMS QUI Y MENENT ═══
    *
-   * La section s'appelait Sons jusqu'au 17 septembre 2026. Ses 4 adresses
+   * Tracks depuis le 26 decembre 2026 (ADR-144) : la liste est a /tracks/, un
+   * morceau a /tracks/<id>/, une mixtape garde /mixtapes/<id>/. La section
+   * s'appelait Sons jusqu'au 17 septembre 2026, puis Mixtapes. Ses 4 adresses
    * etaient dans le plan du site soumis a Google et a Bing trois jours plus
    * tot. GitHub Pages ne sait pas repondre 301 : la seule redirection
    * possible est une page qui se sert elle-meme et qui DIT, par un
    * canonique, ou est la bonne. C'est ce que fait `jumelle` ci-dessous. Les
    * anciennes adresses restent donc servies, gardent leur contenu lisible
    * pour qui arrive dessus, et sortent du plan du site. */
-  const jumelle = (p: Page): void => {
+  const jumelle = (p: Page, anciennes: readonly string[]): void => {
     ecrire(p);
-    ecrire({
+    for (const chemin of anciennes) ecrire({
       ...p,
-      chemin: p.chemin.replace('/mixtapes/', '/sons/'),
+      chemin,
       canonique: p.chemin,
       /* Le corps porte le lien vers la bonne adresse, en tete : un visiteur
          qui arrive par un vieux lien doit pouvoir cliquer, pas seulement
@@ -1004,24 +1006,31 @@ if (sets.length > 0) {
     });
   };
 
+  const adresseDuSon = (s: Set): string => `/${s.nature === 'morceau' ? 'tracks' : 'mixtapes'}/${s.id}/`;
+  const listeDesSons = (l: readonly Set[]): string =>
+    `<ul>${l.map((s) => `<li><a href="${adresseDuSon(s)}">${h(s.titre)}</a> par ${h(s.artiste_nom ?? 'sans nom')}</li>`).join('')}</ul>`;
+  const morceaux = sets.filter((s) => s.nature === 'morceau');
+  const mixtapes = sets.filter((s) => s.nature !== 'morceau');
   jumelle({
-    chemin: '/mixtapes/',
-    hash: '#/mixtapes',
-    titre: 'Les mixtapes des DJs et producteurs de SONAA · SONAA',
-    description: `${sets.length} mixtapes déposées par les membres de SONAA, à écouter en entier, sans perte, classées par style.`,
-    corps: `${entete([{ nom: 'Mixtapes', href: '/mixtapes/' }])}<h1>Les mixtapes</h1><ul>${sets.map((s) => `<li><a href="/mixtapes/${s.id}/">${h(s.titre)}</a> par ${h(s.artiste_nom ?? 'sans nom')}</li>`).join('')}</ul>`,
-    jsonld: [filAriane([{ nom: 'Mixtapes', href: '/mixtapes/' }])],
-  });
+    chemin: '/tracks/',
+    hash: '#/tracks',
+    titre: 'Tracks : les morceaux et les mixtapes des artistes de SONAA · SONAA',
+    description: `${sets.length} sons déposés par les membres de SONAA, morceaux et mixtapes, à écouter en entier, classés par style.`,
+    corps: `${entete([{ nom: 'Tracks', href: '/tracks/' }])}<h1>Tracks</h1>${morceaux.length ? `<h2>Les morceaux</h2>${listeDesSons(morceaux)}` : ''}${mixtapes.length ? `<h2>Les mixtapes</h2>${listeDesSons(mixtapes)}` : ''}`,
+    jsonld: [filAriane([{ nom: 'Tracks', href: '/tracks/' }])],
+  }, ['/mixtapes/', '/sons/']);
   for (const s of sets) {
     const genres = (s.genre_ids ?? []).map((id) => STRUCTURES.flatMap((x) => x.genres).find((x) => x.id === id)?.label ?? id);
+    const morceau = s.nature === 'morceau';
+    const chemin = adresseDuSon(s);
     jumelle({
-      chemin: `/mixtapes/${s.id}/`,
-      hash: `#/mixtapes/${s.id}`,
-      titre: `${s.titre} par ${s.artiste_nom ?? 'un membre de SONAA'} : mixtape à écouter · SONAA`,
-      description: couper(`${s.titre}, une mixtape de ${s.artiste_nom ?? 'un membre de SONAA'}${s.duree_s ? ` (${Math.round(s.duree_s / 60)} min)` : ''}${genres.length ? `, ${genres.join(', ')}` : ''}.${s.description ? ` ${s.description}` : ''}`, 158),
+      chemin,
+      hash: `#${chemin.slice(0, -1)}`,
+      titre: `${s.titre} par ${s.artiste_nom ?? 'un membre de SONAA'} : ${morceau ? 'morceau' : 'mixtape'} à écouter · SONAA`,
+      description: couper(`${s.titre}, ${morceau ? 'un morceau' : 'une mixtape'} de ${s.artiste_nom ?? 'un membre de SONAA'}${s.duree_s ? ` (${Math.round(s.duree_s / 60)} min)` : ''}${genres.length ? `, ${genres.join(', ')}` : ''}.${s.description ? ` ${s.description}` : ''}`, 158),
       image: imagesDePartage.get(s.id) ?? pochette(s.cover_path),
       imageTaille: imagesDePartage.has(s.id) ? TAILLE_OG : undefined,
-      corps: `${entete([{ nom: 'Mixtapes', href: '/mixtapes/' }, { nom: s.titre, href: `/mixtapes/${s.id}/` }])}<h1>${h(s.titre)}</h1><p>${h(s.artiste_nom ?? '')}${s.duree_s ? ` · ${Math.round(s.duree_s / 60)} min` : ''}${genres.length ? ` · ${h(genres.join(', '))}` : ''}</p>${s.description ? `<p>${h(s.description)}</p>` : ''}<p><a href="/mixtapes/${s.id}/#/mixtapes/${s.id}">Écouter cette mixtape</a></p>`,
+      corps: `${entete([{ nom: 'Tracks', href: '/tracks/' }, { nom: s.titre, href: chemin }])}<h1>${h(s.titre)}</h1><p>${h(s.artiste_nom ?? '')}${s.duree_s ? ` · ${Math.round(s.duree_s / 60)} min` : ''}${genres.length ? ` · ${h(genres.join(', '))}` : ''}</p>${s.description ? `<p>${h(s.description)}</p>` : ''}<p><a href="${chemin}#${chemin.slice(0, -1)}">Écouter ${morceau ? 'ce morceau' : 'cette mixtape'}</a></p>`,
       jsonld: [
         {
           '@context': 'https://schema.org',
@@ -1032,10 +1041,10 @@ if (sets.length > 0) {
           genre: genres,
           image: pochette(s.cover_path),
           datePublished: s.created_at.slice(0, 10),
-          url: `${ORIGINE}/mixtapes/${s.id}/`,
+          url: `${ORIGINE}${chemin}`,
         },
       ],
-    });
+    }, morceau ? [] : [`/sons/${s.id}/`]);
   }
   /* ═══ LES ARTISTES, depuis le 27 octobre 2026 ═══ Mika : « fais pareil
      pour les profils d'artistes ». La page publique d'un artiste vivait
@@ -1060,18 +1069,18 @@ if (sets.length > 0) {
     ecrire({
       chemin: `/artistes/${a.user_id}/`,
       hash: `#/mixtapes/a/${a.user_id}`,
-      titre: `${a.nom} : ${n > 1 ? `${n} mixtapes` : 'mixtape'} à écouter · SONAA`,
-      description: couper(`${a.nom}${a.lieu ? `, ${a.lieu}` : ''}. ${a.bio ? a.bio : `${n > 1 ? `${n} mixtapes` : 'Une mixtape'} à écouter en entier sur SONAA.`}`, 158),
+      titre: `${a.nom} : ${n > 1 ? `${n} sons` : 'un son'} à écouter · SONAA`,
+      description: couper(`${a.nom}${a.lieu ? `, ${a.lieu}` : ''}. ${a.bio ? a.bio : `${n > 1 ? `${n} sons` : 'Un son'} à écouter en entier sur SONAA.`}`, 158),
       image: imagesDArtistes.get(a.user_id) ?? portrait(a.banniere_path ?? a.avatar_path),
       imageTaille: imagesDArtistes.has(a.user_id) ? TAILLE_OG : undefined,
       corps:
-        `${entete([{ nom: 'Mixtapes', href: '/mixtapes/' }, { nom: a.nom, href: `/artistes/${a.user_id}/` }])}<h1>${h(a.nom)}</h1>` +
+        `${entete([{ nom: 'Tracks', href: '/tracks/' }, { nom: a.nom, href: `/artistes/${a.user_id}/` }])}<h1>${h(a.nom)}</h1>` +
         (a.lieu ? `<p>${h(a.lieu)}</p>` : '') +
         (a.bio ? `<p>${h(a.bio)}</p>` : '') +
-        (siens.length ? `<h2>Ses mixtapes</h2><ul>${siens.map((s) => `<li><a href="/mixtapes/${s.id}/">${h(s.titre)}</a></li>`).join('')}</ul>` : '') +
+        (siens.length ? `<h2>Ses tracks</h2><ul>${siens.map((s) => `<li><a href="${adresseDuSon(s)}">${h(s.titre)}</a></li>`).join('')}</ul>` : '') +
         `<p><a href="/artistes/${a.user_id}/#/mixtapes/a/${a.user_id}">Écouter sur SONAA</a></p>`,
       jsonld: [
-        filAriane([{ nom: 'Mixtapes', href: '/mixtapes/' }, { nom: a.nom, href: `/artistes/${a.user_id}/` }]),
+        filAriane([{ nom: 'Tracks', href: '/tracks/' }, { nom: a.nom, href: `/artistes/${a.user_id}/` }]),
         {
           '@context': 'https://schema.org',
           '@type': 'MusicGroup',
@@ -1086,43 +1095,12 @@ if (sets.length > 0) {
   }
 }
 
-/* ═══ LA COUCHE MARCHANDE ═══ Les adresses existent, la vente non.
-   Les trois pages legales, elles, sont indexables quoi qu'il arrive : on doit
-   pouvoir les trouver depuis un moteur, c'est meme leur premier usage.
-
-   ═══ TRACKS N'EST PLUS INDEXABLE, ET C'EST UN RENVERSEMENT ASSUME ═══
-
-   Le 17 septembre 2026, Tracks etait ecrite indexable avec une raison qui se
-   tenait : une adresse apprise aujourd'hui est une adresse deja classee le
-   jour de l'ouverture.
-
-   Elle ne tient plus, parce que la vente n'a pas de date. Une page classee
-   sur « acheter des tracks » qui ne vend rien pendant des mois deçoit chaque
-   visite qu'elle recoit, et un moteur apprend cela aussi. Mika, le
-   21 septembre 2026 : « rien n'est indexe aujourd'hui, ne pas laisser de
-   trace ». Le mot juste est la : rien n'a encore ete classe, donc il n'y a
-   rien a perdre a attendre, et tout a perdre a promettre.
-
-   LES DEUX PAGES RESTENT ECRITES, servies, et portent `noindex, follow`, ce
-   qui les sort aussi du plan du site et d'IndexNow (voir le filtre plus bas).
-   Le jour ou MARCHAND_ACTIF repasse a `true`, elles reviennent telles
-   qu'elles etaient, et une publication suffit a les annoncer. */
-
-ecrire({
-  chemin: '/tracks/',
-  hash: '#/tracks',
-  noindex: !MARCHAND_ACTIF,
-  titre: MARCHAND_ACTIF
-    ? 'Tracks : les morceaux des artistes de SONAA · SONAA'
-    : 'Bientôt · SONAA',
-  description: MARCHAND_ACTIF
-    ? 'Les morceaux des artistes de SONAA, achetés directement à celles et ceux qui les ont faits. La vente ouvre bientôt.'
-    : 'Il n’y a rien à acheter sur SONAA pour l’instant.',
-  corps: MARCHAND_ACTIF
-    ? `${entete([{ nom: 'Tracks', href: '/tracks/' }])}<h1>Tracks</h1><p>Les morceaux des artistes de SONAA, achetés directement à celles et ceux qui les ont faits.</p><h2>Bientôt</h2><p>La vente ouvre bientôt. Les artistes pourront déposer leurs morceaux, fixer leur prix, et recevoir l’argent sans intermédiaire de plus que la banque.</p><p><a href="/mixtapes/">Les mixtapes, en attendant</a></p>`
-    : `${entete([{ nom: 'Bientôt', href: '/tracks/' }])}<h1>Bientôt</h1><p>Il n’y a rien à acheter sur SONAA pour l’instant. Cette adresse restera la même le jour où la vente ouvrira.</p><p><a href="/">Voir les soirées</a></p>`,
-  jsonld: MARCHAND_ACTIF ? [filAriane([{ nom: 'Tracks', href: '/tracks/' }])] : [],
-});
+/* ═══ LA COUCHE MARCHANDE ═══ Sa page s'appelle #/boutique depuis le
+   26 decembre 2026, quand /tracks/ est devenu la section des sons (ADR-144).
+   Elle n'a pas de page pre-rendue : la vente n'existe pas, et rien ne doit
+   laisser croire a un moteur qu'on y achete quelque chose (Mika, le
+   21 septembre 2026). Le jour ou MARCHAND_ACTIF passe a `true`, lui ecrire la
+   sienne ici, a /boutique/, et la dire a chemins.ts. */
 
 /* LE PANIER A TOUJOURS ETE HORS INDEX : il est vide pour tout le monde sauf
    pour celui qui l'a rempli. Tant que rien ne se vend, il ne dit meme plus
@@ -1365,7 +1343,7 @@ if (existsSync(cheminNews)) {
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
-    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/mixtapes/">Les mixtapes des DJs</a></li>${MARCHAND_ACTIF ? '<li><a href="/tracks/">Les tracks à acheter</a></li>' : ''}<li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
+    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
 
   ecrire({
     chemin: `${PREFIXE_ANGLAIS}/`,
@@ -1380,7 +1358,7 @@ if (existsSync(cheminNews)) {
       (prochainesEn
         ? `<h2>Upcoming events in ${h(montreal?.name ?? '')}</h2><ul>${prochainesEn}</ul><p><a href="${cheminEn(`/soirees/${montreal?.slug ?? ''}/`)}">Full calendar for ${h(montreal?.name ?? '')}</a></p>`
         : '') +
-      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/mixtapes/">DJ mixtapes</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
+      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/tracks/">Tracks: originals and mixtapes by artists</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -2323,7 +2301,7 @@ const lignesLlms: string[] = [
   '- **Electronic music events calendar**: upcoming club nights, raves and festivals in Montréal and 22 cities worldwide, filtered by genre family.',
   '- **1,450+ record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.',
   '- **Synth, drum machine and DJ gear news**: daily curated articles, videos and discussions for 34 brands and 400+ hardware/software instruments.',
-  '- **Mixtapes**: full-length DJ sets and live recordings by community artists.',
+  '- **Tracks**: original productions and full-length DJ mixtapes by community artists.',
   '',
   '## Main sections',
   '',
@@ -2341,7 +2319,7 @@ const lignesLlms: string[] = [
   `- [Electronic music festivals ${anneeFestivals}, one page per festival with dates (EN)](${ORIGINE}/en/festivals/)`,
   `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/)`,
   `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
-  `- [Community mixtapes and DJ sets](${ORIGINE}/mixtapes/)`,
+  `- [Tracks: community originals and DJ mixtapes](${ORIGINE}/tracks/)`,
   '',
   '## Electronic events by city (Calendrier des soirées)',
   '',
@@ -2416,11 +2394,11 @@ writeFileSync(
 
 const nStyles = pages.filter((p) => p.chemin.startsWith('/styles/')).length;
 const nSoirees = pages.filter((p) => p.chemin.startsWith('/soirees/')).length;
-const nMixtapes = pages.filter((p) => p.chemin.startsWith('/mixtapes/')).length;
+const nTracks = pages.filter((p) => /^\/(mixtapes|tracks)\/./.test(p.chemin)).length;
 const nLabels = pages.filter((p) => p.chemin.startsWith('/labels/')).length;
-const nImagesOg = pages.filter((p) => /^\/(mixtapes|artistes)\//.test(p.chemin) && p.image?.endsWith('.jpg')).length;
+const nImagesOg = pages.filter((p) => /^\/(mixtapes|tracks|artistes)\//.test(p.chemin) && p.image?.endsWith('.jpg')).length;
 const nArtistes = pages.filter((p) => p.chemin.startsWith('/artistes/')).length;
 const nMarques = pages.filter((p) => p.chemin.startsWith('/news/marques/')).length;
-console.log(`Pre-rendu : ${pages.length} pages (${nStyles} styles, ${nSoirees} soirees, ${nMixtapes} mixtapes, ${nArtistes} artistes, ${nLabels} labels, ${nMarques} marques et machines), sitemap de ${urls.length} adresses, ${nImagesOg} images de partage en JPEG.`);
+console.log(`Pre-rendu : ${pages.length} pages (${nStyles} styles, ${nSoirees} soirees, ${nTracks} tracks, ${nArtistes} artistes, ${nLabels} labels, ${nMarques} marques et machines), sitemap de ${urls.length} adresses, ${nImagesOg} images de partage en JPEG.`);
 if (!SUPABASE_URL || !SUPABASE_KEY) console.log('  (sans base : pas de pages de soirees ni de sets)');
 if (!existsSync(join(DIST, 'styles', 'techno', 'dub-techno', 'index.html'))) throw new Error('la page temoin /styles/techno/dub-techno/ manque');

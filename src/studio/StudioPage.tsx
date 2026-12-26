@@ -40,6 +40,9 @@ const allerAuChapitre = (glisser: boolean): void => {
 
 /* LE LIEN DE DESABONNEMENT DE CHAQUE ENVOI : #/studio/stop/<jeton>. */
 const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: m.FenetreStop })));
+/* SONAA STUDIO DEMANDE UN COMPTE : #/studio/connexion (ADR-144). */
+const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
+const veutSeRelier = (): boolean => window.location.hash.startsWith('#/studio/connexion');
 const jetonDuStop = (): string | null => /^#\/studio\/stop\/([0-9a-f-]{36})$/i.exec(window.location.hash)?.[1] ?? null;
 
 function Ouverture() {
@@ -64,6 +67,16 @@ function Ouverture() {
 }
 
 export function StudioPage() {
+  return veutSeRelier() ? (
+    <Suspense fallback={null}>
+      <StudioConnexion />
+    </Suspense>
+  ) : (
+    <PageDuStudio />
+  );
+}
+
+function PageDuStudio() {
   const [stop, setStop] = useState(jetonDuStop);
   useEffect(() => {
     document.title = `${NOM_STUDIO}, ${etatDuStudio(langue)} · SONAA`;

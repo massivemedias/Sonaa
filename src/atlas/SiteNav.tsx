@@ -25,8 +25,8 @@ type SiteCourant =
   | 'labels'
   | 'clubs'
   | 'studio'
-  | 'mixtapes'
   | 'tracks'
+  | 'boutique'
   | 'panier'
   | 'legal'
   | 'chronologie'
@@ -71,10 +71,11 @@ const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
      Voir LabelPage.tsx. */
   { href: '#/labels', id: 'labels', label: t.navLabels },
   { href: '#/clubs', id: 'clubs', label: t.clubsMenu },
-  { href: '#/mixtapes', id: 'mixtapes', label: t.lesMixtapes },
-  /* TRACKS NE S'ANNONCE PAS TANT QUE RIEN NE SE VEND. Voir src/config.ts :
+  /* TRACKS : les mixtapes et les morceaux (Mika, 26 decembre 2026, ADR-144). */
+  { href: '#/tracks', id: 'tracks', label: t.lesTracks },
+  /* LA BOUTIQUE NE S'ANNONCE PAS TANT QUE RIEN NE SE VEND. Voir src/config.ts :
      la porte se ferme, la route et la page restent. */
-  ...(MARCHAND_ACTIF ? [{ href: '#/tracks', id: 'tracks' as const, label: t.lesTracks }] : []),
+  ...(MARCHAND_ACTIF ? [{ href: '#/boutique', id: 'boutique' as const, label: t.laBoutique }] : []),
 ];
 
 /* CE QUI APPARTIENT AU VISITEUR, apres le separateur : son panier, son
@@ -106,9 +107,8 @@ export function courantDuSite(hash: string): SiteCourant {
   if (hash.startsWith('#/arbre')) return 'arbre';
   if (hash.startsWith('#/calendrier')) return 'calendrier';
   if (hash.startsWith('#/news')) return 'news';
-  if (hash.startsWith('#/mixtapes')) return 'mixtapes';
-  if (hash.startsWith('#/sets')) return 'mixtapes';
-  if (hash.startsWith('#/tracks')) return 'tracks';
+  if (/^#\/(tracks|mixtapes|sets)/.test(hash)) return 'tracks';
+  if (hash.startsWith('#/boutique')) return 'boutique';
   if (hash.startsWith('#/panier')) return 'panier';
   if (hash.startsWith('#/conditions')) return 'legal';
   if (hash.startsWith('#/confidentialite')) return 'legal';

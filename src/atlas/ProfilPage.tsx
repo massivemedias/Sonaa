@@ -52,12 +52,15 @@ import {
   supprimerSet,
   urlAvatar,
   type Artiste,
+  type Nature,
   type Stockage,
   type SetDJ,
 } from '../lib/sets.ts';
 import { LecteurSet } from './LecteurSet.tsx';
 import { adresseCourte, adresseDuReseau, RESEAUX } from '../lib/reseaux.ts';
 import { ZoneDepot } from './ZoneDepot.tsx';
+import { ChampPochette } from '../pochette/ChampPochette.tsx';
+import { ChoixDuSon } from './ChoixDuSon.tsx';
 import { ChoixStyles } from './ChoixStyles.tsx';
 import { StatsArtiste } from './Statistiques.tsx';
 import { ModifierSet } from './ModifierSet.tsx';
@@ -168,6 +171,11 @@ export function ProfilPage() {
   const [enModif, setEnModif] = useState<string | null>(null);
   const [stockage, setStockage] = useState<Stockage | null>(null);
   const [genres, setGenres] = useState<string[]>([]);
+  /* MORCEAU OU MIXTAPE, PUBLIC OU PRIVE, ET LES DROITS (ADR-144). La nature
+     n'est pas devinee : rien n'est coche, la personne le dit. */
+  const [nature, setNature] = useState<Nature | null>(null);
+  const [publique, setPublique] = useState(true);
+  const [droits, setDroits] = useState(false);
   const [pochette, setPochette] = useState<{ fichier: File; apercu: string; avant: number } | null>(null);
 
   const recharger = useCallback(async () => {
@@ -370,6 +378,13 @@ export function ProfilPage() {
      qu'on tape le titre. On en profite pour montrer tout de suite le resultat,
      ce qui est aussi la seule facon de verifier que la compression n'a pas
      abime l'image. */
+  const prendrePochette = (f: File, avant: number): void => {
+    setPochette((p) => {
+      if (p) URL.revokeObjectURL(p.apercu);
+      return { fichier: f, apercu: URL.createObjectURL(f), avant };
+    });
+  };
+
   const choisirPochette = async (f: File): Promise<void> => {
     setMessageDepot(null);
     if (!f.type.startsWith('image/')) {
@@ -378,8 +393,7 @@ export function ProfilPage() {
     }
     try {
       const petite = await compresserPochette(f);
-      if (pochette) URL.revokeObjectURL(pochette.apercu);
-      setPochette({ fichier: petite, apercu: URL.createObjectURL(petite), avant: f.size });
+      prendrePochette(petite, f.size);
       setMessageDepot(t.pochetteCompressee(mo(f.size), mo(petite.size)));
     } catch {
       setMessageDepot(t.formatImageRefuse);
@@ -387,7 +401,7 @@ export function ProfilPage() {
   };
 
   const deposer = async (): Promise<void> => {
-    if (!fichier || !titre.trim()) return;
+    if (!fichier || !titre.trim() || !nature || !droits) return;
     setMessageDepot(null);
     try {
       /* L'ordre : dessin, fichier, ligne. Le dessin d'abord parce qu'il se
@@ -413,10 +427,12 @@ export function ProfilPage() {
         duree_s: duree,
         taille_o: fichier.size,
         onde,
-        /* EN LIGNE DES LE DEPOT. Mika, le 14 septembre 2026 : Alexandre avait
-           depose son set et personne ne le voyait, il restait brouillon tant
-           qu'on n'appuyait pas sur Publier. Depublier reste la. */
-        publie: true,
+        nature,
+        droits_le: new Date().toISOString(),
+        /* EN LIGNE DES LE DEPOT, SAUF SI ON A CHOISI PRIVE (ADR-144). Mika, le
+           14 septembre 2026 : Alexandre avait depose son set et personne ne le
+           voyait, faute d'avoir appuye sur Publier. Public reste le depart. */
+        publie: publique,
       });
 
       setFichier(null);
@@ -425,7 +441,9 @@ export function ProfilPage() {
       setGenres([]);
       if (pochette) URL.revokeObjectURL(pochette.apercu);
       setPochette(null);
-      setMessageDepot(t.mixtapeDeposee);
+      setNature(null);
+      setDroits(false);
+      setMessageDepot(publique ? t.mixtapeDeposee : t.sonDeposePrive);
       await recharger();
     } catch (e) {
       setMessageDepot(e instanceof Error ? e.message : String(e));
@@ -757,34 +775,20 @@ export function ProfilPage() {
             dessinerait. */}
         {/* LA POCHETTE. Meme zone de depot que le fichier audio : glisser une
             image dessus la remplace, cliquer ouvre le selecteur. */}
-        <p className="sp-label">{t.pochette}</p>
-        <ZoneDepot
-          className="zd-pochette"
-          accept={FORMATS_IMAGE}
+        <ChampPochette
+          apercu={pochette?.apercu ?? null}
+          titre={titre}
+          artiste={nom}
+          occupe={occupe}
           onFichier={(f) => void choisirPochette(f)}
-          disabled={occupe}
-        >
-          {pochette ? (
-            <img className="zd-apercu" src={pochette.apercu} alt="" />
-          ) : (
-            <>
-              <p className="zd-titre">{t.deposerUnePochette}</p>
-              <p className="zd-aide">{t.pochetteAide}</p>
-            </>
-          )}
-        </ZoneDepot>
-        {pochette && (
-          <button
-            type="button"
-            className="sp-lien"
-            onClick={() => {
-              URL.revokeObjectURL(pochette.apercu);
-              setPochette(null);
-            }}
-          >
-            {t.retirerLaPochette}
-          </button>
-        )}
+          onDessin={(f) => prendrePochette(f, f.size)}
+          onRetirer={() => {
+            if (pochette) URL.revokeObjectURL(pochette.apercu);
+            setPochette(null);
+          }}
+        />
+
+        <ChoixDuSon nature={nature} onNature={setNature} publique={publique} onPublique={setPublique} />
 
         <ChoixStyles choisis={genres} onChange={setGenres} max={GENRES_MAX} />
         {genres.length === 0 && fichier && <p className="pf-requis">{t.styleRequis}</p>}
@@ -799,9 +803,14 @@ export function ProfilPage() {
           />
         </label>
 
+        <label className="sp-case">
+          <input type="checkbox" checked={droits} onChange={(e) => setDroits(e.target.checked)} />
+          <span>{t.droitsSurLeSon}</span>
+        </label>
+
         <button
           className="sp-action"
-          disabled={!fichier || !titre.trim() || genres.length === 0 || occupe}
+          disabled={!nature || !droits || !fichier || !titre.trim() || genres.length === 0 || occupe}
           onClick={() => void deposer()}
         >
           {etape === 'onde'
@@ -873,6 +882,7 @@ export function ProfilPage() {
                 {enModif === s.id ? (
                   <ModifierSet
                     set={s}
+                    artiste={nom}
                     onFini={() => {
                       setEnModif(null);
                       void recharger();

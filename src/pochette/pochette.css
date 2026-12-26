@@ -1,0 +1,93 @@
+/* L'assistant de pochette (AssistantPochette.tsx) : pose sur le fond du
+   formulaire, sans boite. */
+.poch {
+  display: grid;
+  gap: var(--espace-16);
+  max-width: 44rem;
+  margin-top: var(--espace-16);
+}
+.poch .sp-aide {
+  margin: 0;
+}
+.poch-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-16) var(--espace-32);
+}
+.poch-liste,
+.poch-fonds {
+  display: grid;
+  gap: var(--espace-4);
+  font-size: 0.8125rem;
+  color: var(--encre-douce-2);
+}
+.poch-liste select {
+  min-width: 10rem;
+  height: 44px;
+  padding: 0 var(--espace-12);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--rayon-carte);
+  background: var(--fond-page, #211710);
+  color: var(--encre-2);
+  font: inherit;
+  font-size: 1rem;
+}
+.poch-fonds > div {
+  display: flex;
+  gap: var(--espace-8);
+}
+.poch-fond {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--rayon-carte);
+  cursor: pointer;
+}
+.poch-fond[aria-pressed='true'],
+.poch-proposition[aria-pressed='true'] {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.poch-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-12);
+}
+.poch-proposition {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.poch-proposition canvas {
+  width: 100%;
+  height: auto;
+}
+.poch-proposition:hover canvas {
+  opacity: 0.88;
+}
+.poch :is(.poch-fond, .poch-proposition, select):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.poch-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+}
+.poch-case {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: 44px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .poch-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -117,8 +117,12 @@ export function hashDuChemin(chemin: string): string | null {
   if (artiste) return `#/mixtapes/a/${artiste[1]}`;
   const mixtape = c.match(/^\/(?:mixtapes|sons)\/([0-9a-f-]{36})\/$/);
   if (mixtape) return `#/mixtapes/${mixtape[1]}`;
-  if (c === '/mixtapes/' || c === '/sons/') return '#/mixtapes';
-  if (c === '/tracks/') return '#/tracks';
+  /* LA SECTION S'APPELLE TRACKS depuis le 26 decembre 2026 (Mika, ADR-144) :
+     elle tient les mixtapes et les morceaux. La liste est a /tracks/, un
+     morceau a /tracks/<id>/ ; une mixtape garde son adresse. */
+  const morceau = c.match(/^\/tracks\/([0-9a-f-]{36})\/$/);
+  if (morceau) return `#/tracks/${morceau[1]}`;
+  if (c === '/tracks/' || c === '/mixtapes/' || c === '/sons/') return '#/tracks';
   if (c === '/panier/') return '#/panier';
   if (c === '/conditions/') return '#/conditions';
   if (c === '/confidentialite/') return '#/confidentialite';
@@ -154,11 +158,13 @@ let ancresDesStyles: Map<string, string> | null = null;
     de page a elle. Le calendrier rend la racine, qui est sa page. */
 export function cheminDuHash(hash: string): string {
   const [base = ''] = hash.split('?');
-  const artiste = base.match(/^#\/(?:mixtapes|sets)\/a\/([0-9a-f-]{36})(?:\/|$)/);
+  const artiste = base.match(/^#\/(?:tracks|mixtapes|sets)\/a\/([0-9a-f-]{36})(?:\/|$)/);
   if (artiste) return `/artistes/${artiste[1]}/`;
   const mixtape = base.match(/^#\/(?:mixtapes|sets)\/([0-9a-f-]{36})(?:\/|$)/);
   if (mixtape) return `/mixtapes/${mixtape[1]}/`;
-  if (/^#\/(?:mixtapes|sets)\/?$/.test(base)) return '/mixtapes/';
+  const morceau = base.match(/^#\/tracks\/([0-9a-f-]{36})(?:\/|$)/);
+  if (morceau) return `/tracks/${morceau[1]}/`;
+  if (/^#\/(?:tracks|mixtapes|sets)\/?$/.test(base)) return '/tracks/';
   const style = base.match(/^#\/parcourir(?:\/(\d+)(?:\/(\d+))?)?(?:\/|$)/);
   if (style) {
     if (!style[1]) return '/styles/';

@@ -43,7 +43,7 @@ import { ContributeActions } from './ContributeActions.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { artistesDuGenre, moissonFaiteLe } from '../lib/artistes.ts';
-import { setsDunGenre, type SetDJ } from '../lib/sets.ts';
+import { ancreDuSet, setsDunGenre, type SetDJ } from '../lib/sets.ts';
 import { contributionsActives } from '../lib/config.ts';
 import { aUnCours } from '../lib/cours.ts';
 import { nomDeMachine, useFamilleAnglaise, useTexteAnglais } from '../lib/anglais.ts';
@@ -1125,7 +1125,7 @@ function SetsDuGenre({ genreId }: { genreId: string }) {
       <ul className="pv-sets">
         {sets.map((s) => (
           <li key={s.id}>
-            <a className="pv-set" href={`#/mixtapes/${s.id}`}>
+            <a className="pv-set" href={ancreDuSet(s)}>
               <span className="pv-set-titre">{s.titre}</span>
               <span className="pv-set-detail">
                 {s.artiste_nom ?? t.artisteSansNom}

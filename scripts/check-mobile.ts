@@ -58,7 +58,7 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'styles', chemin: '/styles/', attend: '.pv-tuile' },
   { nom: 'genre', chemin: '/styles/techno/dub-techno/', attend: '.pv-fiche' },
   { nom: 'news', chemin: '/news/', attend: '.news-une, .news-carte, .news-breve' },
-  { nom: 'mixtapes', chemin: '/#/mixtapes', attend: '.sp-item, .sp-aide, .sp-carte-artiste, .sets-page h1' },
+  { nom: 'tracks', chemin: '/#/tracks', attend: '.sp-item, .sp-aide, .sp-carte-artiste, .sets-page h1' },
   { nom: 'a-propos', chemin: '/#/a-propos', attend: '.credits-body' },
   { nom: 'credits', chemin: '/#/credits', attend: '.credits-body' },
   { nom: 'mentions', chemin: '/mentions/', attend: '.credits-body' },

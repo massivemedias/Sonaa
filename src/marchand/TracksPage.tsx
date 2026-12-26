@@ -1,4 +1,4 @@
-/* LES TRACKS. Route #/tracks, chemin /tracks/.
+/* LES TRACKS. Route #/boutique, chemin /boutique/.
  *
  * La section de vente, ouverte vide. Phase 0, 17 septembre 2026 : la porte
  * existe, la boutique n'est pas montee. C'est volontaire, et c'est dit a
@@ -21,7 +21,7 @@ import './tracks.css';
 
 export function TracksPage() {
   useEffect(() => {
-    document.title = `${t.lesTracks} · SONAA`;
+    document.title = `${t.laBoutique} · SONAA`;
   }, []);
 
   return (
@@ -30,7 +30,7 @@ export function TracksPage() {
       <main className="credits">
         <header className="credits-head tete-affiche" data-fond="creme">
           <AfficheDePage de="mixtapes" />
-          <h1>{t.lesTracks}</h1>
+          <h1>{t.laBoutique}</h1>
           <p className="credits-lede intro-page">{t.tracksChapeau}</p>
         </header>
 
@@ -40,7 +40,7 @@ export function TracksPage() {
             <p className="tr-attente-texte">{t.tracksBientotTexte}</p>
             <p>
               <a className="tr-lien" href="#/mixtapes">
-                {t.lesMixtapes}
+                {t.lesTracks}
               </a>
             </p>
           </section>

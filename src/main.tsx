@@ -56,7 +56,7 @@ function alignerLeChemin(): void {
        adresse, ou si la navigation vient de changer de page, le canonique
        suit l'adresse officielle de la page ouverte. */
     if (chemin !== precedent || (canonique.getAttribute('href') === 'https://sonaa.ca/' && chemin !== '/')) {
-      const officiel = chemin === '/sons/' ? '/mixtapes/' : chemin.replace(/^\/sons\//, '/mixtapes/');
+      const officiel = /^\/(sons|mixtapes)\/$/.test(chemin) ? '/tracks/' : chemin.replace(/^\/sons\//, '/mixtapes/');
       canonique.setAttribute('href', `https://sonaa.ca${officiel}`);
     }
   }
@@ -215,7 +215,7 @@ if (!rootElement) {
   throw new Error('Élément racine introuvable.');
 }
 
-type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'mixtapes' | 'tracks' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'studio';
+type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'tracks' | 'boutique' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'studio';
 
 const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/index')) return 'index';
@@ -239,13 +239,13 @@ const routeOf = (): Route => {
      lien ouvre l'accueil. */
   if (window.location.hash.startsWith('#/emplois')) return 'accueil';
   if (window.location.hash.startsWith('#/studio')) return 'studio';
-  /* MIXTAPES, ET #/sets QUI Y MENE TOUJOURS. La section s'appelait Sons
-     jusqu'au 17 septembre 2026 ; son ancienne ancre reste vivante, parce
-     qu'elle est dans des liens partages et dans les pages deja indexees.
-     Une adresse publiee ne se retire pas, elle se redirige. */
-  if (window.location.hash.startsWith('#/mixtapes')) return 'mixtapes';
-  if (window.location.hash.startsWith('#/sets')) return 'mixtapes';
-  if (window.location.hash.startsWith('#/tracks')) return 'tracks';
+  /* TRACKS, ET SES DEUX ANCIENS NOMS QUI Y MENENT TOUJOURS : #/sets, puis
+     #/mixtapes jusqu'au 26 decembre 2026 (ADR-144). Ils sont dans des liens
+     partages et dans les pages deja indexees. Une adresse publiee ne se
+     retire pas, elle se redirige. */
+  if (/^#\/(tracks|mixtapes|sets)/.test(window.location.hash)) return 'tracks';
+  /* La vente, fermee : voir src/config.ts. */
+  if (window.location.hash.startsWith('#/boutique')) return 'boutique';
   if (window.location.hash.startsWith('#/labels')) return 'labels';
   if (window.location.hash.startsWith('#/clubs')) return 'clubs';
   if (window.location.hash.startsWith('#/panier')) return 'panier';
@@ -325,9 +325,9 @@ function App() {
           <AccordeonView onOpen={ouvrirLeStyle} />
         ) : route === 'profil' ? (
           <ProfilPage />
-        ) : route === 'mixtapes' ? (
-          <SetsPage />
         ) : route === 'tracks' ? (
+          <SetsPage />
+        ) : route === 'boutique' ? (
           MARCHAND_ACTIF ? <TracksPage /> : <MarchandFerme />
         ) : route === 'labels' ? (
           <LabelPage />

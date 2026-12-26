@@ -90,6 +90,16 @@
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
+.mx-origine,
+.mx-prive {
+  margin: var(--espace-8) 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+.mx-origine a,
+.mx-prive a {
+  color: var(--accent);
+}
 /* LES STYLES EN MONO, SEPARES PAR DES BARRES OBLIQUES, comme dans le
    classement de l'Atlas : plus de pastilles (ADR-125). */
 .mx-styles {

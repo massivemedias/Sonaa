@@ -46,12 +46,12 @@ describe('hashDuChemin', () => {
     expect(hashDuChemin('/labels/f-communications')).toBe('#/labels/f-communications');
   });
 
-  it('garde /sons/ vivant a cote de /mixtapes/', () => {
-    expect(hashDuChemin('/mixtapes/')).toBe('#/mixtapes');
-    expect(hashDuChemin('/sons/')).toBe('#/mixtapes');
+  it('ouvre Tracks par ses trois noms, et garde les adresses des mixtapes', () => {
+    for (const nom of ['/tracks/', '/mixtapes/', '/sons/']) expect(hashDuChemin(nom)).toBe('#/tracks');
     const id = '221c6aaa-b5e8-4879-bcb6-b638086ebcaa';
     expect(hashDuChemin(`/sons/${id}/`)).toBe(`#/mixtapes/${id}`);
     expect(hashDuChemin(`/mixtapes/${id}/`)).toBe(`#/mixtapes/${id}`);
+    expect(hashDuChemin(`/tracks/${id}/`)).toBe(`#/tracks/${id}`);
   });
 
   it('traduit les pages ouvertes depuis', () => {
@@ -87,7 +87,8 @@ describe('cheminDuHash', () => {
     expect(cheminDuHash(`#/mixtapes/${id}`)).toBe(`/mixtapes/${id}/`);
     expect(cheminDuHash(`#/mixtapes/${id}?t=120`)).toBe(`/mixtapes/${id}/`);
     expect(cheminDuHash(`#/sets/${id}`)).toBe(`/mixtapes/${id}/`);
-    expect(cheminDuHash('#/mixtapes')).toBe('/mixtapes/');
+    expect(cheminDuHash(`#/tracks/${id}`)).toBe(`/tracks/${id}/`);
+    for (const nom of ['#/tracks', '#/tracks?type=morceaux', '#/mixtapes', '#/sets']) expect(cheminDuHash(nom)).toBe('/tracks/');
   });
 
   it('donne la page publique d un artiste', () => {

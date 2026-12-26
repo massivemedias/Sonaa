@@ -17,20 +17,22 @@
 
 import { useState } from 'react';
 import {
-  FORMATS_IMAGE,
   GENRES_MAX,
   compresserPochette,
   deposerPochette,
   modifierSet,
   urlPochette,
+  type Nature,
   type SetDJ,
 } from '../lib/sets.ts';
 import { ChoixStyles } from './ChoixStyles.tsx';
-import { ZoneDepot } from './ZoneDepot.tsx';
+import { ChampPochette } from '../pochette/ChampPochette.tsx';
+import { ChoixDuSon } from './ChoixDuSon.tsx';
 import { t } from '../langue/langue.ts';
 
 interface Props {
   readonly set: SetDJ;
+  readonly artiste: string;
   readonly onFini: () => void;
   readonly onAnnuler: () => void;
 }
@@ -38,11 +40,12 @@ interface Props {
 const memesListes = (a: readonly string[], b: readonly string[]): boolean =>
   a.length === b.length && a.every((x, i) => x === b[i]);
 
-export function ModifierSet({ set, onFini, onAnnuler }: Props) {
+export function ModifierSet({ set, artiste, onFini, onAnnuler }: Props) {
   const [titre, setTitre] = useState(set.titre);
   const [description, setDescription] = useState(set.description ?? '');
   const [tracklist, setTracklist] = useState(set.tracklist ?? '');
   const [genres, setGenres] = useState<string[]>([...(set.genre_ids ?? [])]);
+  const [nature, setNature] = useState<Nature>(set.nature ?? 'mixtape');
   const [pochette, setPochette] = useState<{ fichier: File; apercu: string } | null>(null);
   const [pochetteRetiree, setPochetteRetiree] = useState(false);
   const [occupe, setOccupe] = useState(false);
@@ -53,10 +56,19 @@ export function ModifierSet({ set, onFini, onAnnuler }: Props) {
     description.trim() !== (set.description ?? '') ||
     tracklist.trim() !== (set.tracklist ?? '') ||
     !memesListes(genres, set.genre_ids ?? []) ||
+    nature !== (set.nature ?? 'mixtape') ||
     pochette !== null ||
     pochetteRetiree;
 
   const apercuCourant = pochette?.apercu ?? (pochetteRetiree ? null : urlPochette(set.cover_path));
+
+  const prendrePochette = (f: File): void => {
+    setPochette((p) => {
+      if (p) URL.revokeObjectURL(p.apercu);
+      return { fichier: f, apercu: URL.createObjectURL(f) };
+    });
+    setPochetteRetiree(false);
+  };
 
   const choisirPochette = async (f: File): Promise<void> => {
     setMessage(null);
@@ -66,9 +78,7 @@ export function ModifierSet({ set, onFini, onAnnuler }: Props) {
     }
     try {
       const petite = await compresserPochette(f);
-      if (pochette) URL.revokeObjectURL(pochette.apercu);
-      setPochette({ fichier: petite, apercu: URL.createObjectURL(petite) });
-      setPochetteRetiree(false);
+      prendrePochette(petite);
     } catch {
       setMessage(t.formatImageRefuse);
     }
@@ -91,6 +101,7 @@ export function ModifierSet({ set, onFini, onAnnuler }: Props) {
         set.id,
         {
           titre: titre.trim(),
+          nature,
           description: description.trim() || null,
           genre_ids: genres.length > 0 ? genres : null,
           cover_path: cover,
@@ -119,37 +130,21 @@ export function ModifierSet({ set, onFini, onAnnuler }: Props) {
         />
       </label>
 
-      <div>
-        <p className="sp-label">{t.pochette}</p>
-        <ZoneDepot
-          className="zd-pochette"
-          accept={FORMATS_IMAGE}
-          onFichier={(f) => void choisirPochette(f)}
-          disabled={occupe}
-        >
-          {apercuCourant ? (
-            <img className="zd-apercu" src={apercuCourant} alt="" />
-          ) : (
-            <>
-              <p className="zd-titre">{t.deposerUnePochette}</p>
-              <p className="zd-aide">{t.pochetteAide}</p>
-            </>
-          )}
-        </ZoneDepot>
-        {apercuCourant && (
-          <button
-            type="button"
-            className="sp-lien"
-            onClick={() => {
-              if (pochette) URL.revokeObjectURL(pochette.apercu);
-              setPochette(null);
-              setPochetteRetiree(true);
-            }}
-          >
-            {t.retirerLaPochette}
-          </button>
-        )}
-      </div>
+      <ChampPochette
+        apercu={apercuCourant}
+        titre={titre}
+        artiste={artiste}
+        occupe={occupe}
+        onFichier={(f) => void choisirPochette(f)}
+        onDessin={prendrePochette}
+        onRetirer={() => {
+          if (pochette) URL.revokeObjectURL(pochette.apercu);
+          setPochette(null);
+          setPochetteRetiree(true);
+        }}
+      />
+
+      <ChoixDuSon nature={nature} onNature={setNature} />
 
       <ChoixStyles choisis={genres} onChange={setGenres} max={GENRES_MAX} />
 
