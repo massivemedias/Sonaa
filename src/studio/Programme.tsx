@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react';
 import { t } from '../langue/langue.ts';
 import { useTheme } from '../lib/theme.ts';
-import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, PLUGINS, type SlugPlugin } from './plugins.ts';
+import { NomsEnCourbe, useBandes, type GestesDuNom } from './NomsEnCourbe.tsx';
+import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, PLUGINS, type FamilleStudio, type SlugPlugin } from './plugins.ts';
 import './studio.css';
 
 /* AU TELEPHONE LES NOMS SE LISENT, ILS NE SE TOUCHENT PAS : ils sont trop serres
@@ -87,51 +88,75 @@ export function useProgramme(): Programme {
   return { choisi, choisir, pas, suivre, lacher, chaine, cases };
 }
 
-/** Les sept familles : en Retro, les sept bandes d'un ruban. */
+/** Les sept familles : en Retro, les sept bandes d'un ruban. Les plugins d'une
+ * famille se montrent quand la souris vient sur elle (Mika, le 26 decembre
+ * 2026) ; au doigt, un appui l'ouvre ; au telephone, ils se lisent toujours. */
 export function Familles({ programme: { choisi, choisir } }: { readonly programme: Programme }) {
   const grand = useGrandEcran();
+  const enRuban = useTheme() === 'retro' && grand;
+  const liste = useRef<HTMLUListElement>(null);
+  const bandes = useBandes(liste, enRuban);
+  const [ouverte, setOuverte] = useState<FamilleStudio | null>(null);
   const survol = useRef(0);
   /* Un clic fait remonter la page : un autre nom arrive sous la souris sans
      qu'elle ait bouge, il ne compte pas. */
   const clic = useRef(0);
   useEffect(() => () => window.clearTimeout(survol.current), []);
+
+  const gestes = (slug: SlugPlugin): GestesDuNom => ({
+    onClick: () => {
+      clic.current = Date.now();
+      window.clearTimeout(survol.current);
+      choisir(slug, true);
+    },
+    onPointerEnter: (e) => {
+      if (e.pointerType !== 'mouse') return;
+      window.clearTimeout(survol.current);
+      if (Date.now() - clic.current < 1200) return;
+      survol.current = window.setTimeout(() => choisir(slug), 130);
+    },
+    onPointerLeave: () => window.clearTimeout(survol.current),
+  });
+
   return (
-    <ul className="stu-familles" aria-label={t.studioPage.programme}>
-      {FAMILLES_STUDIO.map(([famille, noms], rangFamille) => (
-        <li key={famille} className="stu-famille" style={{ '--rang': rangFamille } as CSSProperties}>
-          <span className="stu-famille-nom">{t.studioPage.familles[famille]}</span>
-          <span className="stu-famille-plugins">
-            {noms.map(([slug, nom]) =>
-              grand ? (
-                <button
-                  key={slug}
-                  type="button"
-                  className="stu-nom"
-                  aria-pressed={slug === choisi}
-                  onClick={() => {
-                    clic.current = Date.now();
-                    window.clearTimeout(survol.current);
-                    choisir(slug, true);
-                  }}
-                  onPointerEnter={(e) => {
-                    if (e.pointerType !== 'mouse') return;
-                    window.clearTimeout(survol.current);
-                    if (Date.now() - clic.current < 1200) return;
-                    survol.current = window.setTimeout(() => choisir(slug), 130);
-                  }}
-                  onPointerLeave={() => window.clearTimeout(survol.current)}
-                >
-                  {nom}
-                </button>
-              ) : (
-                <span key={slug} className="stu-nom" data-choisi={slug === choisi || undefined}>
-                  {nom}
-                </span>
-              )
+    <ul ref={liste} className="stu-familles" aria-label={t.studioPage.programme}>
+      {FAMILLES_STUDIO.map(([famille, noms], rangFamille) => {
+        const bande = bandes?.[rangFamille];
+        return (
+          <li
+            key={famille}
+            className="stu-famille"
+            data-ouverte={ouverte === famille || undefined}
+            style={{ '--rang': rangFamille } as CSSProperties}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setOuverte(famille);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setOuverte(null);
+            }}
+            onClick={() => setOuverte(famille)}
+          >
+            <span className="stu-famille-nom">{t.studioPage.familles[famille]}</span>
+            {enRuban ? (
+              bande && <NomsEnCourbe id={famille} noms={noms} bande={bande} choisi={choisi} gestes={gestes} />
+            ) : (
+              <span className="stu-famille-plugins">
+                {noms.map(([slug, nom]) =>
+                  grand ? (
+                    <button key={slug} type="button" className="stu-nom" aria-pressed={slug === choisi} {...gestes(slug)}>
+                      {nom}
+                    </button>
+                  ) : (
+                    <span key={slug} className="stu-nom" data-choisi={slug === choisi || undefined}>
+                      {nom}
+                    </span>
+                  )
+                )}
+              </span>
             )}
-          </span>
-        </li>
-      ))}
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -62,3 +62,15 @@ l'une d'elles change.
 - Une grille de 45 vignettes avec un nom et un texte chacune : c'est la page que
   tout le monde fait, et personne ne la lit.
 - Mettre les captures en cache d'avance : 12 Mo pour qui n'ouvre jamais la page.
+
+## Mise à jour du 26 décembre 2026 : les noms au survol, le long des bandes
+
+Mika, devant les noms posés tout droit : « je veux le voir afficher au hover et
+je veux que ça suive les colonnes courbées, là ça dépasse ».
+
+- Au repos, une bande ne dit que sa famille. Ses plugins se montrent quand la
+  souris vient dessus, virage et montée compris ; au doigt, un appui l'ouvre.
+- En Rétro sur grand écran, les noms sont écrits sur un chemin au milieu de la
+  bande (`src/studio/NomsEnCourbe.tsx`). Le tracé se relit dans le CSS du ruban,
+  il n'est écrit qu'une fois. Le texte rapetisse si la place manque.
+- Au téléphone il n'y a ni survol ni virage : les noms s'y lisent toujours.

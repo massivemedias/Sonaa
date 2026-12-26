@@ -148,6 +148,16 @@ button.stu-nom:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
+/* sur grand ecran, les plugins d'une famille se montrent quand on vient sur elle */
+@media (min-width: 900px) {
+  .stu-famille-plugins {
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+  .stu-famille:is([data-ouverte], :focus-within) > .stu-famille-plugins {
+    opacity: 1;
+  }
+}
 
 /* ═══ LA RANGEE D'APPAREILS ═══ */
 .stu-rangee {
