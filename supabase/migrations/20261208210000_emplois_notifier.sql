@@ -9,6 +9,7 @@
 -- Seule l'insertion avertit : une offre modifiee ou un CV retouche ne
 -- renvoie rien.
 
+--ms comment : Function: warns the owner of a new job offer
 create or replace function public.notifier_offre_emploi()
 returns trigger
 language plpgsql
@@ -31,11 +32,14 @@ begin
 end;
 $$;
 
+--ms comment : Removes the old trigger notifier_offre_emploi
 drop trigger if exists notifier_offre_emploi on public.offres_emploi;
+--ms comment : Trigger: after each insert in offres_emploi, warns the owner of a new job offer
 create trigger notifier_offre_emploi
   after insert on public.offres_emploi
   for each row execute function public.notifier_offre_emploi();
 
+--ms comment : Function: warns the owner of a new job profile
 create or replace function public.notifier_profil_emploi()
 returns trigger
 language plpgsql
@@ -56,10 +60,14 @@ begin
 end;
 $$;
 
+--ms comment : Removes the old trigger notifier_profil_emploi
 drop trigger if exists notifier_profil_emploi on public.profils_emploi;
+--ms comment : Trigger: after each insert in profils_emploi, warns the owner of a new job profile
 create trigger notifier_profil_emploi
   after insert on public.profils_emploi
   for each row execute function public.notifier_profil_emploi();
 
+--ms comment : Takes back every right from everybody: notifier_offre_emploi()
 revoke all on function public.notifier_offre_emploi() from public;
+--ms comment : Takes back every right from everybody: notifier_profil_emploi()
 revoke all on function public.notifier_profil_emploi() from public;

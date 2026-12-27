@@ -20,6 +20,7 @@
 -- author_id, et reports_count reste refusé sur la table elle-même : un
 -- non-modérateur n'apprend rien de plus qu'avant.
 
+--ms comment : View: comments as moderators see them, reports included
 create or replace view public.comments_moderation
 with (security_invoker = off) as
   select
@@ -37,8 +38,11 @@ with (security_invoker = off) as
     and (c.reports_count > 0 or c.masque)
   order by c.reports_count desc, c.created_at desc;
 
+--ms comment : Note kept in the database about the view comments_moderation
 comment on view public.comments_moderation is
   'File de moderation : signales et masques. Rend zero ligne a qui n''est pas moderateur (clause where, is_moderator). En security_invoker = off parce que reports_count n''est pas lisible sur la table. author_id n''y figure pas.';
 
+--ms comment : Gives the right to select to members: comments_moderation
 grant select on public.comments_moderation to authenticated;
+--ms comment : Takes back every right from visitors: comments_moderation
 revoke all on public.comments_moderation from anon;

@@ -16,17 +16,22 @@
 -- corpus, avec un motif contraint pour qu'elle n'accepte pas n'importe quelle
 -- chaine, et c'est l'interface qui ne propose que des genres existants.
 
+--ms comment : New column of dj_sets: genre concerned, by its id on the site
 alter table public.dj_sets add column if not exists genre_id text
   check (genre_id is null or genre_id ~ '^[a-z0-9]{2,40}$');
 
+--ms comment : Note kept in the database about the column dj_sets.genre_id
 comment on column public.dj_sets.genre_id is
   'Identifiant d''un genre du corpus, tel qu''ecrit dans corpus.json. Pas de cle etrangere : les genres vivent dans le depot, pas en base, et les dupliquer creerait deux verites.';
 
+--ms comment : Index: finds rows of dj_sets quickly by genre_id, created_at desc, only some rows
 create index if not exists dj_sets_par_genre_idx
   on public.dj_sets (genre_id, created_at desc)
   where publie and genre_id is not null;
 
+--ms comment : Removes the old view sets_publics
 drop view if exists public.sets_publics;
+--ms comment : View: published mixtapes with their artist
 create view public.sets_publics
 with (security_invoker = on) as
   select
@@ -37,6 +42,7 @@ with (security_invoker = on) as
   left join public.artistes a on a.user_id = s.user_id
   where s.publie;
 
+--ms comment : Note kept in the database about the view sets_publics
 comment on view public.sets_publics is
   'Sets publies, avec le genre declare et l''auteur. security_invoker = on : les politiques de dj_sets s''appliquent, les brouillons ne sortent pas.';
 
@@ -44,6 +50,7 @@ comment on view public.sets_publics is
 -- deposer. Une page « Artistes » qui les listerait tous serait pleine de noms
 -- sans son derriere. Cette vue ne garde que ceux dont au moins un set est
 -- publie, et porte le compte, ce qui evite une requete par carte.
+--ms comment : View: artists who have something published
 create or replace view public.artistes_publics
 with (security_invoker = on) as
   select
@@ -55,5 +62,6 @@ with (security_invoker = on) as
   join public.dj_sets s on s.user_id = a.user_id and s.publie
   group by a.user_id, a.nom, a.avatar_path, a.bio;
 
+--ms comment : Note kept in the database about the view artistes_publics
 comment on view public.artistes_publics is
   'Artistes ayant au moins un set publie, avec le nombre de sets et le total d''ecoutes.';

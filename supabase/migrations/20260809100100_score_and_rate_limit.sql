@@ -8,6 +8,7 @@
 
 -- ------------------------------------------------- score, depuis les votes
 
+--ms comment : Function: adds up the votes of a proposal again after each vote
 create or replace function public.recalc_proposal_score()
 returns trigger
 language plpgsql
@@ -15,6 +16,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : proposal to add up again
   target uuid;
 begin
   -- Sur DELETE, la ligne concernée est dans OLD ; ailleurs dans NEW.
@@ -30,17 +32,20 @@ begin
 end;
 $$;
 
+--ms comment : Note kept in the database about the function recalc_proposal_score
 comment on function public.recalc_proposal_score() is
   'Recalcule proposals.score comme la somme des votes. Recalcul complet et non increment : un increment se desynchronise au premier evenement manque.';
 
 -- Un seul trigger pour les trois evenements : le score est toujours vrai,
 -- y compris apres un changement de vote (+1 vers -1) ou une suppression.
+--ms comment : Trigger: after each insert or update or delete in votes, adds up the votes of a proposal again after each vote
 create trigger votes_recalc_score
   after insert or update or delete on public.votes
   for each row execute function public.recalc_proposal_score();
 
 -- ------------------------------------------ anti-abus : 10 propositions/24 h
 
+--ms comment : Function: refuses too many proposals from one account in a short time
 create or replace function public.enforce_proposal_rate_limit()
 returns trigger
 language plpgsql
@@ -48,7 +53,9 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : how many in the last period
   recent integer;
+  --ms comment : most allowed in that period
   quota constant integer := 10;
 begin
   -- Fenêtre GLISSANTE de 24 h, pas un compteur journalier : sinon on peut
@@ -68,15 +75,18 @@ begin
 end;
 $$;
 
+--ms comment : Note kept in the database about the function enforce_proposal_rate_limit
 comment on function public.enforce_proposal_rate_limit() is
   'Refuse une 11e proposition dans une fenetre glissante de 24 heures. Compte par auteur, pas par adresse IP : l''adresse n''est pas fiable et n''est pas dans le corps de la requete.';
 
+--ms comment : Trigger: before each insert in proposals, refuses too many proposals from one account in a short time
 create trigger proposals_rate_limit
   before insert on public.proposals
   for each row execute function public.enforce_proposal_rate_limit();
 
 -- ------------------------------------------------------------- updated_at
 
+--ms comment : Function: writes the date of the last change
 create or replace function public.touch_updated_at()
 returns trigger
 language plpgsql
@@ -89,6 +99,7 @@ begin
 end;
 $$;
 
+--ms comment : Trigger: before each update in proposals, writes the date of the last change
 create trigger proposals_touch_updated_at
   before update on public.proposals
   for each row execute function public.touch_updated_at();
@@ -98,6 +109,7 @@ create trigger proposals_touch_updated_at
 -- Lue depuis les politiques de moderators elle-même : sans security definer,
 -- la politique interrogerait la table qu'elle protège et provoquerait une
 -- récursion infinie. C'est le piège classique des RLS sur table de rôles.
+--ms comment : Function: says if the signed-in account is a moderator
 create or replace function public.is_moderator()
 returns boolean
 language sql
@@ -110,9 +122,12 @@ as $$
   );
 $$;
 
+--ms comment : Note kept in the database about the function is_moderator
 comment on function public.is_moderator() is
   'Vrai si l''appelant est moderateur. security definer pour eviter la recursion RLS sur la table moderators.';
 
 -- Exécutable par les rôles de l'API, et par personne d'autre.
+--ms comment : Takes back every right from everybody: is_moderator()
 revoke all on function public.is_moderator() from public;
+--ms comment : Gives the right to call to members: is_moderator()
 grant execute on function public.is_moderator() to authenticated;

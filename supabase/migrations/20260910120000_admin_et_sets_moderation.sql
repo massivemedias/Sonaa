@@ -21,17 +21,20 @@
 
 -- ═══ 1. LA MODERATION VOIT ET RETIRE LES SETS ═══
 
+--ms comment : Access rule: who can read in dj_sets: moderators
 create policy "set : la moderation lit tout"
   on public.dj_sets for select
   to authenticated
   using (public.is_moderator());
 
+--ms comment : Access rule: who can change in dj_sets: moderators
 create policy "set : la moderation modifie"
   on public.dj_sets for update
   to authenticated
   using (public.is_moderator())
   with check (public.is_moderator());
 
+--ms comment : Access rule: who can delete in dj_sets: moderators
 create policy "set : la moderation supprime"
   on public.dj_sets for delete
   to authenticated
@@ -39,17 +42,28 @@ create policy "set : la moderation supprime"
 
 -- ═══ 2. LA LISTE DES MEMBRES ═══
 
+--ms comment : Function: list of the members for the admin page
 create or replace function public.admin_membres()
 returns table (
+  --ms comment : account concerned
   user_id uuid,
+  --ms comment : email address
   courriel text,
+  --ms comment : date of sign-up
   inscrit_le timestamptz,
+  --ms comment : last sign-in
   derniere_connexion timestamptz,
+  --ms comment : how they sign in: Google, email
   fournisseurs text,
+  --ms comment : artist name
   artiste_nom text,
+  --ms comment : number of mixtapes
   n_sets bigint,
+  --ms comment : number of published mixtapes
   n_sets_publies bigint,
+  --ms comment : number of parties added
   n_soirees bigint,
+  --ms comment : true for a moderator
   moderateur boolean
 )
 language sql
@@ -73,10 +87,13 @@ as $$
   order by u.created_at desc;
 $$;
 
+--ms comment : Note kept in the database about the function admin_membres
 comment on function public.admin_membres() is
   'La liste des comptes, moderateurs seulement. Rend zero ligne a tout autre appelant.';
 
+--ms comment : Takes back every right from everybody: admin_membres()
 revoke all on function public.admin_membres() from public;
+--ms comment : Gives the right to call to members: admin_membres()
 grant execute on function public.admin_membres() to authenticated;
 
 -- ═══ 3. TOUS LES SETS, PUBLIES OU NON, AVEC LEUR AUTEUR ═══
@@ -85,19 +102,32 @@ grant execute on function public.admin_membres() to authenticated;
 -- moderation a besoin de l'autre moitie, avec le nom et le courriel de qui a
 -- depose : c'est a lui qu'on ecrit si quelque chose cloche.
 
+--ms comment : Function: list of the mixtapes for the admin page
 create or replace function public.admin_sets()
 returns table (
+  --ms comment : unique number of the row
   id uuid,
+  --ms comment : title
   titre text,
+  --ms comment : path of the audio file
   audio_path text,
+  --ms comment : path of the cover
   cover_path text,
+  --ms comment : length in seconds
   duree_s integer,
+  --ms comment : number of plays
   ecoutes integer,
+  --ms comment : date of creation
   created_at timestamptz,
+  --ms comment : true when everybody can see it
   publie boolean,
+  --ms comment : genres of the mixtape
   genre_ids text[],
+  --ms comment : account concerned
   user_id uuid,
+  --ms comment : artist name
   artiste_nom text,
+  --ms comment : email address
   courriel text
 )
 language sql
@@ -115,8 +145,11 @@ as $$
   order by s.created_at desc;
 $$;
 
+--ms comment : Note kept in the database about the function admin_sets
 comment on function public.admin_sets() is
   'Tous les sets avec leur auteur, moderateurs seulement. Rend zero ligne a tout autre appelant.';
 
+--ms comment : Takes back every right from everybody: admin_sets()
 revoke all on function public.admin_sets() from public;
+--ms comment : Gives the right to call to members: admin_sets()
 grant execute on function public.admin_sets() to authenticated;

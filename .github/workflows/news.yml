@@ -9,9 +9,12 @@
 # de GitHub, pour eviter les boucles. Sans l'appel explicite ci-dessous, le
 # fichier serait a jour dans le depot et vieux sur le site.
 
+#ms comment : Name of this robot in GitHub
 name: Moisson des news
 
+#ms comment : What starts this robot
 on:
+  #ms comment : Runs by itself at these times
   schedule:
     # DEUX PASSES, 8 h et 20 h a Montreal, ecrites en UTC. Elle tournait
     # toutes les quatre heures jusqu'au 21 septembre 2026 : depuis que les
@@ -25,40 +28,66 @@ on:
     # L'HEURE AVANCEE N'EXISTE PAS POUR CRON. Ces heures sont justes de mars
     # a novembre ; l'hiver, la moisson passe a 7 h et 19 h. Un decalage
     # d'une heure sur une liste de news ne vaut pas deux calendriers.
+    #ms comment : Time: every day at 0:17 and 12:17 UTC
     - cron: '17 0,12 * * *'
+  #ms comment : Can also be started by hand in GitHub
   workflow_dispatch:
 
+#ms comment : What this robot may do in GitHub
 permissions:
+  #ms comment : Files of the repository
   contents: write
+  #ms comment : May start another robot
   actions: write
 
+#ms comment : Never two runs at the same time
 concurrency:
+  #ms comment : Name shared by the runs that wait for each other
   group: news
+  #ms comment : True: a new run stops the one before; false: it waits
   cancel-in-progress: false
 
+#ms comment : The work to do
 jobs:
+  #ms comment : The job that collects the data
   moissonner:
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Steps, one after the other
     steps:
+      #ms comment : Step: gets the code of the site
       - name: Checkout
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/checkout@v4
 
+      #ms comment : Step: installs Node, the tool that runs the scripts
       - name: Node
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/setup-node@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Version of Node
           node-version: 22
+          #ms comment : Keeps the libraries between two runs
           cache: npm
 
+      #ms comment : Step: installs the libraries of the site
       - name: Dependances
+        #ms comment : Command to run
         run: npm ci
 
+      #ms comment : Step: runs the robot that collects the data
       - name: Moissonner
         # PLUS DE CLE ANTHROPIC ICI depuis le 3 octobre 2026 : la moisson ne
         # traduit ni ne resume plus rien (voir docs/adr/ADR-095).
+        #ms comment : Command to run
         run: npm run moissonner:news
 
+      #ms comment : Step: saves the new data in the repository, only if it changed
       - name: Commettre si le fichier a change
+        #ms comment : Short name, so other steps can read its result
         id: commit
+        #ms comment : Command to run
         run: |
           # -I ignore la ligne de la date de releve : sans article nouveau,
           # rien n'est commis. Les news des labels (labels-actu.json) sont
@@ -79,8 +108,13 @@ jobs:
             echo "change=oui" >> "$GITHUB_OUTPUT"
           fi
 
+      #ms comment : Step: starts the deployment, since a robot commit does not start it
       - name: Publier
+        #ms comment : Only in this case
         if: steps.commit.outputs.change == 'oui'
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Right to act on GitHub, given for this run only
           GH_TOKEN: ${{ github.token }}
+        #ms comment : Command to run
         run: gh workflow run deploy.yml --ref main

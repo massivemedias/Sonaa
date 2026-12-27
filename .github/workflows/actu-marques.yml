@@ -12,48 +12,83 @@
 # passes, 5 000 unites sur les 10 000 du jour ; le releve des vues en prend
 # 36.
 
+#ms comment : Name of this robot in GitHub
 name: Moisson des news par marque
 
+#ms comment : What starts this robot
 on:
+  #ms comment : Runs by itself at these times
   schedule:
     # 7 h 47 et 19 h 47 a Montreal (heure d'ete), loin des autres moissons.
+    #ms comment : Time: every day at 11:47 and 23:47 UTC
     - cron: '47 11,23 * * *'
   # QUAND LE CATALOGUE OU LA MOISSON CHANGENT, elle repasse tout de suite :
   # une marque ajoutee a ses news le jour meme. C'est aussi ce qui lance la
   # toute premiere passe, complete d'elle-meme tant que l'archive est vide.
+  #ms comment : Runs when the code changes
   push:
+    #ms comment : Only for this branch
     branches: [main]
+    #ms comment : Only when these files change
     paths:
       - 'src/data/marques.ts'
       - 'scripts/moissonner-marques.ts'
+  #ms comment : Can also be started by hand in GitHub
   workflow_dispatch:
+    #ms comment : Choices offered when started by hand
     inputs:
+      #ms comment : True to read everything again from the start
       plein:
+        #ms comment : Text shown in GitHub
         description: 'Premiere passe : toutes les machines, et le passe des flux'
+        #ms comment : Kind of value
         type: boolean
+        #ms comment : Value when nothing is chosen
         default: false
 
+#ms comment : What this robot may do in GitHub
 permissions:
+  #ms comment : Files of the repository
   contents: read
 
+#ms comment : Never two runs at the same time
 concurrency:
+  #ms comment : Name shared by the runs that wait for each other
   group: actu-marques
+  #ms comment : True: a new run stops the one before; false: it waits
   cancel-in-progress: false
 
+#ms comment : The work to do
 jobs:
+  #ms comment : The job that collects the data
   moissonner:
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Stops after this many minutes
     timeout-minutes: 40
+    #ms comment : Steps, one after the other
     steps:
+      #ms comment : Gets the code of the site
       - uses: actions/checkout@v4
+      #ms comment : Installs Node, the tool that runs the scripts
       - uses: actions/setup-node@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Version of Node
           node-version: 22
+          #ms comment : Keeps the libraries between two runs
           cache: npm
+      #ms comment : Step: installs the libraries of the site
       - run: npm ci
+      #ms comment : Step: runs the robot that collects the data
       - name: Moissonner
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Address of the database
           VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          #ms comment : Secret key that can write in the database, kept by GitHub
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          #ms comment : Key of the YouTube service
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        #ms comment : Command to run
         run: npm run moissonner:marques -- ${{ inputs.plein && '--plein' || '' }}

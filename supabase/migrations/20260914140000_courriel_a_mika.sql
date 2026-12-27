@@ -16,10 +16,12 @@
 --   select vault.update_secret(id, '<nouveau>') from vault.secrets where name = 'sonaa_notifier';
 -- puis le meme sur la passerelle.
 
+--ms comment : Turns on a Postgres tool: pg_net
 create extension if not exists pg_net with schema extensions;
 
 -- select vault.create_secret('<secret>', 'sonaa_notifier', 'Secret partage avec la passerelle sonaa-sets, route api/notifier');
 
+--ms comment : Function: sends an email to the site owner; sujet = subject of the email, texte = text
 create or replace function public.notifier_mika(sujet text, texte text)
 returns void
 language plpgsql
@@ -27,6 +29,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : password of our own server
   secret text;
 begin
   select decrypted_secret into secret from vault.decrypted_secrets where name = 'sonaa_notifier' limit 1;
@@ -42,8 +45,10 @@ exception when others then
 end;
 $$;
 
+--ms comment : Takes back every right from everybody: notifier_mika()
 revoke all on function public.notifier_mika(text, text) from public;
 
+--ms comment : Function: warns the owner of a new member
 create or replace function public.notifier_inscription()
 returns trigger
 language plpgsql
@@ -63,11 +68,14 @@ begin
 end;
 $$;
 
+--ms comment : Removes the old trigger notifier_inscription
 drop trigger if exists notifier_inscription on auth.users;
+--ms comment : Trigger: after each insert in auth.users, warns the owner of a new member
 create trigger notifier_inscription
   after insert on auth.users
   for each row execute function public.notifier_inscription();
 
+--ms comment : Function: warns the owner of a new mixtape
 create or replace function public.notifier_set()
 returns trigger
 language plpgsql
@@ -75,7 +83,9 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : email address
   courriel text;
+  --ms comment : artist name
   artiste text;
 begin
   select u.email into courriel from auth.users u where u.id = new.user_id;
@@ -96,7 +106,9 @@ begin
 end;
 $$;
 
+--ms comment : Removes the old trigger notifier_set
 drop trigger if exists notifier_set on public.dj_sets;
+--ms comment : Trigger: after each insert in dj_sets, warns the owner of a new mixtape
 create trigger notifier_set
   after insert on public.dj_sets
   for each row execute function public.notifier_set();

@@ -1,27 +1,47 @@
+#ms comment : Name of this robot in GitHub
 name: Deploy to GitHub Pages
 
+#ms comment : What starts this robot
 on:
+  #ms comment : Runs when the code changes
   push:
+    #ms comment : Only for this branch
     branches: [main]
+  #ms comment : Can also be started by hand in GitHub
   workflow_dispatch:
 
+#ms comment : What this robot may do in GitHub
 permissions:
+  #ms comment : Files of the repository
   contents: read
+  #ms comment : GitHub Pages
   pages: write
+  #ms comment : Proof of identity asked by GitHub Pages
   id-token: write
 
+#ms comment : Never two runs at the same time
 concurrency:
+  #ms comment : Name shared by the runs that wait for each other
   group: pages
+  #ms comment : True: a new run stops the one before; false: it waits
   cancel-in-progress: true
 
+#ms comment : The work to do
 jobs:
+  #ms comment : The job that checks and builds the site
   build:
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Steps, one after the other
     steps:
+      #ms comment : Step: gets the code of the site
       - name: Checkout
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/checkout@v4
+        #ms comment : Settings of this step
         with:
           # Deux commits : il faut le precedent pour savoir ce qui a change.
+          #ms comment : How many commits to get
           fetch-depth: 2
 
       # QUELS FICHIERS ONT CHANGE.
@@ -37,8 +57,11 @@ jobs:
       # c'est-a-dire quand ce qu'il protege est reellement en jeu. Sur un
       # declenchement manuel, ou si la comparaison est impossible, il
       # s'execute : en cas de doute on controle.
+      #ms comment : Step: lists the changed files, to know if the track data moved
       - name: Reperer ce qui a change
+        #ms comment : Short name, so other steps can read its result
         id: change
+        #ms comment : Command to run
         run: |
           if [ "${{ github.event_name }}" != "push" ]; then
             echo "donnees=true" >> "$GITHUB_OUTPUT"
@@ -60,28 +83,41 @@ jobs:
             echo "Aucune donnee touchee : controle du plafond ignore."
           fi
 
+      #ms comment : Step: installs Node, the tool that runs the scripts
       - name: Setup Node
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/setup-node@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Version of Node
           node-version: '22'
+          #ms comment : Keeps the libraries between two runs
           cache: npm
 
+      #ms comment : Step: installs the libraries of the site
       - name: Install dependencies
+        #ms comment : Command to run
         run: npm ci
 
       # Garde-fou du matcher d'identifiants YouTube. Dix cas issus du corpus
       # réel : quatre faux qu'une version permissive avait laissés passer, six
       # justes qu'une version trop stricte rejetait. Voir ADR-035.
+      #ms comment : Step: checks how a track is matched with its video
       - name: Contrôler le matcher
+        #ms comment : Command to run
         run: npm run check:matcher
 
       # Le label d'un genre affiche le nom seul. Un suffixe « · 3 » a déjà été
       # pris pour un identifiant technique : ce contrôle rend la récidive
       # impossible. Voir scripts/check-labels.ts.
+      #ms comment : Step: checks the list of labels
       - name: Contrôler les labels
+        #ms comment : Command to run
         run: npm run check:labels
 
+      #ms comment : Step: checks that only one file writes the genre data
       - name: Un seul chemin d'écriture du corpus
+        #ms comment : Command to run
         run: npm run check:writes
 
       # Aucun tiret cadratin ni demi-cadratin, y compris dans les commentaires :
@@ -93,7 +129,9 @@ jobs:
       # gagne, pas celle qu'on lit. La zone de saisie de la barre de lecture
       # annoncait 44 px et en mesurait 24 pour cette raison. Cinq autres cas
       # dormaient dans la feuille au premier passage du controle.
+      #ms comment : Step: checks that no style is set twice
       - name: Contrôler les doublons CSS
+        #ms comment : Command to run
         run: npm run check:css
 
       # LES CONTROLES DE CAMERA, D'ECRITURES CONCURRENTES ET DE RECADRAGES
@@ -106,10 +144,14 @@ jobs:
       # dans l'autre : chaque fichier etait coherent avec lui-meme, et un tiers
       # de la carte vivait derriere la feuille. Aucun des defauts visibles ne
       # ressemblait a sa cause.
+      #ms comment : Step: checks that no size is written twice
       - name: Contrôler les grandeurs écrites deux fois
+        #ms comment : Command to run
         run: npm run check:constantes
 
+      #ms comment : Step: checks that no long dash is left
       - name: Contrôler les tirets
+        #ms comment : Command to run
         run: npm run check:tirets
 
       # LE GARDE-FOU DU GARDE-FOU. Le plafond de quinze minutes a cessé de
@@ -141,7 +183,9 @@ jobs:
       # d'album et une video sur des brevets d'OVNI. Aucun score de ressemblance
       # ne peut attraper cela : le probleme est la NATURE du document.
       # Les cas de test sont tires de ces erreurs reelles.
+      #ms comment : Step: checks the filter that keeps the right kind of tracks
       - name: Controler le filtre de nature
+        #ms comment : Command to run
         run: npm run check:nature
 
       # Deux spheres exactement superposees font scintiller le rendu : le GPU
@@ -151,33 +195,43 @@ jobs:
       # ce qui ne l'est pas, c'est de les montrer avant qu'elles se soient
       # ecartees. Un seuil trop bas a coute six signalements et cinq
       # corrections cherchees dans le shader. Voir scripts/check-superposition.ts
+      #ms comment : Step: checks that no sphere of the chronology hides another
       - name: Controler les superpositions de spheres
+        #ms comment : Command to run
         run: npm run check:superposition
 
       # Les correspondances vers Resident Advisor sont ecrites a la main. Une
       # exception qui vise un genre que RA ne filtre pas ne casse rien : elle
       # rend une page vide, qui ressemble a une ville sans soirees. Voir
       # scripts/check-genres-ra.ts
+      #ms comment : Step: checks the link between Resident Advisor genres and ours
       - name: Controler les correspondances de genres RA
+        #ms comment : Command to run
         run: npm run check:genresra
 
       # Trois fois du francais sans accents est parti en production, et la
       # troisieme c'est Mika qui l'a vu. Les commentaires de ce depot
       # s'ecrivent sans accents ; le texte affiche, jamais. Voir
       # scripts/check-accents.ts
+      #ms comment : Step: checks the accents of the French texts
       - name: Controler les accents du texte affiche
+        #ms comment : Command to run
         run: npm run check:accents
 
       # Les tests unitaires : l'ordre de priorite de la ville, le clavier du
       # selecteur, la cloison entre regarder une ville et la declarer. Ce qui
       # se decrit par une table de cas se verifie ici ; le reste se mesure
       # dans un vrai navigateur.
+      #ms comment : Step: runs the automatic tests
       - name: Tests unitaires
+        #ms comment : Command to run
         run: npm test
 
       # Fait autorité sur les données : cycles, références mortes, orphelins,
       # doublons d'identifiants, couverture par genre. Voir ADR-005.
+      #ms comment : Step: checks that the genre data is valid
       - name: Valider les données
+        #ms comment : Command to run
         run: npm run validate:data
 
       # Les deux seules variables du projet. Elles sont volontairement
@@ -185,17 +239,24 @@ jobs:
       # vivre dans un bundle, et ce sont les politiques RLS qui protègent les
       # données. Si elles manquent, le build réussit quand même et le site
       # se déploie sans la contribution · c'est le contrat de lib/supabase.ts.
+      #ms comment : Step: builds the site into the dist folder
       - name: Build
+        #ms comment : Command to run
         run: npm run build
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Address of the database
           VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          #ms comment : Public key of the database
           VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
 
       # SONAA embarque désormais une clé publique, et une seule. Ce contrôle
       # sépare les deux cas : les motifs de secrets tiers restent interdits,
       # et surtout AUCUNE clé de service Supabase ne doit atteindre dist/ -
       # celle-là contourne toutes les politiques RLS. Référence : ADR-011.
+      #ms comment : Step: stops everything if a password is found in the built site
       - name: Vérifier qu'aucun secret n'a traversé le build
+        #ms comment : Command to run
         run: |
           if grep -rEl 'ghp_|github_pat_|AIza|sk-[A-Za-z0-9]{16}' dist/; then
             echo "::error::Motif de secret détecté dans dist/, déploiement interrompu."
@@ -218,37 +279,57 @@ jobs:
           fi
           echo "Aucun motif de secret dans dist/, aucune clé de service, aucun JWT."
 
+      #ms comment : Step: prepares GitHub Pages
       - name: Setup Pages
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/configure-pages@v5
 
+      #ms comment : Step: hands the built site to the next job
       - name: Upload artifact
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/upload-pages-artifact@v3
+        #ms comment : Settings of this step
         with:
+          #ms comment : File or folder concerned
           path: ./dist
 
+  #ms comment : The job that puts the site online
   deploy:
+    #ms comment : Waits for this job first
     needs: build
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Where the site goes, shown in GitHub
     environment:
+      #ms comment : Name shown in GitHub
       name: github-pages
+      #ms comment : Address of the site once online
       url: ${{ steps.deployment.outputs.page_url }}
+    #ms comment : Steps, one after the other
     steps:
       # TRENTE MINUTES ET NON DIX. Le site fait 254 Mo en 8 650 fichiers, et
       # GitHub met parfois plus de dix minutes a les synchroniser : l'envoi
       # restait sur « syncing_files » et l'action abandonnait a sa limite par
       # defaut, construction verte. Quatre deploiements sur vingt sont tombes
       # exactement la (n° 901, 902, 919, 920, novembre 2026).
+      #ms comment : Step: puts the site online
       - name: Deploy to GitHub Pages
+        #ms comment : Short name, so other steps can read its result
         id: deployment
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/deploy-pages@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Longest wait, in milliseconds
           timeout: 1800000
 
       # LES MOTEURS SONT PREVENUS A CHAQUE PUBLICATION. IndexNow est un
       # protocole ouvert (Bing, Yandex, Naver, Seznam) : une seule requete
       # avec la liste des adresses, et la cle publique qui prouve qu'on est
       # bien le site. La liste est ecrite par scripts/prerender.ts.
+      #ms comment : Step: tells search engines which pages changed
       - name: Prevenir les moteurs (IndexNow)
+        #ms comment : Command to run
         run: |
           # Trois essais a une minute d'intervalle : la page met parfois plus
           # d'une minute a etre servie apres le deploiement, et IndexNow relit

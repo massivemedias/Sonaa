@@ -2,24 +2,45 @@
 # Voir scripts/convertir-sets-aac.ts. Le WAV reste le master dans R2.
 # Secrets attendus : SUPABASE_SERVICE_ROLE_KEY (deja pose pour les moissons),
 # CONVERSION_SECRET, le meme que celui pose sur la passerelle (a poser).
+#ms comment : Name of this robot in GitHub
 name: Mixtapes en AAC
+#ms comment : What starts this robot
 on:
+  #ms comment : Runs by itself at these times
   schedule:
+    #ms comment : Time: every day at 7:17 UTC
     - cron: '17 7 * * *'
+  #ms comment : Can also be started by hand in GitHub
   workflow_dispatch:
+#ms comment : The work to do
 jobs:
+  #ms comment : The job that converts the mixtapes
   convertir:
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Stops after this many minutes
     timeout-minutes: 120
+    #ms comment : Steps, one after the other
     steps:
+      #ms comment : Gets the code of the site
       - uses: actions/checkout@v4
+      #ms comment : Installs Node, the tool that runs the scripts
       - uses: actions/setup-node@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Version of Node
           node-version: 22
+          #ms comment : Keeps the libraries between two runs
           cache: npm
+      #ms comment : Step: installs the libraries of the site
       - run: npm ci
+      #ms comment : Step: installs ffmpeg, the audio converter
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      #ms comment : Step: converts the new mixtapes to AAC
       - run: npm run convertir:aac
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Secret key that can write in the database, kept by GitHub
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          #ms comment : Password that lets this robot replace an audio file
           CONVERSION_SECRET: ${{ secrets.CONVERSION_SECRET }}

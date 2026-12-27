@@ -2,6 +2,7 @@
 -- 2026 : « monte le plafond a 4 Go pour tout le monde ». Un membre peut ainsi
 -- deposer un WAV de la taille maximale du format (voir 20261018120000).
 -- Les comptes de la table quotas gardent leur reglage (NULL = sans limite).
+--ms comment : Function: storage allowed for an account, in bytes; compte = account of the person
 create or replace function public.quota_octets(compte uuid)
 returns bigint language sql stable security definer set search_path = '' as $$
   select case
@@ -11,5 +12,6 @@ returns bigint language sql stable security definer set search_path = '' as $$
   end;
 $$;
 
+--ms comment : Note kept in the database about the table quotas
 comment on table public.quotas is
   'Plafond de stockage par compte. octets_max a NULL signifie SANS LIMITE. Un compte absent de cette table prend le plafond par defaut de 4 Go.';

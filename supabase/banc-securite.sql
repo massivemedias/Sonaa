@@ -35,11 +35,16 @@
 -- prouve qu'un appelant qui passe un seuil d'anonymat de 1 n'obtient pas mieux
 -- qu'un appelant honnête. Le plancher de trois vit dans la fonction.
 
+--ms comment : Block run once
 do $$
 declare
+  --ms comment : fake account used by the test
   faux_uid uuid := '00000000-0000-0000-0000-0000000000ff'; -- compte ordinaire, non modérateur
+  --ms comment : counter
   n integer;
+  --ms comment : error text caught by the test
   msg text;
+  --ms comment : result being built
   r text := '';
 begin
   -- ── L'ANONYME ──────────────────────────────────────────────────────────

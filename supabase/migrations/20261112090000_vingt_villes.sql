@@ -14,10 +14,12 @@
 -- (Unite.22, Cabaret Aleatoire), 62 Belgique (Bruxelles en tete), 41 Madrid,
 -- 38 Miami.
 
+--ms comment : Turns on cities already known
 update public.villes
 set is_active = false
 where slug in ('vancouver-ca', 'quebec-ca', 'ottawa-ca', 'calgary-ca', 'winnipeg-ca', 'halifax-ca', 'detroit-us', 'melbourne-au');
 
+--ms comment : Adds the missing cities
 insert into public.villes (slug, name, name_ascii, admin_region, country_code, latitude, longitude, timezone, population, ra_area_id, is_active)
 values
   ('lyon-fr', 'Lyon', 'Lyon', 'Auvergne-Rhône-Alpes', 'FR', 45.7640, 4.8357, 'Europe/Paris', 522250, 337, true),

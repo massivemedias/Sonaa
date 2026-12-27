@@ -29,91 +29,160 @@
 # Sans ce reglage, la branche est poussee quand meme et le journal donne
 # l'adresse pour ouvrir la PR a la main.
 
+#ms comment : Name of this robot in GitHub
 name: Refresh
 
+#ms comment : What starts this robot
 on:
   # TOUS LES DEUX JOURS a 9 h 23 UTC (4 h 23 a Montreal l'hiver, 5 h 23
   # l'ete), demande de Mika le 30 novembre 2026. La minute 23 evite l'heure
   # ronde et les autres moissons. Sans entree, tout est rafraichi.
+  #ms comment : Runs by itself at these times
   schedule:
+    #ms comment : Time: every other day at 9:23 UTC
     - cron: '23 9 */2 * *'
+  #ms comment : Can also be started by hand in GitHub
   workflow_dispatch:
+    #ms comment : Choices offered when started by hand
     inputs:
+      #ms comment : What to refresh, separated by commas
       parties:
+        #ms comment : Text shown in GitHub
         description: 'Ce qu''on rafraichit, separe par des virgules'
+        #ms comment : Kind of value
         type: string
+        #ms comment : Value when nothing is chosen
         default: 'labels,artistes,calendrier,festivals,lieux,styles'
+      #ms comment : How many festivals to search
       combien:
+        #ms comment : Text shown in GitHub
         description: 'Nombre de festivals dont on cherche la prochaine edition'
+        #ms comment : Kind of value
         type: string
+        #ms comment : Value when nothing is chosen
         default: '30'
+      #ms comment : Most US dollars Claude may spend, 0 for none
       budget:
+        #ms comment : Text shown in GitHub
         description: 'Plafond en dollars US pour Claude (0 = aucun jeton)'
+        #ms comment : Kind of value
         type: string
+        #ms comment : Value when nothing is chosen
         default: '0.5'
 
+#ms comment : What this robot may do in GitHub
 permissions:
+  #ms comment : Files of the repository
   contents: write
+  #ms comment : May open a pull request
   pull-requests: write
+  #ms comment : May start another robot
   actions: write
 
+#ms comment : Never two runs at the same time
 concurrency:
+  #ms comment : Name shared by the runs that wait for each other
   group: refresh
+  #ms comment : True: a new run stops the one before; false: it waits
   cancel-in-progress: false
 
+#ms comment : The work to do
 jobs:
+  #ms comment : The job that refreshes the data
   rafraichir:
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Stops after this many minutes
     timeout-minutes: 90
+    #ms comment : Settings and keys given to the scripts
     env:
+      #ms comment : What to refresh
       PARTIES: ${{ inputs.parties || 'labels,artistes,festivals,lieux,styles' }}
+      #ms comment : How many festivals to search
       COMBIEN: ${{ inputs.combien || '30' }}
       # Le cron n'a pas d'entrees : budget 0, donc aucun jeton.
+      #ms comment : Most dollars Claude may spend
       BUDGET: ${{ inputs.budget || '0' }}
+      #ms comment : Address of the database
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      #ms comment : Public key of the database
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      #ms comment : Secret key that can write in the database, kept by GitHub
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      #ms comment : Key of the Discogs service
       DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+      #ms comment : Key of the Last.fm service
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      #ms comment : Key of the Ticketmaster service
       TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+      #ms comment : Key of the Claude service
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    #ms comment : Steps, one after the other
     steps:
+      #ms comment : Step: gets the code of the site
       - name: Checkout
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/checkout@v4
 
+      #ms comment : Step: installs Node, the tool that runs the scripts
       - name: Node
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/setup-node@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Version of Node
           node-version: 22
+          #ms comment : Keeps the libraries between two runs
           cache: npm
 
+      #ms comment : Step: installs the libraries of the site
       - name: Dependances
+        #ms comment : Command to run
         run: npm ci
 
       # ── Les labels ───────────────────────────────────────────────────
+      #ms comment : Step: completes a part of the labels from Discogs
       - name: Labels (Discogs)
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'labels')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run moissonner:labels -- --tranche
 
+      #ms comment : Step: gets the latest releases of the labels
       - name: Dernieres sorties des labels
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'labels')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run moissonner:actu-labels
 
       # ── Les artistes ─────────────────────────────────────────────────
+      #ms comment : Step: gets back the artist file of the night before
       - name: Releve des artistes (meme cache que les moissons de la nuit)
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'artistes')
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/cache@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : File or folder concerned
           path: scripts/donnees/artistes.json
+          #ms comment : Name of the saved copy
           key: artistes-${{ github.run_id }}
+          #ms comment : Older copies accepted if that one is missing
           restore-keys: |
             artistes-
 
+      #ms comment : Step: completes the artists
       - name: Artistes
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'artistes')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: |
           npm run moissonner:artistes -- --etape=artistes --combien=300
           npm run deriver:artistes
@@ -122,58 +191,93 @@ jobs:
       # Les memes billetteries que les moissons de la nuit. Elles versent
       # directement en base (soirees_manuelles), idempotentes : rien ne
       # passe par la PR. Eventbrite et Shotgun restent sur le Mac (ADR-119).
+      #ms comment : Step: gets the parties from Ticketmaster
       - name: Calendrier (Ticketmaster)
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'calendrier')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run ingerer:ticketmaster -- --toutes
 
+      #ms comment : Step: gets the parties from Lepointdevente
       - name: Calendrier (Lepointdevente)
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'calendrier')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run ingerer:lepointdevente
 
+      #ms comment : Step: gets the parties from the Montreal venues
       - name: Calendrier (salles de Montreal)
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'calendrier')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run ingerer:salles-mtl
 
       # ── Les salles decouvertes sur les cartes (13 decembre 2026) ─────
       # Leur propre tache (lieux.yml), qui ecrit sur main et publie.
+      #ms comment : Step: starts the search for new venues
       - name: Salles decouvertes (OpenStreetMap, Google Places)
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'lieux')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Right to act on GitHub, given for this run only
           GH_TOKEN: ${{ github.token }}
+        #ms comment : Command to run
         run: gh workflow run lieux.yml --ref main
 
       # ── L'Instagram des lieux (5 decembre 2026) ──────────────────────
       # Gratuit : lit le site officiel des lieux des 20 villes dont le compte
       # n'est pas encore connu. Ecrit src/data/instagram-lieux.json et la
       # liste a suivre avec @sonaa.ca, docs/instagram-a-suivre.md.
+      #ms comment : Step: finds the Instagram page of the venues
       - name: Instagram des lieux
+        #ms comment : Only in this case
         if: contains(env.PARTIES, 'lieux')
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run moissonner:instagram
 
       # ── Festivals, lieux et styles : site d'abord, Claude ensuite ────
+      #ms comment : Step: remembers which festivals were searched, to not pay twice
       - name: Festivals deja cherches (pour ne pas repayer)
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/cache@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : File or folder concerned
           path: scripts/donnees/refresh-deja-cherche.json
+          #ms comment : Name of the saved copy
           key: refresh-deja-${{ github.run_id }}
+          #ms comment : Older copies accepted if that one is missing
           restore-keys: |
             refresh-deja-
 
+      #ms comment : Step: asks Claude to look for what is missing, within the budget
       - name: Recherche (festivals, lieux, styles)
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: |
           if [ "$BUDGET" = "0" ]; then IA=non; else IA=oui; fi
           npm run refresh:ia -- --parties="$PARTIES" --combien="$COMBIEN" --ia="$IA" --budget="$BUDGET"
 
       # ── La PR ────────────────────────────────────────────────────────
+      #ms comment : Step: opens a pull request with the changes, to be read before going online
       - name: Ouvrir la PR si quelque chose a change
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Right to act on GitHub, given for this run only
           GH_TOKEN: ${{ github.token }}
+        #ms comment : Command to run
         run: |
           git add -A src/data docs/refresh docs/instagram-a-suivre.md
           if git diff --cached --quiet; then

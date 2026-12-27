@@ -18,21 +18,35 @@
 -- gardee par is_moderator(), rend la ville de chaque compte.
 
 -- Le type de retour change : la fonction se recree.
+--ms comment : Removes the old function admin_membres
 drop function if exists public.admin_membres();
 
+--ms comment : Function: list of the members for the admin page
 create function public.admin_membres()
 returns table (
+  --ms comment : account concerned
   user_id uuid,
+  --ms comment : email address
   courriel text,
+  --ms comment : date of sign-up
   inscrit_le timestamptz,
+  --ms comment : last sign-in
   derniere_connexion timestamptz,
+  --ms comment : how they sign in: Google, email
   fournisseurs text,
+  --ms comment : artist name
   artiste_nom text,
+  --ms comment : number of mixtapes
   n_sets bigint,
+  --ms comment : number of published mixtapes
   n_sets_publies bigint,
+  --ms comment : number of parties added
   n_soirees bigint,
+  --ms comment : true for a moderator
   moderateur boolean,
+  --ms comment : city
   ville text,
+  --ms comment : country, in two letters
   pays text
 )
 language sql
@@ -60,11 +74,15 @@ as $$
   order by u.created_at desc;
 $$;
 
+--ms comment : Note kept in the database about the function admin_membres
 comment on function public.admin_membres() is
   'La liste des comptes, moderateurs seulement, avec la ville d''attache que chacun a choisie (vide sinon, jamais devinee). Rend zero ligne a tout autre appelant.';
 
+--ms comment : Takes back every right from everybody: admin_membres()
 revoke all on function public.admin_membres() from public;
+--ms comment : Gives the right to call to members: admin_membres()
 grant execute on function public.admin_membres() to authenticated;
 
+--ms comment : Note kept in the database about the table profiles
 comment on table public.profiles is
   'Localisation FACULTATIVE, declaree par la personne elle-meme : la ville d''attache (home_city_id). Lisible et modifiable par son seul proprietaire ; la moderation la voit compte par compte par la fonction admin_membres (4 octobre 2026), la politique de confidentialite le dit. Jamais devinee.';

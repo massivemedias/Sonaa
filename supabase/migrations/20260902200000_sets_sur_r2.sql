@@ -17,6 +17,8 @@
 -- WAV ou plus de trois heures de FLAC, et garde lisible le total gratuit de
 -- 10 Go.
 
+--ms comment : Removes the constraint dj_sets_taille_o_check of dj_sets
 alter table public.dj_sets drop constraint if exists dj_sets_taille_o_check;
+--ms comment : Rule of dj_sets: largest audio file accepted
 alter table public.dj_sets add constraint dj_sets_taille_o_check
   check (taille_o is null or taille_o between 1 and 1073741824);

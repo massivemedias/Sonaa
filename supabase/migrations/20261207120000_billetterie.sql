@@ -35,14 +35,22 @@
 
 -- ═══ LE TARIF ═══ 2,5 % + 0,35 $ par billet payant, plafonne a 3 $, rien
 -- sur un billet gratuit. Jamais plus de la moitie du prix d'un billet.
+--ms comment : Table: commission of the ticketing
 create table if not exists public.tarif_billetterie (
+  --ms comment : unique number of the row
   id boolean primary key default true check (id),
+  --ms comment : commission, in hundredths of a percent
   pourcentage_pb integer not null check (pourcentage_pb between 0 and 3000),
+  --ms comment : fixed part of the commission, in cents
   fixe integer not null check (fixe between 0 and 1000),
+  --ms comment : highest amount allowed
   plafond integer not null check (plafond between 0 and 10000)
 );
+--ms comment : Locks tarif_billetterie: only the access rules below open it
 alter table public.tarif_billetterie enable row level security;
+--ms comment : Takes back every right from visitors and members: tarif_billetterie
 revoke all on public.tarif_billetterie from anon, authenticated;
+--ms comment : First commission
 insert into public.tarif_billetterie (pourcentage_pb, fixe, plafond)
 values (250, 35, 300)
 on conflict (id) do nothing;
@@ -50,144 +58,237 @@ on conflict (id) do nothing;
 -- ═══ L'ORGANISATEUR ═══ Un membre de SONAA, et son compte Stripe connecte.
 -- `pret` recopie `charges_enabled` de Stripe : tant qu'il est faux, rien ne
 -- se vend. `notifier` : un courriel a chaque vente.
+--ms comment : Table: party organisers who sell tickets
 create table if not exists public.organisateurs (
+  --ms comment : account of the organiser
   membre uuid primary key references auth.users (id) on delete cascade,
+  --ms comment : date of creation
   cree timestamptz not null default now(),
+  --ms comment : name
   nom text not null check (char_length(nom) between 1 and 120),
+  --ms comment : email address
   courriel text not null check (char_length(courriel) between 3 and 200),
+  --ms comment : Stripe account that receives the money
   stripe_compte text unique check (stripe_compte is null or stripe_compte ~ '^acct_[A-Za-z0-9]{6,60}$'),
+  --ms comment : true when Stripe lets them sell
   pret boolean not null default false,
+  --ms comment : federal tax number
   tps text check (tps is null or char_length(tps) <= 40),
+  --ms comment : Quebec tax number
   tvq text check (tvq is null or char_length(tvq) <= 40),
+  --ms comment : true to get an email at each sale
   notifier boolean not null default false
 );
+--ms comment : Locks organisateurs: only the access rules below open it
 alter table public.organisateurs enable row level security;
+--ms comment : Takes back every right from visitors and members: organisateurs
 revoke all on public.organisateurs from anon, authenticated;
 
 -- ═══ L'EVENEMENT EN VENTE ═══ Rattache, quand on le connait, a la soiree du
 -- calendrier (`soiree_id`, le meme identifiant que la mise en avant).
+--ms comment : Table: events with tickets on sale
 create table if not exists public.evenements_billetterie (
+  --ms comment : unique number of the row
   id uuid primary key default gen_random_uuid(),
+  --ms comment : date of creation
   cree timestamptz not null default now(),
+  --ms comment : organiser concerned
   organisateur uuid not null references public.organisateurs (membre) on delete cascade,
+  --ms comment : party of the calendar
   soiree_id text check (soiree_id is null or char_length(soiree_id) between 1 and 120),
+  --ms comment : title
   titre text not null check (char_length(titre) between 1 and 200),
+  --ms comment : city
   ville text not null check (ville ~ '^[a-z0-9-]{2,60}$'),
+  --ms comment : venue
   lieu text not null check (char_length(lieu) between 1 and 200),
+  --ms comment : street address
   adresse text check (adresse is null or char_length(adresse) <= 300),
+  --ms comment : start date and time
   debut timestamptz not null,
+  --ms comment : description text
   description text check (description is null or char_length(description) <= 4000),
+  --ms comment : state
   statut text not null default 'brouillon' check (statut in ('brouillon', 'en_vente', 'termine', 'annule')),
   -- La capacite de la salle, tous types confondus, invites et porte compris.
+  --ms comment : most people allowed inside
   capacite integer check (capacite is null or capacite between 1 and 100000),
+  --ms comment : true when the waiting list is open
   liste_attente boolean not null default true,
   -- La porte peut vendre (comptant ou terminal de l'organisateur).
+  --ms comment : true when tickets are sold at the door
   vente_porte boolean not null default false,
+  --ms comment : true to send a reminder before the event
   rappel boolean not null default true,
+  --ms comment : date the reminder was sent
   rappel_envoye timestamptz,
   -- La cle que l'organisateur donne a ses portiers : elle ouvre la liste et
   -- le scan de CETTE soiree, et rien d'autre. Changee d'un bouton.
+  --ms comment : key of the door scanner
   cle_scan text not null default encode(extensions.gen_random_bytes(12), 'hex'),
   -- Les questions posees a l'achat : [{libelle, genre texte|choix|case,
   -- choix[], obligatoire}], huit au plus. Les reponses vont sur la commande.
+  --ms comment : questions asked to buyers
   questions jsonb not null default '[]'::jsonb check (jsonb_typeof(questions) = 'array' and jsonb_array_length(questions) <= 8),
   -- Un nom sur chaque billet, plutot que celui de l'acheteur partout.
+  --ms comment : true to ask a name for each ticket
   noms_par_billet boolean not null default false,
   -- Les conditions de l'organisateur, a accepter avant de payer.
+  --ms comment : terms of the organiser
   conditions text check (conditions is null or char_length(conditions) <= 4000),
   -- Proposer a l'acheteur l'infolettre de l'organisateur (case a cocher).
+  --ms comment : newsletter agreement
   infolettre boolean not null default false,
   -- Un mot de l'organisateur dans le courriel des billets.
+  --ms comment : message shown after the purchase
   message_achat text check (message_achat is null or char_length(message_achat) <= 1000),
   -- Vrai : la commission de SONAA s'ajoute au prix fixe par l'organisateur,
   -- et le prix AFFICHE la comprend deja (toujours tout inclus). Faux : elle
   -- est prise sur son prix.
+  --ms comment : true when the buyer pays the commission
   frais_acheteur boolean not null default false,
   -- Des places de la capacite mises de cote (artistes, partenaires) : elles
   -- ne se vendent pas, et la liste d'invites les prend en premier.
+  --ms comment : seats kept aside
   retenues integer not null default 0 check (retenues between 0 and 100000),
   -- Un brouillon qui passe en vente tout seul a cette heure.
+  --ms comment : date of automatic publication
   publier_le timestamptz,
   -- La date d'avant, quand la soiree a ete reportee.
+  --ms comment : old date of a postponed event
   reporte_de timestamptz,
   -- La premiere soiree d'une serie de dates : les autres dates se montrent
   -- sur la page d'achat.
+  --ms comment : links the dates of one series
   serie uuid references public.evenements_billetterie (id) on delete set null
 );
+--ms comment : Index: finds rows of evenements_billetterie quickly by organisateur, debut desc
 create index if not exists evenements_billetterie_org_idx on public.evenements_billetterie (organisateur, debut desc);
+--ms comment : Index: finds rows of evenements_billetterie quickly by publier_le, only some rows
 create index if not exists evenements_billetterie_publier_idx on public.evenements_billetterie (publier_le) where statut = 'brouillon' and publier_le is not null;
+--ms comment : Index: finds rows of evenements_billetterie quickly by serie, only some rows
 create index if not exists evenements_billetterie_serie_idx on public.evenements_billetterie (serie) where serie is not null;
+--ms comment : Index: finds rows of evenements_billetterie quickly by soiree_id, only some rows
 create index if not exists evenements_billetterie_soiree_idx on public.evenements_billetterie (soiree_id) where soiree_id is not null;
+--ms comment : Locks evenements_billetterie: only the access rules below open it
 alter table public.evenements_billetterie enable row level security;
+--ms comment : Takes back every right from visitors and members: evenements_billetterie
 revoke all on public.evenements_billetterie from anon, authenticated;
 
 -- ═══ LES TYPES DE BILLETS ═══ Prix TOUT INCLUS, en cents : c'est le prix
 -- affiche et le prix paye (Loi sur la protection du consommateur, art. 224).
 -- `quantite` et `vendus` comptent des unites vendues ; une unite fait
 -- entrer `places` personnes (un billet duo, une table).
+--ms comment : Table: kinds of tickets of an event, with price and stock
 create table if not exists public.types_billets (
+  --ms comment : unique number of the row
   id uuid primary key default gen_random_uuid(),
+  --ms comment : event concerned
   evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
+  --ms comment : name
   nom text not null check (char_length(nom) between 1 and 80),
+  --ms comment : description text
   description text check (description is null or char_length(description) <= 300),
+  --ms comment : price, in cents
   prix integer not null check (prix between 0 and 500000),
   -- Prix libre : `prix` est le minimum, l'acheteur peut donner plus.
+  --ms comment : true when the buyer chooses the price
   prix_libre boolean not null default false,
+  --ms comment : number of tickets
   quantite integer not null check (quantite between 0 and 100000),
+  --ms comment : tickets sold
   vendus integer not null default 0 check (vendus >= 0),
+  --ms comment : people let in by one ticket
   places integer not null default 1 check (places between 1 and 10),
+  --ms comment : start of the sale
   debut_vente timestamptz,
+  --ms comment : end of the sale
   fin_vente timestamptz,
+  --ms comment : fewest per order
   min_commande integer not null default 1 check (min_commande between 1 and 10),
+  --ms comment : most per order
   max_commande integer not null default 10 check (max_commande between 1 and 10),
   -- Cache : invisible tant qu'un code d'acces ne l'ouvre pas.
+  --ms comment : true when hidden without a code
   cache boolean not null default false,
   -- Le type de la liste d'invites : jamais en vente.
+  --ms comment : true for the guest list type, never on sale
   invites boolean not null default false,
   -- Un palier : ce type n'ouvre que quand l'autre est epuise.
+  --ms comment : type that must be sold out before this one opens
   ouvre_apres uuid references public.types_billets (id) on delete set null,
+  --ms comment : place in the list
   ordre integer not null default 0,
+  --ms comment : true when in use
   actif boolean not null default true,
   -- billet : fait entrer. extra : un objet ou un service remis a la porte
   -- (vestiaire, t-shirt), hors capacite de la salle. don : un montant libre,
   -- sans billet, sur lequel SONAA ne prend rien.
+  --ms comment : kind
   genre text not null default 'billet' check (genre in ('billet', 'extra', 'don'))
 );
+--ms comment : Index: finds rows of types_billets quickly by evenement, ordre
 create index if not exists types_billets_evenement_idx on public.types_billets (evenement, ordre);
+--ms comment : Locks types_billets: only the access rules below open it
 alter table public.types_billets enable row level security;
+--ms comment : Takes back every right from visitors and members: types_billets
 revoke all on public.types_billets from anon, authenticated;
 
 -- ═══ LES CODES PROMO ═══ Un rabais en pourcentage ou en dollars, sur tous
 -- les types ou certains, avec un nombre d'utilisations (en billets) et une
 -- date de fin. `debloque` en fait aussi un code d'acces aux billets caches.
+--ms comment : Table: discount codes of an event
 create table if not exists public.codes_promo (
+  --ms comment : unique number of the row
   id uuid primary key default gen_random_uuid(),
+  --ms comment : event concerned
   evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
+  --ms comment : code
   code text not null check (code ~ '^[A-Z0-9_-]{3,30}$'),
+  --ms comment : discount in percent
   rabais_pc integer not null default 0 check (rabais_pc between 0 and 100),
+  --ms comment : discount in cents
   rabais_fixe integer not null default 0 check (rabais_fixe between 0 and 500000),
+  --ms comment : most uses allowed
   max integer check (max is null or max >= 1),
+  --ms comment : times used
   utilises integer not null default 0 check (utilises >= 0),
+  --ms comment : end date
   fin timestamptz,
+  --ms comment : ticket types concerned
   types uuid[],
+  --ms comment : hidden types this code opens
   debloque boolean not null default false,
+  --ms comment : true when in use
   actif boolean not null default true,
+  --ms comment : rule: no two rows with the same values here
   unique (evenement, code)
 );
+--ms comment : Locks codes_promo: only the access rules below open it
 alter table public.codes_promo enable row level security;
+--ms comment : Takes back every right from visitors and members: codes_promo
 revoke all on public.codes_promo from anon, authenticated;
 
 -- ═══ LES LIENS DE SUIVI ═══ Un lien de vente par promoteur ou par canal
 -- (?ref=code) : ses visites, et les commandes qu'il amene.
+--ms comment : Table: tracked links of an event, to know where buyers come from
 create table if not exists public.liens_suivi (
+  --ms comment : event concerned
   evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
+  --ms comment : code
   code text not null check (code ~ '^[a-z0-9-]{2,30}$'),
+  --ms comment : name
   nom text not null check (char_length(nom) between 1 and 80),
+  --ms comment : visits through this link
   vues integer not null default 0 check (vues >= 0),
+  --ms comment : true when in use
   actif boolean not null default true,
+  --ms comment : what makes a row unique: evenement, code
   primary key (evenement, code)
 );
+--ms comment : Locks liens_suivi: only the access rules below open it
 alter table public.liens_suivi enable row level security;
+--ms comment : Takes back every right from visitors and members: liens_suivi
 revoke all on public.liens_suivi from anon, authenticated;
 
 -- ═══ LA COMMANDE ═══ Une commande = une soiree = un seul vendeur : c'est ce
@@ -195,74 +296,126 @@ revoke all on public.liens_suivi from anon, authenticated;
 -- en ligne, liste d'invites, vendue a la porte (comptant, ou par carte sur
 -- le telephone de l'acheteur : elle a alors une session Stripe), ou
 -- ajoutee a la main par l'organisateur.
+--ms comment : Table: ticket orders
 create table if not exists public.commandes_billets (
+  --ms comment : unique number of the row
   id uuid primary key default gen_random_uuid(),
+  --ms comment : date of creation
   cree timestamptz not null default now(),
+  --ms comment : event concerned
   evenement uuid not null references public.evenements_billetterie (id) on delete restrict,
+  --ms comment : what was bought, line by line
   lignes jsonb not null,
+  --ms comment : name
   nom text not null check (char_length(nom) between 1 and 120),
+  --ms comment : email address
   courriel text check (courriel is null or char_length(courriel) between 3 and 200),
+  --ms comment : language
   langue text not null default 'fr' check (langue in ('fr', 'en')),
+  --ms comment : where it comes from
   source text not null default 'en_ligne' check (source in ('en_ligne', 'invite', 'porte', 'manuel')),
+  --ms comment : amount, in cents
   montant integer not null check (montant >= 0),
+  --ms comment : our commission, in cents
   commission integer not null check (commission >= 0),
+  --ms comment : discount code used
   code_promo text,
+  --ms comment : discount, in cents
   rabais integer not null default 0 check (rabais >= 0),
+  --ms comment : state
   statut text not null default 'ouverte' check (statut in ('ouverte', 'payee', 'remboursee', 'expiree')),
+  --ms comment : Stripe payment page of this purchase
   stripe_session text unique check (stripe_session is null or char_length(stripe_session) <= 200),
+  --ms comment : date it was paid
   payee timestamptz,
+  --ms comment : date of the refund
   rembourse timestamptz,
+  --ms comment : amount refunded, in cents
   rembourse_montant integer not null default 0 check (rembourse_montant >= 0),
+  --ms comment : commission given back, in cents
   commission_rendue integer not null default 0 check (commission_rendue >= 0),
+  --ms comment : name of the person at the door
   portier text check (portier is null or char_length(portier) <= 60),
   -- Le lien de suivi qui a amene la commande.
+  --ms comment : link
   lien text,
   -- Les reponses aux questions de l'organisateur : [{q, r}], le libelle
   -- recopie pour qu'une question changee plus tard ne brouille rien.
+  --ms comment : answers to the questions
   reponses jsonb,
   -- L'acheteur accepte l'infolettre de l'organisateur.
+  --ms comment : newsletter agreement
   infolettre boolean not null default false,
   -- Une note de l'organisateur, que l'acheteur ne voit jamais.
+  --ms comment : free note
   note text check (note is null or char_length(note) <= 1000),
   -- La relance d'un panier abandonne, une seule fois.
+  --ms comment : date of the reminder for a cart left unpaid
   relance timestamptz,
+  --ms comment : rule: this check must hold for the row to be saved
   check (source <> 'en_ligne' or courriel is not null)
 );
+--ms comment : Index: finds rows of commandes_billets quickly by evenement, statut
 create index if not exists commandes_billets_evenement_idx on public.commandes_billets (evenement, statut);
+--ms comment : Index: finds rows of commandes_billets quickly by courriel
 create index if not exists commandes_billets_courriel_idx on public.commandes_billets (courriel);
+--ms comment : Locks commandes_billets: only the access rules below open it
 alter table public.commandes_billets enable row level security;
+--ms comment : Takes back every right from visitors and members: commandes_billets
 revoke all on public.commandes_billets from anon, authenticated;
 
 -- ═══ LE BILLET ═══ Son code est 96 bits au hasard : impossible a deviner, il
 -- vaut a la fois de lien vers le billet et de contenu du code QR. Un billet
 -- transfere garde sa ligne, statut `transfere`, et en fait naitre une autre
 -- avec un nouveau code : l'ancien lien ne fait plus entrer personne.
+--ms comment : Table: tickets, one row per person
 create table if not exists public.billets (
+  --ms comment : code
   code text primary key default encode(extensions.gen_random_bytes(12), 'hex'),
+  --ms comment : date of creation
   cree timestamptz not null default now(),
+  --ms comment : order concerned
   commande uuid not null references public.commandes_billets (id) on delete cascade,
+  --ms comment : ticket type concerned
   type uuid not null references public.types_billets (id) on delete restrict,
+  --ms comment : event concerned
   evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
   -- Ce que ce billet a coute, en cents : la base d'un remboursement partiel.
+  --ms comment : price, in cents
   prix integer not null default 0 check (prix >= 0),
   -- La part de SONAA dans ce prix, rendue si la soiree est annulee.
+  --ms comment : our commission, in cents
   commission integer not null default 0 check (commission >= 0),
+  --ms comment : name of the person who holds the ticket
   detenteur text check (detenteur is null or char_length(detenteur) <= 120),
+  --ms comment : email of that person
   courriel_detenteur text check (courriel_detenteur is null or char_length(courriel_detenteur) between 3 and 200),
+  --ms comment : state
   statut text not null default 'valide' check (statut in ('valide', 'annule', 'transfere')),
+  --ms comment : who gave the ticket
   transfere_de text,
+  --ms comment : times it was given
   transferts integer not null default 0 check (transferts between 0 and 3),
+  --ms comment : date it was scanned
   scanne timestamptz,
+  --ms comment : who scanned it
   scanne_par text check (scanne_par is null or char_length(scanne_par) <= 60),
   -- Pour la porte : elle ne relit que ce qui a change depuis sa derniere liste.
+  --ms comment : date of the last change
   modifie timestamptz not null default now()
 );
+--ms comment : Index: finds rows of billets quickly by evenement, modifie
 create index if not exists billets_evenement_idx on public.billets (evenement, modifie);
+--ms comment : Index: finds rows of billets quickly by commande
 create index if not exists billets_commande_idx on public.billets (commande);
+--ms comment : Index: finds rows of billets quickly by courriel_detenteur, only some rows
 create index if not exists billets_courriel_idx on public.billets (courriel_detenteur) where courriel_detenteur is not null;
+--ms comment : Locks billets: only the access rules below open it
 alter table public.billets enable row level security;
+--ms comment : Takes back every right from visitors and members: billets
 revoke all on public.billets from anon, authenticated;
 
+--ms comment : Function: writes the date of the last change of a ticket
 create or replace function public.bil_touche()
 returns trigger
 language plpgsql set search_path = '' as $$
@@ -270,52 +423,84 @@ begin
   new.modifie := now();
   return new;
 end; $$;
+--ms comment : Removes the old trigger billets_touche
 drop trigger if exists billets_touche on public.billets;
+--ms comment : Trigger: before each update in billets, writes the date of the last change of a ticket
 create trigger billets_touche before update on public.billets for each row execute function public.bil_touche();
 
 -- ═══ LA LISTE D'ATTENTE ═══ Quand c'est complet, ou pas encore en vente.
+--ms comment : Table: people waiting for a sold-out event
 create table if not exists public.liste_attente (
+  --ms comment : unique number of the row
   id uuid primary key default gen_random_uuid(),
+  --ms comment : event concerned
   evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
+  --ms comment : date of creation
   cree timestamptz not null default now(),
+  --ms comment : name
   nom text not null check (char_length(nom) between 1 and 120),
+  --ms comment : email address
   courriel text not null check (char_length(courriel) between 3 and 200),
+  --ms comment : language
   langue text not null default 'fr' check (langue in ('fr', 'en')),
+  --ms comment : date the person was told
   prevenu timestamptz,
   -- complet : prevenir quand des billets se liberent. ouverture : prevenir
   -- quand la vente ouvre.
+  --ms comment : reason given
   motif text not null default 'complet' check (motif in ('complet', 'ouverture')),
+  --ms comment : rule: no two rows with the same values here
   unique (evenement, courriel)
 );
+--ms comment : Locks liste_attente: only the access rules below open it
 alter table public.liste_attente enable row level security;
+--ms comment : Takes back every right from visitors and members: liste_attente
 revoke all on public.liste_attente from anon, authenticated;
 
 -- ═══ LE JOURNAL DE LA PORTE ═══ Chaque entree, chaque entree annulee,
 -- chaque vente a la porte, avec l'heure du telephone et le portier.
+--ms comment : Table: journal of what happens at the door
 create table if not exists public.journal_porte (
+  --ms comment : unique number of the row
   id bigint generated always as identity primary key,
+  --ms comment : event concerned
   evenement uuid not null references public.evenements_billetterie (id) on delete cascade,
+  --ms comment : code
   code text,
+  --ms comment : what was done
   action text not null check (action in ('entre', 'annule', 'vente')),
+  --ms comment : date and time
   quand timestamptz not null,
+  --ms comment : name of the person at the door
   portier text,
+  --ms comment : date the line was written
   ecrit timestamptz not null default now()
 );
+--ms comment : Index: finds rows of journal_porte quickly by evenement, quand
 create index if not exists journal_porte_evenement_idx on public.journal_porte (evenement, quand);
+--ms comment : Locks journal_porte: only the access rules below open it
 alter table public.journal_porte enable row level security;
+--ms comment : Takes back every right from visitors and members: journal_porte
 revoke all on public.journal_porte from anon, authenticated;
 
 -- ═══ LES LIMITES ═══ Un compteur par cle et par fenetre : messages aux
 -- participants, « retrouver mes billets », liste d'attente.
+--ms comment : Table: recent calls, to slow down abuse
 create table if not exists public.bil_limites (
+  --ms comment : key
   cle text not null,
+  --ms comment : date and time
   quand timestamptz not null default now()
 );
+--ms comment : Index: finds rows of bil_limites quickly by cle, quand
 create index if not exists bil_limites_idx on public.bil_limites (cle, quand);
+--ms comment : Locks bil_limites: only the access rules below open it
 alter table public.bil_limites enable row level security;
+--ms comment : Takes back every right from visitors and members: bil_limites
 revoke all on public.bil_limites from anon, authenticated;
 
 -- ═══ OUTILS INTERNES ═══
+--ms comment : Function: stops everything if the server password is wrong; secret = password of our own server
 create or replace function public.bil_garde(secret text)
 returns void
 language plpgsql stable security definer set search_path = '' as $$
@@ -324,9 +509,11 @@ begin
     raise exception 'secret refuse' using errcode = 'insufficient_privilege';
   end if;
 end; $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_garde()
 revoke all on function public.bil_garde(text) from public, anon, authenticated;
 
 -- Vrai si la cle a encore droit a un passage dans la fenetre ; le compte.
+--ms comment : Function: counts recent calls and refuses past the limit; cle = key, max = most uses allowed, fenetre = length of the period
 create or replace function public.bil_limite(cle text, max integer, fenetre interval)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -338,8 +525,10 @@ begin
   insert into public.bil_limites (cle) values (bil_limite.cle);
   return true;
 end; $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_limite()
 revoke all on function public.bil_limite(text, integer, interval) from public, anon, authenticated;
 
+--ms comment : Function: same limit, called by our server; secret = password of our own server, cle = key, max = most uses allowed, secondes = time in seconds
 create or replace function public.bil_limiter(secret text, cle text, max integer, secondes integer)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -347,10 +536,13 @@ begin
   perform public.bil_garde(secret);
   return public.bil_limite(left(cle, 200), max, make_interval(secs => secondes));
 end; $$;
+--ms comment : Takes back every right from everybody: bil_limiter()
 revoke all on function public.bil_limiter(text, text, integer, integer) from public;
+--ms comment : Gives the right to call to visitors and members: bil_limiter()
 grant execute on function public.bil_limiter(text, text, integer, integer) to anon, authenticated;
 
 -- La commission d'un billet, au tarif du jour.
+--ms comment : Function: our commission on a ticket price; prix = price, in cents
 create or replace function public.bil_commission(prix integer)
 returns integer
 language sql stable security definer set search_path = '' as $$
@@ -358,33 +550,39 @@ language sql stable security definer set search_path = '' as $$
          else least(t.plafond, prix / 2, round(prix * t.pourcentage_pb / 10000.0)::integer + t.fixe) end
     from public.tarif_billetterie t;
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_commission()
 revoke all on function public.bil_commission(integer) from public, anon, authenticated;
 
 -- Ce que paie l'acheteur pour une unite dont l'organisateur demande `net`,
 -- et la part de SONAA. Frais ajoutes : la commission vient en plus du prix
 -- de l'organisateur (pas sur un prix libre, ou l'acheteur choisit son
 -- total). Un don ne paie jamais de commission.
+--ms comment : Function: price paid, commission and share of the organiser for one ticket
 create or replace function public.bil_tarif_unite(genre text, prix_libre boolean, net integer, frais_acheteur boolean, out paye integer, out com integer)
 language sql stable security definer set search_path = '' as $$
   select case when genre <> 'don' and frais_acheteur and not prix_libre and net > 0 then net + public.bil_commission(net) else net end,
          case when genre = 'don' then 0 else public.bil_commission(net) end;
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_tarif_unite()
 revoke all on function public.bil_tarif_unite(text, boolean, integer, boolean) from public, anon, authenticated;
 
 -- Les brouillons dont l'heure de publication est passee passent en vente.
 -- Appele a chaque lecture d'une page d'achat, a chaque commande et par la
 -- tache des cinq minutes : la mise en vente tombe a l'heure dite.
+--ms comment : Function: publishes the events whose publication date has come
 create or replace function public.bil_publier_dus()
 returns void
 language sql security definer set search_path = '' as $$
   update public.evenements_billetterie e set statut = 'en_vente', publier_le = null
    where e.statut = 'brouillon' and e.publier_le is not null and e.publier_le <= now();
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_publier_dus()
 revoke all on function public.bil_publier_dus() from public, anon, authenticated;
 
 -- Ce que retiennent les commandes ouvertes depuis moins de 35 minutes (la
 -- session Stripe expire a 30) : en unites pour un type, en personnes pour
 -- toute la soiree (les billets seulement : un extra n'occupe pas de place).
+--ms comment : Function: tickets held by carts that are being paid; ev = event being handled, t = ticket type being read
 create or replace function public.bil_tenus(ev uuid, t uuid)
 returns integer
 language sql stable security definer set search_path = '' as $$
@@ -395,11 +593,13 @@ language sql stable security definer set search_path = '' as $$
      and (t is not null or coalesce(l->>'genre', 'billet') = 'billet')
      and (t is null or (l->>'type')::uuid = t);
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_tenus()
 revoke all on function public.bil_tenus(uuid, uuid) from public, anon, authenticated;
 
 -- Les unites encore libres d'un type : sa quantite, et la capacite de la
 -- salle s'il y en a une, moins les places retenues. Un extra et un don ne
 -- comptent que leur propre quantite.
+--ms comment : Function: tickets left of one type; t = ticket type being read
 create or replace function public.bil_restant(t uuid)
 returns integer
 language sql stable security definer set search_path = '' as $$
@@ -414,10 +614,12 @@ language sql stable security definer set search_path = '' as $$
     from public.types_billets tb join public.evenements_billetterie e on e.id = tb.evenement
    where tb.id = t;
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_restant()
 revoke all on function public.bil_restant(uuid) from public, anon, authenticated;
 
 -- Un type est en vente maintenant : actif, pas reserve aux invites, dans sa
 -- fenetre de vente, et son palier precedent est epuise.
+--ms comment : Function: says if a ticket type is on sale now; t = ticket type being read
 create or replace function public.bil_ouvert(t uuid)
 returns boolean
 language sql stable security definer set search_path = '' as $$
@@ -427,9 +629,11 @@ language sql stable security definer set search_path = '' as $$
      and (tb.ouvre_apres is null or public.bil_restant(tb.ouvre_apres) = 0)
     from public.types_billets tb where tb.id = t;
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_ouvert()
 revoke all on function public.bil_ouvert(uuid) from public, anon, authenticated;
 
 -- Le code promo valable pour une soiree, ou rien.
+--ms comment : Function: finds a valid discount code; ev = event being handled, code = code
 create or replace function public.bil_code(ev uuid, code text)
 returns public.codes_promo
 language sql stable security definer set search_path = '' as $$
@@ -438,9 +642,11 @@ language sql stable security definer set search_path = '' as $$
      and (p.fin is null or p.fin > now()) and (p.max is null or p.utilises < p.max)
    limit 1;
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_code()
 revoke all on function public.bil_code(uuid, text) from public, anon, authenticated;
 
 -- Le rabais d'un code sur un prix, en cents.
+--ms comment : Function: discount given by a code on a price; p = discount code found, t = ticket type being read, prix = price, in cents
 create or replace function public.bil_rabais(p public.codes_promo, t uuid, prix integer)
 returns integer
 language sql stable security definer set search_path = '' as $$
@@ -448,9 +654,11 @@ language sql stable security definer set search_path = '' as $$
               when p.rabais_pc > 0 then least(prix, round(prix * p.rabais_pc / 100.0)::integer)
               else least(prix, p.rabais_fixe) end;
 $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_rabais()
 revoke all on function public.bil_rabais(public.codes_promo, uuid, integer) from public, anon, authenticated;
 
 -- ═══ L'ORGANISATEUR, par la passerelle ═══
+--ms comment : Function: organiser file of a member; secret = password of our own server, membre = account of the organiser
 create or replace function public.bil_organisateur(secret text, membre uuid)
 returns setof public.organisateurs
 language plpgsql stable security definer set search_path = '' as $$
@@ -458,10 +666,14 @@ begin
   perform public.bil_garde(secret);
   return query select * from public.organisateurs o where o.membre = bil_organisateur.membre;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_organisateur()
 revoke all on function public.bil_organisateur(text, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_organisateur()
 grant execute on function public.bil_organisateur(text, uuid) to anon, authenticated;
 
+--ms comment : Function: saves the organiser file; secret = password of our own server, membre = account of the organiser, nom = name, courriel = email address, stripe_compte = Stripe account that receives the money, pret = true when Stripe lets them sell, tps = federal tax number, tvq = Quebec tax number, notifier = true to get an email at each sale
 create or replace function public.bil_noter_organisateur(
+  --ms comment : password of our own server
   secret text, membre uuid, nom text, courriel text, stripe_compte text, pret boolean, tps text, tvq text, notifier boolean default false
 )
 returns void
@@ -480,7 +692,9 @@ begin
         tvq = excluded.tvq,
         notifier = excluded.notifier;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_noter_organisateur()
 revoke all on function public.bil_noter_organisateur(text, uuid, text, text, text, boolean, text, text, boolean) from public;
+--ms comment : Gives the right to call to visitors and members: bil_noter_organisateur()
 grant execute on function public.bil_noter_organisateur(text, uuid, text, text, text, boolean, text, text, boolean) to anon, authenticated;
 
 -- ═══ CREER OU MODIFIER UN EVENEMENT, SES TYPES ET SES CODES ═══ `e` porte
@@ -496,19 +710,30 @@ grant execute on function public.bil_noter_organisateur(text, uuid, text, text, 
 -- Un type deja vendu ne disparait jamais : retire de la liste, il passe
 -- inactif. Une quantite ne descend jamais sous ce qui est vendu. Le type de
 -- la liste d'invites n'est pas dans le formulaire, et n'est pas touche.
+--ms comment : Function: creates or changes an event with its tickets, codes and links; secret = password of our own server, membre = account of the organiser, e = event being read
 create or replace function public.bil_enregistrer_evenement(secret text, membre uuid, e jsonb)
 returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev uuid := nullif(e->>'id', '')::uuid;
+  --ms comment : ticket type being read
   t jsonb;
+  --ms comment : key being made or counter
   k jsonb;
+  --ms comment : ids to keep
   ids uuid[] := '{}';
+  --ms comment : id of the ticket type
   tid uuid;
+  --ms comment : place in the list
   rang integer := 0;
+  --ms comment : discount codes received
   codes text[] := '{}';
+  --ms comment : links
   liens text[] := '{}';
+  --ms comment : row or account concerned
   cible uuid[];
+  --ms comment : code or guest being read
   g text;
 begin
   perform public.bil_garde(secret);
@@ -636,12 +861,15 @@ begin
   end if;
   return ev;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_enregistrer_evenement()
 revoke all on function public.bil_enregistrer_evenement(text, uuid, jsonb) from public;
+--ms comment : Gives the right to call to visitors and members: bil_enregistrer_evenement()
 grant execute on function public.bil_enregistrer_evenement(text, uuid, jsonb) to anon, authenticated;
 
 -- Le tableau de bord : chaque evenement, ses types, ses codes, ses liens de
 -- suivi et ses chiffres. Les billets comptent les entrees ; les extras et
 -- les dons ont leurs propres chiffres.
+--ms comment : Function: events of an organiser with their sales; secret = password of our own server, membre = account of the organiser
 create or replace function public.bil_mes_evenements(secret text, membre uuid)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
@@ -706,10 +934,13 @@ begin
      where e.organisateur = bil_mes_evenements.membre
   ), '[]'::jsonb);
 end; $$;
+--ms comment : Takes back every right from everybody: bil_mes_evenements()
 revoke all on function public.bil_mes_evenements(text, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_mes_evenements()
 grant execute on function public.bil_mes_evenements(text, uuid) to anon, authenticated;
 
 -- Changer l'etat d'une soiree sans toucher au reste (annuler, terminer).
+--ms comment : Function: publishes, closes or cancels an event; secret = password of our own server, membre = account of the organiser, evenement = event concerned, statut = state
 create or replace function public.bil_changer_statut(secret text, membre uuid, evenement uuid, statut text)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -719,14 +950,18 @@ begin
    where e.id = bil_changer_statut.evenement and e.organisateur = bil_changer_statut.membre;
   return found;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_changer_statut()
 revoke all on function public.bil_changer_statut(text, uuid, uuid, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_changer_statut()
 grant execute on function public.bil_changer_statut(text, uuid, uuid, text) to anon, authenticated;
 
 -- Une nouvelle cle de scan, quand un portier ne doit plus entrer.
+--ms comment : Function: makes a new key for the door scanner; the old one stops working; secret = password of our own server, membre = account of the organiser, evenement = event concerned
 create or replace function public.bil_nouvelle_cle(secret text, membre uuid, evenement uuid)
 returns text
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : key
   cle text;
 begin
   perform public.bil_garde(secret);
@@ -735,14 +970,18 @@ begin
   returning e.cle_scan into cle;
   return cle;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_nouvelle_cle()
 revoke all on function public.bil_nouvelle_cle(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_nouvelle_cle()
 grant execute on function public.bil_nouvelle_cle(text, uuid, uuid) to anon, authenticated;
 
 -- L'export : une ligne par billet, pour l'organisateur seul, avec les
 -- reponses aux questions, le consentement a l'infolettre, le lien de suivi
 -- et la note de la commande.
+--ms comment : Function: every ticket of an event, for a spreadsheet; secret = password of our own server, membre = account of the organiser, evenement = event concerned
 create or replace function public.bil_export(secret text, membre uuid, evenement uuid)
 returns table (code text, type text, genre text, prix integer, nom text, detenteur text, courriel text, source text, code_promo text,
+               --ms comment : link
                lien text, achete timestamptz, statut text, scanne timestamptz, scanne_par text, infolettre boolean, reponses text, note text)
 language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -759,7 +998,9 @@ begin
    where b.evenement = bil_export.evenement and e.organisateur = membre
    order by c.payee, c.nom, b.cree;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_export()
 revoke all on function public.bil_export(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_export()
 grant execute on function public.bil_export(text, uuid, uuid) to anon, authenticated;
 
 -- ═══ CE QUE L'ACHETEUR LIT ═══ Un evenement en vente, par son identifiant
@@ -769,11 +1010,14 @@ grant execute on function public.bil_export(text, uuid, uuid) to anon, authentic
 -- `frais` dit la part de frais de service qu'il contient quand
 -- l'organisateur les ajoute a son prix. Pas `stable` : la lecture met en
 -- vente les brouillons dont l'heure est venue.
+--ms comment : Function: what a buyer sees of an event; evenement = event concerned, soiree = party of the calendar, code = code
 create or replace function public.bil_evenement_public(evenement uuid default null, soiree text default null, code text default null)
 returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being read
   e record;
+  --ms comment : discount code found
   p public.codes_promo;
 begin
   perform public.bil_publier_dus();
@@ -815,10 +1059,13 @@ begin
      where y.id <> e.id and y.statut = 'en_vente' and y.debut > now()
        and coalesce(y.serie, y.id) = coalesce(e.serie, e.id)), '[]'::jsonb));
 end; $$;
+--ms comment : Takes back every right from everybody: bil_evenement_public()
 revoke all on function public.bil_evenement_public(uuid, text, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_evenement_public()
 grant execute on function public.bil_evenement_public(uuid, text, text) to anon, authenticated;
 
 -- Une visite par un lien de suivi.
+--ms comment : Function: counts a visit through a tracked link; secret = password of our own server, evenement = event concerned, lien = link
 create or replace function public.bil_vue_lien(secret text, evenement uuid, lien text)
 returns void
 language plpgsql security definer set search_path = '' as $$
@@ -827,7 +1074,9 @@ begin
   update public.liens_suivi l set vues = l.vues + 1
    where l.evenement = bil_vue_lien.evenement and l.code = lower(trim(bil_vue_lien.lien)) and l.actif;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_vue_lien()
 revoke all on function public.bil_vue_lien(text, uuid, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_vue_lien()
 grant execute on function public.bil_vue_lien(text, uuid, text) to anon, authenticated;
 
 -- ═══ OUVRIR UNE COMMANDE, par la passerelle ═══ `panier` = [{type,
@@ -838,33 +1087,57 @@ grant execute on function public.bil_vue_lien(text, uuid, text) to anon, authent
 -- coche les conditions de l'organisateur. Rend de quoi ouvrir la session
 -- Stripe sur le compte de l'organisateur. Une commande gratuite est payee
 -- sur-le-champ.
+--ms comment : Function: opens an order: checks stock, prices and code, then holds the tickets; secret = password of our own server, evenement = event concerned, panier = cart received from the page, nom = name, courriel = email address, langue = language, code = code, lien = link, reponses = answers to the questions, infolettre = newsletter agreement, accepte = true when the terms were accepted
 create or replace function public.bil_ouvrir_commande(
+  --ms comment : password of our own server
   secret text, evenement uuid, panier jsonb, nom text, courriel text, langue text, code text default null,
+  --ms comment : link
   lien text default null, reponses jsonb default null, infolettre boolean default false, accepte boolean default false
 )
 returns table (id uuid, montant integer, commission integer, stripe_compte text, titre text, lignes jsonb)
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev record;
+  --ms comment : line being read
   l jsonb;
+  --ms comment : ticket type of the line
   tb record;
+  --ms comment : quantity asked
   q integer;
+  --ms comment : price, in cents
   prix integer;
+  --ms comment : result being built
   r integer;
+  --ms comment : price of one ticket, worked out
   u record;
+  --ms comment : total to pay, in cents
   total integer := 0;
+  --ms comment : total commission, in cents
   com integer := 0;
+  --ms comment : total discount, in cents
   rab integer := 0;
+  --ms comment : counter
   n integer := 0;
+  --ms comment : tickets that got the discount
   avec_rabais integer := 0;
+  --ms comment : lines once checked
   propres jsonb := '[]'::jsonb;
+  --ms comment : names of the holders
   noms jsonb;
+  --ms comment : answers once checked
   rep jsonb := '[]'::jsonb;
+  --ms comment : question being read
   qu jsonb;
+  --ms comment : answer being read
   val text;
+  --ms comment : counter
   i integer;
+  --ms comment : discount code found
   p public.codes_promo;
+  --ms comment : id of the new order
   cid uuid;
+  --ms comment : tracked link found
   lien_lu text;
 begin
   perform public.bil_garde(secret);
@@ -981,9 +1254,12 @@ begin
   returning commandes_billets.id into cid;
   return query select cid, total, com, ev.stripe_compte, ev.titre, propres;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_ouvrir_commande()
 revoke all on function public.bil_ouvrir_commande(text, uuid, jsonb, text, text, text, text, text, jsonb, boolean, boolean) from public;
+--ms comment : Gives the right to call to visitors and members: bil_ouvrir_commande()
 grant execute on function public.bil_ouvrir_commande(text, uuid, jsonb, text, text, text, text, text, jsonb, boolean, boolean) to anon, authenticated;
 
+--ms comment : Function: links the Stripe payment to the order; secret = password of our own server, commande = order concerned, session = Stripe payment page
 create or replace function public.bil_noter_session(secret text, commande uuid, session text)
 returns void
 language plpgsql security definer set search_path = '' as $$
@@ -991,19 +1267,26 @@ begin
   perform public.bil_garde(secret);
   update public.commandes_billets c set stripe_session = session where c.id = commande and c.statut = 'ouverte';
 end; $$;
+--ms comment : Takes back every right from everybody: bil_noter_session()
 revoke all on function public.bil_noter_session(text, uuid, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_noter_session()
 grant execute on function public.bil_noter_session(text, uuid, text) to anon, authenticated;
 
 -- Cree les billets d'une commande qui vient d'etre payee : `places` billets
 -- par unite, chacun au prix et a la commission de sa part, au nom donne
 -- pour son unite s'il y en a un. Un don ne fait pas de billet.
+--ms comment : Function: creates the tickets of a paid order; c = order being handled, scanne_par = who scanned it
 create or replace function public.bil_emettre(c public.commandes_billets, scanne_par text default null)
 returns void
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : line being read
   l jsonb;
+  --ms comment : price of one ticket, worked out
   u integer;
+  --ms comment : key being made or counter
   k integer;
+  --ms comment : people let in by one ticket
   places integer;
 begin
   for l in select * from jsonb_array_elements(c.lignes) loop
@@ -1020,6 +1303,7 @@ begin
     end loop;
   end loop;
 end; $$;
+--ms comment : Takes back every right from everybody, visitors and members: bil_emettre()
 revoke all on function public.bil_emettre(public.commandes_billets, text) from public, anon, authenticated;
 
 -- ═══ PAYER, constate chez Stripe par la passerelle ═══ Par la session
@@ -1029,11 +1313,14 @@ revoke all on function public.bil_emettre(public.commandes_billets, text) from p
 -- courriel ne part qu'une fois. `courriel` : celui que Stripe a demande,
 -- pour une vente a la porte payee par carte (la porte ne le connait pas) ;
 -- ses billets naissent deja entres.
+--ms comment : Function: marks an order as paid and creates its tickets; secret = password of our own server, session = Stripe payment page, paye = amount really paid, in cents, commande = order concerned, courriel_stripe = email typed on the Stripe page
 create or replace function public.bil_payer_commande(secret text, session text, paye integer, commande uuid default null, courriel_stripe text default null)
 returns table (id uuid, evenement uuid, titre text, lieu text, debut timestamptz, nom text, courriel text, langue text, montant integer,
+               --ms comment : tickets created
                billets jsonb, org_courriel text, org_notifier boolean, message text)
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : order being handled
   c public.commandes_billets;
 begin
   perform public.bil_garde(secret);
@@ -1059,11 +1346,14 @@ begin
          o.courriel, o.notifier, e.message_achat
     from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur where e.id = c.evenement;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_payer_commande()
 revoke all on function public.bil_payer_commande(text, text, integer, uuid, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_payer_commande()
 grant execute on function public.bil_payer_commande(text, text, integer, uuid, text) to anon, authenticated;
 
 -- ═══ UN BILLET, par son code ═══ Le code est le secret : qui l'a, a le
 -- billet. Rend de quoi l'afficher, rien de plus.
+--ms comment : Function: public view of one ticket; code = code
 create or replace function public.bil_billet(code text)
 returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -1080,17 +1370,22 @@ language sql stable security definer set search_path = '' as $$
     join public.organisateurs o on o.membre = e.organisateur
    where b.code = bil_billet.code;
 $$;
+--ms comment : Takes back every right from everybody: bil_billet()
 revoke all on function public.bil_billet(text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_billet()
 grant execute on function public.bil_billet(text) to anon, authenticated;
 
 -- ═══ TRANSFERER UN BILLET A UN AMI ═══ Gratuit, trois fois au plus, avant
 -- l'entree. L'ancien code passe `transfere` et ne fait plus entrer
 -- personne ; le nouveau part par courriel a l'ami.
+--ms comment : Function: gives a ticket to somebody else; secret = password of our own server, code = code, nom = name, courriel = email address
 create or replace function public.bil_transferer(secret text, code text, nom text, courriel text)
 returns table (nouveau text, type text, titre text, lieu text, debut timestamptz, ancien_nom text, ancien_courriel text, langue text)
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : ticket being handled
   b record;
+  --ms comment : new code of the ticket
   neuf text;
 begin
   perform public.bil_garde(secret);
@@ -1112,11 +1407,14 @@ begin
   returning billets.code into neuf;
   return query select neuf, b.tnom, b.etitre, b.elieu, b.edebut, coalesce(b.detenteur, b.cnom), coalesce(b.courriel_detenteur, b.ccourriel), b.clangue;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_transferer()
 revoke all on function public.bil_transferer(text, text, text, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_transferer()
 grant execute on function public.bil_transferer(text, text, text, text) to anon, authenticated;
 
 -- ═══ RETROUVER SES BILLETS ═══ Les billets valides d'un courriel, pour les
 -- soirees a venir. La passerelle ne les envoie qu'a ce courriel.
+--ms comment : Function: tickets bought with an email address; secret = password of our own server, courriel = email address
 create or replace function public.bil_billets_du_courriel(secret text, courriel text)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
@@ -1137,16 +1435,20 @@ begin
       ) s
   ), '[]'::jsonb);
 end; $$;
+--ms comment : Takes back every right from everybody: bil_billets_du_courriel()
 revoke all on function public.bil_billets_du_courriel(text, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_billets_du_courriel()
 grant execute on function public.bil_billets_du_courriel(text, text) to anon, authenticated;
 
 -- ═══ LA LISTE D'ATTENTE ═══ `motif` : complet (prevenir quand des billets
 -- se liberent, si l'organisateur a ouvert la liste d'attente) ou ouverture
 -- (prevenir quand la vente ouvre, toujours propose).
+--ms comment : Function: puts somebody on the waiting list; secret = password of our own server, evenement = event concerned, nom = name, courriel = email address, langue = language, motif = reason given
 create or replace function public.bil_attendre(secret text, evenement uuid, nom text, courriel text, langue text, motif text default 'complet')
 returns boolean
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : id of the row created
   m text := case when bil_attendre.motif = 'ouverture' then 'ouverture' else 'complet' end;
 begin
   perform public.bil_garde(secret);
@@ -1163,9 +1465,12 @@ begin
   on conflict on constraint liste_attente_evenement_courriel_key do update set prevenu = null, nom = excluded.nom, motif = excluded.motif;
   return true;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_attendre()
 revoke all on function public.bil_attendre(text, uuid, text, text, text, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_attendre()
 grant execute on function public.bil_attendre(text, uuid, text, text, text, text) to anon, authenticated;
 
+--ms comment : Function: waiting list of an event; secret = password of our own server, membre = account of the organiser, evenement = event concerned
 create or replace function public.bil_attente(secret text, membre uuid, evenement uuid)
 returns table (nom text, courriel text, cree timestamptz, prevenu timestamptz, motif text)
 language plpgsql stable security definer set search_path = '' as $$
@@ -1176,13 +1481,16 @@ begin
    where a.evenement = bil_attente.evenement and e.organisateur = membre
    order by a.cree;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_attente()
 revoke all on function public.bil_attente(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_attente()
 grant execute on function public.bil_attente(text, uuid, uuid) to anon, authenticated;
 
 -- Marque et rend les personnes a prevenir, dans l'ordre d'arrivee. `membre`
 -- nul : la passerelle elle-meme, apres un remboursement. Seulement celles
 -- qui attendent une place : celles qui attendent l'ouverture sont prevenues
 -- par la tache des cinq minutes, a l'ouverture.
+--ms comment : Function: next people to tell that seats are free; secret = password of our own server, membre = account of the organiser, evenement = event concerned, combien = how many rows at most
 create or replace function public.bil_prevenir_attente(secret text, membre uuid, evenement uuid, combien integer default null)
 returns table (nom text, courriel text, langue text, titre text)
 language plpgsql security definer set search_path = '' as $$
@@ -1201,11 +1509,14 @@ begin
    where a.id = choisis.id and e.id = a.evenement
   returning a.nom, a.courriel, a.langue, e.titre;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_prevenir_attente()
 revoke all on function public.bil_prevenir_attente(text, uuid, uuid, integer) from public;
+--ms comment : Gives the right to call to visitors and members: bil_prevenir_attente()
 grant execute on function public.bil_prevenir_attente(text, uuid, uuid, integer) to anon, authenticated;
 
 -- La vente vient d'ouvrir : les personnes qui l'attendaient, marquees et
 -- rendues une fois. Pour la tache des cinq minutes de la passerelle.
+--ms comment : Function: waiting lists to tell now that sales are open; secret = password of our own server
 create or replace function public.bil_ouvertures(secret text)
 returns table (nom text, courriel text, langue text, titre text, evenement uuid)
 language plpgsql security definer set search_path = '' as $$
@@ -1226,23 +1537,33 @@ begin
    where a.id = choisis.id and e.id = a.evenement
   returning a.nom, a.courriel, a.langue, e.titre, e.id;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_ouvertures()
 revoke all on function public.bil_ouvertures(text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_ouvertures()
 grant execute on function public.bil_ouvertures(text) to anon, authenticated;
 
 -- ═══ LA LISTE D'INVITES ═══ `invites` = [{nom, courriel?, places}], trois
 -- cents au plus par envoi. Chaque invite a sa commande gratuite et ses
 -- billets, sur un type reserve, cache, jamais en vente. Les invites
 -- prennent d'abord les places retenues.
+--ms comment : Function: creates free tickets for guests; secret = password of our own server, membre = account of the organiser, evenement = event concerned, invites = guests to add, langue = language
 create or replace function public.bil_inviter(secret text, membre uuid, evenement uuid, invites jsonb, langue text)
 returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev record;
+  --ms comment : id of the ticket type
   tid uuid;
+  --ms comment : code or guest being read
   g jsonb;
+  --ms comment : people let in by one ticket
   places integer;
+  --ms comment : order being handled
   c public.commandes_billets;
+  --ms comment : tickets given
   rendus jsonb := '[]'::jsonb;
+  --ms comment : seats taken
   pris integer := 0;
 begin
   perform public.bil_garde(secret);
@@ -1278,10 +1599,13 @@ begin
   update public.evenements_billetterie e set retenues = greatest(0, e.retenues - pris) where e.id = ev.id;
   return jsonb_build_object('titre', ev.titre, 'lieu', ev.lieu, 'debut', ev.debut, 'invites', rendus);
 end; $$;
+--ms comment : Takes back every right from everybody: bil_inviter()
 revoke all on function public.bil_inviter(text, uuid, uuid, jsonb, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_inviter()
 grant execute on function public.bil_inviter(text, uuid, uuid, jsonb, text) to anon, authenticated;
 
 -- ═══ LES COMMANDES, pour l'organisateur ═══
+--ms comment : Function: orders of an event; secret = password of our own server, membre = account of the organiser, evenement = event concerned
 create or replace function public.bil_commandes(secret text, membre uuid, evenement uuid)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
@@ -1304,15 +1628,19 @@ begin
      where c.evenement = bil_commandes.evenement and e.organisateur = membre and c.statut in ('payee', 'remboursee')
   ), '[]'::jsonb);
 end; $$;
+--ms comment : Takes back every right from everybody: bil_commandes()
 revoke all on function public.bil_commandes(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_commandes()
 grant execute on function public.bil_commandes(text, uuid, uuid) to anon, authenticated;
 
 -- Corriger le nom ou le courriel d'une commande (une faute de frappe), et
 -- sa note interne.
+--ms comment : Function: corrects the name, email or note of an order; secret = password of our own server, membre = account of the organiser, commande = order concerned, nom = name, courriel = email address, note = free note
 create or replace function public.bil_modifier_commande(secret text, membre uuid, commande uuid, nom text, courriel text, note text default null)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : order before the change
   ancien text;
 begin
   perform public.bil_garde(secret);
@@ -1329,11 +1657,14 @@ begin
    where b.commande = bil_modifier_commande.commande and b.courriel_detenteur is null and b.detenteur = ancien;
   return true;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_modifier_commande()
 revoke all on function public.bil_modifier_commande(text, uuid, uuid, text, text, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_modifier_commande()
 grant execute on function public.bil_modifier_commande(text, uuid, uuid, text, text, text) to anon, authenticated;
 
 -- Les billets d'une commande, pour les renvoyer. `membre` nul : la
 -- passerelle elle-meme.
+--ms comment : Function: tickets of one order; secret = password of our own server, membre = account of the organiser, commande = order concerned
 create or replace function public.bil_commande_billets(secret text, membre uuid, commande uuid)
 returns table (id uuid, evenement uuid, titre text, lieu text, debut timestamptz, nom text, courriel text, langue text, montant integer, billets jsonb)
 language plpgsql stable security definer set search_path = '' as $$
@@ -1347,13 +1678,16 @@ begin
     from public.commandes_billets c join public.evenements_billetterie e on e.id = c.evenement
    where c.id = commande and c.statut = 'payee' and (membre is null or e.organisateur = membre);
 end; $$;
+--ms comment : Takes back every right from everybody: bil_commande_billets()
 revoke all on function public.bil_commande_billets(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_commande_billets()
 grant execute on function public.bil_commande_billets(text, uuid, uuid) to anon, authenticated;
 
 -- ═══ REMBOURSER ═══ En deux temps : la base dit quoi rembourser, la
 -- passerelle rembourse chez Stripe, puis la base le note. Sans paiement
 -- Stripe (invites, porte, gratuit), le deuxieme temps suffit : c'est une
 -- annulation. `code` : un seul billet ; nul : toute la commande.
+--ms comment : Function: works out what can be refunded; secret = password of our own server, membre = account of the organiser, commande = order concerned, code = code
 create or replace function public.bil_a_rembourser(secret text, membre uuid, commande uuid, code text default null)
 returns table (stripe_compte text, stripe_session text, source text, montant integer, commission integer)
 language plpgsql stable security definer set search_path = '' as $$
@@ -1372,18 +1706,25 @@ begin
    where c.id = bil_a_rembourser.commande and c.statut = 'payee' and (bil_a_rembourser.membre is null or e.organisateur = bil_a_rembourser.membre)
      and (bil_a_rembourser.code is null or exists (select 1 from public.billets b where b.code = lower(bil_a_rembourser.code) and b.commande = c.id and b.statut = 'valide'));
 end; $$;
+--ms comment : Takes back every right from everybody: bil_a_rembourser()
 revoke all on function public.bil_a_rembourser(text, uuid, uuid, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_a_rembourser()
 grant execute on function public.bil_a_rembourser(text, uuid, uuid, text) to anon, authenticated;
 
 -- Rend le nombre de places liberees et la soiree, pour prevenir la liste
 -- d'attente.
+--ms comment : Function: saves a refund and cancels its tickets; secret = password of our own server, commande = order concerned, code = code, montant = amount, in cents, commission_rendue = commission given back, in cents
 create or replace function public.bil_noter_remboursement(secret text, commande uuid, code text, montant integer, commission_rendue integer)
 returns table (liberees integer, evenement uuid)
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : order being handled
   c public.commandes_billets;
+  --ms comment : counter
   n integer := 0;
+  --ms comment : line being read
   l jsonb;
+  --ms comment : ticket type of the line
   tb record;
 begin
   perform public.bil_garde(secret);
@@ -1414,16 +1755,20 @@ begin
    where x.id = c.id;
   return query select n, c.evenement;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_noter_remboursement()
 revoke all on function public.bil_noter_remboursement(text, uuid, text, integer, integer) from public;
+--ms comment : Gives the right to call to visitors and members: bil_noter_remboursement()
 grant execute on function public.bil_noter_remboursement(text, uuid, text, integer, integer) to anon, authenticated;
 
 -- ═══ LE MESSAGE AUX PARTICIPANTS ═══ Trois messages par soiree et par
 -- jour. Un courriel par personne : l'acheteur, l'invite, l'ami a qui un
 -- billet a ete transfere. `type` : seulement les detenteurs de ce type.
+--ms comment : Function: addresses that get a message from the organiser; secret = password of our own server, membre = account of the organiser, evenement = event concerned, type = ticket type concerned
 create or replace function public.bil_destinataires(secret text, membre uuid, evenement uuid, type uuid default null)
 returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev record;
 begin
   perform public.bil_garde(secret);
@@ -1445,17 +1790,21 @@ begin
                  and (bil_destinataires.type is null or b.type = bil_destinataires.type)) x
        where x.courriel is not null), '[]'::jsonb));
 end; $$;
+--ms comment : Takes back every right from everybody: bil_destinataires()
 revoke all on function public.bil_destinataires(text, uuid, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_destinataires()
 grant execute on function public.bil_destinataires(text, uuid, uuid, uuid) to anon, authenticated;
 
 -- ═══ LE RAPPEL DE LA VEILLE ═══ Appele par la tache planifiee de la
 -- passerelle : les soirees qui commencent dans 18 a 30 heures et n'ont pas
 -- eu leur rappel. Une ligne par personne et par soiree, avec ses billets.
 -- Les commandes ouvertes oubliees passent expirees au meme passage.
+--ms comment : Function: reminders to send before an event; secret = password of our own server
 create or replace function public.bil_rappels(secret text)
 returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : result being built
   r jsonb;
 begin
   perform public.bil_garde(secret);
@@ -1480,11 +1829,14 @@ begin
     from soirees s;
   return r;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_rappels()
 revoke all on function public.bil_rappels(text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_rappels()
 grant execute on function public.bil_rappels(text) to anon, authenticated;
 
 -- ═══ LE RAPPORT ═══ Par type, par jour de vente, par quart d'heure
 -- d'entree, par source, par code promo et par lien de suivi.
+--ms comment : Function: sales report of an event; secret = password of our own server, membre = account of the organiser, evenement = event concerned
 create or replace function public.bil_rapport(secret text, membre uuid, evenement uuid)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
@@ -1531,13 +1883,16 @@ begin
     'remboursements', (select coalesce(sum(c.rembourse_montant), 0) from public.commandes_billets c where c.evenement = bil_rapport.evenement)
   );
 end; $$;
+--ms comment : Takes back every right from everybody: bil_rapport()
 revoke all on function public.bil_rapport(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_rapport()
 grant execute on function public.bil_rapport(text, uuid, uuid) to anon, authenticated;
 
 -- ═══ LA PORTE ═══ La liste, pour scanner sans reseau, et le scan lui-meme.
 -- La cle de scan est la seule preuve demandee au portier. `depuis` : ne
 -- rendre que ce qui a change, pour que les portes restent d'accord entre
 -- elles sans tout recharger. Le portier voit des noms, jamais de courriel.
+--ms comment : Function: list of tickets kept by the door phone; evenement = event concerned, cle = key, depuis = start of the period
 create or replace function public.bil_liste_scan(evenement uuid, cle text, depuis timestamptz default null)
 returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -1559,17 +1914,23 @@ language sql stable security definer set search_path = '' as $$
     from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur
    where e.id = bil_liste_scan.evenement and e.cle_scan = cle;
 $$;
+--ms comment : Takes back every right from everybody: bil_liste_scan()
 revoke all on function public.bil_liste_scan(uuid, text, timestamptz) from public;
+--ms comment : Gives the right to call to visitors and members: bil_liste_scan()
 grant execute on function public.bil_liste_scan(uuid, text, timestamptz) to anon, authenticated;
 
 -- Rend « entre », « deja », « annule » ou « inconnu ». `quand` est l'heure
 -- du scan sur le telephone : un scan fait hors reseau garde son heure vraie.
+--ms comment : Function: checks a ticket at the door and marks it as used; evenement = event concerned, cle = key, code = code, portier = name of the person at the door, quand = date and time
 create or replace function public.bil_scanner(evenement uuid, cle text, code text, portier text, quand timestamptz default null)
 returns table (resultat text, type text, nom text, scanne timestamptz, par text, genre text)
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : ticket being handled
   b record;
+  --ms comment : time used for the scan
   h timestamptz := least(now(), coalesce(quand, now()));
+  --ms comment : person at the door
   qui text := nullif(left(trim(coalesce(portier, '')), 60), '');
 begin
   if not exists (select 1 from public.evenements_billetterie e where e.id = bil_scanner.evenement and e.cle_scan = cle) then
@@ -1595,7 +1956,9 @@ begin
   insert into public.journal_porte (evenement, code, action, quand, portier) values (bil_scanner.evenement, b.code, 'entre', h, qui);
   return query select 'entre'::text, b.tnom, b.cnom, h, qui, b.tgenre;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_scanner()
 revoke all on function public.bil_scanner(uuid, text, text, text, timestamptz) from public;
+--ms comment : Gives the right to call to visitors and members: bil_scanner()
 grant execute on function public.bil_scanner(uuid, text, text, text, timestamptz) to anon, authenticated;
 
 -- Annuler une entree : un scan par erreur, une personne qui ressort et
@@ -1603,6 +1966,7 @@ grant execute on function public.bil_scanner(uuid, text, text, text, timestamptz
 -- `entree` : l'heure de l'entree que la porte annule. Donnee, seule cette
 -- entree-la s'efface : une porte hors reseau qui annule son propre scan ne
 -- doit pas effacer celui qu'une autre porte a fait entre-temps.
+--ms comment : Function: takes back an entry scanned by mistake; evenement = event concerned, cle = key, code = code, portier = name of the person at the door, quand = date and time, entree = true for the first page of a visit
 create or replace function public.bil_annuler_entree(evenement uuid, cle text, code text, portier text, quand timestamptz default null, entree timestamptz default null)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -1619,19 +1983,26 @@ begin
           least(now(), coalesce(bil_annuler_entree.quand, now())), nullif(left(trim(coalesce(bil_annuler_entree.portier, '')), 60), ''));
   return true;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_annuler_entree()
 revoke all on function public.bil_annuler_entree(uuid, text, text, text, timestamptz, timestamptz) from public;
+--ms comment : Gives the right to call to visitors and members: bil_annuler_entree()
 grant execute on function public.bil_annuler_entree(uuid, text, text, text, timestamptz, timestamptz) to anon, authenticated;
 
 -- ═══ VENDRE A LA PORTE ═══ Comptant ou au terminal de l'organisateur :
 -- l'argent ne passe pas par SONAA, aucune commission. Les billets naissent
 -- deja entres. Seulement si l'organisateur a ouvert la vente a la porte.
+--ms comment : Function: sells a ticket for cash at the door; evenement = event concerned, cle = key, type = ticket type concerned, quantite = number of tickets, nom = name, portier = name of the person at the door
 create or replace function public.bil_vente_porte(evenement uuid, cle text, type uuid, quantite integer, nom text, portier text)
 returns table (montant integer, billets integer)
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev record;
+  --ms comment : ticket type of the line
   tb record;
+  --ms comment : order being handled
   c public.commandes_billets;
+  --ms comment : person at the door
   qui text := nullif(left(trim(coalesce(portier, '')), 60), '');
 begin
   select e.id into ev from public.evenements_billetterie e
@@ -1658,7 +2029,9 @@ begin
   insert into public.journal_porte (evenement, code, action, quand, portier) values (ev.id, null, 'vente', now(), qui);
   return query select c.montant, quantite * tb.places;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_vente_porte()
 revoke all on function public.bil_vente_porte(uuid, text, uuid, integer, text, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_vente_porte()
 grant execute on function public.bil_vente_porte(uuid, text, uuid, integer, text, text) to anon, authenticated;
 
 -- ═══ PAYER PAR CARTE A LA PORTE ═══ Sans terminal : la porte compose la
@@ -1666,14 +2039,20 @@ grant execute on function public.bil_vente_porte(uuid, text, uuid, integer, text
 -- chez Stripe, sur le compte de l'organisateur (commission habituelle).
 -- Les places sont tenues trente-cinq minutes ; les billets naissent deja
 -- entres au paiement.
+--ms comment : Function: opens a card sale at the door; evenement = event concerned, cle = key, type = ticket type concerned, quantite = number of tickets, nom = name, portier = name of the person at the door
 create or replace function public.bil_vente_porte_carte(evenement uuid, cle text, type uuid, quantite integer, nom text, portier text)
 returns table (id uuid, montant integer, commission integer, stripe_compte text, titre text, lignes jsonb)
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev record;
+  --ms comment : ticket type of the line
   tb record;
+  --ms comment : price of one ticket, worked out
   u record;
+  --ms comment : id of the new order
   cid uuid;
+  --ms comment : person at the door
   qui text := nullif(left(trim(coalesce(portier, '')), 60), '');
 begin
   select e.id, e.titre, e.frais_acheteur, o.stripe_compte into ev from public.evenements_billetterie e join public.organisateurs o on o.membre = e.organisateur
@@ -1703,10 +2082,13 @@ begin
   insert into public.journal_porte (evenement, code, action, quand, portier) values (ev.id, null, 'vente', now(), qui);
   return query select c.id, c.montant, c.commission, ev.stripe_compte, ev.titre, c.lignes from public.commandes_billets c where c.id = cid;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_vente_porte_carte()
 revoke all on function public.bil_vente_porte_carte(uuid, text, uuid, integer, text, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_vente_porte_carte()
 grant execute on function public.bil_vente_porte_carte(uuid, text, uuid, integer, text, text) to anon, authenticated;
 
 -- Ou en est une vente par carte, pour la porte qui attend.
+--ms comment : Function: says if a card sale at the door is paid; evenement = event concerned, cle = key, commande = order concerned
 create or replace function public.bil_etat_vente_porte(evenement uuid, cle text, commande uuid)
 returns table (statut text, montant integer, stripe_session text, stripe_compte text, billets integer)
 language sql stable security definer set search_path = '' as $$
@@ -1718,14 +2100,18 @@ language sql stable security definer set search_path = '' as $$
     join public.organisateurs o on o.membre = e.organisateur
    where c.id = bil_etat_vente_porte.commande and c.evenement = bil_etat_vente_porte.evenement and e.cle_scan = cle and c.source = 'porte';
 $$;
+--ms comment : Takes back every right from everybody: bil_etat_vente_porte()
 revoke all on function public.bil_etat_vente_porte(uuid, text, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_etat_vente_porte()
 grant execute on function public.bil_etat_vente_porte(uuid, text, uuid) to anon, authenticated;
 
 -- Ce qu'il faut pour ouvrir le paiement d'une vente a la porte, depuis le
 -- telephone de l'acheteur. Le code de la commande est dans le code QR que
 -- la porte montre : qui l'a ne peut que payer.
+--ms comment : Function: order waiting for its payment; secret = password of our own server, commande = order concerned
 create or replace function public.bil_commande_a_payer(secret text, commande uuid)
 returns table (id uuid, evenement uuid, statut text, montant integer, commission integer, stripe_compte text, stripe_session text,
+               --ms comment : title
                titre text, lignes jsonb)
 language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -1739,21 +2125,29 @@ begin
     join public.organisateurs o on o.membre = e.organisateur
    where c.id = bil_commande_a_payer.commande and c.source = 'porte';
 end; $$;
+--ms comment : Takes back every right from everybody: bil_commande_a_payer()
 revoke all on function public.bil_commande_a_payer(text, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_commande_a_payer()
 grant execute on function public.bil_commande_a_payer(text, uuid) to anon, authenticated;
 
 -- ═══ UNE COMMANDE AJOUTEE A LA MAIN ═══ Des billets vendus ailleurs
 -- (virement, comptant avant la soiree, un partenaire) : l'organisateur les
 -- ajoute, avec le montant qu'il a recu ou rien. Ni Stripe ni commission ;
 -- les places comptent comme les autres. Pas de don.
+--ms comment : Function: adds an order by hand; secret = password of our own server, membre = account of the organiser, evenement = event concerned, type = ticket type concerned, quantite = number of tickets, nom = name, courriel = email address, montant = amount, in cents, langue = language
 create or replace function public.bil_commande_manuelle(secret text, membre uuid, evenement uuid, type uuid, quantite integer, nom text,
+                                                         --ms comment : email address
                                                          courriel text, montant integer, langue text)
 returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev record;
+  --ms comment : ticket type of the line
   tb record;
+  --ms comment : order being handled
   c public.commandes_billets;
+  --ms comment : id of the row created
   m integer := greatest(0, least(5000000, coalesce(bil_commande_manuelle.montant, 0)));
 begin
   perform public.bil_garde(secret);
@@ -1784,13 +2178,16 @@ begin
     'billets', coalesce((select jsonb_agg(jsonb_build_object('code', b.code, 'type', tb.nom) order by b.cree, b.code)
                            from public.billets b where b.commande = c.id), '[]'::jsonb));
 end; $$;
+--ms comment : Takes back every right from everybody: bil_commande_manuelle()
 revoke all on function public.bil_commande_manuelle(text, uuid, uuid, uuid, integer, text, text, integer, text) from public;
+--ms comment : Gives the right to call to visitors and members: bil_commande_manuelle()
 grant execute on function public.bil_commande_manuelle(text, uuid, uuid, uuid, integer, text, text, integer, text) to anon, authenticated;
 
 -- ═══ LES PANIERS ABANDONNES ═══ Une commande en ligne commencee puis
 -- laissee (le paiement n'a pas abouti) par quelqu'un qui n'a rien achete
 -- depuis pour cette soiree. La plus recente par courriel. L'organisateur
 -- peut relancer chaque personne une fois.
+--ms comment : Function: carts left without paying; secret = password of our own server, membre = account of the organiser, evenement = event concerned
 create or replace function public.bil_paniers(secret text, membre uuid, evenement uuid)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
@@ -1809,9 +2206,12 @@ begin
                         where z.evenement = c.evenement and z.courriel = c.courriel and z.cree > c.cree and z.statut in ('ouverte', 'expiree'))
   ), '[]'::jsonb);
 end; $$;
+--ms comment : Takes back every right from everybody: bil_paniers()
 revoke all on function public.bil_paniers(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_paniers()
 grant execute on function public.bil_paniers(text, uuid, uuid) to anon, authenticated;
 
+--ms comment : Function: cart to remind by email; secret = password of our own server, membre = account of the organiser, commande = order concerned
 create or replace function public.bil_relancer(secret text, membre uuid, commande uuid)
 returns table (courriel text, nom text, langue text, titre text, evenement uuid, organisateur text, repondre text)
 language plpgsql security definer set search_path = '' as $$
@@ -1828,16 +2228,20 @@ begin
                       where y.evenement = c.evenement and y.courriel = c.courriel and y.statut in ('payee', 'remboursee'))
   returning c.courriel, c.nom, c.langue, e.titre, e.id, o.nom, o.courriel;
 end; $$;
+--ms comment : Takes back every right from everybody: bil_relancer()
 revoke all on function public.bil_relancer(text, uuid, uuid) from public;
+--ms comment : Gives the right to call to visitors and members: bil_relancer()
 grant execute on function public.bil_relancer(text, uuid, uuid) to anon, authenticated;
 
 -- ═══ REPORTER LA SOIREE ═══ Une nouvelle date : les billets restent
 -- valides, le rappel de la veille repartira, et la passerelle ecrit a
 -- chaque detenteur. Trois reports par jour au plus.
+--ms comment : Function: moves an event to another date; secret = password of our own server, membre = account of the organiser, evenement = event concerned, debut = start date and time
 create or replace function public.bil_reporter(secret text, membre uuid, evenement uuid, debut timestamptz)
 returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being handled
   ev record;
 begin
   perform public.bil_garde(secret);
@@ -1868,5 +2272,7 @@ begin
                  and coalesce(b.courriel_detenteur, c.courriel) is not null
                group by 1) x), '[]'::jsonb));
 end; $$;
+--ms comment : Takes back every right from everybody: bil_reporter()
 revoke all on function public.bil_reporter(text, uuid, uuid, timestamptz) from public;
+--ms comment : Gives the right to call to visitors and members: bil_reporter()
 grant execute on function public.bil_reporter(text, uuid, uuid, timestamptz) to anon, authenticated;

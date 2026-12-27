@@ -34,11 +34,16 @@
 -- rien en silence. Un script qui rend « tout va bien » sans avoir rien fait est
 -- le premier motif d'ECHECS-SILENCIEUX.md.
 
+--ms comment : Block run once
 do $$
 declare
+  --ms comment : addresses concerned
   courriels text[] := array['mauditemachine@gmail.com', 'massivemedias@gmail.com'];
+  --ms comment : order being handled
   c text;
+  --ms comment : row or account concerned
   cible uuid;
+  --ms comment : what is missing
   manquants text[] := '{}';
 begin
   foreach c in array courriels loop
@@ -70,6 +75,7 @@ $$;
 -- `moderateur` à vrai. Deux lignes pour une même adresse = dédoublement, et
 -- c'est la section 3 qui s'applique.
 
+--ms comment : Lists the moderators
 select u.email,
        u.id,
        u.email_confirmed_at is not null as email_verifie,
@@ -83,6 +89,7 @@ where lower(u.email) in ('massivemedias@gmail.com', 'mauditemachine@gmail.com')
 order by u.email, u.created_at;
 
 -- Le compte des lignes par adresse, en une valeur qu'on ne peut pas mal lire.
+--ms comment : Finds people who have two accounts
 select lower(email) as courriel, count(*) as comptes
 from auth.users
 where lower(email) in ('massivemedias@gmail.com', 'mauditemachine@gmail.com')
@@ -109,6 +116,7 @@ having count(*) > 1;
 -- yeux ouverts, en ayant lu la requête de la section 2.
 
 /*
+--ms comment : Start: all or nothing
 begin;
 
 -- \set garde  '00000000-0000-0000-0000-000000000000'   -- le plus ANCIEN
@@ -117,38 +125,53 @@ begin;
 -- Les contributions changent de main. `on conflict do nothing` partout : si la
 -- personne a voté depuis les deux comptes, un seul vote survit, et c'est la
 -- seule issue possible pour une contrainte d'unicité.
+--ms comment : Moves the rows of the double account to the one we keep
 update public.proposals      set author_id  = :'garde' where author_id  = :'doublon';
+--ms comment : Moves the rows of the double account to the one we keep
 update public.comments       set author_id  = :'garde' where author_id  = :'doublon';
+--ms comment : Moves the rows of the double account to the one we keep
 update public.votes          set voter_id   = :'garde' where voter_id   = :'doublon'
   and not exists (select 1 from public.votes v2
                   where v2.proposal_id = votes.proposal_id and v2.voter_id = :'garde');
+--ms comment : Deletes what is left of the double account
 delete from public.votes where voter_id = :'doublon';
+--ms comment : Moves the rows of the double account to the one we keep
 update public.track_votes    set user_id    = :'garde' where user_id    = :'doublon'
   and not exists (select 1 from public.track_votes t2
                   where t2.genre_id = track_votes.genre_id
                     and t2.video_id = track_votes.video_id
                     and t2.user_id = :'garde');
+--ms comment : Deletes what is left of the double account
 delete from public.track_votes where user_id = :'doublon';
+--ms comment : Moves the rows of the double account to the one we keep
 update public.comment_votes  set user_id    = :'garde' where user_id    = :'doublon'
   and not exists (select 1 from public.comment_votes c2
                   where c2.comment_id = comment_votes.comment_id and c2.user_id = :'garde');
+--ms comment : Deletes what is left of the double account
 delete from public.comment_votes where user_id = :'doublon';
+--ms comment : Moves the rows of the double account to the one we keep
 update public.comment_reports set reporter_id = :'garde' where reporter_id = :'doublon'
   and not exists (select 1 from public.comment_reports r2
                   where r2.comment_id = comment_reports.comment_id and r2.reporter_id = :'garde');
+--ms comment : Deletes what is left of the double account
 delete from public.comment_reports where reporter_id = :'doublon';
 
 -- Le profil : on garde celui du compte conservé s'il existe, sinon on rapatrie.
+--ms comment : Keeps the profile of the double account if the other has none
 insert into public.profiles (user_id, ville, pays)
 select :'garde', p.ville, p.pays from public.profiles p where p.user_id = :'doublon'
 on conflict (user_id) do nothing;
+--ms comment : Deletes what is left of the double account
 delete from public.profiles where user_id = :'doublon';
 
+--ms comment : Deletes what is left of the double account
 delete from public.moderators where user_id = :'doublon';
 
 -- Le compte en trop. La cascade emporte ses identités et ses sessions.
+--ms comment : Deletes the double account
 delete from auth.users where id = :'doublon';
 
 -- RELIRE la section 2 AVANT de valider. Si quelque chose surprend : rollback.
+--ms comment : End: saves everything
 commit;
 */

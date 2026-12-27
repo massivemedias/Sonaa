@@ -44,65 +44,87 @@
 -- 1. LES COMPTES LABEL
 -- ═════════════════════════════════════════════════════════════════════════
 
+--ms comment : Table: which account speaks for which label
 create table if not exists public.labels_comptes (
+  --ms comment : account concerned
   user_id uuid not null references auth.users (id) on delete cascade,
   -- Le slug de l'annuaire (#/labels/<slug>), ou celui que le site fabrique
   -- depuis le nom pour un label qui n'y est pas encore.
+  --ms comment : label, by its page name
   label_slug text not null check (label_slug ~ '^[a-z0-9][a-z0-9-]{0,99}$'),
+  --ms comment : name of the label
   label_nom text not null check (char_length(btrim(label_nom)) between 1 and 120),
   -- Fondateur, A&R, directeur artistique : ce que la personne y fait.
+  --ms comment : what the person does at the label
   role text check (role is null or char_length(role) <= 80),
   -- Ce qui permet a Mika de verifier : un courriel au domaine du label, un
   -- lien vers une page ou la personne apparait, une explication.
+  --ms comment : link that proves it
   preuve text not null check (char_length(btrim(preuve)) between 3 and 600),
   -- Les styles que le label ecoute, pour filtrer son radar d'emblee.
+  --ms comment : styles, as text
   styles text[] not null default '{}' check (cardinality(styles) <= 12),
+  --ms comment : state
   statut text not null default 'demande' check (statut in ('demande', 'verifie', 'refuse')),
+  --ms comment : date of creation
   created_at timestamptz not null default now(),
+  --ms comment : date it was checked
   verifie_le timestamptz,
+  --ms comment : what makes a row unique: user_id, label_slug
   primary key (user_id, label_slug)
 );
 
+--ms comment : Note kept in the database about the table labels_comptes
 comment on table public.labels_comptes is
   'Qui represente quel label pour recevoir des demos. Une demande se fait par la personne (statut demande) ; seule la moderation la passe a verifie ou refuse. Lisible par son auteur et la moderation ; la liste publique des labels ouverts passe par labels_ouverts().';
 
+--ms comment : Locks labels_comptes: only the access rules below open it
 alter table public.labels_comptes enable row level security;
+--ms comment : Takes back every right from visitors: labels_comptes
 revoke all on table public.labels_comptes from anon;
 
+--ms comment : Index: finds rows of labels_comptes quickly by label_slug, only some rows
 create index if not exists labels_comptes_slug_idx on public.labels_comptes (label_slug) where statut = 'verifie';
 
+--ms comment : Access rule: who can read in labels_comptes: the member, in their own name
 create policy "label : je lis mes demandes"
   on public.labels_comptes for select
   to authenticated
   using (user_id = (select auth.uid()));
 
+--ms comment : Access rule: who can add in labels_comptes: the member, in their own name
 create policy "label : je demande"
   on public.labels_comptes for insert
   to authenticated
   with check (user_id = (select auth.uid()));
 
+--ms comment : Access rule: who can change in labels_comptes: the member, in their own name
 create policy "label : je modifie ma demande"
   on public.labels_comptes for update
   to authenticated
   using (user_id = (select auth.uid()))
   with check (user_id = (select auth.uid()));
 
+--ms comment : Access rule: who can delete in labels_comptes: the member, in their own name
 create policy "label : je retire ma demande"
   on public.labels_comptes for delete
   to authenticated
   using (user_id = (select auth.uid()));
 
+--ms comment : Access rule: who can read in labels_comptes: moderators
 create policy "label : la moderation lit tout"
   on public.labels_comptes for select
   to authenticated
   using (public.is_moderator());
 
+--ms comment : Access rule: who can change in labels_comptes: moderators
 create policy "label : la moderation statue"
   on public.labels_comptes for update
   to authenticated
   using (public.is_moderator())
   with check (public.is_moderator());
 
+--ms comment : Access rule: who can delete in labels_comptes: moderators
 create policy "label : la moderation supprime"
   on public.labels_comptes for delete
   to authenticated
@@ -114,6 +136,7 @@ create policy "label : la moderation supprime"
 -- PAS EN SECURITY DEFINER, et c'est voulu : current_user doit rester le role
 -- de l'appelant. Par l'API c'est « authenticated » ; depuis la console SQL
 -- de Supabase c'est « postgres », qui doit pouvoir statuer sans jeton.
+--ms comment : Function: stops a member from approving their own label request
 create or replace function public.labels_comptes_garder_statut()
 returns trigger
 language plpgsql
@@ -140,14 +163,18 @@ begin
 end;
 $$;
 
+--ms comment : Takes back every right from everybody: labels_comptes_garder_statut()
 revoke all on function public.labels_comptes_garder_statut() from public;
 
+--ms comment : Removes the old trigger labels_comptes_garder_statut
 drop trigger if exists labels_comptes_garder_statut on public.labels_comptes;
+--ms comment : Trigger: before each insert or update in labels_comptes, stops a member from approving their own label request
 create trigger labels_comptes_garder_statut
   before insert or update on public.labels_comptes
   for each row execute function public.labels_comptes_garder_statut();
 
 -- Les labels pour lesquels je suis verifie.
+--ms comment : Function: labels the signed-in member speaks for
 create or replace function public.mes_labels()
 returns setof text
 language sql
@@ -159,12 +186,15 @@ as $$
   where c.user_id = (select auth.uid()) and c.statut = 'verifie';
 $$;
 
+--ms comment : Takes back every right from everybody: mes_labels()
 revoke all on function public.mes_labels() from public;
+--ms comment : Gives the right to call to members: mes_labels()
 grant execute on function public.mes_labels() to authenticated;
 
 -- LES LABELS QUI RECOIVENT LEURS DEMOS ICI. Public : c'est ce qui permet a
 -- un artiste de viser un label, et a la fiche d'un label de dire qu'il
 -- ecoute. Ni le nom de la personne ni son courriel n'en sortent.
+--ms comment : Function: labels that accept demos here
 create or replace function public.labels_ouverts()
 returns table (label_slug text, label_nom text, styles text[])
 language sql
@@ -178,55 +208,81 @@ as $$
   order by c.label_slug, c.verifie_le;
 $$;
 
+--ms comment : Takes back every right from everybody: labels_ouverts()
 revoke all on function public.labels_ouverts() from public;
+--ms comment : Gives the right to call to visitors and members: labels_ouverts()
 grant execute on function public.labels_ouverts() to anon, authenticated;
 
 -- ═════════════════════════════════════════════════════════════════════════
 -- 2. LES DEMOS
 -- ═════════════════════════════════════════════════════════════════════════
 
+--ms comment : Table: tracks sent to labels
 create table if not exists public.demos (
+  --ms comment : unique number of the row
   id uuid primary key default gen_random_uuid(),
+  --ms comment : account concerned
   user_id uuid not null references auth.users (id) on delete cascade,
+  --ms comment : title
   titre text not null check (char_length(btrim(titre)) between 1 and 120),
   -- Le nom d'artiste sous lequel la demo est envoyee. Recopie a l'envoi :
   -- un label doit lire le nom tel qu'il a ete propose, meme si le profil
   -- change ensuite.
+  --ms comment : artist name
   artiste text not null check (char_length(btrim(artiste)) between 1 and 80),
   -- Un a trois styles de l'atlas, par identifiant de genre.
+  --ms comment : styles, as text
   styles text[] not null check (cardinality(styles) between 1 and 3),
+  --ms comment : tempo
   bpm smallint check (bpm is null or bpm between 40 and 300),
   -- Notation Camelot : 1A a 12A (mineures), 1B a 12B (majeures).
+  --ms comment : musical key
   tonalite text check (tonalite is null or tonalite ~ '^(1[0-2]|[1-9])[AB]$'),
+  --ms comment : description text
   description text check (description is null or char_length(description) <= 1500),
   -- Courriel, lien SoundCloud, Instagram : rendu au label seulement quand il
   -- retient la demo.
+  --ms comment : how to reach the person
   contact text check (contact is null or char_length(contact) <= 300),
   -- Chemin sur R2, dans le dossier du deposant.
+  --ms comment : path of the audio file
   audio_path text not null check (char_length(audio_path) <= 300),
+  --ms comment : length in seconds
   duree_s integer check (duree_s is null or duree_s between 5 and 1800),
+  --ms comment : size of the file in bytes
   taille_o bigint check (taille_o is null or taille_o between 1 and 209715200),
+  --ms comment : waveform, as a short text of levels
   onde text check (onde is null or char_length(onde) <= 4000),
   -- Le debut de l'extrait de 20 secondes, choisi par l'artiste.
+  --ms comment : start of the excerpt, in seconds
   extrait_s integer not null default 0 check (extrait_s >= 0 and extrait_s <= 1800),
+  --ms comment : date of creation
   created_at timestamptz not null default now(),
+  --ms comment : date of the last change
   updated_at timestamptz not null default now()
 );
 
+--ms comment : Note kept in the database about the table demos
 comment on table public.demos is
   'Une demo deposee pour les labels. Lisible en table par son auteur et la moderation seulement ; les labels verifies la lisent par radar_demos(). Le fichier vit sur R2 dans le dossier de l''auteur.';
 
+--ms comment : Locks demos: only the access rules below open it
 alter table public.demos enable row level security;
+--ms comment : Takes back every right from visitors: demos
 revoke all on table public.demos from anon;
 
+--ms comment : Index: finds rows of demos quickly by user_id, created_at desc
 create index if not exists demos_par_auteur_idx on public.demos (user_id, created_at desc);
+--ms comment : Index: finds rows of demos quickly by created_at desc
 create index if not exists demos_recentes_idx on public.demos (created_at desc);
 
+--ms comment : Access rule: who can read in demos: the member, their own rows
 create policy "demo : je lis les miennes"
   on public.demos for select
   to authenticated
   using (user_id = (select auth.uid()));
 
+--ms comment : Access rule: who can add in demos: the member, their own rows
 create policy "demo : je depose la mienne"
   on public.demos for insert
   to authenticated
@@ -235,6 +291,7 @@ create policy "demo : je depose la mienne"
     and audio_path like (select auth.uid())::text || '/%'
   );
 
+--ms comment : Access rule: who can change in demos: the member, their own rows
 create policy "demo : je modifie la mienne"
   on public.demos for update
   to authenticated
@@ -244,21 +301,25 @@ create policy "demo : je modifie la mienne"
     and audio_path like (select auth.uid())::text || '/%'
   );
 
+--ms comment : Access rule: who can delete in demos: the member, their own rows
 create policy "demo : je supprime la mienne"
   on public.demos for delete
   to authenticated
   using (user_id = (select auth.uid()));
 
+--ms comment : Access rule: who can read in demos: moderators
 create policy "demo : la moderation lit tout"
   on public.demos for select
   to authenticated
   using (public.is_moderator());
 
+--ms comment : Access rule: who can delete in demos: moderators
 create policy "demo : la moderation supprime"
   on public.demos for delete
   to authenticated
   using (public.is_moderator());
 
+--ms comment : Function: writes the date of the last change of a demo
 create or replace function public.demos_toucher()
 returns trigger
 language plpgsql
@@ -270,7 +331,9 @@ begin
 end;
 $$;
 
+--ms comment : Removes the old trigger demos_toucher
 drop trigger if exists demos_toucher on public.demos;
+--ms comment : Trigger: before each update in demos, writes the date of the last change of a demo
 create trigger demos_toucher
   before update on public.demos
   for each row execute function public.demos_toucher();
@@ -279,6 +342,7 @@ create trigger demos_toucher
 -- un label lasse par cinquante demos du meme compte cesse d'ouvrir le
 -- radar. Dix demos en ligne par compte, cinq nouvelles par semaine. La
 -- moderation n'y est pas soumise.
+--ms comment : Function: limits how many demos an account can upload
 create or replace function public.demos_limiter()
 returns trigger
 language plpgsql
@@ -286,7 +350,9 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : demos of the account
   n_total integer;
+  --ms comment : demos of the last seven days
   n_semaine integer;
 begin
   if public.is_moderator() then
@@ -305,15 +371,19 @@ begin
 end;
 $$;
 
+--ms comment : Takes back every right from everybody: demos_limiter()
 revoke all on function public.demos_limiter() from public;
 
+--ms comment : Removes the old trigger demos_limiter
 drop trigger if exists demos_limiter on public.demos;
+--ms comment : Trigger: before each insert in demos, limits how many demos an account can upload
 create trigger demos_limiter
   before insert on public.demos
   for each row execute function public.demos_limiter();
 
 -- Est-ce ma demo ? Sans passer par les politiques de `demos`, pour que la
 -- politique de `demo_envois` ne reboucle pas sur elle.
+--ms comment : Function: says if a demo belongs to the signed-in member; p_demo = demo concerned
 create or replace function public.demo_est_a_moi(p_demo uuid)
 returns boolean
 language sql
@@ -324,48 +394,65 @@ as $$
   select exists (select 1 from public.demos d where d.id = p_demo and d.user_id = (select auth.uid()));
 $$;
 
+--ms comment : Takes back every right from everybody: demo_est_a_moi()
 revoke all on function public.demo_est_a_moi(uuid) from public;
+--ms comment : Gives the right to call to members: demo_est_a_moi()
 grant execute on function public.demo_est_a_moi(uuid) to authenticated;
 
 -- ═════════════════════════════════════════════════════════════════════════
 -- 3. LES ENVOIS : AU RADAR, OU A UN LABEL
 -- ═════════════════════════════════════════════════════════════════════════
 
+--ms comment : Table: one row per demo sent to one label
 create table if not exists public.demo_envois (
+  --ms comment : unique number of the row
   id uuid primary key default gen_random_uuid(),
+  --ms comment : demo concerned
   demo_id uuid not null references public.demos (id) on delete cascade,
   -- NULL : le radar, que tous les labels verifies ecoutent. Sinon, le slug
   -- d'un label ouvert : lui seul la recoit.
+  --ms comment : label, by its page name
   label_slug text check (label_slug is null or label_slug ~ '^[a-z0-9][a-z0-9-]{0,99}$'),
   -- Un mot pour ce label-la.
+  --ms comment : message
   message text check (message is null or char_length(message) <= 600),
+  --ms comment : date of creation
   created_at timestamptz not null default now(),
+  --ms comment : rule: no two rows with the same values here
   unique nulls not distinct (demo_id, label_slug)
 );
 
+--ms comment : Note kept in the database about the table demo_envois
 comment on table public.demo_envois is
   'A qui une demo est envoyee : au radar (label_slug NULL) ou a un label ouvert. Une ligne par destination.';
 
+--ms comment : Locks demo_envois: only the access rules below open it
 alter table public.demo_envois enable row level security;
+--ms comment : Takes back every right from visitors: demo_envois
 revoke all on table public.demo_envois from anon;
 
+--ms comment : Index: finds rows of demo_envois quickly by label_slug, created_at desc
 create index if not exists demo_envois_label_idx on public.demo_envois (label_slug, created_at desc);
 
+--ms comment : Access rule: who can read in demo_envois: the member, their own rows
 create policy "envoi : je lis les miens"
   on public.demo_envois for select
   to authenticated
   using (public.demo_est_a_moi(demo_id));
 
+--ms comment : Access rule: who can add in demo_envois: the member, their own rows
 create policy "envoi : j'envoie la mienne"
   on public.demo_envois for insert
   to authenticated
   with check (public.demo_est_a_moi(demo_id));
 
+--ms comment : Access rule: who can delete in demo_envois: the member, their own rows
 create policy "envoi : je retire le mien"
   on public.demo_envois for delete
   to authenticated
   using (public.demo_est_a_moi(demo_id));
 
+--ms comment : Access rule: who can read in demo_envois: moderators
 create policy "envoi : la moderation lit tout"
   on public.demo_envois for select
   to authenticated
@@ -374,6 +461,7 @@ create policy "envoi : la moderation lit tout"
 -- UN ENVOI PRIVE NE VISE QU'UN LABEL QUI ECOUTE. Envoyer a un label qui n'a
 -- personne ici, c'est envoyer dans le vide en croyant avoir ete entendu.
 -- Vingt envois prives par mois et par compte.
+--ms comment : Function: checks a sending: the label is open and the limit is not reached
 create or replace function public.demo_envois_verifier()
 returns trigger
 language plpgsql
@@ -381,6 +469,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : sendings of the last month
   n_mois integer;
 begin
   if new.label_slug is null then
@@ -401,9 +490,12 @@ begin
 end;
 $$;
 
+--ms comment : Takes back every right from everybody: demo_envois_verifier()
 revoke all on function public.demo_envois_verifier() from public;
 
+--ms comment : Removes the old trigger demo_envois_verifier
 drop trigger if exists demo_envois_verifier on public.demo_envois;
+--ms comment : Trigger: before each insert in demo_envois, checks a sending: the label is open and the limit is not reached
 create trigger demo_envois_verifier
   before insert on public.demo_envois
   for each row execute function public.demo_envois_verifier();
@@ -419,23 +511,36 @@ create trigger demo_envois_verifier
 --            contact de l'artiste.
 --   passe  : le label ne la prend pas.
 --   signe  : le label la signe.
+--ms comment : Table: answer of a label to a demo
 create table if not exists public.demo_decisions (
+  --ms comment : demo concerned
   demo_id uuid not null references public.demos (id) on delete cascade,
+  --ms comment : label, by its page name
   label_slug text not null check (label_slug ~ '^[a-z0-9][a-z0-9-]{0,99}$'),
+  --ms comment : answer: kept, refused or none
   decision text not null check (decision in ('ecoute', 'retenu', 'passe', 'signe')),
+  --ms comment : message
   message text check (message is null or char_length(message) <= 1000),
+  --ms comment : who did it
   par uuid references auth.users (id) on delete set null,
+  --ms comment : date of creation
   created_at timestamptz not null default now(),
+  --ms comment : date of the last change
   updated_at timestamptz not null default now(),
+  --ms comment : what makes a row unique: demo_id, label_slug
   primary key (demo_id, label_slug)
 );
 
+--ms comment : Note kept in the database about the table demo_decisions
 comment on table public.demo_decisions is
   'Ce qu''un label a fait d''une demo. Aucune ecriture directe : decider_demo() verifie le label. L''artiste lit celles de ses demos par suivi_de_mes_demos().';
 
+--ms comment : Locks demo_decisions: only the access rules below open it
 alter table public.demo_decisions enable row level security;
+--ms comment : Takes back every right from visitors: demo_decisions
 revoke all on table public.demo_decisions from anon;
 
+--ms comment : Access rule: who can read in demo_decisions: moderators
 create policy "decision : la moderation lit tout"
   on public.demo_decisions for select
   to authenticated
@@ -444,24 +549,42 @@ create policy "decision : la moderation lit tout"
 -- LE RADAR D'UN LABEL. Les demos au radar et celles qui lui sont envoyees,
 -- avec sa propre decision. Le contact ne sort que pour une demo retenue ou
 -- signee. Rend zero ligne a qui n'est pas verifie pour ce label.
+--ms comment : Function: demos a label can listen to; p_label = label concerned
 create or replace function public.radar_demos(p_label text)
 returns table (
+  --ms comment : unique number of the row
   id uuid,
+  --ms comment : title
   titre text,
+  --ms comment : artist name
   artiste text,
+  --ms comment : styles, as text
   styles text[],
+  --ms comment : tempo
   bpm smallint,
+  --ms comment : musical key
   tonalite text,
+  --ms comment : description text
   description text,
+  --ms comment : path of the audio file
   audio_path text,
+  --ms comment : length in seconds
   duree_s integer,
+  --ms comment : waveform, as a short text of levels
   onde text,
+  --ms comment : start of the excerpt, in seconds
   extrait_s integer,
+  --ms comment : date of creation
   created_at timestamptz,
+  --ms comment : true when only the chosen labels hear it
   prive boolean,
+  --ms comment : message of the artist
   message_artiste text,
+  --ms comment : answer: kept, refused or none
   decision text,
+  --ms comment : message of the label
   decision_message text,
+  --ms comment : how to reach the person
   contact text
 )
 language sql
@@ -492,11 +615,14 @@ as $$
   limit 500;
 $$;
 
+--ms comment : Takes back every right from everybody: radar_demos()
 revoke all on function public.radar_demos(text) from public;
+--ms comment : Gives the right to call to members: radar_demos()
 grant execute on function public.radar_demos(text) to authenticated;
 
 -- DECIDER. Rend le contact de l'artiste quand la demo est retenue ou
 -- signee, sinon NULL. « ecoute » n'efface jamais une decision prise.
+--ms comment : Function: saves the answer of a label to a demo; p_demo = demo concerned, p_label = label concerned, p_decision = answer of the label, p_message = message of the label
 create or replace function public.decider_demo(p_demo uuid, p_label text, p_decision text, p_message text default null)
 returns text
 language plpgsql
@@ -504,6 +630,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : contact of the artist, given when the demo is kept
   v_contact text;
 begin
   if not exists (
@@ -546,12 +673,15 @@ begin
 end;
 $$;
 
+--ms comment : Takes back every right from everybody: decider_demo()
 revoke all on function public.decider_demo(uuid, text, text, text) from public;
+--ms comment : Gives the right to call to members: decider_demo()
 grant execute on function public.decider_demo(uuid, text, text, text) to authenticated;
 
 -- LE SUIVI DE L'ARTISTE : quel label a ecoute, retenu, passe ou signe
 -- chacune de ses demos, avec son mot. Le nom du label, pas celui de la
 -- personne qui l'a ecoutee.
+--ms comment : Function: where each of my demos stands
 create or replace function public.suivi_de_mes_demos()
 returns table (demo_id uuid, label_slug text, label_nom text, decision text, message text, updated_at timestamptz)
 language sql
@@ -575,24 +705,37 @@ as $$
   order by x.updated_at desc;
 $$;
 
+--ms comment : Takes back every right from everybody: suivi_de_mes_demos()
 revoke all on function public.suivi_de_mes_demos() from public;
+--ms comment : Gives the right to call to members: suivi_de_mes_demos()
 grant execute on function public.suivi_de_mes_demos() to authenticated;
 
 -- ═════════════════════════════════════════════════════════════════════════
 -- 5. L'ADMINISTRATION
 -- ═════════════════════════════════════════════════════════════════════════
 
+--ms comment : Function: label requests, for the admin page
 create or replace function public.admin_labels_comptes()
 returns table (
+  --ms comment : account concerned
   user_id uuid,
+  --ms comment : email address
   courriel text,
+  --ms comment : label, by its page name
   label_slug text,
+  --ms comment : name of the label
   label_nom text,
+  --ms comment : what the person does at the label
   role text,
+  --ms comment : link that proves it
   preuve text,
+  --ms comment : styles, as text
   styles text[],
+  --ms comment : state
   statut text,
+  --ms comment : date of creation
   created_at timestamptz,
+  --ms comment : date it was checked
   verifie_le timestamptz
 )
 language sql
@@ -607,23 +750,37 @@ as $$
   order by (c.statut = 'demande') desc, c.created_at desc;
 $$;
 
+--ms comment : Note kept in the database about the function admin_labels_comptes
 comment on function public.admin_labels_comptes() is
   'Les demandes de compte label avec le courriel du demandeur, moderateurs seulement. Rend zero ligne a tout autre appelant.';
 
+--ms comment : Takes back every right from everybody: admin_labels_comptes()
 revoke all on function public.admin_labels_comptes() from public;
+--ms comment : Gives the right to call to members: admin_labels_comptes()
 grant execute on function public.admin_labels_comptes() to authenticated;
 
+--ms comment : Function: demos, for the admin page
 create or replace function public.admin_demos()
 returns table (
+  --ms comment : unique number of the row
   id uuid,
+  --ms comment : title
   titre text,
+  --ms comment : artist name
   artiste text,
+  --ms comment : styles, as text
   styles text[],
+  --ms comment : path of the audio file
   audio_path text,
+  --ms comment : date of creation
   created_at timestamptz,
+  --ms comment : email address
   courriel text,
+  --ms comment : number of sendings
   n_envois bigint,
+  --ms comment : true when every label can hear it
   au_radar boolean,
+  --ms comment : times it was kept
   n_retenues bigint
 )
 language sql
@@ -642,10 +799,13 @@ as $$
   order by d.created_at desc;
 $$;
 
+--ms comment : Note kept in the database about the function admin_demos
 comment on function public.admin_demos() is
   'Toutes les demos avec leur auteur, moderateurs seulement. Rend zero ligne a tout autre appelant.';
 
+--ms comment : Takes back every right from everybody: admin_demos()
 revoke all on function public.admin_demos() from public;
+--ms comment : Gives the right to call to members: admin_demos()
 grant execute on function public.admin_demos() to authenticated;
 
 -- ═════════════════════════════════════════════════════════════════════════
@@ -654,6 +814,7 @@ grant execute on function public.admin_demos() to authenticated;
 
 -- Une demande de compte label attend sa verification : Mika doit le savoir
 -- sans ouvrir l'administration chaque jour.
+--ms comment : Function: warns the owner of a label request
 create or replace function public.notifier_demande_label()
 returns trigger
 language plpgsql
@@ -661,6 +822,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : email address
   courriel text;
 begin
   select u.email into courriel from auth.users u where u.id = new.user_id;
@@ -678,13 +840,17 @@ begin
 end;
 $$;
 
+--ms comment : Takes back every right from everybody: notifier_demande_label()
 revoke all on function public.notifier_demande_label() from public;
 
+--ms comment : Removes the old trigger notifier_demande_label
 drop trigger if exists notifier_demande_label on public.labels_comptes;
+--ms comment : Trigger: after each insert in labels_comptes, warns the owner of a label request
 create trigger notifier_demande_label
   after insert on public.labels_comptes
   for each row execute function public.notifier_demande_label();
 
+--ms comment : Function: warns the owner of a new demo
 create or replace function public.notifier_demo()
 returns trigger
 language plpgsql
@@ -692,6 +858,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  --ms comment : email address
   courriel text;
 begin
   select u.email into courriel from auth.users u where u.id = new.user_id;
@@ -709,9 +876,12 @@ begin
 end;
 $$;
 
+--ms comment : Takes back every right from everybody: notifier_demo()
 revoke all on function public.notifier_demo() from public;
 
+--ms comment : Removes the old trigger notifier_demo
 drop trigger if exists notifier_demo on public.demos;
+--ms comment : Trigger: after each insert in demos, warns the owner of a new demo
 create trigger notifier_demo
   after insert on public.demos
   for each row execute function public.notifier_demo();

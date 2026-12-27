@@ -2,10 +2,12 @@
 -- Appliquee le 7 septembre 2026 par l'outil Supabase de Claude Code.
 -- Le bareme depend du jeu : un facteur et des temps de reference par jeu.
 
+--ms comment : New column of isoku_scores: game played
 alter table public.isoku_scores
   add column if not exists mode text not null default 'sudoku'
   check (mode in ('sudoku','tours','cube'));
 
+--ms comment : Function: law of the Isoku points; mode = game played, difficulte = difficulty level, secondes = time in seconds, erreurs = number of mistakes, indices = hints used
 create or replace function public.isoku_calculer_points(mode text, difficulte text, secondes integer, erreurs integer, indices integer)
 returns integer language sql immutable as $$
   select round(
@@ -22,6 +24,7 @@ returns integer language sql immutable as $$
   )::integer
 $$;
 
+--ms comment : Function: computes the points on the server before saving a score
 create or replace function public.isoku_avant_insertion()
 returns trigger language plpgsql as $$
 begin
@@ -31,9 +34,12 @@ begin
   return new;
 end $$;
 
+--ms comment : Removes the old function isoku_calculer_points
 drop function if exists public.isoku_calculer_points(text, integer, integer, integer);
 
+--ms comment : Removes the old view isoku_meilleurs_temps
 drop view if exists public.isoku_meilleurs_temps;
+--ms comment : View: best times of the Isoku games
 create view public.isoku_meilleurs_temps with (security_invoker = true) as
   select distinct on (s.mode, s.difficulte, s.user_id)
          s.mode, s.difficulte, p.pseudo, s.user_id, s.secondes, s.erreurs, s.indices, s.points, s.created_at
@@ -41,4 +47,5 @@ create view public.isoku_meilleurs_temps with (security_invoker = true) as
   join public.isoku_players p on p.user_id = s.user_id
   order by s.mode, s.difficulte, s.user_id, s.secondes asc;
 
+--ms comment : Gives the right to select to visitors and members: isoku_meilleurs_temps
 grant select on public.isoku_meilleurs_temps to anon, authenticated;

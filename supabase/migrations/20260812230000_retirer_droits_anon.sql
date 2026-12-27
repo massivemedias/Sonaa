@@ -28,12 +28,15 @@
 -- Ce que cela NE change pas : un anonyme n'a jamais eu de profil à lire, et il
 -- ne peut pas s'en créer un, puisqu'un profil pend à un compte.
 
+--ms comment : Takes back every right from visitors: profiles
 revoke all on table public.profiles from anon;
 
+--ms comment : Note kept in the database about the table profiles
 comment on table public.profiles is
   'Localisation FACULTATIVE, declaree par la personne elle-meme. Ville et pays seulement, jamais de coordonnees ni d''adresse. Lisible et modifiable par son seul proprietaire : meme les moderateurs n''ont pas acces aux lignes, seulement a des agregats seuillees (voir stats_villes). Le role anonyme n''a AUCUN droit de table dessus, en plus de la securite au niveau des lignes.';
 
 -- Contrôle : doit rendre zéro. À lire avant de considérer la migration faite.
+--ms comment : Check: must give 0
 select count(*) as droits_anon_restants
 from information_schema.role_table_grants
 where grantee = 'anon' and table_schema = 'public' and table_name = 'profiles';

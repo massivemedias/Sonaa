@@ -19,19 +19,26 @@
 
 -- Le sel casse la correspondance « je connais un author_id, donc je
 -- reconnais son tag ». Il vit dans le schéma privé, jamais exposé.
+--ms comment : Private drawer that the site cannot read: private
 create schema if not exists private;
+--ms comment : Takes back every right from visitors and members: schema private
 revoke all on schema private from anon, authenticated;
 
+--ms comment : Table: secret salt mixed into the anonymous author tags
 create table if not exists private.tag_salt (
+  --ms comment : unique number of the row
   id boolean primary key default true check (id),
+  --ms comment : random text nobody can guess
   salt text not null default encode(extensions.gen_random_bytes(32), 'hex')
 );
+--ms comment : Makes the secret salt once
 insert into private.tag_salt (id) values (true) on conflict (id) do nothing;
 
 -- Tag court, stable, non réversible : huit caractères hexadécimaux tirés
 -- d'un SHA-256 salé. Stable pour une même personne, donc l'interface peut
 -- écrire « proposé par a3f9c1d0 » et regrouper ses propositions, sans que
 -- personne ne remonte au compte.
+--ms comment : Function: turns an account into a short anonymous tag; uid = account to look at
 create or replace function public.author_tag(uid uuid)
 returns text
 language sql
@@ -48,10 +55,13 @@ as $$
   );
 $$;
 
+--ms comment : Note kept in the database about the function author_tag
 comment on function public.author_tag(uuid) is
   'Pseudonyme court, stable et non reversible, derive de l''UUID auteur avec un sel prive. Ne revele ni l''email ni l''UUID.';
 
+--ms comment : Takes back every right from everybody: author_tag()
 revoke all on function public.author_tag(uuid) from public;
+--ms comment : Gives the right to call to visitors and members: author_tag()
 grant execute on function public.author_tag(uuid) to anon, authenticated;
 
 -- ------------------------------------------------------- la vue publique
@@ -60,6 +70,7 @@ grant execute on function public.author_tag(uuid) to anon, authenticated;
 -- sous-jacente, elle ne l'esquive pas. Sans cette option, une vue s'exécute
 -- avec les droits de son propriétaire et contournerait silencieusement les
 -- politiques de 0003 — c'est le piège classique des vues sur table protégée.
+--ms comment : View: proposals as everybody sees them, without the account
 create or replace view public.proposals_public
 with (security_invoker = on)
 as
@@ -78,6 +89,7 @@ as
     (p.author_id = (select auth.uid())) as is_own
   from public.proposals p;
 
+--ms comment : Note kept in the database about the view proposals_public
 comment on view public.proposals_public is
   'Lecture publique des propositions SANS author_id : un tag pseudonyme le remplace. security_invoker : la RLS de proposals s''applique normalement.';
 
@@ -85,5 +97,7 @@ comment on view public.proposals_public is
 -- Les connectés gardent la table : ils en ont besoin pour leurs propres
 -- lignes et pour la modération, et un UUID d'auteur ne leur apprend rien
 -- de plus qu'un tag.
+--ms comment : Takes back the right to select from visitors: proposals
 revoke select on public.proposals from anon;
+--ms comment : Gives the right to select to visitors and members: proposals_public
 grant select on public.proposals_public to anon, authenticated;

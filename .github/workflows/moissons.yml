@@ -19,50 +19,85 @@
 # d'une nuit a l'autre par le cache des actions. Un cache perdu n'est pas une
 # perte : la moisson repart des noms du site et retrouve ce qu'il faut.
 
+#ms comment : Name of this robot in GitHub
 name: Moissons de la nuit
 
+#ms comment : What starts this robot
 on:
+  #ms comment : Runs by itself at these times
   schedule:
+    #ms comment : Time: every day at 6:17 UTC
     - cron: '17 6 * * *'
+  #ms comment : Can also be started by hand in GitHub
   workflow_dispatch:
 
+#ms comment : What this robot may do in GitHub
 permissions:
+  #ms comment : Files of the repository
   contents: write
+  #ms comment : May start another robot
   actions: write
 
+#ms comment : Never two runs at the same time
 concurrency:
+  #ms comment : Name shared by the runs that wait for each other
   group: moissons
+  #ms comment : True: a new run stops the one before; false: it waits
   cancel-in-progress: false
 
+#ms comment : The work to do
 jobs:
+  #ms comment : The job that collects the data
   moissonner:
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Stops after this many minutes
     timeout-minutes: 90
+    #ms comment : Settings and keys given to the scripts
     env:
+      #ms comment : Address of the database
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      #ms comment : Public key of the database
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      #ms comment : Secret key that can write in the database, kept by GitHub
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      #ms comment : Key of the Ticketmaster service
       TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+      #ms comment : Key of the Discogs service
       DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+      #ms comment : Key of the Last.fm service
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+    #ms comment : Steps, one after the other
     steps:
+      #ms comment : Step: gets the code of the site
       - name: Checkout
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/checkout@v4
 
+      #ms comment : Step: installs Node, the tool that runs the scripts
       - name: Node
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/setup-node@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Version of Node
           node-version: 22
+          #ms comment : Keeps the libraries between two runs
           cache: npm
 
+      #ms comment : Step: installs the libraries of the site
       - name: Dependances
+        #ms comment : Command to run
         run: npm ci
 
       # ── Le calendrier ────────────────────────────────────────────────
       # Les vingt villes du calendrier (ADR-118), Tokyo excepte : Ticketmaster
       # n'y vend pas.
+      #ms comment : Step: gets the parties of twenty cities from Ticketmaster
       - name: Ticketmaster (vingt villes)
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run ingerer:ticketmaster -- --toutes
 
       # Eventbrite (405 depuis la fin d'octobre 2026) et Shotgun (controle
@@ -71,51 +106,77 @@ jobs:
 
       # Lepointdevente pilote le Chrome de la machine ; le runner Ubuntu de
       # GitHub en a un.
+      #ms comment : Step: gets the parties of Lepointdevente
       - name: Lepointdevente
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run ingerer:lepointdevente
 
       # Calendriers directs des salles electro de Montreal (Squarespace JSON
       # et WordPress REST : Newspeak, New City Gas, Ausgang Plaza, Bar Le Ritz
       # PDB, Theatre Fairmount). HTTP 200 sans CAPTCHA.
+      #ms comment : Step: gets the parties from the sites of Montreal venues
       - name: Salles de Montreal (Squarespace + WordPress)
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run ingerer:salles-mtl
 
       # ── Les artistes ─────────────────────────────────────────────────
+      #ms comment : Step: gets back the artist file of the night before
       - name: Releve des artistes (cache d'une nuit a l'autre)
+        #ms comment : Ready-made GitHub tool used by this step
         uses: actions/cache@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : File or folder concerned
           path: scripts/donnees/artistes.json
+          #ms comment : Name of the saved copy
           key: artistes-${{ github.run_id }}
+          #ms comment : Older copies accepted if that one is missing
           restore-keys: |
             artistes-
 
+      #ms comment : Step: completes the artists seen in the calendar, the mixtapes and the searches
       - name: Artistes du calendrier, des sets et des recherches manquees
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run moissonner:artistes -- --etape=artistes --combien=300
 
+      #ms comment : Step: makes the short artist list read by the site
       - name: Index des artistes
+        #ms comment : Command to run
         run: npm run deriver:artistes
 
       # LES LABELS (pages /labels/, 1er octobre 2026) : chaque nuit, ceux qui
       # sont apparus dans le corpus, et un vingt-huitieme des autres refait,
       # pour suivre les disques que les collectionneurs ajoutent chez
       # Discogs. Tout refaire d'un coup depasserait les 90 minutes du job.
+      #ms comment : Step: completes a part of the labels
       - name: Labels
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: |
           npm run moissonner:labels -- --tranche
 
       # LES DERNIERES SORTIES DES LABELS (8 octobre 2026) : un septieme des
       # labels chaque nuit, tout est a jour en une semaine. Voir
       # scripts/moissonner-actu-labels.ts.
+      #ms comment : Step: gets the latest releases of the labels
       - name: Dernieres sorties des labels
+        #ms comment : If this step fails, the next ones still run
         continue-on-error: true
+        #ms comment : Command to run
         run: npm run moissonner:actu-labels
 
+      #ms comment : Step: saves the new data in the repository, only if it changed
       - name: Commettre si l'index a change
+        #ms comment : Short name, so other steps can read its result
         id: commit
+        #ms comment : Command to run
         run: |
           if git diff --quiet -- src/data/artistes.json src/data/artistes-index.json src/data/labels.json src/data/labels-index.json src/data/labels-actu.json src/data/sorties-a-la-une.json; then
             echo "change=non" >> "$GITHUB_OUTPUT"
@@ -135,8 +196,13 @@ jobs:
             echo "change=oui" >> "$GITHUB_OUTPUT"
           fi
 
+      #ms comment : Step: starts the deployment, since a robot commit does not start it
       - name: Publier
+        #ms comment : Only in this case
         if: steps.commit.outputs.change == 'oui'
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Right to act on GitHub, given for this run only
           GH_TOKEN: ${{ github.token }}
+        #ms comment : Command to run
         run: gh workflow run deploy.yml --ref main

@@ -15,31 +15,52 @@
 # de fonctionner avec une mesure datee. Si le fichier venait a manquer
 # entierement, la vue retombe d'elle-meme sur le poids genealogique et l'ecrit.
 
+#ms comment : Name of this robot in GitHub
 name: Relevé des vues
 
+#ms comment : What starts this robot
 on:
+  #ms comment : Runs by itself at these times
   schedule:
     # Tous les jours a 4 h UTC, soit minuit a Montreal en heure d'ete.
+    #ms comment : Time: every day at 4:00 UTC
     - cron: '0 4 * * *'
   # Declenchable a la main depuis l'onglet Actions, pour ne pas attendre.
+  #ms comment : Can also be started by hand in GitHub
   workflow_dispatch:
 
+#ms comment : What this robot may do in GitHub
 permissions:
+  #ms comment : Files of the repository
   contents: write
 
+#ms comment : The work to do
 jobs:
+  #ms comment : The job that reads the view counts
   relever:
+    #ms comment : Kind of machine that does it
     runs-on: ubuntu-latest
+    #ms comment : Steps, one after the other
     steps:
+      #ms comment : Gets the code of the site
       - uses: actions/checkout@v4
+      #ms comment : Installs Node, the tool that runs the scripts
       - uses: actions/setup-node@v4
+        #ms comment : Settings of this step
         with:
+          #ms comment : Version of Node
           node-version: '22'
+      #ms comment : Step: reads the YouTube view counts
       - name: Relever les vues
+        #ms comment : Settings and keys given to the scripts
         env:
+          #ms comment : Key of the YouTube service
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        #ms comment : Command to run
         run: node --experimental-strip-types scripts/fetch-vues.ts
+      #ms comment : Step: saves the new view counts in the repository, only if they changed
       - name: Commiter si la mesure a change
+        #ms comment : Command to run
         run: |
           if git diff --quiet -- src/data/vues.json; then
             echo "Aucun changement de mesure, rien a commiter."

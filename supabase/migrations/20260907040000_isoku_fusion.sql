@@ -1,10 +1,13 @@
 -- ISOKU : le jeu Fusion (chute et fusion de cubes numerotes) remplace Picross.
 -- Appliquee le 7 septembre 2026.
 
+--ms comment : Removes the constraint isoku_scores_mode_check of isoku_scores
 alter table public.isoku_scores drop constraint if exists isoku_scores_mode_check;
+--ms comment : Rule of isoku_scores: games known by the ranking
 alter table public.isoku_scores add constraint isoku_scores_mode_check
   check (mode in ('sudoku','tours','cube','mahjong','deux','picross','mines','blocs','chute'));
 
+--ms comment : Function: law of the Isoku points; mode = game played, difficulte = difficulty level, secondes = time in seconds, erreurs = number of mistakes, indices = hints used
 create or replace function public.isoku_calculer_points(mode text, difficulte text, secondes integer, erreurs integer, indices integer)
 returns integer language sql immutable as $$
   select round(

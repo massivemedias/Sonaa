@@ -23,6 +23,7 @@
 
 -- ------------------------------------------------- droits d'écriture ciblés
 
+--ms comment : Takes back the right to update from members: proposals
 revoke update on public.proposals from authenticated;
 
 -- Ce qu'un connecté peut écrire. Absents et donc intouchables :
@@ -31,6 +32,7 @@ revoke update on public.proposals from authenticated;
 --   author_tag   — dérivé d'author_id, posé par trigger
 --   created_at   — l'horodatage d'origine ne se réécrit pas
 -- updated_at est absent aussi : c'est le trigger qui le pose.
+--ms comment : Gives the right to update (some columns) to members: proposals
 grant update (
   kind, genre_id, payload, status,
   moderated_by, moderated_at, moderation_note
@@ -38,12 +40,15 @@ grant update (
 
 -- ---------------------------------------------------- politiques réécrites
 
+--ms comment : Removes the old policy proposals_update_own_pending
 drop policy if exists proposals_update_own_pending on public.proposals;
+--ms comment : Removes the old policy proposals_update_moderator
 drop policy if exists proposals_update_moderator on public.proposals;
 
 -- L'auteur corrige sa proposition tant qu'elle n'est pas tranchée. Le
 -- `with check` ne parle plus que de la ligne en cours d'écriture : plus
 -- aucune lecture de la table, donc plus aucune récursion possible.
+--ms comment : Access rule: who can change in proposals: the owner of the row
 create policy proposals_update_own_pending
   on public.proposals for update
   to authenticated
@@ -55,6 +60,7 @@ create policy proposals_update_own_pending
     and moderated_at is null
   );
 
+--ms comment : Access rule: who can change in proposals: moderators
 create policy proposals_update_moderator
   on public.proposals for update
   to authenticated

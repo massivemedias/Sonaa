@@ -16,50 +16,84 @@
 -- passent par deux fonctions : `stats_site` pour la moderation, et
 -- `stats_mes_mixtapes` pour un artiste, sur ses seules mixtapes.
 
+--ms comment : Table: anonymous page visits
 create table if not exists public.mesure_visites (
+  --ms comment : unique number of the row
   id bigserial primary key,
+  --ms comment : date and time
   quand timestamptz not null default now(),
+  --ms comment : anonymous visitor number, changes every day
   visiteur text not null check (char_length(visiteur) between 8 and 64),
+  --ms comment : page visited
   chemin text not null check (char_length(chemin) between 1 and 200),
+  --ms comment : site the visitor comes from
   referent text check (referent is null or char_length(referent) <= 120),
+  --ms comment : country, in two letters
   pays text check (pays is null or char_length(pays) <= 2),
+  --ms comment : region of the visitor
   region text check (region is null or char_length(region) <= 80),
+  --ms comment : city
   ville text check (ville is null or char_length(ville) <= 80),
+  --ms comment : phone, tablet or computer
   appareil text check (appareil is null or appareil in ('mobile', 'tablette', 'ordinateur')),
+  --ms comment : language
   langue text check (langue is null or char_length(langue) <= 12),
+  --ms comment : true for the first page of a visit
   entree boolean not null default false
 );
+--ms comment : Index: finds rows of mesure_visites quickly by quand desc
 create index if not exists mesure_visites_quand_idx on public.mesure_visites (quand desc);
+--ms comment : Locks mesure_visites: only the access rules below open it
 alter table public.mesure_visites enable row level security;
 
 -- Une ligne par jour, par auditeur et par mixtape : les secondes s'ajoutent.
+--ms comment : Table: anonymous listening of mixtapes
 create table if not exists public.mesure_ecoutes (
+  --ms comment : day
   jour date not null,
+  --ms comment : anonymous visitor number, changes every day
   visiteur text not null check (char_length(visiteur) between 8 and 64),
+  --ms comment : mixtape concerned
   set_id uuid not null references public.dj_sets(id) on delete cascade,
+  --ms comment : time in seconds
   secondes integer not null default 0 check (secondes between 0 and 172800),
+  --ms comment : site the visitor comes from
   referent text check (referent is null or char_length(referent) <= 120),
+  --ms comment : country, in two letters
   pays text check (pays is null or char_length(pays) <= 2),
+  --ms comment : region of the visitor
   region text check (region is null or char_length(region) <= 80),
+  --ms comment : city
   ville text check (ville is null or char_length(ville) <= 80),
+  --ms comment : phone, tablet or computer
   appareil text check (appareil is null or appareil in ('mobile', 'tablette', 'ordinateur')),
+  --ms comment : first moment
   premier timestamptz not null default now(),
+  --ms comment : last moment
   dernier timestamptz not null default now(),
+  --ms comment : what makes a row unique: jour, visiteur, set_id
   primary key (jour, visiteur, set_id)
 );
+--ms comment : Index: finds rows of mesure_ecoutes quickly by set_id, jour
 create index if not exists mesure_ecoutes_set_idx on public.mesure_ecoutes (set_id, jour);
+--ms comment : Locks mesure_ecoutes: only the access rules below open it
 alter table public.mesure_ecoutes enable row level security;
 
 -- L'empreinte du secret de la passerelle, et rien d'autre.
+--ms comment : Table: password shared with the measuring server
 create table if not exists public.mesure_cle (empreinte text primary key);
+--ms comment : Locks mesure_cle: only the access rules below open it
 alter table public.mesure_cle enable row level security;
 
 -- ═══ L'ECRITURE ═══
+--ms comment : Function: saves the visits and plays sent by the measuring server; secret = password of our own server, evenements = events to save
 create or replace function public.mesurer(secret text, evenements jsonb)
 returns integer
 language plpgsql security definer set search_path = '' as $$
 declare
+  --ms comment : event being read
   e jsonb;
+  --ms comment : counter
   n integer := 0;
 begin
   if not exists (
@@ -96,16 +130,22 @@ begin
   end loop;
   return n;
 end; $$;
+--ms comment : Takes back every right from everybody: mesurer()
 revoke all on function public.mesurer(text, jsonb) from public;
+--ms comment : Gives the right to call to visitors and members: mesurer()
 grant execute on function public.mesurer(text, jsonb) to anon, authenticated;
 
 -- ═══ LES STATISTIQUES DU SITE, POUR LA MODERATION ═══
+--ms comment : Function: visits of the site for the admin page; jours = number of days
 create or replace function public.stats_site(jours integer default 30)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare
+  --ms comment : start of the period
   depuis timestamptz := now() - make_interval(days => greatest(1, least(jours, 400)));
+  --ms comment : start of the period before, to compare
   avant timestamptz := depuis - make_interval(days => greatest(1, least(jours, 400)));
+  --ms comment : result being built
   r jsonb;
 begin
   if not public.is_moderator() then
@@ -150,19 +190,25 @@ begin
   ) into r;
   return r;
 end; $$;
+--ms comment : Takes back every right from everybody: stats_site()
 revoke all on function public.stats_site(integer) from public;
+--ms comment : Gives the right to call to members: stats_site()
 grant execute on function public.stats_site(integer) to authenticated;
 
 -- ═══ LES STATISTIQUES D'UN ARTISTE, SUR SES SEULES MIXTAPES ═══
 -- Un « auditeur » est un visiteur d'un jour : l'empreinte change chaque
 -- jour, deux jours d'ecoute font deux auditeurs. Une ecoute « complete »
 -- couvre au moins 90 % de la mixtape.
+--ms comment : Function: plays of the member's own mixtapes; jours = number of days
 create or replace function public.stats_mes_mixtapes(jours integer default 30)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare
+  --ms comment : account of the signed-in member
   moi uuid := auth.uid();
+  --ms comment : start of the period
   depuis date := ((now() at time zone 'America/Toronto')::date - greatest(1, least(jours, 400)) + 1);
+  --ms comment : result being built
   r jsonb;
 begin
   if moi is null then
@@ -210,11 +256,14 @@ begin
   ) into r;
   return r;
 end; $$;
+--ms comment : Takes back every right from everybody: stats_mes_mixtapes()
 revoke all on function public.stats_mes_mixtapes(integer) from public;
+--ms comment : Gives the right to call to members: stats_mes_mixtapes()
 grant execute on function public.stats_mes_mixtapes(integer) to authenticated;
 
 -- ═══ CE QUE LA PAGE D'UNE MIXTAPE MONTRE A TOUS ═══ Des totaux, jamais un
 -- auditeur : combien, combien de minutes, combien de pays.
+--ms comment : Function: public play figures of one mixtape; set_id = mixtape concerned
 create or replace function public.stats_publiques_set(set_id uuid)
 returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -227,5 +276,7 @@ language sql stable security definer set search_path = '' as $$
     join public.dj_sets s on s.id = e.set_id and s.publie
    where e.set_id = stats_publiques_set.set_id;
 $$;
+--ms comment : Takes back every right from everybody: stats_publiques_set()
 revoke all on function public.stats_publiques_set(uuid) from public;
+--ms comment : Gives the right to call to visitors and members: stats_publiques_set()
 grant execute on function public.stats_publiques_set(uuid) to anon, authenticated;

@@ -3,10 +3,12 @@
 -- cherche quelqu'un qui ecoute un mix : ce qui joue, et quand. Un texte
 -- libre, une ligne par morceau ; une ligne qui commence par un temps
 -- (« 12:34 » ou « 1:02:03 ») devient, sur la page, un bouton qui y mene.
+--ms comment : New column of dj_sets: list of the tracks of the mixtape
 alter table public.dj_sets
   add column if not exists tracklist text
     check (tracklist is null or char_length(tracklist) <= 6000);
 
+--ms comment : View: published mixtapes with their artist
 create or replace view public.sets_publics as
   select s.id,
          s.titre,

@@ -46,6 +46,7 @@
 -- Chromium. Les accepter aurait produit des sets muets pour la plupart des
 -- auditeurs, sans aucun message.
 
+--ms comment : Changes the types or size accepted by a file drawer
 update storage.buckets
 set allowed_mime_types = array[
   'audio/mpeg', 'audio/mp4', 'audio/aac', 'audio/ogg', 'audio/wav', 'audio/x-m4a',
