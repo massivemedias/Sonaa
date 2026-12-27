@@ -14,6 +14,18 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ---
 
+## OÙ ON EN EST, À DIRE EN TÊTE DE CHAQUE MESSAGE
+
+Mika, 26 déc 2026, 19 h 05 : « je sais pas quand c'est fait ou que tu me demandes quelque chose, quand
+t'es en attente ou quoi ». Dans chaque fil, chaque message commence par un seul état, en gras :
+
+- **Fini** : c'est livré, avec le lien ou le numéro de version.
+- **En cours** : ça avance, rien à faire de son côté.
+- **J'ai besoin de toi** : la question ou le geste vient tout de suite après, numéroté s'il y en a plusieurs.
+- **En pause** : dire ce qu'on attend, et de qui.
+
+S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'un paragraphe.
+
 ## ENVIRONNEMENT DE DEV (13 déc 2026)
 
 - Outils partagés par tous les projets dans `Work/_Dependances` (Google Drive), chargés par `~/.zshrc` : Node 22 et npm, Python 3.13 (et 3.12) installés par uv, venv commun `_Dependances/venv` avec les librairies Python des scripts (liste dans `_Dependances/requirements-commun.txt`). Mode d'emploi : `_Dependances/LISEZMOI.md`.
@@ -24,6 +36,9 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **Infolettre de la sortie** (26 déc 2026) : pas envoyée, en cours. Les captures de l'app sont à refaire, son
+  design a changé (Mika, 19 h). ATTEND MIKA : un compte Resend gratuit, et une adresse postale pour le bas du
+  courriel. Ensuite un essai à lui seul, puis son « envoie » avant les 101 membres.
 - **Images de l'infolettre de Sonaa Studio** (26 déc 2026, demande de Mika) : `public/infolettre/studio/`, lues par le
   courriel de sortie. Ne pas les renommer ni les effacer après l'envoi. Le site ne montre rien de neuf ; rien n'est envoyé.
 - **Référencement complet et 130 pages Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-146) :
@@ -570,6 +585,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : règle ajoutée en tête, chaque message dit où on en est (Fini, En cours, J'ai besoin de toi, En pause), et l'état de l'infolettre.
 - 26 déc 2026, Claude Code : troisième export de l'atelier appliqué, les noms des familles de `/studio/` en Titan One, clairs sur les deux oranges. Publié.
 - 26 déc 2026, Claude Code : le titre Sonaa Studio de l'accueil et de /studio/ est plus petit (logo de 16 rem au plus, ligne de la date plafonnée à 1,35 rem au lieu de remplir la colonne). Publié.
 - 26 déc 2026, Claude Code : le lien « Relier Sonaa Studio » ouvert par l'app arrivait chiffré et le site ne le reconnaissait pas, il le lit maintenant (`ancreEnClair`). Publié.
