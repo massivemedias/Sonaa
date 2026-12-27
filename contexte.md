@@ -589,6 +589,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : le plugin Filter s'appelle Filter EQ sur `/studio` et ses pages (demande de Mika), adresses inchangées ; ses captures montrent encore l'ancien nom. Publié.
 - 26 déc 2026, Claude Code : sur le ruban de `/studio`, le nom de plugin survolé est dans une forme arrondie, plus une case (demande de Mika). Publié.
 - 26 déc 2026, Claude Code : l'atelier de design oublie tout seul la couleur illisible (#bb8368) restée dans le navigateur de Mika sur les plugins de Dynamique. Publié.
 - 26 déc 2026, Claude Code : l'adresse de Sonaa Studio est sonaa.ca/studio, sans `#/studio` au bout, sous-pages comprises (ADR-148). Publié.

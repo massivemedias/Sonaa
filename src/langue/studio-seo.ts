@@ -223,7 +223,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Vingt-trois effets dessinés pour être tirés à la souris',
-          texte: 'Timbre (Filter, Disto, Hell, Vocoder, Resonator, Autoshift), Espace (Reverb, Delay, Chorus, Phaser, Autopan, Repeat), Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) et Outils (Notes, Scope, Utility, Patch FX) fonctionnent tous en prise directe.',
+          texte: 'Timbre (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Espace (Reverb, Delay, Chorus, Phaser, Autopan, Repeat), Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) et Outils (Notes, Scope, Utility, Patch FX) fonctionnent tous en prise directe.',
         },
       ],
       faq: [
@@ -244,7 +244,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Chaînage libre avec les plugins maison',
-          texte: 'Mélangez librement un synthé tiers avec Filter, Disto ou Reverb de Sonaa Studio, ou terminez une chaîne externe dans Comp, Clipper et Limiter. Tout passe dans le même moteur et s’exporte en WAV, AIFF ou FLAC.',
+          texte: 'Mélangez librement un synthé tiers avec Filter EQ, Disto ou Reverb de Sonaa Studio, ou terminez une chaîne externe dans Comp, Clipper et Limiter. Tout passe dans le même moteur et s’exporte en WAV, AIFF ou FLAC.',
         },
         {
           titre: 'Pont direct avec vos machines externes',
@@ -334,7 +334,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     'techno-house': {
       titreSeo: 'Produire de la techno et de la house avec Sonaa Studio · SONAA',
-      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 14 styles, Duck pour le sidechain, Filter 24 filtres et clips pour tous les sous-genres techno et house.',
+      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 14 styles, Duck pour le sidechain, Filter EQ 24 filtres et clips pour tous les sous-genres techno et house.',
       h1: 'Produire de la techno et de la house, du premier groove au club',
       chapeau: 'Des grooves hypnotiques de minimal et dub techno aux basses acides et house de Chicago, Sonaa Studio rassemble dans une seule fenêtre les outils exacts de la culture club.',
       sections: [
@@ -344,7 +344,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Faire bouger la texture sur huit minutes',
-          texte: 'Filter propose 24 filtres, quatre LFO et trois modes de phase pour animer un accord ou un charley. Disto empile trois étages et 22 circuits, de la saturation douce au signal industriel. Delay et Reverb donnent l’espace.',
+          texte: 'Filter EQ propose 24 filtres, quatre LFO et trois modes de phase pour animer un accord ou un charley. Disto empile trois étages et 22 circuits, de la saturation douce au signal industriel. Delay et Reverb donnent l’espace.',
         },
         {
           titre: 'Partir d’un vrai motif de l’atlas',
@@ -465,12 +465,12 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
     },
     timbre: {
-      titreSeo: 'Effets de timbre de Sonaa Studio : Filter, Disto, Hell, Vocoder, Resonator, Autoshift · SONAA',
+      titreSeo: 'Effets de timbre de Sonaa Studio : Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift · SONAA',
       description: 'Six effets de sculpture sonore intégrés : égaliseur animé 24 filtres, saturation 22 circuits, écho de hauteur, vocoder, résonateur et correction de voix.',
       h1: 'Les 6 effets de timbre',
       chapeau: 'De l’égalisation chirurgicale en phase linéaire à la destruction sonore : chaque courbe se tire à la souris et chaque réglage suit un LFO, une enveloppe ou une autre piste.',
       faq: [
-        { q: 'Combien de filtres et de circuits offrent Filter et Disto ?', r: 'Filter aligne 24 filtres, quatre LFO et trois modes de phase. Disto réunit trois étages et 22 circuits.' },
+        { q: 'Combien de filtres et de circuits offrent Filter EQ et Disto ?', r: 'Filter EQ aligne 24 filtres, quatre LFO et trois modes de phase. Disto réunit trois étages et 22 circuits.' },
         { q: 'Autoshift sert-il uniquement aux voix robotiques ?', r: 'Non, il rend une voix juste, la transpose ou la pousse franchement vers l’effet robot.' },
       ],
     },
@@ -662,7 +662,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Twenty-three hands-on effects',
-          texte: 'Tone (Filter, Disto, Hell, Vocoder, Resonator, Autoshift), Space (Reverb, Delay, Chorus, Phaser, Autopan, Repeat), Dynamics (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) and Tools (Notes, Scope, Utility, Patch FX) all respond directly to mouse drag.',
+          texte: 'Tone (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Space (Reverb, Delay, Chorus, Phaser, Autopan, Repeat), Dynamics (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) and Tools (Notes, Scope, Utility, Patch FX) all respond directly to mouse drag.',
         },
       ],
       faq: [
@@ -683,7 +683,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Mix internal and third-party chains freely',
-          texte: 'Route a third-party synth through Sonaa Studio’s Filter, Disto or Reverb, or finish an external bus with Comp, Clipper and Limiter. Everything exports cleanly to WAV, AIFF or FLAC.',
+          texte: 'Route a third-party synth through Sonaa Studio’s Filter EQ, Disto or Reverb, or finish an external bus with Comp, Clipper and Limiter. Everything exports cleanly to WAV, AIFF or FLAC.',
         },
         {
           titre: 'Hardware MIDI right alongside software',
@@ -783,7 +783,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Keep long arrangements alive',
-          texte: 'Filter packs 24 filters, four LFOs and three phase modes to keep chords and hats moving. Disto stacks three stages and 22 circuits from warm drive to harsh grit, backed by Delay and Reverb.',
+          texte: 'Filter EQ packs 24 filters, four LFOs and three phase modes to keep chords and hats moving. Disto stacks three stages and 22 circuits from warm drive to harsh grit, backed by Delay and Reverb.',
         },
         {
           titre: 'Start from authentic atlas grooves',
@@ -904,12 +904,12 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
     },
     timbre: {
-      titreSeo: 'Tone effects in Sonaa Studio: Filter, Disto, Hell, Vocoder, Resonator, Autoshift · SONAA',
+      titreSeo: 'Tone effects in Sonaa Studio: Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift · SONAA',
       description: 'Six tone-shaping effects: 24-filter animated EQ, 22-circuit distortion, pitch-shifting echo, vocoder, resonator and vocal tuning.',
       h1: 'The 6 tone effects',
       chapeau: 'From surgical phase-aware filtering to wrecked harmonics: every curve drags directly with the mouse and follows LFOs, envelopes or other tracks.',
       faq: [
-        { q: 'How many filters and circuits do Filter and Disto include?', r: 'Filter packs 24 filters, four LFOs and three phase modes. Disto offers three stages and 22 circuits.' },
+        { q: 'How many filters and circuits do Filter EQ and Disto include?', r: 'Filter EQ packs 24 filters, four LFOs and three phase modes. Disto offers three stages and 22 circuits.' },
         { q: 'Can Autoshift do subtle tuning as well as robot voices?', r: 'Yes, it keeps a voice in tune, transposes it, or pushes it into full robotic territory.' },
       ],
     },

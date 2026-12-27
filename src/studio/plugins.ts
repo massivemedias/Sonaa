@@ -54,7 +54,7 @@ export const FAMILLES_STUDIO = [
   [
     'timbre',
     [
-      ['filter', 'Filter'],
+      ['filter', 'Filter EQ'],
       ['disto', 'Disto'],
       ['hell', 'Hell'],
       ['vocoder', 'Vocoder'],
