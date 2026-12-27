@@ -39,9 +39,9 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
 - **Les bogues du Studio arrivent dans l'admin, sur `main`** (26 déc 2026, demande de Mika, ADR-147) : onglet
   « Bogues du Studio » (`#/admin/retours`), rempli par la fenêtre du menu Aide de Sonaa Studio. Table `studio_retours`
   et ses fonctions déjà dans la base (accord de Mika). Aucun courriel d'avis ; jamais essayé avec un vrai compte.
-- **Infolettre de la sortie** (26 déc 2026) : pas envoyée, en cours. Captures de l'app refaites avec les modes Studio
-  et Mix. Resend est branché à sonaa.ca (trois lignes DNS chez Cloudflare, compte massivemedias, plan gratuit).
-  ATTEND MIKA : une adresse postale pour le bas du courriel. Ensuite un essai à lui seul, puis son « envoie » avant les 101 membres.
+- **Infolettre de la sortie** (26 déc 2026) : prête dans Resend, en français puis en anglais, avec les 101 membres. PAS ENVOYÉE :
+  c'est Mika qui l'envoie. Il ne veut pas son adresse au bas du courriel (« Montréal (Québec) H2J 3Z3 » seulement, risque dit).
+  S'il attend, ajouter les nouveaux inscrits et refaire les captures juste avant.
 - **Images de l'infolettre de Sonaa Studio** (26 déc 2026, demande de Mika) : `public/infolettre/studio/`, lues par le
   courriel de sortie. Ne pas les renommer ni les effacer après l'envoi. Le site ne montre rien de neuf ; rien n'est envoyé.
 - **Référencement complet et 130 pages Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-146) :
