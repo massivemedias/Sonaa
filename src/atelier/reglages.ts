@@ -114,12 +114,23 @@ export function prompt(r: Reglages, fenetre: string): string {
   ].join('\n');
 }
 
+/* Un reste garde par le navigateur de Mika : #bb8368 sur les plugins de
+   Dynamique, 1,04 de contraste sur le petrole. Il cachait l'encre publiee. */
+const ILLISIBLE = '#bb8368';
+
+export function sansRestes(r: Reglages): Reglages {
+  return r.regles
+    .filter((x) => x.sel.includes('stu-'))
+    .flatMap((x) => Object.entries(x.apres).filter(([, v]) => v.toLowerCase() === ILLISIBLE).map(([p]) => ({ x, p })))
+    .reduce((reste, { x, p }) => regler(reste, x, p, '', null), r);
+}
+
 const CLE = 'sonaa-atelier';
 
 export function lire(): Reglages {
   try {
     const brut = JSON.parse(localStorage.getItem(CLE) ?? 'null') as Reglages | null;
-    return brut && brut.site && Array.isArray(brut.regles) ? brut : VIDE;
+    return brut && brut.site && Array.isArray(brut.regles) ? sansRestes(brut) : VIDE;
   } catch {
     return VIDE;
   }

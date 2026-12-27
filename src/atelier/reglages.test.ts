@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deplacer, feuille, nombre, prompt, regler, reglerLeSite, VIDE } from './reglages.ts';
+import { deplacer, feuille, nombre, prompt, regler, reglerLeSite, sansRestes, VIDE } from './reglages.ts';
 
 const OU = { sel: 'span.ac-porte-nom', page: '#/', mots: 'Calendrier' };
 
@@ -22,5 +22,12 @@ describe('atelier de design', () => {
   it('passer a tous les pareils emmene les reglages', () => {
     const r = deplacer(regler(VIDE, OU, 'color', '#080605', '#264653'), OU.sel, '.x');
     expect(r.regles.map((x) => [x.sel, x.apres['color']])).toEqual([['.x', '#264653']]);
+  });
+  it('oublie la couleur illisible des plugins de Dynamique, et elle seule', () => {
+    const plugins = { sel: 'li.stu-famille:nth-child(6)', page: '#/studio', mots: 'Comp' };
+    let r = regler(VIDE, plugins, 'color', '#232729', '#BB8368');
+    r = regler(r, plugins, 'font-size', '18px', '20px');
+    r = regler(r, OU, 'color', '#080605', '#264653');
+    expect(sansRestes(r).regles.map((x) => x.apres)).toEqual([{ 'font-size': '20px' }, { color: '#264653' }]);
   });
 });

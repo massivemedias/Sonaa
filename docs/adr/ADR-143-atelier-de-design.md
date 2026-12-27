@@ -49,3 +49,5 @@ Mika de cliquer « Tout remettre » une fois publié, sinon ses réglages masque
 - 26 décembre 2026, 17 h 57 : troisième export. Titan One pour tous les noms de familles, clairs sur
   les deux oranges, brun foncé ensuite (`retro.css`). « Outils » n'y était pas : même police. Écartés :
   #bb8368 sur Dynamique, le même 1,04 qu'à 15 h 48, et `--police-titre`, toujours Caprasimo sans ses lettres accentuées.
+- 26 décembre 2026, 22 h 07 : Mika revoit ce terre cuite sur la bande. Il n'était plus que dans son navigateur :
+  l'atelier l'écarte maintenant en lisant ses réglages (`sansRestes`).
