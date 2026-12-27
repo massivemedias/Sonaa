@@ -138,6 +138,27 @@ const DECENNIES: readonly number[] = FAMILIES.map((_, fi) => {
    chiffre en haut de l'atlas, avec les genres et les familles. */
 const N_MORCEAUX = TOUS.reduce((n, x) => n + x.g.tracks.length, 0);
 
+/** La pochette d'un genre : l'origine en premier, puis une reference, sinon
+    la premiere piste qui porte une image. */
+const pochetteDuGenreObj = (g: Genre): string | null => {
+  const origine = g.tracks.find((tr) => tr.role === 'origine' && tr.cover);
+  if (origine?.cover) return origine.cover;
+  const canon = g.tracks.find((tr) => tr.role === 'canon' && tr.cover);
+  if (canon?.cover) return canon.cover;
+  return g.tracks.find((tr) => tr.cover)?.cover ?? null;
+};
+
+/** Resume factuel d'une famille : nombre de morceaux et periode d'emergence. */
+const statsFamille = (fi: number): { morceaux: number; debut: number; fin: number } => {
+  const genres = STRUCTURES[fi]?.genres ?? [];
+  const annees = genres.map((g) => g.annee).filter((a) => a > 0);
+  return {
+    morceaux: genres.reduce((n, g) => n + g.tracks.length, 0),
+    debut: annees.length > 0 ? Math.min(...annees) : 0,
+    fin: annees.length > 0 ? Math.max(...annees) : 0,
+  };
+};
+
 
 /* --- La pochette ---------------------------------------------------------- */
 
@@ -452,14 +473,26 @@ export function ParcourirView() {
           </>
         )}
 
-        {niveau.k === 'famille' && familleCourante && (
+        {niveau.k === 'famille' && familleCourante && (() => {
+          const stats = statsFamille(niveau.fi);
+          const periode = stats.debut > 0 ? (stats.debut === stats.fin ? String(stats.debut) : `${stats.debut}-${stats.fin}`) : '';
+          const genresTries = ordreParDate(STRUCTURES[niveau.fi]?.genres ?? []).flatMap(({ g, gl }) => [
+            { g, gl, alias: null as string | null },
+            ...(TUILES_ALIAS[g.id] ? [{ g, gl, alias: TUILES_ALIAS[g.id] ?? null }] : []),
+          ]);
+          return (
           <>
-            {/* LE NOM DE LA FAMILLE EN GRAND, au-dessus de ses genres : la barre
-                du haut le portait seule, en petit (ADR-125). */}
-            <header className="pv-page-tete tete-affiche">
+            {/* LE NOM DE LA FAMILLE EN GRAND, au-dessus de ses genres : affiche
+                aux couleurs alternees comme les fiches de genre (ADR-142). */}
+            <header
+              className="pv-page-tete tete-affiche"
+              data-fond={FONDS_DE_FAMILLE[niveau.fi % FONDS_DE_FAMILLE.length]}
+            >
               <AfficheDePage de="styles" />
               <h2 className="pv-page-titre">{familleCourante.label}</h2>
-              <p className="pv-intro">{t.genresAppuyez(familleCourante.count)}</p>
+              <p className="pv-intro">
+                {[t.nGenres(familleCourante.count), periode, t.nMorceaux(stats.morceaux)].filter(Boolean).join(' · ')}
+              </p>
             </header>
             <div className="pv-grille pv-grille-genres" style={{ ['--teinte' as string]: familleCourante.hue }}>
               {/* UNE TUILE DE PLUS POUR UN NOM QU'ON CHERCHE. Mika, le 14 septembre
@@ -467,14 +500,22 @@ export function ParcourirView() {
                   quelqu'un qui cherche l'un des deux noms doit le voir dans la
                   grille. La seconde tuile ouvre le meme genre, dit qu'elle est le
                   meme, et ne compte pas dans le nombre de genres de la famille. */}
-              {ordreParDate(STRUCTURES[niveau.fi]?.genres ?? []).flatMap(({ g, gl }) => [{ g, gl, alias: null as string | null }, ...(TUILES_ALIAS[g.id] ? [{ g, gl, alias: TUILES_ALIAS[g.id] ?? null }] : [])]).map(({ g, gl, alias }) => {
+              {genresTries.map(({ g, gl, alias }, idx) => {
                 const p = poidsDe(g.id);
+                const pochette = pochetteDuGenreObj(g);
+                const bande = ((niveau.fi + idx) % 7) + 1;
                 return (
                   <button
                     key={alias ? `${g.id}-alias` : g.id}
-                    className="pv-tuile pv-tuile-genre"
+                    className="pv-tuile pv-tuile-genre pv-tuile-avec-pochette"
+                    data-bande={bande}
                     onClick={() => aller({ k: 'genre', fi: niveau.fi, gl })}
                   >
+                    {pochette && (
+                      <span className="pv-tuile-cadre">
+                        <img className="pv-tuile-image" src={pochette} alt="" loading="lazy" decoding="async" />
+                      </span>
+                    )}
                     <span className="pv-tuile-carte">
                       <span className="pv-tuile-bloc">
                         <span className="pv-tuile-nom" data-long={motLong(alias ?? g.label)} style={{ ['--mot' as string]: lettresDuMot(alias ?? g.label) }}>
@@ -482,7 +523,11 @@ export function ParcourirView() {
                         </span>
                         <span className="pv-tuile-detail">
                           {alias ? t.memeGenreQue(g.label) : g.annee > 0 ? g.annee : ''}
-                          {!alias && p.derivesDirects > 0 ? ` · ${t.nDerives(p.derivesDirects)}` : ''}
+                          {!alias && p.derivesDirects > 0
+                            ? ` · ${t.nDerives(p.derivesDirects)}`
+                            : !alias && g.tracks.length > 0
+                              ? ` · ${t.nMorceaux(g.tracks.length)}`
+                              : ''}
                         </span>
                       </span>
                     </span>
@@ -490,32 +535,38 @@ export function ParcourirView() {
                 );
               })}
             </div>
-            {/* LE TEXTE DE LA FAMILLE, SOUS LA GRILLE ET JAMAIS AU-DESSUS.
-
-                Il l'ouvrait, et c'etait une erreur de hierarchie : on arrive
-                sur cette page pour choisir un genre, pas pour lire six cents
-                signes. Poser le texte en tete obligeait a le franchir a
-                chaque visite, y compris la centieme. Sous la grille, il est
-                la pour qui le cherche et invisible pour qui ne le cherche
-                pas. Un genre repond a « qu'est-ce que c'est », une famille
-                repond a « qu'est-ce qui reunit ces vingt-quatre-la ». */}
-            {/* L'AVIS SUR LA LANGUE MANQUAIT ICI, ET C'EST CE QUE MIKA A VU.
-
-                La fiche d'un genre le porte depuis le debut : « les textes de
-                genres sont ecrits en francais et ne sont pas traduits par une
-                machine ». La page d'une famille porte le meme genre de texte,
-                d'auteur, plus long meme, et n'annoncait rien. Quelqu'un qui
-                bascule en anglais y trouvait six cents signes de francais sans
-                explication, et pouvait raisonnablement croire a une traduction
-                oubliee plutot qu'a une decision.
-
-                Ce n'est pas une excuse, c'est une information : le corpus
-                restera en francais, et le dire est la moindre des choses. */}
-            {t.texteEnFrancais && descriptionFamille && !familleEn && (
-              <p className="pv-langue">{t.texteEnFrancais}</p>
-            )}
-            {descriptionFamille && (
-              <p className="pv-description pv-description-famille">{descriptionFamille}</p>
+            {/* LA SECTION EDITORIALE DE LA FAMILLE, SOUS LA GRILLE : faits en
+                colonne de gauche et texte lisible a droite, sans boite. */}
+            {(descriptionFamille || articleFamille.length > 0) && (
+              <section className="pv-famille-edito">
+                <div className="pv-famille-edito-meta">
+                  <h3 className="pv-famille-edito-titre">{familleCourante.label}</h3>
+                  <dl className="pv-famille-edito-faits">
+                    {periode && (
+                      <div>
+                        <dt>{t.apparition}</dt>
+                        <dd>{periode}</dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>{t.etiquetteGenres}</dt>
+                      <dd>{t.nGenres(familleCourante.count)}</dd>
+                    </div>
+                    <div>
+                      <dt>{t.etiquetteMorceaux}</dt>
+                      <dd>{stats.morceaux.toLocaleString(langue === 'fr' ? 'fr-CA' : 'en-CA')}</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div className="pv-famille-edito-corps">
+                  {t.texteEnFrancais && descriptionFamille && !familleEn && (
+                    <p className="pv-langue">{t.texteEnFrancais}</p>
+                  )}
+                  {descriptionFamille && (
+                    <p className="pv-description pv-description-famille">{descriptionFamille}</p>
+                  )}
+                </div>
+              </section>
             )}
 
             {/* L'ARTICLE DE LA FAMILLE, sous la description qui l'annonce.
@@ -538,7 +589,8 @@ export function ParcourirView() {
               </article>
             )}
           </>
-        )}
+          );
+        })()}
 
         {niveau.k === 'genre' && genreCourant && familleCourante && (
           <PageGenre

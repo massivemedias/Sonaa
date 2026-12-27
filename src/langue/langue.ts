@@ -508,6 +508,8 @@ interface Dictionnaire {
   readonly nGenres: (n: number) => string;
   readonly nDerives: (n: number) => string;
   readonly nMorceaux: (n: number) => string;
+  readonly etiquetteGenres: string;
+  readonly etiquetteMorceaux: string;
   readonly bpm: (bas: number, haut: number) => string;
   readonly ecouter: string;
   readonly pause: string;
@@ -1828,6 +1830,8 @@ const FR: Dictionnaire = {
   nGenres: (n) => `${n} genres`,
   nDerives: (n) => `${n} dérivé${n > 1 ? 's' : ''}`,
   nMorceaux: (n) => `${n} morceau${n > 1 ? 'x' : ''}`,
+  etiquetteGenres: 'Genres',
+  etiquetteMorceaux: 'Morceaux',
   bpm: (b, h) => `${b} à ${h} BPM`,
   ecouter: 'Écouter',
   pause: 'Pause',
@@ -3570,6 +3574,8 @@ const EN: Dictionnaire = {
   nGenres: (n) => `${n} genres`,
   nDerives: (n) => `${n} offshoot${n > 1 ? 's' : ''}`,
   nMorceaux: (n) => `${n} track${n > 1 ? 's' : ''}`,
+  etiquetteGenres: 'Genres',
+  etiquetteMorceaux: 'Tracks',
   bpm: (b, h) => `${b} to ${h} BPM`,
   ecouter: 'Play',
   pause: 'Pause',

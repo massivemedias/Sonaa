@@ -974,10 +974,33 @@
 :root[data-theme='retro'] .pv-tuile-famille::after {
   display: none;
 }
+:root[data-theme='retro'] .pv-tuile-famille {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--st-bord);
+  border-radius: 6px;
+  background: var(--clip);
+}
+:root[data-theme='retro'] .pv-tuile-famille .pv-tuile-image {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  flex: none;
+  width: 100%;
+  height: 146px;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 240ms ease;
+}
 :root[data-theme='retro'] .pv-tuile-famille .pv-tuile-carte {
   flex: 1 1 auto;
-  align-self: flex-end;
-  padding: 9px 12px 10px;
+  width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+  padding: 10px 12px 11px;
   border-radius: 0;
   background: var(--clip);
 }
@@ -986,56 +1009,191 @@
   opacity: 1;
 }
 :root[data-theme='retro'] .pv-tuile-famille .pv-tuile-nom {
-  font-size: 1.15rem;
-  line-height: 1.25;
+  font-size: 1.2rem;
+  line-height: 1.2;
 }
 :root[data-theme='retro'] .pv-tuile-famille .pv-tuile-detail {
-  margin-top: 0;
+  margin-top: 2px;
   font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
 }
 :root[data-theme='retro'] .pv-tuile-famille .pv-tuile-detail::before {
   display: none;
 }
-:root[data-theme='retro'] .pv-tuile-famille {
-  padding: 0;
-}
-/* Les styles d'une famille : des clips, au plat de sa couleur, serres comme
-   dans la grille de la Session. */
+
+/* Les styles d'une famille : vraies pochettes vinyles + les 7 bandes plates du
+   ruban retro (contraste WCAG AA+ verifie sur chaque bande). */
 :root[data-theme='retro'] .pv-grille-genres {
-  gap: 3px;
+  gap: 12px;
   border-bottom: 0;
 }
 :root[data-theme='retro'] .pv-grille-genres .pv-tuile {
-  border-top: 0;
+  border-top: 1px solid var(--st-bord);
 }
 :root[data-theme='retro'] body .pv-tuile .pv-tuile-detail {
   letter-spacing: 0;
   text-transform: none;
 }
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) {
+  --bande-fond: var(--clip);
+  --bande-encre: #211710;
+  display: flex;
+  flex-direction: column;
   min-height: 84px;
   padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--st-bord);
+  border-radius: 6px;
+  background: var(--bande-fond);
+  transition: transform 180ms ease;
+}
+:root[data-theme='retro'] .pv-tuile-genre[data-bande='1'] { --bande-fond: var(--ruban-1); --bande-encre: #211710; }
+:root[data-theme='retro'] .pv-tuile-genre[data-bande='2'] { --bande-fond: var(--ruban-2); --bande-encre: #211710; }
+:root[data-theme='retro'] .pv-tuile-genre[data-bande='3'] { --bande-fond: var(--ruban-3); --bande-encre: #211710; }
+:root[data-theme='retro'] .pv-tuile-genre[data-bande='4'] { --bande-fond: var(--ruban-4); --bande-encre: #211710; }
+:root[data-theme='retro'] .pv-tuile-genre[data-bande='5'] { --bande-fond: var(--ruban-5); --bande-encre: #211710; }
+:root[data-theme='retro'] .pv-tuile-genre[data-bande='6'] { --bande-fond: var(--ruban-6); --bande-encre: #211710; }
+:root[data-theme='retro'] .pv-tuile-genre[data-bande='7'] { --bande-fond: var(--ruban-7); --bande-encre: #f1faee; }
+:root[data-theme='retro'] .pv-tuile-cadre {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 132px;
+  overflow: hidden;
+  background: var(--st-puits);
+}
+:root[data-theme='retro'] .pv-tuile-cadre .pv-tuile-image {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 240ms ease;
 }
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-carte {
-  padding: 10px 12px;
-  border-radius: 4px;
-  background: var(--clip);
+  flex: 1 1 auto;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  padding: 11px 13px 12px;
+  border-radius: 0;
+  background: var(--bande-fond);
 }
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) :is(.pv-tuile-nom, .pv-tuile-detail) {
-  color: var(--sur-accent);
+  color: var(--bande-encre);
   opacity: 1;
 }
 :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-nom {
-  font-size: min(1.1rem, calc((100cqi - 24px) / (var(--mot, 8) * 0.62)));
-  line-height: 1.2;
+  font-size: min(1.22rem, calc((100cqi - 26px) / (var(--mot, 8) * 0.62)));
+  line-height: 1.15;
+}
+:root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-detail {
+  margin-top: 3px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 699px) {
+  :root[data-theme='retro'] .pv-grille-genres {
+    gap: 8px;
+  }
+  :root[data-theme='retro'] .pv-tuile-cadre {
+    height: 98px;
+  }
+  :root[data-theme='retro'] .pv-tuile-famille .pv-tuile-image {
+    height: 110px;
+  }
+  :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille) .pv-tuile-carte {
+    padding: 9px 10px 10px;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme='retro'] .pv-tuile:hover {
-    transform: none;
+    transform: translateY(-2px);
   }
-  :root[data-theme='retro'] .pv-tuile-genre:hover .pv-tuile-carte {
-    background: color-mix(in oklab, var(--clip) 78%, #f1faee);
+  :root[data-theme='retro'] .pv-tuile-famille:hover .pv-tuile-image,
+  :root[data-theme='retro'] .pv-tuile-genre:hover .pv-tuile-cadre .pv-tuile-image {
+    transform: scale(1.04);
   }
+  :root[data-theme='retro'] .pv-tuile-genre:not(.pv-tuile-famille):hover .pv-tuile-carte {
+    background: color-mix(in oklab, var(--bande-fond) 88%, #f1faee);
+  }
+  :root[data-theme='retro'] .pv-tuile-famille:hover .pv-tuile-carte {
+    background: color-mix(in oklab, var(--clip) 86%, #f1faee);
+  }
+}
+/* Section editoriale de la famille : mise en page magazine, zero crochet. */
+:root[data-theme='retro'] .pv-famille-edito {
+  display: grid;
+  gap: var(--espace-24);
+  margin-top: var(--espace-48);
+  padding-top: var(--espace-32);
+  border-top: 1px solid var(--filet-fort);
+}
+@media (min-width: 860px) {
+  :root[data-theme='retro'] .pv-famille-edito {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 66ch);
+    gap: var(--espace-48);
+    align-items: start;
+  }
+}
+:root[data-theme='retro'] .pv-famille-edito-titre {
+  margin: 0 0 var(--espace-16);
+  font-family: var(--police-titre);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--accent-jaune);
+}
+:root[data-theme='retro'] .pv-famille-edito-faits {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--filet);
+}
+:root[data-theme='retro'] .pv-famille-edito-faits > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-12);
+  padding: 9px 0;
+  border-top: 1px solid var(--filet);
+}
+:root[data-theme='retro'] .pv-famille-edito-faits dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--encre-tierce-3);
+}
+:root[data-theme='retro'] .pv-famille-edito-faits dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--encre-vive);
+}
+:root[data-theme='retro'] .pv-famille-edito-corps .pv-description-famille {
+  max-width: 66ch;
+  margin-top: 0;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--encre-forte);
+}
+/* Fiche de genre : fond d'affiche coherent avec sa famille, colonne de lecture
+   confortable et puces plates retro. */
+:root[data-theme='retro'] .pv-hero.tete-affiche {
+  background: var(--fond-affiche);
+}
+:root[data-theme='retro'] .pv-description {
+  max-width: 68ch;
+  line-height: 1.68;
+}
+:root[data-theme='retro'] :is(.pv-machine, .pv-son) {
+  border: 1px solid var(--st-bord);
+  border-radius: 6px;
 }
 
 :root[data-theme='retro'] .chrono-genre {

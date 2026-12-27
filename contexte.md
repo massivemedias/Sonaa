@@ -588,6 +588,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Antigravity : pages Styles (`#/parcourir`, familles et fiches de genre) refondues dans le thème rétro du ruban : vraies pochettes vinyles sur les 7 bandes de couleurs (contraste AA+ vérifié), fonds d'affiche alternés cohérents entre famille et genres (`pv-hero.tete-affiche`), section éditoriale de famille en deux colonnes avec faits, et largeur de lecture confortable (`66-68ch`). Publié.
 - 26 déc 2026, Claude Code : onglet « Bogues du Studio » dans l'admin, pour les messages envoyés depuis Sonaa Studio (ADR-147). Publié.
 - 26 déc 2026, Claude Code : règle ajoutée en tête, chaque message dit où on en est (Fini, En cours, J'ai besoin de toi, En pause), et l'état de l'infolettre.
 - 26 déc 2026, Claude Code : troisième export de l'atelier appliqué, les noms des familles de `/studio/` en Titan One, clairs sur les deux oranges. Publié.
