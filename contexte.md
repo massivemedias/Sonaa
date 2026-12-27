@@ -58,9 +58,8 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
   section tient les morceaux et les mixtapes. On dépose en public ou en privé, avec sa pochette ou une pochette
   dessinée par l'assistant (douze dessins aux couleurs du Rétro, sans IA ni coût). Les vieilles adresses marchent.
   La page `#/studio/connexion` et la fonction `studio-connexion` relient Sonaa Studio à un compte du site.
-- **L'atelier de design publié sur `main`** (26 déc 2026, demande de Mika, ADR-143) : un bouton « Design » en
-  bas à gauche, pour un compte administrateur seulement. Mika y règle polices, tailles et couleurs en direct, puis
-  copie un prompt ; l'appliquer dans le vrai code est le travail de Claude. Premier export appliqué le même jour.
+- **L'atelier de design RETIRÉ du site** (27 déc 2026, demande de Mika, ADR-143) : plus de bouton « Design » en
+  bas à gauche. Les réglages déjà appliqués restent dans les feuilles du site.
 
 - **Un seul design, celui du ruban, publié sur `main`** (26 déc 2026, demande de Mika, ADR-142) : « j'ai trouvé
   mon design pour Sonaa ! [...] mets ce genre de design partout dans le site avec les mêmes couleurs, supprime
@@ -589,6 +588,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 27 déc 2026, Claude Code : le bouton « Design » et son panneau (`src/atelier/`) retirés du site. Publié.
 - 26 déc 2026, Antigravity : téléchargement de Sonaa Studio passé en 1 clic direct sans mur de connexion sur le site, compte SONAA conservé à la première ouverture de l'app (choix de Mika, ADR-145 mis à jour), textes SEO FR/EN alignés. Publié.
 - 26 déc 2026, Claude Code : le plugin Filter s'appelle Filter EQ sur `/studio` et ses pages (demande de Mika), adresses inchangées ; ses captures montrent encore l'ancien nom. Publié.
 - 26 déc 2026, Claude Code : sur le ruban de `/studio`, le nom de plugin survolé est dans une forme arrondie, plus une case (demande de Mika). Publié.

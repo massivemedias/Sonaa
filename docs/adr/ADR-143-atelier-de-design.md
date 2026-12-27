@@ -1,6 +1,10 @@
 # ADR-143 : l'atelier de design
 
-Date : 26 décembre 2026. Statut : accepté.
+Date : 26 décembre 2026. Statut : retiré le 27 décembre 2026.
+
+Mika, le 27 décembre 2026, capture du bouton « Design » à l'appui : « tu peux retirer ça sur le site ». Le code
+(`src/atelier/`, `src/langue/atelier.ts`) est effacé, il reste dans l'historique git, au commit 6f43864. Les réglages
+déjà appliqués vivent dans les feuilles du site et ne bougent pas.
 
 ## Pourquoi
 
