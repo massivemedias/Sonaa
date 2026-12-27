@@ -19,6 +19,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
+import { ancreCourante } from '../lib/chemins.ts';
 import { etatDuStudio, MENTION_VST, NOM_STUDIO } from '../lib/studio.ts';
 import { Chapitre, ChapitresDuStudio, Vues } from './Chapitres.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
@@ -33,7 +34,7 @@ import './studio.css';
 /* LES ADRESSES DU MENU : #/studio/synthes descend au chapitre des synthes, et
    #/studio remonte en haut (src/atlas/sous-menus.ts). */
 const allerAuChapitre = (glisser: boolean): void => {
-  const cle = /^#\/studio\/([a-z]+)/.exec(window.location.hash)?.[1];
+  const cle = /^#\/studio\/([a-z]+)/.exec(ancreCourante())?.[1];
   const doux = glisser && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior = doux ? 'smooth' : 'auto';
   const chapitre = cle ? document.getElementById(`stu-${cle}`) : null;
@@ -57,7 +58,7 @@ type SousRouteStudio =
   | { readonly genre: 'plugin'; readonly slug: SlugPlugin };
 
 const lireSousRoute = (): SousRouteStudio => {
-  const hash = window.location.hash;
+  const hash = ancreCourante();
   if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
   const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
   if (guide && guideParId(guide)) return { genre: 'guide', id: guide as GuideStudioId };
@@ -68,7 +69,7 @@ const lireSousRoute = (): SousRouteStudio => {
   return { genre: 'principal' };
 };
 
-const jetonDuStop = (): string | null => /^#\/studio\/stop\/([0-9a-f-]{36})$/i.exec(window.location.hash)?.[1] ?? null;
+const jetonDuStop = (): string | null => /^#\/studio\/stop\/([0-9a-f-]{36})$/i.exec(ancreCourante())?.[1] ?? null;
 
 function Ouverture() {
   const programme = useProgramme();
@@ -137,7 +138,7 @@ function PageDuStudio() {
     document.title = `${NOM_STUDIO}, ${etatDuStudio(langue)} · SONAA`;
     const auChangement = (): void => {
       setStop(jetonDuStop());
-      if (window.location.hash.startsWith('#/studio')) allerAuChapitre(true);
+      if (ancreCourante().startsWith('#/studio')) allerAuChapitre(true);
     };
     allerAuChapitre(false);
     window.addEventListener('hashchange', auChangement);

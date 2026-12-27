@@ -220,6 +220,25 @@ export function cheminAligne(hash: string, cheminActuel: string): string {
   return cheminDuHash(hashDuChemin(cheminActuel) ?? '') === voulu ? cheminActuel : voulu;
 }
 
+/* LES PAGES DE SONAA STUDIO N'ONT PAS D'ANCRE DANS LA BARRE (Mika, le 26
+   decembre 2026, ADR-148) : sonaa.ca/studio/ et non sonaa.ca/studio/#/studio.
+   L'ancre ne part que si le chemin la redonne exactement ; #/studio/synthes,
+   #/studio/stop/<jeton> et #/studio/connexion gardent la leur. */
+export function ancreSuperflue(hash: string, chemin: string): boolean {
+  return hash.startsWith('#/studio') && hashDuChemin(chemin) === hash;
+}
+
+/** L'ancre de la page ouverte, qu'elle soit dans la barre ou que le chemin la
+    dise seul. Tout ce qui demande « ou est-on ? » sur une page de Sonaa Studio
+    passe par ici, jamais par `location.hash`. */
+export function ancreDe(hash: string, chemin: string): string {
+  if (hash) return hash;
+  const ancre = hashDuChemin(chemin);
+  return ancre && ancreSuperflue(ancre, chemin) ? ancre : '';
+}
+
+export const ancreCourante = (): string => ancreDe(window.location.hash, window.location.pathname);
+
 /* UNE ANCRE CHIFFREE. Les Sonaa Studio jusqu'a la 1.1.889 ouvrent
    #%2Fstudio%2Fconnexion%3Fport..., et l'app ne route que sur #/. Rend
    l'ancre en clair, ou null si elle n'a pas a changer. */

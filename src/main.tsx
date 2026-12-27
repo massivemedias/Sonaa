@@ -14,7 +14,7 @@ import { MotionRacine } from './design/mouvement.tsx';
 import { LecteurProvider } from './lecture/LecteurContexte.tsx';
 import { MARCHAND_ACTIF } from './config.ts';
 import { compterLaVisite, enregistrerLeServiceWorker, purgerSiDemande } from './lib/pwa.ts';
-import { ancreEnClair, cheminAligne, hashDuChemin } from './lib/chemins.ts';
+import { ancreCourante, ancreEnClair, ancreSuperflue, cheminAligne, hashDuChemin } from './lib/chemins.ts';
 import { demarrerMesure } from './lib/mesure.ts';
 import { PwaLayer } from './atlas/PwaLayer.tsx';
 import { AuthButton } from './atlas/AuthButton.tsx';
@@ -49,10 +49,14 @@ if (!window.location.hash) {
 /* ET LE CHEMIN SUIT L'ANCRE. Le lien copie dans la barre d'adresse est
    celui qu'on colle sur Facebook, qui ne lit pas l'ancre : il doit nommer
    la page ouverte, pas celle par ou l'on est entre. Voir chemins.ts. */
+let derniereAncre = '';
 function alignerLeChemin(): void {
   const precedent = window.location.pathname;
-  const chemin = cheminAligne(window.location.hash, precedent);
-  if (chemin !== precedent) window.history.replaceState(window.history.state, '', chemin + window.location.search + window.location.hash);
+  const ancre = ancreCourante();
+  const chemin = cheminAligne(ancre, precedent);
+  const montree = ancreSuperflue(ancre, chemin) ? '' : window.location.hash;
+  if (chemin !== precedent || montree !== window.location.hash) window.history.replaceState(window.history.state, '', chemin + window.location.search + montree);
+  derniereAncre = ancre;
   const canonique = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (canonique && !document.head.querySelector('meta[name="sonaa-introuvable"]')) {
     /* Si la coquille de la racine (canonique /) a ete servie pour une autre
@@ -66,6 +70,26 @@ function alignerLeChemin(): void {
 }
 alignerLeChemin();
 window.addEventListener('hashchange', alignerLeChemin);
+/* LE BOUTON PRECEDENT VERS UNE PAGE SANS ANCRE (l'accueil, /studio/) : le
+   navigateur n'annonce pas toujours un changement d'ancre. On l'annonce a sa
+   place, sinon l'adresse change et la page reste. */
+const annoncer = (): void => {
+  window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: window.location.href, newURL: window.location.href }));
+};
+window.addEventListener('popstate', () => {
+  window.setTimeout(() => {
+    if (ancreCourante() !== derniereAncre) annoncer();
+  });
+});
+/* Et « Sonaa Studio » clique depuis /studio/ remonte en haut, sans ajouter une
+   deuxieme fois la meme page a l'historique. */
+document.addEventListener('click', (e) => {
+  if (window.location.hash || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const href = e.target instanceof Element ? e.target.closest('a')?.getAttribute('href') : null;
+  if (!href || href !== ancreCourante()) return;
+  e.preventDefault();
+  annoncer();
+});
 if (new URLSearchParams(window.location.search).get('nocache') === '1') {
   /* La page va se recharger : on n'enregistre pas le worker qu'on vient de
      retirer. Le reste de l'application démarre quand même, la purge peut
@@ -241,7 +265,7 @@ const routeOf = (): Route => {
   /* LES EMPLOIS ONT QUITTE LE SITE le 26 decembre 2026 (ADR-139) : un vieux
      lien ouvre l'accueil. */
   if (window.location.hash.startsWith('#/emplois')) return 'accueil';
-  if (window.location.hash.startsWith('#/studio')) return 'studio';
+  if (ancreCourante().startsWith('#/studio')) return 'studio';
   /* TRACKS, ET SES DEUX ANCIENS NOMS QUI Y MENENT TOUJOURS : #/sets, puis
      #/mixtapes jusqu'au 26 decembre 2026 (ADR-144). Ils sont dans des liens
      partages et dans les pages deja indexees. Une adresse publiee ne se

@@ -16,6 +16,7 @@ import { useCallback, useEffect, useRef, useState, type FocusEvent, type Pointer
 import { t } from '../langue/langue.ts';
 import { BadgePanier } from '../marchand/BadgePanier.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
+import { ancreCourante } from '../lib/chemins.ts';
 import { NOM_STUDIO } from '../lib/studio.ts';
 import { SOUS_MENUS } from './sous-menus.ts';
 import './site-nav.css';
@@ -172,9 +173,9 @@ const redire = (href: string): void => {
 };
 
 export function SiteNav({ variant, extra }: Props) {
-  const [hash, setHash] = useState(() => window.location.hash);
+  const [hash, setHash] = useState(ancreCourante);
   useEffect(() => {
-    const suivre = (): void => setHash(window.location.hash);
+    const suivre = (): void => setHash(ancreCourante());
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
   }, []);

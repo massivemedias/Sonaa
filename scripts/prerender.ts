@@ -34,7 +34,7 @@ import sharp from 'sharp';
 import { TAILLE_CARTE, fabriquerCarte } from './lib/image-de-partage.ts';
 import { fileURLToPath } from 'node:url';
 import { FAMILIES, STRUCTURES, type Genre } from '../src/atlas/structures.ts';
-import { ORIGINE, PREFIXE_ANGLAIS, cheminsDesStyles, slug } from '../src/lib/chemins.ts';
+import { ORIGINE, PREFIXE_ANGLAIS, ancreSuperflue, cheminsDesStyles, slug } from '../src/lib/chemins.ts';
 import { ranger, vocabulaire } from '../src/lib/correspondance-styles.ts';
 import { MARCHAND_ACTIF } from '../src/config.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, lieuMaisonMere, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../src/lib/labels.ts';
@@ -192,8 +192,9 @@ function ecrire(p: Page): void {
   ].filter(Boolean).join('\n    ');
   /* L'ANCRE EST POSEE AVANT QUE L'APP NE LISE L'ADRESSE. Le chemin reste, elle
      le suit. L'app sait aussi le faire seule (chemins.ts), pour le cas ou le
-     service worker sert son propre index.html a la place de cette page. */
-  const amorce = `<script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+${JSON.stringify(p.hash)})}</script>`;
+     service worker sert son propre index.html a la place de cette page. Les
+     pages de Sonaa Studio s'en passent : leur adresse reste nue (ADR-148). */
+  const amorce = ancreSuperflue(p.hash, p.chemin) ? '' : `<script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+${JSON.stringify(p.hash)})}</script>`;
   /* LE GABARIT EST NETTOYE AVANT L'INJECTION, pas apres : les balises de la
      racine (description, Open Graph, Twitter, canonical, robots) partent, y
      compris celles ecrites sur plusieurs lignes, puis les notres prennent la

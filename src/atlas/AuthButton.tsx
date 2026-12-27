@@ -17,6 +17,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PROPOSITIONS_OUVERTES } from '../lib/config.ts';
+import { ancreCourante } from '../lib/chemins.ts';
 import { useSession } from '../lib/useSession.ts';
 import {
   EVENEMENT_NOUVEAU_MOT_DE_PASSE,
@@ -61,7 +62,7 @@ import './auth-button.css';
    Google redirige, le lien magique passe par une boîte mail : les deux
    quittent la page. Ce qui n'est pas écrit avant le départ n'existe plus au
    retour. On capture donc le fragment complet, qui porte le genre ouvert. */
-const iciMeme = (): string => window.location.hash || '#/';
+const iciMeme = (): string => ancreCourante() || '#/';
 
 /* ═══ L'INSCRIPTION D'ABORD, POUR QUI N'EST JAMAIS VENU ═══
 

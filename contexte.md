@@ -36,6 +36,8 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **sonaa.ca/studio sans ancre, sur `main`** (26 déc 2026, demande de Mika, ADR-148) : la barre montre `/studio/` et non
+  plus `/studio/#/studio`, pareil pour les guides, familles et fiches de plugins. Les anciens liens marchent.
 - **Les bogues du Studio arrivent dans l'admin, sur `main`** (26 déc 2026, demande de Mika, ADR-147) : onglet
   « Bogues du Studio » (`#/admin/retours`), rempli par la fenêtre du menu Aide de Sonaa Studio. Table `studio_retours`
   et ses fonctions déjà dans la base (accord de Mika). Aucun courriel d'avis ; jamais essayé avec un vrai compte.
@@ -587,6 +589,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : l'adresse de Sonaa Studio est sonaa.ca/studio, sans `#/studio` au bout, sous-pages comprises (ADR-148). Publié.
 - 26 déc 2026, Antigravity : pages Styles (`#/parcourir`, familles et fiches de genre) refondues dans le thème rétro du ruban : vraies pochettes vinyles sur les 7 bandes de couleurs (contraste AA+ vérifié), fonds d'affiche alternés cohérents entre famille et genres (`pv-hero.tete-affiche`), section éditoriale de famille en deux colonnes avec faits, et largeur de lecture confortable (`66-68ch`). Publié.
 - 26 déc 2026, Claude Code : onglet « Bogues du Studio » dans l'admin, pour les messages envoyés depuis Sonaa Studio (ADR-147). Publié.
 - 26 déc 2026, Claude Code : règle ajoutée en tête, chaque message dit où on en est (Fini, En cours, J'ai besoin de toi, En pause), et l'état de l'infolettre.

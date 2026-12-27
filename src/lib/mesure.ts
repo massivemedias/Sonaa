@@ -13,6 +13,8 @@
  * L'ENVOI NE BLOQUE RIEN : sendBeacon, en texte simple (pas de requete
  * prealable), qui part meme quand l'onglet se ferme. */
 
+import { ancreCourante } from './chemins.ts';
+
 const ADRESSE = 'https://sonaa-sets.massivemedias.workers.dev/api/mesure';
 const ACTIF = typeof location !== 'undefined' && location.hostname === 'sonaa.ca';
 
@@ -56,7 +58,7 @@ function referentDeSession(): string {
 
 /** La page, sans ce qui la rend unique pour rien (la requete de l'ancre). */
 function cheminCourant(): string {
-  const h = location.hash;
+  const h = ancreCourante();
   if (h.startsWith('#/') && h.length > 2) return (h.split('?')[0] ?? h).slice(0, 200);
   return location.pathname.slice(0, 200) || '/';
 }

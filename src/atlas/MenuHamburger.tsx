@@ -21,6 +21,7 @@ import { ChoixLangue } from './ChoixLangue.tsx';
 import { courantDuSite } from './SiteNav.tsx';
 import { EVENEMENT_RECHERCHE } from './RechercheGlobale.tsx';
 import { MARCHAND_ACTIF } from '../config.ts';
+import { ancreCourante } from '../lib/chemins.ts';
 import { NOM_STUDIO } from '../lib/studio.ts';
 import { t } from '../langue/langue.ts';
 import './menu-hamburger.css';
@@ -30,7 +31,7 @@ export const EVENEMENT_BASCULER_MENU = 'sonaa:basculer-menu';
 export function MenuHamburger() {
   const [ouvert, setOuvert] = useState(false);
   const boutonRef = useRef<HTMLButtonElement | null>(null);
-  const courant = courantDuSite(window.location.hash);
+  const courant = courantDuSite(ancreCourante());
 
   const fermer = useCallback((rendreFocus = false): void => {
     setOuvert(false);

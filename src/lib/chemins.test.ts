@@ -7,7 +7,7 @@
  * anciennes adresses continuent de repondre. */
 
 import { describe, expect, it } from 'vitest';
-import { cheminAligne, cheminDuHash, hashDuChemin, langueDuChemin, slug } from './chemins.ts';
+import { cheminAligne, cheminDuHash, hashDuChemin, langueDuChemin, slug, ancreDe, ancreSuperflue } from './chemins.ts';
 
 describe('slug', () => {
   it('met en minuscules, retire les accents et joint par un tiret', () => {
@@ -166,5 +166,25 @@ describe('cheminAligne', () => {
   it('revient a la racine en quittant une page qui a un chemin', () => {
     expect(cheminAligne('#/calendrier', `/mixtapes/${id}/`)).toBe('/');
     expect(cheminAligne('#/profil/xyz', '/labels/')).toBe('/');
+  });
+});
+
+describe('les pages de Sonaa Studio, sans ancre dans la barre', () => {
+  it('retire l ancre que le chemin redonne, et seulement celle-la', () => {
+    expect(ancreSuperflue('#/studio', '/studio/')).toBe(true);
+    expect(ancreSuperflue('#/studio', '/en/studio/')).toBe(true);
+    expect(ancreSuperflue('#/studio/plugin/drum-box', '/studio/plugin/drum-box/')).toBe(true);
+    expect(ancreSuperflue('#/studio/synthes', '/studio/')).toBe(false);
+    expect(ancreSuperflue('#/studio/stop/0fc7a483-fbd6-4662-8086-90f609574969', '/studio/')).toBe(false);
+    expect(ancreSuperflue('#/studio/connexion?port=1', '/studio/')).toBe(false);
+    expect(ancreSuperflue('#/labels', '/labels/')).toBe(false);
+  });
+
+  it('retrouve la page ouverte sans ancre', () => {
+    expect(ancreDe('', '/studio/')).toBe('#/studio');
+    expect(ancreDe('', '/en/studio/free-daw-mac-windows/')).toBe('#/studio/guide/daw-gratuit');
+    expect(ancreDe('#/news', '/studio/')).toBe('#/news');
+    expect(ancreDe('', '/labels/')).toBe('');
+    expect(ancreDe('', '/')).toBe('');
   });
 });
