@@ -93,7 +93,8 @@ export function NomsEnCourbe({
   readonly choisi: SlugPlugin;
   readonly gestes: (slug: SlugPlugin) => GestesDuNom;
 }) {
-  const marge = corps * 0.5;
+  /* Les bouts ronds depassent du trait d'une demi-epaisseur : il commence dans le mot. */
+  const retrait = corps * 0.1;
   return (
     <svg className="stu-courbe" fontSize={corps}>
       <path id={`bande-${id}`} className="stu-courbe-bande" d={chemin} strokeWidth={epaisseur} />
@@ -117,11 +118,12 @@ export function NomsEnCourbe({
             }}
             {...survol}
           >
-            {/* la marque du nom choisi : un bout de la bande, courbe comme elle */}
+            {/* la marque du nom choisi : un bout de la bande, courbe comme elle, aux bouts ronds */}
             <path
               d={chemin}
               strokeWidth={corps * 1.75}
-              strokeDasharray={`0 ${debut - marge} ${longueur + 2 * marge} 99999`}
+              strokeDasharray={`${Math.max(0, longueur - 2 * retrait)} 99999`}
+              strokeDashoffset={-(debut + retrait)}
             />
             <text dy="0.34em">
               <textPath href={`#bande-${id}`} startOffset={debut}>

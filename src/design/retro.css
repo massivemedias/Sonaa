@@ -779,8 +779,9 @@
 :root[data-theme='retro'] .stu-ouverture {
   padding-bottom: 0;
 }
+/* Le nom choisi est arrondi, jamais une case (Mika, le 26 decembre 2026). */
 :root[data-theme='retro'] .stu-nom {
-  border-radius: 4px;
+  border-radius: 99px;
 }
 :root[data-theme='retro'] .stu-nom:is([aria-pressed='true'], [data-choisi]) {
   background: var(--encre-bande, var(--sur-accent));
@@ -803,6 +804,9 @@
 }
 .stu-courbe path {
   fill: none;
+}
+.stu-courbe-nom > path {
+  stroke-linecap: round;
 }
 .stu-courbe-bande {
   pointer-events: stroke;
