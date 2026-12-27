@@ -25,10 +25,13 @@ from pathlib import Path
 
 import numpy as np
 
+#ms comment : Folder where the sounds of the site go
 SORTIE = Path(__file__).resolve().parent.parent / 'public' / 'sons'
+#ms comment : Sample rate
 TAUX = 44100
 
 # nom dans public/sons  ->  (fichier dans oramics/sampled, gain en dB apres normalisation)
+#ms comment : Name on the site, then the source file and its volume in dB
 SOURCES = {
     'tr909-kick': ('DM/TR-909/Detroit/samples/kick.wav', 0),
     'tr909-snare': ('DM/TR-909/Detroit/samples/snare.wav', 0),
@@ -65,6 +68,7 @@ SOURCES = {
 }
 
 
+#ms comment : Reads an audio file as mono samples
 def lire(chemin: Path) -> np.ndarray:
     brut = subprocess.run(
         ['ffmpeg', '-v', 'error', '-i', str(chemin), '-ac', '1', '-ar', str(TAUX), '-f', 'f32le', '-'],
@@ -74,6 +78,7 @@ def lire(chemin: Path) -> np.ndarray:
     return np.frombuffer(brut, dtype=np.float32).astype(np.float64)
 
 
+#ms comment : Cuts the silence, sets the level and fades the end
 def preparer(x: np.ndarray, gain_db: float) -> np.ndarray:
     crete = np.abs(x).max()
     if crete <= 0:
@@ -87,6 +92,7 @@ def preparer(x: np.ndarray, gain_db: float) -> np.ndarray:
     return x
 
 
+#ms comment : Writes a 16-bit WAV file
 def ecrire(chemin: Path, x: np.ndarray) -> None:
     pcm = np.clip(np.round(x * 32767), -32768, 32767).astype('<i2')
     with wave.open(str(chemin), 'wb') as w:
@@ -96,6 +102,7 @@ def ecrire(chemin: Path, x: np.ndarray) -> None:
         w.writeframes(pcm.tobytes())
 
 
+#ms comment : Converts every sound of the list
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)

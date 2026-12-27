@@ -7,8 +7,11 @@
 # noir. Tout le reste (16:9, 500x500 Deezer, 600x600 iTunes) se recadre depuis
 # le CENTRE, jamais depuis le haut.
 set -euo pipefail
+#ms comment : works in the covers folder
 cd "$(dirname "$0")/../public/covers"
+#ms comment : n43: covers with black bars removed, nsq: others cropped, skip: already right
 n43=0; nsq=0; skip=0
+#ms comment : goes through every cover; dim is its size
 for f in *.jpg; do
   dim=$(magick identify -format '%wx%h' "$f")
   case "$dim" in
@@ -23,4 +26,5 @@ echo "$n43 vignettes 4:3 debandees, $nsq recadrees au centre, $skip deja en 400x
 # Puis l'allegement : qualite 72, progressif, sans metadonnees. Voir
 # scripts/alleger-covers.ts. Idempotent, comme ce recadrage.
 cd ../..
+#ms comment : makes the covers lighter
 npx tsx scripts/alleger-covers.ts

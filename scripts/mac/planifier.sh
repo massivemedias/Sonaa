@@ -17,9 +17,13 @@ if [ "$(uname)" != "Darwin" ]; then
   exit 1
 fi
 
+#ms comment : folder of the site on this Mac
 DEPOT="$(cd "$(dirname "$0")/../.." && pwd)"
+#ms comment : name of the daily task on the Mac
 ETIQUETTE="ca.sonaa.moissons"
+#ms comment : file that describes the task to the Mac
 AGENT="$HOME/Library/LaunchAgents/$ETIQUETTE.plist"
+#ms comment : where Node is installed
 NODE="$(command -v node || true)"
 
 if [ -z "$NODE" ]; then
@@ -64,7 +68,9 @@ fi
 # 2. L'agent launchd. Le PATH est celui de ce terminal : launchd n'en donne
 #    presque aucun, et npx doit trouver le Node qui a installe le depot.
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+#ms comment : folders where the task looks for its tools
 CHEMIN="$(dirname "$NODE"):/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+#ms comment : writes the file of the task: what to run, and when (6:43 every morning)
 cat >"$AGENT" <<FIN
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -105,12 +111,15 @@ echo "=== $(date '+%Y-%m-%d %H:%M') installation depuis $DEPOT ===" >>"$HOME/Lib
 #    Le retrait d'une ancienne version prend un instant : on l'attend, et on
 #    reessaie le chargement une fois, l'erreur 5 de launchd venant souvent
 #    de la.
+#ms comment : removes the old version of the task
 launchctl bootout "gui/$(id -u)/$ETIQUETTE" 2>/dev/null || true
 sleep 2
+#ms comment : loads the task, tries twice
 if ! launchctl bootstrap "gui/$(id -u)" "$AGENT" 2>/dev/null; then
   sleep 3
   launchctl bootstrap "gui/$(id -u)" "$AGENT"
 fi
+#ms comment : runs it once right now
 launchctl kickstart "gui/$(id -u)/$ETIQUETTE"
 
 echo ""

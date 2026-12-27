@@ -22,9 +22,13 @@
 
 set -euo pipefail
 
+#ms comment : logo of the site, high resolution
 LOGO="SonaaLogo.png"
+#ms comment : same logo inside a black disc
 CIRCLE="SonaaLogoCircle.png"
+#ms comment : folder where the pictures go
 B="public/brand"
+#ms comment : background colour behind the logo
 FOND="#0a0c10"
 
 test -f "$LOGO" || { echo "source absente : $LOGO"; exit 1; }
@@ -32,9 +36,11 @@ test -f "$CIRCLE" || { echo "source absente : $CIRCLE"; exit 1; }
 mkdir -p "$B"
 
 # Logotype servi : seul fichier de logotype du projet.
+#ms comment : makes the logo served by the site
 magick "$LOGO" -resize 1800x -strip "$B/sonaa-logo.png"
 
 # Disque servi, source des carres.
+#ms comment : makes the disc served by the site
 magick "$CIRCLE" -resize 1024x1024 -strip "$B/sonaa-logo-circle.png"
 
 # LES ICONES NE SORTENT PLUS D'ICI. Favicons, icone Apple, icones de
@@ -42,6 +48,7 @@ magick "$CIRCLE" -resize 1024x1024 -strip "$B/sonaa-logo-circle.png"
 # du logotype depuis le 1er octobre 2026. Ce script les ecrivait depuis le
 # disque et le S ; les laisser ici, c'etait remettre l'ancien S au prochain
 # lancement.
+#ms comment : makes the icons, in their own script
 sh scripts/refaire-favicon.sh
 
 # L'IMAGE DE PARTAGE N'EST PLUS ECRITE ICI. Elle l'a ete : le disque et son
@@ -66,10 +73,12 @@ echo "Declinaisons regenerees depuis $LOGO et $CIRCLE."
 # plus petite dimension : la meme image que l'ecran de chargement HTML, pour
 # qu'on ne voie aucune rupture entre le lancement et l'application.
 
+#ms comment : folder of the iPhone and iPad start screens
 SPLASH="$B/splash"
 mkdir -p "$SPLASH"
 
 # largeur hauteur (pixels physiques)
+#ms comment : width and height of each screen, in pixels
 TAILLES="
 1179 2556
 2556 1179
@@ -99,6 +108,7 @@ TAILLES="
 2732 2048
 "
 
+#ms comment : makes one start screen per size: W is the width, H the height, D the size of the disc
 echo "$TAILLES" | while read -r W H; do
   [ -z "$W" ] && continue
   # Le disque occupe un quart de la plus petite dimension.

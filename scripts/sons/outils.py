@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 
+#ms comment : Turns the bytes of an audio file into samples
 def decoder(donnees: bytes, taux: int) -> np.ndarray:
     """N'importe quel fichier audio, en mono flottant au taux voulu."""
     brut = subprocess.run(
@@ -25,16 +26,19 @@ def decoder(donnees: bytes, taux: int) -> np.ndarray:
     return np.frombuffer(brut, dtype=np.float32).astype(np.float64)
 
 
+#ms comment : Reads an audio file from the disk
 def lire(chemin: Path, taux: int) -> np.ndarray:
     return decoder(Path(chemin).read_bytes(), taux)
 
 
+#ms comment : Reads an audio file straight from a git repository
 def lire_git(depot: Path, relatif: str, taux: int) -> np.ndarray:
     """Un fichier d'un clone sans blobs : git va le chercher a la demande."""
     donnees = subprocess.run(['git', '-C', str(depot), 'show', f'HEAD:{relatif}'], capture_output=True, check=True).stdout
     return decoder(donnees, taux)
 
 
+#ms comment : Lists the files of a folder of a git repository
 def lister_git(depot: Path, dossier: str) -> list[str]:
     sortie = subprocess.run(
         ['git', '-C', str(depot), 'ls-tree', '-r', '--name-only', 'HEAD', '--', dossier], capture_output=True, check=True, text=True
@@ -42,6 +46,7 @@ def lister_git(depot: Path, dossier: str) -> list[str]:
     return [x for x in sortie.splitlines() if x.lower().endswith(('.wav', '.flac'))]
 
 
+#ms comment : Finds the pitch of a sound, in Hz
 def hauteur(x: np.ndarray, taux: int, debut: float = 0.08, duree: float = 0.5, fmin: float = 25, fmax: float = 2500) -> float | None:
     """La fondamentale par la methode YIN, sur une fenetre stable de la note."""
     a = int(debut * taux)
@@ -79,17 +84,21 @@ def hauteur(x: np.ndarray, taux: int, debut: float = 0.08, duree: float = 0.5, f
     return taux / t
 
 
+#ms comment : Turns a frequency into a note number
 def midi_de(f: float) -> float:
     return 69 + 12 * np.log2(f / 440)
 
 
+#ms comment : Turns a note number into a frequency
 def frequence(midi: float) -> float:
     return 440 * 2 ** ((midi - 69) / 12)
 
 
+#ms comment : Semitones of each note name
 NOTES = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 
 
+#ms comment : Reads a note number from a name such as A#3
 def midi_du_nom(nom: str) -> int | None:
     """« C#4 », « Bb2 », « A#0 » dans un nom de fichier, en MIDI (C4 = 60)."""
     import re
@@ -101,6 +110,7 @@ def midi_du_nom(nom: str) -> int | None:
     return 12 * (int(m.group(3)) + 1) + n
 
 
+#ms comment : Changes the pitch of a sound
 def accorder(x: np.ndarray, rapport: float) -> np.ndarray:
     """Transpose en relisant plus vite (rapport > 1) ou plus lentement."""
     if abs(rapport - 1) < 1e-6:
@@ -109,6 +119,7 @@ def accorder(x: np.ndarray, rapport: float) -> np.ndarray:
     return np.interp(np.arange(n) * rapport, np.arange(len(x)), x)
 
 
+#ms comment : Cuts the silence at both ends and fades the end
 def couper(x: np.ndarray, taux: int, seuil_db: float = -50, longueur: float | None = None, fondu: float = 0.03) -> np.ndarray:
     """Retire le silence de tete, borne la longueur, pose un fondu final."""
     crete = np.abs(x).max()
@@ -124,6 +135,7 @@ def couper(x: np.ndarray, taux: int, seuil_db: float = -50, longueur: float | No
     return x
 
 
+#ms comment : Removes the low end
 def passe_haut(x: np.ndarray, taux: int, fc: float) -> np.ndarray:
     """Un passe-haut du premier ordre, pour retirer le continu et le grondement."""
     rc = 1 / (2 * np.pi * fc)
@@ -134,6 +146,7 @@ def passe_haut(x: np.ndarray, taux: int, fc: float) -> np.ndarray:
     return y
 
 
+#ms comment : Removes the high end
 def passe_bas(x: np.ndarray, taux: int, fc: float, ordre: int = 2) -> np.ndarray:
     """Un passe-bas par la transformee de Fourier, sans dephasage."""
     n = len(x)
@@ -143,12 +156,14 @@ def passe_bas(x: np.ndarray, taux: int, fc: float, ordre: int = 2) -> np.ndarray
     return np.fft.irfft(s)[:n]
 
 
+#ms comment : Puts a sound in a room
 def convoluer(x: np.ndarray, ir: np.ndarray) -> np.ndarray:
     n = len(x) + len(ir) - 1
     taille = 1 << (n - 1).bit_length()
     return np.fft.irfft(np.fft.rfft(x, taille) * np.fft.rfft(ir, taille))[:n]
 
 
+#ms comment : Brings a sound to a given level without going over the peak
 def egaliser(x: np.ndarray, taux: int, rms_db: float, crete_db: float = -1.0, fenetre: float = 0.4) -> np.ndarray:
     """Ramene l'energie du corps de la note a `rms_db`, sans depasser `crete_db`."""
     corps = x[: max(1, int(fenetre * taux))]
@@ -163,6 +178,7 @@ def egaliser(x: np.ndarray, taux: int, rms_db: float, crete_db: float = -1.0, fe
     return y
 
 
+#ms comment : Writes a 16-bit WAV file
 def ecrire(chemin: Path, x: np.ndarray, taux: int) -> None:
     x = np.asarray(x)
     canaux = 1 if x.ndim == 1 else x.shape[0]

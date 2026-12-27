@@ -1,11 +1,15 @@
+#ms comment : name of this server at Cloudflare
 name = "sonaa-sets"
+#ms comment : file that starts it
 main = "src/index.ts"
+#ms comment : version of the Cloudflare tools used
 compatibility_date = "2026-09-01"
 
 # LE COMPTE EST ECRIT, PAS DEVINE. Le poste porte deux comptes Cloudflare, et
 # wrangler continuait de viser l'ancien apres une reconnexion : « Authentication
 # error » sur un compte ou le jeton n'a plus rien a faire. Ecrire le compte ici
 # supprime la question.
+#ms comment : Cloudflare account that hosts it
 account_id = "48c0f0149933a7f0e3a24479e33c69d3"
 
 # LE SEUL ROLE DE CE WORKER : etre la serrure devant R2.
@@ -14,19 +18,26 @@ account_id = "48c0f0149933a7f0e3a24479e33c69d3"
 # donner au navigateur une cle d'ecriture, ce qui reviendrait a publier la cle
 # du dépôt. Le Worker verifie donc le jeton Supabase, refuse tout ce qui sort
 # du dossier de son porteur, et laisse passer le reste.
+#ms comment : storage of the mixtapes
 [[r2_buckets]]
+#ms comment : name used in the code
 binding = "SETS"
+#ms comment : name of the storage at Cloudflare
 bucket_name = "sonaa-sets"
 
+#ms comment : settings read by the code, none is secret
 [vars]
 # L'adresse du projet Supabase sert a aller chercher les cles publiques qui
 # signent les jetons. Aucun secret ici : ce sont des cles PUBLIQUES, et c'est
 # tout l'interet de la signature asymetrique.
+#ms comment : address of the database
 SUPABASE_URL = "https://pqgapyfqkjzvwkulxnhv.supabase.co"
 # La cle publique du navigateur, pour demander a la base si un jeton est
 # celui d'un moderateur (suppression d'un set par la moderation).
+#ms comment : public key of the database
 SUPABASE_ANON_KEY = "sb_publishable_y7NY3g6pZgJYRnX5fPbNXA_VlzRJpVn"
 # mauditemachine.com : les Decks (MM-DECKS) y cherchent SoundCloud, voir src/soundcloud.ts ; localhost:5191 est son serveur de travail.
+#ms comment : sites allowed to call this server
 ORIGINES = "https://sonaa.ca,http://localhost:5173,http://localhost:4173,https://www.facebook.com,https://mauditemachine.com,https://www.mauditemachine.com,http://localhost:5191"
 
 # LA PLATEFORME STRIPE CONNECT DE SONAA (8 decembre 2026) : son identifiant
@@ -34,25 +45,33 @@ ORIGINES = "https://sonaa.ca,http://localhost:5173,http://localhost:4173,https:/
 # bouton « J'ai deja un compte Stripe » de l'espace organisateur. Ce n'est pas
 # un secret : il passe en clair dans l'adresse d'autorisation. Vide, le
 # bouton reste cache.
+#ms comment : public number of our Stripe platform
 STRIPE_CONNECT_CLIENT_ID = "ca_Vm3PKBJ9FJONYj8tcfGOkUDg8JelzhuA"
 
 # LES NOMS QU'ON N'A PAS SU RESOUDRE. Quand ni Discogs (bloque par adresse
 # depuis ici) ni Last.fm ne connaissent un artiste, son nom est note ici, et
 # la moisson des artistes, qui tourne depuis un poste, le demande a Discogs
 # a son prochain passage. Le lendemain, il est dans l'index.
+#ms comment : small memory of the artist names to look for
 [[kv_namespaces]]
+#ms comment : name used in the code
 binding = "DEMANDES"
+#ms comment : number of this memory at Cloudflare
 id = "3896659cbb0342b08f7d4e38dd3e51f7"
 
 # LE COURRIEL A MIKA quand quelqu'un s'inscrit ou depose un set : voir
 # api/notifier dans src/index.ts. Le domaine sonaa.ca doit etre inscrit a
 # Email Sending dans le tableau de bord Cloudflare.
+#ms comment : lets the server send emails
 [[send_email]]
+#ms comment : name used in the code
 name = "EMAIL"
 
 # LA TACHE DE LA BILLETTERIE (ADR-129) : le rappel de la veille, et le
 # courriel aux personnes qui attendaient l'ouverture d'une vente. Toutes les
 # cinq minutes, pour que l'ouverture se sache tout de suite ; la base ne rend
 # chaque chose qu'une fois, rien ne part donc deux fois.
+#ms comment : what runs by itself
 [triggers]
+#ms comment : every five minutes
 crons = ["*/5 * * * *"]

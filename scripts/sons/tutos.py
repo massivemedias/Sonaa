@@ -35,36 +35,51 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from outils import frequence, lire  # noqa: E402
 
+#ms comment : Root folder of the repository
 RACINE = Path(__file__).resolve().parents[2]
+#ms comment : Folder of the drum sounds
 SONS = RACINE / 'public' / 'sons'
+#ms comment : Folder of the tutorials
 TUTOS = RACINE / 'src' / 'data' / 'tutos'
+#ms comment : Folder of the figures measured for the tutorials
 MESURES = RACINE / 'src' / 'data' / 'tutos-mesures'
 
+#ms comment : Sample rate
 TAUX = 44100
+#ms comment : Seconds added around the loop
 BORD_DE_BOUCLE = 0.25  # la meme valeur que dans src/lib/tuto-sons.ts
 
 # LE NIVEAU DE CHAQUE SON DANS L'ENSEMBLE, en intensite percue (dB). Le kick et
 # la batterie gardent leurs cretes : ce sont eux qui donnent l'echelle.
+#ms comment : Loudness of each kind of part
 NIVEAU = {'basse': -14.5, 'sequence': -23.5, 'nappe': -23.0, 'lead': -21.0, 'bourdon': -25.7, 'corde': -24.5}
+#ms comment : Level of the sub under the bass
 SUB = 0.18
+#ms comment : Level of the sub under a held note
 SUB_TENU = 0.11
+#ms comment : Peak of the kick
 KICK = 0.62
+#ms comment : Peak of the snare
 CAISSE = 0.36
+#ms comment : Loudness of a sound heard alone
 SEUL = -16.0  # un son ecoute seul remonte a ce niveau
 
 
 # ─── Les outils en rond ───────────────────────────────────────────────────
 
 
+#ms comment : Filters a loop without any click at its ends
 def filtre_rond(x, h):
     """Un filtre pose dans le domaine des frequences, sur une boucle."""
     n = x.shape[-1]
     return np.fft.irfft(np.fft.rfft(x) * h(np.fft.rfftfreq(n, 1 / TAUX)), n)
 
 
+#ms comment : Law of a low cut
 def coupe_bas(fc, ordre=4):
     """Butterworth, 12 ou 24 dB par octave, avec le dephasage d'un vrai filtre."""
 
+    #ms comment : Gain at each frequency
     def h(f):
         s = 1j * np.maximum(f, 1e-9) / fc
         r = np.ones(len(f), complex)
@@ -75,9 +90,11 @@ def coupe_bas(fc, ordre=4):
     return h
 
 
+#ms comment : Law of a low cut with a bump
 def coupe_bas_resonant(fc, resonance):
     """Le coupe-bas qui siffle un peu : deux poles, resonance en pour cent."""
 
+    #ms comment : Gain at each frequency
     def h(f):
         s = 1j * np.maximum(f, 1e-9) / fc
         return s**2 / (s**2 + s / (0.7 + 4 * resonance / 100) + 1)
@@ -85,27 +102,33 @@ def coupe_bas_resonant(fc, resonance):
     return h
 
 
+#ms comment : Law of a high shelf
 def plateau_aigu(fc, db):
+    #ms comment : Gain at each frequency
     def h(f):
         return 10 ** (db / 20 * 1 / (1 + (fc / np.maximum(f, 1e-9)) ** 4))
 
     return h
 
 
+#ms comment : Law of a high cut
 def coupe_haut(fc, ordre=2):
     return lambda f: 1 / np.sqrt(1 + (f / fc) ** (2 * ordre))
 
 
+#ms comment : Law of a wide bump
 def bosse(fc, db):
     """Une cloche large d'une octave, sans dephasage."""
     return lambda f: 10 ** (db / 20 * np.exp(-2 * np.log2(np.maximum(f, 1) / fc) ** 2))
 
 
+#ms comment : Law of a presence bump
 def presence(fc, db):
     """Un plateau aigu en pente douce : la moitie du gain a fc."""
     return lambda f: 10 ** (db / 20 / (1 + (fc / np.maximum(f, 1e-9)) ** 2))
 
 
+#ms comment : Places a sound in the loop; what goes over the end comes back at the start
 def en_rond(morceau, debut, n):
     """Pose un son dans la boucle ; ce qui depasse revient au debut."""
     x = np.zeros(n)
@@ -113,10 +136,12 @@ def en_rond(morceau, debut, n):
     return x
 
 
+#ms comment : Average level of a sound
 def efficace(x):
     return np.sqrt(np.mean(np.square(x)))
 
 
+#ms comment : Loudness as the ear hears it
 def intensite(x):
     """L'intensite percue d'une boucle, en LUFS (BS.1770, sans seuil)."""
     y = np.atleast_2d(x)
@@ -131,10 +156,12 @@ def intensite(x):
     return -0.691 + 10 * np.log10(max(p * (2 if len(y) == 1 else 1), 1e-12))
 
 
+#ms comment : Brings a sound to a given loudness
 def au_niveau(x, lufs):
     return x * 10 ** ((lufs - intensite(x)) / 20)
 
 
+#ms comment : Gives two sides to a mono sound
 def stereo(x):
     return x if x.ndim == 2 else np.stack([x, x])
 
@@ -142,6 +169,7 @@ def stereo(x):
 # ─── Les effets ───────────────────────────────────────────────────────────
 
 
+#ms comment : Saturates a sound
 def saturer(x, gain_db, asymetrie=0):
     """Une tangente hyperbolique, calculee a quatre fois la cadence. Asymetrique,
     elle ecrase plus un cote que l'autre : les harmoniques paires arrivent."""
@@ -158,6 +186,7 @@ def saturer(x, gain_db, asymetrie=0):
     return y - y.mean() if asymetrie else y
 
 
+#ms comment : Widens a sound with a chorus
 def chorus(x, dose):
     """Deux copies dont le retard ondule, une par cote, en sens contraire."""
     n = len(x)
@@ -170,6 +199,7 @@ def chorus(x, dose):
     return np.stack([(x + dose / 100 * v) / np.sqrt(1 + (dose / 100) ** 2) for v in voix])
 
 
+#ms comment : Adds an echo
 def delay(x, secondes, retour, dose):
     """Un echo qui passe d'un cote a l'autre, plus sombre a chaque tour. Calcule
     en regime etabli : la boucle tourne deja depuis toujours."""
@@ -185,6 +215,7 @@ def delay(x, secondes, retour, dose):
 
 
 @lru_cache(maxsize=8)
+#ms comment : Makes the echo of a room of this length
 def salle(secondes):
     """La reponse d'une salle : un bruit qui s'eteint, l'aigu avant le grave."""
     n = int((secondes * 1.15 + 0.05) * TAUX)
@@ -206,6 +237,7 @@ def salle(secondes):
     return np.stack(cotes)
 
 
+#ms comment : Adds a reverb, low end left out
 def reverberation(x, secondes, dose, grave=300):
     y = stereo(x)
     n = y.shape[1]
@@ -215,6 +247,7 @@ def reverberation(x, secondes, dose, grave=300):
     return y + dose / 100 * np.fft.irfft(entree * np.fft.rfft(ir), n)
 
 
+#ms comment : Gated reverb
 def salle_a_porte(x, duree):
     """La reverbe a porte des annees 80 : dense, presque plate, puis coupee net
     au bout de `duree` ms."""
@@ -232,12 +265,14 @@ def salle_a_porte(x, duree):
     return filtre_rond(filtre_rond(y, coupe_bas(250, 2)), coupe_haut(11000))
 
 
+#ms comment : Makes a sound wider or narrower
 def elargir(x, pour_cent):
     """Ce qui differe entre les deux cotes, plus fort ; le milieu ne bouge pas."""
     milieu, cote = x.mean(0), (x[0] - x[1]) / 2 * pour_cent / 100
     return np.stack([milieu + cote, milieu - cote])
 
 
+#ms comment : Volume that dips under each kick
 def plongeon(n, frappes, pas, r):
     """Le gain du sidechain : il tombe au kick et remonte en `plongeRetour` ms."""
     gain = np.zeros(n)
@@ -250,6 +285,7 @@ def plongeon(n, frappes, pas, r):
     return 10 ** (-r['reduction'] * gain / 20)
 
 
+#ms comment : Time of a step, swing included
 def instant(debut, pas, r):
     """Le moment d'un pas, en secondes. Le swing retarde une double croche sur
     deux : a 50 % elle est droite, a 66 % c'est un triolet."""
@@ -260,6 +296,7 @@ def instant(debut, pas, r):
 # ─── La synthese d'une voix seule ─────────────────────────────────────────
 
 
+#ms comment : Turns the notes into pitch, gate and velocity
 def partition(notes, n, pas, r):
     """La frequence, l'enveloppe et la force a chaque echantillon."""
     freq, phase, porte, force = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
@@ -290,6 +327,7 @@ def partition(notes, n, pas, r):
     return freq, phase, porte, force, depuis
 
 
+#ms comment : Saw wave without harsh highs
 def scie(freq, phase):
     """Une dent de scie additive : aucune harmonique au-dessus de 15 kHz."""
     y = np.zeros(len(phase))
@@ -298,6 +336,7 @@ def scie(freq, phase):
     return y * 2 / np.pi
 
 
+#ms comment : Several detuned saws that loop without click
 def unisson(freq, voix, cents, large=0, carree=0):
     """La meme note sur plusieurs dents de scie un peu desaccordees, dont la phase
     est libre : elles se renforcent et s'annulent, le son bat et remue. Chacune
@@ -321,6 +360,7 @@ def unisson(freq, voix, cents, large=0, carree=0):
     return sorties
 
 
+#ms comment : Slow opening and closing of the filter
 def vague(n, r):
     """Une montee et une descente par boucle, de `balayage` octaves. `avance` la
     fait partir plus loin, pour que deux sons ne s'ouvrent pas ensemble."""
@@ -328,6 +368,7 @@ def vague(n, r):
     return 2 ** (r.get('balayage', 0) * (0.5 - 0.5 * np.cos(2 * np.pi * tour)))
 
 
+#ms comment : Ladder low-pass filter
 def echelle(x, fc, k):
     """Un passe-bas en echelle, quatre poles, 24 dB par octave, resonance k
     (4 = il siffle seul). Deux tours : le second part de la fin du premier."""
@@ -353,6 +394,7 @@ def echelle(x, fc, k):
     return np.array(y) * (1 + 0.5 * k)
 
 
+#ms comment : Opening of the filter after each note
 def ouverture(r, force, depuis):
     """La coupure du filtre : l'enveloppe l'ouvre, dosee par la velocite."""
     if 'sommet' not in r:
@@ -364,6 +406,7 @@ def ouverture(r, force, depuis):
 # ─── La synthese a plusieurs voix ─────────────────────────────────────────
 
 
+#ms comment : Plays several notes at once
 def polyphonie(notes, n, pas, r, onde):
     """Chaque note est une somme d'harmoniques, et le filtre pese sur chacune a
     chaque instant : ni repliement, ni voix volee, et les queues se croisent."""
@@ -408,6 +451,7 @@ def polyphonie(notes, n, pas, r, onde):
 # ─── Les machines ─────────────────────────────────────────────────────────
 
 
+#ms comment : Plays the kick
 def machine_kick(pistes, r, ctx):
     """Une sinusoide qui tombe, un clic devant, un peu de saturation."""
     n, pas = ctx['n'], ctx['pas']
@@ -439,6 +483,7 @@ def machine_kick(pistes, r, ctx):
 
 # LES COUPS : le fichier, le niveau, la place, l'accord en demi-tons, et s'il va
 # dans la salle. TR-808, TR-909, LinnDrum et petits bois, voir public/sons/SOURCES.txt.
+#ms comment : Sound file of each drum
 COUPS = {
     'clap': ('tr808-clap', 0.26, 0, 0, True),
     'caisse': ('tr808-snare', 0.26, 0, 0, True),
@@ -469,12 +514,15 @@ COUPS = {
     'tomMilieu': ('tr808-tom', 0.18, -0.1, -3, True),
     'tomSourd': ('tr808-tom', 0.2, -0.4, -7, True),
 }
+#ms comment : Extra layers of the clap and snare
 COUCHES = ('couche', 'coucheClap', 'coucheCorps')
 # un coup raccourci, en secondes
+#ms comment : Length of the shortened hats
 COURTS = {'charleyCourt': 0.06, 'ouvertCourt': 0.13}
 
 
 @lru_cache(maxsize=32)
+#ms comment : Reads a drum sound at a given pitch
 def frappe(fichier, demi_tons):
     if fichier == 'corps':
         # le corps d'une caisse : une note qui tombe de 220 a 150 Hz
@@ -488,6 +536,7 @@ def frappe(fichier, demi_tons):
     return son
 
 
+#ms comment : Plays the drums
 def machine_batterie(pistes, r, ctx):
     n, pas = ctx['n'], ctx['pas']
     sec, salle_, caisse = np.zeros((2, n)), np.zeros((2, n)), np.zeros(n)
@@ -524,6 +573,7 @@ def machine_batterie(pistes, r, ctx):
     return y
 
 
+#ms comment : Plays the bass
 def machine_basse(notes, r, ctx):
     n, pas = ctx['n'], ctx['pas']
     freq, phase, porte, force, depuis = partition(notes, n, pas, r)
@@ -558,6 +608,7 @@ def machine_basse(notes, r, ctx):
     return x
 
 
+#ms comment : Applies the EQ settings of a sound
 def egaliser(x, r):
     if 'bosse' in r:
         x = filtre_rond(x, bosse(r['bosse'], r['bosseGain']))
@@ -568,6 +619,7 @@ def egaliser(x, r):
     return x
 
 
+#ms comment : Applies the effects of a sound, in order
 def effets(x, r, ctx, niveau):
     """La suite commune aux synthes : coupe-bas, saturation, egaliseur, chorus,
     echo, salle, largeur."""
@@ -590,14 +642,17 @@ def effets(x, r, ctx, niveau):
     return x
 
 
+#ms comment : Plays the sequence
 def machine_sequence(notes, r, ctx):
     return effets(polyphonie(notes, ctx['n'], ctx['pas'], r, 'carree'), r, ctx, NIVEAU['sequence'])
 
 
+#ms comment : Plays the pad
 def machine_nappe(notes, r, ctx):
     return effets(polyphonie(notes, ctx['n'], ctx['pas'], r, 'scie'), r, ctx, NIVEAU['nappe'])
 
 
+#ms comment : Plays the lead
 def machine_lead(notes, r, ctx):
     freq, phase, porte, force, depuis = partition(notes, ctx['n'], ctx['pas'], r)
     x = unisson(freq, 2, r['desaccord'], carree=r.get('carree', 0)).mean(0) if 'desaccord' in r else scie(freq, phase)
@@ -608,6 +663,7 @@ def machine_lead(notes, r, ctx):
     return effets(x * porte * force, r, ctx, NIVEAU['lead'])
 
 
+#ms comment : Plays the drone
 def machine_bourdon(notes, r, ctx):
     """Des notes tenues d'un bout a l'autre de la boucle, et du souffle autour."""
     n = ctx['n']
@@ -629,6 +685,7 @@ def machine_bourdon(notes, r, ctx):
     return effets(x, r, ctx, NIVEAU['bourdon'])
 
 
+#ms comment : Plays the plucked string
 def machine_corde(notes, r, ctx):
     """Une corde pincee au mediator : chaque harmonique s'eteint a son rythme, les
     aigues d'abord, et la raideur les ecarte un peu. L'endroit ou on pince la
@@ -650,6 +707,7 @@ def machine_corde(notes, r, ctx):
     return effets(tout, r, ctx, NIVEAU['corde'])
 
 
+#ms comment : Which function plays which part
 MACHINES = {
     'kick': machine_kick,
     'batterie': machine_batterie,
@@ -665,17 +723,20 @@ MACHINES = {
 # ─── Une etape, puis un son, puis le style ────────────────────────────────
 
 
+#ms comment : Reads the steps of a drum line
 def coups(grille, pas):
     """« 9---5--- » : un caractere par pas, un chiffre pour la force. La grille
     se repete jusqu'au bout de la boucle."""
     return [(i, int(grille[i % len(grille)]) * 14) for i in range(pas) if grille[i % len(grille)] != '-']
 
 
+#ms comment : Reads the notes of a pattern
 def lire_motif(motif, pas):
     """Des coups s'ecrivent en pistes, tout le reste en notes."""
     return motif if isinstance(motif[0], list) else [{**p, 'notes': coups(p['grille'], pas)} for p in motif]
 
 
+#ms comment : Makes one version of a sound for one step of the tutorial
 def etape(son, rang, ctx):
     """Le son de l'etape `rang` : les reglages de toutes celles d'avant."""
     r = {}
@@ -690,9 +751,11 @@ def etape(son, rang, ctx):
     return y * 10 ** (son.get('niveau', 0) / 20)
 
 
+#ms comment : Edges of the bands of the spectrum
 BANDES = 30 * 2 ** (np.arange(0, 9 * 8 + 1) / 8)  # de 30 Hz a 15 kHz, huit par octave
 
 
+#ms comment : Measures the spectrum of a sound
 def spectre(x):
     """L'energie par tiers d'octave glissant, en dB."""
     y = np.atleast_2d(x)
@@ -703,6 +766,7 @@ def spectre(x):
     return 10 * np.log10(np.maximum(cumul[b] - cumul[a], 1e-12))
 
 
+#ms comment : Writes an MP3 file
 def ecrire_mp3(chemin, x):
     y = np.atleast_2d(x)
     marge = round(BORD_DE_BOUCLE * TAUX)
@@ -715,6 +779,7 @@ def ecrire_mp3(chemin, x):
     )  # fmt: skip
 
 
+#ms comment : Tempo, length and kick of the tutorial, shared by its sounds
 def contexte(tuto):
     pas = 60 / tuto['bpm'] / 4
     kick = next(s for s in tuto['sons'] if s['id'] == 'kick')
@@ -722,18 +787,21 @@ def contexte(tuto):
     return {'pas': pas, 'total': tuto['pas'], 'n': round(tuto['pas'] * pas * TAUX), 'frappes': frappes}
 
 
+#ms comment : Makes one sound of a tutorial
 def un_son(travail):
     tuto, i = travail
     ctx = contexte(tuto)
     return [etape(tuto['sons'][i], k, ctx) for k in range(len(tuto['sons'][i]['etapes']))]
 
 
+#ms comment : Makes every sound of a tutorial
 def rendre(tuto):
     """Toutes les etapes de tous les sons, avant l'ecriture."""
     with ProcessPoolExecutor(4) as equipe:
         return list(equipe.map(un_son, [(tuto, i) for i in range(len(tuto['sons']))]))
 
 
+#ms comment : Reads the command and makes the tutorials
 def main():
     for style in sys.argv[1:] or sorted(p.stem for p in TUTOS.glob('*.json')):
         tuto = json.loads((TUTOS / f'{style}.json').read_text())

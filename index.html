@@ -1,20 +1,29 @@
 <!doctype html>
 <html lang="fr" data-theme="retro">
+  <!--ms comment : Head of the page: what browsers, search engines and social networks read -->
   <head>
+    <!--ms comment : Text encoding: accents -->
     <meta charset="UTF-8" />
+    <!--ms comment : Fits the page to the width of a phone -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--ms comment : Title of the tab -->
     <title>Sonaa Studio &amp; SONAA · DAW musique électronique, soirées et atlas des 257 styles</title>
+    <!--ms comment : Official address of the page, for search engines -->
     <link rel="canonical" href="https://sonaa.ca/" />
+    <!--ms comment : Summary shown by search engines -->
     <meta
       name="description"
       content="Sonaa Studio, bêta gratuite le 2 janvier 2027 sur Mac et Windows (46 plugins, VST3, CLAP, Audio Units). Et SONAA : soirées électro, atlas des 257 genres et cours de production."
     />
+    <!--ms comment : Search engines may show the page with a large picture -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <!--ms comment : The site is dark -->
     <meta name="color-scheme" content="dark" />
 
     <!-- UN SEUL THEME depuis le 26 decembre 2026 : Retro, les couleurs de
          Sonaa Studio (src/design/retro.css, ADR-142). L'attribut de <html>
          le porte ; il n'y a plus de choix. -->
+    <!--ms comment : Colour of the browser bar on a phone -->
     <meta name="theme-color" content="#150e09" />
 
     <!-- AUCUNE IMAGE CASSEE NE S'AFFICHE, NULLE PART. Mika, le 30 septembre
@@ -24,6 +33,7 @@
          qui savent mieux faire (une affiche dessinee, une tuile retiree) le
          font en plus ; ceci est le filet sous tout le reste. -->
     <script>
+      //ms comment : hides any picture that fails to load; e is the error, t the picture
       addEventListener(
         'error',
         function (e) {
@@ -52,6 +62,7 @@
          nait avec la feuille de style, c'est-a-dire trop tard pour ce bloc.
          Les deux valeurs doivent rester d'accord. -->
     <style>
+      /*ms comment : text of the page written in advance: one column, for search engines */
       .prerendu {
         display: block;
         box-sizing: border-box;
@@ -61,14 +72,17 @@
         font-family: system-ui, sans-serif;
         line-height: 1.6;
       }
+      /*ms comment : lines not too long to read */
       .prerendu p,
       .prerendu li {
         max-width: 70ch;
       }
+      /*ms comment : pictures never wider than the column */
       .prerendu img {
         max-width: 100%;
         height: auto;
       }
+      /*ms comment : colours of the page before the styles are loaded */
       html {
         background: #211710;
         color: #b9b2a3;
@@ -99,20 +113,26 @@
          Il n'existe qu'en image : pas de SVG. La version 32 px est celle
          que prennent les onglets des écrans Retina. Voir
          scripts/refaire-favicon.sh. -->
+    <!--ms comment : Small icon of the tab -->
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
     <link rel="icon" href="/brand/favicon.ico" sizes="48x48" />
+    <!--ms comment : Icon on the iPhone home screen -->
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
     <!-- Le manifest est genere par vite-plugin-pwa, qui injecte lui-meme ce
          lien au build : le declarer ici en produirait deux. -->
+    <!--ms comment : Name under that icon -->
     <meta name="apple-mobile-web-app-title" content="SONAA" />
+    <!--ms comment : Opens like an app, without the browser bars -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!--ms comment : Look of the clock bar in the app -->
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- Ecrans de lancement iOS. Safari exige un fichier a la resolution
          EXACTE de l appareil : une taille absente donne un ecran blanc, il
          ne redimensionne rien. Genere par scripts/build-brand.sh, jamais
          edite a la main. -->
+    <!--ms comment : Start screens: one picture per iPhone and iPad size, upright and lying -->
     <link rel="apple-touch-startup-image" href="/brand/splash/splash-1179x2556.png"
       media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
     <link rel="apple-touch-startup-image" href="/brand/splash/splash-2556x1179.png"
@@ -169,21 +189,27 @@
     <!-- Partage. Les métadonnées Open Graph exigent une URL ABSOLUE par
          spécification : c'est la seule exception à la règle du chemin relatif,
          et elle est déclarée ici une fois pour toutes. -->
+    <!--ms comment : Kind of page, for social networks -->
     <meta property="og:type" content="website" />
+    <!--ms comment : Name of the site, for social networks -->
     <meta property="og:site_name" content="SONAA" />
     <!-- LE TITRE PARTAGÉ N'EST PAS LE TITRE D'ONGLET. « SONAA » suffit dans
          un onglet, où le favicon et l'URL disent le reste ; dans une bulle
          iMessage ou une carte Instagram, c'est la ligne la plus lue et
          souvent la seule, et un mot inventé n'y apprend rien à personne. -->
+    <!--ms comment : Title shown when the page is shared -->
     <meta property="og:title" content="Sonaa Studio &amp; SONAA · DAW musique électronique, soirées et atlas des 257 styles" />
+    <!--ms comment : Text shown when the page is shared -->
     <meta
       property="og:description"
       content="Sonaa Studio, bêta gratuite le 2 janvier 2027 sur Mac et Windows avec 46 plugins intégrés. Plus le calendrier des soirées électroniques et l’atlas des 257 genres."
     />
+    <!--ms comment : Address shown when the page is shared -->
     <meta property="og:url" content="https://sonaa.ca/" />
     <!-- L'IMAGE A CHANGÉ DE NOM, PAS SEULEMENT DE CONTENU : Facebook et
          iMessage gardent l'ancienne en cache par adresse, et une nouvelle
          adresse est la seule façon sûre de la faire remplacer partout. -->
+    <!--ms comment : Picture shown when the page is shared, then its size -->
     <meta property="og:image" content="https://sonaa.ca/og-calendrier.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -191,15 +217,18 @@
          seul jusqu'à ce que l'image devienne une capture de l'atlas : il
          mentait depuis, et c'est lui que lisent les lecteurs d'écran sur les
          réseaux. -->
+    <!--ms comment : Words that describe this picture -->
     <meta
       property="og:image:alt"
       content="Sonaa Studio et SONAA : DAW de musique électronique, calendrier des soirées et atlas des 257 styles."
     />
+    <!--ms comment : Languages of the site -->
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_CA" />
     <!-- CE QUE LE SITE EST, DIT AUX MOTEURS : un site web, l'organisation
          qui le fait et le logiciel Sonaa Studio. Les autres pages portent
          chacune leur propre bloc, ecrit par scripts/prerender.ts. -->
+    <!--ms comment : Data for search engines: the site, who makes it, and the Studio app -->
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[
         {"@type":"WebSite","@id":"https://sonaa.ca/#site","url":"https://sonaa.ca/","name":"SONAA","inLanguage":"fr","description":"Sonaa Studio (DAW gratuit en bêta le 2 janvier 2027), calendrier des soirées électroniques et atlas des 257 styles de musique électronique avec un cours de production par style.","publisher":{"@id":"https://sonaa.ca/#org"}},
@@ -207,6 +236,7 @@
         {"@type":"SoftwareApplication","@id":"https://sonaa.ca/studio/#app","name":"Sonaa Studio","url":"https://sonaa.ca/studio/","operatingSystem":"macOS 11+, Windows","applicationCategory":"MultimediaApplication","applicationSubCategory":"Digital Audio Workstation","inLanguage":["fr","en","es"],"description":"Un studio de musique électronique dans une seule fenêtre : 46 instruments et effets intégrés, clips pour les 257 styles de l’atlas, VST3, CLAP et Audio Units sur Mac.","image":"https://sonaa.ca/studio/partage-fr.jpg","publisher":{"@id":"https://sonaa.ca/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","availability":"https://schema.org/PreOrder","availabilityStarts":"2027-01-02"}}
       ]}
     </script>
+    <!--ms comment : Same card for X: large picture, title, text -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sonaa Studio &amp; SONAA · DAW musique électronique, soirées et atlas des 257 styles" />
     <meta
@@ -219,12 +249,15 @@
       content="Sonaa Studio et SONAA : DAW de musique électronique, calendrier des soirées et atlas des 257 styles."
     />
   </head>
+  <!--ms comment : What is on screen before the app is loaded -->
   <body>
     <!-- État de chargement : visible dès le premier octet de HTML, remplacé
          par React au montage. Sans lui, l'écran restait noir pendant le
          chargement du corpus et de la couche 3D. Styles inline exprès : ils
          doivent exister avant toute feuille de style. -->
+    <!--ms comment : The app is drawn in this box by React -->
     <div id="root">
+      <!--ms comment : Loading screen: logo, words and a moving bar -->
       <div
         id="sonaa-splash"
         style="
@@ -264,16 +297,19 @@
           ></div>
         </div>
         <style>
+          /*ms comment : movement of the loading bar */
           @keyframes sonaa-load {
             from { transform: translateX(-40px); }
             to { transform: translateX(120px); }
           }
+          /*ms comment : no movement for people who asked for none */
           @media (prefers-reduced-motion: reduce) {
             #sonaa-splash div div { animation: none; }
           }
         </style>
       </div>
     </div>
+    <!--ms comment : Starts the app -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -36,9 +36,13 @@
 set -eu
 
 cd "$(dirname "$0")/.."
+#ms comment : logo of the site, high resolution
 SOURCE="SonaaLogo.png"
+#ms comment : folder where the icons go
 SORTIE="public/brand"
+#ms comment : background colour of the icons
 FOND="#0c0b09"
+#ms comment : temporary folder, deleted at the end
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -46,10 +50,13 @@ test -f "$SOURCE" || { echo "source absente : $SOURCE"; exit 1; }
 
 # Le logotype a 2048 px de large, rogne aux cinq lettres : de 200 a 1800 en
 # largeur, toute la hauteur (le S la touche aux deux bouts).
+#ms comment : shrinks the logo
 magick "$SOURCE" -resize 2048x "$TMP/base.png"
+#ms comment : keeps only the five letters
 magick "$TMP/base.png" -crop 1600x890+200+0 +repage "$TMP/mot.png"
 
 # icone TAILLE LARGEUR_DU_MOT EPAISSISSEMENT FICHIER
+#ms comment : makes one icon; $1 = size, $2 = width of the word, $3 = how much the lines are thickened, $4 = file
 icone() {
   if [ "$3" -gt 0 ]; then
     magick "$TMP/mot.png" -channel A -morphology Dilate "Disk:$3" +channel "$TMP/epais.png"
@@ -61,6 +68,7 @@ icone() {
 }
 
 # Les favicons : le mot de bord a bord.
+#ms comment : makes the small browser icons
 icone 16 16 31 "$TMP/16.png"
 icone 32 32 13 "$TMP/32.png"
 icone 48 48 5 "$TMP/48.png"
@@ -69,6 +77,7 @@ cp "$TMP/32.png" "$SORTIE/favicon-32.png"
 magick "$TMP/16.png" "$TMP/32.png" "$TMP/48.png" "$SORTIE/favicon.ico"
 
 # Les icones d'application : une marge, le systeme arrondit les coins.
+#ms comment : makes the phone app icons
 icone 180 158 0 "$SORTIE/apple-touch-icon.png"
 icone 192 168 0 "$SORTIE/icon-192.png"
 icone 512 448 0 "$SORTIE/icon-512.png"
@@ -77,6 +86,7 @@ icone 512 380 0 "$SORTIE/icon-maskable-512.png"
 rm -f "$SORTIE/favicon.svg"
 
 echo "Icones refaites depuis $SOURCE :"
+#ms comment : shows the size of each icon made
 for f in favicon-16.png favicon-32.png favicon.ico apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png; do
   magick identify -format "  $f %wx%h %b\n" "$SORTIE/$f" | head -3
 done
