@@ -5425,6 +5425,14 @@
     "format": "File, WAV, Single"
    },
    {
+    "titre": "Distress (First Take)",
+    "artiste": "Ultra Sunn",
+    "annee": 2026,
+    "image": "https://i.discogs.com/LtepxiN-9Z2KQg21Hd_HmxEWn0CoZrHSpTiAs194pLg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTQ2/MzA3LTE3OTM5MjI3/MjktMTg1NS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/38946307",
+    "format": "File, WAV, Single"
+   },
+   {
     "titre": "Densità",
     "artiste": "OVO",
     "annee": 2026,
@@ -5439,14 +5447,6 @@
     "image": "https://i.discogs.com/9nSG_8QCWkZLhpu_AmJcQ1FY7WQGFclQ7ZmJKfqDRtc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NDY4/ODQ3LTE3ODk3OTk1/ODMtMTA4NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/38468847",
     "format": "8xFile, MP3, Album, 320"
-   },
-   {
-    "titre": "Youth",
-    "artiste": "ACTORS",
-    "annee": 2026,
-    "image": "https://i.discogs.com/C0BbNcQ_iYB2DfAyfkJeIR4oxuPpP_M-fieZGNeVPbk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTAx/MTU3LTE3ODQyNTc1/ODgtNzEzMy5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/37901157",
-    "format": "File, FLAC, Single, 24-"
    }
   ],
   "recentesLe": "2026-12-27"
@@ -11672,6 +11672,14 @@
  "bondage-music": {
   "recentes": [
    {
+    "titre": "Bondage Games Part 11: Aries",
+    "artiste": "Various",
+    "annee": 2026,
+    "image": "https://i.discogs.com/MaTz9vr0i8Qw23JDpX7zO9L66p28o8IqGo2eydvSrrM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTU5/MTAwLTE3OTgzODc0/MDYtMzc4My5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39559100",
+    "format": "12\""
+   },
+   {
     "titre": "Bondage Games Part 11: Muris",
     "artiste": "Various",
     "annee": 2026,
@@ -11702,14 +11710,6 @@
     "image": "https://i.discogs.com/hDVsrPrgsVGDapJc9ZDnb-9bu7kcZGGjIiPOBFbxUKY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDI3/MjgxLTE3OTQ2MzA0/OTAtMjUzMy5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39027281",
     "format": "12\", Single"
-   },
-   {
-    "titre": "Bondage Games Part 11: Ursus",
-    "artiste": "Various",
-    "annee": 2026,
-    "image": "https://i.discogs.com/X6Ia531EmJVkDIwWFKjlgYTOR3WrUZxAlcddyjr4yl0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTky/NTM1LTE3OTQ4Mzc0/MjQtMTAzOS5wbmc.jpeg",
-    "url": "https://www.discogs.com/release/38992535",
-    "format": "12\""
    }
   ],
   "recentesLe": "2026-12-27"
@@ -61754,6 +61754,14 @@
  "real-world-records": {
   "recentes": [
    {
+    "titre": "Face The Wall (Bandcamp Version)",
+    "artiste": "Peter Gabriel",
+    "annee": 2026,
+    "image": "https://i.discogs.com/KjUY--Rd_ZVbn30DxeSnQLgzhAUWFbDH2QFp7CMSgak/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTU4/NzQzLTE3OTgzODUx/NDMtMzA0My5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/39558743",
+    "format": "File, FLAC"
+   },
+   {
     "titre": "O\\I (Dark-Side Mixes)",
     "artiste": "Peter Gabriel",
     "annee": 2026,
@@ -61784,14 +61792,6 @@
     "image": "https://i.discogs.com/fLa5SFkh7hTx1a1GDhBYTN1v-wxa8CQqVSMXbTyRCV8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDgw/NDUzLTE3OTUxMDY3/MTYtNzY2Mi5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39080453",
     "format": "File, FLAC, 24-"
-   },
-   {
-    "titre": "Who Are We Talking To? (Dark-Side Mix)",
-    "artiste": "Peter Gabriel",
-    "annee": 2026,
-    "image": "https://i.discogs.com/gpFlJgr0ofCpoAPSJah0ULjg_d3mTxqdsgDXAzzTypQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODMw/OTkyLTE3OTMwMDYx/OTktMjgxOS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38830992",
-    "format": "File, FLAC, Single, 24-"
    }
   ],
   "recentesLe": "2026-12-27"
@@ -64366,9 +64366,9 @@
     "titre": "Familiar",
     "artiste": "Jennifer Loveless",
     "annee": 2026,
-    "image": "https://i.discogs.com/wQs72aZSk7jV3-ZL-GyVCKysqrhbELW1MXlJtZ80il0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Njk2/MTAwLTE3OTE3Nzkx/MzYtNzc2Ni5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38696100",
-    "format": "LP, Album"
+    "image": "https://i.discogs.com/ct7pF4w9d8ANPNTnZraw1MCKfY5lmKqvXms2vnaeZBk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Njkw/MTY2LTE3OTE3Mjc1/MTAtMjU2OC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/38690166",
+    "format": "7xFile, MP3, Album, 320"
    },
    {
     "titre": "L' Esperanza (Edward's Spirit Edit)",
