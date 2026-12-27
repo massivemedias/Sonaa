@@ -42,7 +42,16 @@ revenir à un ancien commit.
 ## Écriture
 
 - Aucun tiret cadratin ni demi-cadratin, nulle part. Virgule ou trait d'union.
-- Prose française avec accents. Commentaires de code en français sans accents.
+- Prose française avec accents.
+- Commentaires de code en anglais partout (Mika, 27 déc 2026 : « absolument
+  partout dans le code pour expliquer à quoi sert tel ou tel fonction ou
+  paramètre », pour relire sans Claude Code) : une ligne `//ms comment : ...`
+  juste au-dessus de chaque fonction, type, réglage, champ et constante,
+  courte, en ASCII, qui dit à quoi ça sert. En CSS `/*ms comment : ... */`, en
+  SQL `--ms comment : ...`, en sh, Python, YAML et TOML `#ms comment : ...`, en
+  HTML `<!--ms comment : ... -->`. Tout code neuf ou touché la porte ; un
+  commentaire devenu faux se corrige avec le code. Les commentaires français
+  d'avant, sans accents, restent : ils disent pourquoi.
 - Tout libellé affiché passe par `src/langue/langue.ts`, en français et en
   anglais dès la première version.
 

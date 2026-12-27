@@ -588,6 +588,9 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 27 déc 2026, Claude Code : tout le code du site commenté en anglais, une ligne `//ms comment :` par fonction, réglage
+  et champ (pages, scripts, styles, base, robots, fabrication des sons), demande de Mika ; la règle est dans `CLAUDE.md`.
+  Rien ne change à l'écran. Publié.
 - 27 déc 2026, Claude Code : le bouton « Design » et son panneau (`src/atelier/`) retirés du site. Publié.
 - 26 déc 2026, Antigravity : téléchargement de Sonaa Studio passé en 1 clic direct sans mur de connexion sur le site, compte SONAA conservé à la première ouverture de l'app (choix de Mika, ADR-145 mis à jour), textes SEO FR/EN alignés. Publié.
 - 26 déc 2026, Claude Code : le plugin Filter s'appelle Filter EQ sur `/studio` et ses pages (demande de Mika), adresses inchangées ; ses captures montrent encore l'ancien nom. Publié.
