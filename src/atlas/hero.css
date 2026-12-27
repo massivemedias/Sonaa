@@ -14,6 +14,7 @@
    Le titre monte a 4,4 rem parce qu'il porte la promesse entiere de la page
    et qu'il n'y a rien d'autre a lire avant. */
 
+/*ms comment : Page hero: outer box; laid out as a grid */
 .hero {
   position: relative;
   display: grid;
@@ -28,12 +29,14 @@
   padding: var(--espace-48) 0 var(--espace-32);
 }
 
+/*ms comment : Page hero: words */
 .hero-mots {
   position: relative;
   z-index: 1;
   min-width: 0;
 }
 
+/*ms comment : Page hero: title; sets its spacing */
 .hero-titre {
   margin: 0 0 var(--espace-16);
   /* `text-wrap: balance` plus bas : sur telephone le titre passe a deux
@@ -49,6 +52,7 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Page hero: sentence; sets its text style */
 .hero-phrase {
   margin: 0 0 var(--espace-32);
   max-width: 54ch;
@@ -57,6 +61,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Page hero: actions; in one row */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -67,6 +72,7 @@
 /* Le second bouton est en verre (fond du theme a demi, filet interieur) ; le
    premier, plein, porte l'accent. Les deux font 44 px de haut : ce sont des
    cibles. */
+/*ms comment : Page hero: button; sets its size */
 .hero-bouton {
   min-height: 44px;
   padding: 0 var(--espace-24);
@@ -85,6 +91,7 @@
   background: var(--verre-fond-survol);
 }
 
+/*ms comment : Page hero: full button; sets its background */
 .hero-bouton-plein {
   background: var(--accent);
   box-shadow: none;
@@ -97,6 +104,7 @@
 
 /* La ville se lit comme un reglage, pas comme une destination : le nom en
    clair, ce qu'on peut en faire en petit dessous. */
+/*ms comment : Page hero: city; stacked in a column */
 .hero-ville {
   display: inline-flex;
   flex-direction: column;
@@ -111,11 +119,13 @@
   cursor: pointer;
   text-align: left;
 }
+/*ms comment : Page hero: city name; sets its text style */
 .hero-ville-nom {
   color: var(--ink-primary);
   font-size: 0.875rem;
   font-weight: 600;
 }
+/*ms comment : Page hero: city word; sets its text style */
 .hero-ville-mot {
   color: var(--ink-secondary);
   font-size: 0.68rem;
@@ -128,6 +138,7 @@
 
 /* ═══ LA RANGEE ═══ Cinq affiches, meme taille, meme alignement, coins a
    16 px, espacees d'un pas de l'echelle, aucune rotation. */
+/*ms comment : Page hero: paste box; laid out as a grid */
 .hero-collage {
   position: relative;
   z-index: 1;
@@ -138,6 +149,7 @@
   min-width: 0;
 }
 
+/*ms comment : Page hero: poster; sets its background */
 .hero-affiche {
   padding: 0;
   border: 0;
@@ -151,6 +163,7 @@
 .hero-affiche:focus-visible {
   transform: scale(1.04);
 }
+/*ms comment : Page hero: empty poster; sets its size */
 .hero-affiche-vide {
   display: block;
   aspect-ratio: 4 / 5;
@@ -160,6 +173,7 @@
   transform: none;
 }
 /* L'affiche dessinee prend le format des vraies (ADR-125). */
+/*ms comment : Calendar: generated poster, inside the poster; sets its size */
 .hero-affiche .cal-gen {
   aspect-ratio: 4 / 5;
 }

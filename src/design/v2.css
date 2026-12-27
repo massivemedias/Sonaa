@@ -27,12 +27,19 @@
 @import 'tailwindcss/utilities.css';
 
 @theme inline {
+  /*ms comment : Tailwind name of the main font */
   --font-sans: var(--police);
+  /*ms comment : Tailwind name of the accent colour */
   --color-accent: var(--accent);
+  /*ms comment : Tailwind name of the text on the accent */
   --color-sur-accent: var(--sur-accent);
+  /*ms comment : Tailwind name of the main text colour */
   --color-encre: var(--ink-primary);
+  /*ms comment : Tailwind name of the secondary text colour */
   --color-encre-douce: var(--ink-secondary);
+  /*ms comment : Tailwind name of the background */
   --color-fond: var(--surface-plate);
+  /*ms comment : Tailwind name of the card radius */
   --radius-carte: var(--rayon-carte);
 }
 

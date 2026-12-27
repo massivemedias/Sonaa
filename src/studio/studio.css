@@ -5,13 +5,17 @@
  * captures se suivent sans cadre : ni ombre, ni carte. En Retro les familles
  * sont les bandes d'un ruban : voir retro.css. */
 
+/*ms comment : Studio page: outer box */
 .stu {
+  /*ms comment : dark background of the Studio page */
   --stu-nuit: #101010;
 }
 /* l'ombre de la barre, invisible sur le noir, salirait les couleurs du ruban */
+/*ms comment : Site header: site, inside the studio page box */
 body:has(.stu) .entete-site {
   box-shadow: var(--verre-filet);
 }
+/*ms comment : Studio page: wide; sets its size */
 .stu-large {
   box-sizing: border-box;
   max-width: var(--largeur-page);
@@ -20,19 +24,23 @@ body:has(.stu) .entete-site {
 }
 
 /* ═══ L'OUVERTURE ═══ les marges et la colonne de celle de l'accueil */
+/*ms comment : Studio page: opening; sets its spacing */
 .stu-ouverture {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: max(88px, calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-32))) var(--marge-page) var(--espace-32);
 }
+/*ms comment : Studio page: column; sets its size */
 .stu-colonne {
   max-width: calc(var(--largeur-page) - 2 * var(--marge-page));
   margin-inline: auto;
 }
+/*ms comment : Studio page: head; sets its size */
 .stu-tete {
   max-width: 47rem;
 }
+/*ms comment : Studio page: words; in one row */
 .stu-mots {
   display: flex;
   justify-content: space-between;
@@ -40,6 +48,7 @@ body:has(.stu) .entete-site {
   gap: var(--espace-16) var(--espace-32);
   margin-top: clamp(16px, 2.6vh, 28px);
 }
+/*ms comment : Studio page: sentence; sets its text style */
 .stu-phrase {
   max-width: 27rem;
   margin: 0;
@@ -48,6 +57,7 @@ body:has(.stu) .entete-site {
   line-height: 1.5;
   text-wrap: balance;
 }
+/*ms comment : Studio page: gesture hint; in one row */
 .stu-geste {
   display: inline-flex;
   flex: none;
@@ -70,6 +80,7 @@ body:has(.stu) .entete-site {
 }
 
 /* LES DEUX PAQUETS : celui du visiteur en plein, l'autre en simple lien. */
+/*ms comment : Studio page: packs; in one row */
 .stu-paquets {
   display: flex;
   flex-wrap: wrap;
@@ -77,6 +88,7 @@ body:has(.stu) .entete-site {
   gap: var(--espace-12);
   max-width: 34rem;
 }
+/*ms comment : Studio page: other; sets its background */
 .stu-autre {
   min-height: 44px;
   padding: 0;
@@ -91,6 +103,7 @@ body:has(.stu) .entete-site {
   text-underline-offset: 0.25em;
   cursor: pointer;
 }
+/*ms comment : Studio page: note; sets its text style */
 .stu-note {
   flex-basis: 100%;
   margin: 0;
@@ -101,6 +114,7 @@ body:has(.stu) .entete-site {
 
 /* LES DEUX GESTES DE L'ACCUEIL, sous la phrase : le premier est plein, le second
    n'a que son trait. */
+/*ms comment : Studio page: words, variant "gestures"; stacked in a column */
 .stu-mots:has(> .stu-gestes) {
   flex-direction: column;
   align-items: flex-start;
@@ -114,6 +128,7 @@ body:has(.stu) .entete-site {
   align-items: flex-start;
   gap: var(--espace-12);
 }
+/*ms comment : Studio page: good-to-know note; in one row */
 .stu-savoir {
   display: inline-flex;
   box-sizing: border-box;
@@ -134,28 +149,33 @@ body:has(.stu) .entete-site {
 }
 
 /* LES SEPT FAMILLES : un nom, puis ses plugins. */
+/*ms comment : Studio page: families; sets its spacing */
 .stu-familles {
   margin: clamp(24px, 4.4vh, 48px) 0 0;
   padding: 0;
   list-style: none;
 }
+/*ms comment : Studio page: family; in one row */
 .stu-famille {
   display: flex;
   align-items: center;
   min-height: 52px;
   border-top: 1px solid var(--filet-fort);
 }
+/*ms comment : Studio page: family name; sets its text style */
 .stu-famille-nom {
   flex: 0 0 clamp(170px, 17vw, 250px);
   color: var(--accent);
   font-size: 1.7rem;
   line-height: 1;
 }
+/*ms comment : Studio page: family plugins; in one row */
 .stu-famille-plugins {
   display: flex;
   flex-wrap: wrap;
   margin-left: -0.4em;
 }
+/*ms comment : Studio page: name; sets its background */
 .stu-nom {
   margin: 0;
   padding: 0.3em 0.4em;
@@ -181,9 +201,11 @@ button.stu-nom:focus-visible {
 }
 
 /* ═══ LA RANGEE D'APPAREILS ═══ */
+/*ms comment : Studio page: row; sets its background */
 .stu-rangee {
   background: var(--stu-nuit);
 }
+/*ms comment : Studio page: caption; in one row */
 .stu-legende {
   display: flex;
   justify-content: space-between;
@@ -201,6 +223,7 @@ button.stu-nom:focus-visible {
   margin-right: 0.35em;
   color: var(--ink-primary);
 }
+/*ms comment : Studio page: arrows; in one row */
 .stu-fleches {
   display: flex;
   flex: none;
@@ -226,8 +249,10 @@ button.stu-nom:focus-visible {
   stroke: currentColor;
   stroke-width: 2.4;
 }
+/*ms comment : Studio page: chain */
 .stu-chaine {
   /* le premier plugin s'aligne sur le bord des noms */
+  /*ms comment : distance from the window edge to the Studio content */
   --stu-bord: max(var(--marge-page), calc((100% - var(--largeur-page)) / 2 + var(--marge-page)));
   position: relative;
   display: flex;
@@ -254,9 +279,11 @@ button.stu-nom:focus-visible {
 }
 
 /* ═══ LES CHAPITRES ═══ */
+/*ms comment : Studio page: chapter; sets its spacing */
 .stu-chapitre {
   padding-top: clamp(64px, 10.5vh, 120px);
 }
+/*ms comment : Studio page: chapter head; laid out as a grid */
 .stu-chapitre-tete {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
@@ -269,6 +296,7 @@ button.stu-nom:focus-visible {
   font-size: 1.06rem;
   line-height: 1.5;
 }
+/*ms comment : Studio page: chapter title; sets its text style */
 .stu-chapitre-titre {
   /* le sous-menu de la barre y descend : le titre s'arrete sous elle */
   scroll-margin-top: calc(var(--entete-h) + var(--espace-48));
@@ -277,17 +305,20 @@ button.stu-nom:focus-visible {
   font-size: clamp(3.4rem, 6.4vw, 5.8rem);
   line-height: 0.92;
 }
+/*ms comment : Studio page: wall; in one row */
 .stu-mur {
   display: flex;
   gap: var(--espace-24);
   margin-top: var(--espace-32);
 }
+/*ms comment : Studio page: tight wall; sets its spacing */
 .stu-mur-serre {
   gap: 6px;
 }
 .stu-mur-serre + .stu-mur-serre {
   margin-top: 6px;
 }
+/*ms comment : Studio page: view; sets its size */
 .stu-vue {
   flex: 1 1 0;
   min-width: 0;
@@ -309,6 +340,7 @@ button.stu-nom:focus-visible {
 }
 
 /* ═══ DANS LA BOITE ═══ une fiche technique, sous des filets */
+/*ms comment : Studio page: box; sets its spacing */
 .stu-boite {
   margin: var(--espace-32) 0 0;
 }
@@ -331,6 +363,7 @@ button.stu-nom:focus-visible {
 }
 
 /* ═══ LA FIN ═══ le nom encore, et le geste */
+/*ms comment : Studio page: end; sets its spacing */
 .stu-fin {
   position: relative;
   isolation: isolate;
@@ -341,6 +374,7 @@ button.stu-nom:focus-visible {
 .stu-fin .stu-geste {
   margin-top: clamp(20px, 3.8vh, 40px);
 }
+/*ms comment : Studio page: mention; sets its text style */
 .stu-mention {
   margin-top: var(--espace-16);
   color: var(--ink-tertiary, var(--encre-tierce));
@@ -382,6 +416,7 @@ button.stu-nom:focus-visible {
 @media (max-width: 640px) {
   /* UNE FENETRE DE BUREAU REDUITE A 335 PIXELS NE SE LIT PAS : au telephone on
      en montre le coin gauche, a une taille ou l'on voit les reglages. */
+  /*ms comment : Studio page: view track, its image, inside the view; sets its size */
   .stu-vue:not(.stu-vue-piste) > img {
     aspect-ratio: 5 / 6;
     object-fit: cover;

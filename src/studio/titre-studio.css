@@ -4,10 +4,13 @@
  * tient dans l'annonce de l'accueil et d'un bord a l'autre de sa page.
  * L'ETAT A UN PLAFOND, --stt-corps : « c un peu ecrit trop gros » (Mika, le 26
  * decembre 2026). Il ne remplit plus la colonne que si elle est etroite. */
+/*ms comment : Studio title: outer box */
 .stt {
   container-type: inline-size;
+  /*ms comment : size of the word Studio */
   --stt-corps: 1.35rem;
 }
+/*ms comment : Studio title: title; sets its text style */
 .stt-titre {
   margin: 0;
   line-height: 0.82;
@@ -16,6 +19,7 @@
 /* LE LOGO DE SONAA STUDIO, choisi par Mika le 26 decembre 2026 : celui de
    Sonaa, intact, et « Studio » dessous. Un trace, le meme dans les deux themes,
    a l'encre de la page. Son cadre fait 1800 sur 1086. */
+/*ms comment : Studio title: logo; sets its background */
 .stt-logo {
   display: block;
   width: min(64%, 16rem);
@@ -23,6 +27,7 @@
   background: currentColor;
   mask: url('/brand/sonaa-studio.svg') left center / 100% 100% no-repeat;
 }
+/*ms comment : Studio title: state; sets its text style */
 .stt-etat {
   display: block;
   font-size: min(100cqw / var(--ts-l), var(--stt-corps));
@@ -32,11 +37,13 @@
 }
 /* AU TELEPHONE, UNE LIGNE PAR MORCEAU : sur une seule, l'etat ne ferait plus
    que vingt pixels de haut. */
+/*ms comment : When the box itself is at most 560 px wide */
 @container (max-width: 560px) {
   .stt-etat {
     margin-top: 5cqw;
     font-size: inherit;
   }
+  /*ms comment : Studio title: track; sets its text style */
   .stt-morceau {
     display: block;
     margin-top: 0.3em;

@@ -43,6 +43,7 @@
  * verre que ce qui passe au-dessus de la page : les barres, le menu du
  * compte, la feuille d'une soiree, le mini-lecteur. */
 
+/*ms comment : Site header: site; sets its background */
 .entete-site,
 .pv-tete,
 .authb-bouton,
@@ -77,6 +78,7 @@
 
 /* LE REPLI : sans filtre d'arriere-plan, la surface est opaque. Le test
    `-webkit-` compte pour les WebKit anciens qui ne connaissent que lui. */
+/*ms comment : For browsers without background blur */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .entete-site,
   .pv-tete,

@@ -2,6 +2,7 @@
    Pas de framework, pas de librairie de composants : SONAA a une identité,
    pas un thème. */
 
+/*ms comment : Every element: width counts padding and border */
 *,
 *::before,
 *::after {
@@ -20,6 +21,7 @@
    `min-height` garde ce que la regle voulait, une page qui remplit l'ecran
    meme quand elle est courte, et lui retire ce qu'elle imposait sans le
    dire. */
+/*ms comment : Root, its page; sets its size */
 html,
 body,
 #root {
@@ -39,6 +41,7 @@ body,
    font-display valant swap. On ne les ecrit PAS d'avance : une declaration
    qui pointe sur un fichier absent produit une requete en echec a chaque
    chargement, sur chaque page, et n'affiche rien de plus. */
+/*ms comment : The whole page: font, colour and background */
 body {
   margin: 0;
   background-color: var(--surface-plate);
@@ -65,6 +68,7 @@ body {
 
    font: inherit ne suffit pas : la forme courte des polices ne transporte
    pas le serrage. */
+/*ms comment : Form controls take the font of the page */
 button,
 input,
 select,
@@ -84,7 +88,9 @@ textarea {
 }
 
 @media (min-width: 700px) {
+  /*ms comment : Values shared by the whole site */
   :root {
+    /*ms comment : reading text size */
     --texte: 15px;
   }
 }
@@ -96,6 +102,7 @@ textarea {
    LES TITRES RESTENT HORS DE CETTE REGLE, volontairement. Le nom d'un genre a
    36 px et les noms de vignettes sont le dessin demande sur les maquettes ;
    les desserrer de deux pixels d'un coup les changerait visiblement. */
+/*ms comment : What can be clicked: letter spacing of the interface */
 button,
 input,
 select,
@@ -107,6 +114,7 @@ summary,
 
 /* CE QUI SE LIT EN CONTINU prend le serrage du texte, pas celui des titres.
    Les titres restent hors de cette liste : ils gardent le serrage general. */
+/*ms comment : Reading text: its letter spacing and line breaks */
 p,
 li,
 dd,
@@ -117,6 +125,7 @@ td {
   letter-spacing: var(--serrage-texte);
 }
 
+/*ms comment : Titles and paragraphs: no default margin */
 h1,
 h2,
 h3,
@@ -124,6 +133,7 @@ p {
   margin: 0;
 }
 
+/*ms comment : Outline of what is reached with the keyboard */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -135,12 +145,14 @@ p {
    liens et aux boutons le contour de focus meme a la souris. On le retire
    sur ces trois-la, et sur le tap du telephone ; il reste sur les champs de
    texte, ou il dit ou l'on tape. */
+/*ms comment : Control reached with the keyboard: its outline */
 a:focus-visible,
 button:focus-visible,
 select:focus-visible,
 [role='button']:focus-visible {
   outline: none;
 }
+/*ms comment : The page itself */
 html {
   -webkit-tap-highlight-color: transparent;
 }
@@ -158,10 +170,12 @@ html {
    faisaient. Seize pixels sur telephone, partout, plutot que dans chaque
    feuille. */
 @media (max-width: 899px) {
+  /*ms comment : The page: no sideways scrolling */
   html,
   body {
     overscroll-behavior-y: none;
   }
+  /*ms comment : Text fields: look and size */
   body :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
     font-size: max(16px, 1em);
   }
@@ -176,14 +190,17 @@ html {
 :root {
   accent-color: var(--accent);
 }
+/*ms comment : Colours of selected text */
 ::selection {
   background: var(--accent);
   color: var(--sur-accent);
 }
+/*ms comment : Choices of a list box */
 select option {
   background: var(--surface-raised);
   color: var(--ink-primary);
 }
+/*ms comment : Chosen or pointed choice of a list box */
 select option:checked,
 select option:hover {
   background: var(--accent);
@@ -204,6 +221,7 @@ select option:hover {
    surfaces de verre le floutent, donc il ne s'y voit pas ; c'est voulu.
 
    Il reste quand le mouvement est reduit : il ne bouge jamais. */
+/*ms comment : Layer drawn behind the whole page */
 body::before {
   content: '';
   position: fixed;
@@ -235,6 +253,7 @@ body::before {
  * CE QUI RESTE A 70 SIGNES : les fiches de style, de famille et de mixtape.
  * Ce sont des textes qu'on lit vraiment, parfois sept cents signes, et la
  * mesure de lecture y a sa raison d'etre. Voir parcourir.css et sets.css. */
+/*ms comment : Page intro: page; sets its size */
 .intro-page {
   max-width: 100ch;
 }
@@ -248,6 +267,7 @@ body::before {
    travaille que sur les blocs courts, donc exactement sur les titres.
 
    Pose ici et non dans six feuilles : c'est la meme regle pour tous. */
+/*ms comment : Titles: font and line breaks */
 h1,
 h2,
 h3 {
@@ -267,6 +287,7 @@ h3 {
 
    1. LE TITRE D'AFFICHE : condensee grasse, en capitales. Les titres de page,
       de section, de bloc, et les noms qu'on lit de loin. */
+/*ms comment : Home page: title; sets its text style */
 body :is(
   .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .as-onglet-nom, .stt-titre, .stu-famille-nom, .stu-chapitre-titre,
   .hero-titre, .credits-head h1, .news-manchette h1, .sp-tete-set h1, .sp-tete-artiste h1,
@@ -283,6 +304,7 @@ body :is(
 /* 2. LE LIBELLE COURT : tout ce qui est petit et se lit d'un coup d'oeil,
       dates, sources, compteurs, menus, boutons. En Google Sans Flex semi-gras
       a chiffres tabulaires et capitales aerees. */
+/*ms comment : Home page: door detail; sets its text style */
 body :is(
   .ac-porte-detail, .ac-porte, .ac-article-source, .ac-sortie-label, .ac-famille-n,
   .ac-geste, .stu-geste, .stu-savoir, .hero-bouton, .hero-ville-mot, .sitenav-lien,
@@ -312,9 +334,11 @@ body .sitenav-lien {
    garde sa place, pour que rien ne saute, et son icone de navigateur
    disparait. Les figures d'un article, elles, s'effacent tout a fait :
    leur place reservee laisserait un trou au milieu du texte. */
+/*ms comment : Picture that failed to load: hidden */
 img[data-cassee] {
   visibility: hidden;
 }
+/*ms comment : Article reading page: figure; hidden */
 .lecture-figure[data-cassee],
 .lecture-image[data-cassee] {
   display: none;

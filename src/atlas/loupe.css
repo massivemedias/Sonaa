@@ -2,6 +2,7 @@
    Deplacee de sets.css le 18 octobre 2026, quand le calendrier s'en est
    servi pour ses affiches. Au-dessus de la fiche d'une soiree (z-index 40),
    d'ou le 50. */
+/*ms comment : Enlarged image: outer box; fixed on the screen, laid out as a grid */
 .loupe {
   position: fixed;
   inset: 0;
@@ -24,6 +25,7 @@
   border-radius: var(--rayon-carte);
   cursor: default;
 }
+/*ms comment : Enlarged image: close button; placed over its parent */
 .loupe-fermer {
   position: absolute;
   top: max(var(--espace-16), env(safe-area-inset-top, 0px));

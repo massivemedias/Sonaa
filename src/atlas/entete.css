@@ -17,6 +17,7 @@
    ELLE EST HORS DE `main` : la bande couvre toute la largeur de l'ecran
    pendant que son CONTENU s'aligne sur la colonne, par le retrait
    interieur, avec la meme formule que Parcourir. */
+/*ms comment : Site header: site; fixed on the screen, in one row */
 .entete-site {
   position: fixed;
   top: 0;
@@ -52,12 +53,14 @@
    menu rejoint les reglages du compte au bord droit, un pas de 24 px avant
    la loupe. Sous 900 px il n'y a pas de menu ici : la barre d'icones du bas
    le remplace, et elle ne change pas. */
+/*ms comment : Site navigation: outer box, inside the site; sets its spacing */
 .entete-site > .sitenav {
   margin-left: auto;
   margin-right: var(--espace-16);
 }
 
 /* Le logo est une cible : 44 px de haut, meme si l'image en fait 24. */
+/*ms comment : Site header: logo; in one row */
 .entete-logo {
   display: inline-flex;
   align-items: center;
@@ -73,6 +76,7 @@
 /* LES PAGES DOCUMENT COMMENCENT SOUS LA BARRE : la meme hauteur, plus la
    zone de securite, plus un pas d'air. C'est la seule regle qui reserve la
    place, et elle lit le meme jeton que la barre. */
+/*ms comment : Text page: outer box, inside the site; sets its spacing */
 .entete-site + .credits {
   padding-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-24));
 }

@@ -5,6 +5,7 @@
    la tete, rien d'autre. Aucune ombre portee, aucune rondeur decorative : la
    feuille se distingue par sa surface et par le voile, pas par un relief. */
 
+/*ms comment : Cart: veil; fixed on the screen, in one row */
 .pn-voile {
   position: fixed;
   inset: 0;
@@ -14,6 +15,7 @@
   background: var(--rideau-55);
 }
 
+/*ms comment : Cart: outer box; stacked in a column */
 .pn {
   display: flex;
   flex-direction: column;
@@ -27,6 +29,7 @@
   font-family: var(--font-ui);
 }
 
+/*ms comment : Cart: head; in one row */
 .pn-tete {
   display: flex;
   align-items: baseline;
@@ -36,11 +39,13 @@
   border-bottom: 2px solid var(--ink-primary);
 }
 
+/*ms comment : Cart: title; sets its text style */
 .pn-titre {
   margin: 0;
   font-size: 1.3rem;
 }
 
+/*ms comment : Cart: close button; sets its background */
 .pn-fermer {
   padding: 0 var(--espace-4);
   border: 0;
@@ -55,23 +60,28 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Cart: empty; sets its spacing */
 .pn-vide {
   padding: var(--espace-32) 0 var(--espace-16);
 }
+/*ms comment : Cart: empty word; sets its text style */
 .pn-vide-mot {
   margin: 0 0 var(--espace-8);
   font-size: 1.05rem;
   color: var(--ink-primary);
 }
+/*ms comment : Cart: empty help text; sets its text style */
 .pn-vide-aide {
   margin: 0 0 var(--espace-24);
   color: var(--ink-secondary);
 }
+/*ms comment : Cart: link; sets its text style */
 .pn-lien {
   color: var(--ink-primary);
   text-underline-offset: 3px;
 }
 
+/*ms comment : Cart: list; sets its size */
 .pn-liste {
   list-style: none;
   margin: 0;
@@ -79,6 +89,7 @@
   flex: 1 1 auto;
 }
 
+/*ms comment : Cart: line; laid out as a grid */
 .pn-ligne {
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -88,24 +99,29 @@
   border-bottom: var(--rule-width) solid var(--rule-hairline);
 }
 
+/*ms comment : Cart: line text; stacked in a column */
 .pn-ligne-texte {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
+/*ms comment : Cart: line title; sets its text style */
 .pn-ligne-titre {
   color: var(--ink-primary);
   font-weight: 600;
 }
+/*ms comment : Cart: line artist; sets its text style */
 .pn-ligne-artiste {
   font-size: 0.85rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Cart: line price; sets its text style */
 .pn-ligne-prix {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/*ms comment : Cart: remove button; sets its background */
 .pn-retirer {
   padding: 0 var(--espace-4);
   border: 0;
@@ -118,6 +134,7 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Cart: bottom part; in one row */
 .pn-bas {
   display: flex;
   align-items: baseline;
@@ -127,10 +144,12 @@
   padding-top: var(--espace-16);
   border-top: 2px solid var(--ink-primary);
 }
+/*ms comment : Cart: count; sets its text style */
 .pn-compte {
   color: var(--ink-secondary);
   font-size: 0.85rem;
 }
+/*ms comment : Cart: total; sets its text style */
 .pn-total {
   font-weight: 600;
   font-variant-numeric: tabular-nums;

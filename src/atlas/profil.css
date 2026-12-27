@@ -6,17 +6,20 @@
  * que la mise en page et ce qui est nouveau. */
 
 /* ═══ L'EN-TETE ═══ */
+/*ms comment : Profile: head; in one row */
 .pf-tete {
   display: flex;
   align-items: center;
   gap: var(--espace-32);
   padding: var(--espace-32) 0 var(--espace-24);
 }
+/*ms comment : Drop zone: avatar, variant "portrait"; sets its size */
 .zd-avatar.pf-portrait {
   flex: none;
   width: 9.5rem;
   height: 9.5rem;
 }
+/*ms comment : Profile: portrait, its image; laid out as a grid */
 .pf-portrait img,
 .pf-portrait .sp-avatar-vide {
   display: grid;
@@ -29,11 +32,13 @@
 .pf-portrait .sp-avatar-vide {
   font-size: 3.2rem;
 }
+/*ms comment : Profile: head words */
 .pf-tete-mots {
   min-width: 0;
 }
 /* LE NOM DE L'ARTISTE EN CAPITALES D'AFFICHE (ADR-125), plafonne comme le
    titre d'une mixtape : un nom d'artiste peut etre long. */
+/*ms comment : Profile: name, inside the text page box; sets its text style */
 .credits .pf-nom {
   margin: 0;
   font-family: var(--police-titre);
@@ -46,15 +51,18 @@
   color: var(--encre-vive);
   overflow-wrap: anywhere;
 }
+/*ms comment : Profile: facts; sets its text style */
 .pf-faits {
   margin: var(--espace-12) 0 0;
   color: var(--ink-secondary);
 }
+/*ms comment : Profile: help text photo; sets its text style */
 .pf-aide-photo {
   margin: var(--espace-4) 0 0;
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Profile: public; in one row */
 .pf-public {
   display: inline-flex;
   align-items: center;
@@ -75,6 +83,7 @@
 
 /* ═══ LES ONGLETS ═══ Des pastilles dans une gouttiere, comme les onglets
    du panneau de connexion : l'actif sur l'accent. */
+/*ms comment : Profile: menu, inside the profile box; in one row */
 .pf .pf-menu {
   display: inline-flex;
   /* La page est une colonne flexible : sans cela, la gouttiere des onglets
@@ -90,6 +99,7 @@
   border-radius: 0;
   background: none;
 }
+/*ms comment : Profile: tab, inside the profile box; sets its size */
 .pf .pf-onglet {
   gap: var(--espace-8);
   min-height: 44px;
@@ -114,6 +124,7 @@
   background: none;
   color: var(--accent);
 }
+/*ms comment : Profile: tab icon; sets its size */
 .pf-onglet-icone {
   width: 15px;
   height: 15px;
@@ -121,6 +132,7 @@
 
 /* ═══ LES CARTES ═══ Deux colonnes pour le compte sur un grand ecran :
    l'identite et la ville se lisent cote a cote. */
+/*ms comment : Profile: grid; laid out as a grid */
 .pf-grille {
   display: grid;
   gap: var(--espace-16);
@@ -131,6 +143,7 @@
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 }
+/*ms comment : Profile: card, inside the profile box; sets its spacing */
 .pf .pf-carte {
   margin-top: var(--espace-16);
   padding: var(--espace-24) 0 0;
@@ -142,22 +155,26 @@
 .pf .pf-carte h2 {
   font-size: 1.15rem;
 }
+/*ms comment : Profile: label line; in one row */
 .pf-label-ligne {
   display: flex;
   justify-content: space-between;
   gap: var(--espace-8);
 }
+/*ms comment : Profile: counter; sets its text style */
 .pf-compteur {
   font-variant-numeric: tabular-nums;
   color: var(--ink-secondary);
 }
 
 /* ═══ LE DEPOT ═══ La regle du site en tete, sur un voile d'accent. */
+/*ms comment : Profile: drop zone; sets its text style */
 .pf-depot {
   border-color: var(--accent-voile);
 }
 /* LA REGLE DU DEPOT : l'icone jaune et la phrase, sans l'aplat teinte qui
    en faisait une alerte (ADR-125). */
+/*ms comment : Profile: ruler; in one row */
 .pf-regle {
   display: flex;
   align-items: flex-start;
@@ -170,6 +187,7 @@
   font-size: 0.92rem;
   line-height: 1.45;
 }
+/*ms comment : Profile: ruler icon; sets its size */
 .pf-regle-icone {
   flex: none;
   width: 18px;
@@ -177,6 +195,7 @@
   margin-top: 2px;
   color: var(--accent);
 }
+/*ms comment : Profile: required mark; sets its text style */
 .pf-requis {
   margin: 0;
   font-size: 0.85rem;
@@ -185,6 +204,7 @@
 
 /* ═══ MES MIXTAPES ═══ L'etat en pastille : en ligne sur l'accent, brouillon
    en gris. */
+/*ms comment : Profile: item facts; in one row */
 .pf-item-faits {
   display: flex;
   flex-wrap: wrap;
@@ -193,6 +213,7 @@
 }
 /* L'ETAT D'UNE MIXTAPE EN PETIT LIBELLE, plus en pastille (ADR-125) :
    « En ligne » a l'accent, les autres en encre. */
+/*ms comment : Profile: chip; in one row */
 .pf-puce {
   display: inline-flex;
   align-items: center;
@@ -207,12 +228,14 @@
   letter-spacing: var(--chasse-mono);
   text-transform: uppercase;
 }
+/*ms comment : Profile: chip current line; sets its background */
 .pf-puce-en-ligne {
   background: none;
   color: var(--accent);
 }
 /* SANS COMPTE : la phrase, puis le bouton jaune, avec de l'air entre
    les deux. */
+/*ms comment : Profile: sign-in; sets its spacing */
 .pf-connexion {
   margin-top: var(--espace-24);
 }
@@ -236,25 +259,30 @@
 /* ═══ LE LIEU, LA BANNIERE ET LES RESEAUX ═══ Ajoutes le 18 octobre 2026,
    pour la page publique facon SoundCloud. La carte prend toute la largeur
    de la grille : dix reseaux tiennent en deux colonnes. */
+/*ms comment : Profile: help text field; sets its text style */
 .pf-aide-champ {
   font-size: 0.75rem;
   font-weight: 400;
   color: var(--ink-secondary);
 }
 @media (min-width: 900px) {
+  /*ms comment : Profile: wide card; sets its place */
   .pf-carte-large {
     grid-column: 1 / -1;
   }
 }
+/*ms comment : Profile: banner block; laid out as a grid */
 .pf-banniere-bloc {
   display: grid;
   gap: var(--espace-8);
   margin: var(--espace-16) 0;
 }
+/*ms comment : Profile: label title; sets its text style */
 .pf-label-titre {
   font-size: 0.875rem;
   font-weight: 600;
 }
+/*ms comment : Drop zone: outer box, variant "banner"; sets its background */
 .zd.pf-banniere {
   height: 9rem;
   padding: 0;
@@ -269,6 +297,7 @@
   height: 100%;
   object-fit: cover;
 }
+/*ms comment : Profile: banner veil; placed over its parent, laid out as a grid */
 .pf-banniere-voile {
   position: absolute;
   inset: 0;
@@ -280,15 +309,18 @@
   opacity: 0;
   transition: opacity 120ms ease;
 }
+/*ms comment : Profile: banner veil, variant "empty banner"; sets its background */
 .pf-banniere-voile.pf-banniere-vide {
   background: none;
   opacity: 1;
 }
+/*ms comment : Profile: banner veil, inside the banner; sets how visible it is */
 .pf-banniere:hover .pf-banniere-voile,
 .pf-banniere:focus-within .pf-banniere-voile,
 .pf-banniere.zd-survol .pf-banniere-voile {
   opacity: 1;
 }
+/*ms comment : Profile: networks; laid out as a grid */
 .pf-reseaux {
   display: grid;
   gap: var(--espace-8) var(--espace-24);
@@ -299,17 +331,20 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/*ms comment : Profile: network; laid out as a grid */
 .pf-reseau {
   display: grid;
   grid-template-columns: 18px 7.5rem minmax(0, 1fr);
   align-items: center;
   gap: var(--espace-12);
 }
+/*ms comment : Profile: network icon; sets its size */
 .pf-reseau-icone {
   width: 18px;
   height: 18px;
   color: var(--ink-secondary);
 }
+/*ms comment : Profile: network name; sets its text style */
 .pf-reseau-nom {
   font-size: 0.875rem;
   font-weight: 600;

@@ -3,6 +3,7 @@
  * LA FENETRE DU LOGICIEL, a la largeur de la page : ni cadre, ni ombre, ni
  * ordinateur dessine autour (ADR-112). */
 
+/*ms comment : Studio announcement: outer box; sets its size */
 .as {
   display: block;
   box-sizing: border-box;

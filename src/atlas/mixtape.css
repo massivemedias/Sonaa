@@ -8,11 +8,13 @@
  * la fiche, l'invitation et la carte de l'artiste sont posees sur le fond et
  * tenues par des filets, comme le reste du site. */
 
+/*ms comment : Mixtape: page, its links; sets its text style */
 .mx-page a {
   color: inherit;
 }
 
 /* ═══ LE RETOUR ═══ */
+/*ms comment : Mixtape: back link; sets its spacing */
 .mx-retour {
   margin: 0 0 var(--espace-16);
 }
@@ -32,6 +34,7 @@
 .mx-retour a:hover {
   color: var(--accent);
 }
+/*ms comment : Mixtape: back link icon; sets its size */
 .mx-retour-icone {
   width: 12px;
   height: 12px;
@@ -39,6 +42,7 @@
 
 /* ═══ LE BANDEAU D'UNE MIXTAPE ═══ Sur le fond de la page : le titre, l'artiste,
    les faits et le lecteur a gauche, la pochette nette a droite. */
+/*ms comment : Mixtape: head; laid out as a grid */
 .mx-tete {
   position: relative;
   display: grid;
@@ -48,11 +52,13 @@
   padding: var(--espace-16) 0 var(--espace-32);
   border-bottom: 1px solid var(--filet-fort);
 }
+/*ms comment : Mixtape: head words */
 .mx-tete-mots {
   min-width: 0;
 }
 /* Un titre de mixtape est souvent long (« A journey into a realm of complex
    sound ») : le titre de page est plafonne a 4,5 rem ici. */
+/*ms comment : Mixtape: title, inside the text page box; sets its text style */
 .credits .mx-titre {
   margin: 0;
   font-family: var(--police-titre);
@@ -65,6 +71,7 @@
   color: var(--encre-vive);
   overflow-wrap: anywhere;
 }
+/*ms comment : Mixtape: head artist, inside the page; sets its text style */
 .mx-page .mx-tete-artiste {
   display: inline-block;
   margin-top: var(--espace-16);
@@ -80,6 +87,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/*ms comment : Mixtape: small facts; sets its text style */
 .mx-meta {
   margin: var(--espace-8) 0 0;
   font-family: var(--police-mono);
@@ -90,6 +98,7 @@
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Mixtape: origin; sets its text style */
 .mx-origine,
 .mx-prive {
   margin: var(--espace-8) 0 0;
@@ -102,6 +111,7 @@
 }
 /* LES STYLES EN MONO, SEPARES PAR DES BARRES OBLIQUES, comme dans le
    classement de l'Atlas : plus de pastilles (ADR-125). */
+/*ms comment : Mixtape: styles; in one row */
 .mx-styles {
   display: flex;
   flex-wrap: wrap;
@@ -127,12 +137,14 @@
 .mx-styles a:hover {
   color: var(--accent);
 }
+/*ms comment : Mixtape: player; sets its spacing */
 .mx-lecteur {
   margin-top: var(--espace-16);
 }
 
 /* LA POCHETTE DANS SES PROPORTIONS : ni recadree ni etiree, bornee a une
    boite de 21 rem de cote. Un clic l'ouvre en grand. */
+/*ms comment : Mixtape: cover; sets its background */
 .mx-pochette {
   display: block;
   padding: 0;
@@ -151,6 +163,7 @@
 }
 
 /* ═══ DEUX TIERS, UN TIERS ═══ */
+/*ms comment : Mixtape: grid; laid out as a grid */
 .mx-grille {
   display: grid;
   gap: var(--espace-32);
@@ -161,19 +174,23 @@
   .mx-grille {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
+  /*ms comment : Mixtape: column; stays in view while scrolling */
   .mx-colonne {
     position: sticky;
     top: 6rem;
   }
 }
+/*ms comment : Mixtape: main */
 .mx-principal {
   min-width: 0;
 }
+/*ms comment : Mixtape: description; sets its spacing */
 .mx-description {
   margin-top: var(--espace-24);
 }
 
 /* ═══ LES ACTIONS ═══ */
+/*ms comment : Mixtape: actions; in one row */
 .mx-actions,
 .mx-barre {
   display: flex;
@@ -183,6 +200,7 @@
 .mx-barre {
   margin-top: var(--espace-16);
 }
+/*ms comment : Mixtape: action; in one row */
 .mx-action {
   display: inline-flex;
   align-items: center;
@@ -206,18 +224,22 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+/*ms comment : Mixtape: action like; sets its text style */
 .mx-action-aime {
   border-color: var(--accent);
   color: var(--accent);
 }
+/*ms comment : Mixtape: action icon; sets its size */
 .mx-action-icone {
   width: 15px;
   height: 15px;
 }
 
+/*ms comment : Mixtape: sharing */
 .mx-partage {
   position: relative;
 }
+/*ms comment : Mixtape: sharing menu; placed over its parent, laid out as a grid */
 .mx-partage-menu {
   position: absolute;
   top: calc(100% + var(--espace-8));
@@ -252,11 +274,13 @@
 .mx-partage-menu button:hover {
   background: var(--voile-05);
 }
+/*ms comment : Mixtape: sharing icon; sets its size */
 .mx-partage-icone {
   width: 16px;
   height: 16px;
   flex: none;
 }
+/*ms comment : Mixtape: sharing reel, inside the sharing menu; sets its spacing */
 .mx-partage-menu .mx-partage-reel {
   margin-top: var(--espace-4);
   border-top: 1px solid var(--filet);
@@ -268,9 +292,11 @@
 /* ═══ LES BLOCS : commentaires, autres mixtapes ═══ */
 /* L'INTERTITRE, comme sur les autres pages : capitales d'affiche sous un
    filet (ADR-125). */
+/*ms comment : Mixtape: block; sets its spacing */
 .mx-bloc {
   margin-top: var(--espace-48);
 }
+/*ms comment : Mixtape: block title, inside the text page box; sets its spacing */
 .credits .mx-bloc-titre {
   margin: 0 0 var(--espace-16);
   padding-top: var(--espace-24);
@@ -284,16 +310,19 @@
   text-transform: uppercase;
   color: var(--encre-vive);
 }
+/*ms comment : Mixtape: help text; sets its text style */
 .mx-aide {
   margin: 0;
   font-size: 0.82rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Mixtape: error; sets its text style */
 .mx-erreur {
   margin: var(--espace-8) 0 0;
   font-size: 0.85rem;
   color: var(--accent);
 }
+/*ms comment : Mixtape: send button; in one row */
 .mx-envoyer {
   display: inline-flex;
   align-items: center;
@@ -313,6 +342,7 @@
   text-decoration: none;
   cursor: pointer;
 }
+/*ms comment : Mixtape: send button, inside the page; sets its text style */
 .mx-page .mx-envoyer,
 .mx-reel .mx-envoyer {
   color: var(--sur-accent);
@@ -321,6 +351,7 @@
   opacity: 0.45;
   cursor: default;
 }
+/*ms comment : Mixtape: link; sets its background */
 .mx-lien {
   padding: 0;
   border: 0;
@@ -332,6 +363,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Mixtape: write box; laid out as a grid */
 .mx-ecrire {
   display: grid;
   gap: var(--espace-8);
@@ -354,6 +386,7 @@
   border-color: var(--accent);
   outline: none;
 }
+/*ms comment : Mixtape: write box footer; in one row */
 .mx-ecrire-pied {
   display: flex;
   flex-wrap: wrap;
@@ -361,6 +394,7 @@
   justify-content: space-between;
   gap: var(--espace-12);
 }
+/*ms comment : Mixtape: date moment; in one row */
 .mx-au-moment {
   display: inline-flex;
   align-items: center;
@@ -373,6 +407,7 @@
 }
 /* L'INVITATION A CREER UN COMPTE : une phrase et le bouton jaune, sans
    l'aplat brun qui l'encadrait (ADR-125). */
+/*ms comment : Mixtape: invitation; in one row */
 .mx-invitation {
   display: flex;
   flex-wrap: wrap;
@@ -388,6 +423,7 @@
   font-weight: 600;
 }
 
+/*ms comment : Mixtape: feed; laid out as a grid */
 .mx-fil {
   display: grid;
   gap: var(--espace-16);
@@ -395,11 +431,13 @@
   padding: 0;
   list-style: none;
 }
+/*ms comment : Mixtape: comment; laid out as a grid */
 .mx-commentaire {
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: var(--espace-12);
 }
+/*ms comment : Mixtape: comment portrait; laid out as a grid */
 .mx-commentaire-portrait {
   display: grid;
   place-items: center;
@@ -415,6 +453,7 @@
   height: 100%;
   object-fit: cover;
 }
+/*ms comment : Mixtape: comment head; in one row */
 .mx-commentaire-tete {
   display: flex;
   flex-wrap: wrap;
@@ -431,6 +470,7 @@
 .mx-commentaire-tete time {
   color: var(--ink-secondary);
 }
+/*ms comment : Mixtape: moment; sets its background */
 .mx-instant {
   min-height: 22px;
   padding: 0;
@@ -447,12 +487,14 @@
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
+/*ms comment : Mixtape: comment text; sets its text style */
 .mx-commentaire-texte {
   margin: var(--espace-4) 0 0;
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/*ms comment : Mixtape: remove button; sets its background */
 .mx-retirer {
   margin-top: var(--espace-4);
   padding: 0;
@@ -470,9 +512,11 @@
 /* ═══ L'ARTISTE, EN COLONNE ═══ */
 /* LA CARTE DE L'ARTISTE, SUR LE FOND (ADR-125) : sa banniere, son
    portrait, son nom en capitales d'affiche, ses chiffres en une ligne. */
+/*ms comment : Mixtape: artist */
 .mx-artiste {
   overflow: hidden;
 }
+/*ms comment : Mixtape: artist head, inside the page; laid out as a grid */
 .mx-page .mx-artiste-tete {
   display: grid;
   justify-items: center;
@@ -480,6 +524,7 @@
   text-align: center;
   text-decoration: none;
 }
+/*ms comment : Mixtape: artist banner; sets its background */
 .mx-artiste-banniere {
   display: block;
   width: 100%;
@@ -491,6 +536,7 @@
   height: 100%;
   object-fit: cover;
 }
+/*ms comment : Mixtape: artist portrait; laid out as a grid */
 .mx-artiste-portrait {
   display: grid;
   place-items: center;
@@ -509,6 +555,7 @@
   height: 100%;
   object-fit: cover;
 }
+/*ms comment : Mixtape: artist name; sets its spacing */
 .mx-artiste-nom {
   margin-top: var(--espace-12);
   padding: 0 var(--espace-16);
@@ -520,6 +567,7 @@
   letter-spacing: 0.005em;
   text-transform: uppercase;
 }
+/*ms comment : Mixtape: artist venue; sets its text style */
 .mx-artiste-lieu {
   margin-top: var(--espace-4);
   font-size: 0.85rem;
@@ -527,6 +575,7 @@
 }
 /* LES CHIFFRES DANS UNE LIGNE, le nombre puis son mot : plus trois cases a
    grand chiffre et petit libelle (ADR-125). */
+/*ms comment : Mixtape: figures; in one row */
 .mx-chiffres {
   display: flex;
   flex-wrap: wrap;
@@ -556,6 +605,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Mixtape: artist bio; sets its spacing */
 .mx-artiste-bio {
   margin: 0;
   /* sur le bord de la colonne, sans le retrait de l'ancienne carte */
@@ -573,6 +623,7 @@
   overflow: hidden;
   padding-bottom: 0;
 }
+/*ms comment : Mixtape: links; laid out as a grid */
 .mx-liens {
   display: grid;
   gap: var(--espace-4);
@@ -594,12 +645,14 @@
 .mx-liens a:hover {
   background: var(--voile-05);
 }
+/*ms comment : Mixtape: link icon; sets its size */
 .mx-lien-icone {
   width: 17px;
   height: 17px;
   flex: none;
   color: var(--ink-secondary);
 }
+/*ms comment : Mixtape: artist see link, inside the page; in one row */
 .mx-page .mx-artiste-voir {
   display: flex;
   justify-content: center;
@@ -621,6 +674,7 @@
 }
 
 /* ═══ D'AUTRES MIXTAPES ═══ Une grille de pochettes. */
+/*ms comment : Mixtape: other; laid out as a grid */
 .mx-autres {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
@@ -634,6 +688,7 @@
   gap: var(--espace-4);
   text-decoration: none;
 }
+/*ms comment : Mixtape: other image; sets its size */
 .mx-autre-image {
   display: block;
   aspect-ratio: 1;
@@ -651,11 +706,13 @@
 .mx-autres a:hover .mx-autre-image img {
   transform: scale(1.04);
 }
+/*ms comment : Mixtape: other title; sets its text style */
 .mx-autre-titre {
   font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.3;
 }
+/*ms comment : Mixtape: other artist; sets its text style */
 .mx-autre-artiste {
   font-size: 0.8rem;
   color: var(--ink-secondary);
@@ -663,9 +720,11 @@
 
 /* ═══ LA PAGE D'UN ARTISTE ═══ La banniere, le portrait qui la chevauche,
    le nom et le lieu sur des etiquettes sombres, comme SoundCloud. */
+/*ms comment : Mixtape: profile */
 .mx-profil {
   position: relative;
 }
+/*ms comment : Mixtape: profile banner; sets its background */
 .mx-profil-banniere {
   height: 15rem;
   border-radius: var(--rayon-carte);
@@ -683,6 +742,7 @@
 /* SANS BANNIERE DEPOSEE, LA DERNIERE POCHETTE, NETTE ET CARREE, CALEE A
    DROITE SOUS UN VOILE NOIR (ADR-125), comme sur la page d'un style ou d'un
    label. Elle etait floutee en une lueur de couleur. */
+/*ms comment : Mixtape: profile banner fallback; in one row */
 .mx-profil-banniere-repli {
   display: flex;
   justify-content: flex-end;
@@ -698,6 +758,7 @@
   inset: 0;
   background: linear-gradient(90deg, var(--fond) 0%, rgb(var(--noir) / 0.75) 45%, rgb(var(--noir) / 0.25) 100%);
 }
+/*ms comment : Mixtape: profile identity; in one row */
 .mx-profil-identite {
   position: relative;
   z-index: 1;
@@ -707,6 +768,7 @@
   margin-top: -6.5rem;
   padding: 0 var(--espace-32);
 }
+/*ms comment : Mixtape: profile portrait; laid out as a grid */
 .mx-profil-portrait {
   display: grid;
   flex: none;
@@ -725,6 +787,7 @@
   height: 100%;
   object-fit: cover;
 }
+/*ms comment : Mixtape: profile words; sets its spacing */
 .mx-profil-mots {
   min-width: 0;
   padding-bottom: var(--espace-32);
@@ -740,6 +803,7 @@
   text-transform: uppercase;
   color: var(--encre-vive);
 }
+/*ms comment : Mixtape: profile words, its text; sets its background */
 .mx-profil-mots h1 span,
 .mx-profil-lieu span {
   padding: 0.1em 0.35em;
@@ -758,6 +822,7 @@
 
 /* ═══ LE REEL ═══ Une fenetre par-dessus la page : l'apercu vertical a
    gauche, les reglages a droite. */
+/*ms comment : Mixtape: reel veil; fixed on the screen, laid out as a grid */
 .mx-reel-voile {
   position: fixed;
   inset: 0;
@@ -780,6 +845,7 @@
   background: var(--fond);
   overflow: auto;
 }
+/*ms comment : Mixtape: reel close button; placed over its parent, laid out as a grid */
 .mx-reel-fermer {
   position: absolute;
   top: var(--espace-12);
@@ -798,6 +864,7 @@
   width: 16px;
   height: 16px;
 }
+/*ms comment : Mixtape: reel canvas; sets its size */
 .mx-reel-toile,
 .mx-reel-video {
   display: block;
@@ -807,6 +874,7 @@
   border-radius: var(--rayon-carte);
   background: #000;
 }
+/*ms comment : Mixtape: reel words; laid out as a grid */
 .mx-reel-mots {
   display: grid;
   gap: var(--espace-16);
@@ -820,6 +888,7 @@
 .mx-reel-mots p {
   margin: 0;
 }
+/*ms comment : Mixtape: reel start; laid out as a grid */
 .mx-reel-debut {
   display: grid;
   gap: var(--espace-8);
@@ -832,6 +901,7 @@
   accent-color: var(--accent);
 }
 /* Le choix du fond : trois pastilles, l'actif sur l'accent. */
+/*ms comment : Mixtape: reel backgrounds; in one row */
 .mx-reel-fonds {
   display: flex;
   flex-wrap: wrap;
@@ -839,10 +909,12 @@
   gap: var(--espace-8);
   width: 100%;
 }
+/*ms comment : Mixtape: reel backgrounds title; sets its size */
 .mx-reel-fonds-titre {
   width: 100%;
   font-size: 0.875rem;
 }
+/*ms comment : Mixtape: reel background; sets its size */
 .mx-reel-fond {
   min-height: 40px;
   padding: 0 var(--espace-16);
@@ -860,10 +932,12 @@
   background: var(--accent);
   color: var(--sur-accent);
 }
+/*ms comment : Mixtape: reel progress; sets its text style */
 .mx-reel-avance {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Mixtape: reel gauge; sets its background */
 .mx-reel-jauge {
   display: block;
   width: 100%;
@@ -928,6 +1002,7 @@
 /* LA FICHE SUR FILETS, comme celle d'un style : la cle en petit libelle a
    gauche, la valeur a droite, une ligne par fait. Elle etait une grille de
    huit boites a chiffre (ADR-125). */
+/*ms comment : Mixtape: sheet; laid out as a grid */
 .mx-fiche {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
@@ -958,6 +1033,7 @@
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
+/*ms comment : Mixtape: track list; laid out as a grid */
 .mx-tracklist {
   display: grid;
   gap: var(--espace-4);
@@ -965,6 +1041,7 @@
   padding: 0;
   list-style: none;
 }
+/*ms comment : Mixtape: track; laid out as a grid */
 .mx-piste {
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr);
@@ -973,9 +1050,11 @@
   padding: var(--espace-8) var(--espace-12);
   border-radius: var(--rayon-carte);
 }
+/*ms comment : Mixtape: track current course; sets its background */
 .mx-piste-en-cours {
   background: var(--accent-voile);
 }
+/*ms comment : Mixtape: track number; sets its text style */
 .mx-piste-num {
   font-size: 0.8rem;
   color: var(--ink-secondary);
@@ -984,6 +1063,7 @@
 .mx-piste .mx-instant {
   justify-self: start;
 }
+/*ms comment : Mixtape: track text; sets its text style */
 .mx-piste-texte {
   line-height: 1.45;
   overflow-wrap: anywhere;

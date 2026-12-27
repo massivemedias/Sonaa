@@ -4,19 +4,32 @@
  * rouille et le sapin de l'affiche que Mika adore. Chaque fond range les sept
  * autrement, pour qu'aucune bande ne disparaisse dessus. */
 
+/*ms comment : Studio posters: outer box */
 .affiches {
+  /*ms comment : rust red of the posters */
   --rouille: #c8431b;
+  /*ms comment : font of the posters */
   --police-affiche: var(--police-titre);
 }
+/*ms comment : Studio posters: outer box */
 .aff {
+  /*ms comment : main text colour */
   --encre: var(--encre-vive);
+  /*ms comment : quieter text colour */
   --doux: #d9c9b2;
+  /*ms comment : ribbon colour 1, used by the poster drawing */
   --m1: var(--ruban-1);
+  /*ms comment : ribbon colour 2, used by the poster drawing */
   --m2: var(--ruban-2);
+  /*ms comment : ribbon colour 3, used by the poster drawing */
   --m3: var(--ruban-3);
+  /*ms comment : ribbon colour 4, used by the poster drawing */
   --m4: var(--ruban-4);
+  /*ms comment : ribbon colour 5, used by the poster drawing */
   --m5: var(--ruban-5);
+  /*ms comment : ribbon colour 6, used by the poster drawing */
   --m6: var(--ruban-6);
+  /*ms comment : ribbon colour 7, used by the poster drawing */
   --m7: var(--ruban-7);
   position: relative;
   isolation: isolate;
@@ -29,6 +42,7 @@
   container-type: inline-size;
 }
 .aff[data-fond='nuit'] {
+  /*ms comment : background of the page */
   --fond: #16303b;
   --doux: #c6d3cd;
   --m7: var(--rouille);
@@ -57,6 +71,7 @@
   opacity: 0.32;
   content: '';
 }
+/*ms comment : Poster motif: outer box; placed over its parent */
 .mo {
   position: absolute;
   inset: 0;
@@ -64,16 +79,20 @@
   width: 100%;
   height: 100%;
 }
+/*ms comment : Poster motif: strip */
 .mo-bande {
   fill: none;
 }
+/*ms comment : Poster motif: hole */
 .mo-trou {
   fill: var(--fond);
 }
+/*ms comment : Poster motif: reflection; sets how visible it is */
 .mo-reflet {
   fill: #ffffff;
   opacity: 0.16;
 }
+/*ms comment : Poster motif: metal plate; sets how visible it is */
 .mo-tole {
   fill: none;
   stroke: #211710;
@@ -82,9 +101,11 @@
 }
 
 /* ═══ LES MOTS ═══ */
+/*ms comment : Studio posters: words; sets its spacing */
 .aff-mots {
   padding: 8.2cqw 7cqw 0;
 }
+/*ms comment : Studio posters: name; sets its text style */
 .aff-nom {
   margin: 0;
   font-family: var(--police-affiche);
@@ -95,6 +116,7 @@
   line-height: 0.84;
   text-transform: none;
 }
+/*ms comment : Studio posters: slogan; sets its text style */
 .aff-slogan {
   max-width: 17em;
   margin: 0.62em 0 0;
@@ -103,6 +125,7 @@
   line-height: 1.08;
   text-wrap: balance;
 }
+/*ms comment : Studio posters: detail; sets its text style */
 .aff-detail {
   max-width: 30em;
   margin: 0.7em 0 0;
@@ -113,6 +136,7 @@
   text-wrap: pretty;
 }
 /* LA FACE PART DU BORD GAUCHE DU TEXTE, sort par la droite, et tient au pied. */
+/*ms comment : Studio posters: scene; stacked in a column */
 .aff-scene {
   position: relative;
   display: flex;
@@ -122,6 +146,7 @@
   margin-top: 3.4cqw;
   padding-top: 40cqw;
 }
+/*ms comment : Studio posters: face; sets its size */
 .aff-face {
   position: relative;
   flex: none;
@@ -136,6 +161,7 @@
 }
 
 /* ═══ LE MUR ═══ deux affiches de front, ou une seule qui prend tout */
+/*ms comment : Studio posters: wall; laid out as a grid */
 .aff-mur {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -144,6 +170,7 @@
   .aff-mur {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /*ms comment : Studio posters: wide; sets its place */
   .aff-large,
   .aff-pieces {
     grid-column: 1 / -1;
@@ -195,6 +222,7 @@
 }
 
 /* ═══ LA BANDE D'UNE FAMILLE ═══ celle du ruban, qui reste sous le menu */
+/*ms comment : Studio posters: strip; stays in view while scrolling */
 .aff-bande {
   position: sticky;
   top: calc(var(--entete-h) + env(safe-area-inset-top, 0px) - 1px);
@@ -203,6 +231,7 @@
   background: var(--bande-couleur);
   color: #211710;
 }
+/*ms comment : Studio page: wide, inside the strip; in one row */
 .aff-bande > .stu-large {
   display: flex;
   align-items: center;
@@ -227,7 +256,9 @@
   font-weight: 500;
   line-height: 1.3;
 }
+/*ms comment : Studio page: gesture hint, inside the strip; sets its background */
 :root .affiches .aff-bande .stu-geste {
+  /*ms comment : background of a button */
   --bt-fond: #211710;
   min-height: 44px;
   background: #211710;
@@ -293,6 +324,7 @@
 }
 
 /* ═══ LES QUATRE RETRO ═══ quatre fenetres entieres, chacune avec son nom */
+/*ms comment : Studio posters: outfits, its list; laid out as a grid */
 .aff-habits ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -349,10 +381,12 @@
    sous les mots, bien apres le haut de l'affiche. L'affiche coupe par `clip` et
    non par `hidden`, qui ferait d'elle la zone de defilement mesuree. */
 @media (prefers-reduced-motion: no-preference) {
+  /*ms comment : Only for browsers with scroll-driven animation */
   @supports (animation-timeline: view()) {
     .affiches .mo {
       view-timeline: --trace block;
     }
+    /*ms comment : Poster motif: strip, variant "circle", variant "rising part", variant "falling part", variant "spinning part", inside the poster motif box; animated */
     .affiches .mo :is(.mo-bande, .mo-rond, .mo-monte, .mo-tombe, .mo-tourne) {
       animation: mo-monte linear both;
       animation-timeline: --trace;
@@ -386,6 +420,7 @@
       animation-timeline: --face;
       animation-range: cover 0% cover 42%;
     }
+    /*ms comment : Movement: draws the ribbon line */
     @keyframes mo-trace {
       from {
         stroke-dashoffset: 1.002;
@@ -394,16 +429,19 @@
         stroke-dashoffset: 0;
       }
     }
+    /*ms comment : Movement: the circle grows from nothing */
     @keyframes mo-gonfle {
       from {
         transform: scale(0);
       }
     }
+    /*ms comment : Movement: the shape rises into the poster */
     @keyframes mo-monte {
       from {
         transform: translateY(100%);
       }
     }
+    /*ms comment : Movement: the shape falls into place */
     @keyframes mo-tombe {
       from {
         opacity: 0;
@@ -413,11 +451,13 @@
         opacity: 1;
       }
     }
+    /*ms comment : Movement: the shape turns into place */
     @keyframes mo-tourne {
       from {
         transform: rotate(-200deg);
       }
     }
+    /*ms comment : Movement: the plugin picture rises into its frame */
     @keyframes mo-face {
       from {
         translate: 0 32%;
@@ -427,6 +467,7 @@
 
   /* un navigateur qui ne lie rien au defilement : une fois, quand l'affiche
      est deja au milieu, et plus lentement */
+  /*ms comment : For browsers without scroll-driven animation */
   @supports not (animation-timeline: view()) {
     .aff:not(.aff-pieces) .mo-bande {
       stroke-dasharray: 1.002;

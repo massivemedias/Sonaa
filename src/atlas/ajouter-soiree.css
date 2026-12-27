@@ -1,6 +1,7 @@
 /* LA FEUILLE « AJOUTER UNE SOIREE » DU CALENDRIER. Le formulaire lui-meme
    vit dans formulaire-soiree.css, partage avec le profil ; il ne reste ici
    que l'invitation a se connecter, pour qui ne l'est pas. */
+/*ms comment : Add a party: sign-in; laid out as a grid */
 .aj-connexion {
   display: grid;
   gap: var(--espace-16);
@@ -11,6 +12,7 @@
 .aj-connexion p {
   margin: 0;
 }
+/*ms comment : Add a party: main; in one row */
 .aj-principal {
   display: inline-flex;
   align-items: center;

@@ -4,8 +4,11 @@
  * restent, la moitie creme pour ecrire. Les memes couleurs dans les deux themes
  * du site, comme les affiches. */
 
+/*ms comment : Notify-me sheet: outer box; sets its size */
 .prv {
+  /*ms comment : cream of the sheet */
   --creme: #f0dfb9;
+  /*ms comment : brown of the sheet */
   --brun: #211710;
   width: min(860px, calc(100vw - 32px));
   max-width: none;
@@ -20,14 +23,17 @@
 .prv::backdrop {
   background: rgb(12 8 5 / 0.78);
 }
+/*ms comment : Notify-me sheet: sheet; laid out as a grid */
 .prv-feuille {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 17fr) minmax(0, 24fr);
 }
+/*ms comment : Notify-me sheet: poster; sets its size */
 .prv-affiche {
   min-height: 440px;
 }
+/*ms comment : Poster motif: outer box, inside the poster; sets its size */
 .prv-affiche .mo {
   top: 47%;
   height: 53%;
@@ -50,6 +56,7 @@
   font-size: 6.9cqw;
   white-space: nowrap;
 }
+/*ms comment : Notify-me sheet: words; stacked in a column */
 .prv-mots {
   display: flex;
   flex-direction: column;
@@ -84,9 +91,11 @@
   font-size: 0.92rem;
   font-weight: 700;
 }
+/*ms comment : Notify-me sheet: line; in one row */
 .prv-ligne {
   display: flex;
 }
+/*ms comment : Notify-me sheet: field, inside the line; sets its size */
 .prv .prv-ligne input.prv-champ {
   width: 100%;
   min-width: 0;
@@ -110,6 +119,7 @@
 .prv .prv-ligne input.prv-champ[aria-invalid] {
   border-color: #a8320f;
 }
+/*ms comment : Notify-me sheet: send button, inside the notify-me sheet box; sets its size */
 .prv .prv-envoyer {
   flex: none;
   align-self: flex-start;
@@ -139,6 +149,7 @@
   cursor: default;
   opacity: 0.7;
 }
+/*ms comment : Notify-me sheet: hidden anti-robot field; placed over its parent */
 .prv-piege {
   position: absolute;
   width: 1px;
@@ -146,6 +157,7 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+/*ms comment : Notify-me sheet: mistake, inside the words; sets its text style */
 .prv-mots .prv-faute {
   margin-top: 0.6rem;
   color: #9a2c0c;
@@ -155,6 +167,7 @@
 .prv-mots .prv-faute:empty {
   display: none;
 }
+/*ms comment : Notify-me sheet: agreement, inside the words; sets its text style */
 .prv-mots .prv-accord {
   margin-top: 0.9rem;
   color: #59422f;
@@ -166,6 +179,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+/*ms comment : Notify-me sheet: close button, inside the notify-me sheet box; placed over its parent, laid out as a grid */
 .prv .prv-fermer {
   position: absolute;
   top: 8px;
@@ -233,6 +247,7 @@
   .prv[open] {
     animation: prv-entre 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  /*ms comment : Movement: the sheet fades in while rising */
   @keyframes prv-entre {
     from {
       opacity: 0;

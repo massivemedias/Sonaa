@@ -5,6 +5,7 @@
    PLUS de l'encre secondaire depuis ADR-089 : l'encre est deja translucide,
    et les deux ensemble tombaient a 3,4 pour 1 en sombre, sous le AA. */
 
+/*ms comment : Language picker: outer box; in one row */
 .choixlangue {
   display: inline-flex;
   align-items: center;
@@ -12,6 +13,7 @@
   margin-left: var(--espace-4);
 }
 
+/*ms comment : Language picker: button; sets its background */
 .choixlangue-bouton {
   padding: var(--espace-4);
   border: 0;
@@ -48,6 +50,7 @@
 
 /* Le trait qui separe les deux codes. Il ne se lit pas, il se voit : c'est
    pour cela qu'il est un element vide et non un caractere. */
+/*ms comment : Language picker: bar; sets its background */
 .choixlangue-barre {
   width: var(--rule-width);
   height: 0.62em;

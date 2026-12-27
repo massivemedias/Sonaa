@@ -5,6 +5,7 @@
  * leur image, les discussions en lignes nues. Les couleurs et les rayons
  * sont ceux des jetons, comme le reste des news. */
 
+/*ms comment : Brands and news: page, its links; sets its text style */
 .mq-page a,
 .mq-annuaire a,
 .mq-vues a,
@@ -15,6 +16,7 @@
 
 /* Sur les vues des marques, la manchette ne porte que le titre : le filet
    est celui des onglets, juste dessous. */
+/*ms comment : News: masthead; sets its spacing */
 .news-manchette.mq-manchette {
   margin-bottom: 0;
   padding-bottom: var(--espace-8);
@@ -28,6 +30,7 @@
   margin: 0 0 var(--espace-24);
   border-bottom: 1px solid var(--filet);
 }
+/*ms comment : Brands and news: view; sets its spacing */
 .mq-vue {
   position: relative;
   /* Une cible de 44 px au moins : « Le fil » est un mot court. */
@@ -55,24 +58,28 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Brands and news: title view; sets its text style */
 .mq-titre-vue {
   margin: 0;
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: var(--serrage);
 }
+/*ms comment : Brands and news: lead paragraph; sets its text style */
 .mq-lede {
   max-width: 46rem;
   margin: var(--espace-8) 0 var(--espace-24);
   line-height: 1.55;
   color: var(--ink-secondary);
 }
+/*ms comment : Brands and news: note; sets its text style */
 .mq-note {
   margin: var(--espace-16) 0;
   color: var(--ink-secondary);
 }
 
 /* ═══ L'ANNUAIRE ═══ */
+/*ms comment : Brands and news: search box; sets its size */
 .mq-chercher {
   position: relative;
   display: block;
@@ -94,6 +101,7 @@
   border-color: var(--accent);
   outline: none;
 }
+/*ms comment : Brands and news: search box icon; placed over its parent */
 .mq-chercher-icone {
   position: absolute;
   top: 50%;
@@ -103,9 +111,11 @@
   color: var(--ink-secondary);
   transform: translateY(-50%);
 }
+/*ms comment : Brands and news: section; sets its spacing */
 .mq-rayon {
   margin-bottom: var(--espace-32);
 }
+/*ms comment : Brands and news: section title; sets its text style */
 .mq-rayon-titre {
   margin: 0 0 var(--espace-12);
   font-size: 0.75rem;
@@ -114,6 +124,7 @@
   text-transform: uppercase;
   color: var(--accent);
 }
+/*ms comment : Brands and news: tiles; laid out as a grid */
 .mq-tuiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
@@ -122,6 +133,7 @@
   padding: 0;
   list-style: none;
 }
+/*ms comment : Brands and news: tile; laid out as a grid */
 .mq-tuile {
   display: grid;
   gap: var(--espace-4);
@@ -136,6 +148,7 @@
   border-color: var(--accent);
   background: var(--verre-fond-survol);
 }
+/*ms comment : Brands and news: tile name; in one row */
 .mq-tuile-nom {
   display: flex;
   align-items: center;
@@ -144,16 +157,19 @@
   font-weight: 800;
   color: var(--ink-primary);
 }
+/*ms comment : Brands and news: followed tile; sets its size */
 .mq-tuile-suivie {
   width: 13px;
   height: 13px;
   color: var(--accent);
 }
+/*ms comment : Brands and news: tile products; sets its text style */
 .mq-tuile-produits {
   font-size: 0.8rem;
   line-height: 1.4;
   color: var(--ink-secondary);
 }
+/*ms comment : Brands and news: tile footer; sets its text style */
 .mq-tuile-pied {
   margin-top: var(--espace-4);
   font-size: 0.75rem;
@@ -163,12 +179,14 @@
   color: var(--accent);
   font-weight: 700;
 }
+/*ms comment : Brands and news: found machines; sets its spacing */
 .mq-machines-trouvees {
   margin-bottom: var(--espace-32);
 }
 
 /* ═══ LES PASTILLES ═══ Machines d'une marque, resultats de recherche,
    ce qu'on suit. */
+/*ms comment : Brands and news: chips; in one row */
 .mq-puces,
 .mq-produits {
   display: flex;
@@ -183,6 +201,7 @@
 .mq-produits {
   margin: var(--espace-24) 0 var(--espace-16);
 }
+/*ms comment : Brands and news: chip; in one row */
 .mq-puce {
   display: inline-flex;
   align-items: center;
@@ -203,10 +222,12 @@ a.mq-puce:hover {
   background: var(--accent);
   color: var(--sur-accent);
 }
+/*ms comment : Brands and news: chip brand; sets its text style */
 .mq-puce-marque {
   color: var(--ink-secondary);
   font-weight: 500;
 }
+/*ms comment : Brands and news: followed chip; sets its size */
 .mq-puce-suivie {
   width: 11px;
   height: 11px;
@@ -215,9 +236,11 @@ a.mq-puce:hover {
 .mq-puce[aria-current='page'] .mq-puce-suivie {
   color: inherit;
 }
+/*ms comment : Brands and news: chip follow state; sets its spacing */
 .mq-puce-suivi {
   padding-right: var(--espace-4);
 }
+/*ms comment : Brands and news: chip remove button; laid out as a grid */
 .mq-puce-retirer {
   display: grid;
   place-items: center;
@@ -237,11 +260,13 @@ a.mq-puce:hover {
   width: 11px;
   height: 11px;
 }
+/*ms comment : Brands and news: own follows; sets its spacing */
 .mq-mes-suivis {
   margin-bottom: var(--espace-16);
 }
 
 /* ═══ UNE MARQUE ═══ */
+/*ms comment : Brands and news: back link; sets its spacing */
 .mq-retour {
   margin: 0 0 var(--espace-16);
 }
@@ -261,10 +286,12 @@ a.mq-puce:hover {
   background: var(--voile-1);
   color: var(--ink-primary);
 }
+/*ms comment : Brands and news: back link icon; sets its size */
 .mq-retour-icone {
   width: 12px;
   height: 12px;
 }
+/*ms comment : Brands and news: head; in one row */
 .mq-tete {
   display: flex;
   flex-wrap: wrap;
@@ -276,6 +303,7 @@ a.mq-puce:hover {
   border-radius: var(--rayon-carte);
   background: radial-gradient(120% 140% at 0% 0%, var(--accent-voile), transparent 60%), var(--verre-fond);
 }
+/*ms comment : Brands and news: kicker; sets its text style */
 .mq-surtitre {
   margin: 0 0 var(--espace-8);
   font-size: 0.72rem;
@@ -284,6 +312,7 @@ a.mq-puce:hover {
   text-transform: uppercase;
   color: var(--accent);
 }
+/*ms comment : Brands and news: title brand; sets its text style */
 .mq-titre-marque {
   margin: 0;
   font-size: 3.2rem;
@@ -292,9 +321,11 @@ a.mq-puce:hover {
   letter-spacing: var(--serrage);
   color: var(--encre-vive);
 }
+/*ms comment : Brands and news: title product; sets its text style */
 .mq-titre-produit {
   color: var(--accent);
 }
+/*ms comment : Brands and news: head facts; in one row */
 .mq-tete-faits {
   display: flex;
   flex-wrap: wrap;
@@ -304,6 +335,7 @@ a.mq-puce:hover {
   font-size: 0.875rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Brands and news: site; in one row */
 .mq-site {
   display: inline-flex;
   align-items: center;
@@ -314,15 +346,18 @@ a.mq-puce:hover {
 .mq-page .mq-site {
   color: var(--ink-primary);
 }
+/*ms comment : Brands and news: site icon; sets its size */
 .mq-site-icone {
   width: 11px;
   height: 11px;
 }
+/*ms comment : Brands and news: head actions; in one row */
 .mq-tete-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8);
 }
+/*ms comment : Brands and news: follow button; in one row */
 .mq-suivre {
   display: inline-flex;
   align-items: center;
@@ -346,17 +381,20 @@ a.mq-puce:hover {
   background: transparent;
   color: var(--accent);
 }
+/*ms comment : Brands and news: small follow button; sets its background */
 .mq-suivre-petit {
   padding: 0 var(--espace-16);
   border-color: var(--filet);
   background: var(--verre-fond);
   color: var(--ink-primary);
 }
+/*ms comment : Brands and news: follow button icon; sets its size */
 .mq-suivre-icone {
   width: 13px;
   height: 13px;
 }
 
+/*ms comment : Brands and news: genres; in one row */
 .mq-genres {
   display: flex;
   flex-wrap: wrap;
@@ -367,6 +405,7 @@ a.mq-puce:hover {
   border-radius: var(--rayon-carte);
   background: var(--voile-05);
 }
+/*ms comment : Brands and news: genre; sets its size */
 .mq-genre {
   min-height: 38px;
   padding: 0 var(--espace-16);
@@ -387,15 +426,18 @@ a.mq-puce:hover {
   color: var(--sur-accent);
 }
 
+/*ms comment : Brands and news: block; sets its spacing */
 .mq-bloc {
   margin-bottom: var(--espace-32);
 }
+/*ms comment : Brands and news: block head; in one row */
 .mq-bloc-tete {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--espace-16);
 }
+/*ms comment : Brands and news: see link everything; sets its spacing */
 .mq-voir-tout {
   padding: var(--espace-8) var(--espace-16);
   border: 1px solid var(--filet);
@@ -410,12 +452,14 @@ a.mq-puce:hover {
 .mq-voir-tout:hover {
   border-color: var(--accent);
 }
+/*ms comment : Brands and news: more button; in one row */
 .mq-plus {
   display: flex;
   justify-content: center;
   margin: var(--espace-24) 0;
 }
 
+/*ms comment : Brands and news: small facts; in one row */
 .mq-meta {
   display: inline-flex;
   flex-wrap: wrap;
@@ -427,16 +471,19 @@ a.mq-puce:hover {
 .mq-meta a {
   border-bottom: 1px solid var(--accent);
 }
+/*ms comment : Brands and news: small facts icon; sets its size */
 .mq-meta-icone {
   width: 12px;
   height: 12px;
 }
+/*ms comment : Brands and news: tags; in one row */
 .mq-etiquettes {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-4);
   margin-top: var(--espace-4);
 }
+/*ms comment : Brands and news: tag; sets its background */
 .mq-etiquette {
   padding: 1px var(--espace-8);
   border-radius: var(--rayon-pilule);
@@ -447,6 +494,7 @@ a.mq-puce:hover {
 }
 
 /* ═══ LES VIDEOS ═══ Des vignettes 16:9, quatre par rangee. */
+/*ms comment : Brands and news: videos; laid out as a grid */
 .mq-videos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
@@ -455,6 +503,7 @@ a.mq-puce:hover {
   padding: 0;
   list-style: none;
 }
+/*ms comment : Brands and news: video; laid out as a grid */
 .mq-video {
   display: grid;
   gap: var(--espace-8);
@@ -467,6 +516,7 @@ a.mq-puce:hover {
   text-align: left;
   cursor: pointer;
 }
+/*ms comment : Brands and news: video image; laid out as a grid */
 .mq-video-image,
 .mq-article-image {
   position: relative;
@@ -488,10 +538,12 @@ a.mq-puce:hover {
   object-fit: cover;
   transition: transform 0.3s ease;
 }
+/*ms comment : Brands and news: video image, its image, inside the video; moves or scales it */
 .mq-video:hover .mq-video-image img,
 .mq-article:hover .mq-article-image img {
   transform: scale(1.04);
 }
+/*ms comment : Brands and news: video play button; laid out as a grid */
 .mq-video-jouer {
   position: relative;
   display: grid;
@@ -508,10 +560,12 @@ a.mq-puce:hover {
   height: 15px;
   margin-left: 2px;
 }
+/*ms comment : Brands and news: video play button, inside the video; sets its background */
 .mq-video:hover .mq-video-jouer,
 .mq-article-video:hover .mq-video-jouer {
   background: var(--accent);
 }
+/*ms comment : Brands and news: video title; text cut when too long */
 .mq-video-titre {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -524,6 +578,7 @@ a.mq-puce:hover {
 }
 
 /* ═══ LES ARTICLES ═══ */
+/*ms comment : Brands and news: articles; laid out as a grid */
 .mq-articles,
 .mq-discussions,
 .mq-melange {
@@ -548,6 +603,7 @@ a.mq-puce:hover {
   text-align: left;
   cursor: pointer;
 }
+/*ms comment : Brands and news: article under the mouse; sets its background */
 .mq-article:hover,
 .mq-discussion:hover {
   background: var(--voile-05);
@@ -555,22 +611,26 @@ a.mq-puce:hover {
 .mq-article-image {
   aspect-ratio: 16 / 10;
 }
+/*ms comment : Brands and news: missing image; sets its size */
 .mq-sans-image {
   width: 26px;
   height: 26px;
   color: var(--ink-secondary);
 }
+/*ms comment : Brands and news: article body; laid out as a grid */
 .mq-article-corps,
 .mq-discussion-corps {
   display: grid;
   gap: var(--espace-4);
   min-width: 0;
 }
+/*ms comment : Brands and news: article title; sets its text style */
 .mq-article-titre {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
 }
+/*ms comment : Brands and news: article summary; text cut when too long */
 .mq-article-resume {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -591,18 +651,21 @@ a.mq-puce:hover {
   padding: var(--espace-12);
   border-radius: var(--rayon-carte);
 }
+/*ms comment : Brands and news: discussion icon; sets its size */
 .mq-discussion-icone {
   width: 18px;
   height: 18px;
   margin-top: 2px;
   color: var(--accent);
 }
+/*ms comment : Brands and news: discussion title; sets its text style */
 .mq-discussion-titre {
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.35;
 }
 
+/*ms comment : Brands and news: invitation; in one row */
 .mq-invitation {
   display: flex;
   flex-wrap: wrap;
@@ -621,6 +684,7 @@ a.mq-puce:hover {
 }
 
 /* ═══ LA VIDEO, ICI ═══ */
+/*ms comment : Brands and news: window veil; fixed on the screen, laid out as a grid */
 .mq-fenetre-voile {
   position: fixed;
   inset: 0;
@@ -638,6 +702,7 @@ a.mq-puce:hover {
   overflow: hidden;
   background: var(--fond);
 }
+/*ms comment : Brands and news: window close button; placed over its parent, laid out as a grid */
 .mq-fenetre-fermer {
   position: absolute;
   top: var(--espace-8);
@@ -657,6 +722,7 @@ a.mq-puce:hover {
   width: 16px;
   height: 16px;
 }
+/*ms comment : Brands and news: window video; sets its background */
 .mq-fenetre-video {
   aspect-ratio: 16 / 9;
   background: #000;
@@ -667,11 +733,13 @@ a.mq-puce:hover {
   height: 100%;
   border: 0;
 }
+/*ms comment : Brands and news: window footer; laid out as a grid */
 .mq-fenetre-pied {
   display: grid;
   gap: var(--espace-4);
   padding: var(--espace-16) var(--espace-24);
 }
+/*ms comment : Brands and news: window title; sets its text style */
 .mq-fenetre-titre {
   font-weight: 700;
   line-height: 1.35;
@@ -711,10 +779,12 @@ a.mq-puce:hover {
 
 /* LE LIEN D'ACHAT DE LA MACHINE, a cote du site officiel, souligne de
    jaune ; la ligne d'aveu dessous. Voir lib/affiliation.ts. */
+/*ms comment : Brands and news: buy button, inside the page; sets its text style */
 .mq-page .mq-acheter {
   border-bottom-color: var(--accent-jaune);
   color: var(--accent-jaune);
 }
+/*ms comment : Brands and news: affiliate notice; sets its text style */
 .mq-affiliation {
   margin: var(--espace-8) 0 0;
   color: var(--ink-secondary);

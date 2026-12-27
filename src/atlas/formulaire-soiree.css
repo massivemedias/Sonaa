@@ -7,6 +7,7 @@
    reprennent la matiere des autres formulaires du profil : voile de verre,
    filet, coins de 12 px. */
 
+/*ms comment : Party form: outer box; laid out as a grid */
 .fs {
   display: grid;
   gap: var(--espace-24);
@@ -17,10 +18,12 @@
 }
 
 /* ═══ LE LIEN ═══ */
+/*ms comment : Party form: link; laid out as a grid */
 .fs-lien {
   display: grid;
   gap: var(--espace-8);
 }
+/*ms comment : Party form: link tag; sets its text style */
 .fs-lien-etiquette {
   font-family: var(--police-mono);
   font-size: 0.75rem;
@@ -29,6 +32,7 @@
   text-transform: uppercase;
   color: var(--ink-primary);
 }
+/*ms comment : Party form: link row; in one row */
 .fs-lien-rangee {
   display: flex;
   gap: var(--espace-8);
@@ -48,6 +52,7 @@
   font: inherit;
   font-size: 0.9375rem;
 }
+/*ms comment : Party form: link row, its inputs reached with the keyboard; sets its text style */
 .fs-lien-rangee input:focus-visible,
 .fs-champ input:focus-visible,
 .fs-champ select:focus-visible,
@@ -60,12 +65,14 @@
   color: var(--ink-secondary);
   opacity: 0.6;
 }
+/*ms comment : Party form: help text; sets its text style */
 .fs-aide {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--ink-secondary);
 }
+/*ms comment : Party form: link main part; sets its background */
 .fs-lien-main {
   justify-self: start;
   padding: 0;
@@ -82,6 +89,7 @@
 
 /* ═══ LES BOUTONS ═══ Le principal porte l'accent, comme tout ce qui
    agit ; le secondaire est un contour. */
+/*ms comment : Party form: main; in one row */
 .fs-principal,
 .fs-secondaire {
   display: inline-flex;
@@ -122,6 +130,7 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+/*ms comment : Party form: discreet link; sets its background */
 .fs-lien-discret {
   padding: 0;
   border: 0;
@@ -135,6 +144,7 @@
 }
 
 /* ═══ LA FICHE ═══ */
+/*ms comment : Party form: sheet; laid out as a grid */
 .fs-fiche {
   display: grid;
   gap: var(--espace-16);
@@ -143,6 +153,7 @@
 }
 /* LE BILAN DE LA LECTURE DU LIEN : une phrase, sans l'aplat teinte qui en
    faisait une alerte (ADR-125). */
+/*ms comment : Party form: report; sets its background */
 .fs-bilan {
   margin: 0;
   padding: 0;
@@ -159,27 +170,32 @@
   color: var(--accent);
 }
 
+/*ms comment : Party form: grid; laid out as a grid */
 .fs-grille {
   display: grid;
   gap: var(--espace-24);
 }
+/*ms comment : When the box itself is at least 560 px wide */
 @container (min-width: 560px) {
   .fs-grille {
     grid-template-columns: 180px minmax(0, 1fr);
     align-items: start;
   }
 }
+/*ms comment : When the box itself is at least 760 px wide */
 @container (min-width: 760px) {
   .fs-grille {
     grid-template-columns: 220px minmax(0, 1fr);
   }
 }
 
+/*ms comment : Party form: poster; laid out as a grid */
 .fs-affiche {
   display: grid;
   gap: var(--espace-12);
   justify-items: start;
 }
+/*ms comment : Party form: poster image; sets its size */
 .fs-affiche-image,
 .fs-affiche-vide {
   display: block;
@@ -191,6 +207,7 @@
   background: none;
   border: 1px dashed var(--filet-fort);
 }
+/*ms comment : Party form: poster actions; in one row */
 .fs-affiche-actions {
   display: flex;
   flex-wrap: wrap;
@@ -198,11 +215,13 @@
   align-items: center;
 }
 
+/*ms comment : Party form: fields; laid out as a grid */
 .fs-champs {
   display: grid;
   gap: var(--espace-16);
   min-width: 0;
 }
+/*ms comment : Party form: two-column row; laid out as a grid */
 .fs-deux {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -261,16 +280,19 @@
   line-height: 1.5;
 }
 /* Le titre est le champ qu'on lit d'abord : il est plus grand. */
+/*ms comment : Party form: field title, its inputs; sets its text style */
 .fs-champ-titre input {
   font-size: 1.0625rem;
   font-weight: 700;
 }
+/*ms comment : Party form: note; sets its text style */
 .fs-note {
   margin: calc(-1 * var(--espace-8)) 0 0;
   font-size: 0.8125rem;
   color: var(--accent);
 }
 
+/*ms comment : Party form: details; sets its spacing */
 .fs-details {
   border-top: 1px solid var(--filet);
   padding-top: var(--espace-12);
@@ -288,12 +310,14 @@
   margin-bottom: var(--espace-12);
 }
 
+/*ms comment : Party form: footer; in one row */
 .fs-pied {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8);
   align-items: center;
 }
+/*ms comment : Party form: message; sets its text style */
 .fs-message {
   margin: 0;
   font-size: 0.875rem;
@@ -302,6 +326,7 @@
 
 /* DANS UNE COLONNE ETROITE, le bouton « Remplir » passe sous la case : la
    case garde toute la largeur pour qu'on voie le lien colle. */
+/*ms comment : When the box itself is at most 440 px wide */
 @container (max-width: 440px) {
   .fs-lien-rangee {
     flex-direction: column;

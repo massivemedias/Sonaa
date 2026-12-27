@@ -7,15 +7,18 @@
  * suivies des pastilles d'outils et des liens legaux.
  */
 
+/*ms comment : Mobile menu: burger button; hidden */
 .sonaa-burger {
   display: none;
 }
 
 @media (max-width: 899px) {
+  /*ms comment : Language picker: outer box, inside the account button box; hidden */
   .authb > .choixlangue {
     display: none;
   }
 
+  /*ms comment : Account button: button, variant "burger button"; laid out as a grid */
   .authb-bouton.sonaa-burger {
     display: grid;
     place-items: center;
@@ -37,6 +40,7 @@
   }
 }
 
+/*ms comment : Mobile menu: burger button bars; sets its size */
 .sonaa-burger-bars {
   position: relative;
   display: block;
@@ -80,6 +84,7 @@
   transform: rotate(-45deg);
 }
 
+/*ms comment : Mobile menu: mobile menu; fixed on the screen */
 .sonaa-mmenu {
   position: fixed;
   top: calc(var(--entete-h) + env(safe-area-inset-top, 0px));
@@ -98,6 +103,7 @@
   animation: sonaa-mmenu-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/*ms comment : Mobile menu: menu top; in one row */
 .sonaa-mm-top {
   display: flex;
   align-items: center;
@@ -116,6 +122,7 @@
   background: rgba(255, 245, 230, 0.05);
 }
 
+/*ms comment : Language picker: button, inside the menu top; in one row */
 .sonaa-mm-top .choixlangue-bouton,
 .sonaa-mm-top .choixlangue-bouton[data-courante='true'] {
   display: inline-flex;
@@ -128,6 +135,7 @@
   letter-spacing: 0.08em;
 }
 
+/*ms comment : Language picker: bar, inside the menu top; sets its background */
 .sonaa-mm-top .choixlangue-barre {
   display: inline-block;
   width: 1px;
@@ -135,6 +143,7 @@
   background: rgba(255, 245, 230, 0.22);
 }
 
+/*ms comment : Mobile menu: menu pages; sets its spacing */
 .sonaa-mm-pages {
   margin: 0;
   padding: 0;
@@ -142,6 +151,7 @@
   border-top: 1px solid rgba(255, 245, 230, 0.14);
 }
 
+/*ms comment : Mobile menu: menu pages, its items; animated */
 .sonaa-mm-pages > li,
 .sonaa-mm-hood,
 .sonaa-mm-foot {
@@ -149,6 +159,7 @@
   animation-delay: calc(var(--i, 0) * 35ms + 35ms);
 }
 
+/*ms comment : Mobile menu: menu page; laid out as a grid */
 .sonaa-mm-page {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto;
@@ -164,6 +175,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/*ms comment : Mobile menu: menu number; sets its text style */
 .sonaa-mm-num {
   align-self: start;
   margin-top: 8px;
@@ -174,6 +186,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*ms comment : Mobile menu: menu label; sets its text style */
 .sonaa-mm-label {
   font-family: var(--font-display, var(--font-ui));
   font-size: 2.7rem;
@@ -183,6 +196,7 @@
   text-transform: uppercase;
 }
 
+/*ms comment : Mobile menu: menu go button; sets its size */
 .sonaa-mm-go {
   width: 16px;
   height: 16px;
@@ -202,6 +216,7 @@
   color: var(--accent);
 }
 
+/*ms comment : Mobile menu: menu kicker; sets its text style */
 .sonaa-mm-kicker {
   margin: 0 0 10px;
   color: rgba(231, 231, 231, 0.58);
@@ -211,6 +226,7 @@
   text-transform: uppercase;
 }
 
+/*ms comment : Mobile menu: menu pills; laid out as a grid */
 .sonaa-mm-pills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -220,6 +236,7 @@
   list-style: none;
 }
 
+/*ms comment : Mobile menu: menu pill; in one row */
 .sonaa-mm-pill {
   display: flex;
   align-items: center;
@@ -242,6 +259,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Mobile menu: menu pill icon; sets its size */
 .sonaa-mm-pill-icone {
   width: 14px;
   height: 14px;
@@ -260,12 +278,14 @@
   border-top: 1px solid rgba(255, 245, 230, 0.1);
 }
 
+/*ms comment : Mobile menu: menu legal; in one row */
 .sonaa-mm-legal {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;
 }
 
+/*ms comment : Mobile menu: menu legal link; in one row */
 .sonaa-mm-legal-lien {
   display: inline-flex;
   align-items: center;
@@ -280,6 +300,7 @@
   color: var(--accent);
 }
 
+/*ms comment : Movement: the mobile menu drops in */
 @keyframes sonaa-mmenu-in {
   from {
     opacity: 0;
@@ -291,6 +312,7 @@
   }
 }
 
+/*ms comment : Movement: a menu row rises into place */
 @keyframes sonaa-mm-row {
   from {
     opacity: 0;

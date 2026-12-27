@@ -3,6 +3,7 @@
    Desktop: 14 colonnes côte à côte
    Axe Y: racine carrée du nombre de genres par décennie */
 
+/*ms comment : Chronology: root; fixed on the screen */
 .chrono-root {
   position: fixed;
   inset: 0;
@@ -14,6 +15,7 @@
   font-family: var(--font-ui);
 }
 
+/*ms comment : Chronology: header; sets its size */
 .chrono-header {
   max-width: var(--largeur-page);
   margin: 0 auto var(--espace-24);
@@ -24,6 +26,7 @@
   border-bottom: 1px solid var(--voile-1);
 }
 
+/*ms comment : Chronology: chrome; in one row */
 .chrono-chrome {
   display: flex;
   flex-wrap: wrap;
@@ -32,6 +35,7 @@
   margin-bottom: var(--espace-16);
 }
 
+/*ms comment : Chronology: logo; sets its size */
 .chrono-logo {
   flex: none;
   display: block;
@@ -45,6 +49,7 @@
   width: auto;
 }
 
+/*ms comment : Chronology: title; sets its text style */
 .chrono-title {
   font-size: 1.5rem;
   font-weight: 600;
@@ -52,6 +57,7 @@
   letter-spacing: var(--serrage);
 }
 
+/*ms comment : Chronology: legend; in one row */
 .chrono-legend {
   font-size: 0.8125rem;
   color: var(--voile-6);
@@ -61,12 +67,14 @@
   gap: var(--espace-8);
 }
 
+/*ms comment : Chronology: legend graft; in one row */
 .chrono-legend-graft {
   display: inline-flex;
   align-items: center;
   gap: var(--espace-8);
 }
 
+/*ms comment : Chronology: filter; in one row */
 .chrono-filter {
   display: inline-flex;
   align-items: center;
@@ -82,6 +90,7 @@
 
 /* --- ACCORDÉON MOBILE --- */
 
+/*ms comment : Chronology: accordion; stacked in a column */
 .chrono-accordion {
   display: flex;
   flex-direction: column;
@@ -90,12 +99,14 @@
   margin: 0 auto;
 }
 
+/*ms comment : Chronology: family; sets its background */
 .chrono-family {
   background: var(--plaque-3);
   border-radius: var(--rayon-carte);
   overflow: hidden;
 }
 
+/*ms comment : Chronology: family header; in one row */
 .chrono-family-header {
   display: flex;
   align-items: center;
@@ -122,16 +133,19 @@
   flex-shrink: 0;
 }
 
+/*ms comment : Chronology: family name; sets its size */
 .chrono-family-name {
   flex: 1;
 }
 
+/*ms comment : Chronology: family count; sets its text style */
 .chrono-family-count {
   font-size: 0.75rem;
   color: var(--voile-5);
   font-weight: 400;
 }
 
+/*ms comment : Chronology: family chevron; sets its text style */
 .chrono-family-chevron {
   font-size: 0.875rem;
   color: var(--voile-4);
@@ -141,12 +155,14 @@
   border-bottom: 1px solid var(--voile-08);
 }
 
+/*ms comment : Chronology: family body; sets its spacing */
 .chrono-family-body {
   padding: var(--espace-8) var(--espace-8) var(--espace-12);
 }
 
 /* LA LISTE TACTILE D'UNE FAMILLE. Une rangee = un genre, assez haute pour
    le pouce, assez grande pour se lire. Le retrait dit la generation. */
+/*ms comment : Chronology: list; sets its spacing */
 .chrono-liste,
 .chrono-liste-genres {
   list-style: none;
@@ -154,10 +170,12 @@
   padding: 0;
 }
 
+/*ms comment : Chronology: list block; sets its spacing */
 .chrono-liste-bloc + .chrono-liste-bloc {
   margin-top: var(--espace-12);
 }
 
+/*ms comment : Chronology: list decade; sets its spacing */
 .chrono-liste-decennie {
   margin: 0 0 var(--espace-4);
   padding: 0 var(--espace-8);
@@ -168,6 +186,7 @@
   color: var(--voile-45);
 }
 
+/*ms comment : Chronology: list genre; in one row */
 .chrono-liste-genre {
   display: flex;
   align-items: center;
@@ -184,6 +203,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Chronology: list name, inside the list genre; sets its text style */
 .chrono-liste-genre[data-major='true'] .chrono-liste-nom {
   font-weight: 650;
 }
@@ -196,10 +216,12 @@
   color: oklch(0.95 0.02 var(--hue));
 }
 
+/*ms comment : Chronology: graft, inside the list genre */
 .chrono-liste-genre .chrono-graft {
   position: static;
 }
 
+/*ms comment : Chronology: mixed list; sets its size */
 .chrono-liste-mixte {
   max-width: 600px;
   margin: 0 auto;
@@ -214,6 +236,7 @@
   flex-shrink: 0;
 }
 
+/*ms comment : Chronology: list year; sets its text style */
 .chrono-liste-an {
   flex: none;
   font-size: 0.8125rem;
@@ -222,6 +245,7 @@
 
 /* --- COLONNES DESKTOP --- */
 
+/*ms comment : Chronology: columns; laid out as a grid */
 .chrono-columns {
   display: grid;
   grid-template-columns: repeat(14, 1fr);
@@ -231,6 +255,7 @@
   min-height: 70vh;
 }
 
+/*ms comment : Chronology: column; in one row */
 .chrono-column {
   background: var(--plaque);
   border-radius: var(--rayon-carte);
@@ -239,6 +264,7 @@
   flex-direction: column;
 }
 
+/*ms comment : Chronology: column header; sets its spacing */
 .chrono-column-header {
   padding: var(--espace-12) var(--espace-8);
   margin: 0;
@@ -254,6 +280,7 @@
 
 /* --- TIMELINE --- */
 
+/*ms comment : Chronology: timeline; in one row */
 .chrono-timeline {
   position: relative;
   flex: 1;
@@ -261,12 +288,14 @@
   display: flex;
 }
 
+/*ms comment : Chronology: axis; placed over its parent */
 .chrono-axis {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
+/*ms comment : Chronology: decade; placed over its parent */
 .chrono-decade {
   position: absolute;
   left: 0;
@@ -276,6 +305,7 @@
   border-top: 1px solid var(--voile-06);
 }
 
+/*ms comment : Chronology: decade label; placed over its parent */
 .chrono-decade-label {
   position: absolute;
   top: 2px;
@@ -292,6 +322,7 @@
    cran, mais hors de la zone visible et sans defilement pour les atteindre.
    La colonne s'allonge, on defile, c'est le prix assume d'une decennie
    saturee. */
+/*ms comment : Chronology: genres; sets its size */
 .chrono-genres {
   position: relative;
   flex: 1;
@@ -299,6 +330,7 @@
   padding: var(--espace-8) var(--espace-4);
 }
 
+/*ms comment : Chronology: line; placed over its parent */
 .chrono-line {
   position: absolute;
   inset: 0;
@@ -320,6 +352,7 @@
    deborder d'un demi-cran vers le haut et mordre la precedente. Depuis que
    la position designe le HAUT du cran, ce centrage n'a plus lieu d'etre : il
    ne ferait que reintroduire le recouvrement qu'on vient de supprimer. */
+/*ms comment : Chronology: genre; placed over its parent */
 .chrono-genre {
   position: absolute;
   top: var(--y);
@@ -356,6 +389,7 @@
   background: oklch(var(--lt-26) 0.04 var(--hue));
 }
 
+/*ms comment : Chronology: genre label, inside the genre; sets its text style */
 .chrono-genre[data-major="true"] .chrono-genre-label {
   font-weight: 600;
 }
@@ -367,6 +401,7 @@
   color: oklch(0.95 0.02 var(--hue));
 }
 
+/*ms comment : Chronology: genre year; sets its text style */
 .chrono-genre-year {
   font-size: 0.625rem;
   color: var(--voile-5);
@@ -382,6 +417,7 @@
   gap: 3px;
 }
 
+/*ms comment : Chronology: graft dot; sets its background */
 .chrono-graft-dot {
   width: 8px;
   height: 8px;
@@ -392,6 +428,7 @@
 
 /* --- FOOTER --- */
 
+/*ms comment : Chronology: footer; sets its size */
 .chrono-footer {
   max-width: var(--largeur-page);
   margin: var(--espace-32) auto 0;
@@ -516,6 +553,7 @@
    Ce qu'elle perd : le regroupement par famille. Assume, les deux vues sont
    complementaires et le selecteur les garde toutes les deux. */
 
+/*ms comment : Chronology: picker; in one row */
 .chrono-selecteur {
   display: inline-flex;
   gap: 2px;
@@ -546,6 +584,7 @@
    declare explicitement pour qu'un doigt pose n'importe ou fasse glisser le
    temps, sans que le navigateur hesite entre deux axes. C'est ce qui rend le
    geste franc sur telephone. */
+/*ms comment : Chronology: era; scrolls sideways */
 .chrono-epoque {
   flex: 1;
   overflow-x: auto;
@@ -554,6 +593,7 @@
   -webkit-overflow-scrolling: touch;
 }
 
+/*ms comment : Chronology: era track; sets its size */
 .chrono-epoque-piste {
   position: relative;
   width: var(--largeur);
@@ -569,6 +609,7 @@
 
    Trois pixels pleins, opaques, et des graduations marquees par un trait qui
    traverse au lieu d'un filet lateral. */
+/*ms comment : Chronology: era axis; placed over its parent */
 .chrono-epoque-axe {
   position: absolute;
   left: 0;
@@ -582,6 +623,7 @@
 /* LA GRADUATION TRAVERSE L'AXE, elle ne le longe pas : un trait de vingt
    pixels a cheval sur la ligne se lit comme une marque de regle. L'annee est
    posee dessous, en chiffres lisibles et non en mention discrete. */
+/*ms comment : Chronology: era tick mark; placed over its parent */
 .chrono-epoque-graduation {
   position: absolute;
   /* -8px pose la graduation a cheval sur l'axe : une position dans la
@@ -598,6 +640,7 @@
   letter-spacing: var(--serrage);
 }
 
+/*ms comment : Chronology: era group; placed over its parent */
 .chrono-epoque-groupe {
   position: absolute;
   left: var(--x);
@@ -619,6 +662,7 @@
 /* LE TRAIT DE RAPPEL, qui relie la case a sa date exacte sur l'axe. Sans lui,
    une case descendue de trois couloirs ne dirait plus a quelle annee elle
    appartient, et la vue perdrait sa raison d'etre. */
+/*ms comment : Chronology: era line; placed over its parent */
 .chrono-epoque-trait {
   position: absolute;
   left: 0;
@@ -635,6 +679,7 @@
   top: 0;
 }
 
+/*ms comment : Chronology: era box; stacked in a column */
 .chrono-epoque-case {
   display: flex;
   flex-direction: column;
@@ -656,6 +701,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Chronology: era name; text cut when too long */
 .chrono-epoque-nom {
   width: 100%;
   overflow: hidden;
@@ -664,6 +710,7 @@
   font-size: 11px;
 }
 
+/*ms comment : Chronology: era year; sets its text style */
 .chrono-epoque-an {
   color: var(--ink-secondary, var(--encre-douce));
   font-size: 9px;

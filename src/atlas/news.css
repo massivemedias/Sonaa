@@ -7,6 +7,7 @@
    les colonnes d'un journal ; rien d'autre ne decore. */
 
 /* ═══ LA MANCHETTE ═══ */
+/*ms comment : News: masthead; sets its spacing */
 .news-manchette {
   margin: 0 0 var(--espace-16);
   padding-bottom: var(--espace-16);
@@ -20,6 +21,7 @@
   line-height: 0.86;
   color: var(--encre-vive);
 }
+/*ms comment : News: editing; sets its text style */
 .news-edition {
   margin: var(--espace-4) 0 var(--espace-8);
   font-size: 0.78rem;
@@ -27,6 +29,7 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : News: lead paragraph */
 .news-lede {
   /* LA LARGEUR N'EST PLUS ICI. Elle a valu 70 signes du 17 au 21 septembre
      2026, puis Mika l'a portee a 100 pour les cinq chapeaux de section a la
@@ -37,12 +40,14 @@
   line-height: 1.5;
 }
 
+/*ms comment : News: filters; in one row */
 .news-filtres {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8) var(--espace-24);
   margin: 0 0 var(--espace-24);
 }
+/*ms comment : News: filter; sets its size */
 .news-filtre {
   /* DES MOTS SOULIGNES, PLUS DES BOUTONS EN BOITE (ADR-125) : les types de
      l'Atlas se choisissent ainsi depuis ADR-121. */
@@ -64,11 +69,13 @@
 .news-filtre:hover {
   color: var(--ink-primary);
 }
+/*ms comment : News: active filter; sets its text style */
 .news-filtre-actif {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
 
+/*ms comment : News: note; sets its text style */
 .news-note {
   margin: var(--espace-12) 0;
   font-size: 0.85rem;
@@ -76,6 +83,7 @@
 }
 
 /* ═══ LES PIECES COMMUNES ═══ */
+/*ms comment : News: link; stacked in a column */
 .news-lien {
   display: flex;
   flex-direction: column;
@@ -84,10 +92,12 @@
   text-decoration: none;
   border-bottom: 0;
 }
+/*ms comment : News: title, inside the link; sets its text style */
 .news-lien:hover .news-titre {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/*ms comment : News: image; sets its size */
 .news-image {
   display: block;
   width: 100%;
@@ -102,12 +112,14 @@
     transform: scale(1.03);
   }
 }
+/*ms comment : News: body; stacked in a column */
 .news-corps {
   display: flex;
   flex-direction: column;
   gap: var(--espace-4);
   min-width: 0;
 }
+/*ms comment : News: overline; in one row */
 .news-sur {
   display: flex;
   gap: var(--espace-8);
@@ -117,6 +129,7 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : News: source; sets its text style */
 .news-source {
   color: var(--ink-primary);
   font-weight: 600;
@@ -127,6 +140,7 @@
   color: var(--ink-primary);
   text-wrap: balance;
 }
+/*ms comment : News: summary; sets its text style */
 .news-resume {
   font-size: 0.92rem;
   line-height: 1.5;
@@ -134,6 +148,7 @@
 }
 
 /* ═══ LA TETE : LA UNE ET EN BREF ═══ */
+/*ms comment : News: head; laid out as a grid */
 .news-tete {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
@@ -142,6 +157,7 @@
   margin-bottom: var(--espace-24);
   border-bottom: var(--rule-width) solid var(--rule-hairline);
 }
+/*ms comment : News: title, inside the featured; sets its text style */
 .news-une .news-titre {
   font-size: 2.1rem;
   font-weight: 700;
@@ -156,17 +172,20 @@
   gap: var(--espace-8);
   margin-top: var(--espace-4);
 }
+/*ms comment : News: in-brief block; sets its spacing */
 .news-enbref {
   border-left: var(--rule-width) solid var(--rule-hairline);
   padding-left: var(--espace-24);
 }
 
 /* ═══ LES RUBRIQUES ═══ */
+/*ms comment : News: column heading; sets its spacing */
 .news-rubrique {
   padding-bottom: var(--espace-24);
   margin-bottom: var(--espace-24);
   border-bottom: var(--rule-width) solid var(--rule-hairline);
 }
+/*ms comment : News: column heading title; sets its text style */
 .news-rubrique-titre {
   margin: 0 0 var(--espace-16);
   font-size: 0.8rem;
@@ -175,6 +194,7 @@
   text-transform: uppercase;
   color: var(--ink-primary);
 }
+/*ms comment : News: column heading button; sets its background */
 .news-rubrique-bouton {
   padding: 0;
   border: 0;
@@ -191,6 +211,7 @@
 }
 
 /* Le grand d'une rubrique : l'image a gauche, le texte a droite. */
+/*ms comment : News: link, inside the large; laid out as a grid */
 .news-grand .news-lien {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -206,6 +227,7 @@
   font-size: 0.98rem;
 }
 
+/*ms comment : News: cards; laid out as a grid */
 .news-cartes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -215,6 +237,7 @@
 /* ═══ LES CARTES SONT EN VERRE ═══ La recette (fond, flou, filet interieur)
    vit dans design/verre.css. Ici, un rayon de carte et un soulevement au
    survol. */
+/*ms comment : News: card; sets its spacing */
 .news-carte,
 .news-grand,
 .news-une {
@@ -237,6 +260,7 @@
     transform: translateY(-6px);
     /* LE SURVOL ECLAIRCIT LE VERRE, sans filet colore : le mauve est parti
        le 28 septembre 2026 avec le reste de la v2. */
+    /*ms comment : background of a floating bar or button */
     --verre-fond: var(--verre-fond-survol);
   }
 }
@@ -252,6 +276,7 @@
 }
 
 /* Les breves : du texte en deux colonnes, un filet entre chaque. */
+/*ms comment : News: news briefs; laid out as a grid */
 .news-breves {
   list-style: none;
   margin: var(--espace-24) 0 0;
@@ -260,6 +285,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--espace-32);
 }
+/*ms comment : News: news brief; sets its spacing */
 .news-breve {
   padding: var(--espace-12) 0;
   border-top: var(--rule-width) solid var(--rule-hairline);
@@ -275,6 +301,7 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
+/*ms comment : News: news briefs column; sets its spacing */
 .news-breves-colonne {
   grid-template-columns: 1fr;
   margin-top: 0;
@@ -285,6 +312,7 @@
 }
 
 /* ═══ LES SOURCES ═══ Une case par site, la porte vers lui. */
+/*ms comment : News: sources; sets its spacing */
 .news-sources {
   margin-top: var(--espace-16);
   padding-top: var(--espace-24);
@@ -294,6 +322,7 @@
   margin: 0 0 var(--espace-4);
   font-size: 1.15rem;
 }
+/*ms comment : News: sources list; laid out as a grid */
 .news-sources-liste {
   list-style: none;
   margin: var(--espace-16) 0 0;
@@ -303,6 +332,7 @@
   gap: var(--espace-12);
 }
 /* La case est en verre : design/verre.css porte son fond et son filet. */
+/*ms comment : News: source card; stacked in a column */
 .news-source-carte {
   display: flex;
   flex-direction: column;
@@ -310,6 +340,7 @@
   padding: var(--espace-16);
   border-radius: var(--rayon-carte);
 }
+/*ms comment : News: source name; sets its text style */
 .news-source-nom {
   font-weight: 600;
   color: var(--ink-primary);
@@ -320,11 +351,13 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/*ms comment : News: source subject; sets its text style */
 .news-source-quoi {
   font-size: 0.82rem;
   line-height: 1.4;
   color: var(--ink-secondary);
 }
+/*ms comment : News: source footer; in one row */
 .news-source-pied {
   display: flex;
   justify-content: space-between;
@@ -334,10 +367,12 @@
   font-size: 0.72rem;
   color: var(--ink-secondary);
 }
+/*ms comment : News: source category; sets its text style */
 .news-source-cat {
   letter-spacing: var(--serrage-ui);
   text-transform: uppercase;
 }
+/*ms comment : News: source filter button; sets its spacing */
 .news-source-filtrer {
   padding: var(--espace-4) var(--espace-8);
   border: var(--rule-width) solid var(--rule-hairline);
@@ -351,6 +386,7 @@
 .news-source-filtrer:hover {
   border-color: var(--ink-primary);
 }
+/*ms comment : News: source no-feed note; sets its text style */
 .news-source-sansflux {
   font-style: italic;
 }
@@ -412,6 +448,7 @@
 
    La colonne de droite reste collante : `position: sticky` depend du
    conteneur de defilement, pas de l'empilement. */
+/*ms comment : Article reading page: grid; laid out as a grid */
 .lecture-grille {
   position: relative;
   z-index: 0;
@@ -429,15 +466,18 @@
   }
 }
 
+/*ms comment : Article reading page: outer box; sets its size */
 .lecture {
   max-width: 72ch;
   margin: 0;
   min-width: 0;
 }
+/*ms comment : Article reading page: back link; sets its text style */
 .lecture-retour {
   margin: 0 0 var(--espace-24);
   font-size: 0.85rem;
 }
+/*ms comment : Article reading page: title; sets its text style */
 .lecture-titre {
   margin: var(--espace-8) 0 var(--espace-16);
   font-size: 2.1rem;
@@ -465,6 +505,7 @@
    `height` : la balise les porte, `height: auto` laisse le navigateur en
    deduire le rapport, et le texte sous l'image ne saute plus. Voir
    LectureArticle.tsx et morceauxDuHtml dans le Worker. */
+/*ms comment : Article reading page: image; sets its size */
 .lecture-image,
 .lecture-figure {
   display: block;
@@ -501,6 +542,7 @@
   font-size: 1.05rem;
   line-height: 1.55;
 }
+/*ms comment : Article reading page: source; sets its spacing */
 .lecture-source {
   margin-top: var(--espace-32);
   padding-top: var(--espace-16);
@@ -518,10 +560,12 @@
    Le lien vers le magazine est en tête et en pied, et l'extrait dit qu'il en
    est un. Le bouton de suite est le seul élément plein de la page : c'est là
    qu'il faut aller, et nulle part ailleurs. */
+/*ms comment : Article reading page: top part link; sets its text style */
 .lecture-haut-lien {
   margin: 0 0 var(--espace-24);
   font-size: 0.9rem;
 }
+/*ms comment : Article reading page: top part link, its links; sets its text style */
 .lecture-haut-lien a,
 .lecture-source-lien {
   color: var(--ink-secondary);
@@ -532,15 +576,18 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Article reading page: continuation; sets its spacing */
 .lecture-suite {
   margin-top: var(--espace-32);
   padding-top: var(--espace-24);
   border-top: var(--rule-width) solid var(--rule-hairline);
 }
+/*ms comment : Article reading page: continuation word; sets its text style */
 .lecture-suite-mot {
   margin: 0 0 var(--espace-16);
   color: var(--ink-secondary);
 }
+/*ms comment : Article reading page: continuation button; sets its spacing */
 .lecture-suite-bouton {
   display: inline-block;
   padding: var(--espace-12) var(--espace-24);
@@ -563,6 +610,7 @@
    avec lui laisse une page a moitie vide pendant tout le reste de la
    lecture. `align-items: start` sur la grille est ce qui rend ce `sticky`
    possible : etiree sur toute la hauteur, elle n'aurait rien a coller. */
+/*ms comment : Article reading page: column; stacked in a column */
 .lecture-colonne {
   display: flex;
   flex-direction: column;
@@ -581,6 +629,7 @@
 /* Un bloc de la colonne : un voile plat du theme, sans flou, avec un filet.
    Il n'est pas sur la liste du verre : trois flous a l'ecran, c'est un de
    trop. */
+/*ms comment : Reading side column: block; sets its background */
 .lc-bloc {
   padding: var(--espace-16);
   border-radius: var(--rayon-carte);
@@ -588,6 +637,7 @@
   border: 1px solid var(--filet);
 }
 
+/*ms comment : Reading side column: title; sets its text style */
 .lc-titre {
   margin: 0 0 var(--espace-16);
   font-size: 0.72rem;
@@ -597,6 +647,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Reading side column: list; stacked in a column */
 .lc-liste {
   list-style: none;
   margin: 0;
@@ -609,6 +660,7 @@
 /* Une vignette, deux ou trois lignes de texte, et toute la surface cliquable.
    Le retrait negatif rend la zone de clic plus large que le texte sans
    decaler la colonne. */
+/*ms comment : Reading side column: article; in one row */
 .lc-article,
 .lc-soiree {
   display: flex;
@@ -636,6 +688,7 @@
   background: var(--voile-07);
 }
 
+/*ms comment : Reading side column: thumbnail; sets its size */
 .lc-vignette {
   flex: none;
   width: 56px;
@@ -645,6 +698,7 @@
   background: var(--surface-margin);
 }
 
+/*ms comment : Reading side column: article text; stacked in a column */
 .lc-article-texte {
   display: flex;
   flex-direction: column;
@@ -652,6 +706,7 @@
   min-width: 0;
 }
 
+/*ms comment : Reading side column: source; sets its text style */
 .lc-source {
   font-size: 0.66rem;
   font-weight: 700;
@@ -662,6 +717,7 @@
 
 /* TROIS LIGNES AU PLUS. Un titre de magazine en fait douze chez Musicradar ;
    borne, la colonne garde son rythme et reste lisible d'un coup d'oeil. */
+/*ms comment : Reading side column: article title; sets its text style */
 .lc-article-titre {
   font-size: 0.875rem;
   font-weight: 600;
@@ -673,6 +729,7 @@
   overflow: hidden;
 }
 
+/*ms comment : Reading side column: venue; text cut when too long */
 .lc-lieu {
   font-size: 0.78rem;
   color: var(--ink-secondary);
@@ -681,6 +738,7 @@
   white-space: nowrap;
 }
 
+/*ms comment : Reading side column: footer; sets its text style */
 .lc-pied {
   margin: var(--espace-16) 0 0;
   font-size: 0.8rem;
@@ -731,6 +789,7 @@
    breves, page apres page. Sous un article, il s'ouvre par un filet et un
    titre, pour qu'on sache que l'article est fini et que le magazine
    continue. La sentinelle n'a pas de taille : elle ne sert qu'a etre vue. */
+/*ms comment : News: feed; sets its spacing */
 .news-fil {
   margin-top: var(--espace-48);
 }
@@ -738,6 +797,7 @@
   padding-top: var(--espace-32);
   border-top: 1px solid var(--rule-hairline);
 }
+/*ms comment : News: feed end-of-list marker; sets its size */
 .news-fil-sentinelle {
   height: 1px;
 }

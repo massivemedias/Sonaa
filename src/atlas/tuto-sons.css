@@ -4,11 +4,13 @@
    Sur ordinateur, les etapes a gauche et les deux dessins a droite, qui
    restent a l'ecran ; sur telephone, les dessins passent devant. */
 
+/*ms comment : Sound tutorials: outer box; laid out as a grid */
 .ts {
   display: grid;
   gap: var(--espace-32);
   scroll-margin-top: 88px;
 }
+/*ms comment : Sound tutorials: head, its paragraphs; sets its text style */
 .ts-tete p {
   max-width: 68ch;
   margin: var(--espace-16) 0 0;
@@ -16,6 +18,7 @@
   line-height: 1.65;
   color: var(--ink-primary);
 }
+/*ms comment : Sound tutorials: help text, inside the sound tutorials box; sets its text style */
 .ts .ts-aide {
   margin: var(--espace-8) 0 0;
   font-size: 0.8125rem;
@@ -31,17 +34,20 @@
   .ts-tete {
     grid-column: 1 / -1;
   }
+  /*ms comment : Sound tutorials: plate; stays in view while scrolling */
   .ts-planche {
     grid-column: 2;
     grid-row: 2;
     position: sticky;
     top: 80px;
   }
+  /*ms comment : Sound tutorials: text; sets its place */
   .ts-texte {
     grid-column: 1;
     grid-row: 2;
   }
   /* Une batterie entiere tient a l'ecran avec son spectre. */
+  /*ms comment : Sound tutorials: row, inside the score; sets its size */
   .ts-partition[data-dense='true'] .ts-rangee {
     height: 19px;
   }
@@ -59,12 +65,14 @@
 }
 
 /* ═══ LES COMMANDES ═══ */
+/*ms comment : Sound tutorials: controls; in one row */
 .ts-commandes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espace-12) var(--espace-24);
 }
+/*ms comment : Sound tutorials: play button; sets its size */
 .ts-jouer {
   min-width: 11rem;
   min-height: 44px;
@@ -78,12 +86,14 @@
   font-weight: 700;
   cursor: pointer;
 }
+/*ms comment : Sound tutorials: choice; in one row */
 .ts-choix {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0 var(--espace-16);
 }
 /* Les sons du style, en plus grand : c'est le premier choix de la page. */
+/*ms comment : Sound tutorials: sounds; sets its spacing */
 .ts-sons {
   gap: 0 var(--espace-24);
   margin-top: var(--espace-16);
@@ -114,6 +124,7 @@
 .ts-choix button:hover {
   color: var(--ink-primary);
 }
+/*ms comment : Sound tutorials: error; sets its text style */
 .ts-erreur {
   margin: 0;
   font-size: 0.875rem;
@@ -131,6 +142,7 @@
   align-items: center;
   height: 22px;
 }
+/*ms comment : Sound tutorials: name; sets its text style */
 .ts-nom {
   font-size: 0.8125rem;
   font-weight: 600;
@@ -147,6 +159,7 @@
   font-variant-numeric: tabular-nums;
 }
 /* LE FOND DIT LES SEIZE PAS : un filet par pas, plus marque sur le temps. */
+/*ms comment : Sound tutorials: track; sets its background */
 .ts-piste {
   position: relative;
   height: 100%;
@@ -155,6 +168,7 @@
     repeating-linear-gradient(to right, var(--voile-16) 0 1px, transparent 1px 25%),
     repeating-linear-gradient(to right, var(--voile-06) 0 1px, transparent 1px 6.25%);
 }
+/*ms comment : Sound tutorials: name, inside the time; sets its text style */
 .ts-temps .ts-nom {
   font-size: 0.6875rem;
   color: var(--ink-secondary);
@@ -169,6 +183,7 @@
   font-weight: 700;
   color: var(--ink-secondary);
 }
+/*ms comment : Sound tutorials: note; placed over its parent */
 .ts-note {
   position: absolute;
   top: 4px;
@@ -184,6 +199,7 @@
 }
 
 /* ═══ L'ENSEMBLE ═══ une bande par son, toute la boucle d'un trait. */
+/*ms comment : Sound tutorials: lane; laid out as a grid */
 .ts-voie {
   display: grid;
   grid-template-columns: 6rem minmax(0, 1fr);
@@ -226,6 +242,7 @@
 }
 
 /* ═══ LE SPECTRE ═══ */
+/*ms comment : Sound tutorials: spectrum; sets its spacing */
 .ts-spectre {
   margin: 0;
 }
@@ -238,6 +255,7 @@
   font-size: 0.8125rem;
   color: var(--ink-primary);
 }
+/*ms comment : Sound tutorials: caption; in one row */
 .ts-legende {
   display: inline-flex;
   gap: var(--espace-16);
@@ -269,15 +287,19 @@
   font-size: 11px;
   fill: var(--ink-secondary);
 }
+/*ms comment : Sound tutorials: rule */
 .ts-filet {
   stroke: var(--voile-08);
 }
+/*ms comment : Sound tutorials: floor */
 .ts-sol {
   stroke: var(--voile-34);
 }
+/*ms comment : Sound tutorials: curve part still to play */
 .ts-courbe-reste {
   fill: var(--voile-16);
 }
+/*ms comment : Sound tutorials: curve sound */
 .ts-courbe-son,
 .ts-courbe-avant {
   fill: none;
@@ -294,6 +316,7 @@
 }
 
 /* ═══ LES ETAPES ═══ */
+/*ms comment : Sound tutorials: intro, inside the sound tutorials box; sets its text style */
 .ts .ts-intro {
   margin: 0 0 var(--espace-24);
   font-size: 1rem;
@@ -304,6 +327,7 @@
   min-width: 0;
   max-width: 68ch;
 }
+/*ms comment : Sound tutorials: steps; sets its spacing */
 .ts-etapes {
   list-style: none;
   margin: 0;
@@ -350,6 +374,7 @@
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Sound tutorials: ear, inside the steps; sets its text style */
 .ts-etapes .ts-oreille {
   color: var(--ink-secondary);
 }
@@ -377,6 +402,7 @@
   background: var(--accent);
   color: var(--sur-accent);
 }
+/*ms comment : Sound tutorials: next button; sets its background */
 .ts-suivant {
   min-height: 44px;
   margin-bottom: var(--espace-16);
@@ -392,6 +418,7 @@
   text-underline-offset: 4px;
   cursor: pointer;
 }
+/*ms comment : Sound tutorials: check button; sets its spacing */
 .ts-verifier {
   padding: var(--espace-24) 0;
   border-top: 1px solid var(--filet);

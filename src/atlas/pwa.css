@@ -5,6 +5,7 @@
    laisse la barre libre quand elle est repliée. Un seul bandeau à la fois,
    c'est le composant qui l'assure. */
 
+/*ms comment : Installed app: banner; fixed on the screen */
 .pwa-bandeau {
   position: fixed;
   left: 50%;
@@ -44,6 +45,7 @@
 
 /* Réseau absent : le seul cas où le bandeau doit se remarquer tout de suite,
    parce qu'il explique une panne que la personne est en train de constater. */
+/*ms comment : Installed app: banner alert; sets its text style */
 .pwa-bandeau-alerte {
   /* Pas de filet a gauche : Mika deteste ce crochet (14 novembre 2026,
      DESIGN.md, section 10). L'alerte se dit par la couleur du texte. */
@@ -73,17 +75,20 @@
    ignorait qu'une couche etait posee par-dessus. La capture, elle, montrait
    quatre familles coupees. Douzieme fois qu'une sonde de ce projet mesure sa
    propre idee du produit au lieu du produit. */
+/*ms comment : Installed app: banner, inside the background; hidden */
 body:has(.contrib-fond) .pwa-bandeau,
 body:has(.hm) .pwa-bandeau {
   display: none;
 }
 
+/*ms comment : Installed app: actions; in one row */
 .pwa-actions {
   display: flex;
   gap: var(--espace-8);
   flex: 0 0 auto;
 }
 
+/*ms comment : Installed app: button; sets its spacing */
 .pwa-bouton,
 .pwa-bouton-principal {
   /* Serres comme les titres et non comme le menu : ce sont deux mots pleins,
@@ -118,6 +123,7 @@ body:has(.hm) .pwa-bandeau {
 
 /* Le pictogramme « Partager » d'iOS, dessiné inline : aucun appel tiers, et
    une capture d'écran aurait vieilli à la première refonte de Safari. */
+/*ms comment : Installed app: gesture hint; in one row */
 .pwa-geste {
   display: inline-flex;
   align-items: center;
@@ -131,6 +137,7 @@ body:has(.hm) .pwa-bandeau {
   color: var(--ink-primary);
 }
 
+/*ms comment : Installed app: gesture hint word; sets its text style */
 .pwa-geste-mot {
   font-weight: var(--weight-track);
 }
@@ -158,6 +165,7 @@ body:has(.hm) .pwa-bandeau {
    chaque page, tant qu'on ne l'avait pas fermee : un cinquieme de l'ecran
    (mesure le 2 octobre 2026). Son seul bouton se pose a droite du texte. */
 @media (max-width: 560px) {
+  /*ms comment : Installed app: banner iPhone; sets its size */
   .pwa-bandeau-ios {
     flex-direction: row;
     align-items: center;

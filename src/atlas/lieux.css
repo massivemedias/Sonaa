@@ -16,17 +16,26 @@
    - des coins droits, des aplats francs, la condensee pour les noms et la
      mono pour tout ce qui est petit. */
 
+/*ms comment : Page: venues */
 .page-lieux {
+  /*ms comment : colour of a club */
   --lx-club: var(--accent);
+  /*ms comment : colour of a festival */
   --lx-festival: #ff7a1a;
+  /*ms comment : colour of a concert hall */
   --lx-salle: #ff2e9a;
+  /*ms comment : colour of a small hall */
   --lx-salle-petite: var(--accent-jaune);
+  /*ms comment : colour of a medium hall */
   --lx-salle-moyenne: #ff7a1a;
+  /*ms comment : colour of a large hall */
   --lx-salle-grande: #ff2e9a;
   /* Les espaces a louer (28 nov 2026) : l'encre pleine, en carre evide. */
+  /*ms comment : colour of a space for rent */
   --lx-espace: var(--encre);
 }
 
+/*ms comment : Venues: main part, inside the venues; sets its size */
 .page-lieux .lx-main {
   max-width: 1480px;
   margin: 0 auto;
@@ -37,16 +46,19 @@
 
 /* ── L'en-tete ───────────────────────────────────────────────────────── */
 
+/*ms comment : Venues: header; sets its spacing */
 .lx-entete {
   margin-bottom: 20px;
 }
 
+/*ms comment : Venues: kicker; sets its text style */
 .lx-surtitre {
   margin: 0 0 10px;
   font-size: 0.7rem;
   color: var(--accent);
 }
 
+/*ms comment : Venues: title; sets its text style */
 .lx-titre {
   margin: 0 0 12px;
   font-size: clamp(2.3rem, 4.2vw, 3.8rem);
@@ -54,6 +66,7 @@
   color: var(--encre);
 }
 
+/*ms comment : Venues: standfirst; sets its text style */
 .lx-chapeau {
   margin: 0;
   max-width: 64ch;
@@ -64,16 +77,19 @@
 
 /* ── Le plan : deux colonnes sur ordinateur, une pile au telephone ──── */
 
+/*ms comment : Venues: plan */
 .lx-plan {
   display: block;
 }
 
+/*ms comment : Venues: list */
 .lx-liste {
   min-width: 0;
 }
 
 /* ── Les filtres ─────────────────────────────────────────────────────── */
 
+/*ms comment : Venues: filters; stacked in a column */
 .lx-filtres {
   display: flex;
   flex-direction: column;
@@ -87,12 +103,14 @@
    dessous, les boutons de zone et la carte n'ont plus de contour. Restent
    les filets fins entre les rangees du classement : ce sont eux qui font
    l'affiche. */
+/*ms comment : Venues: modes; in one row */
 .lx-modes {
   display: flex;
   flex-wrap: wrap;
   gap: 0 22px;
 }
 
+/*ms comment : Venues: mode; in one row */
 .lx-mode {
   flex: 0 0 auto;
   display: inline-flex;
@@ -120,6 +138,7 @@
 
 /* La puce : un carre plein pour un club, un losange pour un festival, un
    petit carre pour une salle. Les memes formes que sur la carte. */
+/*ms comment : Venues: chip; sets its size */
 .lx-puce {
   width: 8px;
   height: 8px;
@@ -127,15 +146,18 @@
   flex-shrink: 0;
 }
 
+/*ms comment : Venues: chip club; sets its background */
 .lx-puce-club {
   background: var(--lx-club);
 }
 
+/*ms comment : Venues: chip festival; sets its background */
 .lx-puce-festival {
   background: var(--lx-festival);
   rotate: 45deg;
 }
 
+/*ms comment : Venues: chip venue; sets its background */
 .lx-puce-salle {
   width: 6px;
   height: 6px;
@@ -144,17 +166,20 @@
 
 /* Un espace a louer : un carre evide, ni plein comme un club ni petit comme
    une salle. */
+/*ms comment : Venues: chip space; sets its background */
 .lx-puce-espace {
   border: 2px solid var(--lx-espace);
   background: transparent;
 }
 
+/*ms comment : Venues: pickers; laid out as a grid */
 .lx-selecteurs {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 0 18px;
 }
 
+/*ms comment : Venues: select box; sets its size */
 .lx-select,
 .lx-recherche {
   min-height: 44px;
@@ -192,10 +217,12 @@
 
 /* ── La carte ────────────────────────────────────────────────────────── */
 
+/*ms comment : Venues: card section; sets its spacing */
 .lx-carte-section {
   margin-bottom: 8px;
 }
 
+/*ms comment : Venues: card bar; in one row */
 .lx-carte-barre {
   display: flex;
   flex-wrap: wrap;
@@ -208,22 +235,26 @@
 /* La legende repetait les onglets du haut, qui montrent deja le carre, le
    losange et le petit carre : elle part, et les boutons de zone tiennent
    sur une ligne au-dessus de la carte. */
+/*ms comment : Venues: caption; hidden */
 .lx-legende {
   display: none;
 }
 
+/*ms comment : Venues: caption item; in one row */
 .lx-legende-item {
   display: inline-flex;
   align-items: center;
   gap: 7px;
 }
 
+/*ms comment : Venues: zones card; in one row */
 .lx-zones-carte {
   display: flex;
   flex-wrap: wrap;
   gap: 0 14px;
 }
 
+/*ms comment : Venues: view world; in one row */
 .lx-vue-monde {
   display: inline-flex;
   align-items: center;
@@ -246,10 +277,12 @@
   color: var(--encre);
 }
 
+/*ms comment : Venues: search box zone; sets its text style */
 .lx-chercher-zone {
   color: var(--accent);
 }
 
+/*ms comment : Venues: card envelope; sets its size */
 .lx-carte-enveloppe {
   position: relative;
   width: 100%;
@@ -259,6 +292,7 @@
   background: var(--creux);
 }
 
+/*ms comment : Venues: card canvas; sets its size */
 .lx-carte-canevas {
   width: 100%;
   height: 100%;
@@ -266,11 +300,13 @@
 
 /* Le bouton plein ecran ne sert qu'au telephone : sur ordinateur, la carte
    occupe deja la hauteur de l'ecran. */
+/*ms comment : Venues: card enlarge button; hidden */
 .lx-carte-agrandir {
   display: none;
 }
 
 /* Les marqueurs : la cible fait 24 px sur ordinateur, 44 au doigt. */
+/*ms comment : Venues: map pin; in one row */
 .lx-pin {
   width: 24px;
   height: 24px;
@@ -283,6 +319,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Venues: map pin heart; sets its size */
 .lx-pin-coeur {
   width: 11px;
   height: 11px;
@@ -291,10 +328,12 @@
   transition: scale 120ms ease, box-shadow 120ms ease;
 }
 
+/*ms comment : Venues: map pin heart, inside the map pin club; sets its background */
 .lx-pin-club .lx-pin-coeur {
   background: var(--lx-club);
 }
 
+/*ms comment : Venues: map pin heart, inside the map pin festival; sets its background */
 .lx-pin-festival .lx-pin-coeur {
   width: 10px;
   height: 10px;
@@ -302,6 +341,7 @@
   rotate: 45deg;
 }
 
+/*ms comment : Venues: map pin heart, inside the map pin venue; sets its background */
 .lx-pin-salle .lx-pin-coeur {
   width: 7px;
   height: 7px;
@@ -309,26 +349,31 @@
 }
 
 /* En mode salles a louer, le marqueur grossit et prend la couleur de sa taille. */
+/*ms comment : Venues: map pin heart, inside the map pin venue; sets its size */
 .est-mode-salle .lx-pin-salle .lx-pin-coeur {
   width: 10px;
   height: 10px;
 }
 
+/*ms comment : Venues: map pin heart, inside the small map pin venue; sets its background */
 .est-mode-salle .lx-pin-salle-petite .lx-pin-coeur,
 .lx-puce-taille-petite {
   background: var(--lx-salle-petite);
 }
 
+/*ms comment : Venues: map pin heart, inside the medium map pin venue; sets its background */
 .est-mode-salle .lx-pin-salle-moyenne .lx-pin-coeur,
 .lx-puce-taille-moyenne {
   background: var(--lx-salle-moyenne);
 }
 
+/*ms comment : Venues: map pin heart, inside the large map pin venue; sets its background */
 .est-mode-salle .lx-pin-salle-grande .lx-pin-coeur,
 .lx-puce-taille-grande {
   background: var(--lx-salle-grande);
 }
 
+/*ms comment : Venues: sizes venue; in one row */
 .lx-tailles-salle {
   display: flex;
   flex-wrap: wrap;
@@ -339,6 +384,7 @@
   color: var(--encre-effacee);
 }
 
+/*ms comment : Venues: map pin heart, inside the map pin space; sets its background */
 .lx-pin-espace .lx-pin-coeur {
   width: 10px;
   height: 10px;
@@ -346,6 +392,7 @@
   background: var(--fond);
 }
 
+/*ms comment : Venues: map pin heart, inside the map pin; moves or scales it */
 .lx-pin:hover .lx-pin-coeur,
 .lx-pin.est-actif .lx-pin-coeur {
   scale: 1.6;
@@ -353,6 +400,7 @@
 }
 
 /* La fiche posee sur la carte : un aplat, un filet de couleur en tete. */
+/*ms comment : Venues: sheet card; placed over its parent */
 .lx-fiche-carte {
   position: absolute;
   left: 12px;
@@ -369,18 +417,22 @@
   box-shadow: 0 14px 34px oklch(0 0 0 / 0.6);
 }
 
+/*ms comment : Venues: sheet card, variant "badge festival"; sets its text style */
 .lx-fiche-carte:has(.lx-badge-festival) {
   border-top-color: var(--lx-festival);
 }
 
+/*ms comment : Venues: sheet card, variant "badge venue"; sets its text style */
 .lx-fiche-carte:has(.lx-badge-salle) {
   border-top-color: var(--lx-salle);
 }
 
+/*ms comment : Venues: sheet card, variant "badge space"; sets its text style */
 .lx-fiche-carte:has(.lx-badge-espace) {
   border-top-color: var(--lx-espace);
 }
 
+/*ms comment : Venues: sheet address; sets its text style */
 .lx-fiche-adresse {
   margin: 0 0 8px;
   font-family: var(--police-mono);
@@ -388,6 +440,7 @@
   color: var(--encre-douce);
 }
 
+/*ms comment : Venues: sheet header; in one row */
 .lx-fiche-entete {
   display: flex;
   align-items: center;
@@ -396,6 +449,7 @@
   margin-bottom: 8px;
 }
 
+/*ms comment : Venues: badge; in one row */
 .lx-badge {
   display: inline-flex;
   align-items: center;
@@ -404,6 +458,7 @@
   font-size: 0.6rem;
 }
 
+/*ms comment : Venues: badge club; sets its background */
 .lx-badge-club {
   background: var(--lx-club);
   color: var(--sur-accent);
@@ -424,6 +479,7 @@
   color: var(--lx-espace);
 }
 
+/*ms comment : Venues: sheet close button; sets its size */
 .lx-fiche-fermer {
   min-height: 36px;
   padding: 0 10px;
@@ -435,6 +491,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Venues: sheet name; sets its text style */
 .lx-fiche-nom {
   margin: 0 0 4px;
   font-size: 1.7rem;
@@ -442,12 +499,14 @@
   color: var(--encre);
 }
 
+/*ms comment : Venues: sheet small facts; sets its text style */
 .lx-fiche-meta {
   margin: 0 0 10px;
   font-size: 0.8rem;
   color: var(--encre-effacee);
 }
 
+/*ms comment : Venues: sheet description; sets its text style */
 .lx-fiche-desc {
   margin: 0 0 10px;
   font-size: 0.86rem;
@@ -455,6 +514,7 @@
   color: var(--encre-douce);
 }
 
+/*ms comment : Venues: sheet actions; in one row */
 .lx-fiche-actions {
   display: flex;
   flex-wrap: wrap;
@@ -462,6 +522,7 @@
   margin-top: 10px;
 }
 
+/*ms comment : Venues: link action; in one row */
 .lx-lien-action,
 .lx-lien-secondaire {
   display: inline-flex;
@@ -485,6 +546,7 @@
 
 /* ── Les blocs : 01 clubs, 02 festivals, 03 salles ──────────────────── */
 
+/*ms comment : Venues: empty; sets its spacing */
 .lx-vide {
   padding: 28px 20px;
   text-align: center;
@@ -493,6 +555,7 @@
   color: var(--encre-douce);
 }
 
+/*ms comment : Venues: block; sets its spacing */
 .lx-bloc {
   margin-top: 44px;
 }
@@ -501,10 +564,12 @@
   margin-top: 8px;
 }
 
+/*ms comment : Venues: block header; sets its spacing */
 .lx-bloc-entete {
   margin-bottom: 18px;
 }
 
+/*ms comment : Venues: block header line; in one row */
 .lx-bloc-entete-ligne {
   display: flex;
   flex-wrap: wrap;
@@ -513,11 +578,13 @@
   margin-bottom: 6px;
 }
 
+/*ms comment : Venues: block number; sets its text style */
 .lx-bloc-num {
   font-size: 0.72rem;
   color: var(--accent);
 }
 
+/*ms comment : Venues: block title; sets its text style */
 .lx-bloc-titre {
   margin: 0;
   font-size: clamp(1.8rem, 2.6vw, 2.5rem);
@@ -525,12 +592,14 @@
   color: var(--encre);
 }
 
+/*ms comment : Venues: badge ranking; sets its text style */
 .lx-badge-classement {
   margin-left: auto;
   font-size: 0.6rem;
   color: var(--encre-effacee);
 }
 
+/*ms comment : Venues: block subtitle; sets its text style */
 .lx-bloc-soustitre {
   margin: 0;
   font-size: 0.88rem;
@@ -538,12 +607,14 @@
   color: var(--encre-douce);
 }
 
+/*ms comment : Venues: groups; stacked in a column */
 .lx-groupes {
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 
+/*ms comment : Venues: group header; in one row */
 .lx-groupe-entete {
   display: flex;
   flex-wrap: wrap;
@@ -554,6 +625,7 @@
   border-bottom: 1px solid var(--filet-fort);
 }
 
+/*ms comment : Venues: group title block; in one row */
 .lx-groupe-titre-bloc {
   display: flex;
   flex-wrap: wrap;
@@ -561,6 +633,7 @@
   gap: 4px 12px;
 }
 
+/*ms comment : Venues: group title; sets its text style */
 .lx-groupe-titre {
   margin: 0;
   font-size: 1.75rem;
@@ -568,31 +641,37 @@
   color: var(--encre);
 }
 
+/*ms comment : Venues: group country; sets its text style */
 .lx-groupe-pays {
   font-size: 0.62rem;
   font-weight: 500;
   color: var(--encre-effacee);
 }
 
+/*ms comment : Venues: group counter; sets its text style */
 .lx-groupe-compteur {
   font-size: 0.62rem;
   color: var(--lx-club);
 }
 
+/*ms comment : Venues: group counter festival; sets its text style */
 .lx-groupe-compteur-festival {
   color: var(--lx-festival);
 }
 
+/*ms comment : Venues: group counter venue; sets its text style */
 .lx-groupe-compteur-salle {
   color: var(--lx-salle);
 }
 
+/*ms comment : Venues: group counter space; sets its text style */
 .lx-groupe-compteur-espace {
   color: var(--lx-espace);
 }
 
 /* Dans la liste, un espace a louer porte sa forme de la carte a la place du
    rang : il n'y a pas de palmares, et le genre passe dans la ligne d'adresse. */
+/*ms comment : Venues: row number space; in one row */
 .lx-rang-num-espace {
   display: flex;
   justify-content: center;
@@ -603,6 +682,7 @@
   height: 10px;
 }
 
+/*ms comment : Venues: group links; in one row */
 .lx-groupe-liens {
   display: flex;
   flex-wrap: wrap;
@@ -612,12 +692,14 @@
 
 /* ── Les rangees du classement ──────────────────────────────────────── */
 
+/*ms comment : Venues: chart; sets its spacing */
 .lx-palmares {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/*ms comment : Venues: row; sets its border */
 .lx-rang {
   border-bottom: 1px solid var(--filet);
   transition: background 120ms ease;
@@ -627,12 +709,14 @@
   background: var(--voile-03);
 }
 
+/*ms comment : Venues: row, when "open"; sets its background */
 .lx-rang.est-ouvert {
   /* Ouverte, une rangee s'eclaire, sans filet a gauche (DESIGN.md, 10). */
   background: var(--voile-03);
 }
 
 /* Le numero, le nom et ses styles en dessous, la jauge, la fleche. */
+/*ms comment : Venues: row header; sets its background */
 .lx-rang-entete {
   width: 100%;
   min-height: 56px;
@@ -653,6 +737,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Venues: row number; sets its place */
 .lx-rang-num,
 .lx-salle-pastille {
   grid-area: num;
@@ -665,14 +750,17 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*ms comment : Venues: row number, when "podium"; sets its text style */
 .lx-rang.est-podium .lx-rang-num {
   color: var(--lx-club);
 }
 
+/*ms comment : Venues: row number, when "podium"; sets its text style */
 .lx-rang-festival.est-podium .lx-rang-num {
   color: var(--lx-festival);
 }
 
+/*ms comment : Venues: row identity; in one row */
 .lx-rang-identite {
   grid-area: identite;
   display: flex;
@@ -682,6 +770,7 @@
   min-width: 0;
 }
 
+/*ms comment : Venues: card name; sets its text style */
 .lx-carte-nom {
   margin: 0;
   font-size: 1.3rem;
@@ -689,12 +778,14 @@
   color: var(--encre);
 }
 
+/*ms comment : Venues: card small facts; sets its text style */
 .lx-carte-meta {
   margin: 0;
   font-size: 0.78rem;
   color: var(--encre-effacee);
 }
 
+/*ms comment : Venues: badge parties; in one row */
 .lx-badge-soirees {
   display: inline-flex;
   align-items: center;
@@ -706,6 +797,7 @@
   white-space: nowrap;
 }
 
+/*ms comment : Venues: row preview styles; in one row */
 .lx-rang-apercu-styles {
   grid-area: styles;
   display: flex;
@@ -713,6 +805,7 @@
   min-width: 0;
 }
 
+/*ms comment : Venues: tag preview; sets its text style */
 .lx-tag-apercu {
   font-size: 0.6rem;
   color: var(--encre-effacee);
@@ -725,6 +818,7 @@
   color: var(--filet-fort);
 }
 
+/*ms comment : Venues: row gauge; stacked in a column */
 .lx-rang-jauge {
   grid-area: jauge;
   display: flex;
@@ -734,6 +828,7 @@
   min-width: 92px;
 }
 
+/*ms comment : Venues: capacity; sets its text style */
 .lx-capacite {
   font-size: 0.62rem;
   color: var(--encre-douce);
@@ -741,22 +836,26 @@
   white-space: nowrap;
 }
 
+/*ms comment : Venues: gauge track; sets its background */
 .lx-jauge-piste {
   width: 88px;
   height: 3px;
   background: var(--filet);
 }
 
+/*ms comment : Venues: gauge bar; sets its background */
 .lx-jauge-barre {
   display: block;
   height: 100%;
   background: var(--lx-club);
 }
 
+/*ms comment : Venues: gauge bar festival; sets its background */
 .lx-jauge-barre-festival {
   background: var(--lx-festival);
 }
 
+/*ms comment : Venues: row chevron; in one row */
 .lx-rang-chevron {
   grid-area: chevron;
   display: inline-flex;
@@ -775,10 +874,12 @@
   color: var(--lx-festival);
 }
 
+/*ms comment : Venues: row body; sets its spacing */
 .lx-rang-corps {
   padding: 2px 12px 16px 74px;
 }
 
+/*ms comment : Venues: card description; sets its text style */
 .lx-carte-desc {
   margin: 4px 0 12px;
   max-width: 68ch;
@@ -787,6 +888,7 @@
   color: var(--encre-douce);
 }
 
+/*ms comment : Venues: styles; in one row */
 .lx-styles {
   list-style: none;
   margin: 0 0 12px;
@@ -804,6 +906,7 @@
   color: var(--encre-douce);
 }
 
+/*ms comment : Venues: card bottom part; in one row */
 .lx-carte-bas {
   display: flex;
   flex-wrap: wrap;
@@ -811,6 +914,7 @@
   gap: 16px;
 }
 
+/*ms comment : Venues: see link more button; sets its size */
 .lx-voir-plus {
   width: 100%;
   min-height: 44px;
@@ -828,10 +932,12 @@
   background: var(--voile-03);
 }
 
+/*ms comment : Venues: see link more button festival; sets its text style */
 .lx-voir-plus-festival {
   color: var(--lx-festival);
 }
 
+/*ms comment : Venues: see link more button venue; sets its text style */
 .lx-voir-plus-salle {
   color: var(--encre-douce);
 }
@@ -847,6 +953,7 @@
 
 /* ── Les prochaines soirees d'un lieu ───────────────────────────────── */
 
+/*ms comment : Venues: parties block; sets its spacing */
 .lx-soirees-bloc {
   margin: 10px 0 14px;
   padding: 0 12px;
@@ -855,10 +962,12 @@
   background: var(--plaque);
 }
 
+/*ms comment : Venues: parties block card; sets its spacing */
 .lx-soirees-bloc-carte {
   margin: 8px 0 10px;
 }
 
+/*ms comment : Venues: parties header; in one row */
 .lx-soirees-entete {
   display: flex;
   flex-wrap: wrap;
@@ -870,6 +979,7 @@
 
 /* LE BLOC REPLIE : l'en-tete est le bouton, 44 px de haut, une fleche qui
    tourne a l'ouverture. Voir LieuxPage.tsx. */
+/*ms comment : Venues: parties fallback, its clickable summary; sets its text style */
 .lx-soirees-repli > summary {
   min-height: 44px;
   list-style: none;
@@ -903,27 +1013,32 @@
   padding-bottom: 10px;
 }
 
+/*ms comment : Venues: parties title; sets its text style */
 .lx-soirees-titre {
   font-size: 0.62rem;
   color: var(--accent);
 }
 
+/*ms comment : Venues: parties counter; sets its text style */
 .lx-soirees-compteur {
   margin-left: auto;
   font-size: 0.6rem;
   color: var(--encre-effacee);
 }
 
+/*ms comment : Venues: parties list; sets its spacing */
 .lx-soirees-liste {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/*ms comment : Venues: party item; sets its spacing */
 .lx-soiree-item {
   margin: 0;
 }
 
+/*ms comment : Venues: party link; stacked in a column */
 .lx-soiree-lien {
   display: flex;
   flex-direction: column;
@@ -934,10 +1049,12 @@
   text-decoration: none;
 }
 
+/*ms comment : Venues: party name, inside the party link; sets its text style */
 .lx-soiree-lien:hover .lx-soiree-nom {
   color: var(--accent);
 }
 
+/*ms comment : Venues: party date; sets its text style */
 .lx-soiree-date {
   font-size: 0.6rem;
   color: var(--accent);
@@ -950,12 +1067,14 @@
   color: var(--encre);
 }
 
+/*ms comment : Venues: party artists; sets its text style */
 .lx-soiree-artistes {
   font-size: 0.78rem;
   line-height: 1.35;
   color: var(--encre-effacee);
 }
 
+/*ms comment : Venues: parties all link; in one row */
 .lx-soirees-toutes {
   display: inline-flex;
   align-items: center;
@@ -969,6 +1088,7 @@
   text-decoration: underline;
 }
 
+/*ms comment : Venues: parties state; sets its text style */
 .lx-soirees-etat {
   margin: 0 0 10px;
   font-size: 0.8rem;
@@ -977,6 +1097,7 @@
 
 /* ── Les liens d'une rangee ou d'un groupe ──────────────────────────── */
 
+/*ms comment : Venues: link site; in one row */
 .lx-lien-site,
 .lx-lien-calendrier,
 .lx-lien-carte {
@@ -1140,6 +1261,7 @@
 
   /* La carte en plein ecran : tout l'ecran, au-dessus de la barre du site,
      et la barre de la carte sous l'encoche du telephone. */
+  /*ms comment : Venues: card section, when "full screen"; fixed on the screen, stacked in a column */
   .lx-carte-section.est-plein-ecran {
     position: fixed;
     inset: 0;
@@ -1211,6 +1333,7 @@
 
 /* LES SALLES DECOUVERTES SUR LES CARTES (13 decembre 2026) : plus petites et
    plus pales que les clubs de l'atlas, pour ne pas les couvrir. */
+/*ms comment : Venues: map pin heart, inside the uncovered map pin; sets its size */
 .lx-pin-decouvert .lx-pin-coeur {
   width: 7px;
   height: 7px;
@@ -1218,6 +1341,7 @@
   opacity: 0.7;
 }
 
+/*ms comment : Venues: uncovered row; sets its text style */
 .lx-rang-decouvert {
   font-size: 0.72rem;
   letter-spacing: 0.06em;

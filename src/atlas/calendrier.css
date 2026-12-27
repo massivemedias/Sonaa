@@ -5,6 +5,7 @@
    est propre tient en trois choses : la barre du haut (ou l'on est, quelle
    periode), le choix des styles, et la liste par soirs. */
 
+/*ms comment : Calendar: bar; in one row */
 .cal-barre {
   display: flex;
   flex-wrap: wrap;
@@ -16,11 +17,13 @@
   border-bottom: var(--rule-width) solid var(--rule-hairline);
 }
 
+/*ms comment : Calendar: note; sets its text style */
 .cal-note,
 .cal-attente {
   color: var(--ink-secondary);
 }
 
+/*ms comment : Calendar: country; sets its text style */
 .cal-pays {
   color: var(--ink-secondary);
   font-size: 0.85em;
@@ -28,6 +31,7 @@
 
 /* Un bouton qui se lit comme un lien : il ne navigue pas, mais il n'a pas
    plus de poids qu'un lien dans la phrase ou il se trouve. */
+/*ms comment : Calendar: link; sets its background */
 .cal-lien {
   background: none;
   border: 0;
@@ -43,12 +47,14 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Calendar: windows; in one row */
 .cal-fenetres {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8);
 }
 
+/*ms comment : Calendar: tab; sets its background */
 .cal-onglet {
   background: var(--verre-fond);
   border: 1px solid var(--filet);
@@ -66,6 +72,7 @@
 
 /* L'ONGLET COURANT PORTE L'ACCENT PLEIN, depuis ADR-089 : c'est l'etat, pas
    un ornement, et il se lit de loin. */
+/*ms comment : Calendar: active tab; sets its background */
 .cal-onglet-actif {
   color: var(--sur-accent);
   background: var(--accent);
@@ -84,6 +91,7 @@
   background: var(--accent);
 }
 
+/*ms comment : Calendar: search; sets its background */
 .cal-recherche {
   width: 100%;
   box-sizing: border-box;
@@ -102,6 +110,7 @@
    style pleine de regles orphelines finit par etre lue comme une carte du
    present. */
 
+/*ms comment : Calendar: active city; sets its text style */
 .cal-ville-active {
   font-weight: 600;
 }
@@ -114,6 +123,7 @@
 
 /* Le choix de date vit dans la meme rangee que les trois vues, mais il ne
    leur ressemble pas : c'est une liste, pas un etat en cours. */
+/*ms comment : Calendar: date; in one row */
 .cal-date {
   display: inline-flex;
   align-items: center;
@@ -122,6 +132,7 @@
   font-size: 0.9rem;
 }
 
+/*ms comment : Calendar: date word */
 .cal-date-mot {
   white-space: nowrap;
 }
@@ -143,11 +154,13 @@
 
 /* --- Ce qui se joue ------------------------------------------------------ */
 
+/*ms comment : Calendar: total; sets its text style */
 .cal-total {
   color: var(--ink-secondary);
   margin: var(--espace-24) 0 var(--espace-8);
 }
 
+/*ms comment : Calendar: outage; sets its text style */
 .cal-panne {
   /* Le meme rouge que les erreurs de contribution : une source tombee est
      une panne, pas une nuance de gris. */
@@ -156,6 +169,7 @@
      DESIGN.md, section 10). */
 }
 
+/*ms comment : Calendar: day, its subheading; sets its text style */
 .cal-jour h3 {
   margin: var(--espace-24) 0 var(--espace-12);
   font-size: 0.95rem;
@@ -179,6 +193,7 @@
    blocs de texte qui restent du texte. L'inverse, borner la grille en
    laissant le corps libre, aurait fait diverger le calendrier des autres
    pages sur tout le reste. */
+/*ms comment : Text page: body, inside the calendar box; sets its size */
 .cal .credits-body {
   max-width: none;
 }
@@ -192,6 +207,7 @@
   max-width: 38rem;
 }
 
+/*ms comment : Calendar: list; sets its spacing */
 .cal-liste {
   list-style: none;
   margin: 0;
@@ -237,6 +253,7 @@
    texte dans un retrait, et un leger soulevement au survol. Depuis ADR-089,
    la recette du verre vit dans design/verre.css, et la carte n'a plus
    d'ombre portee. */
+/*ms comment : Calendar: party; stacked in a column */
 .cal-soiree {
   display: flex;
   flex-direction: column;
@@ -251,9 +268,11 @@
   .cal-soiree:hover {
     transform: translateY(-6px);
     /* LE SURVOL ECLAIRCIT LE VERRE, sans filet colore. */
+    /*ms comment : background of a floating bar or button */
     --verre-fond: var(--verre-fond-survol);
   }
 }
+/*ms comment : Calendar: text, inside the party; sets its spacing */
 .cal-soiree .cal-texte {
   /* de l'air sous l'affiche avant le titre (Mika, 11 novembre 2026). Le
      texte s'aligne sur le bord de l'affiche : sans la boite de verre, un
@@ -261,6 +280,7 @@
   padding: var(--espace-12) 0 var(--espace-16);
 }
 
+/*ms comment : Calendar: poster; sets its background */
 .cal-affiche {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -286,6 +306,7 @@
    LES TAILLES SONT EN UNITES DE CONTENEUR (cqi) : un centieme de la largeur
    de l'affiche. La meme affiche se lit dans une carte de 300 px et dans une
    fiche de 480, sans media query. */
+/*ms comment : Calendar: generated poster; sets its size */
 .cal-gen {
   container-type: inline-size;
   display: block;
@@ -298,6 +319,7 @@
   text-align: left;
   transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/*ms comment : Calendar: generated poster inner part; laid out as a grid */
 .cal-gen-dedans {
   display: grid;
   grid-template-rows: auto 1fr auto auto;
@@ -305,6 +327,7 @@
   box-sizing: border-box;
   padding: 6cqi 7cqi;
 }
+/*ms comment : Calendar: generated poster top part; in one row */
 .cal-gen-haut,
 .cal-gen-bas {
   display: flex;
@@ -318,12 +341,14 @@
   font-weight: 600;
   line-height: 1.3;
 }
+/*ms comment : Calendar: generated poster week; sets its text style */
 .cal-gen-semaine,
 .cal-gen-mois,
 .cal-gen-style {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+/*ms comment : Calendar: generated poster day; sets its text style */
 .cal-gen-jour {
   align-self: end;
   font-size: 30cqi;
@@ -342,6 +367,7 @@
 }
 /* UNE AFFICHE ETROITE GARDE L'ESSENTIEL : le jour, l'heure, le mois. La
    ligne du bas repete la salle et le style, deja ecrits sous l'image. */
+/*ms comment : When the box itself is at most 240 px wide */
 @container (max-width: 240px) {
   .cal-gen-bas {
     display: none;
@@ -353,6 +379,7 @@
 .cal-gen-bas {
   margin-top: 3cqi;
 }
+/*ms comment : Calendar: generated poster venue; text cut when too long */
 .cal-gen-lieu {
   min-width: 0;
   overflow: hidden;
@@ -365,6 +392,7 @@
 
 /* LA CARTE : la place exacte d'une affiche, 16 sur 10, et le meme leger
    zoom au survol. */
+/*ms comment : Calendar: generated poster card; sets its size */
 .cal-gen-carte {
   aspect-ratio: 16 / 10;
 }
@@ -375,6 +403,7 @@
 }
 
 /* LA LIGNE D'HORAIRE : un carre de 44 px, le jour seul. */
+/*ms comment : Calendar: generated poster line; laid out as a grid */
 .cal-gen-ligne {
   display: grid;
   place-items: center;
@@ -390,6 +419,7 @@
 }
 
 /* LA FICHE : la place de l'affiche en tete de fiche, aux memes rapports. */
+/*ms comment : Calendar: generated poster sheet; sets its size */
 .cal-gen-fiche {
   aspect-ratio: 16 / 9;
   max-height: 34vh;
@@ -413,6 +443,7 @@
   min-width: 0;
 }
 /* L'heure d'une carte reste d'un seul tenant : voir CalendrierPage.tsx. */
+/*ms comment : Calendar: time */
 .cal-heure {
   white-space: nowrap;
 }
@@ -427,6 +458,7 @@
 /* LA CLASSE SEULE NE SUFFIT PAS : `.credits-body a` pese un cran de plus
    qu'elle, et gagnait. Mesure apres la premiere correction, le filet etait
    toujours la. On qualifie donc par le conteneur, comme la regle d'en face. */
+/*ms comment : Calendar: title, inside the party; sets its text style */
 .cal-soiree .cal-titre {
   display: block;
   color: inherit;
@@ -442,6 +474,7 @@
   text-underline-offset: 3px;
 }
 
+/*ms comment : Calendar: venue; sets its text style */
 .cal-lieu,
 .cal-artistes {
   margin: 4px 0 0;
@@ -463,6 +496,7 @@
 
 /* Les genres annonces par la soiree passent apres le lieu et les noms : ils
    confirment, ils n'informent pas. */
+/*ms comment : Calendar: genres; sets its text style */
 .cal-genres {
   margin: 2px 0 0;
   color: var(--ink-secondary);
@@ -474,6 +508,7 @@
 
 /* --- Chercher dans les soirees affichees --------------------------------- */
 
+/*ms comment : Calendar: search box; in one row */
 .cal-chercher {
   display: flex;
   align-items: center;
@@ -481,6 +516,7 @@
   margin: var(--espace-16) 0 var(--espace-4);
 }
 
+/*ms comment : Calendar: search box field; sets its background */
 .cal-chercher-champ {
   flex: 1 1 auto;
   max-width: 26rem;
@@ -502,6 +538,7 @@
    une salle porte sur les trois prochains mois : « Aujourd'hui » ne veut plus
    rien dire tant qu'un terme est saisi. On les eteint plutot que de les
    cacher, pour qu'on voie qu'elles reviendront. */
+/*ms comment : Calendar: suspended; sets how visible it is */
 .cal-suspendu {
   opacity: 0.4;
 }
@@ -510,6 +547,7 @@
    Une soiree par ligne, la date dedans. Deux colonnes des qu'il y a la
    place : les lignes sont courtes, une seule colonne laisserait la moitie
    de la page vide, ce qui etait deja le reproche fait a la grille. */
+/*ms comment : Calendar: card subheading; sets its text style */
 .cal-carte-intertitre {
   margin: var(--espace-24) 0 0;
   font-size: 0.78rem;
@@ -518,6 +556,7 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : Calendar: timetable; laid out as a grid */
 .cal-horaire {
   list-style: none;
   margin: var(--espace-8) 0 0;
@@ -527,6 +566,7 @@
   gap: 0 var(--espace-32);
 }
 
+/*ms comment : Calendar: line; laid out as a grid */
 .cal-ligne {
   display: grid;
   grid-template-columns: 5.4rem 44px 1fr;
@@ -539,6 +579,7 @@
 /* LA DATE EST LA PREMIERE COLONNE, ET ELLE EST FIXE. Alignees, les dates se
    lisent en descendant la liste sans que l'oeil ait a les chercher ; en
    largeur libre, chaque ligne les aurait decalees. */
+/*ms comment : Calendar: line date and time; stacked in a column */
 .cal-ligne-quand {
   display: flex;
   flex-direction: column;
@@ -547,15 +588,18 @@
   line-height: 1.3;
 }
 
+/*ms comment : Calendar: line day; sets its text style */
 .cal-ligne-jour {
   color: var(--ink-primary);
   text-transform: capitalize;
 }
 
+/*ms comment : Calendar: line time; sets its text style */
 .cal-ligne-heure {
   font-variant-numeric: tabular-nums;
 }
 
+/*ms comment : Calendar: line poster; sets its background */
 .cal-ligne-affiche {
   width: 44px;
   height: 44px;
@@ -564,6 +608,7 @@
   background: var(--surface-margin);
 }
 
+/*ms comment : Calendar: line text; stacked in a column */
 .cal-ligne-texte {
   min-width: 0;
   display: flex;
@@ -610,6 +655,7 @@
 
 /* La provenance d'une soiree qui ne vient pas de Resident Advisor. Discrete :
    elle informe, elle ne se vante pas. */
+/*ms comment : Calendar: origin; sets its spacing */
 .cal-origine {
   display: inline-block;
   margin-right: var(--espace-8);
@@ -625,6 +671,7 @@
 
 /* --- Les styles, dans la barre des reglages ------------------------------ */
 
+/*ms comment : Calendar: styles panel; sets its spacing */
 .cal-styles-panneau {
   margin: var(--espace-16) 0 var(--espace-4);
 }
@@ -660,6 +707,7 @@
     gap: var(--espace-8);
     padding-bottom: var(--espace-16);
   }
+  /*ms comment : Calendar: poster; sets its size */
   .cal-affiche,
   .cal-soiree-sans-affiche {
     aspect-ratio: 4 / 5;
@@ -679,6 +727,7 @@
 
 /* La pochette est un bouton : il faut lui retirer tout ce qu'un navigateur
    met sur un bouton, et lui laisser exactement la surface de l'image. */
+/*ms comment : Calendar: opener; sets its background */
 .cal-ouvre {
   position: relative;
   display: block;
@@ -697,6 +746,7 @@
    presque blanche, et le contraste ne depend pas de l'image. Elle apparait
    au survol et au focus du clavier ; au doigt, qui n'a pas de survol, elle
    est toujours la. */
+/*ms comment : Calendar: date and time hover state; placed over its parent */
 .cal-quand-survol {
   position: absolute;
   top: var(--espace-12);
@@ -733,6 +783,7 @@
 }
 /* La forme courte, « sam. 3 oct. - 15 h 00 », pour les cartes etroites du
    telephone ; la longue y reste lue par les lecteurs d'ecran. */
+/*ms comment : Calendar: short date and time; hidden */
 .cal-quand-court {
   display: none;
 }
@@ -740,6 +791,7 @@
   .cal-quand-court {
     display: inline;
   }
+  /*ms comment : Calendar: long date and time; placed over its parent */
   .cal-quand-long {
     position: absolute;
     width: 1px;
@@ -772,6 +824,7 @@
 
 /* Le titre garde son dessin de lien : c'est ce qu'on clique, et il doit le
    dire. Seule sa nature change. */
+/*ms comment : Calendar: title button; sets its background */
 .cal-titre-bouton {
   display: block;
   width: 100%;
@@ -803,6 +856,7 @@
    toutes les feuilles que le pouce connait. Sur ordinateur elle se pose a
    droite, en colonne : la liste reste visible a cote, ce qui permet de
    comparer deux soirees sans fermer. */
+/*ms comment : Calendar: veil; fixed on the screen, in one row */
 .cal-voile {
   position: fixed;
   inset: 0;
@@ -815,11 +869,13 @@
   background: var(--rideau-6);
   animation: cal-voile-entre 160ms ease-out;
 }
+/*ms comment : Movement: the dark veil fades in */
 @keyframes cal-voile-entre {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
+/*ms comment : Calendar: sheet; stacked in a column */
 .cal-feuille {
   display: flex;
   flex-direction: column;
@@ -829,6 +885,7 @@
   border-top-right-radius: 18px;
   animation: cal-feuille-monte 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+/*ms comment : Movement: the party sheet rises on a phone */
 @keyframes cal-feuille-monte {
   from { transform: translateY(14px); opacity: 0.6; }
   to { transform: translateY(0); opacity: 1; }
@@ -836,6 +893,7 @@
 
 /* LA TETE NE DEFILE PAS : le titre et la croix restent atteignables quand on
    est au milieu de mille signes de description. */
+/*ms comment : Calendar: sheet head; sets its size */
 .cal-feuille-tete {
   position: relative;
   flex: 0 0 auto;
@@ -845,6 +903,7 @@
 /* La poignee ne fait rien, elle DIT que ca vient du bas et que ca se referme.
    C'est le seul element purement decoratif de cette feuille, et il gagne sa
    place parce qu'il annonce un geste. */
+/*ms comment : Calendar: sheet handle; placed over its parent */
 .cal-feuille-poignee {
   position: absolute;
   top: var(--espace-8);
@@ -856,6 +915,7 @@
   background: var(--ink-secondary);
   opacity: 0.35;
 }
+/*ms comment : Calendar: sheet title; sets its text style */
 .cal-feuille-titre {
   margin: 0;
   font-size: 1rem;
@@ -863,6 +923,7 @@
   line-height: 1.3;
   color: var(--ink-primary);
 }
+/*ms comment : Calendar: sheet close button; placed over its parent */
 .cal-feuille-fermer {
   position: absolute;
   top: var(--espace-16);
@@ -883,6 +944,7 @@
 
 /* SEUL LE CORPS DEFILE, et il le fait avec l'inertie du systeme. Le 0px du
    bas est le repli de env(), pas un espacement : il reste en clair. */
+/*ms comment : Calendar: sheet; scrolls */
 .cal-fiche {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -912,6 +974,7 @@
   .cal-feuille-poignee {
     display: none;
   }
+  /*ms comment : Movement: the party sheet slides in from the side */
   @keyframes cal-feuille-glisse {
     from { transform: translateX(18px); opacity: 0.6; }
     to { transform: translateX(0); opacity: 1; }
@@ -922,6 +985,7 @@
    prend que 88 % de l'ecran : l'affiche est bornee en hauteur pour que le
    plateau et l'heure restent visibles sans defiler. Sur ordinateur la feuille
    est haute comme l'ecran, et l'affiche prend sa largeur entiere. */
+/*ms comment : Calendar: sheet poster; sets its size */
 .cal-fiche-affiche {
   display: block;
   width: 100%;
@@ -942,6 +1006,7 @@
 
 /* L'AFFICHE SE CLIQUE : un bouton sans habillage autour de l'image, la
    loupe en coin pour dire qu'elle s'agrandit. Voir FicheSoiree. */
+/*ms comment : Calendar: sheet enlarge button; sets its background */
 .cal-fiche-agrandir {
   position: relative;
   display: block;
@@ -951,6 +1016,7 @@
   background: none;
   cursor: zoom-in;
 }
+/*ms comment : Calendar: sheet magnifier; placed over its parent, laid out as a grid */
 .cal-fiche-loupe {
   position: absolute;
   top: var(--espace-12);
@@ -973,6 +1039,7 @@
   color: var(--sur-accent);
 }
 
+/*ms comment : Calendar: sheet facts; laid out as a grid */
 .cal-fiche-faits {
   margin: 0 0 var(--espace-16);
   display: grid;
@@ -997,12 +1064,14 @@
   font-size: 0.82rem;
   line-height: 1.5;
 }
+/*ms comment : Calendar: sheet address; sets its text style */
 .cal-fiche-adresse {
   display: block;
   color: var(--ink-secondary);
   font-size: 0.76rem;
 }
 /* L'ITINERAIRE, sous l'adresse : il la prolonge. */
+/*ms comment : Calendar: sheet directions; in one row */
 .cal-fiche-itineraire {
   display: inline-flex;
   align-items: center;
@@ -1033,6 +1102,7 @@
   }
 }
 
+/*ms comment : Calendar: sheet text, its h4; sets its text style */
 .cal-fiche-texte h4 {
   margin: 0 0 var(--espace-8);
   color: var(--ink-secondary);
@@ -1054,6 +1124,7 @@
   overflow-wrap: anywhere;
 }
 
+/*ms comment : Calendar: empty sheet; sets its text style */
 .cal-fiche-vide {
   margin: 0 0 var(--espace-12);
   max-width: 60ch;
@@ -1062,6 +1133,7 @@
   line-height: 1.5;
 }
 
+/*ms comment : Calendar: sheet link; sets its text style */
 .cal-fiche-lien {
   display: inline-block;
   margin-top: var(--espace-16);
@@ -1073,6 +1145,7 @@
 
 /* LES BILLETS VENDUS SUR SONAA (ADR-129) : le seul aplat de la fiche,
    parce que c'est la seule action qui fait sortir quelqu'un de chez lui. */
+/*ms comment : Calendar: sheet tickets; in one row */
 .cal-fiche-billets {
   display: inline-flex;
   align-items: center;
@@ -1092,6 +1165,7 @@
    d'elle : deux listes deroulantes cote a cote qui ne se ressembleraient pas
    se liraient comme deux choses differentes. Le mot devant dit ce qu'on
    choisit, la liste dit ce qui est choisi. */
+/*ms comment : Calendar: city; in one row */
 .cal-ville {
   display: inline-flex;
   align-items: center;
@@ -1107,6 +1181,7 @@
    VILLE et QUAND a 0,72 rem en maigre : « ecrit petit et trop fin ». Le
    28 septembre, « les fonts plus petites » : 0,75 rem, et le demi-gras
    reste, c'est lui qui les rend lisibles. */
+/*ms comment : Calendar: city word; sets its text style */
 .cal-ville-mot {
   color: var(--ink-secondary);
   font-size: 0.75rem;
@@ -1157,6 +1232,7 @@
    mots, pas des cadres : seul celui qu'on regarde est en plein. Le nombre
    de soirees suit chaque mot, en plus petit. Les outils (styles, loupe,
    ajout) sont a droite dans le meme registre. */
+/*ms comment : Calendar: views; in one row */
 .cal-vues,
 .cal-outils {
   display: flex;
@@ -1167,6 +1243,7 @@
 .cal-outils {
   margin-left: auto;
 }
+/*ms comment : Calendar: view; in one row */
 .cal-vue {
   display: inline-flex;
   align-items: center;
@@ -1187,16 +1264,19 @@
 }
 /* LA VUE COURANTE PORTE L'ACCENT PLEIN, comme tout etat actif depuis
    ADR-089, et son texte est --sur-accent. */
+/*ms comment : Calendar: active view; sets its background */
 .cal-vue-active,
 .cal-vue-active:hover {
   color: var(--sur-accent);
   background: var(--accent);
 }
+/*ms comment : Calendar: count; sets its text style */
 .cal-n {
   font-size: 0.72rem;
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Calendar: magnifier; sets its spacing */
 .cal-loupe {
   padding: var(--espace-4) var(--espace-8);
 }
@@ -1204,22 +1284,26 @@
   display: block;
 }
 /* Le bouton Carte : l'icone a la hauteur du texte. */
+/*ms comment : Calendar: card icon; sets its size */
 .cal-carte-icone {
   width: 14px;
   height: 14px;
 }
+/*ms comment : Calendar: search box bar; sets its size */
 .cal-chercher-barre {
   flex: 0 1 14rem;
   min-width: 9rem;
   padding: var(--espace-4) var(--espace-12);
   font-size: 0.9rem;
 }
+/*ms comment : Calendar: style dot; sets its border */
 .cal-style-pastille {
   border: var(--rule-width) dashed var(--rule-hairline);
 }
 
 /* Le reglage « quand », a cote de la ville : meme dessin, largeur bornee
    pour que « samedi 26 sept. (18) » ne pousse pas le reste de la ligne. */
+/*ms comment : Calendar: date and time, its list box; sets its size */
 .cal-quand select {
   max-width: 13rem;
 }
@@ -1228,6 +1312,7 @@
    il annonce ce qui suit, et rien de plus. Voir HeroAccueil.tsx. */
 /* L'INTERTITRE QUI ANNONCE LA LISTE, a la taille de ceux de l'Atlas et des
    Mixtapes, sous le meme filet (ADR-125). */
+/*ms comment : Text page: head, variant "short head"; sets its size */
 .credits-head.cal-tete-courte {
   max-width: none;
   padding-top: var(--espace-24);
@@ -1303,6 +1388,7 @@
    LA MENTION SE LIT SANS SE CRIER : une pastille jaune, la meme partout
    (liste, bande, fiche, panneau de la carte), pour qu'un visiteur sache
    qu'une soiree est en tete parce qu'on a paye. */
+/*ms comment : Calendar: highlight; sets its spacing */
 .cal-vedette {
   display: inline-block;
   margin: 0 var(--espace-8) var(--espace-4) 0;
@@ -1320,9 +1406,11 @@
 .cal-feuille-titre .cal-vedette {
   margin-bottom: 0;
 }
+/*ms comment : Calendar: highlights; sets its spacing */
 .cal-vedettes {
   margin-bottom: var(--espace-24);
 }
+/*ms comment : Calendar: highlights note; sets its text style */
 .cal-vedettes-note {
   margin: calc(-1 * var(--espace-8)) 0 var(--espace-16);
   color: var(--ink-secondary);
@@ -1334,11 +1422,13 @@
   opacity: 1;
   transform: none;
 }
+/*ms comment : Calendar: paid notice; sets its text style */
 .cal-avis-payee {
   color: var(--accent-jaune);
 }
 
 /* LE FORMULAIRE, au pied de la fiche. Replie, une ligne discrete. */
+/*ms comment : Paid highlight: open button; sets its background */
 .mav-ouvrir {
   display: block;
   margin-top: var(--espace-24);
@@ -1361,6 +1451,7 @@
     min-height: 44px;
   }
 }
+/*ms comment : Paid highlight: outer box; sets its spacing */
 .mav {
   margin-top: var(--espace-24);
   padding: var(--espace-16);
@@ -1375,16 +1466,19 @@
   letter-spacing: var(--serrage-ui);
   text-transform: uppercase;
 }
+/*ms comment : Paid highlight: text; sets its text style */
 .mav-texte {
   margin: 0;
   max-width: 62ch;
   font-size: 0.875rem;
 }
+/*ms comment : Paid highlight: price; sets its text style */
 .mav-prix {
   margin: var(--espace-8) 0 var(--espace-16);
   font-size: 1.05rem;
   font-weight: 700;
 }
+/*ms comment : Paid highlight: form; laid out as a grid */
 .mav-form {
   display: grid;
   gap: var(--espace-12);
@@ -1409,6 +1503,7 @@
   resize: vertical;
   line-height: calc(1em + 2px);
 }
+/*ms comment : Paid highlight: send button; sets its size */
 .mav-envoyer {
   justify-self: start;
   min-height: 44px;
@@ -1426,12 +1521,14 @@
   opacity: 0.6;
   cursor: progress;
 }
+/*ms comment : Paid highlight: note; sets its text style */
 .mav-note,
 .mav-conditions {
   margin: 0;
   color: var(--ink-secondary);
   font-size: 0.75rem;
 }
+/*ms comment : Paid highlight: thank-you note; sets its text style */
 .mav-merci {
   margin: 0;
   color: var(--accent-jaune);

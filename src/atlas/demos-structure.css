@@ -4,6 +4,7 @@
    ete ecrite pour les emplois, partis du site le 26 decembre 2026 (ADR-139) :
    d'ou son prefixe. */
 
+/*ms comment : Label demos: tabs; in one row */
 .em-onglets {
   display: flex;
   flex-wrap: wrap;
@@ -11,6 +12,7 @@
   margin: var(--espace-24) 0 var(--espace-8);
   border-bottom: 1px solid var(--filet);
 }
+/*ms comment : Label demos: tab; in one row */
 .em-onglet {
   display: inline-flex;
   align-items: center;
@@ -33,6 +35,7 @@
   color: var(--accent);
 }
 
+/*ms comment : Label demos: body; stacked in a column */
 .em-corps {
   display: flex;
   flex-direction: column;
@@ -40,16 +43,19 @@
   margin-top: var(--espace-16);
 }
 
+/*ms comment : Label demos: note; sets its text style */
 .em-note {
   max-width: 68ch;
   margin: 0;
   color: var(--ink-secondary);
   font-size: 0.875rem;
 }
+/*ms comment : Label demos: empty; sets its text style */
 .em-vide {
   margin: var(--espace-24) 0;
   color: var(--ink-secondary);
 }
+/*ms comment : Label demos: help text; sets its text style */
 .em-aide {
   color: var(--ink-secondary);
   font-size: 0.75rem;
@@ -57,16 +63,19 @@
 }
 
 /* ═══ LES FILTRES ═══ Des mots soulignes quand ils sont choisis. */
+/*ms comment : Label demos: filters; stacked in a column */
 .em-filtres {
   display: flex;
   flex-direction: column;
   gap: var(--espace-16);
 }
+/*ms comment : Label demos: categories; in one row */
 .em-categories {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-4) var(--espace-16);
 }
+/*ms comment : Label demos: category; sets its size */
 .em-cat {
   min-height: 36px;
   padding: 0;
@@ -86,15 +95,18 @@
   border-bottom-color: var(--accent);
   color: var(--ink-primary);
 }
+/*ms comment : Label demos: search; laid out as a grid */
 .em-recherche {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--espace-16) var(--espace-24);
   align-items: end;
 }
+/*ms comment : Advertising page: field, its inputs, inside the search */
 .em-recherche .an-champ input {
   appearance: none;
 }
+/*ms comment : Label demos: box; in one row */
 .em-case {
   display: flex;
   align-items: center;
@@ -107,6 +119,7 @@
 .em-case input {
   accent-color: var(--accent);
 }
+/*ms comment : Label demos: total; sets its text style */
 .em-total {
   margin: 0;
   color: var(--ink-secondary);
@@ -117,11 +130,13 @@
 }
 
 /* ═══ LA LISTE ═══ */
+/*ms comment : Label demos: list; sets its spacing */
 .em-liste {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/*ms comment : Label demos: line; stacked in a column */
 .em-ligne {
   display: flex;
   flex-direction: column;
@@ -132,17 +147,20 @@
 .em-ligne:last-child {
   border-bottom: 1px solid var(--filet);
 }
+/*ms comment : Label demos: short line; sets its size */
 .em-ligne-courte {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
 }
+/*ms comment : Label demos: header; stacked in a column */
 .em-entete {
   display: flex;
   flex-direction: column;
   gap: var(--espace-4);
 }
+/*ms comment : Label demos: post; sets its text style */
 .em-poste {
   margin: 0;
   color: var(--ink-primary);
@@ -150,6 +168,7 @@
   font-weight: 700;
   line-height: 1.25;
 }
+/*ms comment : Label demos: small facts; in one row */
 .em-meta {
   display: flex;
   flex-wrap: wrap;
@@ -162,26 +181,32 @@
   content: '·';
   margin-right: var(--espace-8);
 }
+/*ms comment : Label demos: organisation; sets its text style */
 .em-org {
   color: var(--ink-primary);
   font-weight: 700;
 }
+/*ms comment : Label demos: volunteer note; sets its text style */
 .em-benevole {
   color: var(--accent);
 }
+/*ms comment : Label demos: state; sets its text style */
 .em-etat {
   color: var(--accent-jaune);
 }
+/*ms comment : Label demos: text; sets its text style */
 .em-texte {
   max-width: 72ch;
   margin: 0;
   color: var(--ink-primary);
   white-space: pre-line;
 }
+/*ms comment : Label demos: contact; sets its spacing */
 .em-contact {
   margin: 0;
   overflow-wrap: anywhere;
 }
+/*ms comment : Label demos: contact word; sets its text style */
 .em-contact-mot {
   color: var(--ink-secondary);
   font-size: 0.75rem;
@@ -190,6 +215,7 @@
   color: var(--accent);
   font-weight: 700;
 }
+/*ms comment : Label demos: footer; in one row */
 .em-pied {
   display: flex;
   flex-wrap: wrap;
@@ -197,6 +223,7 @@
   gap: var(--espace-4) var(--espace-16);
   margin: 0;
 }
+/*ms comment : Label demos: link; sets its background */
 .em-lien {
   min-height: 36px;
   padding: 0;
@@ -212,15 +239,18 @@
 .em-lien:hover {
   color: var(--accent);
 }
+/*ms comment : Label demos: moderate button; sets its text style */
 .em-moderer {
   color: var(--accent-jaune);
 }
+/*ms comment : Label demos: date; sets its text style */
 .em-date {
   color: var(--ink-secondary);
   font-size: 0.75rem;
 }
 
 /* ═══ LES FORMULAIRES ═══ */
+/*ms comment : Label demos: group; sets its spacing */
 .em-groupe {
   margin: 0;
   padding: 0;
@@ -232,6 +262,7 @@
 }
 @media (max-width: 640px) {
   }
+/*ms comment : Label demos: own; sets its spacing */
 .em-miennes {
   margin-top: var(--espace-32);
 }
@@ -241,6 +272,7 @@
 }
 
 /* LES PORTES : des liens cote a cote. */
+/*ms comment : Label demos: doors; in one row */
 .em-portes {
   display: flex;
   flex-wrap: wrap;
@@ -248,6 +280,7 @@
   gap: var(--espace-8) var(--espace-24);
   margin: 0;
 }
+/*ms comment : Label demos: door; in one row */
 .em-porte {
   display: inline-flex;
   align-items: center;

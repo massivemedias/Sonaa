@@ -4,6 +4,7 @@
    Sur ordinateur, le texte a gauche, borne a 68 signes, et la planche a
    droite ; sur telephone, la planche passe devant. */
 
+/*ms comment : Courses: outer box; laid out as a grid */
 .cours {
   display: grid;
   gap: var(--espace-32);
@@ -15,10 +16,12 @@
     gap: var(--espace-48);
     align-items: start;
   }
+  /*ms comment : Courses: plate; sets its place */
   .cours-planche {
     grid-column: 2;
     grid-row: 1;
   }
+  /*ms comment : Courses: text; sets its place */
   .cours-texte {
     grid-column: 1;
     grid-row: 1;
@@ -31,12 +34,14 @@
   gap: var(--espace-16);
   min-width: 0;
 }
+/*ms comment : Courses: block; sets its spacing */
 .cours-bloc {
   padding: var(--espace-16) var(--espace-16) var(--espace-24);
   border: 1px solid var(--filet);
   border-radius: var(--rayon-carte);
   background: var(--verre-fond);
 }
+/*ms comment : Courses: block title; sets its text style */
 .cours-bloc-titre {
   margin: 0 0 var(--espace-12);
   font-size: 0.75rem;
@@ -47,6 +52,7 @@
 }
 
 /* LE TEMPO : le chiffre en grand, la regle dessous. */
+/*ms comment : Courses: tempo figure; sets its text style */
 .cours-tempo-chiffre {
   margin: 0;
   font-size: 2.25rem;
@@ -61,11 +67,13 @@
   font-weight: 700;
   color: var(--accent);
 }
+/*ms comment : Courses: free tempo; sets its text style */
 .cours-tempo-libre {
   margin: 0;
   font-size: 0.95rem;
   color: var(--ink-primary);
 }
+/*ms comment : Courses: ruler; sets its size */
 .cours-regle {
   position: relative;
   height: 8px;
@@ -73,6 +81,7 @@
   border-radius: var(--rayon-pilule);
   background: var(--voile-08);
 }
+/*ms comment : Courses: ruler range; placed over its parent */
 .cours-regle-plage {
   position: absolute;
   top: 0;
@@ -81,6 +90,7 @@
   background: var(--accent);
   box-shadow: 0 0 14px color-mix(in oklch, var(--accent) 60%, transparent);
 }
+/*ms comment : Courses: ruler marker; placed over its parent */
 .cours-regle-repere {
   position: absolute;
   top: 14px;
@@ -100,15 +110,18 @@
 }
 
 /* LA GRILLE : seize cases par mesure, un temps tous les quatre pas. */
+/*ms comment : Courses: measure; sets its spacing */
 .cours-mesure + .cours-mesure {
   margin-top: var(--espace-16);
 }
+/*ms comment : Courses: measure name; sets its text style */
 .cours-mesure-nom {
   margin: 0 0 var(--espace-4);
   font-size: 0.6875rem;
   font-weight: 600;
   color: var(--ink-secondary);
 }
+/*ms comment : Courses: row; laid out as a grid */
 .cours-rangee {
   display: grid;
   grid-template-columns: 5.75rem repeat(16, minmax(0, 1fr));
@@ -116,12 +129,14 @@
   align-items: center;
   margin-bottom: 3px;
 }
+/*ms comment : Courses: time; sets its text style */
 .cours-temps {
   font-size: 0.625rem;
   font-weight: 700;
   text-align: center;
   color: var(--ink-secondary);
 }
+/*ms comment : Courses: instrument; text cut when too long */
 .cours-instrument {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -130,6 +145,7 @@
   font-weight: 600;
   color: var(--ink-primary);
 }
+/*ms comment : Courses: box; sets its background */
 .cours-case {
   aspect-ratio: 1;
   border-radius: var(--rayon-carte);
@@ -161,11 +177,13 @@
 .cours-case[data-actif='true']:not([data-coup='non']) {
   transform: scale(1.12);
 }
+/*ms comment : Courses: grid footer; laid out as a grid */
 .cours-grille-pied {
   display: grid;
   gap: var(--espace-8);
   margin-top: var(--espace-16);
 }
+/*ms comment : Courses: listen button; in one row */
 .cours-ecouter {
   justify-self: start;
   display: inline-flex;
@@ -187,6 +205,7 @@
   outline-offset: 2px;
 }
 /* Le triangle de lecture, ou le carre d'arret, dessines en CSS. */
+/*ms comment : Courses: listen button icon; sets its size */
 .cours-ecouter-icone {
   width: 0;
   height: 0;
@@ -201,6 +220,7 @@
   border-radius: 2px;
   background: currentColor;
 }
+/*ms comment : Courses: help text; sets its text style */
 .cours-aide {
   margin: 0;
   font-size: 0.75rem;
@@ -209,6 +229,7 @@
 }
 
 /* LES MACHINES : la photo, le nom, pourquoi elle est la, et son credit. */
+/*ms comment : Courses: machines list; laid out as a grid */
 .cours-machines-liste {
   list-style: none;
   margin: 0;
@@ -216,6 +237,7 @@
   display: grid;
   gap: var(--espace-16);
 }
+/*ms comment : Courses: machine; laid out as a grid */
 .cours-machine {
   display: grid;
   gap: var(--espace-8);
@@ -228,15 +250,18 @@
   border-radius: var(--rayon-carte);
   background: var(--voile-06);
 }
+/*ms comment : Courses: machine text; laid out as a grid */
 .cours-machine-texte {
   display: grid;
   gap: 2px;
 }
+/*ms comment : Courses: machine name; sets its text style */
 .cours-machine-nom {
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--ink-primary);
 }
+/*ms comment : Courses: machine reason; sets its text style */
 .cours-machine-pourquoi {
   font-size: 0.8125rem;
   line-height: 1.45;
@@ -244,6 +269,7 @@
 }
 /* LE CREDIT EST UN LIEN VERS LA PAGE SOURCE : c'est ce que demandent les
    licences par attribution. */
+/*ms comment : Courses: machine credit; text cut when too long */
 .cours-machine-credit {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -266,15 +292,18 @@
   min-width: 0;
   max-width: 68ch;
 }
+/*ms comment : Courses: notice; sets its text style */
 .cours-avis {
   margin: 0 0 var(--espace-24);
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--ink-secondary);
 }
+/*ms comment : Courses: section; sets its spacing */
 .cours-section + .cours-section {
   margin-top: var(--espace-48);
 }
+/*ms comment : Courses: section title; in one row */
 .cours-section-titre {
   display: flex;
   align-items: baseline;
@@ -285,6 +314,7 @@
   line-height: 1.25;
   color: var(--ink-primary);
 }
+/*ms comment : Courses: number; sets its text style */
 .cours-numero {
   font-size: 0.8125rem;
   font-weight: 700;
@@ -299,6 +329,7 @@
 }
 
 /* LES ETAPES : de grands numeros d'accent, une etape par carte. */
+/*ms comment : Courses: steps; laid out as a grid */
 .cours-etapes {
   list-style: none;
   margin: 0;
@@ -318,6 +349,7 @@
   line-height: 1.6;
   color: var(--ink-primary);
 }
+/*ms comment : Courses: step number; sets its text style */
 .cours-etape-numero {
   font-size: 1.5rem;
   font-weight: 800;
@@ -326,6 +358,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*ms comment : Courses: tools; laid out as a grid */
 .cours-outils {
   list-style: none;
   margin: 0;
@@ -341,10 +374,12 @@
   row-gap: 2px;
   align-items: baseline;
 }
+/*ms comment : Courses: tool name; sets its text style */
 .cours-outil-nom {
   font-weight: 700;
   color: var(--ink-primary);
 }
+/*ms comment : Courses: tool type; sets its text style */
 .cours-outil-type {
   font-size: 0.6875rem;
   font-weight: 600;
@@ -352,6 +387,7 @@
   text-transform: uppercase;
   color: var(--accent);
 }
+/*ms comment : Courses: tool reason; sets its text style */
 .cours-outil-pourquoi {
   grid-column: 1 / -1;
   font-size: 0.875rem;
@@ -360,6 +396,7 @@
 }
 
 /* LES MORCEAUX A ECOUTER : le titre en avant, et un lien pour l'entendre. */
+/*ms comment : Courses: markers; laid out as a grid */
 .cours-reperes {
   list-style: none;
   margin: 0;
@@ -367,6 +404,7 @@
   display: grid;
   gap: var(--espace-8);
 }
+/*ms comment : Courses: marker; laid out as a grid */
 .cours-repere {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -379,14 +417,17 @@
   line-height: 1.5;
   color: var(--ink-secondary);
 }
+/*ms comment : Courses: marker title; sets its text style */
 .cours-repere-titre {
   font-weight: 700;
   color: var(--ink-primary);
 }
+/*ms comment : Courses: marker artist; sets its place */
 .cours-repere-artiste,
 .cours-repere-pourquoi {
   grid-column: 1;
 }
+/*ms comment : Courses: marker link; in one row */
 .cours-repere-lien {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -406,6 +447,7 @@
   border-color: var(--accent);
 }
 
+/*ms comment : Courses: sources; sets its text style */
 .cours-sources {
   margin: var(--espace-32) 0 0;
   font-size: 0.75rem;
@@ -444,6 +486,7 @@
    sous l'outil, et une ligne qui dit franchement ce qu'est ce lien. */
 /* Les pilules d'un meme outil, cote a cote, sur toute la largeur de la
    ligne. */
+/*ms comment : Courses: purchases; in one row */
 .cours-achats {
   grid-column: 1 / -1;
   display: flex;
@@ -451,6 +494,7 @@
   gap: var(--espace-4) var(--espace-8);
   margin-top: var(--espace-4);
 }
+/*ms comment : Courses: buy button; in one row */
 .cours-acheter {
   display: inline-flex;
   align-items: center;
@@ -472,6 +516,7 @@
     min-height: 32px;
   }
 }
+/*ms comment : Courses: affiliate notice; sets its text style */
 .cours-affiliation {
   margin: var(--espace-12) 0 0;
   color: var(--ink-secondary);
@@ -482,6 +527,7 @@
 /* ═══ LE COURS AVEC SES SONS ═══ le tempo, le tuto des sons, puis la suite,
    sur les deux memes colonnes que le tuto. Sans boites : des filets separent,
    comme dans le tuto. Voir TutoSons.tsx et ADR-132. */
+/*ms comment : Courses: complete; laid out as a grid */
 .cours-complet {
   display: grid;
   gap: var(--espace-64);

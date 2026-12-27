@@ -3,6 +3,7 @@
    soulignes, des champs a un seul trait. Rien ici n'est une boite, une
    pilule ou une bordure collee a un seul bord (DESIGN.md section 10). */
 
+/*ms comment : Send a demo: steps; sets its text style */
 .dm-etapes {
   max-width: 68ch;
   margin: 0;
@@ -13,6 +14,7 @@
 .dm-etapes li + li {
   margin-top: var(--espace-4);
 }
+/*ms comment : Send a demo: intro; stacked in a column */
 .dm-intro {
   display: flex;
   flex-direction: column;
@@ -21,6 +23,7 @@
 
 /* ═══ LE FICHIER ═══ La zone de depot a la forme de celle des mixtapes,
    ecrite ici pour ne pas charger sets.css dans la page des labels. */
+/*ms comment : Send a demo: zone; stacked in a column */
 .dm-zone {
   display: flex;
   position: relative;
@@ -45,21 +48,25 @@
 .dm-zone:focus-within {
   border-color: var(--voile-32);
 }
+/*ms comment : Send a demo: zone, variant "hover state"; sets its background */
 .dm-zone.zd-survol {
   border-style: solid;
   border-color: var(--accent);
   background: color-mix(in oklch, var(--accent) 8%, transparent);
 }
+/*ms comment : Send a demo: zone text; sets its text style */
 .dm-zone-texte {
   color: var(--ink-primary);
   font-size: 0.9375rem;
   font-weight: 700;
 }
+/*ms comment : Send a demo: file; stacked in a column */
 .dm-fichier {
   display: flex;
   flex-direction: column;
   gap: var(--espace-8);
 }
+/*ms comment : Send a demo: file name; in one row */
 .dm-fichier-nom {
   display: flex;
   flex-wrap: wrap;
@@ -72,11 +79,13 @@
 
 /* ═══ LE LECTEUR ═══ Le bouton rond est celui des mixtapes : le meme geste
    pour le meme son, partout sur le site. */
+/*ms comment : Send a demo: player; in one row */
 .dm-lecteur {
   display: flex;
   align-items: center;
   gap: var(--espace-16);
 }
+/*ms comment : Send a demo: play button; laid out as a grid */
 .dm-jouer {
   display: grid;
   flex: none;
@@ -93,10 +102,12 @@
   width: 18px;
   height: 18px;
 }
+/*ms comment : Send a demo: player body; sets its size */
 .dm-lecteur-corps {
   flex: 1;
   min-width: 0;
 }
+/*ms comment : Send a demo: waveform; sets its size */
 .dm-onde {
   display: block;
   width: 100%;
@@ -108,6 +119,7 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/*ms comment : Send a demo: time; in one row */
 .dm-temps {
   display: flex;
   justify-content: space-between;
@@ -118,6 +130,7 @@
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Send a demo: excerpt; sets its background */
 .dm-extrait {
   min-height: 32px;
   padding: 0;
@@ -129,6 +142,7 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+/*ms comment : Send a demo: error; sets its text style */
 .dm-erreur {
   margin: var(--espace-4) 0 0;
   color: var(--accent-jaune);
@@ -136,6 +150,7 @@
 }
 
 /* ═══ LE FORMULAIRE ═══ */
+/*ms comment : Advertising page: field, its list box, inside the form; sets its spacing */
 .dm-form .an-champ select,
 .dm-filtres .an-champ select {
   padding: var(--espace-8) 0;
@@ -154,6 +169,7 @@
   box-sizing: border-box;
   height: 2.75rem;
 }
+/*ms comment : Send a demo: destinations; sets its spacing */
 .dm-destinations {
   gap: var(--espace-8);
 }
@@ -162,14 +178,17 @@
   font-size: 0.875rem;
   font-weight: 700;
 }
+/*ms comment : Send a demo: subline title; sets its text style */
 .dm-sous-titre {
   margin: var(--espace-8) 0 0;
   color: var(--ink-secondary);
   font-size: 0.75rem;
 }
+/*ms comment : Send a demo: suggestions; sets its spacing */
 .dm-suggestions {
   margin-top: var(--espace-8);
 }
+/*ms comment : Send a demo: setting; stacked in a column */
 .dm-reglage {
   display: flex;
   flex-direction: column;
@@ -178,6 +197,7 @@
 
 /* ═══ LE SUIVI ET LE RADAR ═══ */
 /* Le nom du label en intertitre, comme les sections de l'annuaire. */
+/*ms comment : Send a demo: radar title; sets its text style */
 .dm-radar-titre {
   margin: var(--espace-8) 0 0;
   color: var(--encre-vive);
@@ -189,6 +209,7 @@
   letter-spacing: 0.005em;
   text-transform: uppercase;
 }
+/*ms comment : Send a demo: follow state; stacked in a column */
 .dm-suivi {
   display: flex;
   flex-direction: column;
@@ -199,14 +220,17 @@
   font-size: 0.875rem;
   list-style: none;
 }
+/*ms comment : Send a demo: follow state confirmation; sets its text style */
 .dm-suivi-bon {
   color: var(--ink-primary);
 }
+/*ms comment : Send a demo: word; sets its text style */
 .dm-mot {
   display: block;
   color: var(--ink-primary);
   font-style: italic;
 }
+/*ms comment : Send a demo: addition; in one row */
 .dm-ajout {
   display: inline-flex;
   align-items: center;
@@ -224,13 +248,16 @@
   color: var(--ink-primary);
   font: inherit;
 }
+/*ms comment : Send a demo: addition, its option; sets its background */
 .dm-ajout select option,
 .dm .an-champ select option {
   background: var(--fond, #000);
 }
+/*ms comment : Send a demo: message; sets its size */
 .dm-message {
   max-width: 48ch;
 }
+/*ms comment : Label demos: link, variant "chosen"; sets its text style */
 .em-lien.dm-choisie {
   color: var(--accent);
   font-weight: 700;

@@ -20,11 +20,13 @@
 /* QUALIFIEE PAR `body` : `.sitenav` declare son `display` plus bas, et a
    poids egal c'est lui qui gagnerait. */
 @media (max-width: 899px) {
+  /*ms comment : Site navigation: overlay; hidden */
   body .sitenav-overlay {
     display: none;
   }
 }
 
+/*ms comment : Site navigation: outer box; in one row */
 .sitenav {
   display: flex;
   flex-wrap: wrap;
@@ -33,6 +35,7 @@
   font-family: var(--font-ui);
 }
 
+/*ms comment : Site navigation: group; in one row */
 .sitenav-groupe {
   display: inline-flex;
   flex-wrap: wrap;
@@ -42,6 +45,7 @@
 
 /* LE POINT DE SÉPARATION DISPARAIT : les deux groupes se distinguent par un
    espace, pas par un débris de ponctuation. */
+/*ms comment : Site navigation: separator; hidden */
 .sitenav-sep {
   display: none;
 }
@@ -49,6 +53,7 @@
   margin-left: var(--espace-8);
 }
 
+/*ms comment : Site navigation: link; in one row */
 .sitenav-lien {
   position: relative;
   display: inline-flex;
@@ -124,12 +129,14 @@
    opaque, a angles droits, sans cadre ni filet. Rien que des mots, a l'aplomb
    de celui qui les ouvre. La porte fait toute la hauteur de la barre : la
    souris descend du mot a la liste sans jamais sortir des deux. */
+/*ms comment : Site navigation: door; in one row */
 .sitenav-porte {
   position: relative;
   display: inline-flex;
   align-items: center;
   height: var(--entete-h);
 }
+/*ms comment : Site navigation: subline; placed over its parent, laid out as a grid */
 .sitenav-sous {
   position: absolute;
   top: 100%;
@@ -146,6 +153,7 @@
   grid-template-rows: repeat(7, auto);
   grid-auto-flow: column;
 }
+/*ms comment : Movement: the submenu opens downwards */
 @keyframes sitenav-descend {
   from {
     clip-path: inset(0 0 100% 0);
@@ -154,6 +162,7 @@
     clip-path: inset(0);
   }
 }
+/*ms comment : Site navigation: subline link; in one row */
 .sitenav-sous-lien {
   display: flex;
   align-items: center;
@@ -187,6 +196,7 @@
 
 /* Pied de page document : un peu plus lisible, filet au-dessus déjà fourni
    par .credits-foot / .index-foot. */
+/*ms comment : Site navigation: link, inside the page; sets its text style */
 .sitenav-page .sitenav-lien {
   font-size: 0.9375rem;
 }
@@ -221,6 +231,7 @@
    Il n'apparaît que s'il compte quelque chose. Le chiffre est la donnée, la
    pastille n'est là que pour le détacher du mot qui la précède ; elle porte
    l'accent, comme tout ce qui compte quelque chose. */
+/*ms comment : Badge: cart; in one row */
 .badge-panier {
   display: inline-flex;
   align-items: center;

@@ -5,18 +5,31 @@
  * l'ecran, `--sous` ce qui separe l'en-tete de la barre du haut. Une page a
  * l'autre mise en page redit ces deux-la, et rien d'autre. */
 
+/*ms comment : Page header: poster */
 .tete-affiche {
+  /*ms comment : distance from the window edge to the page content */
   --bord: max(var(--marge-page), calc((100vw - var(--largeur-page)) / 2));
+  /*ms comment : space under the poster */
   --sous: var(--espace-24);
+  /*ms comment : background colour of the poster */
   --fond-affiche: var(--fond);
+  /*ms comment : main text colour on the poster */
   --encre-affiche: var(--encre-vive);
+  /*ms comment : quieter text colour on the poster */
   --douce-affiche: #d9c9b2;
+  /*ms comment : ribbon colour 1, used by the poster drawing */
   --m1: var(--ruban-1);
+  /*ms comment : ribbon colour 2, used by the poster drawing */
   --m2: var(--ruban-2);
+  /*ms comment : ribbon colour 3, used by the poster drawing */
   --m3: var(--ruban-3);
+  /*ms comment : ribbon colour 4, used by the poster drawing */
   --m4: var(--ruban-4);
+  /*ms comment : ribbon colour 5, used by the poster drawing */
   --m5: var(--ruban-5);
+  /*ms comment : ribbon colour 6, used by the poster drawing */
   --m6: var(--ruban-6);
+  /*ms comment : ribbon colour 7, used by the poster drawing */
   --m7: var(--ruban-7);
   position: relative;
   isolation: isolate;
@@ -57,6 +70,7 @@
   align-items: flex-start;
   gap: 0;
 }
+/*ms comment : Page poster: outer box, inside the poster; sets its size */
 :root[data-theme] body .tete-affiche.tete-affiche > :not(.ap) {
   max-width: min(34rem, 44%);
 }
@@ -103,40 +117,48 @@
   overflow: visible;
   pointer-events: none;
 }
+/*ms comment : Page poster: strip; animated */
 .ap-bande {
   fill: none;
   stroke-dasharray: 1;
   animation: ap-trace 1400ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
   animation-delay: calc(250ms + var(--rang) * 60ms);
 }
+/*ms comment : Page poster: circle; animated */
 .ap-rond {
   transform-box: fill-box;
   transform-origin: center;
   animation: ap-gonfle 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(250ms + var(--rang) * 60ms);
 }
+/*ms comment : Page poster: rising part; animated */
 .ap-monte {
   animation: ap-monte 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(250ms + var(--rang) * 45ms);
 }
+/*ms comment : Page poster: hole */
 .ap-trou {
   fill: var(--fond-affiche);
 }
+/*ms comment : Page poster: rule */
 .ap-filet {
   fill: none;
   stroke: var(--fond-affiche);
   stroke-width: 9;
 }
+/*ms comment : Movement: draws the ribbon line */
 @keyframes ap-trace {
   from {
     stroke-dashoffset: 1;
   }
 }
+/*ms comment : Movement: the circle grows from nothing */
 @keyframes ap-gonfle {
   from {
     transform: scale(0);
   }
 }
+/*ms comment : Movement: the shape rises into the poster */
 @keyframes ap-monte {
   from {
     transform: translateY(420px);
@@ -151,18 +173,23 @@
 }
 
 /* LES PAGES QUI ONT UNE AUTRE COLONNE. */
+/*ms comment : Page header: poster, inside the venues */
 .page-lieux .tete-affiche {
   --bord: max(28px, calc((100vw - 1480px) / 2 + 28px));
   --sous: 28px;
 }
+/*ms comment : Page header: poster, inside the body */
 .pv-corps .tete-affiche {
   --sous: var(--espace-16);
 }
 
 /* UNE FICHE MONTRE SES VRAIES POCHETTES a la place d'une figure : le style, le
    label. Le ruban, debout, les tient a cote des mots. */
+/*ms comment : Page header: covers */
 .tete-pochettes {
+  /*ms comment : thickness of one ribbon stripe */
   --rayure: clamp(7px, 0.85vw, 13px);
+  /*ms comment : the seven ribbon stripes side by side, as one background */
   --ruban-debout: linear-gradient(
     90deg,
     var(--m1) 0 calc(100% / 7),
@@ -194,29 +221,34 @@
   aspect-ratio: 1;
   object-fit: cover;
 }
+/*ms comment : Browse page: mosaic veil, inside the covers; hidden */
 :root[data-theme] .tete-affiche .tete-pochettes :is(.pv-mosaique-voile),
 :root[data-theme] .tete-affiche .tete-pochettes::after {
   display: none;
 }
 
 /* le nom d'un style : son mot le plus long tient toujours dans sa colonne */
+/*ms comment : Browse page: hero name, inside the poster; sets its text style */
 :root[data-theme] body .pv-hero.tete-affiche .pv-hero-nom {
   max-width: none;
   margin: var(--espace-12) 0 var(--espace-16);
   font-size: min(6rem, calc(44cqi / (var(--mot) * 0.62)));
 }
+/*ms comment : Browse page: hero text, inside the poster; sets its size */
 :root[data-theme] body .pv-hero.tete-affiche .pv-hero-texte {
   max-width: 46%;
   padding: 0;
 }
 
 /* un portrait ou un logo a cote du nom */
+/*ms comment : Profile: head, variant "head sheet", variant "poster", variant "poster"; sets its size */
 :root[data-theme] body :is(.pf-tete, .lb-tete-fiche).tete-affiche.tete-affiche {
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
   gap: var(--espace-32);
 }
+/*ms comment : Label page: head text, inside the poster; sets its size */
 :root[data-theme] body .lb-tete-fiche.tete-affiche .lb-tete-texte {
   max-width: 34%;
 }
@@ -226,15 +258,18 @@
   overflow-wrap: break-word;
 }
 
+/*ms comment : Label page: logo, inside the poster; sets its size */
 :root[data-theme] body .lb-tete-fiche.tete-affiche .lb-logo {
   width: clamp(6rem, 8.5vw, 8.5rem);
   height: clamp(6rem, 8.5vw, 8.5rem);
 }
 
 /* LE CALENDRIER : les prochaines soirees tiennent debout devant les arches. */
+/*ms comment : Page hero: outer box, variant "poster", variant "poster"; sets its size */
 :root[data-theme] body .hero.tete-affiche.tete-affiche {
   min-height: clamp(400px, 37vw, 600px);
 }
+/*ms comment : Page hero: words, inside the poster; sets its size */
 :root[data-theme] body .hero.tete-affiche .hero-mots {
   max-width: 40%;
 }
@@ -242,10 +277,12 @@
   max-width: none;
   margin-bottom: var(--espace-16);
 }
+/*ms comment : Page hero: sentence, inside the poster; sets its text style */
 :root[data-theme] body .hero.tete-affiche .hero-phrase {
   color: var(--douce-affiche);
 }
 @media (min-width: 900px) {
+  /*ms comment : Page hero: paste box, inside the poster; placed over its parent */
   :root[data-theme] body .hero.tete-affiche > .hero-collage {
     position: absolute;
     right: 0;
@@ -260,6 +297,7 @@
     bottom: 12.4vw;
     height: 25vw;
   }
+  /*ms comment : Page hero: poster, inside the poster; sets its border */
   .hero.tete-affiche .hero-affiche {
     border-radius: 0;
   }
@@ -271,7 +309,9 @@
 }
 
 /* LE RUBAN AU PIED DE CHAQUE PAGE, couche. */
+/*ms comment : Site footer: outer box; sets its spacing */
 :root[data-theme] .pied {
+  /*ms comment : thickness of the ribbon band */
   --bande: 7px;
   margin-top: var(--espace-64, 64px);
   padding-top: calc(7 * var(--bande));
@@ -291,6 +331,7 @@
 }
 
 /* l'en-tete se mesure en 100vw : la barre de defilement ne doit rien elargir */
+/*ms comment : The page itself */
 html {
   overflow-x: clip;
 }

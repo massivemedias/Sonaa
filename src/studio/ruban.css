@@ -10,11 +10,14 @@
  * passe derriere ce qu'on pose dessus. Il lui faut une hauteur de 17,2
  * bandes et 56 pixels, sinon les virages s'ecrasent. Ici : --rv, le rayon du
  * virage le plus serre, et --rh, d'ou part la sortie en haut. */
+/*ms comment : Ribbon: outer box; hidden */
 .ruban {
   display: none;
 }
 :root[data-theme='retro'] .ruban {
+  /*ms comment : thickness of the ribbon where it goes down */
   --rv: calc(var(--rb) * 1.6);
+  /*ms comment : height of the ribbon bend */
   --rh: 28px;
   position: absolute;
   inset: 0;
@@ -24,6 +27,7 @@
   pointer-events: none;
 }
 .ruban > i {
+  /*ms comment : how many stripes are left after this one */
   --reste: calc(6 - var(--n));
 }
 .ruban > i::before,

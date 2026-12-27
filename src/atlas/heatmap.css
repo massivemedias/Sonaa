@@ -4,6 +4,7 @@
    TOUT TIENT SUR UN ECRAN : aucune de ces regles ne produit de defilement,
    c'est la raison d'etre de la vue. */
 
+/*ms comment : Heatmap: outer box; fixed on the screen, stacked in a column */
 .hm {
   position: fixed;
   inset: 0;
@@ -15,6 +16,7 @@
 
 /* --- Chrome : fil + navigation du site ------------------------------------ */
 
+/*ms comment : Heatmap: chrome; stacked in a column */
 .hm-chrome {
   flex: none;
   display: flex;
@@ -25,12 +27,14 @@
   padding-right: calc(var(--authb-reserve, 126px) + var(--espace-8));
 }
 
+/*ms comment : Site navigation: outer box, inside the chrome; sets its spacing */
 .hm-chrome .sitenav {
   padding: 0 var(--espace-16) var(--espace-4);
 }
 
 /* --- Le fil d'Ariane, meme grammaire que les autres vues ------------------ */
 
+/*ms comment : Heatmap: feed; in one row */
 .hm-fil {
   flex: none;
   display: flex;
@@ -49,6 +53,7 @@
 /* Le meme rond blanc que partout ailleurs sur telephone : deux commandes qui
    font le meme geste doivent se ressembler. */
 /* LE LOGO, present partout ailleurs dans le produit et absent d'ici seul. */
+/*ms comment : Heatmap: logo; sets its size */
 .hm-logo {
   flex: none;
   display: block;
@@ -61,6 +66,7 @@
   width: auto;
 }
 
+/*ms comment : Heatmap: back link; laid out as a grid */
 .hm-retour {
   flex: none;
   display: grid;
@@ -81,6 +87,7 @@
   height: 16px;
 }
 
+/*ms comment : Heatmap: breadcrumb; text cut when too long */
 .hm-crumb {
   min-width: 0;
   overflow: hidden;
@@ -100,6 +107,7 @@
   cursor: default;
 }
 
+/*ms comment : Heatmap: separator; sets its size */
 .hm-sep {
   flex: none;
   padding: 0 var(--espace-4);
@@ -108,11 +116,13 @@
 
 /* --- Le curseur et sa methode --------------------------------------------- */
 
+/*ms comment : Heatmap: setting; sets its size */
 .hm-reglage {
   flex: none;
   padding: 0 var(--espace-16) var(--espace-8);
 }
 
+/*ms comment : Heatmap: cursor; in one row */
 .hm-curseur {
   display: flex;
   align-items: center;
@@ -126,6 +136,7 @@
 
 /* Les deux bouts ne se serrent pas : ce sont eux qui disent ce que le curseur
    dose, et un curseur sans ses bornes ne dose rien de nommable. */
+/*ms comment : Heatmap: end; sets its size */
 .hm-bout {
   flex: none;
 }
@@ -141,6 +152,7 @@
 /* LA PHRASE DE METHODE. Discrete, jamais masquee : elle dit que la taille
    exprime un RANG et non un rapport, et sans elle la carte laisserait croire
    qu'un pave deux fois plus grand est deux fois plus ecoute. */
+/*ms comment : Heatmap: method; sets its text style */
 .hm-methode {
   margin: var(--espace-4) 0 0;
   font-family: var(--font-ui);
@@ -150,6 +162,7 @@
   opacity: 0.85;
 }
 
+/*ms comment : Heatmap: single method; sets its size */
 .hm-methode-seule {
   flex: none;
   padding: 0 var(--espace-16) var(--espace-8);
@@ -161,6 +174,7 @@
 /* IL PREND TOUTE LA PLACE QUI RESTE, et c'est lui qui est MESURE par le
    composant. Lire la fenetre donnerait un pavage qui deborde sous le fil
    d'Ariane, defaut deja paye deux fois sur la vue 3D. */
+/*ms comment : Heatmap: frame; sets its size */
 .hm-cadre {
   position: relative;
   flex: 1;
@@ -180,6 +194,7 @@
    L'ORIGINE EST EN HAUT A GAUCHE, comme les coordonnees que produit le
    pavage. Avec l'origine par defaut, au centre, le calcul du point de zoom
    serait decale de la moitie du cadre. */
+/*ms comment : Heatmap: layer; placed over its parent */
 .hm-calque {
   position: absolute;
   inset: 0;
@@ -189,6 +204,7 @@
 
 /* Le retour a l'echelle 1, visible seulement quand on est zoome : il dit le
    facteur courant ET offre la sortie. Un zoom sans retour est un piege. */
+/*ms comment : Heatmap: zoom reset button; placed over its parent */
 .hm-zoom-reset {
   position: absolute;
   right: var(--espace-8);
@@ -205,6 +221,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Heatmap: block; placed over its parent, laid out as a grid */
 .hm-pave {
   position: absolute;
   display: grid;
@@ -225,6 +242,7 @@
 
 /* Les paves de genre, poses DANS le bloc de leur famille au premier niveau :
    plus clairs, pour qu'on lise le bloc de famille derriere eux. */
+/*ms comment : Heatmap: block subline; sets its background */
 .hm-pave-sous {
   background: oklch(0.52 0.13 var(--hm-hue, 250));
   border-width: 1px;
@@ -243,6 +261,7 @@
    ne dit pas qu'il existe : on garde donc ses premieres lettres et des points
    de suspension, et l'infobulle porte le reste. Masquer serait plus propre a
    l'oeil et mensonger. */
+/*ms comment : Heatmap: name; text cut when too long */
 .hm-nom {
   max-width: 100%;
   overflow: hidden;
@@ -261,6 +280,7 @@
 /* Elle se pose EN BAS et au centre, jamais sous le doigt : une bulle qui suit
    le pointeur est illisible au toucher, ou elle vit exactement sous la main
    qui vient de la declencher. */
+/*ms comment : Heatmap: bubble; fixed on the screen */
 .hm-bulle {
   position: fixed;
   left: 50%;

@@ -4,6 +4,7 @@
  * regarde, comme tout element actif. Le fond de carte se tait : il est
  * sombre, desature, et ne fait que situer. */
 
+/*ms comment : Venue map: outer box; sets its spacing */
 .carte {
   position: relative;
   /* La carte reste dans ce cadre : la fiche d'une soiree passe par-dessus
@@ -11,18 +12,21 @@
   isolation: isolate;
   margin-top: var(--espace-12);
 }
+/*ms comment : Venue map: box; sets its size */
 .carte-boite {
   height: clamp(22rem, 64dvh, 44rem);
   border: 1px solid var(--filet);
   border-radius: var(--rayon-carte);
   overflow: hidden;
 }
+/*ms comment : Venue map: box, variant "map"; sets its background */
 .carte-boite.maplibregl-map {
   background: var(--fond);
   font: inherit;
 }
 
 /* ═══ LES SALLES ═══ */
+/*ms comment : Venue map: marker; laid out as a grid */
 .carte-repere {
   display: grid;
   place-items: center;
@@ -32,6 +36,7 @@
 .carte-repere:focus-visible {
   z-index: 2;
 }
+/*ms comment : Venue map: map pin; laid out as a grid */
 .carte-pin {
   position: relative;
   display: grid;
@@ -61,6 +66,7 @@
     0 0 0 2px var(--fond),
     0 0 0 4px var(--accent-jaune);
 }
+/*ms comment : Venue map: chosen map pin; sets its background */
 .carte-pin-choisi {
   background: var(--accent-jaune);
   box-shadow:
@@ -69,6 +75,7 @@
 }
 /* Une salle qui porte une soiree mise en avant : un anneau jaune autour
    de la pastille. Voir lib/mise-en-avant.ts. */
+/*ms comment : Venue map: map pin highlight; sets its text style */
 .carte-pin-vedette {
   box-shadow:
     0 0 0 2px var(--fond),
@@ -76,6 +83,7 @@
     0 0 22px color-mix(in oklab, var(--accent-jaune) 50%, transparent);
 }
 /* Ce soir, la salle bat. */
+/*ms comment : Venue map: vivid map pin (drawn just after it); placed over its parent */
 .carte-pin-vif::after {
   content: '';
   position: absolute;
@@ -85,6 +93,7 @@
   animation: carte-pouls 1.8s ease-out infinite;
   pointer-events: none;
 }
+/*ms comment : Movement: pulse around the chosen pin */
 @keyframes carte-pouls {
   from {
     transform: scale(1);
@@ -97,6 +106,7 @@
 }
 
 /* Le nom au survol, au-dessus de la pastille. */
+/*ms comment : Venue map: bubble; placed over its parent */
 .carte-bulle {
   position: absolute;
   bottom: calc(100% + var(--espace-8));
@@ -123,6 +133,7 @@
 /* ═══ LES COMMANDES DE MAPLIBRE, DANS LA MATIERE DU SITE ═══
    Leurs icones sont dessinees en sombre pour un fond clair : on les
    retourne. */
+/*ms comment : Map library: control group, inside the card envelope; sets its background */
 :is(.carte, .iti-fiche, .lx-carte-enveloppe) .maplibregl-ctrl-group {
   overflow: hidden;
   border: 1px solid var(--filet);
@@ -136,15 +147,18 @@
 :is(.carte, .iti-fiche, .lx-carte-enveloppe) .maplibregl-ctrl-group button:hover {
   background: var(--voile-05);
 }
+/*ms comment : Map library: control icon, inside the card envelope */
 :is(.carte, .iti-fiche, .lx-carte-enveloppe) .maplibregl-ctrl-icon,
 :is(.carte, .iti-fiche, .lx-carte-enveloppe) .maplibregl-ctrl-attrib-button {
   filter: invert(1);
 }
+/*ms comment : Map library: control attribution, inside the card envelope; sets its background */
 :is(.carte, .iti-fiche, .lx-carte-enveloppe) .maplibregl-ctrl-attrib {
   background: color-mix(in oklab, var(--fond) 82%, transparent);
   color: var(--ink-secondary);
   font-size: 0.66rem;
 }
+/*ms comment : Map library: control attribution, variant "compact", inside the card envelope; sets its background */
 :is(.carte, .iti-fiche, .lx-carte-enveloppe) .maplibregl-ctrl-attrib.maplibregl-compact {
   background: var(--fond);
 }
@@ -152,6 +166,7 @@
   border-bottom: 0;
   color: inherit;
 }
+/*ms comment : Map library: cooperative note gesture screen, inside the card envelope; sets its background */
 :is(.carte, .iti-fiche, .lx-carte-enveloppe) .maplibregl-cooperative-gesture-screen {
   background: rgb(0 0 0 / 0.55);
   font-size: 0.95rem;
@@ -159,6 +174,7 @@
 }
 
 /* ═══ LA SALLE CHOISIE ═══ */
+/*ms comment : Venue map: panel; placed over its parent, laid out as a grid */
 .carte-panneau {
   position: absolute;
   bottom: var(--espace-12);
@@ -175,24 +191,28 @@
   background: var(--fond);
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
 }
+/*ms comment : Venue map: panel head; in one row */
 .carte-panneau-tete {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--espace-8);
 }
+/*ms comment : Venue map: panel title; sets its text style */
 .carte-panneau-titre {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 800;
   line-height: 1.25;
 }
+/*ms comment : Venue map: address; sets its text style */
 .carte-adresse {
   margin: 2px 0 0;
   font-size: 0.78rem;
   line-height: 1.4;
   color: var(--ink-secondary);
 }
+/*ms comment : Venue map: close button; laid out as a grid */
 .carte-fermer {
   display: grid;
   flex: none;
@@ -205,6 +225,7 @@
   color: var(--ink-primary);
   cursor: pointer;
 }
+/*ms comment : Venue map: parties; laid out as a grid */
 .carte-soirees {
   display: grid;
   gap: var(--espace-4);
@@ -212,6 +233,7 @@
   padding: 0;
   list-style: none;
 }
+/*ms comment : Venue map: party; laid out as a grid */
 .carte-soiree {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -231,14 +253,17 @@
 .carte-soiree:focus-visible {
   background: var(--voile-05);
 }
+/*ms comment : Venue map: party text; laid out as a grid */
 .carte-soiree-texte {
   display: grid;
   min-width: 0;
 }
+/*ms comment : Venue map: party date and time; sets its text style */
 .carte-soiree-quand {
   font-size: 0.72rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Venue map: party title; text cut when too long */
 .carte-soiree-titre {
   overflow: hidden;
   font-size: 0.88rem;
@@ -246,6 +271,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/*ms comment : Venue map: directions, inside the venue map box; sets its spacing */
 .carte .carte-itineraire {
   justify-self: start;
   padding: 0;
@@ -260,6 +286,7 @@
 }
 
 /* ═══ SOUS LA CARTE ═══ */
+/*ms comment : Venue map: footer; in one row */
 .carte-pied {
   display: flex;
   flex-wrap: wrap;
@@ -271,11 +298,13 @@
 .carte-pied:empty {
   display: none;
 }
+/*ms comment : Venue map: caption; in one row */
 .carte-legende {
   display: inline-flex;
   align-items: center;
   gap: var(--espace-8);
 }
+/*ms comment : Venue map: caption map pin; sets its background */
 .carte-legende-pin {
   width: 10px;
   height: 10px;
@@ -285,6 +314,7 @@
 }
 
 /* ═══ L'ITINERAIRE ═══ Voir Itineraire.tsx. */
+/*ms comment : Directions: you mark; sets its background */
 .iti-vous {
   width: 16px;
   height: 16px;
@@ -293,15 +323,18 @@
   background: var(--ink-primary);
   box-shadow: 0 0 0 7px color-mix(in oklab, var(--ink-primary) 22%, transparent);
 }
+/*ms comment : Directions: outer box; laid out as a grid */
 .iti {
   display: grid;
   gap: var(--espace-8);
 }
+/*ms comment : Directions: modes; in one row */
 .iti-modes {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-4);
 }
+/*ms comment : Directions: mode; in one row */
 .iti-mode {
   display: inline-flex;
   align-items: baseline;
@@ -320,11 +353,13 @@
   border-color: var(--accent);
   background: var(--accent-voile);
 }
+/*ms comment : Directions: mode duration; sets its text style */
 .iti-mode-duree {
   color: var(--ink-secondary);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Directions: summary; sets its text style */
 .iti-resume {
   margin: 0;
   font-size: 0.9rem;
@@ -334,6 +369,7 @@
   color: var(--ink-primary);
   font-size: 1.05rem;
 }
+/*ms comment : Directions: note; sets its text style */
 .iti-note,
 .iti-confidentialite {
   margin: 0;
@@ -346,6 +382,7 @@
 .iti-confidentialite {
   font-size: 0.7rem;
 }
+/*ms comment : Directions: steps, its clickable summary; sets its text style */
 .iti-etapes summary {
   color: var(--accent);
   font-size: 0.8rem;
@@ -365,6 +402,7 @@
   justify-content: space-between;
   gap: var(--espace-12);
 }
+/*ms comment : Directions: step distance; sets its text style */
 .iti-etape-distance {
   flex: none;
   color: var(--ink-secondary);
@@ -375,12 +413,14 @@
   gap: var(--espace-12);
   margin: var(--espace-12) 0;
 }
+/*ms comment : Directions: sheet card; sets its size */
 .iti-fiche-carte {
   height: clamp(16rem, 42dvh, 24rem);
   border: 1px solid var(--filet);
   border-radius: var(--rayon-carte);
   overflow: hidden;
 }
+/*ms comment : Venue map: panel back link; sets its background */
 .carte-panneau-retour {
   justify-self: start;
   padding: 0;

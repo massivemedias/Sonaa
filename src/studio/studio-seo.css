@@ -1,6 +1,7 @@
 /* PAGES SEO DE SONAA STUDIO : guides, familles et fiches plugins (ADR-146).
  * Zero crochet, zero carte arrondie, filets horizontaux et cibles >= 44 px. */
 
+/*ms comment : Studio page: search-engine text head frame; sets its size */
 .stu-seo-tete-cadre {
   box-sizing: border-box;
   max-width: var(--largeur-page);
@@ -9,10 +10,13 @@
   padding-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px) + var(--espace-24));
 }
 
+/*ms comment : Page header: poster, inside the search-engine text head frame */
 .stu-seo-tete-cadre .tete-affiche {
+  /*ms comment : space under the poster */
   --sous: var(--espace-24);
 }
 
+/*ms comment : Studio page: feed; in one row */
 .stu-fil {
   display: flex;
   flex-wrap: wrap;
@@ -32,14 +36,17 @@
   text-underline-offset: 0.2em;
 }
 
+/*ms comment : Studio page: search-engine text action; sets its spacing */
 .stu-seo-action {
   margin-top: var(--espace-24);
 }
 
+/*ms comment : Studio page: search-engine text body; sets its spacing */
 .stu-seo-corps {
   padding-top: var(--espace-24);
 }
 
+/*ms comment : Studio page: search-engine text sections; laid out as a grid */
 .stu-seo-sections {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -47,6 +54,7 @@
   padding-top: var(--espace-16);
 }
 
+/*ms comment : Studio page: search-engine text section; sets its spacing */
 .stu-seo-section {
   padding-top: var(--espace-16);
   border-top: 1px solid var(--filet-fort);
@@ -66,6 +74,7 @@
   line-height: 1.55;
 }
 
+/*ms comment : Studio page: search-engine text subline title; sets its text style */
 .stu-seo-sous-titre {
   margin: clamp(48px, 7.2vh, 84px) 0 var(--espace-24);
   color: var(--accent);
@@ -73,16 +82,19 @@
   line-height: 1;
 }
 
+/*ms comment : Studio page: search-engine text plugins grid; laid out as a grid */
 .stu-seo-plugins-grille {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--espace-32);
 }
 
+/*ms comment : Studio page: search-engine text card plugin; sets its spacing */
 .stu-seo-carte-plugin {
   margin: 0;
 }
 
+/*ms comment : Studio page: search-engine text image link; scrolls sideways */
 .stu-seo-img-lien {
   display: block;
   overflow-x: auto;
@@ -97,6 +109,7 @@
   max-width: 100%;
 }
 
+/*ms comment : Studio page: single search-engine text screenshot; sets its background */
 .stu-seo-capture-seule {
   margin: 0;
   padding: var(--espace-24);
@@ -111,6 +124,7 @@
   margin-inline: auto;
 }
 
+/*ms comment : Studio page: search-engine text guides; laid out as a grid */
 .stu-seo-guides {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -151,6 +165,7 @@
   line-height: 1.45;
 }
 
+/*ms comment : Studio page: strong search-engine text link; in one row */
 .stu-seo-lien-fort {
   display: inline-flex;
   align-items: center;
@@ -164,6 +179,7 @@
   text-decoration: underline;
 }
 
+/*ms comment : Studio page: search-engine text list links; in one row */
 .stu-seo-liste-liens,
 .stu-seo-liens-rangee {
   display: flex;
@@ -187,12 +203,14 @@
   color: var(--accent);
 }
 
+/*ms comment : Studio page: search-engine text family list; sets its spacing */
 .stu-seo-famille-liste {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/*ms comment : Studio page: search-engine text family item; laid out as a grid */
 .stu-seo-famille-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
@@ -202,6 +220,7 @@
   border-top: 1px solid var(--filet-fort);
 }
 
+/*ms comment : Studio page: search-engine text family text, its heading; sets its text style */
 .stu-seo-famille-txt h2 {
   margin: 0 0 var(--espace-8);
   font-size: 1.8rem;
@@ -227,6 +246,7 @@
   line-height: 1.45;
 }
 
+/*ms comment : Studio page: search-engine text see link; in one row */
 .stu-seo-voir {
   display: inline-flex;
   align-items: center;

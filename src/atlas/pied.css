@@ -20,6 +20,7 @@
    banniere, et c'est elle qui donne les 1240 px au contenu pendant que le
    filet va d'un bord a l'autre. */
 
+/*ms comment : Site footer: outer box; sets its spacing */
 .pied {
   margin-top: var(--espace-48);
   /* SUR LE FOND DE LA PAGE, UN FILET AU-DESSUS, ET RIEN D'AUTRE (ADR-125).
@@ -43,6 +44,7 @@
 /* DANS L'ATLAS, LA COLONNE N'EST PAS LA MEME : `.pv-corps` a son propre
    retrait, la gouttiere seule, et la formule ci-dessus y deborderait sur un
    grand ecran. Chaque conteneur lit la grandeur de son propre parent. */
+/*ms comment : Site footer: outer box, inside the body; sets its spacing */
 .pv-corps > .pied {
   margin-left: calc(-1 * var(--marge-page));
   margin-right: calc(-1 * var(--marge-page));
@@ -56,12 +58,14 @@
    d'autant et le bouton « Plus » de la barre du bas sortait de l'ecran (vu
    le 8 novembre 2026). Le retrait interieur, lui, reste celui de la colonne.
    La page de Sonaa Studio (ADR-136) est faite pareil. */
+/*ms comment : Site footer: outer box, inside the venues; sets its spacing */
 .page-lieux > .pied,
 .stu > .pied {
   margin-left: 0;
   margin-right: 0;
 }
 
+/*ms comment : Site footer: line; in one row */
 .pied-ligne {
   display: flex;
   align-items: center;
@@ -72,6 +76,7 @@
   min-height: 56px;
 }
 
+/*ms comment : Site footer: name; sets its text style */
 .pied-nom {
   flex: none;
   color: var(--ink-secondary);
@@ -83,6 +88,7 @@
    Elle etait une pastille de verre sur sa propre ligne. Elle garde son pouls,
    qui est ce qu'on regarde, et perd son cadre : dans une rangee de 56 px, un
    cadre autour de trois mots fait un bouton qui n'en est pas un. */
+/*ms comment : Site footer: presence; in one row */
 .pied-presence {
   display: inline-flex;
   flex-wrap: nowrap;
@@ -101,6 +107,7 @@
   margin-inline: auto;
 }
 
+/*ms comment : Site footer: pulse; sets its background */
 .pied-pouls {
   flex: none;
   /* UN PETIT CARRE PLEIN, SANS LUEUR (ADR-125) : la pastille lumineuse est
@@ -111,6 +118,7 @@
   background: oklch(var(--lt-72) 0.16 145);
 }
 
+/*ms comment : Site footer: cities; sets its text style */
 .pied-villes {
   color: var(--ink-secondary);
 }
@@ -120,6 +128,7 @@
 
 /* LES SEPT LIENS, POUSSES A DROITE par la marge automatique : c'est elle qui
    place la presence au milieu, sans avoir a lui donner une largeur. */
+/*ms comment : Site footer: links; in one row */
 .pied-liens {
   display: flex;
   flex-wrap: wrap;
@@ -143,6 +152,7 @@
 /* Le legal se distingue sans crier : un pixel plus petit. PAS D'OPACITE
    EN PLUS : l'encre secondaire est deja a 65 ou 75 %, et un cran de plus
    tombait sous le AA dans les deux themes (mesure le 28 septembre 2026). */
+/*ms comment : Site footer: link legal; sets its text style */
 .pied-lien-legal {
   font-size: 12px;
 }

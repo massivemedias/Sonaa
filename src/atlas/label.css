@@ -6,9 +6,11 @@
 
 /* LE FOND DE POCHETTES DEBORDE DE LA COLONNE, et c'est voulu ; il ne doit
    pas deborder de l'ecran (defilement horizontal mesure a 390 px). */
+/*ms comment : Label page: page */
 .lb-page {
   overflow-x: clip;
 }
+/*ms comment : Label page: outer box, inside the page; laid out as a grid */
 .lb-page .lb {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -17,6 +19,7 @@
 }
 
 /* ═══ LA TETE ═══ */
+/*ms comment : Label page: head; laid out as a grid */
 .lb-tete {
   display: grid;
   gap: var(--espace-8);
@@ -26,6 +29,7 @@
    navigation precede de sa fleche, en libelle gris. Il etait un surtitre
    orange au-dessus du nom, la forme de gabarit que l'accueil a quittee
    (ADR-112, ADR-125). */
+/*ms comment : Label page: kicker; sets its text style */
 .lb-surtitre {
   margin: 0;
   font-family: var(--police-mono);
@@ -48,6 +52,7 @@
 .lb-surtitre a:hover {
   color: var(--accent);
 }
+/*ms comment : Label page: name; sets its text style */
 .lb-nom {
   margin: 0;
   font-size: var(--titre-page);
@@ -56,6 +61,7 @@
   text-wrap: balance;
   color: var(--encre-vive);
 }
+/*ms comment : Label page: facts; sets its text style */
 .lb-faits {
   margin: 0;
   max-width: 70ch;
@@ -63,6 +69,7 @@
   line-height: 1.5;
   color: var(--ink-secondary);
 }
+/*ms comment : Label page: links; in one row */
 .lb-liens {
   display: flex;
   flex-wrap: wrap;
@@ -93,6 +100,7 @@
 /* LES DEMOS (ADR-134) : deux liens soulignes sous le chapeau de l'annuaire,
    et une phrase sur la fiche d'un label qui ecoute. Du texte, pas des
    boutons : ce sont des portes, pas des actions de la page. */
+/*ms comment : Label page: demos; in one row */
 .lb-demos {
   display: flex;
   flex-wrap: wrap;
@@ -117,6 +125,7 @@
 }
 
 /* ═══ LES COLONNES ═══ */
+/*ms comment : Label page: columns; laid out as a grid */
 .lb-colonnes {
   display: grid;
   /* UNE COLONNE QUI NE S'ELARGIT PAS A SON CONTENU : la rangee defilante
@@ -133,12 +142,14 @@
     align-items: start;
   }
 }
+/*ms comment : Label page: main; laid out as a grid */
 .lb-principal {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espace-32);
   min-width: 0;
 }
+/*ms comment : Label page: title; sets its text style */
 .lb-titre {
   margin: 0 0 var(--espace-12);
   font-size: 0.75rem;
@@ -147,6 +158,7 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : Label page: summary; sets its text style */
 .lb-resume {
   margin: 0;
   max-width: 68ch;
@@ -154,6 +166,7 @@
   line-height: 1.7;
   color: var(--ink-primary);
 }
+/*ms comment : Label page: source; sets its text style */
 .lb-source {
   display: inline-block;
   margin: var(--espace-12) 0 0;
@@ -163,6 +176,7 @@
 a.lb-source {
   text-underline-offset: 3px;
 }
+/*ms comment : Label page: note; sets its text style */
 .lb-note {
   margin: 0;
   font-size: 0.8125rem;
@@ -171,6 +185,7 @@ a.lb-source {
 }
 
 /* SES STYLES : des pastilles vers les fiches de genre. */
+/*ms comment : Label page: styles; in one row */
 .lb-styles {
   list-style: none;
   margin: 0;
@@ -208,6 +223,7 @@ a.lb-source {
   border-bottom-color: var(--accent);
   color: var(--accent);
 }
+/*ms comment : Label page: styles count; sets its text style */
 .lb-styles-n {
   font-size: 0.75rem;
   font-weight: 500;
@@ -216,6 +232,7 @@ a.lb-source {
 
 /* LE STYLE OUVERT : revenir a tous ses morceaux, ou aller a la fiche du
    style. */
+/*ms comment : Label page: style actions; in one row */
 .lb-style-actions {
   display: flex;
   flex-wrap: wrap;
@@ -245,6 +262,7 @@ a.lb-source {
 /* LES MORCEAUX EN RANGEES SUR FILETS (ADR-125), comme les mixtapes : un
    filet au-dessus de chacun, le titre a l'accent au survol et pendant la
    lecture. */
+/*ms comment : Label page: tracks; laid out as a grid */
 .lb-pistes {
   list-style: none;
   margin: 0;
@@ -252,6 +270,7 @@ a.lb-source {
   display: grid;
   border-bottom: 1px solid var(--filet);
 }
+/*ms comment : Label page: track; laid out as a grid */
 .lb-piste {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr) auto;
@@ -260,10 +279,12 @@ a.lb-source {
   padding: var(--espace-8) 0;
   border-top: 1px solid var(--filet);
 }
+/*ms comment : Label page: track title, inside the track; sets its text style */
 .lb-piste:hover .lb-piste-titre,
 .lb-piste[data-active='true'] .lb-piste-titre {
   color: var(--accent);
 }
+/*ms comment : Label page: play button; sets its size */
 .lb-jouer {
   position: relative;
   width: 52px;
@@ -275,12 +296,14 @@ a.lb-source {
   background: var(--voile-08);
   cursor: pointer;
 }
+/*ms comment : Label page: cover; sets its size */
 .lb-pochette {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+/*ms comment : Label page: play button icon; placed over its parent, laid out as a grid */
 .lb-jouer-icone {
   position: absolute;
   inset: 0;
@@ -300,11 +323,13 @@ a.lb-source {
 .lb-piste[data-active='true'] .lb-jouer-icone {
   opacity: 1;
 }
+/*ms comment : Label page: track text; laid out as a grid */
 .lb-piste-texte {
   display: grid;
   gap: 2px;
   min-width: 0;
 }
+/*ms comment : Label page: track title; text cut when too long */
 .lb-piste-titre,
 .lb-piste-artiste {
   overflow: hidden;
@@ -319,6 +344,7 @@ a.lb-source {
   font-size: 0.8125rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Label page: track style; sets its text style */
 .lb-piste-style {
   font-size: 0.75rem;
   font-weight: 600;
@@ -331,9 +357,11 @@ a.lb-source {
    le plus possede au moins possede. */
 /* LA COLONNE DES DISQUES LES PLUS CONNUS, SUR LE FOND (ADR-125) : elle
    etait une boite de verre etiree sur toute la hauteur de la page. */
+/*ms comment : Label page: releases block; sets its place */
 .lb-sorties-bloc {
   align-self: start;
 }
+/*ms comment : Label page: releases; laid out as a grid */
 .lb-sorties {
   list-style: none;
   margin: 0 0 var(--espace-12);
@@ -342,12 +370,14 @@ a.lb-source {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--espace-16) var(--espace-12);
 }
+/*ms comment : Label page: release, its links; laid out as a grid */
 .lb-sortie a {
   display: grid;
   gap: 2px;
   color: inherit;
   text-decoration: none;
 }
+/*ms comment : Label page: release, its image; sets its size */
 .lb-sortie img,
 .lb-sortie-vide {
   display: block;
@@ -362,12 +392,14 @@ a.lb-source {
 .lb-sortie a:hover img {
   transform: scale(1.03);
 }
+/*ms comment : Label page: release title; sets its text style */
 .lb-sortie-titre {
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.3;
   color: var(--ink-primary);
 }
+/*ms comment : Label page: release artist; sets its text style */
 .lb-sortie-artiste,
 .lb-sortie-compte {
   font-size: 0.75rem;
@@ -385,6 +417,7 @@ a.lb-source {
 /* ═══ LES DERNIERES SORTIES ═══ Cinq pochettes sur une ligne, qui
    defilent au doigt sur telephone. Les images de Discogs font 150 px : on
    ne les montre pas plus grandes. */
+/*ms comment : Label page: recent; laid out as a grid */
 .lb-recentes {
   list-style: none;
   margin: 0 0 var(--espace-8);
@@ -393,6 +426,7 @@ a.lb-source {
   grid-template-columns: repeat(5, minmax(0, 150px));
   gap: var(--espace-16);
 }
+/*ms comment : Label page: recent, its links; laid out as a grid */
 .lb-recente a {
   display: grid;
   gap: 2px;
@@ -413,12 +447,14 @@ a.lb-source {
 .lb-recente a:hover img {
   transform: scale(1.03);
 }
+/*ms comment : Label page: recent title; sets its text style */
 .lb-recente-titre {
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.3;
   color: var(--ink-primary);
 }
+/*ms comment : Label page: recent artist; sets its text style */
 .lb-recente-artiste,
 .lb-recente-annee {
   font-size: 0.75rem;
@@ -427,12 +463,14 @@ a.lb-source {
 .lb-recente-annee {
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Label page: recent label; sets its text style */
 .lb-recente-label {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent);
 }
 /* SUR LA GALERIE, la rangee prend toute la largeur. */
+/*ms comment : Label grid: recent; sets its place */
 .lbg-recentes {
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
 }
@@ -452,6 +490,7 @@ a.lb-source {
 
 /* ═══ DANS LES NEWS ═══ Les articles qui nomment le label, du plus recent
    au plus ancien ; ils s'ouvrent chez le magazine. */
+/*ms comment : Label page: news; laid out as a grid */
 .lb-news {
   list-style: none;
   margin: 0;
@@ -469,6 +508,7 @@ a.lb-source {
   color: inherit;
   text-decoration: none;
 }
+/*ms comment : Label page: news title, inside the news; sets its text style */
 .lb-news a:hover .lb-news-titre {
   color: var(--accent);
 }
@@ -479,6 +519,7 @@ a.lb-source {
   object-fit: cover;
   border-radius: var(--rayon-carte);
 }
+/*ms comment : Label page: news text; laid out as a grid */
 .lb-news-texte {
   display: grid;
   gap: 2px;
@@ -489,6 +530,7 @@ a.lb-source {
   line-height: 1.3;
   color: var(--ink-primary);
 }
+/*ms comment : Label page: news source; sets its text style */
 .lb-news-source {
   font-size: 0.75rem;
   color: var(--ink-secondary);
@@ -519,6 +561,7 @@ a.lb-source {
    sont noirs sur fond transparent. Le monogramme, a defaut, porte une teinte
    tiree du nom du label. */
 /* ═══ LA TETE D'UNE FICHE : le logo a gauche, le fond de pochettes ═══ */
+/*ms comment : Label page: head sheet; in one row */
 .lb-tete-fiche {
   position: relative;
   isolation: isolate;
@@ -528,6 +571,7 @@ a.lb-source {
   padding: var(--espace-32) 0;
   overflow: hidden;
 }
+/*ms comment : Label page: head text; laid out as a grid */
 .lb-tete-texte {
   display: grid;
   gap: var(--espace-8);
@@ -537,6 +581,7 @@ a.lb-source {
    Ils etaient floutes en une lueur de couleur derriere le nom. Ils restent
    reconnaissables, comme sur la page d'un style : la bande deborde sous le
    texte, ou le voile noir la fait disparaitre. */
+/*ms comment : Label page: background; placed over its parent, in one row */
 .lb-fond {
   position: absolute;
   inset: 0 0 0 auto;
@@ -560,6 +605,7 @@ a.lb-source {
   aspect-ratio: 1;
   object-fit: cover;
 }
+/*ms comment : Label page: credit logo; sets its text style */
 .lb-credit-logo {
   font-size: 0.6875rem;
   color: var(--ink-secondary);
@@ -578,9 +624,11 @@ a.lb-source {
 }
 
 /* ═══ LA GALERIE ═══ */
+/*ms comment : Label grid: head; sets its spacing */
 .lbg-tete {
   gap: var(--espace-12);
 }
+/*ms comment : Label grid: tools; in one row */
 .lbg-outils {
   display: flex;
   flex-wrap: wrap;
@@ -591,6 +639,7 @@ a.lb-source {
 /* L'INTERTITRE DE L'INDEX DES LABELS, comme ceux des autres pages : capitales
    d'affiche sous un filet (ADR-125). Sur la fiche d'un label, le petit
    libelle reste. */
+/*ms comment : Label page: title, inside the section; sets its spacing */
 .lbg .lbg-section > .lb-titre {
   margin: 0 0 var(--espace-24);
   padding-top: var(--espace-24);
@@ -605,6 +654,7 @@ a.lb-source {
 }
 /* DES CHAMPS A SIMPLE TRAIT ET DES MOTS SOULIGNES, comme les outils de
    l'Atlas (ADR-121, ADR-125). Ils etaient quatre boites cote a cote. */
+/*ms comment : Label grid: search box; sets its size */
 .lbg-chercher,
 .lbg-pays {
   box-sizing: border-box;
@@ -625,6 +675,7 @@ a.lb-source {
 .lbg-pays:focus {
   border-bottom-color: var(--accent);
 }
+/*ms comment : Label grid: Quebec badge; sets its size */
 .lbg-qc {
   box-sizing: border-box;
   min-height: 44px;
@@ -669,6 +720,7 @@ a.lb-source {
   background-repeat: no-repeat;
   cursor: pointer;
 }
+/*ms comment : Label grid: sort; in one row */
 .lbg-tri {
   display: inline-flex;
   gap: var(--espace-24);
@@ -703,6 +755,7 @@ a.lb-source {
 .lbg-section + .lbg-section {
   margin-top: var(--espace-16);
 }
+/*ms comment : Label grid: grid; laid out as a grid */
 .lbg-grille {
   list-style: none;
   margin: 0;
@@ -711,16 +764,19 @@ a.lb-source {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: var(--espace-24) var(--espace-16);
 }
+/*ms comment : Label grid: featured grid; sets its spacing */
 .lbg-grille-une {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: var(--espace-24);
 }
+/*ms comment : Label grid: card, its links; laid out as a grid */
 .lbg-carte a {
   display: grid;
   gap: 2px;
   color: inherit;
   text-decoration: none;
 }
+/*ms comment : Label page: logo, inside the card; sets its spacing */
 .lbg-carte .lb-logo {
   margin-bottom: var(--espace-8);
   transition: transform 260ms var(--motion-ease), box-shadow 260ms ease;
@@ -735,19 +791,23 @@ a.lb-source {
 .lbg-carte a:focus-visible {
   outline: none;
 }
+/*ms comment : Label grid: name; sets its text style */
 .lbg-nom {
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--ink-primary);
 }
+/*ms comment : Label grid: name, inside the featured card; sets its text style */
 .lbg-carte-une .lbg-nom {
   font-size: 1.125rem;
 }
+/*ms comment : Label grid: facts; sets its text style */
 .lbg-faits {
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Label grid: count; sets its text style */
 .lbg-compte {
   font-size: 0.75rem;
   color: var(--accent);
@@ -795,11 +855,13 @@ a.lb-source {
 }
 
 /* ═══ LA CARTE MONDIALE DES MAISONS MERES (ADR-125) ═══ */
+/*ms comment : Label map: block; laid out as a grid */
 .lbc-bloc {
   display: grid;
   gap: var(--espace-12);
   scroll-margin-top: 72px;
 }
+/*ms comment : Label map: header; in one row */
 .lbc-entete {
   display: flex;
   flex-wrap: wrap;
@@ -807,6 +869,7 @@ a.lb-source {
   justify-content: space-between;
   gap: var(--espace-12) var(--espace-24);
 }
+/*ms comment : Label map: titles; laid out as a grid */
 .lbc-titres {
   display: grid;
   gap: var(--espace-4);
@@ -815,11 +878,13 @@ a.lb-source {
 .lbc-titres .lb-titre {
   margin: 0;
 }
+/*ms comment : Label map: zones; in one row */
 .lbc-zones {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--espace-20, 20px);
 }
+/*ms comment : Label map: zone; sets its size */
 .lbc-zone {
   min-height: 44px;
   min-width: 44px;
@@ -848,6 +913,7 @@ a.lb-source {
    l'index passe sous la carte. Une ville ouverte remplace les deux par sa
    liste. Aucune boite : des filets entre les rangees, et rien colle au bord
    gauche (DESIGN.md, section 10). */
+/*ms comment : Label map: body; laid out as a grid */
 .lbc-corps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -857,11 +923,13 @@ a.lb-source {
 .lbc-corps[hidden] {
   display: none;
 }
+/*ms comment : Label map: frame; sets its background */
 .lbc-cadre {
   width: 100%;
   height: 480px;
   background: #121212;
 }
+/*ms comment : Label map: panel; scrolls */
 .lbc-panneau {
   position: relative;
   box-sizing: border-box;
@@ -886,6 +954,7 @@ a.lb-source {
 }
 
 /* L'index des villes : le nom, le pays dessous, le nombre de labels a droite. */
+/*ms comment : Label map: index title; sets its text style */
 .lbc-index-titre {
   margin: 0 0 var(--espace-8);
   font-family: var(--police-mono);
@@ -895,10 +964,12 @@ a.lb-source {
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : Label map: index title, inside the cities; sets its spacing */
 .lbc-villes + .lbc-index-titre,
 .lbc-tout + .lbc-index-titre {
   margin-top: var(--espace-24);
 }
+/*ms comment : Label map: cities; sets its spacing */
 .lbc-villes,
 .lbc-labels {
   list-style: none;
@@ -906,6 +977,7 @@ a.lb-source {
   padding: 0;
   border-top: 1px solid var(--filet-fort);
 }
+/*ms comment : Label map: city; laid out as a grid */
 .lbc-ville {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -927,6 +999,7 @@ a.lb-source {
   text-align: left;
   cursor: pointer;
 }
+/*ms comment : Label map: city name; sets its text style */
 .lbc-ville-nom {
   grid-area: nom;
   font-size: 0.9375rem;
@@ -934,11 +1007,13 @@ a.lb-source {
   color: var(--ink-primary);
   transition: color 160ms ease;
 }
+/*ms comment : Label map: city country; sets its text style */
 .lbc-ville-pays {
   grid-area: pays;
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Label map: city count; sets its text style */
 .lbc-ville-n {
   grid-area: n;
   font-family: var(--police-mono);
@@ -955,6 +1030,7 @@ a.lb-source {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+/*ms comment : Label map: everything; sets its size */
 .lbc-tout,
 .lbc-retour {
   min-height: 44px;
@@ -991,6 +1067,7 @@ a.lb-source {
 
 /* LA LISTE D'UNE VILLE, a la place de la carte : son nom en capitales
    d'affiche, puis ses labels en colonnes, du plus connu au moins connu. */
+/*ms comment : Label map: list; sets its spacing */
 .lbc-liste {
   padding: var(--espace-8) 0 var(--espace-24);
   border-top: 1px solid var(--filet-fort);
@@ -1003,6 +1080,7 @@ a.lb-source {
 .lbc-labels li {
   scroll-margin-top: 96px;
 }
+/*ms comment : Label map: venue name; sets its text style */
 .lbc-lieu-nom {
   margin: var(--espace-8) 0 0;
   font-family: var(--police-titre);
@@ -1015,6 +1093,7 @@ a.lb-source {
   color: var(--encre-vive);
   overflow-wrap: anywhere;
 }
+/*ms comment : Label map: venue facts; sets its text style */
 .lbc-lieu-faits {
   margin: var(--espace-8) 0 var(--espace-16);
   font-size: 0.8125rem;
@@ -1038,9 +1117,11 @@ a.lb-source {
   grid-area: logo;
   width: 40px;
 }
+/*ms comment : Label page: logo monogram, inside the labels; sets its text style */
 .lbc-labels .lb-logo-monogramme {
   font-size: 0.75rem;
 }
+/*ms comment : Label map: label name; sets its text style */
 .lbc-label-nom {
   grid-area: nom;
   align-self: end;
@@ -1051,6 +1132,7 @@ a.lb-source {
   overflow-wrap: anywhere;
   transition: color 160ms ease;
 }
+/*ms comment : Label map: label facts; sets its text style */
 .lbc-label-faits {
   grid-area: faits;
   align-self: start;

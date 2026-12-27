@@ -12,11 +12,14 @@
  * Les navigateurs qui ne le connaissent pas gardent la page immobile, et
  * quiconque demande moins de mouvement ne voit rien bouger. */
 
+/*ms comment : Home page: outer box */
 .ac {
   /* LES DEUX GRANDEURS DE L'ACCUEIL, nommees une fois : la taille des
      grands titres de section, et le souffle vertical entre les blocs. */
   /* en condensee depuis ADR-117 : plus haute pour la meme largeur */
+  /*ms comment : biggest title size of the home page, grows with the window */
   --ac-grand-titre: clamp(2.9rem, 7.8vw, 7.2rem);
+  /*ms comment : vertical space between two sections of the home page */
   --ac-souffle: clamp(64px, 12.5vh, 132px);
   min-height: 100vh;
   overflow-x: clip;
@@ -24,6 +27,7 @@
 }
 
 /* ═══ L'OUVERTURE ═══ */
+/*ms comment : Home page: hero; laid out as a grid */
 .ac-hero {
   position: relative;
   min-height: 100svh;
@@ -38,6 +42,7 @@
   isolation: isolate;
 }
 
+/*ms comment : Home page: hero text; in one row */
 .ac-hero-texte {
   width: 100%;
   max-width: calc(var(--largeur-page) - 2 * var(--marge-page));
@@ -46,6 +51,7 @@
   align-items: flex-start;
   text-align: left;
 }
+/*ms comment : Home page: gesture hint; in one row */
 .ac-geste {
   display: inline-flex;
   align-items: center;
@@ -63,6 +69,7 @@
 .ac-geste:hover {
   border-color: var(--accent);
 }
+/*ms comment : Home page: full gesture hint; sets its background */
 .ac-geste-plein {
   border-color: transparent;
   background: var(--accent);
@@ -74,6 +81,7 @@
 /* LES CINQ PORTES : une rangee de cartes de verre sous le titre, chacune
    avec son icone, son nom et ce qu'il y a derriere. Elles entrent l'une
    apres l'autre. */
+/*ms comment : Home page: doors; sets its size */
 .ac-portes {
   list-style: none;
   width: 100%;
@@ -108,6 +116,7 @@
 .ac-portes > li:first-child {
   grid-column: span 2;
 }
+/*ms comment : Home page: door link; stacked in a column */
 .ac-porte-lien {
   display: flex;
   flex-direction: column;
@@ -132,6 +141,7 @@
 .ac-porte-lien:hover {
   background: var(--voile-04);
 }
+/*ms comment : Home page: door name */
 .ac-porte-nom {
   /* « Calendrier », dix lettres, touchait le filet de la case voisine en
      francais (ADR-125). MESURE : ce mot occupe 5,3 fois son corps dans la
@@ -143,9 +153,11 @@
   transition: color 160ms ease;
 }
 /* le logo de Sonaa Studio deborde de sa ligne sans l'agrandir ni la decaler */
+/*ms comment : Studio name: outer box, inside the door name; sets its text style */
 .ac-porte-nom .nst {
   line-height: 1;
 }
+/*ms comment : Studio name: logo, inside the door name; sets its spacing */
 .ac-porte-nom .nst-logo {
   margin-block: calc(var(--nst-h) * -0.69) calc(var(--nst-h) * -0.31);
   vertical-align: 0;
@@ -154,12 +166,14 @@
 .ac-porte-lien:focus-visible .ac-porte-nom {
   color: var(--accent);
 }
+/*ms comment : Home page: door detail; sets its text style */
 .ac-porte-detail {
   font-size: 0.68rem;
   line-height: 1.5;
   color: var(--ink-secondary);
 }
 
+/*ms comment : Movement: fades in while rising */
 @keyframes ac-fondu {
   from {
     opacity: 0;
@@ -172,11 +186,13 @@
 }
 
 /* ═══ LES SECTIONS ═══ */
+/*ms comment : Home page: section; sets its size */
 .ac-section {
   max-width: var(--largeur-page);
   margin: 0 auto;
   padding: clamp(64px, 11vh, 120px) var(--marge-page) 0;
 }
+/*ms comment : Home page: section head; laid out as a grid */
 .ac-section-tete {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -188,6 +204,7 @@
   border-top: 1px solid var(--filet-fort);
 }
 /* LE NUMERO DE SECTION, 01 a 05, en mono et en orange. */
+/*ms comment : Home page: section words (drawn just before it) */
 .ac-section-mots::before {
   counter-increment: ac-rang;
   content: counter(ac-rang, decimal-leading-zero) ' /';
@@ -198,6 +215,7 @@
   letter-spacing: var(--chasse-mono);
   color: var(--accent);
 }
+/*ms comment : Home page: section title; sets its text style */
 .ac-section-titre {
   margin: 0;
   font-size: var(--ac-grand-titre);
@@ -205,6 +223,7 @@
   line-height: 0.86;
   color: var(--encre-vive);
 }
+/*ms comment : Home page: section subline; sets its text style */
 .ac-section-sous {
   max-width: 42rem;
   margin: var(--espace-16) 0 0;
@@ -212,6 +231,7 @@
   line-height: 1.55;
   color: var(--ink-secondary);
 }
+/*ms comment : Home page: door; in one row */
 .ac-porte {
   display: inline-flex;
   align-items: center;
@@ -229,6 +249,7 @@
 
 /* LE CADRE : une image plus haute que sa fenetre, qui y glisse au
    defilement (voir plus bas). */
+/*ms comment : Home page: frame; sets its spacing */
 .ac-cadre {
   display: block;
   overflow: hidden;
@@ -236,6 +257,7 @@
   margin-bottom: var(--espace-8);
   background: var(--voile-08);
 }
+/*ms comment : Home page: frame, its image; sets its size */
 .ac-cadre > img,
 .ac-cadre > .cal-gen {
   display: block;
@@ -259,6 +281,7 @@ a:hover > .ac-cadre > .cal-gen {
 }
 
 /* LES RANGEES DEFILENT AU DOIGT ET A LA ROULETTE, sans barre visible. */
+/*ms comment : Home page: row; laid out as a grid */
 .ac-rangee {
   list-style: none;
   margin: 0;
@@ -278,9 +301,11 @@ a:hover > .ac-cadre > .cal-gen {
 }
 
 /* Les soirees */
+/*ms comment : Home page: parties; sets its place */
 .ac-soirees {
   grid-auto-columns: minmax(200px, 232px);
 }
+/*ms comment : Home page: party, its links; laid out as a grid */
 .ac-soiree a {
   display: grid;
   gap: 4px;
@@ -290,6 +315,7 @@ a:hover > .ac-cadre > .cal-gen {
 .ac-soiree .ac-cadre {
   aspect-ratio: 4 / 5;
 }
+/*ms comment : Home page: party date and time; in one row */
 .ac-soiree-quand {
   display: flex;
   flex-wrap: wrap;
@@ -299,6 +325,7 @@ a:hover > .ac-cadre > .cal-gen {
 /* LA DATE D'ABORD, l'heure ensuite (Mika, le 16 novembre 2026 : « c'est
    l'heure qui est plus visible que la date, ca devrait etre le contraire »).
    Le jour en grand, dans la condensee des titres, en ambre. */
+/*ms comment : Home page: party day, inside the party date and time; sets its text style */
 .ac-soiree-quand .ac-soiree-jour {
   font-family: var(--police-titre);
   font-size: 1.4rem;
@@ -310,6 +337,7 @@ a:hover > .ac-cadre > .cal-gen {
   white-space: nowrap;
 }
 /* L'heure a cote, en petit, dans la mono, jamais coupee. */
+/*ms comment : Home page: party time, inside the party date and time; sets its text style */
 .ac-soiree-quand .ac-soiree-heure {
   font-family: var(--police-mono);
   font-size: 0.8rem;
@@ -318,6 +346,7 @@ a:hover > .ac-cadre > .cal-gen {
   color: var(--ink-primary);
   white-space: nowrap;
 }
+/*ms comment : Home page: party title; sets its text style */
 .ac-soiree-titre {
   font-weight: 700;
   line-height: 1.25;
@@ -327,15 +356,18 @@ a:hover > .ac-cadre > .cal-gen {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+/*ms comment : Home page: party venue; sets its text style */
 .ac-soiree-lieu {
   font-size: 0.85rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Home page: ghost; sets its background */
 .ac-fantome {
   aspect-ratio: 4 / 5;
   border-radius: var(--rayon-affiche);
   background: var(--voile-05);
 }
+/*ms comment : Home page: empty; sets its spacing */
 .ac-vide {
   margin: 0;
 }
@@ -343,6 +375,7 @@ a:hover > .ac-cadre > .cal-gen {
 /* ═══ LE DEFILE DES STYLES ═══ Trois rangs de noms qui passent en sens
    contraires, pleine largeur, fondus sur les bords. Le rang du milieu est en
    contour. Voir DefileDesStyles.tsx. */
+/*ms comment : Home page: scroller; laid out as a grid */
 .ac-defile {
   display: grid;
   gap: var(--espace-8);
@@ -350,19 +383,23 @@ a:hover > .ac-cadre > .cal-gen {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
+/*ms comment : Home page: scroller track; in one row, animated */
 .ac-defile-piste {
   display: flex;
   width: max-content;
   animation: ac-defile var(--d) linear infinite;
 }
+/*ms comment : Home page: scroller track, inside the scroller row; animated */
 .ac-defile-rang:hover .ac-defile-piste {
   animation-play-state: paused;
 }
+/*ms comment : Movement: makes the strip scroll without end */
 @keyframes ac-defile {
   to {
     transform: translateX(-50%);
   }
 }
+/*ms comment : Home page: scroller name; in one row */
 .ac-defile-nom {
   display: inline-flex;
   align-items: center;
@@ -385,6 +422,7 @@ a:hover > .ac-cadre > .cal-gen {
   height: 0.18em;
   background: oklch(0.72 var(--chroma-vive) var(--teinte));
 }
+/*ms comment : Home page: scroller name, inside the scroller row second; sets its text style */
 .ac-defile-rang-2 .ac-defile-nom {
   color: transparent;
   -webkit-text-stroke: 1px var(--encre-douce);
@@ -396,6 +434,7 @@ a:hover > .ac-cadre > .cal-gen {
 
 /* Les familles, chacune sur la pochette de son genre majeur, sa teinte en
    barre d'en tete et en reflet dans le voile. */
+/*ms comment : Home page: families; laid out as a grid */
 .ac-familles {
   list-style: none;
   margin: 0;
@@ -404,6 +443,7 @@ a:hover > .ac-cadre > .cal-gen {
   grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
   gap: var(--espace-12);
 }
+/*ms comment : Home page: family; in one row */
 .ac-famille {
   position: relative;
   isolation: isolate;
@@ -420,6 +460,7 @@ a:hover > .ac-cadre > .cal-gen {
   color: var(--encre-vive);
   text-decoration: none;
 }
+/*ms comment : Home page: family image; placed over its parent */
 .ac-famille-image {
   position: absolute;
   inset: -7% 0 auto;
@@ -438,6 +479,7 @@ a:hover > .ac-cadre > .cal-gen {
      la couleur de la famille passe dans le carre devant le compte. */
   background: linear-gradient(to top, rgb(var(--noir) / 0.94) 0%, rgb(var(--noir) / 0.42) 58%, rgb(var(--noir) / 0.1) 100%);
 }
+/*ms comment : Home page: family count (drawn just before it); sets its size */
 .ac-famille-n::before {
   content: '';
   display: inline-block;
@@ -450,6 +492,7 @@ a:hover > .ac-cadre > .cal-gen {
 .ac-famille:hover .ac-famille-image {
   scale: 1.07;
 }
+/*ms comment : Home page: family name */
 .ac-famille-nom {
   /* LE NOM TIENT SUR SA TUILE (ADR-125) : « Downtempo » et « Industrial »
      depassaient d'une tuile de 176 px et etaient coupes au bord. Le corps
@@ -467,9 +510,11 @@ a:hover > .ac-cadre > .cal-gen {
 }
 
 /* Les sorties des labels */
+/*ms comment : Home page: releases; sets its place */
 .ac-sorties {
   grid-auto-columns: 150px;
 }
+/*ms comment : Home page: release, its links; laid out as a grid */
 .ac-sortie a,
 .ac-mixtape a {
   display: grid;
@@ -477,6 +522,7 @@ a:hover > .ac-cadre > .cal-gen {
   color: inherit;
   text-decoration: none;
 }
+/*ms comment : Home page: release, its image; sets its size */
 .ac-sortie img,
 .ac-sortie-vide,
 .ac-mixtape img {
@@ -493,6 +539,7 @@ a:hover > .ac-cadre > .cal-gen {
 .ac-mixtape a:hover img {
   scale: 1.04;
 }
+/*ms comment : Home page: release title; sets its text style */
 .ac-sortie-titre,
 .ac-mixtape-titre {
   font-size: 0.9rem;
@@ -500,11 +547,13 @@ a:hover > .ac-cadre > .cal-gen {
   line-height: 1.25;
   color: var(--ink-primary);
 }
+/*ms comment : Home page: release artist; sets its text style */
 .ac-sortie-artiste,
 .ac-mixtape-artiste {
   font-size: 0.8rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Home page: release label; sets its text style */
 .ac-sortie-label {
   font-size: 0.72rem;
   font-weight: 600;
@@ -512,6 +561,7 @@ a:hover > .ac-cadre > .cal-gen {
 }
 
 /* Les news, en une de magazine : la premiere en grand, les autres autour. */
+/*ms comment : Home page: news; laid out as a grid */
 .ac-news {
   list-style: none;
   margin: 0;
@@ -520,10 +570,12 @@ a:hover > .ac-cadre > .cal-gen {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--espace-24) var(--espace-16);
 }
+/*ms comment : Home page: featured article; sets its place */
 .ac-article-une {
   grid-column: span 2;
   grid-row: span 2;
 }
+/*ms comment : Home page: article, its links; laid out as a grid */
 .ac-article a {
   display: grid;
   gap: var(--espace-4);
@@ -533,6 +585,7 @@ a:hover > .ac-cadre > .cal-gen {
 .ac-article .ac-cadre {
   aspect-ratio: 16 / 10;
 }
+/*ms comment : Home page: article source; sets its text style */
 .ac-article-source {
   font-size: 0.72rem;
   font-weight: 700;
@@ -540,6 +593,7 @@ a:hover > .ac-cadre > .cal-gen {
   text-transform: uppercase;
   color: var(--accent);
 }
+/*ms comment : Home page: article title; sets its text style */
 .ac-article-titre {
   font-size: 1rem;
   font-weight: 700;
@@ -552,6 +606,7 @@ a:hover > .ac-cadre > .cal-gen {
 }
 
 /* Les mixtapes */
+/*ms comment : Home page: mixtapes; laid out as a grid */
 .ac-mixtapes {
   list-style: none;
   margin: 0;
@@ -583,6 +638,7 @@ a:hover > .ac-cadre > .cal-gen {
    la page, qui n'a pas le retrait des pages document : ses marges
    negatives (voir pied.css) n'ont rien a compenser ici, son retrait
    interieur suffit a l'aligner sur la colonne. */
+/*ms comment : Site footer: outer box, inside the home page box; sets its spacing */
 .ac > .pied {
   margin: clamp(56px, 10vh, 112px) 0 0;
 }
@@ -650,6 +706,7 @@ a:hover > .ac-cadre > .cal-gen {
 
 /* ═══ LE PARALLAXE ═══ */
 @media (prefers-reduced-motion: no-preference) {
+  /*ms comment : Only for browsers with scroll-driven animation */
   @supports (animation-timeline: scroll()) {
     /* Les colonnes du mur montent a des vitesses differentes pendant que
        l'ouverture sort de l'ecran, et le mur s'approche. */
@@ -659,6 +716,7 @@ a:hover > .ac-cadre > .cal-gen {
       animation-timeline: scroll(root);
       animation-range: 0 75vh;
     }
+    /*ms comment : Movement: the hero text rises and fades while scrolling */
     @keyframes ac-px-texte {
       to {
         translate: 0 -14vh;
@@ -671,6 +729,7 @@ a:hover > .ac-cadre > .cal-gen {
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
     }
+    /*ms comment : Movement: a title slides in from the left while scrolling */
     @keyframes ac-px-titre {
       from {
         translate: -5vw 0;
@@ -689,6 +748,7 @@ a:hover > .ac-cadre > .cal-gen {
       animation: ac-px-cadre linear both;
       animation-timeline: view();
     }
+    /*ms comment : Movement: the picture moves slower than its frame */
     @keyframes ac-px-cadre {
       from {
         translate: 0 -6%;
@@ -706,6 +766,7 @@ a:hover > .ac-cadre > .cal-gen {
     .ac-defile-rang-2 {
       animation-name: ac-px-rang-inverse;
     }
+    /*ms comment : Movement: a row slides in from the right */
     @keyframes ac-px-rang {
       from {
         translate: 7vw 0;
@@ -714,6 +775,7 @@ a:hover > .ac-cadre > .cal-gen {
         translate: -7vw 0;
       }
     }
+    /*ms comment : Movement: a row slides in from the left */
     @keyframes ac-px-rang-inverse {
       from {
         translate: -7vw 0;

@@ -5,10 +5,13 @@
    la seule chose fixee en bas depuis que la barre d'onglets est retiree
    (9 novembre 2026, ADR-116). Sa matiere, son filet et son ombre vers le
    haut viennent de design/verre.css. */
+/*ms comment : The whole page: font, colour and background */
 body {
+  /*ms comment : height taken by the mini player, 0 when it is closed */
   --mini-h: 0px;
   padding-bottom: var(--mini-h);
 }
+/*ms comment : State class: the page or part is in the "mini player" state */
 body.avec-mini-lecteur {
   --mini-h: 64px;
 }
@@ -16,9 +19,11 @@ body.avec-mini-lecteur {
    retrait de `body` ne l'atteint pas. Selecteur qualifie par `body` :
    parcourir.css arrive avec la vue, apres cette feuille, et a poids egal
    c'est lui qui gagnerait. */
+/*ms comment : Browse page: body; sets its spacing */
 body .pv-corps {
   padding-bottom: calc(var(--espace-24) + var(--mini-h));
 }
+/*ms comment : Mini player: outer box; fixed on the screen, in one row */
 .mini {
   position: fixed;
   left: 0;
@@ -37,6 +42,7 @@ body .pv-corps {
 
 /* Le filet de progression court sur le bord haut : il se lit sans prendre
    de place, comme celui de SoundCloud. */
+/*ms comment : Mini player: rule; placed over its parent */
 .mini-filet {
   position: absolute;
   top: -1px;
@@ -59,6 +65,7 @@ body .pv-corps {
   top: -11px;
   bottom: -11px;
 }
+/*ms comment : Mini player: rule fact; placed over its parent */
 .mini-filet-fait {
   position: absolute;
   left: 0;
@@ -69,6 +76,7 @@ body .pv-corps {
 }
 /* La poignee : cachee au repos, elle nait au survol, au focus et pendant
    qu'on tire. C'est elle qui dit le focus du clavier, sans contour. */
+/*ms comment : Mini player: rule handle; placed over its parent */
 .mini-filet-poignee {
   position: absolute;
   top: 50%;
@@ -113,6 +121,7 @@ body .pv-corps {
   }
 }
 
+/*ms comment : Mini player: cover; sets its size */
 .mini-pochette {
   flex: none;
   width: 44px;
@@ -121,6 +130,7 @@ body .pv-corps {
   overflow: hidden;
   background: var(--surface-margin);
 }
+/*ms comment : Mini player: cover, its image; sets its size */
 .mini-pochette img,
 .mini-pochette-vide {
   display: block;
@@ -129,6 +139,7 @@ body .pv-corps {
   object-fit: cover;
 }
 
+/*ms comment : Mini player: text; stacked in a column */
 .mini-texte {
   flex: 1 1 auto;
   min-width: 0;
@@ -153,6 +164,7 @@ body .pv-corps {
   color: var(--ink-secondary);
 }
 
+/*ms comment : Mini player: button; laid out as a grid */
 .mini-bouton,
 .mini-fermer {
   flex: none;
@@ -175,6 +187,7 @@ body .pv-corps {
 }
 /* PRECEDENT ET SUIVANT : des signes sans fond, de part et d'autre du rond,
    pour que la lecture reste le geste principal. 44 px, ce sont des cibles. */
+/*ms comment : Mini player: step; laid out as a grid */
 .mini-pas {
   flex: none;
   display: grid;

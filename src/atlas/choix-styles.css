@@ -11,6 +11,7 @@
    Une feuille rattachee a un composant part avec lui. C'est la seule facon
    qu'un composant partage soit vraiment partageable. */
 
+/*ms comment : Profile and shared form: styles; in one row */
 .sp-styles {
   list-style: none;
   margin: var(--espace-8) 0 0;
@@ -47,19 +48,23 @@
 
 /* --- Le choix des styles -------------------------------------------------- */
 
+/*ms comment : Style picker: outer box; sets its spacing */
 .cs {
   margin-top: var(--espace-4);
 }
+/*ms comment : Style picker: title; in one row */
 .cs-titre {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--espace-16);
 }
+/*ms comment : Style picker: count; sets its text style */
 .cs-compte {
   font-variant-numeric: tabular-nums;
   color: var(--encre-effacee-3);
 }
+/*ms comment : Style picker: open button; sets its spacing */
 .cs-ouvrir {
   margin-top: var(--espace-8);
   padding: var(--espace-8) var(--espace-16);
@@ -75,6 +80,7 @@
   border-color: var(--voile-34);
 }
 
+/*ms comment : Style picker: panel; sets its spacing */
 .cs-panneau {
   margin-top: var(--espace-12);
   padding: var(--espace-16);
@@ -82,6 +88,7 @@
   border-radius: var(--rayon-carte);
   background: var(--plaque);
 }
+/*ms comment : Style picker: search; sets its size */
 .cs-recherche {
   width: 100%;
   box-sizing: border-box;
@@ -96,12 +103,14 @@
 /* LE PANNEAU A UNE HAUTEUR BORNEE ET DEFILE DEDANS. Sans cette borne, 219
    styles poussent le bouton d'envoi a deux ecrans plus bas et on ne sait plus
    qu'il existe. */
+/*ms comment : Style picker: families; scrolls */
 .cs-familles {
   margin-top: var(--espace-12);
   max-height: 42vh;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/*ms comment : Style picker: family; sets its text style */
 .cs-famille {
   margin: var(--espace-16) 0 var(--espace-4);
   font-size: 0.6875rem;
@@ -112,6 +121,7 @@
 .cs-famille:first-child {
   margin-top: 0;
 }
+/*ms comment : Style picker: genres; in one row */
 .cs-genres {
   list-style: none;
   margin: 0;

@@ -1,19 +1,23 @@
 /* L'assistant de pochette (AssistantPochette.tsx) : pose sur le fond du
    formulaire, sans boite. */
+/*ms comment : Cover maker: outer box; laid out as a grid */
 .poch {
   display: grid;
   gap: var(--espace-16);
   max-width: 44rem;
   margin-top: var(--espace-16);
 }
+/*ms comment : Profile and shared form: help text, inside the cover maker box; sets its spacing */
 .poch .sp-aide {
   margin: 0;
 }
+/*ms comment : Cover maker: choice; in one row */
 .poch-choix {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-16) var(--espace-32);
 }
+/*ms comment : Cover maker: list; laid out as a grid */
 .poch-liste,
 .poch-fonds {
   display: grid;
@@ -36,6 +40,7 @@
   display: flex;
   gap: var(--espace-8);
 }
+/*ms comment : Cover maker: background; sets its size */
 .poch-fond {
   width: 44px;
   height: 44px;
@@ -44,11 +49,13 @@
   border-radius: var(--rayon-carte);
   cursor: pointer;
 }
+/*ms comment : Cover maker: background when pressed */
 .poch-fond[aria-pressed='true'],
 .poch-proposition[aria-pressed='true'] {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+/*ms comment : Cover maker: grid; laid out as a grid */
 .poch-grille {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -72,12 +79,14 @@
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+/*ms comment : Cover maker: footer; in one row */
 .poch-pied {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espace-16);
 }
+/*ms comment : Cover maker: box; in one row */
 .poch-case {
   display: flex;
   align-items: center;

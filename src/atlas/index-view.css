@@ -1,6 +1,7 @@
 /* Vue alternative #/index. Elle doit être correcte et lisible, pas spectaculaire :
    c'est un index, et c'est le chemin accessible du produit. */
 
+/*ms comment : Index view: root; sets its size */
 .index-root {
   min-height: 100%;
   max-width: 52rem;
@@ -9,6 +10,7 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Index view: skip link; placed over its parent */
 .index-skip {
   position: absolute;
   /* -9999px sort le lien d'evitement de l'ecran tant qu'il n'a pas le
@@ -25,12 +27,14 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Index view: head; sets its spacing */
 .index-head {
   /* 126px est le repli de la largeur mesuree du bouton de compte : une
      taille lue a l'ecran, pas un pas d'espacement. */
   padding-right: calc(var(--authb-reserve, 126px) + var(--espace-8));
 }
 
+/*ms comment : Site navigation: outer box, inside the head; sets its spacing */
 .index-head .sitenav {
   margin: var(--espace-16) 0 0;
 }
@@ -48,6 +52,7 @@
   margin-bottom: var(--espace-8);
 }
 
+/*ms comment : Index view: single-colour; sets its text style */
 .index-mono {
   font-family: var(--font-ui);
   font-size: 0.75rem;
@@ -60,6 +65,7 @@
   text-underline-offset: 0.25em;
 }
 
+/*ms comment : Index view: families; sets its spacing */
 .index-families {
   list-style: none;
   margin: var(--espace-32) 0 0;
@@ -84,6 +90,7 @@
   outline-offset: 2px;
 }
 
+/*ms comment : Index view: family name; sets its text style */
 .index-family-name {
   flex: 1;
   font-family: var(--font-ui);
@@ -92,6 +99,7 @@
   text-transform: uppercase;
 }
 
+/*ms comment : Index view: dot; sets its background */
 .index-dot {
   width: 0.7rem;
   height: 0.7rem;
@@ -100,10 +108,12 @@
   flex: none;
 }
 
+/*ms comment : Index view: family body; sets its spacing */
 .index-family-body {
   padding: var(--espace-4) 0 var(--espace-24) var(--espace-24);
 }
 
+/*ms comment : Index view: relations; laid out as a grid */
 .index-relations {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -121,6 +131,7 @@
   margin: 0;
 }
 
+/*ms comment : Index view: genres; sets its size */
 .index-genres {
   width: 100%;
   border-collapse: collapse;
@@ -135,6 +146,7 @@
   font-weight: 400;
 }
 
+/*ms comment : Index view: genre link; sets its background */
 .index-genre-lien {
   font: inherit;
   font-weight: 500;
@@ -173,6 +185,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Index view: hidden visually; placed over its parent */
 .index-visually-hidden {
   position: absolute;
   width: 1px;
@@ -182,11 +195,13 @@
   white-space: nowrap;
 }
 
+/*ms comment : Index view: footer; sets its spacing */
 .index-foot {
   margin-top: var(--espace-32);
 }
 
 /* En-tête de la vue liste : le logotype, puis le mot Index. */
+/*ms comment : Index view: title; in one row */
 .index-title {
   display: flex;
   align-items: baseline;

@@ -5,6 +5,7 @@
    Règle qui gouverne ce fichier : rien ici n'est décoratif. Une teinte, une
    luminosité ou une durée encode une donnée, ou n'a pas sa place. */
 
+/*ms comment : Values shared by the whole site */
 :root {
   /* GOOGLE SANS FLEX PARTOUT, depuis le 18 novembre 2026. Mika : « Pour le
      site jaime beaucoup les couleurs de https://www.breakbeat.co.uk/ pis
@@ -13,9 +14,13 @@
      Fontsource, sous-ensembles latin et latin-ext seulement). Elle porte les
      trois roles : chasse normale pour lire, chasse condensee pour les titres
      d'affiche, chiffres tabulaires pour les petits libelles. */
+  /*ms comment : main font of the site */
   --police: 'Google Sans Flex Variable', system-ui, -apple-system, sans-serif;
+  /*ms comment : font of the titles */
   --police-titre: 'Google Sans Flex Variable', system-ui, -apple-system, sans-serif;
+  /*ms comment : font of numbers and codes */
   --police-mono: 'Google Sans Flex Variable', system-ui, -apple-system, sans-serif;
+  /*ms comment : letter spacing of numbers and codes */
   --chasse-mono: 0.05em;
 
   /* LE SERRAGE : -0,3 px, UNE seule valeur, pour tout le site.
@@ -43,6 +48,7 @@
      precisement ce qui permet de n'avoir qu'un seul reglage.
 
      LA PROCHAINE VALEUR SE CHANGE SUR CETTE LIGNE, ET NULLE PART AILLEURS. */
+  /*ms comment : general letter spacing */
   --serrage: -0.3px;
 
   /* LES DEUX JETONS COMPAGNONS SUBSISTENT MAIS NE DECIDENT PLUS RIEN.
@@ -53,7 +59,9 @@
      d'etre supprimes. Les garder coute une ligne et laisse la porte ouverte
      si un cas particulier revient ; les supprimer obligerait a retoucher les
      regles qui les nomment. */
+  /*ms comment : letter spacing of reading text */
   --serrage-texte: var(--serrage);
+  /*ms comment : letter spacing of buttons and labels */
   --serrage-ui: var(--serrage);
 
   /* LA LARGEUR DE LA PAGE, ecrite une seule fois.
@@ -66,6 +74,7 @@
 
      Le jeton existe pour la meme raison que celui du serrage : une valeur
      ecrite a huit endroits finit par n'etre changee qu'a sept. */
+  /*ms comment : widest the page content can be */
   --largeur-page: 1240px;
 
   /* LA GOUTTIERE LATERALE : 20 px sur telephone, 32 px a partir de 768 px.
@@ -75,6 +84,7 @@
      decalait de quatre pixels selon la page. Une seule valeur, lue des deux
      cotes. Les 32 px de la tablette sont ecrits en bas de ce fichier, dans
      la seule media query qui touche une mesure. */
+  /*ms comment : side margin of the page */
   --marge-page: 20px;
 
   /* LA TAILLE DU TEXTE COURANT, demandee par Mika devant la fiche Electro
@@ -92,6 +102,7 @@
   /* REMONTE apres essai a l'ecran : 12 et 13 px, demandes puis vus, etaient
      trop petits pour du texte suivi. On revient dans la plage ou une colonne
      se lit sans effort, sans retourner aux 17 px du debut. */
+  /*ms comment : reading text size */
   --texte: 14px;
 
   /* LA LISTE DE RESULTATS D'UNE RECHERCHE. Deux vues decoupent le meme ecran
@@ -101,6 +112,7 @@
      autres routes. Une variable qui ne resout pas ne vaut pas « valeur par
      defaut », elle rend la propriete invalide : la limite de hauteur
      disparaissait sans un mot. Constate a l'ecran, pas deduit. */
+  /*ms comment : height of the results list on a phone */
   --resultats-h: 46vh;
 
   /* ═══════════════════════════════════════════════════════════════
@@ -149,140 +161,266 @@
      surface secondaire, blanc casse #e7e7e7 pour le texte, et jaune d'or vif
      #ffc503 (#ffe43e au survol) avec texte noir #000000 dessus. Plus aucune
      dominante brune ni creme : chroma zero sur toute l'echelle des gris. */
+  /*ms comment : hollow background, darker than the page */
   --creux: #000000;
+  /*ms comment : hollow background, darker than the page, step 2 */
   --creux-2: oklch(0.05 0 0);
+  /*ms comment : hollow background, darker than the page, step 3 */
   --creux-3: oklch(0.08 0 0);
+  /*ms comment : background of the page */
   --fond: #000000;
+  /*ms comment : plate background */
   --plaque: #000000;
+  /*ms comment : plate background, step 2 */
   --plaque-2: #000000;
+  /*ms comment : plate background, step 3 */
   --plaque-3: #0a0a0a;
+  /*ms comment : raised background */
   --leve: #121212;
+  /*ms comment : raised background, step 2 */
   --leve-2: #161616;
+  /*ms comment : raised background, step 3 */
   --leve-3: #1c1c1c;
+  /*ms comment : raised background, step 4 */
   --leve-4: #222222;
+  /*ms comment : faintest rule colour */
   --filet-fantome: oklch(0.2 0 0);
+  /*ms comment : faintest rule colour, step 2 */
   --filet-fantome-2: oklch(0.22 0 0);
+  /*ms comment : rule colour */
   --filet: oklch(0.25 0 0);
+  /*ms comment : rule colour, step 2 */
   --filet-2: oklch(0.27 0 0);
+  /*ms comment : rule colour, step 3 */
   --filet-3: oklch(0.3 0 0);
+  /*ms comment : strong rule colour */
   --filet-fort: oklch(0.37 0 0);
+  /*ms comment : strong rule colour, step 2 */
   --filet-fort-2: oklch(0.4 0 0);
+  /*ms comment : faded text colour */
   --encre-effacee: oklch(0.62 0 0);
+  /*ms comment : faded text colour, step 2 */
   --encre-effacee-2: oklch(0.64 0 0);
+  /*ms comment : faded text colour, step 3 */
   --encre-effacee-3: oklch(0.66 0 0);
+  /*ms comment : third-level text colour */
   --encre-tierce: oklch(0.68 0 0);
+  /*ms comment : third-level text colour, step 2 */
   --encre-tierce-2: oklch(0.7 0 0);
+  /*ms comment : third-level text colour, step 3 */
   --encre-tierce-3: oklch(0.72 0 0);
+  /*ms comment : soft text colour */
   --encre-douce: oklch(0.76 0 0);
+  /*ms comment : soft text colour, step 2 */
   --encre-douce-2: oklch(0.78 0 0);
+  /*ms comment : soft text colour, step 3 */
   --encre-douce-3: oklch(0.8 0 0);
+  /*ms comment : medium text colour */
   --encre-moyenne: oklch(0.82 0 0);
+  /*ms comment : medium text colour, step 2 */
   --encre-moyenne-2: oklch(0.84 0 0);
+  /*ms comment : medium text colour, step 3 */
   --encre-moyenne-3: oklch(0.86 0 0);
+  /*ms comment : strong text colour */
   --encre-forte: oklch(0.88 0 0);
+  /*ms comment : strong text colour, step 2 */
   --encre-forte-2: oklch(0.9 0 0);
+  /*ms comment : strong text colour, step 3 */
   --encre-forte-3: oklch(0.91 0 0);
+  /*ms comment : strong text colour, step 4 */
   --encre-forte-4: oklch(0.92 0 0);
+  /*ms comment : main text colour */
   --encre: #e7e7e7;
+  /*ms comment : main text colour, step 2 */
   --encre-2: #ebebeb;
+  /*ms comment : main text colour, step 3 */
   --encre-3: #e7e7e7;
+  /*ms comment : main text colour, step 4 */
   --encre-4: #f0f0f0;
+  /*ms comment : main text colour, step 5 */
   --encre-5: #f4f4f4;
+  /*ms comment : brightest text colour */
   --encre-vive: #f7f7f7;
+  /*ms comment : brightest text colour, step 2 */
   --encre-vive-2: #fafafa;
+  /*ms comment : brightest text colour, step 3 */
   --encre-vive-3: #fcfcfc;
 
+  /*ms comment : light veil at 2 % opacity */
   --voile-02: oklch(1 0 0 / 0.02);
+  /*ms comment : light veil at 2.5 % opacity */
   --voile-025: oklch(1 0 0 / 0.025);
+  /*ms comment : light veil at 3 % opacity */
   --voile-03: oklch(1 0 0 / 0.03);
+  /*ms comment : light veil at 4 % opacity */
   --voile-04: oklch(1 0 0 / 0.04);
+  /*ms comment : light veil at 5 % opacity */
   --voile-05: oklch(1 0 0 / 0.05);
+  /*ms comment : light veil at 6 % opacity */
   --voile-06: oklch(1 0 0 / 0.06);
+  /*ms comment : light veil at 7 % opacity */
   --voile-07: oklch(1 0 0 / 0.07);
+  /*ms comment : light veil at 8 % opacity */
   --voile-08: oklch(1 0 0 / 0.08);
+  /*ms comment : light veil at 9 % opacity */
   --voile-09: oklch(1 0 0 / 0.09);
+  /*ms comment : light veil at 10 % opacity */
   --voile-1: oklch(1 0 0 / 0.1);
+  /*ms comment : light veil at 12 % opacity */
   --voile-12: oklch(1 0 0 / 0.12);
+  /*ms comment : light veil at 14 % opacity */
   --voile-14: oklch(1 0 0 / 0.14);
+  /*ms comment : light veil at 16 % opacity */
   --voile-16: oklch(1 0 0 / 0.16);
+  /*ms comment : light veil at 18 % opacity */
   --voile-18: oklch(1 0 0 / 0.18);
+  /*ms comment : light veil at 24 % opacity */
   --voile-24: oklch(1 0 0 / 0.24);
+  /*ms comment : light veil at 28 % opacity */
   --voile-28: oklch(1 0 0 / 0.28);
+  /*ms comment : light veil at 30 % opacity */
   --voile-3: oklch(1 0 0 / 0.3);
+  /*ms comment : light veil at 32 % opacity */
   --voile-32: oklch(1 0 0 / 0.32);
+  /*ms comment : light veil at 34 % opacity */
   --voile-34: oklch(1 0 0 / 0.34);
+  /*ms comment : light veil at 35 % opacity */
   --voile-35: oklch(1 0 0 / 0.35);
+  /*ms comment : light veil at 38 % opacity */
   --voile-38: oklch(1 0 0 / 0.38);
+  /*ms comment : light veil at 40 % opacity */
   --voile-4: oklch(1 0 0 / 0.4);
+  /*ms comment : light veil at 42 % opacity */
   --voile-42: oklch(1 0 0 / 0.42);
+  /*ms comment : light veil at 45 % opacity */
   --voile-45: oklch(1 0 0 / 0.45);
+  /*ms comment : light veil at 50 % opacity */
   --voile-5: oklch(1 0 0 / 0.5);
+  /*ms comment : light veil at 60 % opacity */
   --voile-6: oklch(1 0 0 / 0.6);
+  /*ms comment : light veil at 68 % opacity */
   --voile-68: oklch(1 0 0 / 0.68);
+  /*ms comment : light veil at 70 % opacity */
   --voile-7: oklch(1 0 0 / 0.7);
+  /*ms comment : light veil at 72 % opacity */
   --voile-72: oklch(1 0 0 / 0.72);
+  /*ms comment : light veil at 75 % opacity */
   --voile-75: oklch(1 0 0 / 0.75);
+  /*ms comment : light veil at 78 % opacity */
   --voile-78: oklch(1 0 0 / 0.78);
+  /*ms comment : light veil at 82 % opacity */
   --voile-82: oklch(1 0 0 / 0.82);
+  /*ms comment : light veil at 84 % opacity */
   --voile-84: oklch(1 0 0 / 0.84);
+  /*ms comment : light veil at 85 % opacity */
   --voile-85: oklch(1 0 0 / 0.85);
+  /*ms comment : light veil at 86 % opacity */
   --voile-86: oklch(1 0 0 / 0.86);
+  /*ms comment : light veil at 92 % opacity */
   --voile-92: oklch(1 0 0 / 0.92);
 
+  /*ms comment : dark curtain at 35 % opacity */
   --rideau-35: oklch(0.0 0 0 / 0.35);
+  /*ms comment : dark curtain at 45 % opacity */
   --rideau-45: oklch(0.05 0 0 / 0.45);
+  /*ms comment : dark curtain at 50 % opacity */
   --rideau-5: oklch(0.0 0 0 / 0.5);
+  /*ms comment : dark curtain at 55 % opacity */
   --rideau-55: oklch(0.0 0 0 / 0.55);
+  /*ms comment : dark curtain at 60 % opacity */
   --rideau-6: oklch(0.12 0 0 / 0.6);
+  /*ms comment : dark curtain at 66 % opacity */
   --rideau-66: oklch(0.1 0 0 / 0.66);
+  /*ms comment : dark curtain at 70 % opacity */
   --rideau-7: oklch(0.12 0 0 / 0.7);
+  /*ms comment : dark curtain at 72 % opacity */
   --rideau-72: oklch(0.08 0 0 / 0.72);
+  /*ms comment : dark curtain at 75 % opacity */
   --rideau-75: oklch(0.0 0 0 / 0.75);
+  /*ms comment : dark curtain at 80 % opacity */
   --rideau-8: oklch(0.16 0 0 / 0.8);
+  /*ms comment : dark curtain at 85 % opacity */
   --rideau-85: oklch(0.0 0 0 / 0.85);
+  /*ms comment : dark curtain at 95 % opacity */
   --rideau-95: oklch(0.0 0 0 / 0.95);
 
+  /*ms comment : panel background, 88 % opaque in the dark theme */
   --panneau-88: rgb(18 18 18 / 0.88);
+  /*ms comment : panel background, 90 % opaque in the dark theme */
   --panneau-9: rgb(18 18 18 / 0.9);
+  /*ms comment : panel background, 94 % opaque in the dark theme */
   --panneau-94: rgb(18 18 18 / 0.94);
+  /*ms comment : panel background, 96 % opaque in the dark theme */
   --panneau-96: rgb(18 18 18 / 0.96);
+  /*ms comment : panel background, 97 % opaque in the dark theme */
   --panneau-97: rgb(18 18 18 / 0.97);
+  /*ms comment : panel background, 98 % opaque in the dark theme */
   --panneau-98: rgb(18 18 18 / 0.98);
 
+  /*ms comment : lightness step 26 % for the genre colours */
   --lt-26: 0.26;
+  /*ms comment : lightness step 28 % for the genre colours */
   --lt-28: 0.28;
+  /*ms comment : lightness step 30 % for the genre colours */
   --lt-30: 0.3;
+  /*ms comment : lightness step 34 % for the genre colours */
   --lt-34: 0.34;
+  /*ms comment : lightness step 40 % for the genre colours */
   --lt-40: 0.4;
+  /*ms comment : lightness step 45 % for the genre colours */
   --lt-45: 0.45;
+  /*ms comment : lightness step 46 % for the genre colours */
   --lt-46: 0.46;
+  /*ms comment : lightness step 50 % for the genre colours */
   --lt-50: 0.5;
+  /*ms comment : lightness step 60 % for the genre colours */
   --lt-60: 0.6;
+  /*ms comment : lightness step 62 % for the genre colours */
   --lt-62: 0.62;
+  /*ms comment : lightness step 65 % for the genre colours */
   --lt-65: 0.65;
+  /*ms comment : lightness step 70 % for the genre colours */
   --lt-70: 0.7;
+  /*ms comment : lightness step 72 % for the genre colours */
   --lt-72: 0.72;
+  /*ms comment : lightness step 74 % for the genre colours */
   --lt-74: 0.74;
+  /*ms comment : lightness step 75 % for the genre colours */
   --lt-75: 0.75;
+  /*ms comment : lightness step 78 % for the genre colours */
   --lt-78: 0.78;
+  /*ms comment : lightness step 80 % for the genre colours */
   --lt-80: 0.8;
+  /*ms comment : lightness step 82 % for the genre colours */
   --lt-82: 0.82;
+  /*ms comment : lightness step 84 % for the genre colours */
   --lt-84: 0.84;
+  /*ms comment : lightness step 85 % for the genre colours */
   --lt-85: 0.85;
+  /*ms comment : lightness step 88 % for the genre colours */
   --lt-88: 0.88;
+  /*ms comment : lightness step 93 % for the genre colours */
   --lt-93: 0.93;
 
+  /*ms comment : flat surface */
   --surface-plate: var(--plaque-2);
+  /*ms comment : surface around the page */
   --surface-margin: var(--fond);
+  /*ms comment : raised surface */
   --surface-raised: var(--leve-2);
 
+  /*ms comment : colour of a thin rule */
   --rule-hairline: var(--filet);
+  /*ms comment : colour of a strong rule */
   --rule-strong: var(--filet-fort-2);
+  /*ms comment : thickness of a rule */
   --rule-width: 1px;
 
+  /*ms comment : main text colour */
   --ink-primary: var(--encre-3);
   /* Texte secondaire aligne sur breakbeat.co.uk : #e7e7e7 a 70 % d'opacite
      (contraste > 9:1 sur #000000 et #121212). */
+  /*ms comment : secondary text colour */
   --ink-secondary: rgb(231 231 231 / 0.7);
 
   /* CE QUE LE NAVIGATEUR DOIT SAVOIR : la couleur des barres de defilement,
@@ -295,22 +433,38 @@
      couleurs ne produisent pas un arc-en-ciel : ce sont des graphites
      teintés, pas des bonbons.
      --------------------------------------------------------------- */
+  /*ms comment : colour strength of the style families */
   --family-chroma: 0.075;        /* plafond au repos, entre 0.05 et 0.10 */
+  /*ms comment : colour strength of the roots family, nearly grey */
   --family-chroma-roots: 0.015;  /* les racines sont le substrat, quasi neutres */
 
+  /*ms comment : hue of the roots family */
   --family-roots-hue: 70;
+  /*ms comment : hue of the disco family */
   --family-disco-hue: 55;
+  /*ms comment : hue of the house family */
   --family-house-hue: 30;
+  /*ms comment : hue of the bass family */
   --family-bass-hue: 355;
+  /*ms comment : hue of the breaks family */
   --family-breaks-hue: 330;
+  /*ms comment : hue of the hardcore family */
   --family-hardcore-hue: 300;
+  /*ms comment : hue of the trance family */
   --family-trance-hue: 275;
+  /*ms comment : hue of the psy family */
   --family-psy-hue: 250;
+  /*ms comment : hue of the techno family */
   --family-techno-hue: 225;
+  /*ms comment : hue of the minimal family */
   --family-minimal-hue: 205;
+  /*ms comment : hue of the ambient family */
   --family-ambient-hue: 185;
+  /*ms comment : hue of the downtempo family */
   --family-downtempo-hue: 160;
+  /*ms comment : hue of the electro family */
   --family-electro-hue: 135;
+  /*ms comment : hue of the industrial family */
   --family-industrial-hue: 105;
 
   /* ---------------------------------------------------------------
@@ -319,7 +473,9 @@
      claire. Récent égale encre fraîche, donc plus dense. La plage tient
      un contraste supérieur à 7:1 sur --surface-plate à ses deux bouts.
      --------------------------------------------------------------- */
+  /*ms comment : lightness of the oldest genres */
   --age-lightness-oldest: 0.86;
+  /*ms comment : lightness of the newest genres */
   --age-lightness-newest: 0.62;
 
   /* ---------------------------------------------------------------
@@ -327,8 +483,11 @@
      Seul moment où la chroma monte. La saturation est un événement,
      pas un décor. Le reste de la planche s'atténue sans disparaître.
      --------------------------------------------------------------- */
+  /*ms comment : colour strength of a highlighted lineage */
   --lineage-chroma: 0.16;
+  /*ms comment : lightness of what is left out of the lineage */
   --dimmed-lightness: 0.30;
+  /*ms comment : colour strength of what is left out */
   --dimmed-chroma: 0.02;
 
   /* ---------------------------------------------------------------
@@ -357,15 +516,23 @@
      ON NE REMPLACE PAS LES CINQUANTE-CINQ APPELS. Deux noms pour une seule
      police, c'est deux sources de verite, et la prochaine police en changerait
      une sur deux. L'ancien nom reste, il delegue au nouveau. */
+  /*ms comment : font of the interface */
   --font-ui: var(--police);
+  /*ms comment : weight of a family name */
   --weight-family: 700;
+  /*ms comment : weight of a genre name */
   --weight-genre: 600;
+  /*ms comment : weight of a track name */
   --weight-track: 500;
+  /*ms comment : weight of plain data */
   --weight-data: 400;
 
   /* Mis a zero avec tout le reste : plus aucun ecartement sur le site. */
+  /*ms comment : letter spacing of a family name */
   --tracking-family: var(--serrage);
+  /*ms comment : letter spacing of wide capitals */
   --tracking-display: 0.18em;
+  /*ms comment : line height of reading text */
   --leading-reading: 1.65;
 
   /* ---------------------------------------------------------------
@@ -374,8 +541,11 @@
      la vitesse est indexée sur l'écart d'années réel. Tout le reste
      est fonctionnel et discret.
      --------------------------------------------------------------- */
+  /*ms comment : duration of a zoom */
   --motion-zoom: 300ms;
+  /*ms comment : speed curve of the movements */
   --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /*ms comment : delay added per year when a lineage lights up */
   --propagation-per-year: 40ms;  /* durée d'un segment, par année franchie */
 
   /* ═══════════════════════════════════════════════════════════════
@@ -460,39 +630,65 @@
      second ton lumineux #ffe43e, encre noire #000000 sur l'accent (13,3:1
      dans les deux sens sur le noir). Surfaces secondaires sur #121212, sans
      halo brun en haut de page. */
+  /*ms comment : main accent colour: what is on, chosen or clickable */
   --accent: #ffc503;
+  /*ms comment : text colour on top of the accent */
   --sur-accent: #000000;
+  /*ms comment : see-through accent, behind a chosen item */
   --accent-voile: rgb(255 197 3 / 0.15);
+  /*ms comment : lighter yellow accent */
   --accent-jaune: #ffe43e;
+  /*ms comment : track colour 1 of 5 */
   --piste-1: #ffc503;
+  /*ms comment : track colour 2 of 5 */
   --piste-2: #7dc383;
+  /*ms comment : track colour 3 of 5 */
   --piste-3: #ff7a1a;
+  /*ms comment : track colour 4 of 5 */
   --piste-4: #ffe43e;
+  /*ms comment : track colour 5 of 5 */
   --piste-5: #9a9a9a;
+  /*ms comment : old warm glow, switched off */
   --lueur-chaude: none;
+  /*ms comment : accent used where a gradient used to be */
   --accent-degrade: var(--accent-jaune);
 
   /* CE QUE LE THEME RETRO CHANGE ET QUE LES FEUILLES ECRIVAIENT EN DUR : le
      noir des voiles poses sur les images (un triplet, pour garder l'opacite
      de chaque voile), et la vivacite des teintes de famille. */
+  /*ms comment : black used by the shadows, as three numbers */
   --noir: 0 0 0;
+  /*ms comment : colour strength of a vivid genre colour */
   --chroma-vive: 0.15;
+  /*ms comment : colour strength of a medium genre colour */
   --chroma-moyenne: 0.12;
   /* L'onde d'une mixtape, dessinee sur une toile (LecteurSet.tsx). */
+  /*ms comment : waveform colour of the part not played yet */
   --onde-a-venir: oklch(0.38 0.012 260);
+  /*ms comment : waveform colour under the mouse */
   --onde-survolee: oklch(0.52 0.03 260);
+  /*ms comment : background of a floating bar or button */
   --verre-fond: rgb(18 18 18 / 0.76);
+  /*ms comment : same background under the mouse */
   --verre-fond-survol: rgb(28 28 28 / 0.86);
+  /*ms comment : thin outline of a floating bar */
   --verre-filet: inset 0 0 0 1px rgb(231 231 231 / 0.1);
   /* Le meme flou dans les deux themes : 24 px et une saturation de 1,4. */
+  /*ms comment : blur behind a floating bar */
   --verre-flou: blur(24px) saturate(1.4);
+  /*ms comment : solid background when blur is not available */
   --verre-opaque: var(--leve-2);
+  /*ms comment : shadow of a floating panel */
   --ombre-flottante: 0 12px 40px -16px oklch(0 0 0 / 0.6);
+  /*ms comment : shadow of a panel fixed at the bottom, thrown upwards */
   --ombre-flottante-haut: 0 -12px 40px -16px oklch(0 0 0 / 0.6);
   /* LES COINS DROITS, depuis ADR-117 : une affiche de club ne s'arrondit pas.
      Deux pixels, pour que le bord reste net sans couper au rasoir. */
+  /*ms comment : corner radius of cards */
   --rayon-carte: 2px;
+  /*ms comment : corner radius of posters */
   --rayon-affiche: 2px;
+  /*ms comment : corner radius of small buttons */
   --rayon-pilule: 2px;
   /* LA TAILLE D'UN TITRE DE SECTION, ecrite ici et lue par toutes les
      pages : check:constantes a refuse la meme decoupe ecrite en clair dans
@@ -500,6 +696,7 @@
   /* PLUS PETIT DEPUIS LE 28 SEPTEMBRE 2026, Mika : « j'aimerais les fonts
      plus petites ». Le plafond passe de 45 a 36 px, le plancher de 28 a 24. */
   /* en condensee depuis ADR-117 : plus haute pour la meme largeur */
+  /*ms comment : size of a section title */
   --titre-section: clamp(2.4rem, 8vw, 3.75rem);
   /* LE TITRE D'UNE PAGE, depuis ADR-125 : le nom de la page en capitales
      d'affiche, a la taille des titres de l'accueil et de l'Atlas. Mixtapes,
@@ -509,21 +706,27 @@
      quatorze capitales d'un seul tenant, sortait de l'ecran a 3,25 rem
      (vu a 390 px le 23 novembre 2026). Mesure : un mot de ces titres
      occupe au plus 0,6 em par lettre. */
+  /*ms comment : size of a page title */
   --titre-page: clamp(2.5rem, 10vw, 6rem);
   /* L'INTERTITRE D'UNE PAGE, sous son filet (ADR-125) : Artistes, Dernieres
      mixtapes, 12 morceaux, Calendrier, Labels du Quebec, Vos dernieres
      ecoutes. Une grandeur, lue par cinq feuilles. */
+  /*ms comment : size of a subheading */
   --titre-intertitre: clamp(1.9rem, 4vw, 2.75rem);
   /* LE NOM D'UNE RANGEE DE LISTE, en capitales d'affiche : une mixtape dans
      sa liste, un club dans le classement de l'Atlas. */
+  /*ms comment : size of a row title */
   --titre-rangee: clamp(1.5rem, 2.6vw, 2.1rem);
   /* LES MEMES, EN CASSE NORMALE ET DEMI-GRAS : la page Mixtapes, depuis que
      Mika a trouve les capitales trop grossieres (26 novembre 2026). */
+  /*ms comment : size of a small subheading */
   --titre-intertitre-fin: clamp(1.25rem, 2vw, 1.5rem);
+  /*ms comment : size of a small row title */
   --titre-rangee-fin: clamp(1rem, 1.3vw, 1.125rem);
   /* LE PLAFOND D'UNE IMAGE D'ARTICLE, demande par Mika le 22 septembre
      2026 : certaines images de flux font plusieurs milliers de pixels de
      haut et occupaient plusieurs ecrans a elles seules. */
+  /*ms comment : tallest a picture can be */
   --plafond-image: 70vh;
 
   /* ═══ L'ECHELLE D'ESPACEMENT ═══ Huit pas, et rien entre deux. Une
@@ -531,13 +734,21 @@
      retrouvera ; elle ecrit un pas de l'echelle, ou elle explique pourquoi
      pas. Les noms disent la valeur en pixels, la valeur est en rem pour
      suivre le reglage du navigateur. */
+  /*ms comment : spacing step of 4 px */
   --espace-4: 0.25rem;
+  /*ms comment : spacing step of 8 px */
   --espace-8: 0.5rem;
+  /*ms comment : spacing step of 12 px */
   --espace-12: 0.75rem;
+  /*ms comment : spacing step of 16 px */
   --espace-16: 1rem;
+  /*ms comment : spacing step of 24 px */
   --espace-24: 1.5rem;
+  /*ms comment : spacing step of 32 px */
   --espace-32: 2rem;
+  /*ms comment : spacing step of 48 px */
   --espace-48: 3rem;
+  /*ms comment : spacing step of 64 px */
   --espace-64: 4rem;
 
   /* ═══ LES DEUX BARRES FIXES ═══ Leur hauteur est ecrite ici et lue a
@@ -545,6 +756,7 @@
      page, qui la reserve. Le retrait n'est donc jamais devine, il est la
      meme grandeur. La zone de securite iOS s'ajoute aux deux bouts, par
      env(), la ou chaque barre la lit. */
+  /*ms comment : height of the site header */
   --entete-h: 56px;
 
   /* ═══ LE GRANITE FIN ═══ Un granite adouci, genere en SVG et ecrit en
@@ -569,7 +781,9 @@
      Seuls les pics de chaque bruit deviennent des grains, le reste est
      transparent. Grains sombres sur le granite clair, clairs sur le
      granite sombre, qui se lit alors comme un granite noir moucheté. */
+  /*ms comment : grain picture laid over the page */
   --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix result='b' values='0 0 0 0 .91 0 0 0 0 .91 0 0 0 0 .91 0 7 0 0 -4.5'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  /*ms comment : how visible the grain is */
   --grain-opacite: 0.05;
 }
 
@@ -590,6 +804,7 @@
 }
 
 /* Inter variable conservee en repli local : aucun appel tiers. */
+/*ms comment : Loads the font Inter from our own files */
 @font-face {
   font-family: 'Inter';
   src: url('../../public/fonts/inter-variable-latin.woff2') format('woff2');

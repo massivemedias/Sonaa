@@ -2,9 +2,12 @@
    grande forme de couleur. Mika, le 26 decembre 2026 : « j'adore le fait qu'il y
    ait un peu de grain partout ». Sur le dessin et le fond, jamais sur les mots, une
    pochette ou une face de plugin. Un seul carreau, calcule une fois. */
+/*ms comment : Values shared by the whole site */
 :root {
+  /*ms comment : paper grain picture, made in the page itself */
   --papier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .6' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .04 0 0 0 0 .02 0 0 0 -2.2 1.28'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
 }
+/*ms comment : Page header: poster (drawn just before it); placed over its parent */
 .tete-affiche::before,
 .pied::after,
 .ac-hero::after,

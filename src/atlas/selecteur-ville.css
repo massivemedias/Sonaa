@@ -1,11 +1,13 @@
 /* LE SELECTEUR DE VILLE. Les memes jetons que partout : aucune couleur
    litterale, aucune mesure inventee. */
 
+/*ms comment : City picker: outer box; sets its size */
 .sv {
   position: relative;
   max-width: 30rem;
 }
 
+/*ms comment : City picker: tag; sets its text style */
 .sv-etiquette {
   display: block;
   margin-bottom: var(--espace-4);
@@ -15,6 +17,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : City picker: field; sets its background */
 .sv-champ {
   width: 100%;
   box-sizing: border-box;
@@ -34,6 +37,7 @@
 /* LA LISTE FLOTTE AU-DESSUS DU RESTE. Poser les resultats dans le flux
    ferait sauter tout ce qui suit a chaque frappe, et la ligne qu'on visait
    se deroberait sous le curseur. */
+/*ms comment : City picker: list; placed over its parent */
 .sv-liste {
   position: absolute;
   z-index: 20;
@@ -49,6 +53,7 @@
   border-radius: var(--rayon-carte);
 }
 
+/*ms comment : City picker: option; in one row */
 .sv-option {
   display: flex;
   justify-content: space-between;
@@ -63,10 +68,12 @@
    un seul etat, c'est la porte ouverte a « je ne sais plus laquelle est
    selectionnee » : la classe est posee par les fleches comme par le survol.
    Le fond est l'accent plein, et tout le texte pose dessus est --sur-accent. */
+/*ms comment : City picker: highlighted option; sets its background */
 .sv-option-surlignee {
   background: var(--accent);
   color: var(--sur-accent);
 }
+/*ms comment : City picker: place line, inside the highlighted option; sets its text style */
 .sv-option-surlignee .sv-situation {
   color: var(--sur-accent);
 }
@@ -77,6 +84,7 @@
   white-space: nowrap;
 }
 
+/*ms comment : City picker: nothing-found note; sets its text style */
 .sv-rien {
   margin: var(--espace-8) 0 0;
   color: var(--ink-secondary);

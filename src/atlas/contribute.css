@@ -6,6 +6,7 @@
 
 /* ------------------------------------------------------------- la modale */
 
+/*ms comment : Contribute: background; fixed on the screen, laid out as a grid */
 .contrib-fond {
   position: fixed;
   inset: 0;
@@ -16,6 +17,7 @@
   background: var(--rideau-72);
 }
 
+/*ms comment : Contribute: box; stacked in a column */
 .contrib-boite {
   width: min(34rem, 100%);
   max-height: 92dvh;
@@ -29,6 +31,7 @@
   box-shadow: var(--ombre-flottante);
 }
 
+/*ms comment : Contribute: head; sets its spacing */
 .contrib-tete {
   padding: var(--espace-16) var(--espace-24);
   border-bottom: var(--rule-width) solid var(--rule-hairline);
@@ -41,6 +44,7 @@
   letter-spacing: var(--serrage);
 }
 
+/*ms comment : Contribute: genre; sets its text style */
 .contrib-genre {
   margin: var(--espace-4) 0 0;
   font-size: 0.8rem;
@@ -48,11 +52,13 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Contribute: body; scrolls */
 .contrib-corps {
   padding: var(--espace-16) var(--espace-24) var(--espace-24);
   overflow-y: auto;
 }
 
+/*ms comment : Contribute: intro; sets its text style */
 .contrib-intro {
   margin: 0 0 var(--espace-16);
   font-size: 0.85rem;
@@ -60,6 +66,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Contribute: field; sets its spacing */
 .contrib-champ {
   display: block;
   margin-bottom: var(--espace-16);
@@ -108,6 +115,7 @@
   color: var(--encre-effacee-2);
 }
 
+/*ms comment : Contribute: note; sets its text style */
 .contrib-note {
   margin: 0 0 var(--espace-16);
   font-size: 0.75rem;
@@ -115,12 +123,14 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Contribute: sign-in; sets its spacing */
 .contrib-connexion {
   margin-top: var(--espace-16);
   padding-top: var(--espace-16);
   border-top: var(--rule-width) solid var(--rule-hairline);
 }
 
+/*ms comment : Contribute: error; sets its spacing */
 .contrib-erreur {
   margin: 0 0 var(--espace-16);
   padding: var(--espace-8) var(--espace-12);
@@ -133,6 +143,7 @@
   border-radius: 2px;
 }
 
+/*ms comment : Contribute: success; sets its text style */
 .contrib-succes {
   margin: 0 0 var(--espace-12);
   font-size: 0.88rem;
@@ -143,6 +154,7 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Contribute: footer; in one row */
 .contrib-pied {
   display: flex;
   justify-content: flex-end;
@@ -150,6 +162,7 @@
   margin-top: var(--espace-16);
 }
 
+/*ms comment : Contribute: main; sets its spacing */
 .contrib-primaire,
 .contrib-secondaire {
   padding: var(--espace-8) var(--espace-16);
@@ -181,6 +194,7 @@
 
 /* ------------------------------------------- boutons dans la fiche de genre */
 
+/*ms comment : Contribute: actions; sets its spacing */
 .contrib-actions {
   margin-top: var(--espace-24);
   padding-top: var(--espace-16);
@@ -196,12 +210,14 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Contribute: actions list; in one row */
 .contrib-actions-liste {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8);
 }
 
+/*ms comment : Contribute: button; sets its spacing */
 .contrib-bouton {
   padding: var(--espace-4) var(--espace-12);
   font-family: var(--font-ui);
@@ -220,6 +236,7 @@
   border-color: var(--rule-strong);
 }
 
+/*ms comment : Contribute: counter; sets its text style */
 .contrib-compteur {
   display: inline-block;
   margin-top: var(--espace-8);
@@ -233,6 +250,7 @@
 
 /* ------------------------------------------------- listes de propositions */
 
+/*ms comment : Proposals: list; stacked in a column */
 .prop-liste {
   list-style: none;
   margin: 0;
@@ -242,6 +260,7 @@
   border-bottom: var(--rule-width) solid var(--filet);
 }
 
+/*ms comment : Proposals: card; laid out as a grid */
 .prop-carte {
   /* une proposition en rangee sur filet, plus une boite levee (ADR-125) */
   display: grid;
@@ -254,6 +273,7 @@
   border-radius: 0;
 }
 
+/*ms comment : Proposals: votes; stacked in a column */
 .prop-votes {
   display: flex;
   flex-direction: column;
@@ -262,6 +282,7 @@
   min-width: 2.4rem;
 }
 
+/*ms comment : Proposals: vote; laid out as a grid */
 .prop-vote {
   width: 1.9rem;
   height: 1.9rem;
@@ -287,6 +308,7 @@
 
 /* Le vote donne est un etat actif : fond accent, texte prevu pour l'accent,
    y compris au survol, pour que l'encre du survol ne se pose pas dessus. */
+/*ms comment : Proposals: active vote; sets its background */
 .prop-vote-actif,
 .prop-vote-actif:hover:not(:disabled) {
   color: var(--sur-accent);
@@ -294,30 +316,35 @@
   background: var(--accent);
 }
 
+/*ms comment : Proposals: score; sets its text style */
 .prop-score {
   font-size: 0.85rem;
   font-weight: var(--weight-track);
   font-variant-numeric: tabular-nums;
 }
 
+/*ms comment : Proposals: body, its subheading; sets its text style */
 .prop-corps h3 {
   margin: 0 0 var(--espace-4);
   font-size: 0.92rem;
   font-weight: var(--weight-genre);
 }
 
+/*ms comment : Proposals: small facts; sets its text style */
 .prop-meta {
   margin: 0 0 var(--espace-8);
   font-size: 0.74rem;
   color: var(--ink-secondary);
 }
 
+/*ms comment : Proposals: reason; sets its text style */
 .prop-justification {
   margin: 0 0 var(--espace-8);
   font-size: 0.83rem;
   line-height: 1.55;
 }
 
+/*ms comment : Proposals: state; sets its spacing */
 .prop-etat {
   display: inline-block;
   padding: 1px var(--espace-8);
@@ -329,16 +356,21 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Proposals: accepted state; sets its text style */
 .prop-etat-accepted { color: oklch(var(--lt-82) 0.10 150); border-color: oklch(var(--lt-45) 0.07 150); }
+/*ms comment : Proposals: merged state; sets its text style */
 .prop-etat-merged   { color: oklch(var(--lt-82) 0.09 200); border-color: oklch(var(--lt-45) 0.06 200); }
+/*ms comment : Proposals: rejected state; sets its text style */
 .prop-etat-rejected { color: oklch(var(--lt-80) 0.09 25);  border-color: oklch(var(--lt-45) 0.07 25); }
 
+/*ms comment : Proposals: own; sets its text style */
 .prop-mienne {
   margin-left: var(--espace-8);
   font-size: 0.68rem;
   color: var(--ink-secondary);
 }
 
+/*ms comment : Proposals: filters; in one row */
 .prop-filtres {
   display: flex;
   flex-wrap: wrap;
@@ -346,6 +378,7 @@
   margin-bottom: var(--espace-16);
 }
 
+/*ms comment : Proposals: filter; sets its spacing */
 .prop-filtre {
   padding: var(--espace-4) var(--espace-12);
   font-family: var(--font-ui);
@@ -358,12 +391,14 @@
 }
 
 /* Le filtre courant est un etat actif : fond accent, texte prevu pour l'accent. */
+/*ms comment : Proposals: active filter; sets its background */
 .prop-filtre-actif {
   color: var(--sur-accent);
   border-color: var(--accent);
   background: var(--accent);
 }
 
+/*ms comment : Proposals: empty; sets its spacing */
 .prop-vide {
   padding: var(--espace-32) 0;
   font-size: 0.88rem;
@@ -371,6 +406,7 @@
 }
 
 /* Modération : les décisions sont dans la carte, pas dans une autre page. */
+/*ms comment : Proposals: moderation; sets its spacing */
 .prop-moderation {
   margin-top: var(--espace-12);
   padding-top: var(--espace-12);
@@ -407,6 +443,7 @@
    L'intertitre sous un filet, comme sur les autres pages ; le formulaire
    de fermeture sort de sa boite ; les boutons nus, gris clair du
    navigateur, prennent le contour et le libelle des boutons du site. */
+/*ms comment : Moderation: section, its heading, inside the body; sets its spacing */
 .credits-body .mod-section > h2 {
   margin: var(--espace-48) 0 var(--espace-16);
   padding-top: var(--espace-24);
@@ -420,12 +457,14 @@
   text-transform: uppercase;
   color: var(--encre-vive);
 }
+/*ms comment : Moderation: closing notice; sets its spacing */
 .mod-fermeture {
   margin: var(--espace-16) 0;
   padding: 0;
   border: 0;
   border-radius: 0;
 }
+/*ms comment : Moderation: closing notice line, its buttons; sets its size */
 .mod-fermeture-ligne button,
 .mod-item-actions button {
   min-height: 40px;
@@ -467,15 +506,18 @@
   color: inherit;
   font: inherit;
 }
+/*ms comment : Moderation: list; sets its spacing */
 .mod-liste {
   list-style: none;
   margin: var(--espace-16) 0 0;
   padding: 0;
 }
+/*ms comment : Moderation: item; sets its spacing */
 .mod-item {
   padding: var(--espace-16) 0;
   border-block-start: 1px solid var(--filet);
 }
+/*ms comment : Moderation: item header; in one row */
 .mod-item-entete {
   display: flex;
   gap: var(--espace-12);
@@ -487,14 +529,17 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : Moderation: reports; sets its text style */
 .mod-signalements {
   color: var(--accent);
 }
+/*ms comment : Moderation: hidden; sets its text style */
 .mod-masque {
   color: var(--voile-4);
   text-transform: uppercase;
   letter-spacing: var(--serrage);
 }
+/*ms comment : Moderation: item body; sets its text style */
 .mod-item-corps {
   margin: var(--espace-8) 0;
   font-size: 0.88rem;
@@ -502,6 +547,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/*ms comment : Moderation: patterns; sets its text style */
 .mod-motifs {
   margin: var(--espace-4) 0;
   font-size: 0.76rem;

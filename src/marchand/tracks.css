@@ -4,6 +4,7 @@
    quand la grille de morceaux arrivera, elle prendra la place de ce bloc sans
    qu'il reste un ornement a retirer. */
 
+/*ms comment : Tracks page: waiting state; sets its background */
 .tr-attente {
   max-width: 60ch;
   padding: var(--espace-24);
@@ -12,6 +13,7 @@
   border: 1px solid var(--filet);
 }
 
+/*ms comment : Tracks page: waiting state title; sets its text style */
 .tr-attente-titre {
   margin: 0 0 var(--espace-8);
   font-size: 0.8rem;
@@ -21,6 +23,7 @@
   color: var(--ink-primary);
 }
 
+/*ms comment : Tracks page: waiting state text; sets its text style */
 .tr-attente-texte {
   margin: 0 0 var(--espace-16);
   font-size: 1.05rem;
@@ -28,6 +31,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Tracks page: link; sets its spacing */
 .tr-lien {
   display: inline-block;
   padding: var(--espace-8) var(--espace-24);

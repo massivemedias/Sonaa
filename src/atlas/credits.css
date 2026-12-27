@@ -17,6 +17,7 @@
    le dernier element. En colonne flexible avec `margin-top: auto` sur le
    pied, le creux se met AVANT lui, ce qui est le seul endroit ou il ne se
    voit pas. */
+/*ms comment : Text page: outer box; stacked in a column */
 .credits {
   display: flex;
   flex-direction: column;
@@ -44,10 +45,12 @@
    qui suit la liste, s'affichait au milieu de l'ecran puis filait vers le
    bas a son arrivee : decalage de mise en page de 0,3 mesure le 10 novembre
    2026 sur Mixtapes et News. */
+/*ms comment : Waiting screen: screen; sets its size */
 .attente-ecran {
   min-height: 100svh;
 }
 
+/*ms comment : Text page: skip link; placed over its parent */
 .credits-skip {
   position: absolute;
   /* Hors ecran jusqu'au focus : ce n'est pas un decalage de mise en page. */
@@ -70,6 +73,7 @@
    demarraient a vingt. Trois alignements pour un seul site.
 
    La mesure de lecture est conservee, c'est sa POSITION qui change. */
+/*ms comment : Text page: head; sets its size */
 .credits-head,
 .credits-body,
 .credits-foot {
@@ -94,6 +98,7 @@
    lui-meme, et non par une liste de pages qu'il faudrait tenir a jour. Le
    titre au-dessus est court partout ou cela s'applique, donc rien d'autre ne
    bouge. */
+/*ms comment : Text page: head, variant "page"; sets its size */
 .credits-head:has(> .intro-page) {
   max-width: none;
 }
@@ -123,6 +128,7 @@
   align-items: center;
 }
 
+/*ms comment : Site navigation: outer box, inside the footer; sets its size */
 .credits-foot .sitenav {
   flex: 1 1 16rem;
 }
@@ -136,6 +142,7 @@
 /* LE TITRE EST EN ENCRE PLEINE, DEPUIS ADR-089 : le degrade de la v2 est
    parti avec le mauve. Declare ici pour toutes les pages qui partagent cet
    en-tete. */
+/*ms comment : Text page: head, its title; sets its text style */
 .credits-head h1,
 .sets-page > h1 {
   margin: var(--espace-24) 0 var(--espace-16);
@@ -145,6 +152,7 @@
   color: var(--encre-vive);
 }
 
+/*ms comment : Text page: lead paragraph; sets its text style */
 .credits-lede {
   margin: 0 0 var(--espace-32);
   /* 14 px et non 15 : demande de Mika apres l'avoir vu sur son telephone,
@@ -175,6 +183,7 @@
   line-height: 1.65;
 }
 
+/*ms comment : Text page: caveat; sets its text style */
 .credits-caveat {
   color: var(--ink-secondary);
 }
@@ -198,6 +207,7 @@
   border-bottom-color: var(--ink-primary);
 }
 
+/*ms comment : Text page: families; in one row */
 .credits-families {
   display: flex;
   flex-wrap: wrap;
@@ -210,6 +220,7 @@
   gap: var(--espace-8);
 }
 
+/*ms comment : Text page: dot; sets its background */
 .credits-dot {
   width: 0.5rem;
   height: 0.5rem;
@@ -240,6 +251,7 @@
    CES RÈGLES ÉTAIENT DANS atlas.css, que cette page n'importe pas : elles
    n'ont jamais été appliquées. Personne ne pouvait s'en apercevoir, le bloc
    étant resté vide depuis sa pose. */
+/*ms comment : About page: voice; sets its text style */
 .apropos-voix {
   margin-block-start: var(--espace-16);
   padding-inline-start: var(--espace-24);
@@ -271,6 +283,7 @@
    le decollait du bord. Et la marge automatique valait zero sur une page
    longue, si bien que le pied collait a la derniere mixtape. Le retrait
    passe donc au-dessus du pied, porte par ce qui le precede. */
+/*ms comment : Text page: outer box; sets its spacing */
 .credits:has(> .pied) {
   padding-bottom: 0;
 }

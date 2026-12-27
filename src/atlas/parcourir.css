@@ -12,6 +12,7 @@
 /* LA POLICE N'EST PLUS NOMMEE ICI. Elle vit dans les jetons du site et
    descend par heritage depuis body : cette vue n'a aucune raison d'avoir sa
    typographie a elle, et deux definitions finiraient par diverger. */
+/*ms comment : Browse page: outer box; fixed on the screen, stacked in a column */
 .pv {
   position: fixed;
   inset: 0;
@@ -27,6 +28,7 @@
 
 /* --- En-tete -------------------------------------------------------------- */
 
+/*ms comment : Browse page: head */
 .pv-tete {
   /* ═══ FIXEE EN HAUT, EN VERRE, D'UN BORD A L'AUTRE, DEPUIS ADR-089 ═══
 
@@ -79,12 +81,14 @@
    deja dans la barre du bas, sur chaque ecran, et le bouton de retour dit
    deja qu'on est quelque part dans l'atlas. Le titre reprend ses 150 px. */
 @media (max-width: 699px) {
+  /*ms comment : Browse page: logo, inside the head; hidden */
   .pv-tete .pv-logo {
     display: none;
   }
   /* SAUF A L'ACCUEIL, ou il n'y a pas de titre a qui laisser la place : le
      coin gauche y restait vide, et l'en-tete paraissait casse (vu le 2
      octobre 2026). */
+  /*ms comment : Browse page: logo, inside the head title; in one row */
   .pv-tete:not(:has(.pv-tete-titre)) .pv-logo {
     display: flex;
   }
@@ -93,11 +97,13 @@
    place quand elle manque, parce qu'il peut se couper et pas lui. Il est
    pousse a droite, contre les reglages du compte, comme dans la barre des
    pages : voir entete.css. */
+/*ms comment : Site navigation: outer box, inside the head; sets its size */
 .pv-tete > .sitenav {
   flex: none;
   margin-left: auto;
   margin-right: var(--espace-16);
 }
+/*ms comment : Browse page: back link; laid out as a grid */
 .pv-retour,
 .pv-chercher-bouton {
   flex: none;
@@ -166,10 +172,12 @@
 
 /* --- Recherche ------------------------------------------------------------ */
 
+/*ms comment : Browse page: search box; sets its size */
 .pv-chercher {
   flex: none;
   padding: var(--espace-8) var(--espace-12) var(--espace-4);
 }
+/*ms comment : Browse page: search box field; sets its size */
 .pv-chercher-champ {
   box-sizing: border-box;
   width: 100%;
@@ -182,6 +190,7 @@
   font: inherit;
   font-size: 0.875rem;
 }
+/*ms comment : Browse page: results; sets its spacing */
 .pv-resultats {
   margin: var(--espace-8) 0 0;
   padding: 0;
@@ -189,6 +198,7 @@
   max-height: var(--resultats-h);
   overflow-y: auto;
 }
+/*ms comment : Browse page: result; in one row */
 .pv-resultat {
   display: flex;
   align-items: center;
@@ -204,11 +214,13 @@
   text-align: left;
   cursor: pointer;
 }
+/*ms comment : Browse page: result name; sets its text style */
 .pv-resultat-nom {
   flex: 1 1 auto;
   font-size: 0.875rem;
   font-weight: 550;
 }
+/*ms comment : Browse page: result family; sets its background */
 .pv-resultat-famille {
   flex: none;
   padding: var(--espace-4) var(--espace-8);
@@ -219,6 +231,7 @@
 }
 /* Un artiste dans les resultats : son nom, puis ses styles en pastilles,
    chacune une porte vers la fiche. Voir ParcourirView, la recherche. */
+/*ms comment : Browse page: result artist; stacked in a column */
 .pv-resultat-artiste {
   display: flex;
   flex-direction: column;
@@ -229,22 +242,26 @@
   border-radius: var(--rayon-carte);
   background: var(--voile-04);
 }
+/*ms comment : Browse page: result tag; sets its text style */
 .pv-resultat-etiquette {
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--encre-douce-2);
 }
+/*ms comment : Browse page: result name artist; sets its text style */
 .pv-resultat-nom-artiste {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--encre-vive);
 }
+/*ms comment : Browse page: result styles; sets its text style */
 .pv-resultat-sesstyles {
   margin-top: var(--espace-4);
   font-size: 0.78rem;
   color: var(--encre-douce-2);
 }
+/*ms comment : Browse page: result styles; in one row */
 .pv-resultat-styles {
   display: flex;
   flex-wrap: wrap;
@@ -252,6 +269,7 @@
 }
 /* Les styles sont des BOUTONS PLEINS, pas des etiquettes : ils menent
    quelque part, et c'est la seule chose a faire sur cette carte. */
+/*ms comment : Browse page: result style; sets its spacing */
 .pv-resultat-style {
   padding: var(--espace-4) var(--espace-12);
   border: 1px solid var(--voile-14);
@@ -268,11 +286,13 @@
   color: var(--fond);
   border-color: var(--encre-vive);
 }
+/*ms comment : Browse page: result help text; sets its text style */
 .pv-resultat-aide {
   font-size: 0.72rem;
   color: var(--encre-douce-2);
 }
 
+/*ms comment : Browse page: empty result; sets its spacing */
 .pv-resultat-vide {
   padding: var(--espace-16) var(--espace-4);
   color: var(--encre-douce-2);
@@ -281,6 +301,7 @@
 
 /* --- Corps ---------------------------------------------------------------- */
 
+/*ms comment : Browse page: body; scrolls */
 .pv-corps {
   flex: 1 1 auto;
   min-height: 0;
@@ -294,6 +315,7 @@
 /* LE BANDEAU D'INSTALLATION flotte en bas, par-dessus tout. Ici rien n'est
    perdu puisque la vue defile, mais sans reserve les dernieres tuiles
    restent sous lui, inatteignables. */
+/*ms comment : Browse page: body, inside the banner; sets its spacing */
 body:has(.pwa-bandeau) .pv-corps {
   /* 9 rem est la hauteur du bandeau d'installation : une taille reservee, pas un pas. */
   padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
@@ -304,9 +326,11 @@ body:has(.pwa-bandeau) .pv-corps {
 /* ═══ LE TITRE DE LA PAGE, EN AFFICHE (ADR-125) ═══
    Il remplace le bandeau de Track ID et les trois boites a grand chiffre :
    les nombres se lisent dans le titre et le chapeau, comme sur l'accueil. */
+/*ms comment : Browse page: page head; sets its spacing */
 .pv-page-tete {
   margin: var(--espace-32) 0 var(--espace-32);
 }
+/*ms comment : Browse page: page title; sets its text style */
 .pv-page-titre {
   margin: 0;
   font-family: var(--police-titre);
@@ -318,6 +342,7 @@ body:has(.pwa-bandeau) .pv-corps {
   text-transform: uppercase;
   color: var(--encre-vive);
 }
+/*ms comment : Browse page: page standfirst; sets its text style */
 .pv-page-chapeau {
   text-wrap: pretty;
   max-width: 42rem;
@@ -326,6 +351,7 @@ body:has(.pwa-bandeau) .pv-corps {
   line-height: 1.55;
   color: var(--ink-secondary);
 }
+/*ms comment : Browse page: intro, inside the page head; sets its text style */
 .pv-page-tete .pv-intro {
   margin: var(--espace-16) 0 0;
   font-family: var(--police-mono);
@@ -344,6 +370,7 @@ body:has(.pwa-bandeau) .pv-corps {
 
 /* Le texte d'une famille respire un peu plus que celui d'un genre : il ouvre
    la page au lieu de suivre un bandeau. */
+/*ms comment : Browse page: description family; sets its spacing */
 .pv-description-famille {
   margin-top: var(--espace-16);
 }
@@ -353,6 +380,7 @@ body:has(.pwa-bandeau) .pv-corps {
 
 /* --- Les rectangles ------------------------------------------------------- */
 
+/*ms comment : Browse page: grid; laid out as a grid */
 .pv-grille {
   display: grid;
   /* UNE SEULE COLONNE, des bannieres larges.
@@ -413,6 +441,7 @@ body:has(.pwa-bandeau) .pv-corps {
    dimensions. Ce qui se perd est la reconnaissance d'une famille a sa couleur
    dans cette grille ; ce qui se gagne est une grille ou le NOM est la seule
    chose qui parle. */
+/*ms comment : Browse page: tile; in one row */
 .pv-tuile {
   position: relative;
   display: flex;
@@ -444,6 +473,7 @@ body:has(.pwa-bandeau) .pv-corps {
 /* LA CARTE INTERIEURE porte le texte et la couleur claire. Elle est un
    element a elle et non un pseudo-element : le texte doit vivre DEDANS, pas
    par-dessus. */
+/*ms comment : Browse page: tile card; stacked in a column */
 .pv-tuile-carte {
   flex: 1 1 auto;
   min-width: 0;
@@ -474,6 +504,7 @@ body:has(.pwa-bandeau) .pv-corps {
   transition: background 300ms ease, color 300ms ease;
 }
 /* Le bloc lui-meme : centre par le parent, aligne a gauche a l'interieur. */
+/*ms comment : Browse page: tile block; stacked in a column */
 .pv-tuile-bloc {
   display: flex;
   flex-direction: column;
@@ -495,14 +526,17 @@ body:has(.pwa-bandeau) .pv-corps {
 @media (hover: hover) and (pointer: fine) {
   .pv-tuile:hover {
     transform: translateY(-5px);
+    /*ms comment : background of a floating bar or button */
     --verre-fond: var(--verre-fond-survol);
   }
   .pv-tuile:hover .pv-tuile-carte {
     background: var(--accent);
   }
+  /*ms comment : Browse page: tile name, inside the tile; sets its text style */
   .pv-tuile:hover .pv-tuile-nom {
     color: var(--sur-accent);
   }
+  /*ms comment : Browse page: tile detail, inside the tile; sets its text style */
   .pv-tuile:hover .pv-tuile-detail {
     color: var(--sur-accent);
     opacity: 0.85;
@@ -510,6 +544,7 @@ body:has(.pwa-bandeau) .pv-corps {
   /* La teinte de la famille sur l'annee (plus bas) est plus precise que ce
      survol : sans cette ligne, l'annee restait en couleur pale sur l'ambre
      et ne se lisait plus (Mika, le 14 novembre 2026). */
+  /*ms comment : Browse page: tile detail, inside the tile family; sets its text style */
   .pv-tuile-genre:not(.pv-tuile-famille):hover .pv-tuile-detail {
     color: var(--sur-accent);
   }
@@ -617,6 +652,7 @@ body:has(.pwa-bandeau) .pv-corps {
 .pv-tuile-genre:not(.pv-tuile-famille) {
   container-type: inline-size;
 }
+/*ms comment : Browse page: tile word */
 .pv-tuile-mot {
   white-space: nowrap;
 }
@@ -643,6 +679,7 @@ body:has(.pwa-bandeau) .pv-corps {
   padding: 0;
   background: oklch(0.2 0.04 var(--teinte));
 }
+/*ms comment : Browse page: tile image; placed over its parent */
 .pv-tuile-image {
   position: absolute;
   inset: 0;
@@ -731,6 +768,7 @@ body:has(.pwa-bandeau) .pv-corps {
 
 /* --- La page d'un genre --------------------------------------------------- */
 
+/*ms comment : Browse page: hero; sets its spacing */
 .pv-hero {
   position: relative;
   margin: var(--espace-12) 0 0;
@@ -742,6 +780,7 @@ body:has(.pwa-bandeau) .pv-corps {
   overflow: hidden;
   container-type: inline-size;
 }
+/*ms comment : Browse page: hero text; sets its spacing */
 .pv-hero-texte {
   position: relative;
   z-index: 1;
@@ -756,6 +795,7 @@ body:has(.pwa-bandeau) .pv-corps {
    reconnaitre. Chacune garde maintenant son carre, a la hauteur du bandeau,
    et la bande deborde sous le texte, ou le voile la fait disparaitre : la
    meme grammaire que le mur de pochettes de l'accueil. */
+/*ms comment : Browse page: mosaic; placed over its parent, in one row */
 .pv-mosaique {
   position: absolute;
   inset: 0 0 0 auto;
@@ -773,6 +813,7 @@ body:has(.pwa-bandeau) .pv-corps {
 /* LE VOILE FAIT TOUT LE TRAVAIL DE LISIBILITE. Sans lui, un nom blanc pose
    sur quatre pochettes de valeurs differentes est illisible sur au moins
    l'une des quatre, et on ne peut pas savoir laquelle d'avance. */
+/*ms comment : Browse page: mosaic veil; placed over its parent */
 .pv-mosaique-voile {
   position: absolute;
   inset: 0;
@@ -786,11 +827,13 @@ body:has(.pwa-bandeau) .pv-corps {
 
 /* --- Les deux lectures : histoire et fabrication --- */
 
+/*ms comment : Browse page: tabs; in one row */
 .pv-onglets {
   display: flex;
   gap: var(--espace-8);
   margin: var(--espace-32) 0 0;
 }
+/*ms comment : Browse page: tab; in one row */
 .pv-onglet {
   display: inline-flex;
   align-items: center;
@@ -821,6 +864,7 @@ body:has(.pwa-bandeau) .pv-corps {
 
 /* --- L'article long --- */
 
+/*ms comment : Browse page: article; sets its spacing */
 .pv-article {
   margin: var(--espace-32) 0 0;
 }
@@ -828,9 +872,11 @@ body:has(.pwa-bandeau) .pv-corps {
 .pv-onglets + .pv-article {
   margin-top: var(--espace-16);
 }
+/*ms comment : Browse page: article section; sets its spacing */
 .pv-article-section + .pv-article-section {
   margin-top: var(--espace-32);
 }
+/*ms comment : Browse page: article title; sets its text style */
 .pv-article-titre {
   margin: 0 0 var(--espace-8);
   font-size: 1.0625rem;
@@ -857,6 +903,7 @@ body:has(.pwa-bandeau) .pv-corps {
    parait vivante sur une maquette et devient illisible sur une page reelle :
    les blocs de texte n'ont pas la meme longueur, les images se rattrapent et
    se chevauchent. Un seul cote, une seule colonne de respiration. */
+/*ms comment : Browse page: illustration; sets its spacing */
 .pv-illu {
   margin: var(--espace-4) 0 var(--espace-16);
   padding: 0;
@@ -876,6 +923,7 @@ body:has(.pwa-bandeau) .pv-corps {
   gap: var(--espace-4);
   line-height: 1.35;
 }
+/*ms comment : Browse page: illustration name; sets its text style */
 .pv-illu-nom {
   font-size: 0.6875rem;
   font-weight: 600;
@@ -884,6 +932,7 @@ body:has(.pwa-bandeau) .pv-corps {
 /* LE CREDIT EST UN LIEN VERS LA PAGE SOURCE, et non une mention decorative :
    c'est ce que les licences par attribution demandent, et c'est ce qui permet
    a quelqu'un de verifier. */
+/*ms comment : Browse page: illustration credit; sets its text style */
 .pv-illu-credit {
   font-size: 0.6875rem;
   color: var(--encre-tierce);
@@ -900,9 +949,11 @@ body:has(.pwa-bandeau) .pv-corps {
 
 /* --- La fiche technique ---------------------------------------------------- */
 
+/*ms comment : Browse page: sheet; sets its spacing */
 .pv-fiche {
   margin: var(--espace-24) 0 0;
 }
+/*ms comment : Browse page: sheet title; sets its text style */
 .pv-fiche-titre {
   margin: 0 0 var(--espace-16);
   font-size: 0.75rem;
@@ -912,11 +963,13 @@ body:has(.pwa-bandeau) .pv-corps {
   color: var(--encre-douce);
 }
 /* LES LABELS DU STYLE : une pastille par label, son logo en petit. */
+/*ms comment : Browse page: labels; in one row */
 .pv-labels {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8);
 }
+/*ms comment : Browse page: label; in one row */
 .pv-label {
   display: inline-flex;
   align-items: center;
@@ -930,6 +983,7 @@ body:has(.pwa-bandeau) .pv-corps {
   font-weight: 600;
   text-decoration: none;
 }
+/*ms comment : Label page: small logo, inside the label; sets its border */
 .pv-label .lb-logo-petit {
   border-radius: 50%;
 }
@@ -937,6 +991,7 @@ a.pv-label:hover,
 a.pv-label:focus-visible {
   background: var(--accent-voile);
 }
+/*ms comment : Browse page: bare label; sets its text style */
 .pv-label-nu {
   padding-left: var(--espace-12);
   color: var(--ink-secondary);
@@ -948,6 +1003,7 @@ a.pv-label:focus-visible {
   }
 }
 
+/*ms comment : Browse page: machines; in one row */
 .pv-machines {
   display: flex;
   flex-wrap: wrap;
@@ -956,6 +1012,7 @@ a.pv-label:focus-visible {
      comme des lignes separees. Une pastille prend la largeur de son mot. */
   align-items: flex-start;
 }
+/*ms comment : Browse page: machine; sets its background */
 .pv-machine {
   padding: var(--espace-4) var(--espace-8);
   border-radius: var(--rayon-carte);
@@ -968,11 +1025,13 @@ a.pv-label:focus-visible {
    retomberait dans la confusion qu'on vient de defaire : la machine est un
    objet qu'on achete, le son est une maniere de s'en servir. Le contour sans
    fond dit cette difference sans ajouter un mot. */
+/*ms comment : Browse page: sound; sets its background */
 .pv-son {
   background: none;
   border: 1px solid oklch(var(--lt-62) 0.14 var(--pv-hue) / 0.35);
   color: var(--encre-moyenne-3);
 }
+/*ms comment : Browse page: word title; sets its text style */
 .pv-mot-titre {
   display: block;
   margin-bottom: var(--espace-8);
@@ -982,6 +1041,7 @@ a.pv-label:focus-visible {
   text-transform: uppercase;
   color: oklch(var(--lt-62) 0.14 var(--pv-hue));
 }
+/*ms comment : Browse page: hero family */
 .pv-hero-famille {
   /* 44 px COMME LES AUTRES : ce n'est pas une etiquette, c'est un raccourci
      qui remonte a la famille. Mesuree a 27 px, elle etait sous la regle que
@@ -1018,6 +1078,7 @@ a.pv-label:focus-visible {
    Il etait a 26 px. Son corps se regle sur le mot le plus long (--mot) et la
    largeur du bandeau : MESURE, une lettre de ces titres occupe au plus 0,66
    fois le corps ; on compte 0,7, comme les tuiles. */
+/*ms comment : Browse page: hero name; sets its text style */
 .pv-hero-nom {
   margin: var(--espace-8) 0 var(--espace-16);
   font-family: var(--police-titre);
@@ -1029,6 +1090,7 @@ a.pv-label:focus-visible {
   text-transform: uppercase;
   color: var(--encre-vive);
 }
+/*ms comment : Browse page: hero facts; in one row */
 .pv-hero-faits {
   display: flex;
   flex-wrap: wrap;
@@ -1045,6 +1107,7 @@ a.pv-label:focus-visible {
 .pv-hero-faits span + span::before {
   content: '· ';
 }
+/*ms comment : Browse page: hero play; in one row */
 .pv-hero-play {
   display: inline-flex;
   align-items: center;
@@ -1078,12 +1141,14 @@ a.pv-label:focus-visible {
 .pv-hero-play:active {
   transform: scale(0.97);
 }
+/*ms comment : Browse page: empty hero; sets its text style */
 .pv-hero-vide {
   margin: 0;
   font-size: 0.775rem;
   color: var(--voile-75);
 }
 
+/*ms comment : Browse page: alert; sets its spacing */
 .pv-alerte {
   margin: var(--espace-12) 0 0;
   padding: var(--espace-12) var(--espace-16);
@@ -1095,11 +1160,13 @@ a.pv-label:focus-visible {
 
 /* --- Les morceaux --------------------------------------------------------- */
 
+/*ms comment : Browse page: tracks; sets its spacing */
 .pv-pistes {
   margin: var(--espace-16) 0 0;
   padding: 0;
   list-style: none;
 }
+/*ms comment : Browse page: track; in one row */
 .pv-piste {
   display: flex;
   align-items: center;
@@ -1118,6 +1185,7 @@ a.pv-label:focus-visible {
 .pv-piste:active {
   background: var(--voile-05);
 }
+/*ms comment : Browse page: track image; sets its size */
 .pv-piste-image {
   position: relative;
   flex: none;
@@ -1127,6 +1195,7 @@ a.pv-label:focus-visible {
   overflow: hidden;
   background: var(--leve-4);
 }
+/*ms comment : Browse page: cover; sets its size */
 .pv-pochette,
 .pv-pochette-generee {
   display: block;
@@ -1139,6 +1208,7 @@ a.pv-label:focus-visible {
   width: 100%;
   height: 100%;
 }
+/*ms comment : Browse page: track state; placed over its parent, laid out as a grid */
 .pv-piste-etat {
   position: absolute;
   inset: 0;
@@ -1151,6 +1221,7 @@ a.pv-label:focus-visible {
   width: 14px;
   height: 14px;
 }
+/*ms comment : Browse page: track text; stacked in a column */
 .pv-piste-texte {
   flex: 1 1 auto;
   min-width: 0;
@@ -1158,6 +1229,7 @@ a.pv-label:focus-visible {
   flex-direction: column;
   gap: var(--espace-4);
 }
+/*ms comment : Browse page: track title; sets its text style */
 .pv-piste-titre {
   /* Un titre de morceau se serre comme un titre. La ligne est courte et
      souvent longue en signes : « We Don't Need No Music » gagne a etre
@@ -1174,6 +1246,7 @@ a.pv-label:focus-visible {
 .pv-piste[data-active='true'] .pv-piste-titre {
   color: var(--accent);
 }
+/*ms comment : Browse page: track artist; sets its text style */
 .pv-piste-artiste {
   letter-spacing: var(--serrage);
   font-size: 0.75rem;
@@ -1183,6 +1256,7 @@ a.pv-label:focus-visible {
   white-space: nowrap;
 }
 
+/*ms comment : Browse page: description; sets its spacing */
 .pv-description {
   /* ELLE MONTE AU-DESSUS DES MORCEAUX. Posee tout en bas, il fallait passer
      douze lignes de liste pour savoir ce qu'on ecoutait. C'est pourtant la
@@ -1197,6 +1271,7 @@ a.pv-label:focus-visible {
   font-size: var(--texte);
   line-height: 1.7;
 }
+/*ms comment : Browse page: facts; laid out as a grid */
 .pv-faits {
   /* Une liste de definitions porte des marges par defaut qui cassent la
      grille : on les remet a zero ici plutot que dans une regle globale. */
@@ -1207,6 +1282,7 @@ a.pv-label:focus-visible {
 }
 /* UNE FICHE TECHNIQUE SUR FILETS, PLUS UNE BOITE (ADR-125) : chaque ligne
    sous un filet fin, la cle en petit libelle, la valeur a sa droite. */
+/*ms comment : Browse page: fact; in one row */
 .pv-fait {
   display: flex;
   gap: var(--espace-16);
@@ -1218,6 +1294,7 @@ a.pv-label:focus-visible {
 }
 /* « Tempo », « Machines », « Labels » : des mots isoles a 12 px, le cas type
    ou un serrage negatif colle les lettres. */
+/*ms comment : Browse page: fact key; sets its text style */
 .pv-fait-cle {
   flex: none;
   min-width: 7rem;
@@ -1228,10 +1305,12 @@ a.pv-label:focus-visible {
   text-transform: uppercase;
   color: var(--encre-tierce-3);
 }
+/*ms comment : Browse page: fact value; sets its text style */
 .pv-fait-val {
   margin: 0;
   color: var(--encre-forte);
 }
+/*ms comment : Browse page: word; sets its spacing */
 .pv-mot {
   margin: var(--espace-16) 0 0;
   /* blockquote porte une indentation par defaut. */
@@ -1242,6 +1321,7 @@ a.pv-label:focus-visible {
   font-size: var(--texte);
   line-height: 1.7;
 }
+/*ms comment : Browse page: word sign; sets its text style */
 .pv-mot-signe {
   display: block;
   margin-top: var(--espace-8);
@@ -1250,6 +1330,7 @@ a.pv-label:focus-visible {
 }
 /* L'aveu de langue : le corpus est en francais et ne sera pas traduit par
    une machine. On le dit une fois, en tete de la description. */
+/*ms comment : Browse page: language; sets its spacing */
 .pv-langue {
   /* SANS FOND. C'etait une boite grise pleine largeur, et Mika l'a lue
      comme un surlignage (14 septembre 2026) : « aucun highlight sur le
@@ -1260,6 +1341,7 @@ a.pv-label:focus-visible {
 }
 /* L'INTERTITRE D'UNE PAGE DE STYLE, comme ceux de l'Atlas et des Mixtapes :
    capitales d'affiche sous un filet (ADR-125). */
+/*ms comment : Browse page: title list; sets its spacing */
 .pv-titre-liste {
   margin: var(--espace-48) 0 var(--espace-8);
   padding-top: var(--espace-24);
@@ -1274,6 +1356,7 @@ a.pv-label:focus-visible {
   color: var(--encre-vive);
 }
 
+/*ms comment : Browse page: screen-reader text; placed over its parent */
 .pv-sr {
   position: absolute;
   width: 1px;
@@ -1460,9 +1543,11 @@ a.pv-label:focus-visible {
 
 /* --- Les sets deposes dans un genre --------------------------------------- */
 
+/*ms comment : Browse page: community; sets its spacing */
 .pv-communaute {
   margin-top: var(--espace-24);
 }
+/*ms comment : Browse page: sets; laid out as a grid */
 .pv-sets {
   list-style: none;
   margin: var(--espace-8) 0 0;
@@ -1470,6 +1555,7 @@ a.pv-label:focus-visible {
   display: grid;
   gap: var(--espace-8);
 }
+/*ms comment : Browse page: set; laid out as a grid */
 .pv-set {
   display: grid;
   gap: var(--espace-4);
@@ -1483,10 +1569,12 @@ a.pv-label:focus-visible {
 .pv-set:hover {
   border-color: color-mix(in oklch, var(--accent) 50%, transparent);
 }
+/*ms comment : Browse page: set title; sets its text style */
 .pv-set-titre {
   font-size: 0.9375rem;
   font-weight: 700;
 }
+/*ms comment : Browse page: set detail; sets its text style */
 .pv-set-detail {
   font-size: 0.75rem;
   color: var(--encre-tierce-3);
@@ -1494,6 +1582,7 @@ a.pv-label:focus-visible {
 
 /* L'article d'une famille prend la meme mesure de lecture que le reste : ce
    qui doit grandir est le texte, pas la largeur de la colonne. */
+/*ms comment : Browse page: article family; sets its spacing */
 .pv-article-famille {
   margin-top: var(--espace-32);
 }
@@ -1505,6 +1594,7 @@ a.pv-label:focus-visible {
    rang implicite dans l'ordre de lecture. Les colonnes suivent la largeur au
    lieu d'etre comptees : trois sur un ordinateur, une sur un telephone, sans
    qu'aucun point de rupture soit ecrit. */
+/*ms comment : Browse page: artists; sets its spacing */
 .pv-artistes {
   margin: var(--espace-24) 0 0;
 }
@@ -1518,6 +1608,7 @@ a.pv-label:focus-visible {
     display: none;
   }
 }
+/*ms comment : Browse page: artists list; sets its spacing */
 .pv-artistes-liste {
   list-style: none;
   margin: var(--espace-8) 0 0;
@@ -1534,6 +1625,7 @@ a.pv-label:focus-visible {
 }
 /* LA PROVENANCE, EN RETRAIT ET LISIBLE. Elle n'est pas une note de bas de
    page : sans elle, trente noms se lisent comme un jugement de l'auteur. */
+/*ms comment : Browse page: artists source; sets its text style */
 .pv-artistes-source {
   margin: var(--espace-16) 0 0;
   max-width: 62ch;
@@ -1548,6 +1640,7 @@ a.pv-label:focus-visible {
   flex-wrap: wrap;
 }
 @media (max-width: 768px) {
+  /*ms comment : Browse page: tab artists; hidden */
   .pv-onglet-artistes {
     display: none;
   }
@@ -1558,6 +1651,7 @@ a.pv-label:focus-visible {
 }
 
 /* ═══ LE COURS ═══ */
+/*ms comment : Browse page: course note; sets its text style */
 .pv-cours-note {
   margin: var(--espace-16) 0 0;
   color: var(--encre-douce-2);
@@ -1565,6 +1659,7 @@ a.pv-label:focus-visible {
   line-height: 1.5;
 }
 /* Le nom sous lequel on cherche aussi ce genre, dans la ligne des faits. */
+/*ms comment : Browse page: hero alias; sets its size */
 .pv-hero-alias {
   flex-basis: 100%;
   opacity: 0.85;
@@ -1639,6 +1734,7 @@ a.pv-label:focus-visible {
 
    Ecrit en fin de feuille et qualifie par la grille : ces regles doivent
    passer devant celles de la tuile, qui restent pour les familles. */
+/*ms comment : Browse page: grid genres; sets its border */
 .pv-grille-genres {
   column-gap: var(--espace-24);
   row-gap: 0;

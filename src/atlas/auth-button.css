@@ -5,6 +5,7 @@
    téléphone, où le haut appartient déjà au fil d'Ariane. Le seuil est 768 px,
    celui de tout le projet. */
 
+/*ms comment : Values shared by the whole site */
 :root {
   /* La largeur maximale du bouton de compte sur telephone. Nommee ici, lue
      par le fil d'Ariane qui doit lui laisser la place. */
@@ -29,9 +30,11 @@
      Elle couvre le cas le plus large des deux etats, « Se connecter » et non
      le rond de 44 : une reserve calculee sur un seul etat n'est pas une
      reserve. */
+  /*ms comment : width kept free in the header for the account button */
   --authb-reserve: 126px;
 }
 
+/*ms comment : Account button: outer box; fixed on the screen, in one row */
 .authb {
   /* TROIS REGLAGES SUR UNE RANGEE : langue, theme, compte. La boite portait
      un seul bouton ; elle en porte trois, et c'est elle qui les aligne. */
@@ -63,22 +66,26 @@
 
 /* La place réservée pendant qu'on ne sait pas encore : elle évite que le reste
    de l'interface saute quand le bouton apparaît. */
+/*ms comment : Account button: waiting state; sets its size */
 .authb-attente {
   width: 120px;
   height: 36px;
 }
 
+/*ms comment : Account button: initial letter; hidden */
 .authb-initiale {
   display: none;
 }
 /* Sur ordinateur, « Se connecter » est un mot : l'icone ne sert qu'au
    telephone, voir plus bas. */
+/*ms comment : Account button: enter button icon; hidden */
 .authb-entrer-icone {
   display: none;
 }
 
 /* ═══ LA LOUPE, PAREIL PARTOUT ═══ Un rond de la taille du portrait, a
    gauche de la langue. Voir AuthButton et RechercheGlobale. */
+/*ms comment : Account button: button, variant "magnifier"; laid out as a grid */
 .authb-bouton.authb-loupe {
   display: grid;
   place-items: center;
@@ -104,6 +111,7 @@
    interieure : le rond faisait 40 px, le portrait 11 px de large, une
    lamelle. Vu par Mika le 8 septembre 2026. A poids egal c'est l'ordre qui
    decide ; a poids superieur, plus rien ne depend de l'ordre. */
+/*ms comment : Account button: button, variant "count portrait"; laid out as a grid */
 .authb-bouton.authb-compte-portrait {
   display: grid;
   place-items: center;
@@ -116,10 +124,12 @@
   border-radius: 50%;
   overflow: hidden;
 }
+/*ms comment : Account button: full-width, inside the count portrait; hidden */
 .authb-bouton.authb-compte-portrait .authb-entier,
 .authb-bouton.authb-compte-portrait .authb-initiale {
   display: none;
 }
+/*ms comment : Account button: portrait; sets its size */
 .authb-portrait {
   display: block;
   width: 100%;
@@ -162,12 +172,14 @@
 }
 
 .authb-bouton:hover {
+  /*ms comment : background of a floating bar or button */
   --verre-fond: var(--verre-fond-survol);
 }
 
 /* LE MENU DU COMPTE, refait le 18 octobre 2026 : une carte de verre, une
    tete avec le portrait et le role, des lignes avec leur icone, la sortie
    sous un filet. */
+/*ms comment : Account button: menu; placed over its parent, in one row */
 .authb-menu {
   position: absolute;
   top: calc(100% + var(--espace-8));
@@ -183,12 +195,14 @@
   box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.1), var(--ombre-flottante);
   animation: authb-menu-entree 160ms ease-out;
 }
+/*ms comment : Movement: the account menu drops in */
 @keyframes authb-menu-entree {
   from {
     opacity: 0;
     translate: 0 -6px;
   }
 }
+/*ms comment : Account button: menu head; in one row */
 .authb-menu-tete {
   display: flex;
   align-items: center;
@@ -197,6 +211,7 @@
   margin-bottom: var(--espace-4);
   border-bottom: 1px solid var(--voile-08);
 }
+/*ms comment : Account button: menu portrait; laid out as a grid */
 .authb-menu-portrait {
   flex: none;
   display: grid;
@@ -214,6 +229,7 @@
   height: 100%;
   object-fit: cover;
 }
+/*ms comment : Account button: menu person; laid out as a grid */
 .authb-menu-qui {
   display: grid;
   gap: 3px;
@@ -226,6 +242,7 @@
   color: var(--ink-primary);
   font-size: 0.95rem;
 }
+/*ms comment : Account button: menu role; sets its background */
 .authb-menu-role {
   justify-self: start;
   padding: 1px var(--espace-8);
@@ -235,6 +252,7 @@
   font-size: 0.7rem;
   font-weight: 600;
 }
+/*ms comment : Account button: menu role moderator; sets its background */
 .authb-menu-role-modo {
   background: var(--accent-voile);
   color: var(--accent);
@@ -257,6 +275,7 @@
   text-decoration: none;
   cursor: pointer;
 }
+/*ms comment : Account button: menu icon; sets its size */
 .authb-menu-icone {
   flex: none;
   width: 16px;
@@ -273,6 +292,7 @@
 .authb-menu button:hover .authb-menu-icone {
   color: var(--accent);
 }
+/*ms comment : Account button: menu rule; sets its background */
 .authb-menu-filet {
   width: 100%;
   height: 1px;
@@ -280,12 +300,14 @@
   border: 0;
   background: var(--voile-08);
 }
+/*ms comment : Account button: menu release, inside the menu; sets its text style */
 .authb-menu .authb-menu-sortie {
   color: var(--ink-secondary);
 }
 
 /* --- LE PANNEAU ---------------------------------------------------------- */
 
+/*ms comment : Account button: veil; fixed on the screen, laid out as a grid */
 .authb-voile {
   position: fixed;
   inset: 0;
@@ -296,6 +318,7 @@
   background: var(--rideau-6);
 }
 
+/*ms comment : Account button: panel; scrolls */
 .authb-panneau {
   position: relative;
   width: min(26rem, 100%);
@@ -308,6 +331,7 @@
   color: var(--ink-primary, var(--encre-2));
 }
 
+/*ms comment : Account button: close button; placed over its parent */
 .authb-fermer {
   position: absolute;
   top: var(--espace-8);
@@ -326,6 +350,7 @@
   font-size: 1.1rem;
 }
 
+/*ms comment : Account button: use; sets its text style */
 .authb-usage {
   margin: 0 0 var(--espace-16);
   color: var(--ink-secondary, var(--encre-douce));
@@ -335,6 +360,7 @@
 /* GROS ET EN PREMIER. Ce n'est pas une préférence esthétique : le lien par
    courriel est plafonné pour le site entier, Google ne l'est pas. Le chemin
    sans limite doit être le plus visible. */
+/*ms comment : Account button: Google; in one row */
 .authb-google {
   display: inline-flex;
   align-items: center;
@@ -354,25 +380,30 @@
 /* LES FOURNISSEURS, l'un sous l'autre : Google, puis Facebook et Apple quand
    ils sont actives. Chacun dans les couleurs que sa marque impose : le bleu
    de Facebook, le noir d'Apple avec son filet clair sur notre fond sombre. */
+/*ms comment : Account button: providers; laid out as a grid */
 .authb-fournisseurs {
   display: grid;
   gap: var(--espace-8);
 }
+/*ms comment : Account button: logo; sets its size */
 .authb-logo {
   width: 18px;
   height: 18px;
   flex: none;
 }
+/*ms comment : Account button: Facebook; sets its background */
 .authb-facebook {
   background: #1877f2;
   color: #fff;
 }
+/*ms comment : Account button: Apple; sets its background */
 .authb-apple {
   background: #000;
   color: #fff;
   box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.28);
 }
 
+/*ms comment : Account button: venue line; in one row */
 .authb-ou {
   display: flex;
   align-items: center;
@@ -421,6 +452,7 @@
   cursor: pointer;
 }
 
+/*ms comment : Account button: sent; sets its text style */
 .authb-parti,
 .authb-message {
   margin: var(--espace-12) 0 0;
@@ -432,6 +464,7 @@
   color: oklch(var(--lt-78) 0.13 40);
 }
 
+/*ms comment : Account button: data; sets its spacing */
 .authb-donnees {
   margin: var(--espace-16) 0 0;
   padding-top: var(--espace-12);
@@ -490,6 +523,7 @@
      boutons de cette couche, donc « Se connecter » se retrouvait enferme dans
      un rond de 44 px, illisible. Une initiale tient dans un rond, une
      invitation non. */
+  /*ms comment : Account button: count; laid out as a grid */
   .authb-compte {
     display: grid;
     place-items: center;
@@ -509,6 +543,7 @@
   }
 
   /* SE CONNECTER, EN ROND : l'icone seule, le mot reste le nom du bouton. */
+  /*ms comment : Account button: enter button; laid out as a grid */
   .authb-entrer {
     display: grid;
     place-items: center;
@@ -517,6 +552,7 @@
     padding: 0;
     border-radius: 50%;
   }
+  /*ms comment : Account button: enter button word, inside the enter button; hidden */
   .authb-entrer .authb-entrer-mot {
     display: none;
   }
@@ -537,6 +573,7 @@
 /* DEUX ONGLETS : creer son compte, ou entrer. Depuis le 9 octobre 2026,
    ils remplacent les deux boutons de meme poids sous le formulaire, ou
    « Creer un compte » passait pour secondaire. Voir AuthButton.tsx. */
+/*ms comment : Account button: tabs; laid out as a grid */
 .authb-onglets {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -562,12 +599,14 @@
   background: var(--accent);
   color: var(--sur-accent);
 }
+/*ms comment : Account button: help text; sets its text style */
 .authb-aide {
   margin: var(--espace-4) 0 0;
   color: var(--ink-secondary, var(--encre-douce));
   font-size: 0.78rem;
 }
 
+/*ms comment : Account button: links; stacked in a column */
 .authb-liens {
   display: flex;
   flex-direction: column;
@@ -575,6 +614,7 @@
   margin-top: var(--espace-8);
 }
 
+/*ms comment : Account button: link, inside the panel; sets its background */
 .authb-panneau form .authb-lien {
   min-height: 0;
   padding: var(--espace-4) 0;
@@ -589,6 +629,7 @@
 }
 
 /* L'ECRAN DE CREATION : un seul gros bouton, l'erreur au-dessus des champs. */
+/*ms comment : Account button: main, inside the panel; sets its background */
 .authb-panneau form .authb-principal {
   background: var(--encre-5);
   border: 0;
@@ -596,6 +637,7 @@
   font-weight: 500;
   margin-top: var(--espace-8);
 }
+/*ms comment : Account button: message, inside the creation; sets its spacing */
 .authb-creation .authb-message {
   margin: 0 0 var(--espace-8);
 }
@@ -604,6 +646,7 @@
 }
 
 /* LA CONFIRMATION, sous le coin du compte, le temps de la lire. */
+/*ms comment : Account button: confirmation; fixed on the screen */
 .authb-confirmation {
   position: fixed;
   top: calc(var(--authb-top, var(--espace-16)) + var(--espace-48));

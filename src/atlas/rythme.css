@@ -4,6 +4,7 @@
    Mika le 23 novembre 2026. Seuls restent les boutons, que le Reel reprend. */
 
 /* La meme grammaire que les onglets de la page : contour fin au repos. */
+/*ms comment : Thursday reel (admin): button; in one row */
 .ry-bouton {
   display: inline-flex;
   align-items: center;

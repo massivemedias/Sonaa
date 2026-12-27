@@ -1,6 +1,7 @@
 /* Recherche. Une boîte au tiers supérieur, comme une palette de commandes :
    assez haut pour ne pas couvrir ce qu'on va atteindre. */
 
+/*ms comment : Search: outer box; fixed on the screen, in one row */
 .search {
   position: fixed;
   inset: 0;
@@ -13,6 +14,7 @@
   font-family: var(--font-ui);
 }
 
+/*ms comment : Search: box; stacked in a column */
 .search-box {
   width: min(32rem, 100%);
   display: flex;
@@ -21,6 +23,7 @@
   border: 1px solid var(--rule-hairline);
 }
 
+/*ms comment : Search: input; sets its text style */
 .search-input {
   font-family: var(--font-ui);
   font-size: 1rem;
@@ -38,6 +41,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Search: results; sets its spacing */
 .search-results {
   list-style: none;
   margin: 0;
@@ -46,6 +50,7 @@
   overflow-y: auto;
 }
 
+/*ms comment : Search: hit; in one row */
 .search-hit {
   width: 100%;
   display: flex;
@@ -65,6 +70,7 @@
   background: var(--plaque-3);
 }
 
+/*ms comment : Search: dot; sets its background */
 .search-dot {
   width: 0.5rem;
   height: 0.5rem;
@@ -74,10 +80,12 @@
   transform: translateY(-0.05rem);
 }
 
+/*ms comment : Search: label; sets its text style */
 .search-label {
   font-weight: 500;
 }
 
+/*ms comment : Search: family; sets its text style */
 .search-family,
 .search-via {
   font-size: 0.6875rem;
@@ -96,6 +104,7 @@
   flex: none;
 }
 
+/*ms comment : Search: empty; sets its spacing */
 .search-empty,
 .search-hint {
   margin: 0;
@@ -130,6 +139,7 @@
 
 /* --- Recherche étendue (ADR-045) ------------------------------------------ */
 
+/*ms comment : Search: group */
 .search-group {
   list-style: none;
 }
@@ -140,6 +150,7 @@
   padding: 0;
 }
 
+/*ms comment : Search: group title; sets its text style */
 .search-group-title {
   margin: var(--espace-8) 0 var(--espace-4);
   font-size: 0.625rem;
@@ -149,6 +160,7 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Search: subline; text cut when too long */
 .search-sub {
   font-size: 0.71875rem;
   color: var(--ink-secondary);
@@ -158,6 +170,7 @@
 }
 
 /* La pastille de genre d'un track : cliquable vers la carte. */
+/*ms comment : Search: genre chip; sets its text style */
 .search-genre-chip {
   margin-left: auto;
   font-size: 0.65625rem;
@@ -173,6 +186,7 @@
   border-color: var(--ink-secondary);
 }
 
+/*ms comment : Search: drill-down head; in one row */
 .search-drill-head {
   display: flex;
   align-items: baseline;
@@ -181,6 +195,7 @@
   border-bottom: 1px solid var(--rule-hairline);
 }
 
+/*ms comment : Search: back link; sets its background */
 .search-back {
   background: transparent;
   border: 1px solid var(--rule-hairline);
@@ -192,6 +207,7 @@
   line-height: 1;
 }
 
+/*ms comment : Search: drill-down name; sets its text style */
 .search-drill-name {
   font-size: 0.9375rem;
   font-weight: var(--weight-genre);
@@ -212,6 +228,7 @@
    porte deja sa reponse, le genre, et les deux sorties possibles sont NOMMEES
    a l'interieur : le nom du genre mene a la carte, le bouton mene au lecteur.
    Ce qui reste de la ligne est du texte a lire. */
+/*ms comment : Search: hit track; laid out as a grid */
 .search-hit-track {
   display: grid;
   gap: var(--espace-4);
@@ -229,6 +246,7 @@
 
    L'ordre est pose ici et non dans le composant : la structure du HTML reste
    celle du sens, titre puis appartenance, et seule la presentation change. */
+/*ms comment : Search: track genres; sets its place */
 .search-track-genres {
   order: 1;
 }
@@ -243,6 +261,7 @@
    C'est le meme piege que la transition retiree qui retombe sur `all` : une
    valeur par defaut n'est pas une absence de valeur. Des qu'on ordonne, on
    ordonne TOUT. */
+/*ms comment : Search: track head; in one row */
 .search-track-tete {
   order: 2;
   display: flex;
@@ -253,11 +272,13 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Search: track title; sets its text style */
 .search-track-titre {
   color: var(--ink-primary);
   font-weight: 500;
 }
 
+/*ms comment : Search: track artist (drawn just before it); sets its text style */
 .search-track-artiste::before {
   content: '· ';
   color: var(--rule-strong);
@@ -271,6 +292,7 @@
 }
 
 /* LE GENRE EN GRAND. C'est la seule chose de cette ligne qu'on lit de loin. */
+/*ms comment : Search: track genre; stacked in a column */
 .search-track-genre {
   display: inline-flex;
   flex-direction: column;
@@ -286,6 +308,7 @@
   text-underline-offset: 3px;
 }
 
+/*ms comment : Search: track family; sets its text style */
 .search-track-famille {
   font-size: 0.625rem;
   font-weight: 500;
@@ -294,23 +317,27 @@
   color: var(--ink-secondary);
 }
 
+/*ms comment : Search: track hinge; sets its text style */
 .search-track-charniere {
   font-size: 0.6875rem;
   color: var(--ink-secondary);
   font-style: italic;
 }
 
+/*ms comment : Search: track release; sets its text style */
 .search-track-sortie {
   font-size: 0.6875rem;
   color: var(--ink-secondary);
 }
 
+/*ms comment : Search: track actions; in one row */
 .search-track-actions {
   display: flex;
   gap: var(--espace-8);
   margin-top: var(--espace-4);
 }
 
+/*ms comment : Search: track button; sets its text style */
 .search-track-bouton {
   font-size: 0.6875rem;
   letter-spacing: var(--serrage);
@@ -328,6 +355,7 @@
 }
 
 /* L'ÉTAT SANS RÉSULTAT, qui est le cas le plus fréquent. */
+/*ms comment : Search: empty; laid out as a grid */
 .search-vide {
   padding: var(--espace-16);
   display: grid;
@@ -335,6 +363,7 @@
   justify-items: start;
 }
 
+/*ms comment : Search: empty title; sets its text style */
 .search-vide-titre {
   margin: 0;
   color: var(--ink-primary);
@@ -342,6 +371,7 @@
   font-weight: 500;
 }
 
+/*ms comment : Search: empty text; sets its text style */
 .search-vide-texte,
 .search-vide-aide {
   margin: 0;
@@ -355,6 +385,7 @@
 
 /* Le seul bouton plein de la recherche : il porte l'accent, et le texte
    pose dessus est celui prevu pour l'accent. */
+/*ms comment : Search: empty button; sets its text style */
 .search-vide-bouton {
   margin-top: var(--espace-4);
   font-size: 0.75rem;
@@ -389,6 +420,7 @@
    artiste. Ce sont ses STYLES qui menent quelque part, et ils sont chacun
    cliquables. Faire de la ligne entiere un bouton aurait promis une
    destination qui n'existe pas. */
+/*ms comment : Search: hit styles; stacked in a column */
 .search-hit-styles {
   display: flex;
   flex-direction: column;
@@ -400,26 +432,31 @@
   border-radius: var(--rayon-carte);
   cursor: default;
 }
+/*ms comment : Search: artist tag; sets its text style */
 .search-artiste-etiquette {
   font-size: 0.66rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : Search: artist name; sets its text style */
 .search-artiste-nom {
   font-size: 1rem;
   font-weight: 700;
 }
+/*ms comment : Search: artist styles; sets its text style */
 .search-artiste-sesstyles,
 .search-artiste-aide {
   font-size: 0.74rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Search: styles; in one row */
 .search-styles {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-4);
 }
+/*ms comment : Search: style link; sets its spacing */
 .search-style-lien {
   padding: var(--espace-4) var(--espace-12);
   border: var(--rule-width) solid var(--rule-hairline);
@@ -436,6 +473,7 @@
 }
 /* Une pastille de famille est plus large qu'une de genre : elle le montre
    par un fond plutot que par un mot de plus. */
+/*ms comment : Search: style family; sets its border */
 .search-style-famille {
   border-style: dashed;
 }
@@ -466,9 +504,11 @@
 /* ═══ LA PAGE D'UN LABEL, EN TETE DES RESULTATS ═══ Voir LabelPage.tsx.
    Une carte plus grande que les lignes, a l'accent : c'est la reponse a la
    question posee, pas un resultat parmi d'autres. */
+/*ms comment : Search: hit label page; sets its place */
 .search-hit-labelpage {
   align-items: center;
 }
+/*ms comment : Label page: small logo, inside the hit label page; sets its size */
 .search-hit-labelpage .lb-logo-petit {
   width: 20px;
   border-radius: var(--rayon-carte);

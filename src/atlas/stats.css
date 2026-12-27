@@ -5,11 +5,13 @@
  * 2 px d'ecart entre elles ; la grille se reduit a la valeur maximale, ecrite
  * en haut. */
 
+/*ms comment : Stats page: outer box; laid out as a grid */
 .st {
   display: grid;
   gap: var(--espace-24);
   margin-top: var(--espace-16);
 }
+/*ms comment : Stats page: head; in one row */
 .st-tete {
   display: flex;
   flex-wrap: wrap;
@@ -17,11 +19,13 @@
   justify-content: space-between;
   gap: var(--espace-12);
 }
+/*ms comment : Stats page: large title; sets its text style */
 .st-grand-titre {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 800;
 }
+/*ms comment : Stats page: note; sets its text style */
 .st-note {
   margin: calc(var(--espace-16) * -1) 0 0;
   max-width: 52rem;
@@ -29,6 +33,7 @@
   line-height: 1.5;
   color: var(--ink-secondary);
 }
+/*ms comment : Stats page: live state; in one row */
 .st-direct {
   display: inline-flex;
   flex-wrap: wrap;
@@ -37,16 +42,19 @@
   margin: 0;
   font-weight: 700;
 }
+/*ms comment : Stats page: live state cities; sets its text style */
 .st-direct-villes {
   font-weight: 400;
   color: var(--ink-secondary);
 }
+/*ms comment : Stats page: point; sets its background */
 .st-point {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: oklch(0.72 0.17 145);
 }
+/*ms comment : Stats page: period; in one row */
 .st-periode {
   display: inline-flex;
   gap: var(--espace-4);
@@ -54,6 +62,7 @@
   border-radius: var(--rayon-carte);
   background: var(--voile-05);
 }
+/*ms comment : Stats page: period choice; sets its size */
 .st-periode-choix {
   min-height: 36px;
   padding: 0 var(--espace-12);
@@ -72,11 +81,13 @@
 }
 
 /* ═══ LES TUILES ═══ */
+/*ms comment : Stats page: tiles; laid out as a grid */
 .st-tuiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
   gap: var(--espace-12);
 }
+/*ms comment : Stats page: tile; laid out as a grid */
 .st-tuile {
   display: grid;
   gap: var(--espace-4);
@@ -85,10 +96,12 @@
   border-radius: var(--rayon-carte);
   background: var(--verre-fond);
 }
+/*ms comment : Stats page: tile wording; sets its text style */
 .st-tuile-libelle {
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Stats page: tile value; sets its text style */
 .st-tuile-valeur {
   font-size: 1.7rem;
   font-weight: 800;
@@ -96,12 +109,14 @@
   font-variant-numeric: tabular-nums;
   color: var(--ink-primary);
 }
+/*ms comment : Stats page: tile gap; sets its text style */
 .st-tuile-ecart {
   font-size: 0.72rem;
   color: var(--ink-secondary);
 }
 
 /* ═══ LES BARRES PAR JOUR ═══ */
+/*ms comment : Stats page: figure; sets its spacing */
 .st-figure {
   margin: 0;
   padding: var(--espace-16) var(--espace-16) var(--espace-12);
@@ -109,17 +124,20 @@
   border-radius: var(--rayon-carte);
   background: var(--verre-fond);
 }
+/*ms comment : Stats page: title; sets its text style */
 .st-titre {
   margin: 0 0 var(--espace-12);
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink-primary);
 }
+/*ms comment : Stats page: bars frame; sets its spacing */
 .st-barres-cadre {
   position: relative;
   padding-top: var(--espace-16);
   border-top: 1px dashed var(--filet);
 }
+/*ms comment : Stats page: bars maximum; placed over its parent */
 .st-barres-max {
   position: absolute;
   top: var(--espace-4);
@@ -127,6 +145,7 @@
   font-size: 0.68rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Stats page: bars; in one row */
 .st-barres {
   display: flex;
   align-items: flex-end;
@@ -135,6 +154,7 @@
   margin-top: var(--espace-8);
   border-bottom: 1px solid var(--filet);
 }
+/*ms comment : Stats page: bar; in one row */
 .st-barre {
   display: flex;
   flex: 1 1 0;
@@ -147,6 +167,7 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/*ms comment : Stats page: full bar; sets its background */
 .st-barre-plein {
   display: block;
   width: 100%;
@@ -158,6 +179,7 @@
 .st-barre:focus .st-barre-plein {
   opacity: 1;
 }
+/*ms comment : Stats page: tooltip; placed over its parent, laid out as a grid */
 .st-infobulle {
   position: absolute;
   top: 0;
@@ -177,6 +199,7 @@
 .st-infobulle span {
   color: var(--ink-secondary);
 }
+/*ms comment : Stats page: bars axis; in one row */
 .st-barres-axe {
   display: flex;
   justify-content: space-between;
@@ -186,11 +209,13 @@
 }
 
 /* ═══ LES CLASSEMENTS ═══ */
+/*ms comment : Stats page: grid; laid out as a grid */
 .st-grille {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   gap: var(--espace-12);
 }
+/*ms comment : Stats page: ranking; sets its spacing */
 .st-classement {
   padding: var(--espace-16);
   border: 1px solid var(--filet);
@@ -210,19 +235,23 @@
   gap: 2px var(--espace-12);
   font-size: 0.85rem;
 }
+/*ms comment : Stats page: line name; text cut when too long */
 .st-ligne-nom {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/*ms comment : Stats page: line value; sets its text style */
 .st-ligne-valeur {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+/*ms comment : Stats page: line detail; sets its text style */
 .st-ligne-detail {
   font-weight: 400;
   color: var(--ink-secondary);
 }
+/*ms comment : Stats page: line bar; sets its background */
 .st-ligne-barre {
   grid-column: 1 / -1;
   height: 4px;
@@ -235,6 +264,7 @@
   border-radius: var(--rayon-carte);
   background: var(--accent);
 }
+/*ms comment : Stats page: empty; sets its text style */
 .st-vide {
   margin: 0;
   font-size: 0.85rem;
@@ -242,9 +272,11 @@
 }
 
 /* ═══ LE TABLEAU PAR MIXTAPE ═══ */
+/*ms comment : Stats page: scroller; scrolls sideways */
 .st-defile {
   overflow-x: auto;
 }
+/*ms comment : Stats page: table, its table; sets its size */
 .st-tableau table {
   width: 100%;
   border-collapse: collapse;
@@ -278,6 +310,7 @@
 }
 
 /* Lu par les lecteurs d'ecran, invisible a l'oeil. */
+/*ms comment : Stats page: hidden; placed over its parent */
 .st-cache {
   position: absolute;
   width: 1px;
