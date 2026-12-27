@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-26T17:44:18.679Z",
+ "fait": "2026-12-27T05:58:23.618Z",
  "articles": [
+  {
+   "source": "midnightrebels",
+   "titre": "Vevo Sets March 30 as the Day Its Music Video Business Ends",
+   "lien": "https://midnightrebels.com/vevo-closing-march-30-music-videos/",
+   "date": "2026-12-26T19:46:54.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/windowlicker-bts-featured.webp?fit=800%2C450&ssl=1",
+   "resume": "On December 8, Vevo’s board of directors announced that the music video company will wind down, with its sales and video operations due to close fully on March 30, 2027. Vevo launched in 2009, backed by Universal Music…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "My Favourite 2026 Highlights in the World of Synths",
@@ -80,15 +89,6 @@
    "date": "2026-12-24T01:16:12.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/behringer-mutator-ft.jpg",
    "resume": "Rise from your rave with Behringer’s Mutator, a recreation of the classic 1990s hardware filter unit that pumped up records from Daft Punk to Massive Attack to… (gulp!) Nine Inch Nails! Behringer Mutator Back in the…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "SameSet Lets Two Producers Edit One Ableton Live Project at Once",
-   "lien": "https://midnightrebels.com/sameset-ableton-live-remote-collaboration/",
-   "date": "2026-12-23T18:49:59.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/Maschine-Opens-Its-Doors-to-Outside-Plug-Ins-and-AI-Agents.webp?fit=800%2C450&ssl=1",
-   "resume": "SameSet is an open beta app that lets two producers open the same Ableton Live project from different computers and edit it together. DJ Mag reported the launch on December 21. It runs on Mac and Windows and needs…",
    "integral": true
   },
   {
