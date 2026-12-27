@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { dateDe, decouperTitre } from '../src/lib/lire-soiree.ts';
 
+//ms comment : Checks how the date of an event is read
 describe('dateDe', () => {
   it('lit la date encodee dans la reference', () => {
     expect(dateDe('Y7R260923001', '')).toBe('2026-09-23');

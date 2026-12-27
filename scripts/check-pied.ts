@@ -37,15 +37,22 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
+//ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
+//ms comment : Port of the local server
 const PORT = 4187;
+//ms comment : Widths where the header must hold on one line
 const LARGEURS_UNE_LIGNE = [1024, 1240, 1440] as const;
+//ms comment : Width where it folds
 const LARGEUR_REPLIEE = 1023;
+//ms comment : Languages checked
 const LANGUES = ['fr', 'en'] as const;
 /* La plus longue ville qui puisse arriver en premiere position : celle du
    corpus des soirees qui a le plus de lettres. */
+//ms comment : The longest city name that can be shown, the worst case
 const PIRE_PRESENCE = { n: 99, ville: 'Saint-Jean-sur-Richelieu' };
 
+//ms comment : Kind of file sent, by extension
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -62,6 +69,7 @@ const TYPES: Record<string, string> = {
 /* UN SERVEUR STATIQUE DE VINGT LIGNES plutot que `vite preview` : le controle
    ne doit dependre que du dossier construit, pas d'un outil qui lit la
    configuration du projet et pourrait en changer le rendu. */
+//ms comment : Serves the built site on this computer; gives what stops it
 function servir(): Promise<() => void> {
   const serveur = createServer((req, res) => {
     const brut = decodeURIComponent((req.url ?? '/').split('?')[0] ?? '/');
@@ -84,21 +92,35 @@ function servir(): Promise<() => void> {
   });
 }
 
+//ms comment : What is measured in the header
 interface Mesure {
+  //ms comment : Language of the page
   readonly lang: string;
+  //ms comment : Direction of the layout
   readonly direction: string;
+  //ms comment : Links
   readonly liens: number;
+  //ms comment : Top of each link
   readonly hautsLiens: readonly number[];
+  //ms comment : Top of the name
   readonly hautNom: number;
+  //ms comment : Top of the visitor count
   readonly hautPresence: number;
+  //ms comment : Top of the links
   readonly hautLiens: number;
+  //ms comment : Height of the links
   readonly hauteurLiens: number;
+  //ms comment : Width of the links
   readonly largeurLiens: number;
+  //ms comment : Width of the line
   readonly largeurLigne: number;
+  //ms comment : Text of the visitor count
   readonly presence: string;
 }
 
+//ms comment : Errors found
 const erreurs: string[] = [];
+//ms comment : Lines of the report
 const lignes: string[] = [];
 
 try {
@@ -108,7 +130,9 @@ try {
   process.exit(1);
 }
 
+//ms comment : Stops the local server
 const fermer = await servir();
+//ms comment : The Chrome used
 let navigateur;
 try {
   navigateur = await chromium.launch({ channel: 'chrome', headless: true });

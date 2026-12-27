@@ -10,8 +10,10 @@ import { lienDesabonnement, listerAttenteStudio, type Attente } from '../lib/pre
 
 /* UN TABLEUR LIT = + - @ EN TETE DE CASE COMME UNE FORMULE : une apostrophe
    devant, et une adresse ecrite pour pieger n'est plus que du texte. */
+//ms comment : Protects a value for a spreadsheet, so that it is never read as a formula
 const caseCsv = (v: string): string => `"${(/^[=+\-@]/.test(v) ? `'${v}` : v).replaceAll('"', '""')}"`;
 
+//ms comment : The waiting list as a spreadsheet file
 const enCsv = (liste: readonly Attente[]): string =>
   [
     ['courriel', 'langue', 'inscrit_le', 'lien_desabonnement'],
@@ -20,6 +22,7 @@ const enCsv = (liste: readonly Attente[]): string =>
     .map((ligne) => ligne.map(caseCsv).join(','))
     .join('\r\n');
 
+//ms comment : Saves the file on the computer
 const telecharger = (liste: readonly Attente[]): void => {
   /* la marque d'ordre des octets : sans elle, Excel lit les accents de travers */
   const url = URL.createObjectURL(new Blob(['\ufeff', enCsv(liste)], { type: 'text/csv;charset=utf-8' }));
@@ -30,14 +33,20 @@ const telecharger = (liste: readonly Attente[]): void => {
   URL.revokeObjectURL(url);
 };
 
+//ms comment : Writes a date
 const jour = (iso: string): string =>
   new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
+//ms comment : The waiting list of Sonaa Studio, in the admin
 export function AttenteStudioAdmin() {
   const mots = t.studioPage.attente;
+  //ms comment : People waiting, null while they load
   const [liste, setListe] = useState<Attente[] | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : True just after the addresses were copied
   const [copie, setCopie] = useState(false);
+  //ms comment : Reads the list
   useEffect(() => {
     listerAttenteStudio().then(setListe).catch((e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
   }, []);

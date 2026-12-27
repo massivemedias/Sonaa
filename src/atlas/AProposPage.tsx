@@ -12,7 +12,9 @@ import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import './credits.css';
 
+//ms comment : Number of styles
 const GENRES = STRUCTURES.reduce((n, s) => n + s.genres.length, 0);
+//ms comment : Number of tracks
 const TRACKS = STRUCTURES.reduce(
   (n, s) => n + s.genres.reduce((m, g) => m + g.tracks.length, 0),
   0
@@ -24,6 +26,7 @@ const TRACKS = STRUCTURES.reduce(
    Il dit POURQUOI le site existe, là où le reste de la page dit ce qu'il est
    et comment il est fait. C'est la différence entre une notice et une voix,
    et c'est pour cela qu'il est au « je » et qu'il n'est pas résumé. */
+//ms comment : Text of the author, written by Mika and kept word for word
 const TEXTE_AUTEUR: string = `Je fais de la musique électronique depuis quinze ans, sous le nom de Maudite Machine, et je dirige VRSTL Records à Montréal. Autant dire que je passe mes journées à écouter des morceaux et à essayer de les ranger quelque part.
 
 Et je me trompais tout le temps. On me demandait dans quel style tel morceau allait, je répondais au feeling, et je découvrais trois mois plus tard que la moitié de la scène l'aurait rangé ailleurs. Les frontières entre les genres ne sont pas dans les morceaux, elles sont dans les têtes des gens qui en parlent, et ces gens ne sont jamais d'accord.
@@ -32,6 +35,7 @@ SONAA est né de là. J'ai croisé les sources, les bases de données, les discu
 
 Ce n'est pas une vérité. C'est une lecture, faite avec le plus de rigueur possible, et ouverte à la correction. Si tu connais un genre mieux que moi, propose. C'est fait pour ça.`;
 
+//ms comment : The About page
 export function AProposPage() {
   return (
     <>

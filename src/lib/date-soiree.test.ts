@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { dateCourte, dateLongue, quandEnLettres } from './date-soiree.ts';
 
+//ms comment : Checks how the dates of the events are written
 describe('dateLongue', () => {
   it("ecrit le jour en toutes lettres, en francais et en anglais", () => {
     expect(dateLongue('2026-10-03T00:00:00.000', 'America/Toronto', 'fr-CA')).toBe('samedi 3 octobre 2026');

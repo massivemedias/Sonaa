@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { estReedition, formesDuNom, nomme, rangerLesNews } from './actu-labels.ts';
 
+//ms comment : Checks how a label is found in an article
 describe('formesDuNom', () => {
   it('cherche aussi le nom sans Records', () => {
     expect(formesDuNom('Warp Records')).toEqual([

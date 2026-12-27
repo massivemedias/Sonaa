@@ -19,38 +19,59 @@ import {
 import { monArtiste } from './sets.ts';
 import { useSession } from './useSession.ts';
 
+//ms comment : What the list of suggestions gives
 export interface Fil {
+  //ms comment : Proposals of the visitors
   readonly propositions: Proposition[];
+  //ms comment : Votes of the person signed in
   readonly votes: Map<string, number>;
+  //ms comment : Name shown for that person
   readonly pseudonyme: string | null;
   /* Le nom d'artiste, quand la personne s'en est donne un dans son profil.
      Le pseudonyme reste ce que le public voit sur chaque proposition ; ce
      nom-ci ne sert qu'a se reconnaitre soi-meme, et il n'est jamais envoye
      avec une proposition. */
+  //ms comment : Name
   readonly nom: string | null;
+  //ms comment : True for a moderator
   readonly moderateur: boolean;
+  //ms comment : True when the visitor is logged in
   readonly connecte: boolean;
+  //ms comment : True while loading
   readonly chargement: boolean;
+  //ms comment : Error message, if any
   readonly erreur: string | null;
+  //ms comment : Changes the error shown
   readonly setErreur: (m: string | null) => void;
+  //ms comment : Reads the list again
   readonly recharger: () => void;
+  //ms comment : Votes for or against
   readonly cliquerVote: (p: Proposition, valeur: 1 | -1) => void;
 }
 
+//ms comment : Reads and follows the suggestions
 export function useFil(options: {
   statut: ProposalStatus | 'toutes';
   genreId?: string | null;
 }): Fil {
   const { statut, genreId } = options;
   const { session } = useSession();
+  //ms comment : The suggestions
   const [propositions, setPropositions] = useState<Proposition[]>([]);
+  //ms comment : Votes of the person signed in
   const [votes, setVotes] = useState<Map<string, number>>(new Map());
+  //ms comment : Name shown for that person
   const [pseudonyme, setPseudonyme] = useState<string | null>(null);
+  //ms comment : Real name of that person
   const [nom, setNom] = useState<string | null>(null);
+  //ms comment : Whether the visitor is a moderator
   const [moderateur, setModerateur] = useState(false);
+  //ms comment : True while the list loads
   const [chargement, setChargement] = useState(true);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
 
+  //ms comment : Reads the data again
   const recharger = useCallback(() => {
     if (!contributionsActives) {
       setChargement(false);
@@ -74,8 +95,10 @@ export function useFil(options: {
     })();
   }, [statut, genreId]);
 
+  //ms comment : Loads the data when the page opens
   useEffect(recharger, [recharger]);
 
+  //ms comment : Reads the names of the person signed in
   useEffect(() => {
     if (!session) {
       setPseudonyme(null);
@@ -94,6 +117,7 @@ export function useFil(options: {
      revient exactement en arrière si elle échoue. Attendre la réponse du
      serveur donne l'impression que le clic n'a pas pris, et se fait cliquer
      deux fois, ce qui produit ensuite un vote qu'on n'a pas voulu. */
+  //ms comment : Shows the vote at once, then saves it
   const cliquerVote = useCallback(
     (p: Proposition, valeur: 1 | -1) => {
       if (!session) {
@@ -109,6 +133,7 @@ export function useFil(options: {
       const delta = nouveau - ancien;
       if (delta === 0) return;
 
+      //ms comment : Changes the vote on the screen
       const appliquer = (v: number, d: number) => {
         setVotes((carte) => {
           const copie = new Map(carte);

@@ -10,23 +10,34 @@
 import { useEffect, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { FAMILLES_STUDIO, type SlugPlugin } from './plugins.ts';
 
+//ms comment : A band of the ribbon that carries names
 interface Bande {
   /** Le milieu de la bande, du bord gauche jusqu'en haut de l'ouverture. */
+  //ms comment : Path of the page or file
   readonly chemin: string;
+  //ms comment : Its thickness
   readonly epaisseur: number;
+  //ms comment : Body text
   readonly corps: number;
   /** Ou commence chaque nom sur le chemin, et sa longueur. */
+  //ms comment : Number of places
   readonly places: readonly (readonly [debut: number, longueur: number])[];
 }
+//ms comment : What the mouse does on a name
 export interface GestesDuNom {
+  //ms comment : Chooses the plugin
   readonly onClick: () => void;
+  //ms comment : Shows it for a moment
   readonly onPointerEnter: (e: PointerEvent) => void;
+  //ms comment : Stops showing it
   readonly onPointerLeave: () => void;
 }
 
 /* L'air entre deux noms, en corps de texte : large, sauf si la place manque. */
+//ms comment : Space between two names
 const AIR = 1.7;
 
+//ms comment : Measures the bands on the page
 function relever(liste: HTMLUListElement): readonly Bande[] {
   const ouverture = liste.closest('.stu-ouverture');
   const pinceau = document.createElement('canvas').getContext('2d');
@@ -59,13 +70,17 @@ function relever(liste: HTMLUListElement): readonly Bande[] {
   });
 }
 
+//ms comment : The bands, measured again when the page changes
 export function useBandes(liste: RefObject<HTMLUListElement | null>, enRuban: boolean): readonly Bande[] | null {
+  //ms comment : The bands, null before the first measure
   const [bandes, setBandes] = useState<readonly Bande[] | null>(null);
+  //ms comment : Follows the size of the page
   useEffect(() => {
     const ul = liste.current;
     const ouverture = ul?.closest('.stu-ouverture');
     if (!enRuban || !ul || !ouverture) return;
     let vivant = true;
+    //ms comment : Measures them again
     const refaire = (): void => {
       if (vivant) setBandes(relever(ul));
     };
@@ -80,6 +95,7 @@ export function useBandes(liste: RefObject<HTMLUListElement | null>, enRuban: bo
   return bandes;
 }
 
+//ms comment : Writes the names along a band
 export function NomsEnCourbe({
   id,
   noms,

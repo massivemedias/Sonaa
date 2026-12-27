@@ -21,22 +21,33 @@
  * l'event bien fait pour Instagram, avec les infos a mettre dans le post ».
  */
 
+//ms comment : Width of the picture, in pixels
 export const LARGEUR = 1080;
+//ms comment : Height of the picture, in pixels
 export const HAUTEUR = 1920;
 
+//ms comment : What the picture says of an event
 export interface SoireePourAffiche {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Start
   readonly debut: string | null;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Artists
   readonly artistes: readonly string[];
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Web link
   readonly lien?: string | null;
+  //ms comment : Styles
   readonly genres?: readonly string[];
 }
 
 /** Coupe un texte en lignes qui tiennent dans `largeur`, en mesurant avec
     la toile. Un mot plus long qu'une ligne est laisse entier : le couper au
     milieu serait pire que de le laisser deborder d'un rien. */
+//ms comment : Cuts a text into lines
 export function couperEnLignes(
   mesurer: (s: string) => number,
   texte: string,
@@ -65,6 +76,7 @@ export function couperEnLignes(
 
 /** La date et l'heure, en toutes lettres, dans la langue et le fuseau de la
     soiree. « Samedi 12 septembre · 22 h 00 ». */
+//ms comment : Writes the date and the time in words
 export function quandEnLettres(iso: string | null, fuseau: string, langue: 'fr' | 'en'): string {
   if (!iso) return '';
   const d = new Date(iso);
@@ -88,6 +100,7 @@ export function quandEnLettres(iso: string | null, fuseau: string, langue: 'fr' 
 
 /** Le texte a coller dans la legende du post : tout ce que l'image dit,
     plus le lien, que l'image ne peut pas porter. */
+//ms comment : Text to paste under the picture
 export function texteDuPost(
   s: SoireePourAffiche,
   fuseau: string,
@@ -102,6 +115,7 @@ export function texteDuPost(
   if (s.lien) lignes.push('', s.lien);
   /* Les mots-cles : le site, la ville, les styles. Aplatis comme Instagram
      les veut, sans accent ni espace. */
+  //ms comment : Makes a hashtag
   const mot = (x: string): string => `#${aplatir(x)}`;
   const mots = ['#sonaa', ...(ville ? [mot(ville)] : []), ...(s.genres ?? []).map(mot)].filter(
     (m) => m.length > 1
@@ -110,6 +124,7 @@ export function texteDuPost(
   return lignes.join('\n');
 }
 
+//ms comment : Text without accents nor spaces
 const aplatir = (x: string): string =>
   x
     .normalize('NFD')
@@ -117,6 +132,7 @@ const aplatir = (x: string): string =>
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
 
+//ms comment : Loads a picture
 function chargerImage(url: string): Promise<HTMLImageElement> {
   return new Promise((res, rej) => {
     const img = new Image();
@@ -132,6 +148,7 @@ function chargerImage(url: string): Promise<HTMLImageElement> {
 
 /** Dessine `img` dans le rectangle en le recadrant par le milieu (comme
     object-fit: cover). */
+//ms comment : Draws a picture that fills a rectangle
 function couvrir(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
@@ -148,6 +165,7 @@ function couvrir(
 
 /** Dessine `img` entiere dans le rectangle, centree (comme object-fit:
     contain), et rend le rectangle occupe. */
+//ms comment : Draws a whole picture inside a rectangle
 function contenir(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
@@ -165,6 +183,7 @@ function contenir(
   return { x: dx, y: dy, l: dl, h: dh };
 }
 
+//ms comment : Draws a rectangle with round corners
 function arrondi(ctx: CanvasRenderingContext2D, x: number, y: number, l: number, h: number, r: number): void {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -175,16 +194,21 @@ function arrondi(ctx: CanvasRenderingContext2D, x: number, y: number, l: number,
   ctx.closePath();
 }
 
+//ms comment : Choices for the picture
 export interface OptionsAffiche {
+  //ms comment : Time zone
   readonly fuseau: string;
+  //ms comment : Language of the text
   readonly langue: 'fr' | 'en';
   /** La police de la page, lue sur `body` : la toile ne connait pas les
       variables CSS. */
+  //ms comment : Font of the page
   readonly police?: string;
 }
 
 /** Rend l'image PNG de 1080 par 1920. Rejette si l'affiche ne se charge pas
     ou si la toile refuse de s'exporter. */
+//ms comment : Makes the picture of an event
 export async function genererAfficheInsta(s: SoireePourAffiche, o: OptionsAffiche): Promise<Blob> {
   const toile = document.createElement('canvas');
   toile.width = LARGEUR;
@@ -298,6 +322,7 @@ export async function genererAfficheInsta(s: SoireePourAffiche, o: OptionsAffich
 }
 
 /** Un nom de fichier sur, a partir du titre. */
+//ms comment : Makes a file name from a title
 export function nomDeFichier(titre: string): string {
   const plat = titre
     .normalize('NFD')

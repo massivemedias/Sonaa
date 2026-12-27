@@ -3,10 +3,13 @@ import { classerLabels, classerMixtapes, classerNews, classerSoirees, jeudiDeLaS
 import { cleDeLabel, type EntreeLabel } from './labels.ts';
 import type { Soiree } from './agenda.ts';
 
+//ms comment : Makes an event for the tests
 const soiree = (id: string, titre: string, date: string, interesses: number): Soiree => ({
   id, titre, date, debut: date, lieu: 'Stereo', artistes: [], genres: [], affiche: null, lien: '', interesses,
 });
+//ms comment : Makes an article for the tests
 const article = (source: string, titre: string, date: string, image: string | null = 'x'): ArticleNews => ({ source, titre, lien: `${source}/${titre}`, date, image, resume: '' });
+//ms comment : Makes a label for the tests
 const label = (s: string, n: string, c: number, r: number): EntreeLabel => ({ s, n, k: [cleDeLabel(n)], c, p: null, a: null, r });
 
 describe('la semaine du reel', () => {

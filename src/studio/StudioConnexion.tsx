@@ -18,16 +18,22 @@ import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import '../atlas/credits.css';
 import '../atlas/sets.css';
 
+//ms comment : The page that links the app to an account
 export function StudioConnexion() {
   const mots = t.studioConnexion;
   const { session, chargement } = useSession();
+  //ms comment : What the app asked, read once
   const [demande] = useState(() => lireDemande(window.location.hash));
+  //ms comment : Where the linking is
   const [etape, setEtape] = useState<'question' | 'envoi' | 'refuse' | 'rate'>('question');
+  //ms comment : Name of the person signed in
   const [nom, setNom] = useState<string | null>(null);
   const compte = session?.user.id;
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${mots.titre} · SONAA`;
   }, [mots.titre]);
+  //ms comment : Reads the name of the person
   useEffect(() => {
     if (!compte) return;
     void monArtiste()
@@ -35,6 +41,7 @@ export function StudioConnexion() {
       .catch(() => undefined);
   }, [compte]);
 
+  //ms comment : Gives the app its access
   const relier = async (): Promise<void> => {
     if (!supabase || !demande) return;
     setEtape('envoi');

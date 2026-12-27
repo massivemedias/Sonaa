@@ -18,45 +18,76 @@ import type { Motif } from '../../lib/rythmes.ts';
 import type { Etat } from '../rythme/arrangement.ts';
 import { dessinerAffiche, type TextesAffiche } from '../rythme/dessin.ts';
 
+//ms comment : Width of the reel, in pixels
 export const LARGEUR_REEL = 1080;
+//ms comment : Height of the reel, in pixels
 export const HAUTEUR_DU_REEL = 1920;
 
+//ms comment : Font
 const SANS = "'Google Sans Flex Variable', system-ui, -apple-system, sans-serif";
+//ms comment : Background colour
 const FOND = '#211710';
+//ms comment : Text colour
 const CREME = '#f1faee';
+//ms comment : Colour that stands out
 const AMBRE = '#ffc857';
+//ms comment : Empty space on the sides
 const MARGE_REEL = 72;
+//ms comment : First height that is not hidden by the app
 const HAUT_UTILE = 270;
 
+//ms comment : An event of the reel
 export interface SoireeDuReel {
+  //ms comment : Day
   readonly jour: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Venue
   readonly lieu: string;
+  //ms comment : Picture
   readonly image: ImageBitmap | null;
 }
 
+//ms comment : A news of the reel
 export interface NewsDuReel {
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Picture
   readonly image: ImageBitmap | null;
 }
 
+//ms comment : A mix of the reel
 export interface MixtapeDuReel {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Artist name
   readonly artiste: string;
+  //ms comment : Picture
   readonly image: ImageBitmap | null;
 }
 
+//ms comment : Everything written and shown in the reel
 export interface ContenuReel {
+  //ms comment : City
   readonly ville: string;
+  //ms comment : Dates
   readonly dates: string;
+  //ms comment : Parties
   readonly soirees: readonly SoireeDuReel[];
+  //ms comment : News
   readonly news: readonly NewsDuReel[];
+  //ms comment : Mixtapes
   readonly mixtapes: readonly MixtapeDuReel[];
+  //ms comment : Name shown
   readonly label: { readonly nom: string; readonly logo: ImageBitmap | null; readonly style: string } | null;
+  //ms comment : Drum pattern that is heard
   readonly motif: Motif;
+  //ms comment : Poster picture
   readonly affiche: TextesAffiche;
   /** Les mots du reel, deja dans la langue du site. */
+  //ms comment : Words
   readonly mots: {
     readonly ouverture: string;
     readonly soirees: string;
@@ -69,21 +100,30 @@ export interface ContenuReel {
   };
 }
 
+//ms comment : Kinds of scenes
 type Sorte = 'ouverture' | 'soirees' | 'news' | 'mixtapes' | 'label' | 'affiche' | 'fin';
 
+//ms comment : One scene of the reel
 export interface Scene {
+  //ms comment : Kind
   readonly sorte: Sorte;
+  //ms comment : Start
   readonly debut: number;
+  //ms comment : Duration
   readonly duree: number;
   /** Le paquet de soirees, ou la news, que la scene montre. */
+  //ms comment : Which group of events or which news it shows
   readonly indice: number;
 }
 
+//ms comment : Length of each kind of scene, in seconds
 const DUREES: Record<Sorte, number> = { ouverture: 3, soirees: 4.5, news: 4, mixtapes: 4, label: 4, affiche: 6, fin: 3 };
+//ms comment : Number of events in a scene
 const PAR_SCENE = 3;
 
 /** Les scenes du reel, dans l'ordre, et quand chacune commence. Une
     rubrique vide n'a pas de scene. */
+//ms comment : The scenes, in order; an empty part has none
 export function scenesDu(c: ContenuReel): Scene[] {
   const sortes: { sorte: Sorte; indice: number }[] = [{ sorte: 'ouverture', indice: 0 }];
   for (let i = 0; i < c.soirees.length; i += PAR_SCENE) sortes.push({ sorte: 'soirees', indice: i / PAR_SCENE });
@@ -99,19 +139,24 @@ export function scenesDu(c: ContenuReel): Scene[] {
   });
 }
 
+//ms comment : Length of the reel, in seconds
 export const dureeDesScenes = (scenes: readonly Scene[]): number => scenes.reduce((n, s) => n + s.duree, 0);
 
 /* --- Les outils de dessin ------------------------------------------------ */
 
+//ms comment : Keeps a value between 0 and 1
 const borne = (x: number): number => Math.max(0, Math.min(1, x));
+//ms comment : Movement that ends slowly
 const sortie = (x: number): number => 1 - Math.pow(1 - borne(x), 3);
 
+//ms comment : Writes a font with its weight and size
 function police(poids: number, taille: number): string {
   return `${poids} ${taille}px ${SANS}`;
 }
 
 /** Le texte coupe a la largeur, au plus `max` lignes, la derniere
     terminee par des points de suspension si elle deborde. */
+//ms comment : Cuts a text into lines
 function couper(ctx: CanvasRenderingContext2D, texte: string, largeur: number, max: number): string[] {
   const mots = texte.replace(/\s+/g, ' ').trim().split(' ');
   const out: string[] = [];
@@ -137,6 +182,7 @@ function couper(ctx: CanvasRenderingContext2D, texte: string, largeur: number, m
 }
 
 /** La plus grande taille, de `max` a `min`, ou le texte tient sur une ligne. */
+//ms comment : Largest size at which a text holds on one line
 function ajuster(ctx: CanvasRenderingContext2D, texte: string, poids: number, max: number, min: number, largeur: number): number {
   let taille = max;
   ctx.font = police(poids, taille);
@@ -147,6 +193,7 @@ function ajuster(ctx: CanvasRenderingContext2D, texte: string, poids: number, ma
   return taille;
 }
 
+//ms comment : Draws a rectangle with round corners
 function arrondi(ctx: CanvasRenderingContext2D, x: number, y: number, l: number, h: number, r: number): void {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -157,6 +204,7 @@ function arrondi(ctx: CanvasRenderingContext2D, x: number, y: number, l: number,
   ctx.closePath();
 }
 
+//ms comment : Draws a thin line
 function filet(ctx: CanvasRenderingContext2D, y: number, alpha = 0.16): void {
   ctx.save();
   ctx.fillStyle = `rgba(239, 231, 216, ${alpha})`;
@@ -166,6 +214,7 @@ function filet(ctx: CanvasRenderingContext2D, y: number, alpha = 0.16): void {
 
 /** Une image recadree pour remplir le cadre, angles nets (3 px) et filet fin,
     comme une pochette ou une affiche imprimee. */
+//ms comment : Draws a picture that fills its frame
 function cadre(ctx: CanvasRenderingContext2D, img: ImageBitmap | null, x: number, y: number, l: number, h: number, r = 3): void {
   ctx.save();
   arrondi(ctx, x, y, l, h, r);
@@ -189,11 +238,13 @@ function cadre(ctx: CanvasRenderingContext2D, img: ImageBitmap | null, x: number
 }
 
 /** Une image entiere dans le cadre, sans la couper (un logo). */
+//ms comment : Draws a whole picture inside its frame
 function contenir(ctx: CanvasRenderingContext2D, img: ImageBitmap, x: number, y: number, l: number, h: number): void {
   const e = Math.min(l / img.width, h / img.height);
   ctx.drawImage(img, x + (l - img.width * e) / 2, y + (h - img.height * e) / 2, img.width * e, img.height * e);
 }
 
+//ms comment : Writes a text
 function texte(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, poids: number, taille: number, couleur: string, alpha = 1, align: CanvasTextAlign = 'left'): void {
   ctx.save();
   ctx.font = police(poids, taille);
@@ -208,6 +259,7 @@ function texte(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, p
 
 /** Fond mat : l'image de la scene tres assombrie en pleine page quand elle
     existe, sans halo artificiel ni lueur radiale. */
+//ms comment : Draws the background
 function fond(ctx: CanvasRenderingContext2D, img: ImageBitmap | null): void {
   ctx.fillStyle = FOND;
   ctx.fillRect(0, 0, LARGEUR_REEL, HAUTEUR_DU_REEL);
@@ -230,6 +282,7 @@ function fond(ctx: CanvasRenderingContext2D, img: ImageBitmap | null): void {
 
 /** En-tete de planche : titre en casse normale a gauche, ville ou compteur a
     droite, poses sur un filet fin (aucun surtitre en capitales espacees). */
+//ms comment : Writes the top of a scene
 function entete(ctx: CanvasRenderingContext2D, titre: string, droite: string): void {
   texte(ctx, titre, MARGE_REEL, HAUT_UTILE + 34, 600, 34, CREME, 0.92);
   texte(ctx, droite, LARGEUR_REEL - MARGE_REEL, HAUT_UTILE + 34, 500, 28, CREME, 0.52, 'right');
@@ -238,6 +291,7 @@ function entete(ctx: CanvasRenderingContext2D, titre: string, droite: string): v
 
 /** Pied de planche : signature a gauche et repere de pas fin a droite, sous
     un filet d'encadrement. */
+//ms comment : Writes the bottom of a scene, with the beat
 function piedDuReel(ctx: CanvasRenderingContext2D, motif: Motif, position: number): void {
   const y = 1480;
   filet(ctx, y, 0.18);
@@ -259,6 +313,7 @@ function piedDuReel(ctx: CanvasRenderingContext2D, motif: Motif, position: numbe
 
 /* --- Les scenes ---------------------------------------------------------- */
 
+//ms comment : Draws the opening
 function ouverture(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   entete(ctx, 'sonaa.ca', c.mots.ouverture);
   const taille = ajuster(ctx, c.ville, 700, 152, 76, LARGEUR_REEL - 2 * MARGE_REEL);
@@ -288,6 +343,7 @@ function ouverture(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   }
 }
 
+//ms comment : Draws a group of events
 function soirees(ctx: CanvasRenderingContext2D, c: ContenuReel, paquet: number): void {
   const totalPaquets = Math.ceil(c.soirees.length / PAR_SCENE);
   const compteur = totalPaquets > 1 ? `${c.ville} · ${paquet + 1}/${totalPaquets}` : c.ville;
@@ -313,6 +369,7 @@ function soirees(ctx: CanvasRenderingContext2D, c: ContenuReel, paquet: number):
   });
 }
 
+//ms comment : Draws a news
 function news(ctx: CanvasRenderingContext2D, c: ContenuReel, i: number): void {
   const n = c.news[i];
   if (!n) return;
@@ -325,6 +382,7 @@ function news(ctx: CanvasRenderingContext2D, c: ContenuReel, i: number): void {
   );
 }
 
+//ms comment : Draws the mixes
 function mixtapes(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   entete(ctx, c.mots.mixtapes, 'sonaa.ca');
   const seule = c.mixtapes.length === 1;
@@ -349,6 +407,7 @@ function mixtapes(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   });
 }
 
+//ms comment : Draws the label
 function label(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   const l = c.label;
   if (!l) return;
@@ -373,6 +432,7 @@ function label(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   texte(ctx, `${c.mots.style} ${l.style}`, MARGE_REEL, HAUT_UTILE + 784, 500, 42, AMBRE);
 }
 
+//ms comment : Draws the end
 function fin(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   entete(ctx, c.mots.fin, c.ville);
   texte(ctx, 'sonaa.ca', MARGE_REEL, 820, 700, 148, CREME);
@@ -381,6 +441,7 @@ function fin(ctx: CanvasRenderingContext2D, c: ContenuReel): void {
   texte(ctx, c.mots.finSous, MARGE_REEL, 1004, 500, 36, CREME, 0.68);
 }
 
+//ms comment : Picture behind a scene
 function imageDeFond(c: ContenuReel, scene: Scene): ImageBitmap | null {
   if (scene.sorte === 'ouverture') return c.soirees.find((s) => s.image !== null)?.image ?? null;
   if (scene.sorte === 'soirees') {
@@ -394,6 +455,7 @@ function imageDeFond(c: ContenuReel, scene: Scene): ImageBitmap | null {
 /** Dessine l'image de l'instant `t` (en secondes depuis le debut du reel).
     `position` est la tete de lecture du rythme, en pas, et `etat` son
     arrangement (montee, silence, drop), pour l'affiche. */
+//ms comment : Draws the image of a given moment
 export function dessinerReel(ctx: CanvasRenderingContext2D, c: ContenuReel, scenes: readonly Scene[], t: number, position: number, etat: Etat | null): void {
   const scene = scenes.find((s) => t >= s.debut && t < s.debut + s.duree) ?? scenes[scenes.length - 1];
   if (!scene) return;

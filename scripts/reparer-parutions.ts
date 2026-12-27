@@ -45,9 +45,12 @@ import { fileURLToPath } from 'node:url';
 import { transaction } from './lib/corpus-store.ts';
 import { judge, oembed, searchYouTube, sleep } from './lib/match.ts';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
+//ms comment : With --dry-run, nothing is written
 const DRY = process.argv.includes('--dry-run');
 
+//ms comment : Reads a key in the .env file
 const lireEnv = (nom: string): string | undefined => {
   try {
     return readFileSync(`${RACINE}.env`, 'utf8')
@@ -60,6 +63,7 @@ const lireEnv = (nom: string): string | undefined => {
   }
 };
 
+//ms comment : Discogs key
 const DISCOGS = process.env['DISCOGS_TOKEN'] ?? lireEnv('DISCOGS_TOKEN');
 if (!DISCOGS) {
   console.error(
@@ -70,27 +74,42 @@ if (!DISCOGS) {
 }
 
 /** Ecart tolere entre la duree Discogs et celle de la video retenue. */
+//ms comment : Difference accepted between the two lengths
 const TOLERANCE = 0.25;
 
+//ms comment : Name we give to the sites
 const UA = { headers: { 'User-Agent': 'SONAA/1.0 +https://sonaa.ca/' } };
 
+//ms comment : One item to work on
 interface Cible {
+  //ms comment : Style (identifier or full entry)
   genre: string;
+  //ms comment : List that holds the track
   champ: 'essentiel' | 'actuel';
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Artist name
   artiste: string;
+  //ms comment : Title
   titre: string;
+  //ms comment : Smallest value
   min: number;
 }
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
   [k: string]: unknown;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Tracks
   tracks: Track[];
 }
 
+//ms comment : File of the tracks to repair, given on the command line
 const fichier = process.argv.find((a) => a.startsWith('--cibles='))?.slice(9);
 if (!fichier) {
   console.error(
@@ -100,15 +119,18 @@ if (!fichier) {
   );
   process.exit(1);
 }
+//ms comment : Tracks to repair
 const cibles = JSON.parse(readFileSync(fichier, 'utf8')) as Cible[];
 if (cibles.length === 0) {
   console.error('Le fichier de cibles est vide. Rien a reparer, ou audit non abouti.');
   process.exit(1);
 }
 
+//ms comment : The corpus
 const corpus = JSON.parse(readFileSync(`${RACINE}src/data/corpus.json`, 'utf8')) as {
   genres: Genre[];
 };
+//ms comment : Videos already used
 const pris = new Set<string>();
 for (const g of corpus.genres) {
   for (const t of g.tracks) pris.add(t.youtubeId);
@@ -116,12 +138,14 @@ for (const g of corpus.genres) {
 
 /* --------------------------------------------- la duree canonique, Discogs */
 
+//ms comment : Turns a length such as 4:13 into seconds
 const enSecondes = (mmss: string): number | null => {
   const m = /^(?:(\d+):)?(\d{1,2}):(\d{2})$/.exec(mmss.trim());
   if (!m) return null;
   return (+(m[1] ?? 0)) * 3600 + +(m[2] ?? 0) * 60 + +(m[3] ?? 0);
 };
 
+//ms comment : Words of a text that matter
 const motsCles = (s: string): string[] =>
   s
     .toLowerCase()
@@ -130,6 +154,7 @@ const motsCles = (s: string): string[] =>
     .filter((w) => w.length > 2);
 
 /** Duree de la piste sur la fiche Discogs, ou null si Discogs ne la donne pas. */
+//ms comment : Length of the track at Discogs, null when unknown
 async function dureeCanonique(artiste: string, titre: string): Promise<number | null> {
   try {
     const q = encodeURIComponent(`${artiste} ${titre}`);
@@ -181,8 +206,10 @@ async function dureeCanonique(artiste: string, titre: string): Promise<number | 
    rend enfin mesurable, et donc legitime, une video de 35 minutes que la
    premiere regle avait remplacee par une interview. */
 
+//ms comment : Name we give to MusicBrainz
 const MB_UA = { headers: { 'User-Agent': 'SONAA/1.0 (https://sonaa.ca)' } };
 
+//ms comment : Length of the track at MusicBrainz, null when unknown
 async function dureeMusicBrainz(artiste: string, titre: string): Promise<number | null> {
   try {
     const q = encodeURIComponent(`${artiste} ${titre}`);
@@ -209,9 +236,13 @@ async function dureeMusicBrainz(artiste: string, titre: string): Promise<number 
 
 /* ------------------------------------------------------------- la passe */
 
+//ms comment : Tracks whose video was replaced
 const remplaces: string[] = [];
+//ms comment : Tracks whose video was right
 const legitimes: string[] = [];
+//ms comment : Tracks whose length could not be found
 const nonMesures: string[] = [];
+//ms comment : Tracks for which no better video was found
 const sansRemplacant: string[] = [];
 
 for (const cible of cibles) {

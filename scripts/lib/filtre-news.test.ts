@@ -3,6 +3,7 @@ import { pertinent } from './filtre-news.ts';
 
 /* Des articles reels des flux du 8 octobre 2026, titre et categories tels
    que les sites les donnent. */
+//ms comment : Checks which articles are kept
 describe('pertinent', () => {
   it('ecarte la guitare et la variete des generalistes', () => {
     expect(pertinent({ source: 'musicradar', titre: 'John Feldmann on the secrets of Blink-182’s buoyant sound', etiquettes: ['Artists', 'Recording', 'Tech'] })).toBe(false);

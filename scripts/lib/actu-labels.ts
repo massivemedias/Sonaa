@@ -19,14 +19,20 @@ import { fileURLToPath } from 'node:url';
 import { sansTirets } from './labels-moisson.ts';
 import { estMajor, estReedition, ordreDeNotoriete, type ActuDuLabel, type EntreeLabel, type NewsDuLabel, type SortieRecente } from '../../src/lib/labels.ts';
 
+//ms comment : Kept available here for the other scripts
 export { estReedition };
 
+//ms comment : File of the news of each label
 export const FICHIER_ACTU = fileURLToPath(new URL('../../src/data/labels-actu.json', import.meta.url));
+//ms comment : File of the releases shown on the home page
 export const FICHIER_UNE = fileURLToPath(new URL('../../src/data/sorties-a-la-une.json', import.meta.url));
+//ms comment : News kept for each label
 export const NEWS_PAR_LABEL = 5;
 
+//ms comment : News and releases, by label
 export type ActuLabels = Record<string, ActuDuLabel>;
 
+//ms comment : Reads the file
 export function lireActu(): ActuLabels {
   if (!existsSync(FICHIER_ACTU)) return {};
   return JSON.parse(readFileSync(FICHIER_ACTU, 'utf8')) as ActuLabels;
@@ -34,6 +40,7 @@ export function lireActu(): ActuLabels {
 
 /** Les cles dans l'ordre, une par ligne : un diff lisible d'une nuit a
     l'autre. */
+//ms comment : Writes the file, labels in order
 export function ecrireActu(a: ActuLabels): void {
   const trie: ActuLabels = {};
   for (const k of Object.keys(a).sort()) {
@@ -59,20 +66,26 @@ export function ecrireActu(a: ActuLabels): void {
  * les magazines ecrivent « Warp », pas « Warp Records ». Le nom court est
  * alors un nom d'un seul mot, ou de plusieurs, et suit la regle qui va. */
 
+//ms comment : Words that end the name of a label
 const SUFFIXES = /\s+(?:Records|Recordings|Music|Records Ltd\.?|Label|Recordings Ltd\.?)$/i;
 /* Des mots trop communs pour etre un label meme dans un contexte de label. */
+//ms comment : Names too common to be searched alone
 const TROP_COMMUNS = new Set(
   ['Club', 'Classic', 'Arts', 'Beyond', 'Brain', 'Broke', 'Divine', 'Empire', 'Live', 'Music', 'Records', 'Dance', 'House', 'Techno', 'Studio', 'Radio', 'Love', 'Life', 'Night', 'Future', 'Space', 'Global', 'World', 'New', 'Next', 'Origin', 'Boxed', 'Balearic', 'Cream', 'Disciple', 'Apollo'].map((m) => m.toLowerCase())
 );
+//ms comment : Words just before a label name
 const AVANT = /(?:^|\s)(?:on|via|sur|chez|label|imprint|signs to|signed to|returns to|joins)\s+$/i;
+//ms comment : Words just after a label name
 const APRES = /^(?:\s+(?:Records|Recordings|label|imprint|boss|co-?founder|founder|head|sublabel)\b|[’']s\s+(?:label|boss|founder|co-?founder|catalogue|catalog))/i;
 
+//ms comment : Protects the signs that mean something in a search
 function echapper(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 /** Les formes sous lesquelles chercher un label, et si chacune demande un
     contexte. */
+//ms comment : Forms of a name to search, and whether each one needs a context
 export function formesDuNom(nom: string): { forme: string; seul: boolean }[] {
   const propre = nom.replace(/\s+\(\d+\)$/, '').trim();
   const formes = new Set<string>([propre]);
@@ -88,12 +101,17 @@ export function formesDuNom(nom: string): { forme: string; seul: boolean }[] {
    Records, et « The Glazmo Network founder » sous Network Records. Un mot a
    majuscule colle devant ou derriere (sauf Records, Recordings, Music)
    fait partie d'un autre nom. */
+//ms comment : Capitalised word just before
 const MOT_AVANT = /(\p{Lu}[\p{L}\p{N}'’.-]*)\s+$/u;
+//ms comment : Capitalised word just after
 const MOT_APRES = /^\s+(\p{Lu}[\p{L}\p{N}'’.-]*)/u;
+//ms comment : Words allowed just after
 const SUFFIXES_ADMIS = new Set(['Records', 'Recordings', 'Music']);
+//ms comment : Words allowed just before
 const LIENS_ADMIS = new Set(['On', 'Via', 'Sur', 'Chez']);
 
 /** Vrai si `texte` nomme le label sous `forme`. */
+//ms comment : Whether a text names the label
 export function nomme(texte: string, forme: string, seul: boolean): boolean {
   const re = new RegExp(`(?<![\\p{L}\\p{N}])${echapper(forme)}(?![\\p{L}\\p{N}])`, 'gu');
   for (const m of texte.matchAll(re)) {
@@ -110,18 +128,26 @@ export function nomme(texte: string, forme: string, seul: boolean): boolean {
   return false;
 }
 
+//ms comment : One article, as read in the news
 export interface ArticleLu {
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Date
   readonly date: string | null;
+  //ms comment : Picture
   readonly image: string | null;
+  //ms comment : Short summary
   readonly resume: string;
 }
 
 /** Range les articles sous les labels qu'ils nomment, en gardant ce que
     chaque label avait deja : les news d'une moisson remplacent celles de la
     precedente, et un article qui sort du flux ne doit pas sortir du label. */
+//ms comment : Files the articles under the labels they name
 export function rangerLesNews(labels: readonly { slug: string; nom: string }[], articles: readonly ArticleLu[], avant: ActuLabels): { actu: ActuLabels; ajouts: number } {
   const actu: ActuLabels = { ...avant };
   let ajouts = 0;
@@ -164,11 +190,15 @@ export function rangerLesNews(labels: readonly { slug: string; nom: string }[], 
  * « Electronic » (voir moissonner-actu-labels.ts) : ici, on ne rend que les
  * candidates. */
 
+//ms comment : A release shown on the home page
 export interface SortieALaUne extends SortieRecente {
+  //ms comment : Name shown
   readonly label: string;
+  //ms comment : Short name used in the web address
   readonly slug: string;
 }
 
+//ms comment : The latest releases, one per label
 export function sortiesALaUne(actu: ActuLabels, index: readonly EntreeLabel[], combien = 60, annee = new Date().getUTCFullYear()): SortieALaUne[] {
   const out: SortieALaUne[] = [];
   const vues = new Set<string>();
@@ -190,11 +220,15 @@ export function sortiesALaUne(actu: ActuLabels, index: readonly EntreeLabel[], c
 
 /** Le fichier de l'accueil : les sorties, et le nombre de labels, que
     l'accueil affiche sans charger l'index entier (370 Ko). */
+//ms comment : What the file of the home page holds
 export interface FichierALaUne {
+  //ms comment : Labels
   readonly labels: number;
+  //ms comment : Releases
   readonly sorties: readonly SortieALaUne[];
 }
 
+//ms comment : Writes the file of the home page
 export function ecrireALaUne(une: readonly SortieALaUne[], labels: number): void {
   const f: FichierALaUne = { labels, sorties: une };
   writeFileSync(FICHIER_UNE, `${JSON.stringify(f, null, 1)}\n`, 'utf8');

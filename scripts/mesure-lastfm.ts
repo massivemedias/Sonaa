@@ -21,7 +21,9 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
+//ms comment : Last.fm key
 const CLE = process.env['LASTFM_API_KEY'];
 
 if (!CLE) {
@@ -35,14 +37,19 @@ if (!CLE) {
   process.exit(2);
 }
 
+//ms comment : One style of the corpus
 interface Genre { id: string; label: string; family: string; aliases?: string[] }
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(`${RACINE}src/data/corpus.json`, 'utf8')) as { genres: Genre[] };
+//ms comment : Views of each style on YouTube
 const vues = JSON.parse(readFileSync(`${RACINE}src/data/vues.json`, 'utf8')) as { genres?: Record<string, number> };
 
+//ms comment : Waits, in milliseconds
 const sommeil = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /* Du plus fidele au plus permissif. Les alias du corpus viennent en dernier :
    ce sont d'autres noms du genre, legitimes mais moins sûrs que le sien. */
+//ms comment : Ways of writing a style, the most exact first
 const variantes = (g: Genre): string[] => {
   const b = g.label.trim();
   const sansAccent = b.normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -50,11 +57,15 @@ const variantes = (g: Genre): string[] => {
   return [...new Set(v.filter((x) => x.trim().length > 1))];
 };
 
+//ms comment : What Last.fm says of a style
 interface Resultat {
+  //ms comment : Unique identifier
   id: string; label: string; family: string;
+  //ms comment : Listeners, number of tags, spelling found, and whether it is the exact one
   reach: number; taggings: number; forme: string | null; exact: boolean;
 }
 
+//ms comment : Asks Last.fm how much a tag is used
 const interroger = async (tag: string): Promise<{ reach: number; taggings: number } | null> => {
   const u =
     'https://ws.audioscrobbler.com/2.0/?method=tag.getinfo&tag=' +
@@ -89,6 +100,7 @@ const interroger = async (tag: string): Promise<{ reach: number; taggings: numbe
    LE CRITERE : le libelle nomme un COURANT ENTIER, employe seul dans la
    presse et les bacs de disquaire, et non une de ses variantes. « Trance » est
    un courant, « Goa Trance » en est une ecole. */
+//ms comment : Wide names, which gather many styles
 const PARAPLUIES = new Set([
   'Ambient', 'Breakbeat', 'Disco', 'Downtempo', 'Drone', 'Dub', 'Dubstep',
   'Electro', 'Funk', 'Gabber', 'Glitch', 'Grime', 'Hardstyle', 'IDM',
@@ -96,6 +108,7 @@ const PARAPLUIES = new Set([
   'Drum and Bass', 'Synth-pop', 'New Age', 'Chill-Out', 'Krautrock', 'Lounge'
 ]);
 
+//ms comment : Does the whole job of this script
 const main = async (): Promise<void> => {
   const out: Resultat[] = [];
   for (const g of corpus.genres) {
@@ -113,6 +126,7 @@ const main = async (): Promise<void> => {
 
   const ok = out.filter((x) => x.reach > 0);
   const exacts = ok.filter((x) => x.exact);
+  //ms comment : Value at a given share of a sorted list
   const q = (a: number[], p: number): number => a[Math.floor(p * (a.length - 1))] ?? 0;
   const reachs = ok.map((x) => x.reach).sort((a, b) => a - b);
 
@@ -148,6 +162,7 @@ const main = async (): Promise<void> => {
     .filter((p) => p.y > 0);
   const lx = paires.map((p) => Math.log10(1 + p.r));
   const ly = paires.map((p) => Math.log10(1 + p.y));
+  //ms comment : Average of a list
   const moy = (a: number[]): number => a.reduce((s, v) => s + v, 0) / a.length;
   const mx = moy(lx); const my = moy(ly);
   let num = 0; let dx = 0; let dy = 0;
@@ -156,6 +171,7 @@ const main = async (): Promise<void> => {
     num += a * b; dx += a * a; dy += b * b;
   }
   /* ═══ LE TEST QUI DECIDE ═══ */
+  //ms comment : Count, average and middle value of a list
   const stat = (a: number[]): { n: number; moy: number; med: number } => {
     if (a.length === 0) return { n: 0, moy: 0, med: 0 };
     const t = [...a].sort((x, y) => x - y);

@@ -24,19 +24,28 @@
 
 import { isFullRelease, MAX_TRACK_SECONDS, searchYouTube } from './lib/match.ts';
 
+//ms comment : Errors found
 const erreurs: string[] = [];
+//ms comment : With --hors-ligne, YouTube is not asked
 const HORS_LIGNE = process.argv.includes('--hors-ligne');
 
 /* ---------------------------------------------- 1. La règle, sans réseau */
 
+//ms comment : One case to judge
 interface Cas {
+  //ms comment : Title
   titre: string;
+  //ms comment : Number of seconds
   secondes: number | null;
+  //ms comment : True when the title is on the list of exceptions
   exempt?: boolean;
+  //ms comment : Expected answer
   attendu: boolean;
+  //ms comment : The reason why
   pourquoi: string;
 }
 
+//ms comment : The cases
 const CAS: readonly Cas[] = [
   // Les marqueurs de parution, quelle que soit la durée.
   { titre: 'Artist - Album Name (Full Album)', secondes: 200, attendu: true, pourquoi: 'marqueur full album' },
@@ -83,6 +92,7 @@ for (const c of CAS) {
    que la durée EST LUE, et qu'elle tombe dans une fourchette plausible.
    Une seule suffirait ; trois évitent qu'une vidéo retirée fasse échouer
    la CI pour rien. */
+//ms comment : Three videos whose length is known
 const SONDES: readonly { requete: string; minSec: number; maxSec: number }[] = [
   { requete: 'Rammstein Sonne official video', minSec: 180, maxSec: 360 },
   { requete: 'Daft Punk Around The World official', minSec: 180, maxSec: 500 },
@@ -103,8 +113,10 @@ const SONDES: readonly { requete: string; minSec: number; maxSec: number }[] = [
    après une pause, avant de conclure. Ce qu'il protège reste intact : il
    n'échoue toujours que si AUCUNE sonde ne rend de durée, deux fois de
    suite. */
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
+//ms comment : Asks YouTube for a few real lengths
 const sonder = async (): Promise<{ lues: number; detail: string[] }> => {
   let lues = 0;
   const detail: string[] = [];

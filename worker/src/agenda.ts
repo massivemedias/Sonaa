@@ -32,11 +32,13 @@
    cote. La page est ecrite pour que cela se voie clairement plutot que de
    ressembler a une ville sans soirees. */
 
+//ms comment : Address of Resident Advisor
 const RA = 'https://ra.co/graphql';
 
 /* La requete est celle du site de RA, reduite a ce que la page affiche. Les
    champs superflus ont ete retires : chaque champ demande est un champ que
    RA doit calculer, et nous n'avons pas a leur couter plus que necessaire. */
+//ms comment : What is asked about the events
 const REQUETE = `query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $filterOptions: FilterOptionsInputDtoInput, $page: Int, $pageSize: Int) {
   eventListings(filters: $filters, filterOptions: $filterOptions, pageSize: $pageSize, page: $page) {
     data { id listingDate event {
@@ -50,36 +52,62 @@ const REQUETE = `query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $filter
   }
 }`;
 
+//ms comment : One party
 export interface Soiree {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Date
   readonly date: string;
+  //ms comment : Start
   readonly debut: string | null;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Artists
   readonly artistes: string[];
+  //ms comment : Styles
   readonly genres: string[];
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Number of people interested
   readonly interesses: number;
   /* OU EST LA SALLE, pour la carte. Absent quand RA ne le sait pas. */
+  //ms comment : Latitude
   readonly lat?: number;
+  //ms comment : Longitude
   readonly lon?: number;
   /* L'adresse de la salle : la fiche l'affiche, et la carte s'en sert quand
      RA ne donne pas la position. */
+  //ms comment : Address
   readonly adresse?: string;
 }
 
+//ms comment : An event, as Resident Advisor gives it
 interface EvenementRa {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Date
   date: string;
+  //ms comment : Time it starts
   startTime?: string | null;
+  //ms comment : Title
   title: string;
+  //ms comment : Address of its page
   contentUrl?: string | null;
+  //ms comment : Its poster
   flyerFront?: string | null;
+  //ms comment : Pictures
   images?: { filename?: string | null; type?: string | null }[] | null;
+  //ms comment : Number of people going
   attending?: number | null;
+  //ms comment : Styles
   genres?: { name: string }[] | null;
+  //ms comment : Artists
   artists?: { name: string }[] | null;
+  //ms comment : Its venue
   venue?: { name?: string | null; address?: string | null; location?: { latitude?: number | null; longitude?: number | null } | null } | null;
 }
 
@@ -87,6 +115,7 @@ interface EvenementRa {
    2026 sur Cologne : une salle a « 51, 7 », deux entiers, soit un champ au
    milieu de la Rhenanie. Des coordonnees rondes aux deux axes sont un
    remplissage, pas une adresse ; on les ecarte. */
+//ms comment : Place of a venue, or null when it cannot be right
 function position(e: EvenementRa): { lat: number; lon: number } | null {
   const lat = e.venue?.location?.latitude;
   const lon = e.venue?.location?.longitude;
@@ -95,11 +124,13 @@ function position(e: EvenementRa): { lat: number; lon: number } | null {
   return { lat, lon };
 }
 
+//ms comment : Poster of an event, or null
 function affiche(e: EvenementRa): string | null {
   const image = (e.images ?? []).find((i) => i.type === 'FLYERFRONT' && i.filename);
   return image?.filename ?? e.flyerFront ?? null;
 }
 
+//ms comment : Turns an event into ours
 function enSoiree(e: EvenementRa): Soiree {
   const ou = position(e);
   /* RA separe parfois par des points-virgules : « Auenweg 173; 51063
@@ -142,6 +173,7 @@ function enSoiree(e: EvenementRa): Soiree {
  *
  * On garde la premiere ligne de chaque identifiant, et `total` retire ce
  * qui a ete ecarte : il compte des soirees, plus des annonces. */
+//ms comment : Removes the events given twice
 function uneFoisChacune(liste: readonly Soiree[]): Soiree[] {
   const vus = new Set<string>();
   return liste.filter((s) => {
@@ -153,6 +185,7 @@ function uneFoisChacune(liste: readonly Soiree[]): Soiree[] {
 
 /** Les soirees d'une zone, entre deux dates, eventuellement d'un seul genre,
     une ligne par soiree. Rend `null` si RA ne repond pas : voir pageRa(). */
+//ms comment : Reads a page of events
 export async function soirees(opts: {
   zone: number;
   du: string;
@@ -170,6 +203,7 @@ export async function soirees(opts: {
     Rend `null` si RA ne repond pas ou repond autre chose que du JSON : la
     page doit pouvoir distinguer « aucune soiree » de « la source est
     tombee », et confondre les deux serait exactement le defaut a eviter. */
+//ms comment : Reads a raw page, or null when it fails
 async function pageRa(opts: {
   zone: number;
   du: string;
@@ -250,8 +284,10 @@ async function pageRa(opts: {
  * notre usage ne justifie pas, et personne ne lit trois cents lignes. Quand
  * le plafond mord, `total` dit toujours la verite : la page peut annoncer
  * qu'elle ne montre pas tout, ce qui vaut mieux que de le taire. */
+//ms comment : Most pages read for a search
 export const PAGES_MAX = 8;
 
+//ms comment : Reads every page of a period
 export async function toutesLesSoirees(opts: {
   zone: number;
   du: string;
@@ -285,6 +321,7 @@ export async function toutesLesSoirees(opts: {
 
 /* Les doublons retires, et le total des annonces ramene a un total de
    soirees, du meme nombre. */
+//ms comment : Removes the doubles and corrects the total
 function sansLignesEnTrop(tout: readonly Soiree[], total: number): { soirees: Soiree[]; total: number } {
   const uniques = uneFoisChacune(tout);
   return { soirees: uniques, total: Math.max(uniques.length, total - (tout.length - uniques.length)) };

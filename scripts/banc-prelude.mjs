@@ -36,6 +36,7 @@
    rien : elle refuse que la serie continue si la page a disparu, parce qu'un
    point mesure sur un serveur mort n'invalide pas que lui, il invalide la
    COMPARAISON, donc toute la serie. */
+//ms comment : Checks between measures that the server and the page are still there
 export const serieValide = async ({ lire, marqueur, url, arreter, point }) => {
   if (!(await serveurRepond(url))) {
     console.error(
@@ -63,6 +64,7 @@ export const serieValide = async ({ lire, marqueur, url, arreter, point }) => {
 };
 
 /** Le serveur de developpement repond-il ? Interne au prelude. */
+//ms comment : Whether the development server answers
 const serveurRepond = async (url = 'http://localhost:5173/') => {
   try {
     const r = await fetch(url, { method: 'GET' });
@@ -78,6 +80,7 @@ const serveurRepond = async (url = 'http://localhost:5173/') => {
  * `marqueur` est un selecteur present des le premier rendu.
  * Rend le nombre de millisecondes attendues, ou termine le processus.
  */
+//ms comment : Waits for the right page, or stops with a clear message
 export const exigerLaPage = async ({ lire, marqueur, url, arreter, msMax = 40000 }) => {
   if (!(await serveurRepond(url))) {
     console.error(

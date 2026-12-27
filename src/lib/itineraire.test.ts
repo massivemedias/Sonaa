@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { distanceLisible, dureeLisible, lireReponse, modeParDefaut } from './itineraire.ts';
 
+//ms comment : An answer of the route server, for the tests
 const REPONSE = {
   code: 'Ok',
   routes: [

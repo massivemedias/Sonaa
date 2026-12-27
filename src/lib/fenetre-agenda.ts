@@ -25,25 +25,32 @@
  * seule facon de tester du code de dates sans le croire sur parole.
  */
 
+//ms comment : Views of the calendar
 export type Vue = 'aujourdhui' | 'weekend' | 'suite' | 'date' | 'recherche';
 
+//ms comment : A period of time
 export interface Fenetre {
+  //ms comment : First day
   readonly du: Date;
+  //ms comment : Last day
   readonly au: Date;
 }
 
+//ms comment : Start of a day
 const AU_MATIN = (d: Date): Date => {
   const x = new Date(d);
   x.setHours(0, 0, 0, 0);
   return x;
 };
 
+//ms comment : End of a day
 const AU_SOIR = (d: Date): Date => {
   const x = new Date(d);
   x.setHours(23, 59, 59, 999);
   return x;
 };
 
+//ms comment : Adds days to a date
 const plusDeJours = (d: Date, n: number): Date => {
   const x = new Date(d);
   x.setDate(x.getDate() + n);
@@ -53,10 +60,12 @@ const plusDeJours = (d: Date, n: number): Date => {
 /** Combien de jours SONAA propose dans le choix de date. Deux mois : au-dela
     Resident Advisor n'annonce presque plus rien, et une liste deroulante de
     trois cents lignes ne se parcourt pas. */
+//ms comment : Number of days that can be chosen
 export const JOURS_PROPOSES = 60;
 
 /** La fenetre interrogee pour une vue. `date` n'est lue que pour la vue
     « date » ; ailleurs elle est ignoree. */
+//ms comment : Period asked for a view
 export function fenetreDe(vue: Vue, date: string | null, maintenant: Date): Fenetre {
   const aujourdhui = AU_MATIN(maintenant);
 
@@ -103,6 +112,7 @@ export function fenetreDe(vue: Vue, date: string | null, maintenant: Date): Fene
 /** Combien de jours en arriere montre le bouton « Passees ». Deux mois,
     comme le choix de date vers l'avant : assez pour retrouver la soiree de
     la semaine derniere ou celle d'il y a un mois, sans une liste sans fin. */
+//ms comment : Number of past days that are shown
 export const JOURS_PASSES = 60;
 
 /* LES SOIREES PASSEES : d'il y a deux mois jusqu'a hier soir. Aujourd'hui
@@ -110,6 +120,7 @@ export const JOURS_PASSES = 60;
    montrer des deux cotes ferait croire a une soiree en double. Mika, le
    28 novembre 2026 : « dans calendrier j'aimerais avoir un bouton events
    passes ». */
+//ms comment : Period of the past events
 export function fenetrePassees(maintenant: Date, combien = JOURS_PASSES): Fenetre {
   const aujourdhui = AU_MATIN(maintenant);
   return { du: plusDeJours(aujourdhui, -combien), au: AU_SOIR(plusDeJours(aujourdhui, -1)) };
@@ -117,6 +128,7 @@ export function fenetrePassees(maintenant: Date, combien = JOURS_PASSES): Fenetr
 
 /** Les jours proposes dans le choix de date, a partir de demain : aujourd'hui
     a son propre bouton. */
+//ms comment : Days that can be chosen, from tomorrow
 export function joursProposes(maintenant: Date, combien = JOURS_PROPOSES): Date[] {
   const debut = AU_MATIN(maintenant);
   return Array.from({ length: combien }, (_, i) => plusDeJours(debut, i + 1));
@@ -124,6 +136,7 @@ export function joursProposes(maintenant: Date, combien = JOURS_PROPOSES): Date[
 
 /** « 2026-09-12 », dans le fuseau local et non en UTC. `toISOString` aurait
     decale la date d'un jour tous les soirs a l'ouest de Greenwich. */
+//ms comment : Writes a day as text, in local time
 export function cleDuJour(d: Date): string {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const j = String(d.getDate()).padStart(2, '0');
@@ -145,7 +158,9 @@ export function cleDuJour(d: Date): string {
 
    On leur parle donc dans leur langue : les composantes locales, sans
    fuseau. */
+//ms comment : Writes a date without its time zone
 export function sansFuseau(d: Date): string {
+  //ms comment : Writes a number with two digits
   const p2 = (n: number) => String(n).padStart(2, '0');
   return (
     `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}` +
@@ -155,10 +170,12 @@ export function sansFuseau(d: Date): string {
 
 /** Une chaine que Resident Advisor rend sans fuseau : « ...T21:00:00.000 »,
     ni Z ni decalage. Elle se lit telle quelle, elle ne se convertit pas. */
+//ms comment : Whether a date has no time zone
 export const estSansFuseau = (iso: string): boolean =>
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(iso) && !/[Zz]|[+-]\d{2}:?\d{2}$/.test(iso);
 
 /** L'heure au mur, lue dans la chaine et non recalculee. « 22 h 00 ». */
+//ms comment : Time read in the text of a date
 export function heureAuMur(iso: string): string | null {
   const m = /T(\d{2}):(\d{2})/.exec(iso);
   return m ? `${m[1]} h ${m[2]}` : null;
@@ -176,14 +193,18 @@ export function heureAuMur(iso: string): string | null {
    fin de semaine doit tenir d'un bloc a droite de la grille, pas etre coupee
    en deux par un dimanche pose en tete. */
 
+//ms comment : A day in the calendar of a month
 export interface Case {
+  //ms comment : Day
   readonly jour: Date;
   /** Faux pour les jours des mois voisins qui bouchent les coins. */
+  //ms comment : False for the days of the months next to it
   readonly duMois: boolean;
 }
 
 /** Les semaines d'un mois, du lundi au dimanche, coins compris. Toujours des
     semaines completes : une grille a trous se lit comme une grille cassee. */
+//ms comment : Weeks of a month, from Monday to Sunday
 export function grilleDuMois(annee: number, mois: number): Case[][] {
   const premier = new Date(annee, mois, 1);
   /* getDay rend 0 pour dimanche ; on veut 0 pour lundi. */
@@ -213,6 +234,7 @@ export function grilleDuMois(annee: number, mois: number): Case[][] {
 /** Vrai quand ce jour peut etre demande : d'aujourd'hui jusqu'au dernier jour
     propose. Au-dela, les sources n'annoncent presque rien, et un jour
     cliquable qui ne rend jamais rien est une promesse en l'air. */
+//ms comment : Whether a day can be asked
 export function jourDemandable(jour: Date, maintenant: Date, combien = JOURS_PROPOSES): boolean {
   const j = AU_MATIN(jour).getTime();
   const debut = AU_MATIN(maintenant).getTime();

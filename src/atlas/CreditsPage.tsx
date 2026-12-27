@@ -14,8 +14,10 @@ import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import './credits.css';
 
+//ms comment : Number of styles
 const TOTAL = STRUCTURES.reduce((n, s) => n + s.genres.length, 0);
 
+//ms comment : The page of the credits
 export function CreditsPage() {
   return (
     <>

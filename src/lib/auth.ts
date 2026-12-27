@@ -22,15 +22,20 @@
 import { t } from '../langue/langue.ts';
 import { supabase } from './supabase.ts';
 
+//ms comment : Where the unfinished action is kept in the browser
 const CLE_INTENTION = 'sonaa-intention-contribution';
 
 /** Ce qu'on était en train de faire quand la connexion s'est imposée.
 
     `quand` est posé par `memoriserIntention`, jamais par l'appelant : c'est
     lui qui permet de ne pas rejouer une intention abandonnée. */
+//ms comment : What the visitor was doing before signing in
 export interface Intention {
+  //ms comment : Page to come back to
   readonly route: string;
+  //ms comment : Text already typed
   readonly brouillon?: unknown;
+  //ms comment : When it happens
   readonly quand?: number;
 }
 
@@ -38,8 +43,10 @@ export interface Intention {
     souvenir. Une heure, comme la durée de vie d'un lien de connexion : passé
     ce point la personne a renoncé, et la ramener quelque part qu'elle a
     quitté il y a deux jours serait une surprise, pas un service. */
+//ms comment : After this time the unfinished action is forgotten, in milliseconds
 const DUREE_INTENTION = 60 * 60 * 1000;
 
+//ms comment : Keeps what the visitor was doing
 export function memoriserIntention(intention: Intention): void {
   try {
     localStorage.setItem(CLE_INTENTION, JSON.stringify({ ...intention, quand: Date.now() }));
@@ -51,6 +58,7 @@ export function memoriserIntention(intention: Intention): void {
 
 /** Lit l'intention mise de côté et l'efface. Rejouable une seule fois, et
     seulement si elle est encore fraîche. */
+//ms comment : Reads the unfinished action once, and erases it
 export function reprendreIntention(): Intention | null {
   try {
     const brut = localStorage.getItem(CLE_INTENTION);
@@ -74,10 +82,12 @@ export function reprendreIntention(): Intention | null {
     modale fermée et le formulaire perdu. La route des propositions, elle,
     est stable : elle sait relire l'intention mise de côté et rouvrir le
     formulaire tel qu'il était. */
+//ms comment : Address where the sign in link comes back
 function adresseDeRetour(): string {
   return window.location.origin + window.location.pathname + '#/propositions';
 }
 
+//ms comment : Answer to a request to sign in
 export type ResultatEnvoi =
   | { ok: true }
   | { ok: false; message: string; limiteAtteinte: boolean };
@@ -85,6 +95,7 @@ export type ResultatEnvoi =
 /** Envoie le lien magique. N'invente pas de compte : `confirm email` étant
     désactivé côté projet, une première connexion crée le compte et la
     suivante le retrouve, sans étape supplémentaire. */
+//ms comment : Sends a sign in link by email
 export async function envoyerLienMagique(email: string): Promise<ResultatEnvoi> {
   if (!supabase) {
     return { ok: false, message: 'La connexion n’est pas disponible ici.', limiteAtteinte: false };
@@ -150,6 +161,7 @@ export async function envoyerLienMagique(email: string): Promise<ResultatEnvoi> 
   return { ok: false, limiteAtteinte: false, message: texte || "L'envoi a échoué." };
 }
 
+//ms comment : Writes a waiting time in words
 function delaiEnFrancais(secondes: number): string {
   if (secondes < 60) return `${secondes} secondes`;
   const minutes = Math.ceil(secondes / 60);
@@ -180,12 +192,15 @@ function delaiEnFrancais(secondes: number): string {
    (« #error=... ») et la garde parfois (« #/propositions?error=... »). On
    traite les deux, plus le cas ou l'erreur arrive dans la requete. */
 
+//ms comment : Names that carry an error in the address
 const CLES_DECHEC = ['error', 'error_code', 'error_description'] as const;
 
 /** Le code d'echec porte par une adresse de retour, ou null. Fonction pure :
     elle prend les deux morceaux d'adresse au lieu de lire l'horloge du
     navigateur, ce qui est la seule facon de la verifier. */
+//ms comment : Error code found in the address, or null
 export function echecDansLAdresse(recherche: string, fragment: string): string | null {
+  //ms comment : Reads one part of the address
   const dans = (brut: string): URLSearchParams | null => {
     const net = brut.replace(/^[#?]/, '');
     if (net === '') return null;
@@ -205,6 +220,7 @@ export function echecDansLAdresse(recherche: string, fragment: string): string |
 /** La phrase a montrer pour un code d'echec. On ne relaie pas
     `error_description` : elle est en anglais et decrit le protocole, pas la
     situation. */
+//ms comment : Sentence shown for an error code
 export function phraseDeLEchec(code: string): string {
   if (code === 'otp_expired') return t.lienPerime;
   if (code === 'access_denied') return t.connexionRefusee;
@@ -213,14 +229,18 @@ export function phraseDeLEchec(code: string): string {
 
 /** L'evenement qui porte l'echec jusqu'au panneau de connexion, pour le cas
     ou le nettoyage arrive apres que le bouton se soit monte. */
+//ms comment : Event that carries the error to the sign in panel
 export const EVENEMENT_RETOUR = 'sonaa:retour-connexion';
 
+//ms comment : Sentence of the error found on the way back
 let phraseDeRetour: string | null = null;
+//ms comment : True once the address has been read
 let retourDejaLu = false;
 
 /** Lit l'echec dans l'adresse, l'efface, et le rend. Idempotente : appelable
     par le bouton au montage ET par la reprise de session, dans n'importe quel
     ordre, sans que la personne voie le message deux fois ni zero fois. */
+//ms comment : Reads the error in the address, erases it and returns its sentence
 export function lireRetourDeConnexion(): string | null {
   if (retourDejaLu) return phraseDeRetour;
   retourDejaLu = true;
@@ -234,6 +254,7 @@ export function lireRetourDeConnexion(): string | null {
   return phraseDeRetour;
 }
 
+//ms comment : Removes the error from the address
 function effacerLesTracesDechec(): void {
   const params = new URLSearchParams(window.location.search);
   for (const c of CLES_DECHEC) params.delete(c);
@@ -264,6 +285,7 @@ function effacerLesTracesDechec(): void {
     ON LIT L'ECHEC AVANT D'EFFACER QUOI QUE CE SOIT : cette fonction s'appelle
     depuis la reprise de session, qui peut arriver avant le montage du bouton
     de connexion. Effacer sans lire, c'est ce qui rendait l'echec muet. */
+//ms comment : Removes from the address what the sign in left there
 export function nettoyerUrlDeRetour(): void {
   lireRetourDeConnexion();
   const params = new URLSearchParams(window.location.search);
@@ -297,6 +319,7 @@ export function nettoyerUrlDeRetour(): void {
    Le retour vise l'endroit exact ou l'on etait, fragment compris. Sans le
    `hash`, on reviendrait a l'accueil apres s'etre connecte depuis un genre
    ouvert, ce qui est precisement ce qu'on veut eviter. */
+//ms comment : Signs in with Google
 export async function connexionGoogle(intention?: Intention): Promise<ResultatEnvoi> {
   return connexionOAuth('google', intention);
 }
@@ -310,15 +333,19 @@ export async function connexionGoogle(intention?: Intention): Promise<ResultatEn
    change. Tant qu'un fournisseur n'est pas active, son bouton n'existe pas
    (voir fournisseursActifs) : un bouton qui mene a une erreur est pire que
    pas de bouton. */
+//ms comment : Services that can be used to sign in
 export type FournisseurOAuth = 'google' | 'facebook' | 'apple';
 
+//ms comment : Name of each service
 const NOM_FOURNISSEUR: Record<FournisseurOAuth, string> = { google: 'Google', facebook: 'Facebook', apple: 'Apple' };
 
+//ms comment : The reading of the open services, done once
 let actifs: Promise<ReadonlySet<FournisseurOAuth>> | null = null;
 
 /** Les fournisseurs actives dans la console Supabase, lus une fois par
     visite sur la route publique des reglages. Google par defaut si la
     lecture echoue : c'est le seul qui l'a toujours ete. */
+//ms comment : Services open in the settings of the database
 export function fournisseursActifs(): Promise<ReadonlySet<FournisseurOAuth>> {
   actifs ??= (async () => {
     const url = import.meta.env.VITE_SUPABASE_URL ?? '';
@@ -335,6 +362,7 @@ export function fournisseursActifs(): Promise<ReadonlySet<FournisseurOAuth>> {
   return actifs;
 }
 
+//ms comment : Signs in with one of these services
 export async function connexionOAuth(fournisseur: FournisseurOAuth, intention?: Intention): Promise<ResultatEnvoi> {
   const client = supabase;
   if (!client) return { ok: false, limiteAtteinte: false, message: 'Service indisponible.' };
@@ -406,6 +434,7 @@ export async function connexionOAuth(fournisseur: FournisseurOAuth, intention?: 
   return { ok: true };
 }
 
+//ms comment : Signs out
 export async function seDeconnecter(): Promise<void> {
   await supabase?.auth.signOut();
 }
@@ -430,13 +459,16 @@ export async function seDeconnecter(): Promise<void> {
 
 /** Huit signes, pas six : c'est le minimum que Supabase accepte de
     configurer, et le seuil sous lequel un mot de passe se devine. */
+//ms comment : Shortest password allowed
 export const MOT_DE_PASSE_MIN = 8;
 
+//ms comment : Whether an email looks right
 const adresseValide = (email: string): boolean => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
 
 /** Entre avec le mot de passe. Le message d'echec ne distingue pas
     « adresse inconnue » de « mauvais mot de passe » : Supabase ne le fait
     pas non plus, et c'est ce qui empeche de tester des adresses. */
+//ms comment : Signs in with a password
 export async function connexionMotDePasse(email: string, motDePasse: string): Promise<ResultatEnvoi> {
   if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
   if (!adresseValide(email)) return { ok: false, limiteAtteinte: false, message: t.adresseInvalide };
@@ -455,6 +487,7 @@ export async function connexionMotDePasse(email: string, motDePasse: string): Pr
 /** Cree le compte et ouvre la session dans la foulee. Une adresse deja
     prise est dite comme telle, avec la sortie : se connecter, ou redemander
     un mot de passe. */
+//ms comment : Creates an account and signs in
 export async function creerCompte(email: string, motDePasse: string): Promise<ResultatEnvoi> {
   if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
   if (!adresseValide(email)) return { ok: false, limiteAtteinte: false, message: t.adresseInvalide };
@@ -488,6 +521,7 @@ export async function creerCompte(email: string, motDePasse: string): Promise<Re
     compte dans le quota d'envoi, comme un lien magique : c'est pour cela
     qu'il n'est propose qu'en second. Le retour vise le profil, ou le
     panneau saura qu'on vient changer son mot de passe. */
+//ms comment : Sends the email to choose a new password
 export async function demanderNouveauMotDePasse(email: string): Promise<ResultatEnvoi> {
   if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
   if (!adresseValide(email)) return { ok: false, limiteAtteinte: false, message: t.adresseInvalide };
@@ -501,6 +535,7 @@ export async function demanderNouveauMotDePasse(email: string): Promise<Resultat
 }
 
 /** Pose le nouveau mot de passe sur la session ouverte par le lien. */
+//ms comment : Sets the new password
 export async function changerMotDePasse(motDePasse: string): Promise<ResultatEnvoi> {
   if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
   if (motDePasse.length < MOT_DE_PASSE_MIN) {
@@ -513,6 +548,7 @@ export async function changerMotDePasse(motDePasse: string): Promise<ResultatEnv
 
 /** L'evenement par lequel le panneau apprend qu'on arrive d'un lien de
     nouveau mot de passe : il s'ouvre alors sur le champ qui va bien. */
+//ms comment : Event that opens the panel to choose a new password
 export const EVENEMENT_NOUVEAU_MOT_DE_PASSE = 'sonaa:nouveau-mot-de-passe';
 
 if (supabase) {

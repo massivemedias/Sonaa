@@ -45,31 +45,46 @@
 import { readFileSync } from 'node:fs';
 import { transaction } from './lib/corpus-store.ts';
 
+//ms comment : One item to work on
 interface Cible {
+  //ms comment : Style (identifier or full entry)
   genre: string;
+  //ms comment : List of the style where the track is
   champ: 'essentiel' | 'actuel';
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Artist name
   artiste: string;
+  //ms comment : Title
   titre: string;
 }
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
   [k: string]: unknown;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Tracks
   tracks: Track[];
 }
 
+//ms comment : File with the list of replacements to undo
 const CIBLES =
   '/private/tmp/claude-501/-Users-mauditemachine-Library-Mobile-Documents-com-apple-CloudDocs-Dev-JPrunier/bf4a0e7e-48b8-41a2-9487-299130e6437f/scratchpad/cibles.json';
+//ms comment : Report of the repair that made them
 const RAPPORT =
   '/private/tmp/claude-501/-Users-mauditemachine-Library-Mobile-Documents-com-apple-CloudDocs-Dev-JPrunier/bf4a0e7e-48b8-41a2-9487-299130e6437f/scratchpad/parutions.txt';
 
+//ms comment : The replacements to undo
 const cibles = JSON.parse(readFileSync(CIBLES, 'utf8')) as Cible[];
 
 /* Le rapport de la reparation donne le couple « ce qui a ete remplace » et
    « par quoi ». C'est la seule trace de la correspondance. */
+//ms comment : Old video for each new one
 const remplacements = new Map<string, string>(); // nouvel id -> ancien id
 for (const ligne of readFileSync(RAPPORT, 'utf8').split('\n')) {
   const m = /^\s+([a-z0-9]+) \| (.+?) - (.+?) \| \d+ min -> ([A-Za-z0-9_-]{11})$/.exec(ligne);
@@ -83,7 +98,9 @@ for (const ligne of readFileSync(RAPPORT, 'utf8').split('\n')) {
 
 console.log(`${remplacements.size} remplacement(s) a annuler.`);
 
+//ms comment : How many were put back
 let rendus = 0;
+//ms comment : Replacements that could not be found
 const introuvables: string[] = [];
 
 transaction((frais) => {

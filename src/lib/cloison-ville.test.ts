@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+//ms comment : Reads a source file
 const lire = (chemin: string): string =>
   readFileSync(new URL(chemin, import.meta.url), 'utf8');
 

@@ -18,6 +18,7 @@
 
 import { defineConfig } from 'vitest/config';
 
+//ms comment : How the tests are run
 export default defineConfig({
   test: {
     /* `node` par defaut, `jsdom` pour les composants. Le second est bien plus

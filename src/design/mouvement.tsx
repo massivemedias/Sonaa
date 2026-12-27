@@ -29,6 +29,7 @@ import type { ReactNode } from 'react';
 import { LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
 
 /** Le fournisseur, pose une fois a la racine dans main.tsx. */
+//ms comment : Prepares the movements, once for the site
 export function MotionRacine({ children }: { readonly children: ReactNode }) {
   return (
     <LazyMotion features={domAnimation} strict>
@@ -40,23 +41,34 @@ export function MotionRacine({ children }: { readonly children: ReactNode }) {
 /* Le ressort du prototype, tel que mesure a l'oeil sur /v2/ : ferme sans
    rebondir. Le pas de cascade est plafonne a huit rangs, sinon la trentieme
    carte d'une liste attendrait deux secondes pour rien. */
+//ms comment : Speed and softness of the movement
 const RESSORT = { type: 'spring', stiffness: 140, damping: 20 } as const;
+//ms comment : Time between two elements, in seconds
 const PAS = 0.06;
+//ms comment : After this many elements, the wait no longer grows
 const RANG_MAX = 8;
 
+//ms comment : Tags that can be used
 type Balise = 'div' | 'li' | 'article' | 'section';
 
+//ms comment : What this component receives
 interface Props {
   /** Le rang dans la cascade : 0 part tout de suite, 1 un pas plus tard. */
+  //ms comment : Place in the row
   readonly i?: number;
+  //ms comment : Tag to use
   readonly as?: Balise;
+  //ms comment : Extra CSS class
   readonly className?: string;
+  //ms comment : Name for the screen readers
   readonly 'aria-label'?: string;
+  //ms comment : What is shown inside
   readonly children: ReactNode;
 }
 
 /** Une entree en cascade : l'element monte de vingt-deux pixels en
     apparaissant, une fois, quand il entre dans l'ecran. */
+//ms comment : Shows an element with a small movement
 export function Apparition({ i = 0, as = 'div', className, children, ...reste }: Props) {
   const sobre = useReducedMotion();
   const anim = sobre

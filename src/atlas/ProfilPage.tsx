@@ -88,11 +88,13 @@ import './contribute.css';
 
 /* « 1024,0 Mo » est une facon de compter, pas une facon de lire. Au-dela du
    millier on passe au gigaoctet, comme le fait n'importe quel systeme. */
+//ms comment : Writes a size in megabytes or gigabytes
 const mo = (o: number): string => {
   const m = o / (1024 * 1024);
   return m >= 1000 ? `${(m / 1024).toFixed(m / 1024 < 10 ? 1 : 0)} ${t.uniteGo}` : `${m.toFixed(1)} ${t.uniteMo}`;
 };
 
+//ms comment : Where the sending is
 type Etape = 'repos' | 'onde' | 'envoi' | 'ligne';
 
 /* ═══ LE PROFIL A UN MENU, PARCE QU'IL PORTAIT SIX BLOCS A LA FILE ═══
@@ -104,8 +106,10 @@ type Etape = 'repos' | 'onde' | 'envoi' | 'ligne';
    EVENEMENTS. Le panneau des moderateurs y a vecu jusqu'au 1er octobre
    2026 ; il ne vit plus que dans l'administration, et l'onglet ne garde
    pour eux qu'un lien. Voir MesSoirees.tsx. */
+//ms comment : The tabs of the profile
 type Onglet = 'compte' | 'sets' | 'stats' | 'evenements';
 
+//ms comment : Tab asked by the address
 const lireOnglet = (): Onglet => {
   const h = window.location.hash;
   if (h.startsWith('#/profil/sets')) return 'sets';
@@ -114,6 +118,7 @@ const lireOnglet = (): Onglet => {
   return 'compte';
 };
 
+//ms comment : The tabs, with their names and icons
 const ONGLETS = [
   { id: 'compte', label: t.ongletCompte, icone: faUser },
   { id: 'sets', label: t.ongletMixtapes, icone: faHeadphones },
@@ -123,67 +128,103 @@ const ONGLETS = [
   { id: 'evenements', label: t.ongletEvenements, icone: faCalendarPlus },
 ] as const;
 
+//ms comment : The page of the member
 export function ProfilPage() {
+  //ms comment : True once everything is read
   const [pret, setPret] = useState(false);
+  //ms comment : True when signed in
   const [connecte, setConnecte] = useState(false);
+  //ms comment : Identifier of the member
   const [moi, setMoi] = useState<string | null>(null);
+  //ms comment : Public card of the member
   const [artiste, setArtiste] = useState<Artiste | null>(null);
+  //ms comment : Name typed in the form
   const [nom, setNom] = useState('');
+  //ms comment : Presentation typed
   const [bio, setBio] = useState('');
+  //ms comment : Path of the portrait
   const [avatarPath, setAvatarPath] = useState<string | null>(null);
+  //ms comment : Message about the profile
   const [messageProfil, setMessageProfil] = useState<string | null>(null);
   /* LE LIEU PUBLIC, LA BANNIERE ET LES RESEAUX, depuis le 18 octobre 2026 :
      ce que montre la page publique, facon SoundCloud. Les reseaux se tapent
      en adresse ou en simple identifiant ; voir lib/reseaux.ts. */
+  //ms comment : Place shown to everyone
   const [lieu, setLieu] = useState('');
+  //ms comment : Path of the banner
   const [banniere, setBanniere] = useState<string | null>(null);
+  //ms comment : Links to the networks
   const [liens, setLiens] = useState<Record<string, string>>({});
+  //ms comment : Message about the networks
   const [messageReseaux, setMessageReseaux] = useState<string | null>(null);
 
   /* LA VILLE D'ATTACHE. C'est le SEUL endroit du site qui l'ecrit en base.
      Le calendrier, lui, ne touche qu'au stockage local et a l'adresse :
      regarder ce qui se joue a Berlin un mardi soir ne doit pas rendre
      quelqu'un berlinois dans son profil. */
+  //ms comment : Cities read from the database
   const [villes, setVilles] = useState<Ville[]>([]);
+  //ms comment : City of the member
   const [villeAttache, setVilleAttache] = useState<Ville | null>(null);
+  //ms comment : Message about the city
   const [messageVille, setMessageVille] = useState<string | null>(null);
   /* Moderateur : l'onglet des evenements lui montre le chemin de
      l'administration. Ce n'est pas ce qui protege l'ecriture, la base s'en
      charge. */
+  //ms comment : Whether the visitor is a moderator
   const [moderateur, setModerateur] = useState(false);
   /* L'onglet ouvert vit dans l'adresse (#/profil, #/profil/sets,
      #/profil/evenements) : on peut y envoyer quelqu'un, et le bouton de
      retour ramene a l'onglet precedent. */
+  //ms comment : Tab open
   const [onglet, setOnglet] = useState<Onglet>(lireOnglet);
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const suivre = (): void => setOnglet(lireOnglet());
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
 
+  //ms comment : Mixtapes read from the database
   const [sets, setSets] = useState<SetDJ[]>([]);
+  //ms comment : Sound file chosen
   const [fichier, setFichier] = useState<File | null>(null);
+  //ms comment : Title typed
   const [titre, setTitre] = useState('');
+  //ms comment : Description typed
   const [description, setDescription] = useState('');
+  //ms comment : Where the sending is
   const [etape, setEtape] = useState<Etape>('repos');
+  //ms comment : Message about the sending
   const [messageDepot, setMessageDepot] = useState<string | null>(null);
+  //ms comment : Share already sent
   const [avancement, setAvancement] = useState<number | null>(null);
+  //ms comment : Mix being changed
   const [enModif, setEnModif] = useState<string | null>(null);
+  //ms comment : Room used and room left
   const [stockage, setStockage] = useState<Stockage | null>(null);
+  //ms comment : Styles chosen
   const [genres, setGenres] = useState<string[]>([]);
   /* MORCEAU OU MIXTAPE, PUBLIC OU PRIVE, ET LES DROITS (ADR-144). La nature
      n'est pas devinee : rien n'est coche, la personne le dit. */
+  //ms comment : A track or a mix, null until it is chosen
   const [nature, setNature] = useState<Nature | null>(null);
+  //ms comment : True when everyone may hear it
   const [publique, setPublique] = useState(true);
+  //ms comment : True when the member says the rights are theirs
   const [droits, setDroits] = useState(false);
+  //ms comment : Cover chosen, with its preview and its size before
   const [pochette, setPochette] = useState<{ fichier: File; apercu: string; avant: number } | null>(null);
 
+  //ms comment : Reads the mixes and the room left
   const recharger = useCallback(async () => {
     const [liste, place] = await Promise.all([mesMixtapes(), monStockage()]);
     setSets(liste);
     setStockage(place);
   }, []);
 
+  //ms comment : Reads everything about the member
   useEffect(() => {
     let vivant = true;
     void (async () => {
@@ -237,6 +278,7 @@ export function ProfilPage() {
     };
   }, [recharger]);
 
+  //ms comment : Saves the name and the presentation
   const enregistrerProfil = async (): Promise<void> => {
     setMessageProfil(null);
     const propre = nom.trim();
@@ -258,6 +300,7 @@ export function ProfilPage() {
     }
   };
 
+  //ms comment : Changes the portrait
   const changerAvatar = async (f: File): Promise<void> => {
     setMessageProfil(null);
     if (!FORMATS_IMAGE.includes(f.type)) {
@@ -284,6 +327,7 @@ export function ProfilPage() {
     }
   };
 
+  //ms comment : Changes the banner
   const changerBanniere = async (f: File): Promise<void> => {
     setMessageReseaux(null);
     if (!FORMATS_IMAGE.includes(f.type)) {
@@ -302,6 +346,7 @@ export function ProfilPage() {
 
   /* Chaque champ est relu au moment d'enregistrer : un identifiant devient
      une adresse, une adresse qui n'est pas du web est refusee en le disant. */
+  //ms comment : Saves the links to the networks
   const enregistrerReseaux = async (): Promise<void> => {
     setMessageReseaux(null);
     const propres: Record<string, string> = {};
@@ -324,6 +369,7 @@ export function ProfilPage() {
     }
   };
 
+  //ms comment : Takes a sound file
   const choisirFichier = (f: File | null): void => {
     setMessageDepot(null);
     if (!f) {
@@ -378,6 +424,7 @@ export function ProfilPage() {
      qu'on tape le titre. On en profite pour montrer tout de suite le resultat,
      ce qui est aussi la seule facon de verifier que la compression n'a pas
      abime l'image. */
+  //ms comment : Takes a cover
   const prendrePochette = (f: File, avant: number): void => {
     setPochette((p) => {
       if (p) URL.revokeObjectURL(p.apercu);
@@ -385,6 +432,7 @@ export function ProfilPage() {
     });
   };
 
+  //ms comment : Checks the picture and makes it lighter
   const choisirPochette = async (f: File): Promise<void> => {
     setMessageDepot(null);
     if (!f.type.startsWith('image/')) {
@@ -400,6 +448,7 @@ export function ProfilPage() {
     }
   };
 
+  //ms comment : Sends the sound, its wave and its cover
   const deposer = async (): Promise<void> => {
     if (!fichier || !titre.trim() || !nature || !droits) return;
     setMessageDepot(null);
@@ -519,6 +568,7 @@ export function ProfilPage() {
   /* CHOISIR SA VILLE ICI ECRIT EN BASE, et rien d'autre au monde ne le fait.
      La confirmation est ecrite : une donnee personnelle qui change sans un
      mot laisse quelqu'un se demander si ca a pris. */
+  //ms comment : Saves the city of the member
   const choisirVilleDattache = (v: Ville) => {
     setVilleAttache(v);
     setMessageVille(null);
@@ -533,6 +583,7 @@ export function ProfilPage() {
   /* L'EFFACEMENT EST UN BOUTON, PAS UNE DEMANDE PAR COURRIEL. Une ville est
      un renseignement personnel : elle doit pouvoir etre retiree par la
      personne elle-meme, tout de suite, sans passer par personne. */
+  //ms comment : Forgets the city of the member
   const effacerVilleDattache = () => {
     setVilleAttache(null);
     setMessageVille(null);

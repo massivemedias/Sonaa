@@ -16,24 +16,38 @@ import { soireesManuelles } from '../lib/soirees-manuelles.ts';
 import { sansDoublons } from '../lib/sans-doublons.ts';
 import { toutesLesVilles, villeDattache, villeDeSession, villeDuLien } from '../lib/villes.ts';
 
+//ms comment : The next events and the city they are in
 export interface SoireesAVenir {
+  //ms comment : City
   readonly ville: Ville | null;
   /** Null tant que rien n'est arrive. */
+  //ms comment : Parties
   readonly soirees: readonly Soiree[] | null;
+  //ms comment : Number of cities in the calendar
   readonly nVilles: number;
   /** Vrai quand on sait qu'aucune ville ne peut etre deduite. */
+  //ms comment : True when no city is chosen
   readonly sansVille: boolean;
 }
 
+//ms comment : Gives the next events of the visitor's city
 export function useSoireesAVenir(combien: number): SoireesAVenir {
+  //ms comment : Cities read from the database
   const [villes, setVilles] = useState<Ville[]>([]);
+  //ms comment : City kept in the account
   const [idProfil, setIdProfil] = useState<string | null>(null);
+  //ms comment : Area guessed from the connection
   const [zone, setZone] = useState<number | null>(null);
+  //ms comment : True once the guess is done
   const [deduction, setDeduction] = useState(false);
+  //ms comment : Events, null while they load
   const [soirees, setSoirees] = useState<readonly Soiree[] | null>(null);
+  //ms comment : City asked by the address
   const [slugLien] = useState(() => villeDuLien());
+  //ms comment : City chosen in this visit
   const [slugSession] = useState(() => villeDeSession());
 
+  //ms comment : Reads the cities, the account and the guess
   useEffect(() => {
     let vivant = true;
     void toutesLesVilles().then((v) => vivant && setVilles(v));
@@ -48,12 +62,15 @@ export function useSoireesAVenir(combien: number): SoireesAVenir {
     };
   }, []);
 
+  //ms comment : City that matches the guessed area
   const deduite = useMemo(() => (zone == null ? null : (villes.find((v) => v.ra_area_id === zone) ?? null)), [villes, zone]);
+  //ms comment : City kept among all these answers
   const { ville } = useMemo(
     () => resoudreVille({ slugDuLien: slugLien, slugDeSession: slugSession, villeDuProfil: idProfil, villeDeduite: deduite, connues: villes }),
     [slugLien, slugSession, idProfil, deduite, villes]
   );
 
+  //ms comment : Reads the events when the city is known
   useEffect(() => {
     if (!ville?.ra_area_id) return;
     let vivant = true;

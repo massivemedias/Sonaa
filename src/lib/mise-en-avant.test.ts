@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { enAvantDabord, prixLisible, sessionDeLAdresse } from './mise-en-avant.ts';
 import { corpsDeSession, lireDemandeMise, lireSession, sessionValide } from './stripe-session.ts';
 
+//ms comment : Checks the events put forward
 describe('mise en avant, cote page', () => {
   it('passe les soirees mises en avant devant, sans changer l ordre des autres', () => {
     const liste = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];

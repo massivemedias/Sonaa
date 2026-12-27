@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { nettoyerProfil, sansTirets, variantes } from './labels-moisson.ts';
 
+//ms comment : Checks how a label is searched
 describe('variantes', () => {
   it('propose le nom sans « Records » et l esperluette collee', () => {
     expect(variantes('R & S Records')).toEqual(expect.arrayContaining(['R & S Records', 'R & S', 'R&S Records', 'R and S Records']));

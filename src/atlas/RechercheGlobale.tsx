@@ -11,24 +11,32 @@
 
 import { lazy, Suspense, useEffect, useState } from 'react';
 
+//ms comment : The search window, loaded only when opened
 const SearchOverlay = lazy(() =>
   import('./SearchOverlay.tsx').then((m) => ({ default: m.SearchOverlay }))
 );
 
+//ms comment : Signal that opens the search
 export const EVENEMENT_RECHERCHE = 'sonaa:recherche';
 
+//ms comment : The search, on every page
 export function RechercheGlobale() {
+  //ms comment : True when the search is open
   const [ouverte, setOuverte] = useState(false);
+  //ms comment : Listens to the signal
   useEffect(() => {
+    //ms comment : Opens the search
     const ouvrir = (): void => setOuverte(true);
     window.addEventListener(EVENEMENT_RECHERCHE, ouvrir);
     return () => window.removeEventListener(EVENEMENT_RECHERCHE, ouvrir);
   }, []);
   if (!ouverte) return null;
+  //ms comment : Goes to a style
   const versGenre = (fi: number, gl: number): void => {
     window.location.hash = `#/parcourir/${fi}/${gl}`;
     setOuverte(false);
   };
+  //ms comment : Goes to a family
   const versFamille = (fi: number): void => {
     window.location.hash = `#/parcourir/${fi}`;
     setOuverte(false);

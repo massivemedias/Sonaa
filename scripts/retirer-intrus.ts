@@ -45,9 +45,11 @@ import { transaction } from './lib/corpus-store.ts';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : With --dry-run, nothing is written
 const SEC = process.argv.includes('--dry-run');
 
 /** genre, identifiant YouTube, et le motif, qui doit tenir en une ligne. */
+//ms comment : Tracks to remove: style, video and reason
 const RETRAITS: [string, string, string][] = [
   // Garage House : quatre disques de disco des annees 1970, sur des labels de
   // disco, dans un genre de house. Le premier etait ce que lancait « Ecouter ».
@@ -87,6 +89,7 @@ const RETRAITS: [string, string, string][] = [
 /* CE QUI RESTE EN PLACE, ET POURQUOI. Ecrit ici pour que la prochaine passe
    ne les reprenne pas : chacun a ete signale par l'audit et rattrape par son
    label de parution ou par l'histoire du genre. */
+//ms comment : Tracks kept, and why, so that nobody removes them later
 const GARDES = [
   'Interpol - Personal Use : Highgrade Records, techno minimale de Berlin, pas le groupe de New York',
   "Cheek - Venus : Versatile Records, Paris, pas le rappeur finlandais",
@@ -103,7 +106,9 @@ const GARDES = [
   'Mapara A Jazz - John Vuli Gate : le disque qui a fait sortir amapiano',
 ];
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : The corpus before the change
 const avant = JSON.parse(readFileSync(CORPUS, 'utf8')) as {
   genres: { id: string; label: string; tracks: { artist?: string; title?: string }[] }[];
 };
@@ -112,6 +117,7 @@ const avant = JSON.parse(readFileSync(CORPUS, 'utf8')) as {
    peut etre remplacee entre deux passes ; le couple genre plus artiste, lui,
    est ce qu'on a decide de retirer. On liste d'abord ce qui va disparaitre,
    nommement, pour que le compte soit verifiable avant l'ecriture. */
+//ms comment : What will be removed
 const prevu: { genre: string; artiste: string; titre: string; motif: string }[] = [];
 for (const [gid, artiste, motif] of RETRAITS) {
   const g = avant.genres.find((x) => x.id === gid);
@@ -127,6 +133,7 @@ for (const [gid, artiste, motif] of RETRAITS) {
   for (const h of hits) prevu.push({ genre: g.label, artiste, titre: h.title ?? '', motif });
 }
 
+//ms comment : Tracks left in each style
 const restants = new Map<string, number>();
 for (const [gid] of RETRAITS) {
   const g = avant.genres.find((x) => x.id === gid);
@@ -153,6 +160,7 @@ if (SEC) {
 
 /* PRECONDITION VERIFIEE DANS LA TRANSACTION et non avant : le corpus a pu
    changer entre la lecture d'etude et l'ecriture. */
+//ms comment : Number of tracks removed
 let retires = 0;
 transaction((frais) => {
   const genres = (frais as unknown as { genres: { id: string; tracks: { artist?: string }[] }[] })

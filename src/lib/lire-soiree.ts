@@ -26,30 +26,48 @@
  * Ce qui n'a pas pu etre lu reste vide, et le formulaire le montre : une
  * case vide se remplit, une case fausse se croit. */
 
+//ms comment : Sites from which an event can be read
 export type SourceDuLien = 'facebook' | 'eventbrite' | 'lepointdevente' | 'ticketmaster' | 'shotgun' | 'ra' | 'page';
 
+//ms comment : What was read about an event
 export interface SoireeLue {
+  //ms comment : Title
   readonly titre: string | null;
   /** Le jour dans le fuseau de la salle, AAAA-MM-JJ. */
+  //ms comment : Day
   readonly jour: string | null;
   /** L'heure de la salle, HH:MM. Nulle quand la source ne la donne pas. */
+  //ms comment : Local time, null when it is not given
   readonly heure: string | null;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : City
   readonly ville: string | null;
+  //ms comment : Artists
   readonly artistes: readonly string[];
+  //ms comment : Styles
   readonly genres: readonly string[];
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Organizer
   readonly organisateur: string | null;
+  //ms comment : Price
   readonly prix: string | null;
   /** L'adresse distante de l'affiche ; la passerelle la telecharge. */
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Where this comes from
   readonly source: SourceDuLien;
   /** L'identifiant chez la source, quand l'adresse en porte un. */
+  //ms comment : Identifier on the other site
   readonly ref: string | null;
 }
 
+//ms comment : An event with nothing known
 const VIDE: Omit<SoireeLue, 'lien' | 'source' | 'ref'> = {
   titre: null,
   jour: null,
@@ -67,6 +85,7 @@ const VIDE: Omit<SoireeLue, 'lien' | 'source' | 'ref'> = {
 
 /* ── La source, d'apres l'adresse ─────────────────────────────────────── */
 
+//ms comment : Finds the site and the identifier in a link
 export function sourceDuLien(lien: string): { source: SourceDuLien; ref: string | null } {
   let u: URL;
   try {
@@ -99,6 +118,7 @@ export function sourceDuLien(lien: string): { source: SourceDuLien; ref: string 
 
 /* ── Le texte d'une page ──────────────────────────────────────────────── */
 
+//ms comment : Signs written with a name in a page
 const NOMMEES: Record<string, string> = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: '’', nbsp: ' ', eacute: 'é', egrave: 'è', ecirc: 'ê',
   agrave: 'à', acirc: 'â', ccedil: 'ç', ocirc: 'ô', ucirc: 'û', ugrave: 'ù', iuml: 'ï', icirc: 'î',
@@ -107,6 +127,7 @@ const NOMMEES: Record<string, string> = {
 };
 
 /** Les entites d'un attribut ou d'un texte, et les blancs ramenes a un. */
+//ms comment : Turns a piece of page into plain text
 export function texteNu(s: string): string {
   return s
     .replace(/<br\s*\/?>/gi, '\n')
@@ -120,6 +141,7 @@ export function texteNu(s: string): string {
     .trim();
 }
 
+//ms comment : Reads a description hidden in the page
 function meta(html: string, propriete: string): string | null {
   const re = new RegExp(
     `<meta[^>]+(?:property|name)=["']${propriete}["'][^>]*content=["']([^"']*)["']|<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${propriete}["']`,
@@ -133,6 +155,7 @@ function meta(html: string, propriete: string): string | null {
 /** « 2026-10-02T22:00:00-04:00 » : le jour et l'heure TELS QU'ECRITS, qui
     sont ceux de la salle. On ne convertit pas : l'heure affichee sur
     l'affiche est celle qu'on veut retrouver. */
+//ms comment : Day and time as they are written
 export function jourEtHeure(iso: string | null | undefined): { jour: string | null; heure: string | null } {
   if (!iso) return { jour: null, heure: null };
   const m = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(iso.trim());
@@ -142,11 +165,16 @@ export function jourEtHeure(iso: string | null | undefined): { jour: string | nu
 
 /* ── JSON-LD ──────────────────────────────────────────────────────────── */
 
+//ms comment : Any object
 type Objet = Record<string, unknown>;
+//ms comment : Whether a value is an object
 const estObjet = (x: unknown): x is Objet => typeof x === 'object' && x !== null && !Array.isArray(x);
+//ms comment : Reads a clean text, or null
 const texte = (x: unknown): string | null => (typeof x === 'string' && x.trim() ? texteNu(x) : null);
+//ms comment : Makes a list of anything
 const liste = (x: unknown): unknown[] => (Array.isArray(x) ? x : x == null ? [] : [x]);
 
+//ms comment : Finds the events described in the page for search engines
 function evenementsLd(html: string): Objet[] {
   const trouves: Objet[] = [];
   const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -169,6 +197,7 @@ function evenementsLd(html: string): Objet[] {
   return trouves;
 }
 
+//ms comment : Finds the picture of an event
 function imageLd(x: unknown): string | null {
   for (const i of liste(x)) {
     if (typeof i === 'string' && /^https?:\/\//.test(i)) return i;
@@ -177,6 +206,7 @@ function imageLd(x: unknown): string | null {
   return null;
 }
 
+//ms comment : Finds the price of an event
 function prixLd(x: unknown): string | null {
   for (const o of liste(x)) {
     if (!estObjet(o)) continue;
@@ -187,12 +217,14 @@ function prixLd(x: unknown): string | null {
     const b = Number(bas);
     const h = Number(haut);
     if (b === 0 && (!haut || h === 0)) return 'Gratuit';
+    //ms comment : Writes a price
     const f = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
     return Number.isFinite(h) && h > b ? `${f(b)} à ${f(h)}${devise}` : `${f(b)}${devise}`;
   }
   return null;
 }
 
+//ms comment : Turns such a description into an event
 function depuisLd(e: Objet): Partial<SoireeLue> {
   const lieu = liste(e['location']).find(estObjet);
   const adresseBrute = lieu?.['address'];
@@ -205,6 +237,7 @@ function depuisLd(e: Objet): Partial<SoireeLue> {
     adresse = rue && ville && !rue.includes(ville) ? `${rue}, ${ville}` : rue;
   }
   const { jour, heure } = jourEtHeure(typeof e['startDate'] === 'string' ? e['startDate'] : null);
+  //ms comment : Reads a list of names
   const noms = (x: unknown): string[] =>
     liste(x)
       .map((p) => (estObjet(p) ? texte(p['name']) : texte(p)))
@@ -226,6 +259,7 @@ function depuisLd(e: Objet): Partial<SoireeLue> {
 
 /* ── Facebook ─────────────────────────────────────────────────────────── */
 
+//ms comment : Number of each month in English
 const MOIS_ANGLAIS: Record<string, number> = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
   july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
@@ -235,6 +269,7 @@ const MOIS_ANGLAIS: Record<string, number> = {
     seule forme : « Event in Montreal by WaterFront.Events and 4 others on
     Friday, October 2 20265 posts in the discussion. » L'annee est collee au
     compte de publications qui suit : on n'en prend que quatre chiffres. */
+//ms comment : Reads the sentence of Facebook about an event
 export function phraseFacebook(d: string): { ville: string | null; organisateur: string | null; jour: string | null; heure: string | null } {
   const ville = /^Event in (.+?) by /i.exec(d)?.[1]?.trim() ?? null;
   const par = / by (.+?) on [A-Z][a-z]+day, /.exec(d)?.[1] ?? null;
@@ -259,12 +294,14 @@ export function phraseFacebook(d: string): { ville: string | null; organisateur:
   return { ville, organisateur, jour, heure };
 }
 
+//ms comment : Small words that stay without a capital letter
 const PETITS_MOTS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'd', 'l', 'of', 'the']);
 
 /** L'adresse qu'ecrit l'URL canonique d'un evenement Facebook :
     « 1403-rue-ste-%C3%A9lisabeth-montr%C3%A9al-qc-h2x-3c5-canada » devient
     « 1403 Rue Ste Élisabeth Montréal QC H2X 3C5 ». Le pays et la province en
     toutes lettres tombent, le code postal est remis en capitales. */
+//ms comment : Address of the venue read in a Facebook link
 export function adresseFacebook(urlCanonique: string | null): string | null {
   if (!urlCanonique) return null;
   let chemin: string;
@@ -295,6 +332,7 @@ export function adresseFacebook(urlCanonique: string | null): string | null {
 
 /* ── Lepointdevente ───────────────────────────────────────────────────── */
 
+//ms comment : Number of each month in French
 const MOIS: Record<string, number> = {
   janvier: 1, février: 2, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6, juillet: 7,
   août: 8, aout: 8, septembre: 9, octobre: 10, novembre: 11, décembre: 12, decembre: 12,
@@ -303,6 +341,7 @@ const MOIS: Record<string, number> = {
 /** La date, d'abord dans la reference (« Y7R260923001 » vaut 2026-09-23),
     sinon dans le titre (« 23 septembre 2026 »). Null quand ni l'un ni l'autre
     ne la porte : une fiche sans date n'a pas sa place dans un calendrier. */
+//ms comment : Date read in the reference or in the title
 export function dateDe(ref: string, titre: string): string | null {
   const r = /^[a-z0-9]{3}(\d{2})(\d{2})(\d{2})\d{3}$/i.exec(ref);
   if (r) return `20${r[1]}-${r[2]}-${r[3]}`;
@@ -317,6 +356,7 @@ export function dateDe(ref: string, titre: string): string | null {
 /** Le titre og:title, decoupe : organisateur, titre, lieu, ville. La
     forme est « Organisateur presente Titre - date - Lieu, Ville, QC - ... »
     et chaque morceau peut manquer. */
+//ms comment : Cuts a title into organizer, title, venue and city
 export function decouperTitre(og: string): {
   organisateur: string | null; titre: string; lieu: string | null; ville: string | null;
 } {
@@ -336,6 +376,7 @@ export function decouperTitre(og: string): {
 /** Pour les pages qui ne se laissent pas lire : le titre et parfois la date
     sont dans l'adresse. Ticketmaster ecrit « ...-montreal-quebec-10-01-2026/
     event/310064FB... », Shotgun « /events/sals-a-tropisme-octobre ». */
+//ms comment : Reads what the link alone says
 export function lireLeLienSeul(lien: string): SoireeLue {
   const { source, ref } = sourceDuLien(lien);
   let titre: string | null = null;
@@ -365,6 +406,7 @@ export function lireLeLienSeul(lien: string): SoireeLue {
     la seule forme ou la source dit elle-meme ce qui est quoi ; les balises
     de partage ensuite ; la lecture propre a chaque source enfin ; et ce que
     dit l'adresse pour combler. */
+//ms comment : Reads everything a page says about an event
 export function lireLaPage(html: string, lien: string): SoireeLue {
   const { source, ref } = sourceDuLien(lien);
   const seul = lireLeLienSeul(lien);
@@ -407,6 +449,7 @@ export function lireLaPage(html: string, lien: string): SoireeLue {
     };
   }
 
+  //ms comment : Takes the first value that is not empty
   const choisir = <K extends keyof SoireeLue>(cle: K): SoireeLue[K] | null => {
     for (const x of [deLd[cle], propre[cle]]) {
       if (Array.isArray(x) ? x.length > 0 : x != null && x !== '') return x as SoireeLue[K];

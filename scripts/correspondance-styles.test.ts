@@ -9,11 +9,14 @@ import { describe, expect, it } from 'vitest';
 import { ALIAS, aplatir, ranger, vocabulaire, MODIFICATEURS, TROUS } from '../src/lib/correspondance-styles.ts';
 import { genresDuCorpus } from './lib/genres-du-corpus.ts';
 
+//ms comment : Styles of the corpus
 const GENRES = genresDuCorpus();
+//ms comment : Families used by the tests
 const FAMILLES = [
   'disco','house','techno','minimal','trance','psy','industrial',
   'roots','breaks','bass','electro','hardcore','ambient','downtempo',
 ].map((id) => ({ id, label: id }));
+//ms comment : Known words, built like on the site
 const VOC = vocabulaire(GENRES, [
   { id: 'disco', label: 'Disco' }, { id: 'house', label: 'House' },
   { id: 'techno', label: 'Techno' }, { id: 'minimal', label: 'Minimal' },

@@ -22,13 +22,17 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Folder of the code
 const RACINE = fileURLToPath(new URL('../src/', import.meta.url));
 
 /** Des traits verticaux qui ne bordent aucune boite : la graduation d'une
     frise chronologique se pose a cheval sur son axe. */
+//ms comment : Vertical lines that border no box, so they are allowed
 const PERMIS = new Set(['.chrono-epoque-graduation']);
 
+//ms comment : Files found
 const fichiers: string[] = [];
+//ms comment : Walks through a folder and its folders
 const parcourir = (d: string): void => {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
@@ -38,10 +42,14 @@ const parcourir = (d: string): void => {
 };
 parcourir(RACINE);
 
+//ms comment : Finds a left border
 const BORD = /^\s*border-(?:left|inline-start)\s*:\s*([\d.]+)px\s+(?:solid|dashed|double)/;
+//ms comment : Finds a left border width
 const LARGEUR = /^\s*border-left-width\s*:\s*([\d.]+)px/;
+//ms comment : Finds a shadow that draws a left border
 const OMBRE = /box-shadow\s*:[^;]*\binset\s+([\d.]+)px\s+0(?:px)?\s+0/;
 
+//ms comment : Mistakes found
 const fautes: string[] = [];
 for (const f of fichiers) {
   const lignes = readFileSync(f, 'utf8').split('\n');

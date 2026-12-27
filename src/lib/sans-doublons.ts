@@ -37,6 +37,7 @@ import { jourDeSoiree } from './date-soiree.ts';
 
 /** Minuscules, sans accents, sans ponctuation : « FÊTE DE QUARTIER | MAPP »
     et « Fete de quartier - MAPP » donnent la meme cle. */
+//ms comment : Text reduced to compare
 function norme(s: string | null | undefined): string {
   return (s ?? '')
     .normalize('NFD')
@@ -48,6 +49,7 @@ function norme(s: string | null | undefined): string {
 
 /** La salle sans son article de tete : « Le Salon Daomé » et « Salon Daomé »
     sont la meme salle. Un nom fait du seul article reste tel quel. */
+//ms comment : Name of a venue, reduced to compare
 function normeSalle(s: string | null | undefined): string {
   const n = norme(s);
   const sans = n.replace(/^(le|la|les|l|the)\s+/, '');
@@ -55,6 +57,7 @@ function normeSalle(s: string | null | undefined): string {
 }
 
 /** Le titre compare : sans prefixe de promoteur entre crochets en tete. */
+//ms comment : Title of an event, reduced to compare
 function normeTitre(s: string): string {
   return norme(s.replace(/^\s*\[[^\]]+\]\s*/, ''));
 }
@@ -66,6 +69,7 @@ function normeTitre(s: string): string {
    Meme regle que l'atlas (soirees-du-lieu.ts) : les mots du plus court
    ouvrent le plus long. Le plus court doit faire au moins cinq lettres, pour
    qu'un titre generique ne happe pas tout un soir. */
+//ms comment : Whether two titles say the same thing
 function memeTitre(a: string, b: string): boolean {
   if (!a || !b) return false;
   if (a === b) return true;
@@ -75,6 +79,7 @@ function memeTitre(a: string, b: string): boolean {
 
 /** Les soirees dans leur ordre, chacune une seule fois. Le fuseau est celui
     de la ville : il sert a lire le jour des soirees de la base. */
+//ms comment : Removes the events that are there twice
 export function sansDoublons(liste: readonly Soiree[], fuseau: string): Soiree[] {
   const ids = new Set<string>();
   /* par soir et par salle : les rangs gardes et leur titre compare */

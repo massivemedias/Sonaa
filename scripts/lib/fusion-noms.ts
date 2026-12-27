@@ -15,13 +15,16 @@
 
 /** La forme aplatie d'un nom : la meme regle que la recherche et que la
     passerelle, sans quoi un nom se trouverait d'un cote et pas de l'autre. */
+//ms comment : Name reduced to compare two artists
 export const aplatirNom = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
+//ms comment : Weight of each style
 export type Styles = Record<string, number>;
 
 /** Fusionne les entrees dont le nom aplati est le meme : styles additionnes,
     nom affiche le plus lourd. L'ordre des entrees est conserve. */
+//ms comment : Joins the entries that are the same artist
 export function fusionnerDoublons(parArtiste: Record<string, Styles>): Record<string, Styles> {
   const groupes = new Map<string, { nom: string; poidsDuNom: number; styles: Styles }>();
   for (const [nom, styles] of Object.entries(parArtiste)) {
@@ -48,6 +51,7 @@ export function fusionnerDoublons(parArtiste: Record<string, Styles>): Record<st
     « Digital c », « Digital com » quand « Digital committee » est la. Ce sont
     des frappes en cours, notees par la passerelle parce que la recherche
     part apres une pause de frappe, pas des artistes. */
+//ms comment : Removes the names that are only the start of another one
 export function sansPrefixes(noms: readonly string[]): string[] {
   const plats = noms.map(aplatirNom);
   return noms.filter((_, i) => {

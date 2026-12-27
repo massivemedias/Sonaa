@@ -9,15 +9,22 @@
    C'est exactement ce qui decide si un nom tient dans son rectangle, donc ce
    n'est pas un raffinement : c'est la condition pour que la vue existe. */
 
+//ms comment : A tile and its place
 export interface Pave<T> {
+  //ms comment : What the tile stands for
   readonly item: T;
+  //ms comment : Left edge
   readonly x: number;
+  //ms comment : Top edge
   readonly y: number;
+  //ms comment : Width
   readonly w: number;
+  //ms comment : Height
   readonly h: number;
 }
 
 /** Le pire rapport de forme d'une rangee, celui qu'on cherche a minimiser. */
+//ms comment : Worst shape of a row of tiles; the closest to a square is the best
 const pireRapport = (rangee: number[], cote: number, echelle: number): number => {
   if (rangee.length === 0) return Infinity;
   let somme = 0;
@@ -40,6 +47,7 @@ const pireRapport = (rangee: number[], cote: number, echelle: number): number =>
  * Les poids nuls ou negatifs sont ecartes : un rectangle d'aire nulle n'est
  * pas un rectangle, et le laisser entrer produirait une division par zero.
  */
+//ms comment : Fills a rectangle with tiles as large as their weight
 export const squarifier = <T>(
   items: readonly T[],
   poidsDe: (t: T) => number,

@@ -27,6 +27,7 @@ import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type StudioSeoDict } from './studio-seo.ts';
 
+//ms comment : Languages of the site
 export type Langue = 'fr' | 'en';
 
 /* ON RESPECTE L'ORDRE DECLARE PAR LA PERSONNE, sans le corriger.
@@ -60,8 +61,10 @@ export type Langue = 'fr' | 'en';
  * fragment ne reste dans l'ancienne langue, ce qu'une bascule partielle ne
  * garantit pas. L'adresse porte la route, donc on revient au meme endroit. */
 
+//ms comment : Where the language is kept in the browser
 const CLE_LANGUE = 'sonaa-langue';
 
+//ms comment : Language chosen before, or null
 function langueRangee(): Langue | null {
   try {
     const brut = localStorage.getItem(CLE_LANGUE);
@@ -72,6 +75,7 @@ function langueRangee(): Langue | null {
   }
 }
 
+//ms comment : Language of the browser
 function langueDuNavigateur(): Langue {
   const liste =
     typeof navigator !== 'undefined' && Array.isArray(navigator.languages) && navigator.languages.length > 0
@@ -89,6 +93,7 @@ function langueDuNavigateur(): Langue {
 
 /* UNE PAGE SOUS /en/ EST EN ANGLAIS : c'est ce que le lien promettait a qui
    l'a suivi depuis un moteur de recherche. Le choix range garde la main. */
+//ms comment : Language of an address that starts with /en, or null
 function langueDeLAdresse(): Langue | null {
   try {
     return typeof location !== 'undefined' && langueDuChemin(location.pathname) === 'en' ? 'en' : null;
@@ -97,17 +102,20 @@ function langueDeLAdresse(): Langue | null {
   }
 }
 
+//ms comment : Language of the site right now
 export const langue: Langue = langueRangee() ?? langueDeLAdresse() ?? langueDuNavigateur();
 
 /** Vrai quand la langue vient d'un choix explicite et non de la detection.
     Le selecteur s'en sert pour ne pas allumer un bouton que personne n'a
     presse : tant que rien n'est choisi, aucune des deux langues n'est
     « la sienne », meme si l'une des deux est affichee. */
+//ms comment : True when the visitor chose the language
 export const langueEstChoisie: boolean = langueRangee() !== null;
 
 /** Range le choix et recharge. Ne fait rien si c'est deja la langue en cours
     ET qu'elle avait ete choisie : recharger pour rien ferait clignoter la
     page sans rien changer. */
+//ms comment : Keeps the language chosen and loads the page again
 export function choisirLangue(voulue: Langue): void {
   if (voulue === langue && langueEstChoisie) return;
   try {
@@ -127,526 +135,1029 @@ export function choisirLangue(voulue: Langue): void {
 if (typeof document !== 'undefined') document.documentElement.lang = langue;
 
 /* LA BILLETTERIE (7 decembre 2026), voir docs/adr/ADR-129-billetterie.md. */
+//ms comment : States of an event with tickets
 type StatutBillets = 'brouillon' | 'en_vente' | 'termine' | 'annule';
+//ms comment : What a scan at the door can give
 type ResultatPorte = 'entre' | 'deja' | 'annule' | 'inconnu';
+//ms comment : Every text about the tickets
 interface DictBillets {
+  //ms comment : Text: "Tickets"
   readonly titre: string;
+  //ms comment : Text: "Tickets on SONAA"
   readonly ficheAcheter: string;
+  //ms comment : Text: "Organising this night? Sell your tickets on SONAA"
   readonly ficheVendre: string;
+  //ms comment : Text that changes with its values, such as "Sold by ..."
   readonly vendusPar: (organisateur: string) => string;
+  //ms comment : Text: "All-in price"
   readonly toutInclus: string;
+  //ms comment : Text: "taxes included"
   readonly taxesIncluses: string;
+  //ms comment : Text: "Sold out"
   readonly complet: string;
+  //ms comment : Text that changes with its values, such as "Last ticket"
   readonly restant: (n: number) => string;
+  //ms comment : Text: "Free"
   readonly gratuit: string;
+  //ms comment : Text: "One less"
   readonly moins: string;
+  //ms comment : Text: "One more"
   readonly plus: string;
+  //ms comment : Text: "Total"
   readonly total: string;
+  //ms comment : Text: "Name"
   readonly nom: string;
+  //ms comment : Text: "Email"
   readonly courriel: string;
+  //ms comment : Text that changes with its values, such as "Pay ..."
   readonly payer: (prix: string) => string;
+  //ms comment : Text: "Book"
   readonly reserver: string;
+  //ms comment : Text: "Sending..."
   readonly envoi: string;
+  //ms comment : Text: "Going to payment..."
   readonly versPaiement: string;
+  //ms comment : Sentence shown for each error
   readonly erreurs: Readonly<Record<string, string>>;
+  //ms comment : Text: "The order could not go through. Try again."
   readonly erreurAutre: string;
+  //ms comment : Text: "Your name and email are used to send your tickets, and are shared..."
   readonly conditions: string;
+  //ms comment : Text: "These tickets are not on sale on SONAA."
   readonly introuvable: string;
+  //ms comment : Text: "The page is not answering. Try again in a moment."
   readonly chargementEchoue: string;
+  //ms comment : Text: "Thank you"
   readonly merciTitre: string;
+  //ms comment : Text: "Payment received. Your tickets are on their way by email."
   readonly merciPaye: string;
+  //ms comment : Text: "The payment is being confirmed. Your tickets will be emailed as soon..."
   readonly merciAttente: string;
+  //ms comment : Text: "You are booked. Your tickets are also on their way by email."
   readonly merciGratuit: string;
+  //ms comment : Text that changes with its values, such as "Ticket ..., ..."
   readonly voirBillet: (n: number, type: string) => string;
+  //ms comment : Text: "Show this code at the door. It lets one person in, once."
   readonly billetPresenter: string;
+  //ms comment : Text that changes with its values, such as "Checked in at ..."
   readonly billetEntre: (heure: string) => string;
+  //ms comment : Text: "Ticket cancelled"
   readonly billetAnnule: string;
+  //ms comment : Text: "Ticket not found."
   readonly billetInconnu: string;
+  //ms comment : Text that changes with its values, such as "Includes GST ... and QST ..."
   readonly billetTaxes: (tps: string, tvq: string) => string;
+  //ms comment : Text: "Check in"
   readonly billetValider: string;
+  //ms comment : Text: "Ticket QR code"
   readonly billetQr: string;
+  //ms comment : Text: "Sell your tickets on SONAA"
   readonly orgTitre: string;
+  //ms comment : Text: "The money goes straight to your Stripe account. You follow sales and..."
   readonly orgLede: string;
+  //ms comment : Text: "Sign in to sell your tickets."
   readonly orgConnexion: string;
+  //ms comment : Text: "Sign in"
   readonly orgSeConnecter: string;
+  //ms comment : Text: "Your profile"
   readonly orgProfil: string;
+  //ms comment : Text: "Name of the collective or organiser"
   readonly orgNom: string;
+  //ms comment : Text: "Email"
   readonly orgCourriel: string;
+  //ms comment : Text: "GST number (optional)"
   readonly orgTps: string;
+  //ms comment : Text: "QST number (optional)"
   readonly orgTvq: string;
+  //ms comment : Text: "Save"
   readonly orgEnregistrer: string;
+  //ms comment : Text: "Saved."
   readonly orgEnregistre: string;
+  //ms comment : Text: "Getting paid"
   readonly orgStripeTitre: string;
+  //ms comment : Text that changes with its values, such as "Tickets are paid through Stripe, straight to your account. On each..."
   readonly orgStripeExplication: (exemple: string) => string;
+  //ms comment : Text: "Open a Stripe account"
   readonly orgStripeBrancher: string;
+  //ms comment : Text: "Finish signing up with Stripe"
   readonly orgStripeReprendre: string;
+  //ms comment : Text: "Stripe account ready: you can sell."
   readonly orgStripePret: string;
+  //ms comment : Text: "Stripe is checking your account. Come back here once the steps are..."
   readonly orgStripeAttente: string;
+  //ms comment : Text: "Online payment is not open on SONAA yet. Free tickets already work."
   readonly orgStripeIndispo: string;
+  //ms comment : Text: "I already have a Stripe account"
   readonly orgStripeExistant: string;
+  //ms comment : Text: "Connection cancelled at Stripe: nothing changed."
   readonly orgStripeRefuse: string;
+  //ms comment : Text: "A ready Stripe account is already connected to this profile."
   readonly orgStripeDeja: string;
+  //ms comment : Text: "The Stripe account could not be connected. Try again, or write to..."
   readonly orgStripeErreur: string;
+  //ms comment : Text: "Your nights"
   readonly orgEvenements: string;
+  //ms comment : Text: "New night"
   readonly orgNouvelle: string;
+  //ms comment : Text: "No nights yet."
   readonly orgAucune: string;
+  //ms comment : Text: "Edit"
   readonly orgModifier: string;
+  //ms comment : Text: "Title"
   readonly orgTitreSoiree: string;
+  //ms comment : Text: "City"
   readonly orgVille: string;
+  //ms comment : Text: "Venue"
   readonly orgLieu: string;
+  //ms comment : Text: "Address"
   readonly orgAdresse: string;
+  //ms comment : Text: "Start"
   readonly orgDebut: string;
+  //ms comment : Text: "Description"
   readonly orgDescription: string;
+  //ms comment : Text: "ID of the night in the calendar (optional)"
   readonly orgSoireeId: string;
+  //ms comment : Text: "Status"
   readonly orgStatut: string;
+  //ms comment : Name of each state of an event
   readonly statuts: Readonly<Record<StatutBillets, string>>;
+  //ms comment : Text: "Tickets"
   readonly orgTypes: string;
+  //ms comment : Text: "Ticket name"
   readonly orgTypeNom: string;
+  //ms comment : Text: "All-in price ($)"
   readonly orgTypePrix: string;
+  //ms comment : Text: "Quantity"
   readonly orgTypeQuantite: string;
+  //ms comment : Text: "Sales end (optional)"
   readonly orgTypeFin: string;
+  //ms comment : Text: "Add a ticket"
   readonly orgTypeAjouter: string;
+  //ms comment : Text: "Remove"
   readonly orgTypeRetirer: string;
+  //ms comment : Text that changes with its values, such as "SONAA keeps ... per ticket"
   readonly orgCommissionDe: (prix: string) => string;
+  //ms comment : Text: "Save the night"
   readonly orgSauver: string;
+  //ms comment : Text: "Close"
   readonly orgFermer: string;
+  //ms comment : Text that changes with its values, such as "Check the field: ...."
   readonly orgErreur: (champ: string) => string;
+  //ms comment : Text: "Sold"
   readonly orgVendus: string;
+  //ms comment : Text: "Checked in"
   readonly orgEntres: string;
+  //ms comment : Text: "Sales"
   readonly orgBrut: string;
+  //ms comment : Text: "SONAA commission"
   readonly orgCommission: string;
+  //ms comment : Text: "Estimated net, after Stripe"
   readonly orgNet: string;
+  //ms comment : Text: "Sales link"
   readonly orgLienVente: string;
+  //ms comment : Text: "Door link"
   readonly orgLienPorte: string;
+  //ms comment : Text: "Give it to your door staff. It opens the scanner for this night, and..."
   readonly orgLienPorteNote: string;
+  //ms comment : Text: "Change the door link"
   readonly orgNouvelleCle: string;
+  //ms comment : Text: "Export the list (CSV)"
   readonly orgExport: string;
+  //ms comment : Text: "Copy"
   readonly orgCopier: string;
+  //ms comment : Text: "Copied"
   readonly orgCopie: string;
+  //ms comment : Text: "Door"
   readonly porteTitre: string;
+  //ms comment : Text: "Your name"
   readonly portePortier: string;
+  //ms comment : Text: "Scan"
   readonly porteCamera: string;
+  //ms comment : Text: "Stop"
   readonly porteArreter: string;
+  //ms comment : Text: "Ticket code"
   readonly porteSaisie: string;
+  //ms comment : Text: "Check"
   readonly porteValider: string;
+  //ms comment : Text: "Offline: check-ins are kept on this phone and will be sent when the..."
   readonly porteHorsReseau: string;
+  //ms comment : Text that changes with its values, such as "... check-in... waiting to be sent"
   readonly porteAttente: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... in out of ..."
   readonly porteCompteur: (entres: number, total: number) => string;
+  //ms comment : Name of each result of a scan
   readonly porteResultats: Readonly<Record<ResultatPorte, string>>;
+  //ms comment : Text that changes with its values, such as "At ..., by ..."
   readonly porteDeja: (heure: string, par: string | null) => string;
+  //ms comment : Text: "Door link refused. Ask the organiser for the new link."
   readonly porteCleRefusee: string;
+  //ms comment : Text: "This phone cannot read codes inside the page. Scan with the camera..."
   readonly porteSansCamera: string;
+  //ms comment : Text: "Refresh the list"
   readonly porteCharger: string;
+  //ms comment : Text that changes with its values, such as "List updated at ..."
   readonly porteListeDu: (heure: string) => string;
   /* Ajouts du 7 decembre 2026 : le niveau de Ticket Tailor. */
+  //ms comment : Name of each tab of the door
   readonly porteOnglets: Readonly<Record<'scan' | 'liste' | 'vente', string>>;
+  //ms comment : Text: "Not at this door"
   readonly porteMauvaisePorte: string;
+  //ms comment : Text that changes with its values, such as "... in"
   readonly porteGroupeEntre: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Let in ... other tickets`} of the order"
   readonly porteFaireEntrerAutres: (n: number) => string;
+  //ms comment : Text: "Let in"
   readonly porteFaireEntrer: string;
+  //ms comment : Text: "Undo entry"
   readonly porteAnnulerEntree: string;
+  //ms comment : Text: "The camera is blocked. Allow it in the browser settings, or type the..."
   readonly porteCameraRefusee: string;
+  //ms comment : Text: "A barcode scanner plugged into the phone or computer types into this..."
   readonly porteLecteurExterne: string;
+  //ms comment : Text: "Settings for this door"
   readonly porteReglages: string;
+  //ms comment : Text: "Tickets accepted at this door"
   readonly porteTypesDeLaPorte: string;
+  //ms comment : Text: "Sound on each scan"
   readonly porteSon: string;
+  //ms comment : Text: "Search a name or the end of the code"
   readonly porteChercher: string;
+  //ms comment : Text: "Nobody."
   readonly porteAucun: string;
+  //ms comment : Text: "guest"
   readonly porteInvite: string;
+  //ms comment : Text that changes with its values, such as "in at ..."
   readonly porteEntreA: (heure: string) => string;
+  //ms comment : Text: "Print the list"
   readonly porteImprimer: string;
+  //ms comment : Text: "Ticket"
   readonly porteType: string;
+  //ms comment : Text: "Code"
   readonly porteCode: string;
+  //ms comment : Text: "Door sales are not open for this night. The organiser opens them in..."
   readonly porteVenteFermee: string;
+  //ms comment : Text: "Ticket"
   readonly porteVenteType: string;
+  //ms comment : Text: "Quantity"
   readonly porteVenteQuantite: string;
+  //ms comment : Text: "Name (optional)"
   readonly porteVenteNom: string;
+  //ms comment : Text that changes with its values, such as "To collect: ..."
   readonly porteVenteAEncaisser: (montant: string) => string;
+  //ms comment : Text: "Paid, let in"
   readonly porteVenteValider: string;
+  //ms comment : Text: "Door sales need a connection."
   readonly porteVenteReseau: string;
+  //ms comment : Text that changes with its values, such as "... .... Collected: ...."
   readonly porteVenteFaite: (billets: number, montant: string) => string;
+  //ms comment : Text: "You collect the money yourself, cash or with your own terminal. SONAA..."
   readonly porteVenteNote: string;
+  //ms comment : Text: "Pay on their phone"
   readonly porteVenteEnLigne: string;
+  //ms comment : Text: "The person scans this code, pays online, then shows you their ticket."
   readonly porteVenteEnLigneNote: string;
+  //ms comment : Text that changes with its values, such as "Pay what you want, from ..."
   readonly prixLibreDes: (prix: string) => string;
+  //ms comment : Text: "Your price per ticket ($)"
   readonly prixLibreMontant: string;
+  //ms comment : Text: "The price cannot go below the minimum."
   readonly prixLibreTropBas: string;
+  //ms comment : Text that changes with its values, such as "On sale ..."
   readonly enVenteLe: (date: string) => string;
+  //ms comment : Text that changes with its values, such as "Admits ... people"
   readonly places: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... minimum"
   readonly minimum: (n: number) => string;
+  //ms comment : Text: "Promo or access code"
   readonly codePromo: string;
+  //ms comment : Text: "Apply"
   readonly codeAppliquer: string;
+  //ms comment : Text that changes with its values, such as "Code ... applied."
   readonly codeValide: (code: string) => string;
+  //ms comment : Text: "Waiting list"
   readonly attenteTitre: string;
+  //ms comment : Text: "Sold out. Leave your email: if tickets free up, you will be told in..."
   readonly attenteExplication: string;
+  //ms comment : Text: "Join"
   readonly attenteValider: string;
+  //ms comment : Text: "Noted. You will get an email if tickets free up."
   readonly attenteFaite: string;
+  //ms comment : Text: "Find my tickets"
   readonly retrouverLien: string;
+  //ms comment : Text: "Find my tickets"
   readonly retrouverTitre: string;
+  //ms comment : Text: "Enter the email used to buy: your tickets for upcoming nights are..."
   readonly retrouverLede: string;
+  //ms comment : Text: "Send my tickets again"
   readonly retrouverValider: string;
+  //ms comment : Text: "If tickets exist for this address, they have just been sent. Check..."
   readonly retrouverFait: string;
+  //ms comment : Text: "This ticket was given away. This code no longer lets anyone in."
   readonly billetTransfere: string;
+  //ms comment : Text: "Add to my calendar"
   readonly billetAgenda: string;
+  //ms comment : Text: "Google Calendar"
   readonly billetGoogle: string;
+  //ms comment : Text: "Print"
   readonly billetImprimer: string;
+  //ms comment : Text: "Give this ticket to someone"
   readonly donnerTitre: string;
+  //ms comment : Text: "A new code is emailed to the person. This one will no longer let..."
   readonly donnerExplication: string;
+  //ms comment : Text: "Give the ticket"
   readonly donnerValider: string;
+  //ms comment : Text that changes with its values, such as "Ticket given. The new code was sent to ...."
   readonly donnerFait: (courriel: string) => string;
+  //ms comment : Text: "This ticket can no longer be given: it is already in, cancelled, or..."
   readonly donnerRefuse: string;
+  //ms comment : Text: "Email me at each sale"
   readonly orgNotifier: string;
+  //ms comment : Name of each field that can be wrong
   readonly orgChamps: Readonly<Record<string, string>>;
+  //ms comment : Text: "Venue capacity (optional)"
   readonly orgCapacite: string;
+  //ms comment : Text: "Waiting list when sold out"
   readonly orgListeAttente: string;
+  //ms comment : Text: "Door sales"
   readonly orgVentePorte: string;
+  //ms comment : Text: "Reminder email the day before"
   readonly orgRappel: string;
+  //ms comment : Text: "Minimum price ($)"
   readonly orgTypePrixMin: string;
+  //ms comment : Text: "Options"
   readonly orgTypeOptions: string;
+  //ms comment : Text: "Short description"
   readonly orgTypeDescription: string;
+  //ms comment : Text: "Sales start (optional)"
   readonly orgTypeDebut: string;
+  //ms comment : Text: "People per ticket"
   readonly orgTypePlaces: string;
+  //ms comment : Text: "Minimum per order"
   readonly orgTypeMin: string;
+  //ms comment : Text: "Maximum per order"
   readonly orgTypeMax: string;
+  //ms comment : Text: "Opens when this ticket sells out"
   readonly orgTypeApres: string;
+  //ms comment : Text: "Right away"
   readonly orgTypeApresAucun: string;
+  //ms comment : Text: "Pay what you want: buyers pay any amount, at least the minimum"
   readonly orgTypePrixLibre: string;
+  //ms comment : Text: "Hidden: only an access code shows it"
   readonly orgTypeCache: string;
+  //ms comment : Text: "Promo codes"
   readonly orgCodes: string;
+  //ms comment : Text: "A discount in percent or dollars, or an access code that shows hidden..."
   readonly orgCodesNote: string;
+  //ms comment : Text: "Code"
   readonly orgCode: string;
+  //ms comment : Text that changes with its values, such as "... used"
   readonly orgCodeUtilise: (n: number) => string;
+  //ms comment : Text: "Kind"
   readonly orgCodeGenre: string;
+  //ms comment : Name of each kind of promo code
   readonly orgCodeGenres: Readonly<Record<'pc' | 'fixe' | 'acces', string>>;
+  //ms comment : Text: "Discount (%)"
   readonly orgCodePc: string;
+  //ms comment : Text: "Discount per ticket ($)"
   readonly orgCodeFixe: string;
+  //ms comment : Text: "Tickets at most (optional)"
   readonly orgCodeMax: string;
+  //ms comment : Text: "Valid until (optional)"
   readonly orgCodeFin: string;
+  //ms comment : Text: "Tickets covered (none ticked: all)"
   readonly orgCodeTypes: string;
+  //ms comment : Text: "Also shows the hidden tickets covered"
   readonly orgCodeDebloque: string;
+  //ms comment : Text: "Add a code"
   readonly orgCodeAjouter: string;
+  //ms comment : Text: "Search a name, an email or a code"
   readonly orgChercherCommande: string;
+  //ms comment : Name of each way a ticket was sold
   readonly orgSources: Readonly<Record<'en_ligne' | 'invite' | 'porte' | 'manuel', string>>;
+  //ms comment : Text: "refunded"
   readonly orgRemboursee: string;
+  //ms comment : Text that changes with its values, such as "... refunded"
   readonly orgRembourseEnPartie: (montant: string) => string;
+  //ms comment : Text: "valid"
   readonly orgValide: string;
+  //ms comment : Name of each special state of a ticket
   readonly orgStatutsBillet: Readonly<Record<'annule' | 'transfere', string>>;
+  //ms comment : Text that changes with its values, such as "Refund this ticket (...)"
   readonly orgRembourserBillet: (montant: string) => string;
+  //ms comment : Text: "Refund the order"
   readonly orgRembourser: string;
+  //ms comment : Text that changes with its values, such as "Confirm refund of ..."
   readonly orgRembourserConfirmer: (montant: string) => string;
+  //ms comment : Text: "Refunded. Stripe tells the buyer, and their tickets are cancelled."
   readonly orgRembourseFait: string;
+  //ms comment : Text: "Send the tickets again"
   readonly orgRenvoyer: string;
+  //ms comment : Text: "Tickets sent again."
   readonly orgRenvoye: string;
+  //ms comment : Text: "Guests"
   readonly orgInvitesTitre: string;
+  //ms comment : Text: "One person per line: "Name", "Name, email" or "Name, email, 2"..."
   readonly orgInvitesNote: string;
+  //ms comment : Text: "List"
   readonly orgInvitesListe: string;
+  //ms comment : Text: "Alex Tremblay, alex@example.com, 2"
   readonly orgInvitesExemple: string;
+  //ms comment : Text: "Email the ticket to those who have an email"
   readonly orgInvitesEnvoyer: string;
+  //ms comment : Text that changes with its values, such as "Add ... guest..."
   readonly orgInvitesAjouter: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... guest... added, ... ticket...."
   readonly orgInvitesFait: (personnes: number, billets: number) => string;
+  //ms comment : Text that changes with its values, such as "Waiting list (...)"
   readonly orgAttenteTitre: (n: number) => string;
+  //ms comment : Text: "When tickets free up (refund, more places), the first in line get an..."
   readonly orgAttenteNote: string;
+  //ms comment : Text that changes with its values, such as "told ..."
   readonly orgAttentePrevenu: (date: string) => string;
+  //ms comment : Text: "Tell them about free places"
   readonly orgAttentePrevenir: string;
+  //ms comment : Text that changes with its values, such as "... ... told."
   readonly orgAttentePrevenus: (n: number) => string;
+  //ms comment : Text: "Write to attendees"
   readonly orgMessageTitre: string;
+  //ms comment : Text: "An email to every buyer and every person a ticket was given to: a new..."
   readonly orgMessageNote: string;
+  //ms comment : Text: "Subject"
   readonly orgMessageSujet: string;
+  //ms comment : Text: "To"
   readonly orgMessagePour: string;
+  //ms comment : Text: "Everyone"
   readonly orgMessageTous: string;
+  //ms comment : Text: "Message"
   readonly orgMessageTexte: string;
+  //ms comment : Text: "Send"
   readonly orgMessageEnvoyer: string;
+  //ms comment : Text that changes with its values, such as "Sent to ... address...."
   readonly orgMessageFait: (n: number) => string;
+  //ms comment : Text: "Report"
   readonly orgRapport: string;
+  //ms comment : Text: "By ticket"
   readonly orgRapportTypes: string;
+  //ms comment : Text: "By source"
   readonly orgRapportSources: string;
+  //ms comment : Text: "Refunded"
   readonly orgRapportRembourse: string;
+  //ms comment : Text: "Sales per day"
   readonly orgRapportJours: string;
+  //ms comment : Text: "Entries per quarter hour"
   readonly orgRapportEntrees: string;
+  //ms comment : Text: "Cancel the night"
   readonly orgAnnulerTitre: string;
+  //ms comment : Text: "Sales stop, every paid order is refunded in full, SONAA fee included..."
   readonly orgAnnulerNote: string;
+  //ms comment : Text: "Cancel the night"
   readonly orgAnnuler: string;
+  //ms comment : Text: "Yes, cancel and refund everyone"
   readonly orgAnnulerConfirmer: string;
+  //ms comment : Text that changes with its values, such as "... order... refunded."
   readonly orgAnnulerEnCours: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Night cancelled. ... order... refunded."
   readonly orgAnnulerFait: (n: number) => string;
+  //ms comment : Text: "Guests"
   readonly orgInvites: string;
+  //ms comment : Text: "Sold at the door"
   readonly orgPorte: string;
+  //ms comment : Text: "On the waiting list"
   readonly orgAttente: string;
+  //ms comment : Text: "Download the QR code (poster)"
   readonly orgAffiche: string;
+  //ms comment : Text: "Paste into your site"
   readonly orgIntegrer: string;
+  //ms comment : Text: "Duplicate"
   readonly orgDupliquer: string;
+  //ms comment : Text: "Orders"
   readonly orgCommandes: string;
   /* Ajouts du 8 decembre 2026 : la suite de Ticket Tailor. */
+  //ms comment : Text: "Extras"
   readonly extras: string;
+  //ms comment : Text: "Handed over at the door when you show its code."
   readonly extraNote: string;
+  //ms comment : Text: "Make a donation"
   readonly donTitre: string;
+  //ms comment : Text: "Donation amount ($)"
   readonly donMontant: string;
+  //ms comment : Text that changes with its values, such as "At least ..."
   readonly donDes: (prix: string) => string;
+  //ms comment : Text that changes with its values, such as "includes ... service fee"
   readonly fraisInclus: (frais: string) => string;
+  //ms comment : Text: "The organizer's questions"
   readonly questionsTitre: string;
+  //ms comment : Text: "required"
   readonly obligatoire: string;
+  //ms comment : Text: "Choose..."
   readonly choisir: string;
+  //ms comment : Text: "A name on each ticket"
   readonly nomsTitre: string;
+  //ms comment : Text: "The organizer's terms"
   readonly conditionsOrganisateur: string;
+  //ms comment : Text: "I accept the organizer's terms"
   readonly accepterConditions: string;
+  //ms comment : Text that changes with its values, such as "Get news from ... by email"
   readonly infolettreCase: (organisateur: string) => string;
+  //ms comment : Text that changes with its values, such as "Postponed: it was planned for ...."
   readonly reporteeDe: (avant: string) => string;
+  //ms comment : Text: "Other dates"
   readonly autresDates: string;
+  //ms comment : Text: "Get notified when sales open"
   readonly ouvertureTitre: string;
+  //ms comment : Text: "Sales are not open yet. Leave your email: the link reaches you as..."
   readonly ouvertureExplication: string;
+  //ms comment : Text: "Notify me"
   readonly ouvertureValider: string;
+  //ms comment : Text: "Done. You will get an email when sales open."
   readonly ouvertureFaite: string;
+  //ms comment : Text: "Payment"
   readonly payerTitre: string;
+  //ms comment : Text: "Opening secure payment..."
   readonly payerVers: string;
+  //ms comment : Text: "Paid. Your tickets are already checked in, and are on their way by..."
   readonly payerFait: string;
+  //ms comment : Text that changes with its values, such as "Show this code at the door to receive: ...."
   readonly extraPresenter: (type: string) => string;
+  //ms comment : Text that changes with its values, such as "Handed over at ..."
   readonly extraRemis: (heure: string) => string;
+  //ms comment : Text that changes with its values, such as "Postponed: it was planned for .... This ticket stays valid for the..."
   readonly billetReporte: (avant: string) => string;
+  //ms comment : Text: "Extra to hand over"
   readonly porteExtraRemis: string;
+  //ms comment : Text: "Extra already handed over"
   readonly porteExtraDeja: string;
+  //ms comment : Text: "extra"
   readonly porteExtra: string;
+  //ms comment : Text: "Card: pay on their phone"
   readonly porteVenteCarte: string;
+  //ms comment : Text that changes with its values, such as "Have them scan this code: ... to pay by card, Apple Pay or Google Pay."
   readonly porteCarteMontrer: (montant: string) => string;
+  //ms comment : Text: "Waiting for payment..."
   readonly porteCarteAttente: string;
+  //ms comment : Text that changes with its values, such as "Paid. ... ...."
   readonly porteCartePayee: (billets: number) => string;
+  //ms comment : Text: "Payment expired. Start the sale again."
   readonly porteCarteExpiree: string;
+  //ms comment : Text: "Give up"
   readonly porteCarteAbandonner: string;
+  //ms comment : Text: "No terminal needed: the person pays on their phone, straight to the..."
   readonly porteCarteNote: string;
+  //ms comment : Text: "Cash or terminal"
   readonly porteModeComptant: string;
+  //ms comment : Text: "New sale"
   readonly porteNouvelleVente: string;
+  //ms comment : Text: "Kind"
   readonly orgTypeGenre: string;
+  //ms comment : Name of each kind of ticket
   readonly orgGenres: Readonly<Record<'billet' | 'extra' | 'don', string>>;
+  //ms comment : Text: "An amount the buyer chooses, at least the minimum. SONAA takes..."
   readonly orgDonNote: string;
+  //ms comment : Text: "SONAA's fees"
   readonly orgFrais: string;
+  //ms comment : Text: "Included in my price: I get my price minus the fees"
   readonly orgFraisAbsorbes: string;
+  //ms comment : Text: "Added for the buyer: the displayed price includes them, I get my full..."
   readonly orgFraisAcheteur: string;
+  //ms comment : Text that changes with its values, such as "Price shown to buyers: ..."
   readonly orgPrixAffiche: (prix: string) => string;
+  //ms comment : Text: "At checkout"
   readonly orgAchat: string;
+  //ms comment : Text: "Questions for buyers"
   readonly orgQuestions: string;
+  //ms comment : Text: "Question"
   readonly orgQuestionLibelle: string;
+  //ms comment : Text: "Answer"
   readonly orgQuestionGenre: string;
+  //ms comment : Name of each kind of question
   readonly orgQuestionGenres: Readonly<Record<'texte' | 'choix' | 'case', string>>;
+  //ms comment : Text: "Choices, separated by commas"
   readonly orgQuestionChoix: string;
+  //ms comment : Text: "Required"
   readonly orgQuestionObligatoire: string;
+  //ms comment : Text: "Add a question"
   readonly orgQuestionAjouter: string;
+  //ms comment : Text: "Ask for a name on each ticket"
   readonly orgNomsParBillet: string;
+  //ms comment : Text: "Your terms (optional): buyers must accept them"
   readonly orgConditions: string;
+  //ms comment : Text: "Offer your newsletter to buyers (box unchecked by default)"
   readonly orgInfolettre: string;
+  //ms comment : Text: "A note in the tickets email (optional)"
   readonly orgMessageAchat: string;
+  //ms comment : Text: "Held seats: not for sale, taken first by guests"
   readonly orgRetenues: string;
+  //ms comment : Text: "Put on sale automatically on (optional)"
   readonly orgPublierLe: string;
+  //ms comment : Text: "Tracking links"
   readonly orgLiens: string;
+  //ms comment : Text: "One link per promoter or channel: its visits and sales are in the..."
   readonly orgLiensNote: string;
+  //ms comment : Text: "Name (promoter, channel)"
   readonly orgLienNom: string;
+  //ms comment : Text: "Link code"
   readonly orgLienCode: string;
+  //ms comment : Text: "Add a link"
   readonly orgLienAjouter: string;
+  //ms comment : Text that changes with its values, such as "... visit..."
   readonly orgLienVues: (n: number) => string;
+  //ms comment : Text: "Added by hand"
   readonly orgManuel: string;
+  //ms comment : Text: "Extras"
   readonly orgExtras: string;
+  //ms comment : Text: "Donations"
   readonly orgDons: string;
+  //ms comment : Text: "by card"
   readonly orgCarte: string;
+  //ms comment : Text: "Answers"
   readonly orgReponses: string;
+  //ms comment : Text: "accepts your newsletter"
   readonly orgInfolettreOui: string;
+  //ms comment : Text that changes with its values, such as "through link ..."
   readonly orgViaLien: (code: string) => string;
+  //ms comment : Text: "Internal note"
   readonly orgNote: string;
+  //ms comment : Text: "Cancel the order"
   readonly orgAnnulerCommande: string;
+  //ms comment : Text: "Confirm: its tickets will no longer let anyone in"
   readonly orgAnnulerCommandeConfirmer: string;
+  //ms comment : Text: "Order cancelled."
   readonly orgAnnuleFait: string;
+  //ms comment : Text: "Add an order"
   readonly orgManuelleTitre: string;
+  //ms comment : Text: "Tickets sold elsewhere: bank transfer, cash in advance, a partner. No..."
   readonly orgManuelleNote: string;
+  //ms comment : Text: "Amount received ($, optional)"
   readonly orgManuelleMontant: string;
+  //ms comment : Text: "Email the tickets"
   readonly orgManuelleEnvoyer: string;
+  //ms comment : Text: "Add the order"
   readonly orgManuelleAjouter: string;
+  //ms comment : Text that changes with its values, such as "... ticket... added."
   readonly orgManuelleFaite: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Abandoned carts (...)"
   readonly orgPaniersTitre: (n: number) => string;
+  //ms comment : Text: "These people started an order without paying, and have bought nothing..."
   readonly orgPaniersNote: string;
+  //ms comment : Text: "Remind"
   readonly orgRelancer: string;
+  //ms comment : Text that changes with its values, such as "reminded ..."
   readonly orgRelance: (date: string) => string;
+  //ms comment : Text: "Reminder sent."
   readonly orgRelanceFaite: string;
+  //ms comment : Text: "Postpone the night"
   readonly orgReporterTitre: string;
+  //ms comment : Text: "A new date: tickets stay valid, each holder gets an email and can..."
   readonly orgReporterNote: string;
+  //ms comment : Text: "New date"
   readonly orgReporterNouvelle: string;
+  //ms comment : Text: "Postpone and tell ticket holders"
   readonly orgReporter: string;
+  //ms comment : Text that changes with its values, such as "Night postponed. ... ... notified."
   readonly orgReporterFait: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "postponed, was ..."
   readonly orgReporteeDe: (date: string) => string;
+  //ms comment : Text: "Other dates"
   readonly orgSerieTitre: string;
+  //ms comment : Text: "The same night on other dates, same tickets and same codes, as..."
   readonly orgSerieNote: string;
+  //ms comment : Text: "How many more dates"
   readonly orgSerieCombien: string;
+  //ms comment : Text: "Rhythm"
   readonly orgSerieFrequence: string;
+  //ms comment : Name of each time between two dates of a series
   readonly orgSerieFrequences: Readonly<Record<'1' | '7' | '14' | '28', string>>;
+  //ms comment : Text that changes with its values, such as "Create ... date..."
   readonly orgSerieCreer: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... date... created, as drafts."
   readonly orgSerieFaite: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "on sale ..."
   readonly orgProgramme: (date: string) => string;
+  //ms comment : Text: "waiting for sales to open"
   readonly orgAttenteOuverture: string;
+  //ms comment : Text: "By tracking link"
   readonly orgRapportLiens: string;
+  //ms comment : Text: "Visits"
   readonly orgRapportVues: string;
 }
 
+//ms comment : Every text of the site
 interface Dictionnaire {
   /** Les demos pour les labels, ecrites dans demos.ts. */
+  //ms comment : Texts of the demos for labels
   readonly demos: TexteDemos;
   /** La page de Sonaa Studio, ecrite dans studio-page.ts. */
+  //ms comment : Texts of the Sonaa Studio page
   readonly studioPage: TexteStudioPage;
   /** Les guides, familles et FAQ SEO de Sonaa Studio (studio-seo.ts). */
+  //ms comment : Texts of the guides about Sonaa Studio
   readonly studioSeo: StudioSeoDict;
+  //ms comment : Text: "Browse"
   readonly parcourir: string;
+  //ms comment : Text: "Back"
   readonly revenir: string;
+  //ms comment : Text: "Search a genre"
   readonly chercherUnGenre: string;
+  //ms comment : Text: "Close search"
   readonly fermerRecherche: string;
+  //ms comment : Text: "Genre name"
   readonly nomDunGenre: string;
+  //ms comment : Text: "No genre by that name."
   readonly aucunGenreDeCeNom: string;
+  //ms comment : Text: "SONAA, back to home"
   readonly retourAtlas: string;
   /** « 219 genres, 14 familles. Appuyez sur une famille. » */
   /* LA DECENNIE DE NAISSANCE D'UNE FAMILLE, sur sa tuile. Prise du plus
      ancien genre qu'elle contient. */
+  //ms comment : Text that changes with its values, such as "...s"
   readonly decennie: (d: number) => string;
   /* LE CHAPEAU DE LA PAGE DES STYLES, sous son titre d'affiche (ADR-125) :
      il remplace les trois boites a grand chiffre de la v2. Le nombre de
      morceaux arrive deja formate dans la langue du site. */
+  //ms comment : Text that changes with its values, such as "Their history, their tracks, their labels, and a lesson on producing..."
   readonly stylesChapeau: (morceaux: string) => string;
+  //ms comment : Text that changes with its values, such as "... genres. Tap to open."
   readonly genresAppuyez: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... genres"
   readonly nGenres: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... offshoot..."
   readonly nDerives: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... track..."
   readonly nMorceaux: (n: number) => string;
+  //ms comment : Text: "Genres"
   readonly etiquetteGenres: string;
+  //ms comment : Text: "Tracks"
   readonly etiquetteMorceaux: string;
+  //ms comment : Text that changes with its values, such as "... to ... BPM"
   readonly bpm: (bas: number, haut: number) => string;
+  //ms comment : Text: "Play"
   readonly ecouter: string;
+  //ms comment : Text: "Pause"
   readonly pause: string;
+  //ms comment : Text: "Play"
   readonly lecture: string;
+  //ms comment : Text: "Previous track"
   readonly morceauPrecedent: string;
+  //ms comment : Text: "Next track"
   readonly morceauSuivant: string;
+  //ms comment : Text: "No track has been recorded for this genre yet."
   readonly aucunMorceau: string;
+  //ms comment : Text: "Now playing"
   readonly lectureEnCours: string;
+  //ms comment : Text: "origin"
   readonly origine: string;
+  //ms comment : Text: "Loading..."
   readonly chargement: string;
+  //ms comment : Text: "Tap again for sound"
   readonly appuyezEncoreCourt: string;
+  //ms comment : Text: "Tap again to start the sound."
   readonly appuyezEncore: string;
+  //ms comment : Text: "Track unavailable"
   readonly pisteIllisible: string;
+  //ms comment : Text: "About"
   readonly aPropos: string;
+  //ms comment : Text: "Index"
   readonly index: string;
+  //ms comment : Text: "Site navigation"
   readonly navigationDuSite: string;
+  //ms comment : Text: "Interface language"
   readonly choixDeLangue: string;
+  //ms comment : Text: "City"
   readonly villeLibelle: string;
+  //ms comment : Text that changes with its values, such as "... genre... of ..."
   readonly nGenresSurTotal: (n: number, total: number) => string;
+  //ms comment : Text that changes with its values, such as "Main genres (... of ...)"
   readonly genresPrincipauxSur: (n: number, total: number) => string;
+  //ms comment : Text that changes with its values, such as "... more character..."
   readonly encoreNCaracteres: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... direct offshoot..."
   readonly nDerivesDirects: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... - ... direct offshoot..., ... genre... in all"
   readonly derivesEtDescendance: (nom: string, d: number, total: number) => string;
+  //ms comment : Text that changes with its values, such as "- surveyed on ..."
   readonly releveDu: (quand: string) => string;
+  //ms comment : Text that changes with its values, such as "founder of the ... family"
   readonly fondateurDeLaFamille: (famille: string) => string;
+  //ms comment : Text that changes with its values, such as "Home city saved: ...."
   readonly villeDattacheEnregistree: (ville: string) => string;
+  //ms comment : Text that changes with its values, such as "Moderation note: ..."
   readonly noteDeModeration: (note: string) => string;
+  //ms comment : Text that changes with its values, such as "... upcoming night..."
   readonly nSoireesAVenir: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Nothing matching "..." among the nights Resident Advisor lists in..."
   readonly rienPourLaRechercheRa: (quoi: string, ville: string) => string;
+  //ms comment : Text that changes with its values, such as "Nothing announced ... in ......` : ''}. Look at the days ahead, or..."
   readonly rienDAnnonce: (quand: string, ville: string, style: string | null) => string;
+  //ms comment : Text: "Resident Advisor does not distinguish"
   readonly raNeDistinguePas: string;
+  //ms comment : Text that changes with its values, such as ": the search was widened to "..."."
   readonly rechercheElargieA: (valeur: string) => string;
+  //ms comment : Text: "No equivalent of"
   readonly aucunEquivalentDe: string;
+  //ms comment : Text: "on Resident Advisor: here is everything on in town."
   readonly chezRaVoiciTout: string;
+  //ms comment : Text that changes with its values, such as "Resident Advisor does not cover .... The city stays in SONAA, its..."
   readonly raNeCouvrePas: (ville: string) => string;
+  //ms comment : Text: "Resident Advisor is not responding, so the list is empty even though..."
   readonly raNeRepondPas: string;
+  //ms comment : Text: "Proposal saved. It appears right away in"
   readonly propositionEnregistree: string;
+  //ms comment : Text: ", where it can be supported or challenged before being decided."
   readonly ouElleSoutenue: string;
+  //ms comment : Text: "An accepted proposal does not enter the atlas automatically: it is..."
   readonly propositionAccepteePasAuto: string;
+  //ms comment : Text: "see all"
   readonly toutVoir: string;
+  //ms comment : Text that changes with its values, such as "Hierarchical navigation of the ... families and their ... genres..."
   readonly indexIntro: (familles: number, genres: number) => string;
+  //ms comment : Text that changes with its values, such as "Genres of the ... family"
   readonly genresDeLaFamille: (nom: string) => string;
+  //ms comment : Text: "This page requires signing in. It shows nothing more than"
   readonly pageDemandeConnexion: string;
+  //ms comment : Text: "Your account is not a moderator. The queue below is public anyway: it..."
   readonly pasModerateur: string;
+  //ms comment : Text: "Pending proposals, the most supported first."
   readonly propositionsEnAttenteTete: string;
+  //ms comment : Text: ": the corpus changes by commit, with its sources. Mark "carried into..."
   readonly corpusParCommit: string;
+  //ms comment : Text: "The genre"
   readonly leGenre: string;
+  //ms comment : Text: "views per track on YouTube"
   readonly vuesParMorceau: string;
+  //ms comment : Text: "Signed in"
   readonly connecte: string;
+  //ms comment : Text that changes with its values, such as "as ..."
   readonly enTantQue: (nom: string) => string;
+  //ms comment : Text that changes with its values, such as "under the pseudonym ..."
   readonly sousLePseudonyme: (pseudo: string) => string;
+  //ms comment : Text: ", moderator"
   readonly virguleModerateur: string;
+  //ms comment : Text that changes with its values, such as "... genres claim it, the scene does not decide"
   readonly genresLeRevendiquent: (combien: number) => string;
+  //ms comment : Text that changes with its values, such as "No city by that name. SONAA knows ... so far."
   readonly aucuneVilleDeCeNom: (combien: number) => string;
+  //ms comment : Text: "a night that plays techno without calling itself a techno night can..."
   readonly peutLeurEchapper: string;
+  //ms comment : Text: "origin"
   readonly roleOrigine: string;
+  //ms comment : Text: "canon"
   readonly roleCanon: string;
+  //ms comment : Text: "the track that founds the genre"
   readonly legendeOrigine: string;
+  //ms comment : Text: "To keep SONAA on your home screen: tap"
   readonly installerIosAvant: string;
+  //ms comment : Text: "Share"
   readonly partager: string;
+  //ms comment : Text: "at the bottom of the screen, then"
   readonly installerIosApres: string;
+  //ms comment : Text: "Got it"
   readonly compris: string;
+  //ms comment : Text: "Close"
   readonly fermerLaFiche: string;
+  //ms comment : Text: "This artist's styles"
   readonly stylesDeCetArtiste: string;
+  //ms comment : Text: "Artists in this style"
   readonly lesArtistesDuStyle: string;
   /** La provenance ET la date : un relevé sans date se lit comme une vérité
       intemporelle. */
+  //ms comment : Text that changes with its values, such as "Ranked by listener count on Last.fm, and kept when their records..."
   readonly artistesDouVientLaListe: (quand: string) => string;
+  //ms comment : Text: "Previous month"
   readonly moisPrecedent: string;
+  //ms comment : Text: "Next month"
   readonly moisSuivant: string;
+  //ms comment : Text: "The choice stays on this machine; to keep it from one device to the..."
   readonly choixSurCetteMachine: string;
+  //ms comment : Text: "Clear"
   readonly effacer: string;
   /** « SONAA connaît 20 villes. » Le nombre change, la phrase aussi. */
+  //ms comment : Text that changes with its values, such as "SONAA knows ... cities."
   readonly sonaaConnaitNVilles: (n: number) => string;
+  //ms comment : Text: "See the full listing"
   readonly voirLaFiche: string;
+  //ms comment : Text: "Collapse"
   readonly replierLaFiche: string;
+  //ms comment : Text: "Line-up"
   readonly plateau: string;
+  //ms comment : Text: "Where"
   readonly ouLibelle: string;
+  //ms comment : Text: "When"
   readonly quandLibelle: string;
+  //ms comment : Text: "How much"
   readonly combien: string;
+  //ms comment : Text: "Organised by"
   readonly organisePar: string;
+  //ms comment : Text: "The announcement"
   readonly lAnnonce: string;
+  //ms comment : Text: "Resident Advisor does not give SONAA the detail of this night. What..."
   readonly pasDeDetailIci: string;
+  //ms comment : Text: "Open at the source"
   readonly ouvrirChezLaSource: string;
+  //ms comment : Text: "until"
   readonly jusqua: string;
+  //ms comment : Text: "Esc"
   readonly echap: string;
+  //ms comment : Text: "Moderation"
   readonly moderationMenu: string;
+  //ms comment : Text: "Sign out"
   readonly deconnexion: string;
+  //ms comment : Text: "Try again"
   readonly reessayer: string;
+  //ms comment : Text: "A dot marks a parent from another family"
   readonly pastilleParentAutreFamille: string;
+  //ms comment : Text: "By family"
   readonly parFamille: string;
+  //ms comment : Text: "By era"
   readonly parEpoque: string;
+  //ms comment : Text: "No reported comment. The queue only shows messages that were reported..."
   readonly aucunCommentaireSignale: string;
+  //ms comment : Text: "Sign in to join the discussion"
   readonly seConnecterDiscussion: string;
+  //ms comment : Text: "Suggest a track"
   readonly proposerUneTrack: string;
+  //ms comment : Text: "Report a correction"
   readonly signalerUneCorrection: string;
+  //ms comment : Text: "A sign-in link has just been sent to"
   readonly lienConnexionPartiVers: string;
+  //ms comment : Text: "Go to the list of families"
   readonly allerListeFamilles: string;
+  //ms comment : Text: "Chronological chain"
   readonly chaineChronologiqueCourt: string;
+  //ms comment : Text: "Not available on this build of the site."
   readonly nonDisponibleSurCetteVersion: string;
+  //ms comment : Text: ", it adds the decisions."
   readonly elleAjouteLesDecisions: string;
+  //ms comment : Text: "The YouTube player could not load. The sleeve stays on screen."
   readonly lecteurPasCharge: string;
+  //ms comment : Text: "Sign in to vote and suggest tracks"
   readonly seConnecterPourVoter: string;
+  //ms comment : Text: "an established reference"
   readonly referenceEtablie: string;
+  //ms comment : Text: "median of"
   readonly medianeDe: string;
+  //ms comment : Text: "source given"
   readonly sourceIndiquee: string;
+  //ms comment : Text: "Carried into the corpus"
   readonly reporteeDansLeCorpus: string;
+  //ms comment : Text: "Filtered on"
   readonly filtreSur: string;
+  //ms comment : Text: "Sign out"
   readonly seDeconnecter: string;
+  //ms comment : Text: "Update"
   readonly mettreAJour: string;
+  //ms comment : Text: "Later"
   readonly plusTard: string;
+  //ms comment : Text: "Listen"
   readonly ecouterCourt: string;
+  //ms comment : Text: "See on the map"
   readonly voirSurLaCarte: string;
+  //ms comment : Text: "Do you know which genre it belongs to? Suggest it, we will review it."
   readonly tuSaisDansQuelGenre: string;
+  //ms comment : Text: "Pick the genre and suggest"
   readonly choisirGenreEtProposer: string;
+  //ms comment : Text: "Find the genre above, open it, then use "Suggest a track"."
   readonly chercheLeGenreCiDessus: string;
+  //ms comment : Text: "Artists, separated by commas"
   readonly artistesSepares: string;
+  //ms comment : Text: "Styles, separated by commas"
   readonly stylesSepares: string;
+  //ms comment : Text: "Today"
   readonly aujourdhuiOnglet: string;
+  //ms comment : Text: "This weekend"
   readonly finDeSemaineOnglet: string;
+  //ms comment : Text: "The days ahead"
   readonly joursSuivantsOnglet: string;
+  //ms comment : Text: "today"
   readonly quandAujourdhui: string;
+  //ms comment : Text: "this weekend"
   readonly quandWeekend: string;
+  //ms comment : Text: "in the days ahead"
   readonly quandSuite: string;
+  //ms comment : Text: "What is on in your city, in the styles you follow. Nights come from..."
   readonly ledeCalendrier: string;
+  //ms comment : Text: "Change city"
   readonly changerDeVille: string;
+  //ms comment : Text: "Close"
   readonly fermerCourt: string;
+  //ms comment : Text: "Every style"
   readonly tousLesStyles: string;
+  //ms comment : Text: "Loading the listings..."
   readonly lectureAgenda: string;
+  //ms comment : Text: "Venue not announced"
   readonly lieuNonAnnonce: string;
+  //ms comment : Text: "added by hand"
   readonly ajouteeALaMain: string;
+  //ms comment : Text: "Pick..."
   readonly choisirTiret: string;
   /** « 4 soirées aujourd’hui à Montréal. » Le pluriel n'est pas le meme
       dans les deux langues, la phrase est donc construite ici. */
+  //ms comment : Text that changes with its values, such as "... night... ... in ......."
   readonly compteurSoirees: (n: number, quand: string, ville: string, reste: string) => string;
+  //ms comment : Text that changes with its values, such as "... night... for "..." in ..., over the next three months."
   readonly compteurRecherche: (n: number, quoi: string, ville: string) => string;
+  //ms comment : Text that changes with its values, such as ", the first ..."
   readonly lesNpremieres: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Styles (...)"
   readonly styleAvecNombre: (n: number) => string;
 
   /* ═══ L'INTERFACE, TRADUITE POUR DE VRAI ═══
@@ -655,479 +1166,942 @@ interface Dictionnaire {
      de langue les traversait sans les voir. Ils passent tous par ici
      maintenant, ce qui rend le controle de type utile : il devient impossible
      d'en ajouter un dans une seule langue. */
+  //ms comment : Text: "Back to the home page"
   readonly revenirAccueil: string;
+  //ms comment : Text: "SONAA, back to the home page"
   readonly sonaaRevenirAccueil: string;
+  //ms comment : Text: "Search a genre"
   readonly chercherUnGenreCourt: string;
+  //ms comment : Text: "Search a genre in the tree"
   readonly chercherGenreArbre: string;
+  //ms comment : Text: "SONAA, back to the Atlas view"
   readonly sonaaRevenirAtlas: string;
+  //ms comment : Text: "Back to the Atlas"
   readonly revenirAtlasCourt: string;
+  //ms comment : Text: "Up one level"
   readonly remonterNiveau: string;
+  //ms comment : Text: "Show the full path"
   readonly deployerChemin: string;
+  //ms comment : Text: "Collapse the path"
   readonly replierChemin: string;
+  //ms comment : Text: "Navigation controls"
   readonly controlesNavigation: string;
+  //ms comment : Text: "Search a genre, an artist, a label"
   readonly chercherGenreArtisteLabel: string;
+  //ms comment : Text: "Zoom out"
   readonly zoomArriere: string;
+  //ms comment : Text: "Zoom out (-)"
   readonly zoomArriereTouche: string;
+  //ms comment : Text: "Open the index, full navigation of families and genres"
   readonly ouvrirIndex: string;
+  //ms comment : Text: "search a genre, an artist, a label"
   readonly aideChercher: string;
+  //ms comment : Text: "open a genre, its tracks and its offshoots"
   readonly aideOuvrirGenre: string;
+  //ms comment : Text: "move around"
   readonly aideSeDeplacer: string;
+  //ms comment : Text: "up one level"
   readonly aideRemonter: string;
+  //ms comment : Text: "back to the overview"
   readonly aideVueEnsemble: string;
+  //ms comment : Text: "open a genre and its offshoots"
   readonly aideOuvrirDerives: string;
+  //ms comment : Text: "Search a venue, an artist, a night"
   readonly chercherSalleArtisteSoiree: string;
+  //ms comment : Text: "Search within the nights shown"
   readonly chercherDansAffichees: string;
+  //ms comment : Text: "One moment..."
   readonly unInstant: string;
+  //ms comment : Text: "Pick a city."
   readonly choisissezVille: string;
+  //ms comment : Text: "A day"
   readonly unJour: string;
+  //ms comment : Text: "Tonight"
   readonly ceSoir: string;
   /* LA COLONNE DE DROITE DE LA VUE DE LECTURE. Voir ColonneLecture.tsx. */
+  //ms comment : Text: "Also worth reading"
   readonly aLireAussi: string;
+  //ms comment : Text that changes with its values, such as "Tonight in ..."
   readonly ceSoirA: (ville: string) => string;
+  //ms comment : Text: "The whole calendar"
   readonly voirToutLeCalendrier: string;
+  //ms comment : Text: "Tomorrow"
   readonly demain: string;
+  //ms comment : Text: "All"
   readonly toutesLesDates: string;
+  //ms comment : Text: "Another date"
   readonly autreDate: string;
+  //ms comment : Text: "+ Add"
   readonly ajouterPlus: string;
+  //ms comment : Text: "over the next three months"
   readonly surTroisMois: string;
+  //ms comment : Text: "your profile"
   readonly votreProfil: string;
+  //ms comment : Text: "They do not cover everything"
   readonly ilsNeCouvrentPasTout: string;
+  //ms comment : Text: "Parent from another family"
   readonly parentAutreFamille: string;
+  //ms comment : Text: "Chronological chain"
   readonly chaineChronologique: string;
+  //ms comment : Text: "Open the tracks and the genre page"
   readonly ouvrirTracksEtFiche: string;
+  //ms comment : Text: "Disputed lineage"
   readonly filiationDebattue: string;
+  //ms comment : Text: "genre identifier, for example dubtechno"
   readonly identifiantDuGenre: string;
+  //ms comment : Text: "Reported comments"
   readonly commentairesSignales: string;
+  //ms comment : Text: "Close or reopen comments on a genre"
   readonly fermerRouvrirCommentaires: string;
+  //ms comment : Text: "Loading the queue..."
   readonly lectureDeLaFile: string;
+  //ms comment : Text: "hidden"
   readonly masqueCourt: string;
+  //ms comment : Text: "What you know about this genre, what you listen to."
   readonly placeholderCommentaire: string;
+  //ms comment : Text: "Write a message"
   readonly ecrireUnMessage: string;
+  //ms comment : Text: "Downvote"
   readonly desapprouver: string;
+  //ms comment : Text: "Comments are closed on this genre."
   readonly commentairesFermes: string;
+  //ms comment : Text: "Nobody has written about this genre yet."
   readonly personneNaEcrit: string;
+  //ms comment : Text: "Message removed by moderation."
   readonly messageRetire: string;
+  //ms comment : Text: "to support or dispute"
   readonly aSoutenirOuContester: string;
+  //ms comment : Text: "Name as it appears on the release"
   readonly nomSurLaSortie: string;
+  //ms comment : Text: "What are you basing this on? A sleeve, an interview, a release date..."
   readonly surQuoiVousAppuyez: string;
+  //ms comment : Text: "the pending proposals"
   readonly lesPropositionsEnAttente: string;
+  //ms comment : Text: "What should change"
   readonly ceQuiDoitChanger: string;
+  //ms comment : Text: "What it should say"
   readonly ceQuiDevraitEtreEcrit: string;
+  //ms comment : Text: "The genre it comes from, in your view"
   readonly leGenreDontIlDescend: string;
+  //ms comment : Text: "Pick a genre..."
   readonly choisirUnGenre: string;
+  //ms comment : Text: "Your email"
   readonly votreAdresse: string;
+  //ms comment : Text: "Born from"
   readonly neeDe: string;
+  //ms comment : Text: "Led to"
   readonly aDonne: string;
+  //ms comment : Text: "Back to navigation"
   readonly revenirNavigation: string;
+  //ms comment : Text: "genres over time, by family"
   readonly genresDansLeTemps: string;
+  //ms comment : Text: "Moderation"
   readonly moderation: string;
+  //ms comment : Text: "Back to the home page"
   readonly revenirAccueilTexte: string;
+  //ms comment : Text: "the proposals"
   readonly lesPropositions: string;
+  //ms comment : Text: "the proposals page"
   readonly laPageDesPropositions: string;
+  //ms comment : Text: "Accepting publishes nothing"
   readonly accepterNePublieRien: string;
+  //ms comment : Text: "The queue is empty."
   readonly laFileEstVide: string;
+  //ms comment : Text: "Reopen the player"
   readonly rouvrirLecteur: string;
+  //ms comment : Text: "Adjust the column width, left and right arrows"
   readonly reglerLargeurColonne: string;
+  //ms comment : Text: "Close the player"
   readonly fermerLecteur: string;
+  //ms comment : Text: "Profile"
   readonly profilCourt: string;
+  //ms comment : Text: "Search a genre, an artist, a track"
   readonly ouvrirLaRecherche: string;
+  //ms comment : Text: "Artist"
   readonly artisteResultat: string;
+  //ms comment : Text that changes with its values, such as "styles according to ..."
   readonly selonSource: (source: string) => string;
+  //ms comment : Text: "The styles they play, most present first:"
   readonly sesStyles: string;
+  //ms comment : Text: "Tap a style to open its page."
   readonly toucherUnStyle: string;
+  //ms comment : Text: "News"
   readonly leNews: string;
+  //ms comment : Text: "What is being said right now in electronic music: the gear and..."
   readonly ledeNews: string;
+  //ms comment : Text: "Sections"
   readonly newsRayons: string;
+  //ms comment : Text: "All"
   readonly newsTout: string;
+  //ms comment : Text: "Production"
   readonly newsProduction: string;
+  //ms comment : Text: "DJing"
   readonly newsDjing: string;
+  //ms comment : Text: "Scene"
   readonly newsScene: string;
+  //ms comment : Text: "All sources"
   readonly toutesLesSources: string;
+  //ms comment : Text: "News are not available right now. Try again in a moment."
   readonly newsIndisponibles: string;
+  //ms comment : Text: "No article in this section for now."
   readonly aucunArticle: string;
+  //ms comment : Text that changes with its values, such as "Feeds last read: ...."
   readonly newsMisesAJour: (quand: string) => string;
+  //ms comment : Text: "Top stories"
   readonly newsALaUne: string;
+  //ms comment : Text: "In brief"
   readonly newsEnBref: string;
+  //ms comment : Text that changes with its values, such as "Read the original article on ..."
   readonly lireSur: (site: string) => string;
+  //ms comment : Text that changes with its values, such as "Read the rest on ..."
   readonly lireLaSuiteSur: (source: string) => string;
+  //ms comment : Text: "This magazine only publishes an excerpt in its feed. The rest is on..."
   readonly extraitSeulement: string;
+  //ms comment : Text: "This article is no longer in the magazine feed. It can be read on..."
   readonly articleHorsFlux: string;
+  //ms comment : Text: "Back to the news"
   readonly retourAuxNews: string;
+  //ms comment : Text: "Loading the article..."
   readonly articleEnLecture: string;
+  //ms comment : Text: "This article cannot be read here."
   readonly articleIllisible: string;
+  //ms comment : Text: "Also"
   readonly newsEtAussi: string;
+  //ms comment : Text: "Read next"
   readonly newsALireEnsuite: string;
+  //ms comment : Text: "You have read everything. The next edition is a few hours away."
   readonly newsToutLu: string;
+  //ms comment : Text: "The sources"
   readonly lesSources: string;
+  //ms comment : Text: "The sites SONAA reads. Those that no longer offer a feed are still..."
   readonly sourcesIntro: string;
+  //ms comment : Text: "Its articles"
   readonly voirSesArticles: string;
+  //ms comment : Text: "no feed"
   readonly pasDeFlux: string;
+  //ms comment : Text that changes with its values, such as "... min ago"
   readonly ilYaMinutes: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... h ago"
   readonly ilYaHeures: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... days ago"
   readonly ilYaJours: (n: number) => string;
+  //ms comment : Text: "yesterday"
   readonly hier: string;
+  //ms comment : Text: "A genre, an artist..."
   readonly nomDunGenreOuArtiste: string;
+  //ms comment : Text: "Account"
   readonly ongletCompte: string;
+  //ms comment : Text: "Tracks"
   readonly ongletMixtapes: string;
+  //ms comment : Text: "Events"
   readonly ongletEvenements: string;
+  //ms comment : Text: "My proposals"
   readonly mesPropositions: string;
+  //ms comment : Text: "Add an event"
   readonly ajouterUneSoiree: string;
+  //ms comment : Text: "Add an event"
   readonly ajouterCourt: string;
+  //ms comment : Text: "It appears in the calendar right away, marked "member". You can then..."
   readonly ajouterSoireeIntro: string;
+  //ms comment : Text: "To add a night, sign in: it will be tied to your account, and only..."
   readonly connexionPourAjouter: string;
+  //ms comment : Text: "Title"
   readonly titreLibelle: string;
+  //ms comment : Text: "Date"
   readonly dateLibelle: string;
+  //ms comment : Text: "Start time"
   readonly heureLibelle: string;
+  //ms comment : Text: "Venue"
   readonly salleLibelle: string;
+  //ms comment : Text: "Poster"
   readonly afficheLibelle: string;
+  //ms comment : Text: "Choose a poster"
   readonly choisirUneAffiche: string;
+  //ms comment : Text: "Change the poster"
   readonly changerLAffiche: string;
+  //ms comment : Text: "Remove the poster"
   readonly retirerLAffiche: string;
+  //ms comment : Text: "JPEG, PNG or WebP. Square or 4:5 makes the best story."
   readonly afficheAide: string;
+  //ms comment : Text: "Ticket link"
   readonly lienBillets: string;
+  //ms comment : Text: "Announcement"
   readonly annonceLibelle: string;
+  //ms comment : Text: "Saving..."
   readonly enregistrementEnCours: string;
+  //ms comment : Text: "Could not save."
   readonly enregistrementImpossible: string;
+  //ms comment : Text: "Add the night"
   readonly ajouterLaSoiree: string;
+  //ms comment : Text: "A title and a date are required."
   readonly ilFautTitreEtDate: string;
+  //ms comment : Text: "Instagram image (9:16)"
   readonly imagePourInstagram: string;
+  //ms comment : Text: "Drawing the image..."
   readonly imageEnCours: string;
+  //ms comment : Text: "Image ready: it is in your downloads, and below. On a phone, press..."
   readonly imagePrete: string;
+  //ms comment : Text: "The image could not be drawn."
   readonly imageImpossible: string;
+  //ms comment : Text: "Copy the post text"
   readonly copierLeTexteDuPost: string;
+  //ms comment : Text: "Text copied. Paste it into the caption of your post or story."
   readonly texteCopie: string;
+  //ms comment : Text: "Copying is not possible in this browser."
   readonly copieImpossible: string;
+  //ms comment : Text: "Remove the night"
   readonly retirerLaSoiree: string;
+  //ms comment : Text: "Remove this night from the calendar? It cannot be recovered."
   readonly confirmerRetraitSoiree: string;
+  //ms comment : Text: "Could not remove."
   readonly retraitImpossible: string;
+  //ms comment : Text: "My nights"
   readonly mesSoirees: string;
+  //ms comment : Text: "Add a night to the calendar, then get its Instagram image and post..."
   readonly mesSoireesIntro: string;
+  //ms comment : Text: "Paste the event link"
   readonly collerLeLien: string;
+  //ms comment : Text: "Fill in"
   readonly remplir: string;
+  //ms comment : Text: "Facebook, Resident Advisor, Eventbrite, Lepointdevente or the venue's..."
   readonly lienAide: string;
+  //ms comment : Text: "No link? Fill in by hand"
   readonly remplirALaMain: string;
+  //ms comment : Text: "Reading the page..."
   readonly lectureDeLaPage: string;
+  //ms comment : Text that changes with its values, such as "Filled in from .... Check it before adding."
   readonly ficheRemplie: (source: string) => string;
+  //ms comment : Text: "The page does not give the time: please add it."
   readonly heureAVerifier: string;
+  //ms comment : Text: "This night is already in the calendar. You can still add it under..."
   readonly dejaAuCalendrier: string;
+  //ms comment : Text: "This page cannot be read. Please fill in the form by hand."
   readonly pageIllisible: string;
+  //ms comment : Text: "Reading the link failed. Try again, or fill in the form by hand."
   readonly lectureImpossibleLien: string;
+  //ms comment : Text: "Address"
   readonly adresseLibelle: string;
+  //ms comment : Text: "Price"
   readonly prixLibelle: string;
+  //ms comment : Text: "Organizer"
   readonly organisateurLibelle: string;
+  //ms comment : Text: "Price and organizer"
   readonly prixEtOrganisateur: string;
+  //ms comment : Text: "to fill in"
   readonly aCompleter: string;
+  //ms comment : Text: "the page"
   readonly laPage: string;
+  //ms comment : Text: "Night added. It is in the calendar."
   readonly soireeAjoutee: string;
+  //ms comment : Text: "Coming up"
   readonly soireesAVenirTitre: string;
+  //ms comment : Text: "Every night added by hand, from every account, is managed in the..."
   readonly moderationSoireesAilleurs: string;
+  //ms comment : Text: "Open the administration"
   readonly ouvrirLAdministration: string;
+  //ms comment : Text: "No upcoming night yet. Paste a link above to add one."
   readonly aucuneSoireeDeposee: string;
+  //ms comment : Text: "Removed from the calendar by a moderator"
   readonly soireeDepubliee: string;
+  //ms comment : Text: "Could not read."
   readonly lectureImpossible: string;
+  //ms comment : Text: "member"
   readonly sourceMembre: string;
+  //ms comment : Text: "Open the player"
   readonly ouvrirLecteur: string;
+  //ms comment : Text: "Previous"
   readonly precedente: string;
+  //ms comment : Text: "Position in the track"
   readonly positionDansLaTrack: string;
+  //ms comment : Text: "Open on YouTube"
   readonly ouvrirSurYoutube: string;
+  //ms comment : Text: "Shrink the player"
   readonly reduireLecteur: string;
+  //ms comment : Text: "Reopen the genre column"
   readonly rouvrirColonneGenre: string;
+  //ms comment : Text: "Stop"
   readonly arreter: string;
+  //ms comment : Text: "disputed lineage"
   readonly filiationDebattueMinuscule: string;
+  //ms comment : Text: "page to review"
   readonly ficheARelire: string;
+  //ms comment : Text: "listeners on Last.fm"
   readonly auditeursLastfm: string;
+  //ms comment : Text: "thinly documented on Last.fm"
   readonly peuDocumenteLastfm: string;
+  //ms comment : Text: "draft page, to review"
   readonly ficheEnBrouillon: string;
+  //ms comment : Text: "no founding label identified"
   readonly sansLabelFondateur: string;
+  //ms comment : Text: "none, the genre is no longer active"
   readonly aucunNeProduitPlus: string;
+  //ms comment : Text: "Key artists"
   readonly artistesCles: string;
+  //ms comment : Text: "a tree convention, not a lineage"
   readonly conventionArbre: string;
+  //ms comment : Text: "nothing, it is a leaf"
   readonly rienUneFeuille: string;
+  //ms comment : Text: "Turning points"
   readonly charnieres: string;
+  //ms comment : Text: "also claimed by"
   readonly aussiRevendiquee: string;
+  //ms comment : Text: "Also called"
   readonly aussiAppele: string;
+  //ms comment : Text: "Your city"
   readonly votreVille: string;
+  //ms comment : Text: "No city saved."
   readonly aucuneVilleEnregistree: string;
+  //ms comment : Text: "Support this proposal"
   readonly soutenirProposition: string;
+  //ms comment : Text: "Dispute this proposal"
   readonly contesterProposition: string;
+  //ms comment : Text: "Moderation note, optional"
   readonly noteModerationFacultative: string;
+  //ms comment : Text: "Moderation note"
   readonly noteModeration: string;
+  //ms comment : Text: "your proposal"
   readonly votreProposition: string;
+  //ms comment : Text: "Proposed:"
   readonly proposeLe: string;
+  //ms comment : Text: "An accepted proposal does not enter the atlas by itself"
   readonly propositionAccepteeNentrePas: string;
+  //ms comment : Text: "See every genre"
   readonly voirTousLesGenres: string;
+  //ms comment : Text: "Moderation queue"
   readonly fileDeModeration: string;
+  //ms comment : Text: "Loading proposals..."
   readonly lectureDesPropositions: string;
+  //ms comment : Text: "A new version of the atlas is ready."
   readonly nouvelleVersionPrete: string;
+  //ms comment : Text: "Install SONAA to open it offline, without a browser bar."
   readonly installerSonaa: string;
+  //ms comment : Text: "On the home screen"
   readonly surEcranAccueil: string;
+  //ms comment : Text: "Back to the search"
   readonly revenirRecherche: string;
+  //ms comment : Text: "Search a genre, an artist, a track or a label"
   readonly chercherGenreArtisteTrackLabel: string;
+  //ms comment : Text: "This track is not in the atlas yet."
   readonly morceauPasDansAtlas: string;
+  //ms comment : Text: "Nothing matches."
   readonly rienNeCorrespond: string;
+  //ms comment : Text: "Nights outside Resident Advisor"
   readonly soireesAjouteesMain: string;
+  //ms comment : Text: "All cities"
   readonly toutesLesVilles: string;
+  //ms comment : Text: "Origin"
   readonly provenanceLibelle: string;
+  //ms comment : Text that changes with its values, such as "All (...)"
   readonly provenanceToutes: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "By members (...)"
   readonly provenanceMembres: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Passes and scripts (...)"
   readonly provenancePasses: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Added by a member"
   readonly ajouteeParMembre: (qui: string | null) => string;
+  //ms comment : Text that changes with its values, such as "... pass"
   readonly ajouteeParPasse: (source: string) => string;
+  //ms comment : Text: "Search a title or a venue"
   readonly chercherUneSoiree: string;
+  //ms comment : Text: "No upcoming night here."
   readonly aucuneSoireeDansLaVille: string;
+  //ms comment : Text: "Remove"
   readonly retirerCourt: string;
+  //ms comment : Text: "By hand"
   readonly sourceMain: string;
+  //ms comment : Text: "Resident Advisor is read live; what is added here covers the rest..."
   readonly soireesAdminIntro: string;
+  //ms comment : Text: "The fourteen families"
   readonly lesQuatorzeFamilles: string;
+  //ms comment : Text: "Pick the view"
   readonly choisirLaVue: string;
+  //ms comment : Text: "Click a view to enter the map:"
   readonly cliquezUneVue: string;
+  //ms comment : Text: "Show the interface in French"
   readonly enFrancais: string;
+  //ms comment : Text: "Show the interface in English"
   readonly enAnglais: string;
+  //ms comment : Text: "Path"
   readonly chemin: string;
   /* Le seul endroit ou l'interface avoue une limite : les textes de genres
      sont en francais et ne seront pas traduits par une machine. */
+  //ms comment : Text: "The texts of this atlas are written in French and are not machine..."
   readonly texteEnFrancais: string | null;
+  //ms comment : Text: "Machines"
   readonly machines: string;
+  //ms comment : Text: "Sound"
   readonly sonorites: string;
+  //ms comment : Text: "Labels"
   readonly labels: string;
+  //ms comment : Text: "Artists"
   readonly artistes: string;
+  //ms comment : Text: "The genre"
   readonly aPropSujet: string;
+  //ms comment : Text: "This track"
   readonly cettePiste: string;
+  //ms comment : Text: "The story"
   readonly lHistoire: string;
+  //ms comment : Text: "Produce this style"
   readonly produireCeStyle: string;
+  //ms comment : Text: "Tempo and groove"
   readonly coursTempo: string;
+  //ms comment : Text: "The drums"
   readonly coursRythme: string;
+  //ms comment : Text: "The bass"
   readonly coursBasse: string;
+  //ms comment : Text: "The sounds"
   readonly coursSons: string;
+  //ms comment : Text: "Arrangement"
   readonly coursArrangement: string;
+  //ms comment : Text: "The mix"
   readonly coursMix: string;
+  //ms comment : Text: "Getting started"
   readonly coursEtapes: string;
+  //ms comment : Text: "Listen while you work"
   readonly coursReperes: string;
+  //ms comment : Text: "Sources"
   readonly coursSources: string;
+  //ms comment : Text: "Plugins and machines"
   readonly coursOutils: string;
+  //ms comment : Text that changes with its values, such as "Same style as ..."
   readonly memeGenreQue: (nom: string) => string;
+  //ms comment : Text: "The lesson for this style is in preparation."
   readonly coursEnPreparation: string;
+  //ms comment : Text: "A lesson written for SONAA from the sources listed below. Use it as a..."
   readonly coursAvis: string;
   /** Le credit d'une photo de machine dont l'auteur n'est pas connu. */
+  //ms comment : Text: "author not stated"
   readonly auteurNonIndique: string;
+  //ms comment : Text: "Labels"
   readonly lesLabels: string;
+  //ms comment : Text: "Labels"
   readonly navLabels: string;
   /* Les sous-menus de la barre du haut : voir sous-menus.ts. */
+  //ms comment : Text: "All dates"
   readonly menuToutesLesDates: string;
+  //ms comment : Text: "By brand"
   readonly menuParMarque: string;
+  //ms comment : Text: "All labels"
   readonly menuAnnuaire: string;
+  //ms comment : Text: "Clubs"
   readonly menuClubs: string;
+  //ms comment : Text: "Festivals"
   readonly menuFestivals: string;
+  //ms comment : Text: "Concert venues"
   readonly menuSalles: string;
+  //ms comment : Text: "Spaces for rent"
   readonly menuEspaces: string;
+  //ms comment : Text: "Listen to everything"
   readonly menuEcouter: string;
+  //ms comment : Text: "Search a label"
   readonly labelsChercher: string;
+  //ms comment : Text: "Best known"
   readonly labelsTriConnus: string;
+  //ms comment : Text: "A to Z"
   readonly labelsTriAlpha: string;
+  //ms comment : Text: "All countries"
   readonly labelsTousPays: string;
+  //ms comment : Text: "No label matches."
   readonly labelsAucun: string;
+  //ms comment : Text: "Featured labels"
   readonly labelsALaUne: string;
+  //ms comment : Text that changes with its values, such as "Quebec labels (...)"
   readonly labelsSceneQuebec: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Quebec (...)"
   readonly labelsFiltreQuebec: (n: number) => string;
+  //ms comment : Text: "Quebec, Canada"
   readonly labelQuebecCanada: string;
+  //ms comment : Text: "World map of label headquarters"
   readonly labelsCarteTitre: string;
+  //ms comment : Text that changes with its values, such as "... labels in ... cities across ... countries, where each one is..."
   readonly labelsCarteSousTitre: (nLabels: number, nVilles: number, nPays: number) => string;
+  //ms comment : Text: "Cities"
   readonly labelsCarteVilles: string;
+  //ms comment : Text that changes with its values, such as "Show all ... cities"
   readonly labelsCarteToutesVilles: (n: number) => string;
+  //ms comment : Text: "Back to the map"
   readonly labelsCarteRetour: string;
+  //ms comment : Text: "City not recorded"
   readonly labelsCarteSansVille: string;
+  //ms comment : Text that changes with its values, such as "... label..."
   readonly labelsCarteNombre: (n: number) => string;
+  //ms comment : Text: "World"
   readonly labelsZoneMonde: string;
+  //ms comment : Text: "Montreal & Quebec"
   readonly labelsZoneMontreal: string;
+  //ms comment : Text: "Americas"
   readonly labelsZoneAmeriques: string;
+  //ms comment : Text: "Europe"
   readonly labelsZoneEurope: string;
+  //ms comment : Text: "Asia, Africa & Oceania"
   readonly labelsZoneAsieAfrique: string;
+  //ms comment : Text that changes with its values, such as "Headquarters: ..."
   readonly labelMaisonMere: (lieu: string) => string;
+  //ms comment : Text: "Show headquarters on map"
   readonly labelVoirSurCarte: string;
+  //ms comment : Text that changes with its values, such as "All labels (...)"
   readonly labelsTous: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Logo: ..."
   readonly labelLogoCredit: (credit: string) => string;
+  //ms comment : Text that changes with its values, such as "...: ... track... in the atlas"
   readonly labelDansLeStyle: (style: string, n: number) => string;
+  //ms comment : Text that changes with its values, such as "All its tracks (...)"
   readonly labelTousSesMorceaux: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "The ... page"
   readonly labelVoirLeStyle: (style: string) => string;
+  //ms comment : Text that changes with its values, such as "The atlas has no ... track from this label yet: here are all the..."
   readonly labelRienDansCeStyle: (style: string) => string;
+  //ms comment : Text that changes with its values, such as "...: its ... tracks"
   readonly labelsDuStyleAide: (label: string, style: string) => string;
+  //ms comment : Text that changes with its values, such as "Channel ..."
   readonly tableVoie: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... electronic music labels: their story, their best-known records..."
   readonly labelsChapeau: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Founded in ..."
   readonly labelFonde: (annee: number) => string;
+  //ms comment : Text that changes with its values, such as "by ... and ...` : noms[0] ?? ''}"
   readonly labelPar: (noms: readonly string[]) => string;
+  //ms comment : Text: "Label website"
   readonly labelSite: string;
+  //ms comment : Text: "Discogs"
   readonly labelVoirDiscogs: string;
+  //ms comment : Text: "Read more on Wikipedia (text under CC BY-SA licence)"
   readonly labelLireWikipedia: string;
+  //ms comment : Text: "Description from Discogs."
   readonly labelSourceDiscogs: string;
+  //ms comment : Text that changes with its values, such as "In the atlas: ... track..."
   readonly labelDansLAtlas: (n: number) => string;
+  //ms comment : Text: "The atlas has no track from this label yet."
   readonly labelAucunMorceau: string;
+  //ms comment : Text: "Best-known releases"
   readonly labelSortiesConnues: string;
+  //ms comment : Text: "Ranked by how many collectors own them on Discogs."
   readonly labelSortiesAide: string;
+  //ms comment : Text: "Latest releases"
   readonly labelDernieresSorties: string;
+  //ms comment : Text: "The most recent on Discogs, refreshed every week, and checked by hand..."
   readonly labelDernieresSortiesAide: string;
+  //ms comment : Text: "In the news"
   readonly labelDansLesNews: string;
+  //ms comment : Text that changes with its values, such as "... collectors"
   readonly labelCollectionneurs: (n: number) => string;
+  //ms comment : Text: "Its styles in the atlas"
   readonly labelStyles: string;
+  //ms comment : Text: "This label has no page yet."
   readonly labelIntrouvable: string;
+  //ms comment : Text: "All labels"
   readonly labelTousLesLabels: string;
+  //ms comment : Text: "Labels"
   readonly rechercheLeLabel: string;
+  //ms comment : Text that changes with its values, such as "... track... in the atlas"
   readonly labelResultat: (n: number) => string;
+  //ms comment : Text: "Tempo"
   readonly coursRegleTitre: string;
+  //ms comment : Text: "No tempo: time is free."
   readonly coursSansTempo: string;
+  //ms comment : Text that changes with its values, such as "... to ..."
   readonly coursPlageBpm: (a: number, b: number) => string;
+  //ms comment : Text: "The drums, step by step"
   readonly coursGrilleTitre: string;
+  //ms comment : Text: "One bar of sixteenth notes, read from the lesson. Each filled cell is..."
   readonly coursGrilleAide: string;
+  //ms comment : Text that changes with its values, such as "Play at ... BPM"
   readonly coursEcouterMotif: (bpm: number) => string;
+  //ms comment : Text: "Stop"
   readonly coursArreterMotif: string;
+  //ms comment : Text that changes with its values, such as "Bar ..."
   readonly coursMesure: (n: number) => string;
+  //ms comment : Text: "The machines"
   readonly coursMachinesTitre: string;
+  //ms comment : Text: "Software and other tools"
   readonly coursAutresOutils: string;
+  //ms comment : Text: "Listen"
   readonly coursEcouterRepere: string;
+  //ms comment : Text: "The sounds, step by step"
   readonly tutoSonsTitre: string;
+  //ms comment : Text: "Pick a sound, start the loop, then move from one step to the next: it..."
   readonly tutoSonsMode: string;
+  //ms comment : Text: "All together"
   readonly tutoEnsemble: string;
+  //ms comment : Text: "Click the name of a sound to mute it."
   readonly tutoEnsembleAide: string;
+  //ms comment : Text: "With the rest"
   readonly tutoAvecLeReste: string;
+  //ms comment : Text: "Solo"
   readonly tutoSeul: string;
+  //ms comment : Text that changes with its values, such as "Play step ..."
   readonly tutoEcouterEtape: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Next sound: ..."
   readonly tutoSuivant: (nom: string) => string;
+  //ms comment : Text: "Hear the sounds together"
   readonly tutoToutEnsemble: string;
+  //ms comment : Text: "The sound did not load. Check your connection and try again."
   readonly tutoErreur: string;
+  //ms comment : Text: "By ear"
   readonly tutoALOreille: string;
+  //ms comment : Text: "From low to high"
   readonly tutoSpectre: string;
+  //ms comment : Text: "Measured on the loop of the selected step."
   readonly tutoSpectreAide: string;
+  //ms comment : Text: "The rest"
   readonly tutoLeReste: string;
+  //ms comment : Text: "Previous step"
   readonly tutoCourbeAvant: string;
+  //ms comment : Text: "Before you move on"
   readonly tutoVerifier: string;
+  //ms comment : Text: "Going further"
   readonly tutoAllerPlusLoin: string;
+  //ms comment : Text: "Sounds made for SONAA with the settings written here, with..."
   readonly tutoProvenance: string;
+  //ms comment : Text: "Kick"
   readonly instrKick: string;
+  //ms comment : Text: "Snare"
   readonly instrCaisse: string;
+  //ms comment : Text: "Clap"
   readonly instrClap: string;
+  //ms comment : Text: "Rimshot"
   readonly instrRim: string;
+  //ms comment : Text: "Closed hat"
   readonly instrCharley: string;
+  //ms comment : Text: "Open hat"
   readonly instrCharleyOuvert: string;
+  //ms comment : Text: "Ride"
   readonly instrRide: string;
+  //ms comment : Text: "Percussion"
   readonly instrPerc: string;
+  //ms comment : Text: "Hardware"
   readonly outilMachine: string;
+  //ms comment : Text: "Plugin"
   readonly outilPlugin: string;
+  //ms comment : Text: "DAW"
   readonly outilDaw: string;
+  //ms comment : Text: "Samples"
   readonly outilSamples: string;
+  //ms comment : Text: "Gear"
   readonly outilMateriel: string;
+  //ms comment : Text: "How it is made"
   readonly laFabrication: string;
+  //ms comment : Text: "Fact sheet"
   readonly ficheTechnique: string;
+  //ms comment : Text: "Tempo"
   readonly tempo: string;
+  //ms comment : Text: "Emerged"
   readonly apparition: string;
+  //ms comment : Text: "Offshoots"
   readonly descendance: string;
+  //ms comment : Text that changes with its values, such as "... genre..."
   readonly nGenresDerives: (n: number) => string;
+  //ms comment : Text: "circa"
   readonly vers: string;
+  //ms comment : Text: "A word from Mika"
   readonly motDeLAuteur: string;
+  //ms comment : Text: "Position in track"
   readonly positionDansLeMorceau: string;
+  //ms comment : Text: "Back 10 seconds"
   readonly reculer: string;
+  //ms comment : Text: "Forward 10 seconds"
   readonly avancer: string;
+  //ms comment : Text: "Sign in"
   readonly seConnecter: string;
+  //ms comment : Text: "Sign in"
   readonly connexion: string;
+  //ms comment : Text: "Close"
   readonly fermer: string;
+  //ms comment : Text: "Sign in to suggest tracks, vote and comment."
   readonly usageConnexion: string;
+  //ms comment : Text: "Continue with Google"
   readonly continuerGoogle: string;
+  //ms comment : Text: "Continue with Facebook"
   readonly continuerFacebook: string;
+  //ms comment : Text: "Continue with Apple"
   readonly continuerApple: string;
+  //ms comment : Text: "you@example.com"
   readonly exempleCourriel: string;
+  //ms comment : Text that changes with its values, such as "... sign-in is not available. Use your email below."
   readonly fournisseurIndisponible: (nom: string) => string;
+  //ms comment : Text: "or"
   readonly ou: string;
+  //ms comment : Text: "A sign-in link is on its way. Open it from this browser and you will..."
   readonly lienParti: string;
+  //ms comment : Text: "Your email"
   readonly tonAdresse: string;
+  //ms comment : Text: "Sending..."
   readonly envoiEnCours: string;
+  //ms comment : Text: "Send me a link"
   readonly recevoirLien: string;
   /* Le mot de passe, et le panneau de connexion qui va avec. */
+  //ms comment : Text: "Sign-in is not available here."
   readonly serviceIndisponible: string;
+  //ms comment : Text: "This does not look like an email address."
   readonly adresseInvalide: string;
+  //ms comment : Text: "Wrong email or password."
   readonly identifiantsFaux: string;
+  //ms comment : Text: "This address has not been confirmed yet: check your inbox, and the..."
   readonly courrielNonConfirme: string;
+  //ms comment : Text that changes with its values, such as "The password must be at least ... characters long."
   readonly motDePasseTropCourt: (n: number) => string;
+  //ms comment : Text: "An account already exists with this address. Sign in, or request a..."
   readonly compteExiste: string;
+  //ms comment : Text: "A confirmation email is on its way: open it, then come back to sign..."
   readonly confirmationPartie: string;
+  //ms comment : Text: "Too many emails were sent from SONAA in the last hour. Try again in..."
   readonly quotaCourriel: string;
+  //ms comment : Text: "Password"
   readonly motDePasse: string;
+  //ms comment : Text: "Create an account"
   readonly creerUnCompte: string;
+  //ms comment : Text: "Create my account"
   readonly creerMonCompte: string;
+  //ms comment : Text: "An email address and a password of at least 8 characters, that is..."
   readonly creerCompteUsage: string;
+  //ms comment : Text: "An account to play the sets, keep your listens, suggest tracks and..."
   readonly usageInscription: string;
+  //ms comment : Text: "or with your email"
   readonly ouAvecTonCourriel: string;
+  //ms comment : Text: "Account created, you are signed in."
   readonly compteCree: string;
+  //ms comment : Text: "No account yet?"
   readonly pasEncoreDeCompte: string;
+  //ms comment : Text: "Forgot your password?"
   readonly motDePasseOublie: string;
+  //ms comment : Text: "Get a sign-in link by email instead"
   readonly lienALaPlace: string;
+  //ms comment : Text: "Sign in with a password"
   readonly motDePasseALaPlace: string;
+  //ms comment : Text: "New password"
   readonly nouveauMotDePasse: string;
+  //ms comment : Text: "Save the password"
   readonly enregistrerMotDePasse: string;
+  //ms comment : Text: "Password saved. You are signed in."
   readonly motDePasseChange: string;
+  //ms comment : Text: "An email is on its way: open it to choose a new password."
   readonly lienReinitParti: string;
+  //ms comment : Text: "Sign in to listen to member tracks and the atlas. It is free, and it..."
   readonly usageEcoute: string;
   /* L'administration. */
+  //ms comment : Text: "Admin"
   readonly adminMenu: string;
+  //ms comment : Text: "Administration"
   readonly adminTitre: string;
+  //ms comment : Text: "This page is reserved to the site administration."
   readonly adminReserve: string;
+  //ms comment : Text: "Members"
   readonly adminMembres: string;
+  //ms comment : Text: "Tracks"
   readonly adminMixtapes: string;
+  //ms comment : Text: "Events"
   readonly adminSoirees: string;
+  //ms comment : Text: "Comments"
   readonly adminCommentaires: string;
+  //ms comment : Text: "Requested artists"
   readonly adminArtistes: string;
+  //ms comment : Text that changes with its values, such as "... account..."
   readonly adminComptes: (n: number) => string;
+  //ms comment : Text: "Joined"
   readonly adminInscritLe: string;
+  //ms comment : Text: "Last sign-in"
   readonly adminDerniereConnexion: string;
+  //ms comment : Text: "Sign-in"
   readonly adminMoyen: string;
+  //ms comment : Text: "Artist"
   readonly adminArtiste: string;
+  //ms comment : Text that changes with its values, such as "... track..., ... public"
   readonly adminNMixtapes: (n: number, publies: number) => string;
+  //ms comment : Text that changes with its values, such as "... event..."
   readonly adminNSoirees: (n: number) => string;
+  //ms comment : Text: "never"
   readonly adminJamais: string;
+  //ms comment : Text: "Every track, public or private, with who uploaded it."
   readonly adminToutesLesMixtapes: string;
+  //ms comment : Text: "No track uploaded yet."
   readonly adminAucuneMixtape: string;
+  //ms comment : Text: "uploaded by"
   readonly adminDeposePar: string;
+  //ms comment : Text that changes with its values, such as "Remove "..." for good? The audio file will be deleted."
   readonly adminConfirmerRetrait: (titre: string) => string;
+  //ms comment : Text: "Artist names searched on the site that no source knew. The nightly..."
   readonly adminDemandesIntro: string;
+  //ms comment : Text: "No pending request."
   readonly adminAucuneDemande: string;
+  //ms comment : Text: "Could not load."
   readonly adminLectureImpossible: string;
+  //ms comment : Text: "Your address is shown nowhere, not even to you: your public nickname..."
   readonly promesseDonnees: string;
   /* Etats du lecteur, cote moteur. */
+  //ms comment : Text: "was removed from YouTube"
   readonly erreurRetiree: string;
+  //ms comment : Text: "cannot be played outside YouTube"
   readonly erreurNonAutorisee: string;
+  //ms comment : Text: "has an invalid identifier"
   readonly erreurIdentifiant: string;
+  //ms comment : Text: "is unavailable"
   readonly erreurIllisible: string;
+  //ms comment : Text: "Skipping to the next one."
   readonly passageSuivant: string;
+  //ms comment : Text: "No track in this list can be played."
   readonly aucuneLisible: string;
+  //ms comment : Text: "This track has no video attached."
   readonly sansVideo: string;
+  //ms comment : Text: "The YouTube player is blocked by a browser extension."
   readonly lecteurBloque: string;
+  //ms comment : Text: "The YouTube player could not load."
   readonly lecteurIndisponible: string;
+  //ms comment : Text: "Google sign-in is not configured on this site yet. Use your email..."
   readonly googleNonConfiguree: string;
+  //ms comment : Text: "This sign-in link has expired or has already been used. That is..."
   readonly lienPerime: string;
+  //ms comment : Text: "Sign-in was refused before it completed. Nothing was saved. You can..."
   readonly connexionRefusee: string;
+  //ms comment : Text: "Sign-in did not complete. Nothing was saved. You can try again below."
   readonly connexionEchouee: string;
 
   /* ── Les sets DJ ── */
   /* TRACKS : les mixtapes et les morceaux (Mika, 26 decembre 2026, ADR-144). */
+  //ms comment : Text: "Shop"
   readonly laBoutique: string;
+  //ms comment : Text: "All"
   readonly tracksTout: string;
+  //ms comment : Text: "Originals"
   readonly tracksMorceaux: string;
+  //ms comment : Text: "Mixtapes"
   readonly tracksMixtapes: string;
+  //ms comment : Text: "Original"
   readonly natureMorceau: string;
+  //ms comment : Text: "Mixtape"
   readonly natureMixtape: string;
+  //ms comment : Text: "No originals yet. The first one could be yours."
   readonly tracksAucunMorceau: string;
+  //ms comment : Text: "See more"
   readonly voirPlusDeTracks: string;
+  //ms comment : Text: "Made with Sonaa Studio"
   readonly faitAvecStudio: string;
+  //ms comment : Text: "This track is private: only you can open this page."
   readonly sonPrive: string;
+  //ms comment : Text: "Make it public"
   readonly sonPriveGerer: string;
+  //ms comment : Text: "What is it?"
   readonly choisirNature: string;
+  //ms comment : Text: "Something you produced."
   readonly natureMorceauAide: string;
+  //ms comment : Text: "A set mixed from several tracks."
   readonly natureMixtapeAide: string;
+  //ms comment : Text: "Who can listen?"
   readonly quiPeutEcouter: string;
+  //ms comment : Text: "Everyone"
   readonly visibilitePublic: string;
+  //ms comment : Text: "It goes into Tracks right away."
   readonly visibilitePublicAide: string;
+  //ms comment : Text: "Only me"
   readonly visibilitePrive: string;
+  //ms comment : Text: "It stays in your profile. Publish it whenever you want."
   readonly visibilitePriveAide: string;
+  //ms comment : Text: "I have the right to publish this: it is mine, or its authors agreed."
   readonly droitsSurLeSon: string;
+  //ms comment : Text: "It is uploaded, and private. Publish it from here whenever you want."
   readonly sonDeposePrive: string;
+  //ms comment : Text: "Design a cover"
   readonly pochetteDessiner: string;
+  //ms comment : Texts of the helper that draws covers
   readonly pochetteAssistant: {
     readonly titre: string;
     readonly question: string;
@@ -1142,6 +2116,7 @@ interface Dictionnaire {
     readonly figures: Readonly<Record<string, string>>;
     readonly fonds: Readonly<Record<string, string>>;
   };
+  //ms comment : Texts of the page that links the app to an account
   readonly studioConnexion: {
     readonly titre: string;
     readonly question: (nom: string) => string;
@@ -1154,33 +2129,57 @@ interface Dictionnaire {
     readonly rate: string;
     readonly lienAbime: string;
   };
+  //ms comment : Text: "My profile"
   readonly monProfil: string;
   /* LE PROFIL ET LE MENU DU COMPTE, refaits le 18 octobre 2026. */
+  //ms comment : Text: "See my public page"
   readonly voirMaPagePublique: string;
+  //ms comment : Text: "It opens the calendar on the right nights, on all your devices. It is..."
   readonly villeAide: string;
+  //ms comment : Text: "Home city"
   readonly villeEtiquette: string;
+  //ms comment : Text that changes with its values, such as "Currently: ..."
   readonly villeActuellement: (ville: string) => string;
+  //ms comment : Text: "Remove my city"
   readonly retirerMaVille: string;
+  //ms comment : Text: "City removed from your profile."
   readonly villeRetiree: string;
+  //ms comment : Text: "Could not remove it."
   readonly effacementImpossible: string;
+  //ms comment : Text: "SONAA is for electronic music only. Pick at least one style from the..."
   readonly regleElectronique: string;
+  //ms comment : Text: "Pick at least one style from the atlas to upload."
   readonly styleRequis: string;
+  //ms comment : Text: "My tracks"
   readonly mesMixtapesMenu: string;
+  //ms comment : Text: "SONAA member"
   readonly membreSonaa: string;
+  //ms comment : Text: "Moderator"
   readonly moderateurBadge: string;
   /* LA PAGE D'UNE MIXTAPE, sociale depuis le 18 octobre 2026 :
      MixtapeSociale.tsx et GenerateurReel.tsx. */
+  //ms comment : Text: "Create an account to like and comment on tracks. It is free and takes..."
   readonly compteRequisMixtape: string;
   /* ═══ LES STATISTIQUES (27 octobre 2026) ═══ Voir Statistiques.tsx. */
+  //ms comment : Text: "Unknown"
   readonly statsInconnu: string;
+  //ms comment : Text: "Phone"
   readonly statsMobile: string;
+  //ms comment : Text: "Tablet"
   readonly statsTablette: string;
+  //ms comment : Text: "Computer"
   readonly statsOrdinateur: string;
+  //ms comment : Text: "Period"
   readonly statsPeriode: string;
+  //ms comment : Text: "1 year"
   readonly statsUnAn: string;
+  //ms comment : Text that changes with its values, such as "... days"
   readonly statsNJours: (n: number) => string;
+  //ms comment : Text: "vs the previous period"
   readonly statsVsAvant: string;
+  //ms comment : Text: "Nothing yet for this period."
   readonly statsRienEncore: string;
+  //ms comment : Name of each page, for the numbers of the site
   readonly pagesDuSite: {
     readonly accueil: string;
     readonly mixtape: string;
@@ -1197,604 +2196,1158 @@ interface Dictionnaire {
     readonly admin: string;
     readonly trackid: string;
   };
+  //ms comment : Text: "Direct"
   readonly statsDirect: string;
+  //ms comment : Text that changes with its values, such as "... - ..."
   readonly pageEtDetail: (page: string, detail: string) => string;
+  //ms comment : Text that changes with its values, such as "... ... on the site right now"
   readonly statsEnCeMoment: (n: number) => string;
+  //ms comment : Text: "Measured since October 27, 2026, with no cookie and no IP address..."
   readonly statsNoteSite: string;
+  //ms comment : Text: "Visitors"
   readonly statsVisiteurs: string;
+  //ms comment : Text: "Page views"
   readonly statsPagesVues: string;
+  //ms comment : Text: "Visits"
   readonly statsSessions: string;
+  //ms comment : Text: "Pages per visit"
   readonly statsPagesParSession: string;
+  //ms comment : Text: "Visitors per day"
   readonly statsVisiteursParJour: string;
+  //ms comment : Text: "visitors"
   readonly statsVisiteursMot: string;
+  //ms comment : Text that changes with its values, such as "... visitor..., ... page view..."
   readonly statsDetailJour: (visiteurs: number, vues: number) => string;
+  //ms comment : Text: "Most viewed pages"
   readonly statsPages: string;
+  //ms comment : Text: "Where visits come from"
   readonly statsSources: string;
+  //ms comment : Text: "Countries"
   readonly statsPays: string;
+  //ms comment : Text: "Cities"
   readonly statsVilles: string;
+  //ms comment : Text: "Devices"
   readonly statsAppareils: string;
+  //ms comment : Text: "Browser languages"
   readonly statsLangues: string;
+  //ms comment : Text: "Most played tracks (listeners)"
   readonly statsMixtapesEcoutees: string;
+  //ms comment : Text that changes with its values, such as "- ... min"
   readonly statsMinutesCourt: (m: number) => string;
+  //ms comment : Text: "Page views by hour (Montreal)"
   readonly statsHeures: string;
+  //ms comment : Text: "page views"
   readonly statsPagesVuesMot: string;
+  //ms comment : Text that changes with its values, such as "... page view..."
   readonly statsDetailHeure: (v: number) => string;
+  //ms comment : Text: "Plays of my tracks"
   readonly statsMesEcoutes: string;
+  //ms comment : Text: "Measured since October 27, 2026, with no cookie and no IP address..."
   readonly statsNoteArtiste: string;
+  //ms comment : Text: "Plays (since upload)"
   readonly statsEcoutesTotal: string;
+  //ms comment : Text: "Listeners"
   readonly statsAuditeurs: string;
+  //ms comment : Text: "Minutes listened"
   readonly statsMinutesEcoutees: string;
+  //ms comment : Text: "Average listening time"
   readonly statsDureeMoyenne: string;
+  //ms comment : Text: "Played to the end"
   readonly statsEcoutesCompletes: string;
+  //ms comment : Text: "Views of my pages"
   readonly statsVuesDeMesPages: string;
+  //ms comment : Text: "Comments"
   readonly statsCommentaires: string;
+  //ms comment : Text: "Listeners per day"
   readonly statsAuditeursParJour: string;
+  //ms comment : Text: "listeners"
   readonly statsAuditeursMot: string;
+  //ms comment : Text that changes with its values, such as "... listener..., ... min listened"
   readonly statsDetailEcoute: (auditeurs: number, minutes: number) => string;
+  //ms comment : Text: "Where listeners come from"
   readonly statsSourcesEcoute: string;
+  //ms comment : Text: "By track"
   readonly statsParMixtape: string;
+  //ms comment : Text: "Title"
   readonly statsMixtape: string;
+  //ms comment : Text: "Statistics"
   readonly adminStats: string;
+  //ms comment : Text: "Statistics"
   readonly ongletStats: string;
+  //ms comment : Text that changes with its values, such as "Lossless (...)"
   readonly formatSansPerte: (format: string) => string;
+  //ms comment : Text: "Length"
   readonly ficheDuree: string;
+  //ms comment : Text: "Uploaded"
   readonly ficheMiseEnLigne: string;
+  //ms comment : Text: "Plays"
   readonly ficheEcoutes: string;
+  //ms comment : Text: "Listeners"
   readonly ficheAuditeurs: string;
+  //ms comment : Text: "Minutes listened"
   readonly ficheMinutes: string;
+  //ms comment : Text: "Countries"
   readonly fichePays: string;
+  //ms comment : Text: "Uploaded file"
   readonly ficheFichier: string;
+  //ms comment : Text: "Streaming"
   readonly ficheEcoute: string;
+  //ms comment : Text: "AAC 192 kbps"
   readonly ficheAac: string;
+  //ms comment : Text: "Details"
   readonly ficheMixtape: string;
+  //ms comment : Text: "Tracklist"
   readonly tracklistTitre: string;
+  //ms comment : Text: "Tracklist (optional)"
   readonly tracklistFacultative: string;
+  //ms comment : Text: "0:00 Artist - Title 4:32 Artist - Title"
   readonly tracklistExemple: string;
+  //ms comment : Text: "One line per track. A time at the start of a line becomes a link to..."
   readonly tracklistAide: string;
   /* ═══ LES NEWS PAR MARQUE ═══ Voir MarquesNews.tsx. */
+  //ms comment : Text: "The feed"
   readonly newsVueFil: string;
+  //ms comment : Text: "Brands"
   readonly newsVueMarques: string;
+  //ms comment : Text: "My gear"
   readonly newsVueSuivis: string;
+  //ms comment : Text: "News views"
   readonly newsVues: string;
+  //ms comment : Text: "Brands"
   readonly marquesTitre: string;
+  //ms comment : Text: "Articles, videos and discussions from hardware makers, software..."
   readonly marquesLede: string;
+  //ms comment : Text: "Search a brand or a product"
   readonly chercherMarque: string;
+  //ms comment : Text: "Synths, drum machines and samplers"
   readonly groupeSynthes: string;
+  //ms comment : Text: "DJ gear"
   readonly groupeDj: string;
+  //ms comment : Text: "Software makers"
   readonly groupeLogiciels: string;
+  //ms comment : Text: "Plugins"
   readonly groupePlugins: string;
+  //ms comment : Text that changes with its values, such as "... product..."
   readonly nProduits: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... this month"
   readonly nCeMois: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... articles, videos and discussions"
   readonly nActus: (n: number) => string;
+  //ms comment : Text: "All brands"
   readonly toutesLesMarques: string;
+  //ms comment : Text: "Official site"
   readonly siteOfficiel: string;
+  //ms comment : Text that changes with its values, such as "See at ..."
   readonly voirChez: (boutique: string) => string;
+  //ms comment : Text: "The "See at" links are affiliate links: a purchase made through them..."
   readonly affiliationAvis: string;
   /** La phrase qu'Amazon exige, mot pour mot, a cote de ses liens. */
+  //ms comment : Text: "As an Amazon Associate, SONAA earns from qualifying purchases."
   readonly amazonAvis: string;
   /* Les textes du motif rythmique dessine par le Reel du jeudi (atlas/rythme/video.ts). */
+  //ms comment : Text: "BAR"
   readonly rythmeMesure: string;
+  //ms comment : List of texts, the first one is "DROP"
   readonly rythmeSections: readonly [string, string, string, string];
+  //ms comment : Text: "Following"
   readonly suiviMarque: string;
+  //ms comment : Text that changes with its values, such as "Follow ..."
   readonly suivreQuoi: (nom: string) => string;
+  //ms comment : Text that changes with its values, such as "Unfollow ..."
   readonly nePlusSuivre: (nom: string) => string;
+  //ms comment : Text: "Create an account to follow your brands and your gear: their news..."
   readonly compteRequisSuivi: string;
+  //ms comment : Text: "All"
   readonly genreTout: string;
+  //ms comment : Text: "Articles"
   readonly genreArticles: string;
+  //ms comment : Text: "Videos"
   readonly genreVideos: string;
+  //ms comment : Text: "Discussions"
   readonly genreDiscussions: string;
+  //ms comment : Text: "All"
   readonly toutesLesMachines: string;
+  //ms comment : Text: "See all"
   readonly voirTout: string;
+  //ms comment : Text: "Show more"
   readonly afficherPlus: string;
+  //ms comment : Text: "Nothing yet. We check twice a day."
   readonly aucuneActuMarque: string;
+  //ms comment : Text: "My gear"
   readonly mesMachinesTitre: string;
+  //ms comment : Text: "News from the brands and the products you follow, in one place."
   readonly mesMachinesLede: string;
+  //ms comment : Text: "You are not following anything yet. Open a brand and press "Follow"..."
   readonly aucunSuivi: string;
+  //ms comment : Text: "Browse brands"
   readonly parcourirLesMarques: string;
+  //ms comment : Text: "Watch on YouTube"
   readonly voirSurYoutube: string;
+  //ms comment : Text: "This brand is not in the list yet."
   readonly marqueIntrouvable: string;
+  //ms comment : Text: "Products"
   readonly lesMachines: string;
+  //ms comment : Text: "Products"
   readonly machinesTrouvees: string;
+  //ms comment : Text: "No brand or product by that name."
   readonly aucuneMarqueTrouvee: string;
+  //ms comment : Text: "Like"
   readonly jAime: string;
+  //ms comment : Text that changes with its values, such as "... like..."
   readonly nJaime: (n: number) => string;
+  //ms comment : Text: "Copy link"
   readonly copierLeLien: string;
+  //ms comment : Text: "Link copied"
   readonly lienCopie: string;
+  //ms comment : Text: "Share elsewhere..."
   readonly partagerAilleurs: string;
+  //ms comment : Text: "Make a reel (Instagram, TikTok)"
   readonly creerUnReel: string;
+  //ms comment : Text that changes with its values, such as "... comment..."
   readonly commentairesMixtape: (n: number) => string;
+  //ms comment : Text: "Write a comment..."
   readonly ecrireUnCommentaire: string;
+  //ms comment : Text that changes with its values, such as "At ... in the mix"
   readonly aCetInstant: (t: string) => string;
+  //ms comment : Text: "Play the track to comment on a precise moment."
   readonly commentaireAstuceInstant: string;
+  //ms comment : Text: "Post"
   readonly publierCommentaire: string;
+  //ms comment : Text: "No comments yet. Be the first."
   readonly aucunCommentaireMixtape: string;
+  //ms comment : Text: "Plays"
   readonly ecoutesMot: string;
+  //ms comment : Text: "Likes"
   readonly jAimeMot: string;
+  //ms comment : Text: "See profile"
   readonly voirLeProfil: string;
+  //ms comment : Text: "Listen next"
   readonly dAutresMixtapes: string;
+  //ms comment : Text: "Make a reel"
   readonly reelTitre: string;
+  //ms comment : Text: "A one minute vertical video with the cover, the title, the..."
   readonly reelAide: string;
+  //ms comment : Text that changes with its values, such as "The excerpt starts at ..."
   readonly reelDebut: (t: string) => string;
+  //ms comment : Text: "Background"
   readonly reelFond: string;
+  //ms comment : Text: "Blurred cover"
   readonly reelFondFlou: string;
+  //ms comment : Text: "Dark cover"
   readonly reelFondSombre: string;
+  //ms comment : Text: "Black"
   readonly reelFondNoir: string;
+  //ms comment : Text: "Make the video"
   readonly reelLancer: string;
+  //ms comment : Text that changes with its values, such as "Making... ... s of 60"
   readonly reelEnCours: (s: number) => string;
+  //ms comment : Text: "Your reel is ready."
   readonly reelPret: string;
+  //ms comment : Text: "Download the video"
   readonly reelTelecharger: string;
+  //ms comment : Text: "Share the video"
   readonly reelPartager: string;
+  //ms comment : Text: "Start again"
   readonly reelRecommencer: string;
+  //ms comment : Text: "This browser cannot make videos. Try an up to date Chrome or Safari."
   readonly reelImpossible: string;
+  //ms comment : Text: "Keep this tab in front while the video is being made."
   readonly reelGarderOuvert: string;
+  //ms comment : Text: "Listen on sonaa.ca"
   readonly ecouterSurSonaa: string;
+  //ms comment : Text: "Location"
   readonly lieuPublic: string;
+  //ms comment : Text: "Shown on your public page, for example "Montreal, Canada". Separate..."
   readonly lieuPublicAide: string;
+  //ms comment : Text: "Banner"
   readonly banniere: string;
+  //ms comment : Text: "The wide image at the top of your public page. A horizontal image, at..."
   readonly banniereAide: string;
+  //ms comment : Text: "My social links"
   readonly mesReseaux: string;
+  //ms comment : Text: "A full address, or just your handle: "maudite-machine" is enough for..."
   readonly mesReseauxAide: string;
+  //ms comment : Text: "Links saved."
   readonly reseauxEnregistres: string;
+  //ms comment : Text that changes with its values, such as "...: this is not a web address."
   readonly lienInvalide: (reseau: string) => string;
+  //ms comment : Text: "Montreal, Canada"
   readonly lieuExemple: string;
+  //ms comment : Text: "@handle"
   readonly identifiantExemple: string;
+  //ms comment : Text: "mysite.com"
   readonly siteExemple: string;
+  //ms comment : Text: "name-on-ra"
   readonly raExemple: string;
+  //ms comment : Text: "Track uploads are not enabled on this build of the site."
   readonly baseIndisponible: string;
+  //ms comment : Text: "Sign in to create your profile and upload a track."
   readonly connexionRequiseProfil: string;
+  //ms comment : Text: "My public identity"
   readonly identitePublique: string;
+  //ms comment : Text: "Change photo"
   readonly changerLaPhoto: string;
+  //ms comment : Text: "JPEG, PNG or WebP, 30 MB max. It is made lighter on upload."
   readonly photoLimite: string;
+  //ms comment : Text: "Artist name"
   readonly nomDArtiste: string;
+  //ms comment : Text: "The name shown under your tracks"
   readonly nomDArtistePlaceholder: string;
+  //ms comment : Text: "About you"
   readonly presentation: string;
+  //ms comment : Text: "Save"
   readonly enregistrer: string;
+  //ms comment : Text: "Create my profile"
   readonly creerMonProfil: string;
+  //ms comment : Text: "A track needs a name to sign it."
   readonly nomRequis: string;
+  //ms comment : Text: "Profile saved."
   readonly profilEnregistre: string;
+  //ms comment : Text: "Photo saved."
   readonly photoEnregistree: string;
+  //ms comment : Text: "Unnamed"
   readonly artisteSansNom: string;
+  //ms comment : Text: "Format refused. JPEG, PNG or WebP only."
   readonly formatImageRefuse: string;
+  //ms comment : Text that changes with its values, such as "Image is ...: the limit is 2 MB."
   readonly imageTropLourde: (taille: string) => string;
+  //ms comment : Text: "Upload a track"
   readonly deposerUneMixtape: string;
+  //ms comment : Text that changes with its values, such as "FLAC, WAV, MP3, M4A or OGG, ... max per file, about twelve hours of..."
   readonly limitesDepot: (max: string) => string;
+  //ms comment : Text: "Audio file"
   readonly fichierAudio: string;
+  //ms comment : Text: "Title"
   readonly titreDeLaMixtape: string;
+  //ms comment : Text that changes with its values, such as "Styles, to file it in the atlas (... max)"
   readonly genresDeLaMixtape: (n: number) => string;
+  //ms comment : Text: "Choose styles"
   readonly choisirLesStyles: string;
+  //ms comment : Text: "Change styles"
   readonly changerLesStyles: string;
+  //ms comment : Text: "Close"
   readonly fermerLesStyles: string;
+  //ms comment : Text: "Search a style..."
   readonly chercherUnStyle: string;
+  //ms comment : Text: "No style matches."
   readonly aucunStyleTrouve: string;
+  //ms comment : Text: "Artwork"
   readonly pochette: string;
+  //ms comment : Text: "Drag an image, or click"
   readonly deposerUnePochette: string;
+  //ms comment : Text: "Any size: it is recompressed here before upload."
   readonly pochetteAide: string;
+  //ms comment : Text: "Remove artwork"
   readonly retirerLaPochette: string;
+  //ms comment : Text that changes with its values, such as "Artwork ready: ... to ..."
   readonly pochetteCompressee: (avant: string, apres: string) => string;
+  //ms comment : Text: "Close image"
   readonly fermerLImage: string;
+  //ms comment : Text: "View the poster full size"
   readonly voirLAfficheEnGrand: string;
+  //ms comment : Text: "Map"
   readonly carteBouton: string;
+  //ms comment : Text: "See the events on a map"
   readonly carteVoirLaCarte: string;
+  //ms comment : Text: "Past"
   readonly passeesBouton: string;
+  //ms comment : Text: "Past days"
   readonly joursPassesGroupe: string;
+  //ms comment : Text: "Yesterday"
   readonly hierMenu: string;
+  //ms comment : Text: "See the events of the last two months"
   readonly passeesVoir: string;
+  //ms comment : Text: "over the last two months"
   readonly quandPassees: string;
+  //ms comment : Text that changes with its values, such as "Map of events in ..."
   readonly carteDesSoireesA: (ville: string) => string;
+  //ms comment : Text that changes with its values, such as "..., ... event..."
   readonly carteSalleEtNombre: (salle: string, n: number) => string;
+  //ms comment : Text that changes with its values, such as "... events without a known address are not on the map."
   readonly carteSansLieu: (n: number) => string;
+  //ms comment : Text: "A pulsing venue has something on tonight."
   readonly carteCeSoirBat: string;
+  //ms comment : Text: "Directions"
   readonly carteItineraire: string;
+  //ms comment : Text: "Zoom in"
   readonly carteZoomPlus: string;
+  //ms comment : Text: "Zoom out"
   readonly carteZoomMoins: string;
+  //ms comment : Text: "Ctrl and scroll to zoom the map"
   readonly carteAideMolette: string;
+  //ms comment : Text: "Pinch the trackpad, or and scroll, to zoom the map"
   readonly carteAideMac: string;
+  //ms comment : Text: "Use two fingers to move the map"
   readonly carteAideDoigts: string;
+  //ms comment : Text: "How to get there"
   readonly itineraireModes: string;
+  //ms comment : Text that changes with its values, such as "Walk"
   readonly itineraireMode: (mode: 'pied' | 'velo' | 'auto') => string;
+  //ms comment : Text: "You are here"
   readonly itineraireVous: string;
+  //ms comment : Text: "Your location is only used to draw the route. SONAA does not keep it."
   readonly itineraireConfidentialite: string;
+  //ms comment : Text: "Allow your location to see the way from where you are."
   readonly itineraireDemandePosition: string;
+  //ms comment : Text: "Without your location, the map only shows the venue. Allow it in your..."
   readonly itinerairePositionRefusee: string;
+  //ms comment : Text: "Finding the way..."
   readonly itineraireCalcul: string;
+  //ms comment : Text: "The route could not be found. Try again in a moment."
   readonly itineraireEchec: string;
+  //ms comment : Text: "This venue is not on the map yet. Try again in a few seconds."
   readonly itineraireSalleIntrouvable: string;
+  //ms comment : Text: "Step by step"
   readonly itineraireEtapes: string;
+  //ms comment : Text: "Back to the nights"
   readonly itineraireRetour: string;
+  //ms comment : Text: "Close directions"
   readonly itineraireFermer: string;
+  //ms comment : Text: "Promoted"
   readonly miseBadge: string;
+  //ms comment : Text: "Featured"
   readonly miseALAffiche: string;
+  //ms comment : Text: "Nights promoted by their organizers."
   readonly miseALAfficheNote: string;
+  //ms comment : Text: "Organizing this night? Promote it"
   readonly miseOffre: string;
+  //ms comment : Text: "Promote this night"
   readonly miseTitre: string;
+  //ms comment : Text that changes with its values, such as "At the top of the ... calendar, in the home banner and on the map..."
   readonly miseExplication: (ville: string, jusqua: string) => string;
+  //ms comment : Text that changes with its values, such as "... for ... day..."
   readonly misePrix: (prix: string, jours: number) => string;
+  //ms comment : Text: "Your name or your crew's"
   readonly miseNom: string;
+  //ms comment : Text: "Your email"
   readonly miseCourriel: string;
+  //ms comment : Text: "A note for us (optional)"
   readonly miseMessage: string;
+  //ms comment : Text that changes with its values, such as "Pay ..."
   readonly misePayer: (prix: string) => string;
+  //ms comment : Text: "Send the request"
   readonly miseEnvoyer: string;
+  //ms comment : Text: "One-time payment through Stripe, no subscription. The promotion ends..."
   readonly miseConditionsPaiement: string;
+  //ms comment : Text: "We will email you within 24 hours about payment. The promotion starts..."
   readonly miseConditionsDemande: string;
+  //ms comment : Text that changes with its values, such as "Request received. We will email you within 24 hours at ...."
   readonly miseRecue: (courriel: string) => string;
+  //ms comment : Text: "Sending..."
   readonly miseEnvoi: string;
+  //ms comment : Text: "Opening payment..."
   readonly miseVersPaiement: string;
+  //ms comment : Text: "The request could not be sent. Try again in a moment."
   readonly miseEchec: string;
+  //ms comment : Text: "This night is over: it can no longer be promoted."
   readonly miseTropTard: string;
+  //ms comment : Text: "Payment received. Your night is now at the top of the calendar. Thank..."
   readonly misePayee: string;
+  //ms comment : Text: "Stripe has not confirmed the payment yet. If you paid, the night will..."
   readonly miseAttente: string;
+  //ms comment : Text: "Promotions"
   readonly adminMises: string;
+  //ms comment : Text: "Refresh"
   readonly adminRefresh: string;
+  //ms comment : Text: "Fetch what is new"
   readonly refreshTitre: string;
+  //ms comment : Text: "The button starts a GitHub job: Discogs and Bandcamp releases and..."
   readonly refreshExplication: string;
+  //ms comment : Text: "What to refresh"
   readonly refreshQuoi: string;
+  //ms comment : Text that changes with its values, such as "Festivals (dates and new ones)"
   readonly refreshPartie: (p: 'labels' | 'artistes' | 'calendrier' | 'festivals' | 'lieux' | 'styles') => string;
+  //ms comment : Text that changes with its values, such as "This refresh will use about ... Claude tokens, roughly ... USD..."
   readonly refreshCout: (jetons: number, dollars: number) => string;
+  //ms comment : Text: "Accept"
   readonly refreshAccepter: string;
+  //ms comment : Text: "Cancel"
   readonly refreshAnnuler: string;
+  //ms comment : Text: "REFRESH"
   readonly refreshBouton: string;
+  //ms comment : Text: "Refresh running"
   readonly refreshEnCours: string;
+  //ms comment : Text: "Started. The run shows up here in a few seconds and takes 10 to 40..."
   readonly refreshLance: string;
+  //ms comment : Text that changes with its values, such as "Could not reach the refresh: ...."
   readonly refreshErreur: (raison: string) => string;
+  //ms comment : Text: "To review"
   readonly refreshAValider: string;
+  //ms comment : Text: "Merge the PR, then run npm run publier from the Mac."
   readonly refreshPublier: string;
+  //ms comment : Text: "Latest runs"
   readonly refreshPasses: string;
+  //ms comment : Text that changes with its values, such as "completed"
   readonly refreshStatut: (etat: string, issue: string | null) => string;
+  //ms comment : Text: "Log"
   readonly refreshJournal: string;
+  //ms comment : Text: "New finds"
   readonly adminNouveautes: string;
+  //ms comment : Text: "What the refresh suggests"
   readonly nouveautesTitre: string;
+  //ms comment : Text: "Festivals, clubs and spaces, styles found by the search and missing..."
   readonly nouveautesExplication: string;
+  //ms comment : Text: "No refresh PR open. Start a refresh from the Refresh tab."
   readonly nouveautesAucunePr: string;
+  //ms comment : Text: "PR"
   readonly nouveautesQuellePr: string;
+  //ms comment : Text: "This PR has no suggestion."
   readonly nouveautesRien: string;
+  //ms comment : Text that changes with its values, such as "...[c]} (...)"
   readonly nouveautesCategorie: (c: 'festival' | 'lieu' | 'style', n: number) => string;
+  //ms comment : Text: "Source"
   readonly nouveautesSource: string;
+  //ms comment : Text: "Keep"
   readonly nouveautesGarder: string;
+  //ms comment : Text: "Drop"
   readonly nouveautesEcarter: string;
+  //ms comment : Text: "Save my choices"
   readonly nouveautesEnregistrer: string;
+  //ms comment : Text that changes with its values, such as "Saved to the PR: ... suggestion... kept."
   readonly nouveautesEnregistre: (n: number) => string;
+  //ms comment : Text: "Thursday reel"
   readonly adminReel: string;
+  //ms comment : Text that changes with its values, such as "The reel for Thursday ..."
   readonly reelDuJeudi: (jeudi: string) => string;
+  //ms comment : Text that changes with its values, such as "This weekend's nights in ... (...), the week's news, the most played..."
   readonly reelChapeau: (ville: string, dates: string) => string;
+  //ms comment : Text that changes with its values, such as "... to ..."
   readonly reelDates: (du: string, au: string) => string;
+  //ms comment : Text: "Lineup"
   readonly reelOuverture: string;
+  //ms comment : Text: "Nights"
   readonly reelSoirees: string;
+  //ms comment : Text: "News"
   readonly reelNews: string;
+  //ms comment : Text: "Tracks"
   readonly reelMixtapes: string;
+  //ms comment : Text: "Label"
   readonly reelLabel: string;
+  //ms comment : Text: "Style:"
   readonly reelStyle: string;
+  //ms comment : Text: "Full calendar"
   readonly reelFin: string;
+  //ms comment : Text: "Nights, tracks and 257 styles"
   readonly reelFinSous: string;
+  //ms comment : Text: "Preparing the reel..."
   readonly reelChargement: string;
+  //ms comment : Text: "Nothing this week."
   readonly reelRien: string;
+  //ms comment : Text: "The style that plays"
   readonly reelChoixStyle: string;
+  //ms comment : Text that changes with its values, such as "... view... on SONAA"
   readonly reelPourquoi: (vues: number, mentions: number) => string;
+  //ms comment : Text: "Silent preview"
   readonly reelApercu: string;
+  //ms comment : Text: "Stop"
   readonly reelArreter: string;
+  //ms comment : Text that changes with its values, such as "Make the reel (... s)"
   readonly reelFabriquer: (secondes: number) => string;
+  //ms comment : Text that changes with its values, such as "Making it, ... s left"
   readonly reelFabrication: (secondes: number) => string;
+  //ms comment : Text: "Making it is silent: the music goes into the file, not the speakers."
   readonly reelSilence: string;
+  //ms comment : Text: "The video could not be made in this browser. Try Chrome."
   readonly reelEchec: string;
+  //ms comment : Text: "Grant turns a promotion on without online payment (Interac, trade..."
   readonly adminMisesExplication: string;
+  //ms comment : Text: "No request yet."
   readonly adminMisesAucune: string;
+  //ms comment : Text that changes with its values, such as "Awaiting payment"
   readonly adminMiseStatut: (statut: string) => string;
+  //ms comment : Text: "Grant"
   readonly adminMiseOffrir: string;
+  //ms comment : Text: "Remove"
   readonly adminMiseRetirer: string;
+  //ms comment : Text: "Check payment"
   readonly adminMiseVerifier: string;
+  //ms comment : Text: "Night"
   readonly adminMiseSoiree: string;
+  //ms comment : Text: "Organizer"
   readonly adminMiseOrganisateur: string;
+  //ms comment : Text: "Price"
   readonly adminMiseMontant: string;
+  //ms comment : Text: "Until"
   readonly adminMiseJusqua: string;
+  //ms comment : Text: "Requested"
   readonly adminMiseDemandee: string;
+  //ms comment : Text: "Status"
   readonly adminMiseEtat: string;
+  //ms comment : Text that changes with its values, such as "Remove the promotion of "..."?"
   readonly adminMiseConfirmerRetrait: (titre: string) => string;
+  //ms comment : Text that changes with its values, such as "At the roundabout, take exit ......"
   readonly etape: (type: string, sens: string | null, rue: string | null, sortie: number | null) => string;
+  //ms comment : Text: "Loading the map..."
   readonly carteChargement: string;
+  //ms comment : Text: "Don't miss"
   readonly calALaUne: string;
+  //ms comment : Text: "All the other nights"
   readonly calLesAutres: string;
+  //ms comment : Text: "Edit"
   readonly modifier: string;
+  //ms comment : Text: "Cancel"
   readonly annuler: string;
+  //ms comment : Text: "A title is required."
   readonly titreRequis: string;
+  //ms comment : Text: "Unsaved changes"
   readonly changementsNonEnregistres: string;
+  //ms comment : Text that changes with its values, such as "Remove ..."
   readonly retirerLeStyle: (nom: string) => string;
+  //ms comment : Text: "Artists"
   readonly lesArtistes: string;
   /* LA PAGE DES MIXTAPES N'AVAIT PAS DE CHAPEAU, la seule des cinq sections
      dans ce cas. Elle ouvrait sur un titre puis une grille de portraits, sans
      une phrase pour dire ce qu'on ecoute ici ni qui l'a depose. */
+  //ms comment : Text: "Originals and mixtapes by members, to be heard from start to finish..."
   readonly ledeMixtapes: string;
   /* ═══ LA COUCHE MARCHANDE ═══ Ouverte le 17 septembre 2026, phase 0 : les
      mots existent, la vente n'existe pas encore. Voir docs/adr/ADR-084. */
+  //ms comment : Text: "Tracks"
   readonly lesTracks: string;
   /* ═══ L'ACCUEIL ═══ La banniere en tete du calendrier. Voir HeroAccueil. */
+  //ms comment : Text: "Never miss a night"
   readonly heroTitre: string;
+  //ms comment : Text: "Every electronic night in your city, gathered daily from Resident..."
   readonly heroPhrase: string;
+  //ms comment : Text that changes with its values, such as "... nights tonight"
   readonly heroCeSoir: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Nothing this weekend"
   readonly heroWeekend: (n: number) => string;
+  //ms comment : Text: "Change city"
   readonly heroVilleAutre: string;
+  //ms comment : Text: "Choose your city"
   readonly heroChoisirVille: string;
   /* L'ACCUEIL, voir src/accueil/Accueil.tsx. */
+  //ms comment : Text: "Electronic music nights, styles, labels and news"
   readonly accueilOnglet: string;
+  //ms comment : Text that changes with its values, such as "Tonight in ..."
   readonly accueilCeSoirA: (ville: string) => string;
+  //ms comment : Text that changes with its values, such as "Explore the ... styles"
   readonly accueilExplorer: (n: number) => string;
+  //ms comment : Text: "styles"
   readonly accueilStylesMot: string;
+  //ms comment : Text: "labels"
   readonly accueilLabelsMot: string;
+  //ms comment : Text: "cities"
   readonly accueilVillesMot: string;
+  //ms comment : Text: "Where to tonight?"
   readonly accueilSoireesTitre: string;
+  //ms comment : Text that changes with its values, such as "The next nights in ...."
   readonly accueilSoireesSous: (ville: string) => string;
+  //ms comment : Text: "Choose your city to see what is on tonight."
   readonly accueilSoireesSansVille: string;
+  //ms comment : Text: "The whole calendar"
   readonly accueilToutLeCalendrier: string;
+  //ms comment : Text that changes with its values, such as "... styles, ... families"
   readonly accueilStylesTitre: (n: number, familles: number) => string;
+  //ms comment : Text: "Their history, their tracks, their labels, and a lesson on producing..."
   readonly accueilStylesSous: string;
+  //ms comment : Text: "All styles"
   readonly accueilOuvrirAtlas: string;
+  //ms comment : Text: "Fresh releases"
   readonly accueilLabelsTitre: string;
+  //ms comment : Text: "The latest releases from the atlas labels, gathered from Discogs."
   readonly accueilLabelsSous: string;
+  //ms comment : Text: "Machines, software, studios and the scene, gathered twice a day."
   readonly accueilNewsSous: string;
+  //ms comment : Text: "All the news"
   readonly accueilToutesLesNews: string;
+  //ms comment : Text: "Mixtapes and originals uploaded by artists, to play here in high..."
   readonly accueilMixtapesSous: string;
+  //ms comment : Text: "All tracks"
   readonly accueilToutesLesMixtapes: string;
+  //ms comment : Text that changes with its values, such as "Nights in ... cities"
   readonly accueilPorteVilles: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... styles and their history"
   readonly accueilPorteStyles: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... labels and their releases"
   readonly accueilPorteLabels: (n: string) => string;
+  //ms comment : Text: "Mixtapes and originals"
   readonly accueilPorteMixtapes: string;
   /** Les deux portes ajoutees le 14 novembre 2026 : tout le menu a l'accueil. */
+  //ms comment : Text: "News"
   readonly accueilPorteNewsNom: string;
+  //ms comment : Text: "Studio and scene news"
   readonly accueilPorteNews: string;
+  //ms comment : Text: "Atlas"
   readonly accueilPorteAtlasNom: string;
+  //ms comment : Text that changes with its values, such as "Clubs in ... cities"
   readonly accueilPorteAtlas: (n: number) => string;
+  //ms comment : Text: "Tracks"
   readonly accueilMixtapesTitre: string;
+  //ms comment : Text that changes with its values, such as "... style..."
   readonly accueilNStyles: (n: number) => string;
   /* L'ANNONCE DE SONAA STUDIO, voir src/accueil/AnnonceStudio.tsx. */
+  //ms comment : Text: "46 instruments and effects"
   readonly studioPorte: string;
+  //ms comment : Text: "Tell me when it's out"
   readonly studioPrevenir: string;
+  //ms comment : Text: "Sonaa Studio, tell me when it's out"
   readonly studioPrevenirSujet: string;
+  //ms comment : Text: "Download for Mac"
   readonly studioTelecharger: { readonly mac: string; readonly windows: string };
+  //ms comment : Text: "A free SONAA account is all you need to download Sonaa Studio. The..."
   readonly studioCompte: string;
+  //ms comment : Text that changes with its values, such as "Version ..., free. The first time it opens, Sonaa Studio connects to..."
   readonly studioVersion: (version: string) => string;
+  //ms comment : Text: "Open the downloaded file, then start Sonaa Studio: it connects to..."
   readonly studioApres: string;
+  //ms comment : Text: "Windows may say the publisher is unknown: click "More info", then..."
   readonly studioWindows: string;
+  //ms comment : Text: "Learn more"
   readonly studioSavoir: string;
+  //ms comment : Name and text of each picture of the app
   readonly studioEcrans: Record<
     'live' | 'track' | 'clips',
     { readonly nom: string; readonly detail: string; readonly image: string }
   >;
+  //ms comment : Text: "The nights coming up"
   readonly heroAffiches: string;
+  //ms comment : Text: "Tracks by SONAA artists, bought straight from the people who made..."
   readonly tracksChapeau: string;
+  //ms comment : Text: "Coming soon"
   readonly tracksBientot: string;
   /* LA PAGE QUE RENDENT #/tracks ET #/panier TANT QUE RIEN NE SE VEND.
      Voir src/config.ts et src/marchand/MarchandFerme.tsx. */
+  //ms comment : Text: "There is nothing to buy on SONAA yet. This address will stay the same..."
   readonly marchandFermeTexte: string;
+  //ms comment : Text: "What is coming"
   readonly marchandFermeQuoi: string;
+  //ms comment : Text: "See the nights"
   readonly marchandFermeRetour: string;
+  //ms comment : Text: "Sales open soon. Artists will upload their tracks, set their own..."
   readonly tracksBientotTexte: string;
+  //ms comment : Text: "Cart"
   readonly lePanier: string;
+  //ms comment : Text: "Your cart is empty."
   readonly panierVide: string;
+  //ms comment : Text: "Nothing is for sale on SONAA yet. Sales open soon."
   readonly panierVideAide: string;
+  //ms comment : Text: "Open the cart"
   readonly panierOuvrir: string;
+  //ms comment : Text: "Close the cart"
   readonly panierFermer: string;
+  //ms comment : Text: "Subtotal"
   readonly panierSousTotal: string;
+  //ms comment : Text that changes with its values, such as "... items"
   readonly panierNArticles: (n: number) => string;
+  //ms comment : Text: "More"
   readonly plusDeLiens: string;
+  //ms comment : Text: "Close the menu"
   readonly fermerLeMenu: string;
   /* Les trois pages legales. Leur structure existe, leur texte est chez
      l'avocat : chaque section porte son titre et la mention d'attente. */
+  //ms comment : Text: "Terms of use"
   readonly conditionsTitre: string;
+  //ms comment : Text: "What the service is"
   readonly conditionsObjet: string;
+  //ms comment : Text: "Your account"
   readonly conditionsCompte: string;
+  //ms comment : Text: "What you upload"
   readonly conditionsContenus: string;
+  //ms comment : Text: "Sales"
   readonly conditionsVente: string;
+  //ms comment : Text: "Liability"
   readonly conditionsResponsabilite: string;
+  //ms comment : Text: "Governing law"
   readonly conditionsDroit: string;
+  //ms comment : Text: "Privacy policy"
   readonly confidentialiteTitre: string;
+  //ms comment : Text: "What is collected"
   readonly confidentialiteCollecte: string;
+  //ms comment : Text: "If you choose a city in your profile or in the calendar list, SONAA's..."
   readonly confidentialiteCollecteCorps: string;
+  //ms comment : Text: "What it is used for"
   readonly confidentialiteUsage: string;
+  //ms comment : Text: "How long it is kept"
   readonly confidentialiteConservation: string;
+  //ms comment : Text: "Your rights"
   readonly confidentialiteDroits: string;
+  //ms comment : Text: "Contact us"
   readonly confidentialiteContact: string;
+  //ms comment : Text: "Legal notice"
   readonly mentionsTitre: string;
+  //ms comment : Text: "Publisher"
   readonly mentionsEditeur: string;
+  //ms comment : Text: "Hosting"
   readonly mentionsHebergement: string;
+  //ms comment : Text: "Contact"
   readonly mentionsContact: string;
+  //ms comment : Text: "Intellectual property"
   readonly mentionsPropriete: string;
   /** Les liens d'affiliation et la phrase qu'Amazon exige aussi sur le site. */
+  //ms comment : Text: "Affiliate links"
   readonly mentionsAffiliation: string;
+  //ms comment : Text: "The "See at" links in the courses and brand pages lead to partner..."
   readonly mentionsAffiliationCorps: string;
+  //ms comment : Text: "Cartography"
   readonly mentionsCartographie: string;
+  //ms comment : Text: "Interactive maps on SONAA are rendered with MapLibre GL using vector..."
   readonly mentionsCartographieCorps: string;
+  //ms comment : Text: "Legal text being drafted, to come from the lawyer."
   readonly juridiqueEnRedaction: string;
+  //ms comment : Text: "Index of all 257 genres"
   readonly piedIndex: string;
+  //ms comment : Text: "Public proposals"
   readonly piedPropositions: string;
+  //ms comment : Text: "GitHub"
   readonly piedCode: string;
   /** « 2 en ligne » : le nombre seul, la ville vient a cote. */
+  //ms comment : Text that changes with its values, such as "... online"
   readonly piedEnLigne: (n: number) => string;
   /** LES TITRES COURTS DU LEGAL, pour le pied seulement : les pages gardent
       leur titre complet, et le menu « Plus » du telephone aussi. */
+  //ms comment : Text: "Terms"
   readonly conditionsCourt: string;
+  //ms comment : Text: "Privacy"
   readonly confidentialiteCourt: string;
+  //ms comment : Text: "Legal"
   readonly mentionsCourt: string;
+  //ms comment : Text: "Add an event"
   readonly piedAjouterEvenement: string;
+  //ms comment : Text: "Upload a track"
   readonly piedDeposerMixtape: string;
+  //ms comment : Text that changes with its values, such as "... used of ...."
   readonly stockageUtilise: (u: string, max: string) => string;
+  //ms comment : Text that changes with its values, such as "... uploaded, no limit on this account."
   readonly stockageSansLimite: (u: string) => string;
+  //ms comment : Text that changes with its values, such as "See all ... artists"
   readonly voirTousLesArtistes: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... tracks"
   readonly nMixtapes: (n: number) => string;
+  //ms comment : Text: "Nobody has published a track yet."
   readonly aucunArtiste: string;
+  //ms comment : Text: "Tracks uploaded in this style"
   readonly mixtapesDeLaCommunaute: string;
+  //ms comment : Text: "See all their tracks"
   readonly voirLArtiste: string;
+  //ms comment : Text: "This artist has no public track."
   readonly artisteIntrouvable: string;
+  //ms comment : Text: "Back to artists"
   readonly retourAuxArtistes: string;
   /* « ATLAS » DEPUIS LE 11 OCTOBRE 2026, et non plus « Styles ». Mika :
      « faudrait renommer Style en Atlas finalement, c'est mieux ». Le nom
      seul change : les adresses /styles/ restent, elles sont indexees. */
+  //ms comment : Text: "Styles"
   readonly lesStyles: string;
+  //ms comment : Text: "Calendar"
   readonly leCalendrier: string;
+  //ms comment : Text: "Game"
   readonly leJeu: string;
+  //ms comment : Text: "Description, if you like"
   readonly descriptionFacultative: string;
+  //ms comment : Text: "Upload"
   readonly deposer: string;
+  //ms comment : Text: "Reading the waveform..."
   readonly etapeOnde: string;
+  //ms comment : Text: "Uploading..."
   readonly etapeEnvoi: string;
+  //ms comment : Text that changes with its values, such as "Uploading... ...%"
   readonly etapeEnvoiPourcent: (n: number) => string;
+  //ms comment : Text: "Saving..."
   readonly etapeLigne: string;
+  //ms comment : Text: "Format refused. MP3, M4A, AAC, OGG or WAV only."
   readonly formatAudioRefuse: string;
+  //ms comment : Text that changes with its values, such as "File is ...: the limit is .... Re-encode at 128 kbps, or split the..."
   readonly audioTropLourd: (taille: string, max: string) => string;
+  //ms comment : Text: "It is live in Tracks."
   readonly mixtapeDeposee: string;
+  //ms comment : Text that changes with its values, such as "... tracks uploaded"
   readonly mesMixtapes: (n: number) => string;
+  //ms comment : Text: "Nothing uploaded yet."
   readonly aucuneMixtapeDeposee: string;
+  //ms comment : Text: "No published mixtapes yet."
   readonly aucuneMixtapePubliee: string;
+  //ms comment : Text: "Unknown length"
   readonly dureeInconnue: string;
+  //ms comment : Text: "Public"
   readonly publie: string;
+  //ms comment : Text: "Private"
   readonly brouillon: string;
+  //ms comment : Text that changes with its values, such as "... plays"
   readonly nEcoutes: (n: number) => string;
+  //ms comment : Text: "Make public"
   readonly publier: string;
+  //ms comment : Text: "Make private"
   readonly depublier: string;
+  //ms comment : Text: "Delete"
   readonly supprimer: string;
+  //ms comment : Text that changes with its values, such as "Delete "..." and its file, permanently?"
   readonly confirmerSuppression: (titre: string) => string;
+  //ms comment : Text: "This track does not exist, or is no longer public."
   readonly mixtapeIntrouvable: string;
+  //ms comment : Text: "Back to Tracks"
   readonly retourAuxMixtapes: string;
+  //ms comment : Text: "The file could not be played."
   readonly mixtapeIllisible: string;
+  //ms comment : Text: "Seek in the track"
   readonly avancerDansLaMixtape: string;
   /** Unite de taille de fichier. « Mo » en francais, « MB » en anglais : le
       chiffre etait bon mais l'unite restait francaise dans l'interface
       anglaise, ce qui se lit comme une faute de frappe. */
+  //ms comment : Text: "MB"
   readonly uniteMo: string;
+  //ms comment : Text: "GB"
   readonly uniteGo: string;
+  //ms comment : Text: "Drop or click"
   readonly deposerOuCliquer: string;
+  //ms comment : Text: "Drag your track here, or click"
   readonly deposerLeFichier: string;
+  //ms comment : Text: "FLAC or WAV lossless, or MP3, M4A, OGG"
   readonly formatsAcceptes: string;
+  //ms comment : Text: "lossless"
   readonly sansPerte: string;
+  //ms comment : Text: "AIFF and ALAC play in neither Chrome nor Firefox: the track would be..."
   readonly aiffRefuse: string;
+  //ms comment : Text that changes with its values, such as "it is the free storage total that fills up: export to FLAC, lossless..."
   readonly sansPerteTropLourd: (
     taille: string,
     max: string,
     minutesWav: number,
     minutesFlac: number
   ) => string;
+  //ms comment : Text: "Atlas - Clubs, Venues & Festivals"
   readonly lesClubsEtFestivals: string;
+  //ms comment : Text: "Atlas"
   readonly clubsMenu: string;
+  //ms comment : Text: "Atlas of clubs, venues and festivals"
   readonly clubsEtFestivalsTitre: string;
+  //ms comment : Text that changes with its values, such as "... essential electronic music clubs and concert venues across..."
   readonly clubsEtFestivalsChapeau: (nClubs: number, nVilles: number, nFestivals: number, nPays: number) => string;
+  //ms comment : Text: "All"
   readonly clubsTout: string;
+  //ms comment : Text that changes with its values, such as "Clubs & music bars (...)"
   readonly clubsSeulement: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Festivals (...)"
   readonly festivalsSeulement: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Concert halls (...)"
   readonly sallesSeulement: (n: number) => string;
+  //ms comment : Text: "Interactive world map - Clubs, music bars & festivals"
   readonly clubsCarteMondiale: string;
+  //ms comment : Text: "World"
   readonly clubsCarteVueMonde: string;
+  //ms comment : Text: "N. America & Europe"
   readonly clubsZoneAtlantique: string;
+  //ms comment : Text: "North America"
   readonly clubsZoneAmerique: string;
+  //ms comment : Text: "Europe"
   readonly clubsZoneEurope: string;
+  //ms comment : Text: "All countries"
   readonly clubsTousLesPays: string;
+  //ms comment : Text: "All cities"
   readonly clubsToutesLesVilles: string;
+  //ms comment : Text: "Search a club, music bar, festival, venue, city..."
   readonly clubsChercherLieu: string;
+  //ms comment : Text: "Best clubs and music bars by city"
   readonly clubsSectionTitre: string;
+  //ms comment : Text that changes with its values, such as "Curated electronic music clubs, afterhours and music bars across..."
   readonly clubsSectionSousTitre: (nVilles: number) => string;
+  //ms comment : Text: "Best festivals by country (1,000+ capacity)"
   readonly festivalsSectionTitre: string;
+  //ms comment : Text that changes with its values, such as "Major electronic music festivals with a capacity of 1,000+ attendees..."
   readonly festivalsSectionSousTitre: (nPays: number) => string;
+  //ms comment : Text: "Concert halls by city"
   readonly sallesSectionTitre: string;
+  //ms comment : Text: "Concert and performance halls that also host electronic nights, with..."
   readonly sallesSectionSousTitre: string;
+  //ms comment : Text: "Club - Music bar"
   readonly lieuTypeClub: string;
+  //ms comment : Text: "Concert hall"
   readonly lieuTypeSalle: string;
+  //ms comment : Text: "Festival"
   readonly lieuTypeFestival: string;
+  //ms comment : Text that changes with its values, such as "... capacity"
   readonly lieuCapacite: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Since ..."
   readonly lieuDepuis: (annee: number) => string;
   /** Dates de la prochaine edition annoncee, jours ISO AAAA-MM-JJ. */
+  //ms comment : Text that changes with its values, such as "Next edition: ..."
   readonly lieuProchaineEdition: (debut: string, fin: string) => string;
+  //ms comment : Text: "Official website"
   readonly lieuSiteOfficiel: string;
   /** Salle trouvee sur les cartes (fiche legere) : sa phrase et son lien. */
+  //ms comment : Text that changes with its values, such as "Nightclub or venue spotted on the maps...` : ''}. Listing in..."
   readonly lieuDecouvertDesc: (adresse: string | null) => string;
+  //ms comment : Text: "Spotted on the maps"
   readonly lieuDecouvertBadge: string;
+  //ms comment : Text: "View on Google Maps"
   readonly lieuVoirGoogleMaps: string;
+  //ms comment : Text: "View on OpenStreetMap"
   readonly lieuVoirOpenStreetMap: string;
   /** Le compte Instagram du lieu, a cote de son site. */
+  //ms comment : Text: "Instagram"
   readonly lieuInstagram: string;
+  //ms comment : Text that changes with its values, such as "Nights in ..."
   readonly lieuVoirCalendrierVille: (ville: string) => string;
+  //ms comment : Text: "Show on map"
   readonly lieuCentrerCarte: string;
   /** La carte en plein ecran au telephone, et le retour. */
+  //ms comment : Text: "Full screen"
   readonly lieuAgrandirCarte: string;
+  //ms comment : Text: "Close map"
   readonly lieuReduireCarte: string;
+  //ms comment : Text: "No club, music bar, venue or festival matches these filters."
   readonly lieuAucunResultat: string;
+  //ms comment : Text: "Reset filters"
   readonly lieuReinitialiserFiltres: string;
+  //ms comment : Text that changes with its values, such as "... club... & music bar..."
   readonly lieuNClubs: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... club... & bar..."
   readonly lieuNClubsSeuls: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... concert hall..."
   readonly lieuNSallesSeules: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "Rental venues & concert halls (...)"
   readonly lieuSallesSecondairesTitre: (n: number) => string;
+  //ms comment : Text: "Halls"
   readonly lieuSallesSecondairesBadge: string;
+  //ms comment : Text: "Under 500 capacity"
   readonly lieuSalleTaillePetite: string;
+  //ms comment : Text: "500 to 1,999 capacity"
   readonly lieuSalleTailleMoyenne: string;
+  //ms comment : Text: "2,000+ capacity"
   readonly lieuSalleTailleGrande: string;
   /* Espaces a louer pour des soirees electroniques (28 novembre 2026). */
+  //ms comment : Text that changes with its values, such as "Venues for hire (...)"
   readonly espacesSeulement: (n: number) => string;
+  //ms comment : Text: "Venues for hire for parties, by city"
   readonly espacesSectionTitre: string;
+  //ms comment : Text: "Lofts, warehouses, galleries and art centres rented for a night..."
   readonly espacesSectionSousTitre: string;
+  //ms comment : Text: "For hire"
   readonly espacesBadge: string;
+  //ms comment : Text: "Venue for hire"
   readonly lieuTypeEspace: string;
+  //ms comment : Text that changes with its values, such as "... venue... for hire"
   readonly lieuNEspaces: (n: number) => string;
+  //ms comment : Text: "Capacity not published"
   readonly lieuCapaciteNonPubliee: string;
+  //ms comment : Text: "Verified source"
   readonly lieuSourceVerifiee: string;
+  //ms comment : Name of each kind of space for rent
   readonly lieuGenresEspace: Readonly<Record<string, string>>;
+  //ms comment : Text: "Upcoming nights"
   readonly lieuProchainesSoirees: string;
+  //ms comment : Text that changes with its values, such as "... upcoming night..."
   readonly lieuNSoireesAVenir: (n: number) => string;
+  //ms comment : Text: "Loading upcoming nights..."
   readonly lieuChargementSoirees: string;
+  //ms comment : Text: "No upcoming night listed at this venue right now."
   readonly lieuAucuneSoireeAnnoncee: string;
+  //ms comment : Text that changes with its values, such as "See all ... nights in calendar"
   readonly lieuVoirToutesSoireesLieu: (n: number) => string;
+  //ms comment : Text that changes with its values, such as "... festival..."
   readonly lieuNFestivals: (n: number) => string;
+  //ms comment : Text: "Search this area"
   readonly lieuChercherDansZone: string;
+  //ms comment : Text: "Visible area - Show all"
   readonly lieuZoneVisibleActive: string;
+  //ms comment : Text: "Ranked by attendance"
   readonly lieuClassementFrequentation: string;
+  //ms comment : Text that changes with its values, such as "Show ... more ranked venues (#... to #...)"
   readonly lieuVoirToutClassement: (nAutres: number, debut: number, fin: number) => string;
+  //ms comment : Text: "Collapse to top 5"
   readonly lieuReduireTop5: string;
+  //ms comment : Text: "Open menu"
   readonly menuHamburgerOuvrir: string;
+  //ms comment : Text: "Close menu"
   readonly menuHamburgerFermer: string;
+  //ms comment : Text: "Account & tools"
   readonly menuSectionEspace: string;
+  //ms comment : Text: "Legal information"
   readonly menuSectionLegal: string;
   /* Les encarts et la page « Annoncez sur SONAA » (ADR-128). */
+  //ms comment : Text that changes with its values, such as "Ad - ..."
   readonly encartMention: (annonceur: string) => string;
+  //ms comment : Text: "Ad space available"
   readonly encartLibreMention: string;
+  //ms comment : Text: "Your shop, label or party here, in front of the people who produce..."
   readonly encartLibreTexte: string;
+  //ms comment : Text: "Advertise on SONAA"
   readonly encartLibreLien: string;
+  //ms comment : Texts of the tickets
   readonly bil: DictBillets;
+  //ms comment : Text: "Advertise on SONAA"
   readonly annoncerTitre: string;
+  //ms comment : Text: "A monthly ad placed where the page already talks about what you sell..."
   readonly annoncerLede: string;
+  //ms comment : Text: "Who reads SONAA"
   readonly annoncerPublicTitre: string;
+  //ms comment : Text: "Producers, DJs and people who go out. They come to learn how to..."
   readonly annoncerPublicCorps: string;
+  //ms comment : Text: "The last 30 days"
   readonly annoncerChiffresTitre: string;
+  //ms comment : Text: "visitors"
   readonly annoncerVisiteurs: string;
+  //ms comment : Text: "page views"
   readonly annoncerVues: string;
+  //ms comment : Text: "in Canada"
   readonly annoncerCanada: string;
+  //ms comment : Text: "on phones"
   readonly annoncerMobile: string;
+  //ms comment : Text: "Measured by SONAA itself, without cookies. A visitor counts once per..."
   readonly annoncerChiffresNote: string;
+  //ms comment : Text: "Placements"
   readonly annoncerEmplacementsTitre: string;
+  //ms comment : Name of each place for an advertisement
   readonly annoncerEmplacementNom: Record<'accueil' | 'cours' | 'marque' | 'calendrier', string>;
+  //ms comment : Text about each place for an advertisement
   readonly annoncerEmplacementCorps: Record<'accueil' | 'cours' | 'marque' | 'calendrier', string>;
+  //ms comment : Text: "Format"
   readonly annoncerFormatTitre: string;
+  //ms comment : Text: "One 1200 x 400 px image (JPG, PNG or WebP, under 300 KB), a link, and..."
   readonly annoncerFormatCorps: string;
+  //ms comment : Text: "No tracking"
   readonly annoncerPisteTitre: string;
+  //ms comment : Text: "Targeting comes from the page, never from the visitor. No cookies, no..."
   readonly annoncerPisteCorps: string;
+  //ms comment : Text: "Reporting"
   readonly annoncerRapportTitre: string;
+  //ms comment : Text: "Every month, your ad's impressions and clicks, per placement. Your..."
   readonly annoncerRapportCorps: string;
+  //ms comment : Text: "Pricing"
   readonly annoncerTarifTitre: string;
+  //ms comment : Text: "A flat monthly rate per placement, with no commitment beyond the..."
   readonly annoncerTarifCorps: string;
+  //ms comment : Text: "Write to us"
   readonly annoncerFormTitre: string;
+  //ms comment : Text: "Your name"
   readonly annoncerNom: string;
+  //ms comment : Text: "Company"
   readonly annoncerEntreprise: string;
+  //ms comment : Text: "Email"
   readonly annoncerCourriel: string;
+  //ms comment : Text: "Your message: placements, period, what you want to promote"
   readonly annoncerMessage: string;
+  //ms comment : Text: "Send"
   readonly annoncerEnvoyer: string;
+  //ms comment : Text: "Sending..."
   readonly annoncerEnvoi: string;
+  //ms comment : Text: "Thank you, your message arrived. We will reply by email."
   readonly annoncerEnvoye: string;
+  //ms comment : Text: "Sending failed. Try again in a moment."
   readonly annoncerErreur: string;
+  //ms comment : Text: "Ads"
   readonly adminAnnonces: string;
+  //ms comment : Text: "Ads, last 30 days"
   readonly adminEncartsTitre: string;
+  //ms comment : Text: "No impressions measured yet."
   readonly adminEncartsVide: string;
+  //ms comment : List of texts, the first one is "Ad"
   readonly adminEncartsColonnes: readonly [string, string, string, string, string];
+  //ms comment : Text that changes with its values, such as "Advertiser requests (...)"
   readonly adminDemandesTitre: (n: number) => string;
+  //ms comment : Text: "No requests yet."
   readonly adminDemandesVide: string;
+  //ms comment : Text: "Search"
   readonly menuRechercher: string;
 }
 
 /* Une plage de jours en toutes lettres : « 5 au 8 mars 2027 », « March 5 to 8, 2027 ».
    Les jours sont des chaines ISO AAAA-MM-JJ, lues a midi UTC pour ne pas
    glisser d'un jour selon le fuseau. */
+//ms comment : Writes the days of a festival
 function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): string {
+  //ms comment : Turns a day into a date
   const jour = (iso: string): Date => new Date(`${iso}T12:00:00Z`);
   const a = jour(debut);
   const b = jour(fin);
@@ -1813,6 +3366,7 @@ function plageDeJours(debut: string, fin: string, locale: 'fr-CA' | 'en-CA'): st
   return fr ? `${gauche} au ${complet.format(b)}` : `${gauche} to ${complet.format(b)}`;
 }
 
+//ms comment : The French texts
 const FR: Dictionnaire = {
   demos: DEMOS_FR,
   studioPage: STUDIO_PAGE_FR,
@@ -3557,6 +5111,7 @@ const FR: Dictionnaire = {
   menuRechercher: 'Rechercher'
 };
 
+//ms comment : The English texts
 const EN: Dictionnaire = {
   demos: DEMOS_EN,
   studioPage: STUDIO_PAGE_EN,
@@ -5298,6 +6853,7 @@ const EN: Dictionnaire = {
   menuRechercher: 'Search'
 };
 
+//ms comment : The texts in the language of the site
 export const t: Dictionnaire = langue === 'en' ? EN : FR;
 
 /* L'attribut de langue du document suit, sinon les lecteurs d'ecran

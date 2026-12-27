@@ -12,6 +12,7 @@
    Chaque entree : [identifiant RA, nom de la ville, code pays a deux
    lettres]. */
 
+//ms comment : Every zone of the calendar: number, name and country
 export const ZONES: readonly (readonly [number, string, string])[] = [
   [1,"Sydney","AU"],
   [2,"Melbourne","AU"],

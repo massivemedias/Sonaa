@@ -34,16 +34,23 @@ import { FormulaireSoiree } from './FormulaireSoiree.tsx';
 import { t } from '../langue/langue.ts';
 import './ajouter-soiree.css';
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : City
   readonly ville: Ville;
+  //ms comment : Called when the window closes
   readonly onFermer: () => void;
+  //ms comment : Called when a party has been added
   readonly onAjoutee: (s: SoireeManuelle) => void;
 }
 
+//ms comment : The window to add an event
 export function AjouterSoiree({ ville, onFermer, onAjoutee }: Props) {
   const { session, chargement } = useSession();
 
+  //ms comment : Closes with the Escape key
   useEffect(() => {
+    //ms comment : Reacts to a key of the keyboard
     const surTouche = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') onFermer();
     };

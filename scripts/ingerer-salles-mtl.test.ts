@@ -10,6 +10,7 @@ import {
   SALLES_SQUARESPACE,
 } from './ingerer-salles-mtl.ts';
 
+//ms comment : Checks how the programs of the Montreal venues are read
 describe('ingerer-salles-mtl', () => {
   it('nettoie les balises style/script et decode les entites HTML', () => {
     const html = '<style>.x { color: red; }</style><p>SOAME &amp; Friends<br/>Techno Night</p>';

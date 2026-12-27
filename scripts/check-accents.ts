@@ -39,6 +39,7 @@ import { join } from 'node:path';
 /* Des mots qui, en francais, ne s'ecrivent jamais sans leur accent. La liste
    est volontairement courte : on n'y met que ce qu'on a vu se tromper, ou ce
    qui reviendra. Elle grandira par constat, pas par prevoyance. */
+//ms comment : French words that are never written without their accent
 const FAUTES = [
   'deduit', 'deduite', 'deduits', 'deduites',
   'soiree', 'soirees',
@@ -90,13 +91,16 @@ const FAUTES = [
 
 /* Pas de \b : il ne connait que l'ASCII, et coupait « vôtres » apres le ô pour
    y lire « tres ». */
+//ms comment : Looks for these words
 const MOTIF = new RegExp(`(?<![\\p{L}\\p{N}_])(${FAUTES.join('|')})(?![\\p{L}\\p{N}_])`, 'giu');
 
 /* L'anglais n'a pas d'accents a rendre. Ces mots-outils ne se rencontrent
    pas dans une phrase francaise, et leur presence suffit a classer le
    fragment. */
+//ms comment : Little English words: a text that has them is English and is skipped
 const ANGLAIS = /\b(the|your|you|and|with|from|this|that|for|are|was|will|about|back|see|all|latest|max|upload|ready|artwork|no|not|has|have|its|it|only|when|where|which|our|their|they|them|to file|of)\b/i;
 
+//ms comment : Blanks the comments and keeps the line numbers right
 function sansCommentaires(src: string): string {
   /* On remplace par des espaces de meme longueur : les numeros de ligne
      restent justes, ce qui est tout l'interet d'un message d'erreur. */
@@ -119,11 +123,15 @@ function sansCommentaires(src: string): string {
   return s;
 }
 
+//ms comment : One piece of text found in a file
 interface Fragment {
+  //ms comment : Where it is in the file
   readonly position: number;
+  //ms comment : Text
   readonly texte: string;
 }
 
+//ms comment : Every text of a file: strings and JSX
 function fragments(src: string): Fragment[] {
   const sortie: Fragment[] = [];
   /* Les chaines litterales, les trois formes. */
@@ -156,6 +164,7 @@ function fragments(src: string): Fragment[] {
   return sortie;
 }
 
+//ms comment : Whether a string is really a text to read
 function estDuTexte(t: string): boolean {
   /* L'interieur des interpolations est du code : on l'ote avant de juger. */
   const nu = t.replace(/\$\{[^}]*\}/g, ' ').trim();
@@ -198,6 +207,7 @@ function estDuTexte(t: string): boolean {
    phrases vont dans la console pour moi pendant que je mesure, pas dans la
    page pour quelqu'un. Les y soumettre revenait a exiger des accents dans
    des commentaires, ce que ce depot a decide de ne pas faire. */
+//ms comment : The files that can put text on a page
 function fichiers(racine: string): string[] {
   const sortie: string[] = [];
   for (const nom of readdirSync(racine)) {
@@ -218,7 +228,9 @@ function fichiers(racine: string): string[] {
   return sortie;
 }
 
+//ms comment : Errors found
 const plaintes: string[] = [];
+//ms comment : Number of texts read
 let lus = 0;
 
 for (const chemin of fichiers('src')) {

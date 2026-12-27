@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { photoDeMachine, tempoDuCours } from './cours.ts';
 
+//ms comment : Checks how the tempo of a lesson is read
 describe('tempoDuCours', () => {
   it('lit une plage, ou un tempo seul', () => {
     expect(tempoDuCours('Le suomisaundi tourne entre 140 et 150 BPM, mais...')).toEqual([140, 150]);

@@ -3,9 +3,11 @@ import { lienDuBillet } from './billetterie.ts';
 import { matriceQR } from './qr.ts';
 import { corrigerBloc, decoderMatrice, lireQR, type ImageBrute } from './qr-lecture.ts';
 
+//ms comment : A link for the tests
 const LIEN = lienDuBillet('0f3a9c51e7b2d4086a1c5e93');
 
 /* Generateur pseudo aleatoire reproductible. */
+//ms comment : Makes numbers that look random but are always the same
 function hasard(graine: number): () => number {
   let s = graine >>> 0;
   return () => {
@@ -14,10 +16,12 @@ function hasard(graine: number): () => number {
   };
 }
 
+//ms comment : A point
 type P = [number, number];
 
 /* Homographie de quatre points vers quatre points (meme methode que le
    lecteur, ecrite a part pour ne pas tester le code par lui-meme). */
+//ms comment : Moves four points onto four others
 function projection(src: readonly P[], dst: readonly P[]): (u: number, v: number) => P {
   const a: number[][] = [];
   src.forEach(([u, v], i) => {
@@ -41,23 +45,36 @@ function projection(src: readonly P[], dst: readonly P[]): (u: number, v: number
   };
 }
 
+//ms comment : How the image is drawn
 interface Rendu {
+  //ms comment : Width
   w: number;
+  //ms comment : Height
   h: number;
+  //ms comment : Corners of the code
   coins: [P, P, P, P]; /* haut gauche, haut droit, bas droit, bas gauche du code, marge comprise */
+  //ms comment : Amount of noise
   bruit?: number;
+  //ms comment : How uneven the light is
   eclairage?: number;
+  //ms comment : True to swap black and white
   negatif?: boolean;
+  //ms comment : True to flip it
   miroir?: boolean;
+  //ms comment : Number that starts the random draw
   graine?: number;
   /* Les niveaux du blanc et du noir de l'ecran, et du fond hors de l'ecran. */
+  //ms comment : Level of the white
   clair?: number;
+  //ms comment : Level of the black
   fonce?: number;
+  //ms comment : Level around the screen
   fond?: number;
 }
 
 /* Dessine la grille dans une image RGBA, avec sur-echantillonnage, bruit et
    eclairage inegal, comme une photo d'ecran prise a la porte. */
+//ms comment : Draws the code like a bad photo
 function rendre(m: boolean[][], r: Rendu): ImageBrute {
   const n = m.length + 8;
   const versCode = projection(r.coins, [[0, 0], [n, 0], [n, n], [0, n]]);
@@ -93,9 +110,11 @@ function rendre(m: boolean[][], r: Rendu): ImageBrute {
   return { data, width: r.w, height: r.h };
 }
 
+//ms comment : Corners of a turned square
 function carre(cx: number, cy: number, cote: number, angle: number): [P, P, P, P] {
   const c = Math.cos(angle);
   const s = Math.sin(angle);
+  //ms comment : One corner
   const pt = (dx: number, dy: number): P => [cx + dx * c - dy * s, cy + dx * s + dy * c];
   const d = cote / 2;
   return [pt(-d, -d), pt(d, -d), pt(d, d), pt(-d, d)];

@@ -41,14 +41,17 @@ import { join } from 'node:path';
    d'ecriture, pas de developpement, et ce n'est pas a une machine de le
    faire. La liste est nominative pour que l'ajout d'une exemption soit un
    geste visible dans un diff. */
+//ms comment : Pages written by the author, left out of the check
 const PAGES_DAUTEUR = new Set(['AProposPage.tsx', 'CreditsPage.tsx']);
 
 /* Un accent, ou un mot outil francais entoure de limites de mot. Les deux
    ensemble : « Techno » n'a pas d'accent et n'est pas un mot outil, donc un
    nom de genre ne declenche rien. */
+//ms comment : Finds a French text: an accent or a small French word
 const FRANCAIS =
   /[àâäéèêëîïôöùûüçœÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒ]|\b(le|la|les|des|une|un|dans|pour|avec|sur|par|qui|que|quoi|vos|votre|ce|cette|aucun|aucune|tout|tous|sont|est|pas|ne|plus|puis|donc|ici|vers)\b/i;
 
+//ms comment : Attributes that people read or hear
 const ATTRIBUTS_LUS = /(?:aria-label|placeholder|title|alt)="([^"]{4,})"/g;
 /* DEUX BORDS, PAS UN SEUL. Un texte JSX ne s'arrete pas toujours a une
    balise : il s'arrete aussi a une accolade, quand une expression le coupe.
@@ -61,11 +64,13 @@ const ATTRIBUTS_LUS = /(?:aria-label|placeholder|title|alt)="([^"]{4,})"/g;
    passe ce controle pendant un jour parce que la phrase commencait sur sa
    propre ligne, apres un `<>` : le blanc entre le bord et le texte etait un
    retour a la ligne, et la premiere version n'acceptait que des espaces. */
+//ms comment : Finds a text written directly in the page code
 const TEXTE_JSX = /[>}]\s*([^<>{}\n]{4,}?)\s*[<{]/g;
 
 /** Les commentaires deviennent des espaces : les positions restent justes,
     donc les numeros de ligne aussi. Un commentaire francais n'est pas un
     defaut, c'est la convention de ce depot. */
+//ms comment : Blanks the comments and keeps the line numbers right
 function sansCommentaires(source: string): string {
   /* LES SAUTS DE LIGNE SURVIVENT AU NETTOYAGE, ET C'EST TOUT LE POINT.
      La premiere version remplacait un bloc par ' '.repeat(longueur) : un
@@ -78,6 +83,7 @@ function sansCommentaires(source: string): string {
     .replace(/^([ \t]*)\/\/.*$/gm, (ligne, creux: string) => creux + ' '.repeat(ligne.length - creux.length));
 }
 
+//ms comment : Every file of a folder
 function fichiers(racine: string): string[] {
   const out: string[] = [];
   for (const nom of readdirSync(racine)) {
@@ -88,13 +94,19 @@ function fichiers(racine: string): string[] {
   return out;
 }
 
+//ms comment : One French text found outside the dictionary
 interface Trouvaille {
+  //ms comment : File
   readonly fichier: string;
+  //ms comment : Line number
   readonly ligne: number;
+  //ms comment : Text
   readonly texte: string;
 }
 
+//ms comment : Texts found
 const trouves: Trouvaille[] = [];
+//ms comment : Files read
 let relus = 0;
 
 for (const chemin of fichiers('src')) {

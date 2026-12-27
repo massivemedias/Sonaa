@@ -19,12 +19,15 @@ import { supabase } from './supabase.ts';
 import type { Ville } from './ville-active.ts';
 import { estSansFuseau, heureAuMur } from './fenetre-agenda.ts';
 
+//ms comment : Also given from here, for the files that already use it
 export type { Ville } from './ville-active.ts';
 
+//ms comment : Where the city is kept in the browser
 const CLE_SESSION = 'sonaa.calendar.city';
 
 /** Toutes les villes actives, triees par population : c'est aussi l'ordre
     d'interet quand on affiche la liste sans recherche. */
+//ms comment : Reads the cities, the biggest first
 export async function toutesLesVilles(): Promise<Ville[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
@@ -38,6 +41,7 @@ export async function toutesLesVilles(): Promise<Ville[]> {
 
 /* ── Le choix de session, local a cette machine ───────────────────────────── */
 
+//ms comment : City kept in the browser
 export function villeDeSession(): string | null {
   try {
     return localStorage.getItem(CLE_SESSION);
@@ -48,6 +52,7 @@ export function villeDeSession(): string | null {
   }
 }
 
+//ms comment : Keeps the city in the browser
 export function noterVilleDeSession(slug: string | null): void {
   try {
     if (slug) localStorage.setItem(CLE_SESSION, slug);
@@ -59,6 +64,7 @@ export function noterVilleDeSession(slug: string | null): void {
 
 /** Le slug lu dans l'adresse. Le routage du site se fait sur le hash, donc le
     parametre vit APRES le croisillon : #/calendrier?city=berlin-de. */
+//ms comment : City asked in the address
 export function villeDuLien(): string | null {
   const h = window.location.hash;
   const i = h.indexOf('?');
@@ -69,6 +75,7 @@ export function villeDuLien(): string | null {
 /** Ecrit la ville dans l'adresse sans empiler une entree d'historique par
     changement : revenir en arriere doit ramener a la page precedente, pas
     remonter une a une les villes qu'on a regardees. */
+//ms comment : Writes the city in the address
 export function poserVilleDansLien(slug: string | null): void {
   const h = window.location.hash;
   const i = h.indexOf('?');
@@ -89,6 +96,7 @@ export function poserVilleDansLien(slug: string | null): void {
 /** L'identifiant de la ville d'attache, ou null. Rend null aussi quand
     personne n'est connecte : l'appelant n'a pas a distinguer les deux, les
     deux veulent dire « le profil ne dit rien ». */
+//ms comment : City of the profile, or null
 export async function villeDattache(): Promise<string | null> {
   if (!supabase) return null;
   const { data: session } = await supabase.auth.getUser();
@@ -106,6 +114,7 @@ export async function villeDattache(): Promise<string | null> {
 /** Ecrit ou efface la ville d'attache. `null` efface : c'est le bouton
     « retirer ma ville » du profil, et il doit exister pour que la donnee soit
     effacable par la personne elle-meme, a tout moment. */
+//ms comment : Saves the city of the profile
 export async function enregistrerVilleDattache(villeId: string | null): Promise<void> {
   if (!supabase) throw new Error('base indisponible');
   const { data: session } = await supabase.auth.getUser();
@@ -125,6 +134,7 @@ export async function enregistrerVilleDattache(villeId: string | null): Promise<
  *  heures sont stockees en UTC et affichees dans le fuseau de la ville de
  *  l'evenement : c'est la seule lecture qui ait un sens pour quelqu'un qui
  *  regarde ou il ira. */
+//ms comment : Time of an event, in the city where it takes place
 export function heureLocale(iso: string, fuseau: string): string | null {
   /* UNE HEURE DEJA LOCALE NE SE CONVERTIT PAS, ET C'EST LE DEFAUT QU'ON
      VIENT DE CORRIGER. Resident Advisor rend « 2026-09-13T22:00:00.000 »,
@@ -154,6 +164,7 @@ export function heureLocale(iso: string, fuseau: string): string | null {
 /** L'abreviation du fuseau, « HAE », « CEST ». Affichee SEULEMENT quand la
     ville consultee n'est pas celle ou l'on est : sinon elle repete une
     evidence a chaque ligne. */
+//ms comment : Short name of a time zone, or null
 export function sigleFuseau(iso: string, fuseau: string): string | null {
   /* L'heure affichee est celle de la salle : le sigle doit donc etre celui du
      LIEU, quel que soit l'instant. On prend un instant quelconque du bon jour

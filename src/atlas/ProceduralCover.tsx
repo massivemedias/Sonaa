@@ -7,15 +7,21 @@
 
    Tout est calculé, aucun asset, aucune requête. */
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Colour, as a hue angle
   hue: number;
   /** Taille du carré en pixels CSS. Le dessin est vectoriel, il ne pixelise pas. */
+  //ms comment : Size of the square, in pixels
   size?: number;
 }
 
 /** Deux initiales au plus : première lettre des deux premiers mots utiles. */
+//ms comment : First letters of an artist, two at most
 const initials = (artist: string): string => {
   const words = artist
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
@@ -29,6 +35,7 @@ const initials = (artist: string): string => {
 };
 
 /** Hachage stable : la même paire donne toujours la même pochette. */
+//ms comment : Number made from a text, always the same
 const hash = (s: string): number => {
   let h = 2166136261;
   for (let i = 0; i < s.length; i += 1) {
@@ -38,6 +45,7 @@ const hash = (s: string): number => {
   return (h >>> 0) / 4294967296;
 };
 
+//ms comment : A cover drawn by us when a track has none
 export function ProceduralCover({ artist, title, hue, size = 400 }: Props) {
   const seed = hash(`${artist}|${title}`);
   const seed2 = hash(`${title}|${artist}`);

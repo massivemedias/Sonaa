@@ -40,22 +40,36 @@
 import { readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 
+//ms comment : One city
 interface Ville {
+  //ms comment : Short name used in the web address
   slug: string;
+  //ms comment : Name
   name: string;
+  //ms comment : Name without accents
   name_ascii: string;
+  //ms comment : Province or state
   admin_region: string | null;
+  //ms comment : Country code
   country_code: string;
+  //ms comment : Latitude
   latitude: number;
+  //ms comment : Longitude
   longitude: number;
+  //ms comment : Time zone
   timezone: string;
+  //ms comment : Number of inhabitants
   population: number | null;
+  //ms comment : Number of the city on Resident Advisor
   ra_area_id: number | null;
+  //ms comment : Data read from Wikidata
   wikidata: string | null;
 }
 
+//ms comment : With --lire, writes nothing
 const LIRE_SEULEMENT = process.argv.includes('--lire');
 
+//ms comment : The cities to write
 const villes = JSON.parse(
   readFileSync(new URL('./donnees/villes.json', import.meta.url), 'utf8')
 ) as Ville[];
@@ -64,6 +78,7 @@ const villes = JSON.parse(
    Boite englobante grossiere de chaque pays. Elle ne verifie pas que la
    ville est au bon endroit, seulement qu'elle est dans le bon pays, ce qui
    suffit a attraper un identifiant Wikidata qui designe autre chose. */
+//ms comment : Rough box around each country, to catch a wrong place
 const BORNES: Record<string, [number, number, number, number]> = {
   CA: [41, 84, -141, -52],
   US: [24, 72, -180, -66],
@@ -79,7 +94,9 @@ const BORNES: Record<string, [number, number, number, number]> = {
   BR: [-34, 6, -74, -34],
 };
 
+//ms comment : Errors found
 const plaintes: string[] = [];
+//ms comment : Short names already used
 const slugs = new Set<string>();
 
 for (const v of villes) {
@@ -127,7 +144,9 @@ if (LIRE_SEULEMENT) {
   process.exit(0);
 }
 
+//ms comment : Address of the database
 const url = process.env['VITE_SUPABASE_URL'] ?? '';
+//ms comment : Key that may write in the database
 const service = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
 if (!url || !service) {
   console.error(
@@ -140,12 +159,15 @@ if (!url || !service) {
   process.exit(1);
 }
 
+//ms comment : Link to the database
 const sb = createClient(url, service, { auth: { persistSession: false } });
+//ms comment : Writes the cities, by short name
 const { error } = await sb.from('villes').upsert(villes, { onConflict: 'slug' });
 if (error) {
   console.error(`Ecriture refusee : ${error.message}`);
   process.exit(1);
 }
 
+//ms comment : Number of cities in the database
 const { count } = await sb.from('villes').select('*', { count: 'exact', head: true });
 console.log(`Ecrit. La table contient ${count ?? '?'} villes.`);

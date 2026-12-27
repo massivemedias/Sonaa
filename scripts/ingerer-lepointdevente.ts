@@ -57,30 +57,47 @@ import { chromium, type Page } from 'playwright-core';
 import { estElectronique } from './ingerer-eventbrite.ts';
 import { dateDe, decouperTitre } from '../src/lib/lire-soiree.ts';
 
+//ms comment : Short name of the city on our site
 const VILLE_SONAA = 'montreal-ca';
 
 /* LES SEULS MOTS QUI FILTRENT. Voir l'en-tete : les autres ramenent tout. */
+//ms comment : Words searched
 const MOTS = ['techno', 'dj', 'rave', 'house', 'electro', 'disco', 'bass', 'after'];
 
 /* Le Grand Montreal, tel que les fiches l'ecrivent. */
+//ms comment : Names of the towns around Montreal
 const GRAND_MONTREAL =
   /^(montr[ée]al|laval|longueuil|brossard|saint-lambert|verdun|lasalle|terrebonne|repentigny|boucherville|pointe-claire|dorval|saint-l[ée]onard|anjou|montr[ée]al-nord|lachine|outremont|westmount|mont-royal|c[ôo]te-saint-luc|kirkland|vaudreuil-dorion|blainville|sainte-th[ée]r[èe]se|mascouche|ch[âa]teauguay|saint-j[ée]r[ôo]me)$/i;
 
+//ms comment : What is known about one item
 interface Fiche {
+  //ms comment : Number of the event
   readonly ref: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Organizer
   readonly organisateur: string | null;
+  //ms comment : Note
   readonly note: string | null;
 }
 
+//ms comment : Options typed after the command
 const args = process.argv.slice(2);
+//ms comment : With --lire, only shows, writes nothing
 const lire = args.includes('--lire');
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /* ── La consentement, avant tout ──────────────────────────────────────── */
@@ -89,6 +106,7 @@ const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, m
     des resultats instables, zero ou quarante selon l'essai, avant qu'on
     comprenne qu'un `#modal-background` avalait les clics et bloquait le
     rendu. On l'accepte comme un humain, et la page devient stable. */
+//ms comment : Accepts the cookie window, which blocks everything
 async function accepter(page: Page): Promise<void> {
   await page.goto('https://lepointdevente.com/', { waitUntil: 'networkidle', timeout: 50_000 });
   const b = await page.$('button:has-text("Tout accepter")');
@@ -98,6 +116,7 @@ async function accepter(page: Page): Promise<void> {
 
 /* ── Etape 1 : les references, par mot ────────────────────────────────── */
 
+//ms comment : Events found for our words
 async function decouvrir(page: Page): Promise<Set<string>> {
   const refs = new Set<string>();
   for (const mot of MOTS) {
@@ -139,6 +158,7 @@ async function decouvrir(page: Page): Promise<Set<string>> {
    quand on colle un lien, et deux copies d'une meme lecture finissent par
    diverger. */
 
+//ms comment : Reads the page of one event
 async function lireLaFiche(page: Page, ref: string): Promise<Fiche | null> {
   const lien = `https://lepointdevente.com/billets/${ref}`;
   await page.goto(lien, { waitUntil: 'domcontentloaded', timeout: 40_000 });
@@ -189,9 +209,12 @@ async function lireLaFiche(page: Page, ref: string): Promise<Fiche | null> {
 
 /* ── L'ecriture ───────────────────────────────────────────────────────── */
 
+//ms comment : Address of the database
 const URL_BASE = process.env['VITE_SUPABASE_URL'] ?? 'https://pqgapyfqkjzvwkulxnhv.supabase.co';
+//ms comment : Private key of the database, read from the environment
 const CLE_SERVICE = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
 
+//ms comment : Writes the parties in the database; gives how many
 async function verser(fiches: readonly Fiche[]): Promise<number> {
   const cle = process.env['VITE_SUPABASE_ANON_KEY'] ?? CLE_SERVICE;
   const r0 = await fetch(`${URL_BASE}/rest/v1/villes?slug=eq.${VILLE_SONAA}&select=id`, {
@@ -215,6 +238,7 @@ async function verser(fiches: readonly Fiche[]): Promise<number> {
 
 /* ── Le parcours ──────────────────────────────────────────────────────── */
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   const nav = await chromium.launch({ channel: 'chrome', headless: true });
   const releve: Fiche[] = [];
@@ -255,6 +279,7 @@ async function main(): Promise<void> {
   console.log(`\n${await verser(releve)} soirées versées.`);
 }
 
+//ms comment : Tells whether this file was started directly
 const pointDentree = process.argv[1] ? pathToFileURL(process.argv[1]).href : '';
 if (pointDentree === import.meta.url) {
   main().catch((e: unknown) => {

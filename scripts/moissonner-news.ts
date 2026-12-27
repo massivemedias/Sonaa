@@ -32,20 +32,30 @@ import { imageDePage, lireFlux, SOURCES, type Article } from './lib/flux-rss.ts'
 import { pertinent } from './lib/filtre-news.ts';
 import { ecrireActu, lireActu, rangerLesNews } from './lib/actu-labels.ts';
 
+//ms comment : File written for the site
 const SORTIE = fileURLToPath(new URL('../public/news.json', import.meta.url));
+//ms comment : Path of the list of labels
 const LABELS = fileURLToPath(new URL('../src/data/labels.json', import.meta.url));
 /** Par source : assez pour une journee chargee, pas de quoi noyer les autres. */
+//ms comment : News kept for each source
 const PAR_SOURCE = 12;
 /** Au total : ce que la page montre, du plus recent au plus ancien. */
+//ms comment : News kept in all
 const TOTAL = 160;
+//ms comment : Longest wait for a page, in milliseconds
 const DELAI_MS = 15_000;
 
+//ms comment : What the script writes at the end
 export interface Livre {
+  //ms comment : The fact, or when it was made
   readonly fait: string;
+  //ms comment : Articles
   readonly articles: readonly Article[];
+  //ms comment : Sources that failed
   readonly pannes: readonly { id: string; raison: string }[];
 }
 
+//ms comment : Reads a page, and stops waiting after a while
 async function lire(url: string): Promise<string> {
   const ctrl = new AbortController();
   const minuteur = setTimeout(() => ctrl.abort(), DELAI_MS);
@@ -69,8 +79,10 @@ async function lire(url: string): Promise<string> {
    demandee comme un navigateur la demanderait depuis une autre page. Le
    corps est lu puis jete : certains serveurs ne disent la verite qu'une fois
    la reponse consommee. Dix secondes au plus. */
+//ms comment : Name of the browser we present
 const NAVIGATEUR =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
+//ms comment : Whether a picture really loads
 async function imageSeCharge(adresse: string): Promise<boolean> {
   if (!/^https?:\/\//.test(adresse)) return false;
   const arret = new AbortController();
@@ -91,6 +103,7 @@ async function imageSeCharge(adresse: string): Promise<boolean> {
   }
 }
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   const articles: Article[] = [];
   const pannes: { id: string; raison: string }[] = [];

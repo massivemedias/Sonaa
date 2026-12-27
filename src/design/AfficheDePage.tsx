@@ -11,17 +11,23 @@
 import type { CSSProperties, ReactNode } from 'react';
 import './affiche-de-page.css';
 
+//ms comment : The seven colours, by number
 const SEPT = [0, 1, 2, 3, 4, 5, 6] as const;
+//ms comment : Colour of a band
 const c = (n: number): string => `var(--m${(((n % 7) + 7) % 7) + 1})`;
+//ms comment : Rank of a shape, for its movement
 const rang = (n: number, fill?: string): CSSProperties => ({ '--rang': n, ...(fill ? { fill } : {}) }) as CSSProperties;
 
+//ms comment : One band of the ribbon
 function Bande({ d, e, k }: { readonly d: string; readonly e: number; readonly k: number }) {
   return <path className="ap-bande" d={d} pathLength={1} style={{ stroke: c(k), strokeWidth: e + 1.5, ...rang(k) }} />;
 }
+//ms comment : Circles inside each other
 function Disques({ x, y, r, ecart, n = 7, de = 0 }: { readonly x: number; readonly y: number; readonly r: number; readonly ecart: number; readonly n?: number; readonly de?: number }) {
   return SEPT.slice(0, n).map((k) => <circle key={k} className="ap-rond" cx={x} cy={y} r={r - k * ecart} style={rang(k, c(k + de))} />);
 }
 /** Des arches l'une dans l'autre, posees au sol. */
+//ms comment : Arches inside each other
 function Arches({ x, l, haut, n, ecart, i = 0 }: { readonly x: number; readonly l: number; readonly haut: number; readonly n: number; readonly ecart: number; readonly i?: number }) {
   return SEPT.slice(0, n).map((k) => {
     const w = l - 2 * k * ecart;
@@ -30,6 +36,7 @@ function Arches({ x, l, haut, n, ecart, i = 0 }: { readonly x: number; readonly 
 }
 
 /* Chaque figure tient dans 900 sur 400, posee au sol, et peut sortir a droite. */
+//ms comment : The drawings, one for each kind of page
 const FIGURES = {
   /* LE RUBAN : les pages qui se lisent. Il passe une bosse et repart. */
   ruban: SEPT.map((k) => {
@@ -95,8 +102,10 @@ const FIGURES = {
   ),
 } satisfies Record<string, ReactNode>;
 
+//ms comment : Names of the drawings
 export type FigureDePage = keyof typeof FIGURES;
 
+//ms comment : The poster at the top of a page
 export function AfficheDePage({ de }: { readonly de: FigureDePage }) {
   return (
     <svg className="ap" viewBox="0 0 900 400" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">

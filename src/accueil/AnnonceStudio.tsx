@@ -13,6 +13,7 @@
 import { Ecran } from '../studio/Ecran.tsx';
 import './annonce-studio.css';
 
+//ms comment : The banner that leads to Sonaa Studio
 export function AnnonceStudio() {
   return (
     <a className="as" href="#/studio">

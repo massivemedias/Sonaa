@@ -51,6 +51,7 @@ import './sets.css';
    Pourquoi l'entree n'est plus la liste des sets mais celle des ARTISTES :
    une liste de fichiers tries par date ne dit pas qui fait quoi. Ce qu'on
    cherche en arrivant, c'est quelqu'un, et ensuite ce qu'il a pose. */
+//ms comment : What the page shows: the list, an artist or one sound
 type Ecran =
   | { readonly k: 'artistes' }
   | { readonly k: 'artiste'; readonly compte: string }
@@ -60,6 +61,7 @@ type Ecran =
    26 decembre 2026 (ADR-144) ; #/mixtapes et #/sets, ses noms d'avant, vivent
    dans des liens partages et dans les pages deja indexees par Google. Une
    adresse publiee ne se retire pas. */
+//ms comment : What the address asks for
 function ecranDeLAdresse(): Ecran {
   const h = window.location.hash;
   const artiste = h.match(/^#\/(?:tracks|mixtapes|sets)\/a\/([0-9a-f-]{36})/i);
@@ -69,14 +71,18 @@ function ecranDeLAdresse(): Ecran {
   return { k: 'artistes' };
 }
 
+//ms comment : The tracks and mixes of the members
 export function SetsPage() {
+  //ms comment : What is shown
   const [ecran, setEcran] = useState<Ecran>(ecranDeLAdresse);
 
   /* Le routeur de main.tsx ne recharge que si la ROUTE change. Passer d'un
      artiste a un set ne change que la suite du fragment : sans cet ecouteur,
      l'adresse changerait et l'ecran resterait le meme, ce qui se lit comme
      un clic mort. Le meme piege est documente dans PropositionsPage. */
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const auChangement = (): void => setEcran(ecranDeLAdresse());
     window.addEventListener('hashchange', auChangement);
     return () => window.removeEventListener('hashchange', auChangement);
@@ -96,25 +102,37 @@ export function SetsPage() {
    qu'on vient ecouter. Dix-huit tiennent en trois rangees sur un ordinateur
    et six sur un telephone, ce qui laisse le reste de la page visible sans
    couper l'acces aux autres. */
+//ms comment : Number of artists shown before "more"
 const ARTISTES_VISIBLES = 18;
+//ms comment : Number of sounds shown before "more"
 const SONS_VISIBLES = 12;
 
 /* TOUT, LES MORCEAUX, LES MIXTAPES. Le choix vit dans l'adresse
    (#/tracks?type=morceaux) : le menu y mene, et il se partage. */
+//ms comment : The filters: all, tracks, mixes
 const TRIS = [
   { cle: '', nature: null, libelle: t.tracksTout },
   { cle: 'morceaux', nature: 'morceau', libelle: t.tracksMorceaux },
   { cle: 'mixtapes', nature: 'mixtape', libelle: t.tracksMixtapes },
 ] as const;
+//ms comment : Filter asked by the address
 const triDeLAdresse = (): string => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('type') ?? '';
 
+//ms comment : The artists and their latest sounds
 function ListeDesArtistes() {
+  //ms comment : Artists, null while they load
   const [artistes, setArtistes] = useState<ArtistePublic[] | null>(null);
+  //ms comment : Latest sounds, null while they load
   const [derniers, setDerniers] = useState<SetDJ[] | null>(null);
+  //ms comment : True to show every artist
   const [tous, setTous] = useState(false);
+  //ms comment : Filter chosen
   const [cle, setCle] = useState(triDeLAdresse);
+  //ms comment : Number of sounds shown
   const [combien, setCombien] = useState(SONS_VISIBLES);
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the filter again
     const suivre = (): void => {
       setCle(triDeLAdresse());
       setCombien(SONS_VISIBLES);
@@ -125,6 +143,7 @@ function ListeDesArtistes() {
   const tri = TRIS.find((x) => x.cle === cle) ?? TRIS[0];
   const montres = (derniers ?? []).filter((s) => !tri.nature || (s.nature ?? 'mixtape') === tri.nature);
 
+  //ms comment : Reads the artists and the sounds
   useEffect(() => {
     let vivant = true;
     void (async () => {
@@ -233,6 +252,7 @@ function ListeDesArtistes() {
   );
 }
 
+//ms comment : Picture of an artist, or the first letters of the name
 function Portrait({ nom, chemin }: { nom: string; chemin: string | null }) {
   const url = urlAvatar(chemin);
   return url ? (
@@ -251,11 +271,16 @@ function Portrait({ nom, chemin }: { nom: string; chemin: string | null }) {
 
    La banniere est celle que l'artiste a deposee ; a defaut, sa derniere
    pochette, floutee, qui donne au moins la couleur de ce qu'il joue. */
+//ms comment : The page of an artist
 function PageDUnArtiste({ compte }: { compte: string }) {
+  //ms comment : The artist
   const [artiste, setArtiste] = useState<ArtistePublic | null | 'introuvable'>(null);
+  //ms comment : Mixtapes read from the database
   const [sets, setSets] = useState<SetDJ[]>([]);
+  //ms comment : Number of likes
   const [likes, setLikes] = useState(0);
 
+  //ms comment : Reads the artist, the sounds and the likes
   useEffect(() => {
     let vivant = true;
     void (async () => {
@@ -386,6 +411,7 @@ function PageDUnArtiste({ compte }: { compte: string }) {
 
 /* Le chemin de retour, une pastille avec sa fleche. Il etait un lien nu,
    dans le violet du navigateur. */
+//ms comment : The link back to the list
 function RetourAuxMixtapes({ libelle }: { libelle: string }) {
   return (
     <p className="mx-retour">
@@ -399,6 +425,7 @@ function RetourAuxMixtapes({ libelle }: { libelle: string }) {
 
 /* --- Une ligne de set, partagee par toutes les listes --------------------- */
 
+//ms comment : One sound in a list
 export function ListeUnSet({ set, sansArtiste }: { set: SetDJ; sansArtiste?: boolean }) {
   return (
     <li className="sp-item sp-item-public">
@@ -437,7 +464,9 @@ export function ListeUnSet({ set, sansArtiste }: { set: SetDJ; sansArtiste?: boo
    SEULE LA POCHETTE S'AGRANDIT. Un portrait de profil n'a rien a montrer en
    grand, et rendre cliquable une image qui ne reagit pas serait pire que de
    ne rien rendre cliquable. */
+//ms comment : Cover of a sound, or the picture of its artist
 function Vignette({ set }: { set: SetDJ }) {
+  //ms comment : True when the cover is shown large
   const [grande, setGrande] = useState(false);
   const pochette = urlPochette(set.cover_path);
   const portrait = urlAvatar(set.artiste_avatar);
@@ -483,11 +512,16 @@ function Vignette({ set }: { set: SetDJ }) {
    DESSOUS, DEUX TIERS ET UN TIERS : les actions, la description, les
    commentaires et d'autres mixtapes ; dans la colonne, l'artiste. Sur
    telephone, la colonne passe sous les actions. */
+//ms comment : The page of a mix or a track
 function PageDUnSet({ id }: { id: string }) {
+  //ms comment : The sound
   const [set, setSet] = useState<SetDJ | null | 'introuvable'>(null);
+  //ms comment : Other sounds of the same artist
   const [siens, setSiens] = useState<SetDJ[]>([]);
+  //ms comment : True when the cover is shown large
   const [loupe, setLoupe] = useState(false);
 
+  //ms comment : Reads the sound, then the others of the artist
   useEffect(() => {
     let vivant = true;
     setSet(null);
@@ -608,15 +642,21 @@ function PageDUnSet({ id }: { id: string }) {
   );
 }
 
+//ms comment : Writes a date
 const DATE = new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' });
 
+//ms comment : A style and the address of its page
 interface StyleDuSet {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Path of the page or file
   readonly chemin: string;
 }
 
 /** Un style de l'atlas par son identifiant, avec l'adresse de sa fiche. */
+//ms comment : Finds a style by its identifier
 function styleDuGenre(id: string): StyleDuSet | null {
   for (let fi = 0; fi < FAMILIES.length; fi += 1) {
     const f = FAMILIES[fi];

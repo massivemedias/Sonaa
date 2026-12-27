@@ -62,6 +62,7 @@ import './auth-button.css';
    Google redirige, le lien magique passe par une boîte mail : les deux
    quittent la page. Ce qui n'est pas écrit avant le départ n'existe plus au
    retour. On capture donc le fragment complet, qui porte le genre ouvert. */
+//ms comment : Exact place the visitor leaves, to come back to it
 const iciMeme = (): string => ancreCourante() || '#/';
 
 /* ═══ L'INSCRIPTION D'ABORD, POUR QUI N'EST JAMAIS VENU ═══
@@ -79,7 +80,9 @@ const iciMeme = (): string => ancreCourante() || '#/';
    connecte ouvre sur « Creer un compte ». Celui qui l'a deja fait ouvre sur
    « Se connecter ». Google reste en haut des deux : il cree le compte comme
    il connecte. */
+//ms comment : Where this browser remembers that an account was used
 const CLE_DEJA_CONNECTE = 'sonaa-deja-connecte';
+//ms comment : Whether an account was already used in this browser
 const dejaConnecteIci = (): boolean => {
   try {
     return localStorage.getItem(CLE_DEJA_CONNECTE) === '1';
@@ -87,6 +90,7 @@ const dejaConnecteIci = (): boolean => {
     return false;
   }
 };
+//ms comment : Form shown first: sign in, or sign up for a newcomer
 const modeDOuverture = (): 'mdp' | 'creer' => (dejaConnecteIci() ? 'mdp' : 'creer');
 
 /* LE NOM QU'ON SE VOIT A SOI-MEME, ET LUI SEUL.
@@ -106,10 +110,12 @@ const modeDOuverture = (): 'mdp' | 'creer' => (dejaConnecteIci() ? 'mdp' : 'cree
    il n'entre dans aucune proposition ni aucun commentaire : ailleurs, le
    pseudonyme hache reste la seule identite visible, exactement comme avant.
    C'est ce qui distingue « se reconnaitre » de « se faire reconnaitre ». */
+//ms comment : Name shown to the visitor only, null when unknown
 const nomAffiche = (session: { user?: { email?: string; user_metadata?: Record<string, unknown> } } | null): string | null => {
   const u = session?.user;
   if (!u) return null;
   const m = u.user_metadata ?? {};
+  //ms comment : A useful word, or null
   const mot = (v: unknown): string | null => {
     if (typeof v !== 'string') return null;
     const t = v.trim();
@@ -121,34 +127,49 @@ const nomAffiche = (session: { user?: { email?: string; user_metadata?: Record<s
   return avantArobase && avantArobase !== '' ? avantArobase : null;
 };
 
+//ms comment : The account button and its panel
 export function AuthButton() {
   const { session, chargement } = useSession();
+  //ms comment : Whether it is open
   const [ouvert, setOuvert] = useState(false);
+  //ms comment : True when the menu is open
   const [menu, setMenu] = useState(false);
+  //ms comment : Public name of the member
   const [pseudo, setPseudo] = useState<string | null>(null);
+  //ms comment : Whether the visitor is a moderator
   const [moderateur, setModerateur] = useState(false);
+  //ms comment : Email typed
   const [email, setEmail] = useState('');
+  //ms comment : Password typed
   const [motDePasse, setMotDePasse] = useState('');
+  //ms comment : Where the sending is: idle, sending or sent
   const [envoi, setEnvoi] = useState<'repos' | 'envoi' | 'parti'>('repos');
   /* LE PANNEAU A QUATRE VISAGES. `mdp` : adresse et mot de passe, pour
      entrer ou creer son compte, sans courriel. `lien` : le lien magique,
      en second parce qu'il coute un envoi sur un quota partage. `oubli` :
      le courriel de nouveau mot de passe. `nouveau` : on arrive de ce
      courriel, et on choisit le mot de passe. Voir auth.ts. */
+  //ms comment : Form shown: password, sign up, link by email, forgotten or new password
   const [mode, setMode] = useState<'mdp' | 'creer' | 'lien' | 'oubli' | 'nouveau'>('mdp');
   /* LA CONFIRMATION, quelques secondes sous le bouton du compte : Alexandre,
      le 14 septembre 2026, ne voyait pas qu'il venait d'etre connecte. */
+  //ms comment : Short message shown after signing in
   const [confirmation, setConfirmation] = useState<string | null>(null);
   /* POURQUOI ON DEMANDE. Ouvert par le bouton du coin, le panneau dit a quoi
      sert un compte ; ouvert par un appui sur lecture, il dit que c'est pour
      ecouter. La phrase vient de l'evenement, voir porte-ecoute.ts. */
+  //ms comment : Why the visitor is asked to sign in
   const [motif, setMotif] = useState<string | null>(null);
+  //ms comment : Message shown to the visitor
   const [message, setMessage] = useState<string | null>(null);
+  //ms comment : The box of the button and its panel
   const boite = useRef<HTMLDivElement | null>(null);
+  //ms comment : The form
   const formulaire = useRef<HTMLFormElement | null>(null);
 
   const connecte = session !== null;
 
+  //ms comment : Remembers that an account was used here
   useEffect(() => {
     if (!connecte) return;
     try {
@@ -165,13 +186,16 @@ export function AuthButton() {
      reste dans le menu. Sans portrait, rien ne change. Le profil previent
      quand le portrait change (sonaa:profil-modifie), pour qu'on n'ait pas a
      recharger la page pour se voir. */
+  //ms comment : Picture of the member
   const [avatar, setAvatar] = useState<string | null>(null);
+  //ms comment : Reads the picture, and again when it changes
   useEffect(() => {
     if (!connecte) {
       setAvatar(null);
       return;
     }
     let vivant = true;
+    //ms comment : Reads the picture of the member
     const lire = (): void => {
       void monArtiste().then((a) => {
         if (vivant) setAvatar(urlAvatar(a?.avatar_path));
@@ -187,6 +211,7 @@ export function AuthButton() {
 
   /* LE PSEUDONYME VIENT DU SERVEUR, jamais de l'adresse : le dériver ici le
      rendrait réversible, donc ce ne serait plus un pseudonyme. */
+  //ms comment : Reads the public name and the rights of the member
   useEffect(() => {
     if (!connecte) {
       setPseudo(null);
@@ -199,8 +224,10 @@ export function AuthButton() {
 
   /* Un menu qui ne se ferme pas au clic extérieur reste ouvert derrière ce
      qu'on voulait atteindre, et c'est le motif de la couche invisible. */
+  //ms comment : Closes the menu when the visitor clicks elsewhere
   useEffect(() => {
     if (!menu) return undefined;
+    //ms comment : Closes the menu for a click outside
     const dehors = (e: MouseEvent): void => {
       if (boite.current && !boite.current.contains(e.target as Node)) setMenu(false);
     };
@@ -215,7 +242,9 @@ export function AuthButton() {
      dessiner son propre panneau. Deux panneaux de connexion finiraient par
      diverger, c'est le motif des grandeurs ecrites deux fois applique a une
      interface. */
+  //ms comment : Other parts of the site can open this panel
   useEffect(() => {
+    //ms comment : Opens the panel with the reason given
     const demande = (e: Event): void => {
       const detail = (e as CustomEvent<unknown>).detail;
       /* LE MOTIF DIT POURQUOI ON DEMANDE : ecouter, ou une phrase passee par
@@ -226,6 +255,7 @@ export function AuthButton() {
       setMode(modeDOuverture());
       setOuvert(true);
     };
+    //ms comment : Opens the panel to choose a new password
     const nouveau = (): void => {
       setMode('nouveau');
       setMessage(null);
@@ -250,13 +280,16 @@ export function AuthButton() {
      monter avant ou apres la reprise de session, qui nettoie l'adresse. On
      lit donc au montage, ET on ecoute : le premier des deux qui trouve
      l'echec le rend, le second trouve un cache et ne le rejoue pas. */
+  //ms comment : Shows here why signing in failed
   useEffect(() => {
+    //ms comment : Opens the panel with a message
     const montrer = (phrase: string): void => {
       setMessage(phrase);
       setOuvert(true);
     };
     const auMontage = lireRetourDeConnexion();
     if (auMontage) montrer(auMontage);
+    //ms comment : Shows a failure that comes later
     const plusTard = (e: Event): void => {
       const phrase = (e as CustomEvent<string>).detail;
       if (typeof phrase === 'string' && phrase !== '') montrer(phrase);
@@ -265,8 +298,10 @@ export function AuthButton() {
     return () => window.removeEventListener(EVENEMENT_RETOUR, plusTard);
   }, []);
 
+  //ms comment : Closes with the Escape key
   useEffect(() => {
     if (!ouvert && !menu) return undefined;
+    //ms comment : Escape closes the window
     const echap = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') {
         setOuvert(false);
@@ -277,6 +312,7 @@ export function AuthButton() {
     return () => window.removeEventListener('keydown', echap);
   }, [ouvert, menu]);
 
+  //ms comment : Signs in with Google
   const parGoogle = useCallback(async () => {
     setMessage(null);
     const r = await connexionGoogle({ route: iciMeme() });
@@ -285,7 +321,9 @@ export function AuthButton() {
 
   /* FACEBOOK ET APPLE, quand ils sont actives dans Supabase : leurs boutons
      n'apparaissent qu'a ce moment-la. Voir fournisseursActifs dans auth.ts. */
+  //ms comment : Services that can be used to sign in
   const [actifs, setActifs] = useState<ReadonlySet<FournisseurOAuth>>(new Set(['google']));
+  //ms comment : Asks the server which services are ready
   useEffect(() => {
     if (!ouvert) return;
     let vivant = true;
@@ -296,12 +334,14 @@ export function AuthButton() {
       vivant = false;
     };
   }, [ouvert]);
+  //ms comment : Signs in with one of those services
   const parFournisseur = useCallback(async (f: FournisseurOAuth) => {
     setMessage(null);
     const r = await connexionOAuth(f, { route: iciMeme() });
     if (!r.ok) setMessage(r.message);
   }, []);
 
+  //ms comment : Sends a link by email
   const parCourriel = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
@@ -323,6 +363,7 @@ export function AuthButton() {
   /* ENTRER OU CREER, MEME FORMULAIRE, DEUX BOUTONS. Pas d'etape « as-tu deja
      un compte ? » : la personne sait ce qu'elle veut, elle appuie sur le bon
      bouton, et un compte deja pris le dit avec la sortie. */
+  //ms comment : Signs in or signs up with a password
   const parMotDePasse = useCallback(
     async (creer: boolean) => {
       /* LE BOUTON NE FAIT JAMAIS RIEN EN SILENCE. Signale par Alexandre le
@@ -351,6 +392,7 @@ export function AuthButton() {
     [email, motDePasse]
   );
 
+  //ms comment : Sends the email for a forgotten password
   const parOubli = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
@@ -364,6 +406,7 @@ export function AuthButton() {
     [email]
   );
 
+  //ms comment : Saves the new password
   const parNouveau = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
@@ -423,9 +466,11 @@ export function AuthButton() {
      ON ECOUTE AUSSI LE REDIMENSIONNEMENT DE LA FENETRE : le bouton peut garder
      exactement la meme taille pendant que son bord gauche se deplace, et un
      observateur de taille ne se declenche alors jamais. */
+  //ms comment : Tells the page how much room the button takes
   useEffect(() => {
     const el = boite.current;
     if (!el) return;
+    //ms comment : Measures that room
     const publier = (): void => {
       const gauche = el.getBoundingClientRect().left;
       const reserve = Math.ceil(document.documentElement.clientWidth - gauche);

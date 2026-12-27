@@ -33,6 +33,7 @@ import './studio.css';
 
 /* LES ADRESSES DU MENU : #/studio/synthes descend au chapitre des synthes, et
    #/studio remonte en haut (src/atlas/sous-menus.ts). */
+//ms comment : Goes to the chapter named in the address
 const allerAuChapitre = (glisser: boolean): void => {
   const cle = /^#\/studio\/([a-z]+)/.exec(ancreCourante())?.[1];
   const doux = glisser && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,13 +44,19 @@ const allerAuChapitre = (glisser: boolean): void => {
 };
 
 /* LE LIEN DE DESABONNEMENT DE CHAQUE ENVOI : #/studio/stop/<jeton>. */
+//ms comment : The window to leave the list, loaded when needed
 const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: m.FenetreStop })));
 /* SONAA STUDIO DEMANDE UN COMPTE : #/studio/connexion (ADR-144). */
+//ms comment : The page that links the app, loaded when needed
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
+//ms comment : The page of a guide, loaded when needed
 const StudioGuidePage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioGuidePage })));
+//ms comment : The page of a family, loaded when needed
 const StudioFamillePage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioFamillePage })));
+//ms comment : The page of a plugin, loaded when needed
 const StudioPluginPage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioPluginPage })));
 
+//ms comment : Every page under the studio
 type SousRouteStudio =
   | { readonly genre: 'principal' }
   | { readonly genre: 'connexion' }
@@ -57,6 +64,7 @@ type SousRouteStudio =
   | { readonly genre: 'famille'; readonly famille: FamilleStudio }
   | { readonly genre: 'plugin'; readonly slug: SlugPlugin };
 
+//ms comment : Page asked by the address
 const lireSousRoute = (): SousRouteStudio => {
   const hash = ancreCourante();
   if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
@@ -69,8 +77,10 @@ const lireSousRoute = (): SousRouteStudio => {
   return { genre: 'principal' };
 };
 
+//ms comment : Key to leave the list found in the address, or null
 const jetonDuStop = (): string | null => /^#\/studio\/stop\/([0-9a-f-]{36})$/i.exec(ancreCourante())?.[1] ?? null;
 
+//ms comment : The top of the page
 function Ouverture() {
   const programme = useProgramme();
   return (
@@ -92,9 +102,13 @@ function Ouverture() {
   );
 }
 
+//ms comment : Chooses the page to show
 export function StudioPage() {
+  //ms comment : Page shown
   const [vue, setVue] = useState<SousRouteStudio>(lireSousRoute);
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reacts when the value changes
     const auChangement = (): void => {
       setVue(lireSousRoute());
     };
@@ -132,10 +146,14 @@ export function StudioPage() {
   return <PageDuStudio />;
 }
 
+//ms comment : The main page of Sonaa Studio
 function PageDuStudio() {
+  //ms comment : Key to leave the list, null for none
   const [stop, setStop] = useState(jetonDuStop);
+  //ms comment : Sets the title and follows the address
   useEffect(() => {
     document.title = `${NOM_STUDIO}, ${etatDuStudio(langue)} · SONAA`;
+    //ms comment : Reacts when the value changes
     const auChangement = (): void => {
       setStop(jetonDuStop());
       if (ancreCourante().startsWith('#/studio')) allerAuChapitre(true);

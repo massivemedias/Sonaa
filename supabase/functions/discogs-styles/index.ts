@@ -23,22 +23,29 @@
  * Supabase, Edge Functions, Secrets) ; jamais dans le depot. ?probe=1
  * verifie seulement que Discogs repond d'ici, sans jeton. */
 
+//ms comment : Name of our robot
 const UA = 'SONAA/1.0 +https://sonaa.ca';
+//ms comment : Which sites can ask
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, apikey, content-type',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
 };
 
+//ms comment : Makes an answer
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } });
 
+//ms comment : A release found on Discogs
 interface Sortie {
+  //ms comment : Style
   style?: string[];
+  //ms comment : Style (identifier or full entry)
   genre?: string[];
 }
 
 /** Le titre sans ce qui n'est pas le titre : la version, l'invite. */
+//ms comment : Title without its version nor its guest
 export function titreNettoye(t: string): string {
   return t
     .replace(/\((original|extended|radio|club)( mix| edit| version)?\)/gi, '')
@@ -49,10 +56,12 @@ export function titreNettoye(t: string): string {
 }
 
 /** L'artiste principal : avant « & », « , », « feat. », « x ». */
+//ms comment : First artist of a name
 export function artistePrincipal(a: string): string {
   return a.split(/\s+(?:&|feat\.?|ft\.?|featuring|x|vs\.?)\s+|,\s*/i)[0].trim();
 }
 
+//ms comment : Searches the releases of a track
 async function chercher(token: string, artist: string, track: string): Promise<Sortie[]> {
   const q = new URLSearchParams({ type: 'release', artist, track, per_page: '15' });
   const r = await fetch(`https://api.discogs.com/database/search?${q}`, {

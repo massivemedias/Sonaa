@@ -13,9 +13,12 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+//ms comment : What the secret keys look like
 const MOTIFS = [/ghp_|github_pat_|AIza|sk-[A-Za-z0-9]{16}/, /sb_secret_[A-Za-z0-9_-]{15,}/, /eyJhbGciOi[A-Za-z0-9_.-]{60,}/];
 
+//ms comment : Files of the built site
 const fichiers = [];
+//ms comment : Walks through a folder and its folders
 const parcourir = (d) => {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
@@ -25,6 +28,7 @@ const parcourir = (d) => {
 };
 parcourir('dist');
 
+//ms comment : Secrets found
 const trouves = [];
 for (const f of fichiers) {
   if (!/\.(js|html|json|css|txt|xml|webmanifest)$/.test(f)) continue;

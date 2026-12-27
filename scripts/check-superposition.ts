@@ -35,29 +35,44 @@
 
 import { STRUCTURES } from '../src/atlas/structures.ts';
 
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Depth in the tree
   depth: number;
+  //ms comment : Position of the parent
   parent: number;
+  //ms comment : Radius of the circle
   radius: number;
+  //ms comment : Place of the style when the tree is folded: x, y, z
   compact: [number, number, number];
+  //ms comment : Place when the tree is open
   deployed: [number, number, number];
 }
 
+//ms comment : Keeps x between a and b
 const clamp = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
 
 /* LA FORMULE DU MOTEUR, RECOPIÉE ICI. C'est volontaire : si quelqu'un la
    change dans webgl-orbit.ts sans toucher à ce fichier, les deux divergent
    et le contrôle échoue en le disant. Un contrôle qui importerait la vraie
    formule validerait n'importe quel réglage, y compris un mauvais. */
+//ms comment : How visible a style is while the tree opens, same formula as the engine
 const presence = (parcouru: number, marge: number): number =>
   marge <= 0.001 ? 1 : clamp((parcouru - marge) / marge, 0, 1);
 
+//ms comment : Errors found
 const erreurs: string[] = [];
+//ms comment : Styles that fold away
 let repliees = 0;
+//ms comment : Styles checked
 let verifiees = 0;
+//ms comment : Smallest margin found
 let pireMarge = Infinity;
+//ms comment : Name of the style with that margin
 let pireNom = '';
 
 for (const famille of STRUCTURES as unknown as { genres: Genre[] }[]) {

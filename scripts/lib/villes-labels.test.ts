@@ -3,8 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import { choisirVille, lieuxDuContact, lieuxDuTexte, paysDuTexte, type Localite } from './villes-labels.ts';
 
+//ms comment : Names of the candidates
 const noms = (c: readonly { nom: string }[]): string[] => c.map((x) => x.nom);
 
+//ms comment : Makes a town for the tests
 const loc = (id: string, nom: string, pop: number, iso: string): Localite => ({ id, fr: nom, en: nom, lat: 0, lng: 0, pop, iso });
 
 describe('les lieux d une adresse de contact', () => {

@@ -28,22 +28,31 @@ import { useSession } from '../lib/useSession.ts';
 import './contribute.css';
 import { t } from '../langue/langue.ts';
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : What is proposed
   readonly kind: ProposalKind;
+  //ms comment : Identifier of the style
   readonly genreId: string;
+  //ms comment : Name of the style
   readonly genreLabel: string;
   /** Pré-remplissage venu d'une reprise après connexion. */
+  //ms comment : What was already typed before signing in
   readonly brouillonInitial?: Brouillon;
+  //ms comment : Called when the window closes
   readonly onClose: () => void;
+  //ms comment : Called once sent
   readonly onEnvoye?: () => void;
 }
 
+//ms comment : Title of the form for each kind of proposal
 const TITRES: Record<ProposalKind, string> = {
   track: 'Proposer une track',
   genre_edit: 'Signaler une correction',
   filiation: 'Donner son avis sur cette filiation',
 };
 
+//ms comment : Sentence at the top for each kind of proposal
 const INTRODUCTIONS: Record<ProposalKind, string> = {
   track:
     "Une track qui manque à ce genre. Dites d'où vous la tenez : c'est la justification " +
@@ -55,6 +64,7 @@ const INTRODUCTIONS: Record<ProposalKind, string> = {
     'et dites sur quoi vous vous appuyez.',
 };
 
+//ms comment : The form to propose something
 export function ContributeDialog({
   kind,
   genreId,
@@ -68,30 +78,46 @@ export function ContributeDialog({
 
   const initial = brouillonInitial && brouillonInitial.kind === kind ? brouillonInitial : undefined;
 
+  //ms comment : Artist typed
   const [artist, setArtist] = useState(initial?.kind === 'track' ? initial.artist : '');
+  //ms comment : Title typed
   const [title, setTitle] = useState(initial?.kind === 'track' ? initial.title : '');
+  //ms comment : Link typed
   const [url, setUrl] = useState(initial?.kind === 'track' ? initial.url : '');
+  //ms comment : Part of the text to correct
   const [field, setField] = useState<ChampEditable>(
     initial?.kind === 'genre_edit' ? initial.field : 'description'
   );
+  //ms comment : New text proposed
   const [value, setValue] = useState(initial?.kind === 'genre_edit' ? initial.value : '');
+  //ms comment : Style proposed as the origin
   const [parentId, setParentId] = useState(initial?.kind === 'filiation' ? initial.parentId : '');
+  //ms comment : Reason given
   const [justification, setJustification] = useState(initial?.justification ?? '');
 
+  //ms comment : Email typed
   const [email, setEmail] = useState('');
+  //ms comment : True while it is sent
   const [envoiEnCours, setEnvoiEnCours] = useState(false);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : True once the link was sent by email
   const [lienEnvoye, setLienEnvoye] = useState(false);
+  //ms comment : True once the proposal was received
   const [succes, setSucces] = useState(false);
 
+  //ms comment : The window
   const boiteRef = useRef<HTMLDivElement>(null);
+  //ms comment : First field, which receives the keyboard
   const premierChampRef = useRef<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(null);
 
   /* Échap ferme, et le focus reste dans la modale tant qu'elle est ouverte :
      une modale qu'on peut quitter au clavier sans s'en apercevoir est une
      modale qui piège les personnes qui ne voient pas l'écran. */
+  //ms comment : Keeps the keyboard inside the window
   useEffect(() => {
     premierChampRef.current?.focus();
+    //ms comment : Escape closes, Tab stays in the window
     const auClavier = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
@@ -118,6 +144,7 @@ export function ContributeDialog({
     return () => document.removeEventListener('keydown', auClavier, true);
   }, [onClose]);
 
+  //ms comment : What was typed, put together
   const brouillon = useMemo<Brouillon>(() => {
     if (kind === 'track') return { kind: 'track', genreId, artist, title, url, justification };
     if (kind === 'genre_edit') return { kind: 'genre_edit', genreId, field, value, justification };
@@ -126,6 +153,7 @@ export function ContributeDialog({
 
   const restant = JUSTIFICATION_MIN - justification.trim().length;
 
+  //ms comment : Sends the proposal
   async function envoyerLaProposition() {
     setErreur(null);
     const probleme = valider(brouillon);
@@ -145,6 +173,7 @@ export function ContributeDialog({
     }
   }
 
+  //ms comment : Sends a link by email to sign in, and keeps what was typed
   async function demanderLeLien() {
     setErreur(null);
     /* Le brouillon part avant le courriel : si l'envoi réussit, la personne

@@ -33,6 +33,7 @@ afterEach(() => {
    sinon ses liens ne sont pas dans le document et le test passerait pour une
    mauvaise raison. Depuis le 9 novembre 2026, c'est la seule navigation du
    telephone : la barre du bas et le bouton « Plus » sont retires. */
+//ms comment : Draws the menu and opens it
 function menuDeplie(): void {
   render(<MenuHamburger />);
   fireEvent.click(screen.getByRole('button', { expanded: false }));

@@ -48,8 +48,11 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : Answers of Last.fm kept by the coherence audit
 const CACHE = fileURLToPath(new URL('../.audit-coherence-cache.json', import.meta.url));
+//ms comment : Report written at the end
 const RAPPORT = fileURLToPath(new URL('../audit-decalage.md', import.meta.url));
 
 if (!existsSync(CACHE)) {
@@ -62,30 +65,45 @@ if (!existsSync(CACHE)) {
   process.exit(1);
 }
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year?: number;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Main parent in the tree
   structuralParent?: string | null;
+  //ms comment : Parent styles
   parents?: string[];
+  //ms comment : Tracks
   tracks?: Track[];
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as {
   genres: Genre[];
   families: { id: string; label: string }[];
 };
+//ms comment : The kept answers, by artist
 const cache = JSON.parse(readFileSync(CACHE, 'utf8')) as Record<
   string,
   { tags?: [string, number][] }
 >;
 
+//ms comment : Lower case, no accents, no punctuation
 const nu = (s: string): string =>
   s
     .normalize('NFD')
@@ -93,11 +111,14 @@ const nu = (s: string): string =>
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
 
+//ms comment : Family of each style
 const familleDe = new Map(corpus.genres.map((g) => [g.id, g.family]));
+//ms comment : Name of each family
 const labelFamille = new Map(corpus.families.map((f) => [f.id, f.label]));
 
 /* ── Le dictionnaire etiquette -> famille ─────────────────────────────────── */
 
+//ms comment : Family meant by each tag
 const versFamille = new Map<string, string>();
 for (const f of corpus.families) versFamille.set(nu(f.label), f.id);
 for (const g of corpus.genres) versFamille.set(nu(g.label), g.family);
@@ -105,6 +126,7 @@ for (const g of corpus.genres) versFamille.set(nu(g.label), g.family);
 /* LES MOTS DES AUDITEURS QUI NE SONT PAS DES NOMS DE GENRES CHEZ NOUS.
    Ecrits a la main, et courts : chaque ligne est une affirmation sur le
    monde, pas une commodite. On n'y met que ce dont on est sur. */
+//ms comment : Words used by listeners, and the family they mean
 const SYNONYMES: Record<string, string> = {
   soul: 'roots',
   funk: 'roots',
@@ -158,6 +180,7 @@ for (const [mot, fam] of Object.entries(SYNONYMES)) {
 /* LES ETIQUETTES QUI NE DESIGNENT RIEN. Elles ne disent pas ou est le
    morceau : ni accusation, ni alibi. Les laisser pointer quelque part
    ferait passer la moitie du corpus pour un decalage. */
+//ms comment : Tags that say nothing about the style
 const MUETTES = new Set(
   [
     'electronic', 'electronica', 'dance', 'electro', 'experimental', 'instrumental',
@@ -195,12 +218,15 @@ const MUETTES = new Set(
  * Accuser demande donc de la PRECISION : un sous-genre, « detroit techno »,
  * « italo disco », « gabber ». Un nom de famille est trop large pour porter
  * une accusation, et reste parfaitement bon pour porter un alibi. */
+//ms comment : Names of the families, which are too wide to accuse a track
 const NOMS_DE_FAMILLES = new Set(corpus.families.map((f) => nu(f.label)));
+//ms comment : Whether a tag is precise enough to say a track is misplaced
 const PEUT_ACCUSER = (mot: string): boolean =>
   !MUETTES.has(mot) && !NOMS_DE_FAMILLES.has(mot);
 
 /* ── La lignee d'un genre ─────────────────────────────────────────────────── */
 
+//ms comment : Families a style may come from, through its parents
 const lignee = (g: Genre): Set<string> => {
   const s = new Set<string>([g.family]);
   const vus = new Set<string>();
@@ -219,17 +245,27 @@ const lignee = (g: Genre): Set<string> => {
 
 /* ── La mesure ────────────────────────────────────────────────────────────── */
 
+//ms comment : One track whose tags point to another family
 interface Decalage {
+  //ms comment : Style (identifier or full entry)
   genre: string;
+  //ms comment : Family of the style
   familleGenre: string;
+  //ms comment : The track
   morceau: string;
+  //ms comment : Year
   annee?: number | undefined;
+  //ms comment : Families the tags point to, with the tag and its weight
   designe: { famille: string; mot: string; poids: number }[];
+  //ms comment : Tags
   etiquettes: string;
 }
 
+//ms comment : Tracks found
 const signals: Decalage[] = [];
+//ms comment : Tracks measured
 let mesures = 0;
+//ms comment : Tracks with no tags
 let sansEtiquettes = 0;
 
 for (const g of corpus.genres) {
@@ -289,6 +325,7 @@ for (const g of corpus.genres) {
 /* Les plus lourds d'abord : c'est la ou le decalage est le mieux etabli. */
 signals.sort((a, b) => (b.designe[0]?.poids ?? 0) - (a.designe[0]?.poids ?? 0));
 
+//ms comment : Tracks found, by style
 const parGenre = new Map<string, Decalage[]>();
 for (const s of signals) {
   const l = parGenre.get(s.genre) ?? [];
@@ -296,6 +333,7 @@ for (const s of signals) {
   parGenre.set(s.genre, l);
 }
 
+//ms comment : Lines of the table
 const lignes = [...parGenre.entries()]
   .sort((a, b) => b[1].length - a[1].length)
   .map(([genre, l]) => {
@@ -311,6 +349,7 @@ const lignes = [...parGenre.entries()]
     return `## ${genre} · famille ${t?.familleGenre ?? '?'} (${l.length})\n\n${corps}\n`;
   });
 
+//ms comment : Text of the report
 const rapport = [
   '# Les morceaux ranges dans une famille qui n en est pas la leur',
   '',

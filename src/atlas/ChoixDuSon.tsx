@@ -8,20 +8,27 @@ import { useId } from 'react';
 import type { Nature } from '../lib/sets.ts';
 import { t } from '../langue/langue.ts';
 
+//ms comment : One answer among several
 interface Choix<T> {
+  //ms comment : Value
   readonly valeur: T;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Sentence that explains it
   readonly aide: string;
 }
+//ms comment : A track or a mix
 const NATURES: readonly Choix<Nature>[] = [
   { valeur: 'morceau', nom: t.natureMorceau, aide: t.natureMorceauAide },
   { valeur: 'mixtape', nom: t.natureMixtape, aide: t.natureMixtapeAide },
 ];
+//ms comment : Public or private
 const ECOUTES: readonly Choix<boolean>[] = [
   { valeur: true, nom: t.visibilitePublic, aide: t.visibilitePublicAide },
   { valeur: false, nom: t.visibilitePrive, aide: t.visibilitePriveAide },
 ];
 
+//ms comment : A question with its answers, one at a time
 function Radios<T>({ question, choix, valeur, onChange }: { question: string; choix: readonly Choix<T>[]; valeur: T | null; onChange: (v: T) => void }) {
   const nom = useId();
   return (
@@ -39,13 +46,19 @@ function Radios<T>({ question, choix, valeur, onChange }: { question: string; ch
   );
 }
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Nature of the piece: mixtape or production
   readonly nature: Nature | null;
+  //ms comment : Called when the nature changes
   readonly onNature: (n: Nature) => void;
+  //ms comment : True when it is public
   readonly publique?: boolean;
+  //ms comment : Called when public or private changes
   readonly onPublique?: (v: boolean) => void;
 }
 
+//ms comment : Asks what the sound is and who may hear it
 export function ChoixDuSon({ nature, onNature, publique, onPublique }: Props) {
   return (
     <>

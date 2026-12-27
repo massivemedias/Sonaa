@@ -25,8 +25,10 @@ import { fileURLToPath } from 'node:url';
 
 import { isAboutMusic, MAX_MOTS_EN_TROP, motsEnTrop, numerosDiscordants, variantesDiscordantes } from './lib/match.ts';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 
+//ms comment : Reads a key in the .env file
 const lireEnv = (nom: string): string | undefined => {
   try {
     return readFileSync(`${RACINE}.env`, 'utf8')
@@ -39,6 +41,7 @@ const lireEnv = (nom: string): string | undefined => {
   }
 };
 
+//ms comment : YouTube key
 const CLE = process.env['YOUTUBE_API_KEY'] ?? lireEnv('YOUTUBE_API_KEY');
 if (!CLE) {
   console.error(
@@ -48,22 +51,33 @@ if (!CLE) {
   process.exit(1);
 }
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Present when the length could not be checked
   dureeNonVerifiee?: true;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Tracks
   tracks: Track[];
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(`${RACINE}src/data/corpus.json`, 'utf8')) as {
   genres: Genre[];
 };
 
+//ms comment : Every track with its style and family
 const entrees: { genre: string; famille: string; t: Track }[] = [];
 for (const g of corpus.genres) {
   for (const t of g.tracks) entrees.push({ genre: g.id, famille: g.family, t });
@@ -77,6 +91,7 @@ for (const g of corpus.genres) {
    donc benigne ; un « Live » est aussi une variante et peut etre le seul
    enregistrement existant. */
 
+//ms comment : The possible kinds of mistake
 type Nature =
   | 'remix pris pour l original'
   | 'version alternative'
@@ -85,12 +100,17 @@ type Nature =
   | 'document sur la musique'
   | 'partie ou numero different';
 
+//ms comment : How serious it is: mistake, difference or detail
 type Gravite = 'faute' | 'ecart' | 'detail';
 
+//ms comment : Words that mark a remix
 const REMIX = /\b(?:remix|rmx|rework|bootleg|vip|mashup)\b/i;
+//ms comment : Words that mark another version
 const ALTERNATIVE = /\b(?:edit|version|mix|radio|club|extended|instrumental|acapella|acoustic|live|dub)\b/i;
+//ms comment : Words that mark a whole album
 const ALBUM = /\b(?:full\s*album|album\s+complet|compilation|megamix|continuous|full\s*ep|full\s*lp)\b/i;
 
+//ms comment : Whether a title carries one of these words between brackets
 const mention = (titre: string, re: RegExp): boolean => {
   for (const m of titre.matchAll(/[([]([^)\]]+)[)\]]/g)) {
     if (re.test(m[1] ?? '')) return true;
@@ -98,20 +118,33 @@ const mention = (titre: string, re: RegExp): boolean => {
   return false;
 };
 
+//ms comment : One track whose video does not seem to match
 interface Suspect {
+  //ms comment : Style (identifier or full entry)
   genre: string;
+  //ms comment : Family of the style
   famille: string;
+  //ms comment : Artist name
   artiste: string;
+  //ms comment : Title
   titre: string;
+  //ms comment : Real title of the video
   reel: string;
+  //ms comment : Nature of the piece: mixtape or production
   nature: Nature;
+  //ms comment : How serious it is
   gravite: Gravite;
+  //ms comment : What is left once the known words are removed
   surplus: number;
+  //ms comment : Unique identifier
   id: string;
 }
 
+//ms comment : Suspects found
 const suspects: Suspect[] = [];
+//ms comment : Titles read
 let lus = 0;
+//ms comment : Videos that no longer exist
 let absents = 0;
 
 for (let i = 0; i < entrees.length; i += 50) {
@@ -194,16 +227,21 @@ for (let i = 0; i < entrees.length; i += 50) {
 
 /* ------------------------------------------------------------- rapport */
 
+//ms comment : Counts the suspects by one of their fields
 const compte = <T extends string>(cle: (s: Suspect) => T): Record<string, number> => {
   const out: Record<string, number> = {};
   for (const s of suspects) out[cle(s)] = (out[cle(s)] ?? 0) + 1;
   return out;
 };
 
+//ms comment : Number by kind of mistake
 const parNature = compte((s) => s.nature);
+//ms comment : Number by gravity
 const parGravite = compte((s) => s.gravite);
+//ms comment : Number by family
 const parFamille = compte((s) => s.famille);
 
+//ms comment : Number of tracks in each family
 const totalParFamille: Record<string, number> = {};
 for (const e of entrees) totalParFamille[e.famille] = (totalParFamille[e.famille] ?? 0) + 1;
 
@@ -223,6 +261,7 @@ for (const [k, v] of Object.entries(parFamille).sort((a, b) => b[1] / (totalParF
   console.log(`  ${k.padEnd(20)} ${String(v).padStart(3)} / ${String(tot).padStart(4)}   ${Math.round((100 * v) / tot)} %`);
 }
 
+//ms comment : Order of the report: the worst first
 const ordre: Record<Gravite, number> = { faute: 0, ecart: 1, detail: 2 };
 suspects.sort((a, b) => ordre[a.gravite] - ordre[b.gravite] || b.surplus - a.surplus);
 

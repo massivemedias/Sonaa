@@ -7,12 +7,14 @@
 import { STRUCTURES } from '../atlas/structures.ts';
 
 /** La pochette du premier morceau d'un genre qui en a une. */
+//ms comment : Cover of the first track of a style that has one
 function pochetteDuGenre(fi: number, gl: number): string | null {
   return STRUCTURES[fi]?.genres[gl]?.tracks.find((tr) => tr.cover)?.cover ?? null;
 }
 
 /** La pochette qui represente une famille : celle de son genre majeur le
     plus ancien, ou de son premier genre a defaut. */
+//ms comment : Cover that stands for a family
 export function pochetteDeLaFamille(fi: number): string | null {
   const genres = STRUCTURES[fi]?.genres ?? [];
   const majeurs = genres.map((g, gl) => ({ g, gl })).filter((x) => x.g.major);

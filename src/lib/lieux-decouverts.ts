@@ -8,18 +8,28 @@
 import { VILLES_CLUBS, type LieuOuFestival } from '../data/lieux-et-festivals.ts';
 import { t } from '../langue/langue.ts';
 
+//ms comment : A venue as written in the file
 interface LieuDecouvertBrut {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Short name of the city
   readonly villeSlug: string;
+  //ms comment : Latitude
   readonly latitude: number;
+  //ms comment : Longitude
   readonly longitude: number;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Map where it was found
   readonly origine: 'google' | 'osm';
 }
 
 /** Une ligne du fichier en fiche de l'atlas, ou null si la ville est inconnue. */
+//ms comment : Turns a line of the file into a venue, or null
 export function versLieu(b: LieuDecouvertBrut): LieuOuFestival | null {
   const ville = VILLES_CLUBS.find((v) => v.slug === b.villeSlug);
   if (!ville || !b.nom || !Number.isFinite(b.latitude) || !Number.isFinite(b.longitude)) return null;
@@ -41,9 +51,11 @@ export function versLieu(b: LieuDecouvertBrut): LieuOuFestival | null {
   };
 }
 
+//ms comment : The loading of the file, done once
 let promesse: Promise<readonly LieuOuFestival[]> | null = null;
 
 /** Les salles decouvertes, chargees une seule fois. Une panne rend une liste vide. */
+//ms comment : Loads the venues found on public maps
 export function chargerLieuxDecouverts(): Promise<readonly LieuOuFestival[]> {
   promesse ??= fetch(`${import.meta.env.BASE_URL}lieux-decouverts.json`)
     .then((r) => (r.ok ? (r.json() as Promise<{ lieux?: LieuDecouvertBrut[] }>) : { lieux: [] }))
@@ -53,5 +65,6 @@ export function chargerLieuxDecouverts(): Promise<readonly LieuOuFestival[]> {
 }
 
 /** Le libelle du lien d'une fiche legere, selon la carte d'ou elle vient. */
+//ms comment : Text of the link of such a venue
 export const lienDecouvert = (site: string): string =>
   site.includes('openstreetmap.org') ? t.lieuVoirOpenStreetMap : t.lieuVoirGoogleMaps;

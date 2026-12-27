@@ -6,6 +6,7 @@
    ici que ce qu'elle emploie. */
 
 /** « 9 nov. 2026 » : la date courte d'un commentaire. */
+//ms comment : Short date of a comment
 export const dateCourte = (iso: string): string => {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';

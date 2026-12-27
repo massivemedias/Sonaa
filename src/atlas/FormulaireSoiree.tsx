@@ -31,14 +31,19 @@ import { instantLocal } from '../lib/heure-locale.ts';
 import { t } from '../langue/langue.ts';
 import './formulaire-soiree.css';
 
+//ms comment : What this component receives
 interface Props {
   /** La ville proposee d'office ; celle de la page, ou Montreal. */
+  //ms comment : City chosen at the start
   readonly villeInitiale: Ville | null;
+  //ms comment : Called when a party has been added
   readonly onAjoutee: (s: SoireeManuelle) => void;
   /** Present dans la feuille du calendrier, qui se ferme. */
+  //ms comment : Called when the person cancels
   readonly onAnnuler?: () => void;
 }
 
+//ms comment : An empty form
 const VIDE = {
   titre: '',
   jour: '',
@@ -52,8 +57,10 @@ const VIDE = {
   prix: '',
   organisateur: '',
 };
+//ms comment : The fields of the form
 type Champs = typeof VIDE;
 
+//ms comment : Name shown for each source
 const NOM_DE_SOURCE: Record<string, string> = {
   facebook: 'Facebook',
   ra: 'Resident Advisor',
@@ -64,6 +71,7 @@ const NOM_DE_SOURCE: Record<string, string> = {
 };
 
 /** « Montreal, QC », « Montréal » et « montreal » designent la meme ville. */
+//ms comment : City name reduced to compare
 const cleDeVille = (s: string): string =>
   s
     .split(',')[0]!
@@ -72,6 +80,7 @@ const cleDeVille = (s: string): string =>
     .toLowerCase()
     .trim();
 
+//ms comment : Turns a picture received as text into a file
 function fichierDeBase64(d: { type: string; base64: string }): File {
   const binaire = atob(d.base64);
   const octets = new Uint8Array(binaire.length);
@@ -80,26 +89,40 @@ function fichierDeBase64(d: { type: string; base64: string }): File {
   return new File([octets], `affiche.${ext}`, { type: d.type });
 }
 
+//ms comment : Where the reading of the link is
 type Lecture =
   | { readonly k: 'repos' }
   | { readonly k: 'lecture' }
   | { readonly k: 'lue'; readonly r: SoireeLueReponse }
   | { readonly k: 'echec' };
 
+//ms comment : The form to add an event
 export function FormulaireSoiree({ villeInitiale, onAjoutee, onAnnuler }: Props) {
+  //ms comment : Cities read from the database
   const [villes, setVilles] = useState<Ville[]>([]);
+  //ms comment : City chosen
   const [ville, setVille] = useState<Ville | null>(villeInitiale);
+  //ms comment : Link pasted
   const [lienColle, setLienColle] = useState('');
+  //ms comment : State of the reading of the link
   const [lecture, setLecture] = useState<Lecture>({ k: 'repos' });
+  //ms comment : True when the fields are shown
   const [ficheOuverte, setFicheOuverte] = useState(false);
+  //ms comment : What the fields hold
   const [form, setForm] = useState<Champs>({ ...VIDE });
+  //ms comment : True when the extra fields are shown
   const [details, setDetails] = useState(false);
+  //ms comment : Poster chosen, with its preview
   const [affiche, setAffiche] = useState<{ fichier: File; apercu: string } | null>(null);
+  //ms comment : Message shown to the visitor
   const [message, setMessage] = useState<string | null>(null);
+  //ms comment : True while something is running
   const [occupe, setOccupe] = useState(false);
   const idLien = useId();
+  //ms comment : The form of the link
   const formLien = useRef<HTMLFormElement>(null);
 
+  //ms comment : Reads the cities
   useEffect(() => {
     void toutesLesVilles().then((v) => {
       setVilles(v);
@@ -107,6 +130,7 @@ export function FormulaireSoiree({ villeInitiale, onAjoutee, onAnnuler }: Props)
     });
   }, []);
 
+  //ms comment : Frees the preview when the poster changes
   useEffect(
     () => () => {
       if (affiche) URL.revokeObjectURL(affiche.apercu);
@@ -114,14 +138,17 @@ export function FormulaireSoiree({ villeInitiale, onAjoutee, onAnnuler }: Props)
     [affiche]
   );
 
+  //ms comment : Writes a field
   const champ = (k: keyof Champs) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  //ms comment : Takes a poster
   const choisirAffiche = (f: File | null): void => {
     if (!f) return;
     setAffiche({ fichier: f, apercu: URL.createObjectURL(f) });
   };
 
+  //ms comment : Reads the event behind the link
   const lire = async (): Promise<void> => {
     const lien = lienColle.trim();
     if (!lien) return;
@@ -157,12 +184,14 @@ export function FormulaireSoiree({ villeInitiale, onAjoutee, onAnnuler }: Props)
     }
   };
 
+  //ms comment : Cuts a list written with commas
   const decouper = (x: string): string[] =>
     x
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean);
 
+  //ms comment : Saves the form
   const enregistrer = async (): Promise<void> => {
     if (!ville) return;
     if (!form.titre.trim() || !form.jour || !form.heure) {
@@ -204,6 +233,7 @@ export function FormulaireSoiree({ villeInitiale, onAjoutee, onAnnuler }: Props)
   };
 
   /* CE QUE LA LECTURE A DIT, en une ligne au-dessus de la fiche. */
+  //ms comment : What the reading found, in one line
   const bilan = useMemo((): { texte: string; ton: 'ok' | 'attention' } | null => {
     if (lecture.k === 'echec') return { texte: t.lectureImpossibleLien, ton: 'attention' };
     if (lecture.k !== 'lue') return null;
@@ -214,6 +244,7 @@ export function FormulaireSoiree({ villeInitiale, onAjoutee, onAnnuler }: Props)
   }, [lecture]);
 
   const lue = lecture.k === 'lue';
+  //ms comment : Whether a field is still empty after the reading
   const manque = (v: string): boolean => lue && !v.trim();
 
   return (

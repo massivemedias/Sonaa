@@ -12,28 +12,41 @@
 import corpus from '../data/corpus.json' with { type: 'json' };
 import type { Corpus, CorpusGenre } from '../data/schema.ts';
 
+//ms comment : A family of styles
 export interface Family {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name shown
   readonly label: string;
+  //ms comment : Its place in space
   readonly center: readonly [number, number, number];
+  //ms comment : Colour, as a hue angle
   readonly hue: number;
+  //ms comment : Number of styles in it
   readonly count: number;
   /* Ce qui reunit les genres de la famille. `null` tant que le texte n'est
      pas ecrit : on n'affiche rien plutot qu'un gabarit. */
+  //ms comment : Description text
   readonly description: string | null;
   /* L'article long d'une famille, meme forme que celui d'un genre. Vide tant
      qu'il n'est pas ecrit : on n'affiche rien plutot qu'un gabarit. */
+  //ms comment : Article text, section by section
   readonly article: readonly {
     readonly titre: string;
     readonly texte: string;
     readonly image?: string | undefined;
   }[];
+  //ms comment : Set to draft while the text is not finished
   readonly redaction: 'brouillon' | null;
 }
 
+//ms comment : Link between two families
 export interface FamilyLink {
+  //ms comment : Number of the first family
   readonly from: number;
+  //ms comment : Number of the second family
   readonly to: number;
+  //ms comment : How strong the link is
   readonly weight: number;
 }
 
@@ -49,6 +62,7 @@ export interface FamilyLink {
    Positions resserrées d'un facteur 0.62 par rapport à la version précédente :
    l'atlas était si large et si plat que le faire tenir à l'écran réduisait les
    amas à des points. On veut voir des corps, pas des billes perdues. */
+//ms comment : The corpus
 const CORPUS = corpus as unknown as Corpus;
 
 /* PLUS DE NIVEAU ZÉRO (ADR-053) : les grands ensembles sont supprimés,
@@ -63,6 +77,7 @@ const CORPUS = corpus as unknown as Corpus;
    vingt-quatre ordres, le calcul est trivial et DÉTERMINISTE. Les familles
    d'un ensemble se placent autour de son ancre, tournées pour que la famille
    la plus affine avec l'ensemble voisin lui fasse face. */
+//ms comment : How close the families are, from their styles and tempos
 const familyAffinity = (() => {
   const ids = CORPUS.families.map((f) => f.id);
   const index = new Map<string, number>(ids.map((id, i) => [id, i]));
@@ -89,6 +104,7 @@ const familyAffinity = (() => {
   }
 
   const mid = ids.map((_, i) => ((bpmCount[i] ?? 0) > 0 ? (bpmSum[i] ?? 0) / (bpmCount[i] ?? 1) : 120));
+  //ms comment : How close two families are
   const score = (a: number, b: number): number => {
     const g = grafts[a]?.[b] ?? 0;
     const bpmClose = Math.max(0, 1 - Math.abs((mid[a] ?? 120) - (mid[b] ?? 120)) / 80);
@@ -106,6 +122,7 @@ const familyAffinity = (() => {
    Techno et House, Bass près de Breaks, Downtempo près d'Ambient, Disco
    près de House et Roots. L'ordre de l'anneau est glouton puis affiné par
    2-opt jusqu'à stabilité : déterministe, départages alphabétiques. */
+//ms comment : Families that must stay side by side
 export const REQUIRED_NEIGHBORS: readonly [string, string][] = [
   ['hardcore', 'techno'],
   ['hardcore', 'breaks'],
@@ -118,8 +135,10 @@ export const REQUIRED_NEIGHBORS: readonly [string, string][] = [
   ['disco', 'roots']
 ];
 
+//ms comment : Order of the families around the ring
 const RING_ORDER: readonly number[] = (() => {
   const { ids, index, score } = familyAffinity;
+  //ms comment : Points given to families that must stay side by side
   const bonus = (a: number, b: number): number =>
     REQUIRED_NEIGHBORS.some(
       ([x, y]) =>
@@ -128,7 +147,9 @@ const RING_ORDER: readonly number[] = (() => {
     )
       ? 12
       : 0;
+  //ms comment : Points of two families side by side
   const s2 = (a: number, b: number): number => score(a, b) + bonus(a, b);
+  //ms comment : Points of a whole ring
   const ringSum = (ord: number[]): number => {
     let t = 0;
     for (let i = 0; i < ord.length; i += 1) t += s2(ord[i] ?? 0, ord[(i + 1) % ord.length] ?? 0);
@@ -139,6 +160,7 @@ const RING_ORDER: readonly number[] = (() => {
      éloignait Hardcore de Techno (mesuré). QUATORZE départs, un par
      famille, chacun affiné par 2-opt : on garde le meilleur anneau, à
      départage déterministe. */
+  //ms comment : Builds a ring from a first family
   const build = (startIdx: number): number[] => {
     const order: number[] = [startIdx];
     const remaining = ids.map((_, i) => i).filter((i) => i !== startIdx);
@@ -180,10 +202,12 @@ const RING_ORDER: readonly number[] = (() => {
 
 /** Identifiants de familles dans l'ordre de l'anneau : la vue fixe et les
     vues document suivent le même voisinage stylistique que la carte. */
+//ms comment : Identifiers of the families, in the order of the ring
 export const FAMILY_RING_IDS: readonly string[] = RING_ORDER.map(
   (i) => familyAffinity.ids[i] ?? ''
 );
 
+//ms comment : Place of each family on the ring
 const CENTERS: Record<string, readonly [number, number, number]> = (() => {
   const R = 40;
   const out: Record<string, [number, number, number]> = {};
@@ -198,6 +222,7 @@ const CENTERS: Record<string, readonly [number, number, number]> = (() => {
   return out;
 })();
 
+//ms comment : The families
 export const FAMILIES: readonly Family[] = CORPUS.families.map((f) => ({
   id: f.id,
   label: f.label,
@@ -209,11 +234,13 @@ export const FAMILIES: readonly Family[] = CORPUS.families.map((f) => ({
   redaction: f.redaction ?? null
 }));
 
+//ms comment : Number of a family
 const familyIndexOf = (id: string): number => FAMILIES.findIndex((f) => f.id === id);
 
 /* Les liens entre familles ne sont pas écrits à la main : ils sont DÉDUITS des
    ascendances qui traversent une famille (ADR-030). Une seule source de vérité,
    donc aucun risque que la carte contredise les données. */
+//ms comment : Links between the families, found from their styles
 export const FAMILY_LINKS: readonly FamilyLink[] = (() => {
   const weight = new Map<string, number>();
   for (const g of CORPUS.genres) {
@@ -233,45 +260,64 @@ export const FAMILY_LINKS: readonly FamilyLink[] = (() => {
   });
 })();
 
+//ms comment : One style of the corpus
 export interface Genre {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name shown
   readonly label: string;
+  //ms comment : Family of the style
   readonly family: number;
   /** Index du parent dans la même famille, -1 pour le fondateur. */
+  //ms comment : Position of the parent
   readonly parent: number;
   /** Profondeur dans l'arbre de filiation. Pilote le décalage de la cascade. */
+  //ms comment : Depth in the tree
   readonly depth: number;
+  //ms comment : Radius of the circle
   readonly radius: number;
   /** 0.60 à 0.75 : les sphères doivent ressortir du fond sombre. */
+  //ms comment : Lightness of its colour, from 0 to 1
   readonly lightness: number;
+  //ms comment : Strength of its colour
   readonly chroma: number;
   /** Étiqueté par défaut quand la famille est déployée. */
+  //ms comment : True for a main style
   readonly major: boolean;
   /* La date d'origine DOCUMENTEE, saisie a la main, quand la deduction par le
      plus ancien enregistrement se trompe. Voir le schema du corpus. */
+  //ms comment : Year of birth written by hand, when it is known
   readonly yearStart?: number;
   /* L'ANNEE RETENUE : la date saisie si elle existe, la plus ancienne des
      dates de morceaux sinon. Calculee une fois ici plutot que par chaque vue :
      deux calculs d'une meme grandeur finiraient par diverger, et l'atlas et la
      chronologie doivent ranger les genres dans le MEME ordre. */
+  //ms comment : Year
   readonly annee: number;
   /** Milieu de l'intervalle, pour l'affichage. L'intervalle est la donnée. */
   /** Milieu de l'intervalle, ou 0 quand le genre n'a pas de tempo. */
+  //ms comment : Tempo in beats per minute
   readonly bpm: number;
   /** `null` quand le genre n'a pas de tempo : on n'en invente pas un. */
+  //ms comment : Slowest and fastest tempo, null when there is none
   readonly bpmRange: readonly [number, number] | null;
   /** 'debated' quand deux sources se contredisent sur la filiation. */
+  //ms comment : How sure the parent link is
   readonly confidence: 'established' | 'debated';
   /** Ce que disent les sources, et laquelle a été suivie. */
+  //ms comment : Note
   readonly note: string;
   /** Rattachement de convention : ce n est PAS une filiation. */
+  //ms comment : True when it is only attached by convention
   readonly structuralOnly: boolean;
   /** Autres noms, pour la recherche. */
+  //ms comment : Other names of the style
   readonly aliases: readonly string[];
   /* LA FICHE ENRICHIE : le vrai contenu du site (ADR-043). Champs absents
      quand la donnée n'existe pas, jamais de gabarit vide. `redaction`
      'brouillon' marque les fiches écrites par la machine sur les terrains
      réservés à Mika, à relire. */
+  //ms comment : Description text
   readonly description: string | null;
   /* LE MOT DE L'AUTEUR, distinct de la description.
 
@@ -283,9 +329,11 @@ export interface Genre {
 
      Vide ou absent sur la quasi-totalite des genres, et c'est voulu : une
      voix qui parle partout ne dit plus rien. */
+  //ms comment : Word of the author
   readonly motDeLAuteur: string | null;
   /* L'ARTICLE LONG, en sections titrees. Vide sur la quasi-totalite des
      genres aujourd'hui : on n'affiche rien plutot qu'un gabarit. */
+  //ms comment : Article text, section by section
   readonly article: readonly {
     readonly titre: string;
     readonly texte: string;
@@ -293,36 +341,55 @@ export interface Genre {
   }[];
   /* Le tuto de fabrication. Vide sur la plupart des genres : on n'affiche
      rien plutot qu'un gabarit. */
+  //ms comment : Tutorial of the style
   readonly tuto: readonly { readonly titre: string; readonly texte: string }[];
+  //ms comment : Machines used in the style
   readonly machines: readonly string[];
+  //ms comment : Words that describe the sound
   readonly sonorites: readonly string[];
+  //ms comment : Labels that made the history of the style
   readonly labelsHistoriques: readonly string[];
+  //ms comment : Labels active today
   readonly labelsActuels: readonly string[] | null;
+  //ms comment : Key artists of the style
   readonly artistesCles: readonly string[];
+  //ms comment : Set to draft while the text is not finished
   readonly redaction: 'brouillon' | null;
   /** Ascendances hors famille, déjà résolues. */
+  //ms comment : Origins in other families
   readonly externalParents: { readonly family: number; readonly label: string }[];
   /* LES MORCEAUX DU GENRE, EN UNE SEULE LISTE, dans l'ordre chronologique.
      Il y en avait deux, séparées par la date de sortie ; ce qui distingue
      vraiment un morceau est son ROLE, et le rôle est porté par le morceau. */
+  //ms comment : Tracks
   readonly tracks: Track[];
   /** Enfants directs dans l'arbre de filiation, remplis après construction. */
+  //ms comment : What is shown inside
   children: number[];
   /** Position déployée, relative au centre de famille. */
+  //ms comment : Place when the tree is open
   deployed: [number, number, number];
   /** Position compacte, relative au centre de famille. */
+  //ms comment : Its place in the small view
   compact: [number, number, number];
 }
 
+//ms comment : One track of the corpus
 export interface Track {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Artist name
   readonly artist: string;
+  //ms comment : Title
   readonly title: string;
+  //ms comment : Year
   readonly year: number | null;
   /** Album donné par iTunes. Ce n'est pas le label de disque. */
+  //ms comment : Album name
   readonly album: string | null;
   /* Sortie ORIGINALE, relevée sur Discogs par correspondance exigeante :
      une donnée fausse est pire qu'aucune, donc chaque champ peut manquer. */
+  //ms comment : Release it comes from
   readonly release: {
     readonly label: string | null;
     readonly catno: string | null;
@@ -331,10 +398,12 @@ export interface Track {
     readonly format: string | null;
   } | null;
   /** Tonalité relevée, jamais déduite ni inventée. Absent le plus souvent. */
+  //ms comment : Musical key, null when unknown
   readonly key: string | null;
   /** Chemin de la pochette, servi par le site : aucun appel tiers au runtime.
       Vide quand aucune image n'existe : l'interface en dessine une, dérivée du
       nom de l'artiste et du titre, sans graine à stocker. */
+  //ms comment : Cover picture
   readonly cover: string;
   /* D'OU VIENT L'IMAGE, et ce n'est pas un detail d'archivage.
 
@@ -346,29 +415,40 @@ export interface Track {
 
      L'interface peut donc choisir de ne pas s'en servir la ou elle veut une
      vraie pochette. Elle ne peut pas le faire si la provenance est perdue. */
+  //ms comment : Where the cover comes from
   readonly coverSource: 'deezer' | 'itunes' | 'youtube' | 'discogs' | 'musicbrainz' | null;
   /** Identifiant vérifié par oEmbed au build. Jamais inventé (ADR-006). */
+  //ms comment : YouTube video identifier
   readonly youtubeId: string;
   /* Le ROLE du morceau dans son genre, jamais sa date. `origine` pour celui
      qui fonde le genre, `canon` pour une référence établie, `null` pour les
      autres, qui sont la majorité. */
+  //ms comment : Role
   readonly role: 'origine' | 'canon' | null;
   /** Morceau charnière : les AUTRES genres qui le revendiquent, résolus. */
+  //ms comment : Other styles that share this track
   readonly sharedWith: readonly { familyIndex: number; genreLocal: number; label: string }[];
 }
 
+//ms comment : Every style of a family, with their places
 export interface Structure {
+  //ms comment : Styles
   readonly genres: Genre[];
   /** Liens internes, index locaux. */
+  //ms comment : Links inside the family
   readonly links: { from: number; to: number }[];
   /** Rayon de la silhouette déployée, sert au seuil d'entrée. */
+  //ms comment : Radius of the family when it is open
   readonly deployedRadius: number;
   /** Fondateur + première génération : le cadrage du niveau unique. */
+  //ms comment : Radius of the founder and its children
   readonly crownRadius: number;
   /* Centroïde des positions déployées, relatif au centre de famille. La
      couronne pousse surtout vers le haut depuis la racine : cadrer la racine
      laissait la moitié de l'arbre hors champ. On cadre le nuage, pas le pied. */
+  //ms comment : Centre of the open family
   readonly deployedCenter: readonly [number, number, number];
+  //ms comment : Radius of the family in the small view
   readonly compactRadius: number;
 }
 
@@ -376,6 +456,7 @@ export interface Structure {
    variation géométrique des couronnes, pour que les anneaux ne soient pas
    mécaniquement réguliers. Les noms, les BPM, les filiations et les morceaux
    viennent tous du corpus, sans exception. */
+//ms comment : Makes numbers that look random but are always the same
 const mulberry32 = (seed: number) => () => {
   seed |= 0;
   seed = (seed + 0x6d2b79f5) | 0;
@@ -392,13 +473,16 @@ const mulberry32 = (seed: number) => () => {
    pas une progression douce : la planète domine d'un facteur 3,4 ses
    satellites, qui dominent d'un facteur 2,7 les leurs. L'appartenance doit se
    comprendre d'un coup d'oeil, sans lire un seul label. */
+//ms comment : Distance of the styles from their parent, by depth
 const DEPTH_RADIUS = [4.6, 1.35, 0.5, 0.28];
 
 /* Résolution des charnières. Un morceau partagé pointe vers ses autres genres
    par identifiant ; l'interface a besoin d'indices navigables. Résolu après
    la construction de toutes les familles, car un partage peut traverser. */
+//ms comment : Tracks that belong to several styles, to link at the end
 const trackShared: { track: { sharedWith: Track['sharedWith'] }; ids: string[] }[] = [];
 
+//ms comment : Prepares the tracks of a style
 const toTracks = (list: CorpusGenre['tracks']): Track[] =>
   list.map((t) => {
     const track = {
@@ -425,6 +509,7 @@ const toTracks = (list: CorpusGenre['tracks']): Track[] =>
     return track;
   });
 
+//ms comment : Prepares one family
 const buildStructure = (familyIndex: number): Structure => {
   const family = FAMILIES[familyIndex];
   if (!family)
@@ -440,6 +525,7 @@ const buildStructure = (familyIndex: number): Structure => {
   const inFamily = CORPUS.genres.filter((g) => g.family === family.id);
   const localOf = new Map<string, number>();
 
+  //ms comment : Goes down the tree and adds the styles
   const walk = (entry: CorpusGenre, parent: number, depth: number): void => {
     const founder = depth === 0;
     const i = genres.length;
@@ -552,6 +638,7 @@ const buildStructure = (familyIndex: number): Structure => {
     axisY[0] * eA[1] - axisY[1] * eA[0]
   ];
 
+  //ms comment : Places the children around a style
   const place = (index: number): void => {
     const node = genres[index];
     if (!node) return;
@@ -603,6 +690,7 @@ const buildStructure = (familyIndex: number): Structure => {
       return Math.hypot(px, py) < 0.5 ? null : Math.atan2(py, px);
     })();
 
+    //ms comment : Places styles on a ring
     const putRing = (ring: number[], orbit: number, phase: number): void => {
       ring.forEach((kid, k) => {
         const child = genres[kid];
@@ -632,6 +720,7 @@ const buildStructure = (familyIndex: number): Structure => {
          l'anneau extérieur, angles décalés d'un demi-pas pour que les noms
          ne s'alignent jamais radialement. Le tri par tempo tient dans
          chaque rang. */
+      //ms comment : Whether a style goes on the inner ring
       const isInner = (k: number): boolean => {
         const g = genres[k];
         return Boolean(g && (g.major || g.children.length > 0));
@@ -709,6 +798,7 @@ const buildStructure = (familyIndex: number): Structure => {
     g.compact = [cursor.deployed[0], cursor.deployed[1], cursor.deployed[2]];
   }
 
+  //ms comment : Radius of the family in one of the two views
   const radiusOf = (key: 'deployed' | 'compact'): number =>
     genres.reduce((max, g) => Math.max(max, Math.hypot(...g[key]) + g.radius), 1);
 
@@ -752,6 +842,7 @@ const buildStructure = (familyIndex: number): Structure => {
   };
 };
 
+//ms comment : Every family, prepared
 export const STRUCTURES: readonly Structure[] = FAMILIES.map((_, i) => buildStructure(i));
 
 /* Deuxième passe des charnières : toutes les structures existent, on peut
@@ -786,15 +877,20 @@ export const STRUCTURES: readonly Structure[] = FAMILIES.map((_, i) => buildStru
    projection. Deux familles distantes mais alignées avec l'axe de vue se
    recouvraient à l'écran. Une marge large réduit fortement ce cas, sans le
    supprimer complètement, ce qui est une limite inhérente à une projection. */
+//ms comment : Empty space between two families
 export const FAMILY_MARGIN = 14;
 /** Marge exigée dans le plan de l'écran à l'angle par défaut. */
+//ms comment : Empty space between two families on the screen
 export const PROJECTED_MARGIN = 10;
 
 /* Angles de la vue par défaut. Une seule source de vérité, partagée avec le
    moteur de rendu : la seconde relaxation en dépend. */
+//ms comment : Angle of the view at the start, from the side
 export const DEFAULT_AZIMUTH = 0.55;
+//ms comment : Angle of the view at the start, from above
 export const DEFAULT_ELEVATION = 0.2;
 
+//ms comment : Place of the families, moved so that they never touch
 export const FAMILY_CENTERS: readonly (readonly [number, number, number])[] = (() => {
   const pos = FAMILIES.map((f) => [...f.center] as [number, number, number]);
   const radius = FAMILIES.map((_, i) => STRUCTURES[i]?.compactRadius ?? 6);
@@ -904,6 +1000,7 @@ export const FAMILY_CENTERS: readonly (readonly [number, number, number])[] = ((
 /* Rayon englobant de l'atlas, centre inclus. Sert à calculer la distance de
    cadrage par défaut : les 14 familles doivent occuper environ 70 pour cent de
    la hauteur de l'écran, pas 20. */
+//ms comment : Centre of all the families
 export const ATLAS_CENTER: readonly [number, number, number] = (() => {
   const n = FAMILY_CENTERS.length || 1;
   const sum = FAMILY_CENTERS.reduce(
@@ -913,6 +1010,7 @@ export const ATLAS_CENTER: readonly [number, number, number] = (() => {
   return [sum[0] / n, sum[1] / n, sum[2] / n] as const;
 })();
 
+//ms comment : Radius of all the families
 export const ATLAS_RADIUS = FAMILY_CENTERS.reduce((max, c, i) => {
   const dx = c[0] - ATLAS_CENTER[0];
   const dy = c[1] - ATLAS_CENTER[1];
@@ -920,5 +1018,7 @@ export const ATLAS_RADIUS = FAMILY_CENTERS.reduce((max, c, i) => {
   return Math.max(max, Math.hypot(dx, dy, dz) + (STRUCTURES[i]?.compactRadius ?? 6));
 }, 1);
 
+//ms comment : Number of styles
 export const TOTAL_GENRES = STRUCTURES.reduce((n, s) => n + s.genres.length, 0);
+//ms comment : Number of links inside the families
 export const TOTAL_INTERNAL_LINKS = STRUCTURES.reduce((n, s) => n + s.links.length, 0);

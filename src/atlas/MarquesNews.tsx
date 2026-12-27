@@ -57,12 +57,14 @@ import { Encart } from './Encart.tsx';
 
 /* ═══ LES ADRESSES ═══ */
 
+//ms comment : Which view of the brands is shown
 export type VueMarques =
   | { readonly k: 'annuaire' }
   | { readonly k: 'marque'; readonly marque: string; readonly produit: string | null }
   | { readonly k: 'suivis' };
 
 /** La vue que demande l'ancre, ou null si l'ancre est celle du fil. */
+//ms comment : View asked by the address, or null
 export function lireVueMarques(ancre: string): VueMarques | null {
   if (ancre.startsWith('#/news/suivis')) return { k: 'suivis' };
   const m = ancre.match(/^#\/news\/marques(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?/);
@@ -70,17 +72,22 @@ export function lireVueMarques(ancre: string): VueMarques | null {
   return m[1] ? { k: 'marque', marque: m[1], produit: m[2] ?? null } : { k: 'annuaire' };
 }
 
+//ms comment : Groups of brands, with their names
 const GROUPES: readonly { id: GroupeMarque; nom: () => string }[] = [
   { id: 'synthes', nom: () => t.groupeSynthes },
   { id: 'dj', nom: () => t.groupeDj },
   { id: 'logiciels', nom: () => t.groupeLogiciels },
   { id: 'plugins', nom: () => t.groupePlugins },
 ];
+//ms comment : Name of each group
 const NOM_DU_GROUPE = new Map(GROUPES.map((g) => [g.id, g.nom]));
 
+//ms comment : Text without accents nor capital letters
 const sansAccent = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+//ms comment : Writes a time as: 3 days ago
 const FORMAT_RELATIF = new Intl.RelativeTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { numeric: 'auto' });
+//ms comment : Says how long ago something came out
 function ilYA(iso: string | null): string {
   if (!iso) return '';
   const s = (new Date(iso).getTime() - Date.now()) / 1000;
@@ -97,27 +104,37 @@ function ilYA(iso: string | null): string {
 }
 
 /** Le nom d'une machine par son identifiant qualifie (« elektron:digitakt »). */
+//ms comment : Name of a machine
 function nomDuProduit(qualifie: string): string | null {
   const [m, p] = qualifie.split(':');
   return MARQUE_PAR_ID.get(m ?? '')?.produits.find((x) => x.id === p)?.nom ?? null;
 }
 
+//ms comment : Asks the visitor to sign in
 function demanderCompte(): void {
   window.dispatchEvent(new CustomEvent(EVENEMENT_CONNEXION, { detail: t.compteRequisSuivi }));
 }
 
 /* ═══ LES SUIVIS ═══ Une liste par page, basculee sur place : le bouton
    change tout de suite, et revient si la base refuse. */
+//ms comment : What the visitor follows
 interface EtatSuivis {
+  //ms comment : The list
   readonly liste: readonly Suivi[];
+  //ms comment : The same list, quick to search
   readonly cles: ReadonlySet<string>;
+  //ms comment : True when the visitor is logged in
   readonly connecte: boolean;
+  //ms comment : Follows, or stops following
   readonly basculer: (s: Suivi) => void;
 }
 
+//ms comment : Reads and changes what the visitor follows
 function useSuivis(): EtatSuivis {
   const { session } = useSession();
+  //ms comment : The list
   const [liste, setListe] = useState<Suivi[]>([]);
+  //ms comment : Reads the list
   useEffect(() => {
     let vivant = true;
     if (!session) {
@@ -129,12 +146,15 @@ function useSuivis(): EtatSuivis {
       vivant = false;
     };
   }, [session]);
+  //ms comment : The same list, quick to search
   const cles = useMemo(() => new Set(liste.map(cleDeSuivi)), [liste]);
+  //ms comment : Follows or stops following
   const basculer = useCallback(
     (s: Suivi): void => {
       if (!session) return demanderCompte();
       const cle = cleDeSuivi(s);
       const oui = !cles.has(cle);
+      //ms comment : Changes the list on the screen
       const appliquer = (o: boolean): void => setListe((l) => (o ? [...l.filter((x) => cleDeSuivi(x) !== cle), s] : l.filter((x) => cleDeSuivi(x) !== cle)));
       appliquer(oui);
       suivre(s, oui).catch(() => appliquer(!oui));
@@ -144,6 +164,7 @@ function useSuivis(): EtatSuivis {
   return { liste, cles, connecte: Boolean(session), basculer };
 }
 
+//ms comment : The button to follow a brand or a machine
 function BoutonSuivre({ suivis, suivi, nom, petit }: { suivis: EtatSuivis; suivi: Suivi; nom: string; petit?: boolean }) {
   const oui = suivis.cles.has(cleDeSuivi(suivi));
   return (
@@ -162,6 +183,7 @@ function BoutonSuivre({ suivis, suivi, nom, petit }: { suivis: EtatSuivis; suivi
 
 /* ═══ LES VUES DES NEWS ═══ Le fil, les marques, mes machines : trois
    onglets en tete de la page News. */
+//ms comment : The tabs at the top of the news
 export function VuesNews({ actif }: { actif: 'fil' | 'marques' | 'suivis' }) {
   const vues = [
     { id: 'fil', href: '#/news', nom: t.newsVueFil },
@@ -180,10 +202,13 @@ export function VuesNews({ actif }: { actif: 'fil' | 'marques' | 'suivis' }) {
 }
 
 /* ═══ LA VUE ═══ */
+//ms comment : The news by brand
 export function MarquesNews({ vue }: { vue: VueMarques }) {
   const suivis = useSuivis();
+  //ms comment : Video opened
   const [video, setVideo] = useState<ActuMarque | null>(null);
 
+  //ms comment : Goes back to the top when the view changes
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [vue.k, vue.k === 'marque' ? vue.marque : '']);
@@ -200,15 +225,20 @@ export function MarquesNews({ vue }: { vue: VueMarques }) {
 
 /* ═══ L'ANNUAIRE ═══ Quatre rayons, les marques par ordre alphabetique ;
    la recherche trouve aussi les machines, et y mene tout droit. */
+//ms comment : The list of every brand
 function Annuaire({ suivis }: { suivis: EtatSuivis }) {
+  //ms comment : Number of news for each brand
   const [comptes, setComptes] = useState<ReadonlyMap<string, CompteMarque>>(new Map());
+  //ms comment : Words typed in the search
   const [q, setQ] = useState('');
+  //ms comment : Sets the title and reads the numbers
   useEffect(() => {
     document.title = `${t.marquesTitre} · ${t.leNews} · SONAA`;
     void comptesDesMarques().then(setComptes);
   }, []);
 
   const nq = sansAccent(q.trim());
+  //ms comment : Machines found by the search
   const machines = useMemo(
     () =>
       nq.length >= 2
@@ -216,10 +246,12 @@ function Annuaire({ suivis }: { suivis: EtatSuivis }) {
         : [],
     [nq]
   );
+  //ms comment : Brands found by the search
   const visibles = useMemo(
     () => (nq ? MARQUES.filter((m) => sansAccent(m.nom).includes(nq) || m.produits.some((p) => sansAccent(p.nom).includes(nq))) : MARQUES),
     [nq]
   );
+  //ms comment : Whether something of this brand is followed
   const suiviesDeLaMarque = (m: Marque): boolean => suivis.liste.some((s) => s.marque === m.id);
 
   return (
@@ -286,6 +318,7 @@ function Annuaire({ suivis }: { suivis: EtatSuivis }) {
 /* ═══ UNE MARQUE ═══ Ses machines en pastilles (une pastille filtre, et se
    suit), les genres en onglets ; « Tout » montre les trois genres l'un sous
    l'autre, chacun avec son « Voir tout ». */
+//ms comment : The page of a brand
 function PageMarque({
   id,
   produit,
@@ -299,9 +332,12 @@ function PageMarque({
 }) {
   const m = MARQUE_PAR_ID.get(id);
   const pr = m && produit ? (m.produits.find((x) => x.id === produit) ?? null) : null;
+  //ms comment : Kind of news shown, null for all
   const [genre, setGenre] = useState<GenreActu | null>(null);
+  //ms comment : Number of news of this brand
   const [compte, setCompte] = useState<CompteMarque | null>(null);
 
+  //ms comment : Sets the title and reads the numbers
   useEffect(() => {
     if (!m) return;
     document.title = `${pr ? `${m.nom} ${pr.nom}` : m.nom} · ${t.leNews} · SONAA`;
@@ -384,6 +420,7 @@ function PageMarque({
   );
 }
 
+//ms comment : The link back to the brands
 function Retour() {
   return (
     <p className="mq-retour">
@@ -395,6 +432,7 @@ function Retour() {
   );
 }
 
+//ms comment : The tabs: all, videos, articles, discussions
 function OngletsGenre({ genre, onGenre }: { genre: GenreActu | null; onGenre: (g: GenreActu | null) => void }) {
   const onglets: readonly { g: GenreActu | null; nom: string }[] = [
     { g: null, nom: t.genreTout },
@@ -415,8 +453,11 @@ function OngletsGenre({ genre, onGenre }: { genre: GenreActu | null; onGenre: (g
 
 /* « Tout » : les videos en premier (c'est ce qu'on regarde d'une machine),
    puis les articles, puis les discussions. */
+//ms comment : A few news of each kind
 function ApercuDesGenres({ filtre, onGenre, onVideo }: { filtre: Filtre; onGenre: (g: GenreActu) => void; onVideo: (a: ActuMarque) => void }) {
+  //ms comment : News by kind, null while they load
   const [parGenre, setParGenre] = useState<Record<GenreActu, ActuMarque[]> | null>(null);
+  //ms comment : Reads the news
   useEffect(() => {
     let vivant = true;
     void Promise.all([
@@ -437,6 +478,7 @@ function ApercuDesGenres({ filtre, onGenre, onVideo }: { filtre: Filtre; onGenre
   if (!parGenre) return <p className="mq-note">{t.chargement}</p>;
   if (parGenre.video.length + parGenre.article.length + parGenre.discussion.length === 0) return <p className="mq-note">{t.aucuneActuMarque}</p>;
 
+  //ms comment : One block of news
   const bloc = (g: GenreActu, titre: string, contenu: ReactNode): ReactNode =>
     parGenre[g].length > 0 && (
       <section className="mq-bloc" aria-label={titre}>
@@ -459,14 +501,20 @@ function ApercuDesGenres({ filtre, onGenre, onVideo }: { filtre: Filtre; onGenre
   );
 }
 
+//ms comment : Number of news read at a time
 const PAGE = 24;
 
 /** Un genre, ou un fil melange, page par page. */
+//ms comment : A list of news, page after page
 function ListeActus({ filtre, onVideo }: { filtre: Filtre; onVideo: (a: ActuMarque) => void }) {
+  //ms comment : News, null while they load
   const [liste, setListe] = useState<ActuMarque[] | null>(null);
+  //ms comment : True when there is nothing more
   const [fin, setFin] = useState(false);
+  //ms comment : True while something is running
   const [occupe, setOccupe] = useState(false);
 
+  //ms comment : Reads the data
   const charger = useCallback(
     async (depuis: number): Promise<void> => {
       setOccupe(true);
@@ -484,6 +532,7 @@ function ListeActus({ filtre, onVideo }: { filtre: Filtre; onVideo: (a: ActuMarq
     /* Meme regle : le composant porte la cle de son filtre. */
     []
   );
+  //ms comment : Reads the first page
   useEffect(() => {
     void charger(0);
   }, [charger]);
@@ -515,6 +564,7 @@ function ListeActus({ filtre, onVideo }: { filtre: Filtre; onVideo: (a: ActuMarq
 
 /* ═══ LES ELEMENTS ═══ */
 
+//ms comment : Machines named in a news
 function Machines({ a }: { a: ActuMarque }) {
   const noms = a.produits.map(nomDuProduit).filter((x): x is string => x !== null).slice(0, 3);
   if (noms.length === 0) return null;
@@ -529,6 +579,7 @@ function Machines({ a }: { a: ActuMarque }) {
   );
 }
 
+//ms comment : The videos
 function GrilleVideos({ actus: liste, onVideo }: { actus: readonly ActuMarque[]; onVideo: (a: ActuMarque) => void }) {
   return (
     <ul className="mq-videos">
@@ -553,6 +604,7 @@ function GrilleVideos({ actus: liste, onVideo }: { actus: readonly ActuMarque[];
   );
 }
 
+//ms comment : The articles
 function ListeArticles({ actus: liste }: { actus: readonly ActuMarque[] }) {
   return (
     <ul className="mq-articles">
@@ -578,6 +630,7 @@ function ListeArticles({ actus: liste }: { actus: readonly ActuMarque[] }) {
   );
 }
 
+//ms comment : The discussions
 function ListeDiscussions({ actus: liste }: { actus: readonly ActuMarque[] }) {
   return (
     <ul className="mq-discussions">
@@ -600,6 +653,7 @@ function ListeDiscussions({ actus: liste }: { actus: readonly ActuMarque[] }) {
 }
 
 /** Le fil de « Mes machines » : les trois genres meles, chacun a sa facon. */
+//ms comment : The three kinds together
 function ListeMelangee({ actus: liste, onVideo }: { actus: readonly ActuMarque[]; onVideo: (a: ActuMarque) => void }) {
   return (
     <ul className="mq-melange">
@@ -635,8 +689,11 @@ function ListeMelangee({ actus: liste, onVideo }: { actus: readonly ActuMarque[]
 }
 
 /* ═══ MES MACHINES ═══ */
+//ms comment : News about what the visitor follows
 function MesMachines({ suivis, onVideo }: { suivis: EtatSuivis; onVideo: (a: ActuMarque) => void }) {
+  //ms comment : Kind of news shown, null for all
   const [genre, setGenre] = useState<GenreActu | null>(null);
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${t.mesMachinesTitre} · ${t.leNews} · SONAA`;
   }, []);
@@ -691,10 +748,13 @@ function MesMachines({ suivis, onVideo }: { suivis: EtatSuivis; onVideo: (a: Act
 
 /* ═══ LA VIDEO, ICI ═══ Le lecteur sans cookies de YouTube, dans une
    fenetre ; la mixtape en cours se tait quand la video demarre. */
+//ms comment : A video, played on our site
 function FenetreVideo({ a, onFermer }: { a: ActuMarque; onFermer: () => void }) {
   const id = idVideo(a.lien);
+  //ms comment : Stops the other players, and closes with Escape
   useEffect(() => {
     annoncerLecture('youtube');
+    //ms comment : Escape closes the window
     const echap = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') onFermer();
     };

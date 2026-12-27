@@ -7,67 +7,119 @@
 import type { FamilleStudio } from '../studio/plugins.ts';
 import type { GuideStudioId } from '../studio/seo-guides.ts';
 
+//ms comment : A question and its answer
 export interface QuestionReponse {
+  //ms comment : Text: "Is Sonaa Studio free?"
   readonly q: string;
+  //ms comment : Text: "Yes. The public beta of Sonaa Studio downloads directly for free..."
   readonly r: string;
 }
 
+//ms comment : A part of a guide
 interface SectionGuide {
+  //ms comment : Its title
   readonly titre: string;
+  //ms comment : Its text
   readonly texte: string;
 }
 
+//ms comment : The texts of a guide
 interface TexteGuide {
+  //ms comment : Text: "Sonaa Studio: free DAW for Mac and Windows (beta Jan 2, 2027) - SONAA"
   readonly titreSeo: string;
+  //ms comment : Text: "Meet Sonaa Studio, a free DAW entering beta on January 2, 2027 for..."
   readonly description: string;
+  //ms comment : Text: "A free DAW for Mac and Windows in a single window"
   readonly h1: string;
+  //ms comment : Text: "Sonaa Studio launches its free beta on January 2, 2027. Open a full..."
   readonly chapeau: string;
+  //ms comment : List of texts, the first one is "Everything you need to finish a track"
   readonly sections: readonly [SectionGuide, SectionGuide, SectionGuide];
+  //ms comment : List of texts, the first one is "Does the beta cost anything?"
   readonly faq: readonly [QuestionReponse, QuestionReponse, QuestionReponse];
 }
 
+//ms comment : The texts of a family of plugins
 interface TexteFamille {
+  //ms comment : Text: "8 built-in synths in Sonaa Studio: Limbo, Wave, Bass, Touch, Tandem..."
   readonly titreSeo: string;
+  //ms comment : Text: "Explore all eight synthesizers inside Sonaa Studio: wavetables, FM..."
   readonly description: string;
+  //ms comment : Text: "The 8 synths of Sonaa Studio"
   readonly h1: string;
+  //ms comment : Text: "Eight focused synths, from ten-minute evolving drones to instant club..."
   readonly chapeau: string;
+  //ms comment : List of texts, the first one is "Which synths support MPE?"
   readonly faq: readonly [QuestionReponse, QuestionReponse];
 }
 
+//ms comment : Every text of the guides, families and plugins
 export interface StudioSeoDict {
+  //ms comment : Text: "Frequently asked questions"
   readonly faqTitre: string;
+  //ms comment : List of texts, the first one is "Is Sonaa Studio free?"
   readonly faq: readonly QuestionReponse[];
+  //ms comment : Text: "Seven families and all 46 plugins"
   readonly explorerTitre: string;
+  //ms comment : Text: "Every family and every plugin has its own page with its real..."
   readonly explorerTexte: string;
+  //ms comment : Text: "Sonaa Studio guides"
   readonly guidesTitre: string;
+  //ms comment : Text: "Everything about electronic music production, plugin formats, drums..."
   readonly guidesTexte: string;
+  //ms comment : Text: "Back to Sonaa Studio"
   readonly retourStudio: string;
+  //ms comment : Text: "All 7 plugin families"
   readonly toutesFamilles: string;
+  //ms comment : Text: "In the same family"
   readonly memeFamille: string;
+  //ms comment : Text: "Related guides"
   readonly guidesLies: string;
+  //ms comment : Text: "Atlas styles to explore"
   readonly stylesLies: string;
+  //ms comment : Text: "Featured plugins"
   readonly pluginsInclus: string;
+  //ms comment : Text: "View page"
   readonly voirFiche: string;
+  //ms comment : Text: "Breadcrumb"
   readonly filArianeLabel: string;
+  //ms comment : Text: "Inside Sonaa Studio"
   readonly ficheTitre: string;
+  //ms comment : Text: "Family"
   readonly ficheFamille: string;
+  //ms comment : Text: "Systems"
   readonly ficheSystemes: string;
+  //ms comment : Text: "Apple Silicon or Intel Mac (macOS 11+) and Windows PC"
   readonly ficheSystemesVal: string;
+  //ms comment : Text: "External plugins"
   readonly fichePlugins: string;
+  //ms comment : Text: "VST3 and CLAP, plus Audio Units on Mac, and hardware MIDI"
   readonly fichePluginsVal: string;
+  //ms comment : Text: "Export and sharing"
   readonly ficheExport: string;
+  //ms comment : Text: "WAV, AIFF and FLAC (mix or stems), direct publish to sonaa.ca/tracks/"
   readonly ficheExportVal: string;
+  //ms comment : Text: "Languages and themes"
   readonly ficheLangues: string;
+  //ms comment : Text: "English, French and Spanish, four Retro themes"
   readonly ficheLanguesVal: string;
+  //ms comment : Text: "Availability"
   readonly ficheDispo: string;
+  //ms comment : Text: "Free beta on January 2, 2027 for Mac and Windows"
   readonly ficheDispoVal: string;
+  //ms comment : Text that changes with its values, such as "...: ... plugin in Sonaa Studio - SONAA"
   readonly pluginTitreSeo: (nom: string, famille: string) => string;
+  //ms comment : Text that changes with its values, such as "... (...) in Sonaa Studio: ... Included in the free Mac and Windows..."
   readonly pluginDescription: (nom: string, desc: string, famille: string) => string;
+  //ms comment : Text that changes with its values, such as "... is part of the ... family in Sonaa Studio."
   readonly pluginSousTitre: (nom: string, famille: string) => string;
+  //ms comment : The texts of each guide
   readonly guides: Record<GuideStudioId, TexteGuide>;
+  //ms comment : The texts of each family
   readonly familles: Record<FamilleStudio, TexteFamille>;
 }
 
+//ms comment : The French texts
 export const STUDIO_SEO_FR: StudioSeoDict = {
   faqTitre: 'Questions fréquentes',
   faq: [
@@ -507,6 +559,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   },
 };
 
+//ms comment : The English texts
 export const STUDIO_SEO_EN: StudioSeoDict = {
   faqTitre: 'Frequently asked questions',
   faq: [

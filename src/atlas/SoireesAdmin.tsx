@@ -38,6 +38,7 @@ import {
 import "./calendrier.css";
 import "./formulaire-soiree.css";
 
+//ms comment : Name shown for each source
 const NOM_DE_SOURCE: Record<string, string> = {
   facebook: "Facebook",
   eventbrite: "Eventbrite",
@@ -48,29 +49,42 @@ const NOM_DE_SOURCE: Record<string, string> = {
   main: t.sourceMain,
 };
 
+//ms comment : Who added the events: everyone, the members, or us
 type Provenance = "toutes" | "membres" | "passes";
 
+//ms comment : Whether an event was added by a member
 const estDeMembre = (s: SoireeManuelle): boolean =>
   Boolean(s.ajoutee_par) || s.source === "membre";
 
+//ms comment : Text without accents nor capital letters
 const sansAccents = (s: string): string =>
   s
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
+//ms comment : The events added by hand, in the admin
 export function SoireesAdmin() {
+  //ms comment : Cities read from the database
   const [villes, setVilles] = useState<Ville[]>([]);
   /* `null` designe « Toutes les villes », pour voir d'un coup d'oeil ce que
      les membres ont depose hors de Montreal. Par defaut : Montreal. */
+  //ms comment : City chosen, null for all
   const [ville, setVille] = useState<Ville | null>(null);
+  //ms comment : True to show every city
   const [toutesVilles, setToutesVilles] = useState(false);
+  //ms comment : Who added the events shown
   const [provenance, setProvenance] = useState<Provenance>("toutes");
+  //ms comment : The events
   const [liste, setListe] = useState<SoireeManuelle[]>([]);
+  //ms comment : Names of the members, by identifier
   const [nomsMembres, setNomsMembres] = useState<ReadonlyMap<string, string>>(new Map());
+  //ms comment : Text searched
   const [terme, setTerme] = useState("");
+  //ms comment : Message shown to the visitor
   const [message, setMessage] = useState<string | null>(null);
 
+  //ms comment : Reads the cities
   useEffect(() => {
     void toutesLesVilles().then((v) => {
       setVilles(v);
@@ -87,6 +101,7 @@ export function SoireesAdmin() {
       .catch(() => undefined);
   }, []);
 
+  //ms comment : Reads the data again
   const recharger = useCallback(() => {
     if (!toutesVilles && !ville) return;
     void toutesLesSoireesManuelles(toutesVilles ? null : ville?.id)
@@ -96,13 +111,16 @@ export function SoireesAdmin() {
       );
   }, [ville, toutesVilles]);
 
+  //ms comment : Loads the data when the page opens
   useEffect(recharger, [recharger]);
 
+  //ms comment : Cities by identifier
   const villesParId = useMemo(
     () => new Map(villes.map((v) => [v.id, v])),
     [villes],
   );
 
+  //ms comment : Events to come that match the search
   const aVenirBrut = useMemo(() => {
     const maintenant = Date.now();
     const cherche = sansAccents(terme.trim());
@@ -115,18 +133,21 @@ export function SoireesAdmin() {
       );
   }, [liste, terme]);
 
+  //ms comment : Number of events added by members
   const nMembres = useMemo(
     () => aVenirBrut.filter(estDeMembre).length,
     [aVenirBrut],
   );
   const nPasses = aVenirBrut.length - nMembres;
 
+  //ms comment : Events left after the filter
   const aVenir = useMemo(() => {
     if (provenance === "membres") return aVenirBrut.filter(estDeMembre);
     if (provenance === "passes") return aVenirBrut.filter((s) => !estDeMembre(s));
     return aVenirBrut;
   }, [aVenirBrut, provenance]);
 
+  //ms comment : Says who added an event
   const origineDe = (s: SoireeManuelle): string => {
     if (estDeMembre(s)) {
       const qui = s.ajoutee_par ? (nomsMembres.get(s.ajoutee_par) ?? null) : null;
@@ -136,6 +157,7 @@ export function SoireesAdmin() {
     return s.note ? `${base} (${s.note.replace(/\.$/, "")})` : base;
   };
 
+  //ms comment : Removes an event
   const retirer = (s: SoireeManuelle): void => {
     setMessage(null);
     void supprimerSoiree(s.id)

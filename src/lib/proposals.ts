@@ -11,11 +11,14 @@ import { supabase } from './supabase.ts';
 
 /* ------------------------------------------------------------------ types */
 
+//ms comment : What a suggestion is about
 export type ProposalKind = 'track' | 'genre_edit' | 'filiation';
+//ms comment : State of a suggestion
 export type ProposalStatus = 'pending' | 'accepted' | 'rejected' | 'merged';
 
 /** Champs de fiche qu'une correction peut viser. Doit rester identique à la
     contrainte proposals_genre_edit_field. */
+//ms comment : Parts of a style page that can be corrected
 export const CHAMPS_EDITABLES = [
   'description',
   'machines',
@@ -26,8 +29,10 @@ export const CHAMPS_EDITABLES = [
   'bpm',
   'note',
 ] as const;
+//ms comment : One of those parts
 export type ChampEditable = (typeof CHAMPS_EDITABLES)[number];
 
+//ms comment : Name of each part, as shown
 export const LIBELLE_CHAMP: Record<ChampEditable, string> = {
   description: 'la description',
   machines: 'les machines',
@@ -39,24 +44,39 @@ export const LIBELLE_CHAMP: Record<ChampEditable, string> = {
   note: 'la note de filiation',
 };
 
+//ms comment : Shortest explanation allowed
 export const JUSTIFICATION_MIN = 40;
+//ms comment : Longest explanation allowed
 export const JUSTIFICATION_MAX = 1000;
 
+//ms comment : A suggestion
 export interface Proposition {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : When it was created
   readonly created_at: string;
+  //ms comment : When it last changed
   readonly updated_at: string;
+  //ms comment : What it is about
   readonly kind: ProposalKind;
+  //ms comment : Identifier of the style
   readonly genre_id: string;
+  //ms comment : What it says
   readonly payload: Record<string, unknown>;
+  //ms comment : Status sent back by the service
   readonly status: ProposalStatus;
+  //ms comment : Score
   readonly score: number;
+  //ms comment : Date of the decision
   readonly moderated_at: string | null;
+  //ms comment : Note of the moderator
   readonly moderation_note: string | null;
+  //ms comment : Name shown for its author
   readonly author_tag: string;
 }
 
 /** Ce que l'utilisateur remplit dans la modale, avant mise en forme. */
+//ms comment : A suggestion being written
 export type Brouillon =
   | { kind: 'track'; genreId: string; artist: string; title: string; url: string; justification: string }
   | { kind: 'genre_edit'; genreId: string; field: ChampEditable; value: string; justification: string }
@@ -65,6 +85,7 @@ export type Brouillon =
 /* -------------------------------------------------------------- validation */
 
 /** Retourne un message en français, ou null si le brouillon est recevable. */
+//ms comment : Says what is wrong with it, or null
 export function valider(b: Brouillon): string | null {
   const j = b.justification.trim();
   if (j.length < JUSTIFICATION_MIN) {
@@ -97,6 +118,7 @@ export function valider(b: Brouillon): string | null {
 }
 
 /** Met le brouillon dans la forme exacte qu'attendent les contraintes SQL. */
+//ms comment : Puts it in the shape the database wants
 function enPayload(b: Brouillon): Record<string, string> {
   const justification = b.justification.trim();
   if (b.kind === 'track') {
@@ -122,6 +144,7 @@ function enPayload(b: Brouillon): Record<string, string> {
    compte, seulement un pseudonyme stable. L'anonyme n'a d'ailleurs pas le
    droit de lire author_id, la base le lui refuserait. */
 
+//ms comment : Reads the suggestions
 export async function listerPropositions(options?: {
   genreId?: string;
   statut?: ProposalStatus | 'toutes';
@@ -136,6 +159,7 @@ export async function listerPropositions(options?: {
 }
 
 /** Les votes de la personne connectée, pour colorer les boutons. */
+//ms comment : Reads the votes of the person signed in
 export async function mesVotes(propositionIds: string[]): Promise<Map<string, number>> {
   const resultat = new Map<string, number>();
   if (!supabase || propositionIds.length === 0) return resultat;
@@ -154,6 +178,7 @@ export async function mesVotes(propositionIds: string[]): Promise<Map<string, nu
 
 /** Le pseudonyme de la personne connectée, pour reconnaître ses propres
     propositions sans jamais manipuler d'identifiant de compte. */
+//ms comment : Name shown for the person signed in
 export async function monPseudonyme(): Promise<string | null> {
   if (!supabase) return null;
   const { data, error } = await supabase.rpc('my_tag');
@@ -161,6 +186,7 @@ export async function monPseudonyme(): Promise<string | null> {
   return (data as string | null) ?? null;
 }
 
+//ms comment : Whether the person signed in is a moderator
 export async function suisJeModerateur(): Promise<boolean> {
   if (!supabase) return false;
   const { data, error } = await supabase.rpc('is_moderator');
@@ -170,6 +196,7 @@ export async function suisJeModerateur(): Promise<boolean> {
 
 /* --------------------------------------------------------------- écritures */
 
+//ms comment : Sends a suggestion
 export async function proposer(b: Brouillon): Promise<void> {
   if (!supabase) throw new Error("Les propositions ne sont pas disponibles sur cette version du site.");
   const probleme = valider(b);
@@ -188,6 +215,7 @@ export async function proposer(b: Brouillon): Promise<void> {
   if (error) throw new Error(messageLisible(error));
 }
 
+//ms comment : Votes for or against a suggestion
 export async function voter(propositionId: string, valeur: 1 | -1): Promise<void> {
   if (!supabase) throw new Error('Le vote n’est pas disponible.');
   const { data: session } = await supabase.auth.getUser();
@@ -202,6 +230,7 @@ export async function voter(propositionId: string, valeur: 1 | -1): Promise<void
   if (error) throw new Error(messageLisible(error));
 }
 
+//ms comment : Takes back a vote
 export async function retirerVote(propositionId: string): Promise<void> {
   if (!supabase) return;
   const { data: session } = await supabase.auth.getUser();
@@ -216,6 +245,7 @@ export async function retirerVote(propositionId: string): Promise<void> {
 }
 
 /** Décision de modération. `accepted` ne publie rien : voir MODERATION.md. */
+//ms comment : Decides about a suggestion
 export async function trancher(
   propositionId: string,
   statut: 'accepted' | 'rejected' | 'merged',
@@ -246,6 +276,7 @@ export async function trancher(
     remonte le texte exact levé par le trigger, et il est déjà en français ;
     les violations de politique RLS ne doivent PAS être expliquées en détail
     à l'utilisateur, ce serait décrire le mécanisme de sécurité. */
+//ms comment : Turns an error into a clear sentence
 function messageLisible(error: { message?: string; code?: string }): string {
   const brut = error.message ?? 'Erreur inconnue.';
 

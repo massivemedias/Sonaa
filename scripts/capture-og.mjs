@@ -34,9 +34,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
+//ms comment : Address of the app to photograph
 const URL_APP = process.argv[2] ?? 'http://localhost:5173/';
+//ms comment : Path of Chrome
 const CHROME =
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+//ms comment : Port used to drive Chrome
 const PORT = 9333;
 
 /* POURQUOI LA FENETRE N'EST PAS AUX DIMENSIONS DE L'IMAGE.
@@ -56,17 +59,25 @@ const PORT = 9333;
  * 800 et non 600 : sous 768 px l'application bascule dans ses regles
  * mobiles, et l'image de partage doit montrer la carte telle qu'on la voit
  * sur un ecran, pas sa version telephone. */
+//ms comment : Width of the window in CSS pixels, smaller than the picture so that names stay readable
 const LARGEUR_CSS = 800;
+//ms comment : Height of the window
 const HAUTEUR_CSS = 420;
+//ms comment : Pixels per CSS pixel
 const DENSITE = 3;
+//ms comment : Width of the final picture
 const LARGEUR = 1200;
+//ms comment : Height of the final picture
 const HAUTEUR = 630;
 
+//ms comment : Waits, in milliseconds
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* --------------------------------------------------------- lancement Chrome */
 
+//ms comment : Temporary profile of Chrome
 const profil = mkdtempSync(join(tmpdir(), 'sonaa-og-'));
+//ms comment : The Chrome started for the picture
 const chrome = spawn(
   CHROME,
   [
@@ -90,6 +101,7 @@ const chrome = spawn(
 /* Chrome ecrit encore dans son profil pendant qu'il meurt : un effacement
    immediat echoue en ENOTEMPTY. On lui laisse le temps, et un profil oublie
    dans /tmp ne serait de toute facon pas une raison de rendre un echec. */
+//ms comment : Closes Chrome, cleans, and leaves with this code
 const finir = async (code) => {
   try {
     chrome.kill();
@@ -107,6 +119,7 @@ const finir = async (code) => {
 
 /* Le port n'est pas ouvert des le spawn : on reessaie au lieu de dormir une
    duree devinee. */
+//ms comment : Waits for Chrome and gives the address used to drive it
 const cibleWs = async () => {
   for (let i = 0; i < 60; i += 1) {
     try {
@@ -124,7 +137,9 @@ const cibleWs = async () => {
 
 /* ------------------------------------------------------------- client CDP */
 
+//ms comment : Drives Chrome through its debugging protocol
 class Cdp {
+  //ms comment : ws: connection to Chrome
   constructor(ws) {
     this.ws = ws;
     this.id = 0;
@@ -139,6 +154,7 @@ class Cdp {
     });
   }
 
+  //ms comment : Sends an order to Chrome and waits for the answer
   envoyer(method, params = {}) {
     this.id += 1;
     const id = this.id;
@@ -151,6 +167,7 @@ class Cdp {
   /* Evalue une expression dans la page et rend sa valeur. awaitPromise pour
      que les expressions asynchrones soient attendues et non rendues en
      Promise vide. */
+  //ms comment : Runs an expression in the page and gives its value
   async evaluer(expression) {
     const r = await this.envoyer('Runtime.evaluate', {
       expression,
@@ -164,6 +181,7 @@ class Cdp {
   }
 }
 
+//ms comment : Opens the connection to Chrome
 const ouvrir = (url) =>
   new Promise((resoudre, rejeter) => {
     const ws = new WebSocket(url);
@@ -173,6 +191,7 @@ const ouvrir = (url) =>
 
 /* ------------------------------------------------------------------ capture */
 
+//ms comment : Does the whole job of this script
 const main = async () => {
   const cdp = await ouvrir(await cibleWs());
 

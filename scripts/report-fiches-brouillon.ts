@@ -19,28 +19,42 @@ import { fileURLToPath } from 'node:url';
 
 import { transaction } from './lib/corpus-store.ts';
 
+//ms comment : With --lever-brouillon, every text is final
 const LEVER_ALL = process.argv.includes('--lever-brouillon');
+//ms comment : Option that names the final texts
 const leverArg = process.argv.find((a) => a.startsWith('--lever='));
+//ms comment : Styles whose text is final
 const LEVER_IDS = new Set(
   leverArg ? leverArg.slice('--lever='.length).split(',').map((x) => x.trim()).filter(Boolean) : []
 );
+//ms comment : Whether the text of a style is final
 const leve = (id: string): boolean => LEVER_ALL || LEVER_IDS.has(id);
 
+//ms comment : What is known about one item
 interface Fiche {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Description text
   description: string;
+  //ms comment : Machines used in the style
   machines: string[];
+  //ms comment : Labels that made the history of the style
   labelsHistoriques: string[];
+  //ms comment : Labels active today
   labelsActuels: string[];
+  //ms comment : Key artists of the style
   artistesCles: string[];
 }
 
+//ms comment : The file of drafts
 const text = readFileSync(
   fileURLToPath(new URL('../fiches-brouillon.md', import.meta.url)),
   'utf8'
 );
 
+//ms comment : Texts read
 const fiches: Fiche[] = [];
+//ms comment : One part of the file per style
 const sections = text.split(/^## /m).slice(1);
 for (const section of sections) {
   const lines = section.split('\n');
@@ -79,6 +93,7 @@ if (fiches.length === 0) {
   process.exit(1);
 }
 
+//ms comment : Number of styles changed
 let updated = 0;
 transaction((corpus) => {
   const genres = (corpus as unknown as { genres: Record<string, unknown>[] }).genres;
@@ -96,5 +111,6 @@ transaction((corpus) => {
   }
 });
 
+//ms comment : Final texts, for the message at the end
 const levees = LEVER_ALL ? 'toutes' : LEVER_IDS.size > 0 ? [...LEVER_IDS].join(', ') : 'aucune';
 console.log(`${updated} fiche(s) reportée(s), badge levé sur : ${levees}.`);

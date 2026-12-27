@@ -7,123 +7,235 @@
 
 import type { CodeErreur, Decision, StatutLabel } from '../lib/demos.ts';
 
+//ms comment : Every text about the demos for labels
 export interface TexteDemos {
   /* Les portes, en tete de l'annuaire des labels et sur une fiche. */
+  //ms comment : Text: "Send a demo to labels"
   readonly porteDeposer: string;
+  //ms comment : Text: "I run a label"
   readonly porteRadar: string;
+  //ms comment : Text: "This label listens to demos on SONAA."
   readonly ficheEcoute: string;
+  //ms comment : Text: "Send it a demo"
   readonly ficheEnvoyer: string;
   /* La page. */
+  //ms comment : Text: "Demos for labels"
   readonly titre: string;
+  //ms comment : Text: "Artists upload a track and pick twenty seconds. Verified labels find..."
   readonly lede: string;
+  //ms comment : Text: "Submit a demo"
   readonly ongletDeposer: string;
+  //ms comment : Text: "My demos"
   readonly ongletMiennes: string;
+  //ms comment : Text: "Label radar"
   readonly ongletRadar: string;
+  //ms comment : Text: "The database is unavailable right now. Try again in a few minutes."
   readonly baseIndisponible: string;
+  //ms comment : Text: "Loading..."
   readonly chargement: string;
+  //ms comment : Text: "Could not load. Reload the page."
   readonly erreurLecture: string;
+  //ms comment : Text: "Sign in"
   readonly seConnecter: string;
+  //ms comment : Sentence shown for each error
   readonly erreur: Record<CodeErreur, string>;
   /* Le depot. */
+  //ms comment : Text: "Sign in to submit a demo. Your account lets you follow who listens..."
   readonly connexionArtiste: string;
+  //ms comment : List of texts, the first one is "You upload your track and pick the twenty seconds a label hears first."
   readonly commentCaMarche: readonly string[];
+  //ms comment : Text: "Drop your track here, or tap to choose a file."
   readonly zone: string;
+  //ms comment : Text: "WAV, FLAC, MP3, M4A or OGG, 200 MB at most."
   readonly zoneFormats: string;
+  //ms comment : Text: "Browsers cannot play this format. Export to WAV, FLAC or MP3."
   readonly formatRefuse: string;
+  //ms comment : Text: "This file is over 200 MB. Export it to FLAC or MP3 320."
   readonly tropLourd: string;
+  //ms comment : Text: "Change file"
   readonly changerFichier: string;
+  //ms comment : Text: "Tap the waveform to place the twenty-second clip labels hear first."
   readonly extraitAide: string;
+  //ms comment : Text that changes with its values, such as "Clip from ... to ..."
   readonly extraitDe: (debut: string, fin: string) => string;
+  //ms comment : Text: "Play the clip"
   readonly ecouterExtrait: string;
+  //ms comment : Text: "Play it all"
   readonly ecouterTout: string;
+  //ms comment : Text: "Pause"
   readonly pause: string;
+  //ms comment : Text: "Seek in the track"
   readonly avancer: string;
+  //ms comment : Text: "Track title"
   readonly champTitre: string;
+  //ms comment : Text: "Artist name"
   readonly champArtiste: string;
+  //ms comment : Text: "Styles, three at most, so the right labels find it"
   readonly champStyles: string;
+  //ms comment : Text: "BPM"
   readonly champBpm: string;
+  //ms comment : Text: "Key (Camelot)"
   readonly champTonalite: string;
+  //ms comment : Text: "I don't know"
   readonly tonaliteInconnue: string;
+  //ms comment : Text: "8A is A minor, 8B is C major."
   readonly aideTonalite: string;
+  //ms comment : Text: "A word about the track"
   readonly champDescription: string;
+  //ms comment : Text: "Its story, the gear, whether it came out elsewhere."
   readonly aideDescription: string;
+  //ms comment : Text: "Contact"
   readonly champContact: string;
+  //ms comment : Text: "Email, SoundCloud or Instagram. Only a label that shortlists your..."
   readonly aideContact: string;
+  //ms comment : Text: "Where to send it"
   readonly destinations: string;
+  //ms comment : Text: "To the radar"
   readonly auRadar: string;
+  //ms comment : Text: "Every verified label can play it and filter it by style."
   readonly auRadarAide: string;
+  //ms comment : Text: "And privately to"
   readonly enPrive: string;
+  //ms comment : Text: "No label listens to demos here yet. The radar is waiting for them."
   readonly aucunLabelOuvert: string;
+  //ms comment : Text: "A word for the labels you picked"
   readonly champMessage: string;
+  //ms comment : Text: "This track is mine, and I have the right to offer it to labels."
   readonly droits: string;
+  //ms comment : Text: "Send the demo"
   readonly envoyer: string;
+  //ms comment : Text that changes with its values, such as "Uploading, ...%"
   readonly envoi: (pourcent: number) => string;
+  //ms comment : Text: "Demo sent. My demos will show when a label plays or shortlists it."
   readonly envoyee: string;
+  //ms comment : Text: "See my demos"
   readonly voirMiennes: string;
+  //ms comment : Text that changes with its values, such as "These sends did not go through: .... The demo is uploaded, you can..."
   readonly refuses: (noms: string) => string;
+  //ms comment : Text: "Choose a file."
   readonly choisirFichier: string;
+  //ms comment : Text: "Choose at least one style."
   readonly choisirStyle: string;
+  //ms comment : Text: "Choose the radar or at least one label."
   readonly choisirDestination: string;
   /* Mes demos. */
+  //ms comment : Text: "You have not submitted a demo yet."
   readonly aucuneDemo: string;
+  //ms comment : Text: "Submit a demo"
   readonly deposerUne: string;
+  //ms comment : Text: "Sent:"
   readonly envoyeeA: string;
+  //ms comment : Text: "radar"
   readonly radar: string;
+  //ms comment : Name of each decision, for the artist
   readonly decisionArtiste: Record<Decision, string>;
+  //ms comment : Text: "No label has played it yet."
   readonly personneEncore: string;
+  //ms comment : Text: "Also send to"
   readonly envoyerAussi: string;
+  //ms comment : Text: "Choose"
   readonly envoyerAussiChoisir: string;
+  //ms comment : Text: "Remove the demo"
   readonly supprimer: string;
+  //ms comment : Text: "Remove this demo? Labels will no longer be able to play it."
   readonly confirmerSuppression: string;
+  //ms comment : Text that changes with its values, such as "Submitted ..."
   readonly deposeeLe: (date: string) => string;
   /* Le radar. */
+  //ms comment : Text: "Sign in to open your label's radar."
   readonly connexionLabel: string;
+  //ms comment : List of texts, the first one is "The radar gathers the demos submitted on SONAA, sorted by style, each..."
   readonly radarIntro: readonly string[];
+  //ms comment : Text: "Represent a label"
   readonly demandeTitre: string;
+  //ms comment : Text: "Tell us which label you represent and how to check it. The radar..."
   readonly demandeIntro: string;
+  //ms comment : Text: "Label"
   readonly champLabel: string;
+  //ms comment : Text: "Search the directory. If it is not there, type its name."
   readonly aideLabel: string;
+  //ms comment : Text that changes with its values, such as "Use "...", not in the directory"
   readonly labelHorsAnnuaire: (nom: string) => string;
+  //ms comment : Text: "Your role"
   readonly champRole: string;
+  //ms comment : Text: "Founder, A&R, artistic director."
   readonly aideRole: string;
+  //ms comment : Text: "How to check it"
   readonly champPreuve: string;
+  //ms comment : Text: "An email at the label's domain, a page that names you, a Discogs or..."
   readonly aidePreuve: string;
+  //ms comment : Text: "The styles the label listens to"
   readonly champStylesLabel: string;
+  //ms comment : Text: "Request access"
   readonly demander: string;
+  //ms comment : Text: "Request sent. The radar will open here once it is checked."
   readonly demandeEnvoyee: string;
+  //ms comment : Name of each state of a label account
   readonly statut: Record<StatutLabel, string>;
+  //ms comment : Text: "Withdraw"
   readonly retirerDemande: string;
+  //ms comment : Text: "My labels"
   readonly mesLabels: string;
+  //ms comment : Text that changes with its values, such as "... radar"
   readonly radarDe: (label: string) => string;
+  //ms comment : Text: "Represent another label"
   readonly autreLabel: string;
+  //ms comment : Text: "The styles you listen to"
   readonly vosStyles: string;
+  //ms comment : Text: "The radar opens on these styles, and artists see them before sending."
   readonly vosStylesAide: string;
+  //ms comment : Text: "Save"
   readonly enregistrer: string;
+  //ms comment : Text: "Edit"
   readonly modifier: string;
+  //ms comment : Text: "Change"
   readonly changerLabel: string;
+  //ms comment : Text: "Saved."
   readonly enregistre: string;
+  //ms comment : Text: "Styles"
   readonly filtreStyles: string;
+  //ms comment : Text: "All"
   readonly tousStyles: string;
+  //ms comment : Text: "Min BPM"
   readonly filtreBpmMin: string;
+  //ms comment : Text: "Max BPM"
   readonly filtreBpmMax: string;
+  //ms comment : Text: "Key"
   readonly filtreTonalite: string;
+  //ms comment : Text: "All"
   readonly toutesTonalites: string;
+  //ms comment : Text: "Status"
   readonly filtreEtat: string;
+  //ms comment : Name of each list of demos
   readonly etats: Record<'nouvelles' | 'retenues' | 'signees' | 'passees' | 'toutes', string>;
+  //ms comment : Text: "Sent to us only"
   readonly seulementPrivees: string;
+  //ms comment : Text that changes with its values, such as "... demos"
   readonly nDemos: (n: number) => string;
+  //ms comment : Text: "No demo matches these filters."
   readonly aucuneRadar: string;
+  //ms comment : Text that changes with its values, such as "Sent to ..."
   readonly privee: (label: string) => string;
+  //ms comment : Text: "The artist's note"
   readonly motArtiste: string;
+  //ms comment : Text: "Twenty-second clip. Shortlisting unlocks the full track."
   readonly extraitSeulement: string;
+  //ms comment : Name of each decision, for the label
   readonly decisionLabel: Record<Decision, string>;
+  //ms comment : Text: "Shortlist"
   readonly retenir: string;
+  //ms comment : Text: "Sign"
   readonly signer: string;
+  //ms comment : Text: "Pass"
   readonly passer: string;
+  //ms comment : Text: "A word for the artist (optional)"
   readonly messagePourArtiste: string;
+  //ms comment : Text: "Artist contact"
   readonly contactArtiste: string;
+  //ms comment : Text: "The artist left no contact."
   readonly sansContact: string;
   /* La moderation. */
+  //ms comment : Texts of the admin
   readonly admin: {
     readonly ongletLabels: string;
     readonly ongletDemos: string;
@@ -146,6 +258,7 @@ export interface TexteDemos {
   };
 }
 
+//ms comment : The French texts
 export const DEMOS_FR: TexteDemos = {
   porteDeposer: 'Envoyer une démo aux labels',
   porteRadar: 'Je représente un label',
@@ -314,6 +427,7 @@ export const DEMOS_FR: TexteDemos = {
   },
 };
 
+//ms comment : The English texts
 export const DEMOS_EN: TexteDemos = {
   porteDeposer: 'Send a demo to labels',
   porteRadar: 'I run a label',

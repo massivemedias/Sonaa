@@ -11,6 +11,7 @@ import { judge, isDurationExempt, isFullRelease, normalise } from './lib/match.t
 
 /* Les cas qui ont motivé le durcissement, plus ceux que la version trop stricte
    rejetait à tort. Attendu = ce que le matcher DOIT dire. */
+//ms comment : Cases to judge: artist, title, video title, channel, expected answer, reason
 const cases: [string, string, string, string, boolean, string][] = [
   // artiste, titre, titre YouTube, chaîne, attendu, pourquoi
   ['Phase Fatale', 'Reproduction', 'Velvet Imprints', 'Phase Fatale - Topic', false, 'bon artiste, autre morceau'],
@@ -38,6 +39,7 @@ cases.push(
   ['Jean-Michel Jarre', 'Oxygene 4', 'Jean-Michel Jarre - Oxygene (Full LP)', 'archives', false, 'full LP']
 );
 
+//ms comment : Number of failures
 let fails = 0;
 for (const [artist, title, ytTitle, channel, expected, why] of cases) {
   const v = judge({ title: ytTitle, channel }, artist, title);

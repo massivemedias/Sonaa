@@ -22,25 +22,37 @@
 
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 
+//ms comment : What this component receives
 interface Props {
   /** Ce que le champ natif accepte, et ce qu'on verifie au lacher. */
+  //ms comment : Kinds of files accepted
   readonly accept: readonly string[];
+  //ms comment : Called with the chosen file
   readonly onFichier: (f: File) => void;
+  //ms comment : True to refuse any file
   readonly disabled?: boolean;
+  //ms comment : What is shown inside
   readonly children: ReactNode;
+  //ms comment : Extra CSS class
   readonly className?: string;
 }
 
+//ms comment : A place where a file can be dropped or chosen
 export function ZoneDepot({ accept, onFichier, disabled, children, className }: Props) {
+  //ms comment : True when a file is over it
   const [survol, setSurvol] = useState(false);
+  //ms comment : Number of elements entered, to know when the file leaves
   const profondeur = useRef(0);
+  //ms comment : The hidden field that opens the files of the computer
   const champ = useRef<HTMLInputElement | null>(null);
 
+  //ms comment : Stops the browser from opening the file
   const stop = (e: React.DragEvent): void => {
     e.preventDefault();
     e.stopPropagation();
   };
 
+  //ms comment : A file comes over
   const entrer = useCallback((e: React.DragEvent): void => {
     stop(e);
     if (disabled) return;
@@ -48,12 +60,14 @@ export function ZoneDepot({ accept, onFichier, disabled, children, className }: 
     setSurvol(true);
   }, [disabled]);
 
+  //ms comment : A file goes away
   const sortir = useCallback((e: React.DragEvent): void => {
     stop(e);
     profondeur.current = Math.max(0, profondeur.current - 1);
     if (profondeur.current === 0) setSurvol(false);
   }, []);
 
+  //ms comment : A file is dropped
   const lacher = useCallback((e: React.DragEvent): void => {
     stop(e);
     profondeur.current = 0;

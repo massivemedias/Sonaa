@@ -37,17 +37,22 @@ import { DemoLecteur } from './DemoLecteur.tsx';
 import { DemandeConnexion, jourDemo, messageErreur, nomsDeStyles } from './DemosCommun.tsx';
 import INDEX from '../data/labels-index.json';
 
+//ms comment : Every label, in short
 const ENTREES = INDEX as readonly EntreeLabel[];
 
 /* LA FAMILLE DE CHAQUE GENRE. L'artiste etiquette finement (dub techno), le
    label ecoute large (techno) : le radar compare les familles. */
+//ms comment : Family of each style, because labels listen by family
 const FAMILLE_DE: ReadonlyMap<string, string> = new Map(
   FAMILIES.flatMap((f, i) => [[f.id, f.id] as const, ...(STRUCTURES[i]?.genres ?? []).map((g) => [g.id, f.id] as const)]),
 );
 
+//ms comment : State of the demos shown
 type EtatFiltre = 'nouvelles' | 'retenues' | 'signees' | 'passees' | 'toutes';
+//ms comment : The states, in order
 const ETATS: readonly EtatFiltre[] = ['nouvelles', 'retenues', 'signees', 'passees', 'toutes'];
 
+//ms comment : Whether a demo has the state that is shown
 const correspondEtat = (d: Decision | null, e: EtatFiltre): boolean =>
   e === 'toutes' ||
   (e === 'nouvelles' && (d === null || d === 'ecoute')) ||
@@ -55,14 +60,21 @@ const correspondEtat = (d: Decision | null, e: EtatFiltre): boolean =>
   (e === 'signees' && d === 'signe') ||
   (e === 'passees' && d === 'passe');
 
+//ms comment : The radar: the demos seen by the labels
 export function RadarLabels() {
   const { session, chargement } = useSession();
+  //ms comment : Label accounts of the visitor, null while they load
   const [comptes, setComptes] = useState<readonly CompteLabel[] | null>(null);
+  //ms comment : True when something failed
   const [erreur, setErreur] = useState(false);
+  //ms comment : Raised by one to load the data again
   const [tour, setTour] = useState(0);
+  //ms comment : Label chosen
   const [choisi, setChoisi] = useState<string | null>(null);
+  //ms comment : True when the request form is open
   const [demandeOuverte, setDemandeOuverte] = useState(false);
 
+  //ms comment : Reads the accounts
   useEffect(() => {
     if (!session) return;
     let vivant = true;
@@ -100,6 +112,7 @@ export function RadarLabels() {
 
   const verifies = comptes.filter((c) => c.statut === 'verifie');
   const courant = verifies.find((c) => c.label_slug === choisi) ?? verifies[0] ?? null;
+  //ms comment : Reads the accounts again
   const recharger = (): void => setTour((x) => x + 1);
 
   return (
@@ -152,18 +165,30 @@ export function RadarLabels() {
 
 /* ═══ LE RADAR D'UN LABEL VERIFIE ═══ */
 
+//ms comment : The demos for one label
 function Radar({ compte, recharger }: { compte: CompteLabel; recharger: () => void }) {
+  //ms comment : The demos, null while they load
   const [demos, setDemos] = useState<readonly DemoRadar[] | null>(null);
+  //ms comment : True when something failed
   const [erreur, setErreur] = useState(false);
+  //ms comment : Families chosen
   const [familles, setFamilles] = useState<readonly string[]>(compte.styles);
+  //ms comment : Slowest tempo
   const [bpmMin, setBpmMin] = useState('');
+  //ms comment : Fastest tempo
   const [bpmMax, setBpmMax] = useState('');
+  //ms comment : Key searched
   const [tonalite, setTonalite] = useState('');
+  //ms comment : State shown
   const [etat, setEtat] = useState<EtatFiltre>('nouvelles');
+  //ms comment : True to show only the private demos
   const [privees, setPrivees] = useState(false);
+  //ms comment : Styles the label listens to
   const [styles, setStyles] = useState<string[]>([...compte.styles]);
+  //ms comment : Where the settings of the label are
   const [reglage, setReglage] = useState<'repos' | 'ouvert' | 'enregistre'>('repos');
 
+  //ms comment : Reads the demos
   useEffect(() => {
     let vivant = true;
     void radarDemos(compte.label_slug).then(
@@ -175,6 +200,7 @@ function Radar({ compte, recharger }: { compte: CompteLabel; recharger: () => vo
     };
   }, [compte.label_slug]);
 
+  //ms comment : Demos left after the filters
   const visibles = useMemo(() => {
     if (!demos) return [];
     const min = Number(bpmMin) || 0;
@@ -189,9 +215,11 @@ function Radar({ compte, recharger }: { compte: CompteLabel; recharger: () => vo
     });
   }, [demos, familles, bpmMin, bpmMax, tonalite, etat, privees]);
 
+  //ms comment : Adds or removes a family
   const basculerFamille = (id: string): void =>
     setFamilles((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
 
+  //ms comment : Saves the styles of the label
   const enregistrerStyles = (): void => {
     void changerStylesDuLabel(compte.label_slug, styles).then(() => {
       setReglage('enregistre');
@@ -292,6 +320,7 @@ function Radar({ compte, recharger }: { compte: CompteLabel; recharger: () => vo
   );
 }
 
+//ms comment : Turns a contact into a link, or null
 const lienDuContact = (c: string): string | null => {
   const v = c.trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return `mailto:${v}`;
@@ -299,21 +328,30 @@ const lienDuContact = (c: string): string | null => {
   return null;
 };
 
+//ms comment : One demo of the radar
 function LigneRadar({ demo, compte }: { demo: DemoRadar; compte: CompteLabel }) {
+  //ms comment : Decision of the label
   const [decision, setDecision] = useState<Decision | null>(demo.decision);
+  //ms comment : Contact of the artist, given once the demo is kept
   const [contact, setContact] = useState<string | null>(demo.contact);
+  //ms comment : Message to the artist
   const [message, setMessage] = useState(demo.decision_message ?? '');
+  //ms comment : Problem shown to the visitor, if any
   const [probleme, setProbleme] = useState<string | null>(null);
+  //ms comment : True while something is running
   const [occupe, setOccupe] = useState(false);
+  //ms comment : Wave of the demo
   const onde = useMemo(() => lireOnde(demo.onde), [demo.onde]);
   const debloquee = decision === 'retenu' || decision === 'signe';
 
+  //ms comment : Notes that the demo was heard
   const ecoutee = (): void => {
     if (decision !== null) return;
     setDecision('ecoute');
     void deciderDemo(demo.id, compte.label_slug, 'ecoute', null).catch(() => undefined);
   };
 
+  //ms comment : Saves the decision
   const decider = (d: Decision): void => {
     setOccupe(true);
     setProbleme(null);
@@ -399,13 +437,20 @@ function LigneRadar({ demo, compte }: { demo: DemoRadar; compte: CompteLabel }) 
 
 /* ═══ LA DEMANDE DE COMPTE LABEL ═══ */
 
+//ms comment : The form to ask for a label account
 function Demande({ deja, recharger }: { deja: readonly CompteLabel[]; recharger: () => void }) {
+  //ms comment : Words typed in the search
   const [terme, setTerme] = useState('');
+  //ms comment : Label chosen
   const [label, setLabel] = useState<{ slug: string; nom: string } | null>(null);
+  //ms comment : Styles chosen
   const [styles, setStyles] = useState<string[]>([]);
+  //ms comment : Where the request is
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'envoyee'>('saisie');
+  //ms comment : Problem shown to the visitor, if any
   const [probleme, setProbleme] = useState<string | null>(null);
 
+  //ms comment : Labels that match what is typed
   const suggestions = useMemo(() => {
     const q = cleDeLabel(terme);
     if (q.length < 2) return [];
@@ -415,6 +460,7 @@ function Demande({ deja, recharger }: { deja: readonly CompteLabel[]; recharger:
   const libre = terme.trim();
   const slugLibre = slugDe(libre).slice(0, 100).replace(/-+$/, '');
 
+  //ms comment : Sends the request
   const envoyer = (e: FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     if (!label) return setProbleme(t.demos.aideLabel);

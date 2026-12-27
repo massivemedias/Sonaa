@@ -20,15 +20,24 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
+//ms comment : Folder of the covers
 const DOSSIER = fileURLToPath(new URL('../public/covers', import.meta.url));
+//ms comment : Largest side of a cover, in pixels
 const COTE_MAX = 400;
+//ms comment : JPEG quality
 const QUALITE = 72;
+//ms comment : Smallest gain worth writing the file again: 5 percent
 const GAIN_MIN = 0.05;
 
+//ms comment : Total size before, in bytes
 let avant = 0;
+//ms comment : Total size after, in bytes
 let apres = 0;
+//ms comment : How many covers were written again
 let reecrites = 0;
+//ms comment : How many were left as they were
 let laissees = 0;
+//ms comment : How many could not be read
 let illisibles = 0;
 
 for (const nom of readdirSync(DOSSIER).filter((f) => f.endsWith('.jpg'))) {
@@ -58,6 +67,7 @@ for (const nom of readdirSync(DOSSIER).filter((f) => f.endsWith('.jpg'))) {
   }
 }
 
+//ms comment : Writes a size in megabytes
 const mo = (n: number): string => `${(n / 1024 / 1024).toFixed(1)} Mo`;
 console.log(
   `Pochettes : ${reecrites} allegees, ${laissees} laissees, ${illisibles} illisibles. ` +

@@ -17,8 +17,10 @@
 
 import type { Motif, Piste, Voix } from '../../lib/rythmes.ts';
 
+//ms comment : The sets of drum sounds
 export type Kit = 'tr909' | 'sp909' | 'tr808' | 'linn' | 'breaks' | 'tr505' | 'cr78';
 
+//ms comment : Set of each family
 const KIT_DE_FAMILLE: Record<string, Kit> = {
   disco: 'linn',
   house: 'tr909',
@@ -36,11 +38,13 @@ const KIT_DE_FAMILLE: Record<string, Kit> = {
   ambient: 'cr78',
 };
 
+//ms comment : Set of a family
 const kitDeFamille = (famille: string): Kit => KIT_DE_FAMILLE[famille] ?? 'tr909';
 
 /** Choisit le kit d'un motif selon les machines qu'il cite et sa famille :
     TR-808, TR-909, SP-1200/MPC, LinnDrum/DMX, batterie/break Amen, TR-505
     ou CR-78. */
+//ms comment : Chooses the set of a pattern, from the machines it names
 export function kitDuMotif(motif: Motif, famille: string): Kit {
   const inst = `${motif.instruments.fr} ${motif.instruments.en}`.toUpperCase();
   if (/CR-78|COMPURYTHM/.test(inst)) return 'cr78';
@@ -53,6 +57,7 @@ export function kitDuMotif(motif: Motif, famille: string): Kit {
   return kitDeFamille(famille);
 }
 
+//ms comment : Sound of each drum in each set
 const PAR_KIT: Record<Kit, Partial<Record<Voix, string>>> = {
   tr909: {
     kick: 'tr909-kick', snare: 'tr909-snare', clap: 'tr909-clap', rim: 'tr909-rim',
@@ -90,11 +95,13 @@ const PAR_KIT: Record<Kit, Partial<Record<Voix, string>>> = {
 };
 
 /* Ce qui ne depend pas du kit : les percussions acoustiques de la Versilian. */
+//ms comment : Sounds that every set shares
 const COMMUNS: Partial<Record<Voix, string>> = {
   conga: 'vcsl-conga', bongo: 'vcsl-bongo', clave: 'vcsl-claves', shaker: 'vcsl-shaker', metal: 'vcsl-brakedrum',
 };
 
 /* Les kicks des styles durs, construits pour eux (scripts/sons/construire.py). */
+//ms comment : Kick of the hard styles
 const KICK_DU_STYLE: Record<string, string> = {
   gabber: 'kick-gabber', hardcoretechno: 'kick-gabber', nustylegabber: 'kick-gabber', doomcore: 'kick-gabber',
   lentoviolento: 'kick-gabber', crossbreed: 'kick-gabber', breakcore: 'kick-gabber', industrialhardcore: 'kick-gabber',
@@ -126,14 +133,17 @@ const KICK_DU_STYLE: Record<string, string> = {
 };
 
 /** Les kicks deja satures : le moteur ne les repasse pas dans sa distorsion. */
+//ms comment : Kicks already distorted, which are not distorted again
 export const KICKS_DURS: ReadonlySet<string> = new Set([...Object.values(KICK_DU_STYLE), 'kick-psy']);
 
+//ms comment : Sounds used for the glitches
 const GLITCH = ['glitch-3', 'glitch-2'];
 
 /** Le fichier qui joue une frappe de cette voix, dans ce kit. Une piste qui
     nomme un bruit, un clic, un glitch, une boucle, une portiere ou un
     scratch prend un vrai enregistrement de ce bruit, jamais un son
     fabrique. */
+//ms comment : Sound file of a hit
 export function fichierDe(voix: Voix, kit: Kit, piste?: Piste, motif?: Motif, famille?: string, numero = 0): string | null {
   const etik = piste ? `${piste.fr} ${piste.en}`.toUpperCase() : '';
   const id = motif?.id ?? '';
@@ -180,8 +190,10 @@ export function fichierDe(voix: Voix, kit: Kit, piste?: Piste, motif?: Motif, fa
 /* LE CACHE. Un fichier se telecharge et se decode une fois par visite ; le
    tampon decode sert a tous les contextes audio qui suivent (une ecoute, la
    video, la suivante). */
+//ms comment : Sounds already read, kept for the visit
 const decodes = new Map<string, Promise<AudioBuffer | null>>();
 
+//ms comment : Reads the sounds, once each
 export function charger(ac: BaseAudioContext, noms: readonly string[]): Promise<Map<string, AudioBuffer>> {
   return Promise.all(
     noms.map((nom) => {

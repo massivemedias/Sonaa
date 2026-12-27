@@ -37,13 +37,19 @@ import { fileURLToPath } from 'node:url';
 import { normalise, sleep } from './lib/match.ts';
 import { patchTracks } from './lib/corpus-store.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : Folder of the covers
 const DOSSIER = fileURLToPath(new URL('../public/covers/', import.meta.url));
 
+//ms comment : With --dry-run, nothing is written
 const DRY = process.argv.includes('--dry-run');
+//ms comment : Option --limite, as text
 const limiteArg = process.argv.find((a) => a.startsWith('--limite='));
+//ms comment : How many covers to search at most
 const LIMITE = limiteArg ? Number(limiteArg.slice('--limite='.length)) : Infinity;
 
+//ms comment : Discogs key, from the environment or its file
 const TOKEN = (() => {
   if (process.env['DISCOGS_TOKEN']) return process.env['DISCOGS_TOKEN'];
   const env = fileURLToPath(new URL('../.env', import.meta.url));
@@ -57,41 +63,64 @@ if (!TOKEN) {
   process.exit(1);
 }
 
+//ms comment : Name we give to Discogs
 const AGENT = 'SonaaAtlas/1.0 +https://sonaa.ca';
 
+//ms comment : The cover of a track
 interface Cover {
+  //ms comment : Web address
   url: string;
+  //ms comment : Where this comes from
   source: string;
+  //ms comment : Path of our copy
   local: string;
 }
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year: number | null;
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Cover picture
   cover?: Cover | null;
+  //ms comment : Release it comes from
   release?: { year: number | null } | null;
 }
+//ms comment : The corpus: every family, style and track
 interface Corpus {
+  //ms comment : Styles
   genres: { id: string; label: string; tracks: Track[] }[];
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
 
+//ms comment : Whether the track needs a better cover
 const aBesoin = (t: Track): boolean => !t.cover?.local || t.cover.source === 'youtube';
 
+//ms comment : Tracks to work on
 const cibles: Track[] = [];
 for (const g of corpus.genres) for (const t of g.tracks) if (aBesoin(t)) cibles.push(t);
 
 console.log(`${cibles.length} morceau(x) sans vraie pochette.\n`);
 
+//ms comment : One answer of Discogs
 interface Resultat {
+  //ms comment : Address of the cover
   cover_image?: string;
+  //ms comment : Small picture
   thumb?: string;
+  //ms comment : Title
   title?: string;
+  //ms comment : Year
   year?: string | number;
 }
 
+//ms comment : Searches the release of a track on Discogs
 async function chercher(t: Track): Promise<Resultat | null> {
   const url =
     'https://api.discogs.com/database/search?type=release&per_page=8' +
@@ -121,10 +150,15 @@ async function chercher(t: Track): Promise<Resultat | null> {
   return null;
 }
 
+//ms comment : Covers to add
 const patches = new Map<string, { cover: Cover }>();
+//ms comment : How many were found
 let trouves = 0;
+//ms comment : Answers refused
 let refuses = 0;
+//ms comment : Failures
 let echecs = 0;
+//ms comment : How many are done
 let faits = 0;
 
 for (const t of cibles) {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lireDatesJsonLd } from './dates-festival.ts';
 
+//ms comment : Makes a page for the tests
 const page = (json: unknown): string => `<html><head><script type="application/ld+json">${JSON.stringify(json)}</script></head></html>`;
 
 describe('lireDatesJsonLd', () => {

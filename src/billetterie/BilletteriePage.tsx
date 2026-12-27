@@ -33,11 +33,13 @@ import { Porte } from './Porte.tsx';
 import '../atlas/credits.css';
 import './billetterie.css';
 
+//ms comment : Cuts the address into its parts
 function lire(hash: string): { parts: string[]; q: URLSearchParams } {
   const [chemin = '', requete = ''] = hash.replace(/^#\//, '').split('?');
   return { parts: chemin.split('/').filter(Boolean), q: new URLSearchParams(requete) };
 }
 
+//ms comment : Chooses the page to show
 function ecran(hash: string) {
   const { parts, q } = lire(hash);
   if (parts[0] === 'organisateur') return <Organisateur />;
@@ -58,9 +60,13 @@ function ecran(hash: string) {
   return <p className="bil-note">{t.bil.introuvable}</p>;
 }
 
+//ms comment : The ticket pages
 export function BilletteriePage() {
+  //ms comment : Address of the page
   const [hash, setHash] = useState(window.location.hash);
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const suivre = (): void => setHash(window.location.hash);
     window.addEventListener('hashchange', suivre);
     const robots = document.createElement('meta');

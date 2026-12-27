@@ -55,11 +55,17 @@ import {
 import type { Motif } from '../src/lib/rythmes.ts';
 import type { Reglage, TutoDeStyle } from '../src/lib/tuto-sons.ts';
 
+//ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
+//ms comment : Number of styles in the corpus
 const NB_GENRES = STRUCTURES.reduce((n, s) => n + s.genres.length, 0);
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
+//ms comment : Rhythm lessons, in French
 const COURS = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/cours.json', import.meta.url)), 'utf8')) as Record<string, Cours>;
+//ms comment : The same lessons, in English
 const COURS_EN = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/cours-en.json', import.meta.url)), 'utf8')) as Record<string, Cours>;
+//ms comment : Drum patterns, by style
 const RYTHMES = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/rythmes.json', import.meta.url)), 'utf8')) as Record<string, Motif>;
 
 /* LE MOTIF RYTHMIQUE EN TEXTE (ADR-113). La page l'anime sur une toile, que
@@ -67,6 +73,7 @@ const RYTHMES = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/rythm
    une ligne par piste, X pour une frappe accentuee, x pour une frappe douce,
    un point pour un silence, par groupes d'un temps. « acid house drum
    pattern » est une recherche que les gens font. */
+//ms comment : Writes a drum pattern as text, because search engines cannot read the canvas
 function motifEnTexte(id: string, langue: 'fr' | 'en'): string {
   const m = RYTHMES[id];
   if (!m) return '';
@@ -84,12 +91,16 @@ function motifEnTexte(id: string, langue: 'fr' | 'en'): string {
 }
 /* LE TUTO DES SONS, EN TEXTE (ADR-132) : les memes gestes et les memes
    reglages que sur la page, sans les sons. */
+//ms comment : Folder of the sound tutorials
 const DOSSIER_TUTOS = fileURLToPath(new URL('../src/data/tutos/', import.meta.url));
+//ms comment : The sound tutorials, by style
 const TUTOS = new Map(readdirSync(DOSSIER_TUTOS).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`${DOSSIER_TUTOS}${f}`, 'utf8')) as TutoDeStyle]));
+//ms comment : Writes a sound tutorial as text, with the same moves and settings as the page
 function tutoEnTexte(id: string, langue: 'fr' | 'en'): string {
   const tuto = TUTOS.get(id);
   if (!tuto) return '';
   const deuxPoints = langue === 'fr' ? ' :' : ':';
+  //ms comment : A setting written with its unit
   const valeur = (r: Reglage): string => {
     if (typeof r.valeur !== 'number') return r.valeur[langue];
     const n = r.valeur.toLocaleString(langue === 'fr' ? 'fr-CA' : 'en-CA');
@@ -107,52 +118,78 @@ function tutoEnTexte(id: string, langue: 'fr' | 'en'): string {
     `<p>${h(tuto.ensemble[langue])}</p><p>Sources${deuxPoints} ${h(tuto.sources.join(' · '))}</p>`
   );
 }
+//ms comment : Artists of the corpus
 const ARTISTES = (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/artistes.json', import.meta.url)), 'utf8')) as { parGenre: Record<string, string[]> }).parGenre;
 
+//ms comment : One lesson: its title and its steps
 interface Cours {
+  //ms comment : Tempo
   tempo: string; rythme: string; basse: string; sons: string; arrangement: string; mix: string;
+  //ms comment : Steps
   etapes: string[]; reperes: string[]; sources: string[];
+  //ms comment : Tools used
   outils?: { nom: string; type: string; pourquoi: string }[]; sourcesOutils?: string[];
 }
 
+//ms comment : Tag of the page where the text goes
 const CONTENEUR = '<div id="root">';
+//ms comment : The empty page produced by the build, used as a model
 const gabarit = readFileSync(join(DIST, 'index.html'), 'utf8');
 if (!gabarit.includes(CONTENEUR)) throw new Error('dist/index.html : conteneur root introuvable');
 
+//ms comment : Protects the signs that mean something in HTML
 const h = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+//ms comment : Cuts a text at the end of a word
 const couper = (s: string, n: number): string => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+//ms comment : Date of today
 const aujourdhui = new Date().toISOString().slice(0, 10);
+//ms comment : Writes a date for a reader
 const jourLisible = (iso: string, loc: 'fr-CA' | 'en-CA'): string =>
   new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 
+//ms comment : One page to write
 interface Page {
+  //ms comment : Path of the page or file
   chemin: string;
+  //ms comment : Part of the address after the #
   hash: string;
+  //ms comment : Title
   titre: string;
+  //ms comment : Description text
   description: string;
+  //ms comment : Body text
   corps: string;
+  //ms comment : Structured data for search engines
   jsonld: unknown[];
+  //ms comment : Picture
   image?: string | undefined;
   /** Les dimensions de l'image quand on les connait : Facebook affiche
       l'apercu des le premier partage au lieu d'attendre de l'avoir mesuree. */
+  //ms comment : Size of the picture, when known, so that Facebook shows it at the first share
   imageTaille?: readonly [number, number] | undefined;
   /** 'en' pour une page sous /en/ ; le francais est la langue par defaut. */
+  //ms comment : Language of the text
   langue?: 'en' | undefined;
   /** Le chemin de la meme page dans l'autre langue, pour hreflang. */
+  //ms comment : Address of the same page in the other language
   alterne?: string | undefined;
   /* HORS INDEX ET HORS PLAN DU SITE. Le panier n'a rien a dire a un moteur :
      il est vide pour tout le monde sauf pour celui qui l'a rempli. */
+  //ms comment : True to keep the page out of search engines
   noindex?: boolean | undefined;
   /* UNE AUTRE PAGE FAIT AUTORITE. Les anciennes adresses /sons/ restent
      servies, parce qu'elles sont indexees et partagees, mais elles disent
      elles-memes que la bonne adresse est /tracks/. Elles sortent du plan du
      site : un plan ne liste que des canoniques. */
+  //ms comment : Main address of the page
   canonique?: string | undefined;
 }
 
+//ms comment : Every page already written
 const pages: Page[] = [];
 
+//ms comment : Writes one page on the disk, with its title, its picture and its text
 function ecrire(p: Page): void {
   const url = ORIGINE + p.chemin;
   /* Une page sans image prend la carte de repli : sans og:image, Facebook
@@ -231,12 +268,15 @@ function ecrire(p: Page): void {
    Facebook d'une page de soirees : « l'image est sacrement pourrie ». Voir
    scripts/lib/image-de-partage.ts. La grille de chaque carte est celle du
    motif de rythme du premier style de la famille qui en a un. */
+//ms comment : Drawing used on the share card of a family
 const motifDeFamille = (id: string): { motif: Motif | undefined; nomDuMotif: string | undefined } => {
   const fi = FAMILIES.findIndex((f) => f.id === id);
   const g = (STRUCTURES[fi]?.genres ?? []).find((x) => RYTHMES[x.id]);
   return { motif: g ? RYTHMES[g.id] : undefined, nomDuMotif: g?.label };
 };
+//ms comment : Number of styles, for the texts
 const NOMBRE_DE_STYLES = STRUCTURES.reduce((n, s) => n + s.genres.length, 0);
+//ms comment : Share card used when a page has no picture of its own
 const REPLI = {
   fr: await fabriquerCarte({ titre: 'SONAA', logo: true, phrase: `${NOMBRE_DE_STYLES} styles de musique électronique, et où les danser`, ...motifDeFamille('house') }, DIST, ORIGINE, 'pages', 'sonaa-fr'),
   en: await fabriquerCarte({ titre: 'SONAA', logo: true, phrase: `${NOMBRE_DE_STYLES} electronic music styles, and where to dance to them`, ...motifDeFamille('house') }, DIST, ORIGINE, 'pages', 'sonaa-en'),
@@ -245,11 +285,13 @@ if (!REPLI.fr || !REPLI.en) console.warn('Carte de repli non fabriquee : les pag
 
 /* ═══ LES STYLES ═══ */
 
+//ms comment : Top of a page: the path back to the home page
 const entete = (fil: { nom: string; href: string }[]): string =>
   `<nav class="sr-fil" aria-label="Fil d’Ariane">${[{ nom: 'SONAA', href: '/' }, ...fil]
     .map((x) => `<a href="${h(x.href)}">${h(x.nom)}</a>`)
     .join(' › ')}</nav>`;
 
+//ms comment : The same path, in the format of the search engines
 const filAriane = (fil: { nom: string; href: string }[]): unknown => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -261,12 +303,15 @@ const filAriane = (fil: { nom: string; href: string }[]): unknown => ({
   })),
 });
 
+//ms comment : Pages of the styles
 const styles = cheminsDesStyles();
 /* LES LABELS D'UN STYLE, en liens vers leurs pages : les memes que la fiche
    du style montre (voir labelsDuStyle). */
+//ms comment : Short list of the labels, empty when the file is missing
 const INDEX_LABELS = existsSync(fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url)), 'utf8')) as EntreeLabel[])
   : [];
+//ms comment : Links to the labels of a style, the same as on its page
 function labelsEnLiens(g: { tracks: readonly { release?: { label?: string | null } | null }[]; labelsHistoriques: readonly string[]; labelsActuels: readonly string[] | null }): string {
   return labelsDuStyle(
     g.tracks.map((tr) => tr.release?.label),
@@ -277,6 +322,7 @@ function labelsEnLiens(g: { tracks: readonly { release?: { label?: string | null
     .join(', ');
 }
 
+//ms comment : Address of the page of each style
 const cheminDuGenre = new Map<string, string>();
 for (const s of styles) if (s.gl !== null) cheminDuGenre.set((STRUCTURES[s.fi]?.genres[s.gl] as Genre).id, s.chemin);
 
@@ -286,8 +332,11 @@ for (const s of styles) if (s.gl !== null) cheminDuGenre.set((STRUCTURES[s.fi]?.
    la pochette du morceau de reference, qui ne disait pas de quel style on
    parle. Chaque famille a la sienne, avec la grille de son premier style.
    Six a la fois. */
+//ms comment : Puts a capital at the start
 const capitale = (x: string): string => x.charAt(0).toLocaleUpperCase('fr') + x.slice(1);
+//ms comment : Share card of each style, by language
 const CARTES_DE_STYLE = new Map<string, string>();
+//ms comment : Share cards still to draw
 const fabrications: (() => Promise<void>)[] = [];
 for (const langue of ['fr', 'en'] as const) {
   FAMILIES.forEach((f, fi) => {
@@ -308,6 +357,7 @@ for (const langue of ['fr', 'en'] as const) {
   });
 }
 for (let i = 0; i < fabrications.length; i += 6) await Promise.all(fabrications.slice(i, i + 6).map((f) => f()));
+//ms comment : Share card of a style in one language
 const carteDeStyle = (langue: 'fr' | 'en', cle: string): { image?: string; imageTaille?: readonly [number, number] } => {
   const image = CARTES_DE_STYLE.get(`${langue}:${cle}`);
   return image ? { image, imageTaille: TAILLE_CARTE } : {};
@@ -470,9 +520,12 @@ for (const s of styles) {
    n'ont pas de langue (morceaux, machines, artistes), et le lien vers le
    cours complet, qui reste en francais. */
 
+//ms comment : Texts of the styles in English
 const EN = JSON.parse(readFileSync(join(RACINE, 'src/data/textes-en.json'), 'utf8')) as Record<string, { description: string; production: string }>;
+//ms comment : Top of a page in English
 const enteteEn = (fil: { nom: string; href: string }[]): string =>
   `<nav class="sr-fil" aria-label="Breadcrumb">${[{ nom: 'SONAA', href: '/' }, ...fil].map((x) => `<a href="${h(x.href)}">${h(x.nom)}</a>`).join(' › ')}</nav>`;
+//ms comment : Address of a page in English
 const cheminEn = (chemin: string) => `${PREFIXE_ANGLAIS}${chemin}`;
 
 ecrire({
@@ -623,19 +676,30 @@ for (const s of styles) {
 
 /* ═══ LES SOIREES ET LES SETS, DEPUIS LA BASE ═══ */
 
+//ms comment : Address of the database
 const SUPABASE_URL = process.env['VITE_SUPABASE_URL'];
+//ms comment : Public key of the database
 const SUPABASE_KEY = process.env['VITE_SUPABASE_ANON_KEY'];
 
+//ms comment : One party
 interface Soiree {
+  //ms comment : Unique identifier
   id: string; titre: string; debut: string; fin: string | null; lieu: string | null; adresse: string | null;
+  //ms comment : Web link
   lien: string | null; affiche: string | null; artistes: string[] | null; genres: string[] | null;
+  //ms comment : Organizer
   organisateur: string | null; description: string | null; ville_id: string; prix: string | null; created_at: string;
+  //ms comment : True when added by hand
   manuelle?: boolean | undefined;
 }
+//ms comment : A city of the calendar
 interface Ville { id: string; slug: string; name: string; country_code: string; timezone: string; ra_area_id: number | null }
+//ms comment : An artist who has a page on the site
 interface ArtisteDuSite { user_id: string; nom: string; bio: string | null; lieu: string | null; avatar_path: string | null; banniere_path: string | null; liens: Record<string, string> | null; n_sets: number }
+//ms comment : A mix or a track put online by a member
 interface Set { id: string; user_id: string; titre: string; description: string | null; duree_s: number | null; cover_path: string | null; artiste_nom: string | null; created_at: string; genre_ids: string[] | null; nature: string | null }
 
+//ms comment : Reads a table of the database, empty when it fails
 async function lire<T>(chemin: string): Promise<T[]> {
   if (!SUPABASE_URL || !SUPABASE_KEY) return [];
   try {
@@ -647,7 +711,9 @@ async function lire<T>(chemin: string): Promise<T[]> {
   }
 }
 
+//ms comment : Whether a date carries its time zone
 const aFuseau = (iso: string): boolean => /(?:Z|[+-]\d{2}:\d{2})$/.test(iso);
+//ms comment : Writes a date for a reader, in the time zone of the city
 const quandLisible = (iso: string, fuseau: string, loc: 'fr-CA' | 'en-CA' = 'fr-CA'): string => {
   const d = new Date(aFuseau(iso) ? iso : `${iso}Z`);
   return new Intl.DateTimeFormat(loc, {
@@ -661,15 +727,19 @@ const quandLisible = (iso: string, fuseau: string, loc: 'fr-CA' | 'en-CA' = 'fr-
   }).format(d);
 };
 
+//ms comment : Text without long dashes
 const sansTirets = (x: string | null | undefined): string | null =>
   x ? x.replace(/[\u2013\u2014]/g, '-') : null;
 
+//ms comment : Cities of the calendar
 const villesConnues = await lire<Ville>('villes?select=id,slug,name,country_code,timezone,ra_area_id&is_active=eq.true');
+//ms comment : Date sixty days from now
 const dans60Jours = new Date(Date.now() + 60 * 24 * 3600 * 1000).toISOString();
 /* PAR TRANCHES DE MILLE : Supabase ne rend jamais plus de mille lignes par
    lecture, et Ticketmaster en verse plusieurs centaines depuis qu'il lit les
    vingt villes (ADR-118). Une seule lecture aurait coupe en silence les
    soirees les plus lointaines. */
+//ms comment : Events of our own table, read a thousand at a time
 const soireesManuellesBrutes: Soiree[] = [];
 for (let depart = 0; depart < 10000; depart += 1000) {
   const tranche = await lire<Soiree>(
@@ -678,6 +748,7 @@ for (let depart = 0; depart < 10000; depart += 1000) {
   soireesManuellesBrutes.push(...tranche);
   if (tranche.length < 1000) break;
 }
+//ms comment : The same events, marked as ours
 const soireesManuelles = soireesManuellesBrutes.map((s): Soiree => ({ ...s, manuelle: true }));
 
 /* LES SOIREES DE RESIDENT ADVISOR, VILLE PAR VILLE. Sans elles, seules les
@@ -686,18 +757,30 @@ const soireesManuelles = soireesManuellesBrutes.map((s): Soiree => ({ ...s, manu
    absentes du plan du site. On interroge la passerelle pour chaque ville
    active, on dedoublonne avec soirees_manuelles, et chaque ville comme chaque
    croisement ville x famille recoit sa page en francais et en anglais. */
+//ms comment : An event as Resident Advisor gives it
 interface SoireeRA {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Title
   titre: string;
+  //ms comment : Date
   date?: string;
+  //ms comment : Start
   debut?: string | null;
+  //ms comment : Venue
   lieu?: string | null;
+  //ms comment : Address
   adresse?: string | null;
+  //ms comment : Artists
   artistes?: string[];
+  //ms comment : Styles
   genres?: string[];
+  //ms comment : Poster picture
   affiche?: string | null;
+  //ms comment : Web link
   lien?: string | null;
 }
+//ms comment : Events read at Resident Advisor
 const soireesRA: Soiree[] = [];
 for (let i = 0; i < villesConnues.length; i += 6) {
   await Promise.all(
@@ -740,13 +823,17 @@ for (let i = 0; i < villesConnues.length; i += 6) {
     })
   );
 }
+//ms comment : Every event, by date
 const soirees: Soiree[] = [...soireesManuelles, ...soireesRA].sort((a, b) => a.debut.localeCompare(b.debut));
 /* LA FAMILLE D'UNE SOIREE, depuis ses styles en texte libre (« HARD TECHNO »,
    « Deep House ») : le meme rangement que pour les artistes. Une soiree peut
    tenir de plusieurs familles ; elle apparait dans chacune. */
+//ms comment : Words that lead to a style or a family
 const VOC = vocabulaire(STRUCTURES.flatMap((x) => x.genres.map((g) => ({ id: g.id, label: g.label }))), FAMILIES.map((f) => ({ id: f.id, label: f.label })));
+//ms comment : Family of each style
 const FAMILLE_DU_GENRE = new Map<string, string>();
 FAMILIES.forEach((f, fi) => (STRUCTURES[fi]?.genres ?? []).forEach((g) => FAMILLE_DU_GENRE.set(g.id, f.id)));
+//ms comment : Families of an event, found from its free styles
 const famillesDeLaSoiree = (s: Soiree): string[] => {
   const out = new Set<string>();
   for (const nom of s.genres ?? []) {
@@ -765,15 +852,20 @@ const famillesDeLaSoiree = (s: Soiree): string[] => {
    nuit de club ; l'organisateur inconnu devient la salle ; l'offre n'existe
    que si un prix se lit, en monnaie du pays. Un prix invente vaudrait
    pire qu'un champ vide. */
+//ms comment : Currency of each country
 const MONNAIE: Record<string, string> = { CA: 'CAD', US: 'USD', GB: 'GBP', CH: 'CHF', MX: 'MXN', BR: 'BRL', JP: 'JPY', AU: 'AUD' };
+//ms comment : Currency of a country, the euro when unknown
 const monnaieDe = (pays: string): string => MONNAIE[pays] ?? 'EUR';
+//ms comment : Price as a number, 0 when free, null when it cannot be read
 const prixLisible = (p: string | null): number | null => {
   if (!p) return null;
   if (/gratuit|free|libre/i.test(p)) return 0;
   const m = p.replace(',', '.').match(/(\d+(?:\.\d+)?)/);
   return m ? Number(m[1]) : null;
 };
+//ms comment : Supposed end of an event: six hours later
 const finPresumee = (debut: string): string => new Date(new Date(aFuseau(debut) ? debut : `${debut}Z`).getTime() + 6 * 3600 * 1000).toISOString();
+//ms comment : An event in the format Google expects
 const evenementDe = (s: Soiree, v: Ville, cheminVille: string): unknown => {
   const prix = prixLisible(s.prix);
   const urlPropre = s.manuelle ? ORIGINE + `${cheminVille}${s.id}/` : (s.lien ?? ORIGINE + cheminVille);
@@ -962,6 +1054,7 @@ if (soirees.length > 0) {
   }
 }
 
+//ms comment : Mixes and tracks put online by the members
 const sets = await lire<Set>('sets_publics?select=id,user_id,titre,description,duree_s,cover_path,artiste_nom,created_at,genre_ids,nature&order=created_at.desc&limit=500');
 if (sets.length > 0) {
   const pochette = (c: string | null): string | undefined =>
@@ -1146,6 +1239,7 @@ ecrire({
   jsonld: [],
 });
 
+//ms comment : Legal pages
 const LEGALES: readonly { chemin: string; hash: string; titre: string; description: string; sections: readonly (string | { titre: string; corps: string })[] }[] = [
   {
     chemin: '/conditions/',
@@ -1187,6 +1281,7 @@ const LEGALES: readonly { chemin: string; hash: string; titre: string; descripti
     ],
   },
 ];
+//ms comment : Text shown while a legal page is being written
 const EN_REDACTION = 'Texte juridique en rédaction, à recevoir de l’avocat.';
 for (const l of LEGALES) {
   ecrire({
@@ -1224,8 +1319,10 @@ ecrire({
 /* ═══ SONAA STUDIO ═══ La page du logiciel (ADR-136), dans les deux langues :
    les 46 plugins, chacun avec sa phrase, sortent des textes de la page. Le
    nom affiche est celui de `PLUGINS`. */
+//ms comment : Plugins of Sonaa Studio
 const nomsStudio = PLUGINS;
 
+//ms comment : Sonaa Studio in the format of the search engines
 const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
   return {
@@ -1266,6 +1363,7 @@ const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
   };
 };
 
+//ms comment : Questions and answers in the format of the search engines
 const schemaFaq = (items: readonly QuestionReponse[]): unknown => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -1276,11 +1374,13 @@ const schemaFaq = (items: readonly QuestionReponse[]): unknown => ({
   })),
 });
 
+//ms comment : Questions and answers written on the page
 const listeFaqHtml = (titre: string, items: readonly QuestionReponse[]): string =>
   `<h2>${h(titre)}</h2><dl>${items.map((item) => `<dt>${h(item.q)}</dt><dd>${h(item.r)}</dd>`).join('')}</dl>`;
 
 /** Sonaa Studio en tete de l'accueil : son nom, sa date, une phrase et le lien
     vers sa page et ses guides phares (ADR-141, ADR-146). */
+//ms comment : Sonaa Studio at the top of the home page: name, date, sentence and links
 const studioEnTete = (langue: 'fr' | 'en'): string => {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
   const seo = langue === 'fr' ? STUDIO_SEO_FR : STUDIO_SEO_EN;
@@ -1493,10 +1593,14 @@ ecrire({
    jour et le site republie avec : la page change a chaque passe, ce qui est
    exactement ce qu'un moteur aime. */
 
+//ms comment : One news article
 interface Article { source: string; titre: string; lien: string; date: string | null; image: string | null; resume: string }
 /* Les titres restent dans la langue du magazine depuis le 3 octobre 2026. */
+//ms comment : Title of an article; it stays in the language of the magazine
 const titreFr = (a: Article): string => a.titre;
+//ms comment : Summary of an article
 const resumeFr = (a: Article): string => a.resume;
+//ms comment : Path of the file of news
 const cheminNews = join(DIST, 'news.json');
 if (existsSync(cheminNews)) {
   const livre = JSON.parse(readFileSync(cheminNews, 'utf8')) as { articles: Article[] };
@@ -1692,19 +1796,23 @@ window.__precharge={};window.__precharge[u]=fetch(u);
    vit dans son propre fichier, refait plus souvent que la fiche : voir
    scripts/lib/actu-labels.ts. Elle est fondue ici dans la fiche, et la page
    la lit dans fiche.json avec le reste. */
+//ms comment : Latest news of the labels
 const ACTU_LABELS = existsSync(fileURLToPath(new URL('../src/data/labels-actu.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels-actu.json', import.meta.url)), 'utf8')) as Record<string, ActuDuLabel>)
   : {};
 /* Les sorties relevees a la main sur Bandcamp ou Beatport : voir
    avecSortiesVerifiees dans src/lib/labels.ts. */
+//ms comment : Releases checked by hand
 const SORTIES_VERIFIEES = existsSync(fileURLToPath(new URL('../src/data/labels-sorties-verifiees.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels-sorties-verifiees.json', import.meta.url)), 'utf8')) as Record<string, SortiesVerifieesDuLabel>)
   : {};
+//ms comment : Full cards of the labels
 const FICHES_LABELS = existsSync(fileURLToPath(new URL('../src/data/labels.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels.json', import.meta.url)), 'utf8')) as FicheLabel[])
       .filter((f) => !f.horsElectronique)
       .map((f): FicheLabel => ({ ...f, ...avecSortiesVerifiees(actuSansReeditions(ACTU_LABELS[f.slug]), SORTIES_VERIFIEES[f.slug]) }))
   : [];
+//ms comment : Every track of the corpus, by title and artist
 const morceauxParCle = new Map<string, { titre: string; artiste: string; annee: number | null; genre: string; chemin: string }[]>();
 FAMILIES.forEach((f, fi) => {
   STRUCTURES[fi]?.genres.forEach((g) => {
@@ -1862,16 +1970,26 @@ for (const f of FICHES_LABELS) {
  * UNE PAGE MINCE NE S'ECRIT PAS. Une machine n'a sa page qu'a partir de
  * trois elements ; une marque en dessous de trois reste servie mais hors
  * index, comme les petits labels plus haut. */
+//ms comment : A news about a brand
 interface ActuPrerendu {
+  //ms comment : Web link
   lien: string;
+  //ms comment : Style (identifier or full entry)
   genre: 'article' | 'video' | 'discussion';
+  //ms comment : Title
   titre: string;
+  //ms comment : Where this comes from
   source: string;
+  //ms comment : Date
   date: string | null;
+  //ms comment : Picture
   image: string | null;
+  //ms comment : Brands
   marques: string[];
+  //ms comment : Products
   produits: string[];
 }
+//ms comment : Every news about the brands
 const actusMarques: ActuPrerendu[] = [];
 for (let depuis = 0; depuis < 50_000; depuis += 1000) {
   const lot = await lire<ActuPrerendu>(
@@ -2055,8 +2173,11 @@ if (actusMarques.length > 0) {
 
 /* ═══ LES CLUBS ET LES FESTIVALS (/clubs/) ═══ */
 
+//ms comment : The clubs
 const clubsPre = LIEUX_ET_FESTIVALS.filter((l) => l.type === 'club');
+//ms comment : The festivals
 const festivalsPre = LIEUX_ET_FESTIVALS.filter((l) => l.type === 'festival');
+//ms comment : Names of the countries, by code
 const paysNomMap = new Map(PAYS_LIEUX.map((p) => [p.code, p]));
 
 ecrire({
@@ -2149,6 +2270,7 @@ ecrire({
    donnees structurees disent NightClub pour un club et MusicVenue pour une
    salle, avec la position : c'est ce que lisent les moteurs de cartes. */
 
+//ms comment : A club in the format of the search engines
 const lieuLd = (c: (typeof clubsPre)[number], v: (typeof VILLES_CLUBS)[number], langue: 'fr' | 'en'): unknown => ({
   '@type': c.estSalle ? 'MusicVenue' : 'NightClub',
   name: c.nom,
@@ -2256,11 +2378,13 @@ for (const v of VILLES_CLUBS) {
    avec sa source : un evenement sans date serait refuse par Google, et une
    date inventee serait pire. Les autres fiches portent le lieu (Place). */
 
+//ms comment : Page of a style, by its name
 const cheminDuStyleNomme = new Map<string, string>();
 for (const s of styles) {
   const bout = s.chemin.split('/').filter(Boolean).pop();
   if (bout && !cheminDuStyleNomme.has(bout)) cheminDuStyleNomme.set(bout, s.chemin);
 }
+//ms comment : List of styles, with links when they have a page
 const stylesEnLiens = (liste: readonly string[], langue: 'fr' | 'en'): string =>
   liste
     .map((st) => {
@@ -2268,23 +2392,31 @@ const stylesEnLiens = (liste: readonly string[], langue: 'fr' | 'en'): string =>
       return c ? `<a href="${h(langue === 'en' ? cheminEn(c) : c)}">${h(st)}</a>` : h(st);
     })
     .join(', ');
+//ms comment : Next edition of a festival, null when it is over or unknown
 const editionAVenirPre = (f: (typeof festivalsPre)[number]): { debut: string; fin: string; source: string } | null =>
   f.prochaineEdition && f.prochaineEdition.fin >= aujourdhui ? f.prochaineEdition : null;
+//ms comment : Address of a festival
 const cheminFestival = (f: { id: string }): string => `/festivals/${f.id}/`;
+//ms comment : Address of a club
 const cheminLieu = (c: { id: string; villeSlug?: string | undefined }): string => `/clubs/${c.villeSlug}/${c.id}/`;
+//ms comment : Name reduced to compare
 const normNom = (s: string): string => slug(s).replace(/-/g, '');
 
 /* L'ANNEE DU TITRE est celle des prochaines editions datees : en decembre,
    on cherche deja « festivals 2027 ». */
+//ms comment : Next editions of the festivals, by date
 const editionsDatees = festivalsPre
   .map((f) => ({ f, e: editionAVenirPre(f) }))
   .filter((x): x is { f: (typeof festivalsPre)[number]; e: { debut: string; fin: string; source: string } } => x.e !== null)
   .sort((a, b) => a.e.debut.localeCompare(b.e.debut));
+//ms comment : Years of those editions
 const anneesEditions = editionsDatees.map((x) => Number(x.e.debut.slice(0, 4)));
+//ms comment : Year written in the title: the most frequent one
 const anneeFestivals = anneesEditions.length
   ? [...new Set(anneesEditions)].sort((a, b) => anneesEditions.filter((y) => y === b).length - anneesEditions.filter((y) => y === a).length)[0]
   : Number(aujourdhui.slice(0, 4));
 
+//ms comment : A festival in the format of the search engines
 const festivalLd = (f: (typeof festivalsPre)[number], langue: 'fr' | 'en'): unknown => {
   const e = editionAVenirPre(f);
   const pays = paysNomMap.get(f.paysCode);
@@ -2506,6 +2638,7 @@ for (const v of VILLES_CLUBS) {
 
 /* ═══ LE PLAN DU SITE ET LES ROBOTS ═══ */
 
+//ms comment : Every address of the site map
 const urls = ['/', ...pages.filter((p) => !p.noindex && !p.canonique).map((p) => p.chemin)].filter(
   (x, i, a) => a.indexOf(x) === i
 );
@@ -2534,7 +2667,9 @@ writeFileSync(join(DIST, 'indexnow.json'), JSON.stringify({ host: 'sonaa.ca', ke
    fichier a la racine du domaine pour decouvrir d'un coup Sonaa Studio,
    l'atlas des styles, les cours de production, les soirees par ville, les
    labels et les machines. */
+//ms comment : Number of labels written for the assistants
 const nbLabelsLlms = INDEX_LABELS.length || 2400;
+//ms comment : Lines of llms.txt, the table of contents for the AI assistants
 const lignesLlms: string[] = [
   '# SONAA & Sonaa Studio',
   '',
@@ -2681,12 +2816,19 @@ writeFileSync(
   'utf8'
 );
 
+//ms comment : Number of style pages
 const nStyles = pages.filter((p) => p.chemin.startsWith('/styles/')).length;
+//ms comment : Number of event pages
 const nSoirees = pages.filter((p) => p.chemin.startsWith('/soirees/')).length;
+//ms comment : Number of track pages
 const nTracks = pages.filter((p) => /^\/(mixtapes|tracks)\/./.test(p.chemin)).length;
+//ms comment : Number of label pages
 const nLabels = pages.filter((p) => p.chemin.startsWith('/labels/')).length;
+//ms comment : Number of pages with a share picture
 const nImagesOg = pages.filter((p) => /^\/(mixtapes|tracks|artistes)\//.test(p.chemin) && p.image?.endsWith('.jpg')).length;
+//ms comment : Number of artist pages
 const nArtistes = pages.filter((p) => p.chemin.startsWith('/artistes/')).length;
+//ms comment : Number of brand pages
 const nMarques = pages.filter((p) => p.chemin.startsWith('/news/marques/')).length;
 console.log(`Pre-rendu : ${pages.length} pages (${nStyles} styles, ${nSoirees} soirees, ${nTracks} tracks, ${nArtistes} artistes, ${nLabels} labels, ${nMarques} marques et machines), sitemap de ${urls.length} adresses, ${nImagesOg} images de partage en JPEG.`);
 if (!SUPABASE_URL || !SUPABASE_KEY) console.log('  (sans base : pas de pages de soirees ni de sets)');

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ENCARTS, choisirEncart, encartsEligibles, lienMarque, type Encart } from './encarts.ts';
 
+//ms comment : An advertisement shown everywhere
 const partout: Encart = {
   id: 'magasin',
   annonceur: 'Magasin',
@@ -11,6 +12,7 @@ const partout: Encart = {
   fin: '2026-12-31',
 };
 
+//ms comment : An advertisement for some styles only
 const synthes: Encart = {
   ...partout,
   id: 'synthes',
@@ -18,6 +20,7 @@ const synthes: Encart = {
   cible: { styles: ['darkdisco', 'italodisco'] },
 };
 
+//ms comment : An advertisement for one city only
 const montreal: Encart = {
   ...partout,
   id: 'mtl',
@@ -25,6 +28,7 @@ const montreal: Encart = {
   cible: { villes: ['montreal'] },
 };
 
+//ms comment : The three together
 const liste = [partout, synthes, montreal];
 
 describe('encarts', () => {

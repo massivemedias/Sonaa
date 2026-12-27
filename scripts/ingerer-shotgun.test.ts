@@ -12,6 +12,7 @@
 import { describe, expect, it } from 'vitest';
 import { stylesDeLaCarte } from './ingerer-shotgun.ts';
 
+//ms comment : Makes the text of a card for the tests
 const carte = (...lignes: string[]): string => lignes.join('\n');
 
 describe('stylesDeLaCarte', () => {

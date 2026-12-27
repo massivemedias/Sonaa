@@ -17,6 +17,7 @@ import { estSansFuseau } from './fenetre-agenda.ts';
 
 /** « samedi 3 octobre 2026 », ou « Saturday, October 3, 2026 ». Sans
     l'annee si on le demande, pour une etiquette courte. */
+//ms comment : Full date of an event
 export function dateLongue(iso: string, fuseau: string, locale: string, avecAnnee = true): string {
   const options: Intl.DateTimeFormatOptions = {
     weekday: 'long',
@@ -38,6 +39,7 @@ export function dateLongue(iso: string, fuseau: string, locale: string, avecAnne
 
 /** Le jour et l'heure d'une soiree : « samedi 3 octobre 2026 - 15 h 00 ».
     Le jour est lu dans le debut quand il existe, sinon dans la date. */
+//ms comment : Day and time of an event, in words
 export function quandEnLettres(
   soiree: { readonly date: string; readonly debut: string | null },
   heure: string | null,
@@ -52,10 +54,12 @@ export function quandEnLettres(
 /** « 16 h 30 » sans point de coupure : l'heure ne se casse plus en « 16 » au
     bout d'une ligne et « h 30 » au debut de la suivante (Mika, le
     15 novembre 2026 : « difficile a lire, la date et l'heure »). */
+//ms comment : Keeps a time on a single line
 export const heureInsecable = (heure: string): string => heure.replace(/ /g, '\u00a0');
 
 /** « dim. 15 nov. », pour une etiquette etroite : le jour court, sans
     l'annee, insecable lui aussi. */
+//ms comment : Short date of an event
 export function dateCourte(iso: string, fuseau: string, locale: string): string {
   const options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' };
   let texte: string;
@@ -75,6 +79,7 @@ export function dateCourte(iso: string, fuseau: string, locale: string): string 
 /** Le jour de la soiree, « AAAA-MM-JJ », dans le fuseau de sa ville. Couper
     la chaine aux dix premiers caracteres donne le jour UTC pour une soiree
     de la base : 22 h 30 a Montreal le 12 y devient le 13. */
+//ms comment : Day of an event in the time zone of its city
 export function jourDeSoiree(s: { readonly date: string; readonly debut: string | null }, fuseau: string): string {
   /* une date au mur (Resident Advisor) garde son jour tel qu'il est ecrit */
   if (estSansFuseau(s.date) || /^\d{4}-\d{2}-\d{2}$/.test(s.date)) return s.date.slice(0, 10);

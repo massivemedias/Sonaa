@@ -15,14 +15,18 @@
 
 import { ancreCourante } from './chemins.ts';
 
+//ms comment : Address that receives the visits
 const ADRESSE = 'https://sonaa-sets.massivemedias.workers.dev/api/mesure';
+//ms comment : True only on the real site
 const ACTIF = typeof location !== 'undefined' && location.hostname === 'sonaa.ca';
 
+//ms comment : What can be counted
 type Evenement =
   | { type: 'vue'; chemin: string; referent: string; langue: string; entree: boolean }
   | { type: 'ecoute'; set_id: string; secondes: number; referent: string }
   | { type: 'encart'; encart: string; emplacement: string; action: 'affichage' | 'clic' };
 
+//ms comment : Sends what was counted
 function envoyer(evenements: Evenement[]): void {
   if (!ACTIF || evenements.length === 0) return;
   const corps = JSON.stringify({ evenements });
@@ -37,6 +41,7 @@ function envoyer(evenements: Evenement[]): void {
 /** D'ou vient la visite : le site d'avant (sans « www. »), ou ce que dit
     l'adresse (?utm_source=, ?ref=), ou rien pour une visite directe. Lu
     une fois par onglet. */
+//ms comment : Where the visitor comes from
 function referentDeSession(): string {
   try {
     const deja = sessionStorage.getItem('sonaa.referent');
@@ -57,15 +62,19 @@ function referentDeSession(): string {
 }
 
 /** La page, sans ce qui la rend unique pour rien (la requete de l'ancre). */
+//ms comment : Address of the current page
 function cheminCourant(): string {
   const h = ancreCourante();
   if (h.startsWith('#/') && h.length > 2) return (h.split('?')[0] ?? h).slice(0, 200);
   return location.pathname.slice(0, 200) || '/';
 }
 
+//ms comment : Last page counted
 let dernier = '';
+//ms comment : Clock before the counting
 let minuteur = 0;
 
+//ms comment : Counts the current page
 function noterLaPage(): void {
   const chemin = cheminCourant();
   if (chemin === dernier) return;
@@ -81,6 +90,7 @@ function noterLaPage(): void {
 }
 
 /** A appeler une fois, au demarrage de l'app. */
+//ms comment : Starts the counting, once
 export function demarrerMesure(): void {
   if (!ACTIF) return;
   referentDeSession();
@@ -94,6 +104,7 @@ export function demarrerMesure(): void {
 }
 
 /** Des secondes ecoutees d'une mixtape, depuis le dernier envoi. */
+//ms comment : Counts the seconds heard of a mix
 export function mesurerEcoute(setId: string, secondes: number): void {
   if (secondes < 1) return;
   envoyer([{ type: 'ecoute', set_id: setId, secondes: Math.round(secondes), referent: referentDeSession() }]);
@@ -102,6 +113,7 @@ export function mesurerEcoute(setId: string, secondes: number): void {
 /* UN ENCART AFFICHE OU CLIQUE, pour le rapport mensuel de l'annonceur. Rien
    du visiteur n'est garde : la base n'additionne que des totaux par jour,
    par encart et par emplacement. Voir lib/encarts.ts. */
+//ms comment : Counts an advertisement shown or clicked
 export function mesurerEncart(encart: string, emplacement: string, action: 'affichage' | 'clic'): void {
   envoyer([{ type: 'encart', encart, emplacement, action }]);
 }

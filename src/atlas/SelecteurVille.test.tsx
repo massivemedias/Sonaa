@@ -24,6 +24,7 @@ import type { Ville } from '../lib/ville-active.ts';
 
 afterEach(cleanup);
 
+//ms comment : Makes a city for the tests
 const v = (slug: string, name: string, pays: string, pop: number, region: string): Ville => ({
   id: `id-${slug}`,
   slug,
@@ -36,12 +37,14 @@ const v = (slug: string, name: string, pays: string, pop: number, region: string
   ra_area_id: 1,
 });
 
+//ms comment : Cities of the tests
 const VILLES = [
   v('tokyo-jp', 'Tokyo', 'JP', 14264798, 'Tokyo'),
   v('toronto-ca', 'Toronto', 'CA', 2794356, 'Ontario'),
   v('montreal-ca', 'Montréal', 'CA', 1895211, 'Québec'),
 ];
 
+//ms comment : Puts the field on the screen
 function poser(onChoisir = vi.fn()) {
   render(
     <SelecteurVille
@@ -60,8 +63,10 @@ function poser(onChoisir = vi.fn()) {
    n'etaient pas simules, dix cas sur dix. Le champ attend 250 ms, on attend
    donc 250 ms pour de vrai. Dix cas font deux secondes et demie, ce qui est
    le prix honnete d'un test qui traverse le meme chemin qu'un doigt. */
+//ms comment : Someone who types and clicks
 const utilisateur = () => userEvent.setup();
 
+//ms comment : Types a text in the field
 async function taper(champ: HTMLElement, texte: string) {
   const u = utilisateur();
   await u.type(champ, texte);
@@ -70,6 +75,7 @@ async function taper(champ: HTMLElement, texte: string) {
 
 /* La liste apparait apres le delai du champ : on laisse a `findBy` de quoi
    couvrir les 250 ms, sans quoi il conclut trop tot. */
+//ms comment : Longest wait for the list, in milliseconds
 const ATTENDRE = { timeout: 1500 };
 
 describe('SelecteurVille : au clavier seul', () => {
@@ -88,6 +94,7 @@ describe('SelecteurVille : au clavier seul', () => {
     const u = await taper(champ, 'to');
     await screen.findAllByRole('option', {}, ATTENDRE);
 
+    //ms comment : The line that is lit
     const surlignee = () =>
       screen.getAllByRole('option').find((o) => o.getAttribute('aria-selected') === 'true')
         ?.textContent;

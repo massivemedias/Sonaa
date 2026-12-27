@@ -10,7 +10,9 @@
    PostgREST renvoie le total dans l'en-tête content-range quand on demande
    `count=exact` ; `Range: 0-0` évite de rapatrier les lignes elles-mêmes. */
 
+//ms comment : Address of the database
 const url = import.meta.env.VITE_SUPABASE_URL ?? '';
+//ms comment : Public key of the database
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY ?? '';
 
 /** Nombre de propositions en attente, 0 si la base est injoignable.
@@ -18,6 +20,7 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY ?? '';
     Un compteur qui échoue ne doit jamais abîmer une fiche de genre : toute
     erreur se traduit par « rien à signaler », ce qui est aussi la vérité
     quand on ne peut pas demander. */
+//ms comment : Counts the suggestions that wait, 0 when it fails
 export async function compterEnAttenteLeger(genreId?: string): Promise<number> {
   if (!url || !key) return 0;
 

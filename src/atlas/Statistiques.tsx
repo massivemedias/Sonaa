@@ -30,9 +30,13 @@ import {
 import { langue, t } from '../langue/langue.ts';
 import './stats.css';
 
+//ms comment : Numbers of days that can be chosen
 const PERIODES = [7, 30, 90, 365] as const;
+//ms comment : Writes a number
 const NOMBRE = new Intl.NumberFormat(langue === 'fr' ? 'fr-CA' : 'en-CA');
+//ms comment : Writes a day
 const JOUR = new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+//ms comment : Names of the countries
 const PAYS = (() => {
   try {
     return new Intl.DisplayNames([langue === 'fr' ? 'fr' : 'en'], { type: 'region' });
@@ -40,12 +44,15 @@ const PAYS = (() => {
     return null;
   }
 })();
+//ms comment : Name of a country
 const nomDuPays = (code: string): string => (code ? (PAYS?.of(code.toUpperCase()) ?? code) : t.statsInconnu);
+//ms comment : Name of a kind of device
 const nomDAppareil = (a: string): string =>
   a === 'mobile' ? t.statsMobile : a === 'tablette' ? t.statsTablette : a === 'ordinateur' ? t.statsOrdinateur : t.statsInconnu;
 
 /* ═══ LES PIECES ═══ */
 
+//ms comment : The buttons to choose the number of days
 function Periode({ jours, onJours }: { jours: number; onJours: (j: number) => void }) {
   return (
     <div className="st-periode" role="tablist" aria-label={t.statsPeriode}>
@@ -58,6 +65,7 @@ function Periode({ jours, onJours }: { jours: number; onJours: (j: number) => vo
   );
 }
 
+//ms comment : A large number, with its change
 function Tuile({ libelle, valeur, avant }: { libelle: string; valeur: string; avant?: { maintenant: number; avant: number } }) {
   let ecart: string | null = null;
   if (avant && avant.avant > 0) {
@@ -73,15 +81,22 @@ function Tuile({ libelle, valeur, avant }: { libelle: string; valeur: string; av
   );
 }
 
+//ms comment : One bar of a chart
 interface Point {
+  //ms comment : Key used to compare or find it
   readonly cle: string;
+  //ms comment : Label shown
   readonly etiquette: string;
+  //ms comment : Value
   readonly valeur: number;
+  //ms comment : Text shown under the mouse
   readonly detail: string;
 }
 
 /** Une barre par point, une seule teinte, l'infobulle au survol. */
+//ms comment : A chart of bars
 function Barres({ titre, points, unite }: { titre: string; points: readonly Point[]; unite: string }) {
+  //ms comment : Bar under the mouse
   const [survol, setSurvol] = useState<number | null>(null);
   const max = Math.max(1, ...points.map((p) => p.valeur));
   const actif = survol !== null ? points[survol] : null;
@@ -134,6 +149,7 @@ function Barres({ titre, points, unite }: { titre: string; points: readonly Poin
 
 /** Un classement : le nom, la valeur, et une barre fine a la proportion du
     premier. */
+//ms comment : A ranking, with a thin bar for each line
 function Classement({ titre, lignes, vide }: { titre: string; lignes: readonly { nom: string; valeur: number; detail?: string }[]; vide?: string }) {
   const max = Math.max(1, ...lignes.map((l) => l.valeur));
   return (
@@ -162,10 +178,12 @@ function Classement({ titre, lignes, vide }: { titre: string; lignes: readonly {
 }
 
 /* LE NOM D'UNE PAGE, LISIBLE. Les chemins sont ceux de l'ancre (#/news/...). */
+//ms comment : Turns an address into a name
 const joli = (slug: string): string => {
   const s = slug.replace(/-/g, ' ');
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
+//ms comment : Name of a page, for a reader
 function nomDePage(chemin: string, titres: ReadonlyMap<string, string>): string {
   const p = t.pagesDuSite;
   if (chemin === '/' || chemin === '#/' || chemin === '') return p.accueil;
@@ -191,9 +209,13 @@ function nomDePage(chemin: string, titres: ReadonlyMap<string, string>): string 
   return chemin;
 }
 
+//ms comment : Reads numbers and says when it fails
 function useStats<T>(lire: (jours: number) => Promise<T>, jours: number): { donnees: T | null; erreur: string | null } {
+  //ms comment : The numbers, null while they load
   const [donnees, setDonnees] = useState<T | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Reads the numbers again when the days change
   useEffect(() => {
     let vivant = true;
     setDonnees(null);
@@ -209,15 +231,20 @@ function useStats<T>(lire: (jours: number) => Promise<T>, jours: number): { donn
 }
 
 /* ═══ LE SITE, POUR LA MODERATION ═══ */
+//ms comment : Numbers of the whole site
 export function StatsSite() {
+  //ms comment : Number of days
   const [jours, setJours] = useState(30);
   const { donnees: d, erreur } = useStats<Donnees>(statsSite, jours);
   const presence = usePresence();
+  //ms comment : Titles of the mixes, by identifier
   const [titres, setTitres] = useState<ReadonlyMap<string, string>>(new Map());
+  //ms comment : Reads the titles
   useEffect(() => {
     void setsPublics().then((x) => setTitres(new Map(x.map((s) => [s.id, s.titre]))));
   }, []);
 
+  //ms comment : Where the visitors come from
   const sources = useMemo(() => (d ? regrouper(d.referents, (r) => nomDeSource(r.referent, t.statsDirect), (r) => r.sessions).slice(0, 12) : []), [d]);
 
   return (
@@ -279,9 +306,12 @@ export function StatsSite() {
 }
 
 /* ═══ UN ARTISTE, SUR SES MIXTAPES ═══ */
+//ms comment : Numbers of an artist about their sounds
 export function StatsArtiste() {
+  //ms comment : Number of days
   const [jours, setJours] = useState(30);
   const { donnees: d, erreur } = useStats<StatsArtiste>(statsMesMixtapes, jours);
+  //ms comment : Where the listeners come from
   const sources = useMemo(() => (d ? regrouper(d.sources, (s) => nomDeSource(s.source, t.statsDirect), (s) => s.auditeurs) : []), [d]);
 
   return (

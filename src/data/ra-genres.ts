@@ -29,6 +29,7 @@
 
 /** Ce que RA sait filtrer. Releve le 3 septembre 2026 sur les listes de
     Londres, Berlin, Paris, Montreal, Detroit et Tokyo reunies. */
+//ms comment : Styles that Resident Advisor can filter
 export const GENRES_RA = new Set([
   'acid', 'afrobeat', 'afrobeats', 'afrohouse', 'afrotech', 'amapiano', 'ambient',
   'bailefunk', 'balearic', 'ballroom', 'bass', 'breakbeat', 'breakcore', 'brokenbeat',
@@ -44,6 +45,7 @@ export const GENRES_RA = new Set([
 /* LES EXCEPTIONS. Chacune dit « RA a un mot pour cela, mais pas le notre ».
    La liste est courte a dessein : chaque ligne en trop est une equivalence
    affirmee, donc une chose de plus a pouvoir se tromper. */
+//ms comment : Styles that have another name there
 const EXCEPTIONS: Record<string, string> = {
   /* Le mot juste existe des deux cotes, l'identifiant seul differait. */
   usdeephouse: 'deephouse',
@@ -86,6 +88,7 @@ const EXCEPTIONS: Record<string, string> = {
    genres : c'est ce qui fait qu'aucun style choisi ne laisse la page muette.
    `roots` n'a pas d'equivalent utile chez RA, qui n'est pas un agenda de
    concerts de funk : il rend `funksoul`, le moins faux des mots proches. */
+//ms comment : Style asked for each family, when nothing closer exists
 const PAR_FAMILLE: Record<string, string> = {
   disco: 'disco',
   house: 'house',
@@ -103,15 +106,19 @@ const PAR_FAMILLE: Record<string, string> = {
   downtempo: 'downtempo',
 };
 
+//ms comment : The answer: a word and whether it is wider
 export interface Correspondance {
   /** Le mot que RA sait filtrer, ou `null` si rien de fiable n'a ete trouve. */
+  //ms comment : Value
   readonly valeur: string | null;
   /** `true` quand on a du remonter a la famille : la page le dit a l'ecran,
       parce qu'une recherche elargie sans le dire fait passer une soiree
       house generique pour une soiree Chicago house. */
+  //ms comment : True when the family is used instead of the style
   readonly elargi: boolean;
 }
 
+//ms comment : Finds the word of Resident Advisor for a style
 export function correspondance(genreId: string, familleId: string): Correspondance {
   if (GENRES_RA.has(genreId)) return { valeur: genreId, elargi: false };
   const exception = EXCEPTIONS[genreId];

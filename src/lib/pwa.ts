@@ -7,11 +7,16 @@ import { registerSW } from 'virtual:pwa-register';
 
 /* ------------------------------------------------ mise à jour disponible */
 
+//ms comment : Something that follows the updates
 type Ecouteur = (disponible: boolean) => void;
+//ms comment : Everything that follows them
 const ecouteurs = new Set<Ecouteur>();
+//ms comment : True when an update waits
 let miseAJourPrete = false;
+//ms comment : How to install it
 let appliquer: ((recharger?: boolean) => Promise<void>) | null = null;
 
+//ms comment : Follows the updates, and returns how to stop
 export function surMiseAJour(e: Ecouteur): () => void {
   ecouteurs.add(e);
   e(miseAJourPrete);
@@ -38,6 +43,7 @@ export function surMiseAJour(e: Ecouteur): () => void {
     part. Ensuite, si la page est toujours là trois secondes plus tard, on
     recharge de force. Une seconde de trop vaut mieux qu'une version périmée
     qu'on croit à jour. */
+//ms comment : Installs the update and loads the page again
 export async function appliquerLaMiseAJour(): Promise<void> {
   const filet = window.setTimeout(() => {
     window.location.reload();
@@ -74,6 +80,7 @@ export async function appliquerLaMiseAJour(): Promise<void> {
    propre. A garder meme quand tout va bien : le jour ou l'on doute de ce
    qu'on regarde, il faut pouvoir en sortir sans ouvrir les outils du
    navigateur. */
+//ms comment : Empties what the browser kept, when the address asks for it
 export async function purgerSiDemande(): Promise<boolean> {
   if (typeof window === 'undefined') return false;
   const params = new URLSearchParams(window.location.search);
@@ -103,6 +110,7 @@ export async function purgerSiDemande(): Promise<boolean> {
   return true;
 }
 
+//ms comment : Starts the part that works without a connection
 export function enregistrerLeServiceWorker(): void {
   /* En développement, aucun service worker : un cache qui survit aux
      rechargements pendant qu'on modifie le code fait perdre plus de temps
@@ -135,9 +143,12 @@ export function enregistrerLeServiceWorker(): void {
 
 /* --------------------------------------------------------- état du réseau */
 
+//ms comment : Something that follows the connection
 type EcouteurReseau = (enLigne: boolean) => void;
+//ms comment : Everything that follows it
 const ecouteursReseau = new Set<EcouteurReseau>();
 
+//ms comment : Follows the connection, and returns how to stop
 export function surEtatDuReseau(e: EcouteurReseau): () => void {
   ecouteursReseau.add(e);
   e(navigator.onLine);
@@ -154,10 +165,13 @@ if (typeof window !== 'undefined') {
 
 /* ------------------------------------------------------- nombre de visites */
 
+//ms comment : Where the number of visits is kept
 const CLE_VISITES = 'sonaa-visites';
+//ms comment : Where a refusal to install is kept
 const CLE_INSTALL_REFUSEE = 'sonaa-installation-refusee';
 
 /** Incrémente et rend le compte de visites. Appelé une fois au démarrage. */
+//ms comment : Adds one to the visits
 export function compterLaVisite(): number {
   try {
     const n = Number(localStorage.getItem(CLE_VISITES) ?? '0') + 1;
@@ -168,6 +182,7 @@ export function compterLaVisite(): number {
   }
 }
 
+//ms comment : Number of visits
 export function nombreDeVisites(): number {
   try {
     return Number(localStorage.getItem(CLE_VISITES) ?? '0');
@@ -176,6 +191,7 @@ export function nombreDeVisites(): number {
   }
 }
 
+//ms comment : Whether the visitor refused to install
 export function installationRefusee(): boolean {
   try {
     return localStorage.getItem(CLE_INSTALL_REFUSEE) === 'oui';
@@ -186,6 +202,7 @@ export function installationRefusee(): boolean {
 
 /** Un refus est définitif. Redemander à chaque visite est ce qui rend ces
     invites détestées ; on ne pose la question qu'une fois. */
+//ms comment : Keeps the refusal
 export function memoriserLeRefus(): void {
   try {
     localStorage.setItem(CLE_INSTALL_REFUSEE, 'oui');
@@ -197,6 +214,7 @@ export function memoriserLeRefus(): void {
 
 /* ------------------------------------------------------- déjà installée ? */
 
+//ms comment : Whether the site is already installed as an app
 export function dejaInstallee(): boolean {
   return (
     window.matchMedia('(display-mode: standalone)').matches ||
@@ -205,6 +223,7 @@ export function dejaInstallee(): boolean {
   );
 }
 
+//ms comment : Whether it is an iPhone or an iPad
 export function estIOS(): boolean {
   const ua = navigator.userAgent;
   return (

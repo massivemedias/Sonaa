@@ -24,12 +24,14 @@ import './credits.css';
 import './contribute.css';
 import { t } from '../langue/langue.ts';
 
+//ms comment : The page where the proposals are judged
 export function ModerationPage() {
   const fil = useFil({ statut: 'pending' });
 
   /* Le plus soutenu d'abord : c'est là que l'arbitrage a le plus de valeur.
      À score égal, la plus ancienne passe devant, pour qu'une proposition ne
      puisse pas rester indéfiniment au fond de la pile. */
+  //ms comment : Proposals waiting, the best supported first
   const file = useMemo(
     () =>
       [...fil.propositions].sort(

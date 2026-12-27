@@ -67,13 +67,17 @@ import { chromium, type Browser, type Page } from 'playwright-core';
 
 /* ── Ce qu'on va chercher ─────────────────────────────────────────────── */
 
+//ms comment : One city
 interface Ville {
   /** Le slug chez Shotgun, celui de l'adresse. */
+  //ms comment : Name of the city on Shotgun
   readonly shotgun: string;
   /** Le slug dans notre table `villes`. */
+  //ms comment : Short name of the city on our site
   readonly sonaa: string;
   /** Un plafond de pages plus bas que le plafond general, pour une ville
       ou Shotgun annonce plus que ce que le calendrier peut montrer. */
+  //ms comment : Number of pages, or the pages
   readonly pages?: number;
 }
 
@@ -87,6 +91,7 @@ interface Ville {
    cents soirees ; a trois secondes la fiche, la moisson durerait deux heures,
    et RA couvre deja bien Paris. Dix pages, cent cinquante soirees, les plus
    proches, c'est le complement utile. */
+//ms comment : Cities read, with their Shotgun name
 const VILLES: readonly Ville[] = [
   { shotgun: 'montpellier', sonaa: 'montpellier-fr' },
   { shotgun: 'toulouse', sonaa: 'toulouse-fr' },
@@ -95,30 +100,47 @@ const VILLES: readonly Ville[] = [
   { shotgun: 'paris', sonaa: 'paris-fr', pages: 10 },
 ];
 
+//ms comment : What is known about one item
 interface Fiche {
+  //ms comment : Number of the event on Shotgun
   readonly ref: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Artists
   readonly artistes: readonly string[];
+  //ms comment : Styles
   readonly genres: readonly string[];
+  //ms comment : Poster picture
   readonly affiche: string | null;
   /* CE QUI ETAIT LU PUIS JETE. Le JSON-LD porte tout cela depuis le debut ;
      l'adaptateur en gardait le quart, et le calendrier ne pouvait donc que
      renvoyer chez la source pour le reste. Une page qui possede l'information
      et envoie quand meme ailleurs fait perdre deux clics pour rien. */
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : End
   readonly fin: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Price
   readonly prix: string | null;
+  //ms comment : Organizer
   readonly organisateur: string | null;
 }
 
 /* ── Les reglages de la ligne de commande ─────────────────────────────── */
 
+//ms comment : Options typed after the command
 const args = process.argv.slice(2);
+//ms comment : With --lire, only shows, writes nothing
 const lire = args.includes('--lire');
+//ms comment : Value of an option of the command line
 const opt = (nom: string): string | null => {
   const trouve = args.find((a) => a.startsWith(`--${nom}=`));
   return trouve ? (trouve.split('=')[1] ?? null) : null;
@@ -130,12 +152,16 @@ const opt = (nom: string): string | null => {
    Un plafond qui coupe sans le dire est pire qu'un parcours long : on croit
    avoir tout pris. Quinze fiches par page, trente pages, quatre cent
    cinquante soirees par ville : au-dela, c'est la source qui s'arrete. */
+//ms comment : Pages read at most
 const PAGES_MAX = Number(opt('pages') ?? 30);
+//ms comment : Cities asked on the command line
 const DEMANDEES = (opt('villes') ?? '').split(',').filter(Boolean);
 
 /* Une pause entre deux chargements. Shotgun ne demande rien de tel dans son
    robots.txt, mais on ne martele pas un site parce qu'il ne l'interdit pas. */
+//ms comment : Pause between two pages, in milliseconds
 const PAUSE = 650;
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /* ── Lire les fiches d'une ville ──────────────────────────────────────── */
@@ -143,6 +169,7 @@ const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, m
 /** Les identifiants de fiche et leurs styles, page apres page. On s'arrete
     des qu'une page n'apporte rien de neuf : c'est plus sur que de faire
     confiance au compteur annonce, qui compte parfois des dates passees. */
+//ms comment : Events of a city, with their styles, page after page
 async function listerLaVille(
   page: Page,
   slug: string,
@@ -208,6 +235,7 @@ async function listerLaVille(
     suite de lignes en capitales, apres la salle, la date, l'heure et le prix.
     « +1 » signale un style de plus que la carte ne montre pas ; on le laisse
     tomber plutot que d'inventer lequel. */
+//ms comment : Styles written on a card
 export function stylesDeLaCarte(texte: string): string[] {
   const lignes = texte
     .split('\n')
@@ -226,6 +254,7 @@ export function stylesDeLaCarte(texte: string): string[] {
 
 /** La fiche elle-meme, lue dans son JSON-LD. Rend null quand la page n'en
     porte pas : mieux vaut une soiree manquante qu'une soiree inventee. */
+//ms comment : Reads the page of one event, null when it has no data
 async function lireLaFiche(
   page: Page,
   ref: string,
@@ -324,7 +353,9 @@ async function lireLaFiche(
 
 /* ── L'ecriture ───────────────────────────────────────────────────────── */
 
+//ms comment : Address of the database
 const URL_BASE = process.env['VITE_SUPABASE_URL'] ?? 'https://pqgapyfqkjzvwkulxnhv.supabase.co';
+//ms comment : Private key of the database, read from the environment
 const CLE_SERVICE = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
 
 /* LA CLE DE SERVICE N'EST PAS DANS .env ET NE DOIT PAS Y ETRE. Mika la pose
@@ -332,6 +363,7 @@ const CLE_SERVICE = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
    Meme regle que seed-villes.ts. Sans elle, le script tourne quand meme, en
    lecture, et depose son releve dans un fichier. */
 
+//ms comment : Identifier of a city in the database, from its short name
 async function identifiantDeVille(slug: string): Promise<string | null> {
   const cle = process.env['VITE_SUPABASE_ANON_KEY'] ?? CLE_SERVICE;
   const r = await fetch(`${URL_BASE}/rest/v1/villes?slug=eq.${slug}&select=id`, {
@@ -342,6 +374,7 @@ async function identifiantDeVille(slug: string): Promise<string | null> {
   return lignes[0]?.id ?? null;
 }
 
+//ms comment : Writes the parties of a city in the database; gives how many
 async function verser(villeId: string, fiches: readonly Fiche[]): Promise<number> {
   const lignes = fiches.map((f) => ({
     ville_id: villeId,
@@ -378,6 +411,7 @@ async function verser(villeId: string, fiches: readonly Fiche[]): Promise<number
 
 /* ── Le parcours ──────────────────────────────────────────────────────── */
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   const villes = DEMANDEES.length
     ? VILLES.filter((v) => DEMANDEES.includes(v.shotgun))
@@ -449,6 +483,7 @@ async function main(): Promise<void> {
    qui evalue le module, ce qui appelait `main()`, ce qui ouvrait Chrome et
    partait moissonner Shotgun pendant une passe de `npm test`. Un module qui
    agit a l'import n'est pas un module, c'est un piege. */
+//ms comment : Tells whether this file was started directly
 const pointDentree = process.argv[1] ? pathToFileURL(process.argv[1]).href : '';
 if (pointDentree === import.meta.url) {
   main().catch((e: unknown) => {

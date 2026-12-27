@@ -32,32 +32,49 @@ import './hero.css';
 
 /* UNE SOIREE, ET NON PLUS UNE ADRESSE D'IMAGE : faute d'affiche, la
    banniere dessine la sienne (voir AfficheGeneree.tsx et ADR-125). */
+//ms comment : An event shown in the banner
 export interface AfficheHero {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : The party
   readonly soiree: Soiree;
 }
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : City
   readonly ville: string | null;
+  //ms comment : Number of events tonight
   readonly nCeSoir: number;
+  //ms comment : Number of events this weekend
   readonly nWeekend: number;
+  //ms comment : Posters
   readonly affiches: readonly AfficheHero[];
   /** Le fuseau de la ville, pour l'heure ecrite sur une affiche dessinee. */
+  //ms comment : Time zone
   readonly fuseau: string;
+  //ms comment : Shows the events of tonight
   readonly onCeSoir: () => void;
+  //ms comment : Shows the events of the weekend
   readonly onWeekend: () => void;
+  //ms comment : Called to choose a city
   readonly onVille: () => void;
+  //ms comment : Called when a poster is clicked
   readonly onAffiche: (id: string) => void;
   /** Vrai tant que les soirees chargent : la rangee d'affiches garde sa
       place, vide, au lieu d'arriver plus tard en poussant la page. */
+  //ms comment : True while something is waiting
   readonly enAttente?: boolean;
 }
 
 /* CINQ AFFICHES, ET PAS UNE DE PLUS : c'est la largeur d'une rangee droite
    sur ordinateur. Elles ne sont plus inclinees depuis ADR-089. */
+//ms comment : Number of posters
 const N_AFFICHES = 5;
 
+//ms comment : The banner of the calendar
 export function HeroAccueil({
   ville,
   nCeSoir,

@@ -26,6 +26,7 @@ import {
   reinitialiserPourTests,
 } from './lecture-set.ts';
 
+//ms comment : Makes a mix for the tests
 const set = (id: string): SetDJ => ({
   id,
   titre: `Set ${id}`,
@@ -40,12 +41,14 @@ const set = (id: string): SetDJ => ({
   genre_ids: null,
 });
 
+//ms comment : Waits a moment
 const attendre = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 beforeEach(() => {
   reinitialiserPourTests();
   /* `paused` est en lecture seule chez jsdom et ne bouge jamais : on le
      redefinit sur l'instance, puisque c'est lui que `basculer` interroge. */
+  //ms comment : Forces the paused state of a player
   const poserPause = (a: HTMLMediaElement, valeur: boolean): void => {
     Object.defineProperty(a, 'paused', { value: valeur, configurable: true });
   };

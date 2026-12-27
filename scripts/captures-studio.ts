@@ -17,21 +17,28 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
+//ms comment : Folder where the pictures go
 const SORTIE = fileURLToPath(new URL('../public/studio/', import.meta.url));
+//ms comment : Folder of the raw captures
 const dossier = process.argv[2];
 if (!dossier) throw new Error('Usage : npx tsx scripts/captures-studio.ts <dossier des PNG>');
 
+//ms comment : Size of the piece shown on a phone
 const TELEPHONE = { width: 1080, height: 1200 };
 /* Le coin haut gauche du morceau montre au telephone, en pixels du PNG. */
+//ms comment : Top left corner of that piece, for each capture
 const COIN: Record<string, { readonly left: number; readonly top: number }> = {
   live: { left: 560, top: 76 },
   track: { left: 560, top: 76 },
   clips: { left: 280, top: 76 },
 };
 
+//ms comment : Largest width kept
 const LARGEUR_MAX = 2200;
 /** Le theme du site, et celui du logiciel qui lui va. */
+//ms comment : Theme of the site, and the theme of the app that goes with it
 const THEMES = { retro: 'ruban' } as const;
+//ms comment : Languages of the captures
 const LANGUES = ['fr', 'en'] as const;
 
 for (const d of ['plugins', 'affiches']) mkdirSync(`${SORTIE}${d}`, { recursive: true });
@@ -66,13 +73,16 @@ await Promise.all(
 /* ═══ UN PLUGIN, UNE IMAGE ═══ Deux pixels d'image par pixel CSS : la rangee
    de la page les montre a la taille du logiciel. Leurs mesures vont dans
    captures.json, que la page lit pour garder leur place. */
+//ms comment : Raw captures of the plugins
 const NOMS = existsSync(`${dossier}/plugins`) ? readdirSync(`${dossier}/plugins`).filter((f) => f.endsWith('.png')) : [];
 /* VINTAGE EST COUPE A GAUCHE : cette partie de sa face porte le nom de ses
    machines, des marques ecrites a l'envers, qui n'ont pas leur place dans une
    page publique. Le reste est montre tel quel. */
+//ms comment : How many pixels to cut on the left, by plugin
 const COUPE: Record<string, number> = { vintage: 1006 };
 /* LE THEME DE CHAQUE AFFICHE : celui qui ressort sur son fond (Affiches.tsx).
    Ses captures ne servent qu'a elle. */
+//ms comment : Theme of the app used on each poster
 const AFFICHES: Record<string, string> = {
   'limbo-grand': 'retrocreme', 'wave-grand': 'retronuit', 'tandem-grand': 'retrocreme', bass: 'retronuit',
   'touch-grand': 'retrocreme', vintage: 'ruban', 'arp-grand': 'retronuit', 'patch-grand': 'retrocreme',
@@ -81,8 +91,11 @@ const AFFICHES: Record<string, string> = {
   'decks-grand': 'ruban', 'sampler-grand': 'retrocreme', 'editor-grand': 'retronuit',
   'filter-grand': 'retrocreme', 'disto-grand': 'retronuit', 'reverb-grand': 'retrocreme', 'comp-grand': 'ruban', 'hell-grand': 'retrocreme',
 };
+//ms comment : Size of each picture written
 const mesures: Record<string, [number, number]> = {};
+//ms comment : How the raw files are named: name, theme, language
 const FICHIER = /^(.+)-(live|ruban|retronuit|retrocreme|retro2)-(fr|en)\.png$/;
+//ms comment : Cuts, shrinks and writes one capture
 const preparer = async (fichier: string): Promise<void> => {
   const [, nom = '', cle = '', langue = ''] = FICHIER.exec(fichier) ?? [];
   const theme = Object.entries(THEMES).find(([, c]) => c === cle)?.[0];

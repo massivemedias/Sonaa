@@ -17,14 +17,19 @@ import type { ProposalKind } from '../lib/proposals.ts';
 import './contribute.css';
 import { t } from '../langue/langue.ts';
 
+//ms comment : The form, loaded only when opened
 const ContributeDialog = lazy(() =>
   import('./ContributeDialog.tsx').then((m) => ({ default: m.ContributeDialog }))
 );
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Identifier of the style
   readonly genreId: string;
+  //ms comment : Name of the style
   readonly genreLabel: string;
   /** Vrai quand la fiche porte le badge « filiation débattue ». */
+  //ms comment : True when the origin of the style is debated
   readonly filiationDebattue: boolean;
 }
 
@@ -35,6 +40,7 @@ interface Props {
 
    Il est consommé une seule fois : une proposition suivante ne doit pas
    hériter d'une recherche oubliée. */
+//ms comment : Text already typed in the search, given to the form
 const brouillonDeLaRecherche = (
   kind: ProposalKind,
   genreId: string
@@ -62,18 +68,22 @@ const brouillonDeLaRecherche = (
   };
 };
 
+//ms comment : The buttons to propose something for a style
 export function ContributeActions({ genreId, genreLabel, filiationDebattue }: Props) {
   /* Fermees pour l'instant : voir lib/config.ts. Rien n'est rendu, rien n'est
      charge. */
   if (!PROPOSITIONS_OUVERTES) return null;
 
+  //ms comment : Form open
   const [ouverte, setOuverte] = useState<ProposalKind | null>(null);
+  //ms comment : Number of proposals waiting
   const [enAttente, setEnAttente] = useState(0);
 
   /* Le compteur est la seule chose qui touche au réseau avant tout clic.
      Il passe par compterEnAttenteLeger, un fetch sans dépendance : le SDK
      n'arrive qu'avec la modale. Son échec est silencieux, un compteur
      absent ne doit jamais abîmer une fiche de genre. */
+  //ms comment : Counts the proposals waiting
   useEffect(() => {
     if (!contributionsActives) return;
     let vivant = true;

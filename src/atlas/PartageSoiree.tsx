@@ -16,19 +16,29 @@ import {
 import { langue, t } from '../langue/langue.ts';
 import './partage-soiree.css';
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : The party
   readonly soiree: SoireePourAffiche;
+  //ms comment : City
   readonly ville: string | null;
+  //ms comment : Time zone
   readonly fuseau: string;
   /** Present quand la personne peut retirer la soiree. */
+  //ms comment : Called to remove it
   readonly onRetirer?: () => Promise<void>;
 }
 
+//ms comment : The buttons to share an event
 export function PartageSoiree({ soiree, ville, fuseau, onRetirer }: Props) {
+  //ms comment : Short message shown after a click
   const [etat, setEtat] = useState<string | null>(null);
+  //ms comment : True while something is running
   const [occupe, setOccupe] = useState(false);
+  //ms comment : The picture made
   const [apercu, setApercu] = useState<string | null>(null);
 
+  //ms comment : Makes the picture and gives it
   const image = async (): Promise<void> => {
     setOccupe(true);
     setEtat(t.imageEnCours);
@@ -57,6 +67,7 @@ export function PartageSoiree({ soiree, ville, fuseau, onRetirer }: Props) {
     }
   };
 
+  //ms comment : Copies the text
   const texte = async (): Promise<void> => {
     try {
       await navigator.clipboard.writeText(texteDuPost(soiree, fuseau, langue, ville));
@@ -66,6 +77,7 @@ export function PartageSoiree({ soiree, ville, fuseau, onRetirer }: Props) {
     }
   };
 
+  //ms comment : Removes the event, after a question
   const retirer = async (): Promise<void> => {
     if (!onRetirer) return;
     if (!window.confirm(t.confirmerRetraitSoiree)) return;

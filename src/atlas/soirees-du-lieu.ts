@@ -9,14 +9,18 @@
 import type { LieuOuFestival } from '../data/lieux-et-festivals.ts';
 import type { Soiree } from '../lib/agenda.ts';
 
+//ms comment : What the calendar needs to know of a city
 export interface ConfigVilleCalendrier {
+  //ms comment : Number of the area at Resident Advisor
   readonly zone: number;
+  //ms comment : Time zone
   readonly fuseau: string;
 }
 
 /** Les 20 villes du calendrier SONAA avec leur zone Resident Advisor et leur fuseau. */
 /* LES VINGT VILLES, depuis le 12 novembre 2026 (ADR-118) : les memes que la
    table `villes` du calendrier. */
+//ms comment : Area and time zone of each city
 export const ZONES_RA_PAR_VILLE: Readonly<Record<string, ConfigVilleCalendrier>> = {
   'montreal-ca': { zone: 40, fuseau: 'America/Toronto' },
   'toronto-ca': { zone: 28, fuseau: 'America/Toronto' },
@@ -40,6 +44,7 @@ export const ZONES_RA_PAR_VILLE: Readonly<Record<string, ConfigVilleCalendrier>>
   'tokyo-jp': { zone: 27, fuseau: 'Asia/Tokyo' },
 };
 
+//ms comment : Other names of some places
 const ALIAS_PAR_ID: Readonly<Record<string, readonly string[]>> = {
   'sat-montreal': ['SAT', 'Societe des arts technologiques', 'Satosphere'],
   'salon-daome-montreal': ['Salon Daome', 'Le Salon Daome'],
@@ -70,9 +75,11 @@ const ALIAS_PAR_ID: Readonly<Record<string, readonly string[]>> = {
   'sans-chez-soi-montreal': ['Sans Chez-Soi', 'Sans Chez Soi'],
 };
 
+//ms comment : Names of cities to remove from a title
 const VILLES_A_RETIRER =
   /\b(montreal|barcelone|barcelona|montpellier|paris|berlin|london|londres|toronto|vancouver|quebec|ottawa|calgary|winnipeg|halifax|toulouse|amsterdam|new york|los angeles|detroit|chicago|mexico|tokyo|melbourne|sao paulo)\b/g;
 
+//ms comment : Text without accents nor punctuation
 function normaliserBrut(s: string): string {
   return s
     .normalize('NFD')
@@ -83,6 +90,7 @@ function normaliserBrut(s: string): string {
     .trim();
 }
 
+//ms comment : Name reduced to compare
 function cleExacte(s: string): string {
   return normaliserBrut(s)
     .replace(/^(le|la|les|l|the|el|los|las)\s+/g, '')
@@ -92,6 +100,7 @@ function cleExacte(s: string): string {
     .trim();
 }
 
+//ms comment : Name without words such as club or bar
 function cleCourtLieu(s: string): string {
   const base = cleExacte(s);
   const sans = base
@@ -102,6 +111,7 @@ function cleCourtLieu(s: string): string {
   return sans.length >= 3 ? sans : base;
 }
 
+//ms comment : Names under which a place can be found
 function extraireCandidats(lieu: LieuOuFestival): string[] {
   const bruts = new Set<string>([lieu.nom]);
   const horsParentheses = lieu.nom.replace(/\([^)]*\)/g, '').trim();
@@ -115,6 +125,7 @@ function extraireCandidats(lieu: LieuOuFestival): string[] {
 }
 
 /** Retourne les prochaines soirees associees a un club, bar musical, salle ou festival. */
+//ms comment : Next events of a place
 export function soireesPourLieu(
   lieu: LieuOuFestival,
   soirees: readonly Soiree[],
@@ -157,6 +168,7 @@ export function soireesPourLieu(
 
   /* Dedoublonne deux annonces d'un meme soir dans la meme salle dont l'une
      ajoute le nom de la ville ou un prefixe entre crochets au titre. */
+  //ms comment : Title reduced, to spot the same event written twice
   const titreDedup = (t: string): string => cleExacte(t.replace(/^\[[^\]]+\]\s*/, ''));
   const uniques: Soiree[] = [];
   for (const s of filtrees) {

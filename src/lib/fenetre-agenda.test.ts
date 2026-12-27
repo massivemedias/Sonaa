@@ -23,12 +23,18 @@ import {
 } from './fenetre-agenda.ts';
 
 /* Des reperes reels. Le 3 septembre 2026 est un jeudi. */
+//ms comment : A Thursday
 const JEUDI = new Date(2026, 8, 3, 14, 30);
+//ms comment : A Friday
 const VENDREDI = new Date(2026, 8, 4, 14, 30);
+//ms comment : A Saturday
 const SAMEDI = new Date(2026, 8, 5, 23, 45);
+//ms comment : A Sunday
 const DIMANCHE = new Date(2026, 8, 6, 11, 0);
+//ms comment : A Monday
 const LUNDI = new Date(2026, 8, 7, 9, 0);
 
+//ms comment : Day of a date, as text
 const jour = (d: Date) => cleDuJour(d);
 
 describe('fenetreDe : aujourd hui', () => {

@@ -18,19 +18,28 @@ import { useMemo } from 'react';
 import { FAMILIES, STRUCTURES } from '../atlas/structures.ts';
 import { slug } from '../lib/chemins.ts';
 
+//ms comment : A style name that scrolls
 interface Nom {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Colour, as a hue angle
   readonly hue: number;
+  //ms comment : Path of the page or file
   readonly chemin: string;
 }
 
+//ms comment : Number of rows
 const RANGS = 3;
 /* La duree d'un tour complet, en secondes : lente, et differente d'un rang
    a l'autre pour que rien ne bouge en bloc. */
+//ms comment : Time of one full turn for each row, in seconds
 const DUREES = [150, 170, 140];
 
+//ms comment : The rows of style names that scroll
 export function DefileDesStyles() {
+  //ms comment : Names shared between the rows, the families mixed
   const rangs = useMemo(() => {
     /* LES FAMILLES ENTREMELEES : un nom de chaque famille a tour de role,
        pour que chaque rang melange les couleurs. */

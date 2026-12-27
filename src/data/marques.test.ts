@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MARQUES, reconnaitreMarques } from './marques.ts';
 
+//ms comment : Checks the list of brands
 describe('le catalogue des marques', () => {
   it('a des identifiants uniques et lisibles dans une adresse', () => {
     const ids = MARQUES.map((m) => m.id);

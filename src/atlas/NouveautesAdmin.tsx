@@ -10,17 +10,27 @@ import { useEffect, useState } from 'react';
 import { etatRefresh, garderPropositions, lirePropositions, type Proposition, type Propositions } from '../lib/refresh.ts';
 import { t } from '../langue/langue.ts';
 
+//ms comment : The kinds of proposals, in order
 const CATEGORIES = ['festival', 'lieu', 'style'] as const;
 
+//ms comment : The new things found by Claude, to accept or refuse
 export function NouveautesAdmin() {
+  //ms comment : The lists waiting
   const [prs, setPrs] = useState<readonly { numero: number; titre: string; adresse: string; branche: string }[] | null>(null);
+  //ms comment : List chosen
   const [branche, setBranche] = useState<string | null>(null);
+  //ms comment : Proposals of that list
   const [lot, setLot] = useState<Propositions | null>(null);
+  //ms comment : Answer given to each proposal
   const [choix, setChoix] = useState<Record<string, boolean | null>>({});
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Number of answers saved
   const [enregistre, setEnregistre] = useState<number | null>(null);
 
+  //ms comment : Reads the lists waiting
   useEffect(() => {
     etatRefresh()
       .then((e) => {
@@ -30,6 +40,7 @@ export function NouveautesAdmin() {
       .catch((e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
   }, []);
 
+  //ms comment : Reads the proposals of the chosen list
   useEffect(() => {
     if (!branche) return;
     setLot(null);
@@ -42,6 +53,7 @@ export function NouveautesAdmin() {
       .catch((e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
   }, [branche]);
 
+  //ms comment : Saves the form
   const enregistrer = async (): Promise<void> => {
     if (!lot?.chemin) return;
     setEnvoi(true);
@@ -113,6 +125,7 @@ export function NouveautesAdmin() {
   );
 }
 
+//ms comment : One proposal with its two buttons
 function Ligne({ p, valeur, changer }: { p: Proposition; valeur: boolean | null; changer: (v: boolean | null) => void }) {
   const ou = [p.ville, p.pays].filter(Boolean).join(', ');
   return (

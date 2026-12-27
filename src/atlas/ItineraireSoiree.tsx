@@ -18,13 +18,18 @@ import { t } from '../langue/langue.ts';
 import { creerCarte, lngLat } from './fond-de-carte.ts';
 import { ItineraireSurLaCarte } from './Itineraire.tsx';
 
+//ms comment : Time before asking again, in milliseconds
 const RELANCE_MS = 4500;
 
+//ms comment : The way to an event
 export function ItineraireSoiree({ soiree, ville }: { soiree: Soiree; ville: Ville | null }) {
   const connue: Point | null = soiree.lat != null && soiree.lon != null ? [soiree.lat, soiree.lon] : null;
+  //ms comment : Place of the event
   const [destination, setDestination] = useState<Point | null>(connue);
+  //ms comment : True when the place cannot be found
   const [introuvable, setIntrouvable] = useState(false);
 
+  //ms comment : Asks where the venue is
   useEffect(() => {
     if (connue || !ville || ville.latitude == null || ville.longitude == null) {
       if (!connue) setIntrouvable(true);
@@ -34,6 +39,7 @@ export function ItineraireSoiree({ soiree, ville }: { soiree: Soiree; ville: Vil
     const lieu = [{ nom: soiree.lieu ?? null, adresse: soiree.adresse ?? null }];
     let vivant = true;
     let minuteur = 0;
+    //ms comment : Asks once, and once more when needed
     const demander = async (relance: boolean): Promise<void> => {
       const [p] = await situerLesLieux({ slug: ville.slug, country_code: ville.country_code }, centre, lieu);
       if (!vivant) return;
@@ -49,8 +55,11 @@ export function ItineraireSoiree({ soiree, ville }: { soiree: Soiree; ville: Vil
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [soiree.id]);
 
+  //ms comment : The element that holds the map
   const boite = useRef<HTMLDivElement>(null);
+  //ms comment : The map
   const [carte, setCarte] = useState<CarteGL | null>(null);
+  //ms comment : Makes the map
   useEffect(() => {
     if (!boite.current || !destination) return;
     const m = creerCarte(boite.current, destination, 15);

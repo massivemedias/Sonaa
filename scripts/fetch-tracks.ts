@@ -26,15 +26,22 @@ import { fileURLToPath } from 'node:url';
 
 import { judge, normalise, oembed, sleep } from './lib/match.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
 
+//ms comment : YouTube key
 const KEY = process.env['YOUTUBE_API_KEY'];
+//ms comment : With --dry-run, nothing is written
 const DRY = process.argv.includes('--dry-run');
+//ms comment : Option --only, as text
 const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+//ms comment : Styles to work on, all when missing
 const ONLY = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').filter(Boolean)) : null;
 
 /** Combien de morceaux récents par genre, et sur quelle fenêtre. */
+//ms comment : How many recent tracks for each style
 const PER_GENRE = 6;
+//ms comment : How old they may be, in years
 const YEARS_BACK = 5;
 
 if (!KEY) {
@@ -46,28 +53,46 @@ if (!KEY) {
   process.exit(1);
 }
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year: number | null;
+  //ms comment : Always true: the video was checked
   verified: true;
+  //ms comment : Album name
   album?: string;
+  //ms comment : Cover picture
   cover?: { url: string; source: 'itunes' | 'youtube'; local: string };
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Tracks
   tracks: Track[];
 }
+//ms comment : The corpus: every family, style and track
 interface Corpus { version: number; families: unknown[]; genres: Genre[] }
 
+//ms comment : One answer of the YouTube search
 interface SearchItem {
+  //ms comment : Unique identifier
   id?: { videoId?: string };
+  //ms comment : Text part of the YouTube answer
   snippet?: { title?: string; channelTitle?: string; publishedAt?: string };
 }
 
+//ms comment : Searches on YouTube
 const search = async (query: string): Promise<SearchItem[]> => {
   const after = new Date();
   after.setFullYear(after.getFullYear() - YEARS_BACK);
@@ -91,6 +116,7 @@ const search = async (query: string): Promise<SearchItem[]> => {
 /* Un titre de vidéo est presque toujours « Artiste - Titre ». On coupe sur le
    premier tiret, et on abandonne la ligne si on n'en trouve pas : deviner
    l'artiste produirait des métadonnées fausses. */
+//ms comment : Cuts a video title into artist and title
 const split = (videoTitle: string): { artist: string; title: string } | null => {
   const cleaned = videoTitle
     .replace(/\s*[[(](official|video|audio|clip|hd|4k|lyrics?)[^)\]]*[)\]]/gi, '')
@@ -101,11 +127,16 @@ const split = (videoTitle: string): { artist: string; title: string } | null => 
   return { artist: m[1].trim(), title: m[2].trim() };
 };
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
 
+//ms comment : How many were added
 let added = 0;
+//ms comment : Tracks to add, by style
 const actuelAdditions: { genreId: string; tracks: { youtubeId: string }[] }[] = [];
+//ms comment : Videos looked at
 let examined = 0;
+//ms comment : Styles for which nothing was found
 const empty: string[] = [];
 
 for (const genre of corpus.genres) {

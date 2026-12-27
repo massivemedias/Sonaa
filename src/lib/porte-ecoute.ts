@@ -26,15 +26,18 @@ import { contributionsActives } from './config.ts';
 import { sessionActuelle } from './useSession.ts';
 
 /** L'evenement qui ouvre le panneau de connexion, avec un motif. */
+//ms comment : Event that opens the sign in panel
 export const EVENEMENT_CONNEXION = 'sonaa:connexion';
 
 /** Le motif porte par l'evenement quand c'est la lecture qui l'a ouvert :
     le panneau dit alors « connecte-toi pour ecouter » au lieu de la phrase
     generale. */
+//ms comment : Reason given when somebody wants to listen
 export const MOTIF_ECOUTE = 'ecoute';
 
 /** Vrai si le son peut partir. Faux sinon, ET le panneau de connexion est
     ouvert : l'appelant n'a rien d'autre a faire que s'arreter. */
+//ms comment : Whether the visitor can listen; if not, opens the panel
 export function peutEcouter(): boolean {
   if (!contributionsActives) return true;
   if (sessionActuelle()) return true;

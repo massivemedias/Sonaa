@@ -37,21 +37,29 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright-core';
 
+//ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
+//ms comment : Port of the local server
 const PORT = 4188;
 /* LE SITE EN LIGNE SUR DEMANDE : `SONAA_URL=https://sonaa.ca`. En local, la
    source des soirees refuse l'origine 127.0.0.1 et l'accueil n'a pas de
    cartes ; en ligne, elles sont mesurees avec le reste. */
+//ms comment : Site to check: the built one, or the address in SONAA_URL
 const ORIGINE = process.env.SONAA_URL ?? `http://127.0.0.1:${PORT}`;
+//ms comment : Window widths checked, in pixels
 const LARGEURS = [320, 375, 390, 430, 768, 1024, 1440, 1920] as const;
+//ms comment : Below this width, the phone layout is used
 const SEUIL_TELEPHONE = 900;
+//ms comment : Height of the header
 const ENTETE_H = 56;
+//ms comment : Smallest size of something to touch
 const CIBLE_MIN = 44;
 
 /* LES DOUZE PAGES : chacune avec le selecteur qui prouve qu'elle est rendue.
    Les pages pre-rendues sont visitees par leur chemin, les autres par leur
    ancre. L'accueil est a la racine depuis le 8 octobre 2026, le calendrier
    a sa propre ancre. */
+//ms comment : Pages to look at, and what proves that they are drawn
 const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'accueil', chemin: '/', attend: '.ac-portes' },
   { nom: 'calendrier', chemin: '/#/calendrier', attend: '.hero-titre' },
@@ -76,14 +84,17 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
    echouait a chaque fois, sur un defaut qui n'existe pas en ligne. Le bundle
    publie porte l'adresse du projet ; s'il ne la porte pas, on attend le
    calendrier lui-meme, et on le dit en tete du verdict. */
+//ms comment : Whether the site was built with its database
 const AVEC_SUPABASE =
   process.env.SONAA_URL != null ||
   readdirSync(join(DIST, 'assets'))
     .filter((f) => f.endsWith('.js'))
     .some((f) => /https:\/\/[a-z0-9]{8,}\.supabase\.co/.test(readFileSync(join(DIST, 'assets', f), 'utf8')));
+//ms comment : What must be on a page
 const attendu = (p: { nom: string; attend: string }): string =>
   p.nom === 'calendrier' && !AVEC_SUPABASE ? 'main.cal' : p.attend;
 
+//ms comment : Kind of file sent, by extension
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -99,6 +110,7 @@ const TYPES: Record<string, string> = {
   '.webmanifest': 'application/manifest+json',
 };
 
+//ms comment : Serves the built site on this computer; gives what stops it
 function servir(): Promise<() => void> {
   const serveur = createServer((req, res) => {
     const brut = decodeURIComponent((req.url ?? '/').split('?')[0] ?? '/');
@@ -121,34 +133,56 @@ function servir(): Promise<() => void> {
   });
 }
 
+//ms comment : One element that sticks out of the window
 interface Coupable {
+  //ms comment : Its CSS selector
   readonly sel: string;
+  //ms comment : Its right edge, in pixels
   readonly droite: number;
 }
+//ms comment : One item to work on
 interface Cible {
+  //ms comment : Its CSS selector
   readonly sel: string;
+  //ms comment : Its width
   readonly w: number;
+  //ms comment : Its height
   readonly h: number;
 }
+//ms comment : Everything measured on one page
 interface Mesure {
+  //ms comment : Width of the window
   readonly innerWidth: number;
+  //ms comment : Height of the window
   readonly innerHeight: number;
+  //ms comment : Width taken by the document
   readonly docScroll: number;
+  //ms comment : Width taken by the body
   readonly bodyScroll: number;
+  //ms comment : Width taken by the list view, if it is there
   readonly pvScroll: number | null;
+  //ms comment : Width it can show
   readonly pvClient: number | null;
+  //ms comment : Elements that stick out
   readonly coupables: readonly Coupable[];
+  //ms comment : Place and look of the header
   readonly entete: { readonly hauteur: number; readonly haut: number; readonly position: string; readonly flou: string; readonly alpha: number } | null;
+  //ms comment : Whether the bottom bar is there
   readonly bas: boolean;
+  //ms comment : Whether the menu button is there
   readonly burger: boolean;
+  //ms comment : Top of the first content, in pixels
   readonly premierContenu: number | null;
+  //ms comment : Things too small to touch
   readonly cibles: readonly Cible[];
+  //ms comment : Elements that cover each other
   readonly chevauchements: readonly string[];
 }
 
 /* LE SCRIPT DE MESURE EST UNE CHAINE, PAS UNE FONCTION : tsx compile ce
    fichier avec esbuild, qui enveloppe chaque fonction nommee d'un
    `__name(...)` absent de la page. Une chaine part telle quelle. */
+//ms comment : Code run inside the page to measure it
 const SCRIPT_MESURE = `(() => {
   const q = (s) => document.querySelector(s);
   const nom = (e) => {
@@ -231,7 +265,9 @@ const SCRIPT_MESURE = `(() => {
   });
 })()`;
 
+//ms comment : Errors found
 const erreurs: string[] = [];
+//ms comment : Lines of the report
 const lignes: string[] = [];
 
 if (!process.env.SONAA_URL) {
@@ -243,7 +279,9 @@ if (!process.env.SONAA_URL) {
   }
 }
 
+//ms comment : Stops the local server
 const fermer = await servir();
+//ms comment : The Chrome used
 let navigateur;
 try {
   /* SAFARI SUR DEMANDE : `SONAA_MOTEUR=webkit` mesure dans le moteur de
@@ -258,6 +296,7 @@ try {
 
 /* HYPOTHESE : au moins une mesure a ete prise. Un controle qui ne mesure
    rien rend un vert parfait, indistinguable d'un controle qui a tout lu. */
+//ms comment : Number of measures taken; zero would mean the check saw nothing
 let mesures = 0;
 
 /* EN FRANCAIS PARTOUT, ET EN ANGLAIS SUR TELEPHONE. Le francais est la
@@ -331,6 +370,7 @@ for (const page_ of PAGES) {
    qu'elle contient, et le filtre est retire de la page. L'ordre de la
    cascade est celui du vrai repli ; ce qu'on mesure ensuite, c'est le fond
    que prend reellement chaque surface de verre visible. */
+//ms comment : Result of the test without the blur effect
 let repli = '';
 {
   const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 } });
@@ -385,6 +425,7 @@ let repli = '';
    Safari de replier sa barre d'adresse et la fait bouger d'un onglet a
    l'autre. Depuis ADR-116, on change de page par le menu hamburger : la
    barre du bas est retiree. */
+//ms comment : Result of the test that goes from one tab to the other
 let parcours = '';
 {
   const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

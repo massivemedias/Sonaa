@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FAMILIES } from './structures.ts';
 import { teinteDesStyles } from './teinte-soiree.ts';
 
+//ms comment : Tint of a family
 const teinte = (id: string): number | undefined => FAMILIES.find((f) => f.id === id)?.hue;
 
 describe('teinteDesStyles', () => {

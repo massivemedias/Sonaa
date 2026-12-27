@@ -27,21 +27,33 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
+//ms comment : Address of the database
 const SUPABASE_URL = process.env['SUPABASE_URL'] ?? 'https://pqgapyfqkjzvwkulxnhv.supabase.co';
+//ms comment : Public key of the database
 const CLE_ANON = process.env['SUPABASE_ANON_KEY'] ?? 'sb_publishable_y7NY3g6pZgJYRnX5fPbNXA_VlzRJpVn';
+//ms comment : Private key of the database, read from the environment
 const CLE_SERVICE = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
+//ms comment : Address of our Cloudflare worker
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev';
+//ms comment : Quality of the AAC copies
 const DEBIT = '192k';
 
+//ms comment : One mixtape to convert
 interface Set {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Path of the audio file in the storage
   readonly audio_path: string;
+  //ms comment : Path of the AAC copy in the storage
   readonly audio_aac_path: string | null;
 }
 
+//ms comment : Writes a size in megabytes
 const mo = (o: number): string => `${(o / 1048576).toFixed(1)} Mo`;
 
+//ms comment : Every mixtape of the site
 async function lister(): Promise<Set[]> {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/dj_sets?select=id,titre,audio_path,audio_aac_path&audio_aac_path=is.null&order=created_at.asc`, {
     headers: { apikey: CLE_ANON, Authorization: `Bearer ${CLE_ANON}` },
@@ -50,6 +62,7 @@ async function lister(): Promise<Set[]> {
   return (await r.json()) as Set[];
 }
 
+//ms comment : Downloads a file; gives its size
 async function telecharger(url: string, vers: string): Promise<number> {
   const r = await fetch(url);
   if (!r.ok || !r.body) throw new Error(`telechargement : HTTP ${r.status}`);
@@ -60,7 +73,9 @@ async function telecharger(url: string, vers: string): Promise<number> {
 /* AAC PAR AUDIOTOOLBOX QUAND IL EXISTE (macOS), sinon l'encodeur natif de
    ffmpeg. `faststart` place l'index en tete du fichier : sans lui, un
    lecteur en flux doit lire la fin du fichier avant de commencer. */
+//ms comment : Makes an AAC copy with ffmpeg
 function encoder(source: string, cible: string): void {
+  //ms comment : Arguments of ffmpeg for one codec
   const args = (codec: string) => ['-y', '-v', 'error', '-i', source, '-vn', '-c:a', codec, '-b:a', DEBIT, '-movflags', '+faststart', cible];
   const essai = spawnSync('ffmpeg', args('aac_at'), { stdio: 'pipe' });
   if (essai.status === 0) return;
@@ -73,9 +88,12 @@ function encoder(source: string, cible: string): void {
    vers 100 Mio par requete. Un set de 76 minutes a 192 kbit/s fait 105 Mo.
    La passerelle reconnait la machine a son secret et n'accepte d'elle que
    des .m4a. */
+//ms comment : Size of the pieces sent: 40 MB
 const TRANCHE = 40 * 1024 * 1024;
+//ms comment : Secret that allows the upload
 const SECRET = lireSecret();
 
+//ms comment : Reads the secret, in the environment or its file
 function lireSecret(): string {
   if (process.env['CONVERSION_SECRET']) return process.env['CONVERSION_SECRET'];
   try {
@@ -86,6 +104,7 @@ function lireSecret(): string {
   }
 }
 
+//ms comment : Sends the copy to the storage, piece by piece
 async function deposer(cle: string, fichier: string): Promise<void> {
   if (!SECRET) throw new Error('CONVERSION_SECRET absent : ni dans l environnement ni dans .env');
   const entete = { 'x-conversion-secret': SECRET };
@@ -143,6 +162,7 @@ async function deposer(cle: string, fichier: string): Promise<void> {
   if (!finir.ok) throw new Error(`finir : HTTP ${finir.status} ${await finir.text()}`);
 }
 
+//ms comment : Writes the path of the copy in the database
 async function inscrire(id: string, cle: string): Promise<boolean> {
   if (!CLE_SERVICE) return false;
   const r = await fetch(`${SUPABASE_URL}/rest/v1/dj_sets?id=eq.${id}`, {
@@ -154,11 +174,16 @@ async function inscrire(id: string, cle: string): Promise<boolean> {
   return true;
 }
 
+//ms comment : The mixtapes
 const sets = await lister();
+//ms comment : Those that still need a copy
 const aFaire = sets.filter((s) => !s.audio_path.startsWith('supabase:') && !/\.(m4a|aac|mp3|ogg|oga|opus)$/i.test(s.audio_path));
 console.log(`${sets.length} set(s) sans AAC, ${aFaire.length} a convertir.`);
+//ms comment : Orders to run by hand when the database key is missing
 const sql: string[] = [];
+//ms comment : Lines of the summary
 const bilan: string[] = [];
+//ms comment : Temporary folder
 const dossier = mkdtempSync(join(tmpdir(), 'sonaa-aac-'));
 
 for (const s of aFaire) {

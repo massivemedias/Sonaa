@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { imageDePage, lireFlux, resumer, texteNu } from './lib/flux-rss.ts';
 
+//ms comment : An RSS feed for the tests
 const RSS = `<?xml version="1.0"?><rss><channel><title>Attack</title>
 <item><title><![CDATA[Roland SH-101 &amp; the acid line]]></title>
 <link>https://www.attackmagazine.com/a/1</link>
@@ -11,6 +12,7 @@ const RSS = `<?xml version="1.0"?><rss><channel><title>Attack</title>
 <item><title>Sans lien</title><pubDate>Mon, 07 Sep 2026 10:00:00 +0000</pubDate></item>
 </channel></rss>`;
 
+//ms comment : An Atom feed for the tests
 const ATOM = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
 <entry><title>Live 13 arrive</title>
 <link rel="self" href="https://www.ableton.com/feed/x"/>

@@ -14,24 +14,40 @@ import { useCallback, useEffect, useState } from 'react';
 import { dateCourte } from '../lib/comments.ts';
 import { t } from '../langue/langue.ts';
 
+//ms comment : One comment to check
 interface LigneModeration {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Identifier of the style
   genre_id: string;
+  //ms comment : Author
   auteur: string | null;
+  //ms comment : Text of the comment
   body: string;
+  //ms comment : Score
   score: number;
+  //ms comment : Number of reports
   reports_count: number;
+  //ms comment : True when hidden
   masque: boolean;
+  //ms comment : When it was created
   created_at: string;
+  //ms comment : Patterns
   motifs: (string | null)[] | null;
 }
 
+//ms comment : The comments reported by the visitors, in the admin
 export function CommentsModeration() {
+  //ms comment : Comments to check
   const [file, setFile] = useState<LigneModeration[]>([]);
+  //ms comment : True while they load
   const [chargement, setChargement] = useState(true);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Style whose comments will be closed
   const [genreAFermer, setGenreAFermer] = useState('');
 
+  //ms comment : Reads the comments to check
   const charger = useCallback(async () => {
     setChargement(true);
     try {
@@ -54,6 +70,7 @@ export function CommentsModeration() {
     setChargement(false);
   }, []);
 
+  //ms comment : Reads them at the start
   useEffect(() => {
     void charger();
   }, [charger]);
@@ -61,6 +78,7 @@ export function CommentsModeration() {
   /* MASQUER N'EFFACE PAS. La ligne reste, le corps disparaît de l'affichage
      public, et la base note qui a masqué et quand. Effacer empêcherait de
      comprendre après coup pourquoi un fil a la forme qu'il a. */
+  //ms comment : Hides a comment, or shows it again; nothing is erased
   const basculerMasque = async (id: string, masque: boolean) => {
     const { supabase } = await import('../lib/supabase.ts');
     if (!supabase) return;
@@ -71,6 +89,7 @@ export function CommentsModeration() {
 
   /* Retirer les signalements vide la file sans toucher au message : c'est la
      décision « j'ai regardé, il n'y a rien à faire ». */
+  //ms comment : Says that a comment is fine and removes its reports
   const classerSansSuite = async (id: string) => {
     const { supabase } = await import('../lib/supabase.ts');
     if (!supabase) return;
@@ -79,6 +98,7 @@ export function CommentsModeration() {
     else await charger();
   };
 
+  //ms comment : Closes or opens the comments of a style
   const fermerGenre = async (ferme: boolean) => {
     const genre = genreAFermer.trim();
     if (!genre) return;

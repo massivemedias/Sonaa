@@ -13,19 +13,29 @@ import type { Ville } from '../lib/ville-active.ts';
 import { demanderMise, devisMise, prixLisible, type Devis } from '../lib/mise-en-avant.ts';
 import { langue, t } from '../langue/langue.ts';
 
+//ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
 
+//ms comment : Where the request is
 type Etat = 'saisie' | 'envoi' | 'paiement' | 'recue' | 'echec';
 
+//ms comment : The form to put an event forward
 export function MettreEnAvant({ soiree, ville }: { soiree: Soiree; ville: Ville }) {
+  //ms comment : Whether it is open
   const [ouvert, setOuvert] = useState(false);
+  //ms comment : Price and dates, null while they load
   const [devis, setDevis] = useState<{ devis: Devis | null; paiement: boolean } | null | 'echec'>(null);
+  //ms comment : Name typed in the form
   const [nom, setNom] = useState('');
+  //ms comment : Email typed in the form
   const [courriel, setCourriel] = useState('');
+  //ms comment : Message typed for us
   const [message, setMessage] = useState('');
+  //ms comment : Step of the form
   const [etat, setEtat] = useState<Etat>('saisie');
   const quand = soiree.debut ?? soiree.date;
 
+  //ms comment : Reads the price when the form opens
   useEffect(() => {
     if (!ouvert || devis) return;
     let vivant = true;
@@ -51,6 +61,7 @@ export function MettreEnAvant({ soiree, ville }: { soiree: Soiree; ville: Ville 
     ? new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', timeZone: ville.timezone }).format(new Date(quand))
     : '';
 
+  //ms comment : Sends the request, then goes to the payment
   const envoyer = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     if (etat === 'envoi' || etat === 'paiement') return;

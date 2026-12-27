@@ -29,7 +29,9 @@
 import { choisirLangue, langue, langueEstChoisie, t } from '../langue/langue.ts';
 import './choix-langue.css';
 
+//ms comment : The choice between French and English
 export function ChoixLangue() {
+  //ms comment : The button of one language
   const bouton = (code: 'fr' | 'en', libelle: string) => {
     const actif = langueEstChoisie && langue === code;
     return (

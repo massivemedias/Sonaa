@@ -20,6 +20,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 
 /* TROIS ZONES NE SUFFISAIENT PAS, ET LE JEU L'A PROUVE.
@@ -37,13 +38,16 @@ const RACINE = fileURLToPath(new URL('..', import.meta.url));
    telle quelle dont la typographie n'est pas la notre. Tout le reste est de
    notre main et doit s'y plier, y compris les fichiers de configuration et
    les messages des workflows. */
+//ms comment : Folders checked: the whole project
 const ZONES = ['.'];
+//ms comment : Kinds of file checked
 const EXTENSIONS = /\.(ts|tsx|js|mjs|css|html|json|md|yml|sh|webmanifest)$/;
 /* L'EXCLUSION SE FAIT PAR SEGMENT, PAS PAR EXPRESSION SUR LE CHEMIN. Un
    premier jet ecrivait `[/\\]_prof`, ce qui ne rattrapait pas `_prof` a la
    racine, faute de barre devant : cinq mille signalements dans une
    documentation importee. Comparer les segments un a un ne se trompe pas de
    place. */
+//ms comment : Folders left out
 const DOSSIERS_HORS = new Set([
   'node_modules', 'dist', '.git', '.github_cache',
   /* Outils locaux du Mac (Node), hors git et hors iCloud : pas de notre main. */
@@ -68,6 +72,7 @@ const DOSSIERS_HORS = new Set([
    ont donne a leur soiree. La regle de ce depot porte sur NOTRE prose ; la
    citation d'un tiers se cite telle qu'elle est, ou on ne la cite pas. Le
    fichier est de toute facon ignore par git : il se refait a chaque passe. */
+//ms comment : Files left out, such as the generated reports
 const FICHIERS_HORS = (nom: string): boolean =>
   /^audit-.*\.md$/.test(nom) ||
   /cache/.test(nom) ||
@@ -82,6 +87,7 @@ const FICHIERS_HORS = (nom: string): boolean =>
 
 /** Titres et noms d'artistes où le tiret est dans l'œuvre elle-même. Vide,
     et destiné à le rester : à ne remplir qu'avec une référence précise. */
+//ms comment : Titles where the dash belongs to the work itself
 const EXCEPTIONS: readonly string[] = [];
 
 /* Les deux caracteres sont ecrits en sequences d echappement A DESSEIN :
@@ -89,8 +95,10 @@ const EXCEPTIONS: readonly string[] = [];
    lui-meme. Une exception aurait fonctionne, mais un controle qui commence
    par s exempter est un controle qu on finit par ne plus croire.
    \u2014 = cadratin, \u2013 = demi-cadratin. */
+//ms comment : The two forbidden dashes
 const TIRETS = /[\u2014\u2013]/g;
 
+//ms comment : Every file under a path
 function fichiers(chemin: string): string[] {
   const complet = join(RACINE, chemin);
   let info;
@@ -106,6 +114,7 @@ function fichiers(chemin: string): string[] {
   });
 }
 
+//ms comment : Long dashes found
 const trouves: { fichier: string; ligne: number; extrait: string }[] = [];
 
 for (const f of ZONES.flatMap(fichiers)) {

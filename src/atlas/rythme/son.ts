@@ -32,21 +32,30 @@ import { dureeDuPas, etatAu, pasParTemps, plan, type Cycle } from './arrangement
 import { charger, fichierDe, KICKS_DURS, kitDuMotif } from './echantillons.ts';
 import { BASSES_MESUREES, INSTRUMENTS, sonAccorde, zoneDe, type Son } from './instruments.ts';
 
+//ms comment : Length of a step, given again to who reads this file
 export { dureeDuPas } from './arrangement.ts';
 
+//ms comment : How long ahead the notes are prepared, in seconds
 const AVANCE = 0.12;
+//ms comment : How often they are prepared, in milliseconds
 const PERIODE_MS = 25;
 
+//ms comment : What the page can do with a pattern that plays
 export interface Lecteur {
   /** La position en pas fractionnaires depuis le debut, lue sur l'horloge audio. */
+  //ms comment : Step that is heard
   position(): number;
+  //ms comment : Stops the sound
   arreter(): void;
   /** La sortie, pour l'enregistrer en meme temps que l'image. */
+  //ms comment : The sound, to record it with the image
   readonly sortie: MediaStreamAudioDestinationNode | null;
 }
 
+//ms comment : The channels of the mixer
 type Canal = 'kick' | 'caisse' | 'metal' | 'percu' | 'basse' | 'accords' | 'lead' | 'fx';
 
+//ms comment : Channel of each voice
 const CANAL: Record<Voix, Canal> = {
   kick: 'kick', snare: 'caisse', clap: 'caisse', rim: 'caisse', tom: 'caisse',
   hat: 'metal', openhat: 'metal', ride: 'metal', shaker: 'metal', cowbell: 'metal', metal: 'metal',
@@ -61,6 +70,7 @@ const CANAL: Record<Voix, Canal> = {
    basse restent secs : un grave reverbere devient une bouillie. Les
    instruments accordes sont egalises a -18 dB efficaces a la construction ;
    les frappes, a -1 dB de crete : d'ou des niveaux de canal differents. */
+//ms comment : Level and effects of each channel
 const DOSAGE: Record<Canal, { niveau: number; reverb: number; echo: number; pompe: boolean }> = {
   kick: { niveau: 0.9, reverb: 0.02, echo: 0, pompe: false },
   caisse: { niveau: 0.65, reverb: 0.35, echo: 0.08, pompe: false },
@@ -79,6 +89,7 @@ const DOSAGE: Record<Canal, { niveau: number; reverb: number; echo: number; pomp
    psytrance, l'accord de dub techno) a moins d'energie sur la mesure qu'une
    note tenue. Le but : un kick devant, la basse deux ou trois dB dessous,
    les accords six a huit dB dessous, comme dans un mix de club. */
+//ms comment : Level of each sound, measured
 const GAIN_SON: Record<string, number> = {
   'tr909-kick': 1.3, 'lm2-kick': 1.3, 'break-kick': 1.3, 'cr78-kick': 1.4, 'sp909-kick': 1.1,
   'kick-gabber': 0.6, 'kick-uptempo': 0.65, 'kick-hardstyle': 0.55, 'kick-dur': 0.85, 'kick-psy': 0.9, 'kick-caverne': 0.8,
@@ -94,29 +105,44 @@ for (const id of BASSES_MESUREES) GAIN_SON[`basse-${id}`] ??= 1;
 for (const k of KICKS_DURS) if (/^kick-[a-z]+$/.test(k) && !(k in GAIN_SON)) GAIN_SON[k] = 1.4;
 
 /* Les kicks si gros qu'ils avalent la caisse et les charleys. */
+//ms comment : Kicks so large that they cover the rest
 const KICKS_ENORMES: ReadonlySet<string> = new Set(['kick-gabber', 'kick-uptempo', 'kick-hardstyle']);
 
 /* Les fichiers communs : deux salles (reponses impulsionnelles stereo d'une
    reverberation zita), la montee de bruit blanc et l'impact du drop. */
+//ms comment : Small room
 const SALLE_COURTE = 'salle-courte';
+//ms comment : Large room
 const SALLE_LONGUE = 'salle-longue';
+//ms comment : Noise that rises
 const MONTEE = 'fx-montee';
+//ms comment : Hit after the rise
 const IMPACT = 'fx-impact';
 
+//ms comment : Everything needed to play
 interface Studio {
+  //ms comment : The sound engine of the browser
   readonly ac: BaseAudioContext;
+  //ms comment : The pattern
   readonly motif: Motif;
+  //ms comment : Channels of the mixer
   readonly canaux: Record<Canal, GainNode>;
+  //ms comment : What goes down on each kick
   readonly pompe: GainNode;
   /** La derniere hauteur jouee par piste, pour les glissandos de la 303. */
+  //ms comment : Last note of each line, for the slides
   readonly derniere: Map<number, number>;
   /** Les fichiers decodes, et ce que joue chaque piste. */
+  //ms comment : Sounds already read
   readonly banque: Map<string, AudioBuffer>;
+  //ms comment : What each line plays
   readonly sons: readonly (Son | null)[];
+  //ms comment : Family of the style
   readonly famille: string;
 }
 
 /** Ce que joue chaque piste du motif : un instrument accorde, une frappe, ou rien. */
+//ms comment : What each line of a pattern plays
 export function sonsDuMotif(motif: Motif, famille: string): (Son | null)[] {
   const kit = kitDuMotif(motif, famille);
   return motif.pistes.map((p, i) => {
@@ -129,6 +155,7 @@ export function sonsDuMotif(motif: Motif, famille: string): (Son | null)[] {
 
 /* Si une salle manque (reseau coupe), une reverberation de secours : du
    bruit stereo qui decroit. Ce n'est pas un son, c'est une piece. */
+//ms comment : A simple reverb when the real one cannot be read
 function salleDeSecours(ac: BaseAudioContext, secondes: number): AudioBuffer {
   const n = Math.round(ac.sampleRate * secondes);
   const b = ac.createBuffer(2, n, ac.sampleRate);
@@ -139,6 +166,7 @@ function salleDeSecours(ac: BaseAudioContext, secondes: number): AudioBuffer {
   return b;
 }
 
+//ms comment : Curve of a distortion
 function courbe(k: number): Float32Array<ArrayBuffer> {
   const n = 2048;
   const c = new Float32Array(new ArrayBuffer(n * 4));
@@ -153,15 +181,18 @@ function courbe(k: number): Float32Array<ArrayBuffer> {
    morceaux de reference, ses productions mettent de 30 a 50 % de leur
    energie sous 60 Hz et a peine 2 % entre 2 et 6 kHz. Charleys, caisses et
    melodies y descendent d'un cran. */
+//ms comment : Levels changed for some families
 const DOSAGE_DE_FAMILLE: Partial<Record<string, Partial<Record<Canal, number>>>> = {
   psy: { metal: 0.55, caisse: 0.45, lead: 0.7, accords: 0.8, percu: 0.8 },
 };
 
 /* Et, dans la meme famille, la ligne acide reste derriere la basse. */
+//ms comment : Voices made quieter for some families
 const VOIX_DE_FAMILLE: Partial<Record<string, Partial<Record<Voix, number>>>> = {
   psy: { acid: 0.6 },
 };
 
+//ms comment : Builds the mixer and its effects
 function monterStudio(ac: BaseAudioContext, motif: Motif, sortie: AudioNode, banque: Map<string, AudioBuffer>, sons: readonly (Son | null)[], famille = ''): Studio {
   const espace = motif.espace ?? 0.4;
   const grain = motif.grain ?? 0.2;
@@ -252,19 +283,28 @@ function monterStudio(ac: BaseAudioContext, motif: Motif, sortie: AudioNode, ban
 
 /* ── La lecture ──────────────────────────────────────────────────────── */
 
+//ms comment : Result of one reading
 interface Lecture {
+  //ms comment : Speed of reading, which sets the note
   readonly vitesse?: number;
   /** Une glissade de la 303 : la vitesse de depart, qui rejoint `vitesse`. */
+  //ms comment : Speed at the start of a slide
   readonly depuis?: number;
   /** La fin de la note : le son s'efface alors en `relache` secondes. */
+  //ms comment : End
   readonly fin?: number;
+  //ms comment : Time to fade, in seconds
   readonly relache?: number;
+  //ms comment : How far it is out of tune
   readonly desaccord?: number;
+  //ms comment : Place between left and right
   readonly panoramique?: number;
   /** Ou commencer dans le fichier, en secondes. */
+  //ms comment : Where to start in the file, in seconds
   readonly decalage?: number;
 }
 
+//ms comment : Plays a file
 function lireFichier(s: Studio, nom: string, sortie: AudioNode, t: number, niveau: number, l: Lecture = {}): boolean {
   const b = s.banque.get(nom);
   if (!b) return false;
@@ -303,30 +343,41 @@ function lireFichier(s: Studio, nom: string, sortie: AudioNode, t: number, nivea
 }
 
 /** La force d'un pas en gain : un pas fort a 1, un pas normal un peu en dessous. */
+//ms comment : Turns the strength of a step into a level
 const velocite = (force: number): number => 0.35 + 0.65 * force;
 
 /* Le niveau de depart de chaque voix accordee, a energie egale. Une nappe
    tenue s'entend plus qu'un pluck a la meme energie ; une sous-basse moins
    qu'une basse sur un petit haut-parleur. */
+//ms comment : Level of each voice
 const NIVEAU: Partial<Record<Voix, number>> = {
   sub: 1.15, bass: 1, reese: 0.95, logdrum: 1, acid: 0.8,
   pad: 0.7, strings: 0.75, organ: 0.8, chord: 0.85, stab: 0.95, piano: 0.9, rhodes: 0.95,
   pluck: 0.95, arp: 0.85, lead: 0.8, hoover: 0.75, vocal: 0.85,
 };
 
+//ms comment : One note to play
 interface Coup {
+  //ms comment : When, in seconds
   readonly t: number;
+  //ms comment : How strong
   readonly force: number;
   /** La duree de la note jusqu'a la frappe suivante de la piste, en s. */
+  //ms comment : Duration
   readonly duree: number;
   /** Les hauteurs MIDI : une note, ou l'accord. */
+  //ms comment : Its notes: one, or a chord
   readonly midi: readonly number[];
+  //ms comment : Number of the line
   readonly piste: number;
+  //ms comment : The line
   readonly p: Piste;
   /** Le pas precedent de la piste sonnait aussi : la 303 y glisse. */
+  //ms comment : True when it slides from the note before
   readonly lie: boolean;
 }
 
+//ms comment : Plays a note
 function jouerSon(s: Studio, c: Coup): void {
   const son = s.sons[c.piste];
   if (!son) return;
@@ -372,6 +423,7 @@ function jouerSon(s: Studio, c: Coup): void {
 /* ── La partition ────────────────────────────────────────────────────── */
 
 /** La hauteur de base de chaque registre, a partir de la tonique. */
+//ms comment : Lowest note of the bass, the chords and the lead
 function registres(motif: Motif): { grave: number; medium: number; aigu: number } {
   /* La basse entre la1 et sol#2 : assez grave pour un club, assez haute pour
      un haut-parleur de telephone. */
@@ -379,6 +431,7 @@ function registres(motif: Motif): { grave: number; medium: number; aigu: number 
   return { grave, medium: grave + 24, aigu: grave + 36 };
 }
 
+//ms comment : Notes of a line at a given step
 function hauteurs(motif: Motif, piste: Piste, pas: number, mesure: number): number[] {
   const gamme = motif.gamme ?? 'mineure';
   const r = registres(motif);
@@ -407,6 +460,7 @@ function hauteurs(motif: Motif, piste: Piste, pas: number, mesure: number): numb
 }
 
 /** La duree jusqu'a la frappe suivante de la piste, au plus quatre pas. */
+//ms comment : Time until the next note of the line, four steps at most
 function jusquALaSuivante(piste: Piste, pas: number, duree: number): number {
   const n = piste.pas.length;
   for (let k = 1; k <= 4; k += 1) if ((piste.pas[(pas + k) % n] ?? 0) > 0) return k * duree;
@@ -414,12 +468,14 @@ function jusquALaSuivante(piste: Piste, pas: number, duree: number): number {
 }
 
 /** Le nombre de pas d'une mesure : douze en 12/8, seize sinon. */
+//ms comment : Number of steps in a bar
 const pasDeMesure = (motif: Motif): number => (motif.pas === 12 ? 12 : 16);
 
 /** Tous les fichiers dont un motif a besoin, et rien de plus : pour chaque
     instrument accorde, seulement les zones que ses notes atteignent, sur
     toute la grille d'accords. Un style charge ainsi quelques centaines de
     kilo-octets, pas toute la bibliotheque. */
+//ms comment : Every sound file a pattern needs
 export function fichiersDuMotif(motif: Motif, famille: string, construire = true): string[] {
   const sons = sonsDuMotif(motif, famille);
   const noms = new Set<string>([(motif.espace ?? 0.4) > 0.5 ? SALLE_LONGUE : SALLE_COURTE]);
@@ -455,6 +511,7 @@ export function fichiersDuMotif(motif: Motif, famille: string, construire = true
 }
 
 /** Programme tout ce qui sonne au pas global `p`, a l'instant `t`. */
+//ms comment : Prepares everything that is heard at a step
 function programmerLePas(s: Studio, motif: Motif, cycles: readonly Cycle[] | null, p: number, t: number): void {
   const n = motif.pas;
   const duree = dureeDuPas(motif);
@@ -510,6 +567,7 @@ function programmerLePas(s: Studio, motif: Motif, cycles: readonly Cycle[] | nul
 /** Joue le motif. Avec `construire`, il suit la forme d'un morceau (entrees,
     montee, silence, drop) puis tourne sur le drop ; sans, il boucle tel
     quel. `enregistrer` ajoute une sortie lisible par MediaRecorder. */
+//ms comment : Plays a pattern
 export async function jouer(motif: Motif, options: { famille: string; enregistrer?: boolean; construire?: boolean }): Promise<Lecteur> {
   /* Le contexte nait et reprend dans le geste du visiteur, avant toute
      attente : Safari refuse de faire sonner un contexte cree apres. */
@@ -529,6 +587,7 @@ export async function jouer(motif: Motif, options: { famille: string; enregistre
   const duree = dureeDuPas(motif);
   const debut = ac.currentTime + 0.1;
   let prochain = 0;
+  //ms comment : Prepares the next steps
   const programmer = (): void => {
     while (debut + prochain * duree < ac.currentTime + AVANCE) {
       programmerLePas(s, motif, cycles, prochain, debut + prochain * duree);
@@ -549,6 +608,7 @@ export async function jouer(motif: Motif, options: { famille: string; enregistre
 }
 
 /** Le meme morceau rendu hors ligne, pour mesurer ce qui sort. */
+//ms comment : Plays a pattern into a file, to measure it
 export async function rendre(motif: Motif, secondes: number, famille: string, construire = true): Promise<AudioBuffer> {
   const ac = new OfflineAudioContext(2, Math.round(44100 * secondes), 44100);
   const banque = await charger(ac, fichiersDuMotif(motif, famille, construire));

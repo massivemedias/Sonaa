@@ -5,6 +5,7 @@ import CORPUS from '../data/corpus.json';
 import { defautsDuMotif, type Motif } from './rythmes.ts';
 import { TEINTES } from '../atlas/rythme/dessin.ts';
 
+//ms comment : Every pattern, to check them
 const motifs = RYTHMES as unknown as Record<string, Motif>;
 
 describe('les motifs rythmiques', () => {

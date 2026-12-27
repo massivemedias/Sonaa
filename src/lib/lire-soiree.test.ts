@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { adresseFacebook, jourEtHeure, lireLaPage, lireLeLienSeul, phraseFacebook, sourceDuLien } from './lire-soiree.ts';
 
+//ms comment : A Facebook page for the tests
 const FACEBOOK = `<html><head>
 <meta property="og:title" content="KIMONO CLUB - &quot;HOUSE IN THE SKY&quot;" />
 <meta property="og:description" content="Event in Montreal by Robin Des Bois and Kimono Club on Friday, October 2 2026" />
@@ -11,6 +12,7 @@ const FACEBOOK = `<html><head>
 <meta property="og:image" content="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1040142175666932" />
 </head></html>`;
 
+//ms comment : An Eventbrite page for the tests
 const EVENTBRITE = `<html><head>
 <meta property="og:title" content="Titre de partage" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SocialEvent","name":"WEBZ- Syncopath Collective Launch Party",

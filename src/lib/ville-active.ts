@@ -36,45 +36,69 @@
  * par une table de cas plutot qu'en cliquant.
  */
 
+//ms comment : One city
 export interface Ville {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Short name used in the web address
   readonly slug: string;
+  //ms comment : Name
   readonly name: string;
+  //ms comment : Name without accents
   readonly name_ascii: string;
+  //ms comment : Province or state
   readonly admin_region: string | null;
+  //ms comment : Country code
   readonly country_code: string;
+  //ms comment : Time zone
   readonly timezone: string;
+  //ms comment : Number of inhabitants
   readonly population: number | null;
+  //ms comment : Number of the city on Resident Advisor
   readonly ra_area_id: number | null;
   /* Le centre de la ville, pour la carte. Facultatif : les villes ecrites
      dans les tests n'en ont pas besoin. */
+  //ms comment : Latitude
   readonly latitude?: number | null;
+  //ms comment : Longitude
   readonly longitude?: number | null;
 }
 
 /** D'ou vient la ville affichee. La page le dit a l'ecran quand c'est une
     deduction : personne ne doit croire a un choix qu'il n'a pas fait. */
+//ms comment : How the city was chosen
 export type Provenance = 'lien' | 'session' | 'profil' | 'deduite' | 'aucune';
 
+//ms comment : The city shown
 export interface VilleActive {
+  //ms comment : City
   readonly ville: Ville | null;
+  //ms comment : How it was chosen
   readonly provenance: Provenance;
 }
 
+//ms comment : Everything that can say which city to show
 export interface Entrees {
   /** Le slug lu dans `?city=`, tel quel, meme s'il ne correspond a rien. */
+  //ms comment : City asked in the address
   readonly slugDuLien?: string | null | undefined;
   /** Le slug garde en local par un choix precedent. */
+  //ms comment : City chosen before in this browser
   readonly slugDeSession?: string | null | undefined;
   /** L'identifiant de la ville d'attache du profil, si quelqu'un est connecte. */
+  //ms comment : City of the profile
   readonly villeDuProfil?: string | null | undefined;
   /** La ville deduite de la connexion, deja resolue. */
+  //ms comment : City guessed from the connection
   readonly villeDeduite?: Ville | null | undefined;
   /** Les villes connues, pour resoudre les slugs et les identifiants. */
+  //ms comment : Every known city
   readonly connues: readonly Ville[];
 }
 
+//ms comment : Chooses the city to show
 export function resoudreVille(e: Entrees): VilleActive {
+  //ms comment : Finds a city by its name in the address
   const parSlug = (s: string | null | undefined): Ville | null =>
     s ? (e.connues.find((v) => v.slug === s) ?? null) : null;
 
@@ -112,13 +136,16 @@ export function resoudreVille(e: Entrees): VilleActive {
    decroissante, ce qui met Paris en France devant Paris en Ontario sans
    avoir a le dire. */
 
+//ms comment : Text without accents nor capital letters
 const sansAccents = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Nombre minimal de caracteres avant de chercher. En dessous, toutes les
     villes correspondent et la liste ne renseigne pas. */
+//ms comment : Number of letters needed to search
 export const CARACTERES_MIN = 2;
 
+//ms comment : Finds the cities whose name holds the text typed
 export function chercherVilles(terme: string, connues: readonly Ville[], max = 20): Ville[] {
   const t = sansAccents(terme.trim());
   if (t.length < CARACTERES_MIN) return [];
@@ -144,6 +171,7 @@ export function chercherVilles(terme: string, connues: readonly Ville[], max = 2
 
 /** Ce qu'on montre a droite du nom pour lever l'ambiguite : Paris, Ontario
     contre Paris, Ile-de-France. */
+//ms comment : Region and country, to tell two cities apart
 export function situer(v: Ville): string {
   return v.admin_region ? `${v.admin_region}, ${v.country_code}` : v.country_code;
 }

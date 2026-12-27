@@ -12,17 +12,22 @@
 
 import { t } from '../langue/langue.ts';
 
+//ms comment : One link of a submenu
 export interface SousLien {
+  //ms comment : Link address
   readonly href: string;
+  //ms comment : Name shown
   readonly label: string;
 }
 
 /** Dans l'ordre du corpus : leur rang est leur adresse. */
+//ms comment : The families, in the order of the corpus
 export const FAMILLES_DU_MENU: readonly string[] = [
   'Disco', 'House', 'Techno', 'Minimal', 'Trance', 'Psy', 'Industrial',
   'Roots', 'Breaks', 'Bass', 'Electro', 'Hardcore', 'Ambient', 'Downtempo',
 ];
 
+//ms comment : The links of each submenu
 export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
   /* Les chapitres de sa page : l'adresse y descend (StudioPage.tsx). */
   studio: [

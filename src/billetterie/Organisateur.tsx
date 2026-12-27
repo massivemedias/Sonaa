@@ -60,20 +60,26 @@ import { EVENEMENT_CONNEXION } from '../lib/porte-ecoute.ts';
 import { useSession } from '../lib/useSession.ts';
 import { argent, dateLongue, heure, svgDuQR } from './commun.tsx';
 
+//ms comment : Address of the site
 const SITE = 'https://sonaa.ca';
 
 /** Une date ISO en valeur d'un champ datetime-local, a l'heure du
     navigateur, et l'inverse. */
+//ms comment : Turns a date into the text of a date field
 const versChamp = (iso: string | null | undefined): string => {
   if (!iso) return '';
   const d = new Date(iso);
   if (!Number.isFinite(d.getTime())) return '';
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
+//ms comment : Turns the text of a date field into a date
 const depuisChamp = (v: string): string => (v ? new Date(v).toISOString() : '');
+//ms comment : Turns a price typed into cents
 const cents = (v: string): number => Math.round(Number(v.replace(',', '.')) * 100) || 0;
+//ms comment : Reads an error as a sentence
 const erreurLue = (x: unknown): string => (x instanceof ErreurBillets ? (t.bil.erreurs[x.code] ?? t.bil.erreurAutre) : t.bil.erreurAutre);
 
+//ms comment : Saves a file on the computer
 function telecharger(nom: string, contenu: string, type: string): void {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([contenu], { type }));
@@ -82,7 +88,9 @@ function telecharger(nom: string, contenu: string, type: string): void {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
+//ms comment : A button that copies a text
 function Copier({ texte }: { texte: string }) {
+  //ms comment : True just after the copy
   const [fait, setFait] = useState(false);
   return (
     <button
@@ -100,14 +108,22 @@ function Copier({ texte }: { texte: string }) {
   );
 }
 
+//ms comment : The identity of the organizer
 function Profil({ etat, recharger }: { etat: EtatOrganisateur; recharger: () => void }) {
   const o = etat.organisateur;
+  //ms comment : Name typed
   const [nom, setNom] = useState(o?.nom ?? '');
+  //ms comment : Email typed
   const [courriel, setCourriel] = useState(o?.courriel ?? '');
+  //ms comment : Federal tax number typed
   const [tps, setTps] = useState(o?.tps ?? '');
+  //ms comment : Quebec tax number typed
   const [tvq, setTvq] = useState(o?.tvq ?? '');
+  //ms comment : True to receive an email for each sale
   const [notifier, setNotifier] = useState(o?.notifier ?? false);
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     try {
@@ -153,15 +169,19 @@ function Profil({ etat, recharger }: { etat: EtatOrganisateur; recharger: () => 
   );
 }
 
+//ms comment : The link with Stripe, which receives the money
 function Stripe({ etat }: { etat: EtatOrganisateur }) {
   const o = etat.organisateur;
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Error shown to the visitor, empty if none
   const [erreur, setErreur] = useState('');
   if (!o) return null;
   const exemple = `${argent(2500)} → ${argent(commission(2500))}`;
   /* L'issue d'un branchement OAuth, rendue par la passerelle dans l'adresse. */
   const issue = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('stripe');
   const motIssue = issue === 'refuse' ? t.bil.orgStripeRefuse : issue === 'deja' ? t.bil.orgStripeDeja : issue === 'erreur' ? t.bil.orgStripeErreur : '';
+  //ms comment : Goes to Stripe to create or link the account
   const brancher = async (existant: boolean): Promise<void> => {
     setEnvoi(true);
     try {
@@ -202,63 +222,105 @@ function Stripe({ etat }: { etat: EtatOrganisateur }) {
 
 /* ═══ LE FORMULAIRE D'UNE SOIREE ═══ */
 
+//ms comment : A kind of ticket in the form
 interface TypeForm {
+  //ms comment : Key of the line in the form
   k: string;
+  //ms comment : Unique identifier
   id: string | null;
+  //ms comment : Name
   nom: string;
+  //ms comment : Description text
   description: string;
+  //ms comment : Style (identifier or full entry)
   genre: GenreType;
+  //ms comment : Price
   prix: string;
+  //ms comment : True when the buyer chooses the price
   prix_libre: boolean;
+  //ms comment : Quantity
   quantite: string;
+  //ms comment : Number of places
   places: string;
+  //ms comment : Smallest value
   min: string;
+  //ms comment : Largest value
   max: string;
+  //ms comment : When the sale starts
   debut_vente: string;
+  //ms comment : When the sale ends
   fin_vente: string;
+  //ms comment : True to hide it without a promo code
   cache: boolean;
   /** La cle locale du palier precedent. */
+  //ms comment : Kind that must be sold out before this one opens
   apres: string;
+  //ms comment : Tickets sold
   vendus: number;
 }
 
+//ms comment : A question in the form
 interface QuestionForm {
+  //ms comment : Key of the line in the form
   k: string;
+  //ms comment : Label shown on screen
   libelle: string;
+  //ms comment : Style (identifier or full entry)
   genre: QuestionSaisie['genre'];
   /** Les choix, separes par des virgules. */
+  //ms comment : Choices offered
   choix: string;
+  //ms comment : True when an answer is needed
   obligatoire: boolean;
 }
 
+//ms comment : A tracking link in the form
 interface LienForm {
+  //ms comment : Key of the line in the form
   k: string;
+  //ms comment : Code
   code: string;
+  //ms comment : Name
   nom: string;
+  //ms comment : Number of views
   vues: number;
 }
 
 /** Le code d'un lien de suivi, tire de son nom. */
+//ms comment : Makes the code of a link from its name
 const codeDuNom = (nom: string): string =>
   normaliser(nom)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 30);
 
+//ms comment : A promo code in the form
 interface CodeForm {
+  //ms comment : Key of the line in the form
   k: string;
+  //ms comment : Code
   code: string;
+  //ms comment : Style (identifier or full entry)
   genre: 'pc' | 'fixe' | 'acces';
+  //ms comment : Value
   valeur: string;
+  //ms comment : Largest value
   max: string;
+  //ms comment : End
   fin: string;
+  //ms comment : Ticket types
   types: string[];
+  //ms comment : True when the code unlocks a hidden ticket
   debloque: boolean;
+  //ms comment : How many times it was used
   utilises: number;
 }
 
+//ms comment : Counter of the keys
 let compteurCles = 0;
+//ms comment : Gives a new key
 const nouvelleCleLocale = (): string => `n${++compteurCles}`;
+//ms comment : An empty kind of ticket
 const typeVide = (): TypeForm => ({
   k: nouvelleCleLocale(),
   id: null,
@@ -277,34 +339,60 @@ const typeVide = (): TypeForm => ({
   apres: '',
   vendus: 0,
 });
+//ms comment : An empty question
 const questionVide = (): QuestionForm => ({ k: nouvelleCleLocale(), libelle: '', genre: 'texte', choix: '', obligatoire: false });
+//ms comment : An empty link
 const lienVide = (): LienForm => ({ k: nouvelleCleLocale(), code: '', nom: '', vues: 0 });
+//ms comment : An empty promo code
 const codeVide = (): CodeForm => ({ k: nouvelleCleLocale(), code: '', genre: 'pc', valeur: '', max: '', fin: '', types: [], debloque: false, utilises: 0 });
 
+//ms comment : The form of an event
 function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>; fermer: (enregistre: boolean) => void }) {
+  //ms comment : Title typed
   const [titre, setTitre] = useState(depart.titre ?? '');
+  //ms comment : City chosen
   const [ville, setVille] = useState(depart.ville ?? 'montreal');
+  //ms comment : Venue typed
   const [lieu, setLieu] = useState(depart.lieu ?? '');
+  //ms comment : Address typed
   const [adresse, setAdresse] = useState(depart.adresse ?? '');
+  //ms comment : Start typed
   const [debut, setDebut] = useState(versChamp(depart.debut));
+  //ms comment : Description typed
   const [description, setDescription] = useState(depart.description ?? '');
+  //ms comment : Event of the calendar linked to it
   const [soiree, setSoiree] = useState(depart.soiree_id ?? '');
+  //ms comment : Draft, online or closed
   const [statut, setStatut] = useState<StatutEvenement>(depart.statut ?? 'brouillon');
+  //ms comment : Number of places
   const [capacite, setCapacite] = useState(depart.capacite ? String(depart.capacite) : '');
+  //ms comment : True to open a waiting list
   const [attente, setAttente] = useState(depart.liste_attente ?? true);
+  //ms comment : True to sell at the door
   const [ventePorte, setVentePorte] = useState(depart.vente_porte ?? false);
+  //ms comment : True to send a reminder
   const [rappel, setRappel] = useState(depart.rappel ?? true);
+  //ms comment : True when the buyer pays the fees
   const [fraisAcheteur, setFraisAcheteur] = useState(depart.frais_acheteur ?? false);
+  //ms comment : Places kept aside
   const [retenues, setRetenues] = useState(depart.retenues ? String(depart.retenues) : '');
+  //ms comment : Date when it goes online by itself
   const [publierLe, setPublierLe] = useState(versChamp(depart.publier_le));
+  //ms comment : True to ask a name for each ticket
   const [nomsParBillet, setNomsParBillet] = useState(depart.noms_par_billet ?? false);
+  //ms comment : Conditions of the event
   const [conditions, setConditions] = useState(depart.conditions ?? '');
+  //ms comment : True to offer the newsletter
   const [infolettre, setInfolettre] = useState(depart.infolettre ?? false);
+  //ms comment : Message sent after the purchase
   const [messageAchat, setMessageAchat] = useState(depart.message_achat ?? '');
+  //ms comment : Questions asked to the buyer
   const [questions, setQuestions] = useState<QuestionForm[]>(
     () => depart.questions?.map((q) => ({ k: nouvelleCleLocale(), libelle: q.libelle, genre: q.genre, choix: q.choix.join(', '), obligatoire: q.obligatoire })) ?? []
   );
+  //ms comment : Tracking links
   const [liens, setLiens] = useState<LienForm[]>(() => depart.liens?.map((l) => ({ k: nouvelleCleLocale(), code: l.code, nom: l.nom, vues: l.vues })) ?? []);
+  //ms comment : Kinds of tickets
   const [types, setTypes] = useState<TypeForm[]>(() => {
     const actifs = depart.types?.filter((x) => x.actif) ?? [];
     if (actifs.length === 0) return [typeVide()];
@@ -327,6 +415,7 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
       vendus: x.vendus,
     }));
   });
+  //ms comment : Promo codes
   const [codes, setCodes] = useState<CodeForm[]>(
     () =>
       depart.codes?.map((c) => ({
@@ -341,14 +430,20 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
         utilises: c.utilises,
       })) ?? []
   );
+  //ms comment : Error shown to the visitor, empty if none
   const [erreur, setErreur] = useState('');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
 
+  //ms comment : Changes a kind of ticket
   const majType = <K extends keyof TypeForm>(i: number, champ: K, v: TypeForm[K]): void => setTypes((l) => l.map((x, j) => (j === i ? { ...x, [champ]: v } : x)));
+  //ms comment : Changes a promo code
   const majCode = <K extends keyof CodeForm>(i: number, champ: K, v: CodeForm[K]): void => setCodes((l) => l.map((x, j) => (j === i ? { ...x, [champ]: v } : x)));
+  //ms comment : Changes a question
   const majQuestion = <K extends keyof QuestionForm>(i: number, champ: K, v: QuestionForm[K]): void =>
     setQuestions((l) => l.map((x, j) => (j === i ? { ...x, [champ]: v } : x)));
   /* Le code suit le nom tant qu'on ne l'a pas change a la main. */
+  //ms comment : Changes a link
   const majLien = (i: number, champ: 'code' | 'nom', v: string): void =>
     setLiens((l) =>
       l.map((x, j) => {
@@ -357,8 +452,10 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
         return { ...x, nom: v, code: x.vues === 0 && (x.code === '' || x.code === codeDuNom(x.nom)) ? codeDuNom(v) : x.code };
       })
     );
+  //ms comment : Place of a kind of ticket in the list
   const rang = (k: string): number => types.findIndex((y) => y.k === k);
 
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     const corps = {
@@ -802,7 +899,9 @@ function Formulaire({ depart, fermer }: { depart: Partial<EvenementOrganisateur>
 /* ═══ LES PANNEAUX D'UNE SOIREE ═══ */
 
 /** Un panneau qui ne charge ses donnees qu'a l'ouverture. */
+//ms comment : A panel that reads its data only when opened
 function Panneau({ titre, children }: { titre: string; children: (ouvert: boolean) => ReactNode }) {
+  //ms comment : Whether it is open
   const [ouvert, setOuvert] = useState(false);
   return (
     <details className="bil-panneau" onToggle={(e) => setOuvert((e.target as HTMLDetailsElement).open)}>
@@ -812,18 +911,27 @@ function Panneau({ titre, children }: { titre: string; children: (ouvert: boolea
   );
 }
 
+//ms comment : The orders
 function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  //ms comment : The orders, null while they load
   const [liste, setListe] = useState<CommandeOrganisateur[] | null | 'echec'>(null);
+  //ms comment : Words typed in the search
   const [q, setQ] = useState('');
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : Order being changed
   const [edition, setEdition] = useState<{ id: string; nom: string; courriel: string; note: string } | null>(null);
+  //ms comment : Order whose removal waits for a yes
   const [confirmer, setConfirmer] = useState<string | null>(null);
 
+  //ms comment : Reads the data
   const charger = useCallback(() => {
     lireCommandes(ev.id).then(setListe, () => setListe('echec'));
   }, [ev.id]);
+  //ms comment : Loads the data when the page opens
   useEffect(charger, [charger]);
 
+  //ms comment : Orders found by the search
   const trouvees = useMemo(() => {
     if (!Array.isArray(liste)) return [];
     const mots = normaliser(q).split(' ').filter(Boolean);
@@ -834,6 +942,7 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
     });
   }, [liste, q]);
 
+  //ms comment : Does something, then reads the list again
   const agir = async (f: () => Promise<unknown>, ok: string): Promise<void> => {
     setMsg('');
     try {
@@ -979,12 +1088,19 @@ function Commandes({ ev, recharger }: { ev: EvenementOrganisateur; recharger: ()
   );
 }
 
+//ms comment : The guests
 function Invites({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  //ms comment : Text typed in the form
   const [texte, setTexte] = useState('');
+  //ms comment : True to send the tickets by email
   const [envoyer, setEnvoyer] = useState(true);
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Guests read in the text
   const lus = useMemo(() => lireInvites(texte), [texte]);
+  //ms comment : Adds the guests
   const ajouter = async (): Promise<void> => {
     if (lus.length === 0 || envoi) return;
     setEnvoi(true);
@@ -1019,12 +1135,17 @@ function Invites({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () =
   );
 }
 
+//ms comment : The waiting list
 function Attente({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  //ms comment : People waiting, null while they load
   const [liste, setListe] = useState<{ nom: string; courriel: string; cree: string; prevenu: string | null; motif: 'complet' | 'ouverture' }[] | null>(null);
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : Reads the data
   const charger = useCallback(() => {
     listeAttente(ev.id).then(setListe, () => setListe([]));
   }, [ev.id]);
+  //ms comment : Loads the data when the page opens
   useEffect(charger, [charger]);
   if (liste === null) return <p className="bil-note">{t.chargement}</p>;
   return (
@@ -1068,12 +1189,19 @@ function Attente({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () =
   );
 }
 
+//ms comment : A message to the buyers
 function Message({ ev }: { ev: EvenementOrganisateur }) {
+  //ms comment : Subject typed
   const [sujet, setSujet] = useState('');
+  //ms comment : Text typed in the form
   const [texte, setTexte] = useState('');
+  //ms comment : Kind of ticket that receives it, empty for all
   const [type, setType] = useState('');
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (envoi) return;
@@ -1120,8 +1248,11 @@ function Message({ ev }: { ev: EvenementOrganisateur }) {
   );
 }
 
+//ms comment : The numbers of the event
 function RapportVue({ ev }: { ev: EvenementOrganisateur }) {
+  //ms comment : The numbers, null while they load
   const [r, setR] = useState<Rapport | null | 'echec'>(null);
+  //ms comment : Reads the numbers
   useEffect(() => {
     lireRapport(ev.id).then(setR, () => setR('echec'));
   }, [ev.id]);
@@ -1247,16 +1378,26 @@ function RapportVue({ ev }: { ev: EvenementOrganisateur }) {
   );
 }
 
+//ms comment : A sale written by hand
 function Manuelle({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
   const types = ev.types.filter((x) => x.actif && x.genre !== 'don');
+  //ms comment : Kind of ticket
   const [type, setType] = useState(types[0]?.id ?? '');
+  //ms comment : Number of tickets
   const [quantite, setQuantite] = useState(1);
+  //ms comment : Name typed in the form
   const [nom, setNom] = useState('');
+  //ms comment : Email typed in the form
   const [courriel, setCourriel] = useState('');
+  //ms comment : Amount received
   const [montant, setMontant] = useState('');
+  //ms comment : True to send the tickets by email
   const [envoyer, setEnvoyer] = useState(true);
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Adds the sale
   const ajouter = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (envoi || !type) return;
@@ -1324,12 +1465,17 @@ function Manuelle({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () 
   );
 }
 
+//ms comment : Purchases that were started and not finished
 function Paniers({ ev }: { ev: EvenementOrganisateur }) {
+  //ms comment : Those purchases, null while they load
   const [liste, setListe] = useState<Panier[] | null | 'echec'>(null);
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : Reads the data
   const charger = useCallback(() => {
     lirePaniers(ev.id).then(setListe, () => setListe('echec'));
   }, [ev.id]);
+  //ms comment : Loads the data when the page opens
   useEffect(charger, [charger]);
   if (liste === null) return <p className="bil-note">{t.chargement}</p>;
   if (liste === 'echec') return <p className="bil-note">{t.bil.chargementEchoue}</p>;
@@ -1377,10 +1523,15 @@ function Paniers({ ev }: { ev: EvenementOrganisateur }) {
   );
 }
 
+//ms comment : Moves the event to another date
 function Reporter({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  //ms comment : New date typed
   const [debut, setDebut] = useState('');
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Changes the date and warns the buyers
   const lancer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (envoi || !debut) return;
@@ -1415,10 +1566,13 @@ function Reporter({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () 
 /** La meme soiree a une autre date : memes billets, memes codes, memes
     liens, en brouillon. Les dates de vente et la fin des codes suivent le
     meme ecart que la soiree. */
+//ms comment : The same event on another date, as a draft
 function corpsDeLaDate(ev: EvenementOrganisateur, debut: string): unknown {
   const ecart = Date.parse(debut) - Date.parse(ev.debut);
+  //ms comment : Moves a date by the same time
   const decaler = (iso: string | null): string | null => (iso ? new Date(Date.parse(iso) + ecart).toISOString() : null);
   const actifs = ev.types.filter((x) => x.actif);
+  //ms comment : Place of a kind of ticket in the list
   const rang = (id: string | null): number => (id ? actifs.findIndex((y) => y.id === id) : -1);
   return {
     id: null,
@@ -1472,13 +1626,20 @@ function corpsDeLaDate(ev: EvenementOrganisateur, debut: string): unknown {
   };
 }
 
+//ms comment : Days between two dates of a series
 const FREQUENCES = ['1', '7', '14', '28'] as const;
 
+//ms comment : Makes the same event on several dates
 function Serie({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  //ms comment : Number of dates
   const [combien, setCombien] = useState(3);
+  //ms comment : Days between two dates
   const [jours, setJours] = useState<(typeof FREQUENCES)[number]>('7');
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Creates the drafts
   const creer = async (): Promise<void> => {
     if (envoi) return;
     setEnvoi(true);
@@ -1532,11 +1693,15 @@ function Serie({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => 
   );
 }
 
+//ms comment : Cancels the event and pays everyone back
 function Annuler({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () => void }) {
+  //ms comment : Where the cancelling is
   const [etape, setEtape] = useState<'repos' | 'confirmer' | 'envoi'>('repos');
+  //ms comment : Message shown under the form
   const [msg, setMsg] = useState('');
   /* La passerelle rembourse cinquante commandes par appel ; on rappelle
      tant qu'il en reste. */
+  //ms comment : Asks again until everyone is paid back
   const lancer = async (): Promise<void> => {
     setEtape('envoi');
     let total = 0;
@@ -1581,6 +1746,7 @@ function Annuler({ ev, recharger }: { ev: EvenementOrganisateur; recharger: () =
   );
 }
 
+//ms comment : One event of the organizer
 function Soiree({ ev, modifier, dupliquer, recharger }: { ev: EvenementOrganisateur; modifier: () => void; dupliquer: () => void; recharger: () => void }) {
   const vente = lienDeVente(ev.id, SITE);
   const porte = `${SITE}/#/porte/${ev.id}/${ev.cle_scan}`;
@@ -1669,6 +1835,7 @@ function Soiree({ ev, modifier, dupliquer, recharger }: { ev: EvenementOrganisat
   );
 }
 
+//ms comment : Event asked by the address, to fill the form
 function departDeLAdresse(): Partial<EvenementOrganisateur> | null {
   const q = new URLSearchParams(window.location.hash.split('?')[1] ?? '');
   if (!q.get('soiree') && !q.get('titre')) return null;
@@ -1683,6 +1850,7 @@ function departDeLAdresse(): Partial<EvenementOrganisateur> | null {
 
 /** Une copie de la soiree, sans identifiants ni ventes : memes billets,
     memes codes, a redater. */
+//ms comment : A copy of an event, without its sales
 function copie(ev: EvenementOrganisateur): Partial<EvenementOrganisateur> {
   return {
     titre: ev.titre,
@@ -1708,21 +1876,28 @@ function copie(ev: EvenementOrganisateur): Partial<EvenementOrganisateur> {
   };
 }
 
+//ms comment : The page of the organizer
 export function Organisateur() {
   const { session, chargement } = useSession();
+  //ms comment : What the server knows, null while it loads
   const [etat, setEtat] = useState<EtatOrganisateur | null | 'echec'>(null);
+  //ms comment : Event in the form, null when it is closed
   const [edition, setEdition] = useState<Partial<EvenementOrganisateur> | null>(departDeLAdresse);
+  //ms comment : Number changed to empty the form
   const [cleEdition, setCleEdition] = useState(0);
 
+  //ms comment : Reads the data again
   const recharger = useCallback(() => {
     etatOrganisateur().then(setEtat, () => setEtat('echec'));
   }, []);
 
+  //ms comment : Sets the title and reads everything
   useEffect(() => {
     document.title = `${t.bil.orgTitre} · SONAA`;
     if (session) recharger();
   }, [session, recharger]);
 
+  //ms comment : Opens the form
   const editer = (d: Partial<EvenementOrganisateur>): void => {
     setEdition(d);
     setCleEdition((k) => k + 1);

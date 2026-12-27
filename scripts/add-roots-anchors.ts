@@ -13,18 +13,27 @@
 
 import { transaction } from './lib/corpus-store.ts';
 
+//ms comment : A parent link of a style
 interface Parent {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : How sure the parent link is
   confidence: string;
 }
+//ms comment : One style, as written in the corpus
 interface GenreEntry {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Parent styles
   parents: Parent[];
   [k: string]: unknown;
 }
 
+//ms comment : The ancestor styles to add
 const ANCHORS: GenreEntry[] = [
   {
     id: 'hiphop',
@@ -97,6 +106,7 @@ const ANCHORS: GenreEntry[] = [
 ];
 
 /** Genres qui reçoivent le nouvel ancêtre en parent supplémentaire. */
+//ms comment : For each new ancestor, the styles that receive it as one more parent
 const GRAFTS: Record<string, string[]> = {
   hiphop: [
     'breakbeathardcore',
@@ -111,7 +121,9 @@ const GRAFTS: Record<string, string[]> = {
   reggae: ['dub', 'jungle', 'dubstep', 'raggacore', 'ukfunky']
 };
 
+//ms comment : How many were added
 let added = 0;
+//ms comment : How many links were added
 let grafted = 0;
 transaction((corpus) => {
   const c = corpus as unknown as { genres: GenreEntry[] };

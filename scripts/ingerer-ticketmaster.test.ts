@@ -4,9 +4,12 @@
 import { describe, expect, it } from 'vitest';
 import { afficheDe, ficheDe, prixDe, raisonDeGarder, type Evenement } from './ingerer-ticketmaster.ts';
 
+//ms comment : An electronic event for the tests
 const electronique = { genre: { name: 'Dance/Electronic' }, subGenre: { name: 'Amapiano' } };
+//ms comment : A rock event for the tests
 const rock = { genre: { name: 'Rock' }, subGenre: { name: 'Pop' } };
 
+//ms comment : Makes an event for the tests
 const fiche = (extra: Partial<Evenement>): Evenement => ({
   id: '1Ad7Z_aGkM24GhX',
   name: 'Channel Tres - The Enigma Tour',

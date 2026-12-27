@@ -7,6 +7,7 @@
 
 import type { FamilleStudio, SlugPlugin } from './plugins.ts';
 
+//ms comment : Identifiers of the guides
 export type GuideStudioId =
   | 'daw-gratuit'
   | 'logiciel-electro'
@@ -21,18 +22,28 @@ export type GuideStudioId =
   | 'daw-mac'
   | 'daw-windows';
 
+//ms comment : Background of a poster
 export type FondAffiche = 'nuit' | 'sapin' | 'creme';
 
+//ms comment : A guide
 export interface GuideStudioDef {
+  //ms comment : Unique identifier
   readonly id: GuideStudioId;
+  //ms comment : Its name in the French address
   readonly slugFr: string;
+  //ms comment : Its name in the English address
   readonly slugEn: string;
+  //ms comment : Family of the style
   readonly famille: FamilleStudio;
+  //ms comment : Plugins it talks about
   readonly plugins: readonly SlugPlugin[];
+  //ms comment : Background of its poster
   readonly fond?: FondAffiche;
+  //ms comment : Music styles
   readonly styles: readonly (readonly [string, string])[];
 }
 
+//ms comment : Every guide
 export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
   {
     id: 'daw-gratuit',
@@ -193,6 +204,7 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
 ];
 
 /* LISTES LEGERES pour chemins.ts (sans charger captures.json). */
+//ms comment : Every family
 const FAMILLES_IDS: readonly FamilleStudio[] = [
   'synthes',
   'batteries',
@@ -203,6 +215,7 @@ const FAMILLES_IDS: readonly FamilleStudio[] = [
   'outils',
 ];
 
+//ms comment : Family of each plugin
 const PLUGIN_FAMILLE: Record<SlugPlugin, FamilleStudio> = {
   limbo: 'synthes',
   wave: 'synthes',
@@ -252,23 +265,30 @@ const PLUGIN_FAMILLE: Record<SlugPlugin, FamilleStudio> = {
   'patch-fx': 'outils',
 };
 
+//ms comment : Finds a guide by its identifier
 export const guideParId = (id: string): GuideStudioDef | undefined =>
   GUIDES_STUDIO.find((g) => g.id === id);
 
+//ms comment : Finds a guide by its name in the address
 export const guideParSlug = (s: string): GuideStudioDef | undefined =>
   GUIDES_STUDIO.find((g) => g.slugFr === s || g.slugEn === s);
 
+//ms comment : Address of a guide
 export const cheminDuGuide = (guide: GuideStudioDef, langue: 'fr' | 'en'): string =>
   langue === 'en' ? `/en/studio/${guide.slugEn}/` : `/studio/${guide.slugFr}/`;
 
+//ms comment : Whether a text is a family
 export const familleEstValide = (s: string): s is FamilleStudio =>
   (FAMILLES_IDS as readonly string[]).includes(s);
 
+//ms comment : Whether a text is a plugin
 export const pluginEstValide = (s: string): s is SlugPlugin =>
   Object.prototype.hasOwnProperty.call(PLUGIN_FAMILLE, s);
 
+//ms comment : Family of a plugin
 export const familleDuPlugin = (s: SlugPlugin): FamilleStudio => PLUGIN_FAMILLE[s];
 
+//ms comment : Guides about a plugin
 export const guidesPourPlugin = (s: SlugPlugin): readonly GuideStudioDef[] => {
   const f = PLUGIN_FAMILLE[s];
   const directs = GUIDES_STUDIO.filter((g) => g.plugins.includes(s));
@@ -277,6 +297,7 @@ export const guidesPourPlugin = (s: SlugPlugin): readonly GuideStudioDef[] => {
   return [...directs, ...famille, ...GUIDES_STUDIO.filter((g) => !directs.includes(g) && !famille.includes(g))].slice(0, 3);
 };
 
+//ms comment : Guide that fits a family of styles
 export const guidePourFamilleStyle = (familleStyle: string): GuideStudioId => {
   const f = familleStyle.toLowerCase();
   if (f.includes('techno') || f.includes('house') || f.includes('minimal')) return 'techno-house';

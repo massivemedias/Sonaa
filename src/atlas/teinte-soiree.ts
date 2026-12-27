@@ -18,6 +18,7 @@
 
 import { FAMILIES, STRUCTURES } from './structures.ts';
 
+//ms comment : Name reduced to compare
 const cle = (nom: string): string =>
   nom
     .normalize('NFD')
@@ -27,6 +28,7 @@ const cle = (nom: string): string =>
     .replace(/[^a-z0-9]/g, '');
 
 /* Les genres du corpus, par identifiant, avec l'indice de leur famille. */
+//ms comment : Family of each style
 const FAMILLE_DU_GENRE = new Map<string, number>();
 STRUCTURES.forEach((s, fi) => {
   for (const g of s.genres) FAMILLE_DU_GENRE.set(g.id, fi);
@@ -34,8 +36,10 @@ STRUCTURES.forEach((s, fi) => {
 /* Les familles, les noms les plus longs d'abord : « hardcore » doit passer
    avant « core » s'il en existait un, et « downtempo » ne doit pas se lire
    « tempo ». */
+//ms comment : The families, longest names first
 const FAMILLES_PAR_LONGUEUR = FAMILIES.map((f, fi) => ({ id: f.id, fi })).sort((a, b) => b.id.length - a.id.length);
 
+//ms comment : Family of a style written freely, or null
 function familleDuStyle(nom: string): number | null {
   const id = cle(nom);
   if (!id) return null;
@@ -48,6 +52,7 @@ function familleDuStyle(nom: string): number | null {
 }
 
 /** La teinte de la famille du premier style reconnu, ou `null`. */
+//ms comment : Tint of the first style that is recognized, or null
 export function teinteDesStyles(styles: readonly string[]): number | null {
   for (const s of styles) {
     const fi = familleDuStyle(s);

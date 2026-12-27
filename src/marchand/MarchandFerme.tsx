@@ -31,7 +31,9 @@ import './tracks.css';
    elle resterait sur la page suivante visitee dans la meme session, et on
    desindexerait le calendrier pour avoir ouvert le panier avant. Meme
    mecanisme que la vue de lecture d'un article. */
+//ms comment : Asks the search engines to ignore the page
 function useHorsIndex(): void {
+  //ms comment : Adds the note for the search engines, then removes it
   useEffect(() => {
     const balise = document.createElement('meta');
     balise.setAttribute('name', 'robots');
@@ -43,8 +45,10 @@ function useHorsIndex(): void {
   }, []);
 }
 
+//ms comment : The page shown while the shop is closed
 export function MarchandFerme() {
   useHorsIndex();
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${t.tracksBientot} · SONAA`;
   }, []);

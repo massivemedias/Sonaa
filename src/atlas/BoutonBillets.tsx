@@ -11,8 +11,11 @@ import { t } from '../langue/langue.ts';
 import type { Soiree } from '../lib/agenda.ts';
 import { evenementPublic } from '../lib/billets.ts';
 
+//ms comment : The button to buy tickets on our site
 export function BoutonBillets({ soiree, ville, aVenir }: { soiree: Soiree; ville: string; aVenir: boolean }) {
+  //ms comment : Identifier of the sale, null when there is none
   const [id, setId] = useState<string | null>(null);
+  //ms comment : Looks for a sale for this event
   useEffect(() => {
     if (!BILLETTERIE_ACTIVE) return;
     let vivant = true;

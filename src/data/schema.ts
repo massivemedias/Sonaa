@@ -14,6 +14,7 @@
 
 import { z } from 'zod';
 
+//ms comment : Identifiers of the families
 export const FAMILY_IDS = [
   'disco',
   'house',
@@ -38,20 +39,26 @@ export const FAMILY_IDS = [
   'ambient',
   'downtempo'
 ] as const;
+//ms comment : One of those identifiers
 export type FamilyId = (typeof FAMILY_IDS)[number];
 
+//ms comment : Checks the identifier of a family
 const familyId = z.enum(FAMILY_IDS);
+//ms comment : Checks the identifier of a style
 const genreId = z.string().regex(/^[a-z0-9]+$/, 'identifiant en minuscules sans séparateur');
 
 /** `debated` quand deux sources se contredisent. La note dit laquelle a été suivie. */
+//ms comment : Sure, or debated between the sources
 export const confidence = z.enum(['established', 'debated']);
 
+//ms comment : Checks the origin of a style
 const parentSchema = z.strictObject({
   id: genreId,
   family: familyId,
   confidence
 });
 
+//ms comment : Checks a track
 const trackSchema = z.strictObject({
   /** 11 caractères, l'identifiant public d'une vidéo YouTube. */
   youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
@@ -126,6 +133,7 @@ const trackSchema = z.strictObject({
   shared: z.array(genreId).optional()
 });
 
+//ms comment : Checks a style
 const genreSchema = z.strictObject({
   id: genreId,
   label: z.string().min(1),
@@ -279,6 +287,7 @@ const genreSchema = z.strictObject({
     .optional()
 });
 
+//ms comment : Checks a family
 const familySchema = z.strictObject({
   id: familyId,
   label: z.string().min(1),
@@ -334,8 +343,10 @@ const familySchema = z.strictObject({
    L'ORDRE EST CHRONOLOGIQUE, annees inconnues en fin de liste. Il raconte le
    genre dans le sens ou il s'est fait, et le role se lit par un signe et non
    par une position. */
+//ms comment : Checks a list of tracks
 const trackListSchema = z.array(trackSchema);
 
+//ms comment : Checks the whole corpus
 export const corpusSchema = z
   .strictObject({
     version: z.literal(1),
@@ -345,6 +356,7 @@ export const corpusSchema = z
   .check((ctx) => {
     const doc = ctx.value;
     const byId = new Map(doc.genres.map((g) => [g.id, g]));
+    //ms comment : Notes a mistake and where it is
     const fail = (message: string, path: (string | number)[]): void => {
       ctx.issues.push({ code: 'custom', message, path, input: doc });
     };
@@ -395,6 +407,7 @@ export const corpusSchema = z
 
     // Aucun cycle, et trois générations minimum par famille.
     const depthOf = new Map<string, number>();
+    //ms comment : Finds how deep a style is, and spots the loops
     const resolve = (id: string, seen: Set<string>): number => {
       const cached = depthOf.get(id);
       if (cached !== undefined) return cached;
@@ -492,5 +505,7 @@ export const corpusSchema = z
     }
   });
 
+//ms comment : The whole corpus
 export type Corpus = z.infer<typeof corpusSchema>;
+//ms comment : One style of the corpus
 export type CorpusGenre = Corpus['genres'][number];

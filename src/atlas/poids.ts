@@ -47,6 +47,7 @@
 import corpus from '../data/corpus.json' with { type: 'json' };
 import type { Corpus } from '../data/schema.ts';
 
+//ms comment : The corpus
 const CORPUS = corpus as unknown as Corpus;
 /* PAR `unknown`, ET C'EST LA RETOMBEE QUI L'EXIGE.
 
@@ -62,6 +63,7 @@ const CORPUS = corpus as unknown as Corpus;
 
 /* ── L'arbre structurel : un parent au plus, celui qui positionne ────────── */
 
+//ms comment : Children of each style, in the tree
 const enfantsArbre = new Map<string, string[]>();
 for (const g of CORPUS.genres) enfantsArbre.set(g.id, []);
 for (const g of CORPUS.genres) {
@@ -69,7 +71,9 @@ for (const g of CORPUS.genres) {
 }
 
 /* Memoise : l'arbre est parcouru une fois, pas une fois par rectangle. */
+//ms comment : Results already counted
 const memoArbre = new Map<string, number>();
+//ms comment : Number of styles born from a style, in the tree
 const descendanceArbre = (id: string): number => {
   const vu = memoArbre.get(id);
   if (vu !== undefined) return vu;
@@ -81,6 +85,7 @@ const descendanceArbre = (id: string): number => {
 
 /* ── Le DAG : toutes les filiations declarees, greffes comprises ─────────── */
 
+//ms comment : Children of each style, with all the origins
 const enfantsDag = new Map<string, string[]>();
 for (const g of CORPUS.genres) enfantsDag.set(g.id, []);
 for (const g of CORPUS.genres) {
@@ -91,6 +96,7 @@ for (const g of CORPUS.genres) {
    branches partagent des descendants, et additionner leurs comptes les
    compterait deux fois. On parcourt donc en marquant les visites, ce qui rend
    un ENSEMBLE et non une somme. Le cout est paye une fois au chargement. */
+//ms comment : Number of styles born from a style, all origins counted
 const descendanceDag = (id: string): number => {
   const vus = new Set<string>();
   const pile = [...(enfantsDag.get(id) ?? [])];
@@ -103,15 +109,20 @@ const descendanceDag = (id: string): number => {
   return vus.size;
 };
 
+//ms comment : How much a style weighs
 export interface PoidsGenre {
   /** Descendance dans l'arbre PLUS le genre lui-meme. Donne la taille. */
+  //ms comment : Weight used for its size
   readonly poids: number;
   /** Enfants directs dans l'arbre structurel. */
+  //ms comment : Number of direct children
   readonly derivesDirects: number;
   /** Descendance dans le DAG entier, greffes comprises. Se dit en clair. */
+  //ms comment : Number of styles born from it, all origins counted
   readonly descendance: number;
 }
 
+//ms comment : Weight of each style
 const TABLE = new Map<string, PoidsGenre>(
   CORPUS.genres.map((g) => [
     g.id,
@@ -124,6 +135,7 @@ const TABLE = new Map<string, PoidsGenre>(
 );
 
 /** Les trois comptes d'un genre. Jamais nul : un genre inconnu pese 1. */
+//ms comment : Weight of a style, 1 when unknown
 export const poidsDe = (id: string): PoidsGenre =>
   TABLE.get(id) ?? { poids: 1, derivesDirects: 0, descendance: 0 };
 

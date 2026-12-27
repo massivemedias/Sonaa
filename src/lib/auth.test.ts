@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { echecDansLAdresse, memoriserIntention, phraseDeLEchec, reprendreIntention } from './auth.ts';
 import { t } from '../langue/langue.ts';
 
+//ms comment : Checks how a sign in error is read in the address
 describe('echecDansLAdresse', () => {
   /* L'ADRESSE REELLE, relevee le 6 septembre 2026 sur un jeton perime. */
   it('lit un echec pose dans le fragment, route remplacee', () => {

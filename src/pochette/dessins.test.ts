@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES, NOMS_DES_FONDS, hasard, lirePhrase, proposer } from './dessins.ts';
 
+//ms comment : Checks the helper that draws covers
 describe('lirePhrase', () => {
   it('lit une phrase en francais, avec ses accents', () => {
     const lu = lirePhrase('Un coucher de soleil, la nuit, sur la mer');

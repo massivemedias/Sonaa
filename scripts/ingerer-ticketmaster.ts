@@ -66,6 +66,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 /* ── Les cles, lues dans .env et jamais ecrites ici ───────────────────── */
 
+//ms comment : Reads the keys of the .env file
 function lireEnv(): void {
   const chemin = fileURLToPath(new URL('../.env', import.meta.url));
   if (!existsSync(chemin)) return;
@@ -76,14 +77,19 @@ function lireEnv(): void {
 }
 lireEnv();
 
+//ms comment : Ticketmaster key
 const CLE_TICKETMASTER = process.env['TICKETMASTER_API_KEY'] ?? '';
 
 /* ── Ce qu'on va chercher ─────────────────────────────────────────────── */
 
+//ms comment : One city
 interface Ville {
+  //ms comment : Short name of the city on our site
   readonly sonaa: string;
   /** Les graphies de la ville chez Ticketmaster : chacune est lue. */
+  //ms comment : Names
   readonly noms: readonly string[];
+  //ms comment : Country
   readonly pays: string;
 }
 
@@ -96,6 +102,7 @@ interface Ville {
    Tokyo n'y est pas : Ticketmaster ne vend pas au Japon. Sao Paulo y est a
    l'essai, la billetterie bresilienne n'etant pas toujours dans Discovery ;
    une ville vide ne coute que deux appels et n'ecrit rien. */
+//ms comment : Cities read, with every spelling of their name
 const VILLES: readonly Ville[] = [
   { sonaa: 'montreal-ca', noms: ['Montreal', 'Montréal'], pays: 'CA' },
   { sonaa: 'toronto-ca', noms: ['Toronto'], pays: 'CA' },
@@ -122,37 +129,58 @@ const VILLES: readonly Ville[] = [
    Discovery. Une seconde lecture filtree par lui va chercher les soirees
    electroniques au-dela des mille premieres fiches musicales, que les
    grandes villes depassent en quelques semaines. */
+//ms comment : Number of the Dance/Electronic genre at Ticketmaster
 const GENRE_ID_ELECTRONIQUE = 'KnvZfZ7vAvF';
 
+//ms comment : Name of that genre
 const GENRE_ELECTRONIQUE = 'Dance/Electronic';
 
 /* ── La forme des reponses de Discovery, reduite a ce qu'on lit ────────── */
 
+//ms comment : Kind of show given by Ticketmaster
 interface Classification {
+  //ms comment : Main family, such as music
   readonly segment?: { readonly name?: string };
+  //ms comment : Style (identifier or full entry)
   readonly genre?: { readonly name?: string };
+  //ms comment : More precise style
   readonly subGenre?: { readonly name?: string };
 }
 
+//ms comment : One picture of the event
 interface Image {
+  //ms comment : Shape of the picture, such as 16_9
   readonly ratio?: string;
+  //ms comment : Web address
   readonly url?: string;
+  //ms comment : Width
   readonly width?: number;
 }
 
+//ms comment : One event as sent by Ticketmaster
 export interface Evenement {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly name: string;
+  //ms comment : Web address
   readonly url?: string;
+  //ms comment : True for a test event
   readonly test?: boolean;
+  //ms comment : Information text
   readonly info?: string;
+  //ms comment : Pictures
   readonly images?: readonly Image[];
+  //ms comment : Dates
   readonly dates?: {
     readonly start?: { readonly dateTime?: string; readonly localDate?: string };
     readonly status?: { readonly code?: string };
   };
+  //ms comment : Kinds of music given by the service
   readonly classifications?: readonly Classification[];
+  //ms comment : Price ranges
   readonly priceRanges?: readonly { readonly min?: number; readonly max?: number; readonly currency?: string }[];
+  //ms comment : Venue and artists
   readonly _embedded?: {
     readonly venues?: readonly {
       readonly name?: string;
@@ -165,53 +193,78 @@ export interface Evenement {
   };
 }
 
+//ms comment : One page of the answer
 interface Page {
+  //ms comment : Events of the page
   readonly _embedded?: { readonly events?: readonly Evenement[] };
+  //ms comment : Number of pages and of events
   readonly page?: { readonly totalPages?: number; readonly totalElements?: number };
 }
 
+//ms comment : What is known about one item
 interface Fiche {
+  //ms comment : Number of the event at Ticketmaster
   readonly ref: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Artists
   readonly artistes: readonly string[];
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Price
   readonly prix: string | null;
 }
 
 /* ── La ligne de commande ─────────────────────────────────────────────── */
 
+//ms comment : Options typed after the command
 const args = process.argv.slice(2);
+//ms comment : With --lire, only shows, writes nothing
 const lire = args.includes('--lire');
+//ms comment : Value of an option of the command line
 const opt = (nom: string): string | null => {
   const t = args.find((a) => a.startsWith(`--${nom}=`));
   return t ? (t.split('=')[1] ?? null) : null;
 };
+//ms comment : City asked on the command line
 const VILLE_DEMANDEE = opt('ville') ?? 'montreal-ca';
+//ms comment : With --toutes, reads every city
 const TOUTES = args.includes('--toutes');
 
 /* Cinq appels par seconde autorises ; on en fait trois. */
+//ms comment : Pause between two requests, in milliseconds
 const PAUSE = 350;
 /* DISCOVERY NE PAGINE PAS AU-DELA DE MILLE FICHES : `size * page` doit
    rester sous 1000, et la page suivante rend une erreur 400. Cinq pages de
    deux cents, donc, par lecture. */
+//ms comment : Pages read at most, a limit of the service
 const PAGES_MAX = 5;
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /* ── La decision : garder ou non ──────────────────────────────────────── */
 
+//ms comment : A clean text, or null
 const texte = (v: unknown): string | null => (typeof v === 'string' && v.trim() !== '' ? v.trim() : null);
 
+//ms comment : Whether the genre is Dance/Electronic
 const estDanseElectronique = (cl: readonly Classification[] | undefined): boolean =>
   (cl ?? []).some((c) => c.genre?.name === GENRE_ELECTRONIQUE);
 
 /** Pourquoi une fiche a sa place ici, ou null si elle ne l'a pas. Le champ
     de genre de la fiche d'abord, celui de ses artistes ensuite, et rien
     d'autre : voir l'en-tete pour l'absence du vocabulaire. */
+//ms comment : Why an event is kept: its genre, its artist, or null
 export function raisonDeGarder(e: Evenement): 'genre' | 'artiste' | null {
   if (e.test) return null;
   if (e.dates?.status?.code === 'cancelled') return null;
@@ -222,6 +275,7 @@ export function raisonDeGarder(e: Evenement): 'genre' | 'artiste' | null {
 
 /** L'image 16:9 la plus petite qui depasse mille pixels de large : assez
     pour une carte, sans le fichier source de deux mille quatre cents. */
+//ms comment : Smallest wide picture that is big enough
 export function afficheDe(images: readonly Image[] | undefined): string | null {
   const larges = (images ?? [])
     .filter((i) => i.ratio === '16_9' && typeof i.width === 'number' && i.width >= 1000 && i.url)
@@ -229,6 +283,7 @@ export function afficheDe(images: readonly Image[] | undefined): string | null {
   return larges[0]?.url ?? null;
 }
 
+//ms comment : Price of an event as text
 export function prixDe(gammes: Evenement['priceRanges']): string | null {
   const g = gammes?.[0];
   if (!g || typeof g.min !== 'number' || typeof g.max !== 'number') return null;
@@ -240,6 +295,7 @@ export function prixDe(gammes: Evenement['priceRanges']): string | null {
 
 /** La fiche telle qu'on l'ecrit, ou null si la date n'est pas connue :
     une soiree sans heure s'afficherait a minuit, et ce serait un mensonge. */
+//ms comment : The event as we save it, null when the date is unknown
 export function ficheDe(e: Evenement): Fiche | null {
   const debut = texte(e.dates?.start?.dateTime);
   const titre = texte(e.name);
@@ -264,13 +320,18 @@ export function ficheDe(e: Evenement): Fiche | null {
 
 /* ── La lecture ───────────────────────────────────────────────────────── */
 
+//ms comment : Result of one reading
 interface Lecture {
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Country
   readonly pays: string;
   /** Vrai pour la lecture filtree par le genre electronique. */
+  //ms comment : True for electronic music
   readonly electronique: boolean;
 }
 
+//ms comment : Reads one page
 async function pageDe(l: Lecture, numero: number): Promise<Page> {
   const u = new URL('https://app.ticketmaster.com/discovery/v2/events.json');
   u.searchParams.set('apikey', CLE_TICKETMASTER);
@@ -293,6 +354,7 @@ async function pageDe(l: Lecture, numero: number): Promise<Page> {
   return (await r.json()) as Page;
 }
 
+//ms comment : Reads every page of one search
 async function lireUneFois(l: Lecture): Promise<readonly Evenement[]> {
   const tous: Evenement[] = [];
   let pages = 1;
@@ -312,6 +374,7 @@ async function lireUneFois(l: Lecture): Promise<readonly Evenement[]> {
 /* Chaque graphie, deux fois : toute la musique (le genre d'un artiste
    rattrape la fiche mal classee), puis le seul genre electronique (pour
    aller plus loin que les mille premieres fiches). */
+//ms comment : Reads a city under each of its names
 async function lireLaVille(ville: Ville): Promise<readonly Evenement[]> {
   const parId = new Map<string, Evenement>();
   for (const nom of ville.noms) {
@@ -324,9 +387,12 @@ async function lireLaVille(ville: Ville): Promise<readonly Evenement[]> {
 
 /* ── L'ecriture ───────────────────────────────────────────────────────── */
 
+//ms comment : Address of the database
 const URL_BASE = process.env['VITE_SUPABASE_URL'] ?? 'https://pqgapyfqkjzvwkulxnhv.supabase.co';
+//ms comment : Private key of the database, read from the environment
 const CLE_SERVICE = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
 
+//ms comment : Identifier of a city in the database, from its short name
 async function identifiantDeVille(slug: string): Promise<string | null> {
   const cle = process.env['VITE_SUPABASE_ANON_KEY'] ?? CLE_SERVICE;
   const r = await fetch(`${URL_BASE}/rest/v1/villes?slug=eq.${slug}&select=id`, {
@@ -336,6 +402,7 @@ async function identifiantDeVille(slug: string): Promise<string | null> {
   return ((await r.json()) as { id: string }[])[0]?.id ?? null;
 }
 
+//ms comment : Writes the parties of a city in the database; gives how many
 async function verser(villeId: string, fiches: readonly Fiche[]): Promise<number> {
   const lignes = fiches.map((f) => ({
     ville_id: villeId, titre: f.titre, debut: f.debut, fin: null, lieu: f.lieu, adresse: f.adresse,
@@ -357,6 +424,7 @@ async function verser(villeId: string, fiches: readonly Fiche[]): Promise<number
 
 /* ── Le parcours ──────────────────────────────────────────────────────── */
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   if (!CLE_TICKETMASTER) {
     throw new Error('TICKETMASTER_API_KEY absente de .env : la clé se lit sur developer-account.ticketmaster.com.');
@@ -381,6 +449,7 @@ async function main(): Promise<void> {
   await moissonner(ville);
 }
 
+//ms comment : Reads and saves a whole city
 async function moissonner(ville: Ville): Promise<void> {
   console.log(`\n${ville.sonaa.toUpperCase()}, Ticketmaster`);
   const tous = await lireLaVille(ville);
@@ -419,6 +488,7 @@ async function moissonner(ville: Ville): Promise<void> {
   console.log(`\n${await verser(id, fiches)} soirées versées.`);
 }
 
+//ms comment : Tells whether this file was started directly
 const pointDentree = process.argv[1] ? pathToFileURL(process.argv[1]).href : '';
 if (pointDentree === import.meta.url) {
   main().catch((e: unknown) => {

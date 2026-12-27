@@ -7,6 +7,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+//ms comment : Stands for the start of the search
 const lancer = vi.fn(async () => undefined);
 vi.mock('../lib/refresh.ts', async (original) => ({
   ...(await original<typeof import('../lib/refresh.ts')>()),
@@ -14,6 +15,7 @@ vi.mock('../lib/refresh.ts', async (original) => ({
   lancerRefresh: lancer,
 }));
 
+//ms comment : The component to test, loaded after the stand-ins
 const { RefreshAdmin } = await import('./RefreshAdmin.tsx');
 
 describe('RefreshAdmin', () => {

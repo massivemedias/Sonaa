@@ -35,27 +35,35 @@ import {
 } from '../lib/tuto-sons.ts';
 import './tuto-sons.css';
 
+//ms comment : Number of steps in a bar
 const PAS_PAR_MESURE = 16;
 
 /** Ce que le cours dit de ces sons. */
+//ms comment : What the lesson says of these sounds
 interface TextesDuCours {
+  //ms comment : Text about the rhythm
   readonly rythme: string;
+  //ms comment : Text about the bass
   readonly basse: string;
+  //ms comment : Text about the sounds
   readonly sons: string;
 }
 
 /* La rythmique se lit avec la batterie, la basse avec la basse. Le texte des
    sons parle aussi des voix et des guitares, que la boucle n'a pas : il se lit
    avec l'ensemble. */
+//ms comment : Text of the lesson that goes with a sound
 const texteDuCours = (textes: TextesDuCours, machine: string | undefined): string | undefined =>
   machine === undefined ? textes.sons : machine === 'batterie' ? textes.rythme : machine === 'basse' ? textes.basse : undefined;
 
 /* ═══ LES NOTES ═══ Une rangee par voix ou par hauteur jouee, le kick
    dessous. La longueur d'un trait est la duree de la note, sa force est sa
    velocite. */
+//ms comment : The notes of a sound, with the kick below
 function Partition({ lignes, kick, longueur, tete }: { lignes: readonly Rangee[]; kick: Rangee | undefined; longueur: number; tete: number }) {
   const mesures = Array.from({ length: longueur / PAS_PAR_MESURE }, (_, m) => m);
   /* Une note tenue par-dessus la barre de mesure se voit des deux cotes. */
+  //ms comment : Whether a note is heard in this bar
   const dans = (f: Frappe, m: number): boolean => f.debut < (m + 1) * PAS_PAR_MESURE && f.debut + f.duree > m * PAS_PAR_MESURE;
   return (
     <div className="ts-partition" data-dense={lignes.length > 6}>
@@ -102,6 +110,7 @@ function Partition({ lignes, kick, longueur, tete }: { lignes: readonly Rangee[]
 
 /* ═══ L'ENSEMBLE ═══ Un son par bande, toute la boucle d'un trait. Le nom
    coupe et remet. */
+//ms comment : All the sounds together, one line each
 function Voies({ tuto, muets, tete, couper }: { tuto: TutoDeStyle; muets: readonly string[]; tete: number; couper: (id: string) => void }) {
   return (
     <div className="ts-voies">
@@ -133,19 +142,28 @@ function Voies({ tuto, muets, tete, couper }: { tuto: TutoDeStyle; muets: readon
 
 /* ═══ LE SPECTRE ═══ Les courbes sont celles des fichiers qu'on entend,
    mesurees par scripts/sons/tutos.py : rien n'est dessine a la main. */
+//ms comment : Width of the drawing of the frequencies
 const L = 480;
+//ms comment : Height of that drawing
 const H = 190;
+//ms comment : Height of its bottom line
 const BAS = 168;
+//ms comment : Lowest level shown, in decibels
 const PLANCHER = -48;
+//ms comment : Frequencies written under the drawing
 const REPERES: readonly (readonly [number, string])[] = [
   [50, '50'], [100, '100'], [200, '200'], [500, '500'], [1000, '1 k'], [2000, '2 k'], [5000, '5 k'], [10000, '10 k'],
 ];
 
+//ms comment : The frequencies of a sound, step after step
 function Spectre({ hz, courbes, etape, nom, avecLeReste }: { hz: readonly number[]; courbes: MesuresDuSon; etape: number; nom: string; avecLeReste: boolean }) {
   const min = Math.log(hz[0] ?? 30);
   const max = Math.log(hz[hz.length - 1] ?? 15000);
+  //ms comment : Place of a frequency
   const x = (f: number): number => ((Math.log(f) - min) / (max - min)) * L;
+  //ms comment : Place of a level
   const y = (db: number): number => 6 + (Math.min(0, Math.max(db, PLANCHER)) / PLANCHER) * (BAS - 6);
+  //ms comment : Turns levels into a line
   const ligne = (v: readonly number[]): string => v.map((db, i) => `${i ? 'L' : 'M'}${x(hz[i] ?? 30).toFixed(1)} ${y(db).toFixed(1)}`).join('');
   const avant = courbes.etapes[etape - 1];
   const reste = avecLeReste ? courbes.reste : null;
@@ -182,6 +200,7 @@ function Spectre({ hz, courbes, etape, nom, avecLeReste }: { hz: readonly number
 }
 
 /* ═══ LES ETAPES D'UN SON ═══ */
+//ms comment : The steps to make a sound
 function Etapes({ son, etape, actif, choisir, arreter }: { son: SonDeTuto; etape: number; actif: boolean; choisir: (n: number) => void; arreter: () => void }) {
   return (
     <>
@@ -223,23 +242,36 @@ function Etapes({ son, etape, actif, choisir, arreter }: { son: SonDeTuto; etape
   );
 }
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Identifier of the style
   readonly genreId: string;
   /** Le titre de la rubrique, avec son numero dans le cours. */
+  //ms comment : Title
   readonly titre: ReactNode;
+  //ms comment : What the lesson says of these sounds
   readonly textes?: TextesDuCours | undefined;
 }
 
+//ms comment : How to make the sounds of a style
 export function TutoSons({ genreId, titre, textes }: Props) {
+  //ms comment : The tutorial and its measures, null when there is none
   const [donnees, setDonnees] = useState<{ tuto: TutoDeStyle; mesures: MesuresDuStyle } | null>(null);
+  //ms comment : Sound and step shown
   const [vue, setVue] = useState<Vue>({ son: '', etapes: {}, avecLeReste: true, muets: [] });
+  //ms comment : Whether it plays
   const [lecteur, setLecteur] = useState<'arret' | 'charge' | 'joue'>('arret');
+  //ms comment : True when something failed
   const [erreur, setErreur] = useState(false);
+  //ms comment : Step that is heard
   const [tete, setTete] = useState(-1);
+  //ms comment : What mixes the sounds
   const melangeur = useRef<Melangeur | null>(null);
+  //ms comment : Top of the block
   const haut = useRef<HTMLElement>(null);
   const { lecture, basculer } = useLecteurPartage();
 
+  //ms comment : Stops the sound
   const arreter = useCallback(() => {
     melangeur.current?.fermer();
     melangeur.current = null;
@@ -247,6 +279,7 @@ export function TutoSons({ genreId, titre, textes }: Props) {
     setTete(-1);
   }, []);
 
+  //ms comment : Reads the tutorial of the style
   useEffect(() => {
     let vivant = true;
     void tutoDuStyle(genreId).then((d) => {
@@ -262,6 +295,7 @@ export function TutoSons({ genreId, titre, textes }: Props) {
 
   /* CE QUI JOUE SUIT CE QUI EST CHOISI, sans jamais s'arreter. */
   const actif = lecteur !== 'arret';
+  //ms comment : Sends what is chosen to the mixer
   useEffect(() => {
     const m = melangeur.current;
     if (!actif || !m || !donnees) return;
@@ -282,9 +316,11 @@ export function TutoSons({ genreId, titre, textes }: Props) {
 
   /* LA TETE DE LECTURE se lit sur l'horloge du son, a chaque image. */
   const bpm = donnees?.tuto.bpm ?? 120;
+  //ms comment : Follows the step that is heard
   useEffect(() => {
     if (lecteur !== 'joue') return;
     let image = 0;
+    //ms comment : Reads the step at each image
     const suivre = (): void => {
       if (melangeur.current) setTete(Math.floor((melangeur.current.position() * bpm) / 15));
       image = requestAnimationFrame(suivre);
@@ -295,6 +331,7 @@ export function TutoSons({ genreId, titre, textes }: Props) {
 
   /* UN SEUL SON A LA FOIS : un morceau lance sur la page arrete la boucle. */
   const morceauJoue = lecture.etat === 'joue' || lecture.etat === 'chargement';
+  //ms comment : Stops when a track starts elsewhere
   useEffect(() => {
     if (morceauJoue) arreter();
   }, [morceauJoue, arreter]);
@@ -309,6 +346,7 @@ export function TutoSons({ genreId, titre, textes }: Props) {
   const premier = tuto.sons[0];
   const duCours = textes && texteDuCours(textes, son?.machine);
 
+  //ms comment : Plays the loop
   const jouer = (): void => {
     if (actif) return;
     if (morceauJoue) basculer();
@@ -316,11 +354,14 @@ export function TutoSons({ genreId, titre, textes }: Props) {
     setErreur(false);
     setLecteur('charge');
   };
+  //ms comment : Chooses a sound
   const choisirSon = (id: string): void => setVue((v) => ({ ...v, son: id }));
+  //ms comment : Chooses a step
   const choisirEtape = (n: number): void => {
     setVue((v) => ({ ...v, etapes: { ...v.etapes, [v.son]: n } }));
     jouer();
   };
+  //ms comment : Cuts a sound or gives it back
   const couper = (id: string): void => setVue((v) => ({ ...v, muets: v.muets.includes(id) ? v.muets.filter((x) => x !== id) : [...v.muets, id] }));
 
   return (

@@ -21,6 +21,7 @@ import { NOM_STUDIO } from '../lib/studio.ts';
 import { SOUS_MENUS } from './sous-menus.ts';
 import './site-nav.css';
 
+//ms comment : The parts of the site
 type SiteCourant =
   | 'parcourir'
   | 'labels'
@@ -61,6 +62,7 @@ type SiteCourant =
  * SUR TELEPHONE, CETTE RANGEE N'EXISTE PAS. Sous 900 px c'est le menu
  * hamburger de l'en-tete qui porte toute la navigation, et cette rangee est
  * cachee par la feuille de style. Voir MenuHamburger.tsx et ADR-116. */
+//ms comment : The links of the menu, in order
 const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
   /* SONAA STUDIO EN PREMIER, le 26 decembre 2026 (Mika, ADR-139). */
   { href: '#/studio', id: 'studio', label: NOM_STUDIO },
@@ -83,6 +85,7 @@ const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
    compte. « A propos » a quitte la rangee en meme temps que les icones : a
    sept mots la ligne est pleine, et cette page se rejoint depuis le pied,
    ou elle a toujours ete. */
+//ms comment : The links about the visitor, after the line
 const PAGES: readonly { href: string; id: SiteCourant; label: string }[] = [
   /* LE PANIER NON PLUS : un panier sans rien a y mettre est une porte qui
      ment. Voir src/config.ts. */
@@ -95,6 +98,7 @@ const PAGES: readonly { href: string; id: SiteCourant; label: string }[] = [
 
 /** Quelle porte du site une adresse ouvre. Exporte pour le menu hamburger,
     qui doit allumer la meme page que ce menu : une seule lecture des adresses. */
+//ms comment : Part of the site for an address
 export function courantDuSite(hash: string): SiteCourant {
   if (hash.startsWith('#/index')) return 'index';
   if (hash.startsWith('#/profil')) return 'profil';
@@ -130,33 +134,45 @@ export function courantDuSite(hash: string): SiteCourant {
   return 'autre';
 }
 
+//ms comment : What this component receives
 interface Props {
   /** overlay : chrome de l'atlas et des vues plein écran.
       page : pied des pages document. */
+  //ms comment : Over the site map, or at the bottom of a page
   variant: 'overlay' | 'page';
   /** Contrôle qui n'est pas une destination, collé aux vues (ex. 3D / colonnes). */
+  //ms comment : Something put next to the links
   extra?: ReactNode;
 }
 
 /* LE TEMPS D'OUVRIR, ET CELUI DE FERMER. Une souris qui traverse la barre ne
    deroule rien ; une fois un menu ouvert, le voisin s'ouvre tout de suite. En
    sortant, il reste le temps d'un geste un peu large. */
+//ms comment : Wait before a submenu opens, in milliseconds
 const DELAI_OUVRIR = 90;
+//ms comment : Wait before a submenu closes, in milliseconds
 const DELAI_FERMER = 180;
 
 /** Quel sous-menu est ouvert. La souris et le clavier seulement : au doigt, un
     appui suit le lien, et la page porte ses propres onglets. */
+//ms comment : Opens and closes the submenus
 function useSousMenu() {
+  //ms comment : Submenu open
   const [ouvert, setOuvert] = useState<SiteCourant | null>(null);
+  //ms comment : Clock of the wait
   const minuterie = useRef(0);
+  //ms comment : Opens or closes after a wait
   const dans = useCallback((id: SiteCourant | null, delai: number): void => {
     window.clearTimeout(minuterie.current);
     if (delai === 0) setOuvert(id);
     else minuterie.current = window.setTimeout(() => setOuvert(id), delai);
   }, []);
+  //ms comment : Stops the clock at the end
   useEffect(() => () => window.clearTimeout(minuterie.current), []);
+  //ms comment : Escape closes the submenu
   useEffect(() => {
     if (!ouvert) return undefined;
+    //ms comment : Reacts to a key of the keyboard
     const auClavier = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') dans(null, 0);
     };
@@ -168,13 +184,18 @@ function useSousMenu() {
 
 /** Reprendre un reglage deja dans l'adresse : l'ancre ne change pas, donc le
     navigateur ne dit rien, et le clic serait mort. */
+//ms comment : Asks for the same address again
 const redire = (href: string): void => {
   if (window.location.hash === href) window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: window.location.href, newURL: window.location.href }));
 };
 
+//ms comment : The menu of the site
 export function SiteNav({ variant, extra }: Props) {
+  //ms comment : Address of the page
   const [hash, setHash] = useState(ancreCourante);
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const suivre = (): void => setHash(ancreCourante());
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
@@ -185,6 +206,7 @@ export function SiteNav({ variant, extra }: Props) {
 
   /* LE PANIER PORTE SON COMPTE, les autres non : c'est la seule porte dont
      l'etat change sans qu'on la traverse. */
+  //ms comment : Draws a link
   const lien = (item: { href: string; id: SiteCourant; label: string }) => {
     const actif = item.id === courant;
     /* LE PIED DES PAGES N'A PAS DE SOUS-MENU : il est en bas, rien ne peut

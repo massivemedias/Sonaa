@@ -15,6 +15,7 @@
    pese une centaine de kilo-octets et l'accueil n'en a pas besoin. */
 
 /** La voix choisit le son du synthetiseur et rien d'autre. */
+//ms comment : Every sound of the small synth
 export type Voix =
   | 'kick' | 'snare' | 'clap' | 'rim' | 'hat' | 'openhat' | 'ride' | 'shaker'
   | 'perc' | 'conga' | 'bongo' | 'clave' | 'cowbell' | 'tom' | 'metal'
@@ -22,6 +23,7 @@ export type Voix =
   | 'stab' | 'chord' | 'rhodes' | 'piano' | 'strings' | 'organ' | 'pad'
   | 'pluck' | 'arp' | 'lead' | 'hoover' | 'vocal';
 
+//ms comment : The same, as a list
 export const VOIX: readonly Voix[] = [
   'kick', 'snare', 'clap', 'rim', 'hat', 'openhat', 'ride', 'shaker',
   'perc', 'conga', 'bongo', 'clave', 'cowbell', 'tom', 'metal',
@@ -31,59 +33,92 @@ export const VOIX: readonly Voix[] = [
 ];
 
 /** Les voix qui jouent des hauteurs une a une : leur piste porte `notes`. */
+//ms comment : Sounds that play one note at a time
 export const VOIX_MELODIQUES: readonly Voix[] = ['bass', 'sub', 'reese', 'logdrum', 'acid', 'pluck', 'arp', 'lead', 'hoover', 'vocal'];
 /** Les voix qui jouent l'accord de la mesure en cours. */
+//ms comment : Sounds that play a chord
 export const VOIX_D_ACCORD: readonly Voix[] = ['stab', 'chord', 'rhodes', 'piano', 'strings', 'organ', 'pad'];
 
+//ms comment : Scales
 export type Gamme = 'mineure' | 'majeure' | 'dorienne' | 'phrygienne' | 'harmonique' | 'pentatonique' | 'blues' | 'hirajoshi' | 'chromatique';
+//ms comment : The same, as a list
 export const GAMMES_CONNUES: readonly Gamme[] = ['mineure', 'majeure', 'dorienne', 'phrygienne', 'harmonique', 'pentatonique', 'blues', 'hirajoshi', 'chromatique'];
 
+//ms comment : A chord
 export interface Accord {
   /** Le degre de la gamme sur lequel l'accord est bati, 1 a 7. */
+  //ms comment : Degree of the scale, from 1 to 7
   readonly degre: number;
+  //ms comment : Kind of chord
   readonly couleur: 'triade' | '7' | '9' | 'sus' | 'quinte';
 }
 
+//ms comment : A text in both languages
 interface Bilingue {
+  //ms comment : French text
   readonly fr: string;
+  //ms comment : English text
   readonly en: string;
 }
 
+//ms comment : One line of a pattern
 export interface Piste extends Bilingue {
+  //ms comment : Which voice plays
   readonly voix: Voix;
   /** Un pas par case : 0 silence, 1 frappe douce, 2 frappe accentuee. */
+  //ms comment : One number for each step: 0 silent, 1 soft, 2 loud
   readonly pas: readonly (0 | 1 | 2)[];
   /** Pour une voix melodique, le degre joue a chaque frappe (0 au silence). */
+  //ms comment : Note played at each step
   readonly notes?: readonly number[];
 }
 
+//ms comment : The pattern of a style
 export interface Motif {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Tempo in beats per minute
   readonly bpm: number;
+  //ms comment : Bar
   readonly mesure: string;
+  //ms comment : Number of steps
   readonly pas: 12 | 16 | 32;
+  //ms comment : Tracks of the pattern
   readonly pistes: readonly Piste[];
+  //ms comment : Currency
   readonly devise: Bilingue;
+  //ms comment : Instruments used, in both languages
   readonly instruments: Bilingue;
+  //ms comment : Short summary
   readonly resume: Bilingue;
+  //ms comment : Root note
   readonly racine: Bilingue;
   /** La musique (ADR-113, seconde passe) : tonalite affichee, gamme, accords
       qui tournent une mesure chacun, et le caractere du son. */
+  //ms comment : Musical key
   readonly tonalite?: string;
+  //ms comment : Main note
   readonly tonique?: string;
+  //ms comment : Scale
   readonly gamme?: Gamme;
+  //ms comment : Chords, one after the other
   readonly accords?: readonly Accord[];
   /** Le retard des doubles croches paires, en fraction de pas : 0 a 0,3. */
+  //ms comment : How late the steps in between are, from 0 to 0.3
   readonly swing?: number;
   /** La reverberation et l'echo, de 0 a 1. */
+  //ms comment : Amount of room and echo, from 0 to 1
   readonly espace?: number;
   /** La saturation, de 0 a 1. */
+  //ms comment : Amount of distortion, from 0 to 1
   readonly grain?: number;
 }
 
+//ms comment : The loading of the patterns, done once
 let charge: Promise<Record<string, Motif>> | null = null;
 
 /** Le motif d'un style, ou null s'il n'en a pas. */
+//ms comment : Pattern of a style, or null
 export async function motifDuStyle(id: string): Promise<Motif | null> {
   charge ??= import('../data/rythmes.json').then((m) => m.default as unknown as Record<string, Motif>);
   try {
@@ -96,6 +131,7 @@ export async function motifDuStyle(id: string): Promise<Motif | null> {
 
 /** Les defauts d'un motif, en clair ; une liste vide veut dire qu'il est bon.
     Lue par le test du fichier et par le script d'import. */
+//ms comment : What is wrong with a pattern; empty when it is good
 export function defautsDuMotif(m: Motif): string[] {
   const d: string[] = [];
   if (!Number.isInteger(m.bpm) || m.bpm < 40 || m.bpm > 300) d.push(`bpm ${m.bpm}`);

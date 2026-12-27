@@ -24,8 +24,10 @@ import { transaction, type AnyCorpus } from './lib/corpus-store.ts';
  * française demande une espace avant le deux-points, et tout le reste du site
  * la met. La retouche est typographique, jamais éditoriale : aucun mot n'est
  * changé, ajouté ni retiré. */
+//ms comment : Puts the French space before a colon
 const espacerDeuxPoints = (texte: string): string => texte.replace(/(\S):(\s)/g, '$1 :$2');
 
+//ms comment : Words of the author, by style
 const TEXTES: Record<string, string> = {
   darkdisco: `Le dark disco est le genre qui m'a le plus attrapé, et c'est aussi celui que j'ai le plus de mal à faire comprendre. La meilleure définition que j'aie lue vient de Beatportal: trop dystopique pour être du disco, trop mélancolique pour de la house, trop musical pour de la techno.
 

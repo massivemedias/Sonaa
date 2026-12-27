@@ -5,19 +5,31 @@
 
 import { supabase } from './supabase.ts';
 
+//ms comment : A message about Sonaa Studio
 export interface Retour {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Style (identifier or full entry)
   readonly genre: 'bogue' | 'changement';
+  //ms comment : Text
   readonly texte: string;
+  //ms comment : Version number
   readonly version: string;
+  //ms comment : System of the computer
   readonly systeme: string;
+  //ms comment : Language of the text
   readonly langue: string;
+  //ms comment : Date it was received
   readonly recu_le: string;
+  //ms comment : Date it was settled, null when it is not
   readonly regle_le: string | null;
+  //ms comment : Email address
   readonly courriel: string;
+  //ms comment : Name
   readonly nom: string | null;
 }
 
+//ms comment : Reads the messages, for the admin
 export async function listerRetoursStudio(): Promise<Retour[]> {
   if (!supabase) return [];
   const { data, error } = await supabase.rpc('admin_studio_retours');
@@ -25,6 +37,7 @@ export async function listerRetoursStudio(): Promise<Retour[]> {
   return (data as Retour[] | null) ?? [];
 }
 
+//ms comment : Marks a message as settled or not
 export async function reglerRetourStudio(id: string, regle: boolean): Promise<void> {
   if (!supabase) return;
   const { error } = await supabase.rpc('admin_studio_regler', { le_id: id, regle });

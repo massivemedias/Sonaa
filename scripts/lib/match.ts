@@ -17,13 +17,16 @@
 
 import { readFileSync } from 'node:fs';
 /** Seuils. Le titre est plus discriminant que l'artiste, il est exigé plus haut. */
+//ms comment : Share of the title words that must be found
 export const TITLE_THRESHOLD = 0.6;
+//ms comment : Share of the artist words that must be found
 export const ARTIST_THRESHOLD = 0.34;
 
 /* Repli des accents ET des transcriptions allemandes. Les deux bases n'écrivent
    pas pareil : on cherche « Verrueckt », YouTube affiche « Verrückt » ; on
    cherche « Lindstrom », la chaîne s'appelle « Lindstrøm - Topic ». Sans ce
    repli, des correspondances parfaitement justes étaient rejetées. */
+//ms comment : Text without accents, punctuation nor capital letters
 export const normalise = (input: string): string => {
   let s = input.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   s = s
@@ -40,6 +43,7 @@ export const normalise = (input: string): string => {
   return s.trim();
 };
 
+//ms comment : Words of a text that matter
 const words = (input: string): string[] => {
   const all = normalise(input).split(' ').filter(Boolean);
   const long = all.filter((w) => w.length > 2);
@@ -48,6 +52,7 @@ const words = (input: string): string[] => {
 
 /* Égalité, ou préfixe d'au moins quatre lettres dans un sens ou l'autre.
    Couvre « holdin » contre « holding » et « geht » contre « gehts ». */
+//ms comment : Whether a word is found, whole or by its start
 const hit = (word: string, haystack: Set<string>): boolean => {
   if (haystack.has(word)) return true;
   if (word.length < 4) return false;
@@ -58,32 +63,45 @@ const hit = (word: string, haystack: Set<string>): boolean => {
 };
 
 /** Part des mots significatifs attendus effectivement présents. */
+//ms comment : Share of the wanted words that are found, from 0 to 1
 export const coverage = (want: string, haystack: Set<string>): number => {
   const w = words(want);
   if (w.length === 0) return 0;
   return w.filter((x) => hit(x, haystack)).length / w.length;
 };
 
+//ms comment : A video that may be the right one
 export interface Candidate {
   /** Titre de la vidéo, tel que renvoyé par oEmbed. */
+  //ms comment : Title
   title: string;
   /** Nom de la chaîne. Il porte souvent l'artiste, notamment les chaînes « - Topic ». */
+  //ms comment : Channel that published the video
   channel: string;
 }
 
+//ms comment : The answer: accepted or not, and why
 export interface Verdict {
   /** Le titre annonce un document SUR la musique, pas la musique. */
+  //ms comment : The title announces a talk about music, not music
   about?: boolean;
   /** Les numeros d'ordre se contredisent : Living Torch II pour I. */
+  //ms comment : The numbers do not match: part II for part I
   numero?: boolean;
   /** Le candidat annonce une version ou une partie non demandee. */
+  //ms comment : True when it is another version of the track
   variante?: boolean;
   /** Mots significatifs que le candidat ajoute a la requete. */
+  //ms comment : What is left once the known words are removed
   surplus?: number;
+  //ms comment : True when it worked
   ok: boolean;
+  //ms comment : How close the titles are, from 0 to 1
   titleScore: number;
+  //ms comment : How close the artists are, from 0 to 1
   artistScore: number;
   /** Vrai quand le candidat est une parution complète, pas une track. */
+  //ms comment : True when the video is a whole release
   fullRelease?: boolean;
 }
 
@@ -96,9 +114,11 @@ export interface Verdict {
       complet, compilation, megamix, et leurs variantes.
    2. La durée dépasse quinze minutes, quand elle est connue. Elle vient de la
       page de résultats de recherche, oEmbed ne la donne pas. */
+//ms comment : Words that announce a whole release and not one track
 export const FULL_RELEASE_MARKERS =
   /\bfull\s*album\b|\balbum\s+complet(?:o)?\b|\b[aá]lbum\s+completo\b|\bfull\s*lp\b|\blp\b|\bmix\s+complet\b|\bcompilation\b|\bmegamix\b|\bfull\s*ep\b|\bcontinuous\s+mix\b|\bdj\s*mix\b|\ball\s+tracks\b/i;
 
+//ms comment : Longest length of a track, in seconds
 export const MAX_TRACK_SECONDS = 15 * 60;
 
 /* CE QUE LA VIDEO EST, ET NON CE DONT ELLE PARLE.
@@ -117,10 +137,12 @@ export const MAX_TRACK_SECONDS = 15 * 60;
    langues rencontrees dans les resultats. « live » n'y figure PAS : une
    captation de concert est de la musique, souvent la seule trace d'un
    morceau, et l'exclure appauvrirait le corpus. */
+//ms comment : Words that announce an interview, a lesson or a documentary
 export const NATURE_MARKERS =
   /\b(?:interview|entrevue|entrevista|explains?|explique|explica|talks?\s+about|parle\s+de|habla\s+de|documentary|documentaire|documental|trailer|bande[-\s]annonce|review|critique|resena|rese[nñ]a|reaction|reaccion|tutorial|tutoriel|how\s+to|comment\s+faire|c[oó]mo\s+hacer|behind\s+the\s+scenes|coulisses|making[-\s]of|breakdown|analysis|analyse|an[aá]lisis|track\s*by\s*track|first\s+look|unboxing)\b/i;
 
 /** Vrai quand le titre annonce un document SUR la musique, pas la musique. */
+//ms comment : Whether the title announces a document about music
 export const isAboutMusic = (title: string): boolean => NATURE_MARKERS.test(title);
 
 
@@ -139,17 +161,20 @@ export const isAboutMusic = (title: string): boolean => NATURE_MARKERS.test(titl
       l'histoire.
    3. Tangerine Dream, Phaedra : 17 min 39. La pièce-titre qui fonde l'école de
       Berlin : le séquenceur devient la structure du morceau. */
+//ms comment : Long tracks allowed, one by one
 const DURATION_EXCEPTIONS: readonly { artist: string; title: string }[] = [
   { artist: 'Brian Eno', title: '1/1' },
   { artist: 'Kraftwerk', title: 'Autobahn' },
   { artist: 'Tangerine Dream', title: 'Phaedra' }
 ];
 
+//ms comment : Whether a track is in that list
 export const isDurationExempt = (artist: string, title: string): boolean =>
   DURATION_EXCEPTIONS.some(
     (x) => normalise(x.artist) === normalise(artist) && normalise(x.title) === normalise(title)
   );
 
+//ms comment : Whether a video is a whole release and not one track
 export const isFullRelease = (
   title: string,
   seconds?: number | null,
@@ -175,13 +200,16 @@ export const isFullRelease = (
    numero, le candidat doit porter LE MEME. Un titre sans numero n'impose
    rien, sans quoi « Acid Tracks » refuserait toute video dont le titre
    contient une annee ou un numero de catalogue. */
+//ms comment : Finds a number at the end of a title
 const NUMERO_FINAL = /\b(?:pt\.?|part|no\.?|vol\.?)?\s*(i{1,3}v?|iv|vi{0,3}|ix|x|\d{1,2})\s*$/i;
 
+//ms comment : Roman numerals
 const ROMAINS: Record<string, number> = {
   i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10
 };
 
 /** Numero d'ordre en fin de titre, ou null s'il n'y en a pas. */
+//ms comment : Number at the end of a title, or null
 const numeroDOrdre = (title: string): number | null => {
   const m = NUMERO_FINAL.exec(title.trim());
   const brut = m?.[1]?.toLowerCase();
@@ -191,6 +219,7 @@ const numeroDOrdre = (title: string): number | null => {
 };
 
 /** Vrai quand les numeros d'ordre se contredisent. */
+//ms comment : Whether two titles carry different numbers
 export const numerosDiscordants = (voulu: string, candidat: string): boolean => {
   const a = numeroDOrdre(voulu);
   if (a === null) return false; // pas de numero cherche, rien a verifier
@@ -220,6 +249,7 @@ export const numerosDiscordants = (voulu: string, candidat: string): boolean => 
    « live » et « remaster » sont volontairement absents : une captation est
    souvent la seule trace d'un morceau, et un remaster reste la meme prise.
    Les exclure appauvrirait le corpus sans rien corriger. */
+//ms comment : Words that name another version
 const VARIANTE =
   /\b(?:remix|rmx|edit|dub|instrumental|acapella|a\s*cappella|rework|bootleg|mashup|vip|extended|reprise|cover|karaoke|version|mix|radio|club|acoustic)\b/i;
 
@@ -231,13 +261,16 @@ const VARIANTE =
     (Live 93 Version) » etaient passes, la liste ne couvrant que « remix » et
     « edit ». Un Club Mix n'est pas la piece de 1977, une Live Version n'est
     pas la version studio. */
+//ms comment : Words that name the original version
 const VARIANTE_NEUTRE = /\b(?:original\s+mix|album\s+version|original\s+version)\b/i;
 
 /* Les subdivisions d'une oeuvre : Part, Vol, Chapter, et les faces A et B.
    « Selected Ambient Works Vol II » n'est pas « Vol I ». La face B d'un
    45 tours n'est pas la face A. */
+//ms comment : Finds a part, a volume or a side
 const SUBDIVISION = /\b(?:part|pt\.?|vol\.?|volume|chapter|chapitre|side)\s*([a-z0-9ivx]+)\b/i;
 
+//ms comment : Versions named between brackets in a title
 const mentionsVariantes = (titre: string): Set<string> => {
   const out = new Set<string>();
   /* On ne regarde QUE l'interieur des parentheses et des crochets : c'est la
@@ -252,11 +285,13 @@ const mentionsVariantes = (titre: string): Set<string> => {
   return out;
 };
 
+//ms comment : Part, volume or side named in a title
 const subdivision = (titre: string): string | null =>
   SUBDIVISION.exec(titre)?.[1]?.toLowerCase() ?? null;
 
 /** Vrai quand le candidat annonce une version ou une partie que le titre
     cherche ne demande pas, ou une autre partie que celle demandee. */
+//ms comment : Whether the video is another version or part than the one wanted
 export const variantesDiscordantes = (voulu: string, candidat: string): boolean => {
   const dem = mentionsVariantes(voulu);
   for (const v of mentionsVariantes(candidat)) {
@@ -290,6 +325,7 @@ export const variantesDiscordantes = (voulu: string, candidat: string): boolean 
    catalogue, une annee : ces mots ne disent rien de l'identite du morceau.
    Sans cette liste, « Charlotte de Witte, Formula (Original Mix)
    [KNTXT010] » serait rejete pour trois mots en trop qui n'en sont pas. */
+//ms comment : Words that add nothing: official, video, remastered
 const BRUIT =
   /^(?:official|officiel|video|videoclip|clip|audio|music|musique|hd|hq|4k|full|complete|the|and|feat|featuring|ft|with|avec|remaster|remastered|remasterise|original|album|single|ep|lp|records?|recordings?|rec|music|out|now|free|download|premiere|exclusive|vinyl|mix|version|edit|extended|radio|club|live|acoustic|instrumental|dub|track|song|new|best|top|classic|old|school|rare|unreleased|bonus|part|pt|vol|volume|no|nr|version|mp3|hq|lyrics?|subtitle[sd]?|visualizer|visualiser|teaser|bpm|special|film|movie|soundtrack|ost|from|taken|anniversary|edition|reissue|bootleg|promo|snippet|preview|hardcore|toppop)$/i;
 
@@ -303,9 +339,11 @@ const BRUIT =
 
    Tout ce qui suit « feat », « ft », « featuring », « with », « pres »,
    « vs » est donc retire avant le comptage. */
+//ms comment : Finds the guests at the end of a title
 const APRES_INVITE = /\b(?:feat|ft|featuring|with|avec|pres|presents|vs|versus)\b[\s\S]*$/i;
 
 /** Mots significatifs, hors bruit, hors chiffres, hors invites. */
+//ms comment : Words that matter, without the guests
 const motsUtiles = (texte: string): string[] =>
   normalise(texte.replace(APRES_INVITE, ' '))
     .split(' ')
@@ -318,6 +356,7 @@ const motsUtiles = (texte: string): string[] =>
     sont des mots en trop legitimes. C'est pourquoi le seuil ne peut pas
     etre a zero, et c'est pourquoi il a ete calibre sur le corpus reel
     plutot que choisi. */
+//ms comment : Number of words the video adds to what was wanted
 export const motsEnTrop = (artist: string, title: string, candidat: string): number => {
   const attendus = new Set([...motsUtiles(artist), ...motsUtiles(title)]);
   return motsUtiles(candidat).filter((w) => !attendus.has(w)).length;
@@ -353,9 +392,11 @@ export const motsEnTrop = (artist: string, title: string, candidat: string): num
    CE FILTRE REDUIT LE TAUX D'ERREUR, IL NE L'ANNULE PAS. Le dire est plus
    utile que de laisser croire a une garantie : la verification par mesure de
    chaque remplacant reste une etape du chantier, pas une precaution. */
+//ms comment : Largest number of extra words accepted
 export const MAX_MOTS_EN_TROP = 5;
 
 /** Le verdict, avec ses deux scores : un rejet doit être explicable. */
+//ms comment : Judges a video for a track
 export const judge = (
   candidate: Candidate,
   artist: string,
@@ -393,9 +434,11 @@ export const judge = (
 
 // ------------------------------------------------------------------ YouTube
 
+//ms comment : Name of the browser we present
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
+//ms comment : Waits, in milliseconds
 export const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /* Espacement des recherches. YouTube coupe sans prévenir après une vingtaine
@@ -403,27 +446,35 @@ export const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeou
    résultat. Symptôme observé, 87 refus sur 105 lignes toutes trouvables, et le
    rapport disait « aucun résultat » là où il fallait lire « on nous a fermé la
    porte ». On espace donc, et on retente. */
+//ms comment : Pause between two searches, in milliseconds
 const SEARCH_INTERVAL_MS = 1400;
+//ms comment : Time of the last search
 let lastSearch = 0;
 
+//ms comment : Waits until the next search is allowed
 const pace = async (): Promise<void> => {
   const wait = SEARCH_INTERVAL_MS - (Date.now() - lastSearch);
   if (wait > 0) await sleep(wait);
   lastSearch = Date.now();
 };
 
+//ms comment : One answer of a search
 export interface SearchHit {
+  //ms comment : Unique identifier
   id: string;
   /** Durée en secondes, lue sur la page de résultats. Null si absente. */
+  //ms comment : Length in seconds, null when unknown
   seconds: number | null;
 }
 
+//ms comment : Turns a length such as 4:13 into seconds
 const parseLength = (text: string): number | null => {
   const parts = text.split(':').map((x) => Number.parseInt(x, 10));
   if (parts.some((x) => !Number.isFinite(x))) return null;
   return parts.reduce((acc, x) => acc * 60 + x, 0);
 };
 
+//ms comment : Reads the videos of a result page
 const scrape = (html: string, limit: number): SearchHit[] => {
   const out: SearchHit[] = [];
   const seen = new Set<string>();
@@ -471,9 +522,11 @@ const scrape = (html: string, limit: number): SearchHit[] => {
    C'est le même défaut que le plafond de durée : une opération qui échoue
    sans le dire. Les appelants interrogent maintenant ce compteur et
    refusent de conclure quand il grimpe. */
+//ms comment : Number of requests, and of failures
 export const reseau = { requetes: 0, echecs: 0 };
 
 /** Part des requêtes qui n'ont jamais abouti. 0 quand rien n'a été tenté. */
+//ms comment : Share of the requests that failed
 export const tauxEchecReseau = (): number =>
   reseau.requetes === 0 ? 0 : reseau.echecs / reseau.requetes;
 
@@ -500,6 +553,7 @@ export const tauxEchecReseau = (): number =>
    dans ce depot. `tsx` ne charge pas `.env` tout seul, et une cle qu'on
    croit posee alors qu'elle est vide retombe silencieusement sur le grattage,
    c'est-a-dire sur la panne qu'on vient de corriger. */
+//ms comment : Reads a key in the environment or in the .env file
 const lireEnv = (nom: string): string => {
   if (process.env[nom]) return process.env[nom] as string;
   try {
@@ -511,11 +565,13 @@ const lireEnv = (nom: string): string => {
   }
 };
 
+//ms comment : YouTube key
 const CLE_YT = lireEnv('YOUTUBE_API_KEY');
 
 /** « PT4M13S » vers 253. Rend null sur une forme inattendue plutot que zero :
     une duree fausse est pire qu'une duree absente, puisque la regle la
     croirait. */
+//ms comment : Turns a YouTube length into seconds, null when unknown
 const dureeIso = (iso: string): number | null => {
   const m = /^P(?:([0-9]+)D)?T(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)S)?$/.exec(iso);
   if (!m) return null;
@@ -530,8 +586,10 @@ const dureeIso = (iso: string): number | null => {
    personne ne lit a l'air de servir. Le jour ou un script d'import voudra
    dire « quota epuise, resultats partiels », il l'exportera avec son
    appelant. */
+//ms comment : What the YouTube service has cost, and whether it is used up
 const quotaYoutube = { recherches: 0, epuise: false };
 
+//ms comment : Searches with the YouTube service, null when it cannot be used
 const chercherParApi = async (query: string, limit: number): Promise<SearchHit[] | null> => {
   if (!CLE_YT || quotaYoutube.epuise) return null;
   try {
@@ -578,6 +636,7 @@ const chercherParApi = async (query: string, limit: number): Promise<SearchHit[]
   }
 };
 
+//ms comment : Searches a video, with the service or on the page
 export const searchYouTube = async (query: string, limit = 4): Promise<SearchHit[]> => {
   reseau.requetes += 1;
   const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
@@ -618,6 +677,7 @@ export const searchYouTube = async (query: string, limit = 4): Promise<SearchHit
 /* oEmbed public, sans clé. Un 200 signifie que la vidéo existe ET qu'elle est
    embarquable, ce qui est exactement la condition de l'iframe. Un 403 veut dire
    que l'intégration est refusée : c'est un rejet, pas une erreur. */
+//ms comment : Title and channel of a video, null when it cannot be shown on our site
 export const oembed = async (videoId: string): Promise<Candidate | null> => {
   const target = encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`);
   try {
@@ -632,9 +692,13 @@ export const oembed = async (videoId: string): Promise<Candidate | null> => {
   }
 };
 
+//ms comment : A video accepted for a track
 export interface Resolution {
+  //ms comment : YouTube video identifier
   videoId: string;
+  //ms comment : The video
   candidate: Candidate;
+  //ms comment : The judgment
   verdict: Verdict;
 }
 
@@ -651,6 +715,7 @@ export interface Resolution {
    Ces genres attendent des morceaux fournis a la main par quelqu'un qui
    connait la scene. Les chercher automatiquement ne produit pas des trous,
    ca produit des erreurs, ce qui est strictement pire. */
+//ms comment : Styles chosen by hand only
 export const GENRES_RESERVES: readonly string[] = [
   'darkpsy',
   'hitech',
@@ -660,9 +725,11 @@ export const GENRES_RESERVES: readonly string[] = [
   'neogoa'
 ];
 
+//ms comment : The same list, quick to search
 const RESERVES = new Set(GENRES_RESERVES);
 
 /** Vrai quand ce genre attend une selection humaine, pas une recherche. */
+//ms comment : Whether a style is chosen by hand only
 export const estGenreReserve = (genreId: string): boolean => RESERVES.has(genreId.trim());
 
 /* ARTISTES A NOM ORDINAIRE : LA RECHERCHE AUTOMATIQUE EST DESACTIVEE.
@@ -694,6 +761,7 @@ export const estGenreReserve = (genreId: string): boolean => RESERVES.has(genreI
 
    Verifier a la main coute moins cher que nettoyer apres coup, et empeche
    qu'une prochaine campagne remette du golf dans l'isolationism. */
+//ms comment : Artists whose name is too common to be searched
 export const ARTISTES_AMBIGUS: readonly string[] = [
   // Ceux qui ont reellement casse, retires du corpus.
   'final',
@@ -728,13 +796,16 @@ export const ARTISTES_AMBIGUS: readonly string[] = [
   'erang'
 ];
 
+//ms comment : The same list, quick to search
 const AMBIGUS = new Set(ARTISTES_AMBIGUS);
 
 /** Vrai quand le nom de l'artiste est trop courant pour etre cherche seul. */
+//ms comment : Whether an artist name is too common
 export const estArtisteAmbigu = (artist: string): boolean =>
   AMBIGUS.has(artist.trim().toLowerCase());
 
 /** Cherche puis vérifie. Renvoie null si rien ne passe le matcher. */
+//ms comment : Searches a track and checks the answers; null when none is good
 export const resolveTrack = async (
   artist: string,
   title: string

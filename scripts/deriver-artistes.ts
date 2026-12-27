@@ -36,31 +36,42 @@ import { genresDuCorpus } from './lib/genres-du-corpus.ts';
 import { ranger, vocabulaire } from '../src/lib/correspondance-styles.ts';
 import { aplatirNom, fusionnerDoublons } from './lib/fusion-noms.ts';
 
+//ms comment : Artists read on Discogs
 const RELEVE = fileURLToPath(new URL('./donnees/artistes.json', import.meta.url));
+//ms comment : File written for the site
 const SORTIE = fileURLToPath(new URL('../src/data/artistes.json', import.meta.url));
 /* L'INDEX INVERSE PART DANS SON PROPRE FICHIER, ET C'EST TOUT LE POINT.
    638 ko bruts, 134 une fois compresses : c'est acceptable pour qui cherche
    un artiste, inacceptable pour qui vient lire une fiche de genre. Le
    separer permet de ne le charger qu'au premier usage de la recherche. */
+//ms comment : Search index, in its own file because it is heavy
 const INDEX = fileURLToPath(new URL('../src/data/artistes-index.json', import.meta.url));
 
 /** Combien d'artistes par style. Trente, comme demande : c'est ce qui tient
     sur un ecran sans devenir un annuaire, et au-dela le classement de Last.fm
     devient du bruit de longue traine. */
+//ms comment : How many artists are kept for each style
 const PAR_STYLE = 30;
 
+//ms comment : What was read on Discogs
 interface Releve {
+  //ms comment : Results, by style
   parStyle: Record<string, string[]>;
+  //ms comment : Results, by artist
   parArtiste: Record<string, Record<string, number>>;
 }
 
+//ms comment : What the script writes at the end
 interface Livre {
   /** Quand la moisson a ete faite, pour que la page puisse le dire. */
+  //ms comment : The fact, or when it was made
   readonly fait: string;
   /** genre id vers les noms, dans l'ordre du classement. */
+  //ms comment : Results, by style
   readonly parGenre: Record<string, string[]>;
 }
 
+//ms comment : Does the whole job of this script
 function main(): void {
   if (!existsSync(RELEVE)) {
     throw new Error('Aucun relevé. Lancez d’abord npm run moissonner:artistes.');
@@ -81,6 +92,7 @@ function main(): void {
   const familleDe = new Map(genres.map((g) => [g.id, g.family]));
 
   /** Ce que Discogs dit d'un artiste, traduit dans notre vocabulaire. */
+  //ms comment : Our styles and families for one artist
   const chezNous = (nom: string): { genres: Set<string>; familles: Set<string> } => {
     const brut = parAplati.get(aplatirNom(nom))?.styles;
     const g = new Set<string>();

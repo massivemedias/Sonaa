@@ -18,6 +18,7 @@ import { SiteNav } from './SiteNav.tsx';
 import { t } from '../langue/langue.ts';
 import './entete.css';
 
+//ms comment : The top of every page
 export function EnTeteSite() {
   return (
     <header className="entete-site">

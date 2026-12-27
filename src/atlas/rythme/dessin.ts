@@ -13,47 +13,72 @@
 import type { Motif } from '../../lib/rythmes.ts';
 import type { Etat } from './arrangement.ts';
 
+//ms comment : Width of the poster, in pixels
 export const LARGEUR_RYTHME = 1080;
+//ms comment : Height of the poster on the page
 export const HAUTEUR_PAGE = 580;
+//ms comment : Height of the poster for the networks
 export const HAUTEUR_RYTHME = 1350;
 
+//ms comment : Shape of the poster: page, post or reel
 export type FormatAffiche = 'page' | 'fil' | 'reel';
+//ms comment : Height of the poster for a reel
 export const HAUTEUR_REEL = 1920;
 
 /* Les cinq teintes de piste, dans l'ordre fixe des jetons --piste-1 a
    --piste-5 (tokens.css). La toile ne lit pas les variables CSS : elles sont
    recopiees ici, et le test du fichier verifie qu'elles n'ont pas diverge. */
+//ms comment : Colours of the lines, in order
 export const TEINTES = ['#ffc857', '#2a9d8f', '#ff7a00', '#95b374', '#f1faee'] as const;
+//ms comment : Text colour
 const CREME = '#f1faee';
+//ms comment : Soft text colour
 const CREME_DOUCE = 'rgba(231, 231, 231, 0.7)';
+//ms comment : Very pale text colour
 const CREME_PALE = 'rgba(231, 231, 231, 0.28)';
+//ms comment : Colour that stands out
 const AMBRE = TEINTES[0];
+//ms comment : Font
 const SANS = "'Google Sans Flex Variable', system-ui, -apple-system, sans-serif";
 
 /** Les textes de l'affiche, deja dans la langue de la page. */
+//ms comment : Texts of the poster
 export interface TextesAffiche {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Currency
   readonly devise: string;
+  //ms comment : Line at the top
   readonly entete: string;
+  //ms comment : Short summary
   readonly resume: string;
+  //ms comment : Root note
   readonly racine: string;
+  //ms comment : Bar
   readonly mesure: string;
+  //ms comment : Name of the site, or null
   readonly signature: string | null;
   /** La langue des noms de piste. */
+  //ms comment : Language of the text
   readonly langue: 'fr' | 'en';
   /** Les noms des etapes, dans l'ordre : drop, montee, silence, drop. */
+  //ms comment : Names of the stages
   readonly sections: readonly [string, string, string, string];
 }
 
 /** L'etat du dessin a un instant : ou en est la tete de lecture, en pas
     fractionnaires depuis le debut (12,5 = au milieu du treizieme pas). */
+//ms comment : What is drawn at a given moment
 export interface Instant {
+  //ms comment : Step that is heard
   readonly position: number;
   /** Ou en est le morceau quand il se construit (rythme/arrangement.ts) ;
       absent, le motif tourne entier, comme au drop. */
+  //ms comment : Where the track is, when it is built in stages
   readonly etat?: Etat | null;
 }
 
+//ms comment : Largest size at which a text fits
 function ajuster(ctx: CanvasRenderingContext2D, texte: string, police: (taille: number) => string, taille: number, largeur: number): void {
   let t = taille;
   ctx.font = police(t);
@@ -63,6 +88,7 @@ function ajuster(ctx: CanvasRenderingContext2D, texte: string, police: (taille: 
   }
 }
 
+//ms comment : Draws a rectangle with round corners
 function pave(ctx: CanvasRenderingContext2D, x: number, y: number, l: number, h: number, r: number): void {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -73,6 +99,7 @@ function pave(ctx: CanvasRenderingContext2D, x: number, y: number, l: number, h:
   ctx.closePath();
 }
 
+//ms comment : Draws the grid of the pattern
 function dessinerGrille(
   ctx: CanvasRenderingContext2D,
   motif: Motif,
@@ -98,6 +125,7 @@ function dessinerGrille(
     if (!etat.actives[p]) return 0.14;
     return 1;
   });
+  //ms comment : Whether a line plays now
   const joue = (p: number): boolean => !etat || (!etat.silence && (etat.actives[p] ?? false));
 
   /* Numeros des temps au-dessus de la grille, et filets verticaux discrets. */
@@ -175,6 +203,7 @@ function dessinerGrille(
   ctx.stroke();
 }
 
+//ms comment : Writes the stages, the current one lit
 function dessinerEtapes(ctx: CanvasRenderingContext2D, textes: TextesAffiche, etat: Etat | null, x: number, y: number): void {
   const courante = etat?.etape ?? 0;
   ctx.font = `600 15px ${SANS}`;
@@ -193,6 +222,7 @@ function dessinerEtapes(ctx: CanvasRenderingContext2D, textes: TextesAffiche, et
   });
 }
 
+//ms comment : Draws the whole poster
 export function dessinerAffiche(ctx: CanvasRenderingContext2D, motif: Motif, textes: TextesAffiche, instant: Instant, format: FormatAffiche = 'fil'): void {
   const W = LARGEUR_RYTHME;
   const etat = instant.etat ?? null;
@@ -204,6 +234,7 @@ export function dessinerAffiche(ctx: CanvasRenderingContext2D, motif: Motif, tex
     ctx.fillStyle = '#211710';
     ctx.fillRect(0, 0, W, H);
 
+    //ms comment : Draws a thin line
     const filet = (y: number, alpha = 0.1): void => {
       ctx.fillStyle = `rgba(231, 231, 231, ${alpha})`;
       ctx.fillRect(M, y, W - 2 * M, 1);
@@ -258,6 +289,7 @@ export function dessinerAffiche(ctx: CanvasRenderingContext2D, motif: Motif, tex
     ctx.translate(0, 260);
   }
 
+  //ms comment : Draws a thin line
   const filet = (y: number, alpha = 0.14): void => {
     ctx.fillStyle = `rgba(239, 231, 216, ${alpha})`;
     ctx.fillRect(M, y, W - 2 * M, 1);

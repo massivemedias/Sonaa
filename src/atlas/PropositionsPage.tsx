@@ -19,8 +19,10 @@ import './credits.css';
 import './contribute.css';
 import { t } from '../langue/langue.ts';
 
+//ms comment : State of the proposals shown
 type Filtre = ProposalStatus | 'toutes';
 
+//ms comment : The filters, with their names
 const FILTRES: readonly { readonly cle: Filtre; readonly label: string }[] = [
   { cle: 'pending', label: 'En attente' },
   { cle: 'accepted', label: 'Acceptées' },
@@ -30,6 +32,7 @@ const FILTRES: readonly { readonly cle: Filtre; readonly label: string }[] = [
 ];
 
 /** Le genre demandé dans l'adresse : #/propositions?genre=house */
+//ms comment : Style asked by the address
 function genreDeLAdresse(): string | null {
   const hash = window.location.hash;
   const q = hash.indexOf('?');
@@ -37,16 +40,22 @@ function genreDeLAdresse(): string | null {
   return new URLSearchParams(hash.slice(q + 1)).get('genre');
 }
 
+//ms comment : The page of the proposals
 export function PropositionsPage() {
+  //ms comment : Filter chosen
   const [filtre, setFiltre] = useState<Filtre>('pending');
+  //ms comment : Style chosen
   const [genreFiltre, setGenreFiltre] = useState<string | null>(genreDeLAdresse);
+  //ms comment : What was typed before signing in
   const [reprise, setReprise] = useState<Brouillon | null>(null);
 
   /* Le routeur de main.tsx ne recharge la page que si la ROUTE change. Or
      « Voir tous les genres » et les liens filtrés ne changent que la partie
      paramètres du fragment : sans cet écouteur, le lien changeait l'adresse
      et l'écran restait tel quel, ce qui donne l'impression d'un clic mort. */
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const auChangement = () => setGenreFiltre(genreDeLAdresse());
     window.addEventListener('hashchange', auChangement);
     return () => window.removeEventListener('hashchange', auChangement);
@@ -64,6 +73,7 @@ export function PropositionsPage() {
      route qui survit au rechargement ; charge à cette page de rendre la
      personne à l'endroit qu'elle a quitté. Un brouillon à rouvrir passe
      d'abord : il vit ici, et le rouvrir EST le retour. */
+  //ms comment : Finds again what was typed before signing in
   useEffect(() => {
     const intention = reprendreIntention();
     if (!intention) return;

@@ -19,6 +19,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
+//ms comment : Path of the main page file
 const COQUILLE = fileURLToPath(new URL('../../index.html', import.meta.url));
 
 describe('la coquille index.html', () => {

@@ -15,34 +15,47 @@
 
 import { SOURCES, type Categorie, type Source } from '../../src/data/news-sources.ts';
 
+//ms comment : Kept available here for the other scripts
 export { SOURCES };
+//ms comment : Kept available here for the other scripts
 export type { Categorie, Source };
 
+//ms comment : One article of a feed
 export interface Article {
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Web link
   readonly lien: string;
   /** ISO, ou null quand le flux ne date pas. */
+  //ms comment : Date
   readonly date: string | null;
+  //ms comment : Picture
   readonly image: string | null;
+  //ms comment : Short summary
   readonly resume: string;
   /** Le flux porte l'article entier (au moins mille signes dans
       content:encoded), la meme regle que la lecture : voir
       worker/src/index.ts, SEUIL_INTEGRAL. */
+  //ms comment : True when the whole text is there
   readonly integral?: boolean | undefined;
   /** Les categories du flux (« Guitars », « Synths »), pour le tri : voir
       filtre-news.ts. Elles ne sont pas ecrites dans news.json. */
+  //ms comment : Tags
   readonly etiquettes?: readonly string[] | undefined;
 }
 
 /* ── Le texte ─────────────────────────────────────────────────────────── */
 
+//ms comment : Coded characters and what they mean
 const ENTITES: Record<string, string> = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: '’', nbsp: ' ',
   rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…', ndash: '\u2013', mdash: '\u2014',
   eacute: 'é', egrave: 'è', agrave: 'à', ccedil: 'ç', ecirc: 'ê', ocirc: 'ô', ucirc: 'û', icirc: 'î',
 };
 
+//ms comment : Turns the coded characters into real ones
 function decoderEntites(s: string): string {
   return s
     .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
@@ -51,6 +64,7 @@ function decoderEntites(s: string): string {
 }
 
 /** Enleve les CDATA, les balises, les entites, et resserre les blancs. */
+//ms comment : Text without tags nor codes
 export function texteNu(brut: string | null | undefined): string {
   if (!brut) return '';
   const sansCdata = brut.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
@@ -63,6 +77,7 @@ export function texteNu(brut: string | null | undefined): string {
     ET ENLEVE D'ABORD LA POUSSIERE DE WORDPRESS : « Read More », « Continue
     reading », « The post X appeared first on Y ». Vu sur Synthtopia des la
     premiere moisson : le resume repetait le titre apres un « Read More ». */
+//ms comment : Cuts a summary on a word; max: number of characters
 export function resumer(brut: string, max = 220): string {
   const texte = brut
     .replace(/\s*(?:Read More|Continue reading|Lire la suite)\b[\s\S]*$/i, '')
@@ -77,11 +92,13 @@ export function resumer(brut: string, max = 220): string {
 
 /* ── Le flux ──────────────────────────────────────────────────────────── */
 
+//ms comment : One field of an item of the feed
 const champ = (bloc: string, nom: string): string | null => {
   const m = bloc.match(new RegExp(`<${nom}(?:\\s[^>]*)?>([\\s\\S]*?)</${nom}>`, 'i'));
   return m?.[1] ?? null;
 };
 
+//ms comment : One attribute of a tag
 const attribut = (bloc: string, balise: string, attr: string): string | null => {
   const m = bloc.match(new RegExp(`<${balise}\\b[^>]*\\b${attr}=["']([^"']+)["']`, 'i'));
   return m?.[1] ?? null;
@@ -89,13 +106,16 @@ const attribut = (bloc: string, balise: string, attr: string): string | null => 
 
 /** L'image d'un article : media:content, media:thumbnail, enclosure, ou la
     premiere balise img du corps. Beaucoup de flux n'en ont aucune. */
+//ms comment : What the address of a picture looks like
 const RESSEMBLE_A_UNE_IMAGE = /\.(?:jpe?g|png|webp|gif|avif)(?:[?#]|$)/i;
+//ms comment : Addresses that are a video or a sound
 const PAS_UNE_IMAGE = /youtube\.com|youtu\.be|vimeo\.com|soundcloud\.com|\.mp4|\.mp3/i;
 
 /* UN media:content N'EST PAS FORCEMENT UNE IMAGE. Gearnews y met l'embed
    YouTube de l'article, et la premiere version en faisait une image cassee
    en tete de tuile. On ne garde media:content que s'il se dit image, ou si
    son adresse en a l'air. */
+//ms comment : Picture of an article, in its feed
 function imageDe(bloc: string): string | null {
   const contenus = [...bloc.matchAll(/<media:content\b([^>]*)>/gi)].map((m) => m[1] ?? '');
   for (const attrs of contenus) {
@@ -117,6 +137,7 @@ function imageDe(bloc: string): string | null {
 
 /** L'image que la page de l'article annonce aux reseaux (og:image), quand
     le flux n'en donne pas. C'est celle que Facebook montrerait : la bonne. */
+//ms comment : Picture that the page of an article gives to social networks
 export function imageDePage(html: string): string | null {
   const m =
     html.match(/<meta\b[^>]*property=["']og:image(?::secure_url)?["'][^>]*content=["']([^"']+)["']/i) ??
@@ -127,6 +148,7 @@ export function imageDePage(html: string): string | null {
   return url && /^https?:\/\//.test(url) ? url : null;
 }
 
+//ms comment : Date in standard form, or null
 function dateDe(brut: string | null): string | null {
   if (!brut) return null;
   const d = new Date(texteNu(brut));
@@ -138,12 +160,14 @@ function dateDe(brut: string | null): string | null {
     doit pas faire tomber les vingt autres. */
 /** Les categories d'un article : <category>Synths</category> en RSS,
     <category term="Synths"/> en Atom. */
+//ms comment : Categories of an article
 function categoriesDe(bloc: string): string[] {
   const rss = [...bloc.matchAll(/<category(?:\s[^>]*)?>([\s\S]*?)<\/category>/gi)].map((m) => texteNu(m[1]));
   const atom = [...bloc.matchAll(/<category\b[^>]*\bterm=["']([^"']+)["'][^>]*\/?>/gi)].map((m) => texteNu(m[1]));
   return [...rss, ...atom].filter((c) => c.length > 0);
 }
 
+//ms comment : Every article of a feed, RSS or Atom
 export function lireFlux(xml: string, source: string): Article[] {
   const items = [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map((m) => m[1] ?? '');
   const entries = items.length > 0 ? [] : [...xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)].map((m) => m[1] ?? '');

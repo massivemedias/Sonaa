@@ -9,13 +9,20 @@
  * L'algorithme suit la norme ISO/IEC 18004 : donnees, Reed-Solomon sur
  * GF(256), placement en zigzag, choix du masque par penalites, format. */
 
+//ms comment : Number of squares on a side
 const TAILLE = 33;
+//ms comment : Number of blocks
 const BLOCS = 2;
+//ms comment : Data in a block
 const DONNEES_PAR_BLOC = 32;
+//ms comment : Repair data in a block
 const CORRECTION_PAR_BLOC = 18;
+//ms comment : Data in the whole code
 const CAPACITE = BLOCS * DONNEES_PAR_BLOC;
+//ms comment : Longest text that fits, in bytes
 export const QR_MAX_OCTETS = CAPACITE - 2;
 
+//ms comment : Multiplies two numbers of the code
 function mul(x: number, y: number): number {
   let z = 0;
   for (let i = 7; i >= 0; i--) {
@@ -25,6 +32,7 @@ function mul(x: number, y: number): number {
   return z & 0xff;
 }
 
+//ms comment : Prepares the calculation of the repair data
 function diviseur(degre: number): number[] {
   const r = new Array<number>(degre).fill(0);
   r[degre - 1] = 1;
@@ -39,6 +47,7 @@ function diviseur(degre: number): number[] {
   return r;
 }
 
+//ms comment : Calculates the repair data
 function reste(donnees: readonly number[], div: readonly number[]): number[] {
   const r = new Array<number>(div.length).fill(0);
   for (const b of donnees) {
@@ -51,8 +60,10 @@ function reste(donnees: readonly number[], div: readonly number[]): number[] {
   return r;
 }
 
+//ms comment : Turns the text into the data of the code
 function motsDeCode(octets: readonly number[]): number[] {
   const bits: number[] = [];
+  //ms comment : Adds some bits
   const pousser = (v: number, n: number): void => {
     for (let i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1);
   };
@@ -74,11 +85,14 @@ function motsDeCode(octets: readonly number[]): number[] {
   return sortie;
 }
 
+//ms comment : The squares of a code, true for black
 type Grille = boolean[][];
 
+//ms comment : Draws the marks that never change
 function fonctions(): { m: Grille; f: Grille } {
   const m: Grille = Array.from({ length: TAILLE }, () => new Array<boolean>(TAILLE).fill(false));
   const f: Grille = Array.from({ length: TAILLE }, () => new Array<boolean>(TAILLE).fill(false));
+  //ms comment : Sets one square
   const poser = (x: number, y: number, noir: boolean): void => {
     if (x < 0 || y < 0 || x >= TAILLE || y >= TAILLE) return;
     (m[y] as boolean[])[x] = noir;
@@ -112,12 +126,15 @@ function fonctions(): { m: Grille; f: Grille } {
   return { m, f };
 }
 
+//ms comment : Writes the description of the code
 function format(m: Grille, masque: number): void {
   const donnee = (0 << 3) | masque; /* correction M = 00 */
   let r = donnee;
   for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
   const bits = ((donnee << 10) | r) ^ 0x5412;
+  //ms comment : Reads one bit of it
   const b = (i: number): boolean => ((bits >>> i) & 1) !== 0;
+  //ms comment : Sets one square
   const poser = (x: number, y: number, v: boolean): void => {
     (m[y] as boolean[])[x] = v;
   };
@@ -131,6 +148,7 @@ function format(m: Grille, masque: number): void {
   poser(8, TAILLE - 8, true);
 }
 
+//ms comment : The eight ways to mix the squares
 export const MASQUES: readonly ((x: number, y: number) => boolean)[] = [
   (x, y) => (x + y) % 2 === 0,
   (_x, y) => y % 2 === 0,
@@ -142,8 +160,10 @@ export const MASQUES: readonly ((x: number, y: number) => boolean)[] = [
   (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0,
 ];
 
+//ms comment : How hard a code is to read; lower is better
 function penalite(m: Grille): number {
   let p = 0;
+  //ms comment : Reads one square
   const at = (x: number, y: number): boolean => (m[y] as boolean[])[x] as boolean;
   /* Suites de cinq modules ou plus, en ligne et en colonne. */
   for (let sens = 0; sens < 2; sens++)
@@ -172,6 +192,7 @@ function penalite(m: Grille): number {
     for (let b = 0; b + 7 <= TAILLE; b++)
       for (let sens = 0; sens < 2; sens++) {
         if (!motif.every((v, i) => (sens ? at(a, b + i) : at(b + i, a)) === v)) continue;
+        //ms comment : Whether a square is white or outside
         const blanc = (i: number): boolean => i < 0 || i >= TAILLE || !(sens ? at(a, i) : at(i, a));
         if ([1, 2, 3, 4].every((k) => blanc(b - k)) || [1, 2, 3, 4].every((k) => blanc(b + 6 + k))) p += 40;
       }
@@ -184,6 +205,7 @@ function penalite(m: Grille): number {
 
 /** La grille du code QR de `texte` : `true` est un module noir, sans la
     marge blanche de quatre modules, que l'affichage ajoute. */
+//ms comment : Makes the QR code of a text
 export function matriceQR(texte: string): boolean[][] {
   const octets = [...new TextEncoder().encode(texte)];
   if (octets.length > QR_MAX_OCTETS) throw new Error('texte trop long pour le code QR');

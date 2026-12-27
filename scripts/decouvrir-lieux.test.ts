@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cleDeNom, dejaConnu, dejaEspace, estUnLieu, nouveauxLieux, type LieuCarte } from './lib/decouvrir-lieux.ts';
 
+//ms comment : Makes a venue for the tests
 const lieu = (nom: string, latitude: number, longitude: number, avis = 0, origine: 'google' | 'osm' = 'google'): LieuCarte => ({
   nom, latitude, longitude, adresse: null, site: null, avis, source: 'https://exemple.ca', origine,
 });

@@ -2,9 +2,13 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ENSEMBLE, STYLES_AVEC_TUTO, fichiersDe, hertz, melangeDe, nomDeNote, rangees, type MesuresDuStyle, type Note, type TutoDeStyle, type Vue } from './tuto-sons.ts';
 
+//ms comment : Reads a data file
 const lire = <T>(chemin: string): T => JSON.parse(readFileSync(chemin, 'utf8')) as T;
+//ms comment : Styles that have a tutorial
 const styles = readdirSync('src/data/tutos').map((f) => f.replace('.json', ''));
+//ms comment : Every tutorial with its measures
 const tous = styles.map((id) => [id, lire<TutoDeStyle>(`src/data/tutos/${id}.json`), lire<MesuresDuStyle>(`src/data/tutos-mesures/${id}.json`)] as const);
+//ms comment : Styles of the atlas
 const genres = new Set(lire<{ genres: { id: string }[] }>('src/data/corpus.json').genres.map((g) => g.id));
 
 describe.each(tous)('le tuto des sons de %s', (id, tuto, mesures) => {
@@ -68,6 +72,7 @@ describe.each(tous)('le tuto des sons de %s', (id, tuto, mesures) => {
 
   it('aucun texte ne manque dans une langue', () => {
     const trous: string[] = [];
+    //ms comment : Checks that every text is in both languages
     const voir = (x: unknown, ou: string): void => {
       if (typeof x !== 'object' || x === null) return;
       if ('fr' in x || 'en' in x) {

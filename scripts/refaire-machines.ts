@@ -32,12 +32,14 @@ import { transaction } from './lib/corpus-store.ts';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : With --dry-run, nothing is written
 const SEC = process.argv.includes('--dry-run');
 
 /* LA TABLE D'EXTRACTION : un motif dans le texte existant, et le nom canonique
    de la machine qu'il designe. Le qualificatif reste dans la phrase d'origine,
    qui passe en sonorites : « Roland TR-909 ecrasee » donne la machine
    « Roland TR-909 » et garde son « ecrasee » de l'autre cote. */
+//ms comment : How to find a machine in a text, and its right name
 const GEAR: [RegExp, string][] = [
   [/\bTR-?808\b/i, 'Roland TR-808'], [/\bTR-?909\b/i, 'Roland TR-909'],
   [/\bTR-?707\b/i, 'Roland TR-707'], [/\bTR-?606\b/i, 'Roland TR-606'],
@@ -112,6 +114,7 @@ const GEAR: [RegExp, string][] = [
    documente pour ce genre-la. Pour les genres nes apres 2000 la reponse
    honnete est souvent logicielle : c'est ce qui les fabrique reellement, et
    dire « boite a rythmes analogique » a leur sujet serait plus joli et faux. */
+//ms comment : Machines written by hand for the styles whose text names none
 const ECRITS: Record<string, string[]> = {
   progressivehouse: ['Roland JP-8000', 'Access Virus', 'Akai S3000', 'Steinberg Cubase'],
   techhouse: ['Ableton Live', 'Roland TR-909', 'Akai MPC', 'Novation Bass Station'],
@@ -178,6 +181,7 @@ const ECRITS: Record<string, string[]> = {
    Krautrock que « Orgue », Philly Soul que « Studio Sigma Sound ». Une ligne
    d'un mot est pire que pas de ligne, elle donne l'air d'avoir repondu.
    Ces entrees s'ajoutent a ce qui a ete extrait, sans le remplacer. */
+//ms comment : Machines added to styles that had too few
 const COMPLEMENTS: Record<string, string[]> = {
   nudisco: ['Roland Juno-106', 'Ableton Live', 'Fender Rhodes'],
   darkdisco: ['Roland Juno-106', 'Korg MS-20', 'Ableton Live'],
@@ -252,16 +256,21 @@ const COMPLEMENTS: Record<string, string[]> = {
   aggrotech: ['Clavia Nord Lead', 'Native Instruments Massive', 'Steinberg Cubase'],
 };
 
+//ms comment : One style of the corpus
 type Genre = { id: string; label: string; machines?: string[]; sonorites?: string[] };
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : The corpus before the change
 const avant = JSON.parse(readFileSync(CORPUS, 'utf8')) as { genres: Genre[] };
 
+//ms comment : Machines named in a text
 const canon = (txt: string): string[] =>
   GEAR.filter(([re]) => re.test(txt)).map(([, n]) => n);
 
 /* UNE ENTREE QUI N'EST QUE LE NOM D'UNE MACHINE NE PART PAS EN SONORITES : elle
    n'ajoute rien a ce que la ligne « Machines » dit deja. Une entree qui porte
    un qualificatif y reste, parce que le qualificatif est l'information. */
+//ms comment : Whether an entry is only the name of a machine
 const estPurGear = (e: string): boolean => {
   const noms = canon(e);
   if (noms.length === 0) return false;
@@ -270,6 +279,7 @@ const estPurGear = (e: string): boolean => {
   return noms.some((n) => nu === n.toLowerCase() || nu === n.toLowerCase().replace(marque, ''));
 };
 
+//ms comment : What each style will receive
 const plan = avant.genres.map((g) => {
   const src = g.machines ?? [];
   const extraites = [...new Set(src.flatMap(canon))];
@@ -282,7 +292,9 @@ const plan = avant.genres.map((g) => {
   return { id: g.id, label: g.label, machines, sonorites, ecrit: extraites.length === 0 && machines.length > 0 };
 });
 
+//ms comment : Styles left without a machine
 const vides = plan.filter((p) => p.machines.length === 0);
+//ms comment : Styles filled by hand
 const ecrits = plan.filter((p) => p.ecrit);
 
 console.log(`${plan.length} genres.`);
@@ -292,6 +304,7 @@ console.log(`  ${ecrits.length} ecrits a la main`);
 console.log(`  ${vides.length} encore sans machine`);
 if (vides.length > 0) console.log('    ' + vides.map((v) => v.id).join(', '));
 
+//ms comment : Entries written by hand that no longer serve
 const inutiles = Object.keys(ECRITS).filter((k) => !plan.some((p) => p.ecrit && p.id === k));
 if (inutiles.length > 0) {
   console.error(`\nCLES ECRITES SANS EMPLOI (genre inconnu ou deja couvert) : ${inutiles.join(', ')}`);

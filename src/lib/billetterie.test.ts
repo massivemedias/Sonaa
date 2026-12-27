@@ -30,7 +30,9 @@ import {
   type BilletDeLaListe,
 } from './billetterie.ts';
 
+//ms comment : Identifier of an event for the tests
 const EV = '11111111-2222-4333-8444-555555555555';
+//ms comment : Identifier of a kind of ticket for the tests
 const TY = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
 
 describe('commission', () => {

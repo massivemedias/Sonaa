@@ -36,9 +36,12 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 
+//ms comment : Files found
 const fichiers: string[] = [];
+//ms comment : Walks through a folder and its folders
 const parcourir = (dossier: string): void => {
   for (const nom of readdirSync(dossier)) {
     if (nom === 'node_modules' || nom === 'dist' || nom.startsWith('.')) continue;
@@ -61,9 +64,11 @@ parcourir(`${RACINE}scripts`);
 
 /* Le code sans ses commentaires. Un nom cite dans une explication n'est pas
    un usage, et ce controle lui-meme en cite plusieurs. */
+//ms comment : The code without its comments
 const sansCommentaires = (t: string): string =>
   t.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
 
+//ms comment : Text of every file
 const sources = new Map<string, string>();
 for (const f of fichiers) sources.set(f, readFileSync(f, 'utf8'));
 
@@ -71,15 +76,22 @@ for (const f of fichiers) sources.set(f, readFileSync(f, 'utf8'));
    - les TYPES, qui ne s'appellent pas ;
    - les composants React, appelés par le JSX et non par leur nom nu ;
    - les points d'entrée, appelés par le navigateur ou par npm. */
+//ms comment : Exports that may stay without a call: types and components
 const EXEMPT = /^(type|interface|const [A-Z]\w* =|function [A-Z])/;
 
+//ms comment : One export nobody uses
 interface Orpheline {
+  //ms comment : File
   fichier: string;
+  //ms comment : Name
   nom: string;
+  //ms comment : Line number
   ligne: number;
 }
 
+//ms comment : Unused exports found
 const orphelines: Orpheline[] = [];
+//ms comment : Exports read
 let exportsVus = 0;
 
 for (const [fichier, texte] of sources) {

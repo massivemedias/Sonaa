@@ -32,42 +32,64 @@ import { ecrireActu, ecrireALaUne, estReedition, lireActu, sortiesALaUne } from 
 import { sansTirets } from './lib/labels-moisson.ts';
 import type { EntreeLabel } from '../src/lib/labels.ts';
 
+//ms comment : Path of the list of labels
 const LABELS = fileURLToPath(new URL('../src/data/labels.json', import.meta.url));
+//ms comment : Path of the list of labels
 const INDEX = fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url));
+//ms comment : Name we give to the sites we read
 const AGENT = 'SonaaAtlas/1.0 (https://sonaa.ca; massivemedias@gmail.com)';
+//ms comment : Discogs key, read from the environment
 const DISCOGS = process.env['DISCOGS_TOKEN'] ?? '';
+//ms comment : With --tout, reads every label
 const TOUT = process.argv.includes('--tout');
+//ms comment : With --seulement=, reads one label
 const SEULEMENT = process.argv.find((a) => a.startsWith('--seulement='))?.slice('--seulement='.length) ?? null;
+//ms comment : With --reprendre, skips the labels already done today
 const REPRENDRE = process.argv.includes('--reprendre');
+//ms comment : Releases kept for each label
 const PAR_LABEL = 5;
+//ms comment : Pause between two requests, in milliseconds
 const PAUSE_MS = DISCOGS ? 1100 : 2600;
 /* LE QUOTA SE LIT DANS LA REPONSE. Discogs dit a chaque fois combien de
    questions il reste dans la minute : tant qu'il en reste, on n'attend pas ;
    pres de la fin, on reprend le pas d'une par seconde. Une pause fixe
    doublait la duree de la moisson pour rien. */
+//ms comment : Requests Discogs still allows in this minute
 let reste = 0;
 
+//ms comment : Waits, in milliseconds
 const pause = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
+//ms comment : Whether a label is read tonight: they are shared between the nights
 const dansLaTranche = (cle: string): boolean => {
   let h = 0;
   for (let i = 0; i < cle.length; i += 1) h = (h * 31 + cle.charCodeAt(i)) % 9973;
   return h % 7 === new Date().getUTCDay();
 };
 
+//ms comment : One release at Discogs
 interface SortieDiscogs {
+  //ms comment : Unique identifier
   readonly id: number;
+  //ms comment : Title
   readonly title?: string;
+  //ms comment : Artist name
   readonly artist?: string;
+  //ms comment : Year
   readonly year?: number;
+  //ms comment : Small picture
   readonly thumb?: string;
+  //ms comment : Format
   readonly format?: string;
+  //ms comment : Kind of item
   readonly type?: string;
 }
 
 /** « Holo (3) » chez Discogs, « Holo » ici. */
+//ms comment : Name without the number Discogs adds
 const sansNumero = (s: string): string => s.replace(/\s+\(\d+\)/g, '').trim();
 
+//ms comment : Asks Discogs, waits and tries again when refused
 async function questionner(url: string): Promise<Response> {
   for (let essai = 0; essai < 4; essai += 1) {
     const r = await fetch(url, {
@@ -83,6 +105,7 @@ async function questionner(url: string): Promise<Response> {
 }
 
 /** Les cinq dernieres sorties d'un label, ou null si Discogs ne repond pas. */
+//ms comment : Five latest releases of a label, null when Discogs does not answer
 async function dernieres(idLabel: string): Promise<SortieRecente[] | null> {
   const r = await questionner(`https://api.discogs.com/labels/${idLabel}/releases?sort=year&sort_order=desc&per_page=30`);
   if (!r.ok) return null;
@@ -114,6 +137,7 @@ async function dernieres(idLabel: string): Promise<SortieRecente[] | null> {
   return sorties;
 }
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   const fiches = JSON.parse(readFileSync(LABELS, 'utf8')) as FicheLabel[];
   const actu = lireActu();

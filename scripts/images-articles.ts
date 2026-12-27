@@ -23,12 +23,16 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : File with the credits of the pictures
 const SORTIE = fileURLToPath(new URL('../src/data/illustrations.json', import.meta.url));
+//ms comment : Folder of the pictures
 const DOSSIER = fileURLToPath(new URL('../public/articles/', import.meta.url));
+//ms comment : With --dry-run, nothing is written
 const DRY = process.argv.includes('--dry-run');
 
 /* LA DEMANDE : une cle utilisee par le corpus, le titre EXACT du fichier chez
    Commons, et la legende francaise qui s'affichera sous l'image. */
+//ms comment : Pictures wanted: key, exact file on Commons, French caption
 const DEMANDES: { cle: string; fichier: string; legende: string }[] = [
   { cle: 'hacienda', fichier: 'File:The Hacienda Nightclub Manchester Floor Sign.jpg', legende: "L'Hacienda, Manchester" },
   { cle: 'packard-detroit', fichier: 'File:Abandoned Packard Automobile Factory Detroit 200.jpg', legende: "L'usine Packard abandonnee, Detroit" },
@@ -51,10 +55,12 @@ const DEMANDES: { cle: string; fichier: string; legende: string }[] = [
   { cle: 'berghain', fichier: 'File:Berghain Berlin Facade.jpg', legende: 'Le Berghain, Berlin' },
 ];
 
+//ms comment : Free licences accepted
 const LIBRES = [
   'cc0', 'public domain', 'cc by', 'cc by-sa', 'cc-by', 'cc-by-sa',
   'attribution', 'gfdl', 'fal', 'no restrictions',
 ];
+//ms comment : Whether a licence lets us use the picture
 const estLibre = (l: string): boolean => {
   const x = l.toLowerCase().trim();
   if (!x) return false;
@@ -62,21 +68,33 @@ const estLibre = (l: string): boolean => {
   return LIBRES.some((ok) => x.startsWith(ok));
 };
 
+//ms comment : What is known about one item
 interface Fiche {
+  //ms comment : Caption
   readonly legende: string;
+  //ms comment : File
   readonly fichier: string;
+  //ms comment : Address of the picture on the source site
   readonly distant: string;
+  //ms comment : Author
   readonly auteur: string;
+  //ms comment : Licence of the picture
   readonly licence: string;
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Width
   readonly largeur: number;
+  //ms comment : Height
   readonly hauteur: number;
 }
 
+//ms comment : Text without its tags
 const sansBalises = (s: string): string =>
   s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+//ms comment : Name we give to the sites we read
 const AGENT = 'SonaaAtlas/1.0 (https://sonaa.ca; massivemedias@gmail.com)';
 
+//ms comment : Reads a picture on Commons, null when it is not free
 async function fiche(titre: string, legende: string): Promise<Fiche | null> {
   const url =
     'https://commons.wikimedia.org/w/api.php?action=query&format=json' +
@@ -131,13 +149,16 @@ async function fiche(titre: string, legende: string): Promise<Fiche | null> {
   };
 }
 
+//ms comment : Pictures already there
 const deja: Record<string, Fiche> = existsSync(SORTIE)
   ? (JSON.parse(readFileSync(SORTIE, 'utf8')) as Record<string, Fiche>)
   : {};
 
 if (!DRY && !existsSync(DOSSIER)) mkdirSync(DOSSIER, { recursive: true });
 
+//ms comment : Pictures taken
 let pris = 0;
+//ms comment : Pictures refused
 let refuses = 0;
 for (const d of DEMANDES) {
   if (deja[d.cle]) { console.log(`  deja la ${d.cle}`); continue; }

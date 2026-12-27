@@ -22,12 +22,17 @@ import { PROPOSITIONS_OUVERTES } from '../lib/config.ts';
 import { usePresence } from '../lib/presence.ts';
 import './pied.css';
 
+//ms comment : One link at the bottom of the page
 interface Lien {
+  //ms comment : Link address
   readonly href: string;
+  //ms comment : Name shown
   readonly label: string;
+  //ms comment : True when it leaves the site
   readonly externe?: boolean;
 }
 
+//ms comment : The bottom of every page
 export function PiedDePage() {
   const presence = usePresence();
   const presents = presence.n;
@@ -72,6 +77,7 @@ export function PiedDePage() {
     { href: '#/mentions', label: t.mentionsCourt },
   ];
 
+  //ms comment : Draws one link
   const lien = (l: Lien) => (
     <a
       key={l.href + l.label}

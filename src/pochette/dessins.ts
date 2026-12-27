@@ -10,11 +10,14 @@
  * SONAA STUDIO DESSINE LES MEMES (src/sonaa/Cover.cpp de son depot) : memes
  * figures, memes noms, memes couleurs. Une figure de plus va des deux cotes. */
 
+//ms comment : Every shape that can be drawn
 export const FIGURES = ['soleil', 'ruban', 'arches', 'vagues', 'disque', 'rayons', 'collines', 'fleur', 'colonnes', 'tunnel', 'globe', 'virages'] as const;
+//ms comment : One of those shapes
 export type Figure = (typeof FIGURES)[number];
 
 /* Les cinq fonds, et les sept couleurs que chacun laisse bien lire. Jamais un
    aplat jaune en fond, jamais un gris neutre (Mika). */
+//ms comment : The backgrounds and the colours that go with them
 export const FONDS = {
   brun: { fond: '#211710', encre: '#f1faee', bandes: ['#ff7a00', '#ffa031', '#ffc857', '#f1faee', '#a9b572', '#2a9d8f', '#264653'] },
   nuit: { fond: '#16303b', encre: '#f1faee', bandes: ['#ff7a00', '#ffa031', '#ffc857', '#f1faee', '#a9b572', '#2a9d8f', '#c8431b'] },
@@ -22,16 +25,23 @@ export const FONDS = {
   creme: { fond: '#f0dfb9', encre: '#211710', bandes: ['#ff7a00', '#ffa031', '#c8431b', '#211710', '#a9b572', '#2a9d8f', '#264653'] },
   orange: { fond: '#d9540f', encre: '#fff3dc', bandes: ['#211710', '#7c2410', '#ffa031', '#ffc857', '#f1faee', '#2a9d8f', '#264653'] },
 } as const;
+//ms comment : One of those backgrounds
 export type Fond = keyof typeof FONDS;
+//ms comment : Names of the backgrounds
 export const NOMS_DES_FONDS = Object.keys(FONDS) as Fond[];
 
+//ms comment : A cover, before it is drawn
 export interface Pochette {
+  //ms comment : Number that starts the random draw
   readonly graine: number;
+  //ms comment : Its shape
   readonly figure: Figure;
+  //ms comment : Its background
   readonly fond: Fond;
 }
 
 /** Un tirage qui se refait : la meme graine rend la meme suite. */
+//ms comment : Makes random numbers that can be made again
 export function hasard(graine: number): () => number {
   let a = graine >>> 0 || 1;
   return () => {
@@ -44,6 +54,7 @@ export function hasard(graine: number): () => number {
 
 /* CE QUE LES MOTS APPELLENT, en francais et en anglais. L'assistant lit la
    phrase, garde les figures et les fonds qu'elle nomme, et tire le reste. */
+//ms comment : Words that call each shape
 const MOTS_FIGURES: Readonly<Record<Figure, RegExp>> = {
   soleil: /soleil|couche|coucher|aube|aurore|\bete\b|plage|sun|dawn|dusk|summer|beach|chaud|warm/,
   ruban: /ruban|route|voyage|chemin|\bflow|road|trip|ribbon|glisse|roule|groov/,
@@ -58,6 +69,7 @@ const MOTS_FIGURES: Readonly<Record<Figure, RegExp>> = {
   globe: /monde|planete|globe|espace|etoile|lune|cosmi|world|planet|space|star|moon|ambient/,
   virages: /virage|serpent|labyrinthe|funk|basse|bass|snake|maze|bend|danse|dance|jungle|break/,
 };
+//ms comment : Words that call each background
 const MOTS_FONDS: Readonly<Record<Fond, RegExp>> = {
   brun: /brun|terre|\bbois\b|cafe|desert|sombre|\bdark|brown|wood|earth|coffee|cave/,
   nuit: /nuit|minuit|bleu|\bmer\b|lune|espace|etoile|ocean|night|midnight|blue|\bsea\b|moon|space|star/,
@@ -65,8 +77,10 @@ const MOTS_FONDS: Readonly<Record<Fond, RegExp>> = {
   creme: /creme|jour|clair|matin|douce?\b|sable|papier|cream|\bday|light|morning|soft|sand|paper/,
   orange: /orange|\bfeu\b|chaud|\bete\b|soleil|fire|\bhot|warm|summer|rouge|\bred\b|energie|energy/,
 };
+//ms comment : Text without accents nor capital letters
 const sansAccent = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+//ms comment : Finds the shapes and backgrounds asked in a sentence
 export function lirePhrase(phrase: string): { readonly figures: Figure[]; readonly fonds: Fond[] } {
   const p = sansAccent(phrase);
   return {
@@ -77,10 +91,13 @@ export function lirePhrase(phrase: string): { readonly figures: Figure[]; readon
 
 /** Des propositions toutes differentes : ce que la phrase et les choix
     demandent d'abord, puis ce que le hasard y ajoute. */
+//ms comment : Offers covers that are all different
 export function proposer(graine: number, n: number, phrase: string, figure: Figure | null, fond: Fond | null): Pochette[] {
   const h = hasard(graine);
   const lu = lirePhrase(phrase);
+  //ms comment : Mixes a list
   const melanger = <T,>(l: readonly T[]): T[] => l.map((x) => [h(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  //ms comment : What was asked, or everything in a random order
   const suite = <T,>(voulus: readonly T[], tous: readonly T[]): T[] => (voulus.length ? voulus : melanger(tous)) as T[];
   const figures = suite(figure ? [figure] : lu.figures, FIGURES);
   const fonds = suite(fond ? [fond] : lu.fonds, NOMS_DES_FONDS);
@@ -92,24 +109,32 @@ export function proposer(graine: number, n: number, phrase: string, figure: Figu
 }
 
 /* ═══ LE DESSIN ═══ Tout est dans un carre de 1000. */
+//ms comment : A full turn
 const TOUR = Math.PI * 2;
+//ms comment : Short name for the drawing surface
 type C = CanvasRenderingContext2D;
 
 /* Une figure entiere se pose au-dessus du titre ; les autres sortent du cadre
    de toute facon, et le titre n'en coupe qu'un bout. */
+//ms comment : Shapes that are placed above the title
 const ENTIERES: ReadonlySet<Figure> = new Set(['soleil', 'disque', 'fleur', 'globe']);
 
 /** `bas` : la part du bas que le titre couvrira, de 0 a 1. */
+//ms comment : Draws a cover without its title
 function dessiner(ctx: C, p: Pochette, cote: number, bas = 0): void {
   const { fond, bandes } = FONDS[p.fond];
   const h = hasard(p.graine);
+  //ms comment : Random number between two values
   const entre = (a: number, b: number): number => a + (b - a) * h();
+  //ms comment : Random choice in a list
   const parmi = <T,>(l: readonly T[]): T => l[Math.min(l.length - 1, Math.floor(h() * l.length))] as T;
   /* Les sept couleurs dans l'ordre du ruban, prises d'un bout ou de l'autre :
      toujours le meme voisinage, jamais un arlequin. */
   const de = Math.floor(h() * 7);
   const sens = h() < 0.5 ? 1 : -1;
+  //ms comment : Colour of a band
   const c = (k: number): string => bandes[(((de + sens * k) % 7) + 7) % 7] as string;
+  //ms comment : Draws a disc
   const rond = (x: number, y: number, r: number, k: number | null): void => {
     if (r <= 0) return;
     ctx.fillStyle = k === null ? fond : c(k);
@@ -117,6 +142,7 @@ function dessiner(ctx: C, p: Pochette, cote: number, bas = 0): void {
     ctx.arc(x, y, r, 0, TOUR);
     ctx.fill();
   };
+  //ms comment : Draws a thick line
   const bande = (k: number, e: number, tracer: () => void): void => {
     ctx.strokeStyle = c(k);
     ctx.lineWidth = e + 1.5;
@@ -371,10 +397,13 @@ function dessiner(ctx: C, p: Pochette, cote: number, bas = 0): void {
 
 /* LE TITRE, SUR UNE BANDE PLEINE EN BAS : une lettre posee sur sept couleurs
    ne se lit pas. La police est celle des titres du site. */
+//ms comment : Font of the title
 const POLICE_TITRE = "Caprasimo, 'Sonaa Titre Ext', Georgia, serif";
+//ms comment : Font of the artist
 const POLICE_NOTE = "'Google Sans', 'Google Sans Ext', system-ui, sans-serif";
 
 /** La pochette entiere : le dessin, et le titre s'il y en a un. */
+//ms comment : Draws the whole cover, with its title
 export function composer(ctx: C, p: Pochette, cote: number, titre: string, artiste: string): void {
   if (!titre.trim()) return dessiner(ctx, p, cote);
   const { fond, encre } = FONDS[p.fond];
@@ -416,6 +445,7 @@ export function composer(ctx: C, p: Pochette, cote: number, titre: string, artis
 }
 
 /** La pochette en fichier, prete a deposer : 1200 px, WebP. */
+//ms comment : Makes the picture file of a cover
 export async function fabriquer(p: Pochette, titre: string, artiste: string): Promise<File> {
   const cote = 1200;
   const toile = document.createElement('canvas');
@@ -432,6 +462,7 @@ export async function fabriquer(p: Pochette, titre: string, artiste: string): Pr
   return new File([blob], blob.type === 'image/webp' ? 'cover.webp' : 'cover.png', { type: blob.type });
 }
 
+//ms comment : Waits until the fonts are loaded
 export async function policesPretes(): Promise<void> {
   try {
     await Promise.all([document.fonts.load(`400 40px Caprasimo`), document.fonts.load(`500 20px 'Google Sans'`)]);

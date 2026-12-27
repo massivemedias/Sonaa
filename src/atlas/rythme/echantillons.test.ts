@@ -8,16 +8,20 @@ import { fichierDe, kitDuMotif } from './echantillons.ts';
 import { INSTRUMENTS, sonAccorde, zoneDe } from './instruments.ts';
 import { fichiersDuMotif, sonsDuMotif } from './son.ts';
 
+//ms comment : Every pattern
 const motifs = RYTHMES as unknown as Record<string, Motif>;
+//ms comment : Every pattern with its family
 const styles = CORPUS.genres.flatMap((g) => {
   const m = motifs[g.id];
   return m ? [{ motif: m, famille: g.family }] : [];
 });
+//ms comment : Gives a pattern
 const motif = (id: string): Motif => {
   const m = motifs[id];
   if (!m) throw new Error(id);
   return m;
 };
+//ms comment : Sound of a line in a pattern
 const instrumentDe = (id: string, famille: string, voix: string): string | undefined => {
   const m = motif(id);
   const i = m.pistes.findIndex((p) => p.voix === voix);

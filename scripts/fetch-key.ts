@@ -20,11 +20,13 @@ import { fileURLToPath } from 'node:url';
 import { normalise, sleep } from './lib/match.ts';
 import { patchTracks } from './lib/corpus-store.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
 
 /* Jeton depuis l'environnement OU un fichier .env à la racine (gitignoré).
    Sans dépendance : trois lignes de parseur suffisent, et le script marche
    que le jeton soit exporté dans le shell ou posé dans le fichier. */
+//ms comment : Reads a key in the environment or in the .env file
 const envToken = (name: string): string | undefined => {
   if (process.env[name]) return process.env[name];
   try {
@@ -35,17 +37,27 @@ const envToken = (name: string): string | undefined => {
     return undefined;
   }
 };
+//ms comment : Key of the service that gives musical keys
 const KEY = envToken('GETSONGKEY_KEY');
+//ms comment : Option --limit, as text
 const limitArg = process.argv.find((a) => a.startsWith('--limit='));
+//ms comment : How many tracks to search at most
 const LIMIT = limitArg ? Number.parseInt(limitArg.slice('--limit='.length), 10) : Infinity;
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Musical key
   key?: string;
 }
+//ms comment : The corpus: every family, style and track
 interface Corpus {
+  //ms comment : Styles
   genres: { id: string; tracks: Track[] }[];
 }
 
@@ -59,6 +71,7 @@ if (!KEY) {
 }
 
 /** Cherche la track et rend la tonalité SEULEMENT sur correspondance exacte. */
+//ms comment : Musical key of a track, only when artist and title match exactly
 const resolveKey = async (artist: string, title: string): Promise<string | null> => {
   const url =
     `https://api.getsong.co/search/?api_key=${encodeURIComponent(KEY)}` +
@@ -83,16 +96,21 @@ const resolveKey = async (artist: string, title: string): Promise<string | null>
   }
 };
 
+//ms comment : Keys found, by video
 const remember = new Map<string, string>();
 // Écriture par le SEUL module autorisé : champ key uniquement.
+//ms comment : Writes the corpus on the disk
 const writeCorpus = (): void => {
   const patches = new Map<string, { key?: unknown }>();
   for (const [videoId, key] of remember) patches.set(videoId, { key });
   patchTracks(['key'], patches);
 };
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
+//ms comment : Tracks to work on
 const queue: Track[] = [];
+//ms comment : Videos already seen
 const seen = new Set<string>();
 for (const genre of corpus.genres) {
   for (const list of [genre.tracks]) {
@@ -104,7 +122,9 @@ for (const genre of corpus.genres) {
   }
 }
 
+//ms comment : Tracks done
 let done = 0;
+//ms comment : Keys found
 let found = 0;
 for (const track of queue) {
   if (done >= LIMIT) break;
@@ -123,6 +143,7 @@ for (const track of queue) {
 }
 
 writeCorpus();
+//ms comment : Success rate, in percent
 const rate = done > 0 ? Math.round((found / done) * 100) : 0;
 console.log(`\n${done} tracks interrogées : ${found} tonalités relevées (${rate} %).`);
 if (rate < 30) {

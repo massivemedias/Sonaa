@@ -32,13 +32,19 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
+//ms comment : YouTube key
 const CLE = process.env['YOUTUBE_API_KEY'];
 
+//ms comment : One track
 interface Track { youtubeId: string; artist: string; title: string }
+//ms comment : One style
 interface Genre { id: string; label: string; tracks: Track[] }
+//ms comment : The corpus
 interface Corpus { genres: Genre[] }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(`${RACINE}src/data/corpus.json`, 'utf8')) as Corpus;
 
 if (!CLE) {
@@ -52,8 +58,10 @@ if (!CLE) {
   process.exit(2);
 }
 
+//ms comment : Waits, in milliseconds
 const sommeil = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
+//ms comment : Middle value of a list
 const mediane = (v: number[]): number => {
   if (v.length === 0) return 0;
   const t = [...v].sort((a, b) => a - b);
@@ -62,6 +70,7 @@ const mediane = (v: number[]): number => {
   return Math.round(((t[m - 1] ?? 0) + (t[m] ?? 0)) / 2);
 };
 
+//ms comment : Does the whole job of this script
 const main = async (): Promise<void> => {
   const tous: string[] = [];
   for (const g of corpus.genres) for (const t of g.tracks) tous.push(t.youtubeId);

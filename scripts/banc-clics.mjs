@@ -34,13 +34,20 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+//ms comment : Port used to drive Chrome
 const PORT = 9401;
+//ms comment : Width of the window
 const L = 1280;
+//ms comment : Height of the window
 const H = 800;
+//ms comment : Style to open, given on the command line
 const GENRE = process.argv[2] ?? 'Detroit Techno';
 
+//ms comment : Waits, in milliseconds
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+//ms comment : Temporary profile of Chrome
 const profil = mkdtempSync(join(tmpdir(), 'sonaa-banc-'));
+//ms comment : The Chrome started for the test
 const chrome = spawn(
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   [
@@ -51,6 +58,7 @@ const chrome = spawn(
   { stdio: 'ignore' }
 );
 
+//ms comment : Closes Chrome, cleans, and leaves with code c
 const finir = async (c) => {
   try { chrome.kill(); } catch { /* deja mort */ }
   await attendre(300);
@@ -58,7 +66,9 @@ const finir = async (c) => {
   process.exit(c);
 };
 
+//ms comment : Drives Chrome through its debugging protocol
 class Cdp {
+  //ms comment : ws: connection to Chrome
   constructor(ws) {
     this.ws = ws; this.id = 0; this.a = new Map();
     ws.addEventListener('message', (e) => {
@@ -69,10 +79,12 @@ class Cdp {
       if (m.error) p.j(new Error(m.error.message)); else p.r(m.result);
     });
   }
+  //ms comment : Sends an order to Chrome and waits for the answer
   envoyer(method, params = {}) {
     this.id += 1; const id = this.id;
     return new Promise((r, j) => { this.a.set(id, { r, j }); this.ws.send(JSON.stringify({ id, method, params })); });
   }
+  //ms comment : Runs an expression in the page and gives its value
   async ev(e) {
     const r = await this.envoyer('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? 'err');
@@ -80,6 +92,7 @@ class Cdp {
   }
 }
 
+//ms comment : Does the whole job of this script
 const main = async () => {
   let ws;
   for (let i = 0; i < 60; i += 1) {
@@ -118,7 +131,9 @@ const main = async () => {
   /* IMMOBILE, ET NON « APRES DEUX SECONDES ». On lit la camera deux fois a
      250 ms d'intervalle : tant qu'elle bouge, on attend. Un delai fixe est un
      pari sur la vitesse de la machine, et il a deja fait mentir un banc. */
+  //ms comment : Waits until the camera of the atlas stops moving
   const immobile = async (maxMs = 9000) => {
+    //ms comment : Reads the position of the camera
     const lire = () => cdp.ev(`(()=>{const f=window.__atlas.framing();return f.azimuth+'|'+f.elevation+'|'+Math.round(f.distance*100);})()`);
     let precedent = await lire();
     for (let t = 0; t < maxMs; t += 250) {
@@ -130,6 +145,7 @@ const main = async () => {
     return false;
   };
 
+  //ms comment : Clicks at a place of the window
   const clic = async (x, y) => {
     await cdp.envoyer('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
     await attendre(120);
@@ -142,6 +158,7 @@ const main = async () => {
 
   /* Ouvrir le genre racine par la recherche : c'est le chemin d'un visiteur
      pour atteindre un genre qui n'est pas nomme a la vue d'ensemble. */
+  //ms comment : Opens the style through the search, as a visitor would
   const ouvrirRacine = async () => {
     await cdp.envoyer('Input.dispatchKeyEvent', { type: 'keyDown', key: '/', code: 'Slash', text: '/', windowsVirtualKeyCode: 191 });
     await cdp.envoyer('Input.dispatchKeyEvent', { type: 'keyUp', key: '/', code: 'Slash', windowsVirtualKeyCode: 191 });

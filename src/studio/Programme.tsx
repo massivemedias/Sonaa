@@ -14,36 +14,55 @@ import './studio.css';
 /* AU TELEPHONE LE RUBAN RESTE UN RUBAN : sept bandes minces, un nom chacune. Un
    appui en ouvre une sur ses plugins et referme l'autre (Mika, le 26 decembre
    2026 : « quelque chose de mieux et moins large pour la vue mobile »). */
+//ms comment : Width from which the ribbon is fully shown
 const GRAND = '(min-width: 900px)';
+//ms comment : Follows the width of the window
 const ecouterLaLargeur = (suite: () => void): (() => void) => {
   const m = window.matchMedia(GRAND);
   m.addEventListener('change', suite);
   return () => m.removeEventListener('change', suite);
 };
+//ms comment : Whether the window is wide
 const useGrandEcran = (): boolean => useSyncExternalStore(ecouterLaLargeur, () => window.matchMedia(GRAND).matches);
+//ms comment : Whether the visitor asked for no movement
 const sansMouvement = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+//ms comment : What the row of plugins and the names share
 interface Programme {
+  //ms comment : What is chosen
   readonly choisi: SlugPlugin;
+  //ms comment : Chooses a plugin
   readonly choisir: (slug: SlugPlugin, montrer?: boolean) => void;
+  //ms comment : Goes to the next or the previous one
   readonly pas: (n: number) => void;
+  //ms comment : Follows the row while it moves
   readonly suivre: () => void;
+  //ms comment : Called when a finger touches the row
   readonly lacher: () => void;
+  //ms comment : Channel
   readonly chaine: RefObject<HTMLUListElement | null>;
+  //ms comment : Element of each plugin
   readonly cases: RefObject<Map<SlugPlugin, HTMLLIElement>>;
 }
 
+//ms comment : Prepares the row and its names
 export function useProgramme(): Programme {
+  //ms comment : Plugin chosen
   const [choisi, setChoisi] = useState<SlugPlugin>('limbo');
+  //ms comment : The row
   const chaine = useRef<HTMLUListElement>(null);
+  //ms comment : Element of each plugin
   const cases = useRef(new Map<SlugPlugin, HTMLLIElement>());
   /* Pendant qu'elle va chercher un plugin, la rangee en croise d'autres : ils
      n'allument pas leur nom. D'un bout a l'autre, le trajet prend le temps que
      le navigateur veut : c'est l'arrivee qui y met fin, ou la main du visiteur,
      ou quatre secondes. */
+  //ms comment : Time until which the row moves by itself
   const enRoute = useRef(0);
+  //ms comment : Place where it is going
   const cible = useRef(0);
 
+  //ms comment : Chooses a plugin and brings it into view
   const choisir = useCallback((slug: SlugPlugin, montrer = false) => {
     setChoisi(slug);
     const liste = chaine.current;
@@ -58,6 +77,7 @@ export function useProgramme(): Programme {
 
   /* LE NOM ALLUME SUIT LA RANGEE. Le repere va du bord gauche, au depart, au
      bord droit, au bout : chaque plugin a son tour, meme les derniers. */
+  //ms comment : Lights the name of the plugin that is in view
   const suivre = (): void => {
     const liste = chaine.current;
     if (!liste) return;
@@ -75,11 +95,13 @@ export function useProgramme(): Programme {
     setChoisi(trouve);
   };
 
+  //ms comment : The visitor takes control of the row
   const lacher = (): void => {
     enRoute.current = 0;
   };
 
   const rang = PLUGINS.findIndex(([slug]) => slug === choisi);
+  //ms comment : Goes to the next or the previous plugin
   const pas = (n: number): void => {
     const suivant = PLUGINS[(rang + n + PLUGINS.length) % PLUGINS.length];
     if (suivant) choisir(suivant[0]);
@@ -91,17 +113,24 @@ export function useProgramme(): Programme {
 /** Les sept familles : en Retro, les sept bandes d'un ruban. Les plugins d'une
  * famille se montrent quand la souris vient sur elle (Mika, le 26 decembre
  * 2026) ; au doigt, un appui l'ouvre. */
+//ms comment : The seven families, as seven bands
 export function Familles({ programme: { choisi, choisir } }: { readonly programme: Programme }) {
   const enRuban = useGrandEcran();
+  //ms comment : The list of families
   const liste = useRef<HTMLUListElement>(null);
   const bandes = useBandes(liste, enRuban);
+  //ms comment : Family open on a phone
   const [ouverte, setOuverte] = useState<FamilleStudio | null>(null);
+  //ms comment : Clock before a name is shown
   const survol = useRef(0);
   /* Un clic fait remonter la page : un autre nom arrive sous la souris sans
      qu'elle ait bouge, il ne compte pas. */
+  //ms comment : Time of the last click
   const clic = useRef(0);
+  //ms comment : Stops that clock when leaving
   useEffect(() => () => window.clearTimeout(survol.current), []);
 
+  //ms comment : What the mouse does on a name
   const gestes = (slug: SlugPlugin): GestesDuNom => ({
     onClick: () => {
       clic.current = Date.now();
@@ -173,6 +202,7 @@ export function Familles({ programme: { choisi, choisir } }: { readonly programm
 }
 
 /** La rangee d'appareils : elle se voit des l'ouverture de la page. */
+//ms comment : The row of plugins
 export function RangeeDAppareils({ programme }: { readonly programme: Programme }) {
   const { choisi, pas, suivre, lacher, chaine, cases } = programme;
   return (

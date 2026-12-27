@@ -37,18 +37,27 @@ import './selecteur-ville.css';
    rien ; ce qu'on evite, c'est de REANNONCER la liste a chaque frappe pour
    qui ecoute la page. 250 ms est le delai ou l'on cesse de taper sans avoir
    l'impression d'attendre. */
+//ms comment : Wait after the last letter, in milliseconds
 const ATTENTE_MS = 250;
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Cities
   readonly villes: readonly Ville[];
+  //ms comment : City chosen
   readonly choisie: Ville | null;
+  //ms comment : Called with the new city
   readonly onChoisir: (v: Ville) => void;
   /** Rendu sous le champ. Sert au profil, qui y met le bouton d'effacement. */
+  //ms comment : What is shown under the field
   readonly enDessous?: React.ReactNode;
+  //ms comment : Label shown
   readonly etiquette: string;
+  //ms comment : True to put the keyboard in the field at once
   readonly autoFocus?: boolean;
 }
 
+//ms comment : A field to choose a city
 export function SelecteurVille({
   villes,
   choisie,
@@ -57,19 +66,26 @@ export function SelecteurVille({
   etiquette,
   autoFocus,
 }: Props) {
+  //ms comment : Words typed in the search
   const [terme, setTerme] = useState('');
+  //ms comment : Text typed, a little later
   const [termeRetarde, setTermeRetarde] = useState('');
+  //ms comment : Line lit in the list
   const [surligne, setSurligne] = useState(0);
+  //ms comment : Whether it is open
   const [ouvert, setOuvert] = useState(false);
+  //ms comment : The field
   const champ = useRef<HTMLInputElement>(null);
   const idListe = useId();
   const idChamp = useId();
 
+  //ms comment : Waits for the end of the typing
   useEffect(() => {
     const t = setTimeout(() => setTermeRetarde(terme), ATTENTE_MS);
     return () => clearTimeout(t);
   }, [terme]);
 
+  //ms comment : Cities found
   const resultats = useMemo(
     () => chercherVilles(termeRetarde, villes),
     [termeRetarde, villes]
@@ -78,8 +94,10 @@ export function SelecteurVille({
   /* Le surlignage revient en tete a chaque nouvelle recherche : garder la
      cinquieme ligne surlignee alors que la liste a change designe une ville
      qu'on n'a pas regardee. */
+  //ms comment : Lights the first line after each search
   useEffect(() => setSurligne(0), [termeRetarde]);
 
+  //ms comment : Chooses a city
   const choisir = useCallback(
     (v: Ville) => {
       onChoisir(v);
@@ -90,6 +108,7 @@ export function SelecteurVille({
     [onChoisir]
   );
 
+  //ms comment : Reads the arrows, Enter and Escape
   const auClavier = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       if (resultats.length === 0) return;
@@ -118,6 +137,7 @@ export function SelecteurVille({
   };
 
   const listeVisible = ouvert && resultats.length > 0;
+  //ms comment : Identifier of a line, for the screen readers
   const idOption = (i: number) => `${idListe}-${i}`;
 
   return (

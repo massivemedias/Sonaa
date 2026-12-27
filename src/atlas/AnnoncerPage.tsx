@@ -20,10 +20,14 @@ import { PiedDePage } from './PiedDePage.tsx';
 import './credits.css';
 import './annoncer.css';
 
+//ms comment : Writes a number in the language of the page
 const nombre = (n: number) => new Intl.NumberFormat(langue === 'en' ? 'en-CA' : 'fr-CA').format(n);
 
+//ms comment : The public numbers of the site
 function Chiffres() {
+  //ms comment : The numbers, null while they load
   const [stats, setStats] = useState<StatsPubliques | null>(null);
+  //ms comment : Reads the numbers
   useEffect(() => {
     void statsPubliques().then(setStats);
   }, []);
@@ -50,8 +54,11 @@ function Chiffres() {
   );
 }
 
+//ms comment : The form to ask for an advert
 function Formulaire() {
+  //ms comment : Where the form is: typing, sending, sent or failed
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'envoye' | 'erreur'>('saisie');
+  //ms comment : Sends the form
   const envoyer = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
     const f = new FormData(ev.currentTarget);
@@ -101,7 +108,9 @@ function Formulaire() {
   );
 }
 
+//ms comment : The page for advertisers
 export function AnnoncerPage() {
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${t.annoncerTitre} · SONAA`;
   }, []);

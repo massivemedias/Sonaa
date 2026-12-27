@@ -7,6 +7,7 @@
    sa page de style, #/parcourir/<famille>/<genre>, la meme que /styles/. */
 
 /** Ouvre la page du style : la famille `familyIndex`, son genre `genreLocal`. */
+//ms comment : Opens the page of a style
 export function ouvrirLeStyle(familyIndex: number, genreLocal: number): void {
   window.location.hash = `#/parcourir/${familyIndex}/${genreLocal}`;
 }

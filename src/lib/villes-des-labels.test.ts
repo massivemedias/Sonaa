@@ -6,6 +6,7 @@ import { lieuxDesLabels } from './villes-des-labels.ts';
 import type { EntreeLabel } from './labels.ts';
 import INDEX_REEL from '../data/labels-index.json';
 
+//ms comment : Makes a label for the tests
 const label = (s: string, v: { fr: string; en: string } | null, p: string, g: [number, number] | null, extra: Partial<EntreeLabel> = {}): EntreeLabel => ({
   s,
   n: s,

@@ -22,6 +22,7 @@
 
 import type { LieuOuFestival } from './lieux-et-festivals.ts';
 
+//ms comment : Kinds of spaces
 export type GenreEspace =
   | 'loft'
   | 'entrepot'
@@ -33,38 +34,60 @@ export type GenreEspace =
   | 'theatre'
   | 'autre';
 
+//ms comment : A space for rent
 export interface EspaceALouer extends LieuOuFestival {
+  //ms comment : Always true, to tell it from a venue
   readonly aLouer: true;
+  //ms comment : Style (identifier or full entry)
   readonly genre: GenreEspace;
   /** Adresse postale lisible, telle que publiee par la source. */
+  //ms comment : Address
   readonly adresse: string;
   /** Page lue qui confirme l'adresse et la location. */
+  //ms comment : Page that proves the place can be rented
   readonly sourceLocation: string;
   /** Page qui atteste une soiree electronique dans le lieu, quand elle existe. */
+  //ms comment : Page that proves electronic parties happen there
   readonly sourceElectro?: string;
 }
 
+//ms comment : What is known about one item
 interface Fiche {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Country code of two letters
   readonly paysCode: string;
+  //ms comment : Short name of the city
   readonly villeSlug: string;
+  //ms comment : City
   readonly ville: { readonly fr: string; readonly en: string };
+  //ms comment : Style (identifier or full entry)
   readonly genre: GenreEspace;
+  //ms comment : Address
   readonly adresse: string;
+  //ms comment : Latitude
   readonly latitude: number;
+  //ms comment : Longitude
   readonly longitude: number;
   /** 0 quand la capacite n'est pas publiee. */
+  //ms comment : Number of people the place can hold
   readonly capacite: number;
+  //ms comment : Website
   readonly site: string;
+  //ms comment : Page that proves the place can be rented
   readonly sourceLocation: string;
+  //ms comment : Page that proves electronic parties happen there
   readonly sourceElectro?: string;
+  //ms comment : Description text
   readonly description: { readonly fr: string; readonly en: string };
 }
 
 /* Une fiche devient un lieu de l'atlas : type club pour la carte et les
    soirees du lieu, estSalle pour rester hors du palmares des clubs, aLouer
    pour sa propre rubrique. */
+//ms comment : Turns a card into a place of the atlas
 const espace = (f: Fiche): EspaceALouer => ({
   ...f,
   type: 'club',
@@ -73,6 +96,7 @@ const espace = (f: Fiche): EspaceALouer => ({
   styles: [],
 });
 
+//ms comment : Every space for rent
 export const ESPACES_A_LOUER: readonly EspaceALouer[] = [
   /* ── MONTREAL ─────────────────────────────────────────────────────── */
   espace({
@@ -927,9 +951,11 @@ export const ESPACES_A_LOUER: readonly EspaceALouer[] = [
 
 /* Le Livart figurait parmi les salles de spectacle : il passe ici, et la page
    ne l'affiche qu'une fois. */
+//ms comment : Places that are now in this list only
 export const IDS_DEPLACES_VERS_ESPACES: ReadonlySet<string> = new Set(
   ESPACES_A_LOUER.map((e) => e.id)
 );
 
+//ms comment : Whether a place is a space for rent
 export const estEspaceALouer = (lieu: LieuOuFestival): lieu is EspaceALouer =>
   (lieu as Partial<EspaceALouer>).aLouer === true;

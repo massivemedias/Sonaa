@@ -17,6 +17,7 @@ import {
   type ArticlePanier,
 } from './panier-store.ts';
 
+//ms comment : Makes a track to buy for the tests
 const morceau = (ref: string, prix: number): ArticlePanier => ({
   sorte: 'track',
   ref,

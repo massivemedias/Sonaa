@@ -21,22 +21,32 @@ import { LIEUX_ET_FESTIVALS, VILLES_CLUBS, type LieuOuFestival } from '../src/da
 import { identifiantDepuisAdresse, identifiantDuLieu } from '../src/lib/instagram-lieux.ts';
 import { choisirIdentifiant } from './lib/instagram-moisson.ts';
 
+//ms comment : Instagram account of each venue
 const JSON_LIEUX = fileURLToPath(new URL('../src/data/instagram-lieux.json', import.meta.url));
+//ms comment : List to follow, written for Mika
 const LISTE = fileURLToPath(new URL('../docs/instagram-a-suivre.md', import.meta.url));
 
+//ms comment : Options typed after the command
 const args = process.argv.slice(2);
+//ms comment : With --refaire, reads every venue again
 const REFAIRE = args.includes('--refaire');
+//ms comment : With --sans-moisson, only writes the list
 const SANS_MOISSON = args.includes('--sans-moisson');
 
+//ms comment : Name of the browser we present
 const NAVIGATEUR =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
 /* Ces sites bloquent les robots ou ne parlent pas du lieu lui-meme. */
+//ms comment : Sites that block robots or do not talk about the venue
 const SANS_INTERET = /(^|\.)(ra\.co|residentadvisor\.net|facebook\.com|google\.[a-z.]+|wikipedia\.org)$/;
 
+//ms comment : Venues and festivals with a city
 const lieux = LIEUX_ET_FESTIVALS.filter((l) => l.villeSlug);
+//ms comment : Accounts already known
 const comptes: Record<string, string> = JSON.parse(readFileSync(JSON_LIEUX, 'utf8')) as Record<string, string>;
 
+//ms comment : Reads the page of a venue, null when it fails
 async function lirePage(adresse: string): Promise<string | null> {
   try {
     const hote = new URL(adresse).hostname;
@@ -53,11 +63,13 @@ async function lirePage(adresse: string): Promise<string | null> {
   }
 }
 
+//ms comment : Reads the venues whose account is unknown
 async function moissonner(): Promise<void> {
   const aLire = lieux.filter((l) => !identifiantDepuisAdresse(l.site) && (REFAIRE || !comptes[l.id]));
   console.log(`${aLire.length} sites a lire sur ${lieux.length} lieux des 20 villes.`);
   let trouves = 0;
   let suivant = 0;
+  //ms comment : One worker, which takes the venues one after the other
   const ouvrier = async (): Promise<void> => {
     while (suivant < aLire.length) {
       const lieu = aLire[suivant++] as LieuOuFestival;
@@ -76,9 +88,12 @@ async function moissonner(): Promise<void> {
   writeFileSync(JSON_LIEUX, `${JSON.stringify(tries, null, 2)}\n`);
 }
 
+//ms comment : Kind of place: festival, hall or club
 const GENRE = (l: LieuOuFestival): string => (l.type === 'festival' ? 'festival' : l.estSalle ? 'salle' : 'club');
+//ms comment : Order of the kinds in the list
 const ORDRE: Record<string, number> = { club: 0, festival: 1, salle: 2 };
 
+//ms comment : Writes the list to follow
 function ecrireListe(): void {
   const lignes: string[] = [];
   let total = 0;

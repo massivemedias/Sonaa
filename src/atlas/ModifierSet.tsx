@@ -30,25 +30,41 @@ import { ChampPochette } from '../pochette/ChampPochette.tsx';
 import { ChoixDuSon } from './ChoixDuSon.tsx';
 import { t } from '../langue/langue.ts';
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : The mixtape
   readonly set: SetDJ;
+  //ms comment : Artist name
   readonly artiste: string;
+  //ms comment : Called when it is over
   readonly onFini: () => void;
+  //ms comment : Called when the person cancels
   readonly onAnnuler: () => void;
 }
 
+//ms comment : Whether two lists are the same
 const memesListes = (a: readonly string[], b: readonly string[]): boolean =>
   a.length === b.length && a.every((x, i) => x === b[i]);
 
+//ms comment : The form to change a mix or a track
 export function ModifierSet({ set, artiste, onFini, onAnnuler }: Props) {
+  //ms comment : Title typed
   const [titre, setTitre] = useState(set.titre);
+  //ms comment : Description typed
   const [description, setDescription] = useState(set.description ?? '');
+  //ms comment : Track list typed
   const [tracklist, setTracklist] = useState(set.tracklist ?? '');
+  //ms comment : Styles chosen
   const [genres, setGenres] = useState<string[]>([...(set.genre_ids ?? [])]);
+  //ms comment : A track or a mix
   const [nature, setNature] = useState<Nature>(set.nature ?? 'mixtape');
+  //ms comment : New cover, with its preview
   const [pochette, setPochette] = useState<{ fichier: File; apercu: string } | null>(null);
+  //ms comment : True when the cover is removed
   const [pochetteRetiree, setPochetteRetiree] = useState(false);
+  //ms comment : True while something is running
   const [occupe, setOccupe] = useState(false);
+  //ms comment : Message shown to the visitor
   const [message, setMessage] = useState<string | null>(null);
 
   const change =
@@ -62,6 +78,7 @@ export function ModifierSet({ set, artiste, onFini, onAnnuler }: Props) {
 
   const apercuCourant = pochette?.apercu ?? (pochetteRetiree ? null : urlPochette(set.cover_path));
 
+  //ms comment : Takes a new cover
   const prendrePochette = (f: File): void => {
     setPochette((p) => {
       if (p) URL.revokeObjectURL(p.apercu);
@@ -70,6 +87,7 @@ export function ModifierSet({ set, artiste, onFini, onAnnuler }: Props) {
     setPochetteRetiree(false);
   };
 
+  //ms comment : Checks the picture and makes it lighter
   const choisirPochette = async (f: File): Promise<void> => {
     setMessage(null);
     if (!f.type.startsWith('image/')) {
@@ -84,6 +102,7 @@ export function ModifierSet({ set, artiste, onFini, onAnnuler }: Props) {
     }
   };
 
+  //ms comment : Saves the form
   const enregistrer = async (): Promise<void> => {
     if (!titre.trim()) {
       setMessage(t.titreRequis);

@@ -54,6 +54,7 @@ import { genresDuCorpus, artistesDuCorpus } from './lib/genres-du-corpus.ts';
 
 /* ── Les cles, posees dans l'environnement et jamais ecrites ici ───────── */
 
+//ms comment : Reads the keys of the .env file
 function lireEnv(): void {
   const chemin = fileURLToPath(new URL('../.env', import.meta.url));
   if (!existsSync(chemin)) return;
@@ -64,27 +65,37 @@ function lireEnv(): void {
 }
 lireEnv();
 
+//ms comment : Last.fm key
 const LASTFM = process.env['LASTFM_API_KEY'] ?? '';
+//ms comment : Discogs key, read from the environment
 const DISCOGS = process.env['DISCOGS_TOKEN'] ?? '';
+//ms comment : Name we give to the services
 const AGENT = 'SONAA/1.0 (+https://sonaa.ca)';
 
 /* ── Le releve ────────────────────────────────────────────────────────── */
 
+//ms comment : What was read, with its date
 interface Releve {
   /** Quand la moisson a ete faite. Un releve sans date ne se relit pas. */
+  //ms comment : The fact, or when it was made
   fait: string;
   /** genre id vers la liste ordonnee des noms d'artistes, du plus ecoute au
       moins. L'ordre EST l'information : c'est le classement de Last.fm. */
+  //ms comment : Results, by style
   parStyle: Record<string, string[]>;
   /** nom d'artiste vers ses styles Discogs ponderes par le nombre de sorties. */
+  //ms comment : Results, by artist
   parArtiste: Record<string, Record<string, number>>;
   /** Les noms cherches chez Discogs et introuvables. On les garde pour ne pas
       les redemander a chaque passage. */
+  //ms comment : Names not found, so that they are not asked again
   introuvables: string[];
 }
 
+//ms comment : File written at the end
 const SORTIE = fileURLToPath(new URL('./donnees/artistes.json', import.meta.url));
 
+//ms comment : Reads the file
 function lireReleve(): Releve {
   if (!existsSync(SORTIE)) {
     return { fait: '', parStyle: {}, parArtiste: {}, introuvables: [] };
@@ -92,6 +103,7 @@ function lireReleve(): Releve {
   return JSON.parse(readFileSync(SORTIE, 'utf8')) as Releve;
 }
 
+//ms comment : Writes the file, with its date
 function ecrireReleve(r: Releve): void {
   r.fait = new Date().toISOString();
   writeFileSync(SORTIE, JSON.stringify(r, null, 1), 'utf8');
@@ -99,8 +111,10 @@ function ecrireReleve(r: Releve): void {
 
 /* ── Le reseau, avec ses limites ──────────────────────────────────────── */
 
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
+//ms comment : Reads an address that gives data
 async function json(url: string, entetes: Record<string, string> = {}): Promise<unknown> {
   const r = await fetch(url, { headers: { 'User-Agent': AGENT, ...entetes } });
   if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
@@ -114,6 +128,7 @@ async function json(url: string, entetes: Record<string, string> = {}): Promise<
     et non « psy-trance ». Deviner ces formes par une regle generale produirait
     des tags qui n'existent pas ; les ecrire une par une produit des tags dont
     on a verifie qu'ils rendent des artistes. */
+//ms comment : Tags used by Last.fm when they differ from our names
 const ALIAS: Record<string, string[]> = {
   'drumandbass': ['drum and bass', 'drum n bass'],
   'psytrance': ['psytrance', 'psychedelic trance'],
@@ -131,6 +146,7 @@ const ALIAS: Record<string, string[]> = {
 /** Les formes de tag a essayer pour un genre, de la plus precise a la plus
     large. On s'arrete a la premiere qui rend des artistes : une forme large
     qui repond apres une precise qui a repondu ajouterait du bruit. */
+//ms comment : Tags to try for a style, the most exact first
 function formesDeTag(id: string, label: string): string[] {
   const propres = ALIAS[id] ?? [];
   const duLabel = label.toLowerCase();
@@ -138,6 +154,7 @@ function formesDeTag(id: string, label: string): string[] {
   return [...new Set([...propres, duLabel, sansTiret])];
 }
 
+//ms comment : First step: the best artists of each style
 async function etapeStyles(releve: Releve, combien: number): Promise<void> {
   const genres = genresDuCorpus();
   console.log(`${genres.length} styles à interroger chez Last.fm.\n`);
@@ -189,6 +206,7 @@ async function etapeStyles(releve: Releve, combien: number): Promise<void> {
    rangement dans notre vocabulaire se fait ensuite, dans deriver-artistes,
    avec la meme table pour les trois. */
 
+//ms comment : Styles of an artist at Discogs
 async function stylesChezDiscogs(nom: string): Promise<Record<string, number>> {
   const d = (await json(
     `https://api.discogs.com/database/search?type=release&per_page=50&artist=${encodeURIComponent(nom)}`,
@@ -199,9 +217,11 @@ async function stylesChezDiscogs(nom: string): Promise<Record<string, number>> {
   return compte;
 }
 
+//ms comment : Name reduced to compare two artists
 const aplati = (s: string): string =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
+//ms comment : Styles of an artist at Bandcamp
 async function stylesChezBandcamp(nom: string): Promise<Record<string, number>> {
   const r = await fetch('https://bandcamp.com/api/bcsearch_public_api/1/autocomplete_elastic', {
     method: 'POST',
@@ -219,6 +239,7 @@ async function stylesChezBandcamp(nom: string): Promise<Record<string, number>> 
   return compte;
 }
 
+//ms comment : Styles of an artist at Last.fm
 async function stylesChezLastfm(nom: string): Promise<Record<string, number>> {
   if (!LASTFM) return {};
   const j = (await json(
@@ -236,6 +257,7 @@ async function stylesChezLastfm(nom: string): Promise<Record<string, number>> {
     aucune ne connait le nom : c'est different d'un artiste connu sans
     style, qu'on note par un objet vide. Une source qui tombe ne fait pas
     tomber les deux autres. */
+//ms comment : Styles of an artist, the three sources added; null when unknown
 async function stylesDeLArtiste(nom: string): Promise<Record<string, number> | null> {
   const compte: Record<string, number> = {};
   let connu = false;
@@ -267,10 +289,12 @@ async function stylesDeLArtiste(nom: string): Promise<Record<string, number> | n
    Discogs, lui, ne peut pas etre interroge en direct depuis la passerelle :
    il compte par adresse IP et les adresses de Cloudflare sont partagees
    (mesure du 8 septembre 2026). D'ou cette moisson, depuis un poste. */
+//ms comment : Artists named on the site: calendar and mixtapes
 async function artistesDuSite(): Promise<string[]> {
   const url = process.env['VITE_SUPABASE_URL'];
   const cle = process.env['VITE_SUPABASE_ANON_KEY'];
   if (!url || !cle) return [];
+  //ms comment : Reads a table of the database
   const lire = async (chemin: string): Promise<unknown> => {
     const r = await fetch(`${url}/rest/v1/${chemin}`, { headers: { apikey: cle, authorization: `Bearer ${cle}` } });
     return r.ok ? r.json() : [];
@@ -293,6 +317,7 @@ async function artistesDuSite(): Promise<string[]> {
   return [...noms];
 }
 
+//ms comment : Second step: the styles of each artist
 async function etapeArtistes(releve: Releve, combien: number): Promise<void> {
   /* LES GRAINES VIENNENT DE TROIS COTES : les noms du site (calendrier et
      sets) d'abord, puis ce que Last.fm a classe par style, puis ce que le
@@ -346,8 +371,10 @@ async function etapeArtistes(releve: Releve, combien: number): Promise<void> {
 
 /* ── Le parcours ──────────────────────────────────────────────────────── */
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
+  //ms comment : Value of an option of the command line
   const opt = (nom: string): string | null => {
     const t = args.find((a) => a.startsWith(`--${nom}=`));
     return t ? (t.split('=')[1] ?? null) : null;

@@ -32,12 +32,18 @@ import { langue, t } from "../langue/langue.ts";
 import "./calendrier.css";
 import "./formulaire-soiree.css";
 
+//ms comment : The events added by the member
 export function MesSoirees({ moderateur }: { readonly moderateur: boolean }) {
+  //ms comment : The events
   const [liste, setListe] = useState<SoireeManuelle[]>([]);
+  //ms comment : Cities, by identifier
   const [villes, setVilles] = useState<Map<string, Ville>>(new Map());
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : True just after an event was added
   const [ajoutee, setAjoutee] = useState(false);
 
+  //ms comment : Reads the data again
   const recharger = useCallback(() => {
     void mesSoirees()
       .then(setListe)
@@ -46,7 +52,9 @@ export function MesSoirees({ moderateur }: { readonly moderateur: boolean }) {
       );
   }, []);
 
+  //ms comment : Loads the data when the page opens
   useEffect(recharger, [recharger]);
+  //ms comment : Reads the cities and the events
   useEffect(() => {
     void toutesLesVilles().then((v) =>
       setVilles(new Map(v.map((x) => [x.id, x]))),

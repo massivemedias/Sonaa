@@ -20,8 +20,10 @@ import { fileURLToPath } from 'node:url';
 import { FAMILIES, STRUCTURES } from '../src/atlas/structures.ts';
 import { slug } from '../src/lib/chemins.ts';
 
+//ms comment : File written for the site
 const SORTIE = fileURLToPath(new URL('../src/data/chemins-styles.json', import.meta.url));
 
+//ms comment : Address of each style page
 const table: Record<string, string> = {};
 FAMILIES.forEach((f, fi) => {
   table[`/styles/${slug(f.label)}/`] = `#/parcourir/${fi}`;

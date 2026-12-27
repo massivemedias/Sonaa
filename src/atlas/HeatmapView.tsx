@@ -31,16 +31,20 @@ import { SiteNav } from './SiteNav.tsx';
 import './heatmap.css';
 import { t } from '../langue/langue.ts';
 
+//ms comment : What this component receives
 interface Props {
   /** Ouvre la fiche du genre, comme les autres vues. */
+  //ms comment : Called to open a style
   onOpen: (familyIndex: number, genreLocal: number) => void;
 }
 
 /** Ce qu'un pave represente : une famille entiere, ou un genre. */
+//ms comment : What a tile stands for: a family or a style
 type Cible =
   | { kind: 'famille'; familyIndex: number }
   | { kind: 'genre'; familyIndex: number; genreLocal: number };
 
+//ms comment : The style of a tile, or null
 const genreDe = (c: Cible): Genre | null =>
   c.kind === 'genre' ? (STRUCTURES[c.familyIndex]?.genres[c.genreLocal] ?? null) : null;
 
@@ -50,6 +54,7 @@ const genreDe = (c: Cible): Genre | null =>
 /* LE POIDS D'UNE FAMILLE EST LA SOMME DES POIDS DE SES MEMBRES, et non le
    poids de son fondateur : une famille large et plate compte autant qu'une
    famille etroite et profonde, ce qui est le sens de « importance ». */
+//ms comment : Weight of a family: the sum of its styles
 const poidsFamille = (familyIndex: number): number => {
   const s = STRUCTURES[familyIndex];
   if (!s) return 1;
@@ -62,19 +67,26 @@ const poidsFamille = (familyIndex: number): number => {
    masque pas pour autant : un pave muet ne dit pas qu'il existe. Il est
    tronque par la feuille de style, ce qui laisse au moins ses premieres
    lettres et l'infobulle pour le reste. */
+//ms comment : Smallest name shown, in pixels
 const PLANCHER_PX = 11;
+//ms comment : Size of a name, from the size of its tile
 const tailleDuNom = (w: number, h: number): number => {
   const parLargeur = w / 7.2;
   const parHauteur = h / 2.6;
   return Math.max(PLANCHER_PX, Math.min(22, Math.floor(Math.min(parLargeur, parHauteur))));
 };
 
+//ms comment : The styles as tiles
 export function HeatmapView({ onOpen }: Props) {
   /* LE CHEMIN DE DESCENTE. Vide : les quatorze familles. Un genre : ses
      derives. C'est le seul etat de la vue, tout le reste s'en deduit. */
+  //ms comment : Styles opened one after the other
   const [chemin, setChemin] = useState<{ familyIndex: number; genreLocal: number }[]>([]);
+  //ms comment : Size of the frame
   const [boite, setBoite] = useState({ w: 0, h: 0 });
+  //ms comment : Tile under the mouse
   const [survole, setSurvole] = useState<Cible | null>(null);
+  //ms comment : The frame
   const cadre = useRef<HTMLDivElement | null>(null);
 
   /* ═══ LE ZOOM ═══════════════════════════════════════════════════════════
@@ -89,12 +101,14 @@ export function HeatmapView({ onOpen }: Props) {
      chaque cran de molette redistribuerait les rectangles a chaque geste :
      l'oeil perdrait ce qu'il suivait, et ce serait un autre dessin a chaque
      fois, pas le meme vu de plus pres. */
+  //ms comment : Zoom and place of the map
   const [vue, setVue] = useState({ k: 1, x: 0, y: 0 });
   const ZOOM_MIN = 1;
   const ZOOM_MAX = 8;
 
   /* On borne le deplacement pour qu'on ne puisse pas pousser la carte hors du
      cadre et se retrouver devant du vide sans savoir comment revenir. */
+  //ms comment : Keeps the map inside the frame
   const borner = useCallback((k: number, x: number, y: number, l: number, h: number) => {
     const marge = 0;
     const maxX = Math.max(marge, (k - 1) * l);
@@ -105,6 +119,7 @@ export function HeatmapView({ onOpen }: Props) {
   /* Zoomer AUTOUR D'UN POINT, et non autour du coin : sinon la molette
      emmene ailleurs que la ou le curseur pointe, et l'on passe son temps a
      rattraper la carte. */
+  //ms comment : Zooms around a point
   const zoomerVers = useCallback(
     (facteur: number, px: number, py: number) => {
       setVue((v) => {
@@ -122,12 +137,14 @@ export function HeatmapView({ onOpen }: Props) {
     [borner]
   );
 
+  //ms comment : Listens to the wheel and to the fingers
   useEffect(() => {
     const el = cadre.current;
     if (!el) return undefined;
 
     /* `passive: false` est indispensable : sans lui `preventDefault` est
        ignore et la molette fait defiler la PAGE derriere la carte. */
+    //ms comment : The wheel zooms
     const molette = (e: WheelEvent): void => {
       e.preventDefault();
       zoomerVers(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX, e.clientY);
@@ -138,6 +155,7 @@ export function HeatmapView({ onOpen }: Props) {
        premier et le dernier » casse des qu'un doigt se leve et se repose. */
     const doigts = new Map<number, { x: number; y: number }>();
     let ecart = 0;
+    //ms comment : A finger is put down
     const bas = (e: PointerEvent): void => {
       if (e.pointerType !== 'touch') return;
       doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -146,6 +164,7 @@ export function HeatmapView({ onOpen }: Props) {
         if (a && b) ecart = Math.hypot(a.x - b.x, a.y - b.y);
       }
     };
+    //ms comment : Two fingers zoom, one moves
     const bouge = (e: PointerEvent): void => {
       if (!doigts.has(e.pointerId)) return;
       doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -157,6 +176,7 @@ export function HeatmapView({ onOpen }: Props) {
       if (ecart > 0 && d > 0) zoomerVers(d / ecart, (a.x + b.x) / 2, (a.y + b.y) / 2);
       ecart = d;
     };
+    //ms comment : A finger is lifted
     const haut = (e: PointerEvent): void => {
       doigts.delete(e.pointerId);
       if (doigts.size < 2) ecart = 0;
@@ -177,14 +197,17 @@ export function HeatmapView({ onOpen }: Props) {
 
   /* Changer de niveau remet le zoom a plat : rester zoome sur les coordonnees
      du niveau precedent montrerait un coin arbitraire du nouveau. */
+  //ms comment : The zoom goes back to normal at each level
   useEffect(() => setVue({ k: 1, x: 0, y: 0 }), [chemin]);
 
   /* LA MESURE VIENT DU DOM, PAS DE LA FENETRE. La vue vit sous un fil
      d'Ariane et au-dessus d'un lecteur dont les hauteurs changent : lire
      `innerHeight` donnerait un pavage qui deborde des deux cotes. */
+  //ms comment : Follows the size of the frame
   useLayoutEffect(() => {
     const el = cadre.current;
     if (!el) return undefined;
+    //ms comment : Measures the frame
     const mesurer = (): void => {
       const r = el.getBoundingClientRect();
       setBoite({ w: Math.round(r.width), h: Math.round(r.height) });
@@ -202,6 +225,7 @@ export function HeatmapView({ onOpen }: Props) {
   const courant = chemin.length > 0 ? chemin[chemin.length - 1] : null;
 
   /* CE QUI EST PAVE A CE NIVEAU. */
+  //ms comment : What is shown at this level
   const cibles = useMemo<Cible[]>(() => {
     if (!courant) return FAMILIES.map((_, i) => ({ kind: 'famille', familyIndex: i }) as Cible);
     const s = STRUCTURES[courant.familyIndex];
@@ -220,12 +244,14 @@ export function HeatmapView({ onOpen }: Props) {
 
      La descendance est la seule grandeur qui vienne du corpus lui-meme et ne
      depende d'aucun service tiers. */
+  //ms comment : Weight of a tile
   const poidsCible = useCallback(
     (c: Cible): number =>
       c.kind === 'famille' ? poidsFamille(c.familyIndex) : poidsDe(genreDe(c)?.id ?? '').poids,
     []
   );
 
+  //ms comment : Place of each tile
   const paves = useMemo<Pave<Cible>[]>(
     () => (boite.w > 0 && boite.h > 0 ? squarifier(cibles, poidsCible, 0, 0, boite.w, boite.h) : []),
     [cibles, poidsCible, boite]
@@ -234,6 +260,7 @@ export function HeatmapView({ onOpen }: Props) {
   /* AU PREMIER NIVEAU, CHAQUE FAMILLE SE SUBDIVISE EN SES ENFANTS DIRECTS.
      C'est ce qui donne une carte lisible d'entree : quatorze blocs, et dans
      chacun deux a huit genres, jamais les 219. */
+  //ms comment : Small tiles inside each family
   const sousPaves = useMemo(() => {
     if (courant) return new Map<number, Pave<Cible>[]>();
     const m = new Map<number, Pave<Cible>[]>();
@@ -273,11 +300,14 @@ export function HeatmapView({ onOpen }: Props) {
     return m;
   }, [paves, courant, poidsCible]);
 
+  //ms comment : Name of a tile
   const nomDe = (c: Cible): string =>
     c.kind === 'famille' ? (FAMILIES[c.familyIndex]?.label ?? '') : (genreDe(c)?.label ?? '');
 
+  //ms comment : Tint of a tile
   const teinteDe = (c: Cible): number => FAMILIES[c.familyIndex]?.hue ?? 0;
 
+  //ms comment : Goes inside a tile, or opens the style
   const descendre = (c: Cible): void => {
     /* TOUCHER UNE FAMILLE ENTRE DEDANS, par son fondateur. Sans cela, sur les
        ecrans ou aucune famille ne se subdivise, la vue etait un cul-de-sac :
@@ -301,7 +331,9 @@ export function HeatmapView({ onOpen }: Props) {
   };
 
   /* Le bouton du navigateur remonte d'un cran, comme dans les autres vues. */
+  //ms comment : The back button goes up one level
   useEffect(() => {
+    //ms comment : Goes up one level
     const auRetour = (): void => setChemin((p) => (p.length > 0 ? p.slice(0, -1) : p));
     window.addEventListener('popstate', auRetour);
     return () => window.removeEventListener('popstate', auRetour);
@@ -309,6 +341,7 @@ export function HeatmapView({ onOpen }: Props) {
 
   const fil = chemin.map((c) => STRUCTURES[c.familyIndex]?.genres[c.genreLocal]?.label ?? '');
 
+  //ms comment : Draws a tile
   const rendre = (p: Pave<Cible>, sous: boolean) => {
     const nom = nomDe(p.item);
     const g = genreDe(p.item);

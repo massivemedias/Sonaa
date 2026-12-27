@@ -89,39 +89,58 @@ import {
 } from '../../src/lib/billetterie.ts';
 import { lireSession, sessionValide } from '../../src/lib/stripe-session.ts';
 
+//ms comment : Settings that the ticket server needs
 export interface EnvBilletterie {
+  //ms comment : Address of the database
   readonly SUPABASE_URL: string;
+  //ms comment : Public key of the database
   readonly SUPABASE_ANON_KEY?: string;
+  //ms comment : Secret shared with the database, for the counters
   readonly STATS_SECRET?: string;
+  //ms comment : Secret key of Stripe
   readonly STRIPE_SECRET_KEY?: string;
   /** Le secret du point de terminaison Connect, pose par `wrangler secret
       put STRIPE_WEBHOOK_BILLETS`. */
+  //ms comment : Secret that proves a message comes from Stripe
   readonly STRIPE_WEBHOOK_BILLETS?: string;
   /** L'identifiant public de la plateforme Connect (ca_...), pour brancher
       un compte Stripe qui existe deja. Il n'est pas secret : il passe en
       clair dans l'adresse d'autorisation. Vide, le bouton ne s'affiche pas. */
+  //ms comment : Identifier of our Stripe Connect platform
   readonly STRIPE_CONNECT_CLIENT_ID?: string;
+  //ms comment : Service that sends the emails
   readonly EMAIL?: {
     send: (m: { to: string; from: { email: string; name: string }; replyTo?: string; subject: string; text: string }) => Promise<unknown>;
   };
 }
 
+//ms comment : Answer of the service
 export interface Reponse {
+  //ms comment : Current status
   readonly statut: number;
+  //ms comment : Body text
   readonly corps: unknown;
+  //ms comment : Kind of item
   readonly type?: string;
 }
 
+//ms comment : Email of the site owner
 const MIKA = 'massivemedias@gmail.com';
+//ms comment : Sender of the emails
 const DE = { email: 'bonjour@sonaa.ca', name: 'SONAA' };
+//ms comment : Address of Stripe
 const STRIPE = 'https://api.stripe.com/v1';
+//ms comment : Address of the site
 const SITE = 'https://sonaa.ca';
 /* Un message aux participants part a cinq cents personnes au plus : au-dela,
    la passerelle depasserait ce qu'un appel peut envoyer. */
+//ms comment : Most people for one message
 const MAX_DESTINATAIRES = 500;
 
+//ms comment : Makes an answer
 const json = (statut: number, corps: unknown): Reponse => ({ statut, corps });
 
+//ms comment : Asks something to the database
 async function rpc<T>(env: EnvBilletterie, fonction: string, args: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; message: string }> {
   if (!env.SUPABASE_ANON_KEY) return { ok: false, message: 'base non configuree' };
   try {
@@ -138,6 +157,7 @@ async function rpc<T>(env: EnvBilletterie, fonction: string, args: Record<string
   }
 }
 
+//ms comment : Asks something to Stripe
 async function stripe(env: EnvBilletterie, chemin: string, corps?: URLSearchParams, compte?: string, idem?: string): Promise<Record<string, unknown> | null> {
   if (!env.STRIPE_SECRET_KEY) return null;
   try {
@@ -158,13 +178,19 @@ async function stripe(env: EnvBilletterie, chemin: string, corps?: URLSearchPara
   }
 }
 
+//ms comment : An email to send
 interface Courriel {
+  //ms comment : Who receives it
   readonly to: string;
+  //ms comment : Subject of the email
   readonly sujet: string;
+  //ms comment : Text
   readonly texte: string;
+  //ms comment : Address for the answers
   readonly repondre?: string;
 }
 
+//ms comment : Sends an email
 async function ecrire(env: EnvBilletterie, c: Courriel): Promise<void> {
   if (!env.EMAIL) return;
   try {
@@ -175,14 +201,18 @@ async function ecrire(env: EnvBilletterie, c: Courriel): Promise<void> {
 }
 
 /** Plusieurs courriels, cinq a la fois. */
+//ms comment : Sends several emails, five at a time
 async function ecrireTous(env: EnvBilletterie, liste: readonly Courriel[]): Promise<void> {
   for (let i = 0; i < liste.length; i += 5) await Promise.all(liste.slice(i, i + 5).map((c) => ecrire(env, c)));
 }
 
+//ms comment : Writes a date in Montreal time
 const quand = (iso: string, langue: 'fr' | 'en'): string =>
   new Intl.DateTimeFormat(langue === 'en' ? 'en-CA' : 'fr-CA', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' }).format(new Date(iso));
 
+//ms comment : Language of a request
 const lang = (x: unknown): 'fr' | 'en' => (x === 'en' ? 'en' : 'fr');
+//ms comment : Cleans a text and cuts it, or null
 const chaine = (x: unknown, max: number): string | null => {
   if (typeof x !== 'string') return null;
   const t = x.trim().replace(/\s+/g, ' ');
@@ -193,17 +223,26 @@ const chaine = (x: unknown, max: number): string | null => {
    langue de la commande. Un lien par billet : chaque lien ouvre la page du
    billet et son code QR. */
 
+//ms comment : Tickets to send
 interface Billets {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Venue
   readonly lieu: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Language of the text
   readonly langue: 'fr' | 'en';
+  //ms comment : Tickets
   readonly billets: readonly { code: string; type: string }[];
 }
 
+//ms comment : Links to the tickets, one on each line
 const liens = (b: readonly { code: string; type: string }[]): string => b.map((x, i) => `${i + 1}. ${x.type} : ${lienDuBillet(x.code, SITE)}`).join('\n');
 
+//ms comment : Writes the email that carries the tickets
 function courrielDesBillets(p: Billets & { montant: number | null; invite?: string; message?: string | null }): { sujet: string; texte: string } {
   const en = p.langue === 'en';
   const total = p.montant === null || p.montant === 0 ? '' : en ? `\n\nTotal paid: ${dollars(p.montant, 'en-CA')}, all included.` : `\n\nTotal payé : ${dollars(p.montant)}, tout inclus.`;
@@ -221,22 +260,37 @@ function courrielDesBillets(p: Billets & { montant: number | null; invite?: stri
       };
 }
 
+//ms comment : An order that has just been paid
 interface Payee {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Event it belongs to
   readonly evenement: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Venue
   readonly lieu: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Email address
   readonly courriel: string | null;
+  //ms comment : Language of the text
   readonly langue: 'fr' | 'en';
+  //ms comment : Amount of money
   readonly montant: number;
+  //ms comment : Tickets
   readonly billets: readonly { code: string; type: string }[];
+  //ms comment : Email of the organizer
   readonly org_courriel?: string | null;
+  //ms comment : True when the organizer wants an email for each sale
   readonly org_notifier?: boolean;
+  //ms comment : Message shown or sent
   readonly message?: string | null;
 }
 
+//ms comment : Sends the emails after a payment
 function apresPaiement(env: EnvBilletterie, ctx: ExecutionContext, p: Payee | undefined): void {
   if (!p) return;
   const liste: Courriel[] = [];
@@ -257,6 +311,7 @@ function apresPaiement(env: EnvBilletterie, ctx: ExecutionContext, p: Payee | un
 
 /* ═══ L'ACHETEUR ═══ */
 
+//ms comment : Reads an event for the buyers
 export async function evenement(env: EnvBilletterie, ctx: ExecutionContext, id: string | null, soiree: string | null, code: string | null, ref: string | null = null): Promise<Reponse> {
   if (!uuidValide(id) && !(soiree && soiree.length <= 120)) return json(400, { erreur: 'evenement illisible' });
   const args: Record<string, unknown> = uuidValide(id) ? { evenement: id } : { soiree };
@@ -269,6 +324,7 @@ export async function evenement(env: EnvBilletterie, ctx: ExecutionContext, id: 
   return json(200, { evenement: r.data ?? null, paiement: Boolean(env.STRIPE_SECRET_KEY) });
 }
 
+//ms comment : Reasons why an order can be refused
 const MOTIFS_COMMANDE = [
   'complet',
   'trop de demandes',
@@ -282,6 +338,7 @@ const MOTIFS_COMMANDE = [
   'conditions refusees',
 ];
 
+//ms comment : Places an order and opens the payment
 export async function commander(env: EnvBilletterie, ctx: ExecutionContext, brut: unknown): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   const c = lireCommande(brut);
@@ -331,6 +388,7 @@ export async function commander(env: EnvBilletterie, ctx: ExecutionContext, brut
 
 /** Relit la session chez l'organisateur et la paie si Stripe dit payee.
     Partage par le retour du navigateur et par le webhook. */
+//ms comment : Asks Stripe whether it was paid, and notes it
 async function constater(env: EnvBilletterie, ctx: ExecutionContext, session: string, compte: string): Promise<'payee' | 'attente' | 'erreur'> {
   if (!env.STATS_SECRET) return 'erreur';
   const s = await stripe(env, `/checkout/sessions/${session}`, undefined, compte);
@@ -347,6 +405,7 @@ async function constater(env: EnvBilletterie, ctx: ExecutionContext, session: st
   return 'payee';
 }
 
+//ms comment : Checks a payment when the buyer comes back
 export async function confirmer(env: EnvBilletterie, ctx: ExecutionContext, brut: unknown): Promise<Reponse> {
   if (!env.STRIPE_SECRET_KEY) return json(503, { erreur: 'paiement non configure' });
   const o = (brut ?? {}) as { session?: unknown; compte?: unknown };
@@ -359,6 +418,7 @@ export async function confirmer(env: EnvBilletterie, ctx: ExecutionContext, brut
 /** Le telephone de l'acheteur ouvre le code QR que la porte lui montre :
     il est envoye sur la session Stripe que la porte a ouverte, sur le
     compte de l'organisateur. Une session deja payee est constatee. */
+//ms comment : Opens the payment of a sale started at the door
 export async function payer(env: EnvBilletterie, ctx: ExecutionContext, commande: string | null): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   if (!uuidValide(commande)) return json(400, { erreur: 'commande illisible' });
@@ -376,6 +436,7 @@ export async function payer(env: EnvBilletterie, ctx: ExecutionContext, commande
   return json(409, { erreur: 'commande fermee' });
 }
 
+//ms comment : Listens to what Stripe says
 export async function webhook(env: EnvBilletterie, ctx: ExecutionContext, req: Request): Promise<Reponse> {
   if (!env.STRIPE_WEBHOOK_BILLETS) return json(503, { erreur: 'webhook non configure' });
   const corps = await req.text();
@@ -420,6 +481,7 @@ export async function webhook(env: EnvBilletterie, ctx: ExecutionContext, req: R
   return r === 'erreur' ? json(500, { erreur: 'a reessayer' }) : json(200, { ok: true });
 }
 
+//ms comment : Reads a ticket
 export async function billet(env: EnvBilletterie, code: string | null): Promise<Reponse> {
   if (!codeValide(code)) return json(400, { erreur: 'code illisible' });
   const r = await rpc<unknown>(env, 'bil_billet', { code });
@@ -430,6 +492,7 @@ export async function billet(env: EnvBilletterie, code: string | null): Promise<
 /** Donner son billet a un ami : un nouveau code part chez l'ami, l'ancien
     ne vaut plus rien. Gratuit, comme le veut le projet de loi quebecois sur
     la revente. Trois fois au plus par billet. */
+//ms comment : Gives a ticket to somebody
 export async function transferer(env: EnvBilletterie, ctx: ExecutionContext, brut: unknown): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   const o = (brut ?? {}) as Record<string, unknown>;
@@ -469,6 +532,7 @@ export async function transferer(env: EnvBilletterie, ctx: ExecutionContext, bru
 
 /** Renvoyer ses billets : la reponse est toujours la meme, qu'il y ait des
     billets ou non, et ils ne partent qu'a l'adresse donnee. */
+//ms comment : Sends the lost tickets again
 export async function retrouver(env: EnvBilletterie, ctx: ExecutionContext, brut: unknown, ip: string): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   const o = (brut ?? {}) as Record<string, unknown>;
@@ -493,6 +557,7 @@ export async function retrouver(env: EnvBilletterie, ctx: ExecutionContext, brut
   return json(200, { ok: true });
 }
 
+//ms comment : Adds somebody to the waiting list
 export async function attendre(env: EnvBilletterie, brut: unknown): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   const o = (brut ?? {}) as Record<string, unknown>;
@@ -517,6 +582,7 @@ export async function attendre(env: EnvBilletterie, brut: unknown): Promise<Repo
 
 /** Prevenir la liste d'attente, dans l'ordre d'arrivee. `membre` nul : la
     passerelle elle-meme, apres un remboursement fait chez Stripe. */
+//ms comment : Tells the waiting list that there is room
 async function prevenirAttente(env: EnvBilletterie, membre: string | null, ev: string, combien: number | null): Promise<number> {
   const r = await rpc<{ nom: string; courriel: string; langue: 'fr' | 'en'; titre: string }[]>(env, 'bil_prevenir_attente', { secret: env.STATS_SECRET, membre, evenement: ev, combien });
   if (!r.ok) return 0;
@@ -537,8 +603,10 @@ async function prevenirAttente(env: EnvBilletterie, membre: string | null, ev: s
 
 /* ═══ LA PORTE ═══ */
 
+//ms comment : Whether a text is the key of a door
 const cleValide = (x: unknown): x is string => typeof x === 'string' && /^[0-9a-f]{24}$/.test(x);
 
+//ms comment : Reads the list of the door
 export async function listeScan(env: EnvBilletterie, evenementId: string | null, cle: string | null, depuis: string | null): Promise<Reponse> {
   if (!uuidValide(evenementId) || !cleValide(cle)) return json(400, { erreur: 'porte illisible' });
   const args: Record<string, unknown> = { evenement: evenementId, cle };
@@ -548,6 +616,7 @@ export async function listeScan(env: EnvBilletterie, evenementId: string | null,
   return r.data ? json(200, r.data) : json(403, { erreur: 'cle refusee' });
 }
 
+//ms comment : Lets a ticket in
 export async function scanner(env: EnvBilletterie, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as { evenement?: unknown; cle?: unknown; code?: unknown; portier?: unknown; quand?: unknown };
   if (!uuidValide(o.evenement) || !cleValide(o.cle) || !codeValide(o.code)) return json(400, { erreur: 'scan illisible' });
@@ -563,9 +632,11 @@ export async function scanner(env: EnvBilletterie, brut: unknown): Promise<Repon
   return json(200, r.data[0] ?? { resultat: 'inconnu' });
 }
 
+//ms comment : Takes back an entry
 export async function annulerEntree(env: EnvBilletterie, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as { evenement?: unknown; cle?: unknown; code?: unknown; portier?: unknown; quand?: unknown; entree?: unknown };
   if (!uuidValide(o.evenement) || !cleValide(o.cle) || !codeValide(o.code)) return json(400, { erreur: 'scan illisible' });
+  //ms comment : Reads a time, or null
   const heure = (x: unknown): string | null => (typeof x === 'string' && x.length <= 40 && Number.isFinite(Date.parse(x)) ? x : null);
   const r = await rpc<boolean>(env, 'bil_annuler_entree', {
     evenement: o.evenement,
@@ -579,6 +650,7 @@ export async function annulerEntree(env: EnvBilletterie, brut: unknown): Promise
   return json(200, { annule: r.data });
 }
 
+//ms comment : Sells tickets at the door for cash
 export async function ventePorte(env: EnvBilletterie, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as Record<string, unknown>;
   const q = typeof o['quantite'] === 'number' ? Math.floor(o['quantite']) : 0;
@@ -603,6 +675,7 @@ export async function ventePorte(env: EnvBilletterie, brut: unknown): Promise<Re
 /** La porte compose une vente payee par carte : elle rend le lien a
     montrer en code QR. L'acheteur paie sur son telephone ; ses billets
     naissent deja entres. */
+//ms comment : Starts a sale by card at the door
 export async function venteCarte(env: EnvBilletterie, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as Record<string, unknown>;
   const q = typeof o['quantite'] === 'number' ? Math.floor(o['quantite']) : 0;
@@ -642,8 +715,10 @@ export async function venteCarte(env: EnvBilletterie, brut: unknown): Promise<Re
 /** Ou en est une vente par carte. Si l'acheteur a paye mais que ni le
     retour de son navigateur ni le webhook ne sont encore arrives, la porte
     le constate elle-meme chez Stripe. */
+//ms comment : Asks whether that sale was paid
 export async function etatVenteCarte(env: EnvBilletterie, ctx: ExecutionContext, evenementId: string | null, cle: string | null, commande: string | null): Promise<Reponse> {
   if (!uuidValide(evenementId) || !cleValide(cle) || !uuidValide(commande)) return json(400, { erreur: 'porte illisible' });
+  //ms comment : Reads the sale
   const lire = () => rpc<{ statut: string; montant: number; stripe_session: string | null; stripe_compte: string | null; billets: number }[]>(env, 'bil_etat_vente_porte', { evenement: evenementId, cle, commande });
   let r = await lire();
   if (!r.ok) return json(502, { erreur: r.message });
@@ -660,23 +735,34 @@ export async function etatVenteCarte(env: EnvBilletterie, ctx: ExecutionContext,
 
 /* ═══ L'ORGANISATEUR ═══ */
 
+//ms comment : An organizer
 interface Organisateur {
+  //ms comment : Identifier of the member
   readonly membre: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Email address
   readonly courriel: string;
+  //ms comment : Stripe account of the organizer
   readonly stripe_compte: string | null;
+  //ms comment : True when it can receive money
   readonly pret: boolean;
+  //ms comment : GST number, the federal tax
   readonly tps: string | null;
+  //ms comment : QST number, the Quebec tax
   readonly tvq: string | null;
+  //ms comment : True to receive an email for each sale
   readonly notifier: boolean;
 }
 
+//ms comment : Reads an organizer
 async function lireOrganisateur(env: EnvBilletterie, membre: string): Promise<Organisateur | null | 'erreur'> {
   const r = await rpc<Organisateur[]>(env, 'bil_organisateur', { secret: env.STATS_SECRET, membre });
   if (!r.ok) return 'erreur';
   return r.data[0] ?? null;
 }
 
+//ms comment : Saves an organizer
 async function noterOrganisateur(env: EnvBilletterie, o: Organisateur): Promise<boolean> {
   const r = await rpc(env, 'bil_noter_organisateur', {
     secret: env.STATS_SECRET,
@@ -692,6 +778,7 @@ async function noterOrganisateur(env: EnvBilletterie, o: Organisateur): Promise<
   return r.ok;
 }
 
+//ms comment : Everything the organizer page needs
 export async function organisateur(env: EnvBilletterie, membre: string): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   let o = await lireOrganisateur(env, membre);
@@ -713,6 +800,7 @@ export async function organisateur(env: EnvBilletterie, membre: string): Promise
   });
 }
 
+//ms comment : Saves the identity of an organizer
 export async function enregistrerOrganisateur(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   const b = (brut ?? {}) as Record<string, unknown>;
@@ -729,6 +817,7 @@ export async function enregistrerOrganisateur(env: EnvBilletterie, ctx: Executio
   return json(200, { ok: true });
 }
 
+//ms comment : Creates a Stripe account and opens it
 export async function connecter(env: EnvBilletterie, membre: string): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   if (!env.STRIPE_SECRET_KEY) return json(503, { erreur: 'paiement non configure' });
@@ -774,6 +863,7 @@ export async function connecter(env: EnvBilletterie, membre: string): Promise<Re
    l'identifiant du compte. Un compte Express commence et pas fini est
    remplace ; un compte deja pret ne l'est jamais, ses ventes passees y
    vivent. */
+//ms comment : Links a Stripe account that already exists
 export async function brancherExistant(env: EnvBilletterie, membre: string): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   if (!env.STRIPE_SECRET_KEY || !env.STRIPE_CONNECT_CLIENT_ID) return json(503, { erreur: 'paiement non configure' });
@@ -786,7 +876,9 @@ export async function brancherExistant(env: EnvBilletterie, membre: string): Pro
 
 /** Le retour de Stripe : rend l'adresse de la page organisateur ou envoyer
     le navigateur, avec l'issue (retour, refuse, deja ou erreur). */
+//ms comment : Receives the answer of Stripe about that link
 export async function retourStripe(env: EnvBilletterie, code: string | null, etat: string | null, refus: string | null): Promise<string> {
+  //ms comment : Sends the browser back to the organizer page
   const aller = (issue: string): string => `${SITE}/#/organisateur?stripe=${issue}`;
   if (!env.STATS_SECRET || !env.STRIPE_SECRET_KEY) return aller('erreur');
   const membre = await lireEtatSigne(etat, env.STATS_SECRET);
@@ -816,6 +908,7 @@ export async function retourStripe(env: EnvBilletterie, code: string | null, eta
   return aller(ok ? 'retour' : 'erreur');
 }
 
+//ms comment : Saves an event
 export async function enregistrerEvenement(env: EnvBilletterie, membre: string, brut: unknown): Promise<Reponse> {
   if (!env.STATS_SECRET) return json(503, { erreur: 'passerelle non configuree' });
   const e = lireEvenement(brut);
@@ -825,11 +918,13 @@ export async function enregistrerEvenement(env: EnvBilletterie, membre: string, 
   return json(200, { id: r.data });
 }
 
+//ms comment : Event named in a request, or null
 const evenementDe = (brut: unknown): string | null => {
   const id = (brut as { evenement?: unknown } | null)?.evenement;
   return uuidValide(id) ? id : null;
 };
 
+//ms comment : Makes a new key for the door
 export async function nouvelleCle(env: EnvBilletterie, membre: string, brut: unknown): Promise<Reponse> {
   const id = evenementDe(brut);
   if (!env.STATS_SECRET || !id) return json(400, { erreur: 'evenement illisible' });
@@ -838,6 +933,7 @@ export async function nouvelleCle(env: EnvBilletterie, membre: string, brut: unk
   return r.data ? json(200, { cle: r.data }) : json(404, { erreur: 'evenement inconnu' });
 }
 
+//ms comment : Gives the table of the tickets
 export async function exporter(env: EnvBilletterie, membre: string, evenementId: string | null): Promise<Reponse> {
   if (!env.STATS_SECRET || !uuidValide(evenementId)) return json(400, { erreur: 'evenement illisible' });
   const r = await rpc<LigneExport[]>(env, 'bil_export', { secret: env.STATS_SECRET, membre, evenement: evenementId });
@@ -846,6 +942,7 @@ export async function exporter(env: EnvBilletterie, membre: string, evenementId:
 }
 
 /** Lire pour l'organisateur : commandes, liste d'attente, rapport. */
+//ms comment : Reads the orders, the waiting list or the numbers
 export async function lirePourOrganisateur(env: EnvBilletterie, membre: string, fonction: 'bil_commandes' | 'bil_attente' | 'bil_rapport' | 'bil_paniers', evenementId: string | null): Promise<Reponse> {
   if (!env.STATS_SECRET || !uuidValide(evenementId)) return json(400, { erreur: 'evenement illisible' });
   const r = await rpc<unknown>(env, fonction, { secret: env.STATS_SECRET, membre, evenement: evenementId });
@@ -853,6 +950,7 @@ export async function lirePourOrganisateur(env: EnvBilletterie, membre: string, 
   return r.data === null ? json(404, { erreur: 'evenement inconnu' }) : json(200, { donnees: r.data });
 }
 
+//ms comment : Changes an order
 export async function modifierCommande(env: EnvBilletterie, membre: string, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as Record<string, unknown>;
   const nom = chaine(o['nom'], 120);
@@ -864,6 +962,7 @@ export async function modifierCommande(env: EnvBilletterie, membre: string, brut
   return r.data ? json(200, { ok: true }) : json(404, { erreur: 'commande inconnue' });
 }
 
+//ms comment : Sends the tickets of an order again
 export async function renvoyer(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const id = (brut as { commande?: unknown } | null)?.commande;
   if (!env.STATS_SECRET || !uuidValide(id)) return json(400, { erreur: 'commande illisible' });
@@ -882,6 +981,7 @@ export async function renvoyer(env: EnvBilletterie, ctx: ExecutionContext, membr
     base. Une commande sans paiement Stripe (invite, porte, gratuite) est
     seulement annulee. `annulation` : la soiree est annulee, SONAA rend sa
     commission. */
+//ms comment : Pays back an order, or one ticket of it
 async function rembourserUne(env: EnvBilletterie, membre: string | null, commande: string, code: string | null, annulation: boolean): Promise<{ ok: true; liberees: number } | { ok: false; erreur: string }> {
   const a = await rpc<{ stripe_compte: string | null; stripe_session: string | null; source: string; montant: number | null; commission: number | null }[]>(env, 'bil_a_rembourser', {
     secret: env.STATS_SECRET,
@@ -916,6 +1016,7 @@ async function rembourserUne(env: EnvBilletterie, membre: string | null, command
   return { ok: true, liberees: n.data[0]?.liberees ?? 0 };
 }
 
+//ms comment : Pays back when the organizer asks
 export async function rembourser(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as Record<string, unknown>;
   const code = o['code'] === null || o['code'] === undefined ? null : codeValide(o['code']) ? o['code'] : 'faux';
@@ -929,6 +1030,7 @@ export async function rembourser(env: EnvBilletterie, ctx: ExecutionContext, mem
 /** Annuler la soiree : elle sort de la vente, et chaque commande payee est
     remboursee, commission de SONAA comprise. Cinquante commandes par appel ;
     la page relance tant qu'il en reste. */
+//ms comment : Cancels an event and pays everyone back
 export async function annulerSoiree(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const id = evenementDe(brut);
   if (!env.STATS_SECRET || !id) return json(400, { erreur: 'evenement illisible' });
@@ -960,6 +1062,7 @@ export async function annulerSoiree(env: EnvBilletterie, ctx: ExecutionContext, 
   return json(200, { rembourses: faites, restants: aFaire.length - faites, echecs });
 }
 
+//ms comment : Adds guests
 export async function inviter(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as Record<string, unknown>;
   const id = evenementDe(brut);
@@ -999,6 +1102,7 @@ export async function inviter(env: EnvBilletterie, ctx: ExecutionContext, membre
 /** Une commande vendue ailleurs (virement, comptant d'avance, partenaire),
     ajoutee par l'organisateur. Ses billets partent par courriel s'il le
     demande. */
+//ms comment : Adds a sale made elsewhere
 export async function commandeManuelle(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as Record<string, unknown>;
   const id = evenementDe(brut);
@@ -1025,6 +1129,7 @@ export async function commandeManuelle(env: EnvBilletterie, ctx: ExecutionContex
 /** Reporter la soiree : nouvelle date, billets toujours valides, et un
     courriel a chaque detenteur, qui peut repondre a l'organisateur s'il ne
     peut plus venir. */
+//ms comment : Moves an event and warns everyone
 export async function reporter(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const id = evenementDe(brut);
   const debut = (brut as { debut?: unknown } | null)?.debut;
@@ -1065,6 +1170,7 @@ export async function reporter(env: EnvBilletterie, ctx: ExecutionContext, membr
 }
 
 /** Relancer un panier abandonne : un seul courriel, avec le lien de vente. */
+//ms comment : Sends a reminder for a purchase not finished
 export async function relancer(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const id = (brut as { commande?: unknown } | null)?.commande;
   if (!env.STATS_SECRET || !uuidValide(id)) return json(400, { erreur: 'commande illisible' });
@@ -1088,6 +1194,7 @@ export async function relancer(env: EnvBilletterie, ctx: ExecutionContext, membr
   return json(200, { ok: true });
 }
 
+//ms comment : Tells the waiting list when the organizer asks
 export async function prevenir(env: EnvBilletterie, membre: string, brut: unknown): Promise<Reponse> {
   const id = evenementDe(brut);
   if (!env.STATS_SECRET || !id) return json(400, { erreur: 'evenement illisible' });
@@ -1096,6 +1203,7 @@ export async function prevenir(env: EnvBilletterie, membre: string, brut: unknow
 
 /** Ecrire aux participants : un courriel par personne, reponse a
     l'organisateur. Trois messages par soiree et par jour. */
+//ms comment : Writes to the buyers
 export async function message(env: EnvBilletterie, ctx: ExecutionContext, membre: string, brut: unknown): Promise<Reponse> {
   const o = (brut ?? {}) as Record<string, unknown>;
   const id = evenementDe(brut);
@@ -1132,6 +1240,7 @@ export async function message(env: EnvBilletterie, ctx: ExecutionContext, membre
    qui ont un billet pour une soiree du lendemain, et le courriel a celles
    qui attendaient l'ouverture d'une vente. La base marque ce qu'elle rend :
    rien ne part deux fois. */
+//ms comment : Work done every hour
 export async function tache(env: EnvBilletterie): Promise<void> {
   if (!env.STATS_SECRET) return;
   const r = await rpc<{ titre: string; lieu: string; adresse: string | null; debut: string; personnes: { courriel: string; nom: string; langue: 'fr' | 'en'; billets: { code: string; type: string }[] }[] }[]>(env, 'bil_rappels', {

@@ -12,6 +12,7 @@
     seule correction suffit tant que le decalage ne change pas entre
     l'estimation et le resultat, ce qui n'arrive qu'a l'heure exacte d'un
     changement d'heure, une nuit par semestre, a deux heures du matin. */
+//ms comment : Turns a local day and time into an exact moment
 export function instantLocal(jour: string, heure: string, fuseau: string): Date {
   const [a, m, j] = jour.split('-').map(Number);
   const [h, mn] = heure.split(':').map(Number);
@@ -25,6 +26,7 @@ export function instantLocal(jour: string, heure: string, fuseau: string): Date 
     hour: '2-digit',
     minute: '2-digit',
   }).formatToParts(new Date(estime));
+  //ms comment : Reads one part of the date
   const v = (type: string): number => Number(parties.find((p) => p.type === type)?.value ?? 0);
   const lu = Date.UTC(v('year'), v('month') - 1, v('day'), v('hour') % 24, v('minute'));
   return new Date(estime - (lu - estime));

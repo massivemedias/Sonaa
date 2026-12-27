@@ -23,19 +23,30 @@ import {
 import { langue, t } from '../langue/langue.ts';
 import { lngLat, TEINTES_POSEES } from './fond-de-carte.ts';
 
+//ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
+//ms comment : Name of the way on the map
 const SOURCE = 'sonaa-itineraire';
+//ms comment : Distance after which the way is asked again, in kilometres
 const REDEPART_KM = 0.3;
 
+//ms comment : What we know of the place of the visitor
 type EtatPosition = 'attente' | 'refusee' | 'connue';
 
+//ms comment : Follows the visitor and asks for the way
 function useItineraire(destination: Point | null) {
+  //ms comment : Place of the visitor
   const [position, setPosition] = useState<Point | null>(null);
+  //ms comment : What we know of that place
   const [etat, setEtat] = useState<EtatPosition>('attente');
+  //ms comment : On foot, by bike, by car or by bus
   const [mode, setMode] = useState<Mode | null>(null);
+  //ms comment : The way for each means
   const [trajets, setTrajets] = useState<Partial<Record<Mode, Trajet | 'echec'>>>({});
+  //ms comment : Place from which the way was asked
   const [depart, setDepart] = useState<Point | null>(null);
 
+  //ms comment : Follows the place of the visitor
   useEffect(() => {
     if (!('geolocation' in navigator)) {
       setEtat('refusee');
@@ -55,6 +66,7 @@ function useItineraire(destination: Point | null) {
   /* Le point de depart : la premiere position, puis la position du moment
      si l'on s'est eloigne. Les trajets deja calcules partent alors a la
      corbeille. */
+  //ms comment : Chooses the starting point
   useEffect(() => {
     if (!position || !destination) return;
     if (depart && distanceKm(depart, position) < REDEPART_KM) return;
@@ -63,6 +75,7 @@ function useItineraire(destination: Point | null) {
     setMode((m) => m ?? modeParDefaut(position, destination));
   }, [position, destination, depart]);
 
+  //ms comment : Asks for the way
   useEffect(() => {
     if (!depart || !destination || !mode || trajets[mode]) return;
     const ctrl = new AbortController();
@@ -76,6 +89,7 @@ function useItineraire(destination: Point | null) {
 }
 
 /** Le trace, la position du visiteur, et le cadrage sur les deux. */
+//ms comment : Draws the way on the map
 function useTrace(
   carte: CarteGL | null,
   position: Point | null,
@@ -83,8 +97,10 @@ function useTrace(
   mode: Mode | null,
   marges: () => PaddingOptions | number
 ): void {
+  //ms comment : Adds the way to the map once
   useEffect(() => {
     if (!carte) return;
+    //ms comment : Adds the line
     const poser = (): void => {
       if (carte.getSource(SOURCE)) return;
       carte.addSource(SOURCE, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -105,8 +121,10 @@ function useTrace(
   }, [carte]);
 
   /* Le trace change avec le mode ; a pied, il est pointille. */
+  //ms comment : Draws the way of the chosen means
   useEffect(() => {
     if (!carte) return;
+    //ms comment : Changes the line
     const dessiner = (): void => {
       const source = carte.getSource<GeoJSONSource>(SOURCE);
       if (!source) return;
@@ -127,7 +145,9 @@ function useTrace(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [carte, trajet, mode]);
 
+  //ms comment : The mark of the visitor
   const vous = useRef<Marker | null>(null);
+  //ms comment : Moves the mark of the visitor
   useEffect(() => {
     if (!carte || !position) return;
     if (!vous.current) {
@@ -138,6 +158,7 @@ function useTrace(
       vous.current = new Marker({ element: point }).setLngLat(lngLat(position)).addTo(carte);
     } else vous.current.setLngLat(lngLat(position));
   }, [carte, position]);
+  //ms comment : Removes the mark at the end
   useEffect(
     () => () => {
       vous.current?.remove();
@@ -147,11 +168,13 @@ function useTrace(
   );
 }
 
+//ms comment : Empty space around the way, in pixels
 const MARGE = 56;
 
 /** Le trajet vers `destination`, dessine sur `carte`, et son panneau :
     les modes avec leur duree, le resume, les etapes. `masque` est ce qui
     couvre la carte (le panneau d'une salle) : le cadrage le contourne. */
+//ms comment : The way to a place, with its panel
 export function ItineraireSurLaCarte({ carte, destination, masque }: { carte: CarteGL | null; destination: Point | null; masque?: HTMLElement | null }) {
   const { position, etat, mode, setMode, trajets, trajet } = useItineraire(destination);
   useTrace(carte, position, trajet, mode, () => {

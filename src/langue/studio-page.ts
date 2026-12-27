@@ -11,27 +11,43 @@
 import type { NomDeMotif } from '../studio/Motifs.tsx';
 import type { FamilleStudio, SlugPlugin } from '../studio/plugins.ts';
 
+//ms comment : Title and text of a chapter
 interface Chapitre {
+  //ms comment : Text: "Plus eight pieces"
   readonly titre: string;
+  //ms comment : Text: "Kick, Snare, Hat, Clap, Tom, Cymbal, Bell and Perc, without a single..."
   readonly texte: string;
 }
 
+//ms comment : Every text of the Sonaa Studio page
 export interface TexteStudioPage {
+  //ms comment : Text: "An electronic music studio in a single window: 46 instruments and..."
   readonly phrase: string;
   /** La premiere ligne de son sous-menu. */
+  //ms comment : Text: "All 46 plugins"
   readonly menuTout: string;
+  //ms comment : Text: "The 46 Sonaa Studio plugins"
   readonly programme: string;
+  //ms comment : Name of each family of plugins
   readonly familles: Record<FamilleStudio, string>;
+  //ms comment : Text: "The plugins, at their real size"
   readonly rangee: string;
+  //ms comment : Text: "Previous plugin"
   readonly precedent: string;
+  //ms comment : Text: "Next plugin"
   readonly suivant: string;
+  //ms comment : What each plugin does
   readonly plugins: Record<SlugPlugin, string>;
   /** La phrase de son affiche : elle vend, `plugins` explique. */
+  //ms comment : Sentence on the poster of each plugin
   readonly slogans: Record<NomDeMotif, string>;
+  //ms comment : Texts of the drum poster
   readonly pieces: Chapitre;
   /** Les quatre themes, sous le nom que le logiciel leur donne. */
+  //ms comment : Texts of the poster of the four themes
   readonly habits: Chapitre & { readonly noms: readonly [string, string, string, string] };
   /** La petite fenetre « Me prevenir » (src/studio/Prevenir.tsx). */
+  //ms comment : Texts of the small window to be told of the release
   readonly fenetre: {
     readonly titre: string;
     readonly texte: string;
@@ -54,6 +70,7 @@ export interface TexteStudioPage {
     readonly stopFaitTexte: string;
   };
   /** Son onglet dans l'admin. */
+  //ms comment : Texts of the waiting list, in the admin
   readonly attente: {
     readonly onglet: string;
     readonly compte: (n: number) => string;
@@ -65,6 +82,7 @@ export interface TexteStudioPage {
     readonly csv: string;
   };
   /** Les bogues et demandes envoyes depuis le logiciel, dans l'admin. */
+  //ms comment : Texts of the messages about the app, in the admin
   readonly retours: {
     readonly onglet: string;
     readonly compte: (n: number) => string;
@@ -78,15 +96,23 @@ export interface TexteStudioPage {
     readonly sujet: string;
     readonly genres: { readonly bogue: string; readonly changement: string };
   };
+  //ms comment : Texts of the chapter about the views
   readonly vues: Chapitre;
+  //ms comment : Texts of the chapter about the synths
   readonly synthes: Chapitre;
+  //ms comment : Texts of the chapter about the drums
   readonly batteries: Chapitre;
+  //ms comment : Texts of the chapter about the decks
   readonly platines: Chapitre;
+  //ms comment : Texts of the chapter about the effects
   readonly effets: Chapitre;
+  //ms comment : Text: "In the box"
   readonly boiteTitre: string;
+  //ms comment : List of texts, the first one is "Computer"
   readonly boite: readonly (readonly [string, string])[];
 }
 
+//ms comment : The French texts
 export const STUDIO_PAGE_FR: TexteStudioPage = {
   phrase:
     'Un studio de musique électronique dans une seule fenêtre\u00a0: 46 instruments et effets faits maison, ' +
@@ -267,6 +293,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   ],
 };
 
+//ms comment : The English texts
 export const STUDIO_PAGE_EN: TexteStudioPage = {
   phrase:
     'An electronic music studio in a single window: 46 instruments and effects of our own, ' +

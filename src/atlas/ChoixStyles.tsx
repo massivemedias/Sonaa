@@ -19,10 +19,12 @@ import { FAMILIES, STRUCTURES } from './structures.ts';
 import { t } from '../langue/langue.ts';
 import './choix-styles.css';
 
+//ms comment : Text without accents nor capital letters
 const sansAccent = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Tous les genres a plat, une fois pour toutes. */
+//ms comment : Every style, in one list
 const TOUS = FAMILIES.flatMap((f, fi) =>
   (STRUCTURES[fi]?.genres ?? []).map((g) => ({
     id: g.id,
@@ -32,6 +34,7 @@ const TOUS = FAMILIES.flatMap((f, fi) =>
   }))
 );
 
+//ms comment : Name of each style
 export const LABEL_DE_GENRE: Record<string, string> = Object.fromEntries(
   TOUS.map((g) => [g.id, g.label])
 );
@@ -47,6 +50,7 @@ export const LABEL_DE_GENRE: Record<string, string> = Object.fromEntries(
 
    Le meme composant sert aux deux, avec un cran de detail en moins d'un
    cote. */
+//ms comment : The families, when the detail does not help
 const FAMILLES = FAMILIES.map((f) => ({
   id: f.id,
   label: f.label,
@@ -58,26 +62,34 @@ const FAMILLES = FAMILIES.map((f) => ({
     eux, `disco`, `trance` et `industrial`, existent AUSSI comme genres, avec
     le meme libelle et la meme correspondance chez Resident Advisor : la
     collision est sans consequence, mais elle merite d'etre dite. */
+//ms comment : Identifiers that name a family and not a style
 export const EST_FAMILLE = new Set(FAMILIES.map((f) => f.id));
 
 /** Les libelles des genres ET des familles. Les genres d'abord : la ou un
     identifiant existe des deux cotes, le libelle est identique. */
+//ms comment : Name of each style and of each family
 export const LABEL_DE_STYLE: Record<string, string> = {
   ...Object.fromEntries(FAMILLES.map((f) => [f.id, f.label])),
   ...LABEL_DE_GENRE,
 };
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : What is chosen now
   readonly choisis: readonly string[];
+  //ms comment : Called when the choice changes
   readonly onChange: (ids: string[]) => void;
+  //ms comment : Largest value
   readonly max: number;
   /* LE TITRE EST FOURNI QUAND LA PHRASE PAR DEFAUT NE VEUT RIEN DIRE.
      « Styles, pour le ranger dans l'atlas » parle d'un set qu'on depose ;
      dans le calendrier il n'y a rien a ranger, seulement des styles a
      suivre. Un composant partage doit pouvoir se taire sur le contexte. */
+  //ms comment : Title
   readonly titre?: string;
   /* NE PROPOSER QUE LES QUATORZE FAMILLES. Le calendrier s'en sert : voir
      FAMILLES ci-dessus pour la raison. */
+  //ms comment : Only offers the families
   readonly famillesSeulement?: boolean;
   /* SANS SON PROPRE CHROME. Quand l'appelant porte deja l'etat, le titre,
      les pastilles et le bouton d'ouverture, les repeter ici donne trois
@@ -85,14 +97,19 @@ interface Props {
      dans ce cas depuis que le reglage a rejoint la barre du haut : il ne
      reste alors que la recherche et la grille. Le profil, lui, garde le
      chrome, parce que la rien d'autre ne le porte. */
+  //ms comment : Without its own frame, when the page already has one
   readonly nu?: boolean;
 }
 
+//ms comment : The choice of styles
 export function ChoixStyles({ choisis, onChange, max, titre, famillesSeulement, nu }: Props) {
+  //ms comment : True when the list is open
   const [ouvert, setOuvert] = useState(nu ?? false);
+  //ms comment : Text searched
   const [filtre, setFiltre] = useState('');
   const plein = choisis.length >= max;
 
+  //ms comment : Styles to show, by family
   const parFamille = useMemo(() => {
     const source = famillesSeulement ? FAMILLES : TOUS;
     const q = sansAccent(filtre.trim());
@@ -106,6 +123,7 @@ export function ChoixStyles({ choisis, onChange, max, titre, famillesSeulement, 
     return [...groupes.entries()];
   }, [filtre, famillesSeulement]);
 
+  //ms comment : Adds or removes a style
   const basculer = (id: string): void => {
     if (choisis.includes(id)) onChange(choisis.filter((x) => x !== id));
     else if (!plein) onChange([...choisis, id]);

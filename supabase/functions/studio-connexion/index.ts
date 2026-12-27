@@ -18,23 +18,31 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
+//ms comment : Which sites can ask
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
+//ms comment : Makes an answer
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+//ms comment : Writes bytes as a text that fits in an address
 const base64url = (o: Uint8Array): string =>
   btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+//ms comment : Fingerprint of a text
 const empreinte = async (s: string): Promise<string> =>
   base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))));
 
+//ms comment : Address of the database
 const URL_BASE = Deno.env.get('SUPABASE_URL') ?? '';
+//ms comment : A connection that keeps nothing
 const SANS_ETAT = { auth: { persistSession: false, autoRefreshToken: false } };
+//ms comment : The database, with every right
 const service = createClient(URL_BASE, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '', SANS_ETAT);
 
+//ms comment : Gives the app a code that is valid once
 async function autoriser(req: Request, defi: unknown): Promise<Response> {
   const jeton = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (typeof defi !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(defi)) return json({ erreur: 'defi' }, 400);
@@ -46,6 +54,7 @@ async function autoriser(req: Request, defi: unknown): Promise<Response> {
   return pose.error ? json({ erreur: 'base' }, 500) : json({ code });
 }
 
+//ms comment : Changes that code into an access
 async function echanger(code: unknown, secret: unknown): Promise<Response> {
   if (typeof code !== 'string' || typeof secret !== 'string' || code.length > 100 || secret.length > 200) return json({ erreur: 'code' }, 400);
   const { data: ligne } = await service.from('studio_codes').delete().eq('code_hash', await empreinte(code)).select('user_id, defi, expire').maybeSingle();

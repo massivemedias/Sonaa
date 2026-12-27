@@ -28,14 +28,21 @@ import { mmss, urlAudio, urlAvatar, urlPochette, type SetDJ } from '../lib/sets.
 import { slug } from '../lib/chemins.ts';
 import { t } from '../langue/langue.ts';
 
+//ms comment : Width of the video, in pixels
 const L = 1080;
+//ms comment : Height of the video, in pixels
 const H = 1920;
+//ms comment : Length of the video, in seconds
 const DUREE = 60;
+//ms comment : Colour that stands out
 const ACCENT = '#ffc857';
+//ms comment : Video formats, the best first
 const TYPES = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 
+//ms comment : Where the work is
 type Etape = 'reglage' | 'fabrication' | 'pret' | 'erreur';
 
+//ms comment : Loads a picture, null when it fails
 function chargerImage(url: string | null): Promise<HTMLImageElement | null> {
   if (!url) return Promise.resolve(null);
   return new Promise((ok) => {
@@ -49,6 +56,7 @@ function chargerImage(url: string | null): Promise<HTMLImageElement | null> {
 
 /** Les lignes d'un texte coupe a la largeur, au plus `max`, la derniere
     terminee par des points de suspension si elle deborde. */
+//ms comment : Cuts a text into lines
 function lignes(ctx: CanvasRenderingContext2D, texte: string, largeur: number, max: number): string[] {
   const mots = texte.replace(/\s+/g, ' ').trim().split(' ');
   const out: string[] = [];
@@ -73,6 +81,7 @@ function lignes(ctx: CanvasRenderingContext2D, texte: string, largeur: number, m
   return out;
 }
 
+//ms comment : Draws a rectangle with round corners
 function rectArrondi(ctx: CanvasRenderingContext2D, x: number, y: number, l: number, h: number, r: number): void {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -89,6 +98,7 @@ function rectArrondi(ctx: CanvasRenderingContext2D, x: number, y: number, l: num
               couleurs (par defaut) ;
    - sombre : la meme, assombrie, pour une pochette tres claire ;
    - noir   : l'encre du site, rien d'autre. */
+//ms comment : Background: blurred cover, dark cover or black
 type Fond = 'flou' | 'sombre' | 'noir';
 
 /* LE FOND SE PREPARE UNE FOIS, et non a chaque image : un flou de cette
@@ -97,6 +107,7 @@ type Fond = 'flou' | 'sombre' | 'noir';
    avec lissage : c'est deja un flou tres large, qui marche meme ou le
    filtre des toiles n'existe pas (Safari avant la 18) ; le filtre, quand
    il existe, adoucit ce qui reste et ravive les couleurs. */
+//ms comment : Prepares the background once
 function preparerFond(pochette: HTMLImageElement | null, fond: Fond): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = L;
@@ -138,6 +149,7 @@ function preparerFond(pochette: HTMLImageElement | null, fond: Fond): HTMLCanvas
 
 /** Une image de la video : `barres` de 0 a 1, `avance` de 0 a 1, `pouls`
     de 0 a 1 (l'energie des basses). */
+//ms comment : Draws one image of the video
 function dessiner(
   ctx: CanvasRenderingContext2D,
   set: SetDJ,
@@ -231,20 +243,31 @@ function dessiner(
   ctx.restore();
 }
 
+//ms comment : The window that makes a video from a mix
 export function GenerateurReel({ set, onFermer }: { set: SetDJ; onFermer: () => void }) {
+  //ms comment : The canvas we draw on
   const toile = useRef<HTMLCanvasElement | null>(null);
   const duree = set.duree_s ?? 0;
   const debutParDefaut = Math.max(0, Math.min(Math.round(duree * 0.3), duree - DUREE));
+  //ms comment : Start of the part used, in seconds
   const [debut, setDebut] = useState(debutParDefaut);
+  //ms comment : Where the work is
   const [etape, setEtape] = useState<Etape>('reglage');
+  //ms comment : Seconds already made
   const [secondes, setSecondes] = useState(0);
+  //ms comment : The finished video
   const [video, setVideo] = useState<{ url: string; fichier: File } | null>(null);
+  //ms comment : Picture of the mix
   const [pochette, setPochette] = useState<HTMLImageElement | null>(null);
+  //ms comment : Background chosen
   const [choixFond, setChoixFond] = useState<Fond>('flou');
+  //ms comment : Background ready to draw
   const fond = useMemo(() => preparerFond(pochette, choixFond), [pochette, choixFond]);
+  //ms comment : Stops the work
   const arret = useRef<() => void>(() => undefined);
   const possible = typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function';
 
+  //ms comment : Loads the fonts and the picture
   useEffect(() => {
     let vivant = true;
     void (async () => {
@@ -259,6 +282,7 @@ export function GenerateurReel({ set, onFermer }: { set: SetDJ; onFermer: () => 
   }, [set.cover_path, set.artiste_avatar]);
 
   /* L'APERCU, AVANT LA FABRICATION : la meme image, barres au repos. */
+  //ms comment : Draws the preview
   useEffect(() => {
     const c = toile.current;
     const ctx = c?.getContext('2d');
@@ -266,10 +290,12 @@ export function GenerateurReel({ set, onFermer }: { set: SetDJ; onFermer: () => 
     dessiner(ctx, set, pochette, fond, Array.from({ length: 48 }, (_, i) => 0.15 + 0.12 * Math.sin(i * 0.7)), 0, 0);
   }, [pochette, fond, set, etape]);
 
+  //ms comment : Frees the video when it changes
   useEffect(() => () => {
     if (video) URL.revokeObjectURL(video.url);
   }, [video]);
 
+  //ms comment : Makes the video while the sound plays
   const fabriquer = async (): Promise<void> => {
     const c = toile.current;
     const ctx = c?.getContext('2d');
@@ -317,6 +343,7 @@ export function GenerateurReel({ set, onFermer }: { set: SetDJ; onFermer: () => 
       const nb = 48;
       let vivant = true;
       let t0 = 0;
+      //ms comment : Draws the next image
       const image = (): void => {
         if (!vivant) return;
         analyseur.getByteFrequencyData(donnees);

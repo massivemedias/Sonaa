@@ -2,7 +2,9 @@ import { expect, it } from 'vitest';
 import { ancreEnClair } from '../lib/chemins.ts';
 import { lireDemande } from './demande-de-connexion.ts';
 
+//ms comment : A key for the tests
 const defi = 'a'.repeat(43);
+//ms comment : Makes an address for the tests
 const lien = (q: string): string => `#/studio/connexion?${q}`;
 
 it('lit la demande de Sonaa Studio', () => {

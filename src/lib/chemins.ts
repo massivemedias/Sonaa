@@ -29,10 +29,12 @@
 import CHEMINS_STYLES from '../data/chemins-styles.json';
 import { familleEstValide, guideParId, guideParSlug, pluginEstValide } from '../studio/seo-guides.ts';
 
+//ms comment : Address of the site
 export const ORIGINE = 'https://sonaa.ca';
 
 /** « Dub Techno » devient « dub-techno » : minuscules, sans accent, un tiret
     entre les mots, rien d'autre. */
+//ms comment : Turns a name into a piece of address
 export function slug(s: string): string {
   return s
     .normalize('NFD')
@@ -43,15 +45,21 @@ export function slug(s: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+//ms comment : The address of a style
 export interface CheminStyle {
+  //ms comment : Path of the page or file
   readonly chemin: string;
+  //ms comment : Part of the address after the #
   readonly hash: string;
+  //ms comment : Number of its family
   readonly fi: number;
+  //ms comment : Number of the style, null for a family
   readonly gl: number | null;
 }
 
 /** Tous les chemins de styles : les familles puis chaque genre. Lus dans la
     table, dont l'ordre est celui du corpus au moment du build. */
+//ms comment : Addresses of every family and style
 export function cheminsDesStyles(): CheminStyle[] {
   return Object.entries(CHEMINS_STYLES as Record<string, string>).map(([chemin, hash]) => {
     const bouts = hash.slice('#/parcourir/'.length).split('/');
@@ -64,14 +72,17 @@ export function cheminsDesStyles(): CheminStyle[] {
 /** LES MEMES PAGES EN ANGLAIS vivent sous /en/ : /en/styles/techno/dub-techno/.
     Meme ancre, meme contenu de l'app, la langue de l'interface en plus
     (langue.ts lit ce prefixe quand rien n'a ete choisi). */
+//ms comment : Start of the English addresses
 export const PREFIXE_ANGLAIS = '/en';
 
+//ms comment : Language of an address
 export function langueDuChemin(chemin: string): 'fr' | 'en' {
   return chemin === PREFIXE_ANGLAIS || chemin.startsWith(`${PREFIXE_ANGLAIS}/`) ? 'en' : 'fr';
 }
 
 /** L'ancre qui correspond a un chemin, ou null si le chemin n'est pas un
     chemin du site. Le pre-rendu ecrit ces chemins ; l'app les relit. */
+//ms comment : Page for an address, or null when it is not one of ours
 export function hashDuChemin(chemin: string): string | null {
   /* LA BARRE FINALE EST AJOUTEE SI ELLE MANQUE. Les adresses ecrites par le
      pre-rendu la portent toujours, et l'hebergeur redirige vers elle, mais
@@ -164,10 +175,12 @@ export function hashDuChemin(chemin: string): string | null {
    pochette (scripts/prerender.ts). L'app y met donc le chemin a chaque
    changement d'ancre, et l'adresse copiee porte toujours la page ouverte. */
 
+//ms comment : Anchor of each style, made once
 let ancresDesStyles: Map<string, string> | null = null;
 
 /** Le chemin de la page qu'ouvre une ancre, ou la racine si l'ancre n'a pas
     de page a elle. Le calendrier rend la racine, qui est sa page. */
+//ms comment : Address of the page opened by an anchor
 export function cheminDuHash(hash: string): string {
   const [base = ''] = hash.split('?');
   const artiste = base.match(/^#\/(?:tracks|mixtapes|sets)\/a\/([0-9a-f-]{36})(?:\/|$)/);
@@ -215,6 +228,7 @@ export function cheminDuHash(hash: string): string {
 /** Le chemin a mettre dans la barre pour l'ancre en cours. Celui qui y est
     reste quand il mene a la meme page : /sons/<id>/, /en/styles/... ou la
     page d'une soiree ouverte depuis un moteur ne sont pas des erreurs. */
+//ms comment : Address to show for the current page
 export function cheminAligne(hash: string, cheminActuel: string): string {
   const voulu = cheminDuHash(hash);
   return cheminDuHash(hashDuChemin(cheminActuel) ?? '') === voulu ? cheminActuel : voulu;
@@ -224,6 +238,7 @@ export function cheminAligne(hash: string, cheminActuel: string): string {
    decembre 2026, ADR-148) : sonaa.ca/studio/ et non sonaa.ca/studio/#/studio.
    L'ancre ne part que si le chemin la redonne exactement ; #/studio/synthes,
    #/studio/stop/<jeton> et #/studio/connexion gardent la leur. */
+//ms comment : True when the address already says the page without an anchor
 export function ancreSuperflue(hash: string, chemin: string): boolean {
   return hash.startsWith('#/studio') && hashDuChemin(chemin) === hash;
 }
@@ -231,17 +246,20 @@ export function ancreSuperflue(hash: string, chemin: string): boolean {
 /** L'ancre de la page ouverte, qu'elle soit dans la barre ou que le chemin la
     dise seul. Tout ce qui demande « ou est-on ? » sur une page de Sonaa Studio
     passe par ici, jamais par `location.hash`. */
+//ms comment : Anchor of the open page
 export function ancreDe(hash: string, chemin: string): string {
   if (hash) return hash;
   const ancre = hashDuChemin(chemin);
   return ancre && ancreSuperflue(ancre, chemin) ? ancre : '';
 }
 
+//ms comment : The same, for the current window
 export const ancreCourante = (): string => ancreDe(window.location.hash, window.location.pathname);
 
 /* UNE ANCRE CHIFFREE. Les Sonaa Studio jusqu'a la 1.1.889 ouvrent
    #%2Fstudio%2Fconnexion%3Fport..., et l'app ne route que sur #/. Rend
    l'ancre en clair, ou null si elle n'a pas a changer. */
+//ms comment : Reads an anchor that was encoded, or null
 export function ancreEnClair(ancre: string): string | null {
   if (!/^#%2f/i.test(ancre)) return null;
   try { return decodeURIComponent(ancre); } catch { return null; }

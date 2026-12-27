@@ -36,28 +36,39 @@ import { cleDeLabel, nomsDeLabels, estSansLabel, type FicheLabel, type SortieCon
 import { slug } from '../src/lib/chemins.ts';
 import { entreesDeLIndex, nettoyerProfil, sansTirets, variantes } from './lib/labels-moisson.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : Path of the list of labels
 const SORTIE = fileURLToPath(new URL('../src/data/labels.json', import.meta.url));
+//ms comment : Path of the list of labels
 const INDEX = fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url));
+//ms comment : Name we give to the sites we read
 const AGENT = 'SonaaAtlas/1.0 (https://sonaa.ca; massivemedias@gmail.com)';
+//ms comment : Discogs key, read from the environment
 const DISCOGS = process.env['DISCOGS_TOKEN'] ?? '';
+//ms comment : With --refaire, reads every label again
 const REFAIRE = process.argv.includes('--refaire');
 /* LE ROULEMENT DE LA NUIT. Tout refaire le premier du mois prenait plus de
    deux heures avec les petits labels, au-dela des 90 minutes de la moisson
    automatique. Chaque nuit refait donc un vingt-huitieme des fiches, choisi
    par le nom : tout est rafraichi en quatre semaines. Un label nomme par une
    fiche de style et introuvable n'est recherche que dans sa tranche. */
+//ms comment : With --tranche, reads only the share of the night
 const TRANCHE = process.argv.includes('--tranche');
+//ms comment : Whether a label is read tonight: they are shared between the nights
 const dansLaTranche = (cle: string): boolean => {
   let h = 0;
   for (let i = 0; i < cle.length; i += 1) h = (h * 31 + cle.charCodeAt(i)) % 9973;
   return h % 28 === (new Date().getUTCDate() - 1) % 28;
 };
+//ms comment : With --seulement=, reads one label
 const SEULEMENT = process.argv.find((a) => a.startsWith('--seulement='))?.slice('--seulement='.length) ?? null;
 
+//ms comment : Waits, in milliseconds
 const pause = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 /* UNE ADRESSE QUI RESSEMBLE A UNE CLE N'ENTRE PAS : le controle des secrets
    du deploiement la refuserait (voir scripts/check-secrets-dist.mjs). */
+//ms comment : Whether an address looks like a secret key, so it must not be written
 const suspecte = (u: string): boolean => /ghp_|github_pat_|AIza|sk-[A-Za-z0-9]{16}|sb_secret_|eyJhbGciOi/.test(u);
 
 /* ── 1. Les labels du corpus ─────────────────────────────────────────── */
@@ -67,12 +78,14 @@ const suspecte = (u: string): boolean => /ghp_|github_pat_|AIza|sk-[A-Za-z0-9]{1
 
 /** Ce que le corpus range dans la case « label » et qui n'en est pas un : des
     magazines (leurs mix offerts en couverture) et un studio de mastering. */
+//ms comment : Names of the corpus that are not labels
 const PAS_DES_LABELS = new Set(['alchemy mastering', 'mixmag', 'xlr8r', 'knowledge magazine']);
 
 /** Des noms que les fiches des styles citent, et que Wikidata et Discogs
     attribuent a un homonyme : « Tesco » y est la chaine de supermarches,
     « Wild Bunch » une societe de cinema, « Coyote » un studio de Portland.
     Ils restent ecrits dans la fiche du style, sans page. */
+//ms comment : Names whose sources talk about somebody else
 const NOMS_ECARTES = new Set(
   [
     'Acid Test', 'Blackout', 'Coyote', 'Cyber', 'DAT Records', 'Evolution', 'Formation', 'FUSE', 'Guidance', 'Insomniac Records',
@@ -85,6 +98,7 @@ const NOMS_ECARTES = new Set(
 /** Le meme label sous un autre nom, que la recherche et les fiches des
     styles doivent retrouver : Tidy Trax est Tidy, Play It Again Sam est
     [PIAS]. */
+//ms comment : Other names of a label
 const AUTRES_NOMS: Readonly<Record<string, readonly string[]>> = {
   tidy: ['tidy trax'],
   'd j international records': ['dj international'],
@@ -98,21 +112,30 @@ const AUTRES_NOMS: Readonly<Record<string, readonly string[]>> = {
   'manta recordings': ['manta'],
   ximena: ['ximena records'],
 };
+//ms comment : All those other names
 const DEJA_NOMMES = new Set(Object.values(AUTRES_NOMS).flat());
 
 /** Des labels dont la fiche Discogs trouvee par le nom est celle d'un autre. */
+//ms comment : Labels whose Discogs page belongs to somebody else
 const DISCOGS_HOMONYMES = new Set(['clarity recordings', 'fox', 'blackbox records', 'arder records', 'muses of eden', 'la creme']);
 
+//ms comment : A label as found in the corpus
 interface LabelDuCorpus {
+  //ms comment : Key used to compare or find it
   cle: string;
+  //ms comment : Name
   nom: string;
+  //ms comment : Spellings of the name, and how often each is used
   graphies: Map<string, number>;
+  //ms comment : Number of tracks
   n: number;
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as {
   genres: { tracks: { release?: { label?: string } | null }[]; labelsHistoriques?: string[]; labelsActuels?: string[] | null }[];
 };
+//ms comment : Labels by their reduced name
 const parCle = new Map<string, LabelDuCorpus>();
 for (const g of corpus.genres) {
   for (const t of g.tracks) {
@@ -131,23 +154,39 @@ for (const l of parCle.values()) l.nom = [...l.graphies.entries()].sort((a, b) =
    de Mika : l'atlas ne cite aucun morceau de son auteur (ADR-050), mais la
    galerie est un annuaire, et Mika veut y trouver son label (1er octobre
    2026). Sa fiche vient de Discogs comme celle des autres. */
+//ms comment : A label added by hand
 interface AjoutLabel {
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Country
   readonly pays: string;
+  //ms comment : True for a label from Quebec
   readonly quebec?: boolean;
+  //ms comment : City
   readonly ville?: { readonly fr: string; readonly en: string };
+  //ms comment : Latitude
   readonly latitude?: number;
+  //ms comment : Longitude
   readonly longitude?: number;
+  //ms comment : Year
   readonly annee?: number;
+  //ms comment : Founders
   readonly fondateurs: readonly string[];
+  //ms comment : Website
   readonly site: string;
+  //ms comment : Number of the label at Discogs
   readonly discogsId?: number;
+  //ms comment : Number of the artist at Discogs, when the label has no page
   readonly discogsArtistId?: number;
+  //ms comment : Reduced names under which it can be found
   readonly cles?: readonly string[];
+  //ms comment : Older names
   readonly anciens?: readonly string[];
+  //ms comment : Short summary
   readonly resume?: { readonly fr: string; readonly en: string };
 }
 
+//ms comment : The labels added by hand
 const AJOUTS: readonly AjoutLabel[] = [
   {
     nom: 'VRSTL Records',
@@ -1962,6 +2001,7 @@ const AJOUTS: readonly AjoutLabel[] = [
     },
   },
 ];
+//ms comment : The same, by reduced name
 const AJOUTE = new Map(AJOUTS.map((a) => [cleDeLabel(a.nom), a]));
 for (const a of AJOUTS) {
   const cle = cleDeLabel(a.nom);
@@ -1970,8 +2010,11 @@ for (const a of AJOUTS) {
 /* LES LABELS QUE LES FICHES DES STYLES NOMMENT, sans morceau dans l'atlas.
    « Warp » est deja la sous « Warp Records » : un nom qui egale un label du
    corpus, a « Records » pres, n'en cree pas un second. */
+//ms comment : Name without its last word: records, music, label
 const racineDuNom = (cle: string): string => cle.replace(/ (records|recordings|music|label)$/, '');
+//ms comment : Those short names, for the whole corpus
 const racinesDuCorpus = new Set([...parCle.keys()].map(racineDuNom));
+//ms comment : Labels named in the texts of the styles
 const NOMMES = new Set<string>();
 for (const g of corpus.genres) {
   for (const nom of [...(g.labelsHistoriques ?? []), ...(g.labelsActuels ?? [])].flatMap(nomsDeLabels)) {
@@ -1982,29 +2025,44 @@ for (const g of corpus.genres) {
     NOMMES.add(cle);
   }
 }
+//ms comment : The labels to read
 let labels = [...parCle.values()];
+//ms comment : Their reduced names
 const tousLesNoms = new Set(labels.map((l) => l.cle));
 if (SEULEMENT) labels = labels.filter((l) => l.cle === cleDeLabel(SEULEMENT));
 console.log(`${labels.length} label(s) : ${labels.length - NOMMES.size - AJOUTS.length} du corpus, ${NOMMES.size} nommes par les fiches des styles.`);
 
 /* ── 2. Wikidata ─────────────────────────────────────────────────────── */
 
+//ms comment : One possible answer, to be judged
 interface Candidat {
+  //ms comment : Number of the element at Wikidata
   item: string;
+  //ms comment : Logo
   logo: string | null;
+  //ms comment : True when the name is exactly the same
   exact: boolean;
   /** Trouve par un autre nom de l'element, pas par son nom. */
+  //ms comment : True when found by another name of the element
   alias: boolean;
   /** Le nom de l'element, en francais ou en anglais. */
+  //ms comment : Name of the element at Wikidata
   nomWikidata: string;
+  //ms comment : Country
   pays: string | null;
+  //ms comment : Year
   annee: number | null;
+  //ms comment : Website
   site: string | null;
+  //ms comment : Data read from Discogs
   discogs: string | null;
+  //ms comment : English Wikipedia page
   enwiki: string | null;
+  //ms comment : French Wikipedia page
   frwiki: string | null;
 }
 
+//ms comment : Asks Wikidata, tries again when refused
 async function sparql(requete: string): Promise<Record<string, { value: string }>[]> {
   for (let essai = 0; essai < 4; essai += 1) {
     const r = await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(requete)}`, {
@@ -2016,6 +2074,7 @@ async function sparql(requete: string): Promise<Record<string, { value: string }
   return [];
 }
 
+//ms comment : Possible elements for each label
 const candidats = new Map<string, Candidat[]>();
 for (let i = 0; i < labels.length; i += 40) {
   const lot = labels.slice(i, i + 40);
@@ -2079,8 +2138,10 @@ console.log('');
 
 /** Le meilleur candidat : le nom exact avant une variante, puis celui qui a
     des pages Wikipedia. */
+//ms comment : The best element: exact name, then Wikipedia pages
 function choisir(liste: readonly Candidat[] | undefined): Candidat | null {
   if (!liste || liste.length === 0) return null;
+  //ms comment : Points given to an element
   const note = (c: Candidat): number => (c.exact ? 4 : 0) + (c.frwiki ? 2 : 0) + (c.enwiki ? 1 : 0);
   return [...liste].sort((a, b) => note(b) - note(a))[0] ?? null;
 }
@@ -2089,16 +2150,19 @@ function choisir(liste: readonly Candidat[] | undefined): Candidat | null {
    label hardstyle de Showtek, devenait Tencent Music Entertainment, dont
    c'est un autre nom (constate le 1er octobre 2026). Mais 12k s'appelle
    vraiment ainsi : refuser tous les noms courts le faisait disparaitre. */
+//ms comment : Whether a name is too short to trust another name
 const court = (cle: string): boolean => cle.replace(/ /g, '').length < 4;
 /* UN ANCIEN NOM N'EST PAS UN AUTRE LABEL : 4AD s'est appele Axis, et le
    Axis de Jeff Mills devenait 4AD (constate le 1er octobre 2026). Un element
    trouve par un autre nom, alors qu'un label du corpus porte son vrai nom,
    appartient a ce label-la. */
+//ms comment : Name without all its last words
 const racine = (cle: string): string => cle.replace(/( (records|recordings|music|label|group|entertainment))+$/, '');
 /* Un autre nom qui a la meme racine que le vrai (« Skint » pour « Skint
    Records ») est le meme label. Un autre nom sans parente (« Axis » pour
    4AD, « TME » pour Tencent Music Entertainment) n'est cru que si le nom
    est assez long et que le vrai nom n'est pas lui-meme un label du corpus. */
+//ms comment : Whether an element is really this label
 const acceptable = (c: Candidat, cle: string): boolean => {
   const a = AJOUTE.get(cle);
   if (a) {
@@ -2112,7 +2176,9 @@ const acceptable = (c: Candidat, cle: string): boolean => {
 };
 /* LES HOMONYMES : le Wikidata d'un autre label du meme nom. Titanic Records
    y est un label americain de 1973, celui du corpus sort du hardstyle. */
+//ms comment : Labels whose Wikidata element belongs to somebody else
 const HOMONYMES = new Set(['titanic records', 'polaris']);
+//ms comment : Each label with its element
 const tousRetenus = labels
   .map((l) => ({
     l,
@@ -2129,8 +2195,11 @@ const tousRetenus = labels
    de morceaux ; les adresses des autres restent, en renvoi vers elle. */
 /* Deux paires que Wikidata ne relie pas : Young Turks s'appelle Young depuis
    2021, et V2 n'y est trouve que sous V2 Records. */
+//ms comment : Labels that are the same under two names
 const FUSIONS: Readonly<Record<string, string>> = { 'young turks': 'young', young: 'young', v2: 'v2', 'v2 records': 'v2' };
+//ms comment : Group of a label, when it has several names
 const groupe = (r: (typeof tousRetenus)[number]): string | undefined => (FUSIONS[r.l.cle] ? `fusion:${FUSIONS[r.l.cle]}` : r.wd?.item);
+//ms comment : The label kept for each group
 const tete = new Map<string, (typeof tousRetenus)[number]>();
 for (const r of tousRetenus) {
   const item = groupe(r);
@@ -2138,7 +2207,9 @@ for (const r of tousRetenus) {
   const deja = tete.get(item);
   if (!deja || r.l.n > deja.l.n) tete.set(item, r);
 }
+//ms comment : Older names of each label
 const anciens = new Map<string, string[]>();
+//ms comment : Labels kept, one per group
 const retenus = tousRetenus.filter((r) => {
   const g = groupe(r);
   const t = g ? tete.get(g) : undefined;
@@ -2152,7 +2223,9 @@ const retenus = tousRetenus.filter((r) => {
 console.log(`${retenus.length} label(s) retenu(s).`);
 
 /* Les fondateurs, en une requete par lot d'elements. */
+//ms comment : Founders of each label
 const fondateurs = new Map<string, string[]>();
+//ms comment : Wikidata numbers of the labels kept
 const items = retenus.map((r) => r.wd?.item).filter((x): x is string => Boolean(x));
 for (let i = 0; i < items.length; i += 80) {
   const lignes = await sparql(`SELECT ?item ?fLabel WHERE {
@@ -2174,6 +2247,7 @@ for (let i = 0; i < items.length; i += 80) {
    d'Auschwitz, celle de Cold Meat Industry des carcasses pendues, celle de
    Titanic Records evoque une croix gammee. Vraies, mais pas en vignette :
    le monogramme les remplace. */
+//ms comment : Labels whose Discogs picture was looked at and refused
 const IMAGES_REFUSEES = new Set(['industrial records', 'cold meat industry', 'titanic records']);
 
 /* ── 2 bis. Les logos de Wikimedia Commons ────────────────────────────── */
@@ -2183,8 +2257,11 @@ const IMAGES_REFUSEES = new Set(['industrial records', 'cold meat industry', 'ti
    la licence est libre (beaucoup sont « PD-textlogo », un logo fait de
    lettres n'etant pas protegeable), et on garde l'auteur et la page pour le
    credit. A defaut, la moisson prend l'image du label chez Discogs. */
+//ms comment : Finds a free licence
 const LIBRES = /^(cc0|public domain|pd|cc by|cc-by)/i;
+//ms comment : Logos found on Commons
 const logosCommons = new Map<string, { url: string; credit: string; page: string }>();
+//ms comment : Logo files to ask for
 const fichiersLogo = [...new Set(retenus.map((r) => r.wd?.logo).filter((x): x is string => Boolean(x)))];
 for (let i = 0; i < fichiersLogo.length; i += 40) {
   const titres = fichiersLogo.slice(i, i + 40).map((f) => `File:${f}`).join('|');
@@ -2218,6 +2295,7 @@ console.log(`${logosCommons.size} logo(s) libre(s) sur Commons.`);
 /* ── 3. Wikipedia ────────────────────────────────────────────────────── */
 
 /** Le resume de la page, coupe a la fin d'une phrase vers 700 signes. */
+//ms comment : Summary of a Wikipedia page, cut at the end of a sentence
 async function resume(adresse: string | null): Promise<string | undefined> {
   if (!adresse) return undefined;
   const m = /^https:\/\/(fr|en)\.wikipedia\.org\/wiki\/(.+)$/.exec(adresse);
@@ -2243,6 +2321,7 @@ async function resume(adresse: string | null): Promise<string | undefined> {
 
 /* ── 4. Discogs ──────────────────────────────────────────────────────── */
 
+//ms comment : Asks Discogs, waits and tries again when refused
 async function discogs(chemin: string): Promise<unknown> {
   if (!DISCOGS) return null;
   for (let essai = 0; essai < 5; essai += 1) {
@@ -2274,6 +2353,7 @@ async function discogs(chemin: string): Promise<unknown> {
    electroniques. On demande donc d'abord a Discogs ses sorties du genre
    « Electronic », et toutes ses sorties seulement s'il y en a moins de
    quatre (un label de house n'a pas toujours le genre ecrit partout). */
+//ms comment : Known releases of a label, the electronic ones first
 async function sortiesConnues(nomDiscogs: string, cle: string): Promise<SortieConnue[]> {
   const electroniques = await sortiesDuGenre(nomDiscogs, cle, 'Electronic', 'master');
   if (electroniques.length >= 4) return electroniques;
@@ -2285,6 +2365,7 @@ async function sortiesConnues(nomDiscogs: string, cle: string): Promise<SortieCo
   return editions.length > toutes.length ? editions : toutes;
 }
 
+//ms comment : Known releases of a label for one kind of music
 async function sortiesDuGenre(nomDiscogs: string, cle: string, genre: string | null, type: 'master' | 'release'): Promise<SortieConnue[]> {
   const j = (await discogs(
     `/database/search?label=${encodeURIComponent(nomDiscogs)}&type=${type}&per_page=40&sort=have&sort_order=desc${genre ? `&genre=${encodeURIComponent(genre)}` : ''}`
@@ -2318,6 +2399,7 @@ async function sortiesDuGenre(nomDiscogs: string, cle: string, genre: string | n
   return sorties;
 }
 
+//ms comment : Known releases of a label, by its Discogs number
 async function sortiesDuLabelId(id: number): Promise<SortieConnue[]> {
   const j = (await discogs(`/labels/${id}/releases?per_page=30&sort=year&sort_order=desc`)) as {
     releases?: { id?: number; title?: string; artist?: string; year?: number; thumb?: string; stats?: { community?: { in_collection?: number } } }[];
@@ -2342,6 +2424,7 @@ async function sortiesDuLabelId(id: number): Promise<SortieConnue[]> {
   return sorties.sort((a, b) => b.possedee - a.possedee);
 }
 
+//ms comment : Known releases of an artist, by its Discogs number
 async function sortiesDeLArtisteId(id: number): Promise<SortieConnue[]> {
   const j = (await discogs(`/artists/${id}/releases?per_page=30&sort=year&sort_order=desc`)) as {
     releases?: { id?: number; type?: string; title?: string; artist?: string; year?: number; thumb?: string; stats?: { community?: { in_collection?: number } } }[];
@@ -2368,13 +2451,17 @@ async function sortiesDeLArtisteId(id: number): Promise<SortieConnue[]> {
 
 /* ── 5. L'ecriture, en reprenant ce qui est deja fait ─────────────────── */
 
+//ms comment : Labels already read
 const deja: Map<string, FicheLabel> = new Map(
   !REFAIRE && existsSync(SORTIE) ? (JSON.parse(readFileSync(SORTIE, 'utf8')) as FicheLabel[]).map((f) => [f.slug, f]) : []
 );
+//ms comment : Labels of this run
 const fiches = new Map<string, FicheLabel>(SEULEMENT ? deja : []);
 /* En mode --seulement, un label qui n'est plus retenu sort du fichier. */
 if (SEULEMENT && retenus.length === 0) for (const [s, f] of fiches) if (f.cles.includes(cleDeLabel(SEULEMENT))) fiches.delete(s);
+//ms comment : Page names already used
 const slugsPris = new Set<string>();
+//ms comment : How many are done
 let faits = 0;
 
 for (const { l, wd } of retenus) {
@@ -2502,6 +2589,7 @@ for (const { l, wd } of retenus) {
 /* DEUX NOMS, UNE MEME FICHE DISCOGS : « Upsetter » et « Upsetter Records »
    n'ont pas d'element Wikidata pour les reunir, mais Discogs les donne pour
    un seul label. Ils se fondent comme les graphies d'un meme element. */
+//ms comment : Labels by Discogs page, to join the doubles
 const parDiscogs = new Map<string, FicheLabel[]>();
 for (const f of fiches.values()) if (f.discogs) parDiscogs.set(f.discogs, [...(parDiscogs.get(f.discogs) ?? []), f]);
 for (const groupe of parDiscogs.values()) {
@@ -2525,11 +2613,15 @@ if (!SEULEMENT && !REFAIRE) {
   }
 }
 
+//ms comment : Every label, in alphabetical order
 const tout = [...fiches.values()].sort((a, b) => a.nom.localeCompare(b.nom));
 writeFileSync(SORTIE, `${JSON.stringify(tout, null, 1)}\n`);
 /* L'index de la recherche et de la carte : voir entreesDeLIndex. */
 writeFileSync(INDEX, `${JSON.stringify(entreesDeLIndex(tout))}\n`);
+//ms comment : How many have a text
 const avecResume = tout.filter((f) => f.resume.fr || f.resume.en || f.profil).length;
+//ms comment : How many have releases
 const avecSorties = tout.filter((f) => f.sorties.length > 0).length;
+//ms comment : How many have a logo
 const avecLogo = tout.filter((f) => f.logo).length;
 console.log(`\n${tout.length} fiche(s) ecrite(s) dans src/data/labels.json : ${avecResume} avec une presentation, ${avecSorties} avec des sorties connues, ${avecLogo} avec un logo.`);

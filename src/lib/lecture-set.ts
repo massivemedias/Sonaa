@@ -27,17 +27,22 @@ import { mesurerEcoute } from './mesure.ts';
 
 /* 'demo' : le lecteur des demos pour les labels (DemoLecteur.tsx), depuis
    le 12 decembre 2026. */
+//ms comment : Players that can make sound on the site
 export type SourceDeLecture = 'set' | 'youtube' | 'demo';
 
 /** L'evenement par lequel un lecteur annonce qu'il vient de demarrer. */
+//ms comment : Event sent when a player starts
 export const EVENEMENT_LECTURE = 'sonaa:lecture';
 
+//ms comment : Says that a player starts
 export function annoncerLecture(source: SourceDeLecture): void {
   window.dispatchEvent(new CustomEvent<SourceDeLecture>(EVENEMENT_LECTURE, { detail: source }));
 }
 
 /** Appelle `quoi` quand une AUTRE source demarre. Rend la fonction de retrait. */
+//ms comment : Does something when another player starts
 export function quandLAutreDemarre(moi: SourceDeLecture, quoi: () => void): () => void {
+  //ms comment : Reads the event
   const h = (e: Event): void => {
     const source = (e as CustomEvent<SourceDeLecture>).detail;
     if (source !== moi) quoi();
@@ -46,23 +51,35 @@ export function quandLAutreDemarre(moi: SourceDeLecture, quoi: () => void): () =
   return () => window.removeEventListener(EVENEMENT_LECTURE, h);
 }
 
+//ms comment : What the mix player is doing
 export interface EtatLectureSet {
+  //ms comment : The mixtape
   readonly set: SetDJ | null;
+  //ms comment : True while it plays
   readonly joue: boolean;
+  //ms comment : Second that is heard
   readonly position: number;
+  //ms comment : Duration
   readonly duree: number;
+  //ms comment : Error message, if any
   readonly erreur: boolean;
 }
 
+//ms comment : State when nothing plays
 const REPOS: EtatLectureSet = { set: null, joue: false, position: 0, duree: 0, erreur: false };
 
+//ms comment : Current state
 let etat: EtatLectureSet = REPOS;
+//ms comment : The sound element
 let audio: HTMLAudioElement | null = null;
+//ms comment : Parts of the site that follow the player
 const abonnes = new Set<() => void>();
 /** Les sets deja comptes comme ecoutes dans cette session : une ecoute par
     set, pas une par appui sur lecture. */
+//ms comment : Mixes already counted as played in this visit
 const comptes = new Set<string>();
 
+//ms comment : Changes the state and tells everybody
 function publier(suivant: EtatLectureSet): void {
   const changeDeJeu = suivant.joue !== etat.joue || (suivant.set?.id ?? null) !== (etat.set?.id ?? null);
   etat = suivant;
@@ -75,6 +92,7 @@ function publier(suivant: EtatLectureSet): void {
    verrouille pilotent la lecture ». Le set est le seul son du site qui joue
    dans une balise audio native, donc le seul qui continue quand le telephone
    se verrouille ; sans metadonnees il s'y affichait comme « sonaa.ca ». */
+//ms comment : Shows the mix on the locked screen
 function direAuSysteme(): void {
   const ms = typeof navigator !== 'undefined' ? navigator.mediaSession : undefined;
   if (!ms) return;
@@ -98,9 +116,11 @@ function direAuSysteme(): void {
 
 /* LES GESTES DU SYSTEME, POSES UNE FOIS avec la balise. Une action que ce
    navigateur ne connait pas leve : on l'ignore et on garde les autres. */
+//ms comment : Links the buttons of the system to the player
 function poserLesGestes(): void {
   const ms = typeof navigator !== 'undefined' ? navigator.mediaSession : undefined;
   if (!ms) return;
+  //ms comment : Links one button
   const poser = (action: MediaSessionAction, h: MediaSessionActionHandler): void => {
     try {
       ms.setActionHandler(action, h);
@@ -123,8 +143,11 @@ function poserLesGestes(): void {
    sauts : chercher a une heure du debut n'est pas avoir ecoute une heure.
    L'envoi part toutes les trente secondes d'ecoute, a la pause, a la fin,
    et quand l'onglet se cache. */
+//ms comment : Seconds really heard since the last sending
 let ecouteAccumulee = 0;
+//ms comment : Last second seen
 let dernierInstant: number | null = null;
+//ms comment : Sends the seconds heard
 function envoyerLEcoute(): void {
   const id = etat.set?.id;
   if (id && ecouteAccumulee >= 1) mesurerEcoute(id, ecouteAccumulee);
@@ -132,6 +155,7 @@ function envoyerLEcoute(): void {
 }
 
 /** La balise, creee au premier besoin et jamais detruite. */
+//ms comment : The sound element, made when needed
 function balise(): HTMLAudioElement {
   if (audio) return audio;
   const a = new Audio();
@@ -153,6 +177,7 @@ function balise(): HTMLAudioElement {
     if (document.visibilityState === 'hidden') envoyerLEcoute();
   });
   a.addEventListener('timeupdate', () => publier({ ...etat, position: a.currentTime }));
+  //ms comment : Reads the length of the mix
   const surDuree = (): void => {
     if (Number.isFinite(a.duration)) publier({ ...etat, duree: a.duration });
   };
@@ -172,6 +197,7 @@ function balise(): HTMLAudioElement {
 }
 
 /** Charge ce set s'il n'est pas deja celui de la balise, et le lance. */
+//ms comment : Loads a mix and plays it
 export function jouerLeSet(set: SetDJ): void {
   const a = balise();
   if (etat.set?.id !== set.id) {
@@ -195,6 +221,7 @@ export function jouerLeSet(set: SetDJ): void {
 }
 
 /** Lecture ou pause sur le set en cours. Sans set en cours, ne fait rien. */
+//ms comment : Plays or pauses
 export function basculerLeSet(): void {
   const a = audio;
   if (!a || !etat.set) return;
@@ -207,6 +234,7 @@ export function basculerLeSet(): void {
 }
 
 /** Se place a `secondes` dans le set en cours. */
+//ms comment : Goes to a second
 export function chercherDansLeSet(secondes: number): void {
   const a = audio;
   if (!a || !etat.set) return;
@@ -216,6 +244,7 @@ export function chercherDansLeSet(secondes: number): void {
 }
 
 /** Arrete tout et oublie le set : la barre du bas disparait. */
+//ms comment : Stops everything and forgets the mix
 export function arreterLeSet(): void {
   const a = audio;
   if (a) {
@@ -226,21 +255,25 @@ export function arreterLeSet(): void {
   publier(REPOS);
 }
 
+//ms comment : The current state
 export function etatDeLectureSet(): EtatLectureSet {
   return etat;
 }
 
+//ms comment : Follows the player, and returns how to stop
 function sAbonner(f: () => void): () => void {
   abonnes.add(f);
   return () => abonnes.delete(f);
 }
 
 /** L'etat du lecteur, pour un composant. Se met a jour a chaque tic. */
+//ms comment : State of the player, for a component
 export function useLectureSet(): EtatLectureSet {
   return useSyncExternalStore(sAbonner, etatDeLectureSet, etatDeLectureSet);
 }
 
 /** Pour les tests seulement : remet la balise et l'etat a zero. */
+//ms comment : Starts from nothing again, for the tests
 export function reinitialiserPourTests(): void {
   audio = null;
   etat = REPOS;

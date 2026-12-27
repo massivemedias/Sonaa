@@ -70,14 +70,20 @@ import { transaction, type AnyCorpus } from './lib/corpus-store.ts';
 /* LES MEMES BORNES QUE LE SCHEMA DU CORPUS, et pas des bornes de plus.
    Le schema accepte 1948, l'annee de la musique concrete. Un outil qui
    accepte moins que ce que le schema permet jette des donnees valides. */
+//ms comment : Oldest year accepted, same as in the schema
 const ANNEE_MIN = 1948;
+//ms comment : Latest year accepted
 const ANNEE_MAX = 2030;
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
 /* --file= permet une source alternative, par exemple un canon des fondateurs
    propose par la machine et distinct du fichier de Mika. */
+//ms comment : Option --file, as text
 const fileArg = process.argv.find((a) => a.startsWith('--file='));
+//ms comment : Name of the list to import
 const NOM_SOURCE = fileArg ? fileArg.slice('--file='.length) : 'tracks-canon.md';
+//ms comment : Path of that list
 const CANON = fileURLToPath(new URL(`../${NOM_SOURCE}`, import.meta.url));
 
 /* UN FICHIER PASSE EN POSITIONNEL EST UNE ERREUR, PAS UN DEFAUT.
@@ -87,6 +93,7 @@ const CANON = fileURLToPath(new URL(`../${NOM_SOURCE}`, import.meta.url));
    cible". Le lot demande n'avait pas ete lu du tout. Un argument qu'on ne
    comprend pas doit arreter le travail, jamais le laisser continuer sur une
    autre source. */
+//ms comment : A file given without --file, which is a mistake
 const positionnel = process.argv.slice(2).find((a) => !a.startsWith('--') && a.endsWith('.md'));
 if (positionnel) {
   console.error(
@@ -96,52 +103,84 @@ if (positionnel) {
   );
   process.exit(1);
 }
+//ms comment : Report of the lines that failed
 const REPORT = fileURLToPath(new URL('../tracks-canon-report.md', import.meta.url));
 
+//ms comment : With --dry-run, nothing is written
 const DRY = process.argv.includes('--dry-run');
+//ms comment : Option --only, as text
 const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+//ms comment : Styles to import, all when missing
 const ONLY = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').filter(Boolean)) : null;
 
 // --------------------------------------------------------------------- types
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year: number | null;
+  //ms comment : Always true: the video was checked
   verified: true;
   /** Le ROLE dans le genre, jamais une date. Absent sur la plupart. */
+  //ms comment : Role
   role?: 'origine' | 'canon';
+  //ms comment : Album name
   album?: string;
+  //ms comment : Cover picture
   cover?: { url: string; source: 'deezer' | 'itunes' | 'youtube'; local: string };
+  //ms comment : Other styles that share the track
   shared?: string[];
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Other names of the style
   aliases?: string[];
+  //ms comment : Tracks
   tracks: Track[];
 }
+//ms comment : The corpus: every family, style and track
 interface Corpus {
+  //ms comment : Version number
   version: number;
+  //ms comment : Families of styles
   families: unknown[];
+  //ms comment : Styles
   genres: Genre[];
 }
 
+//ms comment : One line of the list
 interface CanonRow {
+  //ms comment : Identifier of the style
   genreId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year: number | null;
+  //ms comment : Role
   role: string;
   /** Partage déclaré : les autres genres qui revendiquent ce morceau. */
+  //ms comment : Other styles that share this track
   sharedWith: string[];
+  //ms comment : Line number in the file
   line: number;
 }
 
 // ------------------------------------------------------------------- lecture
 
 /** Découpe une ligne de tableau markdown en cellules nettoyées. */
+//ms comment : Cells of a line of a Markdown table
 const cells = (line: string): string[] =>
   line
     .replace(/^\s*\|/, '')
@@ -149,15 +188,19 @@ const cells = (line: string): string[] =>
     .split('|')
     .map((c) => c.trim());
 
+//ms comment : Whether the line only separates the header from the table
 const isSeparator = (line: string): boolean =>
   /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(line) || /^[\s|:-]{4,}$/.test(line);
 
 /** Découpe une ligne séparée par des tabulations. */
+//ms comment : Cells of a line cut by tabs
 const tabCells = (line: string): string[] => line.split('\t').map((c) => c.trim());
 
 /** Sans espaces ni ponctuation : « Deep House » et « deephouse » se rejoignent. */
+//ms comment : Name without spaces nor punctuation
 const squash = (s: string): string => normalise(s).replace(/ /g, '');
 
+//ms comment : Reads the whole list
 const parseCanon = (text: string): { rows: CanonRow[]; problems: string[] } => {
   const rows: CanonRow[] = [];
   const problems: string[] = [];
@@ -192,6 +235,7 @@ const parseCanon = (text: string): { rows: CanonRow[]; problems: string[] } => {
       return;
     }
 
+    //ms comment : Cell of a column, whatever its name in the file
     const at = (...names: string[]): string => {
       for (const name of names) {
         const idx = header?.indexOf(name) ?? -1;
@@ -270,12 +314,15 @@ if (!existsSync(CANON)) {
   process.exit(1);
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
 
 /* Résolution d'un nom de genre. On accepte l'identifiant, le nom affiché ou un
    alias, en ignorant espaces et ponctuation : un fichier écrit à la main dit
    « deephouse » ou « Deep House », pas `usdeephouse`. */
+//ms comment : Each style by its identifier
 const byId = new Map(corpus.genres.map((g) => [g.id, g]));
+//ms comment : Finds a style by identifier, name or alias
 const resolveGenre = (name: string): Genre | undefined => {
   const direct = byId.get(name);
   if (direct) return direct;
@@ -289,6 +336,7 @@ const resolveGenre = (name: string): Genre | undefined => {
   return undefined;
 };
 
+//ms comment : Lines read, and the problems met
 const { rows, problems } = parseCanon(readFileSync(CANON, 'utf8'));
 /* Le nom AFFICHE doit etre le nom LU. Il etait ecrit en dur, si bien qu'un
    import sur une autre source annoncait quand meme tracks-canon.md. */
@@ -296,22 +344,33 @@ console.log(`${rows.length} lignes lues dans ${NOM_SOURCE}`);
 for (const p of problems) console.warn(`AVERTISSEMENT ${p}`);
 
 /** Clé de doublon : le couple artiste et titre, normalisé. */
+//ms comment : Key of a track, to find duplicates
 const key = (artist: string, title: string): string => `${normalise(artist)}|${normalise(title)}`;
 
+//ms comment : One line that failed
 interface Failure {
+  //ms comment : The line
   row: CanonRow;
+  //ms comment : Reason of the failure
   reason: string;
+  //ms comment : Candidates that were refused
   rejected: Resolution[];
 }
 
+//ms comment : Lines that failed
 const failures: Failure[] = [];
+//ms comment : How many were added
 let added = 0;
 /* Journal des écritures, rejoué sur le corpus FRAIS à la fin : le script
    tourne longtemps, et écrire son instantané de départ écraserait ce qu'une
    autre passe a posé entre-temps (c'est arrivé deux fois). */
+//ms comment : Tracks to add, written all at once at the end
 const additions: { genreId: string; track: Track }[] = [];
+//ms comment : Styles that only receive a link to an existing track
 const linkIds = new Set<string>();
+//ms comment : Tracks already there
 let skippedExisting = 0;
+//ms comment : Lines whose style is unknown
 let unknownGenre = 0;
 
 for (const row of rows) {
@@ -495,6 +554,7 @@ console.log(
    ressemblait donc à un fichier de candidats douteux, et le rapport final
    restait rassurant. On regarde maintenant le compteur, et on refuse de
    conclure au-delà d'un quart de requêtes perdues. */
+//ms comment : Share of the requests that failed
 const tauxEchec = tauxEchecReseau();
 if (reseau.requetes > 0 && tauxEchec > 0.25) {
   console.error(
@@ -508,9 +568,13 @@ if (reseau.requetes > 0 && tauxEchec > 0.25) {
 
 /* Un fichier partiel est la norme. On rappelle donc ce qui manque encore, pour
    que la prochaine passe sache quoi viser sans relire tout le corpus. */
+//ms comment : Number of tracks each style should have
 const CIBLE = 3;
+//ms comment : Number of tracks of a style
 const count = (g: Genre): number => g.tracks.length;
+//ms comment : Styles touched by this list
 const touched = new Set(rows.map((r) => resolveGenre(r.genreId)?.id).filter(Boolean));
+//ms comment : Styles that still need tracks
 const remaining = corpus.genres
   .filter((g) => count(g) < CIBLE)
   .sort((a, b) => count(a) - count(b));
@@ -529,6 +593,7 @@ if (remaining.length === 0) {
   }
 }
 
+//ms comment : Text of the report
 const report: string[] = [
   '# Lignes non résolues de tracks-canon.md',
   '',

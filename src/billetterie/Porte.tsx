@@ -62,32 +62,48 @@ import {
 import { lireQR } from '../lib/qr-lecture.ts';
 import { CodeQR, argent, heure } from './commun.tsx';
 
+//ms comment : Code reader built in the phone
 interface Detecteur {
+  //ms comment : Finds the codes in an image
   detect: (source: HTMLVideoElement) => Promise<{ rawValue: string }[]>;
 }
+//ms comment : How that reader is made
 type ConstructeurDetecteur = new (o: { formats: string[] }) => Detecteur;
+//ms comment : That reader, when the phone has one
 const DetecteurNatif = (globalThis as unknown as { BarcodeDetector?: ConstructeurDetecteur }).BarcodeDetector;
 
+//ms comment : The tabs of the door
 type Onglet = 'scan' | 'liste' | 'vente';
 /** `porte` : un billet valide, mais pas pour cette porte. */
+//ms comment : What the scan gave; the last one means another door
 type Issue = Resultat | 'porte';
 
+//ms comment : What is shown after a scan
 interface Verdict {
+  //ms comment : How it ended
   readonly issue: Issue;
+  //ms comment : The ticket
   readonly billet: BilletDeLaListe | null;
   /** Les billets de la meme commande qui ne sont pas encore entres. */
+  //ms comment : Tickets of the same order not yet in
   readonly autres: number;
   /** Combien viennent d'entrer d'un coup. */
+  //ms comment : Number of people who just came in together
   readonly groupe: number;
 }
 
 /* Les reglages de cette porte, dans ce telephone : les types qu'elle
    laisse entrer (vide : tous) et le son. */
+//ms comment : Settings of this door, kept in the phone
 interface Reglages {
+  //ms comment : Ticket types
   readonly types: readonly string[];
+  //ms comment : True to hear a beep
   readonly son: boolean;
 }
+//ms comment : Where the settings are kept
 const cleReglages = (evenement: string): string => `sonaa-porte-reglages-${evenement}`;
+//ms comment : Reads the settings
 function lireReglages(evenement: string): Reglages {
   try {
     const r = JSON.parse(localStorage.getItem(cleReglages(evenement)) ?? 'null') as Reglages | null;
@@ -100,7 +116,9 @@ function lireReglages(evenement: string): Reglages {
 
 /* Un bip, sans fichier son : aigu pour entrer, deux graves pour un refus.
    Safari n'ouvre le son qu'apres un geste : le bouton Scanner le prepare. */
+//ms comment : What makes the beep
 let audio: AudioContext | null = null;
+//ms comment : Prepares the beep, which needs a touch first
 function preparerSon(): void {
   try {
     audio ??= new AudioContext();
@@ -109,6 +127,7 @@ function preparerSon(): void {
     audio = null;
   }
 }
+//ms comment : One high beep for yes, two low ones for no
 function bip(ok: boolean): void {
   if (!audio) return;
   const a = audio;
@@ -126,34 +145,54 @@ function bip(ok: boolean): void {
   });
 }
 
+//ms comment : Key of an entry, to spot the doubles
 const cleAction = (a: ActionPorte): string => `${a.code}|${a.quand}|${a.action ?? 'entre'}`;
+//ms comment : Time between two exchanges with the server, in milliseconds
 const SYNCHRO = 15000;
 /* Combien de temps la porte attend la base avant de trancher seule sur sa
    liste, et combien de temps elle tranche seule apres une base trop lente :
    un reseau qui rame ne doit pas faire attendre la file a chaque billet. */
+//ms comment : Longest wait for the server, in milliseconds
 const ATTENTE_BASE = 1500;
+//ms comment : Time without asking when the network is slow, in milliseconds
 const PAUSE_RESEAU = 20000;
 
+//ms comment : The door: scan, list and sale
 export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
+  //ms comment : What the phone keeps of the door
   const [p, setP] = useState<PorteGardee>(() => {
     const g = porteGardee();
     return g && g.evenement === evenement && g.cle === cle ? g : { evenement, cle, portier: g?.portier ?? '', liste: null, majA: null, enAttente: [] };
   });
+  //ms comment : The same, for the events outside the page
   const pRef = useRef(p);
   pRef.current = p;
+  //ms comment : The settings
   const [reglages, setReglages] = useState<Reglages>(() => lireReglages(evenement));
+  //ms comment : Tab open
   const [onglet, setOnglet] = useState<Onglet>('scan');
+  //ms comment : True when the key of the door is refused
   const [refus, setRefus] = useState(false);
+  //ms comment : True when there is a connection
   const [enLigne, setEnLigne] = useState(navigator.onLine);
+  //ms comment : What is shown after a scan
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  //ms comment : Code typed by hand
   const [saisie, setSaisie] = useState('');
+  //ms comment : True when the camera is on
   const [camera, setCamera] = useState(false);
+  //ms comment : True when the camera was refused
   const [cameraRefusee, setCameraRefusee] = useState(false);
+  //ms comment : The image of the camera
   const video = useRef<HTMLVideoElement>(null);
+  //ms comment : Last code read, so that it is not read twice
   const dernier = useRef<{ code: string; a: number } | null>(null);
+  //ms comment : True while the entries are sent
   const envoiEnCours = useRef(false);
+  //ms comment : Time until which the server is not asked
   const reseauLentJusqua = useRef(0);
 
+  //ms comment : Changes what the phone keeps
   const changer = useCallback((f: (x: PorteGardee) => PorteGardee) => {
     const y = f(pRef.current);
     pRef.current = y;
@@ -161,6 +200,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     setP(y);
   }, []);
 
+  //ms comment : Changes a setting
   const regler = (r: Reglages): void => {
     setReglages(r);
     try {
@@ -172,6 +212,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
 
   /* La liste : complete la premiere fois, puis seulement ce qui a change.
      Trente secondes de recouvrement couvrent l'horloge et les envois en vol. */
+  //ms comment : Reads the data
   const charger = useCallback(
     async (complete = false) => {
       const avant = pRef.current.liste;
@@ -191,6 +232,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
   );
 
   /* Ce que la base a dit d'un billet, verse dans la liste du telephone. */
+  //ms comment : Writes in the phone what the server said
   const noterReponse = useCallback(
     (code: string, r: ReponseScan) => {
       changer((y) =>
@@ -212,6 +254,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
      premiere qui echoue faute de reseau arrete l'envoi. L'heure qu'a notee
      la base pour une entree (la sienne si l'horloge du telephone avance)
      sert a l'annulation qui la suit. */
+  //ms comment : Sends the entries kept while offline
   const vider = useCallback(async () => {
     if (envoiEnCours.current || !navigator.onLine) return;
     const file = pRef.current.enAttente;
@@ -239,13 +282,16 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     if (faits.size > 0) changer((x) => ({ ...x, enAttente: x.enAttente.filter((a) => !faits.has(cleAction(a))) }));
   }, [evenement, cle, changer, noterReponse]);
 
+  //ms comment : Starts the exchanges with the server
   useEffect(() => {
     document.title = `${t.bil.porteTitre} · SONAA`;
     void vider().then(() => charger());
+    //ms comment : The connection is back
     const enfin = (): void => {
       setEnLigne(true);
       void vider().then(() => charger());
     };
+    //ms comment : The connection is lost
     const coupe = (): void => setEnLigne(false);
     window.addEventListener('online', enfin);
     window.addEventListener('offline', coupe);
@@ -259,6 +305,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     };
   }, [charger, vider]);
 
+  //ms comment : Shows a result, with its sound
   const montrer = useCallback(
     (v: Verdict) => {
       setVerdict(v);
@@ -275,6 +322,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
      synchro (quinze secondes) n'avait pas tourne. Rend null quand la porte
      doit trancher seule : hors reseau, base lente ou en panne, ou une action
      sur ce billet encore en file (la base ne la connait pas encore). */
+  //ms comment : Asks the server, which knows the other doors
   const demanderALaBase = useCallback(
     async (code: string, quand: string): Promise<ReponseScan | 'refus' | null> => {
       if (!navigator.onLine || Date.now() < reseauLentJusqua.current) return null;
@@ -297,6 +345,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
   /* Faire entrer un code : la base d'abord, la liste du telephone si elle
      ne repond pas. Un billet achete il y a dix secondes, absent de la liste,
      passe donc aussi. */
+  //ms comment : Lets a ticket in
   const entrer = useCallback(
     async (code: string) => {
       const x = pRef.current;
@@ -350,6 +399,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
   /* Les autres billets de la commande, d'un coup : la base aussi, chacun
      son tour de verrou, et la liste du telephone pour ceux qu'elle n'a pas
      pu trancher. */
+  //ms comment : Lets in the rest of the order
   const entrerGroupe = async (code: string): Promise<void> => {
     const x = pRef.current;
     const quand = new Date().toISOString();
@@ -383,6 +433,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
 
   /* Annuler une entree : on dit a la base laquelle (son heure), pour ne pas
      effacer celle qu'une autre porte aurait faite entre-temps. */
+  //ms comment : Takes back an entry
   const annuler = (code: string): void => {
     const quand = new Date().toISOString();
     const entree = pRef.current.liste?.billets.find((b) => b.code === code)?.scanne ?? null;
@@ -395,6 +446,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     void vider();
   };
 
+  //ms comment : Reads a scanned code
   const scanner = useCallback(
     (lu: string) => {
       const code = codeLu(lu);
@@ -410,11 +462,13 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
     },
     [entrer, montrer]
   );
+  //ms comment : The same, for the camera
   const scannerRef = useRef(scanner);
   scannerRef.current = scanner;
 
   /* La camera, image par image. On ne lit que le carre du milieu, celui du
      viseur : le code y est plus grand, et la lecture plus rapide. */
+  //ms comment : Reads the images of the camera
   useEffect(() => {
     if (!camera) return;
     let flux: MediaStream | null = null;
@@ -468,6 +522,7 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
   const valides = billets.filter((b) => b.statut === 'valide' && b.genre !== 'extra');
   const entres = valides.filter((b) => b.scanne).length;
   const extraVu = verdict?.billet?.genre === 'extra';
+  //ms comment : Words of a result
   const motVerdict = (v: Verdict): string =>
     v.groupe > 1
       ? t.bil.porteGroupeEntre(v.groupe)
@@ -610,14 +665,21 @@ export function Porte({ evenement, cle }: { evenement: string; cle: string }) {
   );
 }
 
+//ms comment : The list of tickets at the door
 function ListeDeLaPorte({ billets, entrer, annuler, titre }: { billets: readonly BilletDeLaListe[]; entrer: (code: string) => void; annuler: (code: string) => void; titre: string }) {
+  //ms comment : Words typed in the search
   const [q, setQ] = useState('');
+  //ms comment : True while the list is printed
   const [impression, setImpression] = useState(false);
+  //ms comment : Tickets found by the search
   const trouves = useMemo(() => chercherDansListe(billets, q), [billets, q]);
+  //ms comment : Number of tickets of each kind
   const parType = useMemo(() => compteParType(billets), [billets]);
 
+  //ms comment : Prints the list
   useEffect(() => {
     if (!impression) return;
+    //ms comment : Ends the printing
     const fini = (): void => setImpression(false);
     window.addEventListener('afterprint', fini);
     window.print();
@@ -704,14 +766,21 @@ function ListeDeLaPorte({ billets, entrer, annuler, titre }: { billets: readonly
 
 /* Une vente par carte en cours : le code QR a faire scanner, puis ce que
    la base en dit, toutes les trois secondes. */
+//ms comment : A sale by card in progress
 interface VenteCarte {
+  //ms comment : Order it belongs to
   readonly commande: string;
+  //ms comment : Amount of money
   readonly montant: number;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Current status
   readonly statut: 'ouverte' | 'payee' | 'expiree' | 'remboursee';
+  //ms comment : Tickets
   readonly billets: number;
 }
 
+//ms comment : The sale at the door
 function VenteALaPorte({
   evenement,
   cle,
@@ -728,24 +797,35 @@ function VenteALaPorte({
   apres: () => void;
 }) {
   const types = liste?.types ?? [];
+  //ms comment : Kind of ticket
   const [type, setType] = useState('');
+  //ms comment : Number of tickets
   const [quantite, setQuantite] = useState(1);
+  //ms comment : Name typed in the form
   const [nom, setNom] = useState('');
+  //ms comment : Cash or card
   const [mode, setMode] = useState<'comptant' | 'carte'>('comptant');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Last sale made
   const [recu, setRecu] = useState<{ montant: number; billets: number } | null>(null);
+  //ms comment : Sale by card in progress
   const [carte, setCarte] = useState<VenteCarte | null>(null);
+  //ms comment : Error shown to the visitor, empty if none
   const [erreur, setErreur] = useState('');
   const choisi = types.find((x) => x.id === type) ?? null;
   const lienAchat = lienDeVente(evenement);
   const parCarte = mode === 'carte' && liste?.carte === true;
+  //ms comment : Price of a kind of ticket
   const prixDe = (x: (typeof types)[number]): number => (parCarte ? (x.carte ?? x.prix) : x.prix);
+  //ms comment : What to do after a sale
   const apresRef = useRef(apres);
   apresRef.current = apres;
 
   /* Le paiement sur le telephone de l'acheteur : la porte demande ou il en
      est tant que la vente est ouverte. Payee, les billets sont deja entres. */
   const commandeCarte = carte?.statut === 'ouverte' ? carte.commande : null;
+  //ms comment : Asks whether the card was paid
   useEffect(() => {
     if (!commandeCarte) return;
     let actif = true;
@@ -766,6 +846,7 @@ function VenteALaPorte({
     };
   }, [evenement, cle, commandeCarte]);
 
+  //ms comment : Makes the sale
   const vendre = async (): Promise<void> => {
     if (!choisi || envoi) return;
     setEnvoi(true);

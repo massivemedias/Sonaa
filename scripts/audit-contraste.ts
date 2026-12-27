@@ -20,14 +20,20 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
+//ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
+//ms comment : Port of the local server
 const PORT = 4189;
 /* LE SITE EN LIGNE SUR DEMANDE : `SONAA_URL=https://sonaa.ca` mesure les vraies
    cartes de soirees et de mixtapes, que le site construit sans base n'a pas. */
+//ms comment : Site to check: the built one, or the address in SONAA_URL
 const ORIGINE = process.env.SONAA_URL ?? `http://127.0.0.1:${PORT}`;
+//ms comment : Window widths checked, in pixels
 const LARGEURS = [390, 1440] as const;
 /* LE RETRO SEUL depuis le 26 decembre 2026 (ADR-142). */
+//ms comment : Themes checked
 const THEMES = ['retro'] as const;
+//ms comment : Pages to look at, and what proves that they are drawn
 const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'accueil', chemin: '/', attend: '.hero-titre' },
   { nom: 'styles', chemin: '/styles/', attend: '.pv-tuile' },
@@ -39,6 +45,7 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'mentions', chemin: '/mentions/', attend: '.credits-body' },
 ];
 
+//ms comment : Kind of file sent, by extension
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -54,6 +61,7 @@ const TYPES: Record<string, string> = {
   '.webmanifest': 'application/manifest+json',
 };
 
+//ms comment : Serves the built site on this computer; gives what stops it
 function servir(): Promise<() => void> {
   const serveur = createServer((req, res) => {
     const brut = decodeURIComponent((req.url ?? '/').split('?')[0] ?? '/');
@@ -76,22 +84,36 @@ function servir(): Promise<() => void> {
   });
 }
 
+//ms comment : One text found on a page, with its contrast
 interface Texte {
+  //ms comment : CSS selector of the text
   readonly sel: string;
+  //ms comment : Text
   readonly texte: string;
+  //ms comment : Contrast measured
   readonly ratio: number;
+  //ms comment : Contrast needed to be readable
   readonly requis: number;
+  //ms comment : Colour of the text
   readonly fg: string;
+  //ms comment : Colour behind it
   readonly bg: string;
+  //ms comment : Size
   readonly taille: number;
+  //ms comment : True when bold
   readonly gras: boolean;
 }
+//ms comment : Result of one reading
 interface Lecture {
+  //ms comment : Texts measured
   readonly textes: readonly Texte[];
+  //ms comment : Texts placed over a picture
   readonly surImage: number;
+  //ms comment : Total
   readonly total: number;
 }
 
+//ms comment : Code run inside the page to measure every text
 const SCRIPT = `(() => {
   /* TOUTE COULEUR PASSE PAR UN CANEVAS : Chrome rend les couleurs oklch
      telles quelles dans les styles calcules, et un analyseur de rgb() les
@@ -164,9 +186,13 @@ if (!process.env.SONAA_URL) {
   }
 }
 
+//ms comment : Stops the local server
 const fermer = await servir();
+//ms comment : The Chrome used for the measures
 const navigateur = await chromium.launch({ channel: 'chrome', headless: true });
+//ms comment : Results for each theme
 const parTheme: Record<string, { min: number; ou: string; sous: Texte[]; lus: number; surImage: number }> = {};
+//ms comment : Brightness of the backgrounds seen, by theme
 const fondsVus: Record<string, number[]> = {};
 
 for (const theme of THEMES) {
@@ -252,6 +278,7 @@ for (const theme of THEMES) {
     }
   }
 }
+//ms comment : Worst contrast of all
 const pire = Math.min(...THEMES.map((th) => parTheme[th]!.min));
 process.exit(THEMES.some((th) => parTheme[th]!.sous.length > 0) ? 1 : 0);
 void pire;

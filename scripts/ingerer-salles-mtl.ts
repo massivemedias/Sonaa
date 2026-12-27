@@ -28,19 +28,30 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { estElectronique } from './ingerer-eventbrite.ts';
 
+//ms comment : Short name of the city on our site
 const VILLE_SONAA = 'montreal-ca';
+//ms comment : Name we give to the sites we read
 const AGENT = 'SonaaAtlas/1.0 (https://sonaa.ca; massivemedias@gmail.com)';
+//ms comment : How far ahead we look, in days
 const HORIZON_JOURS = 120;
 
+//ms comment : A venue whose site is made with Squarespace
 export interface SalleSquarespace {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Address
   readonly adresse: string;
+  //ms comment : Address of the site
   readonly baseUrl: string;
+  //ms comment : Address of the feed
   readonly fluxUrl: string;
+  //ms comment : True when the venue only plays electronic music
   readonly toutElectronique: boolean;
 }
 
+//ms comment : The venues read
 export const SALLES_SQUARESPACE: readonly SalleSquarespace[] = [
   {
     id: 'newspeak',
@@ -76,24 +87,39 @@ export const SALLES_SQUARESPACE: readonly SalleSquarespace[] = [
   },
 ];
 
+//ms comment : What is known about a party of a venue
 export interface FicheSalle {
+  //ms comment : Identifier of the party
   readonly ref: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : End
   readonly fin: string | null;
+  //ms comment : Venue
   readonly lieu: string;
+  //ms comment : Address
   readonly adresse: string;
+  //ms comment : Artists
   readonly artistes: readonly string[];
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Organizer
   readonly organisateur: string | null;
+  //ms comment : Price
   readonly prix: string | null;
 }
 
+//ms comment : Replaces the long dashes
 const sansTiretsLongs = (s: string): string => s.replace(/[\u2013\u2014]/g, '-');
 
 /** Retire les balises style/script, decode les entites courantes et nettoie les espaces. */
+//ms comment : Text of a page without its tags
 export function nettoyerHtml(html: string): string {
   return sansTiretsLongs(
     html
@@ -113,23 +139,34 @@ export function nettoyerHtml(html: string): string {
   );
 }
 
+//ms comment : Finds a title that is only a date
 const EST_UNE_DATE_SEULE =
   /^\d{1,2}\s+(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre|january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}$/i;
 
+//ms comment : One event of a Squarespace site
 export interface ItemSquarespace {
+  //ms comment : Unique identifier
   readonly id?: string;
+  //ms comment : Title
   readonly title?: string;
+  //ms comment : Start, in milliseconds
   readonly startDate?: number;
+  //ms comment : End, in milliseconds
   readonly endDate?: number;
+  //ms comment : Path of the page
   readonly fullUrl?: string;
+  //ms comment : Address of the picture
   readonly assetUrl?: string;
+  //ms comment : Short text
   readonly excerpt?: string;
+  //ms comment : Body of the page
   readonly body?: string;
 }
 
 /** Sur Bar Le Ritz PDB et Theatre Fairmount, le champ `title` porte parfois la
     date (« 26 NOVEMBRE 2026 ») et le vrai nom du spectacle est la premiere
     ligne lisible du corps HTML. */
+//ms comment : Real title, even when the title field holds the date
 export function extraireTitreSquarespace(item: ItemSquarespace): string {
   const brut = nettoyerHtml(item.title ?? '');
   if (brut && !EST_UNE_DATE_SEULE.test(brut)) return brut;
@@ -143,6 +180,7 @@ export function extraireTitreSquarespace(item: ItemSquarespace): string {
 }
 
 /** Formate un timestamp Unix (ms) en ISO local de Montreal (-05:00 ou -04:00 selon l'heure d'ete). */
+//ms comment : Writes a time in Montreal time, with its offset
 export function isoMontrealDepuisMs(ms: number): string {
   const d = new Date(ms);
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -156,6 +194,7 @@ export function isoMontrealDepuisMs(ms: number): string {
     hour12: false,
     timeZoneName: 'shortOffset',
   }).formatToParts(d);
+  //ms comment : One part of the date
   const g = (t: string): string => parts.find((p) => p.type === t)?.value ?? '00';
   const tz = parts.find((p) => p.type === 'timeZoneName')?.value ?? 'GMT-5';
   const m = /GMT([+-])(\d{1,2})(?::?(\d{2}))?/.exec(tz);
@@ -164,6 +203,7 @@ export function isoMontrealDepuisMs(ms: number): string {
   return `${g('year')}-${g('month')}-${g('day')}T${hh}:${g('minute')}:${g('second')}${offset}`;
 }
 
+//ms comment : Reads the events of a Squarespace site
 export function parserSquarespace(
   payload: { upcoming?: ItemSquarespace[]; items?: ItemSquarespace[] },
   salle: SalleSquarespace,
@@ -201,10 +241,15 @@ export function parserSquarespace(
   return out;
 }
 
+//ms comment : One event of New City Gas
 export interface ItemNewCityGas {
+  //ms comment : Unique identifier
   readonly id?: number;
+  //ms comment : Web link
   readonly link?: string;
+  //ms comment : Title
   readonly title?: { readonly rendered?: string };
+  //ms comment : Fields of the event
   readonly acf?: {
     readonly ncgev_id?: string;
     readonly ncgev_status?: string;
@@ -217,12 +262,14 @@ export interface ItemNewCityGas {
     readonly ncgev_dateend?: string;
     readonly ncgev_ticketprice?: number | string;
   };
+  //ms comment : Linked data, such as the picture
   readonly _embedded?: {
     readonly 'wp:featuredmedia'?: readonly { readonly source_url?: string }[];
   };
 }
 
 /** Convertit « 2026-12-19 21:00:00 » (heure locale Montreal) en ISO avec decalage reel. */
+//ms comment : Reads a Montreal date and adds its offset
 function isoMontrealDepuisChaine(s: string | undefined): string | null {
   if (!s) return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?/.exec(s.trim());
@@ -232,6 +279,7 @@ function isoMontrealDepuisChaine(s: string | undefined): string | null {
   return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6] ?? '00'}${offset}`;
 }
 
+//ms comment : Reads the events of New City Gas
 export function parserNewCityGas(
   items: readonly ItemNewCityGas[],
   maintenantMs: number = Date.now()
@@ -296,13 +344,16 @@ export function parserNewCityGas(
    Salle generaliste, mais Mika veut voir sa programmation : tout est garde
    sauf les podcasts. */
 
+//ms comment : Number of each French month
 const MOIS_FR: Readonly<Record<string, number>> = {
   janvier: 1, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6,
   juillet: 7, aout: 8, septembre: 9, octobre: 10, novembre: 11, decembre: 12,
 };
+//ms comment : Lower case, no accents
 const sansAccents = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Les liens des fiches de spectacle de la page /evenements. */
+//ms comment : Links to the shows of the Ministere
 export function liensMinistere(html: string): string[] {
   const vus = new Set<string>();
   for (const m of html.matchAll(/href="(https:\/\/leministere\.ca\/evenements\/[a-z0-9-]+)"/g)) vus.add(m[1]!);
@@ -310,6 +361,7 @@ export function liensMinistere(html: string): string[] {
 }
 
 /** Une fiche de spectacle du Ministere, une soiree par date de representation. */
+//ms comment : Reads a show of the Ministere, one party per date
 export function parserMinistere(html: string, lien: string, maintenantMs: number = Date.now()): FicheSalle[] {
   const borneMin = maintenantMs - 6 * 3600 * 1000;
   const borneMax = maintenantMs + HORIZON_JOURS * 86400 * 1000;
@@ -363,6 +415,7 @@ export function parserMinistere(html: string, lien: string, maintenantMs: number
 
 /* ── La moisson reseau ────────────────────────────────────────────────── */
 
+//ms comment : Reads every venue
 async function collecter(): Promise<FicheSalle[]> {
   const toutes: FicheSalle[] = [];
   const vus = new Set<string>();
@@ -438,9 +491,12 @@ async function collecter(): Promise<FicheSalle[]> {
 
 /* ── L'ecriture dans Supabase ─────────────────────────────────────────── */
 
+//ms comment : Address of the database
 const URL_BASE = process.env['VITE_SUPABASE_URL'] ?? 'https://pqgapyfqkjzvwkulxnhv.supabase.co';
+//ms comment : Private key of the database, read from the environment
 const CLE_SERVICE = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
 
+//ms comment : Writes the parties in the database; gives how many
 async function verser(fiches: readonly FicheSalle[]): Promise<number> {
   if (fiches.length === 0) return 0;
   const cle = process.env['VITE_SUPABASE_ANON_KEY'] ?? CLE_SERVICE;
@@ -483,6 +539,7 @@ async function verser(fiches: readonly FicheSalle[]): Promise<number> {
   return lignes.length;
 }
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   const lire = process.argv.includes('--lire');
   console.log('MONTRÉAL, calendriers directs des salles (Squarespace + WordPress)');
@@ -498,6 +555,7 @@ async function main(): Promise<void> {
   console.log(`\n${await verser(fiches)} soirees versees dans Supabase.`);
 }
 
+//ms comment : Tells whether this file was started directly
 const pointDentree = process.argv[1] ? pathToFileURL(process.argv[1]).href : '';
 if (pointDentree === import.meta.url) {
   main().catch((e: unknown) => {

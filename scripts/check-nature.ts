@@ -29,10 +29,12 @@ import {
   variantesDiscordantes
 } from './lib/match.ts';
 
+//ms comment : Errors found
 const erreurs: string[] = [];
 
 /* ------------------------------ 1. Les titres qui doivent etre rejetes */
 
+//ms comment : Titles of films and talks, which must be refused
 const DOCUMENTS: readonly { titre: string; pourquoi: string }[] = [
   // Tires des 36 remplacements annules, titres reels.
   { titre: 'Karlheinz Stockhausen explains "Kontakte"', pourquoi: 'interview, le cas fondateur' },
@@ -73,6 +75,7 @@ for (const d of DOCUMENTS) {
 
 /* ---------------------- 2. Ce que le filtre NE DOIT PAS mordre */
 
+//ms comment : Titles of music, which must be accepted
 const MUSIQUE: readonly { titre: string; pourquoi: string }[] = [
   { titre: 'Jeff Mills - The Bells', pourquoi: 'titre nu' },
   { titre: 'Underworld - Born Slippy (Live at Glastonbury)', pourquoi: 'un live est de la musique' },
@@ -100,6 +103,7 @@ for (const m of MUSIQUE) {
 /* Un filtre juste mais non appele ne sert a rien, et c'est exactement le
    defaut du plafond de duree : la regle etait correcte, sa donnee d'entree
    avait disparu. On verifie donc le chemin complet, pas la fonction seule. */
+//ms comment : A lecture must be refused
 const verdict = judge(
   { title: 'Karlheinz Stockhausen explains "Kontakte"', channel: 'Stockhausen Stiftung' },
   'Karlheinz Stockhausen',
@@ -119,6 +123,7 @@ if (!verdict.about) {
 
 /* Et le controle inverse : une vraie musique doit toujours passer, sinon le
    filtre bloquerait tout le corpus sans qu'on le voie. */
+//ms comment : A real track must be accepted
 const bon = judge(
   { title: 'Jeff Mills - The Bells', channel: 'Axis Records' },
   'Jeff Mills',
@@ -137,6 +142,7 @@ if (!bon.ok) {
 /* « Living Torch II » a ete accepte pour « Living Torch I » : mots identiques,
    score parfait, et deux pieces differentes. Meme famille de faute que la
    nature du document, meme cause, la comparaison de mots ne voit pas tout. */
+//ms comment : Titles with numbers, to check that a part is not taken for another
 const NUMEROS: readonly { voulu: string; candidat: string; discordant: boolean }[] = [
   { voulu: 'Living Torch I', candidat: 'Kali Malone - Living Torch II', discordant: true },
   { voulu: 'Living Torch I', candidat: 'Kali Malone - Living Torch I', discordant: false },
@@ -155,6 +161,7 @@ for (const n of NUMEROS) {
   }
 }
 
+//ms comment : A wrong number in the title must be refused
 const numVerdict = judge(
   { title: 'Kali Malone - Living Torch II', channel: 'Ideologic Organ' },
   'Kali Malone',
@@ -178,6 +185,7 @@ if (numVerdict.ok) {
    remix dans leur titre canonique, on ne rejette donc que ce que le titre
    cherche NE DEMANDE PAS. Et « Original Mix » designe la version canonique,
    pas une variante. */
+//ms comment : Titles with a version, to check that a remix is not taken for the original
 const VARIANTES: readonly { voulu: string; candidat: string; rejet: boolean; quoi: string }[] = [
   { voulu: 'Bladed', candidat: 'Darlyn Vlys - Bladed (Pardon Moi Remix)', rejet: true, quoi: 'remix non demande' },
   {
@@ -247,6 +255,7 @@ for (const v of VARIANTES) {
   }
 }
 
+//ms comment : A radio edit must be marked as another version
 const varVerdict = judge(
   { title: 'Aphex Twin - Windowlicker (Radio Edit)', channel: 'Warp Records' },
   'Aphex Twin',
@@ -265,6 +274,7 @@ if (varVerdict.ok) {
    cherches sont presents, jamais ce que le candidat apporte en plus.
    Seuil calibre sur 200 entrees reelles du corpus et sur les faux des trois
    passes de remplacement. Voir MAX_MOTS_EN_TROP dans lib/match.ts. */
+//ms comment : Cases with extra words, and the largest number allowed
 const SURPLUS: readonly { a: string; t: string; c: string; max: number; quoi: string }[] = [
   // Faux reels, doivent compter beaucoup de mots en trop.
   {
@@ -320,6 +330,7 @@ for (const x of SURPLUS) {
    mot courant : Final a ramene du golf, Tandem un velo, Ocelot un
    documentaire animalier. Aucun filtre ne peut les attraper, le score de
    couverture etant parfait. La seule reponse est de ne pas chercher. */
+//ms comment : Artist names that are also common words
 const AMBIGUS: readonly { nom: string; ambigu: boolean; quoi: string }[] = [
   { nom: 'Final', ambigu: true, quoi: 'a ramene des faits divers de golf' },
   { nom: 'Tandem', ambigu: true, quoi: 'a ramene une video de velo' },

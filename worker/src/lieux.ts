@@ -17,16 +17,21 @@
    simultanees peuvent s'ecraser, et la salle perdue sera cherchee une fois
    de plus : c'est le prix d'une lecture unique, et il est faible. */
 
+//ms comment : A venue to find on the map
 export interface Lieu {
+  //ms comment : Name
   readonly nom: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
 }
 
+//ms comment : A place: longitude, latitude
 type Point = readonly [number, number];
 
 /* Ce qui est garde : une position, ou la date d'un echec. Un echec se
    retente apres deux semaines, le temps qu'OpenStreetMap apprenne la salle
    ou que la source corrige l'adresse. */
+//ms comment : What is kept: a place, or the date of a failure
 type Garde = { readonly p: Point; readonly v?: number } | { readonly echec: number };
 
 /* LE CODE POSTAL TRANCHE. Le 27 octobre 2026, Subterra, « 25 Rue
@@ -34,11 +39,13 @@ type Garde = { readonly p: Point; readonly v?: number } | { readonly echec: numb
    ignore le code postal d'une recherche libre, et Montreal a deux rues
    Saint-Jacques. Une position trouvee sans verifier le code est refaite
    (version 2), et l'ancienne sert en attendant. */
+//ms comment : Version of what is kept
 const VERSION = 2;
 
 /** Le code postal d'une adresse, sans espace et en majuscules : H2Y1M6 au
     Canada, 31000 en France. Ailleurs, rien : cinq chiffres a Montreal sont
     un numero de rue. */
+//ms comment : Postal code of an address, or null
 export function codePostal(adresse: string | null, pays: string): string | null {
   if (!adresse) return null;
   if (pays === 'CA') {
@@ -51,28 +58,39 @@ export function codePostal(adresse: string | null, pays: string): string | null 
 
 /** Le meme secteur : les trois premiers caracteres au Canada (le quartier),
     le code entier ailleurs. */
+//ms comment : Whether two postal codes are in the same area
 function memeSecteur(attendu: string, trouve: string | undefined): boolean {
   const t = (trouve ?? '').replace(/\s+/g, '').toUpperCase();
   return /^[A-Z]/.test(attendu) ? t.slice(0, 3) === attendu.slice(0, 3) : t === attendu;
 }
+//ms comment : Everything that is kept
 type Carnet = Record<string, Garde>;
 
+//ms comment : Address of the map search
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+//ms comment : Name of our robot
 const AGENT = 'SONAA/1.0 (carte des soirees; https://sonaa.ca)';
+//ms comment : Most searches at once
 const RECHERCHES_PAR_PASSE = 8;
+//ms comment : Time between two searches, in milliseconds
 const PAUSE_MS = 1100;
+//ms comment : Time before a failure is tried again, in milliseconds
 const RETENTE_MS = 14 * 24 * 3600 * 1000;
 /* Au-dela, ce n'est plus la ville : une adresse ambigue a trouve son
    homonyme ailleurs. */
+//ms comment : Further than this it is another city, in kilometres
 const RAYON_KM = 60;
 
+//ms comment : Text without accents nor capital letters
 const sansAccent = (x: string): string =>
   x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
+//ms comment : Key of a venue
 function cleDuLieu(l: Lieu): string {
   return sansAccent(`${l.adresse ?? ''}|${l.nom ?? ''}`).slice(0, 300);
 }
 
+//ms comment : Distance between two places, in kilometres
 function distanceKm(a: Point, b: Point): number {
   const rad = Math.PI / 180;
   const dLat = (b[0] - a[0]) * rad;
@@ -84,6 +102,7 @@ function distanceKm(a: Point, b: Point): number {
 /** Les formulations a essayer, de la plus precise a la plus vague.
     Facebook ecrit souvent « Club Soda, 1225 boul. Saint-Laurent, Montreal » :
     le nom en tete fait echouer Nominatim, on le retire au second essai. */
+//ms comment : Ways to write the search, the most exact first
 function formulations(l: Lieu, pays: string): string[] {
   const essais: string[] = [];
   const a = l.adresse?.trim();
@@ -101,8 +120,10 @@ function formulations(l: Lieu, pays: string): string[] {
   return [...new Set(essais)].filter((x) => x.length >= 3);
 }
 
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
+//ms comment : Searches a place on the map
 async function nominatim(q: string, pays: string, centre: Point, code: string | null): Promise<Point | null> {
   /* La boite de recherche fait environ 45 km de cote autour du centre, et
      elle est STRICTE : « Newspeak » ne doit pas rendre une rue de l'Oregon. */
@@ -133,14 +154,20 @@ async function nominatim(q: string, pays: string, centre: Point, code: string | 
   }
 }
 
+//ms comment : A request about venues
 export interface DemandeLieux {
+  //ms comment : City
   readonly ville: string;
+  //ms comment : Country
   readonly pays: string;
+  //ms comment : Centre of the city
   readonly centre: Point;
+  //ms comment : Venues
   readonly lieux: readonly Lieu[];
 }
 
 /** La demande lue et bornee, ou null si elle ne tient pas debout. */
+//ms comment : Reads and checks a request, or null
 export function lireDemande(brut: unknown): DemandeLieux | null {
   if (!brut || typeof brut !== 'object') return null;
   const o = brut as Record<string, unknown>;
@@ -150,6 +177,7 @@ export function lireDemande(brut: unknown): DemandeLieux | null {
   if (!/^[a-z0-9-]{2,40}$/.test(ville) || !/^[A-Z]{2}$/.test(pays)) return null;
   const [lat, lon] = c;
   if (lat === undefined || lon === undefined || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  //ms comment : Reads a text, or null
   const texte = (x: unknown): string | null => (typeof x === 'string' && x.trim() ? x.trim().slice(0, 200) : null);
   const lieux = (Array.isArray(o['lieux']) ? o['lieux'] : [])
     .slice(0, 150)
@@ -163,6 +191,7 @@ export function lireDemande(brut: unknown): DemandeLieux | null {
 /** Les positions connues, dans l'ordre de la demande (null : pas encore, ou
     introuvable), et la passe de recherche a lancer en arriere-plan pour les
     autres, s'il y en a. */
+//ms comment : Gives the places that are known
 export async function situer(
   d: DemandeLieux,
   kv: KVNamespace
@@ -186,6 +215,7 @@ export async function situer(
   });
   if (inconnus.length === 0) return { points, ensuite: null };
 
+  //ms comment : Searches the others afterwards
   const ensuite = async (): Promise<void> => {
     let budget = RECHERCHES_PAR_PASSE;
     let ecrit = false;

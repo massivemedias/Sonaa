@@ -26,34 +26,44 @@ import { NOM_STUDIO } from '../lib/studio.ts';
 import { t } from '../langue/langue.ts';
 import './menu-hamburger.css';
 
+//ms comment : Signal that opens or closes the menu
 export const EVENEMENT_BASCULER_MENU = 'sonaa:basculer-menu';
 
+//ms comment : The menu
 export function MenuHamburger() {
+  //ms comment : Whether it is open
   const [ouvert, setOuvert] = useState(false);
+  //ms comment : The button of the menu
   const boutonRef = useRef<HTMLButtonElement | null>(null);
   const courant = courantDuSite(ancreCourante());
 
+  //ms comment : Closes the menu
   const fermer = useCallback((rendreFocus = false): void => {
     setOuvert(false);
     if (rendreFocus) boutonRef.current?.focus({ preventScroll: true });
   }, []);
 
+  //ms comment : Listens to the signal
   useEffect(() => {
+    //ms comment : Opens or closes the menu
     const basculer = (): void => setOuvert((v) => !v);
     window.addEventListener(EVENEMENT_BASCULER_MENU, basculer);
     return () => window.removeEventListener(EVENEMENT_BASCULER_MENU, basculer);
   }, []);
 
+  //ms comment : Stops the page behind while the menu is open
   useEffect(() => {
     if (!ouvert) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    //ms comment : Reacts to a key of the keyboard
     const surTouche = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') {
         e.stopPropagation();
         fermer(true);
       }
     };
+    //ms comment : Closes the menu when the page changes
     const surHash = (): void => setOuvert(false);
     window.addEventListener('keydown', surTouche, true);
     window.addEventListener('hashchange', surHash);

@@ -22,18 +22,26 @@ import { SiteNav } from './SiteNav.tsx';
 import './accordeon.css';
 import { t } from '../langue/langue.ts';
 
+//ms comment : What this component receives
 interface Props {
   /** Ouvre la fiche du genre, comme les autres vues secondaires. */
+  //ms comment : Called to open a style
   onOpen: (familyIndex: number, genreLocal: number) => void;
 }
 
 /** Une ligne aplatie : l'arbre est parcouru une fois, pas a chaque rendu. */
+//ms comment : One line of the list, already in order
 interface Ligne {
+  //ms comment : Position of the family in the list
   readonly familyIndex: number;
+  //ms comment : Position of the style inside its family
   readonly genreLocal: number;
+  //ms comment : Style (identifier or full entry)
   readonly genre: Genre;
+  //ms comment : How deep it is in the tree
   readonly profondeur: number;
   /** Les identifiants des ancetres, pour savoir si un repli la cache. */
+  //ms comment : Path of the page or file
   readonly chemin: readonly string[];
 }
 
@@ -41,10 +49,12 @@ interface Ligne {
    Parcourir l'arbre a chaque rendu couterait 219 descentes recursives par
    frappe de clavier ou par repli, pour un resultat qui ne change jamais : la
    structure est figee, seul l'etat des replis bouge. */
+//ms comment : Lines of each family, prepared once
 const LIGNES_PAR_FAMILLE: Ligne[][] = FAMILIES.map((_, fi) => {
   const s = STRUCTURES[fi];
   if (!s) return [];
   const out: Ligne[] = [];
+  //ms comment : Goes down the tree and writes the lines
   const descendre = (local: number, profondeur: number, chemin: string[]): void => {
     const g = s.genres[local];
     if (!g) return;
@@ -65,13 +75,17 @@ const LIGNES_PAR_FAMILLE: Ligne[][] = FAMILIES.map((_, fi) => {
   return out;
 });
 
+//ms comment : The styles as a list that opens and closes
 export function AccordeonView({ onOpen }: Props) {
   /* CE QUI EST REPLIE, et non ce qui est deploye : l'ensemble vide est donc
      l'etat « tout ouvert », qui est celui qu'on veut au premier affichage.
      Stocker l'inverse obligerait a enumerer 219 identifiants au demarrage. */
+  //ms comment : Lines closed by the visitor; empty means all open
   const [replies, setReplies] = useState<ReadonlySet<string>>(new Set());
+  //ms comment : Text searched
   const [filtre, setFiltre] = useState('');
 
+  //ms comment : Opens or closes a line
   const basculer = useCallback((id: string) => {
     setReplies((p) => {
       const n = new Set(p);
@@ -81,11 +95,13 @@ export function AccordeonView({ onOpen }: Props) {
     });
   }, []);
 
+  //ms comment : Text without accents nor capital letters
   const norm = (s: string): string =>
     s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   const q = norm(filtre.trim());
 
+  //ms comment : Whether a line is shown
   const visible = useCallback(
     (l: Ligne): boolean => {
       /* UNE RECHERCHE OUVRE TOUT SUR SON PASSAGE. Filtrer sans deplier
@@ -97,6 +113,7 @@ export function AccordeonView({ onOpen }: Props) {
     [q, replies]
   );
 
+  //ms comment : Families with the lines to show
   const familles = useMemo(
     () =>
       FAMILIES.map((f, fi) => ({
@@ -109,7 +126,9 @@ export function AccordeonView({ onOpen }: Props) {
 
   /* Le bouton retour du navigateur ferme la recherche avant de quitter la
      vue : sinon un filtre actif fait sortir du site en un geste. */
+  //ms comment : The back button clears the search first
   useEffect(() => {
+    //ms comment : Clears the search
     const auRetour = (): void => setFiltre('');
     window.addEventListener('popstate', auRetour);
     return () => window.removeEventListener('popstate', auRetour);

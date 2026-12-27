@@ -4,6 +4,7 @@ import { dureeDuPas, etatAu, plan } from './arrangement.ts';
 import RYTHMES from '../../data/rythmes.json';
 import type { Motif } from '../../lib/rythmes.ts';
 
+//ms comment : Checks the notes and chords of the small synth
 describe('la theorie du synthetiseur', () => {
   it('compte les degres dans la gamme, octave comprise', () => {
     expect(degre(1, 'mineure')).toBe(0);

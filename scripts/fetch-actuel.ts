@@ -62,23 +62,34 @@ import {
   tauxEchecReseau
 } from './lib/match.ts';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
+//ms comment : Path of the corpus file
 const CORPUS = `${RACINE}src/data/corpus.json`;
+//ms comment : File that remembers what is already done
 const ETAT = `${RACINE}.actuel-state.json`;
 
+//ms comment : YouTube key
 const CLE = process.env['YOUTUBE_API_KEY'];
+//ms comment : Discogs key
 const DISCOGS = process.env['DISCOGS_TOKEN'] ?? lireEnv('DISCOGS_TOKEN');
+//ms comment : With --dry-run, nothing is written
 const DRY = process.argv.includes('--dry-run');
+//ms comment : With --reset, starts from nothing
 const RESET = process.argv.includes('--reset');
+//ms comment : How many recent tracks each style should have
 const CIBLE = 5;
+//ms comment : How old a recent track may be, in years
 const ANNEES_RECENTES = 5;
 
 /** Plafond d'unités pour cette passe. `videos.list` coûte 1, et rien
     d'autre n'est facturé : le reste passe par la page publique. */
+//ms comment : How many YouTube units this run may spend
 const BUDGET = Number(
   process.argv.find((a) => a.startsWith('--budget='))?.slice(9) ?? '2000'
 );
 
+//ms comment : Reads a key in the .env file
 function lireEnv(nom: string): string | undefined {
   try {
     const ligne = readFileSync(`${RACINE}.env`, 'utf8')
@@ -101,15 +112,22 @@ if (!CLE) {
 
 /* ------------------------------------------------------------------ état */
 
+//ms comment : The current state
 interface Etat {
+  //ms comment : Styles already done
   faits: string[];
+  //ms comment : YouTube units spent
   unitesConsommees: number;
+  //ms comment : Day
   jour: string;
+  //ms comment : Tracks added since the start
   ajoutsTotal: number;
 }
 
+//ms comment : Date of today, as year-month-day
 const aujourdhui = (): string => new Date().toISOString().slice(0, 10);
 
+//ms comment : Reads what is already done
 const lireEtat = (): Etat => {
   if (RESET || !existsSync(ETAT)) {
     return { faits: [], unitesConsommees: 0, jour: aujourdhui(), ajoutsTotal: 0 };
@@ -125,31 +143,46 @@ const lireEtat = (): Etat => {
   return e;
 };
 
+//ms comment : What is already done
 const etat = lireEtat();
+//ms comment : Writes what is done
 const ecrireEtat = (): void => {
   if (!DRY) writeFileSync(ETAT, JSON.stringify(etat, null, 2) + '\n');
 };
 
 /* ------------------------------------------------------------- le corpus */
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year?: number;
   [k: string]: unknown;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Labels active today
   labelsActuels?: string[] | null;
+  //ms comment : Tracks
   tracks: Track[];
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as { genres: Genre[] };
 
 /** Un genre éteint n'a pas d'actuel, et ce n'est pas un manque. */
+//ms comment : Whether a style belongs to the past, so it has nothing recent
 const estEteint = (g: Genre): boolean =>
   Array.isArray(g.labelsActuels) && g.labelsActuels.length === 0;
 
@@ -162,36 +195,49 @@ const estEteint = (g: Genre): boolean =>
    contenu de l'ancienne liste `actuel`, le compte est donc inchange. Il ne
    touche jamais aux morceaux d'origine ni aux canons, qui sont un choix
    editorial et non une recolte. */
+//ms comment : Number of recent tracks of a style
 const sansRole = (g: Genre): number => g.tracks.filter((t) => !t.role).length;
 
+//ms comment : Styles to work on
 const aTraiter = corpus.genres
   .filter((g) => !estEteint(g) && sansRole(g) < CIBLE)
   .filter((g) => !etat.faits.includes(g.id))
   .sort((a, b) => {
+    //ms comment : Styles with the most tracks come first
     const poids = (g: Genre) => g.tracks.length;
     return poids(b) - poids(a) || sansRole(a) - sansRole(b);
   });
 
 /* ------------------------------------------------------- Discogs, gratuit */
 
+//ms comment : One possible answer, to be judged
 interface Candidat {
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   annee: number;
+  //ms comment : People who own the release on Discogs
   possesseurs: number;
   /** Zero quand la sortie est unique : sa date est alors fiable. */
+  //ms comment : Discogs number of the work, 0 when it has a single release
   masterId: number;
   /** Styles Discogs de l'oeuvre, DANS L'ORDRE. L'ordre est l'information. */
+  //ms comment : Music styles
   styles: string[];
   /** Rang du style cherche dans ce tableau. 0 = style principal.
       Number.MAX_SAFE_INTEGER si absent. */
+  //ms comment : Rank
   rang: number;
 }
 
 /** Comparaison de styles tolerante aux variantes d'ecriture Discogs :
     « Drum n Bass », « Drum and Bass », « Drum & Bass » designent le meme
     style, et « Acid House » ne doit pas rater « Acid house ». */
+//ms comment : Whether two style names mean the same
 const memeStyle = (a: string, b: string): boolean => {
+  //ms comment : Reduces a style name
   const n = (x: string) =>
     x
       .toLowerCase()
@@ -217,6 +263,7 @@ const memeStyle = (a: string, b: string): boolean => {
     Regle retenue : rang 0 ou 1, le style est central, l'entree est saine.
     Rang 2 et au-dela, le style est marginal, l'entree est comptee comme
     bruit. Style absent, l'entree est refusee, c'est du bruit certain. */
+//ms comment : Rank from which a style is only a side style of the release
 const RANG_SAIN = 2;
 
 /* ------------------------------------- LA SECONDE PORTE : L'ARTISTE EXISTE-T-IL
@@ -246,12 +293,16 @@ const RANG_SAIN = 2;
 
    SANS CLE LAST.FM ELLE NE S'OUVRE PAS EN SILENCE : elle se declare fermee au
    demarrage, et la passe continue sans elle, en le disant. */
+//ms comment : Tags that prove an artist belongs to electronic music
 const MONDE_ELECTRONIQUE =
   /electronic|techno|house|trance|drum and bass|drum n bass|dnb|dubstep|idm|ambient|breakbeat|breaks|electro|edm|dance|disco|industrial|downtempo|garage|jungle|hardcore|bass|club|acid|minimal|glitch|chillout|trip.?hop|synth|ebm|rave|gabber|footwork|grime|dub|leftfield|big beat|italo|balearic|goa|hardstyle|freestyle|new beat|vaporwave|lo-?fi|krautrock|musique concrete|contemporary classical|avant-?garde/i;
 
+//ms comment : Last.fm key
 const LASTFM = process.env['LASTFM_API_KEY'] ?? lireEnv('LASTFM_API_KEY');
+//ms comment : Tags already read, by artist
 const tagsConnus = new Map<string, string[]>();
 
+//ms comment : Whether an artist belongs to electronic music
 async function estDuMonde(artiste: string, genreLabel: string, famille: string): Promise<boolean> {
   if (!LASTFM) return true; // porte fermee, annoncee au demarrage
   const cle = artiste.toLowerCase();
@@ -277,11 +328,13 @@ async function estDuMonde(artiste: string, genreLabel: string, famille: string):
   if (tags.length === 0) return true;
   const tout = tags.join(' ');
   if (MONDE_ELECTRONIQUE.test(tout)) return true;
+  //ms comment : Builds a search for one word
   const mot = (x: string) => new RegExp(x.replace(/[^a-z0-9]+/gi, '.?'), 'i');
   return mot(genreLabel).test(tout) || mot(famille).test(tout);
 }
 
 
+//ms comment : Oldest year accepted
 const anneeMin = new Date().getFullYear() - ANNEES_RECENTES;
 
 /** Sorties récentes d'un style, formats courts, les plus possédées d'abord.
@@ -304,6 +357,7 @@ const anneeMin = new Date().getFullYear() - ANNEES_RECENTES;
     de niche : Goa Trance ne compte qu'un seul master en 2024. Ces genres
     resteront sous la cible, ce qui est le comportement voulu : une sortie
     récente qui n'existe pas ne doit pas être inventée. */
+//ms comment : Recent releases of a style, the most owned first
 async function candidatsDiscogs(style: string): Promise<Candidat[]> {
   if (!DISCOGS) return [];
   const out: Candidat[] = [];
@@ -360,8 +414,10 @@ async function candidatsDiscogs(style: string): Promise<Candidat[]> {
 /** Annee de PREMIERE parution d'une oeuvre. Sans master, la sortie est
     unique et sa date de pressage fait foi. Le cache evite de redemander le
     meme master, frequent quand un classique est reedite plusieurs fois. */
+//ms comment : Year of each work already read
 const cacheMasters = new Map<number, number>();
 
+//ms comment : Year when the work first came out
 async function anneeDeLOeuvre(c: Candidat): Promise<number> {
   if (c.masterId === 0) return c.annee;
   const connu = cacheMasters.get(c.masterId);
@@ -386,13 +442,19 @@ async function anneeDeLOeuvre(c: Candidat): Promise<number> {
 
 /* --------------------------------------------- YouTube, une unité par lot */
 
+//ms comment : What is read about a video
 interface Meta {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Number of seconds
   secondes: number;
+  //ms comment : Number of views
   vues: number;
+  //ms comment : Title
   titre: string;
 }
 
+//ms comment : Turns a YouTube length into seconds
 const dureeEnSecondes = (iso: string): number => {
   const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso);
   return (+(m?.[1] ?? 0)) * 3600 + (+(m?.[2] ?? 0)) * 60 + +(m?.[3] ?? 0);
@@ -401,6 +463,7 @@ const dureeEnSecondes = (iso: string): number => {
 /** Durée, vues et titre pour un lot d'identifiants. 50 par appel, 1 unité.
 
     C'est le SEUL endroit du chantier qui consomme du quota. */
+//ms comment : Length, views and title of a set of videos
 async function metaDesVideos(ids: readonly string[]): Promise<Map<string, Meta>> {
   const out = new Map<string, Meta>();
   for (let i = 0; i < ids.length; i += 50) {
@@ -459,6 +522,7 @@ async function metaDesVideos(ids: readonly string[]): Promise<Map<string, Meta>>
 
 /* ------------------------------------------------------------- la passe */
 
+//ms comment : Videos already in the corpus
 const dejaDansLeCorpus = new Set<string>();
 for (const g of corpus.genres) {
   for (const t of g.tracks) dejaDansLeCorpus.add(t.youtubeId);
@@ -478,10 +542,13 @@ console.log(
         'sera filtre sur l\'artiste et de la pop peut entrer dans les genres.'
 );
 
+//ms comment : Styles that got something
 let genresCouverts = 0;
+//ms comment : Tracks added
 let ajouts = 0;
 
 /** Bruit par genre : entrees retenues dont le style est marginal. */
+//ms comment : For each style: how many were kept, doubtful or refused
 const bruit: { id: string; famille: string; retenus: number; marginaux: number; refuses: number }[] =
   [];
 
@@ -626,8 +693,10 @@ console.log(
    c'est que le style Discogs interroge ne recouvre pas le genre SONAA, et
    il faut le dire plutot que de laisser le vote nettoyer. */
 
+//ms comment : Share of doubtful tracks that raises an alert
 const SEUIL_ALERTE = 0.4;
 
+//ms comment : The same numbers, by family
 const parFamille = new Map<string, { retenus: number; marginaux: number; refuses: number }>();
 for (const b of bruit) {
   const f = parFamille.get(b.famille) ?? { retenus: 0, marginaux: 0, refuses: 0 };
@@ -637,6 +706,7 @@ for (const b of bruit) {
   parFamille.set(b.famille, f);
 }
 
+//ms comment : Lines of the table
 const lignes = [...parFamille.entries()]
   .map(([famille, f]) => ({
     famille,
@@ -655,6 +725,7 @@ for (const l of lignes) {
   );
 }
 
+//ms comment : Families with too many doubtful tracks
 const alertes = lignes.filter((l) => l.taux > SEUIL_ALERTE && l.retenus >= 5);
 if (alertes.length > 0) {
   console.log(
@@ -693,6 +764,7 @@ if (!DRY) {
   );
 }
 
+//ms comment : Share of the requests that failed
 const taux = tauxEchecReseau();
 if (reseau.requetes > 0 && taux > 0.25) {
   console.error(

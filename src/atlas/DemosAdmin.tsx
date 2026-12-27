@@ -15,16 +15,23 @@ import { urlAudio } from '../lib/sets.ts';
 import { adminComptesLabels, adminDemos, statuerCompteLabel, supprimerDemo, type CompteLabelAdmin, type DemoAdmin, type StatutLabel } from '../lib/demos.ts';
 import { LABEL_DE_GENRE, LABEL_DE_STYLE } from './ChoixStyles.tsx';
 
+//ms comment : Writes a date
 const date = (iso: string): string =>
   new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
+//ms comment : Order of the list: the requests first
 const ORDRE: Record<StatutLabel, number> = { demande: 0, verifie: 1, refuse: 2 };
 
+//ms comment : The label accounts, in the admin
 export function LabelsAdmin() {
+  //ms comment : The accounts, null while they load
   const [comptes, setComptes] = useState<CompteLabelAdmin[] | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Raised by one to load the data again
   const [tour, setTour] = useState(0);
 
+  //ms comment : Reads the accounts
   useEffect(() => {
     void adminComptesLabels().then(
       (c) => setComptes([...c].sort((a, b) => ORDRE[a.statut] - ORDRE[b.statut] || b.created_at.localeCompare(a.created_at))),
@@ -32,6 +39,7 @@ export function LabelsAdmin() {
     );
   }, [tour]);
 
+  //ms comment : Accepts or refuses an account
   const statuer = (c: CompteLabelAdmin, statut: StatutLabel): void => {
     void statuerCompteLabel(c.user_id, c.label_slug, statut).then(
       () => setTour((x) => x + 1),
@@ -102,15 +110,21 @@ export function LabelsAdmin() {
   );
 }
 
+//ms comment : The demos, in the admin
 export function DemosAdmin() {
+  //ms comment : The demos, null while they load
   const [demos, setDemos] = useState<DemoAdmin[] | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Raised by one to load the data again
   const [tour, setTour] = useState(0);
 
+  //ms comment : Reads the demos
   useEffect(() => {
     void adminDemos().then(setDemos, (e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
   }, [tour]);
 
+  //ms comment : Deletes a demo, after a question
   const supprimer = (d: DemoAdmin): void => {
     if (!window.confirm(t.demos.admin.confirmer)) return;
     void supprimerDemo(d.id, d.audio_path).then(

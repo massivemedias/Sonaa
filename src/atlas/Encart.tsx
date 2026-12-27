@@ -15,21 +15,29 @@ import { ENCART_MAISON, choisirEncart, lienMarque, type Contexte, type Emplaceme
 import { mesurerEncart } from '../lib/mesure.ts';
 import './encart.css';
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Where the advert is placed
   readonly emplacement: Emplacement;
+  //ms comment : What surrounds it
   readonly contexte?: Contexte;
+  //ms comment : Extra CSS class
   readonly className?: string;
 }
 
+//ms comment : An advert, chosen for its place
 export function Encart({ emplacement, contexte = {}, className }: Props) {
   const { style, marque, ville } = contexte;
+  //ms comment : The advert chosen
   const encart = useMemo(
     () => choisirEncart(emplacement, { style, marque, ville }),
     [emplacement, style, marque, ville],
   );
   const id = encart?.id ?? ENCART_MAISON;
+  //ms comment : The element of the advert
   const racine = useRef<HTMLElement>(null);
 
+  //ms comment : Counts the advert when it is really seen
   useEffect(() => {
     const el = racine.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -46,6 +54,7 @@ export function Encart({ emplacement, contexte = {}, className }: Props) {
     return () => obs.disconnect();
   }, [id, emplacement, style, marque, ville]);
 
+  //ms comment : Counts a click
   const clic = () => mesurerEncart(id, emplacement, 'clic');
   const classes = `encart encart-${emplacement}${encart ? '' : ' encart-libre'}${className ? ` ${className}` : ''}`;
 

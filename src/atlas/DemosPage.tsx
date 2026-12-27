@@ -36,15 +36,19 @@ import './annoncer.css';
 import './demos-structure.css';
 import './demos.css';
 
+//ms comment : Tab shown: send, my demos, or the radar
 export type VueDemos = 'deposer' | 'miennes' | 'radar';
 
+//ms comment : The tabs, with their address and name
 const ONGLETS: readonly { id: VueDemos; href: string; label: () => string }[] = [
   { id: 'deposer', href: '#/labels/demos', label: () => t.demos.ongletDeposer },
   { id: 'miennes', href: '#/labels/demos/miennes', label: () => t.demos.ongletMiennes },
   { id: 'radar', href: '#/labels/radar', label: () => t.demos.ongletRadar },
 ];
 
+//ms comment : The page of the demos
 export function DemosPage({ vue }: { vue: VueDemos }) {
+  //ms comment : Sets the title and goes to the top
   useEffect(() => {
     document.title = `${t.demos.titre} · SONAA`;
     window.scrollTo(0, 0);
@@ -84,38 +88,58 @@ export function DemosPage({ vue }: { vue: VueDemos }) {
 
 /* ═══ DEPOSER ═══ */
 
+//ms comment : The sound file that was chosen
 interface Fichier {
+  //ms comment : The file itself
   readonly f: File;
+  //ms comment : Web address
   readonly url: string;
+  //ms comment : Duration
   readonly duree: number | null;
+  //ms comment : Waveform, as levels
   readonly onde: string | null;
 }
 
+//ms comment : Where the form is
 type Etat = 'saisie' | 'envoi' | 'envoyee' | 'erreur';
 
+//ms comment : The form to send a demo
 function Deposer() {
   const { session, chargement } = useSession();
+  //ms comment : Labels that accept demos
   const [ouverts, setOuverts] = useState<readonly LabelOuvert[]>([]);
+  //ms comment : File chosen
   const [fichier, setFichier] = useState<Fichier | null>(null);
+  //ms comment : Problem shown to the visitor, if any
   const [probleme, setProbleme] = useState<string | null>(null);
+  //ms comment : Start of the best part, in seconds
   const [extrait, setExtrait] = useState(0);
+  //ms comment : Styles chosen
   const [styles, setStyles] = useState<string[]>([]);
+  //ms comment : True to show the demo to every label
   const [radar, setRadar] = useState(true);
+  //ms comment : Labels that receive it privately
   const [prives, setPrives] = useState<string[]>(() => {
     const voulu = /[?&]label=([a-z0-9-]+)/.exec(window.location.hash)?.[1];
     return voulu ? [voulu] : [];
   });
+  //ms comment : Name of the artist
   const [artiste, setArtiste] = useState('');
+  //ms comment : Step of the form
   const [etat, setEtat] = useState<Etat>('saisie');
+  //ms comment : Share of the file already sent, in percent
   const [pourcent, setPourcent] = useState(0);
+  //ms comment : Labels that could not receive it
   const [refuses, setRefuses] = useState<readonly string[]>([]);
 
+  //ms comment : Reads the labels that accept demos
   useEffect(() => {
     void labelsOuverts().then(setOuverts);
   }, []);
 
   /* LE NOM D'ARTISTE VIENT DU PROFIL quand il existe : la plupart des gens
      qui deposent une demo ont deja une page de mixtapes. */
+  //ms comment : Takes the artist name from the profile
   useEffect(() => {
     if (!session) return;
     void monArtiste().then((a) => {
@@ -124,10 +148,12 @@ function Deposer() {
   }, [session]);
 
   /* L'objet local se libere quand on change de fichier ou qu'on quitte. */
+  //ms comment : Frees the file when it changes
   useEffect(() => () => {
     if (fichier) URL.revokeObjectURL(fichier.url);
   }, [fichier]);
 
+  //ms comment : Wave of the file
   const ondeLue = useMemo(() => lireOnde(fichier?.onde), [fichier]);
 
   if (chargement) return <p className="em-vide">{t.demos.chargement}</p>;
@@ -144,6 +170,7 @@ function Deposer() {
     );
   }
 
+  //ms comment : Checks the chosen file and reads its wave
   const choisir = async (f: File): Promise<void> => {
     setProbleme(null);
     if (!estAudioAccepte(f.name) || estSansPerteIllisible(f.name)) {
@@ -163,9 +190,11 @@ function Deposer() {
     setEtat('saisie');
   };
 
+  //ms comment : Adds or removes a private label
   const basculerPrive = (slug: string): void =>
     setPrives((p) => (p.includes(slug) ? p.filter((x) => x !== slug) : [...p, slug]));
 
+  //ms comment : Sends the demo
   const envoyer = (e: FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     if (!fichier) return setProbleme(t.demos.choisirFichier);
@@ -174,6 +203,7 @@ function Deposer() {
     if (!radar && labels.length === 0) return setProbleme(t.demos.choisirDestination);
     setProbleme(null);
     const d = new FormData(e.currentTarget);
+    //ms comment : Text of a field, or null
     const texte = (cle: string): string | null => {
       const v = String(d.get(cle) ?? '').trim();
       return v === '' ? null : v;
@@ -346,13 +376,19 @@ function Deposer() {
 
 /* ═══ MES DEMOS ═══ */
 
+//ms comment : The demos already sent
 function Miennes() {
   const { session, chargement } = useSession();
+  //ms comment : My demos, null while they load
   const [donnees, setDonnees] = useState<MesDemos | null>(null);
+  //ms comment : Labels that accept demos
   const [ouverts, setOuverts] = useState<readonly LabelOuvert[]>([]);
+  //ms comment : True when something failed
   const [erreur, setErreur] = useState(false);
+  //ms comment : Raised by one to load the data again
   const [tour, setTour] = useState(0);
 
+  //ms comment : Reads my demos
   useEffect(() => {
     if (!session) return;
     let vivant = true;
@@ -396,12 +432,17 @@ function Miennes() {
   );
 }
 
+//ms comment : One of my demos
 function MaDemo({ demo, donnees, ouverts, recharger }: { demo: Demo; donnees: MesDemos; ouverts: readonly LabelOuvert[]; recharger: () => void }) {
+  //ms comment : Problem shown to the visitor, if any
   const [probleme, setProbleme] = useState<string | null>(null);
+  //ms comment : True while something is running
   const [occupe, setOccupe] = useState(false);
+  //ms comment : Wave of the demo
   const onde = useMemo(() => lireOnde(demo.onde), [demo.onde]);
   const envois = donnees.envois.filter((e) => e.demo_id === demo.id);
   const suivi = donnees.suivi.filter((s) => s.demo_id === demo.id);
+  //ms comment : Name of a label
   const nomDuLabel = (slug: string): string => ouverts.find((o) => o.label_slug === slug)?.label_nom ?? suivi.find((s) => s.label_slug === slug)?.label_nom ?? slug;
   const auRadar = envois.some((e) => e.label_slug === null);
   const possibles = [
@@ -409,6 +450,7 @@ function MaDemo({ demo, donnees, ouverts, recharger }: { demo: Demo; donnees: Me
     ...ouverts.filter((o) => !envois.some((e) => e.label_slug === o.label_slug)).map((o) => ({ slug: o.label_slug, nom: o.label_nom })),
   ];
 
+  //ms comment : Sends the demo to one more label
   const ajouter = (slug: string): void => {
     setOccupe(true);
     setProbleme(null);
@@ -424,6 +466,7 @@ function MaDemo({ demo, donnees, ouverts, recharger }: { demo: Demo; donnees: Me
     );
   };
 
+  //ms comment : Deletes the demo, after a question
   const retirer = (): void => {
     if (!window.confirm(t.demos.confirmerSuppression)) return;
     setOccupe(true);

@@ -10,6 +10,7 @@ import { MurDAffiches } from './Affiches.tsx';
 import { Ecran } from './Ecran.tsx';
 import './studio.css';
 
+//ms comment : A chapter of the page
 export function Chapitre({ cle, children }: { readonly cle: 'vues' | 'synthes' | 'batteries' | 'platines' | 'effets'; readonly children: ReactNode }) {
   const mots = t.studioPage[cle];
   return (
@@ -25,6 +26,7 @@ export function Chapitre({ cle, children }: { readonly cle: 'vues' | 'synthes' |
   );
 }
 
+//ms comment : Pictures of the app
 export function Vues({ ecrans }: { readonly ecrans: readonly ('live' | 'track' | 'clips')[] }) {
   return (
     <div className="stu-mur">
@@ -41,6 +43,7 @@ export function Vues({ ecrans }: { readonly ecrans: readonly ('live' | 'track' |
 }
 
 /** Synthes, batteries, platines, effets, puis ce qu'il y a dans la boite. */
+//ms comment : Every chapter
 export function ChapitresDuStudio() {
   return (
     <>

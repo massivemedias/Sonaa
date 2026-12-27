@@ -44,40 +44,53 @@ import { confirmer as confirmerMise, demande as demanderMise, devis as devisMise
 import { PasConfigure, chercher as chercherSoundcloud, connexion as connexionSoundcloud, deconnexion as deconnexionSoundcloud, flux as fluxSoundcloud, mesMorceaux, morceauxMm, piece as pieceSoundcloud, rappel as rappelSoundcloud, seance as seanceSoundcloud } from './soundcloud.ts';
 import { jourEtHeure, lireLaPage, lireLeLienSeul, sourceDuLien, texteNu } from '../../src/lib/lire-soiree.ts';
 
+//ms comment : Settings of the server
 interface Env {
+  //ms comment : Where the sounds are kept
   readonly SETS: R2Bucket;
+  //ms comment : Address of the database
   readonly SUPABASE_URL: string;
   /** La cle publique du projet, celle du navigateur : elle sert a demander a
       la base si le porteur d'un jeton est moderateur. Pas un secret. */
+  //ms comment : Public key of the database
   readonly SUPABASE_ANON_KEY?: string;
+  //ms comment : Sites that can ask
   readonly ORIGINES: string;
   /** Le jeton Discogs, pose par `wrangler secret put DISCOGS_TOKEN`. Jamais
       dans le navigateur : c'est toute la raison de la route api/artiste. */
+  //ms comment : Key of Discogs
   readonly DISCOGS_TOKEN?: string;
   /** La cle Last.fm, second avis quand Discogs refuse. */
+  //ms comment : Key of Last.fm
   readonly LASTFM_API_KEY?: string;
   /** Les noms qu'aucune source n'a resolus, pour la moisson du lendemain. */
+  //ms comment : Small store that remembers the requests
   readonly DEMANDES?: KVNamespace;
   /** L'envoi de courriel de Cloudflare (Email Sending), domaine sonaa.ca. */
+  //ms comment : Service that sends the emails
   readonly EMAIL?: { send: (m: { to: string; from: { email: string; name: string }; replyTo?: string; subject: string; text: string; html?: string }) => Promise<unknown> };
   /** Le secret que la base presente pour avoir le droit de faire ecrire un
       courriel, pose par `wrangler secret put NOTIFIER_SECRET`. */
+  //ms comment : Secret that lets the database send an email
   readonly NOTIFIER_SECRET?: string;
   /* LE SECRET DE LA CONVERSION AAC, pose par `wrangler secret put
      CONVERSION_SECRET`. Il n'ouvre que le depot et l'effacement de fichiers
      .m4a, par les routes de depot par tranches : c'est la machine qui
      encode les mixtapes (scripts/convertir-sets-aac.ts), pas une personne.
      Voir la porte ci-dessous, avant `qui`. */
+  //ms comment : Secret of the machine that converts the sounds
   readonly CONVERSION_SECRET?: string;
   /* LA CLE DE SERVICE DE SUPABASE, pour ecrire les scans : la table n'a
      aucune politique d'insertion, seule cette cle passe, par la fonction
      enregistrer_scan. Posee par `wrangler secret put
      SUPABASE_SERVICE_ROLE_KEY`. Absente, la route repond 503 et la page
      montre quand meme son resultat. */
+  //ms comment : Key of the database with every right
   readonly SUPABASE_SERVICE_ROLE_KEY?: string;
   /* LE SECRET DE LA MESURE (27 octobre 2026), pose par `wrangler secret put
      STATS_SECRET`. Seule son empreinte est en base (table mesure_cle) : la
      fonction mesurer n'ecrit que pour qui le presente. Voir api/mesure. */
+  //ms comment : Secret shared with the database, for the counters
   readonly STATS_SECRET?: string;
   /* LE JETON GITHUB DU BOUTON REFRESH (28 novembre 2026), pose par
      `wrangler secret put GITHUB_REFRESH_TOKEN`. Un jeton a grain fin limite
@@ -85,28 +98,35 @@ interface Env {
      ecriture, Pull requests en lecture. Il lance refresh.yml, lit ses passes,
      et ecrit les choix de l'onglet Nouveautes sur les branches refresh/*.
      Absent, api/refresh repond 503. */
+  //ms comment : Key of GitHub, for the update button
   readonly GITHUB_REFRESH_TOKEN?: string;
   /* LA CLE SECRETE STRIPE DE MIKA, pour la mise en avant payante d'une
      soiree (27 octobre 2026), posee par Mika lui-meme avec `wrangler secret
      put STRIPE_SECRET_KEY`. Absente, les demandes arrivent par courriel et
      se reglent a la main. Voir mise-en-avant.ts. */
+  //ms comment : Secret key of Stripe
   readonly STRIPE_SECRET_KEY?: string;
   /* LE SECRET DU WEBHOOK CONNECT DE LA BILLETTERIE (7 decembre 2026), pose
      par `wrangler secret put STRIPE_WEBHOOK_BILLETS`. Absent, le retour du
      navigateur suffit a payer une commande. Voir billetterie.ts. */
+  //ms comment : Secret that proves a message comes from Stripe
   readonly STRIPE_WEBHOOK_BILLETS?: string;
   /* L'IDENTIFIANT PUBLIC DE LA PLATEFORME CONNECT (ca_...), dans
      wrangler.toml : il sert a brancher un compte Stripe qui existe deja
      (OAuth). Vide, le bouton reste cache. Voir billetterie.ts. */
+  //ms comment : Identifier of our Stripe Connect platform
   readonly STRIPE_CONNECT_CLIENT_ID?: string;
   /* L'APPLICATION SOUNDCLOUD DE MIKA, pour les Decks de mauditemachine.com,
      posee par `wrangler secret put SOUNDCLOUD_CLIENT_ID` et
      `SOUNDCLOUD_CLIENT_SECRET`. Absente, les routes api/soundcloud repondent
      503. Voir soundcloud.ts. */
+  //ms comment : Identifier of our SoundCloud app
   readonly SOUNDCLOUD_CLIENT_ID?: string;
+  //ms comment : Secret of our SoundCloud app
   readonly SOUNDCLOUD_CLIENT_SECRET?: string;
 }
 
+//ms comment : Text reduced to compare
 const aplatirNom = (s: string): string =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -123,9 +143,12 @@ const aplatirNom = (s: string): string =>
    sorties par style Discogs (« Tech House » : 3). Le rangement dans le
    vocabulaire de SONAA se fait cote site, avec la meme table que la moisson
    (src/lib/correspondance-styles.ts) : une seule regle, lue des deux cotes. */
+//ms comment : Address of Discogs
 const DISCOGS = 'https://api.discogs.com';
+//ms comment : Name of our robot
 const AGENT_DISCOGS = 'SONAA/1.0 +https://sonaa.ca';
 
+//ms comment : Asks something to Discogs
 async function discogs(chemin: string, env: Env): Promise<unknown> {
   /* LE JETON VA DANS L'ADRESSE ET DANS L'EN-TETE. Depuis le Worker, l'en-tete
      seul laissait Discogs compter les requetes comme anonymes, par adresse
@@ -150,10 +173,15 @@ async function discogs(chemin: string, env: Env): Promise<unknown> {
   return r.json();
 }
 
+//ms comment : An artist and its styles
 interface ArtisteDiscogs {
+  //ms comment : True when something was found
   readonly trouve: boolean;
+  //ms comment : Name
   readonly nom: string | null;
+  //ms comment : Releases
   readonly sorties: number;
+  //ms comment : Music styles
   readonly styles: Record<string, number>;
 }
 
@@ -170,6 +198,7 @@ interface ArtisteDiscogs {
    local a trois sorties (rien sur Lealtica), mais justes pour tout ce qui a
    des auditeurs (Nina Kraviz, FM Radio Gods). On tente Discogs, on retombe
    sur Last.fm, et on dit d'ou vient la reponse. */
+//ms comment : Asks Last.fm for the styles of an artist
 async function artisteChezLastfm(q: string, env: Env): Promise<ArtisteDiscogs> {
   if (!env.LASTFM_API_KEY) return { trouve: false, nom: null, sorties: 0, styles: {} };
   const r = await fetch(
@@ -193,6 +222,7 @@ async function artisteChezLastfm(q: string, env: Env): Promise<ArtisteDiscogs> {
    etiquettes de l'artiste en une requete, et c'est la seule des trois
    sources qui connaisse « Dark disco » ou « Indie Dance » (Discogs ne les a
    pas dans son vocabulaire). Le nom doit etre exactement le meme. */
+//ms comment : Asks Bandcamp for the styles of an artist
 async function artisteChezBandcamp(q: string): Promise<ArtisteDiscogs> {
   const r = await fetch('https://bandcamp.com/api/bcsearch_public_api/1/autocomplete_elastic', {
     method: 'POST',
@@ -208,6 +238,7 @@ async function artisteChezBandcamp(q: string): Promise<ArtisteDiscogs> {
   return { trouve: Object.keys(styles).length > 0, nom: exact.name ?? null, sorties: 0, styles };
 }
 
+//ms comment : Asks Discogs for the styles of an artist
 async function artisteChezDiscogs(q: string, env: Env): Promise<ArtisteDiscogs> {
   /* Les sorties d'abord : c'est la qu'il y a les styles. Cinquante suffisent
      a peser un style contre un autre. */
@@ -238,6 +269,7 @@ async function artisteChezDiscogs(q: string, env: Env): Promise<ArtisteDiscogs> 
 
 /* --- Les entetes de partage entre origines -------------------------------- */
 
+//ms comment : Site that asks, or null when it is not allowed
 function origineAutorisee(req: Request, env: Env): string | null {
   const o = req.headers.get('Origin');
   if (!o) return null;
@@ -266,17 +298,21 @@ function origineAutorisee(req: Request, env: Env): string | null {
    saute quand chaque image arrive. Environ trois images sur dix les portent,
    mesure faite le 22 septembre 2026 sur les flux de Gearnews et d'Attack.
    Voir LectureArticle.tsx, qui les repose sur la balise. */
+//ms comment : One piece of an article
 interface Morceau { t: 'p' | 'h2' | 'h3' | 'quote' | 'img'; x: string; w?: number; h?: number }
 
 /* LE SEUIL DE L'INTEGRAL. En dessous, c'est un chapeau, pas un article : les
    resumes de flux tournent autour de 300 a 500 signes, les articles entiers
    depassent les 5000. Mille est loin des deux. */
+//ms comment : Length from which an article is complete
 const SEUIL_INTEGRAL = 1000;
 
 /* Les blocs tires du HTML d'un flux. Meme decoupe que ce que la page
    affichait avant, pour que la mise en page ne bouge pas. */
+//ms comment : Cuts an article into pieces
 async function morceauxDuHtml(html: string): Promise<Morceau[]> {
   const sortie: Morceau[] = [];
+  //ms comment : Starts a new piece
   const ouvre = (t: Morceau['t']) => ({
     element() {
       sortie.push({ t, x: '' });
@@ -298,6 +334,7 @@ async function morceauxDuHtml(html: string): Promise<Morceau[]> {
           /* ON NE GARDE QUE DES NOMBRES PLAUSIBLES. Un flux ecrit parfois
              « 100% » ou « auto » dans ces attributs : poses tels quels sur la
              balise, ils feraient reserver n'importe quoi. */
+          //ms comment : Reads a size, or nothing when it cannot be right
           const n = (v: string | null): number | undefined => {
             const x = Number(v);
             return Number.isFinite(x) && x > 0 && x <= 10000 ? x : undefined;
@@ -324,6 +361,7 @@ async function morceauxDuHtml(html: string): Promise<Morceau[]> {
 /* L'ITEM D'UN FLUX, retrouve par son adresse. On lit le XML a la main : un
    analyseur complet pese plus que ce qu'il apporte pour deux balises, et
    HTMLRewriter ne sait pas lire du XML. */
+//ms comment : Finds an article in the feed of a magazine
 function itemDuFlux(xml: string, lien: string): { contenu: string; integral: boolean } | null {
   const items = xml.split('<item').slice(1);
   for (const brut of items) {
@@ -331,9 +369,11 @@ function itemDuFlux(xml: string, lien: string): { contenu: string; integral: boo
     if (!lienItem || lienItem.replace(/\/$/, '') !== lien.replace(/\/$/, '')) continue;
     const encode = /<content:encoded>([\s\S]*?)<\/content:encoded>/.exec(brut)?.[1] ?? '';
     const description = /<description>([\s\S]*?)<\/description>/.exec(brut)?.[1] ?? '';
+    //ms comment : Removes the wrapping around a text
     const sansCdata = (x: string) => x.replace(/^\s*<!\[CDATA\[/, '').replace(/\]\]>\s*$/, '');
     const corpsEncode = sansCdata(encode);
     const corpsDescription = sansCdata(description);
+    //ms comment : Turns a piece of page into plain text
     const nu = (x: string) => decodeEntites(x.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     const integral = nu(corpsEncode).length >= SEUIL_INTEGRAL;
     return { contenu: integral ? corpsEncode : corpsDescription || corpsEncode, integral };
@@ -341,6 +381,7 @@ function itemDuFlux(xml: string, lien: string): { contenu: string; integral: boo
   return null;
 }
 
+//ms comment : Signs written with a name in a page
 const ENTITES: Record<string, string> = {
   ldquo: '“', rdquo: '”', laquo: '«', raquo: '»', lsquo: '‘', rsquo: '’', hellip: '…', ndash: ', ', mdash: ', ',
   eacute: 'é', egrave: 'è', ecirc: 'ê', agrave: 'à', acirc: 'â', ccedil: 'ç', ocirc: 'ô', ucirc: 'û', iuml: 'ï', euml: 'ë', oelig: 'œ',
@@ -348,7 +389,9 @@ const ENTITES: Record<string, string> = {
 };
 /* Deux passes : les magazines ecrivent parfois &amp;nbsp; dans leurs balises
    meta, l'entite d'une entite. */
+//ms comment : Reads those signs twice
 const decodeEntites = (s: string): string => decodeUneFois(decodeUneFois(s));
+//ms comment : Reads those signs once
 const decodeUneFois = (s: string): string =>
   s
     .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
@@ -361,6 +404,7 @@ const decodeUneFois = (s: string): string =>
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, '’');
 
+//ms comment : Headers of an answer
 function entetes(req: Request, env: Env, extra: Record<string, string> = {}): Headers {
   const h = new Headers(extra);
   const o = origineAutorisee(req, env);
@@ -386,11 +430,13 @@ function entetes(req: Request, env: Env, extra: Record<string, string> = {}): He
  * arriere-plan. Une soiree ajoutee met donc au plus cinq minutes a
  * apparaitre, sans commune mesure avec le temps qu'elle a mis a etre
  * moissonnee. */
+//ms comment : How long a browser can keep the calendar
 const CACHE_AGENDA = {
   'content-type': 'application/json',
   'cache-control': 'public, max-age=300, stale-while-revalidate=3600',
 };
 
+//ms comment : Makes a refusal
 const refus = (req: Request, env: Env, code: number, message: string): Response =>
   new Response(JSON.stringify({ erreur: message }), {
     status: code,
@@ -403,8 +449,10 @@ const refus = (req: Request, env: Env, code: number, message: string): Response 
    trousseau a chaque tranche de 40 Mo ajouterait un aller-retour par tranche,
    soit dix sur un set d'une heure. Le garder pour toujours empecherait une
    rotation de cle de prendre effet. Dix minutes tiennent les deux bouts. */
+//ms comment : Keys that check who is signed in, kept for a while
 let trousseau: { cles: CryptoKey[]; expire: number } | null = null;
 
+//ms comment : Reads those keys
 async function clesPubliques(env: Env): Promise<CryptoKey[]> {
   if (trousseau && Date.now() < trousseau.expire) return trousseau.cles;
   const r = await fetch(`${env.SUPABASE_URL}/auth/v1/.well-known/jwks.json`);
@@ -431,6 +479,7 @@ async function clesPubliques(env: Env): Promise<CryptoKey[]> {
   return cles;
 }
 
+//ms comment : Reads bytes written in a text
 const base64url = (s: string): Uint8Array => {
   const b = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
   const out = new Uint8Array(b.length);
@@ -439,6 +488,7 @@ const base64url = (s: string): Uint8Array => {
 };
 
 /** Rend l'identifiant du compte si le jeton est valide, sinon null. */
+//ms comment : Whether the visitor is a moderator
 async function estModerateur(req: Request, env: Env): Promise<boolean> {
   const jeton = req.headers.get('Authorization') ?? '';
   if (!jeton || !env.SUPABASE_ANON_KEY) return false;
@@ -459,6 +509,7 @@ async function estModerateur(req: Request, env: Env): Promise<boolean> {
   }
 }
 
+//ms comment : Identifier of the person signed in, or null
 async function qui(req: Request, env: Env): Promise<string | null> {
   const brut = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
   if (!brut) return null;
@@ -498,6 +549,7 @@ async function qui(req: Request, env: Env): Promise<string | null> {
    reponses gardees avant portaient les doublons de RA, et elles ne doivent
    plus etre servies. 5 depuis le 27 octobre 2026 : la position et l'adresse
    de la salle, pour la carte. */
+//ms comment : Version of the answer of the calendar
 const FORME_REPONSE = 5;
 
 /* --- Ou se trouve le visiteur -------------------------------------------- */
@@ -508,6 +560,7 @@ const FORME_REPONSE = 5;
    n'accepte le rapprochement que DANS LE MEME PAYS : il existe un Paris au
    Texas, et proposer ses soirees a quelqu'un qui est en France serait pire
    que ne rien proposer du tout. */
+//ms comment : Name reduced to compare
 function nu(s: string): string {
   return s
     .normalize('NFD')
@@ -516,6 +569,7 @@ function nu(s: string): string {
     .replace(/[^a-z]/g, '');
 }
 
+//ms comment : Zone of the calendar closest to a city
 function zoneLaPlusProche(ville: string, pays: string): { id: number; nom: string; pays: string } | null {
   const v = nu(ville);
   const p = pays.toUpperCase();
@@ -532,11 +586,13 @@ function zoneLaPlusProche(ville: string, pays: string): { id: number; nom: strin
 
 /* --- Lire une soiree (voir la route api/lire-soiree) ------------------- */
 
+//ms comment : Name of the browser used to read a page
 const NAVIGATEUR_LECTURE =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36';
 
 /** Une affiche distante, en base64, si c'est bien une image de moins de
     quatre megaoctets. Le navigateur la depose ensuite comme les autres. */
+//ms comment : Reads a picture and turns it into text
 async function imageEnBase64(adresse: string, agent: string): Promise<{ type: string; base64: string } | null> {
   try {
     const r = await fetch(adresse, { headers: { 'user-agent': agent, accept: 'image/*' }, signal: AbortSignal.timeout(10000) });
@@ -554,6 +610,7 @@ async function imageEnBase64(adresse: string, agent: string): Promise<{ type: st
 
 /** Une soiree de Resident Advisor par son identifiant, par la meme API que
     l'agenda. L'heure est celle de la salle, ecrite sans fuseau. */
+//ms comment : Reads an event of Resident Advisor
 async function evenementRa(id: string): Promise<Record<string, unknown> | null> {
   const requete = `query { event(id: "${id.replace(/\D/g, '')}") { title date startTime content cost venue { name address area { name } } artists { name } images { filename type } genres { name } promoters { name } } }`;
   try {
@@ -571,6 +628,7 @@ async function evenementRa(id: string): Promise<Record<string, unknown> | null> 
     if (!e) return null;
     const { jour, heure } = jourEtHeure(String(e['startTime'] ?? e['date'] ?? ''));
     const venue = (e['venue'] ?? {}) as { name?: string; address?: string; area?: { name?: string } };
+    //ms comment : Reads a list of names
     const noms = (x: unknown): string[] => (Array.isArray(x) ? x.map((a) => String((a as { name?: string }).name ?? '')).filter(Boolean) : []);
     const images = Array.isArray(e['images']) ? (e['images'] as { filename?: string; type?: string }[]) : [];
     const affiche = images.find((i) => i.type === 'FLYERFRONT')?.filename ?? images[0]?.filename ?? null;
@@ -597,10 +655,12 @@ async function evenementRa(id: string): Promise<Record<string, unknown> | null> 
 
 /** Le nom de la salle d'apres son adresse : une soiree deja rangee au meme
     numero, dans la meme rue, le porte. Rien si l'adresse n'a pas de numero. */
+//ms comment : Name of a venue from its address
 async function salleALAdresse(adresse: string, env: Env): Promise<string | null> {
   const m = /^(\d{1,5})\s+(.+)$/.exec(adresse.trim());
   if (!m || !env.SUPABASE_ANON_KEY) return null;
   const numero = m[1] ?? '';
+  //ms comment : Text without accents nor capital letters
   const sansAccents = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const mots = sansAccents(m[2] ?? '')
     .split(/[^a-z0-9]+/)
@@ -627,16 +687,20 @@ async function salleALAdresse(adresse: string, env: Env): Promise<string | null>
  * l'empreinte de l'adresse, du navigateur, du jour et d'un sel tire au sort
  * chaque jour, oublie le surlendemain. L'adresse elle-meme n'est jamais
  * gardee ni transmise. Voir supabase/migrations/20261027120000_mesure.sql. */
+//ms comment : Finds the robots
 const ROBOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|pingdom|monitor|curl|wget|python|node-fetch|go-http/i;
 
+//ms comment : Kind of device
 function appareilDe(ua: string): 'mobile' | 'tablette' | 'ordinateur' {
   if (/ipad|tablet/i.test(ua)) return 'tablette';
   if (/mobi|android|iphone|ipod/i.test(ua)) return 'mobile';
   return 'ordinateur';
 }
 
+//ms comment : Reads a text of a limited length, or null
 const texteBorne = (x: unknown, n: number): string | null => (typeof x === 'string' && x !== '' ? x.slice(0, n) : null);
 
+//ms comment : Mark of a visitor, which changes every day
 async function empreinteDuVisiteur(req: Request, env: Env, jour: string, ua: string): Promise<string> {
   let sel = 'sans-sel';
   if (env.DEMANDES) {
@@ -654,6 +718,7 @@ async function empreinteDuVisiteur(req: Request, env: Env, jour: string, ua: str
 }
 
 /** Un evenement du navigateur, verifie champ par champ, ou rien. */
+//ms comment : Checks a visit sent by the browser
 function evenementDeMesure(e: unknown, commun: Record<string, string | null>): Record<string, unknown>[] {
   if (!e || typeof e !== 'object') return [];
   const x = e as Record<string, unknown>;
@@ -674,6 +739,7 @@ function evenementDeMesure(e: unknown, commun: Record<string, string | null>): R
 
 /* UN ENCART AFFICHE OU CLIQUE (ADR-128). Rien du visiteur ne part avec :
    ni empreinte, ni pays, seulement l'encart, sa place et le geste. */
+//ms comment : Checks an advertisement shown or clicked
 function evenementDEncart(e: unknown): Record<string, string>[] {
   if (!e || typeof e !== 'object') return [];
   const x = e as Record<string, unknown>;
@@ -689,6 +755,7 @@ function evenementDEncart(e: unknown): Record<string, string>[] {
 
 /* --- Le service ----------------------------------------------------------- */
 
+//ms comment : Answers every request, and works on a schedule
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
@@ -737,6 +804,7 @@ export default {
        Stripe, sans origine ; tout le reste vient de sonaa.ca. */
     if (chemin.startsWith('api/billetterie/') && req.method !== 'OPTIONS') {
       const route = chemin.slice('api/billetterie/'.length);
+      //ms comment : Sends the answer of the ticket server
       const repondre = (r: billetterie.Reponse | null): Response => {
         if (!r) return refus(req, env, 404, 'route inconnue');
         const brut = r.type ? String(r.corps) : JSON.stringify(r.corps);
@@ -747,6 +815,7 @@ export default {
          navigation du navigateur, sans origine. L'etat signe dit pour qui. */
       if (req.method === 'GET' && route === 'stripe/retour') return Response.redirect(await billetterie.retourStripe(env, url.searchParams.get('code'), url.searchParams.get('state'), url.searchParams.get('error')), 302);
       if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
+      //ms comment : Reads the data of the request
       const lireCorps = async (): Promise<unknown> => {
         try {
           return JSON.parse(await req.text()) as unknown;
@@ -754,6 +823,7 @@ export default {
           return null;
         }
       };
+      //ms comment : Reads a value of the address
       const q = (k: string): string | null => url.searchParams.get(k);
       if (req.method === 'GET' && route === 'evenement') return repondre(await billetterie.evenement(env, ctx, q('id'), q('soiree'), q('code'), q('ref')));
       if (req.method === 'GET' && route === 'payer') return repondre(await billetterie.payer(env, ctx, q('commande')));
@@ -821,6 +891,7 @@ export default {
       const encarts = liste.flatMap((e) => evenementDEncart(e));
       if (evenements.length === 0 && encarts.length === 0) return vide;
       const cleAnon = env.SUPABASE_ANON_KEY ?? '';
+      //ms comment : Sends a lot to the database
       const rpc = (fonction: string, lot: unknown[]) =>
         fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fonction}`, {
           method: 'POST',
@@ -880,6 +951,7 @@ export default {
       if (!env.EMAIL) return refus(req, env, 503, 'envoi de courriel non configure');
       const { sujet, texte } = (await req.json()) as { sujet?: string; texte?: string };
       if (!sujet || !texte) return refus(req, env, 400, 'sujet et texte obligatoires');
+      //ms comment : Keeps a text on one line
       const propre = (x: string): string => x.replace(/[\r\n]+/g, ' ').slice(0, 200);
       try {
         await env.EMAIL.send({
@@ -994,6 +1066,7 @@ export default {
         return refus(req, env, 400, 'adresse refusee');
       }
       const { source, ref } = sourceDuLien(lien);
+      //ms comment : Sends an answer
       const repondre = (corps: unknown): Response =>
         new Response(JSON.stringify(corps), { headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
 
@@ -1111,6 +1184,7 @@ export default {
       return new Response(null, { status: 204, headers: entetes(req, env) });
     }
     if (req.method === 'GET' && chemin.startsWith('api/soundcloud/')) {
+      //ms comment : Sends an answer
       const json = (corps: unknown, extra: Record<string, string> = {}): Response =>
         new Response(JSON.stringify(corps), { headers: entetes(req, env, { 'content-type': 'application/json', ...extra }) });
       try {
@@ -1321,6 +1395,7 @@ export default {
     if (chemin === 'api/refresh/propositions' && (req.method === 'GET' || req.method === 'POST')) {
       if (!(await estModerateur(req, env))) return refus(req, env, 403, 'reserve a la moderation');
       if (!env.GITHUB_REFRESH_TOKEN) return refus(req, env, 503, 'refresh non configure');
+      //ms comment : Asks something to GitHub
       const gh = (route: string, init: RequestInit = {}): Promise<Response> =>
         fetch(`https://api.github.com/repos/massivemedias/Sonaa/${route}`, {
           ...init,
@@ -1332,10 +1407,14 @@ export default {
             ...(init.body ? { 'content-type': 'application/json' } : {}),
           },
         });
+      //ms comment : Sends an answer
       const json = (corps: unknown, statut = 200): Response =>
         new Response(JSON.stringify(corps), { status: statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
+      //ms comment : Whether a branch is one of the updates
       const brancheValable = (b: unknown): b is string => typeof b === 'string' && /^refresh\/[A-Za-z0-9._-]+$/.test(b);
+      //ms comment : Whether a file is one of the updates
       const cheminValable = (c: unknown): c is string => typeof c === 'string' && /^docs\/refresh\/[0-9-]+\.json$/.test(c);
+      //ms comment : Reads a file of an update
       const lireFichier = async (branche: string, fichier: string): Promise<{ sha: string; contenu: { date?: string; propositions?: { id: string; garde: boolean | null }[] } } | null> => {
         const r = await gh(`contents/${fichier}?ref=${encodeURIComponent(branche)}`);
         if (!r.ok) return null;
@@ -1387,6 +1466,7 @@ export default {
     if (chemin === 'api/refresh' && (req.method === 'GET' || req.method === 'POST')) {
       if (!(await estModerateur(req, env))) return refus(req, env, 403, 'reserve a la moderation');
       if (!env.GITHUB_REFRESH_TOKEN) return refus(req, env, 503, 'refresh non configure');
+      //ms comment : Asks something to GitHub
       const gh = (route: string, init: RequestInit = {}): Promise<Response> =>
         fetch(`https://api.github.com/repos/massivemedias/Sonaa/${route}`, {
           ...init,
@@ -1398,6 +1478,7 @@ export default {
             ...(init.body ? { 'content-type': 'application/json' } : {}),
           },
         });
+      //ms comment : Sends an answer
       const json = (corps: unknown, statut = 200): Response =>
         new Response(JSON.stringify(corps), { status: statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
       if (req.method === 'POST') {
@@ -1436,6 +1517,7 @@ export default {
          liste, et on les efface au passage, pour ce qui a ete note avant le
          13 septembre 2026. */
       const cles = liste.keys.map((k) => k.name);
+      //ms comment : Whether a name is only the start of another one
       const estUnDebut = (c: string): boolean => cles.some((autre) => autre.length > c.length && autre.startsWith(c));
       const noms: string[] = [];
       for (const k of liste.keys) {
@@ -1593,6 +1675,7 @@ export default {
     const moi = machine ? null : await qui(req, env);
     if (!moi && !machine) return refus(req, env, 401, 'jeton absent ou invalide');
 
+    //ms comment : Whether a file belongs to the person who asks
     const aMoi = (cle: string): boolean => (machine ? /\.m4a$/i.test(cle) : cle.startsWith(`${moi}/`));
 
     if (req.method === 'POST' && chemin === 'api/creer') {

@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { ciblesDesEtiquettes, stylesVersSonaa } from './styles-dartiste.ts';
 
+//ms comment : Checks how styles are translated
 describe('stylesVersSonaa', () => {
   it('range Tech House et Deep House sur leurs genres, du plus present au moins', () => {
     expect(stylesVersSonaa({ 'Tech House': 3, 'Deep House': 1 })).toEqual(['techhouse', 'usdeephouse']);

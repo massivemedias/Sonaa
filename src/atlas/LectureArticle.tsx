@@ -26,40 +26,60 @@
 import { useEffect, useState } from 'react';
 import { t } from '../langue/langue.ts';
 
+//ms comment : Address of our Cloudflare worker
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev';
 
+//ms comment : One piece of the article
 interface Morceau {
+  //ms comment : Paragraph, title, quote or picture
   readonly t: 'p' | 'h2' | 'h3' | 'quote' | 'img';
+  //ms comment : Its text, or the address of the picture
   readonly x: string;
   /* LES DIMENSIONS DECLAREES PAR LE FLUX, quand il les donne. Elles ne
      servent PAS a dimensionner l'image, la feuille de style s'en charge :
      elles servent au navigateur a reserver la bonne place avant que l'image
      arrive, donc a ne pas faire sauter le texte sous elle. */
+  //ms comment : Width given by the magazine
   readonly w?: number;
+  //ms comment : Height given by the magazine
   readonly h?: number;
 }
 
+//ms comment : Answer of the service
 interface Reponse {
+  //ms comment : True when something was found
   readonly trouve: boolean;
+  //ms comment : True when the whole text is there
   readonly integral: boolean;
+  //ms comment : Body text
   readonly corps: readonly Morceau[];
+  //ms comment : True when it was translated
   readonly traduit: boolean;
+  //ms comment : Where this comes from
   readonly source?: string;
 }
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Web address
   readonly url: string;
+  //ms comment : Title
   readonly titre: string | null;
+  //ms comment : Where this comes from
   readonly source: string | null;
+  //ms comment : Picture
   readonly image: string | null;
   /** L'identifiant de la source dans la table, pour retrouver son flux. */
+  //ms comment : Identifier of the magazine
   readonly idSource: string | null;
 }
 
 /* LE NOINDEX ET LE CANONIQUE VIVENT LE TEMPS DE LA VUE. Poses au montage,
    retires au demontage : sans cela, la page des news garderait le canonique
    d'un article apres qu'on l'a refermee. */
+//ms comment : Tells the search engines to look at the original
 function useSignauxDeMoteur(url: string): void {
+  //ms comment : Adds the signals, and removes them at the end
   useEffect(() => {
     const robots = document.createElement('meta');
     robots.name = 'robots';
@@ -78,7 +98,9 @@ function useSignauxDeMoteur(url: string): void {
   }, [url]);
 }
 
+//ms comment : An article read on our site
 export function LectureArticle({ url, titre, source, image, idSource }: Props) {
+  //ms comment : The article, or where the reading is
   const [etat, setEtat] = useState<Reponse | 'chargement' | 'panne'>('chargement');
 
   const site = (() => {
@@ -92,6 +114,7 @@ export function LectureArticle({ url, titre, source, image, idSource }: Props) {
 
   useSignauxDeMoteur(url);
 
+  //ms comment : Reads the article
   useEffect(() => {
     let vivant = true;
     setEtat('chargement');
@@ -115,6 +138,7 @@ export function LectureArticle({ url, titre, source, image, idSource }: Props) {
     };
   }, [url, idSource]);
 
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${titre ?? site} · SONAA`;
   }, [titre, site]);
@@ -128,6 +152,7 @@ export function LectureArticle({ url, titre, source, image, idSource }: Props) {
      sous une autre adresse (taille, CDN). Deux regles : l'image de tete
      s'efface quand le corps ouvre sur une image, et une adresse deja vue
      dans le corps n'y est pas rendue une seconde fois. */
+  //ms comment : Address of a picture without its size, to avoid doubles
   const cle = (u: string) => u.split('?')[0]?.replace(/-\d+x\d+(?=\.\w+$)/, '') ?? u;
   const corpsOuvreSurImage = blocs.slice(0, 2).some((m) => m.t === 'img');
   const imageDeTete = image && !corpsOuvreSurImage && !blocs.some((m) => m.t === 'img' && cle(m.x) === cle(image)) ? image : null;

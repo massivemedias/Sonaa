@@ -8,6 +8,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+//ms comment : Stands for the sending of the answers
 const garder = vi.fn(async () => 1);
 vi.mock('../lib/refresh.ts', () => ({
   etatRefresh: async () => ({ passes: [], prs: [{ numero: 7, titre: 'Refresh du 2026-11-29', adresse: 'https://github.com/x/7', branche: 'refresh/2026-11-29-0101' }] }),
@@ -22,6 +23,7 @@ vi.mock('../lib/refresh.ts', () => ({
   garderPropositions: garder,
 }));
 
+//ms comment : The component to test, loaded after the stand-ins
 const { NouveautesAdmin } = await import('./NouveautesAdmin.tsx');
 
 describe('NouveautesAdmin', () => {

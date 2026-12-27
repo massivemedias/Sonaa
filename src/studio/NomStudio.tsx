@@ -9,6 +9,7 @@
 
 import './nom-studio.css';
 
+//ms comment : The name of the app, with its ribbon
 export function NomStudio() {
   return (
     <span className="nst">

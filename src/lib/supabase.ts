@@ -15,13 +15,16 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { contributionsActives } from './config.ts';
 
+//ms comment : Address of the database
 const url = import.meta.env.VITE_SUPABASE_URL ?? '';
+//ms comment : Public key of the database
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY ?? '';
 
 /* Ceinture, en plus du contrôle de CI : si une clé de service se retrouvait
    ici par accident, on refuse de démarrer plutôt que de la publier. Les clés
    secrètes de Supabase commencent par `sb_secret_`, et les anciennes clés de
    service sont des JWT portant le rôle service_role. */
+//ms comment : True when a secret key was put here by mistake
 const looksLikeServiceKey =
   key.startsWith('sb_secret_') || (key.startsWith('eyJ') && key.includes('service_role'));
 
@@ -32,6 +35,7 @@ if (looksLikeServiceKey) {
   );
 }
 
+//ms comment : The database, null when it is not known
 export const supabase: SupabaseClient | null =
   contributionsActives
     ? createClient(url, key, {
@@ -56,4 +60,5 @@ export const supabase: SupabaseClient | null =
 /* `contributionsActives` vit dans config.ts et non ici : la question « faut-il
    afficher les boutons ? » doit pouvoir se poser sans charger 224 ko de
    client. On le réexporte pour les modules qui chargent déjà le client. */
+//ms comment : Also given from here, for the files that already use it
 export { contributionsActives };

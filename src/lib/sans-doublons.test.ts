@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { Soiree } from './agenda.ts';
 import { sansDoublons } from './sans-doublons.ts';
 
+//ms comment : Time zone of the tests
 const MTL = 'America/Montreal';
 
+//ms comment : Makes an event for the tests
 const soiree = (id: string, titre: string, date: string, lieu: string | null, affiche: string | null = null): Soiree => ({
   id,
   titre,

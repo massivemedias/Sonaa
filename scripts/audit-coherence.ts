@@ -37,12 +37,17 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : Report written at the end
 const RAPPORT = fileURLToPath(new URL('../audit-coherence.md', import.meta.url));
+//ms comment : Answers of Last.fm kept from one run to the next
 const CACHE = fileURLToPath(new URL('../.audit-coherence-cache.json', import.meta.url));
 
+//ms comment : With --only=, works on that item alone
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length);
 
+//ms comment : Last.fm key, from the environment file
 const CLE = (() => {
   const env = fileURLToPath(new URL('../.env', import.meta.url));
   if (!existsSync(env)) return '';
@@ -56,14 +61,19 @@ if (!CLE) {
 
 /* On compare des mots, pas des chaines : « deep house », « deephouse » et
    « Deep-House » sont le meme mot pour un auditeur qui etiquette. */
+//ms comment : Reduces a text to bare words so that spellings can be compared
 const norm = (s: string): string =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
+//ms comment : Tags already read, with their date
 type Cache = Record<string, { tags: [string, number][]; quand: number }>;
+//ms comment : The kept answers
 const cache: Cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+//ms comment : Tags that listeners give to an artist
 async function tagsDe(artiste: string): Promise<[string, number][]> {
   const cle = norm(artiste);
   const enCache = cache[cle];
@@ -103,25 +113,38 @@ async function tagsDe(artiste: string): Promise<[string, number][]> {
   return tags;
 }
 
+//ms comment : A track of the corpus
 type Track = { artist?: string; title?: string; year?: number };
+//ms comment : One style of the corpus
 type Genre = {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Other names of the style
   aliases?: string[];
+  //ms comment : Parent styles
   parents?: { id: string }[] | string[];
+  //ms comment : Tracks
   tracks: Track[];
 };
+//ms comment : The corpus
 type Corpus = { genres: Genre[]; families: { id: string; label: string }[] };
 
+//ms comment : The corpus, read from the disk
 const corpus: Corpus = JSON.parse(readFileSync(CORPUS, 'utf8'));
+//ms comment : Name of each family
 const familleLabel = new Map(corpus.families.map((f) => [f.id, f.label]));
+//ms comment : Each style by its identifier
 const genreParId = new Map(corpus.genres.map((g) => [g.id, g]));
 
 /* LE VOCABULAIRE ATTENDU D'UN GENRE, du plus precis au plus large : son nom,
    ses alias, le nom de ses parents directs, celui de sa famille. Un morceau
    qui ne touche aucun de ces mots n'a rien qui le rattache a la page ou il
    est pose. */
+//ms comment : Words expected for a style: its own ones, then the wider ones of its family
 function vocabulaire(g: Genre): { propre: Set<string>; large: Set<string> } {
   const propre = new Set<string>([norm(g.label)]);
   for (const a of g.aliases ?? []) propre.add(norm(a));
@@ -137,6 +160,7 @@ function vocabulaire(g: Genre): { propre: Set<string>; large: Set<string> } {
   return { propre, large };
 }
 
+//ms comment : First tag that contains one of the words, or null
 const touche = (tags: string[], mots: Set<string>): string | null => {
   for (const t of tags) {
     for (const m of mots) {
@@ -147,15 +171,22 @@ const touche = (tags: string[], mots: Set<string>): string | null => {
   return null;
 };
 
+//ms comment : Styles to check
 const cible = only ? corpus.genres.filter((g) => norm(g.label).includes(norm(only))) : corpus.genres;
 
+//ms comment : Lines of the report
 const lignes: string[] = [];
+//ms comment : Tracks checked
 let nTotal = 0;
+//ms comment : Tracks that look out of place
 let nHors = 0;
+//ms comment : Tracks whose artist has no tag
 let nSansTag = 0;
 
+//ms comment : A track that looks wrong
 type Signal = { artist: string; title: string; year?: number; tags: string[] };
 
+//ms comment : Results, style by style
 const parGenre: { g: Genre; hors: Signal[]; famille: Signal[]; muets: Signal[] }[] = [];
 
 for (const [i, g] of cible.entries()) {

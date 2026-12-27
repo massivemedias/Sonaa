@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { couperEnLignes, nomDeFichier, quandEnLettres, texteDuPost } from './affiche-insta.ts';
 
 /* Une mesure de dix unites par lettre : assez pour raisonner sur des coupes. */
+//ms comment : A simple measure: ten for each letter
 const mesure = (s: string): number => s.length * 10;
 
 describe('couperEnLignes', () => {

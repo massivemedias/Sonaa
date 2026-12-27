@@ -17,16 +17,22 @@ import { labelsPourRecherche, nomDuPays, type EntreeLabel } from '../lib/labels.
 import { LogoLabel } from './LogoLabel.tsx';
 import INDEX_LABELS from '../data/labels-index.json';
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Opens the page of a style
   onPick: (familyIndex: number, genreLocal: number) => void;
   /** Ouvre le lecteur sur le genre d'un track trouvé. */
+  //ms comment : Opens the player on the style of a track
   onListen: (familyIndex: number, genreLocal: number) => void;
+  //ms comment : Called when the window closes
   onClose: () => void;
   /** Ouvre une FAMILLE (la pastille « House » tout court d'un artiste). A
       defaut, on ouvre son premier genre, ce que fait l'atlas. */
+  //ms comment : Opens a family
   onFamille?: (familyIndex: number) => void;
 }
 
+//ms comment : Text without accents nor capital letters
 const fold = (s: string): string =>
   s
     .normalize('NFD')
@@ -35,51 +41,82 @@ const fold = (s: string): string =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+//ms comment : A style that can be found
 interface GenreEntry {
   /* L'IDENTIFIANT DU CORPUS, PORTE JUSQU'ICI. La recherche travaillait sur des
      positions, famille et rang dans la famille, ce qui suffisait tant qu'elle
      ne parlait qu'a l'atlas. L'index des artistes moissonnes, lui, nomme les
      genres par leur identifiant : il faut donc pouvoir passer de l'un a
      l'autre, et c'est le corpus qui porte le lien. */
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Position of the family in the list
   familyIndex: number;
+  //ms comment : Position of the style inside its family
   genreLocal: number;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Name of the family
   familyLabel: string;
+  //ms comment : Colour, as a hue angle
   hue: number;
+  //ms comment : Other names of the style
   aliases: readonly string[];
+  //ms comment : All the words that lead to it
   haystack: string;
+  //ms comment : True for a main style
   major: boolean;
 }
 
+//ms comment : A track that can be found
 interface TrackEntry {
+  //ms comment : Position of the family in the list
   familyIndex: number;
+  //ms comment : Position of the style inside its family
   genreLocal: number;
+  //ms comment : Name of the style
   genreLabel: string;
+  //ms comment : Name of the family
   familyLabel: string;
+  //ms comment : Colour, as a hue angle
   hue: number;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year: number | null;
+  //ms comment : Label that released it
   releaseLabel: string | null;
   /* L'IDENTIFIANT VIDÉO IDENTIFIE LE MORCEAU, pas le couple titre-artiste.
      C'est lui qui permet de savoir qu'un même morceau est revendiqué par
      plusieurs genres : les charnières du corpus. */
+  //ms comment : YouTube video identifier
   videoId: string;
+  //ms comment : Artist, reduced to compare
   fArtist: string;
+  //ms comment : Title, reduced to compare
   fTitle: string;
+  //ms comment : Label, reduced to compare
   fLabel: string;
 }
 
+//ms comment : Everything that can be found
 interface Index {
+  //ms comment : Styles
   genres: GenreEntry[];
+  //ms comment : Tracks
   tracks: TrackEntry[];
+  //ms comment : Artists
   artists: Map<string, { name: string; tracks: TrackEntry[] }>;
+  //ms comment : Labels
   labels: Map<string, { name: string; tracks: TrackEntry[] }>;
   /** Toutes les entrées d'un même morceau, par identifiant vidéo. */
+  //ms comment : The same track in several styles
   parVideo: Map<string, TrackEntry[]>;
 }
 
+//ms comment : Prepares everything that can be found
 const buildIndex = (): Index => {
   const genres: GenreEntry[] = [];
   const tracks: TrackEntry[] = [];
@@ -165,6 +202,7 @@ const buildIndex = (): Index => {
 
 /** Distance d'édition, bornée : au-delà de `max` on abandonne, c'est inutile
     de compter plus loin et cela coupe le coût sur les longues chaînes. */
+//ms comment : Number of letters that differ between two words
 const distance = (a: string, b: string, max: number): number => {
   if (Math.abs(a.length - b.length) > max) return max + 1;
   let precedente = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -187,10 +225,12 @@ const distance = (a: string, b: string, max: number): number => {
   return precedente[b.length] ?? max + 1;
 };
 
+//ms comment : Number of wrong letters accepted in a word
 const toleranceDe = (mot: string): number => (mot.length >= 7 ? 2 : mot.length >= 4 ? 1 : 0);
 
 /** Un mot se retrouve-t-il dans ce texte, faute de frappe comprise ? Rend un
     score : 3 exact au début, 2 exact ailleurs, 1 approché, 0 absent. */
+//ms comment : How well a word is found in a text, from 0 to 3
 const motDans = (mot: string, texte: string): number => {
   if (texte.startsWith(mot)) return 3;
   if (texte.includes(mot)) return 2;
@@ -204,6 +244,7 @@ const motDans = (mot: string, texte: string): number => {
 };
 
 /** Score d'un morceau pour une requête découpée. Zéro si un mot manque. */
+//ms comment : How well a track answers the search
 const scoreTrack = (mots: string[], t: TrackEntry): number => {
   const champs = [t.fTitle, t.fArtist, t.fLabel];
   let total = 0;
@@ -223,6 +264,7 @@ const scoreTrack = (mots: string[], t: TrackEntry): number => {
 };
 
 /** Un item actionnable de la liste plate (le clavier navigue dessus). */
+//ms comment : One line of the results
 type Item =
   /* LA PAGE D'UN LABEL, EN PREMIER QUAND ON LE NOMME. Mika, le 1er octobre
      2026, en cherchant « F communications » : le resultat attendu en tete
@@ -239,17 +281,24 @@ type Item =
      nulle part, avec les styles que leurs disques portent chez Discogs. */
   | { type: 'styles'; nom: string; genres: readonly string[]; source?: string };
 
+//ms comment : The search window
 export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
+  //ms comment : Everything that can be found, prepared once
   const index = useMemo(buildIndex, []);
+  //ms comment : Text typed
   const [query, setQuery] = useState('');
+  //ms comment : Line chosen with the keyboard
   const [cursor, setCursor] = useState(0);
   /** Vue de détail : la liste des tracks d'un artiste ou d'un label. */
+  //ms comment : Artist or label opened, with all its tracks
   const [drill, setDrill] = useState<{ type: 'artist' | 'label'; key: string; name: string } | null>(null);
   /* L'INDEX DES ARTISTES ARRIVE APRES COUP, ET C'EST VOULU. Il pese 134 ko
      compresses : l'attendre retarderait les resultats du corpus, qui sont
      deja la. On affiche donc tout de suite ce qu'on sait, et les artistes
      moissonnes se posent au rendu suivant. */
+  //ms comment : Artists found in the large list
   const [moissonnes, setMoissonnes] = useState<ArtisteTrouve[]>([]);
+  //ms comment : Searches the large list of artists
   useEffect(() => {
     let vivant = true;
     if (drill) {
@@ -265,8 +314,10 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
       vivant = false;
     };
   }, [query, drill]);
+  //ms comment : The search field
   const inputRef = useRef<HTMLInputElement>(null);
 
+  //ms comment : The lines of results
   const items = useMemo<Item[]>(() => {
     if (drill) {
       const source = drill.type === 'artist' ? index.artists : index.labels;
@@ -367,6 +418,7 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
     return out;
   }, [index, query, drill, moissonnes]);
 
+  //ms comment : Puts the keyboard in the field
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
@@ -378,7 +430,9 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
      et la touche ne répondait plus. On sort donc l'écoute sur la fenêtre :
      tant que la recherche est montée, Échap la ferme, d'où que vienne la
      frappe. */
+  //ms comment : Escape goes back, then closes
   useEffect(() => {
+    //ms comment : Reads the Escape key
     const surTouche = (event: KeyboardEvent): void => {
       if (event.key !== 'Escape') return;
       event.preventDefault();
@@ -389,10 +443,12 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
     return () => window.removeEventListener('keydown', surTouche);
   }, [drill, onClose]);
 
+  //ms comment : Goes back to the first line after each search
   useEffect(() => {
     setCursor(0);
   }, [query, drill]);
 
+  //ms comment : Opens a line
   const act = (item: Item | undefined): void => {
     if (!item) return;
     if (item.type === 'genre') {
@@ -432,6 +488,7 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
     setDrill({ type: item.type, key: item.key, name: item.name });
   };
 
+  //ms comment : Reads the arrows and Enter
   const onKeyDown = (event: React.KeyboardEvent): void => {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -492,6 +549,7 @@ export function SearchOverlay({ onPick, onListen, onClose, onFamille }: Props) {
     }
   }
 
+  //ms comment : Draws a line
   const row = (item: Item, i: number) => {
     const active = i === cursor;
     if (item.type === 'labelPage') {

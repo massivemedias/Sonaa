@@ -28,8 +28,10 @@ import { nomDuPays, type EntreeLabel } from '../lib/labels.ts';
 import { lieuxDesLabels, type LieuDeLabels } from '../lib/villes-des-labels.ts';
 import { langue, t } from '../langue/langue.ts';
 
+//ms comment : Part of the world shown on the map
 type ZoneCarte = 'monde' | 'montreal' | 'ameriques' | 'europe' | 'asie-afrique';
 
+//ms comment : Frame of each part of the world
 const CADRES_ZONES: Record<Exclude<ZoneCarte, 'montreal'>, LngLatBoundsLike> = {
   monde: [
     [-132, -42],
@@ -49,47 +51,71 @@ const CADRES_ZONES: Record<Exclude<ZoneCarte, 'montreal'>, LngLatBoundsLike> = {
   ],
 };
 
+//ms comment : Name of the layer of the cities
 const SOURCE_ID = 'villes-des-labels';
 
 /* LE ZOOM D'UNE VILLE. A 7,5, une agglomeration remplit le cadre : c'est la
    que la carte devient la liste. Elle ne zoome pas plus pres, il n'y a pas
    de rues a montrer. */
+//ms comment : Zoom from which a city becomes a list
 const ZOOM_LISTE = 7.5;
 /* En revenant de la liste, la carte se pose sur la region de la ville. */
+//ms comment : Zoom used when coming back from a city
 const ZOOM_RETOUR = 5;
+//ms comment : Zoom used when coming back from a country
 const ZOOM_RETOUR_PAYS = 4;
+//ms comment : Number of cities named first
 const VILLES_EN_TETE = 15;
 
 /* LE RAYON D'UNE VILLE SUIT SON NOMBRE DE LABELS, par paliers : un label,
    deux, cinq, dix, trente, cent. Le decalage du nom, en em, suit le rayon. */
+//ms comment : Size of a city on the map, from its number of labels
 const RAYON_VILLE: ExpressionSpecification = ['step', ['get', 'n'], 7, 2, 9, 5, 11, 10, 14, 30, 18, 100, 22];
+//ms comment : Distance between a city and its name
 const DECALAGE_NOM: ExpressionSpecification = ['step', ['get', 'n'], 0.95, 2, 1.1, 5, 1.3, 10, 1.55, 30, 1.85, 100, 2.2];
 
+//ms comment : Name of a place: its city or its country
 const nomDuLieu = (l: LieuDeLabels): string =>
   l.ville ? (langue === 'en' ? l.ville.en : l.ville.fr) : l.pays ? nomDuPays(l.pays, langue) : '';
 
+//ms comment : Region of a place
 const regionDuLieu = (l: LieuDeLabels): string | null =>
   !l.ville ? t.labelsCarteSansVille : l.quebec ? t.labelQuebecCanada : l.pays ? nomDuPays(l.pays, langue) : null;
 
+//ms comment : What the map of the labels receives
 interface PropsCarteLabels {
   /** Tous les labels, pour les nombres du chapeau. */
+  //ms comment : Every label, for the numbers at the top
   readonly toutes: readonly EntreeLabel[];
   /** Ceux que la recherche et le filtre par pays laissent passer. */
+  //ms comment : Entries
   readonly entrees: readonly EntreeLabel[];
+  //ms comment : True when a search or a filter is on
   readonly filtreActif: boolean;
+  //ms comment : Label to show at the start
   readonly slugCible: string | null;
 }
 
+//ms comment : The map of the labels
 export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCarteLabels) {
+  //ms comment : The whole block
   const blocRef = useRef<HTMLDivElement | null>(null);
+  //ms comment : The element that holds the map
   const conteneurRef = useRef<HTMLDivElement | null>(null);
+  //ms comment : The map
   const carteRef = useRef<CarteGL | null>(null);
+  //ms comment : True once the map is ready
   const preteRef = useRef(false);
+  //ms comment : Part of the world shown
   const [zone, setZone] = useState<ZoneCarte>('monde');
+  //ms comment : Place opened as a list
   const [choix, setChoix] = useState<string | null>(null);
+  //ms comment : Label pointed out in the list
   const [labelMis, setLabelMis] = useState<string | null>(null);
+  //ms comment : True when the whole list of places is open
   const [indexComplet, setIndexComplet] = useState(false);
 
+  //ms comment : Numbers written at the top
   const chapeau = useMemo(() => {
     const { villes } = lieuxDesLabels(toutes);
     return {
@@ -99,16 +125,21 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
     };
   }, [toutes]);
 
+  //ms comment : Labels grouped by city, and those without a city
   const { villes, sansVille } = useMemo(() => lieuxDesLabels(entrees), [entrees]);
+  //ms comment : The places, by identifier
   const parId = useMemo(() => new Map([...villes, ...sansVille].map((l) => [l.id, l])), [villes, sansVille]);
+  //ms comment : The same places, for the events of the map
   const parIdRef = useRef(parId);
   parIdRef.current = parId;
   /* La liste d'un lieu remplace la carte tant qu'un lieu est choisi. */
   const lieuChoisi = choix ? (parId.get(choix) ?? null) : null;
   /* Ou poser la carte quand elle revient : sur la region du lieu quitte, ou
      sur le cadre d'une zone. Applique une fois la carte de nouveau visible. */
+  //ms comment : Where to put the map when the list closes
   const retourRef = useRef<{ readonly lieu: LieuDeLabels } | { readonly cadre: LngLatBoundsLike } | null>(null);
 
+  //ms comment : The cities in the format of the map
   const geojson = useMemo(
     () => ({
       type: 'FeatureCollection' as const,
@@ -120,18 +151,22 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
     }),
     [villes]
   );
+  //ms comment : The same, for the events of the map
   const geojsonRef = useRef(geojson);
   geojsonRef.current = geojson;
 
   /* Ouvre la liste d'un lieu a la place de la carte. */
+  //ms comment : Opens the list of a place
   const ouvrir = (l: LieuDeLabels, slug: string | null = null): void => {
     setChoix(l.id);
     setLabelMis(slug);
   };
+  //ms comment : The same, for the events of the map
   const ouvrirRef = useRef(ouvrir);
   ouvrirRef.current = ouvrir;
 
   /* Ferme la liste : la carte revient, posee sur la region du lieu quitte. */
+  //ms comment : Closes the list and shows the map again
   const revenirALaCarte = (): void => {
     if (lieuChoisi) retourRef.current = { lieu: lieuChoisi };
     setChoix(null);
@@ -139,6 +174,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
   };
 
   /* Montage de MapLibre et des couches de villes. */
+  //ms comment : Makes the map and its cities
   useEffect(() => {
     const el = conteneurRef.current;
     if (!el) return;
@@ -155,6 +191,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
       return;
     }
 
+    //ms comment : Adds the cities to the map
     const installerCouches = (): void => {
       if (!carte || preteRef.current || carte.getSource(SOURCE_ID)) return;
       preteRef.current = true;
@@ -313,6 +350,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
   /* LE RETOUR A LA CARTE. Cachee pendant la liste, elle reprend sa taille et
      se pose sur la region du lieu quitte, assez loin pour ne pas rouvrir la
      liste aussitot. */
+  //ms comment : Puts the map back in place when the list closes
   useEffect(() => {
     if (lieuChoisi) return;
     const carte = carteRef.current;
@@ -330,6 +368,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
 
   /* La recherche et le filtre par pays redessinent les villes. Un seul lieu
      restant ouvre sa liste. */
+  //ms comment : Draws the cities again after a search or a filter
   useEffect(() => {
     const carte = carteRef.current;
     if (carte && preteRef.current) {
@@ -365,6 +404,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
 
   /* Depuis la fiche d'un label (?carte=<slug>) : la liste de sa ville
      s'ouvre, le label y est marque. */
+  //ms comment : Opens the city of the label asked by the address
   useEffect(() => {
     if (!slugCible) return;
     const lieu = [...parIdRef.current.values()].find((l) => l.labels.some((e) => e.s === slugCible));
@@ -373,6 +413,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
 
   /* A l'ouverture d'une liste, son titre vient en vue ; un label marque
      vient au milieu de l'ecran. */
+  //ms comment : Brings the open list into sight
   useEffect(() => {
     if (!lieuChoisi) return;
     const id = window.setTimeout(() => {
@@ -387,6 +428,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
     return () => window.clearTimeout(id);
   }, [lieuChoisi, labelMis]);
 
+  //ms comment : Moves the map to a part of the world
   const allerZone = (z: ZoneCarte): void => {
     setZone(z);
     /* Montreal & Quebec ouvre la liste de Montreal : c'est la ville qu'on y vient voir. */
@@ -405,6 +447,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
   };
 
   const villesMontrees = indexComplet ? villes : villes.slice(0, VILLES_EN_TETE);
+  //ms comment : One place in the list of places
   const ligneDeLieu = (l: LieuDeLabels) => (
     <li key={l.id}>
       <button type="button" className="lbc-ville" onClick={() => ouvrir(l)}>

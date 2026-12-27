@@ -10,6 +10,7 @@
    Le client lui-même n'est donc chargé qu'au moment où quelqu'un ouvre
    vraiment la modale ou la page des propositions. */
 
+//ms comment : True when the database is known, so that visitors can take part
 export const contributionsActives =
   Boolean(import.meta.env.VITE_SUPABASE_URL) && Boolean(import.meta.env.VITE_SUPABASE_ANON_KEY);
 
@@ -20,4 +21,5 @@ export const contributionsActives =
    ce qui disparait, ce sont les PORTES : le menu du compte, le pied de page,
    les boutons au bas d'une fiche de genre, la section d'A propos. Remettre
    `true` ici rouvre tout d'un coup. */
+//ms comment : True when suggestions can be sent
 export const PROPOSITIONS_OUVERTES = false;

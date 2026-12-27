@@ -6,6 +6,7 @@
 
 import { useCompteDuPanier } from './usePanier.ts';
 
+//ms comment : Number of things in the cart
 export function BadgePanier() {
   const n = useCompteDuPanier();
   if (n === 0) return null;

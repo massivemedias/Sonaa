@@ -16,14 +16,18 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
+//ms comment : package.json, read from the disk
 const pkg = JSON.parse(readFileSync(`${RACINE}/package.json`, 'utf-8')) as {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
 };
 
+//ms comment : Libraries sent to the visitors
 const deps = Object.keys(pkg.dependencies ?? {});
 
+//ms comment : Libraries that must stay among the development ones
 const DEV_PATTERNS: RegExp[] = [
   /^@types\//,
   /^typescript$/,
@@ -64,6 +68,7 @@ const DEV_PATTERNS: RegExp[] = [
   /^stylus$/,
 ];
 
+//ms comment : Errors found
 const erreurs: string[] = [];
 
 for (const dep of deps) {

@@ -24,45 +24,69 @@ import { TOUS_LIEUX_ET_FESTIVALS, VILLES_CLUBS } from '../src/data/lieux-et-fest
 import { ESPACES_A_LOUER } from '../src/data/espaces-a-louer.ts';
 import { dejaConnu, dejaEspace, estUnLieu, lieuxGoogle, lieuxOsm, nouveauxLieux, RECHERCHES_GOOGLE, type LieuCarte } from './lib/decouvrir-lieux.ts';
 
+//ms comment : File written for the site
 const SORTIE = fileURLToPath(new URL('../public/lieux-decouverts.json', import.meta.url));
+//ms comment : With --lire, writes nothing
 const LIRE = process.argv.includes('--lire');
+//ms comment : Date of today
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
+//ms comment : A venue not seen for this many days is forgotten
 const OUBLI_JOURS = 60;
 
+//ms comment : A venue found and not yet in the atlas
 export interface LieuDecouvert {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Short name of the city
   readonly villeSlug: string;
+  //ms comment : Latitude
   readonly latitude: number;
+  //ms comment : Longitude
   readonly longitude: number;
+  //ms comment : Address
   readonly adresse: string | null;
   /** Fiche Google Maps ou noeud OpenStreetMap. */
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Where it was found: Google or OpenStreetMap
   readonly origine: 'google' | 'osm';
+  //ms comment : Last day it was seen
   readonly vu: string;
 }
 
+//ms comment : What the file holds
 interface Fichier {
+  //ms comment : The fact, or when it was made
   readonly fait: string;
+  //ms comment : Sources used
   readonly sources: Record<string, string>;
+  //ms comment : Venues
   readonly lieux: LieuDecouvert[];
 }
 
 /* Les noms et adresses des cartes portent parfois des tirets longs, que le
    site refuse partout (check:tirets) : trait d'union simple. */
+//ms comment : Text without long dashes
 const net = (s: string): string => s.replace(/\s*[\u2014\u2013]\s*/g, ' - ').replace(/\s+-\s*$/, '').replace(/\s+/g, ' ').trim();
 
+//ms comment : Short name for the web address
 const slug = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* Une cle mal collee ne doit jamais sortir dans un journal public. */
+//ms comment : The Google key, as typed
 const brute = (process.env['GOOGLE_PLACES_API_KEY'] ?? '').trim();
+//ms comment : The same key, only if it has the right shape
 const CLE = /^[A-Za-z0-9_-]{20,100}$/.test(brute) ? brute : '';
+//ms comment : Text of an error, without the key
 const message = (e: unknown): string => {
   const m = e instanceof Error ? e.message : String(e);
   return /header/i.test(m) ? 'cle invalide' : m.slice(0, 160);
 };
 
+//ms comment : Does the whole job of this script
 async function principal(): Promise<void> {
   const avant: Fichier | null = existsSync(SORTIE) ? (JSON.parse(readFileSync(SORTIE, 'utf-8')) as Fichier) : null;
   const sources: Record<string, string> = {};

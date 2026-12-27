@@ -48,28 +48,45 @@ import './accueil.css';
 import { Encart } from '../atlas/Encart.tsx';
 
 
+//ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
+//ms comment : Writes a number in the language of the page
 const NOMBRE = new Intl.NumberFormat(LOCALE);
 
+//ms comment : The latest release of a label, for the front page
 interface SortieUne {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Artist name
   readonly artiste: string;
+  //ms comment : Year
   readonly annee: number | null;
+  //ms comment : Picture
   readonly image: string | null;
+  //ms comment : Web address
   readonly url: string;
+  //ms comment : Name shown
   readonly label: string;
+  //ms comment : Short name used in the web address
   readonly slug: string;
 }
 
+//ms comment : One article of the news
 interface ArticleNews {
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Date
   readonly date: string | null;
+  //ms comment : Picture
   readonly image: string | null;
 }
 
 /** Une section de l'accueil : un numero, un titre, une phrase, une porte. */
+//ms comment : One part of the home page: a title, a sentence and a link
 function Section({
   id,
   titre,
@@ -104,15 +121,20 @@ function Section({
   );
 }
 
+//ms comment : The home page
 export function Accueil() {
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `SONAA · ${t.accueilOnglet}`;
   }, []);
 
   const { ville, soirees, nVilles, sansVille } = useSoireesAVenir(10);
+  //ms comment : Articles shown
   const [news, setNews] = useState<readonly ArticleNews[]>([]);
+  //ms comment : Mixes shown
   const [mixtapes, setMixtapes] = useState<readonly SetDJ[]>([]);
 
+  //ms comment : Reads the news and the mixes
   useEffect(() => {
     let vivant = true;
     void fetch(`${import.meta.env.BASE_URL}news.json`)
@@ -127,6 +149,7 @@ export function Accueil() {
     };
   }, []);
 
+  //ms comment : Number of styles
   const nStyles = useMemo(() => FAMILIES.reduce((n, f) => n + f.count, 0), []);
   /* Le nombre de labels vient du petit fichier de l'accueil, pas de
      l'index entier, qui pese 370 Ko. */

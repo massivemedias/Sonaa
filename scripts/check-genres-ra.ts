@@ -20,11 +20,14 @@
 
 import { readFileSync } from 'node:fs';
 
+//ms comment : Text of the table of Resident Advisor styles
 const source = readFileSync(new URL('../src/data/ra-genres.ts', import.meta.url), 'utf8');
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(
   readFileSync(new URL('../src/data/corpus.json', import.meta.url), 'utf8')
 ) as { genres: { id: string }[]; families: { id: string }[] };
 
+//ms comment : Text of one table of the file, by its name
 const bloc = (nom: string): string => {
   const debut = source.indexOf(nom);
   if (debut < 0) throw new Error(`bloc ${nom} introuvable dans ra-genres.ts`);
@@ -33,21 +36,28 @@ const bloc = (nom: string): string => {
   return source.slice(ouvre, ferme);
 };
 
+//ms comment : Our styles that have a Resident Advisor equivalent
 const genresRa = new Set(
   [...source.slice(source.indexOf('GENRES_RA'), source.indexOf(']);')).matchAll(/'([a-z]+)'/g)].map(
     (m) => m[1] as string
   )
 );
 
+//ms comment : Reads the pairs of a table: our name, theirs
 const paires = (texte: string): [string, string][] =>
   [...texte.matchAll(/^\s*([a-z]+):\s*'([a-z]+)',/gm)].map((m) => [m[1] as string, m[2] as string]);
 
+//ms comment : Styles with their own equivalent
 const exceptions = paires(bloc('const EXCEPTIONS'));
+//ms comment : Equivalent of each family
 const familles = paires(bloc('const PAR_FAMILLE'));
 
+//ms comment : Identifiers of our styles
 const idsCorpus = new Set(corpus.genres.map((g) => g.id));
+//ms comment : Identifiers of our families
 const idsFamilles = new Set(corpus.families.map((f) => f.id));
 
+//ms comment : Errors found
 const plaintes: string[] = [];
 
 for (const [de, vers] of exceptions) {
@@ -70,6 +80,7 @@ if (plaintes.length > 0) {
   process.exit(1);
 }
 
+//ms comment : Styles that have an equivalent
 const couverts = corpus.genres.filter(
   (g) => genresRa.has(g.id) || exceptions.some(([de]) => de === g.id)
 ).length;

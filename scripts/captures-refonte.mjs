@@ -13,14 +13,20 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
+//ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
+//ms comment : Port of the local server
 const PORT = 4190;
 /* Le site en ligne sur demande : SONAA_URL=https://sonaa.ca. */
+//ms comment : Site to check: the built one, or the address in SONAA_URL
 const ORIGINE = process.env.SONAA_URL ?? `http://127.0.0.1:${PORT}`;
+//ms comment : Folder where the pictures go
 const SORTIE = resolve(process.argv[2] ?? 'captures-refonte');
 mkdirSync(SORTIE, { recursive: true });
 
+//ms comment : Kind of file sent, by extension
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+//ms comment : Serves the built site
 const serveur = createServer((req, res) => {
   const brut = decodeURIComponent((req.url ?? '/').split('?')[0] ?? '/');
   let chemin = normalize(join(DIST, brut));
@@ -35,6 +41,7 @@ const serveur = createServer((req, res) => {
 });
 await new Promise((ok) => serveur.listen(PORT, '127.0.0.1', ok));
 
+//ms comment : Pages to photograph, and what to wait for on each
 const PAGES = [
   { nom: 'accueil', chemin: '/', attend: '.hero-titre' },
   { nom: 'genre', chemin: '/styles/techno/dub-techno/', attend: '.pv-fiche' },
@@ -42,7 +49,9 @@ const PAGES = [
   { nom: 'micro', chemin: '/', attend: '.bt', ouvrir: '.bt', puis: '.rc-deplie .rc-bouton' },
 ];
 
+//ms comment : The Chrome used
 const navigateur = await chromium.launch({ channel: 'chrome', headless: true });
+//ms comment : Name given by an ordinary Chrome, so that the site does not see a robot
 const CHROME_ORDINAIRE = (await navigateur.newPage().then(async (p) => { const ua = await p.evaluate('navigator.userAgent'); await p.close(); return ua; })).replace('HeadlessChrome', 'Chrome');
 for (const theme of ['retro']) {
   for (const largeur of [390, 1440]) {

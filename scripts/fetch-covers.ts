@@ -44,38 +44,57 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { patchTracks } from './lib/corpus-store.ts';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : With --force, searches again even when there is a cover
 const FORCE = process.argv.includes('--force');
 /* iTunes limite par adresse IP sur une longue fenêtre : après quelques dizaines
    de requêtes il répond 403 pendant des heures. --covers-only saute la
    recherche et ne fait que télécharger les images déjà retenues, pour que le
    site soit complet même quand le quota est épuisé. */
+//ms comment : With --covers-only, only downloads the pictures
 const COVERS_ONLY = process.argv.includes('--covers-only');
 /* --only-missing : ne cherche que les morceaux qui n'ont pas encore de vraie
    pochette. C'est le mode à relancer tant que le quota n'a pas tout couvert. */
+//ms comment : With --only-missing, only works on tracks without a real cover
 const ONLY_MISSING = process.argv.includes('--only-missing');
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year: number | null;
+  //ms comment : Always true: the video was checked
   verified: true;
+  //ms comment : Cover picture
   cover?: { url: string; source: 'deezer' | 'itunes' | 'discogs' | 'musicbrainz' | 'youtube'; local: string };
   /* Le vrai label de disque demanderait un jeton Discogs. iTunes ne donne que
      l'album : c'est ce qu'on affiche, en le nommant pour ce qu'il est. */
+  //ms comment : Album name
   album?: string;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Tracks
   tracks: Track[];
 }
+//ms comment : The corpus: every family, style and track
 interface Corpus { version: number; families: unknown[]; genres: Genre[] }
 
+//ms comment : Waits, in milliseconds
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /** Minuscules, accents retirés, ponctuation réduite à des espaces. */
+//ms comment : Lower case, no accents, no punctuation
 const norm = (s: string): string =>
   s
     .normalize('NFD')
@@ -86,6 +105,7 @@ const norm = (s: string): string =>
     .trim();
 
 /** Retire ce qui distingue une version d'une autre, pas le titre lui-même. */
+//ms comment : Title without the words that name a version
 const stripVersion = (s: string): string =>
   norm(s)
     .replace(
@@ -95,9 +115,11 @@ const stripVersion = (s: string): string =>
     .replace(/\s+/g, ' ')
     .trim();
 
+//ms comment : Useful words of a title
 const tokens = (s: string): string[] => stripVersion(s).split(' ').filter((w) => w.length > 2);
 
 /** Part des mots attendus effectivement présents. */
+//ms comment : Share of the wanted words found in the other text, from 0 to 1
 const coverage = (want: string, got: string): number => {
   const w = tokens(want);
   if (w.length === 0) return 0;
@@ -105,10 +127,15 @@ const coverage = (want: string, got: string): number => {
   return w.filter((t) => g.has(t)).length / w.length;
 };
 
+//ms comment : One answer of iTunes
 interface ItunesResult {
+  //ms comment : Artist name
   artistName?: string;
+  //ms comment : Track title
   trackName?: string;
+  //ms comment : Album name
   collectionName?: string;
+  //ms comment : Small cover, 100 pixels
   artworkUrl100?: string;
 }
 
@@ -117,11 +144,14 @@ interface ItunesResult {
    qu'abandon, et plafond de pause porté à quatre minutes : une pochette manquée
    pour cause de quota n'est pas une pochette introuvable, elle vaut la peine
    d'attendre. Le script est fait pour tourner en tâche de fond sur des heures. */
+//ms comment : Name we give to the services
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17 Safari/605.1.15';
 
+//ms comment : Pause between two requests, in milliseconds; it grows when iTunes refuses
 let cooldown = 1600;
 
+//ms comment : Searches on iTunes
 const search = async (term: string): Promise<ItunesResult[]> => {
   const url =
     'https://itunes.apple.com/search?media=music&entity=song&limit=12&term=' +
@@ -142,15 +172,20 @@ const search = async (term: string): Promise<ItunesResult[]> => {
   throw new Error('iTunes 403 après 8 tentatives');
 };
 
+//ms comment : One answer of Deezer
 interface DeezerTrack {
+  //ms comment : Title
   title?: string;
+  //ms comment : Artist name
   artist?: { name?: string };
+  //ms comment : Album name
   album?: { title?: string; cover_big?: string };
 }
 
 /* Deezer. Les résultats sont reprojetés dans la forme iTunes pour passer par le
    MÊME contrôle de correspondance : une pochette fausse est pire qu'aucune,
    quelle que soit la source. cover_big fait 500 par 500. */
+//ms comment : Searches on Deezer, with the answer put in the form of iTunes
 const searchDeezer = async (term: string): Promise<ItunesResult[]> => {
   const url = 'https://api.deezer.com/search?limit=12&q=' + encodeURIComponent(term);
   const res = await fetch(url, { headers: { 'User-Agent': UA } });
@@ -165,8 +200,10 @@ const searchDeezer = async (term: string): Promise<ItunesResult[]> => {
 };
 
 /** 600 px au lieu des 100 px renvoyés par défaut. Même image, autre gabarit. */
+//ms comment : Address of the same cover in 600 pixels
 const upscale = (url: string): string => url.replace(/\/\d+x\d+bb\.(jpg|png)$/, '/600x600bb.$1');
 
+//ms comment : Best answer for a track, or none
 const match = (
   results: ItunesResult[],
   artist: string,
@@ -212,12 +249,14 @@ const match = (
    Washed Out. La pochette telechargee n'avait aucun rapport avec le morceau.
    Un titre d'album de plus de cent-vingt signes qui se termine par un point
    n'est pas un titre : c'est une phrase, et la correspondance est fausse. */
+//ms comment : Puts our own typography in a title
 const proprete = (titre: string): string => {
   const t = titre.replace(/\s*[\u2013\u2014]\s*/g, ' - ').trim();
   if (t.length > 120 && /[.!?]$/.test(t)) return '';
   return t;
 };
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
 
 /* Écriture après CHAQUE trouvaille. iTunes se referme sans prévenir et les
@@ -229,8 +268,10 @@ const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
    un script qui tourne des heures réécrit le corpus tel qu'il l'a chargé au
    départ et efface tout ce qui a été ajouté entre-temps par ailleurs. C'est
    arrivé aussi : une passe d'alias a été effacée en silence. */
+//ms comment : What this script has found, by video
 const owned = new Map<string, { cover?: Track['cover']; album?: string }>();
 
+//ms comment : Writes one find at once, since iTunes can close at any time
 const remember = (track: Track): void => {
   const entry: { cover?: Track['cover']; album?: string } = {};
   if (track.cover) entry.cover = track.cover;
@@ -240,6 +281,7 @@ const remember = (track: Track): void => {
 
 /* Écriture par le SEUL module autorisé : relecture du disque, champs
    possédés uniquement (cover, album). Voir scripts/lib/corpus-store.ts. */
+//ms comment : Writes the corpus on the disk
 const writeCorpus = (): void => {
   const patches = new Map<string, { cover?: unknown; album?: unknown }>();
   for (const [videoId, mine] of owned) {
@@ -248,8 +290,11 @@ const writeCorpus = (): void => {
   patchTracks(['cover', 'album'], patches);
 };
 
+//ms comment : Covers found on iTunes
 let itunes = 0;
+//ms comment : Covers found on Deezer
 let deezer = 0;
+//ms comment : Tracks left with their video thumbnail
 let fallback = 0;
 /* UNE VRAIE POCHETTE, C'EST AUSSI CELLE DE DISCOGS. Ce script ne
    connaissait que Deezer et iTunes : une pochette Discogs, posee par
@@ -258,8 +303,11 @@ let fallback = 0;
    Le 3 octobre 2026, une passe a ainsi degrade 161 pochettes d'un coup. Une
    vignette de video ne remplace jamais une vraie pochette, d'ou qu'elle
    vienne. */
+//ms comment : Sources that give a real cover
 const VRAIES_POCHETTES = new Set(['itunes', 'deezer', 'discogs', 'musicbrainz']);
+//ms comment : Covers already good
 let kept = 0;
+//ms comment : Failures
 let failures = 0;
 
 for (const genre of corpus.genres) {
@@ -343,11 +391,15 @@ writeCorpus();
 
 /* Téléchargement local. La vignette maxresdefault n'existe pas pour toutes les
    vidéos : on retombe alors sur hqdefault, qui existe toujours. */
+//ms comment : Folder of the covers
 const OUT = fileURLToPath(new URL('../public/covers', import.meta.url));
 mkdirSync(OUT, { recursive: true });
 
+//ms comment : Pictures downloaded
 let downloaded = 0;
+//ms comment : Pictures already there
 let already = 0;
+//ms comment : Pictures that could not be downloaded
 let missing = 0;
 
 for (const genre of corpus.genres) {
@@ -428,6 +480,7 @@ console.log(
     '-gravity center -extent 400x400 -quality 78 -strip "$f"; done'
 );
 
+//ms comment : Number of tracks
 const total = corpus.genres.reduce((n, g) => n + g.tracks.length, 0);
 console.log(
   `\n${total} morceaux : ${deezer} pochettes Deezer, ${itunes} iTunes, ${fallback} replis vignette YouTube, ` +

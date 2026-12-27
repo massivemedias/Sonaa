@@ -38,42 +38,59 @@ import { t } from '../langue/langue.ts';
  * regarde), et JAMAIS pendant qu'un son joue, un set comme une video. Si
  * aucun moment creux ne vient en une demi-heure, le bandeau d'avant
  * reapparait, et la personne decide. */
+//ms comment : Time before the update is offered again, in milliseconds
 const REPOUSSER_MS = 30 * 60 * 1000;
 
 /* LE MINI LECTEUR DIT S'IL JOUE, sur toutes les pages. On lisait la barre de
    Parcourir, qui ne voyait la musique que sur les pages de styles, et qui est
    partie le 30 septembre 2026 : le mini lecteur porte maintenant
    `data-joue`, pour un set comme pour un morceau de style. */
+//ms comment : Whether a sound is playing
 const sonEnCours = (): boolean =>
   etatDeLectureSet().joue || document.querySelector('.mini[data-joue="true"]') !== null;
 
 /** L'événement Chrome, absent des types du DOM. */
+//ms comment : The signal of Chrome that offers to install the site
 interface EvenementInstallation extends Event {
+  //ms comment : Shows the question of Chrome
   prompt: () => Promise<void>;
+  //ms comment : Answer of the visitor
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+//ms comment : The messages about the connection, the update and the installation
 export function PwaLayer() {
+  //ms comment : True when there is a connection
   const [enLigne, setEnLigne] = useState(true);
+  //ms comment : True when an update can be offered
   const [majPrete, setMajPrete] = useState(false);
   /* « Plus tard » veut dire plus tard, pas jamais. Voir REPOUSSER_MS. */
+  //ms comment : Clock of "later"
   const repousse = useRef<number | null>(null);
+  //ms comment : Which invitation to install is shown
   const [invite, setInvite] = useState<'non' | 'navigateur' | 'ios'>('non');
+  //ms comment : The signal kept from Chrome
   const [evenement, setEvenement] = useState<EvenementInstallation | null>(null);
 
+  //ms comment : Follows the connection
   useEffect(() => surEtatDuReseau(setEnLigne), []);
   /* La version en attente est notee, pas encore affichee : on attend un
      moment creux (voir sonEnCours). Le bandeau ne vient qu'apres le delai. */
+  //ms comment : True when a new version waits
   const [enAttente, setEnAttente] = useState(false);
+  //ms comment : Listens for a new version
   useEffect(() => surMiseAJour(setEnAttente), []);
+  //ms comment : Updates by itself at a quiet moment
   useEffect(() => {
     if (!enAttente) return;
     let appliquee = false;
+    //ms comment : Updates if nothing plays
     const tenter = (): void => {
       if (appliquee || sonEnCours()) return;
       appliquee = true;
       void appliquerLaMiseAJour();
     };
+    //ms comment : Updates when the page is hidden
     const surVisibilite = (): void => {
       if (document.hidden) tenter();
     };
@@ -112,12 +129,14 @@ export function PwaLayer() {
    * qui lit une fiche ou ecoute un set. Mais on redemande au bout d'une
    * demi-heure. */
 
+  //ms comment : Offers the update again later
   const repousser = (): void => {
     setMajPrete(false);
     if (repousse.current !== null) window.clearTimeout(repousse.current);
     repousse.current = window.setTimeout(() => setMajPrete(true), REPOUSSER_MS);
   };
 
+  //ms comment : Stops the clock at the end
   useEffect(
     () => () => {
       if (repousse.current !== null) window.clearTimeout(repousse.current);
@@ -127,6 +146,7 @@ export function PwaLayer() {
 
   /* L'invite d'installation. Conditions cumulatives : deuxième visite au
      moins, pas déjà installée, pas déjà refusée. */
+  //ms comment : Decides whether to invite the visitor to install
   useEffect(() => {
     if (dejaInstallee() || installationRefusee() || nombreDeVisites() < 2) return;
 
@@ -138,6 +158,7 @@ export function PwaLayer() {
       return;
     }
 
+    //ms comment : Keeps the signal of Chrome for our own button
     const capter = (e: Event) => {
       e.preventDefault(); // sinon Chrome affiche sa propre barre, en double
       setEvenement(e as EvenementInstallation);
@@ -147,11 +168,13 @@ export function PwaLayer() {
     return () => window.removeEventListener('beforeinstallprompt', capter);
   }, []);
 
+  //ms comment : Notes that the visitor does not want it
   function refuser() {
     memoriserLeRefus();
     setInvite('non');
   }
 
+  //ms comment : Installs the site
   async function installer() {
     if (!evenement) return;
     await evenement.prompt();

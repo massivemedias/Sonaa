@@ -53,27 +53,34 @@ import { langue, t } from '../langue/langue.ts';
 import './credits.css';
 import './lieux.css';
 
+//ms comment : Kind of place shown
 type FiltreType = 'tout' | 'club' | 'festival' | 'salle' | 'location';
 /** Ce que le sous-menu de la barre sait demander : #/clubs?type=salle. */
+//ms comment : Kinds the menu can ask for
 const TYPES_DU_LIEN = ['club', 'festival', 'salle', 'location'] as const;
+//ms comment : Part of the world shown on the map
 type ZoneCarte = 'atlantique' | 'amerique' | 'europe' | 'monde';
 
+//ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
 
 /* Les clubs, salles et festivals, plus les espaces a louer (28 novembre 2026).
    Un lieu deplace vers les espaces a louer n'apparait qu'une fois. */
+//ms comment : Every place: clubs, venues, festivals and spaces for rent
 const LIEUX: readonly LieuOuFestival[] = [
   ...LIEUX_ET_FESTIVALS.filter((l) => !IDS_DEPLACES_VERS_ESPACES.has(l.id)),
   ...ESPACES_A_LOUER,
 ];
 
 /* Une salle de spectacle : estSalle, mais pas un espace a louer. */
+//ms comment : Whether a place is a concert hall
 const estSalleDeSpectacle = (l: LieuOuFestival): boolean =>
   l.type === 'club' && Boolean(l.estSalle) && !estEspaceALouer(l);
 
 /* Cadrages sur les grandes regions et sur toute la planete :
    couvre de la Californie et du Chili jusqu'a l'Afrique du Sud, la Scandinavie,
    l'Asie, l'Australie et la Nouvelle-Zelande. */
+//ms comment : Frame of each part of the world
 const CADRES_ZONES: Record<ZoneCarte, [[number, number], [number, number]]> = {
   atlantique: [
     [-99.5, 20.0],
@@ -95,21 +102,26 @@ const CADRES_ZONES: Record<ZoneCarte, [[number, number], [number, number]]> = {
 
 /* La prochaine edition annoncee ne s'affiche que tant qu'elle n'est pas
    passee : au lendemain de sa fin, la fiche retombe sur son mois habituel. */
+//ms comment : Date of today
 const AUJOURDHUI_ISO = new Date().toISOString().slice(0, 10);
+//ms comment : Whether the next edition is still to come
 const editionAVenir = (lieu: LieuOuFestival): boolean =>
   Boolean(lieu.prochaineEdition && lieu.prochaineEdition.fin >= AUJOURDHUI_ISO);
 
+//ms comment : Text without accents nor capital letters
 const normaliser = (s: string): string =>
   s
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
+//ms comment : City of the address, empty when it has no club
 const trouverSlugVilleClub = (slug: string | null | undefined): string => {
   if (!slug) return '';
   return VILLES_CLUBS.some((v) => v.slug === slug) ? slug : '';
 };
 
+//ms comment : Suburbs, and the city they belong to
 const BANLIEUES_VERS_VILLE: Record<string, string> = {
   laval: 'montreal-ca',
   longueuil: 'montreal-ca',
@@ -161,6 +173,7 @@ const BANLIEUES_VERS_VILLE: Record<string, string> = {
   alcobendas: 'madrid-es',
 };
 
+//ms comment : City guessed from the time zone
 const FUSEAU_VERS_VILLE: Record<string, string> = {
   'America/Montreal': 'montreal-ca',
   'America/Toronto': langue === 'fr' ? 'montreal-ca' : 'toronto-ca',
@@ -178,6 +191,7 @@ const FUSEAU_VERS_VILLE: Record<string, string> = {
   'Asia/Tokyo': 'tokyo-jp',
 };
 
+//ms comment : Guesses where the visitor is, and tries again when it fails
 async function ouJeSuisAvecSecours(): Promise<OuJeSuis> {
   const premier = await ouJeSuis();
   if (premier.ville || premier.pays || premier.zone) return premier;
@@ -195,6 +209,7 @@ async function ouJeSuisAvecSecours(): Promise<OuJeSuis> {
   }
 }
 
+//ms comment : City that matches the guess
 const devinerSlugDepuisIp = (
   ou: OuJeSuis,
   villesActives: readonly { slug: string; ra_area_id: number | null }[]
@@ -247,6 +262,7 @@ const devinerSlugDepuisIp = (
 
 /* Taille d'une salle a louer selon sa capacite : colore son marqueur en mode salles.
    Capacite 0 = non publiee, le marqueur reste gris. */
+//ms comment : Size of a space for rent, null when unknown
 const tailleSalle = (capacite: number): 'petite' | 'moyenne' | 'grande' | null => {
   if (!capacite) return null;
   if (capacite < 500) return 'petite';
@@ -254,6 +270,7 @@ const tailleSalle = (capacite: number): 'petite' | 'moyenne' | 'grande' | null =
   return 'grande';
 };
 
+//ms comment : Whether a place passes the filter
 const correspondAuFiltreType = (lieu: LieuOuFestival, filtre: FiltreType): boolean => {
   if (filtre === 'tout') return true;
   if (filtre === 'festival') return lieu.type === 'festival';
@@ -265,6 +282,7 @@ const correspondAuFiltreType = (lieu: LieuOuFestival, filtre: FiltreType): boole
 /* LE COMPTE INSTAGRAM DU LIEU (5 decembre 2026), a cote du site officiel :
    beaucoup de soirees ne sont annoncees que la. Rien quand le site officiel
    est deja la page Instagram, ou quand aucun compte n'est connu. */
+//ms comment : Link to the Instagram account of a place
 function LienInstagram({ lieu, className }: { readonly lieu: LieuOuFestival; readonly className: string }) {
   const adresse = instagramEnPlusDuSite(lieu);
   if (!adresse) return null;
@@ -275,21 +293,29 @@ function LienInstagram({ lieu, className }: { readonly lieu: LieuOuFestival; rea
   );
 }
 
+//ms comment : The page of the clubs and festivals
 export function LieuxPage() {
+  //ms comment : Kind of place chosen
   const [filtreType, setFiltreType] = useState<FiltreType>(() => parametreDuLien('type', TYPES_DU_LIEN) ?? 'tout');
+  //ms comment : Part of the world shown
   const [zoneCarte, setZoneCarte] = useState<ZoneCarte>('atlantique');
   /* LA CARTE EN PLEIN ECRAN, au telephone (14 novembre 2026) : comme une
      application de cartes, elle prend tout l'ecran le temps de chercher, et
      la page ne defile pas dessous. */
+  //ms comment : True when the map fills the phone
   const [carteEnGrand, setCarteEnGrand] = useState(false);
+  //ms comment : Country chosen
   const [paysActif, setPaysActif] = useState<string>('');
+  //ms comment : City chosen
   const [villeActive, setVilleActive] = useState<string>(
     () => trouverSlugVilleClub(villeDuLien()) || trouverSlugVilleClub(villeDeSession())
   );
+  //ms comment : Text searched
   const [requete, setRequete] = useState<string>('');
   /* UNE FICHE OUVERTE PAR SON ADRESSE (19 decembre 2026) : /festivals/<id>/
      et /clubs/<ville>/<id>/ arrivent ici avec ?festival= ou ?lieu=, et la
      page s'ouvre sur ce lieu, centree dessus, comme la page pre-rendue. */
+  //ms comment : Place asked by the address
   const [lieuDuLien] = useState<LieuOuFestival | null>(() => {
     const h = window.location.hash;
     const i = h.indexOf('?');
@@ -298,10 +324,13 @@ export function LieuxPage() {
     const id = q.get('festival') ?? q.get('lieu');
     return id ? (LIEUX.find((l) => l.id === id) ?? null) : null;
   });
+  //ms comment : Place chosen
   const [selection, setSelection] = useState<LieuOuFestival | null>(lieuDuLien);
   /* LES SALLES DECOUVERTES SUR LES CARTES (13 decembre 2026) : ~2 000 fiches
      legeres chargees apres l'atlas fait main, sans le retarder. */
+  //ms comment : Venues found on public maps, loaded after the page
   const [decouverts, setDecouverts] = useState<readonly LieuOuFestival[]>([]);
+  //ms comment : Reads those venues
   useEffect(() => {
     let vivant = true;
     void chargerLieuxDecouverts().then((l) => {
@@ -311,7 +340,9 @@ export function LieuxPage() {
       vivant = false;
     };
   }, []);
+  //ms comment : Every place together
   const tousLieux = useMemo(() => [...LIEUX, ...decouverts], [decouverts]);
+  //ms comment : Part of the map that is seen
   const [cadreVisible, setCadreVisible] = useState<{
     ouest: number;
     sud: number;
@@ -323,14 +354,22 @@ export function LieuxPage() {
      desktop et en mobile ». Six fiches s'ouvraient d'office au chargement,
      plus la premiere de chaque ville choisie : la liste commencait par une
      description au lieu d'un classement. Une fiche ne s'ouvre qu'au clic. */
+  //ms comment : Places whose card is open
   const [lieuxOuverts, setLieuxOuverts] = useState<Set<string>>(() => new Set());
+  //ms comment : Groups that are open
   const [groupesDeplies, setGroupesDeplies] = useState<Set<string>>(() => new Set());
+  //ms comment : Events of each city
   const [soireesParVille, setSoireesParVille] = useState<Record<string, readonly Soiree[]>>({});
+  //ms comment : Cities whose events are loading
   const [chargementParVille, setChargementParVille] = useState<Record<string, boolean>>({});
+  //ms comment : Cities already asked
   const villesDemandeesRef = useRef<Set<string>>(new Set());
+  //ms comment : Cities of the calendar, read once
   const villesSupabaseRef = useRef<Promise<Ville[]> | null>(null);
+  //ms comment : True once the visitor has touched something
   const interactionUtilisateurRef = useRef<boolean>(false);
 
+  //ms comment : Gives the cities of the calendar
   const obtenirVillesSupabase = useCallback((): Promise<Ville[]> => {
     if (!villesSupabaseRef.current) {
       villesSupabaseRef.current = toutesLesVilles().catch(() => []);
@@ -338,6 +377,7 @@ export function LieuxPage() {
     return villesSupabaseRef.current;
   }, []);
 
+  //ms comment : Reads the events of a city
   const chargerSoireesVille = useCallback(
     (slugVille: string | undefined): void => {
       if (!slugVille || villesDemandeesRef.current.has(slugVille)) return;
@@ -379,18 +419,21 @@ export function LieuxPage() {
     [obtenirVillesSupabase]
   );
 
+  //ms comment : Reads the events of the chosen city
   useEffect(() => {
     if (villeActive) {
       chargerSoireesVille(villeActive);
     }
   }, [villeActive, chargerSoireesVille]);
 
+  //ms comment : Reads the events of the city of the chosen place
   useEffect(() => {
     if (selection?.villeSlug) {
       chargerSoireesVille(selection.villeSlug);
     }
   }, [selection, chargerSoireesVille]);
 
+  //ms comment : Reads the events of the open places
   useEffect(() => {
     for (const id of lieuxOuverts) {
       const lieu = tousLieux.find((l) => l.id === id);
@@ -400,6 +443,7 @@ export function LieuxPage() {
     }
   }, [lieuxOuverts, chargerSoireesVille, tousLieux]);
 
+  //ms comment : Opens or closes a place
   const basculerLieu = (id: string): void => {
     setLieuxOuverts((prev) => {
       const suivant = new Set(prev);
@@ -412,6 +456,7 @@ export function LieuxPage() {
     });
   };
 
+  //ms comment : Opens or closes a group
   const basculerGroupe = (cle: string): void => {
     setGroupesDeplies((prev) => {
       const suivant = new Set(prev);
@@ -424,33 +469,45 @@ export function LieuxPage() {
     });
   };
 
+  //ms comment : The element that holds the map
   const cadreCarteRef = useRef<HTMLDivElement | null>(null);
+  //ms comment : The map
   const carteRef = useRef<CarteMapLibre | null>(null);
+  //ms comment : The marks on the map
   const marqueursRef = useRef<Map<string, { marker: Marker; bouton: HTMLButtonElement }>>(new Map());
+  //ms comment : The block around the map
   const blocCarteRef = useRef<HTMLElement | null>(null);
+  //ms comment : True while we move the map ourselves
   const mouvementProgrammatiqueRef = useRef<boolean>(false);
 
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${t.clubsEtFestivalsTitre} · SONAA`;
   }, []);
 
+  //ms comment : Number of clubs
   const totalClubs = useMemo(
     () => tousLieux.filter((x) => x.type === 'club' && !x.estSalle).length,
     [tousLieux]
   );
+  //ms comment : Number of concert halls
   const totalSalles = useMemo(
     () => LIEUX.filter(estSalleDeSpectacle).length,
     []
   );
   const totalEspaces = ESPACES_A_LOUER.length;
+  //ms comment : Number of festivals
   const totalFestivals = useMemo(
     () => LIEUX.filter((x) => x.type === 'festival').length,
     []
   );
 
+  //ms comment : Countries by code
   const paysMap = useMemo(() => new Map(PAYS_LIEUX.map((p) => [p.code, p])), []);
+  //ms comment : Cities by short name
   const villeMap = useMemo(() => new Map(VILLES_CLUBS.map((v) => [v.slug, v])), []);
 
+  //ms comment : Cities of the chosen country
   const villesFiltreesParPays = useMemo(
     () => (paysActif ? VILLES_CLUBS.filter((v) => v.paysCode === paysActif) : VILLES_CLUBS),
     [paysActif]
@@ -458,6 +515,7 @@ export function LieuxPage() {
 
   /* Lieux correspondant au type (Tout / Clubs & bars / Festivals / Salles) et a la recherche textuelle :
      tous leurs marqueurs restent visibles sur la carte meme quand on zoome ou dezoome. */
+  //ms comment : Places that pass the filter and the search, for the map
   const lieuxPourCarte = useMemo(() => {
     const q = normaliser(requete.trim());
     const qCompact = q.replace(/\b(and|et)\b/g, '').replace(/[\s\-'&.+]+/g, '');
@@ -487,6 +545,7 @@ export function LieuxPage() {
     });
   }, [filtreType, requete, paysMap, tousLieux]);
 
+  //ms comment : Places of the list
   const lieuxFiltres = useMemo(() => {
     return lieuxPourCarte.filter((l) => {
       if (paysActif && l.paysCode !== paysActif) return false;
@@ -505,6 +564,7 @@ export function LieuxPage() {
     });
   }, [lieuxPourCarte, paysActif, villeActive, cadreVisible]);
 
+  //ms comment : Clubs grouped by city
   const clubsParVille = useMemo(() => {
     const clubsDedies = lieuxFiltres.filter((l) => l.type === 'club' && !l.estSalle);
     return VILLES_CLUBS.map((ville) => ({
@@ -516,6 +576,7 @@ export function LieuxPage() {
     })).filter((g) => g.clubs.length > 0);
   }, [lieuxFiltres, paysMap]);
 
+  //ms comment : Concert halls grouped by city
   const sallesParVille = useMemo(() => {
     const sallesLocation = lieuxFiltres.filter(estSalleDeSpectacle);
     return VILLES_CLUBS.map((ville) => ({
@@ -527,6 +588,7 @@ export function LieuxPage() {
     })).filter((g) => g.salles.length > 0);
   }, [lieuxFiltres, paysMap]);
 
+  //ms comment : Spaces for rent grouped by city
   const espacesParVille = useMemo(() => {
     const espaces = lieuxFiltres.filter(estEspaceALouer);
     return VILLES_CLUBS.map((ville) => ({
@@ -538,6 +600,7 @@ export function LieuxPage() {
     })).filter((g) => g.espaces.length > 0);
   }, [lieuxFiltres, paysMap]);
 
+  //ms comment : Festivals grouped by country
   const festivalsParPays = useMemo(() => {
     const festivals = lieuxFiltres.filter((l) => l.type === 'festival');
     return PAYS_LIEUX.map((pays) => ({
@@ -549,6 +612,7 @@ export function LieuxPage() {
   }, [lieuxFiltres]);
 
   /* Montage initial de la carte mondiale MapLibre. */
+  //ms comment : Makes the map
   useEffect(() => {
     const conteneur = cadreCarteRef.current;
     if (!conteneur) return;
@@ -605,6 +669,7 @@ export function LieuxPage() {
 
   /* Ville par defaut : si l'utilisateur n'a pas deja choisi une ville en lien ou en session,
      on verifie la ville d'attache de son profil puis on la devine par son adresse IP. */
+  //ms comment : Opens the city of the visitor when none is chosen
   useEffect(() => {
     if (villeActive) return;
     let annule = false;
@@ -638,6 +703,7 @@ export function LieuxPage() {
     };
   }, [obtenirVillesSupabase]);
 
+  //ms comment : Stops the page from scrolling behind the large map
   useEffect(() => {
     document.body.style.overflow = carteEnGrand ? 'hidden' : '';
     /* MapLibre mesure son cadre a la creation : apres un changement de
@@ -651,6 +717,7 @@ export function LieuxPage() {
 
   /* Mise a jour des marqueurs : les salles a louer sont ajoutees d'abord en arriere-plan,
      puis les festivals et enfin les clubs et bars musicaux au premier plan. */
+  //ms comment : Draws the marks again
   useEffect(() => {
     const carte = carteRef.current;
     if (!carte) return;
@@ -659,6 +726,7 @@ export function LieuxPage() {
     marqueursRef.current.clear();
 
     const triesPourOrdre = [...lieuxPourCarte].sort((a, b) => {
+      //ms comment : Order of the marks: the most important on top
       const poids = (x: LieuOuFestival): number =>
         estEspaceALouer(x) || x.decouvert ? 0.5 : x.estSalle ? 0 : x.type === 'festival' ? 1 : 2;
       return poids(a) - poids(b);
@@ -697,12 +765,14 @@ export function LieuxPage() {
   }, [lieuxPourCarte]);
 
   /* Surbrillance du marqueur selectionne. */
+  //ms comment : Lights the mark of the chosen place
   useEffect(() => {
     for (const [id, { bouton }] of marqueursRef.current.entries()) {
       bouton.classList.toggle('est-actif', selection?.id === id);
     }
   }, [selection, lieuxPourCarte]);
 
+  //ms comment : Moves the map and notes that it was us
   const lancerMouvementCarte = (action: (carte: CarteMapLibre) => void): void => {
     const carte = carteRef.current;
     if (!carte) return;
@@ -713,6 +783,7 @@ export function LieuxPage() {
     action(carte);
   };
 
+  //ms comment : Searches in the part of the map that is seen
   const chercherDansZone = (): void => {
     interactionUtilisateurRef.current = true;
     const carte = carteRef.current;
@@ -729,6 +800,7 @@ export function LieuxPage() {
     });
   };
 
+  //ms comment : Chooses a part of the world
   const choisirZone = (zone: ZoneCarte): void => {
     interactionUtilisateurRef.current = true;
     setZoneCarte(zone);
@@ -741,6 +813,7 @@ export function LieuxPage() {
     });
   };
 
+  //ms comment : Chooses a country
   const choisirPays = (code: string): void => {
     interactionUtilisateurRef.current = true;
     setPaysActif(code);
@@ -776,6 +849,7 @@ export function LieuxPage() {
     });
   };
 
+  //ms comment : Chooses a city
   const choisirVille = (slugVille: string): void => {
     interactionUtilisateurRef.current = true;
     noterVilleDeSession(slugVille || null);
@@ -800,6 +874,7 @@ export function LieuxPage() {
      elle reste fixe a droite de la liste (13 novembre 2026) : y faire
      defiler la page deplacait la liste sous le doigt pour rien. Au
      telephone, ou elle est au-dessus de la liste, on y remonte. */
+  //ms comment : Brings the map into sight when it is not
   const montrerLaCarte = (): void => {
     const bloc = blocCarteRef.current;
     if (!bloc) return;
@@ -808,6 +883,7 @@ export function LieuxPage() {
     bloc.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  //ms comment : Puts the map on a place
   const centrerSurLieu = (lieu: LieuOuFestival): void => {
     interactionUtilisateurRef.current = true;
     setSelection(lieu);
@@ -822,6 +898,7 @@ export function LieuxPage() {
     });
   };
 
+  //ms comment : Forgets every filter
   const reinitialiser = (): void => {
     interactionUtilisateurRef.current = true;
     setFiltreType('tout');
@@ -836,6 +913,7 @@ export function LieuxPage() {
     });
   };
 
+  //ms comment : Shows the festivals only
   const voirLesFestivals = (): void => {
     interactionUtilisateurRef.current = true;
     setFiltreType('festival');
@@ -855,6 +933,7 @@ export function LieuxPage() {
     else setFiltreType(type ?? 'tout');
   });
 
+  //ms comment : Next events of a place
   const obtenirSoireesDuLieu = (lieu: LieuOuFestival): Soiree[] => {
     const slug = lieu.villeSlug ?? '';
     const deLaVille = slug ? soireesParVille[slug] : undefined;
@@ -862,6 +941,7 @@ export function LieuxPage() {
     return soireesPourLieu(lieu, deLaVille);
   };
 
+  //ms comment : Draws the next events of a place
   const rendreProchainesSoirees = (lieu: LieuOuFestival, compact = false) => {
     const slug = lieu.villeSlug ?? '';
     const config = slug ? ZONES_RA_PAR_VILLE[slug] : undefined;

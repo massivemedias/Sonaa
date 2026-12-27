@@ -19,7 +19,9 @@ import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import '../atlas/credits.css';
 import './tracks.css';
 
+//ms comment : The page of the tracks to buy
 export function TracksPage() {
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${t.laBoutique} · SONAA`;
   }, []);

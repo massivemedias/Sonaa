@@ -9,11 +9,14 @@ import type { TextesAffiche } from './dessin.ts';
 
 /** Les formats essayes dans l'ordre : le MP4, qu'Instagram accepte tel
     quel, puis le WebM la ou le MP4 n'existe pas. */
+//ms comment : Video formats, the best first
 export const TYPES = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
 
 /* La tonalite s'ecrit avec les vrais signes : Eb devient E♭, F#m devient F♯m. */
+//ms comment : Writes a key with the real musical signs
 const tonaliteLisible = (x: string): string => x.replace(/^([A-G])b/, '$1♭').replace('#', '♯');
 
+//ms comment : Texts of a poster
 export function textesDe(motif: Motif, titre: string, famille: string): TextesAffiche {
   const l = langue === 'fr' ? 'fr' : 'en';
   return {
@@ -29,6 +32,7 @@ export function textesDe(motif: Motif, titre: string, famille: string): TextesAf
   };
 }
 
+//ms comment : Saves a file on the computer
 export function telecharger(blob: Blob, nom: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

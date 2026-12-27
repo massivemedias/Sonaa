@@ -51,6 +51,7 @@ describe('Espaces a louer pour des soirees (28 novembre 2026)', () => {
 
 describe('Espaces a louer et clubs', () => {
   it('ne propose aucun espace deja classe comme club dans sa ville', () => {
+    //ms comment : Text without accents nor capital letters
     const norm = (s: string): string =>
       s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     for (const e of ESPACES_A_LOUER) {

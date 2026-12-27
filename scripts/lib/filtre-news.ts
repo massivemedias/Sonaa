@@ -37,10 +37,13 @@
  * ET « Synths ». */
 
 /** Les sources qui couvrent toute la musique, et pas seulement la notre. */
+//ms comment : Sources that cover every kind of music
 export const GENERALISTES: ReadonlySet<string> = new Set(['musicradar', 'gearnews', 'musictech']);
 /** Electroniques, mais pas seulement : il leur faut un mot de chez nous. */
+//ms comment : Sources that are mostly electronic, but not only
 export const MELANGEES: ReadonlySet<string> = new Set(['tsugi']);
 
+//ms comment : Words of other kinds of music
 const HORS_SUJET = [
   'guitar\\w*',
   'guitare\\w*',
@@ -85,10 +88,13 @@ const HORS_SUJET = [
   'multi-room',
 ];
 /* Faibles : la scene electronique a aussi ses groupes et ses voix. */
+//ms comment : Weaker words of other kinds of music
 const PEUT_ETRE_HORS_SUJET = ['bands?', 'singers?', 'songwriters?', 'vocalists?'];
 /* Des noms qui contiennent un mot fort et n'ont rien a voir avec lui. */
+//ms comment : Names that contain one of those words by accident
 const PROTEGES = /daft punk/giu;
 
+//ms comment : Words of electronic music
 const ELECTRONIQUE = [
   'synth\\w*',
   'synthé\\w*',
@@ -168,20 +174,29 @@ const ELECTRONIQUE = [
 
 /** Un des mots, entier : « band » ne se trouve ni dans « Bandcamp » ni dans
     « multiband », « rap » ni dans « trap ». */
+//ms comment : Builds a search for whole words
 function motEntier(mots: readonly string[]): RegExp {
   return new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${mots.join('|')})(?=$|[^\\p{L}\\p{N}])`, 'iu');
 }
+//ms comment : Finds a strong word against
 const FORT = motEntier(HORS_SUJET);
+//ms comment : Finds a weak word against
 const FAIBLE = motEntier(PEUT_ETRE_HORS_SUJET);
+//ms comment : Finds a word in favour
 const SAUVE = motEntier(ELECTRONIQUE);
 
+//ms comment : The article to judge
 export interface AJuger {
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Tags
   readonly etiquettes?: readonly string[] | undefined;
 }
 
 /** Vrai quand l'article a sa place dans les news de SONAA. */
+//ms comment : Whether the article belongs on the site
 export function pertinent(a: AJuger): boolean {
   const titre = a.titre.replace(PROTEGES, ' ');
   const tout = [titre, ...(a.etiquettes ?? [])].join(' · ');

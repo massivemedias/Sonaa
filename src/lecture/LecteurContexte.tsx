@@ -21,26 +21,38 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import type { Track } from '../atlas/structures.ts';
 import { useLecteur } from './useLecteur.ts';
 
+//ms comment : What the player gives
 type Crochet = ReturnType<typeof useLecteur>;
 
+//ms comment : The player shared by the whole site
 export interface LecteurPartage extends Crochet {
   /** La liste passee au dernier `jouer`, et le morceau que l'index designe. */
+  //ms comment : List that plays
   readonly liste: readonly Track[];
+  //ms comment : Track that plays
   readonly pisteCourante: Track | null;
   /** A appeler en entrant sur une page de genre : construit l'iframe une fois. */
+  //ms comment : Prepares the player before the first click
   readonly demanderPrechargement: () => void;
   /** Met en pause et retire la barre du bas. */
+  //ms comment : Stops the sound
   readonly arreter: () => void;
 }
 
+//ms comment : Carries the player down to the pages
 const Contexte = createContext<LecteurPartage | null>(null);
 
+//ms comment : Gives the player to the whole site
 export function LecteurProvider({ children }: { children: ReactNode }) {
+  //ms comment : True when the player must be prepared
   const [precharger, setPrecharger] = useState(false);
+  //ms comment : List that plays
   const [liste, setListe] = useState<readonly Track[]>([]);
+  //ms comment : True when the player was closed
   const [retire, setRetire] = useState(false);
   const crochet = useLecteur({ precharger });
 
+  //ms comment : Plays a list from a track
   const jouer = useCallback<Crochet['jouer']>(
     (tracks, index, listeId) => {
       setListe(tracks);
@@ -50,13 +62,16 @@ export function LecteurProvider({ children }: { children: ReactNode }) {
     [crochet.jouer]
   );
 
+  //ms comment : Prepares the player
   const demanderPrechargement = useCallback(() => setPrecharger(true), []);
 
+  //ms comment : Closes the player
   const arreter = useCallback(() => {
     if (crochet.lecture.etat === 'joue' || crochet.lecture.etat === 'chargement') crochet.basculer();
     setRetire(true);
   }, [crochet.lecture.etat, crochet.basculer]);
 
+  //ms comment : What the pages receive
   const valeur = useMemo<LecteurPartage>(
     () => ({
       ...crochet,
@@ -72,6 +87,7 @@ export function LecteurProvider({ children }: { children: ReactNode }) {
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;
 }
 
+//ms comment : Gives the player to a page
 export function useLecteurPartage(): LecteurPartage {
   const v = useContext(Contexte);
   if (!v) throw new Error('useLecteurPartage hors de LecteurProvider');

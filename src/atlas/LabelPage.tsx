@@ -41,13 +41,16 @@ import type { VueDemos } from './DemosPage.tsx';
 import './credits.css';
 import './label.css';
 
+//ms comment : Every label, in short
 const ENTREES = INDEX as readonly EntreeLabel[];
 
 /* LES DEMOS VIVENT SOUS #/labels (ADR-134) et ne se chargent qu'a la
    demande : le formulaire, le radar et le choix des styles n'ont rien a
    faire dans l'annuaire que la plupart des gens ouvrent pour lire. */
+//ms comment : The demos, loaded only when opened
 const DemosPage = lazy(() => import('./DemosPage.tsx').then((m) => ({ default: m.DemosPage })));
 
+//ms comment : Tab of the demos asked by the address, or null
 function vueDemos(hash: string): VueDemos | null {
   if (/^#\/labels\/radar(?:[/?#]|$)/.test(hash)) return 'radar';
   if (/^#\/labels\/demos\/miennes(?:[/?#]|$)/.test(hash)) return 'miennes';
@@ -57,23 +60,31 @@ function vueDemos(hash: string): VueDemos | null {
 
 /* LES LABELS QUI ECOUTENT LEURS DEMOS ICI, lus une fois par visite : la
    fiche d'un label le dit, et propose de lui en envoyer une. */
+//ms comment : Labels that accept demos, read once a visit
 let ouvertsEnCours: Promise<ReadonlySet<string>> | null = null;
+//ms comment : Gives the labels that accept demos
 const slugsOuverts = (): Promise<ReadonlySet<string>> =>
   (ouvertsEnCours ??= labelsOuverts().then((l) => new Set(l.map((x) => x.label_slug))));
+//ms comment : Labels that have a card
 const SLUGS_ENTREES = new Set(ENTREES.map((e) => e.s));
 /* Les dernieres sorties des labels connus, voir scripts/lib/actu-labels.ts
    (sortiesALaUne) ; les memes que sur l'accueil, filtrees aux labels electroniques. */
+//ms comment : Latest releases shown at the top
 const UNE = (SORTIES_UNE as { sorties: readonly { titre: string; artiste: string; image: string | null; url: string; label: string; slug: string }[] }).sorties.filter(
   (s) => SLUGS_ENTREES.has(s.slug)
 );
+//ms comment : Writes a day
 const FORMAT_JOUR = new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' });
+//ms comment : Number of cards added at a time
 const PAQUET_GALERIE = 60;
 
 /* LA FICHE D'UN LABEL, SEULE. Le pre-rendu ecrit /labels/<slug>/fiche.json
    a cote de chaque page : plus de mille fiches pesent plusieurs mega-octets,
    et une page n'en montre qu'une. Le fichier entier ne se charge qu'en
    developpement, ou le pre-rendu n'a pas tourne. */
+//ms comment : Every full card, read once when needed
 let toutes: Promise<readonly FicheLabel[]> | null = null;
+//ms comment : Reads every full card
 const chargerToutes = (): Promise<readonly FicheLabel[]> => {
   /* En developpement, l'actualite est fondue ici, comme le fait le
      pre-rendu pour la construction. */
@@ -87,6 +98,7 @@ const chargerToutes = (): Promise<readonly FicheLabel[]> => {
   });
   return toutes;
 };
+//ms comment : Reads the card of one label
 async function chargerFiche(slugVoulu: string): Promise<FicheLabel | null> {
   try {
     const r = await fetch(`/labels/${encodeURIComponent(slugVoulu)}/fiche.json`);
@@ -101,23 +113,35 @@ async function chargerFiche(slugVoulu: string): Promise<FicheLabel | null> {
   return null;
 }
 
+//ms comment : A track of the corpus released on the label
 interface PisteDuLabel {
+  //ms comment : The track
   readonly track: Track;
+  //ms comment : Style (identifier or full entry)
   readonly genre: string;
+  //ms comment : Family of the style
   readonly famille: string;
+  //ms comment : Path of the page or file
   readonly chemin: string;
+  //ms comment : Colour, as a hue angle
   readonly hue: number;
   /** Tous les styles qui revendiquent ce morceau, par identifiant. */
+  //ms comment : Music styles
   readonly styles: string[];
 }
 
+//ms comment : A style of the corpus and its place
 interface StyleDeLatlas {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Path of the page or file
   readonly chemin: string;
 }
 
 /** Un style de l'atlas par son identifiant, celui que porte ?style= . */
+//ms comment : Finds a style by its identifier
 function styleParId(id: string): StyleDeLatlas | null {
   for (let fi = 0; fi < FAMILIES.length; fi += 1) {
     const f = FAMILIES[fi];
@@ -130,6 +154,7 @@ function styleParId(id: string): StyleDeLatlas | null {
 /** Les morceaux de l'atlas sortis sur ce label, un par enregistrement : une
     charniere revendiquee par deux genres n'apparait qu'une fois, sous le
     premier, mais se retrouve en ouvrant l'un ou l'autre. */
+//ms comment : Tracks of the corpus released on the label
 function pistesDuLabel(cles: readonly string[]): readonly PisteDuLabel[] {
   const voulues = new Set(cles);
   const vues = new Map<string, PisteDuLabel>();
@@ -150,6 +175,7 @@ function pistesDuLabel(cles: readonly string[]): readonly PisteDuLabel[] {
   return [...vues.values()].sort((a, b) => (a.track.release?.year ?? a.track.year ?? 9999) - (b.track.release?.year ?? b.track.year ?? 9999));
 }
 
+//ms comment : Picture of a track
 function Pochette({ p }: { p: PisteDuLabel }) {
   if (p.track.cover) return <img className="lb-pochette" src={p.track.cover} alt="" loading="lazy" />;
   return (
@@ -159,8 +185,10 @@ function Pochette({ p }: { p: PisteDuLabel }) {
   );
 }
 
+//ms comment : The page of one label
 function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
   const { lecture, jouer, basculer } = useLecteurPartage();
+  //ms comment : Its tracks in the corpus
   const pistes = useMemo(() => pistesDuLabel(fiche.cles), [fiche]);
 
   /* LE STYLE OUVERT. Mika, le 1er octobre 2026 : « quand on clique sur les
@@ -168,8 +196,11 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
      Arrive de la fiche de l'IDM, Warp montre ses morceaux d'IDM, et un
      bouton rend les autres. Les pastilles de styles font la meme chose sur
      place. L'adresse suit (?style=), pour qu'on puisse la partager. */
+  //ms comment : Style opened
   const [ouvert, setOuvert] = useState<string | null>(style);
+  //ms comment : Follows the style of the address
   useEffect(() => setOuvert(style), [style, fiche.slug]);
+  //ms comment : Opens a style and writes it in the address
   const ouvrir = (id: string | null): void => {
     setOuvert(id);
     window.history.replaceState(null, '', `#/labels/${fiche.slug}${id ? `?style=${id}` : ''}`);
@@ -177,6 +208,7 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
 
   /* SES STYLES : les genres de ses morceaux dans l'atlas, du plus present au
      moins present. Le style ouvert y est toujours. */
+  //ms comment : Its styles, the most frequent first
   const styles = useMemo(() => {
     const n = new Map<string, { style: StyleDeLatlas; n: number }>();
     for (const p of pistes) {
@@ -197,16 +229,21 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
   }, [pistes, ouvert]);
 
   const styleOuvert = ouvert ? styleParId(ouvert) : null;
+  //ms comment : Its tracks in the open style
   const dansLeStyle = useMemo(() => (ouvert ? pistes.filter((p) => p.styles.includes(ouvert)) : []), [pistes, ouvert]);
   const visibles = styleOuvert && dansLeStyle.length > 0 ? dansLeStyle : pistes;
+  //ms comment : Tracks shown, for the player
   const morceaux = useMemo(() => visibles.map((p) => p.track), [visibles]);
   const listeId = `label:${fiche.slug}:${styleOuvert && dansLeStyle.length > 0 ? styleOuvert.id : ''}`;
 
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${fiche.nom} · SONAA`;
   }, [fiche.nom]);
 
+  //ms comment : True when the label accepts demos here
   const [ecoute, setEcoute] = useState(false);
+  //ms comment : Asks whether it accepts demos
   useEffect(() => {
     let vivant = true;
     void slugsOuverts().then((s) => vivant && setEcoute(s.has(fiche.slug)));
@@ -452,15 +489,24 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
    disque le plus possede), en cartes a logo ; un champ pour chercher, un
    tri A a Z, un filtre par pays. En tete, les huit incontournables en
    grand. */
+//ms comment : Every label, with a search
 function Galerie() {
+  //ms comment : Country asked by the address
   const lirePaysInitial = (): string => decodeURIComponent(/[?&]pays=([^&#]+)/.exec(window.location.hash)?.[1] ?? '');
+  //ms comment : Label asked on the map by the address
   const lireCarteInitiale = (): string | null => /[?&]carte=([^&#]+)/.exec(window.location.hash)?.[1] ?? null;
+  //ms comment : Words typed in the search
   const [terme, setTerme] = useState('');
+  //ms comment : Best known first, or by letter
   const [tri, setTri] = useState<'connus' | 'alpha'>('connus');
+  //ms comment : Country chosen
   const [pays, setPays] = useState(lirePaysInitial);
+  //ms comment : Label to show on the map
   const [slugCible, setSlugCible] = useState<string | null>(lireCarteInitiale);
+  //ms comment : Sets the title and follows the address
   useEffect(() => {
     document.title = `${t.lesLabels} · SONAA`;
+    //ms comment : Follows the address
     const suivre = (): void => {
       setSlugCible(lireCarteInitiale());
     };
@@ -468,14 +514,17 @@ function Galerie() {
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
 
+  //ms comment : Labels from Quebec
   const quebecLabels = useMemo(() => ENTREES.filter((e) => e.q === 1).sort(ordreDeNotoriete), []);
 
+  //ms comment : Countries, with their number of labels
   const lesPays = useMemo(() => {
     const n = new Map<string, number>();
     for (const e of ENTREES) if (e.p) n.set(e.p, (n.get(e.p) ?? 0) + 1);
     return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
   }, []);
 
+  //ms comment : Labels left after the search
   const liste = useMemo(() => {
     const q = cleDeLabel(terme);
     return ENTREES.filter((e) => {
@@ -498,9 +547,13 @@ function Galerie() {
      d'un coup faisaient une page de 174 000 px, lourde a construire sur un
      telephone pour un ecran qui en montre six. Soixante d'abord, puis
      soixante de plus chaque fois que le bas approche. */
+  //ms comment : Number of cards shown
   const [combien, setCombien] = useState(PAQUET_GALERIE);
+  //ms comment : Starts again from the top after a search
   useEffect(() => setCombien(PAQUET_GALERIE), [terme, tri, pays]);
+  //ms comment : Bottom of the list
   const bas = useRef<HTMLDivElement | null>(null);
+  //ms comment : Adds cards when the bottom comes into sight
   useEffect(() => {
     const el = bas.current;
     if (!el || combien >= reste.length) return;
@@ -511,6 +564,7 @@ function Galerie() {
     return () => o.disconnect();
   }, [combien, reste.length]);
 
+  //ms comment : The card of a label
   const carte = (e: EntreeLabel, grande: boolean) => {
     const lieu = lieuMaisonMere(e.v, e.p, e.q === 1, langue);
     return (
@@ -620,15 +674,24 @@ function Galerie() {
   );
 }
 
+//ms comment : The labels: one of them, or all
 export function LabelPage() {
+  //ms comment : Label asked by the address
   const lireSlug = (): string | null => /^#\/labels\/([^/?#]+)/.exec(window.location.hash)?.[1] ?? null;
+  //ms comment : Style asked by the address
   const lireStyle = (): string | null => /[?&]style=([^&#]+)/.exec(window.location.hash)?.[1] ?? null;
+  //ms comment : Label shown
   const [slugCourant, setSlugCourant] = useState<string | null>(lireSlug);
+  //ms comment : Style shown
   const [styleCourant, setStyleCourant] = useState<string | null>(lireStyle);
+  //ms comment : Card of the label, null when there is none
   const [fiche, setFiche] = useState<FicheLabel | null | 'chargement'>('chargement');
+  //ms comment : Tab of the demos, null when not shown
   const [vue, setVue] = useState<VueDemos | null>(() => vueDemos(window.location.hash));
 
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const suivre = (): void => {
       setSlugCourant(lireSlug());
       setStyleCourant(lireStyle());
@@ -638,6 +701,7 @@ export function LabelPage() {
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
 
+  //ms comment : Reads the card of the label
   useEffect(() => {
     let vivant = true;
     if (!slugCourant || vueDemos(window.location.hash)) {

@@ -32,22 +32,34 @@ import { annoncerLecture, quandLAutreDemarre } from '../lib/lecture-set.ts';
 import type { Track } from '../atlas/structures.ts';
 import { t } from '../langue/langue.ts';
 
+//ms comment : The YouTube player
 type YTPlayer = {
+  //ms comment : Loads a video and plays it
   loadVideoById: (id: string) => void;
+  //ms comment : Plays
   playVideo: () => void;
+  //ms comment : Stops for a moment
   pauseVideo: () => void;
+  //ms comment : Goes to a second
   seekTo: (s: number, allow: boolean) => void;
+  //ms comment : Sets the volume
   setVolume: (v: number) => void;
+  //ms comment : Second that is heard
   getCurrentTime: () => number;
+  //ms comment : Length of the video
   getDuration: () => number;
+  //ms comment : State of the player, as a number
   getPlayerState: () => number;
+  //ms comment : Removes the player
   destroy: () => void;
 };
 
 /* LA MEME FORME QUE DANS PlayerLayer, exactement : deux `declare global` qui
    decrivent `window.YT` differemment ne compilent pas ensemble. On ne
    redeclare donc rien ici, on lit `window` a travers une vue typee. */
+//ms comment : What the YouTube script gives
 interface YTNamespace {
+  //ms comment : Makes a player
   Player: new (
     element: HTMLElement,
     options: {
@@ -65,11 +77,15 @@ interface YTNamespace {
   ) => YTPlayer;
 }
 
+//ms comment : What the script adds to the window
 interface FenetreYT {
+  //ms comment : The script, once it is loaded
   YT?: YTNamespace;
+  //ms comment : Called when the script is ready
   onYouTubeIframeAPIReady?: () => void;
 }
 
+//ms comment : The window, with what the script adds
 const fenetre = (): FenetreYT => window as unknown as FenetreYT;
 
 /* LA PROMESSE N'EST PAS MISE EN CACHE QUAND ELLE ECHOUE. L'ancien gardait une
@@ -77,8 +93,10 @@ const fenetre = (): FenetreYT => window as unknown as FenetreYT;
    lecteur restait mort jusqu'au rechargement de la page, meme apres l'avoir
    desactive. Ici un echec efface le cache, donc une nouvelle tentative est
    possible. */
+//ms comment : The loading of the script, done once
 let apiPromise: Promise<YTNamespace> | null = null;
 
+//ms comment : Loads the script
 const chargerApi = (): Promise<YTNamespace> => {
   if (apiPromise) return apiPromise;
   apiPromise = new Promise<YTNamespace>((resolve, reject) => {
@@ -116,6 +134,7 @@ const chargerApi = (): Promise<YTNamespace> => {
   return apiPromise;
 };
 
+//ms comment : What the player is doing
 export type EtatLecture =
   /** Rien n'a ete demande. */
   | 'inactif'
@@ -127,18 +146,26 @@ export type EtatLecture =
   | 'bloque'
   | 'erreur';
 
+//ms comment : Result of one reading
 export interface Lecture {
+  //ms comment : What it is doing
   readonly etat: EtatLecture;
   /** Index dans la liste passee a `jouer`, ou -1. */
+  //ms comment : Track that plays, -1 for none
   readonly index: number;
   /** Identifiant de la liste en cours, pour distinguer deux genres. */
+  //ms comment : Identifier of the playlist
   readonly listeId: string | null;
+  //ms comment : Second that is heard
   readonly position: number;
+  //ms comment : Duration
   readonly duree: number;
   /** Ce qui ne va pas, en clair, ou null. Toujours affichable. */
+  //ms comment : Message shown or sent
   readonly message: string | null;
 }
 
+//ms comment : State at the start
 const VIDE: Lecture = {
   etat: 'inactif',
   index: -1,
@@ -148,23 +175,31 @@ const VIDE: Lecture = {
   message: null
 };
 
+//ms comment : Choices of the player
 interface Options {
   /* Construire le lecteur AVANT le premier appui. La page d'un genre le met a
      vrai en s'ouvrant : le temps que l'oeil descende la liste, l'iframe est
      prete, et le playVideo() du premier appui part bien du geste. */
+  //ms comment : True to prepare the player before the first click
   readonly precharger: boolean;
 }
 
+//ms comment : The player of the site
 export function useLecteur({ precharger }: Options) {
+  //ms comment : What it is doing
   const [lecture, setLecture] = useState<Lecture>(VIDE);
 
+  //ms comment : The YouTube player
   const playerRef = useRef<YTPlayer | null>(null);
+  //ms comment : True once it can receive orders
   const pretRef = useRef(false);
+  //ms comment : The element where it lives
   const monteRef = useRef<HTMLDivElement | null>(null);
 
   /* CE QU'ON A DEMANDE, hors de React : les rappels de YouTube arrivent en
      dehors du cycle de rendu et doivent lire la demande courante, pas celle
      capturee au montage. */
+  //ms comment : What was asked last
   const demandeRef = useRef<{
     listeId: string;
     index: number;
@@ -174,10 +209,14 @@ export function useLecteur({ precharger }: Options) {
     duGeste: boolean;
   } | null>(null);
 
+  //ms comment : Clock that notices a video that never starts
   const chienDeGarde = useRef<number | null>(null);
+  //ms comment : Clock before the next track
   const suiteMinuteur = useRef<number | null>(null);
+  //ms comment : Number of videos in a row that failed
   const erreursDeSuite = useRef(0);
 
+  //ms comment : Stops both clocks
   const annulerMinuteurs = useCallback(() => {
     if (chienDeGarde.current !== null) window.clearTimeout(chienDeGarde.current);
     if (suiteMinuteur.current !== null) window.clearTimeout(suiteMinuteur.current);
@@ -187,6 +226,7 @@ export function useLecteur({ precharger }: Options) {
 
   /* --- Construction du lecteur ------------------------------------------- */
 
+  //ms comment : Makes the player
   useEffect(() => {
     if (!precharger) return;
     let annule = false;
@@ -272,6 +312,7 @@ export function useLecteur({ precharger }: Options) {
 
   /* --- Evenements de YouTube --------------------------------------------- */
 
+  //ms comment : Reads the state given by YouTube
   const auChangementDEtat = useCallback((code: number) => {
     /* LES CINQ ETATS SONT TRAITES, pas seulement trois. L'ancien ignorait -1,
        3 et 5, et c'est precisement dans ces trois-la que se cache une lecture
@@ -301,6 +342,7 @@ export function useLecteur({ precharger }: Options) {
        tout de suite, le chien de garde tranchera. */
   }, []);
 
+  //ms comment : Reads an error and goes to the next track
   const surErreur = useCallback((code: number) => {
     const raison =
       code === 100
@@ -337,6 +379,7 @@ export function useLecteur({ precharger }: Options) {
 
   /* --- Chargement d'une piste -------------------------------------------- */
 
+  //ms comment : Loads a track
   const chargerPiste = useCallback(
     (tracks: readonly Track[], index: number, listeId: string, duGeste: boolean) => {
       const piste = tracks[index];
@@ -409,6 +452,7 @@ export function useLecteur({ precharger }: Options) {
   /* --- L'interface publique ---------------------------------------------- */
 
   /** Lance une piste. A appeler DANS le gestionnaire d'appui, pas apres. */
+  //ms comment : Plays a track; to call inside the click
   const jouer = useCallback(
     (tracks: readonly Track[], index: number, listeId: string) => {
       if (tracks.length === 0) return;
@@ -446,6 +490,7 @@ export function useLecteur({ precharger }: Options) {
   );
 
   /** Bascule lecture/pause sur la piste en cours. Toujours dans un geste. */
+  //ms comment : Switches it on or off
   const basculer = useCallback(() => {
     const p = playerRef.current;
     const d = demandeRef.current;
@@ -474,6 +519,7 @@ export function useLecteur({ precharger }: Options) {
     }, 2600);
   }, [annulerMinuteurs]);
 
+  //ms comment : Goes to another track of the list
   const deplacer = useCallback((n: number) => {
     const d = demandeRef.current;
     if (!d || d.tracks.length === 0) return;
@@ -483,12 +529,14 @@ export function useLecteur({ precharger }: Options) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chargerPiste]);
 
+  //ms comment : Goes to the next track
   const suivant = useCallback(() => {
     const d = demandeRef.current;
     if (!d || d.tracks.length === 0) return;
     chargerPiste(d.tracks, (d.index + 1) % d.tracks.length, d.listeId, false);
   }, [chargerPiste]);
 
+  //ms comment : Goes to a second of the track
   const chercher = useCallback((secondes: number) => {
     const p = playerRef.current;
     if (!p || !pretRef.current) return;
@@ -522,8 +570,10 @@ export function useLecteur({ precharger }: Options) {
 
      LA POSITION, elle, ne se rafraichit qu'en lecture : la relire en pause
      ferait sauter la poignee sous le doigt pendant qu'on la tire. */
+  //ms comment : Follows the time and the length
   useEffect(() => {
     if (lecture.listeId === null) return;
+    //ms comment : Reads the time and the length
     const relever = (): void => {
       const p = playerRef.current;
       if (!p || !pretRef.current) return;
@@ -544,6 +594,7 @@ export function useLecteur({ precharger }: Options) {
   /* L'etat courant, lisible par les rappels du systeme sans les recreer a
      chaque seconde : les reattacher a chaque changement de position ferait
      huit ecritures par seconde dans la session multimedia. */
+  //ms comment : The current state, for the keys of the computer
   const lectureRef = useRef(lecture);
   lectureRef.current = lecture;
 
@@ -569,8 +620,10 @@ export function useLecteur({ precharger }: Options) {
      IL NE DEMARRE QU'AVEC LA LECTURE et s'arrete avec elle. Le laisser tourner
      en permanence ferait apparaitre SONAA dans le centre de controle du Mac
      alors que rien ne joue, ce qui est pire que le defaut qu'on repare. */
+  //ms comment : A silent sound, needed for the keys of the keyboard
   const silence = useRef<HTMLAudioElement | null>(null);
 
+  //ms comment : Plays or stops that silent sound
   useEffect(() => {
     if (lecture.listeId === null) {
       silence.current?.pause();
@@ -581,6 +634,7 @@ export function useLecteur({ precharger }: Options) {
       const octets = 8000;
       const buf = new Uint8Array(44 + octets);
       const vue = new DataView(buf.buffer);
+      //ms comment : Writes letters in the sound file
       const txt = (o: number, t: string): void => {
         for (let i = 0; i < t.length; i += 1) vue.setUint8(o + i, t.charCodeAt(i));
       };
@@ -644,12 +698,15 @@ export function useLecteur({ precharger }: Options) {
      auChangementDEtat. Les deux lecteurs vivent maintenant en meme temps sur
      toutes les pages, et cette regle est la seule chose qui empeche deux
      sons a la fois. */
+  //ms comment : Stops when another player starts
   useEffect(() => quandLAutreDemarre('youtube', () => playerRef.current?.pauseVideo()), []);
 
+  //ms comment : Links the keys of the keyboard to the player
   useEffect(() => {
     const ms = navigator.mediaSession;
     if (!ms) return;
 
+    //ms comment : Links one key
     const poser = (
       action: MediaSessionAction,
       h: MediaSessionActionHandler | null
@@ -691,6 +748,7 @@ export function useLecteur({ precharger }: Options) {
     };
   }, [basculer, deplacer, chercher]);
 
+  //ms comment : Tells the computer whether something plays
   useEffect(() => {
     const ms = navigator.mediaSession;
     if (!ms) return;

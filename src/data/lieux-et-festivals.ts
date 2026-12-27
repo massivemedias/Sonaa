@@ -16,50 +16,82 @@
  * Les festivals actifs sont classes par pays, avec une capacite d'au moins 1 000
  * personnes (ainsi que Be Tulum et Nomade Tulum au Mexique demandes par Mika). */
 
+//ms comment : A city that has clubs
 export interface VilleClub {
+  //ms comment : Short name used in the web address
   readonly slug: string;
+  //ms comment : Name
   readonly nom: { readonly fr: string; readonly en: string };
+  //ms comment : Country code of two letters
   readonly paysCode: string;
+  //ms comment : Latitude
   readonly latitude: number;
+  //ms comment : Longitude
   readonly longitude: number;
+  //ms comment : True when it is also in the calendar
   readonly aCalendrier?: boolean;
 }
 
+//ms comment : A country
 export interface PaysLieu {
+  //ms comment : Code
   readonly code: string;
+  //ms comment : Name
   readonly nom: { readonly fr: string; readonly en: string };
+  //ms comment : Latitude
   readonly latitude: number;
+  //ms comment : Longitude
   readonly longitude: number;
 }
 
+//ms comment : A club, a hall or a festival
 export interface LieuOuFestival {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Kind of item
   readonly type: 'club' | 'festival';
   /** Salle de spectacle ou lieu en location (secondaire, sans styles attribues). */
+  //ms comment : True for a concert hall or a space for rent
   readonly estSalle?: boolean;
   /** Festival ou lieu qui n'est plus actif : conserve en archive, masque du site et de la carte. */
+  //ms comment : True when it has closed: kept, but not shown
   readonly inactif?: boolean;
   /** Salle trouvee sur les cartes (OpenStreetMap, Google Places), fiche legere :
       public/lieux-decouverts.json, src/lib/lieux-decouverts.ts. */
+  //ms comment : True when it was found on a public map
   readonly decouvert?: boolean;
+  //ms comment : Country code of two letters
   readonly paysCode: string;
   /** Slug parmi les 20 villes de SONAA quand le lieu s'y trouve. */
+  //ms comment : Short name of the city
   readonly villeSlug?: string;
+  //ms comment : City
   readonly ville: { readonly fr: string; readonly en: string };
+  //ms comment : Latitude
   readonly latitude: number;
+  //ms comment : Longitude
   readonly longitude: number;
+  //ms comment : Number of people the place can hold
   readonly capacite: number;
+  //ms comment : Year
   readonly annee?: number;
+  //ms comment : Month of the festival, in both languages
   readonly mois?: { readonly fr: string; readonly en: string };
   /** Prochaine edition annoncee (jours ISO AAAA-MM-JJ), avec la page qui l'annonce.
       Masquee d'elle-meme une fois la date de fin passee. */
+  //ms comment : Next dates announced, with their source
   readonly prochaineEdition?: { readonly debut: string; readonly fin: string; readonly source: string };
+  //ms comment : Music styles
   readonly styles: readonly string[];
+  //ms comment : Website
   readonly site: string;
+  //ms comment : Description text
   readonly description: { readonly fr: string; readonly en: string };
 }
 
+//ms comment : Every country
 export const TOUS_PAYS_LIEUX: readonly PaysLieu[] = [
   {
     "code": "CA",
@@ -832,6 +864,7 @@ export const TOUS_PAYS_LIEUX: readonly PaysLieu[] = [
    scenes, et les memes que le calendrier. Mika : « reduis beaucoup les villes,
    garde Montreal, Montpellier, Toulouse et beaucoup d'autres grandes villes,
    vingt en tout ; les plus petites, tu les flushes ». */
+//ms comment : Every city
 export const VILLES_CLUBS: readonly VilleClub[] = [
   {
     "slug": "montreal-ca",
@@ -1055,6 +1088,7 @@ export const VILLES_CLUBS: readonly VilleClub[] = [
   }
 ];
 
+//ms comment : Every place, closed ones included
 export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   {
     "id": "stereo-montreal",
@@ -35914,10 +35948,12 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   }
 ];
 
+//ms comment : The places shown
 export const LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = TOUS_LIEUX_ET_FESTIVALS.filter(
   (lieu) => !lieu.inactif
 );
 
+//ms comment : The countries that have a place shown
 export const PAYS_LIEUX: readonly PaysLieu[] = TOUS_PAYS_LIEUX.filter((pays) =>
   LIEUX_ET_FESTIVALS.some((lieu) => lieu.paysCode === pays.code)
 );

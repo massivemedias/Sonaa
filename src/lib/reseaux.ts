@@ -23,14 +23,20 @@ import {
   faYoutube,
 } from '@fortawesome/free-brands-svg-icons';
 
+//ms comment : A social network
 export interface Reseau {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Icon
   readonly icone: IconDefinition;
   /** L'adresse d'un identifiant, quand on n'a tape que lui. */
+  //ms comment : Makes the address from an account name
   readonly depuisIdentifiant: (h: string) => string;
 }
 
+//ms comment : Every network that can be shown
 export const RESEAUX: readonly Reseau[] = [
   { id: 'instagram', nom: 'Instagram', icone: faInstagram, depuisIdentifiant: (h) => `https://www.instagram.com/${h}` },
   { id: 'soundcloud', nom: 'SoundCloud', icone: faSoundcloud, depuisIdentifiant: (h) => `https://soundcloud.com/${h}` },
@@ -47,6 +53,7 @@ export const RESEAUX: readonly Reseau[] = [
 /* UNE ADRESSE SANS PROTOCOLE N'EST RECONNUE QUE SUR LE DOMAINE DU RESEAU.
    « soundcloud.com/x » est une adresse ; « dj.mike » sur Instagram est un
    identifiant, pas un site, meme s'il a un point. */
+//ms comment : Whether an address belongs to the network
 function estDuDomaine(reseau: Reseau, brut: string): boolean {
   const domaine = new URL(reseau.depuisIdentifiant('x')).hostname.split('.').slice(-2).join('.');
   const hote = (brut.toLowerCase().split('/')[0] ?? '').replace(/^www\./, '');
@@ -54,6 +61,7 @@ function estDuDomaine(reseau: Reseau, brut: string): boolean {
 }
 
 /** L'adresse a garder pour ce qu'on a tape, ou null si ce n'en est pas une. */
+//ms comment : Address to keep for what was typed, or null
 export function adresseDuReseau(reseau: Reseau, saisie: string): string | null {
   const brut = saisie.trim();
   if (!brut) return null;
@@ -71,6 +79,7 @@ export function adresseDuReseau(reseau: Reseau, saisie: string): string | null {
 
 /** Les liens d'un profil, dans l'ordre des reseaux, sans ceux qui sont vides
     ou qui ne sont pas des adresses web. */
+//ms comment : Links of a profile, in order
 export function liensAffiches(liens: Readonly<Record<string, string>> | null | undefined): { reseau: Reseau; url: string }[] {
   if (!liens) return [];
   return RESEAUX.flatMap((reseau) => {
@@ -81,6 +90,7 @@ export function liensAffiches(liens: Readonly<Record<string, string>> | null | u
 
 /** Ce qu'on montre d'une adresse a cote de son icone : sans protocole ni
     « www. », sans barre finale. */
+//ms comment : Address in a short form
 export function adresseCourte(url: string): string {
   return url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 }

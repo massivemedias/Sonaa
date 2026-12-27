@@ -18,30 +18,40 @@
 import FICHE from '../../data/instruments-sons.json';
 import type { Motif, Piste, Voix } from '../../lib/rythmes.ts';
 
+//ms comment : How a note ends
 export type Mode = 'tenu' | 'libre' | 'fige' | 'coup';
 
+//ms comment : A tuned instrument
 export interface Instrument {
+  //ms comment : How its notes end
   readonly mode: Mode;
   /** Les notes MIDI enregistrees : un fichier `<id>-<midi>.wav` chacune. */
+  //ms comment : Notes that were recorded
   readonly zones?: readonly number[];
   /** Le fondu de fin de note, en secondes. */
+  //ms comment : Time a note takes to fade, in seconds
   readonly relache?: number;
   /** Joue en double, desaccorde et ecarte en stereo. */
+  //ms comment : True to play it twice, wide in stereo
   readonly large?: boolean;
 }
 
+//ms comment : Every instrument
 export const INSTRUMENTS = FICHE as Record<string, Instrument>;
 
 /** Ce que joue une piste : une frappe (un fichier), ou un instrument accorde. */
+//ms comment : What a line plays: a hit or an instrument
 export type Son =
   | { readonly frappe: string }
   | { readonly instrument: string; readonly accent?: string };
 
+//ms comment : Name of a line, in both languages
 const etiquette = (p: Piste): string => `${p.fr} ${p.en}`.toUpperCase();
 
 /* ── Les basses ─────────────────────────────────────────────────────── */
 
 /** La basse de chaque style dont la basse est connue. */
+//ms comment : Bass of each style that has a known one
 const BASSE_DU_STYLE: Record<string, string> = {
   // disco
   disco: 'basse-electrique', postdisco: 'basse-electrique', discopunk: 'basse-electrique', boogie: 'basse-moog',
@@ -120,12 +130,14 @@ const BASSE_DU_STYLE: Record<string, string> = {
   vaporwave: 'basse-fm', digitalcumbia: 'basse-dub',
 };
 
+//ms comment : Bass of each family
 const BASSE_DE_FAMILLE: Record<string, string> = {
   disco: 'basse-electrique', house: 'basse-juno', techno: 'basse-101', minimal: 'basse-101', trance: 'basse-moog',
   psy: 'basse-roll', industrial: 'basse-101', roots: 'basse-electrique', breaks: 'basse-reese', bass: 'basse-warp',
   electro: 'basse-moog', hardcore: 'basse-saturee', ambient: 'basse-dub', downtempo: 'basse-dub',
 };
 
+//ms comment : Chooses a bass
 function basse(e: string, motif: Motif, famille: string): string {
   if (/WOBBLE/.test(e)) return 'basse-wobble';
   if (/GROWL|MARTEAU|HAMMER/.test(e)) return 'basse-growl';
@@ -140,6 +152,7 @@ function basse(e: string, motif: Motif, famille: string): string {
   return BASSE_DU_STYLE[motif.id] ?? BASSE_DE_FAMILLE[famille] ?? 'basse-juno';
 }
 
+//ms comment : Chooses a sub bass
 function sousBasse(e: string): string {
   /* La basse en mitraille du hi-tech : trois attaques par double croche (ADR-123). */
   if (/MITRAILLE|MACHINE ?GUN/.test(e)) return 'basse-hitech';
@@ -152,10 +165,14 @@ function sousBasse(e: string): string {
 
 /* ── Les accords ────────────────────────────────────────────────────── */
 
+//ms comment : Styles with real strings
 const CORDES_VRAIES = new Set(['disco', 'roots', 'ambient', 'downtempo']);
+//ms comment : Styles with the rave chord
 const STAB_RAVE = new Set(['belgiantechno', 'eurotechno', 'hardtechno', 'bangintechno', 'breakbeathardcore', 'darkcore', 'hardhouse']);
+//ms comment : Styles with the dub chord
 const STAB_DUB = new Set(['dubtechno', 'ambienttechno', 'minimaltechno', 'deeptech', 'ambientdub']);
 
+//ms comment : Chooses a short chord
 function stab(e: string, motif: Motif, famille: string): string {
   if (/DUB/.test(e) || STAB_DUB.has(motif.id)) return 'accord-dub';
   if (/CUIVRE|BRASS/.test(e)) return 'cuivres';
@@ -164,6 +181,7 @@ function stab(e: string, motif: Motif, famille: string): string {
   return 'stab';
 }
 
+//ms comment : Chooses a chord sound
 function accordDe(e: string, famille: string): string {
   if (/SUPERSAW/.test(e)) return 'supersaw';
   if (/CLAVINET/.test(e)) return 'clavinet';
@@ -178,6 +196,7 @@ function accordDe(e: string, famille: string): string {
   return famille === 'house' || famille === 'bass' ? 'stab' : 'juno';
 }
 
+//ms comment : Chooses a piano
 function piano(motif: Motif, famille: string): string {
   const inst = `${motif.instruments.fr} ${motif.instruments.en}`.toUpperCase();
   if (/M1|RAVE/.test(inst) || famille === 'hardcore') return 'piano-rave';
@@ -185,16 +204,19 @@ function piano(motif: Motif, famille: string): string {
   return 'piano';
 }
 
+//ms comment : Chooses an organ
 function orgue(e: string, famille: string): string {
   if (/M1/.test(e)) return 'orgue-m1';
   if (famille === 'house' || famille === 'bass') return 'orgue-m1';
   return 'orgue';
 }
 
+//ms comment : Pad of each family
 const NAPPE_DE_FAMILLE: Record<string, string> = {
   trance: 'nappe-air', psy: 'nappe-air', industrial: 'nappe-sombre', hardcore: 'nappe-sombre',
 };
 
+//ms comment : Chooses a pad
 function nappe(e: string, motif: Motif, famille: string): string {
   if (/ARCHET|BOW/.test(e)) return 'cordes';
   if (/BOURDON|DRONE/.test(e)) return 'bourdon';
@@ -209,6 +231,7 @@ function nappe(e: string, motif: Motif, famille: string): string {
 
 /* ── Les melodies ───────────────────────────────────────────────────── */
 
+//ms comment : Chooses a plucked sound
 function pluck(e: string, famille: string): string {
   if (/BLEEP/.test(e)) return 'bleep';
   if (/BOIS|WOOD/.test(e)) return 'balafon';
@@ -224,12 +247,14 @@ function pluck(e: string, famille: string): string {
   return famille === 'psy' ? 'modulaire' : 'pluck';
 }
 
+//ms comment : Chooses an arpeggio sound
 function arpege(e: string, famille: string): string {
   if (/CHIPTUNE/.test(e)) return 'chiptune';
   if (/SÉQUENCE|SEQUENCE/.test(e) || famille === 'disco' || famille === 'roots') return 'sequence';
   return 'arpege';
 }
 
+//ms comment : Chooses a lead
 function lead(e: string, motif: Motif, famille: string): string {
   if (/LASER|ZAP/.test(e)) return 'lead-zap';
   if (/LEAD FM|\bFM\b/.test(e)) return 'lead-fm';
@@ -244,6 +269,7 @@ function lead(e: string, motif: Motif, famille: string): string {
   return 'lead-moog';
 }
 
+//ms comment : Chooses a voice or a scratch
 function voix(e: string): Son {
   if (/SCRATCH/.test(e)) return { frappe: 'scratch' };
   if (/TALKBOX/.test(e)) return { instrument: 'talkbox' };
@@ -254,6 +280,7 @@ function voix(e: string): Son {
 /** Les styles psy dont la basse a ete mesuree sur des morceaux de
     reference (ADR-124) : chacun a la sienne, `basse-<style>`, calee sur son
     tempo, son registre et son nombre d'attaques par double croche. */
+//ms comment : Styles whose bass was measured on real tracks
 export const BASSES_MESUREES: ReadonlySet<string> = new Set([
   'goatrance', 'psychedelictrance', 'fullon', 'morningfullon', 'darkpsy', 'forestpsy', 'progpsy',
   'twilightpsy', 'zenonesque', 'psytech', 'neogoa', 'suomisaundi', 'psycore',
@@ -261,6 +288,7 @@ export const BASSES_MESUREES: ReadonlySet<string> = new Set([
 
 /** L'instrument accorde d'une piste melodique ou d'accords, ou null pour
     une voix de percussion (echantillons.ts s'en charge). */
+//ms comment : Instrument of a line, null when it is a drum
 export function sonAccorde(piste: Piste, motif: Motif, famille: string): Son | null {
   const e = etiquette(piste);
   const v: Voix = piste.voix;
@@ -307,6 +335,7 @@ export function sonAccorde(piste: Piste, motif: Motif, famille: string): Son | n
 
 /** La note enregistree la plus proche et la vitesse de lecture qui l'amene
     a la hauteur voulue. */
+//ms comment : Closest recorded note and the speed that tunes it
 export function zoneDe(id: string, midi: number): { nom: string; vitesse: number; ecart: number } | null {
   const zones = INSTRUMENTS[id]?.zones;
   if (!zones || zones.length === 0) return null;

@@ -47,36 +47,53 @@ import { dureeDuPas, etatAu, plan } from './rythme/arrangement.ts';
 import { TYPES, telecharger, textesDe } from './rythme/video.ts';
 import './rythme.css';
 
+//ms comment : City of the reel
 const VILLE = 'montreal-ca';
 
+//ms comment : Everything the reel can show
 interface Donnees {
+  //ms comment : City
   readonly ville: string;
+  //ms comment : First day
   readonly du: Date;
+  //ms comment : Last day
   readonly au: Date;
+  //ms comment : Parties
   readonly soirees: Soiree[];
+  //ms comment : What is put forward
   readonly vedettes: ReadonlySet<string>;
+  //ms comment : News
   readonly news: ArticleNews[];
+  //ms comment : Mixtapes
   readonly mixtapes: SetDJ[];
+  //ms comment : Labels
   readonly labels: LabelClasse[];
 }
 
 /* Les styles et les labels de leurs morceaux, pour trouver le style d'un
    label. Calcule une fois. */
+//ms comment : Styles with the labels of their tracks, to find the style of a label
 const GENRES = STRUCTURES.flatMap((s) => s.genres.map((g) => ({ id: g.id, labels: g.tracks.map((tr) => tr.release?.label) })));
+//ms comment : Name and family of each style
 const STYLE = new Map(STRUCTURES.flatMap((s, fi) => s.genres.map((g) => [g.id, { nom: g.label, famille: FAMILIES[fi]?.label ?? '', familleId: FAMILIES[fi]?.id ?? 'techno' }] as const)));
 
+//ms comment : Venue of an event
 const lieuDe = (s: Soiree): string => s.lieu ?? '';
+//ms comment : Prepares a way of writing dates
 const fmt = (o: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', o);
 
 /** « 7 novembre », et « 1er novembre » en francais. */
+//ms comment : Writes a day and its month
 const jourLong = (d: Date): string =>
   langue === 'fr' ? `${d.getDate() === 1 ? '1er' : d.getDate()} ${fmt({ month: 'long' }).format(d)}` : fmt({ month: 'long', day: 'numeric' }).format(d);
 
 /** L'heure au mur : celles de Resident Advisor arrivent sans fuseau, celles
     de la base avec ; on les ramene toutes a l'heure locale, sans fuseau. */
+//ms comment : Time on the clock of the venue
 const auMur = (iso: string): string => (/(Z|[+-]\d{2}:\d{2})$/.test(iso) ? sansFuseau(new Date(iso)) : iso);
 
 /** « VEN. 7 NOV. · 23 H », a l'heure de la salle. */
+//ms comment : Day and time of an event, as written on the reel
 function jourDe(s: Soiree): string {
   const iso = auMur(s.debut ?? s.date);
   const d = new Date(iso);
@@ -86,6 +103,7 @@ function jourDe(s: Soiree): string {
   return `${jour}${heure}`.toUpperCase();
 }
 
+//ms comment : Reads the events, the news, the mixes and the labels
 async function rassembler(): Promise<Donnees | null> {
   const maintenant = new Date();
   const villes = await toutesLesVilles();
@@ -120,6 +138,7 @@ async function rassembler(): Promise<Donnees | null> {
      le reel ne montre que ce qui commence pendant la fin de semaine. */
   const debut = sansFuseau(du);
   const fin = sansFuseau(au);
+  //ms comment : Whether an event is in the days of the reel
   const dansLaFenetre = (s: Soiree): boolean => {
     const m = auMur(s.debut ?? s.date);
     return m >= debut && m <= fin;
@@ -136,19 +155,32 @@ async function rassembler(): Promise<Donnees | null> {
   };
 }
 
+//ms comment : The weekly reel for the networks, in the admin
 export function ReelDuJeudi() {
+  //ms comment : What can be shown, null when the reading failed
   const [donnees, setDonnees] = useState<Donnees | null | 'chargement'>('chargement');
+  //ms comment : Events chosen
   const [soirees, setSoirees] = useState<ReadonlySet<string>>(new Set());
+  //ms comment : News chosen
   const [news, setNews] = useState<ReadonlySet<string>>(new Set());
+  //ms comment : Mixes chosen
   const [mixtapes, setMixtapes] = useState<ReadonlySet<string>>(new Set());
+  //ms comment : Label chosen
   const [label, setLabel] = useState<string | null>(null);
+  //ms comment : Style chosen for the music
   const [style, setStyle] = useState<string | null>(null);
+  //ms comment : The reel ready to draw
   const [contenu, setContenu] = useState<ContenuReel | null>(null);
+  //ms comment : True while the preview plays
   const [apercu, setApercu] = useState(false);
+  //ms comment : Where the video is: none, share made, or failed
   const [video, setVideo] = useState<'non' | number | 'echec'>('non');
+  //ms comment : The canvas we draw on
   const toile = useRef<HTMLCanvasElement | null>(null);
+  //ms comment : Stops the preview or the video
   const arret = useRef<(() => void) | null>(null);
 
+  //ms comment : Reads everything and chooses a first selection
   useEffect(() => {
     let vivant = true;
     void rassembler().then((d) => {
@@ -169,14 +201,18 @@ export function ReelDuJeudi() {
   }, []);
 
   const d = donnees === 'chargement' ? null : donnees;
+  //ms comment : The chosen label
   const entree = useMemo(() => d?.labels.find((x) => x.label.s === label)?.label ?? null, [d, label]);
+  //ms comment : Styles of that label
   const styles = useMemo(() => (entree ? stylesDuLabel(entree, GENRES, cleDeLabel) : []), [entree]);
 
   /* Le style suit le label, tant qu'on ne l'a pas change a la main. */
+  //ms comment : The style follows the label until it is changed by hand
   useEffect(() => setStyle(styles[0] ?? null), [styles]);
 
   /* LE CONTENU DU REEL : les images se chargent, le motif aussi, puis la
      premiere image s'affiche dans l'apercu. */
+  //ms comment : Prepares the reel when a choice changes
   useEffect(() => {
     if (!d) return;
     let vivant = true;
@@ -222,16 +258,19 @@ export function ReelDuJeudi() {
     };
   }, [d, soirees, news, mixtapes, entree, style]);
 
+  //ms comment : The scenes of the reel, in order
   const scenes = useMemo(() => (contenu ? scenesDu(contenu) : []), [contenu]);
   const duree = dureeDesScenes(scenes);
 
   /* L'image fixe de l'apercu : le milieu de l'ouverture. */
+  //ms comment : Draws the still image of the preview
   useEffect(() => {
     const ctx = toile.current?.getContext('2d');
     if (!ctx || !contenu || apercu || video !== 'non') return;
     dessinerReel(ctx, contenu, scenes, 1.2, 0, null);
   }, [contenu, scenes, apercu, video]);
 
+  //ms comment : Adds or removes something from a choice
   const basculer = (ensemble: ReadonlySet<string>, cle: string): Set<string> => {
     const n = new Set(ensemble);
     if (n.has(cle)) n.delete(cle);
@@ -240,6 +279,7 @@ export function ReelDuJeudi() {
   };
 
   /* L'APERCU EST MUET : l'horloge de la page remplace celle du son. */
+  //ms comment : Plays the preview, without sound
   const lancerApercu = (): void => {
     const ctx = toile.current?.getContext('2d');
     if (!ctx || !contenu) return;
@@ -247,6 +287,7 @@ export function ReelDuJeudi() {
     const pas = dureeDuPas(contenu.motif);
     const t0 = performance.now();
     let image = 0;
+    //ms comment : Draws the next image
     const tour = (): void => {
       const s = (performance.now() - t0) / 1000;
       if (s >= duree) {
@@ -265,6 +306,7 @@ export function ReelDuJeudi() {
     image = requestAnimationFrame(tour);
   };
 
+  //ms comment : Records the video with its sound
   const enregistrer = async (type: string): Promise<Blob> => {
     const c = toile.current;
     const ctx = c?.getContext('2d');
@@ -282,6 +324,7 @@ export function ReelDuJeudi() {
       enregistreur.start(1000);
       const t0 = performance.now();
       await new Promise<void>((ok) => {
+        //ms comment : Draws the next image
         const tour = (): void => {
           const s = (performance.now() - t0) / 1000;
           const position = son.position();
@@ -300,6 +343,7 @@ export function ReelDuJeudi() {
     }
   };
 
+  //ms comment : Makes the video and gives the file
   const fabriquer = async (): Promise<void> => {
     arret.current?.();
     const possible = typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function';

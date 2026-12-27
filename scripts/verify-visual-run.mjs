@@ -24,8 +24,11 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+//ms comment : Where Chrome is on the Mac
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+//ms comment : Port used to talk to Chrome
 const PORT = 9337;
+//ms comment : Address of the site to look at
 const URL_APP = process.argv[2] ?? 'http://localhost:5173/';
 
 /* Les quatre largeurs, et ce que chacune vaut la peine de couvrir :
@@ -33,6 +36,7 @@ const URL_APP = process.argv[2] ?? 'http://localhost:5173/';
    700  la bascule entre feuille mobile et colonne laterale ;
    1024 tablette en paysage, colonne et carte se partagent l'ecran ;
    1440 poste de bureau courant. */
+//ms comment : Sizes of window to try
 const LARGEURS = [
   { w: 390, h: 844 },
   { w: 700, h: 900 },
@@ -40,8 +44,11 @@ const LARGEURS = [
   { w: 1440, h: 900 }
 ];
 
+//ms comment : Waits, in milliseconds
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+//ms comment : Empty profile for Chrome
 const profil = mkdtempSync(join(tmpdir(), 'sonaa-verify-'));
+//ms comment : The Chrome started for the test
 const chrome = spawn(
   CHROME,
   [
@@ -52,6 +59,7 @@ const chrome = spawn(
   { stdio: 'ignore' }
 );
 
+//ms comment : Closes Chrome and ends
 const finir = async (code) => {
   try { chrome.kill(); } catch { /* deja mort */ }
   await attendre(400);
@@ -59,6 +67,7 @@ const finir = async (code) => {
   process.exit(code);
 };
 
+//ms comment : Finds the address of the page inside Chrome
 const cibleWs = async () => {
   for (let i = 0; i < 60; i += 1) {
     try {
@@ -71,7 +80,9 @@ const cibleWs = async () => {
   throw new Error(`Chrome n'a pas ouvert son port de debogage sur ${PORT}.`);
 };
 
+//ms comment : Drives Chrome through its debugging protocol
 class Cdp {
+  //ms comment : ws: connection to Chrome
   constructor(ws) {
     this.ws = ws; this.id = 0; this.attente = new Map();
     ws.addEventListener('message', (ev) => {
@@ -82,6 +93,7 @@ class Cdp {
       if (m.error) p.rejeter(new Error(m.error.message)); else p.resoudre(m.result);
     });
   }
+  //ms comment : Sends an order to Chrome and waits for the answer
   envoyer(method, params = {}) {
     this.id += 1; const id = this.id;
     return new Promise((resoudre, rejeter) => {
@@ -89,6 +101,7 @@ class Cdp {
       this.ws.send(JSON.stringify({ id, method, params }));
     });
   }
+  //ms comment : Runs some code in the page and gives its result
   async evaluer(expression) {
     const r = await this.envoyer('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? 'erreur dans la page');
@@ -96,12 +109,14 @@ class Cdp {
   }
 }
 
+//ms comment : Opens the line to Chrome
 const ouvrir = (url) => new Promise((resoudre, rejeter) => {
   const ws = new WebSocket(url);
   ws.addEventListener('open', () => resoudre(new Cdp(ws)));
   ws.addEventListener('error', () => rejeter(new Error('WebSocket CDP injoignable')));
 });
 
+//ms comment : Does the whole job of this script
 const main = async () => {
   const cdp = await ouvrir(await cibleWs());
   await cdp.envoyer('Page.enable');

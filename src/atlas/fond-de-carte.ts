@@ -25,6 +25,7 @@ import './carte.css';
 
 setWorkerUrl(adresseDuWorker);
 
+//ms comment : Where the drawing of the streets comes from
 const STYLE = 'https://tiles.openfreemap.org/styles/dark';
 
 /* LES TEINTES DU PLAN. Le style sombre d'origine dessine les rues a peine
@@ -34,24 +35,41 @@ const STYLE = 'https://tiles.openfreemap.org/styles/dark';
    et le vert du style d'origine faisaient la carte de n'importe quel site
    (Mika : « les couleurs, ca fait trop IA »). L'eau est plus sombre que la
    terre, les parcs a peine plus chauds : seuls les lieux portent la couleur. */
+//ms comment : Colours of the map
 interface Plan {
+  //ms comment : Land
   readonly terre: string;
+  //ms comment : Water
   readonly eau: string;
+  //ms comment : Parks
   readonly parc: string;
+  //ms comment : Districts
   readonly quartier: string;
+  //ms comment : Buildings
   readonly bati: string;
+  //ms comment : Paths
   readonly sentier: string;
+  //ms comment : Streets
   readonly rue: string;
+  //ms comment : Edge of the streets
   readonly bord: string;
+  //ms comment : Avenues
   readonly avenue: string;
+  //ms comment : Highways
   readonly autoroute: string;
+  //ms comment : Railways
   readonly rail: string;
+  //ms comment : Names of the streets
   readonly nomDeRue: string;
+  //ms comment : Names of the highways
   readonly nomDAutoroute: string;
+  //ms comment : Names of the waters
   readonly nomDeLEau: string;
+  //ms comment : Names of the places
   readonly nomDeLieu: string;
 }
 /* Le brun et le blanc casse de Sonaa Studio. */
+//ms comment : The colours used: brown and off-white
 const PLAN: Plan = {
   terre: '#1a120c',
   eau: '#13232a',
@@ -70,6 +88,7 @@ const PLAN: Plan = {
   nomDeLieu: '#f1faee',
 };
 
+//ms comment : Changes to make to each layer of the map
 const retouches = (p: Plan): Record<string, Record<string, unknown>> => ({
   background: { 'background-color': p.terre },
   water: { 'fill-color': p.eau },
@@ -93,11 +112,14 @@ const retouches = (p: Plan): Record<string, Record<string, unknown>> => ({
   highway_name_motorway: { 'text-color': p.nomDAutoroute },
   water_name: { 'text-color': p.nomDeLEau },
 });
+//ms comment : Layers that hold the names of places
 const PLACES = /^place_/;
 
+//ms comment : Change to make to a layer, or null
 const retoucheDe = (id: string, p: Plan): Record<string, unknown> | null =>
   retouches(p)[id] ?? (PLACES.test(id) ? { 'text-color': p.nomDeLieu, 'text-halo-color': p.terre } : null);
 
+//ms comment : Puts our colours on the map
 function retoucher(style: StyleSpecification): StyleSpecification {
   return {
     ...style,
@@ -111,21 +133,30 @@ function retoucher(style: StyleSpecification): StyleSpecification {
 /* CE QU'ON POSE SUR LE PLAN. MapLibre ne lit pas les variables CSS : les
    teintes de l'accent, de l'encre et du bord sont donc ecrites ici, une fois
    pour toutes les cartes. */
+//ms comment : Colours of what we put on the map
 interface Teintes {
+  //ms comment : Colour that stands out
   readonly accent: string;
+  //ms comment : Colour written on it
   readonly surAccent: string;
+  //ms comment : Edge of the marks
   readonly bord: string;
+  //ms comment : Colour of the text
   readonly encre: string;
+  //ms comment : Colour of the land
   readonly terre: string;
 }
+//ms comment : Those colours
 export const TEINTES_POSEES: Teintes = { accent: '#ffc857', surAccent: '#080605', bord: '#080503', encre: '#f1faee', terre: '#1a120c' };
 
 /** [latitude, longitude] devient [longitude, latitude], l'ordre de MapLibre. */
+//ms comment : Turns latitude and longitude into the order the map wants
 export const lngLat = (p: Point): [number, number] => [p[1], p[0]];
 
 
 /** Une carte dans la matiere du site : rues sombres, zoom au pincement,
     pas de rotation, commandes de zoom en haut a droite. */
+//ms comment : Makes a map that looks like the site
 export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 12): CarteGL {
   const m = new CarteGL({
     container: conteneur,

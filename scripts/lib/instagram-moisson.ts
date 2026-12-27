@@ -7,9 +7,11 @@
 
 import { identifiantValable } from '../../src/lib/instagram-lieux.ts';
 
+//ms comment : Finds the links to Instagram
 const LIEN = /(?:instagram\.com|instagr\.am)\\?\/(?:_u\\?\/|#!\\?\/)?([A-Za-z0-9._]{1,30})(?=[\\/?"'#\s<&),]|$)/gi;
 
 /** Les identifiants cites dans une page, du plus frequent au moins frequent. */
+//ms comment : Accounts named in a page, the most frequent first
 export function identifiantsDeLaPage(html: string): string[] {
   const compte = new Map<string, number>();
   for (const m of html.matchAll(LIEN)) {
@@ -19,6 +21,7 @@ export function identifiantsDeLaPage(html: string): string[] {
   return [...compte.entries()].sort((a, b) => b[1] - a[1]).map(([h]) => h);
 }
 
+//ms comment : Letters and digits only
 const lettres = (s: string): string =>
   s
     .normalize('NFD')
@@ -28,6 +31,7 @@ const lettres = (s: string): string =>
 
 /** Vrai quand l'identifiant contient un mot du nom du lieu (4 lettres au
     moins), ou le nom entier colle. */
+//ms comment : Whether an account looks like the name of the venue
 export function ressembleAuNom(h: string, nom: string): boolean {
   const ident = lettres(h);
   const colle = lettres(nom);
@@ -40,6 +44,7 @@ export function ressembleAuNom(h: string, nom: string): boolean {
 }
 
 /** Le compte du lieu parmi ceux de la page, ou null. */
+//ms comment : Account of the venue in its page, or null
 export function choisirIdentifiant(html: string, nom: string): string | null {
   const tous = identifiantsDeLaPage(html);
   return tous.find((h) => ressembleAuNom(h, nom)) ?? tous[0] ?? null;

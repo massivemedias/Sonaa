@@ -16,10 +16,12 @@
 
 import type { PisteDeMotif } from './cours.ts';
 
+//ms comment : Name of a drum
 type Instrument = PisteDeMotif['id'];
 
 /** Lance la grille en boucle et rend la fonction qui l'arrete. `surPas`
     recoit le pas joue, pour allumer la colonne, et -1 a l'arret. */
+//ms comment : Plays a pattern in a loop, and returns how to stop it
 export function jouerMotif(pistes: readonly PisteDeMotif[], bpm: number, surPas: (pas: number) => void): () => void {
   const Contexte = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Contexte || pistes.length === 0) return () => surPas(-1);
@@ -32,6 +34,7 @@ export function jouerMotif(pistes: readonly PisteDeMotif[], bpm: number, surPas:
   const donnees = souffle.getChannelData(0);
   for (let i = 0; i < donnees.length; i += 1) donnees[i] = Math.random() * 2 - 1;
 
+  //ms comment : Makes a volume that falls
   const enveloppe = (quand: number, force: number, duree: number): GainNode => {
     const g = ctx.createGain();
     g.gain.setValueAtTime(force, quand);
@@ -39,6 +42,7 @@ export function jouerMotif(pistes: readonly PisteDeMotif[], bpm: number, surPas:
     g.connect(sortie);
     return g;
   };
+  //ms comment : Plays a burst of noise
   const bruit = (quand: number, duree: number, filtre: BiquadFilterType, frequence: number, force: number, q = 0.7): void => {
     const s = ctx.createBufferSource();
     s.buffer = souffle;
@@ -50,6 +54,7 @@ export function jouerMotif(pistes: readonly PisteDeMotif[], bpm: number, surPas:
     s.start(quand);
     s.stop(quand + duree + 0.02);
   };
+  //ms comment : Plays a tone that slides
   const ton = (quand: number, type: OscillatorType, de: number, a: number, duree: number, force: number): void => {
     const o = ctx.createOscillator();
     o.type = type;
@@ -60,6 +65,7 @@ export function jouerMotif(pistes: readonly PisteDeMotif[], bpm: number, surPas:
     o.stop(quand + duree + 0.02);
   };
 
+  //ms comment : Plays one drum
   const frapper = (id: Instrument, quand: number, force: number): void => {
     switch (id) {
       case 'kick':
@@ -97,6 +103,7 @@ export function jouerMotif(pistes: readonly PisteDeMotif[], bpm: number, surPas:
   let prochain = ctx.currentTime + 0.08;
   let indice = 0;
   const attentes = new Set<number>();
+  //ms comment : Prepares the next steps a little ahead
   const remplir = (): void => {
     while (prochain < ctx.currentTime + 0.12) {
       for (const p of pistes) {

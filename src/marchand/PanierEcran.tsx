@@ -18,18 +18,22 @@ import './panier.css';
 
 /** Ferme la feuille : on revient a la page precedente si elle existe, sinon
     aux tracks, qui sont l'endroit d'ou l'on remplit un panier. */
+//ms comment : Closes the cart
 function fermer(): void {
   if (window.history.length > 1) window.history.back();
   else window.location.hash = '#/boutique';
 }
 
+//ms comment : The cart
 export function PanierEcran() {
   const articles = usePanier();
   const devise = deviseDuPanier(articles);
   const total = sousTotal(articles);
 
+  //ms comment : Sets the title and listens to the Escape key
   useEffect(() => {
     document.title = `${t.lePanier} · SONAA`;
+    //ms comment : Reacts to a key of the keyboard
     const surTouche = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') fermer();
     };

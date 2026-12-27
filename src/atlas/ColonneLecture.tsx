@@ -56,22 +56,31 @@ import { heureLocale, toutesLesVilles, villeDeSession } from '../lib/villes.ts';
 import { t } from '../langue/langue.ts';
 
 /** Ce qu'il faut d'un article pour en faire une vignette de colonne. */
+//ms comment : What we need of an article to show it beside
 export interface ArticleVoisin {
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Picture
   readonly image: string | null;
 }
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Articles before and after
   readonly voisins: readonly ArticleVoisin[];
 }
 
 /* L'ADRESSE D'UN ARTICLE LU ICI, la meme que celle des vignettes de la page
    des news : un vrai lien, donc le clic du milieu, le clavier et le menu
    contextuel marchent sans qu'on ait rien a ecrire. */
+//ms comment : Address of an article on our site
 const versLArticle = (lien: string) => `#/news/lire?u=${encodeURIComponent(lien)}`;
 
+//ms comment : Number of events shown
 const SOIREES_MONTREES = 3;
 
 /* LA JOURNEE ENTIERE, DE MINUIT A MINUIT, ET LE DEBUT COMPTE AUTANT QUE LA
@@ -87,6 +96,7 @@ const SOIREES_MONTREES = 3;
    2026 : deux soirees avec `du=2026-09-22`, zero avec
    `du=2026-09-22T13:05:49`. Voir le commentaire de `sansFuseau` dans
    lib/agenda.ts, qui raconte la meme histoire pour le calendrier. */
+//ms comment : Today, from midnight to midnight
 function bornesDuJour(): { du: Date; au: Date } {
   const du = new Date();
   du.setHours(0, 0, 0, 0);
@@ -98,6 +108,7 @@ function bornesDuJour(): { du: Date; au: Date } {
 /** La ville a montrer : celle du calendrier si elle est choisie et connue,
     celle de la connexion sinon. Rend aussi le fuseau a employer pour les
     heures, et `null` quand aucune zone n'est disponible. */
+//ms comment : City to show: the chosen one, or the one of the connection
 async function villeDuBloc(): Promise<{ zone: number; nom: string; fuseau: string | null } | null> {
   const choisi = villeDeSession();
   if (choisi) {
@@ -112,14 +123,19 @@ async function villeDuBloc(): Promise<{ zone: number; nom: string; fuseau: strin
   return { zone: ou.zone.id, nom: ou.ville ?? ou.zone.nom, fuseau: null };
 }
 
+//ms comment : Gives the events of tonight
 function useCeSoir(): { ville: string | null; fuseau: string; soirees: readonly Soiree[] } {
+  //ms comment : Name of the city
   const [ville, setVille] = useState<string | null>(null);
   /* LE FUSEAU DE LA VILLE QUAND ON L'A, celui du navigateur sinon. Lu a
      l'initialisation et non dans un effet : celui du navigateur ne change pas
      pendant qu'on lit un article. */
+  //ms comment : Time zone of the city
   const [fuseau, setFuseau] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
+  //ms comment : Events of tonight
   const [soirees, setSoirees] = useState<readonly Soiree[]>([]);
 
+  //ms comment : Reads the events of tonight
   useEffect(() => {
     let vivant = true;
     void (async () => {
@@ -153,10 +169,13 @@ function useCeSoir(): { ville: string | null; fuseau: string; soirees: readonly 
    en icone d'image manquante, « je ne veux jamais voir ce genre de chose ».
    Un voisin dont l'image echoue sort de la liste, et le candidat suivant
    prend sa place : la page en passe huit pour quatre places. */
+//ms comment : Number of articles shown beside
 const VOISINS_MONTRES = 4;
 
+//ms comment : The column beside an article: tonight and other articles
 export function ColonneLecture({ voisins }: Props) {
   const { ville, fuseau, soirees } = useCeSoir();
+  //ms comment : Pictures that did not load
   const [cassees, setCassees] = useState<ReadonlySet<string>>(new Set());
   const montres = voisins.filter((a) => a.image && !cassees.has(a.lien)).slice(0, VOISINS_MONTRES);
 

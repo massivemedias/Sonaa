@@ -15,21 +15,27 @@
  * sur le compte Stripe de l'organisateur, et SONAA y preleve sa commission
  * par `application_fee_amount`. */
 
+//ms comment : How the fee of the site is counted
 export interface Tarif {
   /** En points de base : 250 = 2,5 %. */
+  //ms comment : Share of the price, in hundredths of a percent
   readonly pourcentage_pb: number;
   /** En cents. */
+  //ms comment : Fixed part, in cents
   readonly fixe: number;
   /** En cents, par billet. */
+  //ms comment : Highest amount allowed
   readonly plafond: number;
 }
 
 /** Le tarif de depart, le meme que la ligne de `tarif_billetterie`. Il ne
     sert qu'a l'affichage : la base calcule la commission qui compte. */
+//ms comment : The fee at the start
 export const TARIF_DEPART: Tarif = { pourcentage_pb: 250, fixe: 35, plafond: 300 };
 
 /** La commission de SONAA sur UN billet, en cents. Rien sur un billet
     gratuit, jamais plus que le plafond ni que la moitie du prix. */
+//ms comment : Fee of the site on one ticket, in cents
 export function commission(prix: number, tarif: Tarif = TARIF_DEPART): number {
   if (!Number.isFinite(prix) || prix <= 0) return 0;
   return Math.min(tarif.plafond, Math.floor(prix / 2), Math.round((prix * tarif.pourcentage_pb) / 10000) + tarif.fixe);
@@ -37,97 +43,133 @@ export function commission(prix: number, tarif: Tarif = TARIF_DEPART): number {
 
 /** Ce que Stripe prend au Canada sur une carte canadienne : 2,9 % + 0,30 $
     par paiement. Une estimation pour le tableau de bord, pas une facture. */
+//ms comment : Guess of what Stripe takes on a payment, in cents
 export function fraisStripeEstimes(montant: number): number {
   return montant > 0 ? Math.round(montant * 0.029) + 30 : 0;
 }
 
 /** Les taxes contenues dans un prix tout inclus, quand l'organisateur est
     inscrit : TPS 5 %, TVQ 9,975 %. */
+//ms comment : Taxes contained in a price
 export function taxesIncluses(prix: number): { tps: number; tvq: number } {
   const avant = prix / 1.14975;
   return { tps: Math.round(avant * 0.05), tvq: Math.round(avant * 0.09975) };
 }
 
+//ms comment : Writes an amount in dollars
 export const dollars = (cents: number, locale = 'fr-CA'): string =>
   new Intl.NumberFormat(locale, { style: 'currency', currency: 'CAD' }).format(cents / 100);
 
 /* ═══ CE QU'ON LIT ═══ */
 
+//ms comment : Shape of an identifier
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+//ms comment : Shape of an email
 const COURRIEL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+//ms comment : Shape of the identifier of a city
 const VILLE = /^[a-z0-9-]{2,60}$/;
+//ms comment : Shape of the code of a ticket
 const CODE = /^[0-9a-f]{24}$/;
 
+//ms comment : Whether a text is an identifier
 export const uuidValide = (x: unknown): x is string => typeof x === 'string' && UUID.test(x);
 
 /** Un identifiant sans ses tirets, pour les codes QR : le lien de vente
     tient alors dans un code de version 4 (62 octets au plus). */
+//ms comment : Identifier without its dashes, for a lighter QR code
 const uuidCourt = (id: string): string => id.replace(/-/g, '');
 /** L'inverse : 32 chiffres hexadecimaux redeviennent un identifiant. */
+//ms comment : Reads an identifier, with or without its dashes
 export function uuidDeLAdresse(x: string | undefined): string | null {
   if (!x) return null;
   if (UUID.test(x)) return x;
   const m = /^([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/.exec(x);
   return m ? m.slice(1).join('-') : null;
 }
+//ms comment : Link to buy tickets
 export const lienDeVente = (id: string, site = 'https://sonaa.ca'): string => `${site}/#/billets/${uuidCourt(id)}`;
 /** Le lien de vente d'un promoteur ou d'un canal : ses visites et ses
     ventes se comptent a part. */
+//ms comment : The same link, for a promoter
 export const lienDeSuivi = (id: string, code: string, site = 'https://sonaa.ca'): string => `${lienDeVente(id, site)}?ref=${code}`;
 /** Le lien que la porte montre en code QR pour faire payer par carte sur
     le telephone de l'acheteur : 61 signes, il tient dans un code de
     version 4. */
+//ms comment : Link to pay by card a sale started at the door
 export const lienDePaiement = (commande: string, site = 'https://sonaa.ca'): string => `${site}/#/billets/p/${uuidCourt(commande)}`;
 
 /** Le code d'un lien de suivi : minuscules, chiffres et tirets, 2 a 30. */
+//ms comment : Cleans the code of a tracking link, or null
 export function lireCodeLien(x: unknown): string | null {
   if (typeof x !== 'string') return null;
   const c = x.trim().toLowerCase();
   return /^[a-z0-9-]{2,30}$/.test(c) ? c : null;
 }
+//ms comment : Whether a text is the code of a ticket
 export const codeValide = (x: unknown): x is string => typeof x === 'string' && CODE.test(x);
+//ms comment : Whether a text is a Stripe account
 export const compteValide = (x: unknown): x is string => typeof x === 'string' && /^acct_[A-Za-z0-9]{6,60}$/.test(x);
 
+//ms comment : Cleans a text and cuts it, or null
 function texte(x: unknown, max: number): string | null {
   if (typeof x !== 'string') return null;
   const t = x.trim().replace(/\s+/g, ' ');
   return t.length > 0 && t.length <= max ? t : null;
 }
 
+//ms comment : One line of an order
 export interface LigneCommande {
+  //ms comment : Kind of item
   readonly type: string;
+  //ms comment : Quantity
   readonly quantite: number;
   /** Seulement pour un prix libre ou un don : ce que l'acheteur choisit de
       payer par unite, en cents. La base le ramene au minimum s'il est plus
       bas. */
+  //ms comment : Price
   readonly prix?: number;
   /** Un nom par unite, quand l'organisateur demande un nom sur chaque
       billet. */
+  //ms comment : Names
   readonly noms?: readonly string[];
 }
 
+//ms comment : An order
 export interface Commande {
+  //ms comment : Event it belongs to
   readonly evenement: string;
+  //ms comment : What is bought
   readonly lignes: readonly LigneCommande[];
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Email address
   readonly courriel: string;
+  //ms comment : Language of the text
   readonly langue: 'fr' | 'en';
+  //ms comment : Code
   readonly code: string | null;
   /** Le code du lien de suivi qui a amene l'acheteur. */
+  //ms comment : Web link
   readonly lien: string | null;
   /** Une reponse par question de l'organisateur, dans l'ordre. */
+  //ms comment : Answers of the buyer
   readonly reponses: readonly string[];
   /** L'acheteur accepte l'infolettre de l'organisateur. */
+  //ms comment : True when the person accepts the newsletter
   readonly infolettre: boolean;
   /** L'acheteur a coche les conditions de l'organisateur. */
+  //ms comment : True when the buyer accepted the conditions
   readonly accepte: boolean;
 }
 
+//ms comment : Most tickets in one order
 export const MAX_PAR_COMMANDE = 10;
+//ms comment : Whether a text is an email
 export const courrielValide = (x: unknown): x is string => typeof x === 'string' && x.length <= 200 && COURRIEL.test(x);
 
 /** Un code promo tel que la base le range : majuscules, chiffres, tiret,
     souligne, 3 a 30 signes. */
+//ms comment : Cleans a promo code, or null
 export function lireCodePromo(x: unknown): string | null {
   if (typeof x !== 'string') return null;
   const c = x.trim().toUpperCase();
@@ -137,6 +179,7 @@ export function lireCodePromo(x: unknown): string | null {
 /** La commande d'un acheteur, ou null. Dix billets au plus (et quelques
     dons), une soiree. La base refait chaque controle : ceci ne fait que
     borner ce qui lui est envoye. */
+//ms comment : Reads and checks an order, or null
 export function lireCommande(brut: unknown): Commande | null {
   if (!brut || typeof brut !== 'object') return null;
   const o = brut as Record<string, unknown>;
@@ -173,105 +216,168 @@ export function lireCommande(brut: unknown): Commande | null {
 
 /** billet : fait entrer. extra : remis a la porte (vestiaire, t-shirt),
     hors capacite. don : un montant libre, sans billet ni commission. */
+//ms comment : A ticket, an extra or a gift of money
 export type GenreType = 'billet' | 'extra' | 'don';
+//ms comment : Those kinds, to check them
 const GENRES: readonly GenreType[] = ['billet', 'extra', 'don'];
 
+//ms comment : A kind of ticket typed by the organizer
 export interface TypeSaisi {
+  //ms comment : Unique identifier
   readonly id: string | null;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Style (identifier or full entry)
   readonly genre: GenreType;
   /** En cents, tout inclus. Pour un prix libre, le minimum. */
+  //ms comment : Price
   readonly prix: number;
+  //ms comment : True when the buyer chooses the price
   readonly prix_libre: boolean;
+  //ms comment : Quantity
   readonly quantite: number;
   /** Combien de personnes une unite fait entrer : 2 pour un billet duo. */
+  //ms comment : Number of places
   readonly places: number;
+  //ms comment : When the sale starts
   readonly debut_vente: string | null;
+  //ms comment : When the sale ends
   readonly fin_vente: string | null;
+  //ms comment : Smallest value
   readonly min: number;
+  //ms comment : Largest value
   readonly max: number;
   /** Cache tant qu'un code d'acces ne l'ouvre pas. */
+  //ms comment : True to hide it without a code
   readonly cache: boolean;
   /** Le rang d'un autre type de la liste : ce palier n'ouvre que quand
       l'autre est epuise. */
+  //ms comment : Rank of the kind that must be sold out first
   readonly apres: number | null;
 }
 
+//ms comment : A promo code typed by the organizer
 export interface CodeSaisi {
+  //ms comment : Code
   readonly code: string;
+  //ms comment : Discount in percent
   readonly rabais_pc: number;
   /** En cents. */
+  //ms comment : Discount as a fixed amount
   readonly rabais_fixe: number;
   /** En billets. Nul : sans limite. */
+  //ms comment : Largest value
   readonly max: number | null;
+  //ms comment : End
   readonly fin: string | null;
   /** Les rangs des types vises. Nul : tous. */
+  //ms comment : Ticket types
   readonly types: readonly number[] | null;
   /** Ouvre aussi les billets caches qu'il vise. */
+  //ms comment : True when the code unlocks a hidden ticket
   readonly debloque: boolean;
 }
 
+//ms comment : State of an event
 export type StatutEvenement = 'brouillon' | 'en_vente' | 'termine' | 'annule';
+//ms comment : Those states, to check them
 const STATUTS: readonly StatutEvenement[] = ['brouillon', 'en_vente', 'termine', 'annule'];
 
 /** Une question posee a l'achat. */
+//ms comment : A question asked to the buyer
 export interface QuestionSaisie {
+  //ms comment : Label shown on screen
   readonly libelle: string;
   /** texte : une reponse libre ; choix : un des choix ; case : oui ou non. */
+  //ms comment : Style (identifier or full entry)
   readonly genre: 'texte' | 'choix' | 'case';
+  //ms comment : Choices offered
   readonly choix: readonly string[];
+  //ms comment : True when an answer is needed
   readonly obligatoire: boolean;
 }
 
 /** Un lien de suivi : un promoteur, un canal. */
+//ms comment : A tracking link
 export interface LienSaisi {
+  //ms comment : Code
   readonly code: string;
+  //ms comment : Name
   readonly nom: string;
 }
 
+//ms comment : An event typed by the organizer
 export interface EvenementSaisi {
+  //ms comment : Unique identifier
   readonly id: string | null;
+  //ms comment : Identifier of the party
   readonly soiree_id: string | null;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : City
   readonly ville: string;
+  //ms comment : Venue
   readonly lieu: string;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Current status
   readonly statut: StatutEvenement;
   /** La capacite de la salle, tous billets confondus. Nul : pas de limite. */
+  //ms comment : Number of people the place can hold
   readonly capacite: number | null;
+  //ms comment : True when a waiting list opens once sold out
   readonly liste_attente: boolean;
+  //ms comment : True when tickets are sold at the door
   readonly vente_porte: boolean;
+  //ms comment : True when a reminder is sent before the event
   readonly rappel: boolean;
+  //ms comment : Questions asked to the buyer
   readonly questions: readonly QuestionSaisie[];
   /** Un nom sur chaque billet, demande a l'achat. */
+  //ms comment : True when each ticket carries a name
   readonly noms_par_billet: boolean;
   /** Les conditions de l'organisateur, a accepter avant de payer. */
+  //ms comment : Conditions of the event
   readonly conditions: string | null;
   /** Proposer l'infolettre de l'organisateur a l'acheteur. */
+  //ms comment : True when the person accepts the newsletter
   readonly infolettre: boolean;
   /** Un mot ajoute au courriel des billets. */
+  //ms comment : Message added to the purchase email
   readonly message_achat: string | null;
   /** Les frais de SONAA s'ajoutent au prix de l'organisateur. */
+  //ms comment : True when the buyer pays the fees
   readonly frais_acheteur: boolean;
   /** Places de la capacite mises de cote. */
+  //ms comment : Tickets kept aside
   readonly retenues: number;
   /** Un brouillon passe en vente tout seul a cette heure. */
+  //ms comment : When the event becomes public
   readonly publier_le: string | null;
   /** La premiere soiree de la serie. */
+  //ms comment : Series the event belongs to
   readonly serie: string | null;
+  //ms comment : Ticket types
   readonly types: readonly TypeSaisi[];
+  //ms comment : Promo codes
   readonly codes: readonly CodeSaisi[];
+  //ms comment : Links
   readonly liens: readonly LienSaisi[];
 }
 
+//ms comment : Reads a whole number between two limits, or null
 const entier = (x: unknown, bas: number, haut: number, defaut: number): number | null => {
   if (x === undefined || x === null || x === '') return defaut;
   const n = typeof x === 'number' ? x : Number(x);
   return Number.isInteger(n) && n >= bas && n <= haut ? n : null;
 };
+//ms comment : Reads a date; false when it is wrong
 const date = (x: unknown): string | null | false => {
   const t = texte(x, 40);
   if (!t) return null;
@@ -279,6 +385,7 @@ const date = (x: unknown): string | null | false => {
 };
 
 /** Ce que l'organisateur enregistre, ou le nom du champ a corriger. */
+//ms comment : Reads and checks an event, or gives the wrong field
 export function lireEvenement(brut: unknown): EvenementSaisi | string {
   if (!brut || typeof brut !== 'object') return 'illisible';
   const o = brut as Record<string, unknown>;
@@ -412,11 +519,14 @@ export function lireEvenement(brut: unknown): EvenementSaisi | string {
 /** Les dates d'une serie : `n` autres dates apres `debut`, tous les
     `jours` jours (7 : chaque semaine), a la meme heure de Montreal, meme
     quand l'heure d'ete change entre deux dates. */
+//ms comment : Dates of a series, at the same hour in Montreal
 export function datesDeSerie(debut: string, n: number, jours: number): string[] {
   const d = new Date(debut);
   if (!Number.isFinite(d.getTime()) || n < 1 || jours < 1) return [];
+  //ms comment : Time difference of Montreal on a date
   const decalage = (x: Date): number => {
     const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(x);
+    //ms comment : Reads one part of the date
     const v = (k: string): number => Number(p.find((y) => y.type === k)?.value ?? 0);
     return Date.UTC(v('year'), v('month') - 1, v('day'), v('hour'), v('minute')) - Math.floor(x.getTime() / 60000) * 60000;
   };
@@ -430,6 +540,7 @@ export function datesDeSerie(debut: string, n: number, jours: number): string[] 
 }
 
 /** Le rabais d'un code sur un prix, comme la base le calcule. */
+//ms comment : Discount of a code on a price
 export function rabaisSur(prix: number, code: { rabais_pc: number; rabais_fixe: number }): number {
   if (prix <= 0) return 0;
   return code.rabais_pc > 0 ? Math.min(prix, Math.round((prix * code.rabais_pc) / 100)) : Math.min(prix, code.rabais_fixe);
@@ -437,15 +548,20 @@ export function rabaisSur(prix: number, code: { rabais_pc: number; rabais_fixe: 
 
 /* ═══ LES INVITES ═══ */
 
+//ms comment : A guest
 export interface Invite {
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Email address
   readonly courriel: string | null;
+  //ms comment : Number of places
   readonly places: number;
 }
 
 /** La liste d'invites collee par l'organisateur : une personne par ligne,
     « Nom », « Nom, courriel », « Nom, courriel, 2 » ou « Nom, 2 ». Un
     courriel faux est ignore, pas la personne. Trois cents lignes au plus. */
+//ms comment : Reads a pasted list of guests, one on each line
 export function lireInvites(brut: string): Invite[] {
   const sortie: Invite[] = [];
   for (const ligne of brut.split(/\r?\n/).slice(0, 300)) {
@@ -465,23 +581,37 @@ export function lireInvites(brut: string): Invite[] {
 
 /* ═══ STRIPE ═══ */
 
+//ms comment : One line to pay
 export interface LigneAPayer {
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Price
   readonly prix: number;
+  //ms comment : Quantity
   readonly quantite: number;
 }
 
+//ms comment : An order to pay
 export interface CommandeAPayer {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Event it belongs to
   readonly evenement: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : What is paid
   readonly lignes: readonly LigneAPayer[];
+  //ms comment : Commission kept by the site
   readonly commission: number;
   /** Nul pour une vente a la porte : Stripe demande alors le courriel. */
+  //ms comment : Email address
   readonly courriel: string | null;
+  //ms comment : Language of the text
   readonly langue: 'fr' | 'en';
+  //ms comment : Account
   readonly compte: string;
   /** La page ou revenir si l'acheteur abandonne ; la page de vente sinon. */
+  //ms comment : Page to come back to when the buyer gives up
   readonly retour?: string;
 }
 
@@ -489,6 +619,7 @@ export interface CommandeAPayer {
     `Stripe-Account` de l'organisateur : la charge est la sienne, et
     `application_fee_amount` est la part de SONAA. La session expire a trente
     minutes ; la base retient les places trente-cinq. */
+//ms comment : Data that Stripe needs to open a payment
 export function corpsSessionBillets(c: CommandeAPayer, maintenant = Date.now(), site = 'https://sonaa.ca'): URLSearchParams {
   const p = new URLSearchParams();
   p.set('mode', 'payment');
@@ -512,11 +643,13 @@ export function corpsSessionBillets(c: CommandeAPayer, maintenant = Date.now(), 
   return p;
 }
 
+//ms comment : Writes bytes as letters and digits
 const enHex = (b: ArrayBuffer): string => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 
 /** Verifie l'en-tete `Stripe-Signature` d'un webhook : HMAC SHA-256 de
     « t.corps » avec le secret du point de terminaison, et pas plus de cinq
     minutes d'ecart. */
+//ms comment : Checks that a message really comes from Stripe
 export async function signatureStripeValide(corps: string, entete: string | null, secret: string, maintenant = Date.now()): Promise<boolean> {
   if (!entete || !secret) return false;
   const parts = entete.split(',').map((x) => x.trim().split('=') as [string, string]);
@@ -528,12 +661,14 @@ export async function signatureStripeValide(corps: string, entete: string | null
   return v1.some((v) => egal(v, attendu));
 }
 
+//ms comment : Signs a text with a secret
 async function hmac(secret: string, texte: string): Promise<string> {
   const cle = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return enHex(await crypto.subtle.sign('HMAC', cle, new TextEncoder().encode(texte)));
 }
 
 /** Comparaison sans court-circuit. */
+//ms comment : Compares two texts in a constant time
 function egal(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let d = 0;
@@ -551,10 +686,12 @@ function egal(a: string, b: string): boolean {
 
 /** L'adresse ou Stripe renvoie l'organisateur apres l'autorisation. Elle
     doit etre inscrite telle quelle dans les reglages Connect, onglet OAuth. */
+//ms comment : Address where Stripe sends the organizer back
 export const RETOUR_STRIPE_EXISTANT = 'https://sonaa-sets.massivemedias.workers.dev/api/billetterie/stripe/retour';
 
 /** L'adresse d'autorisation de Stripe Connect. Le courriel ne sert qu'a
     preremplir la page de connexion de Stripe. */
+//ms comment : Address where an organizer allows the link with Stripe
 export function lienStripeExistant(clientId: string, etat: string, courriel: string | null): string {
   const p = new URLSearchParams();
   p.set('response_type', 'code');
@@ -570,12 +707,14 @@ export function lienStripeExistant(clientId: string, etat: string, courriel: str
     limite (quinze minutes), signes avec le secret de la passerelle. Au
     retour, la passerelle sait pour qui brancher le compte sans croire
     l'adresse sur parole. */
+//ms comment : Signs who asked for the link, valid for a quarter of an hour
 export async function etatSigne(membre: string, secret: string, maintenant = Date.now()): Promise<string> {
   const corps = `${membre}.${Math.floor(maintenant / 1000) + 15 * 60}`;
   return `${corps}.${await hmac(secret, `stripe-existant.${corps}`)}`;
 }
 
 /** Le membre d'un etat signe, ou null s'il est faux, abime ou perime. */
+//ms comment : Reads who asked, or null when it is wrong or too old
 export async function lireEtatSigne(etat: string | null, secret: string, maintenant = Date.now()): Promise<string | null> {
   if (!etat || !secret) return null;
   const m = /^([0-9a-f-]{36})\.(\d{10})\.([0-9a-f]{64})$/.exec(etat);
@@ -585,37 +724,52 @@ export async function lireEtatSigne(etat: string | null, secret: string, mainten
 }
 
 /** Un code d'autorisation de Stripe Connect. */
+//ms comment : Whether a text is a code given by Stripe
 export const codeAutorisationValide = (x: unknown): x is string => typeof x === 'string' && /^ac_[A-Za-z0-9]{10,100}$/.test(x);
 
 /* ═══ LA PORTE ═══ */
 
 /** Le code d'un billet dans ce que la camera a lu : le lien du billet
     (https://sonaa.ca/#/billet/<code>) ou le code seul. */
+//ms comment : Finds the code of a ticket in what the camera read
 export function codeLu(lu: string): string | null {
   const m = /([0-9a-f]{24})\s*$/i.exec(lu.trim());
   return m?.[1] ? m[1].toLowerCase() : null;
 }
 
+//ms comment : Link to a ticket
 export const lienDuBillet = (code: string, site = 'https://sonaa.ca'): string => `${site}/#/billet/${code}`;
 
+//ms comment : A ticket in the list of the door
 export interface BilletDeLaListe {
+  //ms comment : Code
   readonly code: string;
+  //ms comment : Kind of item
   readonly type: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Current status
   readonly statut: 'valide' | 'annule';
+  //ms comment : When the ticket was scanned, null if never
   readonly scanne: string | null;
+  //ms comment : Person who let it in
   readonly par?: string | null;
   /** La commande : les billets d'une meme commande entrent ensemble. */
+  //ms comment : Order it belongs to
   readonly commande?: string;
+  //ms comment : Where this comes from
   readonly source?: 'en_ligne' | 'invite' | 'porte' | 'manuel';
   /** Un extra se remet a la porte, il ne fait entrer personne. */
+  //ms comment : Style (identifier or full entry)
   readonly genre?: GenreType;
 }
 
+//ms comment : What a scan can give
 export type Resultat = 'entre' | 'deja' | 'annule' | 'inconnu';
 
 /** La decision de la porte, sur la liste gardee dans le telephone. Elle
     marque le billet entre dans la liste rendue, sans toucher l'ancienne. */
+//ms comment : Decides at the door without a connection
 export function scannerHorsReseau(
   liste: readonly BilletDeLaListe[],
   code: string,
@@ -631,22 +785,29 @@ export function scannerHorsReseau(
 }
 
 /** Annuler une entree dans la liste gardee. */
+//ms comment : Takes back an entry in the list kept in the phone
 export function annulerHorsReseau(liste: readonly BilletDeLaListe[], code: string): readonly BilletDeLaListe[] {
   return liste.map((x) => (x.code === code ? { ...x, scanne: null, par: null } : x));
 }
 
+//ms comment : Something done at the door, to send later
 export interface ActionPorte {
+  //ms comment : Code
   readonly code: string;
+  //ms comment : When it happens
   readonly quand: string;
   /** Absent : une entree (les files gardees avant l'annulation n'en ont pas). */
+  //ms comment : What the button does
   readonly action?: 'entre' | 'annule';
   /** Pour une annulation : l'heure de l'entree annulee. */
+  //ms comment : Time of the entry that is taken back
   readonly entree?: string | null;
 }
 
 /** Ce que la base a change depuis la derniere liste, verse dans la liste
     gardee. Une action pas encore envoyee garde le dessus : c'est ce que le
     portier a vu, la base le saura au prochain envoi. */
+//ms comment : Adds the changes of the server to the list of the phone
 export function fusionnerListe(
   liste: readonly BilletDeLaListe[],
   changes: readonly BilletDeLaListe[],
@@ -663,6 +824,7 @@ export function fusionnerListe(
 }
 
 /** Un texte sans accent ni majuscule, pour chercher un nom a la porte. */
+//ms comment : Text without accents nor capital letters
 export const normaliser = (x: string): string =>
   x
     .normalize('NFD')
@@ -674,6 +836,7 @@ export const normaliser = (x: string): string =>
 /** Chercher dans la liste de la porte : par nom (chaque mot tape doit
     s'y trouver) ou par la fin du code, a partir de quatre signes. Les
     billets valides d'abord, puis par nom. */
+//ms comment : Searches the list by name or by the end of the code
 export function chercherDansListe(liste: readonly BilletDeLaListe[], q: string, max = 30): BilletDeLaListe[] {
   const mots = normaliser(q).split(' ').filter(Boolean);
   if (mots.length === 0) return [];
@@ -690,6 +853,7 @@ export function chercherDansListe(liste: readonly BilletDeLaListe[], q: string, 
 
 /** Les autres billets d'entree de la meme commande, valides et pas encore
     entres. Les extras se remettent un par un, en main propre. */
+//ms comment : Other tickets of the same order, not yet in
 export function billetsDeLaCommande(liste: readonly BilletDeLaListe[], code: string): BilletDeLaListe[] {
   const b = liste.find((x) => x.code === code);
   if (!b?.commande) return [];
@@ -697,6 +861,7 @@ export function billetsDeLaCommande(liste: readonly BilletDeLaListe[], code: str
 }
 
 /** Les entrees par type, pour le compteur de la porte. */
+//ms comment : Number of entries for each kind of ticket
 export function compteParType(liste: readonly BilletDeLaListe[]): { type: string; entres: number; total: number }[] {
   const m = new Map<string, { type: string; entres: number; total: number }>();
   for (const b of liste) {
@@ -711,11 +876,14 @@ export function compteParType(liste: readonly BilletDeLaListe[]): { type: string
 
 /* ═══ L'AGENDA ═══ */
 
+//ms comment : Writes a date for a calendar file
 const icsDate = (d: Date): string => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+//ms comment : Protects a text for a calendar file
 const icsTexte = (x: string): string => x.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => `\\${c}`).replace(/\r?\n/g, '\\n');
 
 /** Un fichier .ics pour une soiree : six heures a partir du debut, faute
     d'heure de fin connue. */
+//ms comment : Calendar file of an event
 export function icsDeLaSoiree(s: { titre: string; lieu: string; adresse: string | null; debut: string; lien: string; uid: string }, maintenant = Date.now()): string {
   const debut = new Date(s.debut);
   const fin = new Date(debut.getTime() + 6 * 3600 * 1000);
@@ -739,6 +907,7 @@ export function icsDeLaSoiree(s: { titre: string; lieu: string; adresse: string 
 }
 
 /** Le lien « ajouter a Google Agenda ». */
+//ms comment : Link to add an event to Google Calendar
 export function lienGoogleAgenda(s: { titre: string; lieu: string; adresse: string | null; debut: string; lien: string }): string {
   const debut = new Date(s.debut);
   const fin = new Date(debut.getTime() + 6 * 3600 * 1000);
@@ -754,26 +923,45 @@ export function lienGoogleAgenda(s: { titre: string; lieu: string; adresse: stri
 
 /* ═══ L'EXPORT ═══ */
 
+//ms comment : One line of the downloaded table
 export interface LigneExport {
+  //ms comment : Code
   readonly code: string;
+  //ms comment : Kind of item
   readonly type: string;
+  //ms comment : Style (identifier or full entry)
   readonly genre?: string | null;
+  //ms comment : Price
   readonly prix: number;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Name on the ticket
   readonly detenteur?: string | null;
+  //ms comment : Email address
   readonly courriel: string | null;
+  //ms comment : Where this comes from
   readonly source?: string | null;
+  //ms comment : Promo code used
   readonly code_promo?: string | null;
+  //ms comment : Web link
   readonly lien?: string | null;
+  //ms comment : Date of the purchase
   readonly achete: string | null;
+  //ms comment : Current status
   readonly statut: string;
+  //ms comment : When the ticket was scanned, null if never
   readonly scanne: string | null;
+  //ms comment : Person who let it in
   readonly scanne_par: string | null;
+  //ms comment : True when the person accepts the newsletter
   readonly infolettre?: boolean | null;
+  //ms comment : Answers of the buyer
   readonly reponses?: string | null;
+  //ms comment : Note
   readonly note?: string | null;
 }
 
+//ms comment : Writes one cell of the table, safely
 const cellule = (x: unknown): string => {
   const s = x === null || x === undefined ? '' : String(x);
   /* Une cellule qui commence par = + - @ serait lue comme une formule par
@@ -782,6 +970,7 @@ const cellule = (x: unknown): string => {
   return /[",\n;]/.test(sur) ? `"${sur.replace(/"/g, '""')}"` : sur;
 };
 
+//ms comment : Writes the whole table
 export function csvExport(lignes: readonly LigneExport[]): string {
   const tete = ['code', 'type', 'genre', 'prix', 'acheteur', 'detenteur', 'courriel', 'source', 'code_promo', 'lien', 'achete', 'statut', 'scanne', 'scanne_par', 'infolettre', 'reponses', 'note'];
   const corps = lignes.map((l) =>

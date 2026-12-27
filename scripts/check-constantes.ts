@@ -33,9 +33,12 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Root folder of the project
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 
+//ms comment : Files found
 const fichiers: string[] = [];
+//ms comment : Walks through a folder and its folders
 const parcourir = (dossier: string): void => {
   for (const nom of readdirSync(dossier)) {
     if (nom === 'node_modules' || nom === 'dist' || nom.startsWith('.')) continue;
@@ -55,14 +58,17 @@ parcourir(`${RACINE}src`);
    qu'il survit a la suppression de ce qu'il devait surveiller. */
 if (fichiers.length === 0) { console.error('GRANDEURS : HYPOTHESE TOMBEE, aucun fichier parcouru.'); process.exit(1); }
 
+//ms comment : Path without the root, for the messages
 const court = (f: string): string => f.replace(RACINE, '');
 
 /* --- Versant CSS : les découpes d'écran en clair --------------------------- */
 
 /* Une valeur en unités de fenêtre est une découpe de l'écran. Zéro et cent
    sont exemptés : ils ne sont pas des réglages, ce sont les bords. */
+//ms comment : Finds the sizes written as a share of the window
 const DECOUPE = /(?<![\w.-])(\d{1,3}(?:\.\d+)?)(dvh|vh|dvw|vw)\b/g;
 
+//ms comment : Values found for each size
 const parGrandeur = new Map<string, Set<string>>();
 
 for (const f of fichiers) {
@@ -90,12 +96,17 @@ for (const f of fichiers) {
   }
 }
 
+//ms comment : One constant written twice with different values
 interface Faute {
+  //ms comment : What it is about
   quoi: string;
+  //ms comment : Where it is found
   ou: string[];
+  //ms comment : The reason why
   pourquoi: string;
 }
 
+//ms comment : Mistakes found
 const fautes: Faute[] = [];
 
 for (const [unite, occurrences] of parGrandeur) {
@@ -112,6 +123,7 @@ for (const [unite, occurrences] of parGrandeur) {
 
 /* --- Versant TypeScript : la même constante, deux valeurs ------------------ */
 
+//ms comment : Every named constant, its values and its files
 const constantes = new Map<string, Map<string, string>>();
 
 for (const f of fichiers) {
@@ -163,6 +175,7 @@ for (const [nom, parFichier] of constantes) {
    Le motif vise est precis : une variable tiree d'une requete sur le canvas,
    dont on mesure ensuite la boite. C'est cela, et cela seul, qui refait la
    conversion. */
+//ms comment : Finds the canvas measured by hand, which must not be done
 const CANVAS_MESURE = new RegExp(
   String.raw`(?:const|let|var)\s+(\w+)\s*=[^;]*querySelector\(['"\`]canvas[\s\S]{0,200}?\b\1\??\.getBoundingClientRect` +
     String.raw`|querySelector\(['"\`]canvas[^)]*\)\s*\??\.getBoundingClientRect`

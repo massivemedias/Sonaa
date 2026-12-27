@@ -23,17 +23,26 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Folders of CSS checked
 const DOSSIERS = ['../src/atlas', '../src/design'];
 
+//ms comment : One CSS property written twice for the same selector
 interface Doublon {
+  //ms comment : File
   fichier: string;
+  //ms comment : The selector
   selecteur: string;
+  //ms comment : The property
   propriete: string;
+  //ms comment : Its different values
   valeurs: string[];
+  //ms comment : Lines where it is written
   lignes: number[];
 }
 
+//ms comment : Duplicates found
 const doublons: Doublon[] = [];
+//ms comment : Rules read
 let reglesVues = 0;
 
 for (const dossier of DOSSIERS) {
@@ -89,6 +98,7 @@ for (const dossier of DOSSIERS) {
            deux fontes, pas une declaration qui en ecrase une autre. Ils sont
            donc distingues par ce qui les identifie, famille, graisse, style.
            Depuis le 22 septembre 2026, Larsseit en porte deux. */
+        //ms comment : Value of a property inside a font block, to tell the fonts apart
         const identite = (nom: string) => declarations.find((d) => d.propriete === nom)?.valeur ?? '';
         const k = selecteurCourant.startsWith('@font-face')
           ? cle(`@font-face ${identite('font-family')} ${identite('font-weight')} ${identite('font-style')}`)

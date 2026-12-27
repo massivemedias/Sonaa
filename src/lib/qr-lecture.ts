@@ -12,15 +12,21 @@
 
 import { MASQUES } from './qr';
 
+//ms comment : An image
 export interface ImageBrute {
+  //ms comment : Its pixels
   data: Uint8ClampedArray | Uint8Array;
+  //ms comment : Width
   width: number;
+  //ms comment : Height
   height: number;
 }
 
 /* ---------- Corps de Galois GF(256), polynome 0x11d ---------- */
 
+//ms comment : Powers, for the calculations of the QR codes
 const EXP = new Uint8Array(512);
+//ms comment : Logarithms, for the same
 const LOG = new Uint8Array(256);
 {
   let x = 1;
@@ -32,19 +38,27 @@ const LOG = new Uint8Array(256);
   }
   for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255] as number;
 }
+//ms comment : Multiplies two numbers of the code
 const mul = (a: number, b: number): number => (a && b ? (EXP[(LOG[a] as number) + (LOG[b] as number)] as number) : 0);
+//ms comment : Inverse of a number of the code
 const inv = (a: number): number => EXP[255 - (LOG[a] as number)] as number;
 
 /* Polynomes, coefficient du plus haut degre en tete, sans zeros de tete. */
+//ms comment : A polynomial, highest degree first
 type Poly = number[];
+//ms comment : Removes the zeros at the start
 const norm = (p: Poly): Poly => {
   let i = 0;
   while (i < p.length - 1 && p[i] === 0) i++;
   return p.slice(i);
 };
+//ms comment : Degree of a polynomial
 const deg = (p: Poly): number => p.length - 1;
+//ms comment : One number of a polynomial
 const coef = (p: Poly, d: number): number => p[p.length - 1 - d] ?? 0;
+//ms comment : Whether a polynomial is zero
 const nul = (p: Poly): boolean => p[0] === 0;
+//ms comment : Adds two polynomials
 function plus(a: Poly, b: Poly): Poly {
   if (nul(a)) return b;
   if (nul(b)) return a;
@@ -54,16 +68,19 @@ function plus(a: Poly, b: Poly): Poly {
   petit.forEach((c, i) => (r[i + ecart] = (r[i + ecart] as number) ^ c));
   return norm(r);
 }
+//ms comment : Multiplies a polynomial by one term
 function foisMonome(p: Poly, d: number, c: number): Poly {
   if (c === 0 || nul(p)) return [0];
   return [...p.map((x) => mul(x, c)), ...new Array<number>(d).fill(0)];
 }
+//ms comment : Multiplies two polynomials
 function fois(a: Poly, b: Poly): Poly {
   if (nul(a) || nul(b)) return [0];
   const r = new Array<number>(a.length + b.length - 1).fill(0);
   a.forEach((x, i) => b.forEach((y, j) => (r[i + j] = (r[i + j] as number) ^ mul(x, y))));
   return norm(r);
 }
+//ms comment : Value of a polynomial at a point
 function evaluer(p: Poly, x: number): number {
   if (x === 0) return coef(p, 0);
   let r = 0;
@@ -72,6 +89,7 @@ function evaluer(p: Poly, x: number): number {
 }
 
 /** Corrige un bloc Reed-Solomon en place. Faux si le bloc est perdu. */
+//ms comment : Repairs a damaged block; false when it is lost
 export function corrigerBloc(bloc: number[], nCorr: number): boolean {
   const synd = new Array<number>(nCorr).fill(0);
   let propre = true;
@@ -140,7 +158,9 @@ export function corrigerBloc(bloc: number[], nCorr: number): boolean {
 /* Par version puis par niveau L, M, Q, H : [correction par bloc, blocs du
    groupe 1, donnees par bloc du groupe 1, blocs du groupe 2, donnees par
    bloc du groupe 2]. Table 9 de la norme. */
+//ms comment : How the data is cut into blocks
 type Structure = readonly [number, number, number, number, number];
+//ms comment : How it is cut for every size of code
 const STRUCTURES: readonly (readonly Structure[])[] = [
   [[7, 1, 19, 0, 0], [10, 1, 16, 0, 0], [13, 1, 13, 0, 0], [17, 1, 9, 0, 0]],
   [[10, 1, 34, 0, 0], [16, 1, 28, 0, 0], [22, 1, 22, 0, 0], [28, 1, 16, 0, 0]],
@@ -153,31 +173,39 @@ const STRUCTURES: readonly (readonly Structure[])[] = [
   [[30, 2, 116, 0, 0], [22, 3, 36, 2, 37], [20, 4, 16, 4, 17], [24, 4, 12, 4, 13]],
   [[18, 2, 68, 2, 69], [26, 4, 43, 1, 44], [24, 6, 19, 2, 20], [28, 6, 15, 2, 16]],
 ];
+//ms comment : Places of the small marks for every size of code
 const ALIGNEMENTS: readonly (readonly number[])[] = [
   [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
 ];
+//ms comment : Largest size that can be read
 const VERSION_MAX = STRUCTURES.length;
 
 /* Le niveau ecrit dans le format (L=01, M=00, Q=11, H=10) vers l'ordre L, M, Q, H. */
+//ms comment : Order of the levels of repair
 const NIVEAU_DU_FORMAT = [1, 0, 3, 2] as const;
 
+//ms comment : Every possible description of a code
 const FORMATS: readonly number[] = Array.from({ length: 32 }, (_, d) => {
   let r = d;
   for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
   return ((d << 10) | r) ^ 0x5412;
 });
 
+//ms comment : Counts the ones in a number
 function bitsAUn(x: number): number {
   let n = 0;
   for (; x; x &= x - 1) n++;
   return n;
 }
 
+//ms comment : The squares of a code, true for black
 type Grille = boolean[][];
 
+//ms comment : Squares that hold no data
 function zonesFixes(version: number): Grille {
   const n = 17 + 4 * version;
   const f: Grille = Array.from({ length: n }, () => new Array<boolean>(n).fill(false));
+  //ms comment : Marks a rectangle of them
   const marquer = (x0: number, y0: number, l: number, h: number): void => {
     for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + l; x++) if (x >= 0 && y >= 0 && x < n && y < n) (f[y] as boolean[])[x] = true;
   };
@@ -201,12 +229,16 @@ function zonesFixes(version: number): Grille {
   return f;
 }
 
+//ms comment : Reads the description of a code, or null
 function lireFormat(m: Grille): { niveau: number; masque: number } | null {
   const n = m.length;
+  //ms comment : One square as 1 or 0
   const at = (x: number, y: number): number => ((m[y] as boolean[])[x] ? 1 : 0);
   let a = 0;
   let b = 0;
+  //ms comment : Adds a square to the first copy
   const poserA = (i: number, x: number, y: number): void => void (a |= at(x, y) << i);
+  //ms comment : Adds a square to the second copy
   const poserB = (i: number, x: number, y: number): void => void (b |= at(x, y) << i);
   for (let i = 0; i <= 5; i++) poserA(i, 8, i);
   poserA(6, 8, 7);
@@ -228,11 +260,14 @@ function lireFormat(m: Grille): { niveau: number; masque: number } | null {
   return { niveau: NIVEAU_DU_FORMAT[meilleur >>> 3] as number, masque: meilleur & 7 };
 }
 
+//ms comment : Signs of the short alphabet
 const ALPHANUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
 
+//ms comment : Reads the text in the data, or null
 function segments(octets: readonly number[], version: number): string | null {
   let pos = 0;
   const total = octets.length * 8;
+  //ms comment : Reads some bits
   const lire = (n: number): number => {
     if (pos + n > total) throw new Error('fin');
     let v = 0;
@@ -295,6 +330,7 @@ function segments(octets: readonly number[], version: number): string | null {
 }
 
 /** Le texte d'une grille deja echantillonnee (`true` = noir, sans marge). */
+//ms comment : Reads the text of a clean code, or null
 export function decoderMatrice(m: Grille): string | null {
   const n = m.length;
   if (n < 21 || (n - 17) % 4 !== 0) return null;
@@ -331,6 +367,7 @@ export function decoderMatrice(m: Grille): string | null {
   if (mots.length !== totalMots) return null;
 
   /* Desentrelacement, puis correction bloc par bloc. */
+  //ms comment : Length of a block
   const longueur = (b: number): number => (b < b1 ? d1 : d2);
   const blocs: number[][] = Array.from({ length: nbBlocs }, () => []);
   let k = 0;
@@ -347,12 +384,18 @@ export function decoderMatrice(m: Grille): string | null {
 
 /* ---------- De l'image a la grille ---------- */
 
+//ms comment : A point
 interface Point {
+  //ms comment : From the left
   x: number;
+  //ms comment : From the top
   y: number;
 }
+//ms comment : A big corner mark
 interface Repere extends Point {
+  //ms comment : Size of one square, in pixels
   module: number;
+  //ms comment : Number of times it was seen
   vus: number;
 }
 
@@ -362,6 +405,7 @@ interface Repere extends Point {
 /* Moyenne 3 x 3, en deux passes (lignes puis colonnes). Le grain d'un
    capteur dans une salle sombre tombe d'un facteur trois ; un module de
    trois pixels ou plus y survit. */
+//ms comment : Makes the image softer
 function lisser(gris: Uint8Array, w: number, h: number): void {
   const t = new Uint16Array(w * h);
   for (let y = 0; y < h; y++)
@@ -376,6 +420,7 @@ function lisser(gris: Uint8Array, w: number, h: number): void {
     }
 }
 
+//ms comment : Turns the image into black and white
 function binariser(img: ImageBrute, adoucir: boolean): Uint8Array {
   const { width: w, height: h, data } = img;
   const gris = new Uint8Array(w * h);
@@ -456,8 +501,10 @@ function binariser(img: ImageBrute, adoucir: boolean): Uint8Array {
   return bin;
 }
 
+//ms comment : Widths of the five bands of a mark
 type Bandes = [number, number, number, number, number];
 
+//ms comment : Whether five bands look like a mark
 function ratioRepere(c: Readonly<Bandes>): boolean {
   let total = 0;
   for (const v of c) {
@@ -481,8 +528,10 @@ function ratioRepere(c: Readonly<Bandes>): boolean {
 
 /* Recompte les cinq bandes d'un repere le long d'une colonne (vertical) ou
    d'une ligne, a partir d'un centre presume. Renvoie le centre corrige. */
+//ms comment : Measures the bands again in another direction
 function recouper(bin: Uint8Array, w: number, h: number, fixe: number, depart: number, max: number, totalAvant: number, vertical: boolean): number {
   const lim = vertical ? h : w;
+  //ms comment : Whether a pixel is black
   const noir = (i: number): boolean => (vertical ? bin[i * w + fixe] : bin[fixe * w + i]) === 1;
   const c: Bandes = [0, 0, 0, 0, 0];
   let i = depart;
@@ -522,9 +571,11 @@ function recouper(bin: Uint8Array, w: number, h: number, fixe: number, depart: n
   return ratioRepere(c) ? i - c[4] - c[3] - c[2] / 2 : NaN;
 }
 
+//ms comment : Finds the corner marks
 function chercherReperes(bin: Uint8Array, w: number, h: number): Repere[] {
   const liste: Repere[] = [];
   const pas = 1;
+  //ms comment : Checks a possible mark
   const essayer = (c: Bandes, fin: number, y: number): boolean => {
     const total = c.reduce((a, b) => a + b, 0);
     const x0 = fin - c[4] - c[3] - c[2] / 2;
@@ -572,10 +623,12 @@ function chercherReperes(bin: Uint8Array, w: number, h: number): Repere[] {
   return liste;
 }
 
+//ms comment : Distance between two points
 const dist = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y);
 
 /* Les meilleurs trios de reperes : tailles proches, triangle rectangle
    isocele. Chaque trio revient ordonne : haut gauche, haut droit, bas gauche. */
+//ms comment : Best groups of three marks
 function trios(liste: Repere[]): [Repere, Repere, Repere][] {
   let c = liste.filter((r) => r.vus >= 2);
   if (c.length < 3) c = liste.slice();
@@ -614,6 +667,7 @@ function trios(liste: Repere[]): [Repere, Repere, Repere][] {
 
 /* Homographie qui envoie quatre points (u, v) de la grille sur quatre points
    de l'image : systeme lineaire 8 x 8, pivot partiel. */
+//ms comment : Finds how to go from the code to the image
 function homographie(src: readonly [number, number][], dst: readonly Point[]): ((u: number, v: number) => Point) | null {
   const a: number[][] = [];
   src.forEach(([u, v], i) => {
@@ -645,7 +699,9 @@ function homographie(src: readonly [number, number][], dst: readonly Point[]): (
 /* Le motif d'alignement en bas a droite : on essaie chaque point d'une
    fenetre autour de l'estimation et on garde celui dont le centre est noir,
    l'anneau interieur blanc et l'anneau exterieur noir. */
+//ms comment : Finds the small mark at the bottom right
 function chercherAlignement(bin: Uint8Array, w: number, h: number, est: Point, ex: Point, ey: Point, module: number): Point | null {
+  //ms comment : Whether a pixel is black
   const noir = (x: number, y: number): boolean => {
     const xi = Math.floor(x);
     const yi = Math.floor(y);
@@ -683,10 +739,12 @@ function chercherAlignement(bin: Uint8Array, w: number, h: number, est: Point, e
   return { x: (g + d + 1) / 2, y: (hh + b + 1) / 2 };
 }
 
+//ms comment : Flips a code
 function transposer(m: Grille): Grille {
   return m.map((l, y) => l.map((_, x) => (m[x] as boolean[])[y] as boolean));
 }
 
+//ms comment : Reads the code between three marks, or null
 function lireTrio(bin: Uint8Array, w: number, h: number, [hg, hd, bg]: [Repere, Repere, Repere]): string | null {
   const module = (hg.module + hd.module + bg.module) / 3;
   const estimee = Math.round((dist(hg, hd) + dist(hg, bg)) / 2 / module) + 7;
@@ -696,6 +754,7 @@ function lireTrio(bin: Uint8Array, w: number, h: number, [hg, hd, bg]: [Repere, 
     const n = 17 + 4 * version;
     const ex = { x: (hd.x - hg.x) / (n - 7), y: (hd.y - hg.y) / (n - 7) };
     const ey = { x: (bg.x - hg.x) / (n - 7), y: (bg.y - hg.y) / (n - 7) };
+    //ms comment : Place of a square, when the code is flat
     const affine = (u: number, v: number): Point => ({ x: hg.x + (u - 3.5) * ex.x + (v - 3.5) * ey.x, y: hg.y + (u - 3.5) * ex.y + (v - 3.5) * ey.y });
     const coins: [number, number][] = [[3.5, 3.5], [n - 3.5, 3.5], [3.5, n - 3.5]];
     const points: Point[] = [hg, hd, bg];
@@ -728,6 +787,7 @@ function lireTrio(bin: Uint8Array, w: number, h: number, [hg, hd, bg]: [Repere, 
   return null;
 }
 
+//ms comment : Tries every group of marks
 function chercher(bin: Uint8Array, w: number, h: number): string | null {
   for (const trio of trios(chercherReperes(bin, w, h))) {
     const texte = lireTrio(bin, w, h, trio);
@@ -741,6 +801,7 @@ function chercher(bin: Uint8Array, w: number, h: number): string | null {
 /** `adoucir` : lisser l'image avant de la lire. Utile dans le noir (grain
     fort), nuisible sur un code net et minuscule : la porte alterne, une
     image sur deux. */
+//ms comment : Finds and reads the first code of an image, or null
 export function lireQR(image: ImageBrute, adoucir = false): string | null {
   const { width: w, height: h } = image;
   if (w < 21 || h < 21 || image.data.length < w * h * 4) return null;

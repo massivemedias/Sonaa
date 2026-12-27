@@ -5,17 +5,24 @@
  * lignes. On touche donc une seule ligne par festival, celle qui suit
  * `"id": "<id>",`, comme les ajouts du 28 novembre 2026. */
 
+//ms comment : Next edition of a festival: its dates and its source
 export interface ProchaineEdition {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : End
   readonly fin: string;
+  //ms comment : Where this comes from
   readonly source: string;
 }
 
+//ms comment : Finds a day written as year-month-day
 const JOUR = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Une edition est acceptable si ses dates sont des jours ISO, dans l'ordre,
     pas encore finies, et si la source est une adresse https. */
+//ms comment : Whether an edition may be written: real dates, in order, not over
 export function editionValable(e: ProchaineEdition, aujourdhui: string): boolean {
   if (!JOUR.test(e.debut) || !JOUR.test(e.fin)) return false;
   if (Number.isNaN(Date.parse(e.debut)) || Number.isNaN(Date.parse(e.fin))) return false;
@@ -29,6 +36,7 @@ export function editionValable(e: ProchaineEdition, aujourdhui: string): boolean
 
 /** Rend le texte avec la ligne posee (ou remplacee), et dit si le festival a
     ete trouve. */
+//ms comment : Writes the edition in the text of the file; says whether the festival was found
 export function poserProchaineEdition(texte: string, e: ProchaineEdition): { texte: string; pose: boolean } {
   const lignes = texte.split('\n');
   const ancre = `    "id": ${JSON.stringify(e.id)},`;

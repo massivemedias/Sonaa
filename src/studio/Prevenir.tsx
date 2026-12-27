@@ -20,12 +20,16 @@ import { Motif } from './Motifs.tsx';
 import './affiches.css';
 import './prevenir.css';
 
+//ms comment : Shape of an email
 const ADRESSE = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/;
 
+//ms comment : A small window over the page
 function Fenetre({ titre, onFermer, children }: { readonly titre: string; readonly onFermer: () => void; readonly children: ReactNode }) {
+  //ms comment : The element of the window
   const boite = useRef<HTMLDialogElement>(null);
   const mots = t.studioPage.fenetre;
   const jours = joursAvantLaSortie(new Date());
+  //ms comment : Opens the window and holds the page still
   useEffect(() => {
     boite.current?.showModal();
     const avant = document.body.style.overflow;
@@ -35,6 +39,7 @@ function Fenetre({ titre, onFermer, children }: { readonly titre: string; readon
     };
   }, []);
   /* le fond du dialogue lui appartient : un clic sur lui est un clic a cote */
+  //ms comment : A click outside closes the window
   const aCote = (e: MouseEvent): void => {
     if (e.target === boite.current) boite.current?.close();
   };
@@ -68,14 +73,20 @@ function Fenetre({ titre, onFermer, children }: { readonly titre: string; readon
   );
 }
 
+//ms comment : Where the form is
 type Etat = 'saisie' | 'envoi' | 'fait' | 'adresse' | 'echec';
 
+//ms comment : The window to be told of the release
 export function FenetrePrevenir({ onFermer }: { readonly onFermer: () => void }) {
   const mots = t.studioPage.fenetre;
+  //ms comment : Email typed
   const [adresse, setAdresse] = useState('');
+  //ms comment : Hidden field that only robots fill
   const [piege, setPiege] = useState('');
+  //ms comment : Step of the form
   const [etat, setEtat] = useState<Etat>('saisie');
   const champ = useId();
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     const propre = adresse.trim();
@@ -134,9 +145,12 @@ export function FenetrePrevenir({ onFermer }: { readonly onFermer: () => void })
 }
 
 /** Ce qu'ouvre le lien de chaque envoi. */
+//ms comment : The window to leave the list
 export function FenetreStop({ jeton, onFermer }: { readonly jeton: string; readonly onFermer: () => void }) {
   const mots = t.studioPage.fenetre;
+  //ms comment : Step of the form
   const [etat, setEtat] = useState<Etat>('saisie');
+  //ms comment : Leaves the list
   const partir = (): void => {
     setEtat('envoi');
     void import('../lib/prevenir.ts')

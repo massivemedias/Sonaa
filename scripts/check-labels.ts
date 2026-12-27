@@ -24,8 +24,10 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Folder of the atlas
 const ATLAS = fileURLToPath(new URL('../src/atlas', import.meta.url));
 
+//ms comment : Errors found
 const errors: string[] = [];
 
 /* LES REGLES 1 ET 2 PORTAIENT SUR LE MOTEUR DE LA CARTE EN TROIS DIMENSIONS,

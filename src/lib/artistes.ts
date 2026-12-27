@@ -15,19 +15,25 @@
 
 import donnees from '../data/artistes.json';
 
+//ms comment : What the script writes at the end
 interface Livre {
+  //ms comment : The fact, or when it was made
   readonly fait: string;
+  //ms comment : Results, by style
   readonly parGenre: Record<string, string[]>;
 }
 
+//ms comment : The artists of each style, read from the data
 const LIVRE = donnees as Livre;
 
 /** Les artistes d'un genre, du plus ecoute au moins. Vide quand la moisson
     n'a rien trouve pour ce style, ce qui arrive et se dit. */
+//ms comment : Artists of a style, the most played first
 export function artistesDuGenre(genreId: string): readonly string[] {
   return LIVRE.parGenre[genreId] ?? [];
 }
 
 /** Quand la moisson a ete faite. Une liste d'artistes sans date se lit comme
     une verite intemporelle, alors que c'est un releve. */
+//ms comment : Date when the artists were collected
 export const moissonFaiteLe: string = LIVRE.fait;

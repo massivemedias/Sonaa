@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { editionValable, poserProchaineEdition } from './prochaine-edition.ts';
 
+//ms comment : A small file of festivals for the tests
 const FICHIER = ['  {', '    "id": "mutek-montreal",', '    "nom": "MUTEK",', '  },', '  {', '    "id": "igloofest",', '    "prochaineEdition": {"debut": "2026-01-15", "fin": "2026-02-07", "source": "https://a.ca"},', '    "nom": "Igloofest",', '  },'].join('\n');
 
 describe('poserProchaineEdition', () => {

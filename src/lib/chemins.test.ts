@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { cheminAligne, cheminDuHash, hashDuChemin, langueDuChemin, slug, ancreDe, ancreSuperflue } from './chemins.ts';
 
+//ms comment : Checks how the addresses of the pages are made
 describe('slug', () => {
   it('met en minuscules, retire les accents et joint par un tiret', () => {
     expect(slug('Dub Techno')).toBe('dub-techno');

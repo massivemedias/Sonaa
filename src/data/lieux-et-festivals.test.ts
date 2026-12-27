@@ -9,6 +9,7 @@ import {
 import { soireesPourLieu } from '../atlas/soirees-du-lieu.ts';
 import type { Soiree } from '../lib/agenda.ts';
 
+//ms comment : Checks the list of clubs and festivals
 describe('Atlas des clubs et festivals', () => {
   it('couvre les 20 villes du calendrier SONAA (ADR-118), 400 salles et clubs, dont 38 à Montréal, 30 à Barcelone, 22 à Montpellier', () => {
     const clubs = LIEUX_ET_FESTIVALS.filter((l) => l.type === 'club');

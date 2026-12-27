@@ -19,7 +19,9 @@ import { t } from '../langue/langue.ts';
 /* LA HAUTEUR D'UN CRAN, ecrite une seule fois : la carte, la case de decennie
    et le trait de filiation la lisent tous les trois. Trois ecritures d'un meme
    nombre finiraient par diverger, et ce projet en a fait la demonstration. */
+//ms comment : Height of one step, in pixels
 const CRAN_PX = 44;
+//ms comment : Empty space around a decade, in pixels
 const MARGE_DECENNIE_PX = 10;
 
 /* LA VUE PAR EPOQUE. Chaque nombre est ecrit une seule fois et lu par le
@@ -31,13 +33,19 @@ const MARGE_DECENNIE_PX = 10;
    les dates saisies font remonter la musique concrete et l'electroacoustique a
    1948, les plus anciens genres tombaient en x NEGATIF, c'est-a-dire hors
    ecran a gauche : la vue commencait douze ans apres son sujet. */
+//ms comment : First year shown
 const AN_DEBUT = 1948;
+//ms comment : The decades
 const DECENNIES = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+//ms comment : Pixels for a year
 const PX_PAR_AN = 26;
+//ms comment : Width of a box, in pixels
 const LARGEUR_CASE = 128;
 /* L'ecart minimal entre deux cases d'un meme couloir : la largeur d'une case
    plus une respiration. En dessous, elles se toucheraient. */
+//ms comment : Least distance between two boxes of a row
 const ECART_CASE = LARGEUR_CASE + 8;
+//ms comment : Height of a row, in pixels
 const COULOIR_PX = 40;
 
 /* LA MEME GEOMETRIE, TOURNEE D'UN QUART DE TOUR.
@@ -57,33 +65,48 @@ const COULOIR_PX = 40;
    Quarante-huit ne suffisait pas encore : cinquante-deux, c'est le seuil
    tactile avec une ligne de lecture. L'axe s'allonge d'autant : on defile
    plus, on vise juste. */
+//ms comment : Height of a box on a phone, in pixels
 const HAUTEUR_CASE = 52;
+//ms comment : Least distance between two boxes on a phone
 const ECART_CASE_V = HAUTEUR_CASE + 10;
+//ms comment : Pixels for a year on a phone
 const PX_PAR_AN_V = 16;
+//ms comment : Width of a column on a phone, in pixels
 const COULOIR_PX_V = 176;
 
+//ms comment : A style with the year where it is placed
 interface GenreWithYear extends Genre {
+  //ms comment : Year where it is placed
   yearDeduced: number;
   /** Vrai si la date vient de `yearStart` et non d'une deduction. */
+  //ms comment : True when the year is known and not guessed
   dateSure: boolean;
+  //ms comment : True when it also comes from another family
   hasGraft: boolean;
+  //ms comment : Those other families
   graftFamilies: number[];
 }
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Called to open a style
   onOpen: (familyIndex: number, genreLocal: number) => void;
 }
 
+//ms comment : The styles through time
 export function ChronologyView({ onOpen }: Props) {
   /* Premiere famille ouverte d'office sur telephone : quatorze accordéons
      fermés, c'est un écran vide. Sur grand écran on n'en a pas besoin,
      les quatorze colonnes sont déjà là. */
+  //ms comment : True on a narrow screen
   const [narrow, setNarrow] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches
   );
+  //ms comment : Family open on a phone
   const [openFamily, setOpenFamily] = useState<number | null>(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches ? 0 : null
   );
+  //ms comment : True to show only the main styles
   const [showMajorsOnly, setShowMajorsOnly] = useState(false);
   /* DEUX VUES COMPLEMENTAIRES, ET ON GARDE LES DEUX.
 
@@ -92,15 +115,19 @@ export function ChronologyView({ onOpen }: Props) {
      les annees 90 explosent, ce que quatorze colonnes separees ne peuvent pas
      montrer. Chacune perd ce que l'autre gagne, d'ou le selecteur plutot qu'un
      remplacement. */
+  //ms comment : By family or by period
   const [vue, setVue] = useState<'familles' | 'epoque'>('familles');
 
+  //ms comment : Follows the width of the screen
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
+    //ms comment : Notes whether the screen is narrow
     const suivre = (): void => setNarrow(mq.matches);
     mq.addEventListener('change', suivre);
     return () => mq.removeEventListener('change', suivre);
   }, []);
 
+  //ms comment : Styles of each family, by date
   const genresByFamily = useMemo(() => {
     const result: GenreWithYear[][] = [];
 
@@ -143,12 +170,14 @@ export function ChronologyView({ onOpen }: Props) {
     return result;
   }, []);
 
+  //ms comment : Numbers written at the top
   const stats = useMemo(() => {
     const all = genresByFamily.flat();
     const majors = all.filter(g => g.major);
     return { total: all.length, majors: majors.length };
   }, [genresByFamily]);
 
+  //ms comment : Place of each decade on the page
   const decadeScale = useMemo(() => {
     const counts: Record<number, number> = {};
     genresByFamily.flat().forEach(g => {
@@ -214,6 +243,7 @@ export function ChronologyView({ onOpen }: Props) {
      donc la lecture de haut en bas suit toujours le temps. Ce qu'on perd est
      la position exacte a l'annee pres, ce qui ne se lisait de toute facon pas
      quand deux cartes se recouvraient. */
+  //ms comment : Height of a card on the page
   const getYPosition = useCallback((year: number, cran = 0): number => {
     const decade = Math.floor(year / 10) * 10;
     const pos = decadeScale.positions[decade];
@@ -223,6 +253,7 @@ export function ChronologyView({ onOpen }: Props) {
 
   /* Le cran de chaque genre, calcule PAR COLONNE : deux familles peuvent
      occuper le meme cran de la meme decennie, elles ne se croisent jamais. */
+  //ms comment : Step of each card in its decade, column by column
   const cransParFamille = useCallback((genres: GenreWithYear[]) => {
     const compteur: Record<number, number> = {};
     const crans = new Map<string, number>();
@@ -236,15 +267,18 @@ export function ChronologyView({ onOpen }: Props) {
     return crans;
   }, []);
 
+  //ms comment : Writes a guessed year: around 1990
   const formatYear = (year: number): string => {
     const fiveYear = Math.floor(year / 5) * 5;
     return `vers ${fiveYear}`;
   };
 
+  //ms comment : Opens or closes a family
   const toggleFamily = useCallback((index: number) => {
     setOpenFamily(prev => prev === index ? null : index);
   }, []);
 
+  //ms comment : Styles left after the filter
   const filteredGenres = useCallback((genres: GenreWithYear[]) => {
     if (!showMajorsOnly) return genres;
     return genres.filter(g => g.major);
@@ -257,6 +291,7 @@ export function ChronologyView({ onOpen }: Props) {
      Ici, une rangee par genre, 52 px, 17 px de nom, l'annee a droite, la
      profondeur en retrait. On lit une famille du pouce, on n'essaie pas de
      viser un timbre. */
+  //ms comment : A family as a list, on a phone
   const renderListeMobile = (familyIndex: number) => {
     const family = FAMILIES[familyIndex];
     const genres = filteredGenres(genresByFamily[familyIndex] || []);
@@ -316,6 +351,7 @@ export function ChronologyView({ onOpen }: Props) {
      cadre (overflow-x coupe) : on voyait un ecran vide. Deux cent dix-neuf
      cases ne tiennent pas en couloirs sur 390 px. On lit le temps de haut
      en bas, une rangee par genre, la pastille dit la famille. */
+  //ms comment : The periods as a list, on a phone
   const renderListeEpoqueMobile = () => {
     const tous = genresByFamily
       .flatMap((genres, fi) =>
@@ -366,6 +402,7 @@ export function ChronologyView({ onOpen }: Props) {
     );
   };
 
+  //ms comment : The card of a style
   const renderGenre = (genre: GenreWithYear, familyIndex: number, genreLocal: number, cran = 0) => {
     const family = FAMILIES[familyIndex];
     const yPos = getYPosition(genre.yearDeduced, cran);
@@ -398,6 +435,7 @@ export function ChronologyView({ onOpen }: Props) {
     );
   };
 
+  //ms comment : The column of a family
   const renderTimeline = (familyIndex: number) => {
     const genres = filteredGenres(genresByFamily[familyIndex] || []);
     const family = FAMILIES[familyIndex];
@@ -462,6 +500,7 @@ export function ChronologyView({ onOpen }: Props) {
         valeur de cette vue : deplacer une case en x mentirait sur la
         chronologie, alors que la descendre d'un couloir ne coute qu'un trait
         de rappel un peu plus long. */
+  //ms comment : Where each box goes in the view by period
   const placementEpoque = useMemo(() => {
     const tous = genresByFamily
       .flatMap((genres, fi) => genres.map((g, gl) => ({ g, fi, gl })))
@@ -501,6 +540,7 @@ export function ChronologyView({ onOpen }: Props) {
     return { poses, profondeur, largeurTotale };
   }, [genresByFamily, showMajorsOnly, narrow]);
 
+  //ms comment : The view by period
   const renderEpoque = () => {
     const { poses, profondeur, largeurTotale } = placementEpoque;
     const couloir = narrow ? COULOIR_PX_V : COULOIR_PX;

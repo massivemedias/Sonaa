@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { adresseCourte, adresseDuReseau, liensAffiches, RESEAUX } from './reseaux.ts';
 
+//ms comment : Finds a network
 const reseau = (id: string) => RESEAUX.find((r) => r.id === id)!;
 
 describe('adresseDuReseau', () => {

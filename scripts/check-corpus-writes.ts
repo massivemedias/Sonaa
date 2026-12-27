@@ -18,11 +18,15 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Folder of the scripts
 const SCRIPTS = fileURLToPath(new URL('.', import.meta.url));
+//ms comment : The only file allowed to write the corpus
 const STORE = 'lib/corpus-store.ts';
 
+//ms comment : Errors found
 const errors: string[] = [];
 
+//ms comment : Every script of a folder
 const walk = (dir: string, prefix = ''): string[] => {
   const out: string[] = [];
   for (const name of readdirSync(dir)) {

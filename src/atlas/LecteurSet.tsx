@@ -44,17 +44,25 @@ import { t } from '../langue/langue.ts';
 /* Barres serrees, comme demande : 2 px de barre, 1 px d'ecart. A 800 barres
    cela fait 2400 px de dessin ideal, ramene a la largeur reelle par le
    sous-echantillonnage ci-dessous. */
+//ms comment : Width of a bar, in pixels
 const LARGEUR_BARRE = 2;
+//ms comment : Space between two bars, in pixels
 const ECART = 1;
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : The mixtape
   readonly set: SetDJ;
   /** Le grand lecteur de la page d'un set, ou la version compacte des listes. */
+  //ms comment : True for the small player of the lists
   readonly compact?: boolean;
 }
 
+//ms comment : The player of a mix
 export function LecteurSet({ set, compact = false }: Props) {
+  //ms comment : The canvas of the wave
   const toileRef = useRef<HTMLCanvasElement | null>(null);
+  //ms comment : Place under the mouse, from 0 to 1
   const [survol, setSurvol] = useState<number | null>(null);
 
   /* CE LECTEUR NE MONTRE QUE CE QUI LE CONCERNE. Le son en cours est peut-etre
@@ -67,11 +75,13 @@ export function LecteurSet({ set, compact = false }: Props) {
   const duree = courant && lecture.duree > 0 ? lecture.duree : (set.duree_s ?? 0);
   const erreur = courant && lecture.erreur ? t.mixtapeIllisible : null;
 
+  //ms comment : The wave
   const onde = useRef<Uint8Array | null>(null);
   if (onde.current === null) onde.current = lireOnde(set.onde);
 
   /* --- Le dessin ---------------------------------------------------------- */
 
+  //ms comment : Draws the wave
   const dessiner = useCallback(() => {
     const toile = toileRef.current;
     if (!toile) return;
@@ -137,11 +147,14 @@ export function LecteurSet({ set, compact = false }: Props) {
     }
   }, [position, duree, survol]);
 
+  //ms comment : Draws again when something changes
   useEffect(() => {
     dessiner();
   }, [dessiner]);
 
+  //ms comment : Draws again when the window changes size
   useEffect(() => {
+    //ms comment : Draws the wave again
     const surRedimension = (): void => dessiner();
     window.addEventListener('resize', surRedimension);
     return () => window.removeEventListener('resize', surRedimension);
@@ -151,6 +164,7 @@ export function LecteurSet({ set, compact = false }: Props) {
 
   /* Toujours dans un geste. Si ce set n'est pas celui qui est charge, on le
      charge et on le lance ; sinon on bascule. */
+  //ms comment : Switches it on or off
   const basculer = useCallback(() => {
     /* ON ECOUTE CONNECTE : voir porte-ecoute.ts. La porte ouvre elle-meme le
        panneau de connexion quand elle refuse. */
@@ -161,6 +175,7 @@ export function LecteurSet({ set, compact = false }: Props) {
 
   /* Se placer dans un set qui n'est pas charge le charge d'abord : le clic
      sur la forme d'onde d'un set au repos doit mener la, et pas nulle part. */
+  //ms comment : Moves in the mix, and loads it first if needed
   const placer = useCallback(
     (secondes: number) => {
       if (!peutEcouter()) return;
@@ -170,11 +185,13 @@ export function LecteurSet({ set, compact = false }: Props) {
     [courant, set]
   );
 
+  //ms comment : Place of the mouse on the wave, from 0 to 1
   const positionDuClic = (e: React.MouseEvent<HTMLCanvasElement>): number => {
     const r = e.currentTarget.getBoundingClientRect();
     return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
   };
 
+  //ms comment : A click moves the sound
   const chercher = (e: React.MouseEvent<HTMLCanvasElement>): void => {
     if (duree <= 0) return;
     placer(positionDuClic(e) * duree);

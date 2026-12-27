@@ -45,14 +45,18 @@ import { adresseCourte, liensAffiches } from '../lib/reseaux.ts';
 import { langue, t } from '../langue/langue.ts';
 import './mixtape.css';
 
+//ms comment : The window that makes a video, loaded only when opened
 const GenerateurReel = lazy(() => import('./GenerateurReel.tsx').then((m) => ({ default: m.GenerateurReel })));
 
 /** Demande le panneau du compte, avec la raison. */
+//ms comment : Asks the visitor to sign in
 function demanderCompte(): void {
   window.dispatchEvent(new CustomEvent(EVENEMENT_CONNEXION, { detail: t.compteRequisMixtape }));
 }
 
+//ms comment : Writes a time as: 3 days ago
 const FORMAT_RELATIF = new Intl.RelativeTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { numeric: 'auto' });
+//ms comment : Says how long ago something was written
 function ilYA(iso: string): string {
   const s = (new Date(iso).getTime() - Date.now()) / 1000;
   const pas: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -68,11 +72,15 @@ function ilYA(iso: string): string {
 }
 
 /* ═══ J'AIME ═══ */
+//ms comment : The button to like a mix
 export function BoutonJaime({ set }: { set: SetDJ }) {
   const { session } = useSession();
+  //ms comment : Number of likes
   const [n, setN] = useState<number | null>(null);
+  //ms comment : True when the visitor likes it
   const [aime, setAime] = useState(false);
 
+  //ms comment : Reads the number of likes
   useEffect(() => {
     let vivant = true;
     void likesDesSets([set.id]).then((m) => vivant && setN(m.get(set.id) ?? 0));
@@ -80,6 +88,7 @@ export function BoutonJaime({ set }: { set: SetDJ }) {
       vivant = false;
     };
   }, [set.id]);
+  //ms comment : Reads whether the visitor likes it
   useEffect(() => {
     let vivant = true;
     if (!session) {
@@ -92,6 +101,7 @@ export function BoutonJaime({ set }: { set: SetDJ }) {
     };
   }, [set.id, session]);
 
+  //ms comment : Likes, or stops liking
   const basculer = async (): Promise<void> => {
     if (!session) return demanderCompte();
     const voulu = !aime;
@@ -118,23 +128,31 @@ export function BoutonJaime({ set }: { set: SetDJ }) {
    Instagram. L'adresse partagee d'une mixtape est celle de la page
    pre-rendue (/mixtapes/<id>/), qui porte la pochette, le titre et la
    description pour l'apercu de Facebook. */
+//ms comment : Public address of a mix or a track
 export function adresseDuSet(set: SetDJ): string {
   return `https://sonaa.ca/${set.nature === 'morceau' ? 'tracks' : 'mixtapes'}/${set.id}/`;
 }
 
+//ms comment : The button to share
 export function BoutonPartager({ url, titre, set }: { url: string; titre: string; set?: SetDJ }) {
+  //ms comment : Whether it is open
   const [ouvert, setOuvert] = useState(false);
+  //ms comment : True when the video window is open
   const [reel, setReel] = useState(false);
+  //ms comment : True just after the link was copied
   const [copie, setCopie] = useState(false);
   const texte = `${titre} sur SONAA`;
   const natif = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   /* Le menu se ferme a un clic ailleurs et a Echap. */
+  //ms comment : Closes the menu with a click elsewhere or Escape
   useEffect(() => {
     if (!ouvert) return;
+    //ms comment : Closes the menu for a click outside
     const ailleurs = (e: PointerEvent): void => {
       if (!(e.target instanceof Element) || !e.target.closest('.mx-partage')) setOuvert(false);
     };
+    //ms comment : Escape closes the window
     const echap = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') setOuvert(false);
     };
@@ -146,6 +164,7 @@ export function BoutonPartager({ url, titre, set }: { url: string; titre: string
     };
   }, [ouvert]);
 
+  //ms comment : Copies the link
   const copier = async (): Promise<void> => {
     try {
       await navigator.clipboard.writeText(url);
@@ -213,18 +232,26 @@ export function BoutonPartager({ url, titre, set }: { url: string; titre: string
 /* ═══ LES COMMENTAIRES ═══ Les plus recents d'abord. Pendant que la mixtape
    joue, on peut attacher le commentaire a l'instant ecoute, comme sur
    SoundCloud ; la pastille de temps ramene a cet instant. */
+//ms comment : The comments of a mix
 export function Commentaires({ set }: { set: SetDJ }) {
   const { session } = useSession();
   const lecture = useLectureSet();
+  //ms comment : The comments, null while they load
   const [liste, setListe] = useState<CommentaireSet[] | null>(null);
+  //ms comment : Text typed in the form
   const [texte, setTexte] = useState('');
+  //ms comment : True to attach the comment to the moment that plays
   const [auMoment, setAuMoment] = useState(true);
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Message shown to the visitor
   const [message, setMessage] = useState<string | null>(null);
 
+  //ms comment : Reads the comments
   const recharger = useCallback(async () => {
     setListe(await commentairesDuSet(set.id));
   }, [set.id]);
+  //ms comment : Reads them at the start
   useEffect(() => {
     void recharger();
   }, [recharger]);
@@ -232,6 +259,7 @@ export function Commentaires({ set }: { set: SetDJ }) {
   const ici = lecture.set?.id === set.id;
   const position = ici ? Math.floor(lecture.position) : null;
 
+  //ms comment : Sends the comment
   const envoyer = async (): Promise<void> => {
     if (!session) return demanderCompte();
     if (!texte.trim()) return;
@@ -248,6 +276,7 @@ export function Commentaires({ set }: { set: SetDJ }) {
     }
   };
 
+  //ms comment : Goes to a moment of the mix
   const allerA = (s: number): void => {
     if (lecture.set?.id !== set.id) jouerLeSet(set);
     window.setTimeout(() => chercherDansLeSet(s), lecture.set?.id === set.id ? 0 : 400);
@@ -341,9 +370,13 @@ export function Commentaires({ set }: { set: SetDJ }) {
 
 /* ═══ L'ARTISTE, EN COLONNE ═══ Sa banniere, son portrait, son lieu, ses
    chiffres, sa presentation et ses reseaux. */
+//ms comment : The card of the artist, beside the mix
 export function CarteArtiste({ compte, sets }: { compte: string; sets: readonly SetDJ[] }) {
+  //ms comment : The artist
   const [a, setA] = useState<ArtistePublic | null>(null);
+  //ms comment : Number of likes of all the mixes
   const [likes, setLikes] = useState(0);
+  //ms comment : Reads the artist
   useEffect(() => {
     let vivant = true;
     void unArtiste(compte).then((x) => vivant && setA(x));
@@ -351,6 +384,7 @@ export function CarteArtiste({ compte, sets }: { compte: string; sets: readonly 
       vivant = false;
     };
   }, [compte]);
+  //ms comment : Counts the likes
   useEffect(() => {
     let vivant = true;
     void likesDesSets(sets.map((s) => s.id)).then((m) => {
@@ -411,8 +445,11 @@ export function CarteArtiste({ compte, sets }: { compte: string; sets: readonly 
 
 /* ═══ D'AUTRES MIXTAPES ═══ Celles du meme artiste d'abord, puis les plus
    recentes des autres ; six en tout. */
+//ms comment : Other mixes, the same artist first
 export function AutresMixtapes({ set }: { set: SetDJ }) {
+  //ms comment : Every public mix
   const [tous, setTous] = useState<SetDJ[] | null>(null);
+  //ms comment : Reads the mixes
   useEffect(() => {
     let vivant = true;
     void setsPublics().then((x) => vivant && setTous(x));
@@ -420,6 +457,7 @@ export function AutresMixtapes({ set }: { set: SetDJ }) {
       vivant = false;
     };
   }, []);
+  //ms comment : The six mixes shown
   const choix = useMemo(() => {
     if (!tous) return [];
     const autres = tous.filter((s) => s.id !== set.id);
@@ -458,16 +496,21 @@ export function AutresMixtapes({ set }: { set: SetDJ }) {
    fichier depose, et comment il s'ecoute (combien de personnes, combien de
    minutes, dans combien de pays : voir stats_publiques_set). Rien n'y dit
    qui ecoute. */
+//ms comment : Writes a date
 const FORMAT_DE_DATE = new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' });
 
+//ms comment : Format of the file and its quality
 function formatDuFichier(set: SetDJ): string {
   const ext = (set.audio_path.split('.').pop() ?? '').toLowerCase();
   const nom = ext === 'aif' || ext === 'aiff' ? 'AIFF' : ext.toUpperCase();
   return ['wav', 'flac', 'aif', 'aiff'].includes(ext) ? t.formatSansPerte(nom) : nom;
 }
 
+//ms comment : The facts about a mix
 export function FicheMixtape({ set }: { set: SetDJ }) {
+  //ms comment : Numbers of plays
   const [stats, setStats] = useState<StatsPubliquesSet | null>(null);
+  //ms comment : Reads the numbers
   useEffect(() => {
     let vivant = true;
     void statsPubliquesSet(set.id).then((x) => vivant && setStats(x));
@@ -508,11 +551,14 @@ export function FicheMixtape({ set }: { set: SetDJ }) {
 
 /* ═══ LA TRACKLIST ═══ Les temps en tete de ligne menent a l'instant, comme
    les commentaires datés. */
+//ms comment : The list of the tracks of a mix
 export function Tracklist({ set }: { set: SetDJ }) {
   const lecture = useLectureSet();
+  //ms comment : The lines of the list, with their times
   const lignes = useMemo(() => lireTracklist(set.tracklist), [set.tracklist]);
   if (lignes.length === 0) return null;
   const ici = lecture.set?.id === set.id;
+  //ms comment : Goes to a moment of the mix
   const allerA = (s: number): void => {
     if (!ici) jouerLeSet(set);
     window.setTimeout(() => chercherDansLeSet(s), ici ? 0 : 400);

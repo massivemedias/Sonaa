@@ -14,21 +14,32 @@ import {
   type Proposition,
 } from '../lib/proposals.ts';
 
+//ms comment : Name of each style
 export const LABEL_DE_GENRE = new Map<string, string>(
   STRUCTURES.flatMap((s) => s.genres.map((g) => [g.id, g.label] as [string, string]))
 );
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : The proposal shown
   readonly proposition: Proposition;
+  //ms comment : Vote of the visitor
   readonly monVote: number;
+  //ms comment : True when the visitor made it
   readonly estMienne: boolean;
+  //ms comment : True when the visitor is logged in
   readonly connecte: boolean;
+  //ms comment : True for a moderator
   readonly moderateur: boolean;
+  //ms comment : Votes for or against
   readonly onVote: (p: Proposition, valeur: 1 | -1) => void;
+  //ms comment : Says that a decision was made
   readonly onDecision: () => void;
+  //ms comment : Says that something failed
   readonly onErreur: (message: string) => void;
 }
 
+//ms comment : The card of a proposal
 export function ProposalCard({
   proposition: p,
   monVote,
@@ -39,7 +50,9 @@ export function ProposalCard({
   onDecision,
   onErreur,
 }: Props) {
+  //ms comment : Note written by the person who decides
   const [note, setNote] = useState('');
+  //ms comment : True while the decision is sent
   const [enCours, setEnCours] = useState(false);
   const genre = LABEL_DE_GENRE.get(p.genre_id) ?? p.genre_id;
   const payload = p.payload as Record<string, string>;
@@ -52,6 +65,7 @@ export function ProposalCard({
         ? `Correction : ${LIBELLE_CHAMP[(payload.field ?? 'description') as ChampEditable] ?? payload.field}`
         : `Filiation : viendrait de ${LABEL_DE_GENRE.get(payload.parent_id ?? '') ?? payload.parent_id}`;
 
+  //ms comment : Accepts, refuses or adds the proposal to the site
   async function decider(statut: 'accepted' | 'rejected' | 'merged') {
     setEnCours(true);
     try {

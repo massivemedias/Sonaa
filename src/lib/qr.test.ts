@@ -4,6 +4,7 @@ import { QR_MAX_OCTETS, matriceQR } from './qr.ts';
 /* La grille a ete comparee, masque pour masque, a celle de la bibliotheque
    segno (Python) le 7 decembre 2026 : identique, a un octet de bourrage
    pres que segno ajoute en trop. Ces tests gardent la forme. */
+//ms comment : Checks the QR codes
 describe('matriceQR', () => {
   const m = matriceQR('https://sonaa.ca/#/billet/0123456789abcdef01234567');
   it('version 4 : 33 modules de cote', () => {

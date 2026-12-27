@@ -32,11 +32,13 @@ import { fileURLToPath } from 'node:url';
 import { normalise, sleep } from './lib/match.ts';
 import { patchTracks } from './lib/corpus-store.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
 
 /* Jeton depuis l'environnement OU un fichier .env à la racine (gitignoré).
    Sans dépendance : trois lignes de parseur suffisent, et le script marche
    que le jeton soit exporté dans le shell ou posé dans le fichier. */
+//ms comment : Reads a key in the environment or in the .env file
 const envToken = (name: string): string | undefined => {
   if (process.env[name]) return process.env[name];
   try {
@@ -47,28 +49,46 @@ const envToken = (name: string): string | undefined => {
     return undefined;
   }
 };
+//ms comment : Discogs key
 const TOKEN = envToken('DISCOGS_TOKEN');
+//ms comment : Option --limit, as text
 const limitArg = process.argv.find((a) => a.startsWith('--limit='));
+//ms comment : How many tracks to search at most
 const LIMIT = limitArg ? Number.parseInt(limitArg.slice('--limit='.length), 10) : Infinity;
 
+//ms comment : Name we give to Discogs
 const UA = 'SONAA/1.0 +https://sonaa.ca/';
 
+//ms comment : The release of a track
 interface Release {
+  //ms comment : Name shown
   label: string | null;
+  //ms comment : Catalogue number
   catno: string | null;
+  //ms comment : Country
   country: string | null;
+  //ms comment : Year
   year: number | null;
+  //ms comment : Format
   format: string | null;
 }
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Album name
   album?: string;
+  //ms comment : Release it comes from
   release?: Release;
 }
+//ms comment : The corpus: every family, style and track
 interface Corpus {
+  //ms comment : Styles
   genres: { id: string; tracks: Track[] }[];
 }
 
@@ -83,6 +103,7 @@ if (!TOKEN) {
 
 /* 60 requêtes par minute avec jeton : on reste dessous, et on respecte les
    entêtes de ratelimit quand Discogs le demande. */
+//ms comment : Asks Discogs, without going over its limit
 const discogs = async (url: string): Promise<unknown | null> => {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const res = await fetch(url, {
@@ -98,6 +119,7 @@ const discogs = async (url: string): Promise<unknown | null> => {
   return null;
 };
 
+//ms comment : Whether two artist names mean the same
 const sameArtist = (a: string, b: string): boolean => {
   const na = normalise(a);
   const nb = normalise(b);
@@ -110,6 +132,7 @@ const sameArtist = (a: string, b: string): boolean => {
    multiple (feat, and, vs). L'analyse des 112 échecs de la première passe
    montrait exactement ces deux classes. La correspondance en aval reste
    aussi exigeante : le repli élargit la RECHERCHE, pas l'acceptation. */
+//ms comment : Other ways of writing the artist and title, to try in turn
 const variants = (artist: string, title: string): [string, string][] => {
   const out: [string, string][] = [[artist, title]];
   const bareTitle = title.replace(/\s*\([^)]*\)\s*$/, '').trim();
@@ -122,6 +145,7 @@ const variants = (artist: string, title: string): [string, string][] => {
   return out;
 };
 
+//ms comment : Release of a track, trying each way of writing it
 const resolveRelease = async (artist: string, title: string): Promise<Release | null> => {
   for (const [tryArtist, tryTitle] of variants(artist, title)) {
     const found = await resolveReleaseOnce(tryArtist, tryTitle);
@@ -130,6 +154,7 @@ const resolveRelease = async (artist: string, title: string): Promise<Release | 
   return null;
 };
 
+//ms comment : Release of a track, for one way of writing it
 const resolveReleaseOnce = async (artist: string, title: string): Promise<Release | null> => {
   const search = (await discogs(
     'https://api.discogs.com/database/search?type=release&per_page=12&sort=year&sort_order=asc' +
@@ -178,7 +203,9 @@ const resolveReleaseOnce = async (artist: string, title: string): Promise<Releas
 
 /* Écriture par le SEUL module autorisé. La sortie remplace l'album : deux
    champs qui disent presque la même chose seraient une source de confusion. */
+//ms comment : Releases found, by video
 const remember = new Map<string, Release>();
+//ms comment : Writes the corpus on the disk
 const writeCorpus = (): void => {
   const patches = new Map<string, { release?: unknown; album?: unknown }>();
   for (const [videoId, release] of remember) {
@@ -187,9 +214,12 @@ const writeCorpus = (): void => {
   patchTracks(['release', 'album'], patches);
 };
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
 
+//ms comment : Tracks to work on
 const queue: Track[] = [];
+//ms comment : Videos already seen
 const seen = new Set<string>();
 for (const genre of corpus.genres) {
   for (const list of [genre.tracks]) {
@@ -201,7 +231,9 @@ for (const genre of corpus.genres) {
   }
 }
 
+//ms comment : Tracks done
 let done = 0;
+//ms comment : Releases found
 let found = 0;
 for (const track of queue) {
   if (done >= LIMIT) break;

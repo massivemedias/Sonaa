@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { nomDeSource, regrouper } from './statistiques.ts';
 import { lireTracklist } from './sets.ts';
 
+//ms comment : Checks the numbers of the site
 describe('nomDeSource', () => {
   it('range les hotes sous le nom du service', () => {
     expect(nomDeSource('l.facebook.com', 'Direct')).toBe('Facebook');

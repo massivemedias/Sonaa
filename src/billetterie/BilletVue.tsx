@@ -22,6 +22,7 @@ import { courrielValide, icsDeLaSoiree, lienDuBillet, lienGoogleAgenda, taxesInc
 import { ErreurBillets, billetPublic, porteGardee, retrouver, scannerEnLigne, transferer, type BilletPublic } from '../lib/billets.ts';
 import { CodeQR, argent, dateLongue, heure } from './commun.tsx';
 
+//ms comment : Saves a file on the computer
 function telecharger(nom: string, contenu: string, type: string): void {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([contenu], { type }));
@@ -30,11 +31,17 @@ function telecharger(nom: string, contenu: string, type: string): void {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
+//ms comment : The form to give a ticket to somebody
 function Donner({ b, fait }: { b: BilletPublic; fait: (courriel: string) => void }) {
+  //ms comment : Name typed in the form
   const [nom, setNom] = useState('');
+  //ms comment : Email typed in the form
   const [courriel, setCourriel] = useState('');
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : Error shown to the visitor, empty if none
   const [erreur, setErreur] = useState('');
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (envoi || !courrielValide(courriel.trim())) return;
@@ -73,10 +80,15 @@ function Donner({ b, fait }: { b: BilletPublic; fait: (courriel: string) => void
   );
 }
 
+//ms comment : The page of a ticket
 export function BilletVue({ code }: { code: string }) {
+  //ms comment : The ticket, null while it loads
   const [b, setB] = useState<BilletPublic | null | 'absent'>(null);
+  //ms comment : Message for the staff at the door
   const [porte, setPorte] = useState<string | null>(null);
+  //ms comment : Email to which it was given
   const [donneA, setDonneA] = useState<string | null>(null);
+  //ms comment : Reads the ticket
   useEffect(() => {
     let vivant = true;
     billetPublic(code).then(
@@ -105,6 +117,7 @@ export function BilletVue({ code }: { code: string }) {
 
   const gardee = porteGardee();
   const peutValider = gardee && gardee.evenement === b.evenement && !b.scanne && b.statut === 'valide';
+  //ms comment : Lets the person in, for the staff at the door
   const valider = async (): Promise<void> => {
     if (!gardee) return;
     try {
@@ -191,12 +204,17 @@ export function BilletVue({ code }: { code: string }) {
   );
 }
 
+//ms comment : The page to find lost tickets
 export function Retrouver() {
+  //ms comment : Email typed in the form
   const [courriel, setCourriel] = useState('');
+  //ms comment : Where the sending is
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'fait' | 'trop' | 'erreur'>('saisie');
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${t.bil.retrouverTitre} · SONAA`;
   }, []);
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (etat === 'envoi' || !courrielValide(courriel.trim().toLowerCase())) return;

@@ -13,6 +13,7 @@
 
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
+//ms comment : Draws an icon
 export function FaIcon({ icon, className = 'fa-icon' }: { icon: IconDefinition; className?: string }) {
   const [w, h, , , path] = icon.icon;
   return (

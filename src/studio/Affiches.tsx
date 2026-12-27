@@ -20,32 +20,46 @@ import { Motif, type NomDeMotif } from './Motifs.tsx';
 import { mesureDe, nomDuPlugin, type NomDeCapture } from './plugins.ts';
 import './affiches.css';
 
+//ms comment : Background of a poster
 type Fond = 'brun' | 'nuit' | 'sapin' | 'creme';
 
+//ms comment : Width from which two posters fit side by side
 const LARGE = '(min-width: 900px)';
+//ms comment : Follows the width of the window
 const ecouter = (suite: () => void): (() => void) => {
   const m = window.matchMedia(LARGE);
   m.addEventListener('change', suite);
   return () => m.removeEventListener('change', suite);
 };
 /** Assez large pour deux affiches cote a cote. */
+//ms comment : Whether two posters fit side by side
 const useMurLarge = (): boolean => useSyncExternalStore(ecouter, () => window.matchMedia(LARGE).matches);
 
+//ms comment : What a poster needs
 interface Affiche {
+  //ms comment : Name
   readonly nom: NomDeMotif;
+  //ms comment : Its background
   readonly fond: Fond;
+  //ms comment : Picture
   readonly image: NomDeCapture;
   /** Seule sur sa ligne, elle prend tout l'ecran. */
+  //ms comment : True when it fills the whole line
   readonly seule?: boolean;
   /** Une face large et basse : elle prend tout le bas de l'affiche. */
+  //ms comment : True when the picture fills the bottom
   readonly socle?: boolean;
 }
 
 /** Une affiche : son dessin, son nom, ce qu'il fait, et sa face. */
+//ms comment : The poster of a plugin
 function Affiche({ nom, fond, image, seule = false, socle = false }: Affiche) {
   const mur = useMurLarge();
+  //ms comment : The element of the poster
   const boite = useRef<HTMLElement>(null);
+  //ms comment : True once it has been seen
   const [vue, setVue] = useState(false);
+  //ms comment : Starts the drawing when the poster arrives on the screen
   useEffect(() => {
     const el = boite.current;
     if (!el || vue) return;
@@ -88,9 +102,11 @@ function Affiche({ nom, fond, image, seule = false, socle = false }: Affiche) {
   );
 }
 
+//ms comment : The eight drums
 const PIECES = ['kick', 'snare', 'hat', 'clap', 'tom', 'cymbal', 'bell', 'perc'] as const;
 
 /** Les huit batteries a l'unite, sur une seule affiche. */
+//ms comment : The poster of the eight drums
 function Pieces() {
   return (
     <article className="aff aff-pieces" data-fond="sapin" style={{ '--lettres': 7 } as CSSProperties}>
@@ -111,8 +127,10 @@ function Pieces() {
 
 /** Les quatre Retro du logiciel, une fenetre entiere chacun, avec son nom. Une
     seule image coupee en quatre faisait croire a une app a rayures (Mika). */
+//ms comment : The four retro themes
 const RETRO = ['ruban', 'retronuit', 'retrocreme', 'retro2'] as const;
 
+//ms comment : The poster of the four themes
 function Habits() {
   const mots = t.studioPage.habits;
   return (
@@ -133,10 +151,12 @@ function Habits() {
   );
 }
 
+//ms comment : Families that have posters
 type CleDeFamille = 'synthes' | 'batteries' | 'platines' | 'effets';
 
 /** Une famille : sa bande du ruban, qui reste en haut avec le geste, puis ses
     affiches. */
+//ms comment : A family of plugins and its posters
 function Famille({ cle, bande, children }: { readonly cle: CleDeFamille; readonly bande: number; readonly children: ReactNode }) {
   const mots = t.studioPage[cle];
   return (
@@ -153,6 +173,7 @@ function Famille({ cle, bande, children }: { readonly cle: CleDeFamille; readonl
   );
 }
 
+//ms comment : All the posters
 export function MurDAffiches() {
   return (
     <div className="affiches">

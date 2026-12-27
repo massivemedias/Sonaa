@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { instantLocal } from './heure-locale.ts';
 
+//ms comment : Checks the local time of a city
 describe('instantLocal', () => {
   it('22 h a Montreal en septembre, c est 02:00 UTC le lendemain', () => {
     expect(instantLocal('2026-09-12', '22:00', 'America/Toronto').toISOString()).toBe('2026-09-13T02:00:00.000Z');

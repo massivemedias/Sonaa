@@ -12,6 +12,7 @@
 import { langue } from '../langue/langue.ts';
 import mesures from './captures.json';
 
+//ms comment : Every family and its plugins
 export const FAMILLES_STUDIO = [
   [
     'synthes',
@@ -96,20 +97,28 @@ export const FAMILLES_STUDIO = [
   ],
 ] as const;
 
+//ms comment : Name of a family
 export type FamilleStudio = (typeof FAMILLES_STUDIO)[number][0];
+//ms comment : Name of a plugin in the address
 export type SlugPlugin = (typeof FAMILLES_STUDIO)[number][1][number][0];
+//ms comment : Name of a picture
 type NomDeCapture = keyof typeof mesures;
 
+//ms comment : Every plugin, in order
 export const PLUGINS: readonly (readonly [SlugPlugin, string])[] = FAMILLES_STUDIO.flatMap(
   (famille): readonly (readonly [SlugPlugin, string])[] => famille[1]
 );
+//ms comment : Name of a plugin
 export const nomDuPlugin = (slug: SlugPlugin): string => PLUGINS.find(([s]) => s === slug)?.[1] ?? slug;
 
 /** Largeur et hauteur d'une capture en pixels CSS, a la taille du logiciel. */
+//ms comment : Size of a picture, in points
 export const mesureDe = (nom: NomDeCapture): { readonly width: number; readonly height: number } => {
   const [width = 0, height = 0] = mesures[nom];
   return { width, height };
 };
+//ms comment : Address of a picture
 export const captureDe = (nom: NomDeCapture): string =>
   `${import.meta.env.BASE_URL}studio/plugins/${nom}-retro-${langue}.webp`;
+//ms comment : Also given from here, for the pages that show pictures
 export type { NomDeCapture };

@@ -22,19 +22,24 @@ import { heureLocale } from '../lib/villes.ts';
 import { langue } from '../langue/langue.ts';
 import { teinteDesStyles } from './teinte-soiree.ts';
 
+//ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
 
 /** Le jour de la soiree, lu dans sa date nue : il est deja local a la salle,
     lui appliquer un fuseau le decalerait. */
+//ms comment : Day of the week, day and month of an event
 function partiesDuJour(date: string): { semaine: string; jour: string; mois: string } {
   const [a, m, j] = date.slice(0, 10).split('-').map(Number);
   const d = new Date(a ?? 1970, (m ?? 1) - 1, j ?? 1);
+  //ms comment : Writes one part of the date
   const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(LOCALE, o).format(d).replace(/\.$/, '');
   return { semaine: f({ weekday: 'short' }), jour: String(d.getDate()), mois: f({ month: 'short' }) };
 }
 
+//ms comment : Where the poster is shown: card, line or full page
 type Variante = 'carte' | 'ligne' | 'fiche';
 
+//ms comment : A poster drawn by us when the event has none
 export function AfficheGeneree({ soiree, fuseau, variante }: { soiree: Soiree; fuseau: string; variante: Variante }) {
   const teinte = teinteDesStyles(soiree.genres);
   const { semaine, jour, mois } = partiesDuJour(soiree.date);
@@ -80,6 +85,7 @@ export function AfficheGeneree({ soiree, fuseau, variante }: { soiree: Soiree; f
    montrait un rectangle vide. Elle prend l'affiche dessinee du calendrier :
    le jour, l'heure, la salle, le style. Le jour est celui de la ville, pas
    celui de Greenwich : une soiree a 23 h a Montreal reste le bon soir. */
+//ms comment : Poster of an event added by hand
 export function AfficheDeSoireeManuelle({
   soiree,
   fuseau,
@@ -108,6 +114,7 @@ export function AfficheDeSoireeManuelle({
 }
 
 /** L'affiche de la soiree si elle vient, l'affiche dessinee sinon. */
+//ms comment : Poster of the event, or the drawn one when it does not load
 export function ImageDeSoiree({
   soiree,
   fuseau,
@@ -119,6 +126,7 @@ export function ImageDeSoiree({
   variante: Variante;
   className: string;
 }) {
+  //ms comment : True when the picture did not load
   const [echec, setEchec] = useState(false);
   if (!soiree.affiche || echec) return <AfficheGeneree soiree={soiree} fuseau={fuseau} variante={variante} />;
   return (

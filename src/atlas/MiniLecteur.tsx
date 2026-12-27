@@ -23,9 +23,11 @@ import './mini-lecteur.css';
 
 /* Meme mecanisme que la barre du bas : le corps de page porte une classe
    tant que la barre est la, et la feuille de style reserve la place. */
+//ms comment : Class put on the page while the small player is there
 export const CLASSE_AVEC_MINI = 'avec-mini-lecteur';
 
 /* L'ADRESSE DE LA PAGE DU GENRE, depuis l'identifiant de sa liste. */
+//ms comment : Address of the page of a style
 function cheminDuGenre(id: string | null): string {
   if (!id) return '#/parcourir';
   for (let fi = 0; fi < FAMILIES.length; fi += 1) {
@@ -48,8 +50,10 @@ function cheminDuGenre(id: string | null): string {
    position visee, et le lecteur n'y saute qu'au lacher, une fois. Au
    clavier, les fleches reculent ou avancent de dix secondes, Debut et Fin
    vont aux deux bouts. */
+//ms comment : Seconds moved by an arrow key
 const SAUT = 10;
 
+//ms comment : The thin line that shows where the sound is, and that can be dragged
 function Filet({
   position,
   duree,
@@ -61,24 +65,30 @@ function Filet({
   readonly chercher: (secondes: number) => void;
   readonly libelle: string;
 }) {
+  //ms comment : The element of the line
   const boite = useRef<HTMLDivElement | null>(null);
+  //ms comment : Place while dragging, in seconds
   const [tire, setTire] = useState<number | null>(null);
   const montre = tire ?? position;
   const avancee = duree > 0 ? Math.min(1, Math.max(0, montre / duree)) : 0;
 
+  //ms comment : Place of the mouse, in seconds
   const versSecondes = (x: number): number => {
     const r = boite.current?.getBoundingClientRect();
     if (!r || r.width <= 0) return 0;
     return Math.min(1, Math.max(0, (x - r.left) / r.width)) * duree;
   };
+  //ms comment : Starts to drag
   const appuyer = (e: PointerEvent<HTMLDivElement>) => {
     if (duree <= 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     setTire(versSecondes(e.clientX));
   };
+  //ms comment : Goes on dragging
   const bouger = (e: PointerEvent<HTMLDivElement>) => {
     if (tire !== null) setTire(versSecondes(e.clientX));
   };
+  //ms comment : Moves the sound where the line is let go
   const lacher = (e: PointerEvent<HTMLDivElement>) => {
     if (tire === null) return;
     chercher(versSecondes(e.clientX));
@@ -86,6 +96,7 @@ function Filet({
   };
   /* LES FLECHES S'ARRETENT ICI : la vue des styles ecoute aussi les fleches,
      sur toute la fenetre, et le saut se ferait deux fois. */
+  //ms comment : The arrow keys move the sound
   const touche = (e: KeyboardEvent<HTMLDivElement>) => {
     if (duree <= 0) return;
     const cible =
@@ -124,6 +135,7 @@ function Filet({
   );
 }
 
+//ms comment : The small player at the bottom of the page
 export function MiniLecteur() {
   const lecture = useLectureSet();
   const set = lecture.set;
@@ -131,6 +143,7 @@ export function MiniLecteur() {
   const piste = set ? null : genre.pisteCourante;
   const visible = Boolean(set) || Boolean(piste);
 
+  //ms comment : Tells the page to leave room for it
   useEffect(() => {
     if (!visible) return;
     document.body.classList.add(CLASSE_AVEC_MINI);

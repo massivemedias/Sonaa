@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { choisirIdentifiant, identifiantsDeLaPage, ressembleAuNom } from './instagram-moisson.ts';
 import { identifiantDepuisAdresse, identifiantValable, instagramEnPlusDuSite, siteEstInstagram } from '../../src/lib/instagram-lieux.ts';
 
+//ms comment : Checks how an Instagram account is read
 describe('identifiantDepuisAdresse', () => {
   it('lit les formes courantes', () => {
     expect(identifiantDepuisAdresse('https://www.instagram.com/systeme.mtl/')).toBe('systeme.mtl');

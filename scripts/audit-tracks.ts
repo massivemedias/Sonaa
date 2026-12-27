@@ -28,14 +28,21 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : Report written at the end
 const RAPPORT = fileURLToPath(new URL('../audit-tracks.md', import.meta.url));
+//ms comment : Answers of Last.fm kept from one run to the next
 const CACHE = fileURLToPath(new URL('../.audit-tracks-cache.json', import.meta.url));
 
+//ms comment : With --only=, works on that item alone
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length);
+//ms comment : Option --limite, as text
 const limiteArg = process.argv.find((a) => a.startsWith('--limite='))?.slice('--limite='.length);
+//ms comment : How many styles to check at most
 const LIMITE = limiteArg ? Number(limiteArg) : Infinity;
 
+//ms comment : Last.fm key, from the environment file
 const CLE = (() => {
   const env = fileURLToPath(new URL('../.env', import.meta.url));
   if (!existsSync(env)) return '';
@@ -54,6 +61,7 @@ if (!CLE) {
    sont le meme auteur sous deux noms. On normalise donc durement, et on
    compare le TITRE seul en second recours, parce que le nom d'artiste est la
    partie la moins fiable des deux. */
+//ms comment : Reduces a title or a name so that two spellings can be compared
 const norm = (s: string): string =>
   s
     .normalize('NFD')
@@ -64,28 +72,41 @@ const norm = (s: string): string =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Role
   role?: string | null;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Other names of the style
   aliases?: string[];
+  //ms comment : Tracks
   tracks: Track[];
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as {
   families: { id: string; label: string }[];
   genres: Genre[];
 };
 
+//ms comment : Lists already read
 const cache: Record<string, { artist: string; name: string }[]> = existsSync(CACHE)
   ? (JSON.parse(readFileSync(CACHE, 'utf8')) as Record<string, { artist: string; name: string }[]>)
   : {};
 
+//ms comment : Reads the most played tracks of a tag
 async function classement(etiquette: string): Promise<{ artist: string; name: string }[]> {
   if (cache[etiquette]) return cache[etiquette];
   const url =
@@ -117,6 +138,7 @@ async function classement(etiquette: string): Promise<{ artist: string; name: st
    un ajout. Confondre les deux fait proposer d'ajouter ce qu'on possede.
 
    Le rapport distingue donc maintenant les deux cas. */
+//ms comment : Every style where each track is found
 const ailleurs = new Map<string, string[]>();
 for (const g of corpus.genres) {
   for (const t of g.tracks) {
@@ -128,21 +150,33 @@ for (const g of corpus.genres) {
   }
 }
 
+//ms comment : Name of each family
 const familles = new Map(corpus.families.map((f) => [f.id, f.label]));
 
+//ms comment : Result for one style
 interface Bilan {
+  //ms comment : Style (identifier or full entry)
   readonly genre: Genre;
+  //ms comment : The most popular ones
   readonly top: { artist: string; name: string }[];
+  //ms comment : Artists found both in our list and in the most played ones
   readonly artistesCommuns: number;
+  //ms comment : Titles found in both
   readonly titresCommuns: number;
+  //ms comment : Popular tracks we do not have
   readonly absents: { artist: string; name: string; rang: number }[];
+  //ms comment : Popular tracks that we keep under a neighbouring style
   readonly chezLeVoisin: { artist: string; name: string; rang: number; genres: string[] }[];
 }
 
+//ms comment : Results of every style
 const bilans: Bilan[] = [];
+//ms comment : Styles done
 let traites = 0;
+//ms comment : Styles without a ranking on Last.fm
 let sansClassement = 0;
 
+//ms comment : Styles to check
 const cibles = corpus.genres.filter(
   (g) => !only || g.label.toLowerCase().includes(only.toLowerCase()) || g.id.includes(only.toLowerCase())
 );
@@ -201,11 +235,16 @@ for (const g of cibles) {
 
 /* On range par ce qui merite d'etre lu en premier : l'etiquette est sur le
    sujet, et pourtant nos morceaux ne sont pas ceux qu'on ecoute. */
+//ms comment : Order of the report: right tag but few tracks in common first
 const score = (b: Bilan): number => b.artistesCommuns * 2 - b.titresCommuns;
+//ms comment : Styles whose tag matches ours well
 const surSujet = bilans.filter((b) => b.artistesCommuns >= 3).sort((a, b) => score(b) - score(a));
+//ms comment : Styles whose tag means something else
 const horsSujet = bilans.filter((b) => b.artistesCommuns === 0);
+//ms comment : Styles in between
 const entreDeux = bilans.filter((b) => b.artistesCommuns > 0 && b.artistesCommuns < 3);
 
+//ms comment : Lines of the report
 const lignes: string[] = [
   '# Passe sur les listes de morceaux',
   '',

@@ -39,45 +39,77 @@ import { fileURLToPath } from 'node:url';
 import { normalise, sleep } from './lib/match.ts';
 import { patchTracks } from './lib/corpus-store.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : Folder of the covers
 const DOSSIER = fileURLToPath(new URL('../public/covers/', import.meta.url));
+//ms comment : With --dry-run, nothing is written
 const DRY = process.argv.includes('--dry-run');
+//ms comment : Option --limite, as text
 const limiteArg = process.argv.find((a) => a.startsWith('--limite='));
+//ms comment : How many covers to search at most
 const LIMITE = limiteArg ? Number(limiteArg.slice('--limite='.length)) : Infinity;
+//ms comment : Name we give to MusicBrainz
 const AGENT = 'SonaaAtlas/1.0 ( https://sonaa.ca )';
 
+//ms comment : The cover of a track
 interface Cover {
+  //ms comment : Web address
   url: string;
+  //ms comment : Where this comes from
   source: string;
+  //ms comment : Path of our copy
   local: string;
 }
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year: number | null;
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Cover picture
   cover?: Cover | null;
+  //ms comment : Release it comes from
   release?: { year: number | null } | null;
 }
+//ms comment : The corpus: every family, style and track
 interface Corpus {
+  //ms comment : Styles
   genres: { id: string; tracks: Track[] }[];
 }
 
+//ms comment : One release on MusicBrainz
 interface Sortie {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Date
   date?: string;
+  //ms comment : Status sent back by the service
   status?: string;
+  //ms comment : Group of the release: album, single, compilation
   'release-group'?: { id: string; 'primary-type'?: string; 'secondary-types'?: string[] };
 }
+//ms comment : One recording on MusicBrainz
 interface Enregistrement {
+  //ms comment : Title
   title: string;
+  //ms comment : Score
   score?: number;
+  //ms comment : Artists of the recording
   'artist-credit'?: { name: string; artist?: { name: string } }[];
+  //ms comment : Releases
   releases?: Sortie[];
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as Corpus;
+//ms comment : Videos already seen
 const vus = new Set<string>();
+//ms comment : Tracks to work on
 const cibles: Track[] = [];
 for (const g of corpus.genres) {
   for (const t of g.tracks) {
@@ -90,18 +122,24 @@ console.log(`${cibles.length} morceau(x) sans vraie pochette.\n`);
 
 /* La parenthese de version (« Original Mix », « Remastered ») n'est pas le
    titre : on la retire des deux cotes avant de comparer. */
+//ms comment : Title without what is between brackets
 const titreNu = (s: string): string => normalise(s.replace(/\s*[([].*?[)\]]\s*/g, ' '));
 /* SANS ESPACES NI PONCTUATION : « Gehts Noch » et « Geht's noch? » sont le
    meme titre. */
+//ms comment : Text without any space
 const serre = (s: string): string => s.replace(/\s+/g, '');
 /* « Fluegel » est « Flügel » ecrit sans trema : on compare les deux formes. */
+//ms comment : German letters written in two letters
 const translit = (s: string): string => s.replace(/ü/g, 'ue').replace(/ö/g, 'oe').replace(/ä/g, 'ae').replace(/Ü/g, 'Ue').replace(/Ö/g, 'Oe').replace(/Ä/g, 'Ae').replace(/ß/g, 'ss');
 /* L'ARTISTE PRINCIPAL : avant « feat. », « & » ou une virgule, et sans le
    numero que Discogs ajoute aux homonymes (« Maddix (4) »). */
+//ms comment : Main artist, without the guests
 const principal = (s: string): string =>
   serre(normalise(s.replace(/\s*\(\d+\)/g, '').split(/\s+(?:feat\.?|ft\.?|featuring|&|and|x|vs\.?)\s+|,/i)[0] ?? s));
+//ms comment : Protects the signs that mean something in a search
 const echapper = (s: string): string => s.replace(/([+\-!(){}[\]^"~*?:\\/]|&&|\|\|)/g, '\\$1');
 
+//ms comment : Asks MusicBrainz, up to three times
 async function mb(url: string): Promise<unknown> {
   for (let essai = 0; essai < 3; essai += 1) {
     const r = await fetch(url, { headers: { 'User-Agent': AGENT, Accept: 'application/json' } }).catch(() => null);
@@ -113,6 +151,7 @@ async function mb(url: string): Promise<unknown> {
 }
 
 /** Les sorties qui portent ce morceau, de la plus ancienne a la plus recente. */
+//ms comment : Releases that carry a track, oldest first
 async function sorties(t: Track): Promise<Sortie[]> {
   /* SANS GUILLEMETS : une phrase exacte ne trouvait pas « Geht's noch? »
      pour « Gehts Noch ». La recherche est large ; le tri, lui, est strict. */
@@ -136,8 +175,10 @@ async function sorties(t: Track): Promise<Sortie[]> {
       retenues.push(s);
     }
   }
+  //ms comment : Whether a release is a compilation
   const compilation = (s: Sortie): boolean =>
     (s['release-group']?.['secondary-types'] ?? []).some((x) => /compilation|dj-mix|live/i.test(x));
+  //ms comment : Sorts by date
   const parDate = (a: Sortie, b: Sortie): number => (a.date || '9999').localeCompare(b.date || '9999');
   const disques = retenues.filter((s) => !compilation(s)).sort(parDate);
   const compilationsDuMemeAn = retenues.filter((s) => compilation(s) && attendue !== null && attendue !== undefined && Number((s.date ?? '').slice(0, 4)) === attendue).sort(parDate);
@@ -145,6 +186,7 @@ async function sorties(t: Track): Promise<Sortie[]> {
 }
 
 /** La premiere pochette disponible, par groupe de sortie puis par sortie. */
+//ms comment : First cover available among these releases
 async function pochette(liste: readonly Sortie[]): Promise<{ url: string; image: ArrayBuffer } | null> {
   const essais: string[] = [];
   for (const s of liste) {
@@ -160,8 +202,11 @@ async function pochette(liste: readonly Sortie[]): Promise<{ url: string; image:
   return null;
 }
 
+//ms comment : Covers found, by video
 const patches = new Map<string, { cover: Cover }>();
+//ms comment : How many were found
 let trouves = 0;
+//ms comment : How many are done
 let faits = 0;
 
 for (const t of cibles) {

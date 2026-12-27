@@ -16,17 +16,24 @@ import { t } from '../langue/langue.ts';
    qui ne charge pas sets.css. */
 import './loupe.css';
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Web address
   readonly url: string;
+  //ms comment : Caption
   readonly legende: string;
+  //ms comment : Called when the window closes
   readonly onFermer: () => void;
 }
 
+//ms comment : A picture shown large, over the page
 export function Loupe({ url, legende, onFermer }: Props) {
+  //ms comment : Escape closes it, and it alone
   useEffect(() => {
     /* ECHAP NE FERME QU'ELLE. Ouverte par-dessus la fiche d'une soiree, qui
        ecoute aussi Echap, elle l'intercepte avant (phase de capture) : sans
        cela, une touche fermait l'affiche et la fiche d'un coup. */
+    //ms comment : Reacts to a key of the keyboard
     const auClavier = (e: KeyboardEvent): void => {
       if (e.key !== 'Escape') return;
       e.stopImmediatePropagation();

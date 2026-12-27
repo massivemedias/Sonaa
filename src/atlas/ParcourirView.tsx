@@ -56,15 +56,18 @@ import './parcourir.css';
 import { pochetteDeLaFamille } from '../accueil/pochettes.ts';
 
 /* Le fond de l'affiche d'un style suit sa famille, a tour de role. */
+//ms comment : Backgrounds of the posters, one family after the other
 const FONDS_DE_FAMILLE = ['nuit', 'sapin', 'brun'] as const;
 
 /* --- L'adresse ------------------------------------------------------------ */
 
+//ms comment : Where the visitor is: families, one family or one style
 type Niveau =
   | { readonly k: 'familles' }
   | { readonly k: 'famille'; readonly fi: number }
   | { readonly k: 'genre'; readonly fi: number; readonly gl: number };
 
+//ms comment : Reads that place in the address
 const lireNiveau = (): Niveau => {
   const morceaux = window.location.hash.replace(/^#\/parcourir\/?/, '').split('/').filter(Boolean);
   const fi = Number(morceaux[0]);
@@ -75,6 +78,7 @@ const lireNiveau = (): Niveau => {
   return { k: 'genre', fi, gl };
 };
 
+//ms comment : Address of a place
 const adresseDe = (n: Niveau): string =>
   n.k === 'familles' ? '#/parcourir' : n.k === 'famille' ? `#/parcourir/${n.fi}` : `#/parcourir/${n.fi}/${n.gl}`;
 
@@ -83,8 +87,10 @@ const adresseDe = (n: Niveau): string =>
 /* DIX SECONDES. Cinq, la valeur de Spotify, oblige a repeter l'appui pour
    retrouver une intro ; trente fait manquer le passage cherche. Dix est le
    pas qui demande le moins de corrections. */
+//ms comment : Seconds moved by an arrow key
 const SAUT = 10;
 
+//ms comment : Writes a time such as 4:13
 const mmss = (s: number): string => {
   if (!Number.isFinite(s) || s <= 0) return '0:00';
   const m = Math.floor(s / 60);
@@ -99,16 +105,19 @@ const mmss = (s: number): string => {
     tuile. Au-dela de douze signes sans espace, le nom prend un corps plus
     petit (voir parcourir.css). Le tiret compte comme une coupure : le
     navigateur y va a la ligne. */
+//ms comment : Whether a name holds a very long word
 const motLong = (nom: string): '1' | undefined =>
   Math.max(...nom.split(/[\s\u2010-\u2015-]+/).map((m) => m.length)) > 12 ? '1' : undefined;
 
 /** Le nombre de lettres du mot le plus long d'un nom, trait d'union compris
     (« Post-Disco » est un seul mot) : la feuille de style en tire le corps
     qui fait tenir ce mot sur une ligne (parcourir.css). */
+//ms comment : Letters of the longest word of a name
 const lettresDuMot = (nom: string): number => Math.max(...nom.split(/\s+/).map((m) => m.length));
 
 /** Un nom de genre mot par mot : il passe a la ligne entre deux mots, jamais
     au milieu d'un mot ni a son trait d'union. */
+//ms comment : A name that never breaks inside a word
 const nomInsecable = (nom: string): ReactNode =>
   nom.split(/\s+/).map((m, i) => (
     <Fragment key={i}>
@@ -118,6 +127,7 @@ const nomInsecable = (nom: string): ReactNode =>
   ));
 
 /** Tous les genres a plat, une fois pour toutes : la recherche les balaie. */
+//ms comment : Every style, in one list
 const TOUS: { fi: number; gl: number; g: Genre }[] = FAMILIES.flatMap((_, fi) =>
   (STRUCTURES[fi]?.genres ?? []).map((g, gl) => ({ fi, gl, g }))
 );
@@ -129,6 +139,7 @@ const TOUS: { fi: number; gl: number; g: Genre }[] = FAMILIES.flatMap((_, fi) =>
  *
  * LES GENRES SANS ANNEE SONT ECARTES du calcul. Le corpus en compte, et un
  * zero pris pour une date ferait naitre toutes les familles en l'an 0. */
+//ms comment : Decade in which each family was born
 const DECENNIES: readonly number[] = FAMILIES.map((_, fi) => {
   const annees = (STRUCTURES[fi]?.genres ?? []).map((g) => g.annee).filter((a) => a > 0);
   return annees.length > 0 ? Math.floor(Math.min(...annees) / 10) * 10 : 0;
@@ -136,10 +147,12 @@ const DECENNIES: readonly number[] = FAMILIES.map((_, fi) => {
 
 /* LE NOMBRE DE MORCEAUX DE REFERENCE, lu une fois. Il va sous un grand
    chiffre en haut de l'atlas, avec les genres et les familles. */
+//ms comment : Number of tracks in the corpus
 const N_MORCEAUX = TOUS.reduce((n, x) => n + x.g.tracks.length, 0);
 
 /** La pochette d'un genre : l'origine en premier, puis une reference, sinon
     la premiere piste qui porte une image. */
+//ms comment : Cover that stands for a style
 const pochetteDuGenreObj = (g: Genre): string | null => {
   const origine = g.tracks.find((tr) => tr.role === 'origine' && tr.cover);
   if (origine?.cover) return origine.cover;
@@ -149,6 +162,7 @@ const pochetteDuGenreObj = (g: Genre): string | null => {
 };
 
 /** Resume factuel d'une famille : nombre de morceaux et periode d'emergence. */
+//ms comment : Number of tracks and years of a family
 const statsFamille = (fi: number): { morceaux: number; debut: number; fin: number } => {
   const genres = STRUCTURES[fi]?.genres ?? [];
   const annees = genres.map((g) => g.annee).filter((a) => a > 0);
@@ -162,6 +176,7 @@ const statsFamille = (fi: number): { morceaux: number; debut: number; fin: numbe
 
 /* --- La pochette ---------------------------------------------------------- */
 
+//ms comment : Cover of a track
 function Pochette({ track, hue, taille }: { track: Track; hue: number; taille: number }) {
   /* L'HYPOTHESE ETAIT FAUSSE, ET ELLE COUTAIT 153 POCHETTES.
 
@@ -203,6 +218,7 @@ function Pochette({ track, hue, taille }: { track: Track; hue: number; taille: n
 
    CINQ GENRES SUR 219 N'ONT AUCUNE VRAIE POCHETTE. Ils auront un bandeau de
    couleur pleine, ce qui est un etat correct et non un trou. */
+//ms comment : A strip of covers
 function BandeauImages({ tracks, hue }: { tracks: readonly Track[]; hue: number }) {
   const images = tracks
     .filter((t) => t.cover)
@@ -224,15 +240,20 @@ function BandeauImages({ tracks, hue }: { tracks: readonly Track[]; hue: number 
 
 /* --- La vue --------------------------------------------------------------- */
 
+//ms comment : The styles, from the families to one style
 export function ParcourirView() {
+  //ms comment : Where the visitor is
   const [niveau, setNiveau] = useState<Niveau>(lireNiveau);
 
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const suivre = (): void => setNiveau(lireNiveau());
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
 
+  //ms comment : Goes somewhere
   const aller = useCallback((n: Niveau) => {
     window.location.hash = adresseDe(n);
   }, []);
@@ -246,6 +267,7 @@ export function ParcourirView() {
      des qu'une page de genre s'ouvre, pour que le premier appui soit dans le
      geste. Quitter cette vue ne le demonte plus. */
   const { lecture, jouer: jouerSansPorte, basculer: basculerSansPorte, deplacer, chercher, demanderPrechargement } = useLecteurPartage();
+  //ms comment : Prepares the player when a style opens
   useEffect(() => {
     if (niveau.k === 'genre') demanderPrechargement();
   }, [niveau.k, demanderPrechargement]);
@@ -253,12 +275,14 @@ export function ParcourirView() {
   /* ON ECOUTE CONNECTE : voir porte-ecoute.ts. Les deux gestes qui lancent
      un son passent par la porte ; elle ouvre le panneau de connexion quand
      elle refuse, et le geste s'arrete la. */
+  //ms comment : Plays a list, once signed in
   const jouer = useCallback(
     (...args: Parameters<typeof jouerSansPorte>) => {
       if (peutEcouter()) jouerSansPorte(...args);
     },
     [jouerSansPorte]
   );
+  //ms comment : Switches it on or off
   const basculer = useCallback(() => {
     if (peutEcouter()) basculerSansPorte();
   }, [basculerSansPorte]);
@@ -280,7 +304,9 @@ export function ParcourirView() {
      de ses fleches et de sa barre d'espace, et un lecteur qui se met en
      pause parce qu'on tape un espace est le genre de defaut qu'on ne
      soupconne jamais. */
+  //ms comment : Keyboard: space plays, arrows move, letters search
   useEffect(() => {
+    //ms comment : Reacts to a key of the keyboard
     const auClavier = (e: KeyboardEvent): void => {
       const cible = e.target;
       if (
@@ -326,7 +352,9 @@ export function ParcourirView() {
 
      C'est le genre de defaut qu'une capture ne montre pas : chaque ecran est
      correct, c'est le PASSAGE de l'un a l'autre qui ne l'est pas. */
+  //ms comment : The part of the page that scrolls
   const corps = useRef<HTMLElement | null>(null);
+  //ms comment : Goes back to the top at each level
   useEffect(() => {
     /* Sur ordinateur le corps defile ; sur telephone, la page (voir
        parcourir.css, « UNE SEULE FACON DE DEFILER »). */
@@ -640,8 +668,10 @@ export function ParcourirView() {
    donnee, il suffisait de la lire. */
 /** Les noms qui meritent leur propre tuile dans la grille d'une famille,
     alors qu'ils designent un genre deja present. Voir la grille. */
+//ms comment : Shorter names for some tiles
 const TUILES_ALIAS: Readonly<Record<string, string>> = { hypnotictechno: 'Hypnotic Techno' };
 
+//ms comment : Track to play first for a style
 function meilleurIndex(tracks: readonly Track[]): number {
   const origine = tracks.findIndex((t) => t.role === 'origine');
   if (origine >= 0) return origine;
@@ -652,6 +682,7 @@ function meilleurIndex(tracks: readonly Track[]): number {
 
 /** L'annee a montrer : la sortie originale si elle est connue, sinon la date
     de capture. Meme regle que le reste du site. */
+//ms comment : Year to show for a track
 function anneeDe(t: Track): number | null {
   return t.release?.year ?? t.year;
 }
@@ -675,19 +706,28 @@ function anneeDe(t: Track): number | null {
    UNE CLE INCONNUE N'AFFICHE RIEN. Un article dont l'illustration a ete
    retiree pour un doute sur les droits doit rester lisible : l'absence est un
    trou dans la mise en page, pas une page cassee. */
+//ms comment : A picture in an article, with its credit
 interface Illustration {
+  //ms comment : File
   readonly fichier: string;
+  //ms comment : Author
   readonly auteur: string;
+  //ms comment : Licence of the picture
   readonly licence: string;
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Machine, or its name
   readonly machine?: string;
+  //ms comment : Caption
   readonly legende?: string;
 }
+//ms comment : Every picture, by name
 const CATALOGUE_IMAGES: Record<string, Illustration> = {
   ...(MACHINES as Record<string, Illustration>),
   ...(ILLUSTRATIONS as Record<string, Illustration>),
 };
 
+//ms comment : A picture and its caption
 function FigureArticle({ cle }: { cle: string }) {
   const f = CATALOGUE_IMAGES[cle];
   if (!f) return null;
@@ -720,6 +760,7 @@ function FigureArticle({ cle }: { cle: string }) {
    Les genres sans date connue passent en fin plutot qu'en tete, ou un zero les
    aurait mis. A date egale, l'ordre du fichier tranche, ce qui garde la
    filiation lisible entre freres de la meme annee. */
+//ms comment : Styles in the order they appeared
 function ordreParDate(genres: readonly Genre[]): { g: Genre; gl: number }[] {
   return genres
     .map((g, gl) => ({ g, gl }))
@@ -732,16 +773,25 @@ function ordreParDate(genres: readonly Genre[]): { g: Genre; gl: number }[] {
 
 /* --- La page d'un genre --------------------------------------------------- */
 
+//ms comment : What the page of a style receives
 interface PageGenreProps {
+  //ms comment : Style (identifier or full entry)
   genre: Genre;
+  //ms comment : Family of the style
   famille: (typeof FAMILIES)[number];
+  //ms comment : Number of the family
   fi: number;
+  //ms comment : What plays now
   lecture: ReturnType<typeof useLecteur>['lecture'];
+  //ms comment : Plays a list
   jouer: ReturnType<typeof useLecteur>['jouer'];
+  //ms comment : Follows, or stops following
   basculer: ReturnType<typeof useLecteur>['basculer'];
+  //ms comment : Goes back to the family
   allerFamille: () => void;
 }
 
+//ms comment : The page of a style
 function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: PageGenreProps) {
   const tracks = genre.tracks;
   const anglais = useTexteAnglais(genre.id);
@@ -753,6 +803,7 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
   const motDeLAuteur = anglais?.motDeLAuteur ?? genre.motDeLAuteur;
   const derives = poidsDe(genre.id).descendance;
   const artistes = artistesDuGenre(genre.id);
+  //ms comment : Labels of the style
   const labels = useMemo(
     () =>
       labelsDuStyle(
@@ -773,8 +824,11 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
      fabrication ferait arriver au milieu d'une recette sur un style qu'on
      vient a peine d'ouvrir. */
   type Panneau = 'aucun' | 'artistes' | 'histoire' | 'cours';
+  //ms comment : Part opened under the text
   const [panneau, setPanneau] = useState<Panneau>('aucun');
+  //ms comment : Closes that part when the style changes
   useEffect(() => setPanneau('aucun'), [genre.id]);
+  //ms comment : Opens or closes a part
   const bascule = (p: Panneau): void => setPanneau((x) => (x === p ? 'aucun' : p));
   const cetteListe = lecture.listeId === genre.id;
   const enCours = cetteListe && (lecture.etat === 'joue' || lecture.etat === 'chargement');
@@ -1152,9 +1206,12 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
 
 /* --- Les sets deposes dans ce genre --------------------------------------- */
 
+//ms comment : Mixes of the members in this style
 function SetsDuGenre({ genreId }: { genreId: string }) {
+  //ms comment : Mixtapes read from the database
   const [sets, setSets] = useState<SetDJ[]>([]);
 
+  //ms comment : Reads those mixes
   useEffect(() => {
     if (!contributionsActives) return;
     let vivant = true;

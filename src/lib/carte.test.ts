@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { Soiree } from './agenda.ts';
 import { lieuxASituer, nomDeSalle, salles } from './carte.ts';
 
+//ms comment : Place of Montreal
 const MONTREAL: readonly [number, number] = [45.5033, -73.5868];
 
+//ms comment : Makes an event for the tests
 function soiree(id: string, extra: Partial<Soiree>): Soiree {
   return { id, titre: id, date: '2026-10-31T22:00:00', debut: null, lieu: null, artistes: [], genres: [], affiche: null, lien: '', interesses: 0, ...extra };
 }

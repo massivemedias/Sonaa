@@ -2,18 +2,27 @@
    page (src) : une seule liste, lue des deux cotes. La page en fait des
    cases ; la moisson lit les flux de celles qui en ont un. */
 
+//ms comment : Sections of the news
 export type Categorie = 'production' | 'djing' | 'scene';
 
+//ms comment : A magazine
 export interface Source {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Website
   readonly site: string;
   /** Nul quand le site n'offre plus de flux lisible (mesure le 7 septembre
       2026, en tete de chaque ligne) : il garde sa case, sans articles. */
+  //ms comment : Address of its feed, null when it has none
   readonly flux: string | null;
+  //ms comment : Category
   readonly categorie: Categorie;
   /** Un mot sur ce qu'on y trouve, pour la case de la page. */
+  //ms comment : What it is about
   readonly quoi: string;
+  //ms comment : Language of the text
   readonly langue: 'en' | 'fr';
 }
 
@@ -25,6 +34,7 @@ export interface Source {
  * (le metier, le materiel, les charts), SCENE (les artistes, les sorties,
  * les clubs). Les flux sont ceux que les sites annoncent ; ceux qui ne
  * repondent plus sont signales a la moisson, pas caches. */
+//ms comment : Every magazine
 export const SOURCES: readonly Source[] = [
   { id: 'attack', nom: 'Attack Magazine', site: 'https://www.attackmagazine.com/', flux: 'https://www.attackmagazine.com/feed/', categorie: 'production', quoi: 'Techniques de production, tutoriels, critiques de matériel', langue: 'en' },
   { id: 'musicradar', nom: 'MusicRadar', site: 'https://www.musicradar.com/', flux: 'https://www.musicradar.com/rss', categorie: 'production', quoi: 'Computer Music, Future Music : instruments, logiciels, tutoriels', langue: 'en' },

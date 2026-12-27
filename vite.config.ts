@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 // Deux variables d'environnement seulement, toutes deux publiques par
 // conception : l'URL Supabase et la clé « publishable ». Aucun secret n'est
 // injecté au build, et un contrôle de CI le vérifie sur dist/.
+//ms comment : How the site is built
 export default defineConfig({
   base: '/',
   plugins: [

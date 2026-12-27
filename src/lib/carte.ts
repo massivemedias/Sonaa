@@ -18,28 +18,39 @@
 
 import type { Soiree } from './agenda.ts';
 
+//ms comment : Address of our Cloudflare worker
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev';
 
+//ms comment : A place: longitude, latitude
 export type Point = readonly [number, number];
 
+//ms comment : A venue and its events
 export interface Salle {
+  //ms comment : Key used to compare or find it
   readonly cle: string;
+  //ms comment : Name
   readonly nom: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Its place
   readonly point: Point;
+  //ms comment : Parties
   readonly soirees: readonly Soiree[];
 }
 
+//ms comment : Text without accents nor capital letters
 const sansAccent = (x: string): string =>
   x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** Le nom d'une salle tel qu'on le compare : « Le Belmont » et « BELMONT »
     sont la meme salle, l'article et la casse ne comptent pas. */
+//ms comment : Name of a venue, reduced to compare
 export function nomDeSalle(lieu: string | null | undefined): string {
   if (!lieu) return '';
   return sansAccent(lieu).replace(/^(le|la|les|l|the)\s+/, '');
 }
 
+//ms comment : Distance between two places, in kilometres
 function distanceKm(a: Point, b: Point): number {
   const rad = Math.PI / 180;
   const dLat = (b[0] - a[0]) * rad;
@@ -51,10 +62,12 @@ function distanceKm(a: Point, b: Point): number {
 /* Au-dela, la salle n'est plus dans la ville regardee : une zone RA deborde
    parfois sur la province, et une seule soiree a cent kilometres reduirait
    toute la ville a un point. */
+//ms comment : A venue further than this is not shown, in kilometres
 const RAYON_KM = 80;
 
 /** Ce qu'il faut demander a la passerelle : les soirees sans position dont
     la salle n'est pas deja connue par RA, une fois par salle. */
+//ms comment : Venues whose place must be asked to the server
 export function lieuxASituer(soirees: readonly Soiree[]): { nom: string | null; adresse: string | null }[] {
   const connus = new Set(soirees.filter((s) => s.lat !== undefined).map((s) => nomDeSalle(s.lieu)));
   const vus = new Set<string>();
@@ -73,6 +86,7 @@ export function lieuxASituer(soirees: readonly Soiree[]): { nom: string | null; 
 
 /** Les soirees rangees par salle, avec leur position, et celles qui n'en
     ont pas. `situes` repond a `lieuxASituer`, dans le meme ordre. */
+//ms comment : Puts the events together by venue
 export function salles(
   soirees: readonly Soiree[],
   demande: readonly { nom: string | null; adresse: string | null }[],
@@ -117,6 +131,7 @@ export function salles(
 
 /** Les positions que la passerelle connait, dans l'ordre de la demande.
     Une panne rend une liste de null : la carte montre alors RA seul. */
+//ms comment : Asks the server where the venues are
 export async function situerLesLieux(
   ville: { slug: string; country_code: string },
   centre: Point,

@@ -18,35 +18,54 @@
 import { useEffect, useState } from 'react';
 import { langue } from '../langue/langue.ts';
 
+//ms comment : A section of an article in English
 export interface SectionAnglaise {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Text
   readonly texte: string;
+  //ms comment : Picture
   readonly image?: string | undefined;
 }
 
+//ms comment : The English text of a style
 export interface TexteAnglais {
+  //ms comment : Description text
   readonly description: string;
+  //ms comment : How the music is made
   readonly production: string;
+  //ms comment : Note
   readonly note?: string | undefined;
+  //ms comment : Words that describe the sound
   readonly sonorites?: readonly string[] | undefined;
+  //ms comment : Article text, section by section
   readonly article?: readonly SectionAnglaise[] | undefined;
+  //ms comment : Word of the author
   readonly motDeLAuteur?: string | undefined;
+  //ms comment : Tutorial of the style
   readonly tuto?: readonly { readonly titre: string; readonly texte: string }[] | undefined;
 }
 
+//ms comment : The English text of a family
 export interface FamilleAnglaise {
+  //ms comment : Description text
   readonly description?: string | undefined;
+  //ms comment : Article text, section by section
   readonly article?: readonly SectionAnglaise[] | undefined;
 }
 
+//ms comment : The loading of the style texts, done once
 let promesse: Promise<Record<string, TexteAnglais>> | null = null;
+//ms comment : The loading of the family texts, done once
 let promesseFamilles: Promise<Record<string, FamilleAnglaise>> | null = null;
 
+//ms comment : Loads the English texts of the styles
 function charger(): Promise<Record<string, TexteAnglais>> {
   promesse ??= import('../data/textes-en.json').then((m) => m.default as Record<string, TexteAnglais>);
   return promesse;
 }
 
+//ms comment : Loads the English texts of the families
 function chargerFamilles(): Promise<Record<string, FamilleAnglaise>> {
   promesseFamilles ??= import('../data/familles-en.json').then((m) => m.default as Record<string, FamilleAnglaise>);
   return promesseFamilles;
@@ -54,8 +73,11 @@ function chargerFamilles(): Promise<Record<string, FamilleAnglaise>> {
 
 /** Le texte anglais d'un genre, ou null tant qu'il n'est pas la (ou que
     l'interface est en francais, auquel cas il ne le sera jamais). */
+//ms comment : Gives the English text of a style to a page, null until it is there
 export function useTexteAnglais(genreId: string): TexteAnglais | null {
+  //ms comment : The text, once loaded
   const [texte, setTexte] = useState<TexteAnglais | null>(null);
+  //ms comment : Loads the text when the site is in English
   useEffect(() => {
     if (langue !== 'en') return;
     let vivant = true;
@@ -70,8 +92,11 @@ export function useTexteAnglais(genreId: string): TexteAnglais | null {
 }
 
 /** Le texte anglais d'une famille, meme regle. */
+//ms comment : Gives the English text of a family to a page, null until it is there
 export function useFamilleAnglaise(familleId: string): FamilleAnglaise | null {
+  //ms comment : The text, once loaded
   const [texte, setTexte] = useState<FamilleAnglaise | null>(null);
+  //ms comment : Loads the text when the site is in English
   useEffect(() => {
     if (langue !== 'en') return;
     let vivant = true;
@@ -88,6 +113,7 @@ export function useFamilleAnglaise(familleId: string): FamilleAnglaise | null {
 /* LES MACHINES QUI NE SONT PAS DES MARQUES. « Roland TR-909 » se dit pareil
    partout ; « Console de mixage » non. Les noms communs sont traduits ici
    une fois, plutot que dans chacune des fiches qui les citent. */
+//ms comment : English names of the machines that are not brands
 const MACHINES_EN: Readonly<Record<string, string>> = {
   'Amplificateur à lampes': 'Tube amplifier',
   Archet: 'Bow',
@@ -126,6 +152,7 @@ const MACHINES_EN: Readonly<Record<string, string>> = {
 };
 
 /** Le nom d'une machine dans la langue de l'interface. */
+//ms comment : Name of a machine in the language of the site
 export function nomDeMachine(nom: string): string {
   return langue === 'en' ? (MACHINES_EN[nom] ?? nom) : nom;
 }

@@ -40,10 +40,13 @@ import './admin.css';
 
 /* LE REEL DU JEUDI (ADR-115) se charge a part : il amene le synthetiseur
    des affiches de rythme et l'index des labels. */
+//ms comment : The weekly reel, loaded only when opened
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
+//ms comment : The tabs of the admin
 type Onglet = 'studio' | 'retours' | 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
 
+//ms comment : Tab asked by the address
 const lireOnglet = (): Onglet => {
   const h = window.location.hash;
   if (h.startsWith('#/admin/sets')) return 'sets';
@@ -63,6 +66,7 @@ const lireOnglet = (): Onglet => {
   return 'membres';
 };
 
+//ms comment : The tabs, in order, with their names
 const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   { id: 'membres', label: () => t.adminMembres },
   /* QUI ATTEND SONAA STUDIO, depuis le 26 decembre 2026 (ADR-141). */
@@ -94,6 +98,7 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   { id: 'artistes', label: () => t.adminArtistes },
 ];
 
+//ms comment : Writes a date, or "never"
 const quand = (iso: string | null): string => {
   if (!iso) return t.adminJamais;
   return new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', {
@@ -105,18 +110,24 @@ const quand = (iso: string | null): string => {
   }).format(new Date(iso));
 };
 
+//ms comment : The admin page
 export function AdminPage() {
   const { session, chargement } = useSession();
+  //ms comment : Whether the visitor may use it, null while unknown
   const [moderateur, setModerateur] = useState<boolean | null>(null);
+  //ms comment : Tab shown
   const [onglet, setOnglet] = useState<Onglet>(lireOnglet);
 
+  //ms comment : Sets the title and follows the address
   useEffect(() => {
     document.title = `${t.adminTitre} · SONAA`;
+    //ms comment : Shows the tab of the address
     const suivre = (): void => setOnglet(lireOnglet());
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
 
+  //ms comment : Asks the server whether the visitor may use it
   useEffect(() => {
     if (chargement) return;
     if (!session) {
@@ -188,10 +199,15 @@ export function AdminPage() {
   );
 }
 
+//ms comment : The list of members
 function Membres() {
+  //ms comment : Members, null while they load
   const [membres, setMembres] = useState<Membre[] | null>(null);
+  //ms comment : City of the events of each member
   const [villesSoirees, setVillesSoirees] = useState<ReadonlyMap<string, string>>(new Map());
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Reads the members and their cities
   useEffect(() => {
     listerMembres().then(setMembres).catch((e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
     void Promise.all([toutesLesSoireesManuelles(null), toutesLesVilles()])
@@ -250,12 +266,17 @@ function Membres() {
   );
 }
 
+//ms comment : The list of mixes and tracks of the members
 function Sets() {
+  //ms comment : Mixes, null while they load
   const [sets, setSets] = useState<SetAdmin[] | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Reads the list again
   const recharger = (): void => {
     listerTousLesSets().then(setSets).catch((e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
   };
+  //ms comment : Reads the list at the start
   useEffect(recharger, []);
   if (erreur) return <p className="sp-aide">{erreur}</p>;
   if (!sets) return <p className="sp-aide">{t.chargement}</p>;
@@ -313,9 +334,13 @@ function Sets() {
   );
 }
 
+//ms comment : The artists asked by the members
 function Artistes() {
+  //ms comment : Names asked, null while they load
   const [noms, setNoms] = useState<string[] | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Reads the names
   useEffect(() => {
     artistesDemandes().then(setNoms).catch(() => setErreur(t.adminLectureImpossible));
   }, []);

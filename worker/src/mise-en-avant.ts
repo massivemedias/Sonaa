@@ -23,28 +23,41 @@
 
 import { corpsDeSession, lireDemandeMise, lireSession, sessionValide, type DemandeMise } from '../../src/lib/stripe-session.ts';
 
+//ms comment : Settings needed here
 export interface EnvMise {
+  //ms comment : Address of the database
   readonly SUPABASE_URL: string;
+  //ms comment : Public key of the database
   readonly SUPABASE_ANON_KEY?: string;
+  //ms comment : Secret shared with the database, for the counters
   readonly STATS_SECRET?: string;
   /** La cle secrete Stripe de Mika, posee par `wrangler secret put
       STRIPE_SECRET_KEY`. Absente, le paiement en ligne est simplement
       eteint. */
+  //ms comment : Secret key of Stripe
   readonly STRIPE_SECRET_KEY?: string;
+  //ms comment : Service that sends the emails
   readonly EMAIL?: {
     send: (m: { to: string; from: { email: string; name: string }; replyTo?: string; subject: string; text: string }) => Promise<unknown>;
   };
 }
 
+//ms comment : Answer of the service
 export interface Reponse {
+  //ms comment : Current status
   readonly statut: number;
+  //ms comment : Body text
   readonly corps: unknown;
 }
 
+//ms comment : Email of the site owner
 const MIKA = 'massivemedias@gmail.com';
+//ms comment : Sender of the emails
 const DE = { email: 'bonjour@sonaa.ca', name: 'SONAA' };
+//ms comment : Address of Stripe
 const STRIPE = 'https://api.stripe.com/v1';
 
+//ms comment : Asks something to the database
 async function rpc<T>(env: EnvMise, fonction: string, args: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; message: string }> {
   if (!env.SUPABASE_ANON_KEY) return { ok: false, message: 'base non configuree' };
   try {
@@ -63,6 +76,7 @@ async function rpc<T>(env: EnvMise, fonction: string, args: Record<string, unkno
 
 /** Un courriel qui ne part pas ne fait jamais echouer la demande : elle est
     deja en base, et l'admin la montre. */
+//ms comment : Sends an email
 async function ecrire(env: EnvMise, to: string, subject: string, text: string, replyTo?: string): Promise<void> {
   if (!env.EMAIL) return;
   try {
@@ -74,16 +88,23 @@ async function ecrire(env: EnvMise, to: string, subject: string, text: string, r
   }
 }
 
+//ms comment : Writes a price
 const dollars = (cents: number): string => `${(cents / 100).toFixed(2).replace('.', ',')} $`;
+//ms comment : Writes a day
 const jourDe = (iso: string, langue: 'fr' | 'en' = 'fr'): string =>
   new Intl.DateTimeFormat(langue === 'en' ? 'en-CA' : 'fr-CA', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' }).format(new Date(iso));
 
+//ms comment : A price and an end date
 interface Devis {
+  //ms comment : Number of days, or the days
   readonly jours: number;
+  //ms comment : Amount of money
   readonly montant: number;
+  //ms comment : End
   readonly fin: string;
 }
 
+//ms comment : Gives the price to put an event forward
 export async function devis(env: EnvMise, quand: string | null): Promise<Reponse> {
   if (!quand || !Number.isFinite(Date.parse(quand))) return { statut: 400, corps: { erreur: 'quand est obligatoire' } };
   const r = await rpc<Devis[]>(env, 'devis_mise_en_avant', { quand });
@@ -91,6 +112,7 @@ export async function devis(env: EnvMise, quand: string | null): Promise<Reponse
   return { statut: 200, corps: { devis: r.data[0] ?? null, paiement: Boolean(env.STRIPE_SECRET_KEY) } };
 }
 
+//ms comment : Opens the payment, or null
 async function ouvrirSession(env: EnvMise, d: DemandeMise, mise: { id: string; montant: number }): Promise<string | null> {
   if (!env.STRIPE_SECRET_KEY || mise.montant <= 0) return null;
   try {
@@ -109,6 +131,7 @@ async function ouvrirSession(env: EnvMise, d: DemandeMise, mise: { id: string; m
   }
 }
 
+//ms comment : Receives a request
 export async function demande(env: EnvMise, ctx: ExecutionContext, brut: unknown): Promise<Reponse> {
   if (!env.STATS_SECRET) return { statut: 503, corps: { erreur: 'passerelle non configuree' } };
   const d = lireDemandeMise(brut);
@@ -150,6 +173,7 @@ export async function demande(env: EnvMise, ctx: ExecutionContext, brut: unknown
   return { statut: 200, corps: url ? { url } : { recue: true } };
 }
 
+//ms comment : Checks that it was paid
 export async function confirmer(env: EnvMise, ctx: ExecutionContext, session: unknown): Promise<Reponse> {
   if (!env.STRIPE_SECRET_KEY || !env.STATS_SECRET) return { statut: 503, corps: { erreur: 'paiement non configure' } };
   if (!sessionValide(session)) return { statut: 400, corps: { erreur: 'session illisible' } };

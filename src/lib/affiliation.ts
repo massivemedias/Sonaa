@@ -19,20 +19,27 @@
  * sont ecrits en clair dans chaque lien. Mika les obtient en s'inscrivant
  * lui-meme aux deux programmes. */
 
+//ms comment : Shops that pay a share on a sale
 export type Boutique = 'pluginboutique' | 'reverb' | 'amazon';
 
+//ms comment : Partner identifiers of the site
 export interface Identifiants {
   /** L'identifiant d'affilie Plugin Boutique, le parametre `a_aid` de ses liens. */
+  //ms comment : Identifier at Plugin Boutique
   readonly pluginboutique: string;
   /** Reverb passe par le reseau Awin : l'identifiant d'editeur de Mika chez Awin. */
+  //ms comment : Identifier of the site at Awin, for Reverb
   readonly awinEditeur: string;
   /** Et l'identifiant de Reverb comme annonceur chez Awin (`awinmid`). */
+  //ms comment : Identifier of Reverb at Awin
   readonly awinReverb: string;
   /** L'identifiant de suivi Partenaires Amazon.ca de Mika, le parametre `tag`
       (de la forme `xxxx-20`). */
+  //ms comment : Identifier at Amazon Canada
   readonly amazon: string;
 }
 
+//ms comment : The real identifiers of the site
 export const IDENTIFIANTS: Identifiants = {
   pluginboutique: 'iv1iqqdzeisit',
   awinEditeur: '3138255',
@@ -40,17 +47,22 @@ export const IDENTIFIANTS: Identifiants = {
   amazon: 'sonaa-20',
 };
 
+//ms comment : A link to buy something
 export interface LienDAchat {
+  //ms comment : Shop that sells it
   readonly boutique: Boutique;
+  //ms comment : Web address
   readonly url: string;
 }
 
 /* LES MODULES D'ABLETON NE S'ACHETENT PAS A PART : Operator, Simpler ou
    Echo viennent avec Live. Les proposer menerait a une recherche vide. */
+//ms comment : Finds the Ableton devices, which come with Live and are not sold alone
 const LIVRE_AVEC_LIVE = /^Ableton (?!Live\b|Push\b)/i;
 
 /** Le lien d'achat d'un outil, selon son type, ou null si la boutique qui
     le vend n'est pas encore branchee. */
+//ms comment : Main link to buy a tool, or null
 export function lienDAchat(nom: string, type: string, ids: Identifiants = IDENTIFIANTS): LienDAchat | null {
   const q = nom.trim();
   if (!q) return null;
@@ -77,6 +89,7 @@ export function lienDAchat(nom: string, type: string, ids: Identifiants = IDENTI
    que les machines des cours sont souvent vintage ; Amazon vend le materiel
    neuf (controleurs, interfaces, casques, synthes actuels) et livre vite au
    Canada. Il ne vend presque pas de plugins : pas de lien Amazon pour eux. */
+//ms comment : Second link, to Amazon, for machines only
 export function lienAmazon(nom: string, type: string, ids: Identifiants = IDENTIFIANTS): LienDAchat | null {
   const q = nom.trim();
   if (!q || !ids.amazon) return null;
@@ -88,16 +101,19 @@ export function lienAmazon(nom: string, type: string, ids: Identifiants = IDENTI
 }
 
 /** Tous les liens d'achat d'un outil, la boutique principale d'abord. */
+//ms comment : Every link to buy a tool, the main shop first
 export function liensDAchat(nom: string, type: string, ids: Identifiants = IDENTIFIANTS): LienDAchat[] {
   return [lienDAchat(nom, type, ids), lienAmazon(nom, type, ids)].filter((l): l is LienDAchat => l !== null);
 }
 
 /** Le type d'outil d'une marque des news : les editeurs de plugins et de
     logiciels vendent des plugins, les autres des machines. */
+//ms comment : Whether a group of brands sells plugins or machines
 export function typeDuGroupe(groupe: string): 'plugin' | 'machine' {
   return groupe === 'plugins' || groupe === 'logiciels' ? 'plugin' : 'machine';
 }
 
+//ms comment : Name of each shop, as shown
 export const NOM_DE_BOUTIQUE: Record<Boutique, string> = {
   pluginboutique: 'Plugin Boutique',
   reverb: 'Reverb',

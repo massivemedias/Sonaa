@@ -10,17 +10,26 @@ import { t } from '../langue/langue.ts';
 import { FIGURES, FONDS, NOMS_DES_FONDS, composer, fabriquer, policesPretes, proposer, type Figure, type Fond, type Pochette } from './dessins.ts';
 import './pochette.css';
 
+//ms comment : Number of covers offered at once
 const PROPOSITIONS = 6;
+//ms comment : A new random number to draw from
 const nouvelleGraine = (): number => crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Artist name
   readonly artiste: string;
+  //ms comment : Called with the cover that is taken
   readonly onPrendre: (f: File) => void;
 }
 
+//ms comment : One cover offered
 function Vignette({ p, titre, artiste, numero, choisie, onChoisir }: { p: Pochette; titre: string; artiste: string; numero: number; choisie: boolean; onChoisir: () => void }) {
+  //ms comment : Where it is drawn
   const toile = useRef<HTMLCanvasElement>(null);
+  //ms comment : Draws it
   useEffect(() => {
     const ctx = toile.current?.getContext('2d');
     if (!ctx) return;
@@ -39,21 +48,30 @@ function Vignette({ p, titre, artiste, numero, choisie, onChoisir }: { p: Pochet
   );
 }
 
+//ms comment : The helper that draws covers
 export function AssistantPochette({ titre, artiste, onPrendre }: Props) {
   const mots = t.pochetteAssistant;
+  //ms comment : Random number of the covers shown
   const [graine, setGraine] = useState(nouvelleGraine);
+  //ms comment : Words typed to describe the cover
   const [phrase, setPhrase] = useState('');
+  //ms comment : Shape chosen, null for any
   const [figure, setFigure] = useState<Figure | null>(null);
+  //ms comment : Background chosen, null for any
   const [fond, setFond] = useState<Fond | null>(null);
+  //ms comment : True to write the title on it
   const [avecTitre, setAvecTitre] = useState(true);
+  //ms comment : Cover chosen
   const [choisie, setChoisie] = useState<Pochette | null>(null);
   const ecrit = avecTitre ? titre : '';
   const propositions = proposer(graine, PROPOSITIONS, phrase, figure, fond);
 
   /* Celle qui est prise se refait quand le titre change : une pochette avec
      l'ancien titre dessus serait fausse sans que rien ne le dise. */
+  //ms comment : The latest action to do with the cover
   const prendre = useRef(onPrendre);
   prendre.current = onPrendre;
+  //ms comment : Draws the chosen cover again when the title changes
   useEffect(() => {
     if (!choisie) return;
     let vivant = true;

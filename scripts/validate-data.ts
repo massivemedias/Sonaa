@@ -12,8 +12,10 @@ import { fileURLToPath } from 'node:url';
 
 import { FAMILY_IDS, corpusSchema } from '../src/data/schema.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
 
+//ms comment : Name without accents nor capital letters
 const foldName = (s: string): string =>
   s
     .normalize('NFD')
@@ -22,9 +24,12 @@ const foldName = (s: string): string =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+//ms comment : Errors found
 const errors: string[] = [];
+//ms comment : Things to look at, which do not block
 const warnings: string[] = [];
 
+//ms comment : The corpus as read, not checked yet
 let raw: unknown;
 try {
   raw = JSON.parse(readFileSync(CORPUS, 'utf8'));
@@ -33,6 +38,7 @@ try {
   process.exit(1);
 }
 
+//ms comment : Result of the check
 const parsed = corpusSchema.safeParse(raw);
 if (!parsed.success) {
   for (const issue of parsed.error.issues) {
@@ -150,7 +156,9 @@ if (!parsed.success) {
    contredisent sont une faute, et c'est cela qu'on attrape. Un controle qui
    crie cinquante-huit fois sur du bruit se fait desactiver dans la semaine :
    c'est le reproche deja fait au plafond anti-parution, et il vaut ici. */
+//ms comment : Styles of the corpus, empty when it is wrong
 const genresLus = parsed.success ? parsed.data.genres : [];
+//ms comment : Styles by identifier, to compare a style with its parent
 const parId = new Map(genresLus.map((g) => [g.id, g]));
 for (const g of genresLus) {
   if (g.yearStart === undefined) continue;

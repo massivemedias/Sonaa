@@ -12,17 +12,22 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 
+//ms comment : The seven bands
 const TOURS = [0, 1, 2, 3, 4, 5, 6] as const;
 /** La couleur d'une bande : --m1 a --m7, posees par le fond de l'affiche. */
+//ms comment : Colour of a band
 const c = (n: number): string => `var(--m${(((n % 7) + 7) % 7) + 1})`;
+//ms comment : Writes a number with one decimal
 const n1 = (x: number): string => String(Math.round(x * 10) / 10);
 
 /** Une bande : un trait epais qui se deroule quand l'affiche arrive. */
+//ms comment : One band that unrolls
 function Bande({ d, e, k, rang = k }: { readonly d: string; readonly e: number; readonly k: number; readonly rang?: number }) {
   return <path className="mo-bande" d={d} pathLength={1} style={{ stroke: c(k), strokeWidth: e + 1.5, '--rang': rang } as CSSProperties} />;
 }
 
 /** Des disques l'un dans l'autre, du plus grand au plus petit. */
+//ms comment : Discs inside each other
 function Disques({ x, y, r, ecart, de = 0, n = 7 }: { readonly x: number; readonly y: number; readonly r: number; readonly ecart: number; readonly de?: number; readonly n?: number }) {
   return (
     <>
@@ -33,9 +38,11 @@ function Disques({ x, y, r, ecart, de = 0, n = 7 }: { readonly x: number; readon
   );
 }
 
+//ms comment : A drawing, tall or wide
 type Dessin = (haut: boolean) => ReactNode;
 
 /* LIMBO : un astre qui se couche, et son reflet qui n'en finit ecart. */
+//ms comment : The drawing of Limbo: a setting sun
 const limbo: Dessin = (haut) => {
   const [x, y, r, ecart] = haut ? [450, 870, 420, 54] : [1100, 520, 480, 60];
   return (
@@ -54,6 +61,7 @@ const limbo: Dessin = (haut) => {
 };
 
 /* WAVE : une onde, a sept hauteurs. */
+//ms comment : The drawing of Wave: a wave
 const wave: Dessin = (haut) => {
   const [e, y, a, l] = haut ? [46, 520, 96, 560] : [52, 250, 150, 520];
   return TOURS.map((k) => {
@@ -65,6 +73,7 @@ const wave: Dessin = (haut) => {
 };
 
 /* BASS : ca roule. Des demi-tours enchaines, au ras du sol. */
+//ms comment : The drawing of Bass: something that rolls
 const bass: Dessin = (haut) => {
   const [e, r, y, x0] = haut ? [40, 200, 700, 130] : [42, 190, 330, 850];
   return TOURS.slice(0, 5).map((k) => {
@@ -79,6 +88,7 @@ const bass: Dessin = (haut) => {
 };
 
 /* TOUCH : cinq doigts, chacun ses empreintes. */
+//ms comment : The drawing of Touch: five fingers
 const touch: Dessin = (haut) => {
   const l = haut ? 176 : 200;
   const x0 = haut ? 12 : 600;
@@ -102,6 +112,7 @@ const touch: Dessin = (haut) => {
 };
 
 /* TANDEM : deux roues, une chaine. */
+//ms comment : The drawing of Tandem: two wheels and a chain
 const tandem: Dessin = (haut) => {
   const [xa, xb, y, r, e] = haut ? [245, 655, 670, 178, 32] : [820, 1330, 330, 240, 42];
   return (
@@ -117,6 +128,7 @@ const tandem: Dessin = (haut) => {
 };
 
 /* VINTAGE : le ruban des chaines hi-fi, avec ses deux virages. */
+//ms comment : The drawing of Vintage: the ribbon of old machines
 const vintage: Dessin = (haut) => {
   const [e, x, y] = haut ? [44, 130, 880] : [54, 760, 620];
   return TOURS.map((k) => {
@@ -129,6 +141,7 @@ const vintage: Dessin = (haut) => {
 };
 
 /* ARP : un escalier, une marche par note. */
+//ms comment : The drawing of Arp: stairs
 const arp: Dessin = (haut) => {
   const [e, ecart, h, x0, y0] = haut ? [30, 180, 96, -60, 1010] : [32, 230, 124, 240, 860];
   return TOURS.map((k) => {
@@ -139,6 +152,7 @@ const arp: Dessin = (haut) => {
 };
 
 /* PATCH : des cables, d'une prise a l'autre. */
+//ms comment : The drawing of Patch: cables
 const patch: Dessin = (haut) => {
   const prises: readonly (readonly [number, number, number, number, number])[] = haut
     ? [[80, 560, 560, 480, 230], [250, 500, 820, 560, 300], [70, 740, 420, 560, 150], [330, 700, 830, 440, 260], [150, 860, 690, 690, 210], [560, 820, 840, 780, 160], [60, 1010, 440, 860, 160]]
@@ -158,7 +172,9 @@ const patch: Dessin = (haut) => {
 };
 
 /* DRUM BOX : les pas d'une boite a rythmes, chacun sa figure. */
+//ms comment : Shape of each step of the drum machine
 const FIGURES = '0312504132041350221403512043152040312541';
+//ms comment : The drawing of Drum Box: the steps
 const drumBox: Dessin = (haut) => {
   const t = haut ? 150 : 136;
   const [x0, y0, cols, rangs] = haut ? [0, 450, 6, 7] : [784, 0, 6, 7];
@@ -184,6 +200,7 @@ const drumBox: Dessin = (haut) => {
 };
 
 /* CARGO : des conteneurs empiles, il en rentre toujours un. */
+//ms comment : The drawing of Cargo: boxes
 const cargo: Dessin = (haut) => {
   const h = haut ? 118 : 122;
   const rangs: readonly (readonly number[])[] = haut
@@ -206,12 +223,15 @@ const cargo: Dessin = (haut) => {
 };
 
 /* DECKS : deux disques, et la lumiere dessus. */
+//ms comment : The drawing of Decks: two records
 const decks: Dessin = (haut) => {
   const disques: readonly (readonly [number, number, number, number, number])[] = haut
     ? [[640, 700, 400, 50, 0], [60, 980, 260, 32, 3]]
     : [[1290, 190, 600, 74, 0], [230, 900, 270, 34, 3]];
+  //ms comment : Light on a record
   const reflet = (x: number, y: number, r: number): string =>
     [20, 200].map((a) => {
+      //ms comment : A point on the edge of the record
       const p = (q: number): string => `${n1(x + r * Math.cos((q * Math.PI) / 180))} ${n1(y + r * Math.sin((q * Math.PI) / 180))}`;
       return `M${x} ${y}L${p(a)}A${r} ${r} 0 0 1 ${p(a + 26)}Z`;
     }).join('');
@@ -227,6 +247,7 @@ const decks: Dessin = (haut) => {
 };
 
 /* SAMPLER : un son coupe en tranches, et rejoue dans le desordre. */
+//ms comment : The drawing of Sampler: a sound cut into slices
 const sampler: Dessin = (haut) => {
   const [x, y, r, ecart, l] = haut ? [450, 800, 330, 48, 110] : [1120, 420, 400, 58, 134];
   return [-3, -2, -1, 0, 1, 2].map((k) => (
@@ -242,6 +263,7 @@ const sampler: Dessin = (haut) => {
 };
 
 /* EDITOR : un morceau entre, ses quatre voix sortent. */
+//ms comment : The drawing of Editor: one track, four parts
 const editor: Dessin = (haut) => {
   const [e, x, y, fin, ecart] = haut ? [54, 60, 690, 960, 150] : [64, 560, 470, 1640, 200];
   return [0, 1, 2, 3].map((k) => {
@@ -251,6 +273,7 @@ const editor: Dessin = (haut) => {
 };
 
 /* FILTER : tout passe, puis plus rien. */
+//ms comment : The drawing of Filter: everything passes, then nothing
 const filter: Dessin = (haut) => {
   const [e, y, x] = haut ? [44, 590, 420] : [54, 360, 1000];
   return [...TOURS, 7].map((k) => {
@@ -268,6 +291,7 @@ const filter: Dessin = (haut) => {
 };
 
 /* DISTO : une onde tranquille qui finit en dents de scie. */
+//ms comment : The drawing of Disto: a calm wave that becomes sharp
 const disto: Dessin = (haut) => {
   const [e, y, l] = haut ? [38, 600, 110] : [46, 270, 150];
   return TOURS.map((k) => {
@@ -279,6 +303,7 @@ const disto: Dessin = (haut) => {
 };
 
 /* REVERB : des voutes, l'une derriere l'autre. */
+//ms comment : The drawing of Reverb: vaults
 const reverb: Dessin = (haut) => {
   const [x, y, l, ecart] = haut ? [450, 450, 420, 54] : [1100, 30, 500, 64];
   return TOURS.map((k) => {
@@ -289,6 +314,7 @@ const reverb: Dessin = (haut) => {
 };
 
 /* HELL : un echo qui descend a chaque tour. */
+//ms comment : The drawing of Hell: an echo that goes down
 const hell: Dessin = (haut) => {
   const [x0, y0, r0, dx, dy] = haut ? [170, 600, 150, 122, 88] : [700, 170, 220, 180, 104];
   return TOURS.map((k) => {
@@ -304,8 +330,10 @@ const hell: Dessin = (haut) => {
 };
 
 /* COMP : le ruban serre, et tout tient dans la main. */
+//ms comment : The drawing of Comp: a ribbon that is squeezed
 const comp: Dessin = (haut) => {
   const [y, large, serre, x] = haut ? [690, 70, 14, 450] : [400, 92, 18, 1060];
+  //ms comment : Edges of a band, wide then narrow
   const bord = (k: number): readonly [number, number] => [y + (k - 3.5) * large, y + (k - 3.5) * serre];
   const l = haut ? 330 : 420;
   return TOURS.map((k) => {
@@ -321,20 +349,24 @@ const comp: Dessin = (haut) => {
   });
 };
 
+//ms comment : Every drawing by name
 const DESSINS = {
   limbo, wave, bass, touch, tandem, vintage, arp, patch,
   'drum-box': drumBox, cargo, decks, sampler, editor,
   filter, disto, reverb, hell, comp,
 } satisfies Record<string, Dessin>;
+//ms comment : Name of a drawing
 export type NomDeMotif = keyof typeof DESSINS;
 
 /** Ou commence chaque dessin en hauteur, sur ses 900 de large (mesure a l'ecran). */
+//ms comment : Where each drawing starts from the top
 const HAUT_DE = {
   limbo: 425, wave: 395, bass: 375, touch: 425, tandem: 405, vintage: 505, arp: 420, patch: 380,
   'drum-box': 450, cargo: 450, decks: 280, sampler: 425, editor: 395,
   filter: 435, disto: 380, reverb: 425, hell: 425, comp: 420,
 } satisfies Record<NomDeMotif, number>;
 
+//ms comment : Shows a drawing
 export function Motif({ nom, haut }: { readonly nom: NomDeMotif; readonly haut: boolean }) {
   return (
     <svg className="mo" viewBox={haut ? `0 ${HAUT_DE[nom]} 900 10` : '0 0 1600 860'} preserveAspectRatio={haut ? 'xMidYMin' : 'xMidYMax slice'} aria-hidden="true">

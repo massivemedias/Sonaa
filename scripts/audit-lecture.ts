@@ -45,12 +45,16 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : Report written at the end
 const RAPPORT = fileURLToPath(new URL('../audit-lecture.md', import.meta.url));
 
+//ms comment : With --only=, works on that item alone
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length);
 
 /* La cle vient de l'environnement ou du fichier, comme partout ailleurs. */
+//ms comment : YouTube key, from the environment or its file
 const CLE = (() => {
   if (process.env['YOUTUBE_API_KEY']) return process.env['YOUTUBE_API_KEY'];
   const env = fileURLToPath(new URL('../.env', import.meta.url));
@@ -69,29 +73,42 @@ if (!CLE) {
   process.exit(1);
 }
 
+//ms comment : One track of the corpus
 interface Track {
+  //ms comment : YouTube video identifier
   youtubeId: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Year
   year?: number;
 }
+//ms comment : One style of the corpus
 interface Genre {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Name shown
   label: string;
+  //ms comment : Family of the style
   family: string;
+  //ms comment : Tracks
   tracks?: Track[];
 }
 
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as {
   genres: Genre[];
   families: { id: string; label: string }[];
 };
 
+//ms comment : Styles to check
 const genres = only ? corpus.genres.filter((g) => g.id.includes(only)) : corpus.genres;
 
 /* Un identifiant peut servir dans plusieurs genres. On interroge une fois et
    on rattache ensuite : sans cela, un morceau partage par six genres
    coutait six fois son quota. */
+//ms comment : Where each video is used
 const ou = new Map<string, { g: Genre; t: Track }[]>();
 for (const g of genres) {
   for (const t of g.tracks ?? []) {
@@ -100,6 +117,7 @@ for (const g of genres) {
     ou.set(t.youtubeId, l);
   }
 }
+//ms comment : Every video to check, once each
 const ids = [...ou.keys()];
 
 console.log(
@@ -107,18 +125,28 @@ console.log(
     `Cout : ${Math.ceil(ids.length / 50)} unites de quota sur 10 000.`
 );
 
+//ms comment : The current state
 interface Etat {
+  //ms comment : The video still exists
   present: boolean;
+  //ms comment : It may be played on another site
   embeddable?: boolean;
+  //ms comment : Upload status given by YouTube
   uploadStatus?: string;
+  //ms comment : Public, unlisted or private
   privacyStatus?: string;
+  //ms comment : Title
   titre?: string;
+  //ms comment : Countries where it is blocked
   bloquePays?: string[];
+  //ms comment : Only countries where it is allowed
   autorisePays?: string[];
 }
 
+//ms comment : State of each video
 const etats = new Map<string, Etat>();
 
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 for (let i = 0; i < ids.length; i += 50) {
@@ -174,17 +202,27 @@ process.stdout.write('\n');
 
 /* ── Le tri ──────────────────────────────────────────────────────────────── */
 
+//ms comment : One video with a problem
 interface Signal {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Kind of problem
   cause: string;
+  //ms comment : What exactly is wrong
   detail: string;
+  //ms comment : Styles
   genres: string[];
+  //ms comment : The track
   morceau: string;
 }
 
+//ms comment : Videos that no longer exist
 const morts: Signal[] = [];
+//ms comment : Videos that refuse to play on our site
 const nonIntegrables: Signal[] = [];
+//ms comment : Videos blocked almost everywhere
 const bloquesPartout: Signal[] = [];
+//ms comment : Videos blocked in our main countries
 const bloquesIci: Signal[] = [];
 
 for (const [id, e] of etats) {
@@ -247,11 +285,13 @@ for (const [id, e] of etats) {
   });
 }
 
+//ms comment : How many still play
 const lisibles =
   etats.size - morts.length - nonIntegrables.length - bloquesPartout.length - bloquesIci.length;
 
 /* ── Le rapport ──────────────────────────────────────────────────────────── */
 
+//ms comment : Writes one section of the report
 const bloc = (titre: string, quoi: string, l: Signal[]): string => {
   if (l.length === 0) return `## ${titre}\n\nAucun.\n`;
   const lignes = l
@@ -265,6 +305,7 @@ const bloc = (titre: string, quoi: string, l: Signal[]): string => {
   return `## ${titre} (${l.length})\n\n${quoi}\n\n${lignes.join('\n')}\n`;
 };
 
+//ms comment : Text of the report
 const rapport = [
   '# Les morceaux se lisent-ils encore ?',
   '',

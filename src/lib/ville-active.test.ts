@@ -12,6 +12,7 @@
 import { describe, expect, it } from 'vitest';
 import { chercherVilles, resoudreVille, situer, type Ville } from './ville-active.ts';
 
+//ms comment : Makes a city for the tests
 const v = (slug: string, name: string, pays: string, pop: number, region?: string): Ville => ({
   id: `id-${slug}`,
   slug,
@@ -24,9 +25,13 @@ const v = (slug: string, name: string, pays: string, pop: number, region?: strin
   ra_area_id: 1,
 });
 
+//ms comment : Montreal
 const MONTREAL = v('montreal-ca', 'Montréal', 'CA', 1895211, 'Québec');
+//ms comment : Berlin
 const BERLIN = v('berlin-de', 'Berlin', 'DE', 3913644, 'Berlin');
+//ms comment : Tokyo
 const TOKYO = v('tokyo-jp', 'Tokyo', 'JP', 14264798, 'Tokyo');
+//ms comment : The three cities
 const CONNUES = [MONTREAL, BERLIN, TOKYO];
 
 describe('resoudreVille : l ordre de priorite', () => {

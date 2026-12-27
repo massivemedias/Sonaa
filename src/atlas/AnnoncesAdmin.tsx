@@ -6,14 +6,21 @@ import { useEffect, useState } from 'react';
 import { langue, t } from '../langue/langue.ts';
 import { listerDemandes, statsEncarts, type DemandeAnnonce, type LigneEncart } from '../lib/annonces.ts';
 
+//ms comment : Writes a date
 const date = (iso: string): string =>
   new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
 
+//ms comment : The adverts, in the admin
 export function AnnoncesAdmin() {
+  //ms comment : Adverts online, null while they load
   const [lignes, setLignes] = useState<LigneEncart[] | null>(null);
+  //ms comment : Requests received, null while they load
   const [demandes, setDemandes] = useState<DemandeAnnonce[] | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Reads both lists
   useEffect(() => {
+    //ms comment : Shows why a reading failed
     const echec = (e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible);
     statsEncarts(30).then(setLignes).catch(echec);
     listerDemandes().then(setDemandes).catch(echec);

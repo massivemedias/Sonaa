@@ -26,6 +26,7 @@ import { TitreStudio } from './TitreStudio.tsx';
 import './studio.css';
 import './studio-seo.css';
 
+//ms comment : Drawing at the top of each family page
 const FIGURE_FAMILLE: Record<FamilleStudio, FigureDePage> = {
   synthes: 'styles',
   batteries: 'mixtapes',
@@ -36,6 +37,7 @@ const FIGURE_FAMILLE: Record<FamilleStudio, FigureDePage> = {
   outils: 'profil',
 };
 
+//ms comment : Background of each family page
 const FOND_FAMILLE: Record<FamilleStudio, 'nuit' | 'sapin' | 'creme'> = {
   synthes: 'nuit',
   batteries: 'sapin',
@@ -46,6 +48,7 @@ const FOND_FAMILLE: Record<FamilleStudio, 'nuit' | 'sapin' | 'creme'> = {
   outils: 'nuit',
 };
 
+//ms comment : The path back to the main page
 function FilAriane({ items }: { readonly items: readonly { readonly nom: string; readonly href?: string }[] }) {
   return (
     <nav className="stu-fil" aria-label={t.studioSeo.filArianeLabel}>
@@ -59,6 +62,7 @@ function FilAriane({ items }: { readonly items: readonly { readonly nom: string;
   );
 }
 
+//ms comment : The bottom of these pages
 function FinStudio() {
   return (
     <>
@@ -80,6 +84,7 @@ function FinStudio() {
 }
 
 /** Sections de maillage sur la page principale /studio/ (guides, familles, FAQ). */
+//ms comment : Guides, families and questions on the main page
 export function SectionsSeoStudio() {
   const seo = t.studioSeo;
   return (
@@ -147,12 +152,14 @@ export function SectionsSeoStudio() {
   );
 }
 
+//ms comment : The page of a guide
 export function StudioGuidePage({ id }: { readonly id: GuideStudioId }) {
   const def = guideParId(id) ?? GUIDES_STUDIO[0]!;
   const txt = t.studioSeo.guides[def.id];
   const autres = GUIDES_STUDIO.filter((g) => g.id !== def.id);
   const prefixe = langue === 'en' ? '/en' : '';
 
+  //ms comment : Sets the title and goes to the top
   useEffect(() => {
     document.title = txt.titreSeo;
     window.scrollTo(0, 0);
@@ -252,12 +259,14 @@ export function StudioGuidePage({ id }: { readonly id: GuideStudioId }) {
   );
 }
 
+//ms comment : The page of a family of plugins
 export function StudioFamillePage({ famille }: { readonly famille: FamilleStudio }) {
   const entree = FAMILLES_STUDIO.find(([f]) => f === famille) ?? FAMILLES_STUDIO[0];
   const plugins = entree[1];
   const txt = t.studioSeo.familles[famille];
   const prefixe = langue === 'en' ? '/en' : '';
 
+  //ms comment : Sets the title and goes to the top
   useEffect(() => {
     document.title = txt.titreSeo;
     window.scrollTo(0, 0);
@@ -338,6 +347,7 @@ export function StudioFamillePage({ famille }: { readonly famille: FamilleStudio
   );
 }
 
+//ms comment : The page of a plugin
 export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
   const nom = nomDuPlugin(slug);
   const famille = familleDuPlugin(slug);
@@ -351,6 +361,7 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
   const seo = t.studioSeo;
   const prefixe = langue === 'en' ? '/en' : '';
 
+  //ms comment : Sets the title and goes to the top
   useEffect(() => {
     document.title = seo.pluginTitreSeo(nom, nomFamille);
     window.scrollTo(0, 0);

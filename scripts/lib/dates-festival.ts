@@ -6,15 +6,20 @@
  * recherche web. Ce qui n'a pas de bloc lisible passe a Claude, et seulement
  * lui. */
 
+//ms comment : Dates read on the page of a festival
 export interface DatesLues {
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : End
   readonly fin: string;
 }
 
+//ms comment : Finds a day written as year-month-day
 const JOUR = /^(\d{4}-\d{2}-\d{2})/;
 
 /* Tout objet du graphe qui porte une startDate, a n'importe quelle
    profondeur (@graph, subEvent, tableaux). */
+//ms comment : Every object with a start date, at any depth
 function evenements(noeud: unknown, sortie: Record<string, unknown>[]): void {
   if (Array.isArray(noeud)) {
     for (const n of noeud) evenements(n, sortie);
@@ -29,6 +34,7 @@ function evenements(noeud: unknown, sortie: Record<string, unknown>[]): void {
 /** La prochaine edition lue dans les blocs JSON-LD d'une page, ou null. Un
     festival a plusieurs soirees donne la premiere date et la derniere des
     evenements a venir qui tiennent dans 21 jours. */
+//ms comment : Next edition found in the data of the page, or null
 export function lireDatesJsonLd(html: string, aujourdhui: string): DatesLues | null {
   const trouves: Record<string, unknown>[] = [];
   for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {

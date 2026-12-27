@@ -33,51 +33,88 @@
 import { supabase } from './supabase.ts';
 import type { SoireeLue } from './lire-soiree.ts';
 
+//ms comment : An event added by hand
 export interface SoireeManuelle {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Identifier of the city
   readonly ville_id: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Artists
   readonly artistes: string[];
+  //ms comment : Styles
   readonly genres: string[];
+  //ms comment : Web link
   readonly lien: string | null;
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Link or note about the source
   readonly source_ref: string | null;
+  //ms comment : Note
   readonly note: string | null;
+  //ms comment : True when it is public
   readonly publiee: boolean;
   /* CE QUE LA SOURCE DIT, ET QU'ON GARDE MAINTENANT. Le calendrier n'avait
      que de quoi renvoyer ailleurs ; il a de quoi repondre sur place. */
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : End
   readonly fin: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Price
   readonly prix: string | null;
+  //ms comment : Organizer
   readonly organisateur: string | null;
   /* QUI L'A DEPOSEE. Nul pour ce que les adaptateurs versent ; le compte
      pour ce qu'un membre ajoute. C'est ce qui decide qui peut la retirer et
      qui peut en tirer l'image pour Instagram. */
+  //ms comment : Member who added it, null when it came by itself
   readonly ajoutee_par: string | null;
 }
 
 /** Ce qu'on envoie pour creer ou modifier. L'identifiant et la date de
     creation appartiennent a la base. */
+//ms comment : An event being written
 export interface Brouillon {
+  //ms comment : Identifier of the city
   ville_id: string;
+  //ms comment : Title
   titre: string;
+  //ms comment : Start
   debut: string;
+  //ms comment : Venue
   lieu?: string | null;
+  //ms comment : Artists
   artistes?: string[];
+  //ms comment : Styles
   genres?: string[];
+  //ms comment : Web link
   lien?: string | null;
+  //ms comment : Poster picture
   affiche?: string | null;
+  //ms comment : Where this comes from
   source?: string;
+  //ms comment : Link or note about the source
   source_ref?: string | null;
+  //ms comment : Note
   note?: string | null;
+  //ms comment : True when it is public
   publiee?: boolean;
+  //ms comment : Description text
   description?: string | null;
+  //ms comment : Address
   adresse?: string | null;
+  //ms comment : Price
   prix?: string | null;
+  //ms comment : Organizer
   organisateur?: string | null;
 }
 
@@ -85,6 +122,7 @@ export interface Brouillon {
    cesse d'etre un litteral, et le typage de supabase-js, qui lit la liste des
    colonnes DANS le texte, retombe sur un type d'erreur. Le compilateur l'a
    dit tout de suite ; la ligne est longue, et c'est le prix. */
+//ms comment : Columns read in the database
 const CHAMPS =
   'id, ville_id, titre, debut, lieu, artistes, genres, lien, affiche, source, source_ref, note, publiee, description, fin, adresse, prix, organisateur, ajoutee_par';
 
@@ -92,6 +130,7 @@ const CHAMPS =
     base est indisponible : le calendrier doit continuer a montrer Resident
     Advisor meme si Supabase tombe, sinon une panne de notre base ferait
     disparaitre une source qui, elle, repond. */
+//ms comment : Reads the events of a city between two dates
 export async function soireesManuelles(
   villeId: string,
   du: Date,
@@ -122,6 +161,7 @@ export async function soireesManuelles(
 /** Toutes celles d'une ville (ou de toutes les villes si `villeId` est absent),
     publiees ou non. Pour le panneau d'administration, qui doit voir ce qu'il a
     mis de cote et ce que les membres ont depose partout. */
+//ms comment : Reads all of them, for the admin
 export async function toutesLesSoireesManuelles(villeId?: string | null): Promise<SoireeManuelle[]> {
   if (!supabase) return [];
   const requete = supabase
@@ -135,6 +175,7 @@ export async function toutesLesSoireesManuelles(villeId?: string | null): Promis
 
 /** Les soirees que le compte connecte a deposees, a venir d'abord. Vide
     sans session : la base refuserait de toute facon. */
+//ms comment : Reads the events added by the person signed in
 export async function mesSoirees(): Promise<SoireeManuelle[]> {
   if (!supabase) return [];
   const { data: session } = await supabase.auth.getUser();
@@ -149,6 +190,7 @@ export async function mesSoirees(): Promise<SoireeManuelle[]> {
   return (data ?? []) as SoireeManuelle[];
 }
 
+//ms comment : Adds an event
 export async function ajouterSoiree(b: Brouillon): Promise<SoireeManuelle> {
   if (!supabase) throw new Error('base indisponible');
   const { data: session } = await supabase.auth.getUser();
@@ -169,6 +211,7 @@ export async function ajouterSoiree(b: Brouillon): Promise<SoireeManuelle> {
    la retirant et en la reposant ; le jour ou un formulaire d'edition
    existera, elle reviendra avec lui. */
 
+//ms comment : Removes an event
 export async function supprimerSoiree(id: string): Promise<void> {
   if (!supabase) throw new Error('base indisponible');
   const { error } = await supabase.from('soirees_manuelles').delete().eq('id', id);
@@ -183,16 +226,22 @@ export async function supprimerSoiree(id: string): Promise<void> {
    et la route api/lire-soiree de la passerelle. Reserve aux comptes
    connectes : le jeton de la session accompagne la demande. */
 
+//ms comment : Address of our Cloudflare worker
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev';
 
+//ms comment : What was read from a link
 export interface SoireeLueReponse extends SoireeLue {
+  //ms comment : The poster, ready to be saved
   readonly afficheDonnees: { readonly type: string; readonly base64: string } | null;
   /** Vrai quand cette soiree est deja au calendrier. */
+  //ms comment : True when the event is already in the calendar
   readonly deja: boolean;
   /** Faux quand la page n'a rien laisse lire : il ne reste que l'adresse. */
+  //ms comment : False when the page could not be read
   readonly lisible?: boolean;
 }
 
+//ms comment : Reads an event from a link
 export async function lireSoireeDuLien(lien: string): Promise<SoireeLueReponse> {
   if (!supabase) throw new Error('base indisponible');
   const { data } = await supabase.auth.getSession();

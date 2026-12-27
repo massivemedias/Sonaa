@@ -8,6 +8,7 @@ import { TAILLE_CARTE, fabriquerCarte } from './image-de-partage.ts';
 /* La machine de deploiement n'a pas Inter : si les polices du depot ne se
    chargent pas, les pages partent sans image de partage. Ce test le dit
    avant. */
+//ms comment : Checks the picture shown when a page is shared
 describe('la carte de partage', () => {
   it('se fabrique en 1200 x 630, avec son texte', async () => {
     const dist = mkdtempSync(join(tmpdir(), 'carte-'));

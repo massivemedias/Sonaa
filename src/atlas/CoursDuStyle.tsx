@@ -40,15 +40,23 @@ import { Encart } from "./Encart.tsx";
 import { TutoSons } from './TutoSons.tsx';
 import { STYLES_AVEC_TUTO } from '../lib/tuto-sons.ts';
 
+//ms comment : A photo of a machine and its credit
 interface Photo {
+  //ms comment : File
   readonly fichier: string;
+  //ms comment : Author
   readonly auteur: string;
+  //ms comment : Licence of the picture
   readonly licence: string;
+  //ms comment : Where this comes from
   readonly source: string;
 }
+//ms comment : Photos of the machines
 const CATALOGUE = MACHINES as Record<string, Photo>;
+//ms comment : Names of those machines
 const CLES = Object.keys(CATALOGUE);
 
+//ms comment : Name of each instrument
 const NOM_INSTRUMENT: Record<PisteDeMotif["id"], string> = {
   kick: t.instrKick,
   caisse: t.instrCaisse,
@@ -60,6 +68,7 @@ const NOM_INSTRUMENT: Record<PisteDeMotif["id"], string> = {
   perc: t.instrPerc,
 };
 
+//ms comment : Name of each kind of tool
 const NOM_OUTIL: Record<string, string> = {
   machine: t.outilMachine,
   plugin: t.outilPlugin,
@@ -69,6 +78,7 @@ const NOM_OUTIL: Record<string, string> = {
 };
 
 /* ═══ LA REGLE DU TEMPO ═══ */
+//ms comment : The ruler of the tempo
 function RegleTempo({ tempo }: { tempo: readonly [number, number] | null }) {
   if (!tempo) {
     return (
@@ -81,6 +91,7 @@ function RegleTempo({ tempo }: { tempo: readonly [number, number] | null }) {
   const [a, b] = tempo;
   const bas = 60;
   const haut = Math.max(200, b + 10);
+  //ms comment : Place of a tempo on the ruler
   const x = (v: number): number =>
     ((Math.min(Math.max(v, bas), haut) - bas) / (haut - bas)) * 100;
   const reperes = [60, 90, 120, 150, 180].filter((v) => v < haut);
@@ -111,6 +122,7 @@ function RegleTempo({ tempo }: { tempo: readonly [number, number] | null }) {
 }
 
 /* ═══ LA GRILLE, ET SON ECOUTE ═══ */
+//ms comment : The drum pattern, which can be played
 function GrilleRythmique({
   pistes,
   bpm,
@@ -118,8 +130,11 @@ function GrilleRythmique({
   pistes: readonly PisteDeMotif[];
   bpm: number;
 }) {
+  //ms comment : Step that is heard, or -1
   const [pas, setPas] = useState(-1);
+  //ms comment : Stops the pattern
   const arret = useRef<(() => void) | null>(null);
+  //ms comment : Stops the pattern when the page is left
   useEffect(
     () => () => {
       arret.current?.();
@@ -198,6 +213,7 @@ function GrilleRythmique({
 }
 
 /* ═══ UN MORCEAU A ECOUTER ═══ « Artiste : Titre (annee) : pourquoi ». */
+//ms comment : A track to listen to and why
 function Repere({ texte }: { texte: string }) {
   const [artiste, titre, ...reste] = texte.split(" : ");
   if (!artiste || !titre) return <li className="cours-repere">{texte}</li>;
@@ -221,12 +237,16 @@ function Repere({ texte }: { texte: string }) {
   );
 }
 
+//ms comment : What this component receives
 interface Props {
+  //ms comment : Identifier of the style
   readonly genreId: string;
   /** Le tuto du corpus, quand il existe : il remplace les six rubriques. */
+  //ms comment : Tutorial of the style
   readonly tuto?: readonly { readonly titre: string; readonly texte: string }[];
 }
 
+//ms comment : One part of the lesson
 function Rubrique({ rang, titre, texte }: { rang: number; titre: string; texte: string }) {
   return (
     <section className="cours-section">
@@ -238,6 +258,7 @@ function Rubrique({ rang, titre, texte }: { rang: number; titre: string; texte: 
   );
 }
 
+//ms comment : Title of a part, with its number
 function TitreDeRubrique({ rang, titre }: { rang: number; titre: string }) {
   return (
     <h3 className="cours-section-titre">
@@ -252,6 +273,7 @@ function TitreDeRubrique({ rang, titre }: { rang: number; titre: string }) {
 /* LES LIENS D'ACHAT D'UN OUTIL, en pilules cote a cote : la boutique
    principale d'abord, Amazon.ca ensuite pour les machines. Voir
    lib/affiliation.ts. */
+//ms comment : Links to buy a tool
 function Achats({ achats }: { achats: readonly LienDAchat[] }) {
   return (
     <span className="cours-achats">
@@ -272,6 +294,7 @@ function Achats({ achats }: { achats: readonly LienDAchat[] }) {
 
 /* LA LIGNE D'AVEU, sous la liste. Amazon exige en plus sa propre phrase,
    mot pour mot, des qu'un de ses liens est affiche. */
+//ms comment : Says that some links give us money
 function AvisAffiliation({ achats }: { achats: readonly LienDAchat[] }) {
   if (achats.length === 0) return null;
   return (
@@ -282,9 +305,13 @@ function AvisAffiliation({ achats }: { achats: readonly LienDAchat[] }) {
   );
 }
 
+//ms comment : The lesson about a style
 export function CoursDuStyle({ genreId, tuto = [] }: Props) {
+  //ms comment : The lesson, null when there is none
   const [cours, setCours] = useState<Cours | null | "chargement">("chargement");
+  //ms comment : The drum pattern of the style
   const [motif, setMotif] = useState<readonly PisteDeMotif[] | null>(null);
+  //ms comment : Reads the lesson and the pattern
   useEffect(() => {
     let vivant = true;
     setCours("chargement");
@@ -300,6 +327,7 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
     };
   }, [genreId]);
 
+  //ms comment : Slowest and fastest tempo of the style
   const tempo = useMemo(
     () => (cours && cours !== "chargement" ? tempoDuCours(cours.tempo) : null),
     [cours],
@@ -307,6 +335,7 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
 
   /* LES OUTILS AVEC PHOTO D'UN COTE, LES AUTRES DE L'AUTRE. Une machine sans
      photo libre et un plugin restent dans la liste, sous les photos. */
+  //ms comment : Tools with a photo, and the others
   const outils = useMemo(() => {
     if (!cours || cours === "chargement") return { photos: [], autres: [] };
     const photos: {

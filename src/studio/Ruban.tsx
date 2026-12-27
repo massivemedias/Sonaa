@@ -8,6 +8,7 @@
 import type { CSSProperties } from 'react';
 import './ruban.css';
 
+//ms comment : The ribbon of seven bands
 export function Ruban() {
   return (
     <div className="ruban" aria-hidden="true">

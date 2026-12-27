@@ -15,7 +15,9 @@ import { ouvrirLeStyle } from './ouvrir-genre.ts';
 import './index-view.css';
 import { t } from '../langue/langue.ts';
 
+//ms comment : The list of every style
 export function IndexPage() {
+  //ms comment : The families with their styles
   const families = useMemo(
     () =>
       FAMILIES.map((mass, i) => ({

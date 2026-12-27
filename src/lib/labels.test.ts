@@ -7,6 +7,7 @@ import VERIFIEES from '../data/labels-sorties-verifiees.json';
 import INDEX_REEL from '../data/labels-index.json';
 import FICHES_REELLES from '../data/labels.json';
 
+//ms comment : A few labels for the tests
 const index: EntreeLabel[] = [
   { s: 'f-communications', n: 'F Communications', k: ['f communications'], c: 1, p: 'France', a: 1994 },
   { s: 'klf-communications', n: 'KLF Communications', k: ['klf communications'], c: 2, p: null, a: null },

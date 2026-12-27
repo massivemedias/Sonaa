@@ -21,18 +21,25 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : A style with its name and family
 export interface GenreDuCorpus {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name shown
   readonly label: string;
+  //ms comment : Family of the style
   readonly family: string;
   /** Les artistes choisis a la main, deja dans le corpus. Ils servent de
       graines : ce sont des noms dont on sait deja le style. */
+  //ms comment : Key artists of the style
   readonly artistesCles: readonly string[];
 }
 
+//ms comment : Path of the corpus file
 const CHEMIN = fileURLToPath(new URL('../../src/data/corpus.json', import.meta.url));
 
 /** Les 219 genres, avec leur identifiant, leur libelle et leur famille. */
+//ms comment : Every style of the corpus
 export function genresDuCorpus(): GenreDuCorpus[] {
   const brut = JSON.parse(readFileSync(CHEMIN, 'utf8')) as {
     genres: { id: string; label: string; family: string; artistesCles?: string[] }[];
@@ -47,6 +54,7 @@ export function genresDuCorpus(): GenreDuCorpus[] {
 
 /** Les noms d'artistes deja presents dans le corpus, toutes sources
     confondues : artistes cles des genres et interpretes des morceaux. */
+//ms comment : Every artist name found in the corpus
 export function artistesDuCorpus(): string[] {
   const brut = JSON.parse(readFileSync(CHEMIN, 'utf8')) as {
     genres: { artistesCles?: string[]; tracks?: { artist?: string }[] }[];

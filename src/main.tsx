@@ -33,6 +33,7 @@ import { ouvrirLeStyle } from './atlas/ouvrir-genre.ts';
    celui qu'on vient de retirer. Le chemin normal, lui, reste entièrement
    synchrone : le worker doit prendre la main le plus tôt possible. */
 /* Une ancre chiffree par l'app se remet en clair avant toute lecture. */
+//ms comment : Address that was encoded by an old Sonaa Studio
 const enClair = ancreEnClair(window.location.hash);
 if (enClair) window.history.replaceState(null, '', window.location.pathname + window.location.search + enClair);
 compterLaVisite();
@@ -48,7 +49,9 @@ if (!window.location.hash) {
 /* ET LE CHEMIN SUIT L'ANCRE. Le lien copie dans la barre d'adresse est
    celui qu'on colle sur Facebook, qui ne lit pas l'ancre : il doit nommer
    la page ouverte, pas celle par ou l'on est entre. Voir chemins.ts. */
+//ms comment : Last page seen
 let derniereAncre = '';
+//ms comment : Makes the address match the page
 function alignerLeChemin(): void {
   const precedent = window.location.pathname;
   const ancre = ancreCourante();
@@ -72,6 +75,7 @@ window.addEventListener('hashchange', alignerLeChemin);
 /* LE BOUTON PRECEDENT VERS UNE PAGE SANS ANCRE (l'accueil, /studio/) : le
    navigateur n'annonce pas toujours un changement d'ancre. On l'annonce a sa
    place, sinon l'adresse change et la page reste. */
+//ms comment : Tells the site that the page changed
 const annoncer = (): void => {
   window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: window.location.href, newURL: window.location.href }));
 };
@@ -99,39 +103,48 @@ if (new URLSearchParams(window.location.search).get('nocache') === '1') {
 }
 
 /* Vue alternative accessible. Chemin de première classe, pas un repli. */
+//ms comment : The index
 const IndexPage = lazy(() =>
   import('./atlas/IndexPage.tsx').then((module) => ({ default: module.IndexPage }))
 );
 
 /* LA BILLETTERIE : achat, billet, organisateur et porte. Voir ADR-129. */
+//ms comment : The ticket pages
 const BilletteriePage = lazy(() =>
   import('./billetterie/BilletteriePage.tsx').then((module) => ({ default: module.BilletteriePage }))
 );
+//ms comment : The page for the advertisers
 const AnnoncerPage = lazy(() =>
   import('./atlas/AnnoncerPage.tsx').then((module) => ({ default: module.AnnoncerPage }))
 );
 /* SONAA STUDIO (ADR-136) : le logiciel et ses quarante-cinq plugins. */
+//ms comment : The Sonaa Studio pages
 const StudioPage = lazy(() =>
   import('./studio/StudioPage.tsx').then((module) => ({ default: module.StudioPage }))
 );
+//ms comment : The credits
 const CreditsPage = lazy(() =>
   import('./atlas/CreditsPage.tsx').then((module) => ({ default: module.CreditsPage }))
 );
 
+//ms comment : The page about the site
 const AProposPage = lazy(() =>
   import('./atlas/AProposPage.tsx').then((module) => ({ default: module.AProposPage }))
 );
 
 /* Contribution. Chargée à la demande : le client Supabase et ces écrans ne
    doivent rien coûter à qui vient seulement écouter l'atlas. */
+//ms comment : The suggestions
 const PropositionsPage = lazy(() =>
   import('./atlas/PropositionsPage.tsx').then((module) => ({ default: module.PropositionsPage }))
 );
 
+//ms comment : The moderation
 const ModerationPage = lazy(() =>
   import('./atlas/ModerationPage.tsx').then((module) => ({ default: module.ModerationPage }))
 );
 
+//ms comment : The timeline
 const ChronologyView = lazy(() =>
   import('./atlas/ChronologyView.tsx').then((module) => ({ default: module.ChronologyView }))
 );
@@ -139,12 +152,14 @@ const ChronologyView = lazy(() =>
 /* CHARGEE A LA DEMANDE, comme la chronologie : la carte de chaleur embarque
    son pavage et sa feuille de style, et personne qui ouvre l'atlas ne doit
    les payer. */
+//ms comment : The heat map
 const HeatmapView = lazy(() =>
   import('./atlas/HeatmapView.tsx').then((module) => ({ default: module.HeatmapView }))
 );
 
 /* L'ARBRE, quatrieme vue : l'atlas entier en accordeon deploye. Meme regle
    que les deux precedentes, chargee a la demande. */
+//ms comment : The tree
 const AccordeonView = lazy(() =>
   import('./atlas/AccordeonView.tsx').then((module) => ({ default: module.AccordeonView }))
 );
@@ -152,14 +167,17 @@ const AccordeonView = lazy(() =>
 /* PARCOURIR : la presentation refaite au doigt, en rectangles nommes. Elle
    embarque son propre moteur de lecture, donc elle se charge a la demande
    comme les autres vues secondaires. */
+//ms comment : The view to browse the styles
 const ParcourirView = lazy(() =>
   import('./atlas/ParcourirView.tsx').then((module) => ({ default: module.ParcourirView }))
 );
 
+//ms comment : The profile
 const ProfilPage = lazy(() =>
   import('./atlas/ProfilPage.tsx').then((module) => ({ default: module.ProfilPage }))
 );
 
+//ms comment : The mixes
 const SetsPage = lazy(() =>
   import('./atlas/SetsPage.tsx').then((module) => ({ default: module.SetsPage }))
 );
@@ -167,6 +185,7 @@ const SetsPage = lazy(() =>
 /* ═══ LA COUCHE MARCHANDE ═══ Phase 0, 17 septembre 2026. Les quatre ecrans
    sont differes comme les autres : personne qui vient lire l'atlas ne doit
    payer le panier, et le panier ne coute presque rien tant qu'il est vide. */
+//ms comment : The tracks to buy
 const TracksPage = lazy(() =>
   import('./marchand/TracksPage.tsx').then((m) => ({ default: m.TracksPage }))
 );
@@ -174,23 +193,30 @@ const TracksPage = lazy(() =>
 /* CE QUE LES DEUX ADRESSES RENDENT TANT QUE RIEN NE SE VEND. Le drapeau est
    dans src/config.ts ; les deux ecrans de vente restent charges a la demande
    et reviennent en le remettant a `true`. */
+//ms comment : The page shown while the shop is closed
 const MarchandFerme = lazy(() =>
   import('./marchand/MarchandFerme.tsx').then((m) => ({ default: m.MarchandFerme }))
 );
 
 /* LES LABELS : la fiche d'un label et la liste de tous. Voir
    atlas/LabelPage.tsx. Differee : elle tire le corpus et les fiches. */
+//ms comment : The page of a label
 const LabelPage = lazy(() => import('./atlas/LabelPage.tsx').then((m) => ({ default: m.LabelPage })));
+//ms comment : The clubs and festivals
 const LieuxPage = lazy(() => import('./atlas/LieuxPage.tsx').then((m) => ({ default: m.LieuxPage })));
+//ms comment : The cart
 const PanierEcran = lazy(() =>
   import('./marchand/PanierEcran.tsx').then((m) => ({ default: m.PanierEcran }))
 );
+//ms comment : The conditions
 const ConditionsPage = lazy(() =>
   import('./atlas/PagesLegales.tsx').then((m) => ({ default: m.ConditionsPage }))
 );
+//ms comment : The privacy page
 const ConfidentialitePage = lazy(() =>
   import('./atlas/PagesLegales.tsx').then((m) => ({ default: m.ConfidentialitePage }))
 );
+//ms comment : The legal notice
 const MentionsPage = lazy(() =>
   import('./atlas/PagesLegales.tsx').then((m) => ({ default: m.MentionsPage }))
 );
@@ -214,13 +240,17 @@ window.addEventListener('vite:preloadError', (e) => {
   window.location.reload();
 });
 
+//ms comment : The news
 const NewsPage = lazy(() => import('./atlas/NewsPage.tsx').then((m) => ({ default: m.NewsPage })));
+//ms comment : The admin
 const AdminPage = lazy(() => import('./atlas/AdminPage.tsx').then((m) => ({ default: m.AdminPage })));
 
+//ms comment : The calendar
 const CalendrierPage = lazy(() =>
   import('./atlas/CalendrierPage.tsx').then((module) => ({ default: module.CalendrierPage }))
 );
 /* L'ACCUEIL, A LA RACINE DEPUIS LE 8 OCTOBRE 2026. Voir src/accueil/. */
+//ms comment : The home page
 const Accueil = lazy(() => import('./accueil/Accueil.tsx').then((m) => ({ default: m.Accueil })));
 
 /* LES DECKS SONT PARTIS SUR MAUDITEMACHINE.COM le 4 octobre 2026, ou ils
@@ -228,21 +258,26 @@ const Accueil = lazy(() => import('./accueil/Accueil.tsx').then((m) => ({ defaul
    MM-ARP (ADR-101). Une adresse publiee ne se retire pas, elle se redirige :
    #/decks et l'ancienne #/platines menent la-bas, directement sur la
    machine (?m=dj ouvre le site sur MM-DECKS, depuis le 4 octobre). */
+//ms comment : Address of the decks, now on another site
 const ADRESSE_DES_DECKS = 'https://mauditemachine.com/?m=dj';
+//ms comment : Whether the address asks for the decks
 const versLesDecks = (): boolean => /^#\/(decks|platines)\b/.test(window.location.hash);
 if (versLesDecks()) window.location.replace(ADRESSE_DES_DECKS);
 window.addEventListener('hashchange', () => {
   if (versLesDecks()) window.location.replace(ADRESSE_DES_DECKS);
 });
 
+//ms comment : Element where the site is drawn
 const rootElement = document.getElementById('root');
 
 if (!rootElement) {
   throw new Error('Élément racine introuvable.');
 }
 
+//ms comment : Every page of the site
 type Route = 'accueil' | 'labels' | 'clubs' | 'index' | 'credits' | 'apropos' | 'propositions' | 'moderation' | 'chronologie' | 'heatmap' | 'arbre' | 'parcourir' | 'profil' | 'tracks' | 'boutique' | 'panier' | 'conditions' | 'confidentialite' | 'mentions' | 'calendrier' | 'news' | 'admin' | 'annoncer' | 'billetterie' | 'studio';
 
+//ms comment : Page asked by the address
 const routeOf = (): Route => {
   if (window.location.hash.startsWith('#/index')) return 'index';
   if (window.location.hash.startsWith('#/credits')) return 'credits';
@@ -296,12 +331,17 @@ const routeOf = (): Route => {
 
 /* Aucune vue ne porte plus de scene WebGL depuis la suppression de la carte
    en trois dimensions : un changement de route ne recharge jamais la page. */
+//ms comment : The whole site
 function App() {
+  //ms comment : Page shown
   const [route, setRoute] = useState<Route>(routeOf);
+  //ms comment : The same, read by the listeners
   const routeRef = useRef(route);
   routeRef.current = route;
 
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reacts when the value changes
     const auChangement = (): void => {
       const next = routeOf();
       const actuelle = routeRef.current;
@@ -319,7 +359,9 @@ function App() {
      391 px, au milieu de rien. Sur iPhone, Safari redeploie alors sa barre
      d'adresse en cours de route, et la barre du bas saute avec elle. Avant
      la peinture, pour que la page n'apparaisse jamais ailleurs qu'en haut. */
+  //ms comment : True until the first change of page
   const premiereRoute = useRef(true);
+  //ms comment : Starts a new page at the top
   useLayoutEffect(() => {
     if (premiereRoute.current) {
       premiereRoute.current = false;

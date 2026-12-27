@@ -28,12 +28,15 @@ import { MAX_PAR_COMMANDE, lienDeVente, lienDuBillet, lireCodeLien, lireCodeProm
 import { ErreurBillets, attendre, commander, confirmer, evenementPublic, payerALaPorte, type EvenementPublic, type TypePublic } from '../lib/billets.ts';
 import { argent, dateLongue } from './commun.tsx';
 
+//ms comment : Where the purchase is
 type Etat = 'saisie' | 'envoi' | 'paiement' | 'erreur';
 
 /** Le prix d'une unite apres le rabais du code. */
+//ms comment : Price of one ticket after the promo code
 const prixPaye = (ty: TypePublic, libre: number | undefined): number => (ty.prix_libre ? Math.max(ty.prix, libre ?? ty.prix) : Math.max(0, ty.prix - ty.rabais));
 
 /** Ouvrir le paiement : en pleine fenetre si la page est integree. */
+//ms comment : Opens the payment
 function allerPayer(url: string, integre: boolean): void {
   if (integre && window.top !== window.self) {
     try {
@@ -48,11 +51,16 @@ function allerPayer(url: string, integre: boolean): void {
 }
 
 /** La liste d'attente (complet) ou l'avis d'ouverture (pas encore en vente). */
+//ms comment : The waiting list, or the notice when the sale opens
 function Attente({ id, motif }: { id: string; motif: 'complet' | 'ouverture' }) {
+  //ms comment : Name typed in the form
   const [nom, setNom] = useState('');
+  //ms comment : Email typed in the form
   const [courriel, setCourriel] = useState('');
+  //ms comment : Where the sending is
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'fait' | 'erreur'>('saisie');
   const ouverture = motif === 'ouverture';
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (etat === 'envoi') return;
@@ -91,6 +99,7 @@ function Attente({ id, motif }: { id: string; motif: 'complet' | 'ouverture' }) 
   );
 }
 
+//ms comment : The page to buy tickets
 export function AchatBillets({
   id,
   code: codeDepart = null,
@@ -102,26 +111,43 @@ export function AchatBillets({
   lien?: string | null;
   integre?: boolean;
 }) {
+  //ms comment : The event, null while it loads
   const [ev, setEv] = useState<EvenementPublic | null | 'absent' | 'echec'>(null);
+  //ms comment : True while the payment opens
   const [paiement, setPaiement] = useState(false);
+  //ms comment : Promo code used
   const [code, setCode] = useState<string | null>(lireCodePromo(codeDepart));
+  //ms comment : Promo code typed
   const [codeSaisi, setCodeSaisi] = useState(codeDepart ?? '');
+  //ms comment : Number of tickets of each kind
   const [qte, setQte] = useState<Record<string, number>>({});
+  //ms comment : Price typed, when it is free to choose
   const [libre, setLibre] = useState<Record<string, string>>({});
+  //ms comment : Name on each ticket
   const [noms, setNoms] = useState<Record<string, string[]>>({});
+  //ms comment : Answers to the questions
   const [reponses, setReponses] = useState<string[]>([]);
+  //ms comment : True when the conditions are accepted
   const [accepte, setAccepte] = useState(false);
+  //ms comment : True to receive the newsletter
   const [infolettre, setInfolettre] = useState(false);
+  //ms comment : Name typed in the form
   const [nom, setNom] = useState('');
+  //ms comment : Email typed in the form
   const [courriel, setCourriel] = useState('');
+  //ms comment : Step of the form
   const [etat, setEtat] = useState<Etat>('saisie');
+  //ms comment : Error shown to the visitor, empty if none
   const [erreur, setErreur] = useState('');
+  //ms comment : Free tickets already given, null when none
   const [gratuits, setGratuits] = useState<{ code: string; type: string }[] | null>(null);
   const lien = lireCodeLien(lienDepart);
   /* La visite d'un lien de suivi ne compte qu'une fois, pas a chaque code
      applique. */
+  //ms comment : Counts the visit of a link only once
   const visiteComptee = useRef(false);
 
+  //ms comment : Reads the data
   const charger = useCallback(
     (c: string | null) => {
       let vivant = true;
@@ -146,6 +172,7 @@ export function AchatBillets({
     },
     [id, lien]
   );
+  //ms comment : Reads the event, and again with a promo code
   useEffect(() => charger(code), [charger, code]);
 
   if (ev === null) return <p className="bil-note">{t.chargement}</p>;
@@ -158,16 +185,20 @@ export function AchatBillets({
   const extras = ev.types.filter((ty) => ty.genre === 'extra');
   const dons = ev.types.filter((ty) => ty.genre === 'don' && !ty.bientot && ty.restant > 0);
 
+  //ms comment : Price typed, in cents
   const libreEnCents = (ty: TypePublic): number | undefined => {
     const v = Number((libre[ty.id] ?? '').replace(',', '.'));
     return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : undefined;
   };
   /* Un don compte des qu'un montant est tape ; il n'entre pas dans le
      nombre d'unites d'une commande. */
+  //ms comment : Number of tickets of a kind
   const qteDe = (ty: TypePublic): number => (ty.genre === 'don' ? (libreEnCents(ty) ? 1 : 0) : (qte[ty.id] ?? 0));
   const nombre = ev.types.reduce((s, ty) => s + (ty.genre === 'don' ? 0 : qteDe(ty)), 0);
   const total = ev.types.reduce((s, ty) => s + qteDe(ty) * prixPaye(ty, libreEnCents(ty)), 0);
+  //ms comment : Most tickets that can be taken
   const plafond = (ty: TypePublic): number => Math.min(ty.max, ty.restant);
+  //ms comment : Adds or removes tickets
   const changer = (ty: TypePublic, delta: number): void =>
     setQte((q) => {
       const avant = q[ty.id] ?? 0;
@@ -180,7 +211,9 @@ export function AchatBillets({
     });
   const tropBas = ev.types.some((ty) => ty.prix_libre && qteDe(ty) > 0 && (libreEnCents(ty) ?? ty.prix) < ty.prix);
   const avecNoms = ev.noms_par_billet ? billets.filter((ty) => qteDe(ty) > 0) : [];
+  //ms comment : Name on a ticket
   const nomDe = (ty: TypePublic, i: number): string => noms[ty.id]?.[i] ?? '';
+  //ms comment : Writes the name on a ticket
   const changerNom = (ty: TypePublic, i: number, v: string): void =>
     setNoms((n) => {
       const liste = [...(n[ty.id] ?? [])];
@@ -188,6 +221,7 @@ export function AchatBillets({
       return { ...n, [ty.id]: liste };
     });
 
+  //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (etat === 'envoi' || etat === 'paiement' || nombre < 1 || tropBas) return;
@@ -229,6 +263,7 @@ export function AchatBillets({
   const pasOuvert = billets.length > 0 && billets.every((ty) => ty.bientot);
   const payant = total > 0;
 
+  //ms comment : One kind of ticket with its buttons
   const ligne = (ty: TypePublic) => {
     const n = qte[ty.id] ?? 0;
     const paye = prixPaye(ty, libreEnCents(ty));
@@ -396,6 +431,7 @@ export function AchatBillets({
             <legend>{t.bil.questionsTitre}</legend>
             {ev.questions.map((qu, i) => {
               const val = reponses[i] ?? '';
+              //ms comment : Writes an answer
               const poser = (v: string): void =>
                 setReponses((r) => {
                   const x = [...r];
@@ -477,6 +513,7 @@ export function AchatBillets({
   );
 }
 
+//ms comment : The page that says thank you
 function Merci({ etat, billets = [] }: { etat: 'paye' | 'attente' | 'gratuit' | 'chargement'; billets?: { code: string; type: string }[] }) {
   return (
     <article className="bil-achat">
@@ -501,8 +538,11 @@ function Merci({ etat, billets = [] }: { etat: 'paye' | 'attente' | 'gratuit' | 
 
 /** Le retour de Stripe : la passerelle relit la session chez
     l'organisateur, et les billets partent par courriel. */
+//ms comment : The page after the payment
 export function MerciBillets({ session, compte }: { session: string; compte: string }) {
+  //ms comment : What the payment service says
   const [etat, setEtat] = useState<'paye' | 'attente' | 'chargement'>('chargement');
+  //ms comment : Asks whether the payment went through
   useEffect(() => {
     let vivant = true;
     confirmer(session, compte).then(
@@ -519,9 +559,13 @@ export function MerciBillets({ session, compte }: { session: string; compte: str
 /** #/billets/p/<commande> : une vente composee par la porte, payee par
     carte sur le telephone de l'acheteur. La passerelle rend la session
     Stripe deja ouverte ; le retour de Stripe passe par #/billets/merci. */
+//ms comment : Payment on a phone, started at the door
 export function PayerALaPorte({ commande }: { commande: string }) {
+  //ms comment : Where the payment is
   const [etat, setEtat] = useState<'chargement' | 'payee' | 'erreur'>('chargement');
+  //ms comment : Error shown to the visitor, empty if none
   const [erreur, setErreur] = useState('');
+  //ms comment : Opens the payment
   useEffect(() => {
     let vivant = true;
     payerALaPorte(commande).then(

@@ -11,31 +11,42 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { searchYouTube, sleep, MAX_TRACK_SECONDS } from './lib/match.ts';
 
+//ms comment : Path of the corpus file, with every style and track
 const CORPUS = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
+//ms comment : The corpus, read from the disk
 const corpus = JSON.parse(readFileSync(CORPUS, 'utf8')) as {
   genres: { id: string; tracks?: { essentiel?: T[]; actuel?: T[] } }[];
 };
+//ms comment : A track of the corpus
 interface T { youtubeId: string; artist: string; title: string }
 
+//ms comment : Reads a number option of the command line; d: value when missing
 const arg = (n: string, d: number): number => {
   const a = process.argv.find((x) => x.startsWith(`--${n}=`));
   return a ? Number(a.slice(n.length + 3)) : d;
 };
 
+//ms comment : Every track with its style
 const toutes: { genre: string; t: T }[] = [];
 for (const g of corpus.genres) {
   for (const t of g.tracks?.essentiel ?? []) toutes.push({ genre: g.id, t });
   for (const t of g.tracks?.actuel ?? []) toutes.push({ genre: g.id, t });
 }
 
+//ms comment : First video to check
 const depuis = arg('depuis', 0);
+//ms comment : Last video to check
 const jusqua = arg('jusqua', toutes.length);
+//ms comment : Videos of this run
 const lot = toutes.slice(depuis, jusqua);
 
 console.log(`Audit de ${lot.length} tracks (sur ${toutes.length}), plafond ${MAX_TRACK_SECONDS / 60} min.`);
 
+//ms comment : Videos too long to be one track
 const longues: string[] = [];
+//ms comment : How many lengths were read
 let mesurees = 0;
+//ms comment : How many could not be read
 let inconnues = 0;
 
 for (const [i, { genre, t }] of lot.entries()) {
@@ -64,6 +75,7 @@ console.log(`\nMesurées : ${mesurees}, non mesurables : ${inconnues}.`);
    de durée retombe en panne, un audit muet ressemblerait à un corpus
    propre, et c'est précisément l'erreur qui a laissé entrer quarante-cinq
    albums. On refuse donc de conclure sous la moitié de mesures. */
+//ms comment : Share of the lengths really read, from 0 to 1
 const part = mesurees + inconnues === 0 ? 0 : mesurees / (mesurees + inconnues);
 if (part < 0.5) {
   console.error(

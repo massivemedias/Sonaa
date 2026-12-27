@@ -34,9 +34,13 @@
  * navigateur, la route piece les fait passer par ici, une par requete : le
  * plan gratuit limite chaque requete a 50 sous-requetes. */
 
+//ms comment : Settings needed here
 export interface EnvSoundcloud {
+  //ms comment : Identifier of our SoundCloud app
   readonly SOUNDCLOUD_CLIENT_ID?: string;
+  //ms comment : Secret of our SoundCloud app
   readonly SOUNDCLOUD_CLIENT_SECRET?: string;
+  //ms comment : Small store that remembers the requests
   readonly DEMANDES?: KVNamespace;
 }
 
@@ -47,23 +51,32 @@ export interface EnvSoundcloud {
  * sur SoundCloud : c'est le consentement expres de l'auteur que demandent
  * les conditions (section 3).
  */
+//ms comment : Account of the label owner
 export const COMPTE_MM = 'mauditemachine';
 
 /** Les licences qui autorisent les oeuvres derivees (et le domaine public). */
+//ms comment : Licences that allow a remix
 export const LICENCES_REMIX = new Set(['cc-by', 'cc-by-sa', 'cc-by-nc', 'cc-by-nc-sa', 'no-rights-reserved']);
 /** Un morceau, pas un set : une minute au moins, douze au plus (tout est decode en memoire). */
+//ms comment : Shortest and longest track, in milliseconds
 const DUREE = { min: 60_000, max: 12 * 60_000 } as const;
+//ms comment : Address of SoundCloud
 const API = 'https://api.soundcloud.com';
+//ms comment : Where the access is kept
 const CLE_JETON = 'soundcloud:jeton';
 /** Les hotes ou vivent les morceaux de fichier : la route piece ne relaie qu'eux. */
+//ms comment : Addresses where the files can be
 const HOTES_CDN = /(^|\.)(sndcdn\.com|soundcloud\.com|soundcloud\.cloud)$/;
 
+//ms comment : Raised when the keys are missing
 export class PasConfigure extends Error {}
 
 /* --- Le jeton ------------------------------------------------------------- */
 
+//ms comment : The access, kept in memory
 let enMemoire: { t: string; fin: number } | null = null;
 
+//ms comment : Gives an access to SoundCloud
 async function jeton(env: EnvSoundcloud): Promise<string> {
   const id = env.SOUNDCLOUD_CLIENT_ID;
   const secret = env.SOUNDCLOUD_CLIENT_SECRET;
@@ -93,6 +106,7 @@ async function jeton(env: EnvSoundcloud): Promise<string> {
   return enMemoire.t;
 }
 
+//ms comment : Asks something to SoundCloud
 async function api(env: EnvSoundcloud, chemin: string, utilisateur?: string): Promise<Response> {
   const t = utilisateur ?? (await jeton(env));
   return fetch(chemin.startsWith('http') ? chemin : `${API}${chemin}`, {
@@ -102,38 +116,65 @@ async function api(env: EnvSoundcloud, chemin: string, utilisateur?: string): Pr
 
 /* --- La recherche ---------------------------------------------------------- */
 
+//ms comment : A track, as SoundCloud gives it
 interface Brut {
+  //ms comment : SoundCloud identifier of the track
   urn?: string;
+  //ms comment : Title
   title?: string;
+  //ms comment : Duration
   duration?: number;
+  //ms comment : Tempo in beats per minute
   bpm?: number | null;
+  //ms comment : Musical key
   key_signature?: string | null;
+  //ms comment : Licence of the track
   license?: string;
+  //ms comment : Whether it can be played
   access?: string | null;
+  //ms comment : True when it can be played outside
   streamable?: boolean;
+  //ms comment : Address of its page
   permalink_url?: string;
+  //ms comment : Address of its picture
   artwork_url?: string | null;
+  //ms comment : Style (identifier or full entry)
   genre?: string | null;
+  //ms comment : Public or private
   sharing?: string;
+  //ms comment : The logged in user
   user?: { urn?: string; id?: number; username?: string; permalink_url?: string; permalink?: string };
 }
 
 /** Le morceau appartient-il au compte connecte (urn de l'auteur) ? */
+//ms comment : Whether the track belongs to the person signed in
 const deLui = (b: Brut, proprietaire?: string): boolean =>
   !!proprietaire && (b.user?.urn === proprietaire || (b.user?.id !== undefined && `soundcloud:users:${b.user.id}` === proprietaire));
 
+//ms comment : Whether the track belongs to that account
 const deMm = (b: Brut): boolean => b.user?.permalink === COMPTE_MM || (b.user?.permalink_url ?? '').toLowerCase().endsWith(`/${COMPTE_MM}`);
 
+//ms comment : A track, as we give it
 export interface MorceauSoundcloud {
+  //ms comment : Unique identifier
   id: string;
+  //ms comment : Title
   title: string;
+  //ms comment : Artist name
   artist: string;
+  //ms comment : Tempo in beats per minute
   bpm: number | null;
+  //ms comment : Musical key
   key: string | null;
+  //ms comment : Duration
   duration: number;
+  //ms comment : Licence of the track
   license: string;
+  //ms comment : Web link
   link: string;
+  //ms comment : Address of the artist
   artistLink: string | null;
+  //ms comment : Style (identifier or full entry)
   genre: string;
 }
 
@@ -144,6 +185,7 @@ export interface MorceauSoundcloud {
  * prives demandent un jeton secret que l'API ne rend pas toujours : on s'en
  * tient aux morceaux publics.
  */
+//ms comment : Turns a track into ours, or null when it cannot be used
 function versMorceau(b: Brut, proprietaire?: string): MorceauSoundcloud | null {
   if (!b.urn || !b.title) return null;
   const lui = deLui(b, proprietaire);
@@ -171,6 +213,7 @@ function versMorceau(b: Brut, proprietaire?: string): MorceauSoundcloud | null {
  * recherche de SoundCloud n'a pas de filtre de licence : on lit jusqu'a
  * trois pages de 200 pour en rendre une trentaine.
  */
+//ms comment : Searches the tracks that can be remixed
 export async function chercher(env: EnvSoundcloud, q: string): Promise<MorceauSoundcloud[]> {
   const p = new URLSearchParams({ access: 'playable', limit: '200', linked_partitioning: 'true' });
   if (q) p.set('q', q);
@@ -196,6 +239,7 @@ export async function chercher(env: EnvSoundcloud, q: string): Promise<MorceauSo
 }
 
 /** Les morceaux du compte de Maudite Machine (une heure de cache au Worker). */
+//ms comment : Reads the tracks of that account
 export async function morceauxMm(env: EnvSoundcloud): Promise<MorceauSoundcloud[]> {
   const r = await api(env, `/resolve?url=${encodeURIComponent(`https://soundcloud.com/${COMPTE_MM}`)}`);
   if (!r.ok) throw new Error(`compte introuvable (${r.status})`);
@@ -224,6 +268,7 @@ export async function morceauxMm(env: EnvSoundcloud): Promise<MorceauSoundcloud[
  * morceaux, dans l'ordre. Le titre doit avoir une licence de remix : on le
  * reverifie ici, l'adresse pourrait etre forgee.
  */
+//ms comment : Pieces of the file of a track
 export async function flux(env: EnvSoundcloud, urn: string, qui?: Seance | null): Promise<{ format: 'mp3' | 'aac'; pieces: string[] }> {
   if (!/^soundcloud:tracks:\d{1,20}$/.test(urn)) throw new Error('urn invalide');
   // Connecte : tout passe par son jeton, et ses propres morceaux sont permis
@@ -251,6 +296,7 @@ export async function flux(env: EnvSoundcloud, urn: string, qui?: Seance | null)
 }
 
 /** Relaie un morceau de fichier du CDN de SoundCloud (le navigateur n'y a pas acces), sans le garder. */
+//ms comment : Passes one piece to the browser
 export async function piece(adresse: string): Promise<Response> {
   let u: URL;
   try {
@@ -281,34 +327,48 @@ export async function piece(adresse: string): Promise<Response> {
  * (public/soundcloud-connect.html du depot MauditeMachine). */
 
 /** L'adresse de retour, a inscrire telle quelle dans l'application SoundCloud de Mika. */
+//ms comment : Address where SoundCloud sends the person back
 export const RETOUR_OAUTH = 'https://sonaa-sets.massivemedias.workers.dev/api/soundcloud/rappel';
 /** La page des Decks qui recoit le numero de seance. */
+//ms comment : Page that receives the person
 const PAGE_RETOUR = '/soundcloud-connect.html';
 /** Une seance oubliee apres soixante jours sans servir. */
+//ms comment : How long a session lasts, in seconds
 const VIE_SEANCE = 60 * 24 * 3600;
 
+//ms comment : A person signed in to SoundCloud
 export interface Seance {
   /** le jeton d'acces de la personne */
+  //ms comment : Access of the person
   a: string;
   /** son jeton de renouvellement (il ne sert qu'une fois) */
+  //ms comment : Key to renew it, valid once
   r: string;
   /** la fin du jeton d'acces, cinq minutes avant la vraie */
+  //ms comment : End
   fin: number;
+  //ms comment : SoundCloud identifier of the track
   urn: string;
+  //ms comment : Name
   nom: string;
 }
 
+//ms comment : Writes bytes as a text that fits in an address
 const b64url = (b: ArrayBuffer | Uint8Array): string =>
   btoa(String.fromCharCode(...new Uint8Array(b)))
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
+//ms comment : A random text
 const hasard = (n: number): string => b64url(crypto.getRandomValues(new Uint8Array(n)));
+//ms comment : Fingerprint of a text
 const empreinte = async (s: string): Promise<string> =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((x) => x.toString(16).padStart(2, '0')).join('');
+//ms comment : Where a session is kept
 const cleSeance = async (id: string): Promise<string> => `soundcloud:seance:${await empreinte(id)}`;
 
 /** Un jeton de personne : le code de la connexion, ou le renouvellement. */
+//ms comment : Asks SoundCloud for the access of a person
 async function jetonPersonne(env: EnvSoundcloud, champs: Record<string, string>): Promise<Pick<Seance, 'a' | 'r' | 'fin'>> {
   const r = await fetch('https://secure.soundcloud.com/oauth/token', {
     method: 'POST',
@@ -322,6 +382,7 @@ async function jetonPersonne(env: EnvSoundcloud, champs: Record<string, string>)
 }
 
 /** Le depart : un etat et un verificateur PKCE gardes dix minutes, puis la page de SoundCloud. */
+//ms comment : Starts the sign in
 export async function connexion(env: EnvSoundcloud, origine: string): Promise<Response> {
   if (!env.SOUNDCLOUD_CLIENT_ID || !env.SOUNDCLOUD_CLIENT_SECRET || !env.DEMANDES) throw new PasConfigure('soundcloud non configure');
   const etat = hasard(24);
@@ -341,6 +402,7 @@ export async function connexion(env: EnvSoundcloud, origine: string): Promise<Re
 }
 
 /** Le retour de SoundCloud : le code devient une seance, la page des Decks recoit son numero. */
+//ms comment : Ends the sign in
 export async function rappel(env: EnvSoundcloud, url: URL): Promise<Response> {
   const etat = url.searchParams.get('state') ?? '';
   const cle = `soundcloud:etat:${etat}`;
@@ -349,6 +411,7 @@ export async function rappel(env: EnvSoundcloud, url: URL): Promise<Response> {
     return new Response('Ce lien a expire. Recommence depuis les Decks de mauditemachine.com.', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
   await env.DEMANDES.delete(cle);
+  //ms comment : Sends the person back to the page
   const vers = (frag: Record<string, string>): Response => Response.redirect(`${garde.o}${PAGE_RETOUR}#${new URLSearchParams(frag).toString()}`, 302);
   const code = url.searchParams.get('code');
   if (!code) return vers({ e: 'refused' });
@@ -371,6 +434,7 @@ export async function rappel(env: EnvSoundcloud, url: URL): Promise<Response> {
  * La seance d'une requete (Authorization: Bearer <numero>), jeton renouvele
  * s'il arrive a sa fin ; null si elle n'existe pas ou plus.
  */
+//ms comment : Session of a request, or null
 export async function seance(env: EnvSoundcloud, autorisation: string | null): Promise<Seance | null> {
   const id = /^Bearer ([A-Za-z0-9_-]{30,64})$/.exec(autorisation ?? '')?.[1];
   if (!id || !env.DEMANDES) return null;
@@ -392,6 +456,7 @@ export async function seance(env: EnvSoundcloud, autorisation: string | null): P
 }
 
 /** Les morceaux publics du compte connecte. */
+//ms comment : Reads the tracks of the person
 export async function mesMorceaux(env: EnvSoundcloud, s: Seance): Promise<MorceauSoundcloud[]> {
   let suivante: string | null = '/me/tracks?limit=200&linked_partitioning=true';
   const sortie: MorceauSoundcloud[] = [];
@@ -409,6 +474,7 @@ export async function mesMorceaux(env: EnvSoundcloud, s: Seance): Promise<Morcea
 }
 
 /** Se deconnecter : la seance s'efface ici, et SoundCloud oublie le jeton. */
+//ms comment : Signs out
 export async function deconnexion(env: EnvSoundcloud, autorisation: string | null): Promise<void> {
   const id = /^Bearer ([A-Za-z0-9_-]{30,64})$/.exec(autorisation ?? '')?.[1];
   if (!id || !env.DEMANDES) return;

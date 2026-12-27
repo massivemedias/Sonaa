@@ -20,14 +20,20 @@
 
 import { transaction } from './lib/corpus-store.ts';
 
+//ms comment : With --dry-run, nothing is written
 const SEC = process.argv.includes('--dry-run');
 
+//ms comment : One section of an article: title, text, picture
 interface Section {
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Text
   readonly texte: string;
+  //ms comment : Picture
   readonly image?: string;
 }
 
+//ms comment : The articles, by family
 const ARTICLES: Record<string, Section[]> = {
   disco: [
     {
@@ -118,6 +124,7 @@ const ARTICLES: Record<string, Section[]> = {
    quelqu'un ne la lise. Un francais de deux mille signes qui compte moins de
    trente lettres accentuees n'est pas du francais : le script refuse d'ecrire
    plutot que de publier ca. */
+//ms comment : Accented letters; a French text with none is a mistake
 const ACCENTS = /[àâäçéèêëîïôöùûüÀÂÄÇÉÈÊËÎÏÔÖÙÛÜ]/g;
 for (const [id, sections] of Object.entries(ARTICLES)) {
   for (const s of sections) {
@@ -141,7 +148,9 @@ for (const [id, sections] of Object.entries(ARTICLES)) {
   }
 }
 
+//ms comment : The articles to write
 const avant = ARTICLES;
+//ms comment : How many were written
 let ecrits = 0;
 
 transaction((frais) => {

@@ -12,21 +12,30 @@ import { useEffect, useState } from 'react';
 import { confirmerMise, listerMises, prixLisible, reglerMise, type MiseAdmin } from '../lib/mise-en-avant.ts';
 import { langue, t } from '../langue/langue.ts';
 
+//ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
+//ms comment : Writes a date, with the time if asked
 const date = (iso: string, heure = false): string =>
   new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', ...(heure ? { hour: '2-digit', minute: '2-digit' } : {}) }).format(new Date(iso));
 
+//ms comment : The events put forward, in the admin
 export function MisesAdmin() {
+  //ms comment : The requests, null while they load
   const [mises, setMises] = useState<MiseAdmin[] | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Request being changed
   const [occupee, setOccupee] = useState<string | null>(null);
+  //ms comment : Reads the requests
   const recharger = (): void => {
     listerMises()
       .then(setMises)
       .catch((e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
   };
+  //ms comment : Reads them at the start
   useEffect(recharger, []);
 
+  //ms comment : Does something on a request, then reads the list again
   const agir = async (id: string, geste: () => Promise<unknown>): Promise<void> => {
     setOccupee(id);
     try {

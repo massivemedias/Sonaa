@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aplatirNom, fusionnerDoublons, sansPrefixes } from './fusion-noms.ts';
 
+//ms comment : Checks how names are compared
 describe('aplatirNom', () => {
   it('ignore casse, accents et ponctuation', () => {
     expect(aplatirNom('Hernán Cattáneo')).toBe('hernancattaneo');

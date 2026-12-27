@@ -33,6 +33,7 @@
  * sont des adjectifs.
  */
 
+//ms comment : Where a Discogs name goes in our atlas
 export type Cible =
   | { readonly sorte: 'genre'; readonly id: string }
   | { readonly sorte: 'famille'; readonly id: string };
@@ -40,6 +41,7 @@ export type Cible =
 /** Les noms Discogs qui qualifient au lieu de nommer. Ils ne sont pas
     inconnus, ils sont ecartes, et la distinction compte : un inconnu est un
     trou a combler, un modificateur est un choix. */
+//ms comment : Discogs names that only describe, and are left aside
 export const MODIFICATEURS: ReadonlySet<string> = new Set([
   'Acid',
   'Experimental',
@@ -63,6 +65,7 @@ export const MODIFICATEURS: ReadonlySet<string> = new Set([
     N'y figure QUE ce dont la lecture ne fait aucun doute : une orthographe
     differente du meme genre, ou un nom qui contient explicitement le nom de
     sa famille. */
+//ms comment : Discogs names that are written in another way here
 export const ALIAS: Readonly<Record<string, Cible>> = {
   /* Orthographes. */
   'drum n bass': { sorte: 'genre', id: 'drumandbass' },
@@ -170,22 +173,29 @@ export const ALIAS: Readonly<Record<string, Cible>> = {
  * au corpus le 23 novembre 2026 lors de la passe des 257 styles. Le tableau
  * reste exporte pour tout futur style que la moisson repererait avant son
  * entree dans l'atlas. */
+//ms comment : Discogs names that the atlas does not have
 export const TROUS: readonly string[] = [];
 
+//ms comment : Text without accents
 const sansAccent = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 /** La forme sur laquelle on compare : sans accent, sans ponctuation, en
     minuscules. « Hi-NRG », « Hi NRG » et « hinrg » deviennent le meme mot. */
+//ms comment : Text reduced to compare
 export const aplatir = (s: string): string =>
   sansAccent(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 
+//ms comment : The names of the atlas, ready to compare
 export interface Vocabulaire {
+  //ms comment : Styles
   readonly genres: ReadonlyMap<string, string>;
+  //ms comment : Families by reduced name
   readonly familles: ReadonlyMap<string, string>;
 }
 
 /** Construit les deux dictionnaires de comparaison a partir du corpus. */
+//ms comment : Prepares the names of the atlas
 export function vocabulaire(
   genres: readonly { id: string; label: string }[],
   familles: readonly { id: string; label: string }[]
@@ -203,6 +213,7 @@ export function vocabulaire(
 /** Ou ranger un nom de style Discogs, ou null s'il ne se range pas.
     L'ordre compte : un modificateur est ecarte AVANT d'etre cherche, sinon
     « Minimal » tomberait sur la famille du meme nom. */
+//ms comment : Where a Discogs name goes, or null
 export function ranger(nom: string, voc: Vocabulaire): Cible | null {
   if (MODIFICATEURS.has(nom)) return null;
 

@@ -81,14 +81,18 @@ import { pathToFileURL } from 'node:url';
 
 /* ── Ce qu'on va chercher ─────────────────────────────────────────────── */
 
+//ms comment : One city
 interface Ville {
+  //ms comment : Short name of the city on our site
   readonly sonaa: string;
   /** Le lieu tel qu'Eventbrite l'ecrit dans ses adresses /d/<lieu>/. */
+  //ms comment : Name of the city on Eventbrite
   readonly eventbrite: string;
 }
 
 /* Les vingt villes du calendrier (ADR-118). Les lieux ont ete verifies un a
    un le 12 novembre 2026 : chacun rend sa liste, sans redirection. */
+//ms comment : Cities of the calendar, with their Eventbrite name
 const VILLES: readonly Ville[] = [
   { sonaa: 'montreal-ca', eventbrite: 'canada--montreal' },
   { sonaa: 'toronto-ca', eventbrite: 'canada--toronto' },
@@ -113,45 +117,71 @@ const VILLES: readonly Ville[] = [
 ];
 
 /* Les categories reunies. Voir l'en-tete pour l'absence de « house ». */
+//ms comment : Eventbrite categories read
 const CATEGORIES = ['electronic-music', 'techno', 'edm', 'dance-music', 'electronic-music--nightlife'];
 
+//ms comment : What is known about one item
 interface Fiche {
+  //ms comment : Number of the event on Eventbrite
   readonly ref: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Start
   readonly debut: string;
+  //ms comment : End
   readonly fin: string | null;
+  //ms comment : Venue
   readonly lieu: string | null;
+  //ms comment : Address
   readonly adresse: string | null;
+  //ms comment : Artists
   readonly artistes: readonly string[];
+  //ms comment : Styles
   readonly genres: readonly string[];
+  //ms comment : Poster picture
   readonly affiche: string | null;
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Price
   readonly prix: string | null;
+  //ms comment : Organizer
   readonly organisateur: string | null;
 }
 
 /* ── La ligne de commande ─────────────────────────────────────────────── */
 
+//ms comment : Options typed after the command
 const args = process.argv.slice(2);
+//ms comment : With --lire, only shows, writes nothing
 const lire = args.includes('--lire');
+//ms comment : Value of an option of the command line
 const opt = (nom: string): string | null => {
   const t = args.find((a) => a.startsWith(`--${nom}=`));
   return t ? (t.split('=')[1] ?? null) : null;
 };
 /* Vingt pages par categorie : la mesure en a compte quatorze pour la plus
    grosse. On s'arrete de toute facon des qu'une page n'apporte rien. */
+//ms comment : Pages read at most for each category
 const PAGES_MAX = Number(opt('pages') ?? 20);
+//ms comment : With --toutes, reads every city
 const TOUTES = args.includes('--toutes');
+//ms comment : City asked on the command line
 const VILLE_DEMANDEE = opt('ville') ?? 'montreal-ca';
 
+//ms comment : Name of the browser we present
 const AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+//ms comment : Pause between two pages, in milliseconds
 const PAUSE = 400;
+//ms comment : Waits, in milliseconds
 const dormir = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
+//ms comment : Raised when Eventbrite refuses us
 class Refus extends Error {}
 
+//ms comment : Reads a page, waits and tries again when refused
 async function page(url: string): Promise<string> {
   /* 429 : trop vite. On attend et on reessaie trois fois, de plus en plus
      longtemps, au lieu d'abandonner la categorie entiere. */
@@ -171,10 +201,12 @@ async function page(url: string): Promise<string> {
 
 /* ── Lire le JSON-LD d'une page ───────────────────────────────────────── */
 
+//ms comment : Any object read in a page
 type Objet = Record<string, unknown>;
 
 /** Tous les objets Event d'une page, qu'ils soient a la racine, dans un
     tableau ou dans un ItemList. Eventbrite emploie les trois formes. */
+//ms comment : Every event described in a page
 function evenements(html: string): Objet[] {
   const out: Objet[] = [];
   for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
@@ -199,6 +231,7 @@ function evenements(html: string): Objet[] {
   return out;
 }
 
+//ms comment : A clean text, or null
 const texte = (v: unknown): string | null => (typeof v === 'string' && v.trim() !== '' ? v.trim() : null);
 
 /** Les mots qui font qu'une fiche a sa place dans un atlas des musiques
@@ -254,8 +287,11 @@ const texte = (v: unknown): string | null => (typeof v === 'string' && v.trim() 
    bloquant a cote ne suffit pas a ecarter : « Afro House, Amapiano,
    Afrobeats » est bien une soiree afro house. */
 
+//ms comment : What must not be before a word
 const FRONTIERE_GAUCHE = '(?<![a-zà-ü])';
+//ms comment : What must not be after a word
 const FRONTIERE_DROITE = '(?![a-zà-ü])';
+//ms comment : Builds a search for any of these words
 const motif = (mots: readonly string[]): RegExp =>
   new RegExp(`${FRONTIERE_GAUCHE}(?:${mots.join('|')})${FRONTIERE_DROITE}`, 'i');
 
@@ -264,6 +300,7 @@ const motif = (mots: readonly string[]): RegExp =>
    soiree la plus pertinente de toute la moisson Lepointdevente. On borne donc
    sur les lettres seulement, accents compris : « Technology » reste exclu
    par la regle a part, « Sunset » reste exclu parce qu'un n precede set. */
+//ms comment : Words that prove an electronic party
 export const MOTS_FORTS = motif([
   'techno', 'tech house', 'house music', 'deep house', 'afro house', 'afrohouse',
   'progressive house', 'acid house', 'minimal techno', 'electro', 'électro',
@@ -274,11 +311,13 @@ export const MOTS_FORTS = motif([
   'ambient', 'idm', 'bass music', 'amapiano', 'gqom', 'jersey club', 'footwork',
 ]);
 
+//ms comment : Words that count only together
 export const MOTS_MOYENS = motif([
   'dj set', 'dj sets', 'live set', 'b2b', 'afterhours', 'after hours',
   'warehouse party', 'open format', 'aux platines',
 ]);
 
+//ms comment : Words that point to another kind of music
 export const MOTS_BLOQUANTS = motif([
   'hommage', 'tribute', 'jazz', 'quartet', 'quatuor', '4tet', 'trio', 'orchestr[ea]',
   'symphoni[eq]?u?e?', 'symphony', 'chorale', 'choir', 'gospel', 'opéra', 'opera',
@@ -294,18 +333,23 @@ export const MOTS_BLOQUANTS = motif([
   'rock', 'pop', 'latin', 'latino', 'reggae', 'rnb', 'r&b', 'soul', 'métal', 'metal',
 ]);
 /* La meme liste, en global, pour COMPTER les scenes nommees dans une annonce. */
+//ms comment : The same words, to count them
 const BLOQUANTS_TOUS = new RegExp(MOTS_BLOQUANTS.source, 'gi');
 
 /* Garde pour les tests et la lecture : ce sont les mots qui ne decident pas. */
+//ms comment : Weak words, which decide nothing alone
 export const MOTS_FAIBLES = motif([
   'dj', 'djs', 'disco', 'remix', 'dancefloor', 'dance floor', 'nightclub',
   'club night', 'party', 'soirée dansante',
 ]);
 
 /** Le mot « techno » enclave dans « technology » n'est pas un mot. */
+//ms comment : Avoids reading techno inside technology
 const PAS_UN_GENRE = /technolog/i;
 
+//ms comment : Whether an event is an electronic party
 export const estElectronique = (titre: string, description: string | null, organisateur: string | null): boolean => {
+  //ms comment : Whether a text has a strong word
   const fort = (s: string): boolean => MOTS_FORTS.test(s.replace(PAS_UN_GENRE, ''));
   if (fort(titre)) return true;
   if (MOTS_BLOQUANTS.test(`${titre} ${organisateur ?? ''}`)) return false;
@@ -322,6 +366,7 @@ export const estElectronique = (titre: string, description: string | null, organ
     soirees que la fiche entiere aurait gardees. On n'ecarte donc ici que ce
     qui ne porte aucun mot de la nuit, ou dont le titre nomme une autre scene
     sans nommer un genre electronique. Le filtre complet passe ensuite. */
+//ms comment : First wider sorting, on the list only
 export const peutEtreElectronique = (titre: string, resume: string | null): boolean => {
   const t = titre.replace(PAS_UN_GENRE, '');
   if (MOTS_FORTS.test(t)) return true;
@@ -332,6 +377,7 @@ export const peutEtreElectronique = (titre: string, resume: string | null): bool
 
 /* ── Etape 1 : decouvrir les adresses de fiches ───────────────────────── */
 
+//ms comment : Events of a city, with their address
 async function decouvrir(ville: Ville): Promise<{ refs: Map<string, string>; triees: number }> {
   /* ref -> url. La ref est le nombre en fin d'adresse : c'est la seule partie
      stable, le slug qui la precede change quand l'organisateur renomme. */
@@ -376,6 +422,7 @@ async function decouvrir(ville: Ville): Promise<{ refs: Map<string, string>; tri
 
 /** LE PRIX EST UNE FOURCHETTE. Eventbrite donne un AggregateOffer avec
     lowPrice et highPrice ; a zero des deux cotes c'est gratuit. */
+//ms comment : Price of an event as text
 function prixDe(offres: unknown): string | null {
   const o = (Array.isArray(offres) ? offres[0] : offres) as Objet | undefined;
   if (!o) return null;
@@ -389,6 +436,7 @@ function prixDe(offres: unknown): string | null {
   return bas === haut ? `${bas}${s}` : `${bas} a ${haut}${s}`;
 }
 
+//ms comment : Reads the page of one event
 async function lireLaFiche(ref: string, url: string): Promise<Fiche | null> {
   const e = evenements(await page(url))[0];
   if (!e) return null;
@@ -431,9 +479,12 @@ async function lireLaFiche(ref: string, url: string): Promise<Fiche | null> {
 
 /* ── L'ecriture ───────────────────────────────────────────────────────── */
 
+//ms comment : Address of the database
 const URL_BASE = process.env['VITE_SUPABASE_URL'] ?? 'https://pqgapyfqkjzvwkulxnhv.supabase.co';
+//ms comment : Private key of the database, read from the environment
 const CLE_SERVICE = process.env['SUPABASE_SERVICE_ROLE_KEY'] ?? '';
 
+//ms comment : Identifier of a city in the database, from its short name
 async function identifiantDeVille(slug: string): Promise<string | null> {
   const cle = process.env['VITE_SUPABASE_ANON_KEY'] ?? CLE_SERVICE;
   const r = await fetch(`${URL_BASE}/rest/v1/villes?slug=eq.${slug}&select=id`, {
@@ -443,6 +494,7 @@ async function identifiantDeVille(slug: string): Promise<string | null> {
   return ((await r.json()) as { id: string }[])[0]?.id ?? null;
 }
 
+//ms comment : Writes the parties of a city in the database; gives how many
 async function verser(villeId: string, fiches: readonly Fiche[]): Promise<number> {
   const lignes = fiches.map((f) => ({
     ville_id: villeId, titre: f.titre, debut: f.debut, fin: f.fin, lieu: f.lieu, adresse: f.adresse,
@@ -464,6 +516,7 @@ async function verser(villeId: string, fiches: readonly Fiche[]): Promise<number
 
 /* ── Le parcours ──────────────────────────────────────────────────────── */
 
+//ms comment : Does the whole job of this script
 async function main(): Promise<void> {
   if (!TOUTES) {
     const ville = VILLES.find((v) => v.sonaa === VILLE_DEMANDEE);
@@ -485,6 +538,7 @@ async function main(): Promise<void> {
   if (ratees.length > 0) console.log(`\nVilles sans moisson : ${ratees.join(', ')}.`);
 }
 
+//ms comment : Reads and saves a whole city
 async function moissonner(ville: Ville): Promise<void> {
   console.log(`\n${ville.sonaa.toUpperCase()}, Eventbrite`);
   const { refs, triees } = await decouvrir(ville);
@@ -525,6 +579,7 @@ async function moissonner(ville: Ville): Promise<void> {
   console.log(`\n${await verser(id, fiches)} soirées versées.`);
 }
 
+//ms comment : Tells whether this file was started directly
 const pointDentree = process.argv[1] ? pathToFileURL(process.argv[1]).href : '';
 if (pointDentree === import.meta.url) {
   main().catch((e: unknown) => {

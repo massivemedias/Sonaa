@@ -24,13 +24,18 @@ import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import './credits.css';
 
+//ms comment : One part of a legal page
 interface Section {
+  //ms comment : Title
   readonly titre: string;
   /** Le texte quand il existe ; sinon la section dit qu'elle attend. */
+  //ms comment : Body text
   readonly corps?: string;
 }
 
+//ms comment : A legal page
 function PageLegale({ titre, sections }: { titre: string; sections: readonly (string | Section)[] }) {
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${titre} · SONAA`;
   }, [titre]);
@@ -63,6 +68,7 @@ function PageLegale({ titre, sections }: { titre: string; sections: readonly (st
   );
 }
 
+//ms comment : The terms of use
 export function ConditionsPage() {
   return (
     <PageLegale
@@ -79,6 +85,7 @@ export function ConditionsPage() {
   );
 }
 
+//ms comment : The privacy page
 export function ConfidentialitePage() {
   return (
     <PageLegale
@@ -95,6 +102,7 @@ export function ConfidentialitePage() {
   );
 }
 
+//ms comment : The legal notice
 export function MentionsPage() {
   return (
     <PageLegale

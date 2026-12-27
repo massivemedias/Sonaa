@@ -21,6 +21,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+//ms comment : Every check to pass before going online: its name and its command
 const CONTROLES = [
   ['compilation', 'npx tsc --noEmit'],
   ['corpus', 'npm run validate:data --silent'],
@@ -101,8 +102,10 @@ const CONTROLES = [
    On lit donc le fichier de deploiement au moment de publier, et on REFUSE
    si l'une de ses etapes n'a pas d'equivalent dans cette liste. La divergence
    devient impossible a introduire sans que la publication s'arrete dessus. */
+//ms comment : File that says how the site is deployed
 const DEPLOIEMENT = fileURLToPath(new URL('../.github/workflows/deploy.yml', import.meta.url));
 
+//ms comment : Refuses to publish when the deployment has a check that this list lacks
 function verifierCouverture() {
   let yml;
   try {
@@ -134,6 +137,7 @@ function verifierCouverture() {
 
 verifierCouverture();
 
+//ms comment : Checks that failed
 const echecs = [];
 
 for (const [nom, commande] of CONTROLES) {
@@ -170,6 +174,7 @@ if (echecs.length > 0) {
 
 /* LE DEPOT DOIT ETRE PROPRE. Publier avec des modifications non validees
    pousserait un etat different de celui qui vient d'etre verifie. */
+//ms comment : Changes not yet committed; there must be none
 const sale = execSync('git status --porcelain', { encoding: 'utf8' }).trim();
 if (sale) {
   console.error(

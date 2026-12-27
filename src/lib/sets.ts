@@ -53,14 +53,18 @@ import { supabase } from './supabase.ts';
    4 Go est la limite du format WAV lui-meme (sa taille est ecrite sur 32
    bits). La base porte le meme plafond (contrainte dj_sets_taille_o_check,
    migration 20261018120000_sets_quatre_go). */
+//ms comment : Largest file allowed, in bytes
 export const TAILLE_MAX = 4 * 1024 * 1024 * 1024;
 
 /** Taille d'une tranche d'envoi. Sous les 100 Mo que Cloudflare accepte par
     requete, avec de la marge pour les entetes. */
+//ms comment : Size of one piece of the upload, in bytes
 export const TRANCHE = 40 * 1024 * 1024;
 
 /** L'adresse de la passerelle. Le seul endroit du site qui la connaisse. */
+//ms comment : Address of our Cloudflare worker
 const PASSERELLE = 'https://sonaa-sets.massivemedias.workers.dev';
+//ms comment : Largest profile picture, in bytes
 export const AVATAR_MAX = 2 * 1024 * 1024;
 
 /* LES FORMATS, ET POURQUOI ON VERIFIE L'EXTENSION ET NON LE TYPE DECLARE.
@@ -85,29 +89,38 @@ export const AVATAR_MAX = 2 * 1024 * 1024;
    choix, avec le chemin de sortie, vaut mieux qu'un fichier en ligne qui ne
    joue nulle part. Le FLAC est sans perte lui aussi, plus petit, et lu
    partout : la conversion ne coute rien et ne perd rien. */
+//ms comment : Files without loss that a browser can play
 export const EXTENSIONS_SANS_PERTE = ['flac', 'wav'] as const;
+//ms comment : Files without loss that a browser cannot play
 export const EXTENSIONS_SANS_PERTE_ILLISIBLES = ['aif', 'aiff', 'alac'] as const;
+//ms comment : Compressed files that are accepted
 export const EXTENSIONS_AVEC_PERTE = ['mp3', 'm4a', 'aac', 'ogg', 'oga', 'opus'] as const;
+//ms comment : Every kind of file accepted
 export const EXTENSIONS_AUDIO = [...EXTENSIONS_SANS_PERTE, ...EXTENSIONS_AVEC_PERTE];
 
 /** Ce que le champ de fichier propose. Les types ET les extensions : sur les
     formats sans perte, le type seul ne suffit a aucun navigateur. */
+//ms comment : What the file field offers
 export const FORMATS_AUDIO = [
   'audio/*',
   ...EXTENSIONS_AUDIO.map((e) => `.${e}`),
 ];
 
+//ms comment : End of a file name
 const extensionDe = (nom: string): string =>
   (nom.split('.').pop() ?? '').toLowerCase();
 
+//ms comment : Whether a file has no loss
 export const estSansPerte = (nom: string): boolean =>
   (EXTENSIONS_SANS_PERTE as readonly string[]).includes(extensionDe(nom));
 
+//ms comment : Whether a file is accepted
 export const estAudioAccepte = (nom: string): boolean =>
   EXTENSIONS_AUDIO.includes(extensionDe(nom) as (typeof EXTENSIONS_AUDIO)[number]);
 
 /** Sans perte, mais qu'aucun navigateur courant ne lit. On le dit au lieu de
     laisser deposer un fichier qui restera silencieux. */
+//ms comment : Whether a file cannot be played in a browser
 export const estSansPerteIllisible = (nom: string): boolean =>
   (EXTENSIONS_SANS_PERTE_ILLISIBLES as readonly string[]).includes(extensionDe(nom));
 
@@ -123,49 +136,75 @@ export const estSansPerteIllisible = (nom: string): boolean =>
    La musique de club reelle tombe entre les deux extremes, autour de 5 a
    6 Mo par minute. Ces nombres servent a DIRE a l'avance combien de minutes
    tiennent, plutot qu'a laisser quelqu'un attendre un envoi qui sera refuse. */
+//ms comment : Megabytes for a minute of WAV
 export const MO_PAR_MINUTE_WAV = 10.09;
+//ms comment : Megabytes for a minute of FLAC
 export const MO_PAR_MINUTE_FLAC = 5.5;
+//ms comment : Kinds of pictures accepted
 export const FORMATS_IMAGE = ['image/jpeg', 'image/png', 'image/webp'];
 
 /** Nombre de barres de la forme d'onde. 800 barres a 2 px tiennent dans
     1600 px, soit plus large que tout ecran courant : on ne redessine jamais
     plus fin que ce que l'oeil distingue. Stockees en base64, cela fait
     environ 1,1 ko par set. */
+//ms comment : Number of bars in a waveform
 export const BARRES = 800;
 
 /** Nombre de styles qu'un set peut revendiquer. Au-dela, il apparaitrait
     partout et ne dirait rien nulle part. */
+//ms comment : Most styles for one sound
 export const GENRES_MAX = 5;
 
+//ms comment : A mix or a track
 export type Nature = 'mixtape' | 'morceau';
 
 /** L'ancre de la page d'un son : chacun a l'adresse de sa nature. */
+//ms comment : Address of the page of a sound
 export const ancreDuSet = (s: { readonly id: string; readonly nature?: Nature }): string =>
   `#/${s.nature === 'morceau' ? 'tracks' : 'mixtapes'}/${s.id}`;
 
+//ms comment : A sound put online by a member
 export interface SetDJ {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Description text
   readonly description: string | null;
+  //ms comment : Path of the audio file in the storage
   readonly audio_path: string;
   /** La version AAC 192 kbit/s, rangee a cote du WAV par
       scripts/convertir-sets-aac.ts ; null tant qu'elle n'existe pas. */
+  //ms comment : Path of the AAC copy in the storage
   readonly audio_aac_path?: string | null;
+  //ms comment : Path of the cover in the storage
   readonly cover_path: string | null;
+  //ms comment : Duration in seconds
   readonly duree_s: number | null;
+  //ms comment : Waveform, as levels
   readonly onde: string | null;
+  //ms comment : Number of plays
   readonly ecoutes: number;
+  //ms comment : When it was created
   readonly created_at: string;
+  //ms comment : User who owns it
   readonly user_id: string;
+  //ms comment : Identifiers of the styles
   readonly genre_ids: string[] | null;
   /** Une ligne par morceau ; « 12:34 » en tete de ligne devient un lien. */
+  //ms comment : List of the tracks
   readonly tracklist?: string | null;
+  //ms comment : True when it is public
   readonly publie?: boolean;
   /** Une mixtape, ou un morceau (ADR-144). */
+  //ms comment : Nature of the piece: mixtape or production
   readonly nature?: Nature;
   /** Publie depuis Sonaa Studio, ou depose sur le site. */
+  //ms comment : Sent from Sonaa Studio or from the site
   readonly origine?: 'site' | 'studio';
+  //ms comment : Name of the artist
   readonly artiste_nom?: string | null;
+  //ms comment : Picture of the artist
   readonly artiste_avatar?: string | null;
 }
 
@@ -174,37 +213,59 @@ export interface SetDJ {
    profil. Un objet { reseau: adresse }, dans la colonne artistes.liens.
    Voir src/lib/reseaux.ts pour l'ordre, les icones et la lecture d'un
    simple identifiant. */
+//ms comment : Links to the networks of an artist
 export type Liens = Readonly<Record<string, string>>;
 
 /** Un artiste tel que la page publique le montre : il a au moins un set. */
+//ms comment : An artist, as the public sees them
 export interface ArtistePublic {
+  //ms comment : User who owns it
   readonly user_id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Path of the photo in the storage
   readonly avatar_path: string | null;
+  //ms comment : Short biography
   readonly bio: string | null;
+  //ms comment : Number of mixtapes
   readonly n_sets: number;
+  //ms comment : Number of plays
   readonly ecoutes: number;
+  //ms comment : Date of the latest sound
   readonly dernier_set: string;
   /** Le lieu public, « Montréal, Canada » ; distinct de la ville d'attache. */
+  //ms comment : Venue
   readonly lieu?: string | null;
+  //ms comment : Path of the banner in the storage
   readonly banniere_path?: string | null;
+  //ms comment : Links
   readonly liens?: Liens | null;
 }
 
+//ms comment : An artist, as they see themselves
 export interface Artiste {
+  //ms comment : User who owns it
   readonly user_id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Path of the photo in the storage
   readonly avatar_path: string | null;
+  //ms comment : Short biography
   readonly bio: string | null;
+  //ms comment : Venue
   readonly lieu?: string | null;
+  //ms comment : Path of the banner in the storage
   readonly banniere_path?: string | null;
+  //ms comment : Links
   readonly liens?: Liens | null;
 }
 
 /* --- Ou vivent les octets. Les deux seules fonctions qui le savent. ------- */
 
+//ms comment : Address of the database
 const base = (import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '');
 
+//ms comment : Address of a sound
 export function urlAudio(chemin: string): string {
   /* Les chemins deposes avant la bascule vivent encore sur Supabase. On les
      reconnait a leur presence dans l'ancien stockage, ce qu'on ne peut pas
@@ -215,10 +276,12 @@ export function urlAudio(chemin: string): string {
     : `${PASSERELLE}/${chemin}`;
 }
 
+//ms comment : Address of a profile picture
 export function urlAvatar(chemin: string | null | undefined): string | null {
   return chemin ? `${base}/storage/v1/object/public/avatars/${chemin}` : null;
 }
 
+//ms comment : Address of a cover
 export function urlPochette(chemin: string | null | undefined): string | null {
   return chemin ? `${base}/storage/v1/object/public/covers/${chemin}` : null;
 }
@@ -252,19 +315,27 @@ export function urlPochette(chemin: string | null | undefined): string | null {
    Les WAV echappent a cette limite par le chemin ci-dessous, qui les lit par
    tranches. Les autres formats sont compresses, donc bien plus petits a
    taille de musique egale : 400 Mo de FLAC font deja deux heures. */
+//ms comment : Largest file read at once, in bytes
 const PLAFOND_DECODAGE = 400 * 1024 * 1024;
 
 /* --- La forme d'onde d'un WAV, sans jamais le charger en entier ----------- */
 
+//ms comment : What the start of a WAV file says
 interface EnTeteWav {
+  //ms comment : Number of channels
   readonly canaux: number;
+  //ms comment : Number of bits
   readonly bits: number;
+  //ms comment : True when the numbers have decimals
   readonly flottant: boolean;
+  //ms comment : Start
   readonly debut: number;
+  //ms comment : Length of the sound, in bytes
   readonly longueur: number;
 }
 
 /** Lit l'en-tete RIFF. Rend null si ce n'est pas un WAV lisible. */
+//ms comment : Reads the start of a WAV file, or null
 async function enTeteWav(fichier: File): Promise<EnTeteWav | null> {
   try {
     /* Les en-tetes tiennent dans les premiers kilo-octets. On ne lit que
@@ -310,6 +381,7 @@ async function enTeteWav(fichier: File): Promise<EnTeteWav | null> {
 
 /** Enveloppe d'un WAV, lue par tranches de 8 Mo. Memoire bornee quelle que
     soit la taille du fichier. */
+//ms comment : Draws the waveform of a WAV, piece by piece
 async function ondeDunWav(fichier: File, t: EnTeteWav): Promise<Uint8Array | null> {
   const octetsParEch = t.bits / 8;
   const cadre = octetsParEch * t.canaux;
@@ -377,12 +449,14 @@ async function ondeDunWav(fichier: File, t: EnTeteWav): Promise<Uint8Array | nul
   return pics;
 }
 
+//ms comment : Turns the bars into text
 const encoder = (pics: Uint8Array): string => {
   let binaire = '';
   for (const o of pics) binaire += String.fromCharCode(o);
   return btoa(binaire);
 };
 
+//ms comment : Calculates the waveform of a file
 export async function calculerOnde(fichier: File): Promise<string | null> {
   /* LE WAV D'ABORD, PARCE QUE C'EST LUI QUI EST ENORME. Un WAV est du PCM
      brut : on n'a rien a decoder, seulement a lire. On le parcourt donc par
@@ -449,6 +523,7 @@ export async function calculerOnde(fichier: File): Promise<string | null> {
 
 /** Relit ce que `calculerOnde` a ecrit. Rend null sur une chaine abimee :
     le lecteur dessine alors une ligne neutre au lieu de casser la page. */
+//ms comment : Reads a waveform kept as text, or null
 export function lireOnde(encode: string | null | undefined): Uint8Array | null {
   if (!encode) return null;
   try {
@@ -466,10 +541,12 @@ export function lireOnde(encode: string | null | undefined): Uint8Array | null {
     Mesuree et non calculee depuis le debit : un fichier a debit variable,
     ce que produit tout encodeur moderne, rend une estimation fausse de
     plusieurs minutes sur un set d'une heure. */
+//ms comment : Measures the length of a sound, in seconds
 export function mesurerDuree(fichier: File): Promise<number | null> {
   return new Promise((resoudre) => {
     const url = URL.createObjectURL(fichier);
     const audio = new Audio();
+    //ms comment : Frees the file and gives the answer
     const finir = (v: number | null): void => {
       URL.revokeObjectURL(url);
       resoudre(v);
@@ -486,6 +563,7 @@ export function mesurerDuree(fichier: File): Promise<number | null> {
 
 /* --- Les acces ------------------------------------------------------------ */
 
+//ms comment : Identifier of the person signed in
 async function moi(): Promise<string | null> {
   if (!supabase) return null;
   const { data } = await supabase.auth.getUser();
@@ -494,11 +572,15 @@ async function moi(): Promise<string | null> {
 
 /** Ce qu'un compte occupe, et ce a quoi il a droit. `plafond` a null veut
     dire sans limite. */
+//ms comment : Space used by a member
 export interface Stockage {
+  //ms comment : Bytes used
   readonly utilise: number;
+  //ms comment : Highest amount allowed
   readonly plafond: number | null;
 }
 
+//ms comment : Reads the space used
 export async function monStockage(): Promise<Stockage | null> {
   if (!supabase) return null;
   const { data } = await supabase.auth.getUser();
@@ -514,6 +596,7 @@ export async function monStockage(): Promise<Stockage | null> {
   };
 }
 
+//ms comment : Reads the profile of the person signed in
 export async function monArtiste(): Promise<Artiste | null> {
   if (!supabase) return null;
   const id = await moi();
@@ -526,6 +609,7 @@ export async function monArtiste(): Promise<Artiste | null> {
   return (data as Artiste | null) ?? null;
 }
 
+//ms comment : Saves the profile
 export async function enregistrerArtiste(champs: {
   nom: string;
   bio?: string | null;
@@ -550,6 +634,7 @@ export async function enregistrerArtiste(champs: {
     donc mis en cache par le navigateur et par le reseau de diffusion :
     remplacer sa photo n'aurait rien change a l'ecran pendant des heures. Un
     nom neuf a chaque fois est une adresse neuve, donc visible tout de suite. */
+//ms comment : Uploads the profile picture
 export async function deposerAvatar(fichier: File): Promise<string> {
   if (!supabase) throw new Error('base indisponible');
   const id = await moi();
@@ -570,6 +655,7 @@ export async function deposerAvatar(fichier: File): Promise<string> {
     ete choisi (PNG ou JPEG, parfois plus d'un mega-octet), et rend le chemin
     du nouveau, ou null si rien n'est a faire. Voir ProfilPage, qui l'appelle
     une fois, sans rien demander, a l'ouverture du profil. */
+//ms comment : Makes an old profile picture lighter
 export async function alleger(chemin: string | null): Promise<string | null> {
   const url = urlAvatar(chemin);
   if (!url || chemin?.endsWith('.webp')) return null;
@@ -582,6 +668,7 @@ export async function alleger(chemin: string | null): Promise<string | null> {
 /** Depose la banniere du profil (l'image large en tete de la page publique)
     et rend son chemin. Compressee comme une pochette, rangee avec le
     portrait, sous un nom neuf pour la meme raison que lui. */
+//ms comment : Uploads the wide picture of the profile
 export async function deposerBanniere(fichier: File): Promise<string> {
   if (!supabase) throw new Error('base indisponible');
   const id = await moi();
@@ -604,6 +691,7 @@ export async function deposerBanniere(fichier: File): Promise<string> {
    est public, qui a aime ne l'est pas. */
 
 /** Le nombre de j'aime de chaque mixtape demandee. */
+//ms comment : Number of likes of each sound
 export async function likesDesSets(ids: readonly string[]): Promise<Map<string, number>> {
   const out = new Map<string, number>();
   if (!supabase || ids.length === 0) return out;
@@ -613,12 +701,14 @@ export async function likesDesSets(ids: readonly string[]): Promise<Map<string, 
 }
 
 /** Vrai si la personne connectee aime cette mixtape. */
+//ms comment : Whether the person signed in likes a sound
 export async function jAimeCeSet(setId: string): Promise<boolean> {
   if (!supabase) return false;
   const { data } = await supabase.from('set_likes').select('set_id').eq('set_id', setId).maybeSingle();
   return Boolean(data);
 }
 
+//ms comment : Likes a sound, or stops
 export async function aimerLeSet(setId: string, aime: boolean): Promise<void> {
   if (!supabase) throw new Error('base indisponible');
   const id = await moi();
@@ -629,21 +719,32 @@ export async function aimerLeSet(setId: string, aime: boolean): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
+//ms comment : A comment on a sound
 export interface CommentaireSet {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Identifier of the mixtape
   readonly set_id: string;
+  //ms comment : Text
   readonly texte: string;
   /** L'instant du mix vise, en secondes ; null pour l'ensemble. */
+  //ms comment : Second of the sound it is about, null for all of it
   readonly position_s: number | null;
+  //ms comment : When it was created
   readonly created_at: string;
   /** Le nom d'artiste de l'auteur, ou son pseudonyme. */
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Path of the photo in the storage
   readonly avatar_path: string | null;
   /** Le compte de l'auteur s'il a une page d'artiste, pour y mener. */
+  //ms comment : Account of the author, when they have a page
   readonly artiste_id: string | null;
+  //ms comment : True when it is mine
   readonly a_moi: boolean;
 }
 
+//ms comment : Reads the comments of a sound
 export async function commentairesDuSet(setId: string): Promise<CommentaireSet[]> {
   if (!supabase) return [];
   const { data } = await supabase
@@ -655,6 +756,7 @@ export async function commentairesDuSet(setId: string): Promise<CommentaireSet[]
   return (data as CommentaireSet[] | null) ?? [];
 }
 
+//ms comment : Writes a comment
 export async function commenterLeSet(setId: string, texte: string, positionS: number | null): Promise<void> {
   if (!supabase) throw new Error('base indisponible');
   const id = await moi();
@@ -665,14 +767,18 @@ export async function commenterLeSet(setId: string, texte: string, positionS: nu
   if (error) throw new Error(error.message);
 }
 
+//ms comment : Removes a comment
 export async function retirerCommentaireSet(id: string): Promise<void> {
   if (!supabase) throw new Error('base indisponible');
   const { error } = await supabase.from('set_commentaires').delete().eq('id', id);
   if (error) throw new Error(error.message);
 }
 
+//ms comment : How far an upload is
 export interface Progres {
+  //ms comment : Bytes already sent
   readonly envoye: number;
+  //ms comment : Total
   readonly total: number;
 }
 
@@ -687,6 +793,7 @@ export interface Progres {
 
    On nomme donc le type nous-memes, a partir de l'extension, qui est la
    seule chose fiable ici. */
+//ms comment : Kind of each file, from the end of its name
 const TYPE_PAR_EXTENSION: Record<string, string> = {
   mp3: 'audio/mpeg',
   m4a: 'audio/mp4',
@@ -708,18 +815,22 @@ const TYPE_PAR_EXTENSION: Record<string, string> = {
     dans une liste et remplit au plus la moitie d'un ecran quand on l'ouvre :
     1200 px couvre les deux avec de la marge sur un ecran a haute densite, et
     ne coute qu'environ 200 ko en WebP. */
+//ms comment : Largest side of a cover, in pixels
 export const COTE_POCHETTE = 1200;
 /* LE PORTRAIT, 480 PX DE COTE. Il s'affiche a 176 px au plus (la page
    d'artiste), 352 sur un ecran retina : 480 laisse de la marge. Il pesait
    ce qu'on deposait, jusqu'a 1,7 Mo en PNG, et revenait sur chaque page ou
    il parait ; le 18 octobre 2026, c'etait l'essentiel des 3,5 Go servis par
    Supabase dans le mois, sur 5 Go gratuits pour toute l'organisation. */
+//ms comment : Side of a profile picture, in pixels
 export const COTE_AVATAR = 480;
 /** Ce qu'on accepte de choisir comme photo, avant compression. */
+//ms comment : Largest photo that can be chosen, in bytes
 export const PHOTO_SOURCE_MAX = 30 * 1024 * 1024;
 /* UN AN DE CACHE. Chaque fichier a un nom neuf a chaque depot (voir
    deposerAvatar) : il ne change jamais, le navigateur peut le garder. Sans
    cela, Supabase sert une heure de cache, et chaque visite repaie l'image. */
+//ms comment : How long a browser can keep a picture, in seconds
 const CACHE_UN_AN = '31536000';
 
 /** Recompresse une image, quelle que soit sa taille de depart.
@@ -735,6 +846,7 @@ const CACHE_UN_AN = '31536000';
 
     Le WebP a 0,86 est le point ou l'artefact cesse de se voir sur un aplat
     de couleur, ce qui est le cas difficile d'une pochette de disque. */
+//ms comment : Makes a picture smaller and lighter
 export async function compresserPochette(fichier: File, max = COTE_POCHETTE): Promise<File> {
   const taille = await dimensionsImage(fichier);
   const bitmap = await creerBitmap(fichier, taille, max);
@@ -772,6 +884,7 @@ export async function compresserPochette(fichier: File, max = COTE_POCHETTE): Pr
     pas mesure. L'en-tete tient dans les premiers kilo-octets des trois
     formats acceptes, et le lire coute une lecture de 64 ko la ou decoder
     coutait 256 Mo sur une image de 8000 par 8000. */
+//ms comment : Reads the size of a picture without opening it
 async function dimensionsImage(fichier: File): Promise<{ l: number; h: number } | null> {
   try {
     const vue = new DataView(await fichier.slice(0, 65536).arrayBuffer());
@@ -823,6 +936,7 @@ async function dimensionsImage(fichier: File): Promise<{ l: number; h: number } 
   }
 }
 
+//ms comment : Opens a picture at a smaller size
 async function creerBitmap(
   fichier: File,
   taille: { l: number; h: number } | null,
@@ -851,6 +965,7 @@ async function creerBitmap(
 }
 
 /** Depose la pochette deja compressee et rend son chemin. */
+//ms comment : Uploads a cover
 export async function deposerPochette(fichier: File): Promise<string> {
   if (!supabase) throw new Error('base indisponible');
   const { data } = await supabase.auth.getSession();
@@ -864,8 +979,11 @@ export async function deposerPochette(fichier: File): Promise<string> {
   return chemin;
 }
 
+//ms comment : How far the upload of a sound is
 export interface Avancement {
+  //ms comment : Bytes already sent
   readonly envoye: number;
+  //ms comment : Total
   readonly total: number;
 }
 
@@ -874,6 +992,7 @@ export interface Avancement {
     L'ENVOI SE RACONTE PENDANT QU'IL DURE. Un set de 400 Mo prend plusieurs
     minutes sur une connexion domestique. Sans progression, on ne distingue
     pas un envoi lent d'un envoi bloque, et on recharge la page au milieu. */
+//ms comment : Uploads a sound, piece by piece
 export async function deposerAudio(
   fichier: File,
   surAvancement?: (a: Avancement) => void
@@ -939,6 +1058,7 @@ export async function deposerAudio(
   }
 }
 
+//ms comment : Saves a new sound
 export async function creerSet(champs: {
   titre: string;
   description?: string | null;
@@ -965,6 +1085,7 @@ export async function creerSet(champs: {
   return (data as { id: string }).id;
 }
 
+//ms comment : Reads the sounds of the person signed in
 export async function mesMixtapes(): Promise<SetDJ[]> {
   if (!supabase) return [];
   const id = await moi();
@@ -977,6 +1098,7 @@ export async function mesMixtapes(): Promise<SetDJ[]> {
   return (data as SetDJ[] | null) ?? [];
 }
 
+//ms comment : Reads the public sounds
 export async function setsPublics(): Promise<SetDJ[]> {
   if (!supabase) return [];
   const { data } = await supabase
@@ -987,6 +1109,7 @@ export async function setsPublics(): Promise<SetDJ[]> {
   return (data as SetDJ[] | null) ?? [];
 }
 
+//ms comment : Reads one public sound
 export async function unSetPublic(id: string): Promise<SetDJ | null> {
   if (!supabase) return null;
   const { data } = await supabase.from('sets_publics').select('*').eq('id', id).maybeSingle();
@@ -1000,6 +1123,7 @@ export async function unSetPublic(id: string): Promise<SetDJ | null> {
 }
 
 /** Les artistes qui ont au moins un set publie. */
+//ms comment : Reads the artists who have a sound online
 export async function artistesPublics(): Promise<ArtistePublic[]> {
   if (!supabase) return [];
   const { data } = await supabase
@@ -1010,6 +1134,7 @@ export async function artistesPublics(): Promise<ArtistePublic[]> {
   return (data as ArtistePublic[] | null) ?? [];
 }
 
+//ms comment : Reads one artist
 export async function unArtiste(userId: string): Promise<ArtistePublic | null> {
   if (!supabase) return null;
   const { data } = await supabase
@@ -1020,6 +1145,7 @@ export async function unArtiste(userId: string): Promise<ArtistePublic | null> {
   return (data as ArtistePublic | null) ?? null;
 }
 
+//ms comment : Reads the sounds of an artist
 export async function setsDunArtiste(userId: string): Promise<SetDJ[]> {
   if (!supabase) return [];
   const { data } = await supabase
@@ -1036,6 +1162,7 @@ export async function setsDunArtiste(userId: string): Promise<SetDJ[]> {
     `contains` et non `eq` : la colonne est un tableau depuis qu'un set peut
     revendiquer plusieurs styles, et un mix qui passe de l'indie dance au dub
     techno doit apparaitre sur les deux fiches. */
+//ms comment : Reads the sounds of a style
 export async function setsDunGenre(genreId: string): Promise<SetDJ[]> {
   if (!supabase) return [];
   const { data } = await supabase
@@ -1053,6 +1180,7 @@ export async function setsDunGenre(genreId: string): Promise<SetDJ[]> {
     la ligne echouait entre les deux, on aurait un set dont l'image n'existe
     plus, et rien dans l'interface pour le reparer. Dans l'autre sens le pire
     cas est un fichier orphelin : une facture, pas une panne. */
+//ms comment : Changes a sound
 export async function modifierSet(
   id: string,
   champs: {
@@ -1073,6 +1201,7 @@ export async function modifierSet(
   }
 }
 
+//ms comment : Shows or hides a sound
 export async function basculerPublication(id: string, publie: boolean): Promise<void> {
   if (!supabase) throw new Error('base indisponible');
   const { error } = await supabase.from('dj_sets').update({ publie }).eq('id', id);
@@ -1086,6 +1215,7 @@ export async function basculerPublication(id: string, publie: boolean): Promise<
     plus rien dans l'interface ne permettrait de s'en debarrasser. Dans
     l'autre sens, le pire cas est un fichier orphelin qui occupe de la place
     sans que personne ne le voie : c'est une facture, pas une panne. */
+//ms comment : Removes a sound and its file
 export async function supprimerSet(id: string, chemin: string): Promise<void> {
   if (!supabase) throw new Error('base indisponible');
   const { error } = await supabase.from('dj_sets').delete().eq('id', id);
@@ -1112,6 +1242,7 @@ export async function supprimerSet(id: string, chemin: string): Promise<void> {
 
 /** Compte une ecoute. Silencieux : un compteur qui echoue n'est pas une
     panne, et surtout ne doit pas interrompre la lecture. */
+//ms comment : Counts one play
 export async function compterEcoute(id: string): Promise<void> {
   if (!supabase) return;
   try {
@@ -1121,6 +1252,7 @@ export async function compterEcoute(id: string): Promise<void> {
   }
 }
 
+//ms comment : Writes a time in minutes and seconds
 export function mmss(s: number): string {
   if (!Number.isFinite(s) || s < 0) return '0:00';
   const h = Math.floor(s / 3600);
@@ -1134,11 +1266,15 @@ export function mmss(s: number): string {
 /* ═══ LA TRACKLIST ═══ Une ligne par morceau. Un temps en tete de ligne
    (« 12:34 », « 1:02:03 », « [12:34] ») en est separe et devient un
    bouton qui mene a cet instant. */
+//ms comment : One line of a list of tracks
 export interface LigneDeTracklist {
+  //ms comment : Its time in the mix, in seconds
   readonly temps: number | null;
+  //ms comment : Text
   readonly texte: string;
 }
 
+//ms comment : Reads a list of tracks
 export function lireTracklist(brut: string | null | undefined): LigneDeTracklist[] {
   if (!brut) return [];
   return brut
@@ -1156,12 +1292,17 @@ export function lireTracklist(brut: string | null | undefined): LigneDeTracklist
 
 /* ═══ CE QUE LA PAGE D'UNE MIXTAPE DIT DE SON ECOUTE ═══ Des totaux : voir
    stats_publiques_set dans supabase/migrations/20261027120000_mesure.sql. */
+//ms comment : Numbers shown on the page of a mix
 export interface StatsPubliquesSet {
+  //ms comment : Number of listeners
   readonly auditeurs: number;
+  //ms comment : Minutes listened
   readonly minutes: number;
+  //ms comment : Country
   readonly pays: number;
 }
 
+//ms comment : Reads those numbers
 export async function statsPubliquesSet(id: string): Promise<StatsPubliquesSet | null> {
   if (!supabase) return null;
   const { data, error } = await supabase.rpc('stats_publiques_set', { set_id: id });

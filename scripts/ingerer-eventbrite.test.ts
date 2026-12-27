@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { estElectronique, peutEtreElectronique } from './ingerer-eventbrite.ts';
 
+//ms comment : Checks how electronic events are recognized
 describe('estElectronique', () => {
   it('garde ce qui se dit electronique dans le titre', () => {
     expect(estElectronique('Alex Kade: The EMO x ANIME RAVE', null, null)).toBe(true);

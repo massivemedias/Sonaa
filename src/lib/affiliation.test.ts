@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { IDENTIFIANTS, lienAmazon, lienDAchat, liensDAchat, typeDuGroupe } from './affiliation.ts';
 
+//ms comment : Partner identifiers for the tests
 const IDS = { pluginboutique: 'pb123', awinEditeur: '9999', awinReverb: '67144', amazon: 'sonaa-20' };
 
 describe('liens d achat', () => {

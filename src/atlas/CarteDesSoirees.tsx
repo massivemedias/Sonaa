@@ -25,10 +25,12 @@ import { ItineraireSurLaCarte } from './Itineraire.tsx';
 import { enAvantDabord } from '../lib/mise-en-avant.ts';
 
 /** Aujourd'hui, « AAAA-MM-JJ », dans le fuseau de la ville. */
+//ms comment : Today in the time zone of the city
 function aujourdhuiA(fuseau: string): string {
   return jourDeSoiree({ date: new Date().toISOString(), debut: null }, fuseau);
 }
 
+//ms comment : The events on a map
 export function CarteDesSoirees({
   soirees,
   ville,
@@ -47,19 +49,27 @@ export function CarteDesSoirees({
   vedettes: ReadonlySet<string>;
   onOuvrir: (id: string) => void;
 }) {
+  //ms comment : The element that holds the map
   const boite = useRef<HTMLDivElement>(null);
+  //ms comment : The map
   const carte = useRef<CarteGL | null>(null);
+  //ms comment : The marks on the map
   const reperes = useRef<Marker[]>([]);
+  //ms comment : Venue chosen
   const [choisie, setChoisie] = useState<string | null>(null);
 
+  //ms comment : Centre of the city
   const centre = useMemo<Point | null>(
     () => (ville.latitude != null && ville.longitude != null ? [Number(ville.latitude), Number(ville.longitude)] : null),
     [ville.latitude, ville.longitude]
   );
 
   /* Les salles que RA ne situe pas, demandees une fois a la passerelle. */
+  //ms comment : Venues whose place is unknown
   const demande = useMemo(() => lieuxASituer(soirees), [soirees]);
+  //ms comment : Places found for them
   const [situes, setSitues] = useState<{ demande: typeof demande; points: (Point | null)[] }>({ demande: [], points: [] });
+  //ms comment : Asks the server for those places
   useEffect(() => {
     if (!centre || demande.length === 0) return;
     let vivant = true;
@@ -71,6 +81,7 @@ export function CarteDesSoirees({
     };
   }, [demande, centre, ville.slug, ville.country_code]);
 
+  //ms comment : Venues with their events, and events without a place
   const { salles: liste, sansLieu } = useMemo(
     () => salles(soirees, situes.demande, situes.points, centre),
     [soirees, situes, centre]
@@ -78,12 +89,16 @@ export function CarteDesSoirees({
   const salle = liste.find((s) => s.cle === choisie) ?? null;
   /* LE TRAJET SE DESSINE SUR CETTE CARTE, sans quitter le site. Changer de
      salle le referme. */
+  //ms comment : True when the way to the venue is shown
   const [enRoute, setEnRoute] = useState(false);
+  //ms comment : The panel of the venue
   const [panneau, setPanneau] = useState<HTMLElement | null>(null);
+  //ms comment : Closes the way when another venue is chosen
   useEffect(() => setEnRoute(false), [choisie]);
 
   /* LA CARTE, une fois par ville : le parent la remonte quand la ville
      change (key). */
+  //ms comment : Makes the map, once for each city
   useEffect(() => {
     if (!boite.current) return;
     const m = creerCarte(boite.current, centre);
@@ -100,6 +115,7 @@ export function CarteDesSoirees({
      qu'une salle de vingt dates n'ecrase pas le quartier. Le nom de la salle
      arrive de sources exterieures : il passe par textContent, jamais par du
      HTML. */
+  //ms comment : Draws the marks
   useEffect(() => {
     const m = carte.current;
     if (!m) return;
@@ -128,6 +144,7 @@ export function CarteDesSoirees({
       /* DES SALLES SE CHEVAUCHENT AU CENTRE-VILLE. Un clic sur un paquet
          rapproche d'abord la carte sur lui ; un clic sur une salle seule
          l'ouvre. */
+      //ms comment : Opens a venue, after coming closer when several overlap
       const ouvrir = (): void => {
         if (m.getZoom() < 17) {
           const ici = m.project(lngLat(s.point));
@@ -155,6 +172,7 @@ export function CarteDesSoirees({
   /* LE CADRAGE suit l'ensemble des salles, pas la salle choisie : choisir
      ne doit pas faire sauter la carte. */
   const empreinte = liste.map((s) => s.cle).join('|');
+  //ms comment : Shows all the venues in the frame
   useEffect(() => {
     const m = carte.current;
     if (!m) return;
@@ -168,10 +186,12 @@ export function CarteDesSoirees({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [empreinte, centre]);
 
+  //ms comment : Escape closes the venue
   useEffect(() => {
     if (!choisie) return;
     /* Echap ferme d'abord la fiche ouverte par-dessus, s'il y en a une ;
        la salle reste choisie, on y revient. */
+    //ms comment : Closes the venue, unless a card is open over it
     const fermer = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) setChoisie(null);
     };
@@ -191,6 +211,7 @@ export function CarteDesSoirees({
   /* AU TELEPHONE, LA FICHE DE LA SALLE PASSE SOUS LA CARTE (voir carte.css) :
      on l'amene sous les yeux quand on touche une salle, sinon le toucher
      semble ne rien faire. */
+  //ms comment : On a phone, brings the panel into sight
   useEffect(() => {
     if (!panneau || typeof window.matchMedia !== 'function') return;
     if (!window.matchMedia('(max-width: 899px)').matches) return;

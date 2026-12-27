@@ -54,15 +54,23 @@ import { langue, t } from '../langue/langue.ts';
 import './credits.css';
 import './news.css';
 
+//ms comment : One article
 interface Article {
+  //ms comment : Where this comes from
   readonly source: string;
+  //ms comment : Title
   readonly titre: string;
+  //ms comment : Web link
   readonly lien: string;
+  //ms comment : Date
   readonly date: string | null;
+  //ms comment : Picture
   readonly image: string | null;
+  //ms comment : Short summary
   readonly resume: string;
   /** Le flux porte l'article entier. Absent dans un fichier d'avant le
       2 octobre 2026, ou l'article est alors tenu pour lisible. */
+  //ms comment : True when the whole text is there
   readonly integral?: boolean;
 }
 
@@ -70,17 +78,25 @@ interface Article {
    par Claude du 17 septembre au 3 octobre 2026 ; Mika a coupe la traduction
    avec le resume SONAA (voir ADR-095). Chaque article se lit tel que son
    magazine l'a ecrit. */
+//ms comment : Title of an article, in the language of the magazine
 const titreDe = (a: Article): string => a.titre;
+//ms comment : Summary of an article
 const resumeDe = (a: Article): string => a.resume;
 
+//ms comment : What the script writes at the end
 interface Livre {
+  //ms comment : The fact, or when it was made
   readonly fait: string;
+  //ms comment : Articles
   readonly articles: readonly Article[];
+  //ms comment : Sources that failed
   readonly pannes: readonly { id: string; raison: string }[];
 }
 
+//ms comment : Section shown, or all
 type Filtre = 'tout' | Categorie;
 
+//ms comment : Magazines by identifier
 const PAR_SOURCE = new Map(SOURCES.map((s) => [s.id, s]));
 
 /* ═══ CE QUE LA COLONNE DE DROITE MONTRE SOUS « A LIRE AUSSI » ═══
@@ -94,8 +110,10 @@ const PAR_SOURCE = new Map(SOURCES.map((s) => [s.id, s]));
    deux papiers du meme magazine a la suite est frequent et legitime. */
 /* HUIT CANDIDATS POUR QUATRE PLACES : la colonne retire un voisin dont
    l'image casse, et le suivant prend sa place. Voir ColonneLecture.tsx. */
+//ms comment : Number of articles given to the column beside
 const VOISINS_CANDIDATS = 8;
 
+//ms comment : Articles shown beside the one that is read
 function voisins(articles: readonly Article[], lu: string): ArticleVoisin[] {
   const autres = articles.filter((a) => a.lien !== lu);
   const rangs = [...autres.filter((a) => a.image), ...autres.filter((a) => !a.image)];
@@ -106,10 +124,12 @@ function voisins(articles: readonly Article[], lu: string): ArticleVoisin[] {
     image: a.image,
   }));
 }
+//ms comment : The sections
 const RUBRIQUES: readonly Categorie[] = ['production', 'djing', 'scene'];
 
 /** « il y a 3 h », « hier », « il y a 4 jours » : le temps qu'on lit sur
     une une, pas une date qu'on calcule. */
+//ms comment : Says how long ago an article came out
 function ilYa(iso: string | null, maintenant: number): string {
   if (!iso) return '';
   const d = new Date(iso).getTime();
@@ -124,6 +144,7 @@ function ilYa(iso: string | null, maintenant: number): string {
   return new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short' }).format(new Date(iso));
 }
 
+//ms comment : Name of each section
 const NOM_DE_CATEGORIE: Record<Filtre, () => string> = {
   tout: () => t.newsTout,
   production: () => t.newsProduction,
@@ -133,6 +154,7 @@ const NOM_DE_CATEGORIE: Record<Filtre, () => string> = {
 
 /** La date de l'edition, en toutes lettres : ce qu'un journal met sous
     son titre. */
+//ms comment : Date written under the title
 function dateDeLEdition(): string {
   return new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', {
     weekday: 'long',
@@ -144,23 +166,35 @@ function dateDeLEdition(): string {
 
 /* ═══ LA REPARTITION ═══ Une pile triee, des blocs qui y prennent. */
 
+//ms comment : One section on the page
 interface Rubrique {
+  //ms comment : Which section
   readonly cat: Categorie;
+  //ms comment : Its large article
   readonly grand: Article;
+  //ms comment : Articles shown as cards
   readonly cartes: readonly Article[];
+  //ms comment : Articles shown as short lines
   readonly breves: readonly Article[];
 }
 
+//ms comment : The page, laid out like a newspaper
 interface Edition {
+  //ms comment : Main article
   readonly une: Article | null;
+  //ms comment : Short news
   readonly enBref: readonly Article[];
+  //ms comment : The sections
   readonly rubriques: readonly Rubrique[];
   /** Quand un seul rayon est demande : ce qui reste apres la une, en cartes
       puis en breves, sans rubrique. */
+  //ms comment : Articles shown as cards
   readonly cartes: readonly Article[];
+  //ms comment : Articles shown as short lines
   readonly breves: readonly Article[];
 }
 
+//ms comment : Takes some articles from the pile
 function prendre(pile: Article[], combien: number, ok: (a: Article) => boolean = () => true): Article[] {
   const pris: Article[] = [];
   for (let i = 0; i < pile.length && pris.length < combien; ) {
@@ -173,6 +207,7 @@ function prendre(pile: Article[], combien: number, ok: (a: Article) => boolean =
   return pris;
 }
 
+//ms comment : Shares the articles over the page
 function repartir(articles: readonly Article[], filtre: Filtre, parSource: boolean): Edition {
   const pile = [...articles];
   /* LA UNE VEUT UN RESUME : un titre seul, en grand, laisse la moitie de
@@ -184,6 +219,7 @@ function repartir(articles: readonly Article[], filtre: Filtre, parSource: boole
   }
   const rubriques: Rubrique[] = [];
   for (const cat of RUBRIQUES) {
+    //ms comment : Whether an article belongs to a section
     const de = (a: Article): boolean => PAR_SOURCE.get(a.source)?.categorie === cat;
     const grand = prendre(pile, 1, de)[0];
     if (!grand) continue;
@@ -200,15 +236,20 @@ function repartir(articles: readonly Article[], filtre: Filtre, parSource: boole
  * repartirait de zero. Elles sortent donc ici ; ce qu'elles partageaient
  * avec la page, l'heure de reference et le geste qui retire une tuile dont
  * l'image casse, passe par un contexte. */
+//ms comment : What the cards need from the page
 interface ContexteNews {
+  //ms comment : Current time
   readonly maintenant: number;
+  //ms comment : Removes an article whose picture does not load
   readonly casser: (a: Article) => void;
 }
+//ms comment : Carries it down to the cards
 const NewsContexte = createContext<ContexteNews>({ maintenant: 0, casser: () => {} });
 
 /* LES QUATRE FACONS DE POSER UN ARTICLE. Une seule donnee, quatre tailles.
    La source et l'age sont le « surtitre », en petites capitales, comme la
    rubrique au-dessus d'un titre de journal. */
+//ms comment : Magazine and age, above a title
 function Surtitre({ a }: { a: Article }) {
   const { maintenant } = useContext(NewsContexte);
   return (
@@ -222,6 +263,7 @@ function Surtitre({ a }: { a: Article }) {
 /* UNE IMAGE QUI CASSE RETIRE SA TUILE : la page n'affiche jamais un cadre
    vide. La moisson ecarte deja les images qui ne se chargent pas ; ceci
    couvre celles qui tombent entre deux moissons. */
+//ms comment : Picture of an article
 function Image({ a }: { a: Article }) {
   const { casser } = useContext(NewsContexte);
   return (
@@ -232,6 +274,7 @@ function Image({ a }: { a: Article }) {
 /* LE TITRE OUVRE L'ARTICLE ICI, pas chez le magazine : #/news/lire?u=…
    (voir LectureArticle.tsx). Le bouton du milieu et le clic droit font
    toujours ce qu'ils font, c'est l'ancre qui change. */
+//ms comment : Link to an article, read on our site
 function Lien({ a, className, children }: { a: Article; className: string; children: ReactNode }) {
   return (
     <a href={`#/news/lire?u=${encodeURIComponent(a.lien)}`} className={className}>
@@ -240,6 +283,7 @@ function Lien({ a, className, children }: { a: Article; className: string; child
   );
 }
 
+//ms comment : A large article
 function Grand({ a, une: estLaUne }: { a: Article; une?: boolean }) {
   return (
     <article className={estLaUne ? 'news-une' : 'news-grand'}>
@@ -255,6 +299,7 @@ function Grand({ a, une: estLaUne }: { a: Article; une?: boolean }) {
   );
 }
 
+//ms comment : A card
 function Carte({ a }: { a: Article }) {
   return (
     <Apparition as="article" className="news-carte">
@@ -269,6 +314,7 @@ function Carte({ a }: { a: Article }) {
   );
 }
 
+//ms comment : A short news
 function Breve({ a }: { a: Article }) {
   return (
     <li className="news-breve">
@@ -294,10 +340,14 @@ function Breve({ a }: { a: Article }) {
  * et demi a l'avance, pour que la suite soit deja la quand on y arrive. Il
  * s'arrete quand tous les articles du fichier sont passes, et le dit : un
  * fil qui inventerait des articles mentirait. */
+//ms comment : Number of articles added at a time
 const PAGE_DU_FIL = 7;
 
+//ms comment : The rest of the articles, without end
 function FilMagazine({ articles, titre, fin }: { articles: readonly Article[]; titre: string | null; fin: ReactNode }) {
+  //ms comment : Number of articles shown
   const [combien, setCombien] = useState(PAGE_DU_FIL);
+  //ms comment : Mark at the bottom of the list
   const sentinelle = useRef<HTMLDivElement | null>(null);
   const reste = combien < articles.length;
 
@@ -309,13 +359,16 @@ function FilMagazine({ articles, titre, fin }: { articles: readonly Article[]; t
      a moins de deux ecrans et demi, ou deja depassee, une page de plus. Le
      controle se refait apres chaque page ajoutee, jusqu'a ce que la suite
      soit de nouveau devant. */
+  //ms comment : Adds articles when the bottom comes near
   useEffect(() => {
     if (!reste) return;
+    //ms comment : Checks whether the bottom is near
     const verifier = (): void => {
       const el = sentinelle.current;
       if (el && el.getBoundingClientRect().top < window.innerHeight * 2.5) setCombien((c) => c + PAGE_DU_FIL);
     };
     let attente = 0;
+    //ms comment : Checks once for each image of the screen
     const auDefilement = (): void => {
       if (attente) return;
       attente = requestAnimationFrame(() => {
@@ -368,10 +421,15 @@ function FilMagazine({ articles, titre, fin }: { articles: readonly Article[]; t
   );
 }
 
+//ms comment : The page of the news
 export function NewsPage() {
+  //ms comment : The file of news, null while it loads
   const [livre, setLivre] = useState<Livre | null>(null);
+  //ms comment : True when the file could not be read
   const [panne, setPanne] = useState(false);
+  //ms comment : Section chosen
   const [filtre, setFiltre] = useState<Filtre>(() => parametreDuLien('rayon', RUBRIQUES) ?? 'tout');
+  //ms comment : Magazine chosen
   const [sourceChoisie, setSourceChoisie] = useState<string | null>(null);
   /* Le sous-menu de la barre ouvre un rayon : #/news?rayon=djing. */
   useParametreDuLien('rayon', RUBRIQUES, (r) => {
@@ -382,12 +440,17 @@ export function NewsPage() {
      l'adresse, pas le droit de l'afficher ici : un site peut refuser qu'on
      montre son image ailleurs que chez lui. La regle est la meme qu'a la
      moisson : pas d'image, pas de tuile. */
+  //ms comment : Articles whose picture did not load
   const [cassees, setCassees] = useState<ReadonlySet<string>>(new Set());
+  //ms comment : Time of the visit
   const maintenant = useMemo(() => Date.now(), []);
   /* L'ARTICLE EN LECTURE, lu dans l'ancre. La page reste la meme route pour
      main.tsx (#/news…), elle ecoute donc elle-meme les changements. */
+  //ms comment : Address of the page
   const [ancre, setAncre] = useState(() => window.location.hash);
+  //ms comment : Follows the address
   useEffect(() => {
+    //ms comment : Reads the address again
     const suivre = () => setAncre(window.location.hash);
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
@@ -399,10 +462,12 @@ export function NewsPage() {
   /* Les vues des marques posent leur propre titre ; le fil reprend le sien
      quand on y revient. */
   const surLeFil = vueMarques === null;
+  //ms comment : Sets the title of the tab
   useEffect(() => {
     if (surLeFil) document.title = `${t.leNews} · SONAA`;
   }, [surLeFil]);
 
+  //ms comment : Reads the file of news
   useEffect(() => {
     /* Le fichier est a cote du site, refait par la moisson : une requete,
        jamais vers un tiers. */
@@ -412,6 +477,7 @@ export function NewsPage() {
       .catch(() => setPanne(true));
   }, []);
 
+  //ms comment : Articles left after the filters
   const articles = useMemo(() => {
     if (!livre) return [];
     return livre.articles
@@ -427,10 +493,12 @@ export function NewsPage() {
       .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   }, [livre, filtre, sourceChoisie, cassees]);
 
+  //ms comment : The page laid out
   const edition = useMemo(() => repartir(articles, filtre, sourceChoisie !== null), [articles, filtre, sourceChoisie]);
 
   const sourcesVisibles = SOURCES.filter((s) => filtre === 'tout' || s.categorie === filtre);
 
+  //ms comment : What the cards need
   const contexte = useMemo<ContexteNews>(
     () => ({ maintenant, casser: (a: Article) => setCassees((c) => new Set(c).add(a.lien)) }),
     [maintenant]
@@ -438,8 +506,10 @@ export function NewsPage() {
 
   /* CE QUE L'EDITION N'A PAS POSE continue dans le fil, sous les rubriques :
      la page ne s'arrete plus apres ses trois rubriques. */
+  //ms comment : Articles not yet on the page
   const resteDuFil = useMemo(() => {
     const poses = new Set<string>();
+    //ms comment : Notes that an article is on the page
     const poser = (a: Article | null) => a && poses.add(a.lien);
     poser(edition.une);
     edition.enBref.forEach(poser);

@@ -25,58 +25,87 @@
 
 import { slug } from '../lib/chemins.ts';
 
+//ms comment : Groups of brands
 export type GroupeMarque = 'synthes' | 'dj' | 'logiciels' | 'plugins';
 
+//ms comment : A machine or a program
 export interface Produit {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : How to find it in a text
   readonly motif: RegExp;
   /** Le nom seul ne suffit pas : il faut aussi la marque dans le texte. */
+  //ms comment : True when the brand must be in the text too
   readonly avecMarque: boolean;
 }
 
+//ms comment : A brand
 export interface Marque {
+  //ms comment : Unique identifier
   readonly id: string;
+  //ms comment : Name
   readonly nom: string;
+  //ms comment : Its group
   readonly groupe: GroupeMarque;
+  //ms comment : Website
   readonly site: string;
+  //ms comment : How to find it in a text
   readonly motif: RegExp;
+  //ms comment : Products
   readonly produits: readonly Produit[];
+  //ms comment : YouTube channel
   readonly youtube?: string;
+  //ms comment : Reddit page
   readonly reddit?: string;
   /** Le forum de la marque, par son flux : tout ce qui s'y dit la concerne. */
+  //ms comment : Forum
   readonly forum?: { readonly nom: string; readonly flux: string };
 }
 
+//ms comment : Protects the signs that mean something in a search
 const echapper = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Le motif d'un nom : ses morceaux dans l'ordre, separes par rien, une
     espace, un tiret, deux-points ou un point, et bornes par autre chose
     qu'une lettre ou un chiffre. */
+//ms comment : Makes the search for a name
 function motifDe(nom: string): RegExp {
   const morceaux = nom.split(/[^A-Za-z0-9]+/).filter(Boolean).map(echapper);
   return new RegExp(`(?<![A-Za-z0-9])${morceaux.join('[\\s:._/-]*')}(?![A-Za-z0-9])`, 'i');
 }
 
+//ms comment : Choices for a machine
 interface OptionsProduit {
+  //ms comment : Search written by hand
   readonly motif?: RegExp;
+  //ms comment : True when the brand must be in the text too
   readonly avecMarque?: boolean;
 }
 
+//ms comment : Makes a machine
 function p(nom: string, o: OptionsProduit = {}): Produit {
   return { id: slug(nom), nom, motif: o.motif ?? motifDe(nom), avecMarque: o.avecMarque ?? false };
 }
 
 /** Un nom courant : il ne compte qu'avec la marque. */
+//ms comment : Makes a machine with a common name, which only counts with its brand
 const pm = (nom: string, motif?: RegExp): Produit => p(nom, { avecMarque: true, ...(motif ? { motif } : {}) });
 
+//ms comment : Choices for a brand
 interface OptionsMarque {
+  //ms comment : Search written by hand
   readonly motif?: RegExp;
+  //ms comment : YouTube channel
   readonly youtube?: string;
+  //ms comment : Reddit page
   readonly reddit?: string;
+  //ms comment : Forum
   readonly forum?: { readonly nom: string; readonly flux: string };
 }
 
+//ms comment : Makes a brand
 function m(nom: string, groupe: GroupeMarque, site: string, produits: readonly Produit[], o: OptionsMarque = {}): Marque {
   return {
     id: slug(nom),
@@ -91,6 +120,7 @@ function m(nom: string, groupe: GroupeMarque, site: string, produits: readonly P
   };
 }
 
+//ms comment : Every brand
 export const MARQUES: readonly Marque[] = [
   /* ═══ SYNTHES, BOITES A RYTHMES, SAMPLERS ═══ */
   m('Elektron', 'synthes', 'https://www.elektron.se/', [
@@ -367,14 +397,17 @@ export const MARQUES: readonly Marque[] = [
   }),
 ];
 
+//ms comment : The brands, by identifier
 export const MARQUE_PAR_ID: ReadonlyMap<string, Marque> = new Map(MARQUES.map((x) => [x.id, x]));
 
 /** L'identifiant qualifie d'une machine : « elektron:analog-rytm ». */
+//ms comment : Identifier of a machine, with its brand
 const idProduit = (marque: string, produit: string): string => `${marque}:${produit}`;
 
 /** Les marques et les machines que nomme un texte. Une machine au nom
     distinctif emporte sa marque ; une machine au nom courant ne compte que
     si la marque est nommee aussi. */
+//ms comment : Brands and machines named in a text
 export function reconnaitreMarques(texte: string): { marques: string[]; produits: string[] } {
   const marques: string[] = [];
   const produits: string[] = [];

@@ -19,14 +19,19 @@ import { NOM_STUDIO, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
 import './nom-studio.css';
 import './titre-studio.css';
 
+//ms comment : Width of a text, in the dark theme then in the retro one
 type Largeurs = readonly [sombre: number, retro: number];
+//ms comment : The current state
 interface Etat {
   /** La ligne entiere, sur ordinateur. */
+  //ms comment : Line number
   readonly ligne: Largeurs;
   /** Au telephone, une ligne par morceau. */
+  //ms comment : Number of pieces
   readonly morceaux: readonly (readonly [string, Largeurs])[];
 }
 
+//ms comment : The sentences of the title and their widths
 const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   bientot: {
     fr: { ligne: [18.43, 23.03], morceaux: [['Bêta gratuite le 2 janvier', [10.11, 12.6]], ['sur Mac et Windows', [8.15, 10.2]]] },
@@ -38,8 +43,10 @@ const ETATS: Record<'bientot' | 'sorti', Record<'fr' | 'en', Etat>> = {
   },
 };
 
+//ms comment : Gives those widths to the style sheet
 const largeurs = ([sombre, retro]: Largeurs): CSSProperties => ({ '--ts-l': sombre, '--ts-l-retro': retro }) as CSSProperties;
 
+//ms comment : The big title
 export function TitreStudio({ niveau, id }: { readonly niveau: 1 | 2; readonly id?: string }) {
   const Titre = niveau === 1 ? 'h1' : 'h2';
   const etat = ETATS[TELECHARGEMENT_STUDIO ? 'sorti' : 'bientot'][langue];

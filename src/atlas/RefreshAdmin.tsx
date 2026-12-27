@@ -11,19 +11,28 @@ import { useCallback, useEffect, useState } from 'react';
 import { estimerRefresh, etatRefresh, lancerRefresh, PARTIES_REFRESH, type EtatRefresh, type PartieRefresh } from '../lib/refresh.ts';
 import { langue, t } from '../langue/langue.ts';
 
+//ms comment : Writes a date
 const quand = (iso: string): string =>
   new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
+//ms comment : The button that searches for new things
 export function RefreshAdmin() {
+  //ms comment : What the server says about the last search
   const [etat, setEtat] = useState<EtatRefresh | null>(null);
+  //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Parts chosen
   const [choisies, setChoisies] = useState<ReadonlySet<PartieRefresh>>(new Set(PARTIES_REFRESH));
+  //ms comment : True while the form is being sent
   const [envoi, setEnvoi] = useState(false);
+  //ms comment : True just after the start
   const [lance, setLance] = useState(false);
   /* LE BOUTON ACCEPTER : REFRESH montre d'abord ce que la passe va couter,
      et rien ne part avant l'accord. */
+  //ms comment : True when the cost is shown and waits for a yes
   const [aConfirmer, setAConfirmer] = useState(false);
 
+  //ms comment : Asks the server where the search is
   const relire = useCallback(() => {
     etatRefresh()
       .then((e) => {
@@ -33,15 +42,18 @@ export function RefreshAdmin() {
       .catch((e: unknown) => setErreur(e instanceof Error ? e.message : t.adminLectureImpossible));
   }, []);
 
+  //ms comment : Asks at the start
   useEffect(relire, [relire]);
 
   const enCours = etat?.passes.some((p) => p.etat !== 'completed') ?? false;
+  //ms comment : Asks again while the search runs
   useEffect(() => {
     if (!enCours && !lance) return;
     const minuterie = window.setInterval(relire, 20000);
     return () => window.clearInterval(minuterie);
   }, [enCours, lance, relire]);
 
+  //ms comment : Adds or removes a part
   const basculer = (p: PartieRefresh): void => {
     setAConfirmer(false);
     setChoisies((avant) => {
@@ -52,6 +64,7 @@ export function RefreshAdmin() {
     });
   };
 
+  //ms comment : Starts the search
   const lancer = async (): Promise<void> => {
     setEnvoi(true);
     setAConfirmer(false);

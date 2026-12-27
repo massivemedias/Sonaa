@@ -7,6 +7,7 @@ import { succes, type EntreeLabel, type FicheLabel } from '../../src/lib/labels.
     maisons meres le chargent a chaque ouverture, uniquement pour les labels
     100 % electroniques. Ecrit par la moisson et par la completion des villes
     (scripts/completer-villes-labels.ts), toujours par cette fonction. */
+//ms comment : Small index used by the search and the map
 export function entreesDeLIndex(fiches: readonly FicheLabel[]): EntreeLabel[] {
   return fiches
     .filter((f) => !f.horsElectronique)
@@ -29,6 +30,7 @@ export function entreesDeLIndex(fiches: readonly FicheLabel[]): EntreeLabel[] {
 
 /** Les noms sous lesquels Wikidata peut connaitre un label : tel quel, sans
     le mot « Records », avec ou sans espaces autour de l'esperluette. */
+//ms comment : Names under which Wikidata may know a label
 export function variantes(nom: string): string[] {
   const v = new Set<string>([nom]);
   v.add(nom.replace(/\s+(Records|Recordings|Music|Label|Records Ltd\.?|Ltd\.?)$/i, ''));
@@ -39,6 +41,7 @@ export function variantes(nom: string): string[] {
 
 /** La presentation de Discogs, debarrassee de son balisage : [a=Nom],
     [l=Label], [url=...]texte[/url], [b]...[/b]. */
+//ms comment : Text of Discogs without its own markup
 export function nettoyerProfil(brut: string): string {
   return brut
     .replace(/\[url=[^\]]*\]([^[]*)\[\/url\]/gi, '$1')
@@ -54,6 +57,7 @@ export function nettoyerProfil(brut: string): string {
     check:tirets). Wikipedia en met partout : entre deux mots colles, ils
     deviennent un trait d'union (« New York-based ») ; entoures d'espaces,
     une virgule. Ecrits ici en sequences d'echappement, jamais en clair. */
+//ms comment : Replaces the long dashes
 export function sansTirets(texte: string): string {
   return texte
     .replace(/(\S)[\u2013\u2014](\S)/g, '$1-$2')

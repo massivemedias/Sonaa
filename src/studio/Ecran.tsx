@@ -4,7 +4,9 @@
 
 import { langue, t } from '../langue/langue.ts';
 
+//ms comment : A picture of the app
 export function Ecran({ ecran }: { readonly ecran: 'live' | 'track' | 'clips' }) {
+  //ms comment : Name of the picture file
   const fichier = (bout = ''): string => `${import.meta.env.BASE_URL}studio/${ecran}-retro-${langue}${bout}.webp`;
   return (
     <picture>

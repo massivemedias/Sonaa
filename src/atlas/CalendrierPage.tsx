@@ -93,15 +93,19 @@ import { Encart } from './Encart.tsx';
 
 /* LA CARTE NE PESE QUE SI ON L'OUVRE : MapLibre vit dans son propre
    morceau. Voir CarteDesSoirees.tsx. L'itineraire d'une fiche aussi. */
+//ms comment : The map of the events, loaded only when opened
 const CarteDesSoirees = lazy(() =>
   import('./CarteDesSoirees.tsx').then((module) => ({ default: module.CarteDesSoirees }))
 );
+//ms comment : The way to an event, loaded only when opened
 const ItineraireSoiree = lazy(() =>
   import('./ItineraireSoiree.tsx').then((module) => ({ default: module.ItineraireSoiree }))
 );
 /* Les jours que le sous-menu de la barre sait demander : voir sous-menus.ts. */
+//ms comment : Days the menu can ask for
 const QUANDS = ['aujourdhui', 'weekend', 'suite'] as const;
 
+//ms comment : Where this browser remembers list or map
 const CLE_CARTE = 'sonaa.calendrier.carte';
 import { langue, t } from '../langue/langue.ts';
 
@@ -110,11 +114,13 @@ import { langue, t } from '../langue/langue.ts';
    cartes n'est pas traduite, elle est bilingue par accident. Le format
    canadien est garde des deux cotes : jour avant mois, ce qui est aussi ce
    que lit un anglophone d'ici. */
+//ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
 
 /* LE NOM D'UN PAYS DANS LA LANGUE DE LA PAGE, sans table a tenir. Trente
    lignes de correspondance code-vers-nom auraient a etre traduites deux fois
    et vieilliraient ; le navigateur les connait deja. */
+//ms comment : Names of the countries in the language of the page
 const NOM_DE_PAYS = (() => {
   try {
     const noms = new Intl.DisplayNames([LOCALE], { type: 'region' });
@@ -127,6 +133,7 @@ const NOM_DE_PAYS = (() => {
 /** Les villes rangees par pays, pays classes par leur nom affiche et villes
     par le leur. Vingt-trois entrees se lisent tres bien dans une liste
     deroulante a condition qu'elles soient rangees. */
+//ms comment : Cities grouped by country, in alphabetical order
 function villesParPays(villes: readonly Ville[]): [string, Ville[]][] {
   const paquets = new Map<string, Ville[]>();
   for (const v of villes) {
@@ -144,6 +151,7 @@ function villesParPays(villes: readonly Ville[]): [string, Ville[]][] {
 
 /* La famille d'un genre, pour pouvoir elargir a elle quand RA ne connait pas
    le style precis. Calculee une fois : STRUCTURES ne bouge pas. */
+//ms comment : Family of each style
 const FAMILLE_DE_GENRE = new Map<string, string>();
 FAMILIES.forEach((f, i) => {
   for (const g of STRUCTURES[i]?.genres ?? []) FAMILLE_DE_GENRE.set(g.id, f.id);
@@ -153,8 +161,10 @@ FAMILIES.forEach((f, i) => {
    provenance, elle ne la juge pas : « Shotgun » est un fait verifiable, pas
    une mention de qualite. Resident Advisor n'en a pas parce qu'il est le fond
    de la liste ; nommer le fond revient a le repeter trois cents fois. */
+//ms comment : Where an event comes from
 type Origine = 'main' | 'shotgun' | 'eventbrite' | 'lepointdevente' | 'ticketmaster' | 'membre';
 
+//ms comment : Source shown for each source of the database
 const ORIGINE_DE_SOURCE: Record<string, Origine> = {
   main: 'main',
   facebook: 'main',
@@ -166,6 +176,7 @@ const ORIGINE_DE_SOURCE: Record<string, Origine> = {
   membre: 'membre',
 };
 
+//ms comment : Name shown for each source
 const NOM_DE_SOURCE: Record<Origine, string> = {
   main: t.ajouteeALaMain,
   shotgun: 'Shotgun',
@@ -193,13 +204,18 @@ const NOM_DE_SOURCE: Record<Origine, string> = {
    de soirees de chacun : on voit ou ca se passe, puis on clique. Les
    quatre-vingt-dix jours sont charges une fois ; changer de jour ne demande
    plus rien a personne. */
+//ms comment : Number of days in the strip of days
 const JOURS_DANS_LA_BANDE = 61;
 
 /* Ce que rend une lecture de l'agenda, a venir ou passe. `soirees` vaut null
    quand rien n'est affichable. */
+//ms comment : Result of one reading
 interface Lecture {
+  //ms comment : Parties
   readonly soirees: Soiree[] | null;
+  //ms comment : Total
   readonly total: number;
+  //ms comment : True when the reading failed
   readonly panne: boolean;
 }
 
@@ -216,8 +232,10 @@ interface Lecture {
 
    Une date nue est donc construite composante par composante et formatee
    SANS fuseau : elle est deja locale, lui en appliquer un la redecalerait. */
+//ms comment : Finds a date without a time
 const DATE_NUE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
+//ms comment : Day of an event, in the time zone of its city
 function jour(iso: string, fuseau: string): string {
   const nue = DATE_NUE.exec(iso);
   const d = nue
@@ -243,6 +261,7 @@ function jour(iso: string, fuseau: string): string {
 /* La date dans une ligne d'horaire : « sam. 5 sept. ». On coupe le nom du
    jour et le mois parce qu'ils se repetent a chaque ligne et qu'on les lit du
    coin de l'oeil, pas en entier. */
+//ms comment : Short date for a line of the list
 function jourCourt(iso: string, fuseau: string): string {
   const nue = DATE_NUE.exec(iso);
   const d = nue ? new Date(Number(nue[1]), Number(nue[2]) - 1, Number(nue[3])) : new Date(iso);
@@ -292,6 +311,7 @@ function jourCourt(iso: string, fuseau: string): string {
  * une page publique. `white-space: pre-line` rend les retours a la ligne, et
  * c'est tout ce dont il a besoin.
  */
+//ms comment : The full card of an event, over the page
 function FicheSoiree({
   soiree,
   fuseau,
@@ -327,10 +347,13 @@ function FicheSoiree({
      fiche, elle est recadree pour tenir dans la feuille ; la loupe la
      montre entiere. Seulement pour une vraie affiche : celle qu'on dessine
      n'a rien de plus a montrer. */
+  //ms comment : True when the poster is shown large
   const [loupe, setLoupe] = useState(false);
+  //ms comment : Closes the large poster
   const fermerLoupe = useCallback(() => setLoupe(false), []);
   /* L'ITINERAIRE RESTE DANS LE SITE. Mika, le 27 octobre 2026 : « je veux
      pas que les gens sortent du site ». Voir ItineraireSoiree.tsx. */
+  //ms comment : True when the way to the venue is shown
   const [itineraire, setItineraire] = useState(false);
   const situable = (soiree.lat != null && soiree.lon != null) || Boolean(soiree.lieu || soiree.adresse);
   /* LA MISE EN AVANT NE SE PROPOSE QUE POUR UNE SOIREE A VENIR, dans une
@@ -339,7 +362,9 @@ function FicheSoiree({
 
   /* ECHAP FERME, ET LE FOND DE PAGE NE DEFILE PLUS DERRIERE. Sans le second,
      on scrolle la liste en croyant scroller la fiche, et on ressort ailleurs. */
+  //ms comment : Escape closes, and the page behind no longer scrolls
   useEffect(() => {
+    //ms comment : Reacts to a key of the keyboard
     const surTouche = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') onFermer();
     };
@@ -481,6 +506,7 @@ function FicheSoiree({
 
 /** Les trois soirees les plus pertinentes : les mises en avant d'abord,
     puis les plus suivies chez Resident Advisor, puis la plus proche. */
+//ms comment : The three events to show first
 function troisEnTete(liste: readonly Soiree[], vedettes: ReadonlySet<string>): Soiree[] {
   return [...liste]
     .sort(
@@ -492,30 +518,46 @@ function troisEnTete(liste: readonly Soiree[], vedettes: ReadonlySet<string>): S
     .slice(0, 3);
 }
 
+//ms comment : The calendar page
 export function CalendrierPage() {
+  //ms comment : Cities read from the database
   const [villes, setVilles] = useState<Ville[]>([]);
+  //ms comment : True once the cities are read
   const [villesChargees, setVillesChargees] = useState(false);
+  //ms comment : City chosen in this visit
   const [slugSession, setSlugSession] = useState<string | null>(null);
+  //ms comment : City kept in the account
   const [idProfil, setIdProfil] = useState<string | null>(null);
+  //ms comment : Area guessed from the connection
   const [zoneDeduite, setZoneDeduite] = useState<number | null>(null);
   /* LE NOM DEDUIT N'EST PLUS AFFICHE : la liste deroulante montre la ville
      retenue, quelle que soit la facon dont on y est arrive. On garde le
      reglage parce que la deduction sert toujours a CHOISIR la ville par
      defaut ; c'est son affichage qui etait redondant. */
+  //ms comment : Name of the guessed city, no longer shown
   const [, setNomDeduit] = useState<string | null>(null);
+  //ms comment : True when the city is known
   const [prete, setPrete] = useState(false);
 
+  //ms comment : Styles followed by the visitor
   const [styles, setStyles] = useState<string[]>(() => stylesSuivis());
+  //ms comment : Style used as a filter
   const [styleActif, setStyleActif] = useState<string | null>(null);
+  //ms comment : Period shown
   const [vue, setVue] = useState<Vue>(() => parametreDuLien('quand', QUANDS) ?? 'aujourdhui');
+  //ms comment : Text typed in the search
   const [recherche, setRecherche] = useState('');
   /* Le terme qui declenche VRAIMENT une requete, en retard sur la frappe :
      sans cela, taper « stereo » lancerait six recherches sur trois mois. */
+  //ms comment : The same text a little later, so that each letter asks nothing
   const [rechercheRetardee, setRechercheRetardee] = useState('');
+  //ms comment : Day chosen in the calendar
   const [dateChoisie, setDateChoisie] = useState<string | null>(null);
 
+  //ms comment : Events, null while they load
   const [soirees, setSoirees] = useState<Soiree[] | null>(null);
   /* Le bouton « Passees » : voir l'effet qui les lit, sous `charger`. */
+  //ms comment : True when the past events are shown
   const [voirPassees, setVoirPassees] = useState(false);
   /* Le sous-menu de la barre choisit le jour : #/calendrier?quand=weekend. */
   useParametreDuLien('quand', QUANDS, (q) => {
@@ -523,24 +565,34 @@ export function CalendrierPage() {
     setVue(q ?? 'aujourdhui');
     setDateChoisie(null);
   });
+  //ms comment : Past events, null while they load
   const [passees, setPassees] = useState<Soiree[] | null>(null);
+  //ms comment : True while the past events load
   const [chargementPassees, setChargementPassees] = useState(false);
   /* UNE SEULE A LA FOIS, ET C'EST UN CHOIX. Plusieurs panneaux ouverts dans
      une grille de quatre colonnes poussent les cartes suivantes de plusieurs
      ecrans, et on perd l'endroit ou l'on etait. Ouvrir la suivante ferme la
      precedente : la page ne s'allonge jamais de plus d'un panneau. */
+  //ms comment : Event opened, one at a time
   const [depliee, setDepliee] = useState<string | null>(null);
+  //ms comment : Number of events found
   const [total, setTotal] = useState(0);
+  //ms comment : True while the events load
   const [chargement, setChargement] = useState(false);
+  //ms comment : True when the reading failed
   const [panne, setPanne] = useState(false);
+  //ms comment : True when the choice of styles is open
   const [ouvrirStyles, setOuvrirStyles] = useState(false);
   /* LE CHAMP DE RECHERCHE SE CACHE DERRIERE UNE LOUPE. Toujours visible, il
   /* AJOUTER UNE SOIREE : la feuille s'ouvre par-dessus le calendrier, comme
      la fiche d'une soiree. Demande de Mika du 7 septembre 2026. */
+  //ms comment : True when the form to add an event is open
   const [ouvrirAjout, setOuvrirAjout] = useState(false);
+  //ms comment : True when the search field is open
   const [ouvrirRecherche, setOuvrirRecherche] = useState(false);
   /* LISTE OU CARTE, garde sur cette machine : qui prefere la carte la
      retrouve a la visite suivante. */
+  //ms comment : List or map, remembered in this browser
   const [enCarte, setEnCarte] = useState<boolean>(() => {
     try {
       return localStorage.getItem(CLE_CARTE) === '1';
@@ -548,6 +600,7 @@ export function CalendrierPage() {
       return false;
     }
   });
+  //ms comment : Passes from the list to the map
   const basculerCarte = () => {
     setEnCarte((v) => {
       try {
@@ -562,10 +615,14 @@ export function CalendrierPage() {
   const moi = session?.user.id ?? null;
   /* LES SOIREES MISES EN AVANT de la ville regardee, et le retour d'un
      paiement Stripe. Voir lib/mise-en-avant.ts. */
+  //ms comment : Events put forward in this city
   const [vedettes, setVedettes] = useState<ReadonlySet<string>>(() => new Set());
+  //ms comment : State of a payment that has just been made
   const [avisMise, setAvisMise] = useState<'payee' | 'attente' | null>(null);
+  //ms comment : Number changed to read the events put forward again
   const [tourMise, setTourMise] = useState(0);
 
+  //ms comment : Waits for the visitor to stop typing
   useEffect(() => {
     const t = setTimeout(() => setRechercheRetardee(recherche.trim()), 350);
     return () => clearTimeout(t);
@@ -575,8 +632,10 @@ export function CalendrierPage() {
      celui qui a ouvert le lien, pas l'etat courant de la page, que chaque
      changement de ville va reecrire dans l'adresse. Le relire ensuite ferait
      gagner le lien contre le geste, c'est-a-dire l'inverse de la regle. */
+  //ms comment : City asked by the address, read once
   const [slugLien] = useState<string | null>(() => villeDuLien());
 
+  //ms comment : Reads the cities, the account and the guess
   useEffect(() => {
     setSlugSession(villeDeSession());
     void toutesLesVilles()
@@ -594,11 +653,13 @@ export function CalendrierPage() {
      les rapproche ici, quand les deux sont arrivees, dans l'ordre ou elles
      arrivent. Une ville que RA couvre mais que SONAA ne connait pas encore ne
      donne rien : mieux vaut demander que d'afficher une ville inventee. */
+  //ms comment : City that matches the guessed area
   const deduite = useMemo(
     () => (zoneDeduite == null ? null : (villes.find((v) => v.ra_area_id === zoneDeduite) ?? null)),
     [villes, zoneDeduite]
   );
 
+  //ms comment : City kept among all these answers
   const { ville } = useMemo(
     () =>
       resoudreVille({
@@ -616,9 +677,11 @@ export function CalendrierPage() {
      du samedi 21 a 22 h a Montreal tombait sous le dimanche 22, et « Hier »
      affichait zero. Constate le 28 novembre 2026 sur les soirees passees.
      Voir jourDeSoiree. */
+  //ms comment : Day of an event in the time zone of the city
   const jourDe = useCallback((s: Soiree) => jourDeSoiree(s, fuseau), [fuseau]);
 
   const styleInterroge = styleActif ?? styles[0] ?? null;
+  //ms comment : Style of our site turned into the words of Resident Advisor
   const traduction = useMemo(() => {
     if (!styleInterroge) return null;
     /* UNE FAMILLE EST SA PROPRE FAMILLE. Le calendrier ne propose plus que
@@ -647,6 +710,7 @@ export function CalendrierPage() {
      seule facon de lire, pour qu'une soiree passee se presente exactement
      comme une soiree a venir. Rend null quand RA ne repond pas et que rien
      n'a ete saisi. */
+  //ms comment : Reads a period from both sources
   const lire = useCallback((du: Date, au: Date): Promise<Lecture> => {
     if (zoneRa == null) return Promise.resolve({ soirees: null, total: 0, panne: false });
     const deRa = agenda({
@@ -728,6 +792,7 @@ export function CalendrierPage() {
     });
   }, [zoneRa, traduction, ville]);
 
+  //ms comment : Reads the data
   const charger = useCallback(() => {
     if (zoneRa == null) return;
     setChargement(true);
@@ -760,9 +825,11 @@ export function CalendrierPage() {
   /* Le menu demande les passees des qu'on le touche, pour que ses nombres
      soient la a l'ouverture ; pas avant, pour ne rien couter a qui ne regarde
      que ce soir. */
+  //ms comment : True once the menu of the past days was touched
   const [menuTouche, setMenuTouche] = useState(false);
   const besoinPassees = avecPassees || menuTouche;
 
+  //ms comment : Reads the past events when they are needed
   useEffect(() => {
     if (!besoinPassees || zoneRa == null) return;
     let annule = false;
@@ -781,6 +848,7 @@ export function CalendrierPage() {
   }, [besoinPassees, zoneRa, lire]);
 
   /* COMBIEN PAR JOUR PASSE, pour les nombres du menu. */
+  //ms comment : Number of events for each past day
   const nombreParJourPasse = useMemo(() => {
     const m = new Map<string, number>();
     for (const s of passees ?? []) {
@@ -789,6 +857,7 @@ export function CalendrierPage() {
     }
     return m;
   }, [passees, jourDe]);
+  //ms comment : Past days shown in the menu
   const joursPasses = useMemo(() => {
     const debut = new Date();
     debut.setHours(0, 0, 0, 0);
@@ -799,9 +868,11 @@ export function CalendrierPage() {
     });
   }, []);
 
+  //ms comment : Loads the data when the page opens
   useEffect(charger, [charger]);
 
   const slugVille = ville?.slug ?? null;
+  //ms comment : Reads the events put forward
   useEffect(() => {
     if (!slugVille) return;
     let vivant = true;
@@ -816,6 +887,7 @@ export function CalendrierPage() {
   /* LE RETOUR DE STRIPE porte ?mise=<session> dans l'adresse. La passerelle
      verifie chez Stripe ; l'adresse est nettoyee pour qu'un rechargement ou
      un partage ne la repose pas. */
+  //ms comment : Reads the answer of the payment in the address
   useEffect(() => {
     const session = sessionDeLAdresse(window.location.search);
     if (!session) return;
@@ -835,6 +907,7 @@ export function CalendrierPage() {
      liste ». Seul le choix explicite dans la liste (ici ou garde de la
      session quand le profil n'en a pas encore) ecrit dans `profiles` : la
      ville deduite de la connexion (`deduite`) n'ecrit jamais rien en base. */
+  //ms comment : Keeps the chosen city in the account
   useEffect(() => {
     if (!moi || idProfil !== null || !slugSession || villes.length === 0) return;
     const choisie = villes.find((v) => v.slug === slugSession);
@@ -843,6 +916,7 @@ export function CalendrierPage() {
     void enregistrerVilleDattache(choisie.id).catch(() => undefined);
   }, [moi, idProfil, slugSession, villes]);
 
+  //ms comment : Changes the city
   const choisirVille = (v: Ville) => {
     setSlugSession(v.slug);
     noterVilleDeSession(v.slug);
@@ -853,6 +927,7 @@ export function CalendrierPage() {
     }
   };
 
+  //ms comment : Changes the styles followed
   const changerStyles = (ids: string[]) => {
     setStyles(ids);
     noterStyles(ids);
@@ -872,11 +947,13 @@ export function CalendrierPage() {
      ne couvre pas cette soiree. Le message de resultat vide dit donc d'ou
      vient la liste : une recherche muette qui laisse croire que l'evenement
      n'existe pas serait pire que pas de recherche du tout. */
+  //ms comment : Text without accents nor capital letters
   const sansAccent = (x: string): string =>
     x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   /* LES CLES DE JOUR DE LA TRANCHE REGARDEE, ou null pour « tout ». Une
      recherche ignore la tranche : on cherche une salle pour savoir QUAND. */
+  //ms comment : Days of the chosen period, null for all
   const clesDeLaTranche = useMemo((): ReadonlySet<string> | null => {
     if (voirPassees || enRecherche || vue === 'suite' || vue === 'recherche') return null;
     if (vue === 'date') return dateChoisie ? new Set([dateChoisie]) : null;
@@ -886,6 +963,7 @@ export function CalendrierPage() {
     return cles;
   }, [vue, dateChoisie, enRecherche, voirPassees]);
 
+  //ms comment : Events that pass the filters
   const filtrees = useMemo(() => {
     const liste = avecPassees ? passees : soirees;
     if (!liste) return liste;
@@ -899,6 +977,7 @@ export function CalendrierPage() {
 
   /* COMBIEN PAR JOUR, sur tout ce qui est charge : ce sont les nombres de
      la bande, et ils ne bougent pas quand on change de jour. */
+  //ms comment : Number of events for each day
   const nombreParJour = useMemo(() => {
     const m = new Map<string, number>();
     for (const s of soirees ?? []) {
@@ -907,13 +986,16 @@ export function CalendrierPage() {
     }
     return m;
   }, [soirees, jourDe]);
+  //ms comment : Number of events for several days
   const nombreDe = (cles: Iterable<string>): number => [...cles].reduce((n, c) => n + (nombreParJour.get(c) ?? 0), 0);
+  //ms comment : Days of the next weekend
   const clesWeekend = useMemo(() => {
     const { du, au } = fenetreDe('weekend', null, new Date());
     const cles: string[] = [];
     for (const d = new Date(du); d <= au; d.setDate(d.getDate() + 1)) cles.push(cleDuJour(d));
     return cles;
   }, []);
+  //ms comment : Days shown in the strip
   const joursDeLaBande = useMemo(() => {
     const debut = new Date();
     debut.setHours(0, 0, 0, 0);
@@ -924,6 +1006,7 @@ export function CalendrierPage() {
     });
   }, []);
 
+  //ms comment : Events grouped by day
   const parJour = useMemo(() => {
     const m = new Map<string, Soiree[]>();
     for (const s of filtrees ?? []) {
@@ -938,6 +1021,7 @@ export function CalendrierPage() {
   /* LES AFFICHES DE LA BANNIERE : les cinq prochaines soirees qui en ont
      une, dans l'ordre des dates. Aucune requete de plus, c'est la liste deja
      chargee. Voir HeroAccueil.tsx. */
+  //ms comment : Posters of the banner
   const affichesHero = useMemo<readonly AfficheHero[]>(() => {
     /* UNE MEME IMAGE NE REVIENT PAS. Mesure le 28 septembre 2026 sur un
        iPhone : quatre soirees d'une meme salle portaient la meme photo, et
@@ -958,8 +1042,10 @@ export function CalendrierPage() {
        les prochaines soirees, dans leur affiche dessinee (date, salle,
        style), qui dit autant de vrai qu'une photo. */
     const ordre = enAvantDabord(soirees ?? [], vedettes);
+    //ms comment : Name of the venue, to compare
     const salle = (s: Soiree) => s.lieu?.trim().toLowerCase() ?? '';
     const choisies: Soiree[] = [];
+    //ms comment : Adds a poster to the banner, five at most
     const ajouter = (s: Soiree) => {
       if (choisies.length >= 5 || choisies.includes(s)) return;
       if (s.affiche && choisies.some((x) => x.affiche === s.affiche)) return;
@@ -973,6 +1059,7 @@ export function CalendrierPage() {
 
   /* LA BANDE « A L'AFFICHE » : les soirees mises en avant et a venir, en
      tete de la liste quelle que soit la tranche regardee. */
+  //ms comment : Events put forward and still to come
   const aLAffiche = useMemo(() => {
     const aujourdhui = cleDuJour(new Date());
     return (soirees ?? []).filter((s) => vedettes.has(s.id) && jourDe(s) >= aujourdhui);
@@ -989,6 +1076,7 @@ export function CalendrierPage() {
 
   /* L'HORAIRE : une soiree par ligne, la date dedans. Il sert a la recherche
      et sous la carte. */
+  //ms comment : List of events, one line each
   const horaire = (liste: readonly Soiree[]) => (
     <ul className="cal-horaire">
       {liste.map((s) => {
@@ -1064,6 +1152,7 @@ export function CalendrierPage() {
 
   /* UNE CARTE DE SOIREE, pour la liste par jour et pour la bande « A
      l'affiche ». Une soiree mise en avant porte la mention, partout. */
+  //ms comment : The card of an event
   const carteDeSoiree = (s: Soiree, rang: number) => {
     const h = s.debut ? heureLocale(s.debut, fuseau) : null;
     const sigle = ailleurs && s.debut ? sigleFuseau(s.debut, fuseau) : null;
