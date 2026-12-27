@@ -64,6 +64,20 @@ export interface TexteStudioPage {
     readonly copie: string;
     readonly csv: string;
   };
+  /** Les bogues et demandes envoyes depuis le logiciel, dans l'admin. */
+  readonly retours: {
+    readonly onglet: string;
+    readonly compte: (n: number) => string;
+    readonly vide: string;
+    readonly message: string;
+    readonly version: string;
+    readonly auteur: string;
+    readonly recu: string;
+    readonly regler: string;
+    readonly rouvrir: string;
+    readonly sujet: string;
+    readonly genres: { readonly bogue: string; readonly changement: string };
+  };
   readonly vues: Chapitre;
   readonly synthes: Chapitre;
   readonly batteries: Chapitre;
@@ -197,6 +211,19 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     copier: 'Copier les adresses',
     copie: 'Copié',
     csv: 'Télécharger le fichier (CSV)',
+  },
+  retours: {
+    onglet: 'Bogues du Studio',
+    compte: (n) => (n === 0 ? 'Tout est réglé' : n === 1 ? '1 message à régler' : `${n} messages à régler`),
+    vide: 'Aucun message pour l’instant. Ils arrivent depuis Sonaa Studio, menu Aide.',
+    message: 'Message',
+    version: 'Version et ordinateur',
+    auteur: 'De',
+    recu: 'Reçu le',
+    regler: 'Réglé',
+    rouvrir: 'Rouvrir',
+    sujet: 'Votre message sur Sonaa Studio',
+    genres: { bogue: 'Bogue', changement: 'Changement' },
   },
   vues: {
     titre: 'Live et Track',
@@ -364,6 +391,19 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     copier: 'Copy the addresses',
     copie: 'Copied',
     csv: 'Download the file (CSV)',
+  },
+  retours: {
+    onglet: 'Studio bugs',
+    compte: (n) => (n === 0 ? 'Everything is sorted' : n === 1 ? '1 message to sort' : `${n} messages to sort`),
+    vide: 'No messages yet. They come from Sonaa Studio, Help menu.',
+    message: 'Message',
+    version: 'Version and computer',
+    auteur: 'From',
+    recu: 'Received',
+    regler: 'Sorted',
+    rouvrir: 'Reopen',
+    sujet: 'Your message about Sonaa Studio',
+    genres: { bogue: 'Bug', changement: 'Change' },
   },
   vues: {
     titre: 'Live and Track',

@@ -23,6 +23,7 @@ import { AnnoncesAdmin } from './AnnoncesAdmin.tsx';
 import { DemosAdmin, LabelsAdmin } from './DemosAdmin.tsx';
 import { RefreshAdmin } from './RefreshAdmin.tsx';
 import { AttenteStudioAdmin } from './AttenteStudioAdmin.tsx';
+import { RetoursStudioAdmin } from './RetoursStudioAdmin.tsx';
 import { NouveautesAdmin } from './NouveautesAdmin.tsx';
 import { CommentsModeration } from './CommentsModeration.tsx';
 import { useSession } from '../lib/useSession.ts';
@@ -41,7 +42,7 @@ import './admin.css';
    des affiches de rythme et l'index des labels. */
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
-type Onglet = 'studio' | 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
+type Onglet = 'studio' | 'retours' | 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
 
 const lireOnglet = (): Onglet => {
   const h = window.location.hash;
@@ -52,6 +53,7 @@ const lireOnglet = (): Onglet => {
   if (h.startsWith('#/admin/commentaires')) return 'commentaires';
   if (h.startsWith('#/admin/artistes')) return 'artistes';
   if (h.startsWith('#/admin/studio')) return 'studio';
+  if (h.startsWith('#/admin/retours')) return 'retours';
   if (h.startsWith('#/admin/stats')) return 'stats';
   if (h.startsWith('#/admin/refresh')) return 'refresh';
   if (h.startsWith('#/admin/nouveautes')) return 'nouveautes';
@@ -65,6 +67,8 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   { id: 'membres', label: () => t.adminMembres },
   /* QUI ATTEND SONAA STUDIO, depuis le 26 decembre 2026 (ADR-141). */
   { id: 'studio', label: () => t.studioPage.attente.onglet },
+  /* CE QUE LES GENS SIGNALENT depuis le logiciel (ADR-147). */
+  { id: 'retours', label: () => t.studioPage.retours.onglet },
   /* LE BOUTON REFRESH, depuis le 28 novembre 2026 : voir RefreshAdmin.tsx. */
   { id: 'refresh', label: () => t.adminRefresh },
   { id: 'nouveautes', label: () => t.adminNouveautes },
@@ -158,6 +162,7 @@ export function AdminPage() {
             <div className="admin-contenu">
               {onglet === 'membres' && <Membres />}
               {onglet === 'studio' && <AttenteStudioAdmin />}
+              {onglet === 'retours' && <RetoursStudioAdmin />}
               {onglet === 'stats' && <StatsSite />}
               {onglet === 'refresh' && <RefreshAdmin />}
               {onglet === 'nouveautes' && <NouveautesAdmin />}

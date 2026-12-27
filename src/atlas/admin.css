@@ -92,6 +92,26 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* LES RETOURS DU STUDIO : le message garde ses lignes, ce qui est regle palit. */
+.admin-message {
+  min-width: 18rem;
+}
+.admin-message p {
+  margin: var(--espace-8) 0 0;
+  white-space: pre-wrap;
+}
+.admin-systeme {
+  min-width: 11rem;
+}
+.admin-message ~ td a {
+  white-space: nowrap;
+}
+.admin-message ~ td button {
+  white-space: nowrap;
+}
+.admin-regle td {
+  opacity: 0.55;
+}
 .admin-table-texte audio {
   max-width: 100%;
 }

@@ -24,6 +24,9 @@ chaque mission : l'état de publication, le chantier touché, une ligne de journ
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **Les bogues du Studio arrivent dans l'admin, sur `main`** (26 déc 2026, demande de Mika, ADR-147) : onglet
+  « Bogues du Studio » (`#/admin/retours`), rempli par la fenêtre du menu Aide de Sonaa Studio. Table `studio_retours`
+  et ses fonctions déjà dans la base (accord de Mika). Aucun courriel d'avis ; jamais essayé avec un vrai compte.
 - **Référencement complet et 130 pages Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-146) :
   12 guides FR/EN (`src/studio/seo-guides.ts`, `src/langue/studio-seo.ts`), 7 pages familles et 46 fiches
   plugins par langue, FAQ et JSON-LD `SoftwareApplication` / `FAQPage` / `ItemList` / `Organization`,
@@ -568,6 +571,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Claude Code : onglet « Bogues du Studio » dans l'admin, pour les messages envoyés depuis Sonaa Studio (ADR-147). Publié.
 - 26 déc 2026, Claude Code : troisième export de l'atelier appliqué, les noms des familles de `/studio/` en Titan One, clairs sur les deux oranges. Publié.
 - 26 déc 2026, Claude Code : le titre Sonaa Studio de l'accueil et de /studio/ est plus petit (logo de 16 rem au plus, ligne de la date plafonnée à 1,35 rem au lieu de remplir la colonne). Publié.
 - 26 déc 2026, Claude Code : le lien « Relier Sonaa Studio » ouvert par l'app arrivait chiffré et le site ne le reconnaissait pas, il le lit maintenant (`ancreEnClair`). Publié.
