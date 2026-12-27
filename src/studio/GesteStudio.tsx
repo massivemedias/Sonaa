@@ -4,38 +4,30 @@
 import { Suspense, lazy, useState } from 'react';
 import { t } from '../langue/langue.ts';
 import { contributionsActives } from '../lib/config.ts';
-import { EVENEMENT_CONNEXION } from '../lib/porte-ecoute.ts';
 import { lienPrevenir, systemeDe, TELECHARGEMENT_STUDIO, type Systeme, type Telechargement } from '../lib/studio.ts';
-import { useSession } from '../lib/useSession.ts';
 import './studio.css';
 
 const FenetrePrevenir = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: m.FenetrePrevenir })));
 
-/* TELECHARGER DEMANDE UN COMPTE (ADR-145) : sans session, le bouton ouvre le
-   panneau de connexion, qui dit pourquoi ; la connexion faite, le meme bouton
-   telecharge. Un build sans base n'a pas de comptes : il telecharge. */
+/* TELECHARGEMENT DIRECT EN 1 CLIC (Mika, 26 decembre 2026, ADR-145 mis a jour) :
+   le fichier part tout de suite sur le site, sans mur de connexion. Le compte
+   est demande une seule fois a la premiere ouverture du logiciel. */
 function Telecharger({ paquets }: { readonly paquets: Telechargement }) {
-  const { session } = useSession();
   const [pris, setPris] = useState<Systeme | null>(null);
   const ici = systemeDe(navigator.userAgent, navigator.maxTouchPoints);
   const ordre: readonly Systeme[] = ici === 'windows' ? ['windows', 'mac'] : ['mac', 'windows'];
-  const entre = session !== null || !contributionsActives;
   return (
     <div className="stu-paquets">
       {ordre.map((s, i) => {
         const classe = i === 0 || ici === null ? 'stu-geste' : 'stu-autre';
-        return entre ? (
+        return (
           <a key={s} className={classe} href={paquets[s]} onClick={() => setPris(s)}>
             {t.studioTelecharger[s]}
           </a>
-        ) : (
-          <button key={s} type="button" className={classe} onClick={() => window.dispatchEvent(new CustomEvent(EVENEMENT_CONNEXION, { detail: t.studioCompte }))}>
-            {t.studioTelecharger[s]}
-          </button>
         );
       })}
       <p className="stu-note" role="status">
-        {!entre ? t.studioCompte : pris === 'windows' ? t.studioWindows : pris === 'mac' ? t.studioApres : t.studioVersion(paquets.version)}
+        {pris === 'windows' ? t.studioWindows : pris === 'mac' ? t.studioApres : t.studioVersion(paquets.version)}
       </p>
     </div>
   );

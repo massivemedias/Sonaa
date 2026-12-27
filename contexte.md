@@ -50,9 +50,9 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
   plugins par langue, FAQ et JSON-LD `SoftwareApplication` / `FAQPage` / `ItemList` / `Organization`,
   correctif `lang="en"` sur les pages anglaises, retrait de `Track ID` de l'accueil, maillage depuis les
   257 styles et les pages marques/machines, `llms.txt` et `robots.txt` refondus sur le modèle de `massivemedias.com`.
-- **Un compte pour télécharger Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-145) : prêt pour le
-  2 janvier, invisible d'ici là. Sans compte, le bouton ouvre la connexion ; avec, il télécharge, Mac ou Windows selon le
-  visiteur. Le logiciel demande le même compte à sa première ouverture, par `#/studio/connexion`. Le jour de la sortie,
+- **Téléchargement direct et compte à l'ouverture de Sonaa Studio, sur `main`** (26 déc 2026, choix de Mika, ADR-145 mis à jour) : prêt pour le
+  2 janvier, invisible d'ici là. Sur le site, « Télécharger » lance le fichier immédiatement en un clic, Mac ou Windows selon le
+  visiteur, sans mur de connexion. Le logiciel demande le compte SONAA une seule fois à sa première ouverture, par `/studio/connexion`. Le jour de la sortie,
   remplir `TELECHARGEMENT_STUDIO` (version, mac, windows) dans `src/lib/studio.ts`, rien d'autre.
 - **« Mixtapes » s'appelle « Tracks », publié sur `main`** (26 déc 2026, nom choisi par Mika, ADR-144) : la
   section tient les morceaux et les mixtapes. On dépose en public ou en privé, avec sa pochette ou une pochette
@@ -589,6 +589,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 26 déc 2026, Antigravity : téléchargement de Sonaa Studio passé en 1 clic direct sans mur de connexion sur le site, compte SONAA conservé à la première ouverture de l'app (choix de Mika, ADR-145 mis à jour), textes SEO FR/EN alignés. Publié.
 - 26 déc 2026, Claude Code : le plugin Filter s'appelle Filter EQ sur `/studio` et ses pages (demande de Mika), adresses inchangées ; ses captures montrent encore l'ancien nom. Publié.
 - 26 déc 2026, Claude Code : sur le ruban de `/studio`, le nom de plugin survolé est dans une forme arrondie, plus une case (demande de Mika). Publié.
 - 26 déc 2026, Claude Code : l'atelier de design oublie tout seul la couleur illisible (#bb8368) restée dans le navigateur de Mika sur les plugins de Dynamique. Publié.

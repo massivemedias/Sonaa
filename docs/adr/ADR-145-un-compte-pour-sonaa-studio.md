@@ -8,10 +8,17 @@ Mika, le 26 décembre 2026 : « je veux que la personne se log pour pouvoir tél
 et que ça demande à se log aussi une fois que l'app est installée et lancée, ça ouvre le
 navigateur et ça autorise, même si c'est gratuit ».
 
-## Ce que c'est
+## Mise à jour du 26 décembre 2026 (soir)
 
-- Sur le site, sans session, « Télécharger » ouvre le panneau de connexion, qui dit pourquoi.
-  La connexion faite, le même bouton télécharge (`src/studio/GesteStudio.tsx`).
+Mika retire le mur de connexion avant le téléchargement pour supprimer la double friction
+sur le trafic froid (Reddit, Hacker News, KVR, YouTube) :
+- Sur le site, « Télécharger » lance le fichier immédiatement en un clic (`src/studio/GesteStudio.tsx`).
+- La porte de compte reste à la première ouverture du logiciel via `#/studio/connexion` (ADR-144).
+
+## Ce que c'est (version initiale)
+
+- Sur le site, sans session, « Télécharger » ouvrait le panneau de connexion, qui disait pourquoi.
+  La connexion faite, le même bouton téléchargeait (`src/studio/GesteStudio.tsx`).
 - Le paquet du visiteur (Mac ou Windows) est le bouton plein, l'autre un lien. Sur un téléphone
   les deux sont au même rang. Après un clic sur Windows, une ligne dit comment passer
   l'avertissement : le paquet n'est pas signé (choix de Mika, le même jour).

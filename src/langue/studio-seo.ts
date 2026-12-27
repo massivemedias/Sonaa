@@ -73,7 +73,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   faq: [
     {
       q: 'Sonaa Studio est-il gratuit ?',
-      r: 'Oui. La bêta publique de Sonaa Studio sort gratuitement le 2 janvier 2027 sur Mac et Windows. Un compte SONAA gratuit suffit pour télécharger le logiciel et le relier à la première ouverture.',
+      r: 'Oui. La bêta publique de Sonaa Studio se télécharge directement et gratuitement dès le 2 janvier 2027 sur Mac et Windows. Un compte SONAA gratuit se relie une seule fois à la première ouverture.',
     },
     {
       q: 'Sur quels ordinateurs Sonaa Studio fonctionne-t-il ?',
@@ -148,7 +148,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Un compte gratuit, zéro mot de passe dans l’app',
-          texte: 'Il suffit d’un compte SONAA pour télécharger la bêta et autoriser le logiciel dans le navigateur à la première ouverture. Votre mot de passe ne passe jamais par l’application, et une fois relié, Sonaa Studio s’ouvre aussi hors ligne.',
+          texte: 'Téléchargez la bêta en un clic, sans créer de compte sur le site, puis autorisez le logiciel dans le navigateur à la première ouverture. Votre mot de passe ne passe jamais par l’application, et une fois relié, Sonaa Studio s’ouvre aussi hors ligne.',
         },
       ],
       faq: [
@@ -423,7 +423,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Installation et export simples',
-          texte: 'Un compte SONAA gratuit donne accès au téléchargement dès la sortie. À l’export, vos morceaux sortent en WAV, AIFF ou FLAC, en un fichier ou piste par piste, prêts pour le mastering ou sonaa.ca/tracks/.',
+          texte: 'Le téléchargement se lance en un clic dès la sortie, avec connexion au compte SONAA à la première ouverture. À l’export, vos morceaux sortent en WAV, AIFF ou FLAC, en un fichier ou piste par piste, prêts pour le mastering ou sonaa.ca/tracks/.',
         },
       ],
       faq: [
@@ -512,7 +512,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
   faq: [
     {
       q: 'Is Sonaa Studio free?',
-      r: 'Yes. The public beta of Sonaa Studio launches free on January 2, 2027 for Mac and Windows. A free SONAA account is all you need to download it and link it on first launch.',
+      r: 'Yes. The public beta of Sonaa Studio downloads directly for free starting January 2, 2027 for Mac and Windows. You link a free SONAA account once on first launch.',
     },
     {
       q: 'Which computers can run Sonaa Studio?',
@@ -587,7 +587,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'One free account, no password inside the app',
-          texte: 'A free SONAA account lets you download the beta and link the app through your browser on first launch. Your password never touches the desktop software, and once linked, Sonaa Studio opens offline.',
+          texte: 'Download the beta in one click with no sign-up gate on the site, then link the app through your browser on first launch. Your password never touches the desktop software, and once linked, Sonaa Studio opens offline.',
         },
       ],
       faq: [
@@ -862,7 +862,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Clean setup and unrestricted export',
-          texte: 'Sign in with a free SONAA account to download when the beta opens. Export full mixes or individual stems as WAV, AIFF or FLAC, or publish straight to sonaa.ca/tracks/.',
+          texte: 'Download in one click when the beta opens, and link your free SONAA account on first launch. Export full mixes or individual stems as WAV, AIFF or FLAC, or publish straight to sonaa.ca/tracks/.',
         },
       ],
       faq: [
