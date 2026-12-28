@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-27T18:07:59.430Z",
+ "fait": "2026-12-28T06:54:54.077Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "Get Your Hands on Kai Tracid’s TB-303 as a Free Plugin",
+   "lien": "https://www.gearnews.com/kai-tracids-tb-303-synth/",
+   "date": "2026-12-28T00:59:06.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/kai-tracid-tb-303-T.jpg",
+   "resume": "What could be better than a free Roland TB-303 plugin? How about one that models acid trance artist Kai Tracid’s TB-303? Kai Tracid’s TB-303 Looks like Santa’s come twice this year. Once on December 25 and again on the…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "2026 in Review: The Year Vibe-Coding Broke the Software Industry",
@@ -107,15 +116,6 @@
    "date": "2026-12-24T18:00:00.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/soundtoys-crystallizer-ft.jpg",
    "resume": "Some plugins have been created to do things hardware simply can’t. Here is a range of unique audio plugins with special processing characteristics. In this Article: Unique Audio Plugins: Zynaptiq WORMHOLE Unique Audio…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Chromaphon X, Kaleidoscope, and a Digital Vinyl System for your Eurorack: Synth Journal",
-   "lien": "https://www.gearnews.com/chromaphon-x-kaleidoscope-synth-journal/",
-   "date": "2026-12-24T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/chromaphon-x-synth-journal-12-24-26.jpg",
-   "resume": "In this edition of Synth Journal, we check out the exciting new Chromaphon X performance groovebox scheduled for release in 2027. Also: a Digital Vinyl System for Eurorack and a big upgrade for Vadim Minkin’s generative…",
    "integral": true
   },
   {
@@ -291,6 +291,15 @@
   },
   {
    "source": "xlr8r",
+   "titre": "Podcast 873: Andy Graham",
+   "lien": "https://xlr8r.com/podcasts/podcast-873-andy-graham/",
+   "date": "2024-10-23T19:53:54.000Z",
+   "image": "https://xlr8r.com/wp-content/uploads/2024/10/ANDY_GRAHAM_PODCAST_HERO6-scaled.jpg",
+   "resume": "Andy Graham is a Glasgow, Scotland-born electronic music producer who is known for his innovative approach to ambient soundscapes and cinematic atmospheres. Before studying audio technology in college and university, he…",
+   "integral": true
+  },
+  {
+   "source": "xlr8r",
    "titre": "Beatrice Dillon to Launch Label with Double-Single",
    "lien": "https://xlr8r.com/news/beatrice-dillon-to-launch-label-with-double-single/",
    "date": "2024-10-23T08:37:18.000Z",
@@ -305,6 +314,15 @@
    "date": "2024-10-22T12:44:51.000Z",
    "image": "https://xlr8r.com/wp-content/uploads/2024/10/0016586174_10-765x1024.jpg",
    "resume": "The Mole will release a new album next month. High Hopes is the Canadian artist’s fifth solo album and his second for Circus Company , following The River Widens in 2023. High Hopes comprises 17 songs that sound nothing…",
+   "integral": true
+  },
+  {
+   "source": "xlr8r",
+   "titre": "Podcast 872: Tadleeh",
+   "lien": "https://xlr8r.com/podcasts/podcast-872-tadleeh/",
+   "date": "2024-10-16T17:07:56.000Z",
+   "image": "https://xlr8r.com/wp-content/uploads/2024/10/TADLEEH_PODCAST_HERO6-scaled.jpg",
+   "resume": "Tadleeh is the project of Indian-born, Italy-based musician Hazina Francia. Her route into electronic music began when she was a teenager and discovered techno and drum & bass. “Then I’ve moved forward exploring more…",
    "integral": true
   },
   {
