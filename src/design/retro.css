@@ -625,7 +625,7 @@
 }
 /*ms comment : News: a choice inside the bar has no box of its own */
 :root:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) > button {
-  min-height: calc(var(--bt-haut) - 6px);
+  min-height: var(--bt-haut);
   padding-inline: 12px;
   border-color: transparent;
 }
