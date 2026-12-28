@@ -534,7 +534,7 @@
   .sp-action, .ls-bouton, .ts-etapes button, .ts-choix button, .ts-voie button, .ts-suivant, .ts-jouer,
   .bil-compteur button, .bil-bouton, .bil-bouton-discret, .bil-onglets button, .em-onglet, .em-cat,
   .pf-onglet, .st-periode-choix, .fs-principal, .fs-secondaire, .an-envoyer, .aj-principal, .mav-envoyer,
-  .hm-retour, .hm-zoom-reset, .lecture-suite-bouton, .tr-lien, .mq-vue, .stu-geste, .stu-savoir) {
+  .hm-retour, .hm-zoom-reset, .lecture-suite-bouton, .tr-lien, .stu-geste, .stu-savoir) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -580,14 +580,71 @@
 /*ms comment : Venues: modes; sets its spacing */
 :root[data-theme='retro'] :is(
   .lx-modes, .lx-zones-carte, .news-filtres, .lbg-tri, .lbc-zones, .lb-styles, .cal-vues, .cal-outils, .em-onglets,
-  .bil-onglets, .pv-onglets, .hero-actions, .mq-vues) {
+  .bil-onglets, .pv-onglets, .hero-actions) {
   gap: 6px;
 }
-:root[data-theme='retro'] :is(.mq-vues, .em-onglets) {
+:root[data-theme='retro'] .em-onglets {
   border-bottom: 0;
 }
+
+/* LA TETE DES NEWS (Mika, 27 dec 2026) : deux rangees de cases pareilles se
+   lisaient comme un seul tas. Les vues sont des mots, les rayons une seule
+   barre. */
+/*ms comment : News: the views are plain words, no box and no line */
+:root[data-theme='retro'] .mq-vues {
+  gap: var(--espace-24);
+  border-bottom: 0;
+}
+/*ms comment : News: one view, set in the title font */
+:root[data-theme='retro'] .mq-vue {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--bt-haut);
+  padding: 0;
+  font-family: var(--police-titre);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+/*ms comment : News: the open view is said by its color only */
+:root[data-theme='retro'] .mq-vues .mq-vue[aria-current='page'] {
+  color: var(--accent);
+}
+/*ms comment : News: no line under the open view */
 :root[data-theme='retro'] .mq-vue::after {
   display: none;
+}
+/*ms comment : News: the filters and the kinds are one single bar */
+:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) {
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--st-bord);
+  border-radius: calc(var(--rayon-carte) + 3px);
+  background: var(--st-bouton);
+}
+/*ms comment : News: a choice inside the bar has no box of its own */
+:root:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) > button {
+  min-height: calc(var(--bt-haut) - 6px);
+  padding-inline: 12px;
+  border-color: transparent;
+}
+/*ms comment : News: only the chosen one is filled */
+:root:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) > button[aria-selected='false']:not(:hover, .news-filtre-actif) {
+  background: transparent;
+}
+/*ms comment : News: views on the left, filters on the right, wrapping on a phone */
+.news-tete-choix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-12) var(--espace-32);
+  margin: 0 0 var(--espace-24);
+}
+/*ms comment : News: inside that line, the line holds the spacing */
+:root body .news-tete-choix > :is(.mq-vues, .news-filtres) {
+  margin: 0;
 }
 /* Les petits ronds deviennent des cases aux coins doux. */
 /*ms comment : Account button: magnifier; sets its border */

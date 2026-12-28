@@ -573,6 +573,8 @@ export function NewsPage() {
           <p className="news-edition">{dateDeLEdition()}</p>
           <p className="news-lede intro-page">{t.ledeNews}</p>
         </header>
+        {/* VIEWS AND FILTERS SHARE ONE LINE, see retro.css */}
+        <div className="news-tete-choix">
         <VuesNews actif="fil" />
 
         <div className="news-filtres" role="tablist" aria-label={t.newsRayons}>
@@ -601,6 +603,7 @@ export function NewsPage() {
               {PAR_SOURCE.get(sourceChoisie)?.nom} ×
             </button>
           )}
+        </div>
         </div>
 
         {panne && <p className="news-note">{t.newsIndisponibles}</p>}

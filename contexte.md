@@ -588,6 +588,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 27 déc 2026, Claude Code : tête des news rangée (demande de Mika) : les vues (Le fil, Marques, Mon matos) sont des mots,
+  les rayons et les genres une seule barre ; poussé sur `main`.
 - 27 déc 2026, Claude Code : tout le code du site commenté en anglais, une ligne `//ms comment :` par fonction, réglage
   et champ (pages, scripts, styles, base, robots, fabrication des sons), demande de Mika ; la règle est dans `CLAUDE.md`.
   Rien ne change à l'écran. Publié.
