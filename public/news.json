@@ -1,6 +1,33 @@
 {
- "fait": "2026-12-28T06:54:54.077Z",
+ "fait": "2026-12-28T22:40:29.842Z",
  "articles": [
+  {
+   "source": "attack",
+   "titre": "Erica Synths Razornator Competition Winners Announced",
+   "lien": "https://www.attackmagazine.com/news/erica-synths-razornator-compeition-winners-announced/",
+   "date": "2026-12-28T16:36:48.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Erica-Synths-Razornator-Winners-Announced-2-1130x386.png",
+   "resume": "All names went into Santa's hat, and the winners were picked entirely at random. No naughty or nice list involved . Read on to see if it’s you . We are pleased to announce that we have now chosen, at random, the winner…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Behringer Pro VS Mini – UPDATE: 3.0 Firmware with New Features!",
+   "lien": "https://www.gearnews.com/behringer-pro-vs-mini-update/",
+   "date": "2026-12-28T12:54:41.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2024/12/ProVS3.jpg",
+   "resume": "Behringer’s Pro VS Mini receives a v3.0 firmware update that brings a collection of useful updates, including FM, new FX and audio over USB! [ UPDATE: December 28th, 2026 ] Almost two years to the day after their last…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Best-Selling Audio Interfaces of 2026",
+   "lien": "https://www.gearnews.com/best-selling-audio-interfaces-studio/",
+   "date": "2026-12-28T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/01/focusrite-scarlett-4th-gen-ft.jpg",
+   "resume": "We look at the best-selling audio interfaces this year, with options from top brands for budget recording and more professional studio applications. In this Article: Best-Selling Audio Interfaces: Focusrite Scarlett…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Get Your Hands on Kai Tracid’s TB-303 as a Free Plugin",
@@ -107,15 +134,6 @@
    "date": "2026-12-24T19:58:54.000Z",
    "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/03/Roland-808-and-909-The-Failed-Drum-Machines-That-Defined-Underground-Club-Culture.png2_.webp?fit=800%2C450&ssl=1",
    "resume": "Metroplex Records has shared a recording of the two-hour Celebration of Life held for Juan Atkins on November 22 at The Lincoln Factory in Detroit. Atkins died in Mexico City aged 64, a loss reported at the time . The…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Unique Audio Plugins that Sound Like Nothing Else",
-   "lien": "https://www.gearnews.com/unique-audio-plugins-studio/",
-   "date": "2026-12-24T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/soundtoys-crystallizer-ft.jpg",
-   "resume": "Some plugins have been created to do things hardware simply can’t. Here is a range of unique audio plugins with special processing characteristics. In this Article: Unique Audio Plugins: Zynaptiq WORMHOLE Unique Audio…",
    "integral": true
   },
   {
@@ -251,15 +269,6 @@
    "date": "2026-12-09T11:51:25.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-QA-Feature-Images-OLLIE-BC-1130x387.png",
    "resume": "Ten years of production work and one breakout record have put the Manchester house producer on a wider stage. He talks to Attack about 'Mi Combi', Paradise and what comes next. Ollie BC has spent more than a decade…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Algoriddim’s djay Pro 6 Maps Song Structure On-Device",
-   "lien": "https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/",
-   "date": "2026-12-08T21:10:09.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Feat-Images-Algoriddim-2-1130x386.png",
-   "resume": "Algoriddim has released djay Pro 6 for Mac and Windows, built around a new and powerful music analysis system called TrackSense . The system identifies the sections of each track, such as intros, verses, choruses…",
    "integral": true
   },
   {
