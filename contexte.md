@@ -36,6 +36,9 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **La page défile par-dessus les cartes, sur `main`** (27 déc 2026, demande de Mika) : sur les cinq cartes
+  (`creerCarte`), la molette fait défiler la page tant qu'on n'a pas cliqué sur la carte ; au téléphone, un doigt fait
+  défiler tant qu'on n'a pas tapé dessus. Pincer, Ctrl ou Cmd avec la molette, et les boutons zooment toujours.
 - **sonaa.ca/studio sans ancre, sur `main`** (26 déc 2026, demande de Mika, ADR-148) : la barre montre `/studio/` et non
   plus `/studio/#/studio`, pareil pour les guides, familles et fiches de plugins. Les anciens liens marchent.
 - **Les bogues du Studio arrivent dans l'admin, sur `main`** (26 déc 2026, demande de Mika, ADR-147) : onglet

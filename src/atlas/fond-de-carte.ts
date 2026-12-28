@@ -172,8 +172,8 @@ export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 
        doigts, je veux que ca fonctionne comme Google Maps ». Les gestes
        cooperatifs exigeaient deux doigts pour deplacer et Ctrl pour zoomer a
        la molette : un doigt deplace maintenant, le pincement et la molette
-       zooment, le double tap aussi. La page se fait defiler hors de la
-       carte, qui ne prend qu'une partie de l'ecran. */
+       zooment, le double tap aussi. La molette ne va a la carte qu'apres
+       un clic dessus (laisserDefiler, plus bas). */
     cooperativeGestures: false,
     dragRotate: false,
     pitchWithRotate: false,
@@ -189,5 +189,44 @@ export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 
   m.setStyle(STYLE, { diff: false, transformStyle: (_avant, apres) => retoucher(apres) });
   m.touchZoomRotate.disableRotation();
   m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+  laisserDefiler(m);
   return m;
+}
+
+/* LA PAGE DEFILE PAR DESSUS LA CARTE. Mika, 27 decembre 2026 : « nous avons une
+   carte au milieu ce qui fait que ca prend le focus ». La carte ne prend la
+   molette qu'apres un clic dessus, et la rend quand la souris en sort. Au
+   doigt, elle ne se deplace qu'apres un tap, et se rend d'un geste ailleurs.
+   Pincer, Ctrl ou Cmd avec la molette, et les boutons zooment toujours. */
+//ms comment : Lets the page scroll over a map until the map is clicked or tapped
+function laisserDefiler(m: CarteGL): void {
+  //ms comment : Box that holds the map
+  const boite = m.getContainer();
+  //ms comment : True on a touch screen
+  const tactile = window.matchMedia('(pointer: coarse)').matches;
+  //ms comment : True once the visitor has taken the map
+  let prise = false;
+  //ms comment : Takes the map or gives it back to the page
+  const prendre = (oui: boolean): void => {
+    prise = oui;
+    if (!tactile) return;
+    if (oui) m.dragPan.enable();
+    else m.dragPan.disable();
+  };
+  //ms comment : Hides the wheel from the map so that the page scrolls
+  const molette = (e: WheelEvent): void => {
+    if (!prise && !e.ctrlKey && !e.metaKey) e.stopPropagation();
+  };
+  //ms comment : Gives the map back on a touch outside of it
+  const ailleurs = (e: PointerEvent): void => {
+    if (e.target instanceof Node && !boite.contains(e.target)) prendre(false);
+  };
+
+  prendre(false);
+  boite.addEventListener('wheel', molette, { capture: true, passive: true });
+  // Au doigt, c'est le tap qui prend : un balayage commence aussi par pointerdown.
+  boite.addEventListener(tactile ? 'click' : 'pointerdown', () => prendre(true), { capture: true });
+  if (tactile) document.addEventListener('pointerdown', ailleurs);
+  else boite.addEventListener('mouseleave', () => prendre(false));
+  m.once('remove', () => document.removeEventListener('pointerdown', ailleurs));
 }
