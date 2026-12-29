@@ -148,7 +148,7 @@
   /*ms comment : main font of the site */
   --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   /*ms comment : font of the titles */
-  --police-titre: 'Caprasimo', 'Sonaa Titre Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
+  --police-titre: 'Titan One', 'Caprasimo', 'Sonaa Titre Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   /*ms comment : font of numbers and codes */
   --police-mono: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   /*ms comment : letter spacing of numbers and codes */
@@ -723,12 +723,8 @@
   border-color: var(--accent);
   color: var(--sur-accent);
 }
-:root[data-theme='retro'] .lx-entete.tete-affiche {
-  padding-block: clamp(28px, 3.6vw, 44px);
-  min-height: 0;
-}
 :root[data-theme='retro'] .lx-entete.tete-affiche .lx-titre {
-  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
 }
 :root[data-theme='retro'] body :is(.lx-select, .lbg-pays) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffc857' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6'/%3E%3C/svg%3E");
@@ -985,18 +981,15 @@
   --encre-bande: var(--encre-vive);
 }
 
-/* LES NOMS DES SEPT FAMILLES DE SONAA STUDIO ET LES TITRES DE L'ACCUEIL :
-   Titan One, reglee par Mika (ADR-143, etendue a l'accueil le 29 decembre 2026).
+/* LES NOMS DES SEPT FAMILLES DE SONAA STUDIO ET LES SEPT PORTES DE L'ACCUEIL :
+   Titan One (ADR-143, etendue a tout le site le 29 decembre 2026).
    Clair sur les deux oranges, brun fonce ensuite. */
 :root[data-theme='retro'] :is(.stu-famille-nom, .ac-porte-nom) {
   /*ms comment : size of the logo name in the band */
   --nom-corps: clamp(1.4rem, calc(var(--bande) * 0.47), 2.2rem);
   color: var(--nom-encre, inherit);
-  font-family: 'Titan One', var(--police-titre);
+  font-family: var(--police-titre);
   font-size: calc(var(--nom-corps) * var(--nom-taille, 1));
-}
-:root[data-theme='retro'] :is(.ac-section-titre, .ac-famille-nom, .ac-defile-nom, .ac .nst-mot) {
-  font-family: 'Titan One', var(--police-titre);
 }
 :root[data-theme='retro'] .ac-portes > li:nth-child(1),
 :root[data-theme='retro'] .ac-portes > li:nth-child(2) {
