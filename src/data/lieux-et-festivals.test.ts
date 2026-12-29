@@ -291,6 +291,7 @@ describe('Atlas des clubs et festivals', () => {
       'luminosity-beach-festival-pays-bas',
       '7-chakras-festival-italie',
       'the-jungle-festival-serbie',
+      'okami-festival-france',
     ]) {
       expect(LIEUX_ET_FESTIVALS.find((f) => f.id === id)).toBeDefined();
     }

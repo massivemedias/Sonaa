@@ -36852,6 +36852,40 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
       "fr": "Festival électronique et psytrance en plein air orchestré par le collectif Jungle Island dans le parc national de Fruška Gora (éco-camp de Stražilovo près de Novi Sad), déployé sur quatre jours en 2027.",
       "en": "Open-air psytrance and electronic festival produced by the Jungle Island collective inside Fruška Gora National Park (Stražilovo eco-camp near Novi Sad), expanding to four days in 2027."
     }
+  },
+  {
+    "id": "okami-festival-france",
+    "nom": "Okami Festival",
+    "type": "festival",
+    "paysCode": "FR",
+    "ville": {
+      "fr": "Saint-Christaud (Haute-Garonne)",
+      "en": "Saint-Christaud (Haute-Garonne)"
+    },
+    "latitude": 43.1842,
+    "longitude": 1.1325,
+    "capacite": 1500,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-09",
+      "fin": "2027-06-13",
+      "source": "https://okamifestival.com"
+    },
+    "styles": [
+      "Psytrance",
+      "Psytech",
+      "Progressive Trance",
+      "Downtempo",
+      "Ambient"
+    ],
+    "site": "https://okamifestival.com",
+    "description": {
+      "fr": "Rassemblement psytrance et électronique indépendant organisé par l’association Attrape Rêve à Saint-Christaud au sud de Toulouse, limité à 1 500 participants sur deux scènes (Doma et Selva) entre psytrance, psytech et ambient.",
+      "en": "Independent psytrance and electronic gathering organized by Attrape Rêve in Saint-Christaud south of Toulouse, capped at 1,500 attendees across two stages (Doma and Selva) spanning psytrance, psytech and ambient."
+    }
   }
 ];
 
