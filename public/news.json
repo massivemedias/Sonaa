@@ -1,6 +1,24 @@
 {
- "fait": "2026-12-29T07:22:07.846Z",
+ "fait": "2026-12-29T20:08:05.767Z",
  "articles": [
+  {
+   "source": "attack",
+   "titre": "New Sample Packs, Books & More In The Attack Store",
+   "lien": "https://www.attackmagazine.com/news/new-sample-packs-books-more-in-the-attack-store/",
+   "date": "2026-12-29T17:15:30.000Z",
+   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Attack-Store-New-Products-1130x386.png",
+   "resume": "December brings a run of new sample packs from UNDRGRND Sounds, plus new books covering everything from acid house flyers to the life of Marcus Intalex. Save on your order: buy two or more sample packs and get 15% off…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "The Things That Moved Me in 2026: A Year in Review",
+   "lien": "https://www.gearnews.com/year-in-review-2026-lasse/",
+   "date": "2026-12-29T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/year-in-review-2026.jpg",
+   "resume": "Last year, my year in review was titled ‘Highlights’. This time around, it came out a bit more reflective. A sign of the times? Here’s what moved me in 2026. As I write this year in review, I’m filled with anticipation…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "The Best-Selling Synths of 2026!",
@@ -98,15 +116,6 @@
    "date": "2026-12-26T19:46:54.000Z",
    "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/windowlicker-bts-featured.webp?fit=800%2C450&ssl=1",
    "resume": "On December 8, Vevo’s board of directors announced that the music video company will wind down, with its sales and video operations due to close fully on March 30, 2027. Vevo launched in 2009, backed by Universal Music…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "My Favourite 2026 Highlights in the World of Synths",
-   "lien": "https://www.gearnews.com/my-2026-highlights-in-the-world-of-synths/",
-   "date": "2026-12-26T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/bestof2026.jpg",
-   "resume": "As 2026 draws to a close, I take a look back at my highlights of the year in the world of synths! How on earth can we be at the end of 2026 already? I mean, it was just last week that we were soaking up one of the…",
    "integral": true
   },
   {
@@ -260,15 +269,6 @@
    "date": "2026-12-09T14:17:35.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-Competitions-Feat-Images-Erica-Synths-1130x387.png",
    "resume": "Want to win a Razornator, the five-voice stereo resonator from Erica Synths? Sure you do! There's one buried in the black sand below. Dig it up to enter. Update: 22nd December 2026 This competition has now closed, and…",
-   "integral": true
-  },
-  {
-   "source": "attack",
-   "titre": "Ollie BC – “I Organise My Music By Different Feelings And Vibes”",
-   "lien": "https://www.attackmagazine.com/features/qa/ollie-bc/",
-   "date": "2026-12-09T11:51:25.000Z",
-   "image": "https://www.attackmagazine.com/wp-content/uploads/2026/11/Attack-Mag-QA-Feature-Images-OLLIE-BC-1130x387.png",
-   "resume": "Ten years of production work and one breakout record have put the Manchester house producer on a wider stage. He talks to Attack about 'Mi Combi', Paradise and what comes next. Ollie BC has spent more than a decade…",
    "integral": true
   },
   {
