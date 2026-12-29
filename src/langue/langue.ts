@@ -1510,6 +1510,32 @@ interface Dictionnaire {
   readonly sourceSalle: string;
   readonly atlasResultats: (n: number) => string;
   readonly atlasReinitialiser: string;
+  //ms comment : Text: "Curated order"
+  readonly atlasTriSelection: string;
+  //ms comment : Text: "Upcoming nights"
+  readonly atlasTriSoirees: string;
+  //ms comment : Text: "Capacity"
+  readonly atlasTriCapacite: string;
+  //ms comment : Text: "Sort order"
+  readonly atlasTriLabel: string;
+  //ms comment : Text: "All cities" shortcut chip
+  readonly atlasToutesVillesCourt: string;
+  //ms comment : Text: "Editorial selection"
+  readonly atlasSelectionBadge: string;
+  //ms comment : Text: "2027 dates"
+  readonly atlasDates2027: string;
+  //ms comment : Text: "Upcoming nights"
+  readonly atlasAvecSoirees: string;
+  //ms comment : Text: "All months"
+  readonly atlasTousMois: string;
+  //ms comment : Text: "All styles"
+  readonly atlasTousStyles: string;
+  //ms comment : Text: "Clear search"
+  readonly atlasEffacerRecherche: string;
+  //ms comment : Text: Show unverified map entries toggle
+  readonly atlasAutresLieuxAfficher: (n: number) => string;
+  //ms comment : Text: Hide unverified map entries toggle
+  readonly atlasAutresLieuxMasquer: (n: number) => string;
   //ms comment : Text: "Open the player"
   readonly ouvrirLecteur: string;
   //ms comment : Text: "Previous"
@@ -3706,6 +3732,19 @@ const FR: Dictionnaire = {
   sourceSalle: "site de la salle",
   atlasResultats: (n) => `${n.toLocaleString("fr-CA")} résultat${n > 1 ? "s" : ""}`,
   atlasReinitialiser: "Réinitialiser",
+  atlasTriSelection: "Sélection",
+  atlasTriSoirees: "Soirées",
+  atlasTriCapacite: "Capacité",
+  atlasTriLabel: "Trier les clubs",
+  atlasToutesVillesCourt: "Toutes",
+  atlasSelectionBadge: "Sélection éditoriale",
+  atlasDates2027: "Dates 2027",
+  atlasAvecSoirees: "Avec soirées",
+  atlasTousMois: "Tous les mois",
+  atlasTousStyles: "Tous les styles",
+  atlasEffacerRecherche: "Effacer la recherche",
+  atlasAutresLieuxAfficher: (n) => `+ Autres lieux sur la carte (${n.toLocaleString("fr-CA")})`,
+  atlasAutresLieuxMasquer: (n) => `Masquer les autres lieux (${n.toLocaleString("fr-CA")})`,
   ouvrirLecteur: "Ouvrir le lecteur",
   precedente: "Précédente",
   positionDansLaTrack: "Position dans la track",
@@ -5460,6 +5499,19 @@ const EN: Dictionnaire = {
   sourceSalle: "venue site",
   atlasResultats: (n) => `${n.toLocaleString("en-CA")} result${n !== 1 ? "s" : ""}`,
   atlasReinitialiser: "Reset",
+  atlasTriSelection: "Editorial",
+  atlasTriSoirees: "Nights",
+  atlasTriCapacite: "Capacity",
+  atlasTriLabel: "Sort clubs",
+  atlasToutesVillesCourt: "All",
+  atlasSelectionBadge: "Editorial selection",
+  atlasDates2027: "2027 dates",
+  atlasAvecSoirees: "Upcoming nights",
+  atlasTousMois: "All months",
+  atlasTousStyles: "All styles",
+  atlasEffacerRecherche: "Clear search",
+  atlasAutresLieuxAfficher: (n) => `+ More places on map (${n.toLocaleString("en-CA")})`,
+  atlasAutresLieuxMasquer: (n) => `Hide extra places (${n.toLocaleString("en-CA")})`,
   ouvrirLecteur: "Open the player",
   precedente: "Previous",
   positionDansLaTrack: "Position in the track",

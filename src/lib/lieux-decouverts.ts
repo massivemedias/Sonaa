@@ -5,8 +5,56 @@
  * adresse, lien Google Maps ou OpenStreetMap), sans styles ni capacite.
  */
 
-import { VILLES_CLUBS, type LieuOuFestival } from '../data/lieux-et-festivals.ts';
+import { LIEUX_ET_FESTIVALS, VILLES_CLUBS, type LieuOuFestival } from '../data/lieux-et-festivals.ts';
 import { t } from '../langue/langue.ts';
+
+//ms comment : Names of non-electronic places filtered out from raw public map dumps
+const MOTIF_HORS_SUJET =
+  /acad[eé]mie|ballet|biblioth[eè]que|\bspa\b|bowling|bar [aà] jeux|co-?working|seminars?|lyc[eé]e|\bschool\b|university|[eé]cole de danse|dance studio|dance center|conservatoire|chor[eé]graphique|\bgym\b|fitness|pole studio|\byoga\b/i;
+
+//ms comment : Normalized text without accents or punctuation
+const normaliserNom = (s: string): string =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+//ms comment : Active curated places grouped by city for deduplicating raw map entries
+const ACTIFS_PAR_VILLE: ReadonlyMap<string, readonly { nomNorm: string; mots: readonly string[]; lat: number; lng: number }[]> = (() => {
+  const carte = new Map<string, { nomNorm: string; mots: string[]; lat: number; lng: number }[]>();
+  for (const l of LIEUX_ET_FESTIVALS) {
+    if (l.inactif || !l.villeSlug) continue;
+    const nomNorm = normaliserNom(l.nom);
+    const mots = nomNorm.split(' ').filter((m) => m.length >= 3);
+    const liste = carte.get(l.villeSlug) ?? [];
+    liste.push({ nomNorm, mots, lat: l.latitude, lng: l.longitude });
+    carte.set(l.villeSlug, liste);
+  }
+  return carte;
+})();
+
+//ms comment : True when a discovered map entry duplicates a curated active venue in the same city
+function estDoublonExistant(b: LieuDecouvertBrut): boolean {
+  const liste = ACTIFS_PAR_VILLE.get(b.villeSlug);
+  if (!liste) return false;
+  const nomNorm = normaliserNom(b.nom);
+  const mots = new Set(nomNorm.split(' ').filter((m) => m.length >= 3));
+  for (const cur of liste) {
+    if (cur.nomNorm === nomNorm) return true;
+    const proche = Math.abs(cur.lat - b.latitude) < 0.0006 && Math.abs(cur.lng - b.longitude) < 0.0006;
+    if (proche && cur.mots.some((m) => mots.has(m))) return true;
+  }
+  return false;
+}
+
+//ms comment : True when a raw map entry should be kept as a potential music venue
+function estLieuDecouvertValide(b: LieuDecouvertBrut): boolean {
+  if (!b.nom || MOTIF_HORS_SUJET.test(b.nom)) return false;
+  if (estDoublonExistant(b)) return false;
+  return true;
+}
 
 //ms comment : A venue as written in the file
 interface LieuDecouvertBrut {
@@ -33,6 +81,7 @@ interface LieuDecouvertBrut {
 export function versLieu(b: LieuDecouvertBrut): LieuOuFestival | null {
   const ville = VILLES_CLUBS.find((v) => v.slug === b.villeSlug);
   if (!ville || !b.nom || !Number.isFinite(b.latitude) || !Number.isFinite(b.longitude)) return null;
+  if (!estLieuDecouvertValide(b)) return null;
   return {
     id: b.id,
     nom: b.nom,

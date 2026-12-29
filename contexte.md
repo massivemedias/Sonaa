@@ -25,6 +25,7 @@ t'es en attente ou quoi ». Dans chaque fil, chaque message commence par un seul
 - **En pause** : dire ce qu'on attend, et de qui.
 
 S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'un paragraphe.
+Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question en texte normal dans une couleur qui ressort (ex. ambre `#f59e0b`).
 
 ## ENVIRONNEMENT DE DEV (13 déc 2026)
 
@@ -35,6 +36,12 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
 ## ÉTAT DE PUBLICATION (29 déc 2026)
+
+- **Refonte éditoriale Atlas sans boîtes, tri curatorial et enrichissement Wikidata des labels, sur `main`** (29 déc 2026, retour visuel de Mika sur `#/clubs`) :
+  - **Données Atlas nettoyées** : `src/lib/lieux-decouverts.ts` filtre désormais les lieux hors sujet (écoles de danse, spas, bibliothèques, bowling, coworking, etc.) et les doublons des lieux vérifiés (`6 915 -> 6 656`, Montréal `226 -> 212`). Par défaut dans `src/atlas/LieuxPage.tsx`, `inclureDecouverts` est à `false` : Montréal affiche ses **21 clubs vérifiés** (`01 Stereo`, `02 Club Electric Avenue`, `03 Newspeak`, `04 Le Salon Daomé`, `05 SAT...`) au lieu de 247 fiches brutes OSM/Google. Un lien discret `+ Autres lieux sur la carte (6 656)` permet toujours de les afficher.
+  - **Tri éditorial** : ajout de `triClubs` (`Sélection` par défaut dans l'ordre curatorial de `LIEUX_ET_FESTIVALS`, `Soirées` ou `Capacité`).
+  - **Design épuré sans boîtes** : retrait de `.lx-mode` et `.lx-vue-monde` des listes encadrées/mono de `retro.css` et `base.css` ; 5 onglets en `Titan One` nus en tête de filtre ; bandeau rapide des 20 villes (`Toutes` + 20 villes, wrap sur ordinateur, défilement horizontal 44 px sur mobile) ; retrait du point lumineux jaune (`.lx-bascule-point`), des pilules jaunes (`.lx-badge-soirees` devient texte ambre nu) et des fausses jauges cyan (`.lx-jauge-piste` / `.lx-jauge-barre`).
+  - **Labels Wikidata** : `scripts/enrichir-labels-wikidata.ts` interroge Wikidata SPARQL par lots `UNION` (QID + Discogs `P1955`) et enrichit **+99 labels** (81 QID, 18 Discogs, 8 conflits de pays ignorés). Total `src/data/labels-index.json` : **2 591 labels** (2 206 pays, **1 342 villes**, **1 678 sur la carte**).
 
 - **Optimisation bundle, 20 villes Atlas, labels et automatisation calendrier/festivals, sur `main`** (29 déc 2026, préparation lancement 2 janv 2027) :
   - **Performance** : `scripts/generer-chemins-styles.ts` génère `src/data/resume-styles.json` (37 Ko) utilisé par `MiniLecteur.tsx`, `pochettes.ts`, `DefileDesStyles.tsx` et `Accueil.tsx` à la place de `corpus.json` (1,8 Mo). Retrait des deux polices mortes `@fontsource-variable/big-shoulders-display` et `@fontsource-variable/geist-mono` dans `src/main.tsx` et des `lazy()` redondants dans `src/studio/StudioPage.tsx`. Le bundle d'entrée `index-*.js` passe de **2,23 Mo (651 Ko gzip)** à **902 Ko (282 Ko gzip)** (-60 %).

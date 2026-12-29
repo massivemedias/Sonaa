@@ -533,7 +533,7 @@
   .contrib-bouton, .prop-vote, .prop-filtre, .mod-fermeture-ligne button, .mod-item-actions button,
   .cours-repere-lien, .cours-ecouter, .lb-liens a, .lb-style-actions button, .lb-style-actions a,
   .lb-styles button, .lbg-qc, .lbg-tri button, .lbc-zone, .lbc-tout, .lbc-retour, .lx-fiche-fermer,
-  .lx-lien-action, .lx-lien-secondaire, .lx-mode, .lx-vue-monde, .mq-puce, .mq-voir-tout, .mq-genre, .mq-suivre,
+  .lx-lien-action, .lx-lien-secondaire, .mq-puce, .mq-voir-tout, .mq-genre, .mq-suivre,
   .mx-action, .mx-artiste-voir, .mx-envoyer, .news-filtre, .news-source-filtrer, .pv-resultat-style, .pv-onglet,
   .ps-bouton, .pwa-bouton, .pwa-bouton-principal, .ry-bouton, .search-genre-chip, .search-back,
   .search-track-bouton, .search-style-lien, .search-vide-bouton, .sp-avatar-bouton, .sp-item-actions button,
@@ -723,6 +723,7 @@
   border-color: var(--st-bord);
   border-radius: var(--rayon-carte);
   background: var(--st-puits);
+  color: var(--encre-douce);
 }
 :root[data-theme='retro'] body .lx-bascule-soirees[aria-pressed='true'] {
   background: var(--accent);
@@ -1690,14 +1691,6 @@
 /*ms comment : Venues: sheet card; sets its background */
 :root[data-theme='retro'] .lx-fiche-carte {
   background: var(--st-leve);
-}
-/*ms comment : Venues: gauge track; sets its background */
-:root[data-theme='retro'] .lx-jauge-piste {
-  background: var(--st-puits);
-}
-/*ms comment : Venues: gauge bar; sets its background */
-:root[data-theme='retro'] .lx-jauge-barre {
-  background: var(--st-petrole);
 }
 
 /* Les cartes : un brun sous les rues, et les commandes en boutons. */

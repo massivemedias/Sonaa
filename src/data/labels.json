@@ -2722,9 +2722,12 @@
     "n": 4,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": 1980,
     "fondateurs": [
       "Ivo Watts-Russell"
@@ -2820,7 +2823,8 @@
         "image": "https://i.discogs.com/lAKgIyoPvG1LQIpGXzHloI_Ff_kABMinXjDGnLndKE0/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzOTMx/OC0xNTgwNjY3MTE5/LTQ5NjQuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/7456-Dead-Can-Dance-The-Serpents-Egg"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "4th-et-broadway",
@@ -3310,9 +3314,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 2015,
     "fondateurs": [
       "Sean Miyashiro"
@@ -3406,7 +3413,8 @@
         "image": "https://i.discogs.com/UD2KaciY9D4dFcUiuliUQQl6xNy2EHbqde1q7MYSQwI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzOTI2/NDc1LTE3NDcxNTg5/NTUtOTg1OC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3942155-Knock2-nolimit"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "8bit",
@@ -3807,9 +3815,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 1962,
     "fondateurs": [
       "Herb Alpert",
@@ -3906,7 +3917,8 @@
         "image": "https://i.discogs.com/3wVQNI3z2MRAzeI_CYS6A58H64zE6L4XmM-G6zXSPNs/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczMjcw/NS0xNDk4MjQ4NTE0/LTg3MDEuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/41729-Various-The-Breakfast-Club-Original-Motion-Picture-Soundtrack"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "abode-records",
@@ -4560,9 +4572,12 @@
     "anciens": [],
     "n": 0,
     "pays": "Australie",
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Melbourne",
+      "en": "Melbourne"
+    },
+    "latitude": -37.8142,
+    "longitude": 144.9631,
     "annee": 2008,
     "fondateurs": [],
     "site": "http://www.adaptedrecords.com/",
@@ -4650,7 +4665,8 @@
         "image": "https://i.discogs.com/FXKz-i2-VGpOwf-36iOsEF7plmlbRS-9HJpalFCpd34/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNTA3/NTUzLTE3MDE0NDY5/NDEtNzk0OS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3039512-Oski-Citrus-Bounce"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "adunanza",
@@ -4788,9 +4804,12 @@
     "n": 4,
     "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Schwalmstadt",
+      "en": "Schwalmstadt"
+    },
+    "latitude": 50.9128,
+    "longitude": 9.1889,
     "annee": 1993,
     "fondateurs": [
       "Andreas Allendörfer"
@@ -4886,7 +4905,8 @@
         "image": "https://i.discogs.com/bzMwdefg555wHjfiI092xbs5y63IEINyyyGx-ya12P0/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MDkx/NjUtMTY2NTI5OTA3/MS0xNjA0LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/427718-Eisbrecher-Eiskalt"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "afro-madiba-records",
@@ -5160,9 +5180,12 @@
     "n": 3,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Santa Monica",
+      "en": "Santa Monica"
+    },
+    "latitude": 34.0219,
+    "longitude": -118.4814,
     "annee": 1996,
     "fondateurs": [
       "Dr. Dre"
@@ -5249,7 +5272,8 @@
         "image": "https://i.discogs.com/8l4BmT9akmhcCO4RCopd2g15CPM3H_bF42gfzjrSaIY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNTEw/OTY5LTE1MTc2NDU2/ODgtNjExNy5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/2434528-The-Weeknd-Kendrick-Lamar-Pray-For-Me"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "against-the-grain",
@@ -6936,9 +6960,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.8819,
+    "longitude": -87.6278,
     "annee": 1971,
     "fondateurs": [
       "Bruce Iglauer"
@@ -7034,7 +7061,8 @@
         "image": "https://i.discogs.com/Z6r4O-jcvsXcND7BOC695MLSKjg3qtBmH-ceVsTIis8/rs:fit/g:sm/q:90/h:604/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzODQz/MzUtMTQyNTgzNTE1/MC03MzU0LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/254723-Lonnie-Mack-Strike-Like-Lightning"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "almighty-records",
@@ -11357,9 +11385,12 @@
     "n": 4,
     "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Munich",
+      "en": "Munich"
+    },
+    "latitude": 48.1375,
+    "longitude": 11.575,
     "annee": 1958,
     "fondateurs": [
       "Reinhard Mohn"
@@ -11428,7 +11459,8 @@
         "image": "https://i.discogs.com/HFDx8_NMq1B_VQZBwysAw-1h-W57qLVQAEDua9JkjMg/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MTE0/OS0xNDMzNjg2NTI4/LTMxOTMuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/13688-Tangerine-Dream-Encore"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "arista",
@@ -11440,9 +11472,12 @@
     "n": 3,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1974,
     "fondateurs": [
       "Clive Davis"
@@ -11538,7 +11573,8 @@
         "image": "https://i.discogs.com/ohiv2tC62_vWgBoRFs1iU_3WCGdYVK3X-ThuDyQgeWs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzNTAx/My0xNjc1OTAzOTIx/LTU1MzguanBlZw.jpeg",
         "url": "https://www.discogs.com/master/84762-Various-Ghostbusters-Original-Soundtrack"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "arkade",
@@ -16938,9 +16974,12 @@
     "n": 1,
     "pays": "France",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8567,
+    "longitude": 2.3522,
     "annee": 1954,
     "fondateurs": [
       "Eddie Barclay"
@@ -17036,7 +17075,8 @@
         "image": "https://i.discogs.com/Z7yXc5N-trlUEwe_oFsC55F8hAGxPg59my6wxdEdWto/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MzA1/Ni0xMzc2Njk0OTc2/LTMwMjkuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/8932-Orbital-Orbital"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "bare-knuckle-records",
@@ -19490,9 +19530,12 @@
     "n": 2,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": 1977,
     "fondateurs": [
       "Martin Mills"
@@ -19588,7 +19631,8 @@
         "image": "https://i.discogs.com/1Q7mJfg_M-7Y2zJm93vf5HLyCf_eAXL1BmVQ8UwMTKc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1Nzg5/MTktMTYyOTQ1Njc5/Ny03NzI2LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/69171-Gary-Numan-Cars"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "belle-antique",
@@ -19782,9 +19826,12 @@
     "n": 1,
     "pays": "Jamaïque",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Kingston",
+      "en": "Kingston"
+    },
+    "latitude": 17.9714,
+    "longitude": -76.7931,
     "annee": 1961,
     "fondateurs": [
       "Leslie Kong"
@@ -19880,7 +19927,8 @@
         "image": "https://i.discogs.com/FWt7BHqH143vnDhmb_TSVZlNdDEfMjI7y1MmD3ceGXY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyMDcw/NTYtMTUyNDgzODM1/NS0xNTA3LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/561351-Desmond-Dekker-And-The-Aces-Action"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "beyond",
@@ -22888,9 +22936,12 @@
     "n": 1,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Manchester",
+      "en": "Manchester"
+    },
+    "latitude": 53.4794,
+    "longitude": -2.2453,
     "annee": 1993,
     "fondateurs": [
       "Mick Hucknall",
@@ -22987,7 +23038,8 @@
         "image": "https://i.discogs.com/R943k15zhjgU4uhmqjEgaXasChivSixdSG45H0ASS64/rs:fit/g:sm/q:90/h:487/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMTEw/MS0xMzY0MTczOTcz/LTk4ODUuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/37281-King-Tubby-Soul-Syndicate-Freedom-Sounds-In-Dub"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "blood-music",
@@ -23906,9 +23958,12 @@
     "n": 1,
     "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Quartier 205",
+      "en": "Quartier 205"
+    },
+    "latitude": 52.5147,
+    "longitude": 13.39,
     "annee": 2008,
     "fondateurs": [],
     "site": "https://www.bmg.com/",
@@ -24002,7 +24057,8 @@
         "image": "https://i.discogs.com/JlGEqhNyGEGWH7B4Co_ftE_Uyf4BZtuFeAWmUa_7G_U/rs:fit/g:sm/q:90/h:594/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMjI3/NS0xMTg5MDIwMDQ3/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/49746-David-Bowie-Earthling"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "bobinason",
@@ -27171,11 +27227,14 @@
     ],
     "anciens": [],
     "n": 1,
-    "pays": null,
+    "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Dubuque",
+      "en": "Dubuque"
+    },
+    "latitude": 42.5043,
+    "longitude": -90.6869,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -27263,7 +27322,8 @@
         "image": "https://i.discogs.com/pBGAkaC-nAsVLVEJyOfup7Kagob9-zvQF0hQKBTF8FY/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3NTEx/MzItMTM5NTExNDc0/MC03NzUzLmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/95390-The-Young-Holt-Unlimited-Soulful-Strut"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "brutal-kaoz",
@@ -29588,9 +29648,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Brooklyn",
+      "en": "Brooklyn"
+    },
+    "latitude": 40.6508,
+    "longitude": -73.9497,
     "annee": 2008,
     "fondateurs": [],
     "site": "http://www.capturedtracks.com/",
@@ -29684,7 +29747,8 @@
         "image": "https://i.discogs.com/wROwRF453sN7hrNIZi50hoyXlh4Bt5fn6_LzategyHk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMDgz/NjctMTMyMTMwMjI3/Ni5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/382345-Blouse-Blouse"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "carpark-records",
@@ -31196,11 +31260,14 @@
     ],
     "anciens": [],
     "n": 1,
-    "pays": null,
+    "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Dortmund",
+      "en": "Dortmund"
+    },
+    "latitude": 51.5139,
+    "longitude": 7.4653,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -31288,7 +31355,8 @@
         "image": "https://i.discogs.com/6csfTmvoj0gBcJjMgEUXiK2apO26AhknPH_YQm-ddIg/rs:fit/g:sm/q:90/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MDAw/NDctMTI5NjkyMjg2/OS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/174815-Iwrestledabearonce-Its-All-Happening"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "cercle-records",
@@ -33052,11 +33120,14 @@
     ],
     "anciens": [],
     "n": 2,
-    "pays": null,
+    "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -33144,7 +33215,8 @@
         "image": "https://i.discogs.com/35fDJm4yX1FRFoDCL2Nh2vl2f3BH6HHjurGfeT1akiA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1ODM2/NDktMTY2NDcwNDQx/OS03NDgwLmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/5516-Ultravox-Rage-In-Eden"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "cinematique",
@@ -33783,9 +33855,12 @@
     "n": 1,
     "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Berlin",
+      "en": "Berlin"
+    },
+    "latitude": 52.5167,
+    "longitude": 13.3833,
     "annee": 1991,
     "fondateurs": [],
     "site": "http://www.cityslang.com",
@@ -33879,7 +33954,8 @@
         "image": "https://i.discogs.com/nqU3u0tcFrCNE1F-7clr_Ud4zr-H6cdpZMwKB74HydE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3ODg1/Mi0xMzAwNDg0OTk1/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/53649-To-Rococo-Rot-The-Amateur-View"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "clan-destine-records",
@@ -37318,9 +37394,12 @@
     "n": 11,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1889,
     "fondateurs": [
       "Edward D. Easton"
@@ -37416,7 +37495,8 @@
         "image": "https://i.discogs.com/8M7SFBGN_UFem31LW74y4nuzYtgPRuNBAhaUWk_v3pA/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk4Mjk2/MjItMTQ4Njk5NTUy/OC04NjgwLmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/19956-USA-For-Africa-We-Are-The-World"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "columbia-masterworks",
@@ -43958,9 +44038,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Bloomington",
+      "en": "Bloomington"
+    },
+    "latitude": 39.1667,
+    "longitude": -86.5347,
     "annee": 2007,
     "fondateurs": [],
     "site": "http://www.deadoceans.com/",
@@ -44054,7 +44137,8 @@
         "image": "https://i.discogs.com/C_B41FH_lO9tde0nOd3L9FLgP4p9LGCi88E7XQa5egs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNjc3/NDg1LTE3MjU3MzA3/ODAtMjM4My5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3591629-Toro-Y-Moi-Hole-Erth"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "deadair",
@@ -45380,9 +45464,12 @@
     "n": 0,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1984,
     "fondateurs": [
       "Rick Rubin",
@@ -45479,7 +45566,8 @@
         "image": "https://i.discogs.com/IUVU6Bmx6bGOaQYAqcVS1GwEEtUHnUSCMnGu9qWJvkE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2Mjgy/OTM2LTE2NjYwMzg4/OTEtNjUwMS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1200128-Vince-Staples-Big-Fish-Theory"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "default-recordings",
@@ -46811,9 +46899,12 @@
     "n": 8,
     "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Berlin",
+      "en": "Berlin"
+    },
+    "latitude": 52.5167,
+    "longitude": 13.3833,
     "annee": 1898,
     "fondateurs": [
       "Emile Berliner",
@@ -46910,7 +47001,8 @@
         "image": "https://i.discogs.com/RYs1SnrFQ-F6homdCaVvgh6kXihr7_fOStn_PF164CQ/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTU0/MzIyLTE2MDM5OTQy/MzQtMzI2MS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1701716-Roger-Eno-And-Brian-Eno-Mixing-Colours"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "deviant",
@@ -47429,9 +47521,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1961,
     "fondateurs": [],
     "site": null,
@@ -47462,7 +47557,8 @@
         "image": "https://i.discogs.com/aJ0Jyw2ACWuGii-3ouItrh3x7RlpmksXvbLqS3MXEZ0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODc3/OTUyLTE2NzA1MTI2/ODktNDE4My5qcGVn.jpeg",
         "url": "https://www.discogs.com/release/24877952-2manydjs-As-Heard-On-Radio-Soulwax-Pt2"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "dias-de-campo-records",
@@ -49031,9 +49127,12 @@
     "anciens": [],
     "n": 0,
     "pays": "États-Unis",
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Houston",
+      "en": "Houston"
+    },
+    "latitude": 29.7628,
+    "longitude": -95.3831,
     "annee": 2007,
     "fondateurs": [],
     "site": null,
@@ -49121,7 +49220,8 @@
         "image": "https://i.discogs.com/NrZcTN0FFRBQuYh4gRgwcXQWLQvybsAg8FQa-SIBRBs/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMDA4/OTAtMTI3NTQxNDQ1/NS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/2671439-Modern-Witch-Disaro"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "disboot",
@@ -53719,9 +53819,12 @@
     "n": 0,
     "pays": "Italie",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Milan",
+      "en": "Milan"
+    },
+    "latitude": 45.4669,
+    "longitude": 9.19,
     "annee": 1935,
     "fondateurs": [],
     "site": null,
@@ -53813,7 +53916,8 @@
         "image": "https://i.discogs.com/cAn9KaPDdNBhUsM5qZf8GeLg5JE8EoqJ1hPZIr_XczY/rs:fit/g:sm/q:90/h:600/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5NDQ3/Ny0xMjEzMjE2NDI5/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/163399-Doris-Norton-Nortoncomputerforpeace"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "duro",
@@ -54740,11 +54844,14 @@
     ],
     "anciens": [],
     "n": 4,
-    "pays": null,
+    "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Nottingham",
+      "en": "Nottingham"
+    },
+    "latitude": 52.9533,
+    "longitude": -1.15,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -54832,7 +54939,8 @@
         "image": "https://i.discogs.com/HBEH7AR3wfIIPty1IYLFfP_IDHT6gKIXF9XR-A7VLPI/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwNTQ1/MC0xMzQwMDg2MjU1/LTQzOTMuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/13043-Scorn-Evanescence"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "early-morning",
@@ -54992,11 +55100,14 @@
     ],
     "anciens": [],
     "n": 1,
-    "pays": null,
+    "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Kensington",
+      "en": "Kensington"
+    },
+    "latitude": 39.026,
+    "longitude": -77.0729,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -55084,7 +55195,8 @@
         "image": "https://i.discogs.com/IYrxIS2brYaW9ekaC7AJ9PLC2gVYceIrs_406ygUsVQ/rs:fit/g:sm/q:90/h:557/w:560/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcxNDcz/Ni0xMzQ2Njg3MjMx/LTUyMTkuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/10484-The-Beloved-Sweet-Harmony"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "eastwestdance",
@@ -57337,9 +57449,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1950,
     "fondateurs": [
       "Jac Holzman"
@@ -57435,7 +57550,8 @@
         "image": "https://i.discogs.com/FFiWZyqvVlek9YC55QE6Ogl4A_Xunilezz7-AtVXFys/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyMjU0/Mi0xMTI4MzQxMDgz/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/69620-The-Cars-Drive"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "elen-records",
@@ -58117,9 +58233,12 @@
     "n": 5,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": 1928,
     "fondateurs": [],
     "site": "http://www.universalmusic.com/label/emi/",
@@ -58213,7 +58332,8 @@
         "image": "https://i.discogs.com/UkpecGXuUNTB3ausYZixGsN1V2MdSJ0Gj9y0-U-MFc4/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMTY5/OC0xNTA2NzY0NTA4/LTc0ODMuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/16962-Radiohead-Hail-To-The-Thief"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "emi-electrola",
@@ -58742,9 +58862,12 @@
     "n": 1,
     "pays": "Cameroun",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Yaoundé",
+      "en": "Yaoundé"
+    },
+    "latitude": 3.8578,
+    "longitude": 11.5181,
     "annee": 2013,
     "fondateurs": [
       "Pit Baccardi"
@@ -58834,7 +58957,8 @@
         "image": "https://i.discogs.com/J_X_rTXMY3Mnj3m2CKbvoaC5Gf6lAJKqz6toNgcSm7I/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDY2/MDk2LTE3MTgxMDI0/NTItMTU3OC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1874880-Benny-The-Butcher-Burden-Of-Proof"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "empreintes-digitales",
@@ -59683,9 +59807,12 @@
     "n": 8,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 1953,
     "fondateurs": [
       "Columbia Records"
@@ -59781,7 +59908,8 @@
         "image": "https://i.discogs.com/njI9dmaqtuLwUI0hipSfA7W9cyafZi8-d0QW_44ts5U/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3NzAz/NDgtMTc2OTA3MzI5/NS0xMzkxLmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/429783-Death-Grips-The-Money-Store"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "epiteth-rec",
@@ -63491,9 +63619,12 @@
     "n": 4,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "San Francisco",
+      "en": "San Francisco"
+    },
+    "latitude": 37.775,
+    "longitude": -122.4194,
     "annee": 1949,
     "fondateurs": [],
     "site": "http://fantasyrecordings.com/",
@@ -63587,7 +63718,8 @@
         "image": "https://i.discogs.com/WnhgYzqMTv5jktMyp2L9MwToXIDJ6zwJS6KRVggmabs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMDgy/MTAtMTM0NTEzMTMz/Ni04ODMwLmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/133251-The-Blackbyrds-Night-Grooves"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "farm-records",
@@ -67367,9 +67499,12 @@
     "n": 1,
     "pays": "Italie",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Milan",
+      "en": "Milan"
+    },
+    "latitude": 45.4669,
+    "longitude": 9.19,
     "annee": 1965,
     "fondateurs": [
       "Armando Sciascia"
@@ -67381,7 +67516,8 @@
     "discogs": null,
     "wikidata": "Q3749161",
     "logo": null,
-    "sorties": []
+    "sorties": [],
+    "villeSource": "wikidata"
   },
   {
     "slug": "frau-blau",
@@ -71501,9 +71637,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Santa Monica",
+      "en": "Santa Monica"
+    },
+    "latitude": 34.0219,
+    "longitude": -118.4814,
     "annee": 1980,
     "fondateurs": [
       "David Geffen"
@@ -71599,7 +71738,8 @@
         "image": "https://i.discogs.com/6u3aIs_G8jHg8NvU5JIxEnrxGCIVD4TOL-eu1QUihwo/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MjQx/MS0xNTUxNTU1MDAy/LTc2MzEuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/64905-Berlin-Count-Three-Pray"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "generation-hex",
@@ -71835,9 +71975,12 @@
     "anciens": [],
     "n": 0,
     "pays": "États-Unis",
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Pittsburgh",
+      "en": "Pittsburgh"
+    },
+    "latitude": 40.4417,
+    "longitude": -80,
     "annee": 2018,
     "fondateurs": [],
     "site": "https://geometriclullaby.com/",
@@ -71929,7 +72072,8 @@
         "image": "https://i.discogs.com/iOQ-9ZuMPc20JIfIUFzP6DA-7Mplm0lNhpRpqmTlknY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MTk0/NTUzLTE1Njk2MzQ4/OTgtMTMxNi5wbmc.jpeg",
         "url": "https://www.discogs.com/master/1613028-desert-sand-feels-warm-at-night-%E6%BF%83%E9%9C%A7"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "gern-blandsten",
@@ -72272,10 +72416,13 @@
     ],
     "anciens": [],
     "n": 0,
-    "pays": null,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "pays": "Royaume-Uni",
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -72363,7 +72510,8 @@
         "image": "https://i.discogs.com/5elZQn6i0xNh1YeX5LauR2E-QX8eZj32rb3c-JuVtAg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMDk5/MDc5LTE1MjgyNzg2/NTktOTMwNC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1368748-The-Advisory-Circle-Ways-Of-Seeing"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "ghost-club-records",
@@ -73944,9 +74092,12 @@
     "n": 1,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Manchester",
+      "en": "Manchester"
+    },
+    "latitude": 53.4794,
+    "longitude": -2.2453,
     "annee": 2008,
     "fondateurs": [
       "Matthew Halsall"
@@ -74041,7 +74192,8 @@
         "image": "https://i.discogs.com/iUZyoGNDqBuFcBpPABO_P3HMszkFf56Rm9XN8AP9H6w/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxODI1/ODU2LTE2NTIyNjgw/OTQtODg1NC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/2566484-Hania-Rani-Live-From-Studio-S2-Warsaw"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "good-boy-records",
@@ -74803,9 +74955,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 1992,
     "fondateurs": [
       "Beastie Boys"
@@ -74894,7 +75049,8 @@
         "image": "https://i.discogs.com/IndnwWOSRmIqiXFbZsdxLa_AcffK2nozIjbnZvJbY2Q/rs:fit/g:sm/q:90/h:608/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcyNjk1/NC0xNDU4OTA5Nzcx/LTExMDQuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/51808-Bran-Van-3000-Featuring-Curtis-Mayfield-Astounded"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "gravecult-records",
@@ -76685,11 +76841,14 @@
     ],
     "anciens": [],
     "n": 0,
-    "pays": null,
+    "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Berlin",
+      "en": "Berlin"
+    },
+    "latitude": 52.5167,
+    "longitude": 13.3833,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -76777,7 +76936,8 @@
         "image": "https://i.discogs.com/c1KzY8-JvW9H4jR1fdQCPn3TYJMHGyVVffLsmt6tAdk/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDg4/NC0xMzE4MzY1MDM3/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/24417-Modern-Talking-Youre-My-Heart-Youre-My-Soul"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "hansa-international",
@@ -91017,9 +91177,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1977,
     "fondateurs": [
       "Clive Calder"
@@ -91115,7 +91278,8 @@
         "image": "https://i.discogs.com/Z51HAHyBzImo8v_-oM_iCsyhSHkvrOPz953-iI_dINc/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMjIy/NDQtMTU4MzU5MjAw/Ny0zODU5LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/30118-Britney-Spears-Blackout"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "jj-records",
@@ -93933,9 +94097,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 2011,
     "fondateurs": [],
     "site": "https://kemosaberecords.com/",
@@ -94027,7 +94194,8 @@
         "image": "https://i.discogs.com/oNSPlhMXotZor3cFx0VZO3pIsP_usyxAc1JlaowIfR8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3ODU0/NTUtMTQ1OTU4NDg2/My03NTUwLmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/321825-Keha-I-Am-The-Dance-Commander-I-Command-You-To-Dance-The-Remix-Album"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "kesha-records",
@@ -94342,9 +94510,12 @@
     "n": 1,
     "pays": "Finlande",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Helsinki",
+      "en": "Helsinki"
+    },
+    "latitude": 60.1708,
+    "longitude": 24.9375,
     "annee": 1990,
     "fondateurs": [],
     "site": null,
@@ -94409,7 +94580,8 @@
         "image": "https://i.discogs.com/_3aTr0htC6b6tMMEJ6sa2hAgiZWVLP09NQaKs4I9Rd0/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxOTE0/MDQtMTI2ODk0MTE2/MC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/348602-Siouxie-Traveling-Song-Rollin-On"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "kill-the-dj",
@@ -94857,7 +95029,14 @@
       "page": "https://commons.wikimedia.org/wiki/File:KingLogo.png"
     },
     "sorties": [],
-    "horsElectronique": true
+    "horsElectronique": true,
+    "ville": {
+      "fr": "Cincinnati",
+      "en": "Cincinnati"
+    },
+    "latitude": 39.1,
+    "longitude": -84.5125,
+    "villeSource": "wikidata"
   },
   {
     "slug": "king-street-sounds",
@@ -98056,9 +98235,12 @@
     "n": 1,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": 1990,
     "fondateurs": [],
     "site": "http://www.kscopemusic.com/",
@@ -98152,7 +98334,8 @@
         "image": "https://i.discogs.com/zy8GJnDyM5s66hS8tg9uW-9YovAav8rIRfaIgKtE1-8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4Mjk5/ODMtMTI0NjY1OTk1/MS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/144997-Stvn-Wlsn-Nsrgnts-Rmxs"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "kunye",
@@ -99141,9 +99324,12 @@
     "n": 1,
     "pays": "France",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8567,
+    "longitude": 2.3522,
     "annee": null,
     "fondateurs": [],
     "site": "http://www.labels.tm.fr",
@@ -99235,7 +99421,8 @@
         "image": "https://i.discogs.com/2ns0C2rUjySYWi2UIj8SJ6o9e3bQ82-iZidqjChuJ9k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU3OTIy/NC0xMjM2NzAzODU4/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/30197-R%C3%B6yksopp-What-Else-Is-There"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "labrat-audiochemicals",
@@ -101806,11 +101993,14 @@
     ],
     "anciens": [],
     "n": 0,
-    "pays": null,
+    "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Seattle",
+      "en": "Seattle"
+    },
+    "latitude": 47.605,
+    "longitude": -122.33,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -101898,7 +102088,8 @@
         "image": "https://i.discogs.com/h62YBCjYP1XdB1JjJCa2TJ4ICP_iDVIkwvCyKmcYj8o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMDc0/NjM2LTE2MzExOTI0/MjktNjc4MS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/2240635-Leslie-Winer-When-I-Hit-You-Youll-Feel-It"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "lightless-recordings",
@@ -104033,9 +104224,12 @@
     "n": 1,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": 1947,
     "fondateurs": [
       "Edward Lewis"
@@ -104104,7 +104298,8 @@
         "image": "https://i.discogs.com/ND0kXCH1nOrEUcC2i4y8wQ0-KdINN16joNzFSXmxDiE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzIz/NS0xNzIzMjgwNDI1/LTc4NzguanBlZw.jpeg",
         "url": "https://www.discogs.com/master/81534-Communards-With-Sarah-Jane-Morris-Dont-Leave-Me-This-Way-"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "london-sire-records",
@@ -104660,9 +104855,12 @@
     "n": 1,
     "pays": "Italie",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Milan",
+      "en": "Milan"
+    },
+    "latitude": 45.4669,
+    "longitude": 9.19,
     "annee": 1973,
     "fondateurs": [
       "Detto Mariano"
@@ -104679,7 +104877,8 @@
       "credit": null,
       "page": "https://www.discogs.com/label/120345-Love-5"
     },
-    "sorties": []
+    "sorties": [],
+    "villeSource": "wikidata"
   },
   {
     "slug": "love-on-the-rocks",
@@ -109205,9 +109404,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1989,
     "fondateurs": [
       "Gerard Cosloy"
@@ -109303,7 +109505,8 @@
         "image": "https://i.discogs.com/MxikhUM6w-WiEc6TNE1iLCmZaab9mxkAFPZ86yZtJ2o/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NTAw/MzEtMTI1NDk4OTk2/OC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/221853-Kurt-Vile-Childish-Prodigy"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "matra",
@@ -109758,9 +109961,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Beverly Hills",
+      "en": "Beverly Hills"
+    },
+    "latitude": 34.0731,
+    "longitude": -118.3994,
     "annee": 1992,
     "fondateurs": [],
     "site": null,
@@ -109848,7 +110054,8 @@
         "image": "https://i.discogs.com/WLT8Md0WU94jxMT-yKvMtvxtC6_c5PXXp8UFW9fFmnA/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzQ5/MjExLTE1NjA2MDEz/MjMtMTc0Mi5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1563046-Madonna-Madame-X"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "maw-records",
@@ -112157,11 +112364,14 @@
     ],
     "anciens": [],
     "n": 4,
-    "pays": null,
+    "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.8819,
+    "longitude": -87.6278,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -112249,7 +112459,8 @@
         "image": "https://i.discogs.com/qfs9oXEvVFZYucklX-MUy2KwZOpbQqdVtFBqw6F98co/rs:fit/g:sm/q:90/h:535/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1Mjkx/Ny0xMTYxMzc2OTc5/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/97346-Swing-Out-Sister-Its-Better-To-Travel"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "merkaba-music",
@@ -115432,9 +115643,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1999,
     "fondateurs": [],
     "site": "http://www.mnrk.com/",
@@ -115528,7 +115742,8 @@
         "image": "https://i.discogs.com/72xRk0hvnGtIgqYWx-43MWiFscOsQMi0VlSSg-wwGjc/rs:fit/g:sm/q:90/h:540/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjY3/NzE5LTE2NTU5ODM4/NTctNTY5Mi5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/2678969-Cold-Years-Goodbye-To-Misery"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "mo-wax",
@@ -117829,9 +118044,12 @@
     "n": 3,
     "pays": "Norvège",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Oslo",
+      "en": "Oslo"
+    },
+    "latitude": 59.9133,
+    "longitude": 10.7389,
     "annee": 1994,
     "fondateurs": [
       "Sigurd Wongraven",
@@ -117928,7 +118146,8 @@
         "image": "https://i.discogs.com/NOzPLU1aUaGYn4txZAM79nzoWrqFz2zX4GNzPIqgLSk/rs:fit/g:sm/q:90/h:394/w:401/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYzMDg1/NS0xNDU0NzA3NzE4/LTYxNzguanBlZw.jpeg",
         "url": "https://www.discogs.com/master/14418-Various-Crusade-From-The-North"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "moonshine",
@@ -118950,9 +119169,12 @@
     "n": 0,
     "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Berlin",
+      "en": "Berlin"
+    },
+    "latitude": 52.5167,
+    "longitude": 13.3833,
     "annee": 2005,
     "fondateurs": [],
     "site": "http://www.motormusic.de/",
@@ -119019,7 +119241,8 @@
         "image": "https://i.discogs.com/0PlJa_dsgYFyGJSNmwsg4RJwREqKGMzR1Igh5emzMlg/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMzg1/NS0xMjAxMzkzMDY0/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/37956-Jam-Spoons-Hands-On-Yello-You-Gotta-Say-Yes-To-Another-Excess-Great-Mission"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "motown",
@@ -119031,9 +119254,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 1959,
     "fondateurs": [
       "Berry Gordy"
@@ -119129,7 +119355,8 @@
         "image": "https://i.discogs.com/bY6X6zDPc2GS72HVNbvp-0Q3k9Icb5bow3tKEUlIc3g/rs:fit/g:sm/q:90/h:586/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYwMzY3/NS0xNTQ3NDQxNTAz/LTQ5NDUuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/118964-Dazz-Band-Keep-It-Live"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "motraxx",
@@ -122739,9 +122966,12 @@
     "n": 0,
     "pays": "Autriche",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Eisenerz",
+      "en": "Eisenerz"
+    },
+    "latitude": 47.55,
+    "longitude": 14.8833,
     "annee": 1992,
     "fondateurs": [],
     "site": "https://napalmrecords.com/",
@@ -122835,7 +123065,8 @@
         "image": "https://i.discogs.com/Xrl3cwexIRFAebrCUaC_NdUiMu7brEouii-nYmoxeDE/rs:fit/g:sm/q:90/h:532/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkwODIy/My0xNTc1MjI5OTY3/LTU3NjIuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/62878-L%C3%82me-Immortelle-Lieder-Die-Wie-Wunden-Bluten"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "narada",
@@ -122847,9 +123078,12 @@
     "n": 0,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 1983,
     "fondateurs": [],
     "site": null,
@@ -122941,7 +123175,8 @@
         "image": "https://i.discogs.com/BWQtfl_sPTSHrzuTMAhRVSEQ1HGQQrHij8OmzZRfv6M/rs:fit/g:sm/q:90/h:604/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkwNDA4/Mi0xNTM0MjQ2MjQ3/LTkyNzUuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/1377301-David-Arkenstone-Quest-Of-The-Dream-Warrior"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "national-groove-movement",
@@ -132807,10 +133042,13 @@
     ],
     "anciens": [],
     "n": 3,
-    "pays": null,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "pays": "Allemagne",
+    "ville": {
+      "fr": "Berlin",
+      "en": "Berlin"
+    },
+    "latitude": 52.5167,
+    "longitude": 13.3833,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -132825,7 +133063,8 @@
       "credit": null,
       "page": "https://www.discogs.com/label/578884-Out-Of-Line-Music"
     },
-    "sorties": []
+    "sorties": [],
+    "villeSource": "wikidata"
   },
   {
     "slug": "out-of-season",
@@ -134819,9 +135058,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 2008,
     "fondateurs": [],
     "site": "https://www.beyonce.com",
@@ -134879,7 +135121,8 @@
         "image": "https://i.discogs.com/N9QGuk928OcnvMAgIUzLgX73xzAL2zYuo5IbVm2FyrY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3ODY1/NDIyLTE2OTEwODI5/NzgtMjEwMC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3190554-Beyonc%C3%A9-Travis-Scott-Delresto-Echoes"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "parlophone",
@@ -135992,11 +136235,14 @@
     ],
     "anciens": [],
     "n": 1,
-    "pays": null,
+    "pays": "Mexique",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Mexico",
+      "en": "Mexico City"
+    },
+    "latitude": 19.3538,
+    "longitude": -99.1359,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -136011,7 +136257,8 @@
       "credit": null,
       "page": "https://www.discogs.com/label/29927-Peerless"
     },
-    "sorties": []
+    "sorties": [],
+    "villeSource": "wikidata"
   },
   {
     "slug": "pelagic-records",
@@ -136023,9 +136270,12 @@
     "n": 2,
     "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Berlin",
+      "en": "Berlin"
+    },
+    "latitude": 52.5167,
+    "longitude": 13.3833,
     "annee": 2009,
     "fondateurs": [],
     "site": "https://pelagic-records.com/",
@@ -136117,7 +136367,8 @@
         "image": "https://i.discogs.com/MuSGUG4XNRUAJMAmX_MpbSZYucYAlimTIJeLQ0EFG4U/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5ODI0/MjE0LTE2Mjg2OTIx/MDItMTk5MS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1897149-Crown-The-End-Of-All-Things"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "pelican-fly",
@@ -137590,9 +137841,12 @@
     "n": 7,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Philadelphie",
+      "en": "Philadelphia"
+    },
+    "latitude": 39.9528,
+    "longitude": -75.1636,
     "annee": 1971,
     "fondateurs": [
       "Gamble et Huff"
@@ -137688,7 +137942,8 @@
         "image": "https://i.discogs.com/0AEcKmuxpHNCGI3eMmlmyTfW2EXYrtp8ggqZ02HRYW0/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0NTg1/Ni0xNDQzOTM5NjQ0/LTQyNjEuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/243681-The-OJays-Love-Fever"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "philips",
@@ -137700,9 +137955,12 @@
     "n": 3,
     "pays": "Italie",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Milan",
+      "en": "Milan"
+    },
+    "latitude": 45.4669,
+    "longitude": 9.19,
     "annee": 1963,
     "fondateurs": [],
     "site": null,
@@ -137790,7 +138048,8 @@
         "image": "https://i.discogs.com/YclvrGaILoXm15lP4jl31PJ6ey0TW3ZaDRHLPxXp7lw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2Mjk2/MS0xNDM4MjAxNjE5/LTc3NTYuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/9880-Cluster-Cluster"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "philly-blunt-records",
@@ -140915,11 +141174,14 @@
     ],
     "anciens": [],
     "n": 1,
-    "pays": null,
+    "pays": "Pays-Bas",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Amsterdam",
+      "en": "Amsterdam"
+    },
+    "latitude": 52.3667,
+    "longitude": 4.8833,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -140944,7 +141206,8 @@
         "image": "https://i.discogs.com/OAdicAFPjNoI-t8ozF-Z4HQHR8kbplU2gQIUREyFTec/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNzgz/OC0xNzU5MjU5Mjkx/LTc3NTguanBlZw.jpeg",
         "url": "https://www.discogs.com/master/51240-Rammstein-Sehnsucht"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "polyptych",
@@ -143767,9 +144030,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1981,
     "fondateurs": [],
     "site": "http://www.profile-records.com",
@@ -143861,7 +144127,8 @@
         "image": "https://i.discogs.com/qw86mgIZlrNqfti_mZc1GHAEF-OtlrTC8HpdHAKbAI0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1Nzk1/LTEyNzk2Mzc1NDQu/anBlZw.jpeg",
         "url": "https://www.discogs.com/master/140996-Various-Street-Sounds-Electro-4"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "profound-records",
@@ -147592,9 +147859,12 @@
     "anciens": [],
     "n": 0,
     "pays": "Pays-Bas",
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Haarlem",
+      "en": "Haarlem"
+    },
+    "latitude": 52.3814,
+    "longitude": 4.6356,
     "annee": 2018,
     "fondateurs": [
       "Willem van Hanegem Jr.",
@@ -147685,7 +147955,8 @@
         "image": "https://i.discogs.com/SNCxwJLUlIGtEqSHItOrO1A1HI7pomMXjEkHvnuwWZM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwMzEw/MDk3LTE3MTIzMjM4/NDAtMTI4MS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3960845-WW-x-ItaloBrothers-x-Captain-Curtis-Jump-Jump-Jump"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "rave-generation",
@@ -148404,9 +148675,12 @@
     "n": 2,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Wiltshire",
+      "en": "Wiltshire"
+    },
+    "latitude": 51.3,
+    "longitude": -1.9,
     "annee": 1989,
     "fondateurs": [
       "Peter Gabriel"
@@ -148502,7 +148776,8 @@
         "image": "https://i.discogs.com/ig_Btn4_8eK-0SfauaV7gz2DWzZabu3Ji0lnb6KMFiA/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQwNzEy/MTQtMTU4MDgzODQ3/MS0zODc1LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/62193-Peter-Gabriel-Steam"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "rebirth",
@@ -148952,9 +149227,12 @@
     "n": 1,
     "pays": "Islande",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Reykjavik",
+      "en": "Reykjavík"
+    },
+    "latitude": 64.1475,
+    "longitude": -21.935,
     "annee": 2007,
     "fondateurs": [],
     "site": null,
@@ -148973,7 +149251,8 @@
       "credit": null,
       "page": "https://www.discogs.com/label/279955-Record-Records-5"
     },
-    "sorties": []
+    "sorties": [],
+    "villeSource": "wikidata"
   },
   {
     "slug": "record-shack-records",
@@ -149782,9 +150061,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Philadelphie",
+      "en": "Philadelphia"
+    },
+    "latitude": 39.9528,
+    "longitude": -75.1636,
     "annee": 1990,
     "fondateurs": [],
     "site": "http://www.relapse.com",
@@ -149878,7 +150160,8 @@
         "image": "https://i.discogs.com/ECxnrJff8MVvQASRpxjMZCGGkvZa__n-58N6IyC8K0E/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4ODk5/MC0xMjYzNTc1Mjc1/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/50531-Zombi-Surface-To-Air"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "relentless",
@@ -150884,9 +151167,12 @@
     "n": 6,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1995,
     "fondateurs": [
       "Monte Lipman",
@@ -150983,7 +151269,8 @@
         "image": "https://i.discogs.com/RHnjjaO97GV4JqEdLVSLdBj6i5LetVLyZCrsg-Odi00/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0MTQ3/NzEtMTY0NzI4NjE4/Ny02NDc4LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/1096251-The-Weeknd-Starboy"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "republica-label",
@@ -152767,9 +153054,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1980,
     "fondateurs": [],
     "site": "https://www.roadrunnerrecords.com",
@@ -152863,7 +153153,8 @@
         "image": "https://i.discogs.com/bUQnwneo6auY394dXohCV3TsKycnGaw1u4jRZVfU-ks/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwNTIz/MC0xMTg0NDkyNDU3/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/26650-Front-Line-Assembly-Millennium"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "roam-recordings",
@@ -154067,9 +154358,12 @@
     "n": 2,
     "pays": "Royaume-Uni",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Londres",
+      "en": "London"
+    },
+    "latitude": 51.5072,
+    "longitude": -0.1275,
     "annee": 1978,
     "fondateurs": [
       "Geoff Travis"
@@ -154165,7 +154459,8 @@
         "image": "https://i.discogs.com/FA3HzDO44812eqhMUkuM_FgVe_sS0_s5ypr28b1pw5s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3NzI0/LTE2Mjk0Mjc2OTEt/NzEzMy5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/17743-Depeche-Mode-New-Life"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "roughstate",
@@ -155734,9 +156029,12 @@
     "n": 3,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Brooklyn",
+      "en": "Brooklyn"
+    },
+    "latitude": 40.6508,
+    "longitude": -73.9497,
     "annee": 2007,
     "fondateurs": [],
     "site": "https://www.sacredbonesrecords.com/",
@@ -155830,7 +156128,8 @@
         "image": "https://i.discogs.com/frkbdFWjxgAtxonjfMUjzmvejmG_q8PtLpTMfYxoif8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNjM1/NzYzLTE3MjUzMzg3/ODUtOTIyNy5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3588791-Molchat-Doma-Belaya-Polosa"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "sacred-technology",
@@ -161734,9 +162033,12 @@
     "n": 4,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1966,
     "fondateurs": [
       "Richard Gottehrer",
@@ -161833,7 +162135,8 @@
         "image": "https://i.discogs.com/jedu8fd1K-e15nXf88yF8T3RDsyU-ro7cRlZqj5751E/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzMTMz/OC0xNDE4ODg2NTEz/LTI4NTguanBlZw.jpeg",
         "url": "https://www.discogs.com/master/34414-Madonna-Erotica"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "size-records",
@@ -163114,9 +163417,12 @@
     "anciens": [],
     "n": 2,
     "pays": "Belgique",
-    "ville": null,
-    "latitude": 50.85947,
-    "longitude": 4.35547,
+    "ville": {
+      "fr": "Willebroeck",
+      "en": "Willebroek"
+    },
+    "latitude": 51.0597,
+    "longitude": 4.3581,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -163204,7 +163510,8 @@
         "image": "https://i.discogs.com/sX661ELs__wrCCPrX6vMm1w8dZtsOVRQZulPn6em2Gs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3OTI1/MzA3LTE2MTYyMzE5/MzgtMzIxNi5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/2034340-Dimitri-Vegas-Like-Mike-x-Scooter-We-Love-Hardcore"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "smej-associated-records",
@@ -163764,11 +164071,14 @@
     ],
     "anciens": [],
     "n": 1,
-    "pays": null,
+    "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Atlanta",
+      "en": "Atlanta"
+    },
+    "latitude": 33.7544,
+    "longitude": -84.3897,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -163856,7 +164166,8 @@
         "image": "https://i.discogs.com/IUDEgCnqw8Kgro7ArZXH-kNConccYjVrP-BEwIdwKMU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzMjU0/MDAtMTMyNTg1MTg3/Ni5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/4269834-Jagged-Edge-Promise"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "soame-records",
@@ -165513,9 +165824,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 2009,
     "fondateurs": [],
     "site": "https://www.sonymusic.com/",
@@ -165600,7 +165914,8 @@
         "image": "https://i.discogs.com/mCAfsxt6sefEAqFEQJ9i6R7sKY5PTmFA1E8wiaqT9Wc/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MTY1/Ni0xNDcwMzAwMzkx/LTg0OTkuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/49879-David-Bowie-Heathen"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "sony-music-entertainment-germany-gmbh",
@@ -167576,11 +167891,14 @@
     ],
     "anciens": [],
     "n": 5,
-    "pays": null,
+    "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -167668,7 +167986,8 @@
         "image": "https://i.discogs.com/y7jwrb1bFJO2ROllb-GfGRPLyH8nFULa0MgTsglfyNY/rs:fit/g:sm/q:90/h:607/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODMw/NTItMTI0ODU4ODI1/NC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/2348-Sunn-O-D%C3%B8mkirke-Live-In-Bergen-Cathedral-031807"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "southpoint",
@@ -171695,9 +172014,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 1996,
     "fondateurs": [
       "Peanut Butter Wolf"
@@ -171793,7 +172115,8 @@
         "image": "https://i.discogs.com/BxAams5IB0dxcbrsFI60fEHokDt6VHPqWxN9Jdfm5LI/rs:fit/g:sm/q:90/h:455/w:455/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzOTQy/My0xMjI3OTczMzIy/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/553208-The-Turntablist-Superduckbreaks-The-Saga-Begins"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "storm-records-scotland",
@@ -173187,9 +173510,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Seattle",
+      "en": "Seattle"
+    },
+    "latitude": 47.605,
+    "longitude": -122.33,
     "annee": 1986,
     "fondateurs": [
       "Bruce Pavitt"
@@ -173285,7 +173611,8 @@
         "image": "https://i.discogs.com/PKK2KdW0vO3CI-Xkd9B1kTlsJen7UeJTzinzHLajvyI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxMzUz/NTY2LTE2Mzk1MjI0/OTQtNDc5OS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1621680-Clipping-There-Existed-An-Addiction-To-Blood"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "sub-rosa",
@@ -175260,9 +175587,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Nashville",
+      "en": "Nashville"
+    },
+    "latitude": 36.1622,
+    "longitude": -86.7744,
     "annee": 1978,
     "fondateurs": [
       "David Freeman"
@@ -175358,7 +175688,8 @@
         "image": "https://i.discogs.com/P2hn8LnVjljP3bcwKUM6AccqePBEiOz0uO2vcQToToY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMTYx/NDE2LTE1NDkxMjI1/NzMtNDkwNS5qcGVn.jpeg",
         "url": "https://www.discogs.com/release/13161416-Kathy-Mattea-Calling-Me-Home"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "sultra-records",
@@ -178248,9 +178579,12 @@
     "n": 1,
     "pays": "Italie",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Milan",
+      "en": "Milan"
+    },
+    "latitude": 45.4669,
+    "longitude": 9.19,
     "annee": 1980,
     "fondateurs": [],
     "site": null,
@@ -178338,7 +178672,8 @@
         "image": "https://i.discogs.com/T45tF03vISLPQvNkoLXJ7wE3xnRPZs2zAy7muLGBUEA/rs:fit/g:sm/q:90/h:448/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzQ2/NjEtMTU1NjMzODQ4/NC01MDE4LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/396595-Natasha-Wind"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "target-records",
@@ -180351,9 +180686,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0522,
+    "longitude": -118.2437,
     "annee": 2016,
     "fondateurs": [
       "Elliot Grainge"
@@ -180449,7 +180787,8 @@
         "image": "https://i.discogs.com/l6uKpLxQMDMropdnscnrLS5Ao6qNv58q9PtSOUNVr08/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5NjAz/NDQwLTE3MDYzNzY5/MDktNzIyNi5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3662475-Ice-Spice-Think-U-The-Shit-Fart"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "terminal-m",
@@ -182686,9 +183025,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.8819,
+    "longitude": -87.6278,
     "annee": 1992,
     "fondateurs": [],
     "site": "https://thrilljockey.com",
@@ -182782,7 +183124,8 @@
         "image": "https://i.discogs.com/hGcGlkmMDhAkr1c8EkTVOeczjEmOdg8aC7Ah74Do-Js/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5OTQ4/NjAtMTQ1MzEyNjIy/Ny04MjYyLmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/944177-Tortoise-The-Catastrophist"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "thrive-music",
@@ -185167,9 +185510,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Carson",
+      "en": "Carson"
+    },
+    "latitude": 33.8397,
+    "longitude": -118.2597,
     "annee": 2004,
     "fondateurs": [
       "Anthony Tiffith"
@@ -185265,7 +185611,8 @@
         "image": "https://i.discogs.com/LUE0JbSXcPAt-eLZ-qJUN2QuQjSLAN9uQaLT2TR-DDE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNTUy/Mzc1LTE3NjgyODAw/NDItNzU0OS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1313316-Various-Black-Panther-The-Album-Music-From-And-Inspired-By"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "toptrax-recordings",
@@ -185661,9 +186008,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Beverly Hills",
+      "en": "Beverly Hills"
+    },
+    "latitude": 34.0731,
+    "longitude": -118.3994,
     "annee": 1977,
     "fondateurs": [
       "Lonnie Simmons"
@@ -185757,7 +186107,8 @@
         "image": "https://i.discogs.com/hwn2QgZ1Sy-vu-lB40l0BXPWDrrOT7RgK9OkUtrqc8I/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1NzEy/MC0xMjA2MzQ1NjUy/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/184652-Yarbrough-Peoples-I-Wouldnt-Lie"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "touch",
@@ -187528,9 +187879,12 @@
     "n": 0,
     "pays": "Jamaïque",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Kingston",
+      "en": "Kingston"
+    },
+    "latitude": 17.9714,
+    "longitude": -76.7931,
     "annee": 1959,
     "fondateurs": [
       "Duke Reid"
@@ -187624,7 +187978,8 @@
         "image": "https://i.discogs.com/u-fLddgmbykEPugkBBgvzR2C2pQPfr2BCiuOZDgI2IU/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5NDA2/NDAtMTQwNjkwMzUz/NS05OTQ5LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/605073-Various-The-Birth-Of-Ska"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "trebol",
@@ -190012,9 +190367,12 @@
     "n": 1,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1984,
     "fondateurs": [
       "Steve Gottlieb"
@@ -190110,7 +190468,8 @@
         "image": "https://i.discogs.com/kXmjScUkGTlaiIxq06E8oyz7w1xF5BMmoM6DvLamt8k/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMjU3/MjYtMTIwMjE4NDkw/OC5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3440-Nine-Inch-Nails-Sin"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "twisted-america-records",
@@ -190851,10 +191210,13 @@
     ],
     "anciens": [],
     "n": 2,
-    "pays": null,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "pays": "États-Unis",
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -190879,7 +191241,8 @@
         "image": "https://i.discogs.com/OB0jUjlr234bEykZ_ScoIKN8NyFCqRwIF-OFSR1owD4/rs:fit/g:sm/q:90/h:572/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg1MTMy/MjQtMTQ2ODYxMjM3/MC04NDY0LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/1000246-Kygo-Cloud-Nine"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "ultra-records",
@@ -192206,9 +192569,12 @@
     "n": 6,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "New York",
+      "en": "New York City"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.0061,
     "annee": 1957,
     "fondateurs": [
       "Max E. Youngstein"
@@ -192304,7 +192670,8 @@
         "image": "https://i.discogs.com/bKQ09qF457F3VfnXqFXk2-ohubX25jRjdfx8ax90alM/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NDQz/MC0xMzc0MTM0NjUz/LTc1NjQuanBlZw.jpeg",
         "url": "https://www.discogs.com/master/73723-JJ-Burnel-Euroman-Cometh"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "united-dance-recordings",
@@ -192575,9 +192942,12 @@
     "n": 1,
     "pays": "France",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8567,
+    "longitude": 2.3522,
     "annee": 1997,
     "fondateurs": [],
     "site": "http://www.universalmusic.fr",
@@ -192670,7 +193040,8 @@
         "image": "https://i.discogs.com/POd5Ee5fciTI5yNZQgUDvSNF1QTlLlHua_KGYMS1H60/rs:fit/g:sm/q:90/h:542/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNjA4/NjEyLTE2NDkzNDA5/NTctNjg3MS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1319646-Carpenter-Brut-Leather-Teeth"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "universal-music-group",
@@ -192685,9 +193056,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Broadway",
+      "en": "Broadway"
+    },
+    "latitude": 40.7701,
+    "longitude": -73.9821,
     "annee": 1934,
     "fondateurs": [
       "Music Corporation of America"
@@ -192747,7 +193121,8 @@
         "image": "https://i.discogs.com/n5H51JOVmpXgk-PYJgIYTU5qwP6M16AHXo_4ru1QfkU/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5MzAw/MjktMTY1NjYxNjE4/Ny0yNDY5LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/599191-Chvrches-The-Bones-Of-What-You-Believe"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "universal-music-tv",
@@ -198508,9 +198883,12 @@
     "n": 2,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Paramount Plaza",
+      "en": "Paramount Plaza"
+    },
+    "latitude": 40.7619,
+    "longitude": -73.9844,
     "annee": 1958,
     "fondateurs": [
       "Warner Bros."
@@ -198606,7 +198984,8 @@
         "image": "https://i.discogs.com/sptQIvBvBE601RoQwu5bC-pC3F2b6vtnJXBGqTtsSpk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MDg5/NDQ5LTE1ODUyNTEy/OTctMTI4MS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1602030-Melanie-Martinez-K-12"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "warner-music-denmark",
@@ -198618,9 +198997,12 @@
     "n": 1,
     "pays": "Danemark",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Valby",
+      "en": "Valby"
+    },
+    "latitude": 55.6614,
+    "longitude": 12.5167,
     "annee": null,
     "fondateurs": [],
     "site": "https://www.warnermusic.dk",
@@ -198683,7 +199065,8 @@
         "image": "https://i.discogs.com/EVjniHzPjdctjVGjcxNk0jlHro6QG-OvTCzSVOG88Co/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODE4/NjM2LTE2NjY2NDk4/MjQtOTA0Mi5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/3066686-Hugorm-Tro-Hug-K%C3%A6rlighed"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "warner-records",
@@ -201533,9 +201916,12 @@
     "n": 0,
     "pays": "États-Unis",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Palo Alto",
+      "en": "Palo Alto"
+    },
+    "latitude": 37.4444,
+    "longitude": -122.16,
     "annee": 1982,
     "fondateurs": [
       "Will Ackerman"
@@ -201631,7 +202017,8 @@
         "image": "https://i.discogs.com/MpUANE0Dxg5BhEhJ4nYNBrVCM-7mD7e8zgfK_HT0oLw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc2Mjg1/OS0xMjg2OTY3NDQ5/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/28639-Various-Windham-Hill-Records-Sampler-81"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "wisdom-teeth",
@@ -202744,9 +203131,12 @@
     "n": 3,
     "pays": "Canada",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Toronto",
+      "en": "Toronto"
+    },
+    "latitude": 43.6703,
+    "longitude": -79.3867,
     "annee": 2011,
     "fondateurs": [
       "Wassim Slaiby",
@@ -202844,7 +203234,8 @@
         "image": "https://i.discogs.com/3cIeFBnlmnbYfhk5UlB6W0uu_3Se1TfOjAMSNJnMUU8/rs:fit/g:sm/q:90/h:608/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTQ0/NDc3LTE2Nzk0MTc0/MTMtNzEyMS5qcGVn.jpeg",
         "url": "https://www.discogs.com/master/1644565-The-Weeknd-Blinding-Lights"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "xood-records",
@@ -204864,11 +205255,14 @@
     ],
     "anciens": [],
     "n": 1,
-    "pays": null,
+    "pays": "Allemagne",
     "horsElectronique": true,
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Hambourg",
+      "en": "Hamburg"
+    },
+    "latitude": 53.55,
+    "longitude": 10,
     "annee": null,
     "fondateurs": [],
     "site": null,
@@ -204956,7 +205350,8 @@
         "image": "https://i.discogs.com/ALvaZpsBvcKOd_33vRmPudOrUFTwDQ2brC1W0xpzZ-Q/rs:fit/g:sm/q:90/h:600/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk5NjE5/LTEzMDI2MzkyOTku/anBlZw.jpeg",
         "url": "https://www.discogs.com/master/25604-Einst%C3%BCrzende-Neubauten-Kalte-Sterne"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "zoemagik-records",
@@ -205215,9 +205610,12 @@
     "anciens": [],
     "n": 0,
     "pays": "Allemagne",
-    "ville": null,
-    "latitude": null,
-    "longitude": null,
+    "ville": {
+      "fr": "Cologne",
+      "en": "Cologne"
+    },
+    "latitude": 50.9422,
+    "longitude": 6.9578,
     "annee": 2005,
     "fondateurs": [
       "DJ Manian"
@@ -205311,7 +205709,8 @@
         "image": "https://i.discogs.com/CmiNZw2glhgheeOeqhOeHEJq4NJVntRPX2MLnS0PdHo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MTI3/OC0xMTQ0NDk0NTk4/LmpwZWc.jpeg",
         "url": "https://www.discogs.com/master/24114-Cascada-A-Neverending-Dream"
       }
-    ]
+    ],
+    "villeSource": "wikidata"
   },
   {
     "slug": "zoth-ommog",

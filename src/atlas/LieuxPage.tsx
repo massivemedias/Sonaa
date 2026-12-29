@@ -60,6 +60,8 @@ type FiltreType = 'tout' | 'club' | 'festival' | 'salle' | 'location';
 const TYPES_DU_LIEN = ['club', 'festival', 'salle', 'location'] as const;
 //ms comment : Part of the world shown on the map
 type ZoneCarte = 'atlantique' | 'amerique' | 'europe' | 'monde';
+//ms comment : Sort order for club rankings
+type TriClubs = 'selection' | 'soirees' | 'capacite';
 
 //ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
@@ -71,6 +73,8 @@ const LIEUX: readonly LieuOuFestival[] = [
   ...LIEUX_ET_FESTIVALS.filter((l) => !IDS_DEPLACES_VERS_ESPACES.has(l.id)),
   ...ESPACES_A_LOUER,
 ];
+//ms comment : Editorial index preserving the curated order of LIEUX
+const ORDRE_EDITORIAL = new Map<string, number>(LIEUX.map((l, i) => [l.id, i]));
 
 /* Une salle de spectacle : estSalle, mais pas un espace a louer. */
 //ms comment : Whether a place is a concert hall
@@ -349,6 +353,10 @@ export function LieuxPage() {
   const [moisActif, setMoisActif] = useState<string>('');
   //ms comment : True when showing only places with upcoming nights (or 2027 dates for festivals)
   const [avecSoirees, setAvecSoirees] = useState<boolean>(false);
+  //ms comment : Sort order of clubs within each city
+  const [triClubs, setTriClubs] = useState<TriClubs>('selection');
+  //ms comment : True when unverified raw public map venues are mixed into the Atlas
+  const [inclureDecouverts, setInclureDecouverts] = useState<boolean>(false);
   /* UNE FICHE OUVERTE PAR SON ADRESSE (19 decembre 2026) : /festivals/<id>/
      et /clubs/<ville>/<id>/ arrivent ici avec ?festival= ou ?lieu=, et la
      page s'ouvre sur ce lieu, centree dessus, comme la page pre-rendue. */
@@ -377,8 +385,11 @@ export function LieuxPage() {
       vivant = false;
     };
   }, []);
-  //ms comment : Every place together
-  const tousLieux = useMemo(() => [...LIEUX, ...decouverts], [decouverts]);
+  //ms comment : Every place together (curated only by default, raw map finds on demand)
+  const tousLieux = useMemo(
+    () => (inclureDecouverts ? [...LIEUX, ...decouverts] : LIEUX),
+    [inclureDecouverts, decouverts]
+  );
   //ms comment : Part of the map that is seen
   const [cadreVisible, setCadreVisible] = useState<{
     ouest: number;
@@ -522,10 +533,10 @@ export function LieuxPage() {
     document.title = `${t.clubsEtFestivalsTitre} · SONAA`;
   }, []);
 
-  //ms comment : Number of clubs
+  //ms comment : Number of curated clubs
   const totalClubs = useMemo(
-    () => tousLieux.filter((x) => x.type === 'club' && !x.estSalle).length,
-    [tousLieux]
+    () => LIEUX.filter((x) => x.type === 'club' && !x.estSalle).length,
+    []
   );
   //ms comment : Number of concert halls
   const totalSalles = useMemo(
@@ -661,17 +672,32 @@ export function LieuxPage() {
     [lieuxDansPorteeGeo, filtreType]
   );
 
-  //ms comment : Clubs grouped by city
+  //ms comment : Clubs grouped by city, ordered according to triClubs
   const clubsParVille = useMemo(() => {
     const clubsDedies = lieuxFiltres.filter((l) => l.type === 'club' && !l.estSalle);
+    const comparer = (a: LieuOuFestival, b: LieuOuFestival): number => {
+      const rangA = ORDRE_EDITORIAL.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+      const rangB = ORDRE_EDITORIAL.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+      if (triClubs === 'capacite') {
+        return b.capacite - a.capacite || rangA - rangB;
+      }
+      if (triClubs === 'soirees') {
+        const deLaVilleA = a.villeSlug ? soireesParVille[a.villeSlug] : undefined;
+        const deLaVilleB = b.villeSlug ? soireesParVille[b.villeSlug] : undefined;
+        const nA = deLaVilleA ? soireesPourLieu(a, deLaVilleA).length : 0;
+        const nB = deLaVilleB ? soireesPourLieu(b, deLaVilleB).length : 0;
+        return nB - nA || rangA - rangB;
+      }
+      return rangA - rangB;
+    };
     return VILLES_CLUBS.map((ville) => ({
       ville,
       pays: paysMap.get(ville.paysCode),
       clubs: clubsDedies
         .filter((c) => c.villeSlug === ville.slug)
-        .sort((a, b) => b.capacite - a.capacite),
+        .sort(comparer),
     })).filter((g) => g.clubs.length > 0);
-  }, [lieuxFiltres, paysMap]);
+  }, [lieuxFiltres, paysMap, triClubs, soireesParVille]);
 
   //ms comment : Concert halls grouped by city
   const sallesParVille = useMemo(() => {
@@ -1007,6 +1033,8 @@ export function LieuxPage() {
     setStyleActif('');
     setMoisActif('');
     setAvecSoirees(false);
+    setTriClubs('selection');
+    setInclureDecouverts(false);
     setCadreVisible(null);
     setRequete('');
     setSelection(null);
@@ -1139,7 +1167,81 @@ export function LieuxPage() {
         <div className="lx-plan">
         {/* BARRE DE RECHERCHE & FILTRES UNIFIEE (pleine largeur au-dessus de la liste et de la carte) */}
         <section className="lx-filtres" aria-label={t.clubsEtFestivalsTitre}>
-          <div className="lx-selecteurs">
+          <div className="lx-barre-categories">
+            <div className="lx-modes" role="group" aria-label={t.clubsEtFestivalsTitre}>
+              <button
+                type="button"
+                className="lx-mode"
+                aria-pressed={filtreType === 'tout'}
+                onClick={() => setFiltreType('tout')}
+              >
+                {t.clubsTout}
+                <span className="lx-mode-n">{lieuxDansPorteeGeo.length}</span>
+              </button>
+              <button
+                type="button"
+                className="lx-mode lx-mode-club"
+                aria-pressed={filtreType === 'club'}
+                onClick={() => setFiltreType('club')}
+              >
+                {t.clubsSeulement(compteClubs)}
+              </button>
+              <button
+                type="button"
+                className="lx-mode lx-mode-festival"
+                aria-pressed={filtreType === 'festival'}
+                onClick={voirLesFestivals}
+              >
+                {t.festivalsSeulement(compteFestivals)}
+              </button>
+              <button
+                type="button"
+                className="lx-mode lx-mode-salle"
+                aria-pressed={filtreType === 'salle'}
+                onClick={() => setFiltreType('salle')}
+              >
+                {t.sallesSeulement(compteSalles)}
+              </button>
+              <button
+                type="button"
+                className="lx-mode lx-mode-espace"
+                aria-pressed={filtreType === 'location'}
+                onClick={() => setFiltreType('location')}
+              >
+                {t.espacesSeulement(compteEspaces)}
+              </button>
+            </div>
+
+            <div className="lx-resume-filtres">
+              <span className="lx-resume-compte">
+                {t.atlasResultats(lieuxFiltres.length)}
+                {villeActive && villeMap.get(villeActive)
+                  ? ` · ${villeMap.get(villeActive)!.nom[langue]}`
+                  : paysActif && paysMap.get(paysActif)
+                    ? ` · ${paysMap.get(paysActif)!.nom[langue]}`
+                    : ''}
+              </span>
+              {decouverts.length > 0 && (
+                <button
+                  type="button"
+                  className="lx-toggle-decouverts"
+                  aria-pressed={inclureDecouverts}
+                  onClick={() => setInclureDecouverts((v) => !v)}
+                >
+                  {inclureDecouverts
+                    ? t.atlasAutresLieuxMasquer(decouverts.length)
+                    : t.atlasAutresLieuxAfficher(decouverts.length)}
+                </button>
+              )}
+              {(filtreType !== 'tout' || paysActif || villeActive || styleActif || moisActif || avecSoirees || triClubs !== 'selection' || inclureDecouverts || requete || cadreVisible) && (
+                <button type="button" className="lx-reset" onClick={reinitialiser}>
+                  {t.atlasReinitialiser}
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className={`lx-selecteurs${filtreType === 'festival' ? ' est-festival' : ''}`}>
             <div className="lx-recherche-boite">
               <svg className="lx-recherche-icone" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
@@ -1157,7 +1259,7 @@ export function LieuxPage() {
                 <button
                   type="button"
                   className="lx-recherche-effacer"
-                  aria-label={langue === 'fr' ? 'Effacer la recherche' : 'Clear search'}
+                  aria-label={t.atlasEffacerRecherche}
                   onClick={() => setRequete('')}
                 >
                   ×
@@ -1185,10 +1287,10 @@ export function LieuxPage() {
               <select
                 className="lx-select"
                 value={moisActif}
-                aria-label={langue === 'fr' ? 'Tous les mois' : 'All months'}
+                aria-label={t.atlasTousMois}
                 onChange={(e) => setMoisActif(e.target.value)}
               >
-                <option value="">{langue === 'fr' ? 'Tous les mois' : 'All months'}</option>
+                <option value="">{t.atlasTousMois}</option>
                 {MOIS_FESTIVALS.map((m) => (
                   <option key={m.code} value={m.code}>
                     {m[langue]}
@@ -1214,16 +1316,29 @@ export function LieuxPage() {
             <select
               className="lx-select"
               value={styleActif}
-              aria-label={langue === 'fr' ? 'Tous les styles' : 'All styles'}
+              aria-label={t.atlasTousStyles}
               onChange={(e) => setStyleActif(e.target.value)}
             >
-              <option value="">{langue === 'fr' ? 'Tous les styles' : 'All styles'}</option>
+              <option value="">{t.atlasTousStyles}</option>
               {stylesDisponibles.map((s) => (
                 <option key={s} value={s}>
                   {s}
                 </option>
               ))}
             </select>
+
+            {filtreType !== 'festival' && (
+              <select
+                className="lx-select"
+                value={triClubs}
+                aria-label={t.atlasTriLabel}
+                onChange={(e) => setTriClubs(e.target.value as TriClubs)}
+              >
+                <option value="selection">{t.atlasTriSelection}</option>
+                <option value="soirees">{t.atlasTriSoirees}</option>
+                <option value="capacite">{t.atlasTriCapacite}</option>
+              </select>
+            )}
 
             <button
               type="button"
@@ -1235,82 +1350,33 @@ export function LieuxPage() {
                 if (suivant && villeActive && filtreType !== 'festival') chargerSoireesVille(villeActive);
               }}
             >
-              <span className="lx-bascule-point" aria-hidden="true" />
-              {filtreType === 'festival'
-                ? langue === 'fr'
-                  ? 'Dates 2027'
-                  : '2027 dates'
-                : langue === 'fr'
-                  ? 'Avec soirées'
-                  : 'Upcoming nights'}
+              {filtreType === 'festival' ? t.atlasDates2027 : t.atlasAvecSoirees}
             </button>
           </div>
 
-          <div className="lx-barre-categories">
-            <div className="lx-modes" role="group" aria-label={t.clubsEtFestivalsTitre}>
+          {filtreType !== 'festival' && (
+            <nav className="lx-villes-rapides" aria-label={t.clubsToutesLesVilles}>
               <button
                 type="button"
-                className="lx-mode"
-                aria-pressed={filtreType === 'tout'}
-                onClick={() => setFiltreType('tout')}
+                className="lx-ville-puce"
+                aria-pressed={!villeActive}
+                onClick={() => choisirVille('')}
               >
-                {t.clubsTout}
-                <span className="lx-mode-n">{lieuxDansPorteeGeo.length}</span>
+                {t.atlasToutesVillesCourt}
               </button>
-              <button
-                type="button"
-                className="lx-mode lx-mode-club"
-                aria-pressed={filtreType === 'club'}
-                onClick={() => setFiltreType('club')}
-              >
-                <span className="lx-puce lx-puce-club" aria-hidden="true" />
-                {t.clubsSeulement(compteClubs)}
-              </button>
-              <button
-                type="button"
-                className="lx-mode lx-mode-festival"
-                aria-pressed={filtreType === 'festival'}
-                onClick={voirLesFestivals}
-              >
-                <span className="lx-puce lx-puce-festival" aria-hidden="true" />
-                {t.festivalsSeulement(compteFestivals)}
-              </button>
-              <button
-                type="button"
-                className="lx-mode lx-mode-salle"
-                aria-pressed={filtreType === 'salle'}
-                onClick={() => setFiltreType('salle')}
-              >
-                <span className="lx-puce lx-puce-salle" aria-hidden="true" />
-                {t.sallesSeulement(compteSalles)}
-              </button>
-              <button
-                type="button"
-                className="lx-mode lx-mode-espace"
-                aria-pressed={filtreType === 'location'}
-                onClick={() => setFiltreType('location')}
-              >
-                <span className="lx-puce lx-puce-espace" aria-hidden="true" />
-                {t.espacesSeulement(compteEspaces)}
-              </button>
-            </div>
-
-            <div className="lx-resume-filtres">
-              <span className="lx-resume-compte">
-                {t.atlasResultats(lieuxFiltres.length)}
-                {villeActive && villeMap.get(villeActive)
-                  ? ` · ${villeMap.get(villeActive)!.nom[langue]}`
-                  : paysActif && paysMap.get(paysActif)
-                    ? ` · ${paysMap.get(paysActif)!.nom[langue]}`
-                    : ''}
-              </span>
-              {(filtreType !== 'tout' || paysActif || villeActive || styleActif || moisActif || avecSoirees || requete || cadreVisible) && (
-                <button type="button" className="lx-reset" onClick={reinitialiser}>
-                  {t.atlasReinitialiser}
+              {villesFiltreesParPays.map((v) => (
+                <button
+                  key={v.slug}
+                  type="button"
+                  className="lx-ville-puce"
+                  aria-pressed={villeActive === v.slug}
+                  onClick={() => choisirVille(v.slug)}
+                >
+                  {v.nom[langue]}
                 </button>
-              )}
-            </div>
-          </div>
+              ))}
+            </nav>
+          )}
         </section>
 
         {/* CARTE INTERACTIVE MONDIALE */}
@@ -1524,14 +1590,19 @@ export function LieuxPage() {
                 <h2 id="titre-clubs-villes" className="lx-bloc-titre">
                   {t.clubsSectionTitre}
                 </h2>
-                <span className="lx-badge-classement">{t.lieuClassementFrequentation}</span>
+                <span className="lx-badge-classement">
+                  {triClubs === 'selection'
+                    ? t.atlasSelectionBadge
+                    : triClubs === 'soirees'
+                      ? t.atlasTriSoirees
+                      : t.lieuClassementFrequentation}
+                </span>
               </div>
               <p className="lx-bloc-soustitre">{t.clubsSectionSousTitre(VILLES_CLUBS.length)}</p>
             </header>
 
             <div id="lx-liste-resultats" className="lx-groupes">
               {clubsParVille.map(({ ville, pays, clubs }) => {
-                const maxCap = Math.max(...clubs.map((c) => c.capacite), 1);
                 const filtreActif = Boolean(villeActive || paysActif || requete.trim());
                 const cleGroupe = `ville:${ville.slug}`;
                 const toutAfficher = filtreActif || groupesDeplies.has(cleGroupe);
@@ -1575,7 +1646,6 @@ export function LieuxPage() {
                       {clubsVisibles.map((club, idx) => {
                         const rang = idx + 1;
                         const estOuvert = lieuxOuverts.has(club.id);
-                        const pct = Math.max(14, Math.round((club.capacite / maxCap) * 100));
                         const nbSoirees = obtenirSoireesDuLieu(club).length;
 
                         return (
@@ -1618,9 +1688,6 @@ export function LieuxPage() {
                               {club.capacite > 0 ? (
                                 <span className="lx-rang-jauge">
                                   <span className="lx-capacite">{t.lieuCapacite(club.capacite)}</span>
-                                  <span className="lx-jauge-piste" aria-hidden="true">
-                                    <span className="lx-jauge-barre" style={{ width: `${pct}%` }} />
-                                  </span>
                                 </span>
                               ) : (
                                 <span className="lx-rang-jauge lx-rang-decouvert">{t.lieuDecouvertBadge}</span>
@@ -1722,7 +1789,6 @@ export function LieuxPage() {
 
             <div className="lx-groupes">
               {festivalsParPays.map(({ pays, festivals }) => {
-                const maxCap = Math.max(...festivals.map((f) => f.capacite), 1);
                 const filtreActif = Boolean(villeActive || paysActif || requete.trim());
                 const cleGroupe = `pays:${pays.code}`;
                 const toutAfficher = filtreActif || groupesDeplies.has(cleGroupe);
@@ -1755,7 +1821,6 @@ export function LieuxPage() {
                       {festivalsVisibles.map((fest, idx) => {
                         const rang = idx + 1;
                         const estOuvert = lieuxOuverts.has(fest.id);
-                        const pct = Math.max(14, Math.round((fest.capacite / maxCap) * 100));
                         const nbSoirees = obtenirSoireesDuLieu(fest).length;
 
                         return (
@@ -1803,12 +1868,6 @@ export function LieuxPage() {
                               <span className="lx-rang-jauge">
                                 <span className="lx-capacite lx-capacite-festival">
                                   {t.lieuCapacite(fest.capacite)}
-                                </span>
-                                <span className="lx-jauge-piste" aria-hidden="true">
-                                  <span
-                                    className="lx-jauge-barre lx-jauge-barre-festival"
-                                    style={{ width: `${pct}%` }}
-                                  />
                                 </span>
                               </span>
                               <span className="lx-rang-chevron" aria-hidden="true">

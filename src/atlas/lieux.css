@@ -94,86 +94,104 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--filet-fort);
 }
 
+/*ms comment : Venues: top row with unboxed category words and result summary */
 .lx-barre-categories {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
+  gap: 6px 20px;
 }
 
+/*ms comment : Venues: small numeric count beside each category word */
 .lx-mode-n {
-  opacity: 0.72;
+  opacity: 0.65;
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }
 
+/*ms comment : Venues: summary counts and discreet actions */
 .lx-resume-filtres {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 2px 14px;
   margin-left: auto;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
 }
 
+/*ms comment : Venues: result counter text */
 .lx-resume-compte {
   white-space: nowrap;
 }
 
-.lx-reset {
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--filet-fort);
-  border-radius: 6px;
+/*ms comment : Venues: discreet unboxed reset and discovered toggle links */
+.lx-reset,
+.lx-toggle-decouverts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 4px;
+  border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--encre-effacee);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  transition: color 120ms ease;
 }
 
-.lx-reset:hover {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--sur-accent);
+.lx-reset {
+  color: var(--accent);
 }
 
-/* MOINS DE BORDURES, le 14 novembre 2026. Mika : « encore vraiment trop
-   carre la-dedans, enleve juste certaines lignes de bordure apparentes ».
-   Les types sont des onglets soulignes, les champs n'ont qu'un trait
-   dessous, les boutons de zone et la carte n'ont plus de contour. Restent
-   les filets fins entre les rangees du classement : ce sont eux qui font
-   l'affiche. */
-/*ms comment : Venues: modes; in one row */
+.lx-reset:hover,
+.lx-toggle-decouverts:hover {
+  color: var(--encre);
+}
+
+.lx-toggle-decouverts[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+/*ms comment : Venues: modes; unboxed Titan One words like News views */
 .lx-modes {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 22px;
+  align-items: baseline;
+  gap: 0 18px;
 }
 
-/*ms comment : Venues: mode; in one row */
+/*ms comment : Venues: one mode tab, plain title font with zero box */
 .lx-mode {
   flex: 0 0 auto;
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
-  padding: 0;
+  min-width: 44px;
+  padding: 0 2px;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--encre-douce);
-  font-size: 0.68rem;
+  font-family: var(--police-titre);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.1;
   cursor: pointer;
-  transition: color 120ms ease, border-color 120ms ease;
+  transition: color 120ms ease;
 }
 
 .lx-mode:hover {
@@ -181,7 +199,47 @@
 }
 
 .lx-mode[aria-pressed='true'] {
-  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/*ms comment : Venues: quick-jump list of the 20 cities, wrapped on desktop */
+.lx-villes-rapides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  scrollbar-width: none;
+}
+
+.lx-villes-rapides::-webkit-scrollbar {
+  display: none;
+}
+
+/*ms comment : Venues: one city word in the quick-jump strip */
+.lx-ville-puce {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--encre-effacee);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.lx-ville-puce:hover {
+  color: var(--encre);
+}
+
+.lx-ville-puce[aria-pressed='true'] {
   color: var(--accent);
 }
 
@@ -224,9 +282,14 @@
 /*ms comment : Venues: pickers; laid out as a grid */
 .lx-selecteurs {
   display: grid;
-  grid-template-columns: minmax(260px, 2.2fr) minmax(130px, 1fr) minmax(130px, 1fr) minmax(135px, 1fr) auto;
+  grid-template-columns: minmax(220px, 2fr) minmax(120px, 1fr) minmax(120px, 1fr) minmax(125px, 1fr) minmax(110px, 0.9fr) auto;
   gap: 10px;
   align-items: stretch;
+}
+
+/*ms comment : Venues: pickers in festival mode without club sort */
+.lx-selecteurs.est-festival {
+  grid-template-columns: minmax(240px, 2.2fr) minmax(130px, 1fr) minmax(130px, 1fr) minmax(135px, 1fr) auto;
 }
 
 .lx-recherche-boite {
@@ -250,9 +313,9 @@
 
 .lx-recherche-effacer {
   position: absolute;
-  right: 8px;
-  width: 28px;
-  height: 28px;
+  right: 0;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -386,18 +449,22 @@
   gap: 0 14px;
 }
 
-/*ms comment : Venues: view world; in one row */
+/*ms comment : Venues: view world; plain unboxed shortcut text */
 .lx-vue-monde {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--encre-effacee);
-  font-size: 0.6rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: color 120ms ease;
 }
 
 .lx-vue-monde:hover {
@@ -405,8 +472,7 @@
 }
 
 .lx-vue-monde[aria-pressed='true'] {
-  border-bottom-color: var(--accent);
-  color: var(--encre);
+  color: var(--accent);
 }
 
 /*ms comment : Venues: search box zone; sets its text style */
@@ -917,15 +983,17 @@
   color: var(--encre-effacee);
 }
 
-/*ms comment : Venues: badge parties; in one row */
+/*ms comment : Venues: upcoming nights label; clean amber typography, no pill */
 .lx-badge-soirees {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
-  border-radius: var(--rayon-pilule);
-  background: var(--accent);
-  color: var(--sur-accent);
-  font-size: 0.58rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -950,14 +1018,14 @@
   color: var(--filet-fort);
 }
 
-/*ms comment : Venues: row gauge; stacked in a column */
+/*ms comment : Venues: row capacity column; right-aligned */
 .lx-rang-jauge {
   grid-area: jauge;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
-  min-width: 92px;
+  justify-content: center;
+  min-width: 78px;
 }
 
 /*ms comment : Venues: capacity; sets its text style */
@@ -1315,7 +1383,7 @@
      zone » : au doigt, on deplace la carte au lieu de choisir un continent. */
   .lx-modes {
     flex-wrap: nowrap;
-    gap: 20px;
+    gap: 16px;
     margin: 0 -14px;
     padding: 0 14px;
     overflow-x: auto;
@@ -1323,22 +1391,39 @@
     border-bottom: 1px solid var(--filet);
   }
 
+  .lx-villes-rapides {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -14px;
+    padding: 0 10px;
+  }
+
+  .lx-ville-puce {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    font-size: 0.84rem;
+  }
+
   .lx-modes::-webkit-scrollbar {
     display: none;
   }
 
-  .lx-selecteurs {
+  .lx-selecteurs,
+  .lx-selecteurs.est-festival {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px;
   }
 
-  .lx-recherche-boite {
+  .lx-recherche-boite,
+  .lx-bascule-soirees {
     grid-column: 1 / -1;
   }
 
   .lx-resume-filtres {
     width: 100%;
     justify-content: space-between;
+    gap: 0 10px;
     margin-left: 0;
   }
 
@@ -1373,9 +1458,11 @@
   }
 
   .lx-chercher-zone {
-    min-height: 40px;
-    padding: 0 12px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
     border: 1px solid var(--accent);
+    border-radius: var(--rayon-carte);
     background: var(--fond);
     white-space: nowrap;
   }
@@ -1388,8 +1475,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     cursor: pointer;
     border: 1px solid var(--filet-fort);
