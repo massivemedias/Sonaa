@@ -173,7 +173,7 @@
   gap: 0 18px;
 }
 
-/*ms comment : Venues: one mode tab, plain title font with zero box */
+/*ms comment : Venues: one mode tab, crisp bold Google Sans with zero box */
 .lx-mode {
   flex: 0 0 auto;
   display: inline-flex;
@@ -186,10 +186,10 @@
   border: 0;
   background: transparent;
   color: var(--encre-douce);
-  font-family: var(--police-titre);
-  font-size: 1.02rem;
-  font-weight: 400;
-  line-height: 1.1;
+  font-family: var(--police);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
   transition: color 120ms ease;
 }
@@ -689,12 +689,14 @@
   cursor: pointer;
 }
 
-/*ms comment : Venues: sheet name; sets its text style */
+/*ms comment : Venues: sheet name; crisp bold Google Sans */
 .lx-fiche-nom {
   margin: 0 0 4px;
-  font-size: 1.7rem;
-  line-height: 1;
-  color: var(--encre);
+  font-family: var(--police);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--encre-vive);
 }
 
 /*ms comment : Venues: sheet small facts; sets its text style */
@@ -839,16 +841,18 @@
   color: var(--encre);
 }
 
-/*ms comment : Venues: group country; sets its text style */
+/*ms comment : Venues: group country; legible size */
 .lx-groupe-pays {
-  font-size: 0.62rem;
+  font-family: var(--police);
+  font-size: 0.84rem;
   font-weight: 500;
-  color: var(--encre-effacee);
+  color: var(--encre-douce);
 }
 
-/*ms comment : Venues: group counter; sets its text style */
+/*ms comment : Venues: group counter; legible size */
 .lx-groupe-compteur {
-  font-size: 0.62rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--lx-club);
 }
 
@@ -918,20 +922,20 @@
 .lx-rang-entete {
   width: 100%;
   min-height: 56px;
-  padding: 10px 8px;
+  padding: 11px 8px;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto 18px;
+  grid-template-columns: 38px minmax(0, 1fr) auto 18px;
   grid-template-areas:
     'num identite jauge chevron'
     'num styles jauge chevron';
   align-items: center;
-  column-gap: 14px;
-  row-gap: 3px;
+  column-gap: 12px;
+  row-gap: 4px;
   cursor: pointer;
 }
 
@@ -942,8 +946,10 @@
 }
 
 .lx-rang-num {
-  font-size: 1.9rem;
-  line-height: 1;
+  font-family: var(--police-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--filet-fort);
   font-variant-numeric: tabular-nums;
 }
@@ -968,19 +974,21 @@
   min-width: 0;
 }
 
-/*ms comment : Venues: card name; sets its text style */
+/*ms comment : Venues: card name; crisp bold Google Sans for readability */
 .lx-carte-nom {
   margin: 0;
-  font-size: 1.3rem;
-  line-height: 1.05;
-  color: var(--encre);
+  font-family: var(--police);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--encre-vive);
 }
 
-/*ms comment : Venues: card small facts; sets its text style */
+/*ms comment : Venues: card small facts; legible size and contrast */
 .lx-carte-meta {
   margin: 0;
-  font-size: 0.78rem;
-  color: var(--encre-effacee);
+  font-size: 0.82rem;
+  color: var(--encre-douce);
 }
 
 /*ms comment : Venues: upcoming nights label; clean amber typography, no pill */
@@ -991,8 +999,8 @@
   border-radius: 0;
   background: transparent;
   color: var(--accent);
-  font-family: var(--police-mono);
-  font-size: 0.68rem;
+  font-family: var(--police);
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1005,10 +1013,11 @@
   min-width: 0;
 }
 
-/*ms comment : Venues: tag preview; sets its text style */
+/*ms comment : Venues: tag preview; legible size and contrast */
 .lx-tag-apercu {
-  font-size: 0.6rem;
-  color: var(--encre-effacee);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--encre-douce);
   white-space: nowrap;
 }
 
@@ -1028,9 +1037,10 @@
   min-width: 78px;
 }
 
-/*ms comment : Venues: capacity; sets its text style */
+/*ms comment : Venues: capacity; legible tabular text */
 .lx-capacite {
-  font-size: 0.62rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1076,7 +1086,7 @@
 
 /*ms comment : Venues: row body; sets its spacing */
 .lx-rang-corps {
-  padding: 2px 12px 16px 74px;
+  padding: 2px 12px 16px 58px;
 }
 
 /*ms comment : Venues: card description; sets its text style */
@@ -1099,10 +1109,10 @@
 }
 
 .lx-styles li {
-  padding: 3px 7px;
+  padding: 3px 8px;
   border: 1px solid var(--filet-fort);
   border-radius: var(--rayon-pilule);
-  font-size: 0.6rem;
+  font-size: 0.76rem;
   color: var(--encre-douce);
 }
 
@@ -1123,7 +1133,8 @@
   border-bottom: 1px solid var(--filet);
   background: transparent;
   color: var(--lx-club);
-  font-size: 0.64rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
 }
@@ -1307,7 +1318,8 @@
   padding: 0;
   border: 0;
   background: transparent;
-  font-size: 0.62rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -1535,7 +1547,7 @@
   }
 
   .lx-rang-num {
-    font-size: 1.4rem;
+    font-size: 0.98rem;
   }
 
   .lx-jauge-piste {

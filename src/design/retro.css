@@ -463,7 +463,7 @@
 :root[data-theme='retro'] :is(
   .ac-titre, .ac-section-titre, .hero-titre, .credits-head h1, .sets-page > h1, .news-manchette h1,
   .index-head h1, .sp-tete-set h1, .sp-tete-artiste h1, .pv-page-titre, .pv-hero-nom, .pv-tete-titre,
-  .lb-nom, .lb-titre, .lbc-lieu-nom, .lx-titre, .lx-bloc-titre, .lx-groupe-titre, .lx-carte-nom, .lx-fiche-nom,
+  .lb-nom, .lb-titre, .lbc-lieu-nom, .lx-titre, .lx-bloc-titre, .lx-groupe-titre,
   .cal-tete-courte h2, .cal-jour h3, .ac-ecoute-titre, .sonaa-mm-label) {
   line-height: 1.12;
 }
@@ -476,7 +476,7 @@
   .hero-titre, .credits-head h1, .news-manchette h1, .sp-tete-set h1, .sp-tete-artiste h1,
   .index-head h1, .sets-page > h1, .cal-jour h3, .cal-tete-courte h2, .sonaa-mm-label,
   .cal-carte-intertitre, .lx-titre, .pv-tete-titre, .pv-hero-nom, .pv-tuile-nom, .lb-nom, .cal-gen-jour,
-  .lx-bloc-titre, .lx-groupe-titre, .lx-rang-num, .lx-carte-nom, .lx-fiche-nom),
+  .lx-bloc-titre, .lx-groupe-titre),
 :root[data-theme='retro'] body .nst-mot {
   font-weight: 400;
   letter-spacing: -0.012em;
