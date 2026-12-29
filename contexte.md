@@ -36,7 +36,7 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
-- **Tout le site dit « tu », sur la branche `claude/project-thread-980yk7`, pas en ligne** (29 déc 2026) : le site
+- **Tout le site dit « tu », sur `main`** (29 déc 2026, « Oui » de Mika) : le site
   disait « vous », Sonaa Studio et les posts « tu ». Les textes français (`src/langue/`, À propos, pages pré-rendues,
   cours de production, courriels) sont tous au « tu » ; l'anglais ne change pas. Les courriels des billets
   (`worker/src/`) changeront au prochain déploiement du worker, qui se fait à la main. La phrase d'accord de
@@ -602,8 +602,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 29 déc 2026, Claude Code : tout le site passe du « vous » au « tu », comme l'app. Sur une branche, attend la mise en
-  ligne.
+- 29 déc 2026, Claude Code : tout le site passe du « vous » au « tu », comme l'app. Publié.
 - 29 déc 2026, Claude Code : Sonaa Studio et sonaa.ca accordés, captures 1.2.1294, Glitch à la place de Repeat, liens
   dans les deux sens. Publié.
 - 27 déc 2026, Claude Code : tête des news rangée (demande de Mika) : les vues (Le fil, Marques, Mon matos) sont des mots,
