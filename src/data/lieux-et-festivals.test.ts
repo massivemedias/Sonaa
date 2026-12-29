@@ -289,6 +289,8 @@ describe('Atlas des clubs et festivals', () => {
       'zouav-fest-normandie-france',
       'microasis-festival-hongrie',
       'luminosity-beach-festival-pays-bas',
+      '7-chakras-festival-italie',
+      'the-jungle-festival-serbie',
     ]) {
       expect(LIEUX_ET_FESTIVALS.find((f) => f.id === id)).toBeDefined();
     }

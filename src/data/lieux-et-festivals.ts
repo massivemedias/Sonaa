@@ -8447,6 +8447,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand festival électronique en forêt au Nouveau-Brunswick (Futureforest), célèbre dans tout l’Est du Canada pour ses trois scènes immersives, sa sonorisation PK Sound et sa programmation bass, techno, house et psytech.",
       "en": "Major forest electronic festival in New Brunswick (Futureforest), renowned across Eastern Canada for its three immersive stages, PK Sound rigs and bass, techno, house and psytech programming."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-05",
+      "fin": "2027-08-09",
+      "source": "https://futureforest.ca"
     }
   },
   {
@@ -11069,6 +11074,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement électronique en plein air de quatre jours au Parc de la Chute (entre Montréal et Québec) lors de la fin de semaine de la fête du Travail, réunissant psytrance (scène Neverland), psytech, techno et bass music.",
       "en": "Major four-day open-air camping festival at Parc de la Chute (between Montreal and Quebec City) over Labour Day weekend, uniting psytrance (Neverland stage), psytech, techno and bass music."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-03",
+      "fin": "2027-09-06",
+      "source": "https://www.festochebamboche.com"
     }
   },
   {
@@ -11226,6 +11236,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement de cinq jours au Paradise Leisure Park de Bryson au bord de la rivière des Outaouais au Québec, réunissant bass music, drum & bass, scène psytrance dédiée, techno, house et temple downtempo.",
       "en": "Five-day camping gathering at Paradise Leisure Park in Bryson along the Ottawa River in Quebec, uniting heavy bass music, drum & bass, a dedicated psytrance stage, techno, house and a downtempo temple."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-29",
+      "fin": "2027-08-02",
+      "source": "https://www.groovenbass.com"
     }
   },
   {
@@ -36770,6 +36785,72 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand rassemblement trance sur plage d’Europe à Zandvoort en mer du Nord, célébrant vingt ans de trance classique, uplifting, progressive et tech-trance sur quatre jours.",
       "en": "Europe’s premier beach trance gathering on the North Sea shore in Zandvoort, celebrating two decades of classic, uplifting, progressive and tech-trance over four days."
+    }
+  },
+  {
+    "id": "7-chakras-festival-italie",
+    "nom": "7 Chakras Festival",
+    "type": "festival",
+    "paysCode": "IT",
+    "ville": {
+      "fr": "Tuscania (Viterbe)",
+      "en": "Tuscania (Viterbo)"
+    },
+    "latitude": 42.4184,
+    "longitude": 11.8698,
+    "capacite": 3500,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-06",
+      "fin": "2027-07-12",
+      "source": "https://7chakrasfestival.org"
+    },
+    "styles": [
+      "Psytrance",
+      "Progressive Trance",
+      "Ambient",
+      "Downtempo"
+    ],
+    "site": "https://7chakrasfestival.org",
+    "description": {
+      "fr": "Rassemblement psytrance et électronique alternatif d’une semaine sur dix hectares de réserve naturelle à Tuscania dans le Latium, réunissant plusieurs scènes, village culturel et espaces de bien-être.",
+      "en": "Week-long psytrance and alternative electronic gathering across ten hectares of nature reserve in Tuscania, Lazio, pairing multiple music stages with a cultural village and healing spaces."
+    }
+  },
+  {
+    "id": "the-jungle-festival-serbie",
+    "nom": "The Jungle Festival (Jungle Island)",
+    "type": "festival",
+    "paysCode": "RS",
+    "ville": {
+      "fr": "Fruška Gora (Novi Sad)",
+      "en": "Fruška Gora (Novi Sad)"
+    },
+    "latitude": 45.1667,
+    "longitude": 19.8981,
+    "capacite": 2800,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-17",
+      "fin": "2027-06-20",
+      "source": "https://jungleisland.rs"
+    },
+    "styles": [
+      "Psytrance",
+      "Goa Trance",
+      "Progressive Trance",
+      "Forest"
+    ],
+    "site": "https://jungleisland.rs",
+    "description": {
+      "fr": "Festival électronique et psytrance en plein air orchestré par le collectif Jungle Island dans le parc national de Fruška Gora (éco-camp de Stražilovo près de Novi Sad), déployé sur quatre jours en 2027.",
+      "en": "Open-air psytrance and electronic festival produced by the Jungle Island collective inside Fruška Gora National Park (Stražilovo eco-camp near Novi Sad), expanding to four days in 2027."
     }
   }
 ];
