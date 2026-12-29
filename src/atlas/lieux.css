@@ -33,6 +33,8 @@
   /* Les espaces a louer (28 nov 2026) : l'encre pleine, en carre evide. */
   /*ms comment : colour of a space for rent */
   --lx-espace: var(--encre);
+  /*ms comment : extra-bold variable font for crisp club names and ranks */
+  --lx-police-forte: 'Google Sans Flex Variable', var(--police);
 }
 
 /*ms comment : Venues: main part, inside the venues; sets its size */
@@ -173,7 +175,7 @@
   gap: 0 18px;
 }
 
-/*ms comment : Venues: one mode tab, crisp bold Google Sans with zero box */
+/*ms comment : Venues: one mode tab, crisp extra-bold Google Sans Flex with zero box */
 .lx-mode {
   flex: 0 0 auto;
   display: inline-flex;
@@ -186,9 +188,9 @@
   border: 0;
   background: transparent;
   color: var(--encre-douce);
-  font-family: var(--police);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--lx-police-forte);
+  font-size: 0.98rem;
+  font-weight: 820;
   line-height: 1.2;
   cursor: pointer;
   transition: color 120ms ease;
@@ -689,13 +691,14 @@
   cursor: pointer;
 }
 
-/*ms comment : Venues: sheet name; crisp bold Google Sans */
+/*ms comment : Venues: sheet name; crisp extra-bold Google Sans Flex */
 .lx-fiche-nom {
   margin: 0 0 4px;
-  font-family: var(--police);
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--lx-police-forte);
+  font-size: 1.38rem;
+  font-weight: 880;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
   color: var(--encre-vive);
 }
 
@@ -946,10 +949,10 @@
 }
 
 .lx-rang-num {
-  font-family: var(--police-mono);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-family: var(--lx-police-forte);
+  font-size: 1.15rem;
+  font-weight: 880;
+  line-height: 1.24;
   color: var(--filet-fort);
   font-variant-numeric: tabular-nums;
 }
@@ -974,13 +977,14 @@
   min-width: 0;
 }
 
-/*ms comment : Venues: card name; crisp bold Google Sans for readability */
+/*ms comment : Venues: card name; crisp extra-bold Google Sans Flex for readability */
 .lx-carte-nom {
   margin: 0;
-  font-family: var(--police);
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.28;
+  font-family: var(--lx-police-forte);
+  font-size: 1.2rem;
+  font-weight: 880;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
   color: var(--encre-vive);
 }
 
@@ -1547,7 +1551,7 @@
   }
 
   .lx-rang-num {
-    font-size: 0.98rem;
+    font-size: 1.05rem;
   }
 
   .lx-jauge-piste {
