@@ -1,10 +1,10 @@
 # Comptes Instagram à suivre avec @sonaa.ca
 
-Généré le 2026-12-06 par `npm run moissonner:instagram`. 370 comptes trouvés sur 565 clubs, salles et festivals des 20 villes de SONAA.
+Généré le 2026-12-29 par `npm run moissonner:instagram`. 369 comptes trouvés sur 567 clubs, salles et festivals des 20 villes de SONAA.
 
 Un compte neuf qui suit des centaines de comptes d'un coup se fait bloquer par Instagram. Suivre une cinquantaine de comptes par jour, ville par ville, en commençant par Montréal.
 
-## Montréal (35 sur 58)
+## Montréal (35 sur 60)
 
 - [ ] [@bardatcha](https://www.instagram.com/bardatcha/) Bar Datcha, club
 - [ ] [@cabaretberlinmtl](https://www.instagram.com/cabaretberlinmtl/) Cabaret Berlin, club
@@ -42,7 +42,7 @@ Un compte neuf qui suit des centaines de comptes d'un coup se fait bloquer par I
 - [ ] [@lefairmount](https://www.instagram.com/lefairmount/) Théâtre Fairmount, salle
 - [ ] [@usine.c](https://www.instagram.com/usine.c/) Usine C, salle
 
-Sans Instagram trouvé : Blue Room, ESC, La Voûte, Le Belmont, NWHR, Stereo, StereoBar, Velvet Speakeasy (Auberge Saint-Gabriel), Vino Disco, Atmos Fest, Fall in Bass Festival, Timeless Festival, Auditorium de Verdun, Casa del Popolo, Centre Bell, Esplanade Tranquille (Quartier des spectacles), Grand Quai du Port de Montréal, L’Escogriffe Bar Spectacle, La Sala Rossa, La Sotterenea, Le Studio TD, MTELUS, Théâtre Beanfield.
+Sans Instagram trouvé : Blue Room, Club Electric Avenue, ESC, La Voûte, Le Belmont, NWHR, Stereo, StereoBar, Velvet Speakeasy (Auberge Saint-Gabriel), Vino Disco, Atmos Fest, Fall in Bass Festival, Timeless Festival, Auditorium de Verdun, Casa del Popolo, Centre Bell, Entrepôts Dominion, Esplanade Tranquille (Quartier des spectacles), Grand Quai du Port de Montréal, L’Escogriffe Bar Spectacle, La Sala Rossa, La Sotterenea, Le Studio TD, MTELUS, Théâtre Beanfield.
 
 ## Toronto (23 sur 32)
 
@@ -259,7 +259,7 @@ Sans Instagram trouvé : Djoon, Essaim, La Gare / Le Gore, Nexus, T7, Virage, Ma
 
 Sans Instagram trouvé : Azar Club, La Marquise, La Rayonne (CCO).
 
-## Marseille (15 sur 18)
+## Marseille (14 sur 17)
 
 - [ ] [@babyclubmarseille](https://www.instagram.com/babyclubmarseille/) Baby Club, club
 - [ ] [@cabaretaleatoire](https://www.instagram.com/cabaretaleatoire/) Cabaret Aléatoire, club
@@ -267,7 +267,6 @@ Sans Instagram trouvé : Azar Club, La Marquise, La Rayonne (CCO).
 - [ ] [@ladamedumont](https://www.instagram.com/ladamedumont/) La Dame du Mont, club
 - [ ] [@le_chapiteau_marseille](https://www.instagram.com/le_chapiteau_marseille/) Le Chapiteau, club
 - [ ] [@lerooftopmarseille](https://www.instagram.com/lerooftopmarseille/) Le Rooftop des Terrasses (ex-R2), club
-- [ ] [@delta_festival](https://www.instagram.com/delta_festival/) Delta Festival, festival
 - [ ] [@marsatac](https://www.instagram.com/marsatac/) Marsatac, festival
 - [ ] [@walkingbassfestival](https://www.instagram.com/walkingbassfestival/) The Walking Bass, festival
 - [ ] [@utopiafestival.fr](https://www.instagram.com/utopiafestival.fr/) Utopia Festival, festival
@@ -336,7 +335,7 @@ Sans Instagram trouvé : Heat Club, Jungle Pub, La Dune Club, PZ City Club, Zén
 
 Sans Instagram trouvé : ://about blank, Berghain / Panorama Bar, Club der Visionaere, Hoppetosse, Humboldthain Club, Lokschuppen Berlin, OHM, OXI, RSO.BERLIN (Revier Südost), Sameheads, Sisyphos, ZENNER, Berlin Atonal.
 
-## Amsterdam (30 sur 38)
+## Amsterdam (30 sur 39)
 
 - [ ] [@bret.bar](https://www.instagram.com/bret.bar/) BRET, club
 - [ ] [@volkshotel](https://www.instagram.com/volkshotel/) Canvas, club
@@ -369,7 +368,7 @@ Sans Instagram trouvé : ://about blank, Berghain / Panorama Bar, Club der Visio
 - [ ] [@melkwegamsterdam](https://www.instagram.com/melkwegamsterdam/) Melkweg, salle
 - [ ] [@paradisoadam](https://www.instagram.com/paradisoadam/) Paradiso, salle
 
-Sans Instagram trouvé : Club John Doe, Club NYX, Club RAUM, Garage Noord, Skatecafé, Awakenings Upclose, Lentekabinet (par Dekmantel), Verknipt Festival.
+Sans Instagram trouvé : Club John Doe, Club NYX, Club RAUM, Garage Noord, Skatecafé, Awakenings Upclose, Lentekabinet (par Dekmantel), Tropikali Festival, Verknipt Festival.
 
 ## Bruxelles (12 sur 18)
 
