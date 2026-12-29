@@ -2318,7 +2318,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "bahidora-mexique",
-    "prochaineEdition": {"debut": "2027-02-12", "fin": "2027-02-14", "source": "https://www.cronica.com.mx/escenario/2026/09/01/bahidora-2027-ya-tiene-fecha-el-festival-celebrara-sus-xv-anos-en-morelos/"},
+    "prochaineEdition": {
+      "debut": "2027-02-12",
+      "fin": "2027-02-14",
+      "source": "https://www.cronica.com.mx/escenario/2026/09/01/bahidora-2027-ya-tiene-fecha-el-festival-celebrara-sus-xv-anos-en-morelos/"
+    },
     "nom": "Carnaval de Bahidorá",
     "type": "festival",
     "paysCode": "MX",
@@ -2348,7 +2352,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "mutek-montreal-canada",
-    "prochaineEdition": {"debut": "2027-08-24", "fin": "2027-08-29", "source": "https://www.technoairlines.com/festival/mutek-montreal-montreal-qc-canada-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-24",
+      "fin": "2027-08-29",
+      "source": "https://www.technoairlines.com/festival/mutek-montreal-montreal-qc-canada-2027"
+    },
     "nom": "MUTEK Montréal",
     "type": "festival",
     "paysCode": "CA",
@@ -2409,7 +2417,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "igloofest-canada",
-    "prochaineEdition": {"debut": "2027-01-14", "fin": "2027-02-06", "source": "https://www.technoairlines.com/festival/igloofest-montreal-qc-canada-2027"},
+    "prochaineEdition": {
+      "debut": "2027-01-14",
+      "fin": "2027-02-06",
+      "source": "https://www.technoairlines.com/festival/igloofest-montreal-qc-canada-2027"
+    },
     "nom": "Igloofest",
     "type": "festival",
     "paysCode": "CA",
@@ -2465,6 +2477,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival indépendant sans commanditaire sur la ferme Salmo River Ranch dans les montagnes Kootenay, célèbre pour ses six scènes permanentes et ses systèmes PK Sound.",
       "en": "Sponsor-free independent festival on the Salmo River Ranch in the Kootenay Mountains, famous for its six permanent stages and PK Sound systems."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-23",
+      "fin": "2027-07-26",
+      "source": "https://www.shambhalamusicfestival.com"
     }
   },
   {
@@ -2495,11 +2512,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand festival électronique d’été sur trois scènes au parc Jean-Drapeau à Montréal, réunissant house, techno, bass music et grandes productions internationales.",
       "en": "Major three-stage summer electronic festival at Montreal’s Parc Jean-Drapeau, bringing together house, techno, bass music and arena-scale productions."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-07",
+      "fin": "2027-08-08",
+      "source": "https://ilesoniq.com"
     }
   },
   {
     "id": "movement-detroit-us",
-    "prochaineEdition": {"debut": "2027-05-29", "fin": "2027-05-31", "source": "https://www.technoairlines.com/festival/movement-detroit-united-states-2027"},
+    "prochaineEdition": {
+      "debut": "2027-05-29",
+      "fin": "2027-05-31",
+      "source": "https://www.technoairlines.com/festival/movement-detroit-united-states-2027"
+    },
     "nom": "Movement Electronic Music Festival",
     "type": "festival",
     "paysCode": "US",
@@ -2555,6 +2581,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement d’Union Park célébrant l’héritage de la house de Chicago aux côtés des scènes techno, tech house et melodic techno internationales.",
       "en": "Union Park gathering celebrating Chicago’s house music heritage alongside international techno, tech house and melodic techno stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-03",
+      "fin": "2027-09-05",
+      "source": "https://arcmusicfestival.com"
     }
   },
   {
@@ -2618,7 +2649,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "time-warp-allemagne",
-    "prochaineEdition": {"debut": "2027-04-03", "fin": "2027-04-04", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-04-03",
+      "fin": "2027-04-04",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Time Warp",
     "type": "festival",
     "paysCode": "DE",
@@ -2677,7 +2712,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "berlin-atonal-allemagne",
-    "prochaineEdition": {"debut": "2027-08-25", "fin": "2027-08-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-25",
+      "fin": "2027-08-29",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Berlin Atonal",
     "type": "festival",
     "paysCode": "DE",
@@ -2733,11 +2772,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "L’une des plus grandes raves historiques d’Allemagne sur l’ancienne base de missiles de Pydna, avec quatre scènes principales et dix-neuf bunkers de clubs.",
       "en": "One of Germany’s largest historic raves held on the former Pydna missile base, featuring four main floors and nineteen club bunkers."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-29",
+      "fin": "2027-08-01",
+      "source": "https://www.nature-one.de"
     }
   },
   {
     "id": "dekmantel-pays-bas",
-    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-02", "source": "https://www.technoairlines.com/festival/dekmantel-festival-amsterdam-netherlands-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-29",
+      "fin": "2027-08-02",
+      "source": "https://www.technoairlines.com/festival/dekmantel-festival-amsterdam-netherlands-2027"
+    },
     "nom": "Dekmantel Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -2768,7 +2816,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "awakenings-pays-bas",
-    "prochaineEdition": {"debut": "2027-07-09", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-09",
+      "fin": "2027-07-11",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Awakenings Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -2798,7 +2850,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "draaimolen-pays-bas",
-    "prochaineEdition": {"debut": "2027-09-10", "fin": "2027-09-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-09-10",
+      "fin": "2027-09-11",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Draaimolen Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -2828,7 +2884,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dgtl-amsterdam-pays-bas",
-    "prochaineEdition": {"debut": "2027-03-26", "fin": "2027-03-28", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-03-26",
+      "fin": "2027-03-28",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "DGTL Amsterdam",
     "type": "festival",
     "paysCode": "NL",
@@ -2887,7 +2947,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sonar-espagne",
-    "prochaineEdition": {"debut": "2027-06-17", "fin": "2027-06-19", "source": "https://djmag.com/news/sonar-2027-first-wave-of-artists-announced-festival-returns-barcelona-waterfront"},
+    "prochaineEdition": {
+      "debut": "2027-06-17",
+      "fin": "2027-06-19",
+      "source": "https://djmag.com/news/sonar-2027-first-wave-of-artists-announced-festival-returns-barcelona-waterfront"
+    },
     "nom": "Sónar",
     "type": "festival",
     "paysCode": "ES",
@@ -2918,7 +2982,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "monegros-espagne",
-    "prochaineEdition": {"debut": "2027-07-31", "fin": "2027-07-31", "source": "https://miraespanha.com/en/techno-festival-spain/"},
+    "prochaineEdition": {
+      "debut": "2027-07-31",
+      "fin": "2027-07-31",
+      "source": "https://miraespanha.com/en/techno-festival-spain/"
+    },
     "nom": "Monegros Desert Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -3061,11 +3129,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus vaste rassemblement mondial des musiques électroniques au domaine provincial De Schorre à Boom, accueillant seize scènes des labels Core et Atmosphere jusqu’à la Mainstage.",
       "en": "The world’s largest electronic music gathering at De Schorre in Boom, hosting sixteen stages from the underground Core and Atmosphere tents to the Mainstage."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-16",
+      "fin": "2027-07-25",
+      "source": "https://www.tomorrowland.com"
     }
   },
   {
     "id": "nuits-sonores-france",
-    "prochaineEdition": {"debut": "2027-05-05", "fin": "2027-05-09", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-05-05",
+      "fin": "2027-05-09",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Nuits Sonores",
     "type": "festival",
     "paysCode": "FR",
@@ -3121,6 +3198,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus ancien festival techno de France, né des raves clandestines bretonnes en 1995 et culminant toute la nuit dans les bois du manoir de Keroual.",
       "en": "France’s oldest techno festival, born out of clandestine Breton raves in 1995 and culminating in an all-night gathering in the woods of Keroual Manor."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-02",
+      "fin": "2027-07-04",
+      "source": "https://astropolis.org"
     }
   },
   {
@@ -3179,6 +3261,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Conçu et curaté par Craig Richards autour du lac et des bois de Houghton Hall dans le Norfolk, avec licence 24 heures et systèmes sonores audiophiles.",
       "en": "Conceived and curated by Craig Richards across the lake and woods of Houghton Hall in Norfolk, with a 24-hour license and bespoke audiophile sound systems."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-05",
+      "fin": "2027-08-08",
+      "source": "https://www.houghtonfestival.co.uk"
     }
   },
   {
@@ -3209,11 +3296,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival londonien à Boston Manor Park célèbre pour sa scène « The Bridge » nichée directement sous le viaduc en béton de l’autoroute M4.",
       "en": "West London festival at Boston Manor Park famed for “The Bridge” stage built directly beneath the concrete viaduct of the M4 motorway."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-23",
+      "fin": "2027-07-25",
+      "source": "https://www.junction2.london"
     }
   },
   {
     "id": "boomtown-royaume-uni",
-    "prochaineEdition": {"debut": "2027-08-11", "fin": "2027-08-15", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-11",
+      "fin": "2027-08-15",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Boomtown",
     "type": "festival",
     "paysCode": "GB",
@@ -3243,7 +3339,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "boom-festival-portugal",
-    "prochaineEdition": {"debut": "2027-07-18", "fin": "2027-07-25", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-18",
+      "fin": "2027-07-25",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Boom Festival",
     "type": "festival",
     "paysCode": "PT",
@@ -3330,7 +3430,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "kappa-futurfestival-italie",
-    "prochaineEdition": {"debut": "2027-07-02", "fin": "2027-07-04", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-02",
+      "fin": "2027-07-04",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Kappa FuturFestival",
     "type": "festival",
     "paysCode": "IT",
@@ -3389,7 +3493,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dimensions-croatie",
-    "prochaineEdition": {"debut": "2027-08-26", "fin": "2027-08-31", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-26",
+      "fin": "2027-08-31",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Dimensions Festival",
     "type": "festival",
     "paysCode": "HR",
@@ -3565,7 +3673,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "rainbow-disco-club-japon",
-    "prochaineEdition": {"debut": "2027-04-16", "fin": "2027-04-18", "source": "https://www.technoairlines.com/festival/rainbow-disco-club-higashi-izu-shizuoka-japan-2027"},
+    "prochaineEdition": {
+      "debut": "2027-04-16",
+      "fin": "2027-04-18",
+      "source": "https://www.technoairlines.com/festival/rainbow-disco-club-higashi-izu-shizuoka-japan-2027"
+    },
     "nom": "Rainbow Disco Club",
     "type": "festival",
     "paysCode": "JP",
@@ -3595,7 +3707,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "pitch-music-arts-australie",
-    "prochaineEdition": {"debut": "2027-03-05", "fin": "2027-03-09", "source": "https://www.thatfestivalsite.com/article/Pitch%20Music%20&%20Arts%202027%20Dates%20Announced%20for%2010th%20Anniversary"},
+    "prochaineEdition": {
+      "debut": "2027-03-05",
+      "fin": "2027-03-09",
+      "source": "https://www.thatfestivalsite.com/article/Pitch%20Music%20&%20Arts%202027%20Dates%20Announced%20for%2010th%20Anniversary"
+    },
     "nom": "Pitch Music & Arts",
     "type": "festival",
     "paysCode": "AU",
@@ -4931,6 +5047,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand festival électronique d’Ontario au parc Downsview de Toronto, réunissant trois scènes géantes dont le chapiteau Sirkus dédié à la house et à la techno.",
       "en": "Ontario’s largest electronic music festival at Toronto’s Downsview Park, uniting three massive stages including the underground-focused Sirkus tent."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-30",
+      "fin": "2027-08-01",
+      "source": "https://veldmusicfestival.com"
     }
   },
   {
@@ -4960,6 +5081,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement électronique de trois jours au parc Lansdowne à Ottawa, attirant des festivaliers de tout l’Est du Canada autour de la house, de la bass et de la trance.",
       "en": "Major three-day electronic festival at Lansdowne Park in Ottawa, drawing fans from across Eastern Canada for house, bass and trance."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-26",
+      "fin": "2027-06-27",
+      "source": "https://www.escapademf.com"
     }
   },
   {
@@ -5019,6 +5145,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival indépendant fondé par Andrea Graham (The Librarian) et Liz Thomson dans la vallée Nicola, acclamé pour sa direction artistique bass music, house et installations sculpturales.",
       "en": "Independent boutique festival founded by Andrea Graham (The Librarian) and Liz Thomson in the Nicola Valley, acclaimed for its bass, house and sculptural art curation."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-09",
+      "fin": "2027-07-12",
+      "source": "https://basscoast.ca"
     }
   },
   {
@@ -5164,11 +5295,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand festival électronique d’Amérique du Nord au Las Vegas Motor Speedway, fonctionnant du coucher au lever du soleil devant 150 000 personnes par nuit sur huit scènes dont NeonGARDEN et Factory 93.",
       "en": "North America’s largest electronic music festival at the Las Vegas Motor Speedway, running from dusk till dawn for 150,000 attendees per night across eight stages including NeonGARDEN."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-14",
+      "fin": "2027-05-23",
+      "source": "https://lasvegas.electricdaisycarnival.com"
     }
   },
   {
     "id": "ultra-miami-us",
-    "prochaineEdition": {"debut": "2027-03-26", "fin": "2027-03-28", "source": "https://weraveyou.com/2026/04/ultra-miami-2027-dates-tickets/"},
+    "prochaineEdition": {
+      "debut": "2027-03-26",
+      "fin": "2027-03-28",
+      "source": "https://weraveyou.com/2026/04/ultra-miami-2027-dates-tickets/"
+    },
     "nom": "Ultra Music Festival",
     "type": "festival",
     "paysCode": "US",
@@ -5282,6 +5422,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Quatre jours d’immersion au coeur de la forêt Sherwood dans le Michigan, mêlant installations lumineuses monumentales, bass music et scènes house.",
       "en": "Four-day immersive gathering inside Michigan’s Sherwood Forest, blending monumental light installations with bass music and house stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-24",
+      "fin": "2027-06-27",
+      "source": "https://www.electricforest.com"
     }
   },
   {
@@ -5428,11 +5573,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand festival électronique d’Amérique latine sur le circuit Autódromo Hermanos Rodríguez de Mexico, rassemblant plus de 100 000 personnes par jour.",
       "en": "Latin America’s largest electronic music festival at Mexico City’s Autódromo Hermanos Rodríguez, drawing over 100,000 attendees per day."
+    },
+    "prochaineEdition": {
+      "debut": "2027-02-19",
+      "fin": "2027-02-21",
+      "source": "https://mexico.electricdaisycarnival.com"
     }
   },
   {
     "id": "day-zero-tulum-mexique",
-    "prochaineEdition": {"debut": "2027-01-09", "fin": "2027-01-09", "source": "https://www.technoairlines.com/festival/day-zero-tulum-mexico-2027"},
+    "prochaineEdition": {
+      "debut": "2027-01-09",
+      "fin": "2027-01-09",
+      "source": "https://www.technoairlines.com/festival/day-zero-tulum-mexico-2027"
+    },
     "nom": "Day Zero",
     "type": "festival",
     "paysCode": "MX",
@@ -5491,7 +5645,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "nation-of-gondwana-allemagne",
-    "prochaineEdition": {"debut": "2027-07-15", "fin": "2027-07-18", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-15",
+      "fin": "2027-07-18",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Nation of Gondwana",
     "type": "festival",
     "paysCode": "DE",
@@ -5550,7 +5708,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "garbicz-festival-allemagne",
-    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-02", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-29",
+      "fin": "2027-08-02",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Garbicz Festival",
     "type": "festival",
     "paysCode": "PL",
@@ -5580,7 +5742,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "mayday-dortmund-allemagne",
-    "prochaineEdition": {"debut": "2027-04-30", "fin": "2027-05-01", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-04-30",
+      "fin": "2027-05-01",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "MAYDAY",
     "type": "festival",
     "paysCode": "DE",
@@ -5610,7 +5776,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "parookaville-allemagne",
-    "prochaineEdition": {"debut": "2027-07-16", "fin": "2027-07-18", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-16",
+      "fin": "2027-07-18",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Parookaville",
     "type": "festival",
     "paysCode": "DE",
@@ -5669,7 +5839,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ade-amsterdam-pays-bas",
-    "prochaineEdition": {"debut": "2027-10-20", "fin": "2027-10-24", "source": "https://djmag.com/news/ade-2027-dates-announced"},
+    "prochaineEdition": {
+      "debut": "2027-10-20",
+      "fin": "2027-10-24",
+      "source": "https://djmag.com/news/ade-2027-dates-announced"
+    },
     "nom": "Amsterdam Dance Event (ADE)",
     "type": "festival",
     "paysCode": "NL",
@@ -5700,7 +5874,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "mysteryland-pays-bas",
-    "prochaineEdition": {"debut": "2027-08-27", "fin": "2027-08-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-27",
+      "fin": "2027-08-29",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Mysteryland",
     "type": "festival",
     "paysCode": "NL",
@@ -5730,7 +5908,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "loveland-amsterdam-pays-bas",
-    "prochaineEdition": {"debut": "2027-08-14", "fin": "2027-08-15", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-14",
+      "fin": "2027-08-15",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Loveland Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -5761,7 +5943,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "defqon-1-pays-bas",
-    "prochaineEdition": {"debut": "2027-06-24", "fin": "2027-06-27", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-06-24",
+      "fin": "2027-06-27",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Defqon.1 Weekend Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -5819,7 +6005,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "soenda-utrecht-pays-bas",
-    "prochaineEdition": {"debut": "2027-05-29", "fin": "2027-05-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-05-29",
+      "fin": "2027-05-29",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Soenda Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -5964,11 +6154,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours de fête les pieds dans l’eau sur la plage et le toit du Palais des Festivals de Cannes, devant plus de 50 000 festivaliers.",
       "en": "Three days of beachfront and rooftop electronic stages at the Palais des Festivals in Cannes, drawing over 50,000 attendees."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-06",
+      "fin": "2027-08-08",
+      "source": "https://www.plages-electroniques.com"
     }
   },
   {
     "id": "tomorrowland-winter-france",
-    "prochaineEdition": {"debut": "2027-03-20", "fin": "2027-03-27", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-03-20",
+      "fin": "2027-03-27",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Tomorrowland Winter",
     "type": "festival",
     "paysCode": "FR",
@@ -6057,7 +6256,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "creamfields-royaume-uni",
-    "prochaineEdition": {"debut": "2027-08-26", "fin": "2027-08-29", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-26",
+      "fin": "2027-08-29",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Creamfields",
     "type": "festival",
     "paysCode": "GB",
@@ -6087,7 +6290,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "terminal-v-royaume-uni",
-    "prochaineEdition": {"debut": "2027-06-05", "fin": "2027-06-06", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-06-05",
+      "fin": "2027-06-06",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Terminal V",
     "type": "festival",
     "paysCode": "GB",
@@ -6173,6 +6380,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours à Peckham Rye Park au sud de Londres, célébrant l’héritage du Paradise Garage, de la house, du disco et des collectifs indépendants londoniens.",
       "en": "Three days in South London’s Peckham Rye Park celebrating the heritage of Paradise Garage, house, disco and independent London collectives."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-28",
+      "fin": "2027-05-30",
+      "source": "https://thisisgala.co.uk"
     }
   },
   {
@@ -6202,11 +6414,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival immersif au milieu d’une forêt abandonnée du Lincolnshire, créé par les fondateurs de Moda Black (Jaymo & Andy George).",
       "en": "Immersive forest festival in Lincolnshire created by Moda Black founders Jaymo & Andy George, blending house, disco and techno."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-26",
+      "fin": "2027-08-29",
+      "source": "https://lostvillagefestival.com"
     }
   },
   {
     "id": "aquasella-espagne",
-    "prochaineEdition": {"debut": "2027-08-12", "fin": "2027-08-15", "source": "https://miraespanha.com/en/techno-festival-spain/"},
+    "prochaineEdition": {
+      "debut": "2027-08-12",
+      "fin": "2027-08-15",
+      "source": "https://miraespanha.com/en/techno-festival-spain/"
+    },
     "nom": "Aquasella",
     "type": "festival",
     "paysCode": "ES",
@@ -6236,7 +6457,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "brunch-electronik-festival-espagne",
-    "prochaineEdition": {"debut": "2027-08-06", "fin": "2027-08-08", "source": "https://miraespanha.com/en/techno-festival-spain/"},
+    "prochaineEdition": {
+      "debut": "2027-08-06",
+      "fin": "2027-08-08",
+      "source": "https://miraespanha.com/en/techno-festival-spain/"
+    },
     "nom": "Brunch Electronik Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -6383,7 +6608,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dour-festival-belgique",
-    "prochaineEdition": {"debut": "2027-07-07", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-07",
+      "fin": "2027-07-11",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Dour Festival",
     "type": "festival",
     "paysCode": "BE",
@@ -6587,7 +6816,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "love-international-croatie",
-    "prochaineEdition": {"debut": "2027-07-07", "fin": "2027-07-13", "source": "https://www.technoairlines.com/festival/love-international-tisno-croatia-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-07",
+      "fin": "2027-07-13",
+      "source": "https://www.technoairlines.com/festival/love-international-tisno-croatia-2027"
+    },
     "nom": "Love International",
     "type": "festival",
     "paysCode": "HR",
@@ -6617,7 +6850,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dekmantel-selectors-croatie",
-    "prochaineEdition": {"debut": "2027-08-19", "fin": "2027-08-23", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-19",
+      "fin": "2027-08-23",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Dekmantel Selectors",
     "type": "festival",
     "paysCode": "HR",
@@ -6647,7 +6884,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ultra-europe-croatie",
-    "prochaineEdition": {"debut": "2027-07-09", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-09",
+      "fin": "2027-07-11",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Ultra Europe",
     "type": "festival",
     "paysCode": "HR",
@@ -6677,7 +6918,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "untold-roumanie",
-    "prochaineEdition": {"debut": "2027-08-05", "fin": "2027-08-08", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-05",
+      "fin": "2027-08-08",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "UNTOLD Festival",
     "type": "festival",
     "paysCode": "RO",
@@ -6707,7 +6952,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "electric-castle-roumanie",
-    "prochaineEdition": {"debut": "2027-07-14", "fin": "2027-07-18", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-14",
+      "fin": "2027-07-18",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Electric Castle",
     "type": "festival",
     "paysCode": "RO",
@@ -6795,7 +7044,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "street-parade-suisse",
-    "prochaineEdition": {"debut": "2027-08-14", "fin": "2027-08-14", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-14",
+      "fin": "2027-08-14",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Street Parade",
     "type": "festival",
     "paysCode": "CH",
@@ -6912,7 +7165,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ozora-festival-hongrie",
-    "prochaineEdition": {"debut": "2027-07-23", "fin": "2027-08-03", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-23",
+      "fin": "2027-08-03",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "O.Z.O.R.A. Festival",
     "type": "festival",
     "paysCode": "HU",
@@ -6942,7 +7199,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sziget-colosseum-hongrie",
-    "prochaineEdition": {"debut": "2027-08-10", "fin": "2027-08-14", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-08-10",
+      "fin": "2027-08-14",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Sziget (Colosseum & Bolt Party Arena)",
     "type": "festival",
     "paysCode": "HU",
@@ -7117,7 +7378,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "kala-festival-albanie",
-    "prochaineEdition": {"debut": "2027-06-02", "fin": "2027-06-09", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-06-02",
+      "fin": "2027-06-09",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Kala Festival",
     "type": "festival",
     "paysCode": "AL",
@@ -8585,6 +8850,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le petit frère printanier et bucolique de Dekmantel au bord de l’eau dans la réserve naturelle Het Twiske au nord d’Amsterdam.",
       "en": "Dekmantel’s bucolic spring sibling on the waterfront of the Het Twiske nature reserve just north of Amsterdam."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-15",
+      "fin": "2027-05-16",
+      "source": "https://www.lentekabinet.com"
     }
   },
   {
@@ -8648,7 +8918,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "parklife-manchester",
-    "prochaineEdition": {"debut": "2027-07-10", "fin": "2027-07-11", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-10",
+      "fin": "2027-07-11",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Parklife Festival",
     "type": "festival",
     "paysCode": "GB",
@@ -8705,6 +8979,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Sept scènes circulaires et immersives à Gunnersbury Park, dédiées au son underground britannique : UK bass, techno, breaks et jungle.",
       "en": "Seven circular, sound-obsessed stages in Gunnersbury Park dedicated to cutting-edge UK bass, techno, breaks and jungle."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-04",
+      "fin": "2027-09-04",
+      "source": "https://waterworksfestival.co.uk"
     }
   },
   {
@@ -8735,6 +9014,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival boutique caché dans les bois du domaine de Carreglwyd sur l’île d’Anglesey au Pays de Galles, prisé pour sa minimal, sa house et son electro.",
       "en": "Woodland boutique festival hidden on the Carreglwyd estate on the Isle of Anglesey in Wales, prized for minimal, house and electro."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-10",
+      "fin": "2027-06-13",
+      "source": "https://www.gottwood.co.uk"
     }
   },
   {
@@ -8827,7 +9111,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "medusa-sunbeach-cullera",
-    "prochaineEdition": {"debut": "2027-08-12", "fin": "2027-08-16", "source": "https://miraespanha.com/en/techno-festival-spain/"},
+    "prochaineEdition": {
+      "debut": "2027-08-12",
+      "fin": "2027-08-16",
+      "source": "https://miraespanha.com/en/techno-festival-spain/"
+    },
     "nom": "Medusa Sunbeach Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -8943,6 +9231,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Référence mondiale absolue de la darkprog, de la forest psytrance et de la psytech (scènes The Hive, The Swamp et The Seed) au fond d’un canyon boisé traversé par la rivière Mrežnica.",
       "en": "Global benchmark for darkprog, forest psytrance and psytech (across The Hive, The Swamp and The Seed stages) in a wooded canyon along the Mrežnica River."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-02",
+      "fin": "2027-08-08",
+      "source": "https://modemfestival.com"
     }
   },
   {
@@ -9747,7 +10040,6 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "wonderfruit-thailand",
-    "prochaineEdition": {"debut": "2026-12-03", "fin": "2026-12-07", "source": "https://www.technoairlines.com/festival/wonderfruit-pattaya-thailand-2026"},
     "nom": "Wonderfruit",
     "type": "festival",
     "paysCode": "TH",
@@ -11912,7 +12204,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "snowbombing-autriche",
-    "prochaineEdition": {"debut": "2027-04-05", "fin": "2027-04-10", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-04-05",
+      "fin": "2027-04-10",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Snowbombing",
     "type": "festival",
     "paysCode": "AT",
@@ -13174,7 +13470,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "primavera-bits-barcelone",
-    "prochaineEdition": {"debut": "2027-06-03", "fin": "2027-06-05", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-06-03",
+      "fin": "2027-06-05",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Primavera Sound (Primavera Bits & Warehouse)",
     "type": "festival",
     "paysCode": "ES",
@@ -21147,7 +21447,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "upclose-festival-paysbas",
-    "prochaineEdition": {"debut": "2027-05-15", "fin": "2027-05-16", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-05-15",
+      "fin": "2027-05-16",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Awakenings Upclose",
     "type": "festival",
     "paysCode": "NL",
@@ -23909,6 +24213,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Audio Visual Arts Festival installé sur les cales historiques du Titanic à Belfast, fer de lance de l’explosion techno, rave et visuelle irlandaise.",
       "en": "Audio Visual Arts Festival staged on Belfast’s historic Titanic Slipways, spearheading Ireland’s modern techno, rave and visual arts surge."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-28",
+      "fin": "2027-05-29",
+      "source": "https://avafestival.com"
     }
   },
   {
@@ -24060,7 +24369,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "monument-festival-norvege",
-    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-02", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-07-29",
+      "fin": "2027-08-02",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Monument Festival",
     "type": "festival",
     "paysCode": "NO",
@@ -24560,6 +24873,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Édition stambouliote de Sónar au complexe ultramoderne Zorlu PSM, pont sonore entre l’Europe et le Moyen-Orient autour de la techno et des arts numériques.",
       "en": "Istanbul edition of Sónar at the Zorlu PSM complex, bridging European and Middle Eastern electronic scenes across techno and digital arts."
+    },
+    "prochaineEdition": {
+      "debut": "2027-04-09",
+      "fin": "2027-04-10",
+      "source": "https://sonaristanbul.com"
     }
   },
   {
@@ -24890,7 +25208,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "hideout-zrce-croatie",
-    "prochaineEdition": {"debut": "2027-06-29", "fin": "2027-07-02", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-06-29",
+      "fin": "2027-07-02",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Hideout Festival",
     "type": "festival",
     "paysCode": "HR",
@@ -25244,7 +25566,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "909-festival-amsterdam-paysbas",
-    "prochaineEdition": {"debut": "2027-06-05", "fin": "2027-06-06", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-06-05",
+      "fin": "2027-06-06",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "909 Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -25803,6 +26129,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Institution du nord de l’Angleterre fondée par le Mint Club de Leeds sur une ferme verdoyante, réunissant house, minimal, tech house et drum & bass.",
       "en": "Northern England institution founded by Leeds’ Mint Club on Newsam Green Farm, spanning house, minimal, tech house and drum & bass."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-01",
+      "fin": "2027-05-02",
+      "source": "https://www.mintfestival.co.uk"
     }
   },
   {
@@ -26221,7 +26552,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "reverze-anvers-belgique",
-    "prochaineEdition": {"debut": "2027-02-26", "fin": "2027-02-27", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-02-26",
+      "fin": "2027-02-27",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Reverze",
     "type": "festival",
     "paysCode": "BE",
@@ -27192,7 +27527,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "northern-nights-californie-us",
-    "nom": "Northern Nights Music Festival",
+    "nom": "Northern Nights x Dirtybird Campout",
     "type": "festival",
     "paysCode": "US",
     "ville": {
@@ -27217,6 +27552,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours sous les séquoias géants centenaires au bord de la rivière Eel à la frontière de Humboldt et Mendocino, réunissant le Grove Stage et le River Stage.",
       "en": "Three days beneath towering ancient redwoods along the Eel River on the Humboldt-Mendocino county line across the Grove and River stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-15",
+      "fin": "2027-07-18",
+      "source": "https://northernnights.org"
     }
   },
   {
@@ -29731,7 +30071,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "beyond-the-pale-irlande",
-    "prochaineEdition": {"debut": "2027-06-11", "fin": "2027-06-13", "source": "https://www.technoairlines.com/blog/european-festivals-2027"},
+    "prochaineEdition": {
+      "debut": "2027-06-11",
+      "fin": "2027-06-13",
+      "source": "https://www.technoairlines.com/blog/european-festivals-2027"
+    },
     "nom": "Beyond The Pale",
     "type": "festival",
     "paysCode": "IE",
@@ -30207,7 +30551,8 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours les pieds dans le sable sur la plage de Cap Cabourg en Normandie, vitrine estivale de la nouvelle scène électro-pop, French Touch et house hexagonale.",
       "en": "Three-day beachside festival on the sands of Cap Cabourg in Normandy, showcasing emerging French Touch, indie dance, house and electro-pop artists."
-    }
+    },
+    "inactif": true
   },
   {
     "id": "open-beatz-allemagne",
@@ -30834,7 +31179,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "blackworks-festival-madrid-espagne",
-    "prochaineEdition": {"debut": "2027-04-02", "fin": "2027-04-03", "source": "https://miraespanha.com/en/techno-festival-spain/"},
+    "prochaineEdition": {
+      "debut": "2027-04-02",
+      "fin": "2027-04-03",
+      "source": "https://miraespanha.com/en/techno-festival-spain/"
+    },
     "nom": "Blackworks Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -30895,7 +31244,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sun-and-snow-sierra-nevada-espagne",
-    "prochaineEdition": {"debut": "2027-04-16", "fin": "2027-04-18", "source": "https://miraespanha.com/en/techno-festival-spain/"},
+    "prochaineEdition": {
+      "debut": "2027-04-16",
+      "fin": "2027-04-18",
+      "source": "https://miraespanha.com/en/techno-festival-spain/"
+    },
     "nom": "Sun & Snow Weekend",
     "type": "festival",
     "paysCode": "ES",
@@ -34502,7 +34855,8 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival phare des Caraïbes à Saint-Domingue offrant une grande scène dédiée à la musique électronique internationale, à la house et à l’indie dance.",
       "en": "Premier Caribbean festival in Santo Domingo featuring a dedicated electronic stage showcasing international house, techno and indie dance."
-    }
+    },
+    "inactif": true
   },
   {
     "id": "hjertoyafestivalen-bodo-norvege",
@@ -35318,7 +35672,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "zamna-tulum-mexique",
-    "prochaineEdition": {"debut": "2026-12-31", "fin": "2027-01-10", "source": "https://magneticmag.com/2026/09/zamna-tulum-2027-dates-multipass-tickets/"},
+    "prochaineEdition": {
+      "debut": "2026-12-31",
+      "fin": "2027-01-10",
+      "source": "https://magneticmag.com/2026/09/zamna-tulum-2027-dates-multipass-tickets/"
+    },
     "nom": "Zamna Tulum",
     "type": "festival",
     "paysCode": "MX",
@@ -35373,7 +35731,8 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand festival avant-gardiste de Mexico doté de scènes club et électroniques majeures réunissant têtes d’affiche mondiales et collectifs latinos comme NAAFI.",
       "en": "Forward-thinking Mexico City festival featuring major club and electronic stages alongside global headliners and Latin underground collectives like NAAFI."
-    }
+    },
+    "inactif": true
   },
   {
     "id": "storyland-carthagene-colombie",
@@ -35809,11 +36168,6 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
       "fr": "Décembre",
       "en": "December"
     },
-    "prochaineEdition": {
-      "debut": "2026-12-11",
-      "fin": "2026-12-13",
-      "source": "https://www.tatnews.org/2026/02/tat-announces-tomorrowland-thailand-full-scale-asian-debut-in-december-2026/"
-    },
     "styles": [
       "EDM",
       "Big Room",
@@ -35944,6 +36298,240 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival électronique de Sofia installé en 2026 au Sofia Airport Park, trois nuits de 18 h à 6 h entre melodic, progressive et techno.",
       "en": "Sofia electronic festival that moved to Sofia Airport Park in 2026, three nights from 6 pm to 6 am across melodic, progressive and techno."
+    }
+  },
+  {
+    "id": "hide-and-seek-festival-uk",
+    "nom": "Hide & Seek Festival",
+    "type": "festival",
+    "paysCode": "GB",
+    "ville": {
+      "fr": "Weston Park (Staffordshire)",
+      "en": "Weston Park (Staffordshire)"
+    },
+    "latitude": 52.6908,
+    "longitude": -2.2889,
+    "capacite": 12000,
+    "mois": {
+      "fr": "Juillet - Août",
+      "en": "July - August"
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-30",
+      "fin": "2027-08-01",
+      "source": "https://www.hideandseekfestival.co.uk"
+    },
+    "styles": [
+      "House",
+      "Minimal",
+      "Tech House",
+      "Techno",
+      "Disco"
+    ],
+    "site": "https://www.hideandseekfestival.co.uk",
+    "description": {
+      "fr": "Festival britannique pointu fondé par Josh Baker et installé dans le domaine de Weston Park, dédié à la house underground, au minimal, à l’electro et au disco.",
+      "en": "Curated UK electronic festival founded by Josh Baker on the grounds of Weston Park, championing underground house, minimal, electro and disco."
+    }
+  },
+  {
+    "id": "beat-herder-festival-uk",
+    "nom": "The Beat-Herder Festival",
+    "type": "festival",
+    "paysCode": "GB",
+    "ville": {
+      "fr": "Ribble Valley (Lancashire)",
+      "en": "Ribble Valley (Lancashire)"
+    },
+    "latitude": 53.9142,
+    "longitude": -2.3389,
+    "capacite": 12000,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-16",
+      "fin": "2027-07-18",
+      "source": "https://www.beatherder.co.uk"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Drum & Bass",
+      "Breaks",
+      "Dub"
+    ],
+    "site": "https://www.beatherder.co.uk",
+    "description": {
+      "fr": "Rendez-vous électronique indépendant niché dans la vallée de Ribble au Lancashire, célèbre pour ses vingt scènes construites à la main en forêt, ses sound systems house, techno, breaks et drum and bass.",
+      "en": "Independent electronic gathering tucked in Lancashire’s Ribble Valley, renowned for twenty hand-built woodland stages spanning house, techno, breaks and drum and bass."
+    }
+  },
+  {
+    "id": "origin-festival-uk",
+    "nom": "Origin Festival UK",
+    "type": "festival",
+    "paysCode": "GB",
+    "ville": {
+      "fr": "Abbots Ripton (Cambridgeshire)",
+      "en": "Abbots Ripton (Cambridgeshire)"
+    },
+    "latitude": 52.3886,
+    "longitude": -0.1931,
+    "capacite": 3000,
+    "mois": {
+      "fr": "Juillet",
+      "en": "July"
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-09",
+      "fin": "2027-07-11",
+      "source": "https://originfestival.co.uk"
+    },
+    "styles": [
+      "Psytrance",
+      "Psytech",
+      "Techno",
+      "Downtempo"
+    ],
+    "site": "https://originfestival.co.uk",
+    "description": {
+      "fr": "Édition britannique en plein air du célèbre festival psytrance sud-africain Origin dans le domaine boisé d’Abbots Ripton, réunissant scènes psytrance, forest techno et downtempo.",
+      "en": "Open-air UK edition of South Africa’s renowned Origin psytrance gathering on the wooded Abbots Ripton Estate, uniting psytrance, forest techno and downtempo stages."
+    }
+  },
+  {
+    "id": "tropikali-festival-amsterdam",
+    "nom": "Tropikali Festival",
+    "type": "festival",
+    "paysCode": "NL",
+    "villeSlug": "amsterdam-nl",
+    "ville": {
+      "fr": "Amsterdam (NDSM Wharf)",
+      "en": "Amsterdam (NDSM Wharf)"
+    },
+    "latitude": 52.4012,
+    "longitude": 4.8914,
+    "capacite": 10000,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-12",
+      "fin": "2027-06-12",
+      "source": "https://www.tropikali.nl"
+    },
+    "styles": [
+      "House",
+      "Techno",
+      "Indie Dance",
+      "Club"
+    ],
+    "site": "https://www.tropikali.nl",
+    "description": {
+      "fr": "Festival électronique indépendant et queer sur les anciens chantiers navals NDSM d’Amsterdam-Noord, réunissant quatre scènes entre house, techno et club global.",
+      "en": "Independent queer electronic music festival at Amsterdam-Noord’s historic NDSM shipyards, uniting four stages across house, techno and global club sounds."
+    }
+  },
+  {
+    "id": "zouav-fest-normandie-france",
+    "nom": "Zouav’Fest",
+    "type": "festival",
+    "paysCode": "FR",
+    "ville": {
+      "fr": "Muneville-sur-Mer (Normandie)",
+      "en": "Muneville-sur-Mer (Normandy)"
+    },
+    "latitude": 48.9325,
+    "longitude": -1.4811,
+    "capacite": 2500,
+    "mois": {
+      "fr": "Septembre",
+      "en": "September"
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-24",
+      "fin": "2027-09-26",
+      "source": "https://zouavfest.fr"
+    },
+    "styles": [
+      "Techno",
+      "Acid",
+      "Trance",
+      "House"
+    ],
+    "site": "https://zouavfest.fr",
+    "description": {
+      "fr": "Trois jours et deux nuits de musiques électroniques et d’arts vivants près de la côte de la Manche en Normandie, rythmant techno underground, acid et scénographie de chapiteau.",
+      "en": "Three days and two nights of electronic music and performing arts near Normandy’s English Channel coast, blending underground techno, acid and circus staging."
+    }
+  },
+  {
+    "id": "microasis-festival-hongrie",
+    "nom": "MicrOasis Festival",
+    "type": "festival",
+    "paysCode": "HU",
+    "ville": {
+      "fr": "Lengyeltóti (Manas Garden)",
+      "en": "Lengyeltóti (Manas Garden)"
+    },
+    "latitude": 46.6692,
+    "longitude": 17.6408,
+    "capacite": 1500,
+    "mois": {
+      "fr": "Août",
+      "en": "August"
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-19",
+      "fin": "2027-08-23",
+      "source": "https://microasis.eu"
+    },
+    "styles": [
+      "Minimal",
+      "Microhouse",
+      "House",
+      "Techno"
+    ],
+    "site": "https://microasis.eu",
+    "description": {
+      "fr": "Rassemblement intimiste de quatre jours au bord du lac de Manas Garden en Hongrie, entièrement dédié à la microhouse, au minimal et à la techno sur systèmes Danley et Funktion-One.",
+      "en": "Intimate four-day lakeside gathering at Hungary’s Manas Garden devoted to microhouse, minimal and techno on tuned Danley and Funktion-One sound systems."
+    }
+  },
+  {
+    "id": "luminosity-beach-festival-pays-bas",
+    "nom": "Luminosity Beach Festival",
+    "type": "festival",
+    "paysCode": "NL",
+    "ville": {
+      "fr": "Zandvoort Beach",
+      "en": "Zandvoort Beach"
+    },
+    "latitude": 52.3752,
+    "longitude": 4.5276,
+    "capacite": 25000,
+    "mois": {
+      "fr": "Juin",
+      "en": "June"
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-24",
+      "fin": "2027-06-27",
+      "source": "https://luminosity-events.nl"
+    },
+    "styles": [
+      "Trance",
+      "Progressive Trance",
+      "Psytrance",
+      "Hard Trance"
+    ],
+    "site": "https://luminosity-events.nl",
+    "description": {
+      "fr": "Le plus grand rassemblement trance sur plage d’Europe à Zandvoort en mer du Nord, célébrant vingt ans de trance classique, uplifting, progressive et tech-trance sur quatre jours.",
+      "en": "Europe’s premier beach trance gathering on the North Sea shore in Zandvoort, celebrating two decades of classic, uplifting, progressive and tech-trance over four days."
     }
   }
 ];

@@ -268,7 +268,7 @@ describe('Atlas des clubs et festivals', () => {
   });
   it('donne des prochaines editions bien formees, avec leur source (28 novembre 2026)', () => {
     const avecEdition = TOUS_LIEUX_ET_FESTIVALS.filter((f) => f.prochaineEdition);
-    expect(avecEdition.length).toBeGreaterThanOrEqual(60);
+    expect(avecEdition.length).toBeGreaterThanOrEqual(80);
     for (const f of avecEdition) {
       const e = f.prochaineEdition!;
       expect(e.debut).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -276,8 +276,29 @@ describe('Atlas des clubs et festivals', () => {
       expect(e.fin >= e.debut).toBe(true);
       expect(e.source).toMatch(/^https:\/\//);
     }
-    for (const id of ['rainbow-spirit-australie', 'field-maneuvers-royaume-uni', 'meakusma-belgique', 'memori-festival-france', 'tomorrowland-thailande']) {
+    for (const id of [
+      'rainbow-spirit-australie',
+      'field-maneuvers-royaume-uni',
+      'meakusma-belgique',
+      'memori-festival-france',
+      'tomorrowland-thailande',
+      'hide-and-seek-festival-uk',
+      'beat-herder-festival-uk',
+      'origin-festival-uk',
+      'tropikali-festival-amsterdam',
+      'zouav-fest-normandie-france',
+      'microasis-festival-hongrie',
+      'luminosity-beach-festival-pays-bas',
+    ]) {
       expect(LIEUX_ET_FESTIVALS.find((f) => f.id === id)).toBeDefined();
+    }
+    for (const idArchive of [
+      'axe-ceremonia-mexico-mexique',
+      'cabourg-mon-amour-france',
+      'isle-of-light-saint-domingue-republique-dominicaine',
+    ]) {
+      expect(LIEUX_ET_FESTIVALS.find((f) => f.id === idArchive)).toBeUndefined();
+      expect(TOUS_LIEUX_ET_FESTIVALS.find((f) => f.id === idArchive)?.inactif).toBe(true);
     }
   });
 });

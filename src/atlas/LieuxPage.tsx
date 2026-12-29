@@ -293,12 +293,40 @@ function LienInstagram({ lieu, className }: { readonly lieu: LieuOuFestival; rea
   );
 }
 
+const MOIS_FESTIVALS: readonly { code: string; fr: string; en: string; mots: readonly string[] }[] = [
+  { code: '01', fr: 'Janvier', en: 'January', mots: ['janvier', 'january'] },
+  { code: '02', fr: 'Février', en: 'February', mots: ['fevrier', 'february'] },
+  { code: '03', fr: 'Mars', en: 'March', mots: ['mars', 'march'] },
+  { code: '04', fr: 'Avril', en: 'April', mots: ['avril', 'april'] },
+  { code: '05', fr: 'Mai', en: 'May', mots: ['mai', 'may'] },
+  { code: '06', fr: 'Juin', en: 'June', mots: ['juin', 'june'] },
+  { code: '07', fr: 'Juillet', en: 'July', mots: ['juillet', 'july'] },
+  { code: '08', fr: 'Août', en: 'August', mots: ['aout', 'august'] },
+  { code: '09', fr: 'Septembre', en: 'September', mots: ['septembre', 'september'] },
+  { code: '10', fr: 'Octobre', en: 'October', mots: ['octobre', 'october'] },
+  { code: '11', fr: 'Novembre', en: 'November', mots: ['novembre', 'november'] },
+  { code: '12', fr: 'Décembre', en: 'December', mots: ['decembre', 'december'] },
+];
+
+//ms comment : True when a festival happens in the chosen month
+function correspondAuMois(lieu: LieuOuFestival, moisCode: string): boolean {
+  if (!moisCode) return true;
+  if (lieu.prochaineEdition?.debut.slice(5, 7) === moisCode) return true;
+  if (lieu.prochaineEdition?.fin.slice(5, 7) === moisCode) return true;
+  const info = MOIS_FESTIVALS.find((m) => m.code === moisCode);
+  if (!info) return true;
+  const texte = normaliser(`${lieu.mois?.fr ?? ''} ${lieu.mois?.en ?? ''}`);
+  return info.mots.some((mot) => texte.includes(mot));
+}
+
 //ms comment : The page of the clubs and festivals
 export function LieuxPage() {
   //ms comment : Kind of place chosen
   const [filtreType, setFiltreType] = useState<FiltreType>(() => parametreDuLien('type', TYPES_DU_LIEN) ?? 'tout');
   //ms comment : Part of the world shown
-  const [zoneCarte, setZoneCarte] = useState<ZoneCarte>('atlantique');
+  const [zoneCarte, setZoneCarte] = useState<ZoneCarte>(() =>
+    parametreDuLien('type', TYPES_DU_LIEN) === 'festival' && !villeDuLien() ? 'monde' : 'atlantique'
+  );
   /* LA CARTE EN PLEIN ECRAN, au telephone (14 novembre 2026) : comme une
      application de cartes, elle prend tout l'ecran le temps de chercher, et
      la page ne defile pas dessous. */
@@ -307,14 +335,19 @@ export function LieuxPage() {
   //ms comment : Country chosen
   const [paysActif, setPaysActif] = useState<string>('');
   //ms comment : City chosen
-  const [villeActive, setVilleActive] = useState<string>(
-    () => trouverSlugVilleClub(villeDuLien()) || trouverSlugVilleClub(villeDeSession())
-  );
+  const [villeActive, setVilleActive] = useState<string>(() => {
+    const explicite = trouverSlugVilleClub(villeDuLien());
+    if (explicite) return explicite;
+    if (parametreDuLien('type', TYPES_DU_LIEN) === 'festival') return '';
+    return trouverSlugVilleClub(villeDeSession());
+  });
   //ms comment : Text searched
   const [requete, setRequete] = useState<string>('');
   //ms comment : Music style chosen
   const [styleActif, setStyleActif] = useState<string>('');
-  //ms comment : True when showing only places with upcoming nights
+  //ms comment : Month chosen for festivals
+  const [moisActif, setMoisActif] = useState<string>('');
+  //ms comment : True when showing only places with upcoming nights (or 2027 dates for festivals)
   const [avecSoirees, setAvecSoirees] = useState<boolean>(false);
   /* UNE FICHE OUVERTE PAR SON ADRESSE (19 decembre 2026) : /festivals/<id>/
      et /clubs/<ville>/<id>/ arrivent ici avec ?festival= ou ?lieu=, et la
@@ -541,12 +574,18 @@ export function LieuxPage() {
     const q = normaliser(requete.trim());
     const qCompact = q.replace(/\b(and|et)\b/g, '').replace(/[\s\-'&.+]+/g, '');
     const styleNorm = styleActif ? normaliser(styleActif) : '';
+    const aujourdhui = new Date().toISOString().slice(0, 10);
     return tousLieux.filter((l) => {
       if (styleNorm && !l.styles.some((s) => normaliser(s) === styleNorm)) return false;
+      if (moisActif && l.type === 'festival' && !correspondAuMois(l, moisActif)) return false;
       if (avecSoirees) {
-        const slug = l.villeSlug ?? '';
-        const deLaVille = slug ? soireesParVille[slug] : undefined;
-        if (!deLaVille || soireesPourLieu(l, deLaVille).length === 0) return false;
+        if (l.type === 'festival') {
+          if (!l.prochaineEdition || l.prochaineEdition.fin < aujourdhui) return false;
+        } else {
+          const slug = l.villeSlug ?? '';
+          const deLaVille = slug ? soireesParVille[slug] : undefined;
+          if (!deLaVille || soireesPourLieu(l, deLaVille).length === 0) return false;
+        }
       }
       if (!q) return true;
       const pays = paysMap.get(l.paysCode);
@@ -570,7 +609,7 @@ export function LieuxPage() {
         texte.replace(/\b(and|et)\b/g, '').replace(/[\s\-'&.+]+/g, '').includes(qCompact)
       );
     });
-  }, [requete, styleActif, avecSoirees, soireesParVille, paysMap, tousLieux]);
+  }, [requete, styleActif, moisActif, avecSoirees, soireesParVille, paysMap, tousLieux]);
 
   /* Lieux correspondant au type (Tout / Clubs & bars / Festivals / Salles) et a la recherche textuelle :
      tous leurs marqueurs restent visibles sur la carte meme quand on zoome ou dezoome. */
@@ -690,6 +729,8 @@ export function LieuxPage() {
         carte.jumpTo({ center: [lieuDuLien.longitude, lieuDuLien.latitude], zoom: lieuDuLien.type === 'festival' ? 6.5 : 14 });
       } else if (vInit) {
         carte.jumpTo({ center: [vInit.longitude, vInit.latitude], zoom: 11.5 });
+      } else if (zoneCarte === 'monde') {
+        carte.fitBounds(CADRES_ZONES.monde, { padding: 28, duration: 0 });
       } else {
         carte.fitBounds(CADRES_ZONES.atlantique, { padding: 28, duration: 0 });
       }
@@ -729,7 +770,7 @@ export function LieuxPage() {
      on verifie la ville d'attache de son profil puis on la devine par son adresse IP. */
   //ms comment : Opens the city of the visitor when none is chosen
   useEffect(() => {
-    if (villeActive) return;
+    if (villeActive || filtreType === 'festival') return;
     let annule = false;
 
     void Promise.all([obtenirVillesSupabase(), villeDattache(), ouJeSuisAvecSecours()]).then(
@@ -964,6 +1005,7 @@ export function LieuxPage() {
     setPaysActif('');
     setVilleActive('');
     setStyleActif('');
+    setMoisActif('');
     setAvecSoirees(false);
     setCadreVisible(null);
     setRequete('');
@@ -1139,19 +1181,35 @@ export function LieuxPage() {
                 ))}
             </select>
 
-            <select
-              className="lx-select"
-              value={villeActive}
-              aria-label={t.clubsToutesLesVilles}
-              onChange={(e) => choisirVille(e.target.value)}
-            >
-              <option value="">{t.clubsToutesLesVilles}</option>
-              {villesFiltreesParPays.map((v) => (
-                <option key={v.slug} value={v.slug}>
-                  {v.nom[langue]}
-                </option>
-              ))}
-            </select>
+            {filtreType === 'festival' ? (
+              <select
+                className="lx-select"
+                value={moisActif}
+                aria-label={langue === 'fr' ? 'Tous les mois' : 'All months'}
+                onChange={(e) => setMoisActif(e.target.value)}
+              >
+                <option value="">{langue === 'fr' ? 'Tous les mois' : 'All months'}</option>
+                {MOIS_FESTIVALS.map((m) => (
+                  <option key={m.code} value={m.code}>
+                    {m[langue]}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <select
+                className="lx-select"
+                value={villeActive}
+                aria-label={t.clubsToutesLesVilles}
+                onChange={(e) => choisirVille(e.target.value)}
+              >
+                <option value="">{t.clubsToutesLesVilles}</option>
+                {villesFiltreesParPays.map((v) => (
+                  <option key={v.slug} value={v.slug}>
+                    {v.nom[langue]}
+                  </option>
+                ))}
+              </select>
+            )}
 
             <select
               className="lx-select"
@@ -1174,11 +1232,17 @@ export function LieuxPage() {
               onClick={() => {
                 const suivant = !avecSoirees;
                 setAvecSoirees(suivant);
-                if (suivant && villeActive) chargerSoireesVille(villeActive);
+                if (suivant && villeActive && filtreType !== 'festival') chargerSoireesVille(villeActive);
               }}
             >
               <span className="lx-bascule-point" aria-hidden="true" />
-              {langue === 'fr' ? 'Avec soirées' : 'Upcoming nights'}
+              {filtreType === 'festival'
+                ? langue === 'fr'
+                  ? 'Dates 2027'
+                  : '2027 dates'
+                : langue === 'fr'
+                  ? 'Avec soirées'
+                  : 'Upcoming nights'}
             </button>
           </div>
 
@@ -1242,7 +1306,7 @@ export function LieuxPage() {
                     ? ` · ${paysMap.get(paysActif)!.nom[langue]}`
                     : ''}
               </span>
-              {(filtreType !== 'tout' || paysActif || villeActive || styleActif || avecSoirees || requete || cadreVisible) && (
+              {(filtreType !== 'tout' || paysActif || villeActive || styleActif || moisActif || avecSoirees || requete || cadreVisible) && (
                 <button type="button" className="lx-reset" onClick={reinitialiser}>
                   {langue === 'fr' ? 'Réinitialiser' : 'Reset'}
                 </button>
