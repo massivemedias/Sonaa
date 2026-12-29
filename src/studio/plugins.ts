@@ -71,7 +71,7 @@ export const FAMILLES_STUDIO = [
       ['chorus', 'Chorus'],
       ['phaser', 'Phaser'],
       ['autopan', 'Autopan'],
-      ['repeat', 'Repeat'],
+      ['glitch', 'Glitch'],
     ],
   ],
   [

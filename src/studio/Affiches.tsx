@@ -116,7 +116,7 @@ function Pieces() {
       </div>
       <ul>
         {PIECES.map((slug) => (
-          <li key={slug}>
+          <li key={slug} style={{ '--l': mesureDe(slug).width } as CSSProperties}>
             <img src={`${import.meta.env.BASE_URL}studio/affiches/${slug}-${langue}.webp`} alt={`${nomDuPlugin(slug)}. ${t.studioPage.plugins[slug]}`} {...mesureDe(slug)} loading="lazy" decoding="async" />
           </li>
         ))}

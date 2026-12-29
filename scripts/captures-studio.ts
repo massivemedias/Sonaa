@@ -75,11 +75,13 @@ await Promise.all(
    captures.json, que la page lit pour garder leur place. */
 //ms comment : Raw captures of the plugins
 const NOMS = existsSync(`${dossier}/plugins`) ? readdirSync(`${dossier}/plugins`).filter((f) => f.endsWith('.png')) : [];
-/* VINTAGE EST COUPE A GAUCHE : cette partie de sa face porte le nom de ses
-   machines, des marques ecrites a l'envers, qui n'ont pas leur place dans une
-   page publique. Le reste est montre tel quel. */
+/* VINTAGE ET BASS SONT COUPES A GAUCHE : cette partie de leur face porte le nom
+   de machines, des marques ecrites a l'envers, qui n'ont pas leur place dans
+   une page publique. Le reste est montre tel quel. */
 //ms comment : How many pixels to cut on the left, by plugin
-const COUPE: Record<string, number> = { vintage: 1006 };
+const COUPE: Record<string, number> = { vintage: 284, bass: 366 };
+//ms comment : How many pixels to cut at the bottom, by plugin: a bar cut in two by the left cut
+const PIED: Record<string, number> = { bass: 56 };
 /* LE THEME DE CHAQUE AFFICHE : celui qui ressort sur son fond (Affiches.tsx).
    Ses captures ne servent qu'a elle. */
 //ms comment : Theme of the app used on each poster
@@ -105,7 +107,8 @@ const preparer = async (fichier: string): Promise<void> => {
   ];
   if (sorties.length === 0) return;
   const image = sharp(`${dossier}/plugins/${fichier}`);
-  const { width = 0, height = 0 } = await image.metadata();
+  const { width = 0, height: haut = 0 } = await image.metadata();
+  const height = haut - (PIED[nom] ?? 0);
   const gauche = COUPE[nom] ?? 0;
   mesures[nom] = [Math.round((width - gauche) / 2), Math.round(height / 2)];
   const prete = image.extract({ left: gauche, top: 0, width: width - gauche, height }).resize({ width: LARGEUR_MAX, withoutEnlargement: true });

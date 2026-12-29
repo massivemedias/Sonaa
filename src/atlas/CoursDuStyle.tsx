@@ -424,8 +424,19 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
       <AvisAffiliation achats={outils.photos.flatMap((o) => o.achats)} />
     </div>
   );
+  /* LE LOGICIEL DU SITE (Mika, le 29 decembre 2026 : « faut que ce soit le
+     logiciel de sonaa.ca »). Son onglet Clips a les memes styles que l'atlas,
+     au meme identifiant, et chacun y renvoie ici. */
   const suite = cours && (
     <>
+      <section className="cours-section">
+        <h3 className="cours-section-titre">{t.coursStudioTitre}</h3>
+        <p>{t.coursStudio}</p>
+        <a className="cours-studio-lien" href="#/studio">
+          {t.coursStudioLien}
+        </a>
+      </section>
+
       {outils.autres.length > 0 && (
         <section className="cours-section">
           <h3 className="cours-section-titre">{t.coursAutresOutils}</h3>

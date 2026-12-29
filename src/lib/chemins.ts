@@ -27,7 +27,7 @@
  * (scripts/generer-chemins-styles.ts). Le corpus reste dans le morceau que la
  * page des styles charge a la demande. */
 import CHEMINS_STYLES from '../data/chemins-styles.json';
-import { familleEstValide, guideParId, guideParSlug, pluginEstValide } from '../studio/seo-guides.ts';
+import { familleEstValide, guideParId, guideParSlug, pluginDeLAdresse } from '../studio/seo-guides.ts';
 
 //ms comment : Address of the site
 export const ORIGINE = 'https://sonaa.ca';
@@ -146,7 +146,8 @@ export function hashDuChemin(chemin: string): string | null {
   const studioFamille = c.match(/^\/studio\/famille\/([a-z-]+)\/$/);
   if (studioFamille && familleEstValide(studioFamille[1] ?? '')) return `#/studio/famille/${studioFamille[1]}`;
   const studioPlugin = c.match(/^\/studio\/plugin\/([a-z-]+)\/$/);
-  if (studioPlugin && pluginEstValide(studioPlugin[1] ?? '')) return `#/studio/plugin/${studioPlugin[1]}`;
+  const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
+  if (pluginLu) return `#/studio/plugin/${pluginLu}`;
   const studioGuide = c.match(/^\/studio\/([a-z0-9-]+)\/$/);
   if (studioGuide) {
     const g = guideParSlug(studioGuide[1] ?? '');
@@ -214,7 +215,8 @@ export function cheminDuHash(hash: string): string {
   const studioFamille = base.match(/^#\/studio\/famille\/([a-z-]+)(?:\/|$)/);
   if (studioFamille && familleEstValide(studioFamille[1] ?? '')) return `/studio/famille/${studioFamille[1]}/`;
   const studioPlugin = base.match(/^#\/studio\/plugin\/([a-z-]+)(?:\/|$)/);
-  if (studioPlugin && pluginEstValide(studioPlugin[1] ?? '')) return `/studio/plugin/${studioPlugin[1]}/`;
+  const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
+  if (pluginLu) return `/studio/plugin/${pluginLu}/`;
   const studioGuide = base.match(/^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$)/);
   if (studioGuide) {
     const g = guideParId(studioGuide[1] ?? '');

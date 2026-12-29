@@ -447,6 +447,16 @@
   border-color: var(--accent);
 }
 
+/*ms comment : Courses: link to Sonaa Studio; sets its text style */
+.cours-studio-lien {
+  display: inline-block;
+  margin-top: var(--espace-8);
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /*ms comment : Courses: sources; sets its text style */
 .cours-sources {
   margin: var(--espace-32) 0 0;

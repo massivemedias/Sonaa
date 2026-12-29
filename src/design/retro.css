@@ -413,6 +413,12 @@
   --rayon-pilule: 6px;
 
   /* Le Studio n'a pas de titres d'affiche : ils parlent plus bas ici. */
+  /*ms comment : How a poster title grows with the window, read here and in affiche-de-page.css */
+  --pas-titre-affiche: 5.8vw;
+  /*ms comment : Smaller step of a title in a poster, read in affiche-de-page.css and lieux.css */
+  --pas-titre-lieu: 4.2vw;
+  /*ms comment : Step of the name column of the bands (here) and of the height of the posters (affiche-de-page.css) */
+  --pas-bande: 21vw;
   /*ms comment : size of a page title */
   --titre-page: clamp(2rem, 4.4vw, 3.25rem);
   /*ms comment : size of a section title */
@@ -956,7 +962,7 @@
   color: inherit;
 }
 :root[data-theme='retro'] :is(.ac-porte-nom, .stu-famille-nom) {
-  flex: 0 0 clamp(196px, 21vw, 330px);
+  flex: 0 0 clamp(196px, var(--pas-bande), 330px);
   font-size: clamp(1.4rem, calc(var(--bande) * 0.47), 2.2rem);
 }
 :root[data-theme='retro'] .stu-famille-nom {
@@ -1152,7 +1158,7 @@
   }
 }
 :root[data-theme='retro'] .stu-chapitre-titre {
-  font-size: clamp(2.4rem, 5.8vw, 4.8rem);
+  font-size: clamp(2.4rem, var(--pas-titre-affiche), 4.8rem);
   line-height: 1;
 }
 

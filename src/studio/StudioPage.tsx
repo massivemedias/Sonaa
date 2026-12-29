@@ -26,7 +26,7 @@ import { GesteStudio } from './GesteStudio.tsx';
 import { Familles, RangeeDAppareils, useProgramme } from './Programme.tsx';
 import { Ruban } from './Ruban.tsx';
 import { SectionsSeoStudio } from './StudioPagesSeo.tsx';
-import { familleEstValide, guideParId, pluginEstValide, type GuideStudioId } from './seo-guides.ts';
+import { familleEstValide, guideParId, pluginDeLAdresse, type GuideStudioId } from './seo-guides.ts';
 import { TitreStudio } from './TitreStudio.tsx';
 import type { FamilleStudio, SlugPlugin } from './plugins.ts';
 import './studio.css';
@@ -73,7 +73,8 @@ const lireSousRoute = (): SousRouteStudio => {
   const famille = /^#\/studio\/famille\/([a-z-]+)(?:\/|$|\?)/.exec(hash)?.[1];
   if (famille && familleEstValide(famille)) return { genre: 'famille', famille };
   const plugin = /^#\/studio\/plugin\/([a-z-]+)(?:\/|$|\?)/.exec(hash)?.[1];
-  if (plugin && pluginEstValide(plugin)) return { genre: 'plugin', slug: plugin };
+  const slug = plugin && pluginDeLAdresse(plugin);
+  if (slug) return { genre: 'plugin', slug };
   return { genre: 'principal' };
 };
 

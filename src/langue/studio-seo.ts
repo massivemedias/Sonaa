@@ -275,7 +275,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Vingt-trois effets dessinés pour être tirés à la souris',
-          texte: 'Timbre (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Espace (Reverb, Delay, Chorus, Phaser, Autopan, Repeat), Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) et Outils (Notes, Scope, Utility, Patch FX) fonctionnent tous en prise directe.',
+          texte: 'Timbre (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Espace (Reverb, Delay, Chorus, Phaser, Autopan, Glitch), Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) et Outils (Notes, Scope, Utility, Patch FX) fonctionnent tous en prise directe.',
         },
       ],
       faq: [
@@ -350,7 +350,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Sampler, One Shot et Tuner',
-          texte: 'Sampler joue un son au clavier, d’un coup ou coupé en tranches. One Shot offre neuf effets rapides sur une frappe unique. Tuner vous permet d’écouter vos playlists directement dans une piste.',
+          texte: 'Sampler joue un son au clavier, d’un coup ou coupé en tranches, ou plusieurs sons répartis sur les touches. One Shot offre neuf effets rapides sur une frappe unique. Tuner vous permet d’écouter vos playlists directement dans une piste.',
         },
       ],
       faq: [
@@ -375,7 +375,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Limbo, Vintage, Bass et Arp',
-          texte: 'Limbo fait évoluer nappes et drones pendant des minutes. Vintage regroupe six synthés d’époque. Bass livre quatorze styles de basses prêts en un clic, et Arp transforme un accord tenu en séquence complète.',
+          texte: 'Limbo fait évoluer nappes et drones pendant des minutes. Vintage regroupe six synthés d’époque. Bass livre vingt styles de basses prêts en un clic, et Arp transforme un accord tenu en séquence complète.',
         },
       ],
       faq: [
@@ -386,13 +386,13 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     'techno-house': {
       titreSeo: 'Produire de la techno et de la house avec Sonaa Studio · SONAA',
-      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 14 styles, Duck pour le sidechain, Filter EQ 24 filtres et clips pour tous les sous-genres techno et house.',
+      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 20 styles, Duck pour le sidechain, Filter EQ 24 filtres et clips pour tous les sous-genres techno et house.',
       h1: 'Produire de la techno et de la house, du premier groove au club',
       chapeau: 'Des grooves hypnotiques de minimal et dub techno aux basses acides et house de Chicago, Sonaa Studio rassemble dans une seule fenêtre les outils exacts de la culture club.',
       sections: [
         {
           titre: 'Construire un kick et une basse qui respirent',
-          texte: 'Kick calcule la hauteur, le claquement et la longueur de votre grosse caisse sans sample. Posez Bass juste derrière (quatorze styles prêts en un clic) et laissez Duck effacer le grave sous chaque frappe selon la courbe que vous dessinez.',
+          texte: 'Kick bâtit votre grosse caisse en quatre couches, et vous dessinez sa hauteur et son volume sur l’onde. Posez Bass juste derrière (vingt styles prêts en un clic) et laissez Duck effacer le grave sous chaque frappe selon la courbe que vous dessinez.',
         },
         {
           titre: 'Faire bouger la texture sur huit minutes',
@@ -417,7 +417,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       sections: [
         {
           titre: 'Trancher les breaks et jouer les basses',
-          texte: 'Découpez une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combinez Drum Box et Cargo pour des couches modernes. Bass fournit quatorze styles de graves jusqu’au dubstep.',
+          texte: 'Découpez une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combinez Drum Box et Cargo pour des couches modernes. Bass fournit vingt styles de graves jusqu’au dubstep.',
         },
         {
           titre: 'Sculpter le punch et la saturation',
@@ -493,7 +493,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       chapeau: 'Huit synthés complémentaires, du drone de dix minutes à la basse immédiate. Wave, Tandem et Touch lisent le MPE : chaque doigt a son geste.',
       faq: [
         { q: 'Quels synthés supportent le MPE ?', r: 'Wave, Tandem et Touch sont compatibles avec les claviers MPE.' },
-        { q: 'Quel synthé choisir pour débuter rapidement ?', r: 'Tandem montre ses deux oscillateurs et ses deux filtres d’un seul regard, et Bass propose quatorze styles de basses prêts en un clic.' },
+        { q: 'Quel synthé choisir pour débuter rapidement ?', r: 'Tandem se règle en six gestes, de sombre à brillant ou de mince à gros, et Bass propose vingt styles de basses prêts en un clic.' },
       ],
     },
     batteries: {
@@ -527,10 +527,10 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
     },
     espace: {
-      titreSeo: 'Effets d’espace de Sonaa Studio : Reverb, Delay, Chorus, Phaser, Autopan, Repeat · SONAA',
-      description: 'Reverb (avec gated reverb), échos de bande Delay, 6 chorus, phaser et flanger, panoramique rythmique et répétition sur la grille.',
+      titreSeo: 'Effets d’espace de Sonaa Studio : Reverb, Delay, Chorus, Phaser, Autopan, Glitch · SONAA',
+      description: 'Reverb (avec gated reverb), échos de bande Delay, 6 chorus, phaser et flanger, panoramique rythmique, et Glitch pour découper le son en rythme.',
       h1: 'Les 6 effets d’espace',
-      chapeau: 'Placez vos sons dans une petite pièce ou une cathédrale, figez un écho de bande calé au tempo, ou attrapez une tranche du signal pour la rejouer sur la grille.',
+      chapeau: 'Placez vos sons dans une petite pièce ou une cathédrale, figez un écho de bande calé au tempo, ou posez des blocs sur la grille de Glitch pour couper, répéter et tordre le son.',
       faq: [
         { q: 'Reverb inclut-il une gated reverb ?', r: 'Oui, en plus des espaces allant de la petite pièce à la cathédrale.' },
         { q: 'Delay se synchronise-t-il au tempo ?', r: 'Oui, les échos de bande sont calés au tempo et vont jusqu’au gel sonore.' },
@@ -715,7 +715,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Twenty-three hands-on effects',
-          texte: 'Tone (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Space (Reverb, Delay, Chorus, Phaser, Autopan, Repeat), Dynamics (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) and Tools (Notes, Scope, Utility, Patch FX) all respond directly to mouse drag.',
+          texte: 'Tone (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Space (Reverb, Delay, Chorus, Phaser, Autopan, Glitch), Dynamics (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) and Tools (Notes, Scope, Utility, Patch FX) all respond directly to mouse drag.',
         },
       ],
       faq: [
@@ -815,7 +815,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Limbo, Vintage, Bass and Arp',
-          texte: 'Limbo creates pads and drones that drift for minutes. Vintage gathers six classic-era synths. Bass ships fourteen instant bass styles, and Arp turns any held chord into a full sequence.',
+          texte: 'Limbo creates pads and drones that drift for minutes. Vintage gathers six classic-era synths. Bass ships twenty instant bass styles, and Arp turns any held chord into a full sequence.',
         },
       ],
       faq: [
@@ -826,13 +826,13 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
     },
     'techno-house': {
       titreSeo: 'Producing techno and house with Sonaa Studio · SONAA',
-      description: 'Synthesized kicks, 16-track Drum Box, 14-style Bass, Duck sidechain, 24-filter equalizer and style clips for techno and house production.',
+      description: 'Synthesized kicks, 16-track Drum Box, 20-style Bass, Duck sidechain, 24-filter equalizer and style clips for techno and house production.',
       h1: 'Produce techno and house from first groove to club master',
       chapeau: 'From hypnotic minimal and dub techno to classic house and acid basslines, Sonaa Studio puts core club production tools inside one uncluttered window.',
       sections: [
         {
           titre: 'Kick and bass that lock together',
-          texte: 'Shape pitch, click and length directly in Kick with zero samples. Pair it with Bass (fourteen ready-made styles) and let Duck carve space underneath using a custom curve.',
+          texte: 'Build your kick in four layers in Kick, and draw its pitch and volume right on the wave. Pair it with Bass (twenty ready-made styles) and let Duck carve space underneath using a custom curve.',
         },
         {
           titre: 'Keep long arrangements alive',
@@ -857,7 +857,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       sections: [
         {
           titre: 'Slice breakbeats and dial in subs',
-          texte: 'Cut any drum loop into playable slices with Sampler, or layer hits across Drum Box and Cargo. Bass offers fourteen low-end presets stretching up to dubstep.',
+          texte: 'Cut any drum loop into playable slices with Sampler, or layer hits across Drum Box and Cargo. Bass offers twenty low-end styles stretching up to dubstep.',
         },
         {
           titre: 'Push grit and transient snap',
@@ -933,7 +933,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       chapeau: 'Eight focused synths, from ten-minute evolving drones to instant club basses. Wave, Tandem and Touch support MPE for per-finger expression.',
       faq: [
         { q: 'Which synths support MPE?', r: 'Wave, Tandem and Touch all read MPE keyboards.' },
-        { q: 'Which synth is fastest for dialing in a sound?', r: 'Tandem puts two oscillators and two filters in plain sight, and Bass delivers fourteen styles in one click.' },
+        { q: 'Which synth is fastest for dialing in a sound?', r: 'Tandem is shaped with six gestures, from dark to bright or thin to big, and Bass delivers twenty styles in one click.' },
       ],
     },
     batteries: {
@@ -967,10 +967,10 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
     },
     espace: {
-      titreSeo: 'Space effects in Sonaa Studio: Reverb, Delay, Chorus, Phaser, Autopan, Repeat · SONAA',
-      description: 'Reverb (including gated reverb), tempo-synced tape Delay, six chorus machines, phaser/flanger, tempo autopan and grid-locked Repeat.',
+      titreSeo: 'Space effects in Sonaa Studio: Reverb, Delay, Chorus, Phaser, Autopan, Glitch · SONAA',
+      description: 'Reverb (including gated reverb), tempo-synced tape Delay, six chorus machines, phaser/flanger, tempo autopan, and Glitch to chop sound in time.',
       h1: 'The 6 space effects',
-      chapeau: 'Move sounds from tight rooms to cathedrals, freeze tempo-synced tape echoes, or grab a slice of audio and repeat it on the grid.',
+      chapeau: 'Move sounds from tight rooms to cathedrals, freeze tempo-synced tape echoes, or drop blocks on the Glitch grid to cut, repeat and bend the sound.',
       faq: [
         { q: 'Does Reverb include gated reverb?', r: 'Yes, alongside rooms ranging from tight spaces to cathedrals.' },
         { q: 'Is Delay tempo-synced?', r: 'Yes, its tape echoes lock to session tempo and stretch all the way to freeze.' },

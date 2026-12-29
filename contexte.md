@@ -36,6 +36,12 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **Sonaa Studio, le logiciel de sonaa.ca, sur `main`** (29 déc 2026, demande de Mika : « une totale adéquation avec
+  sonaa.ca.. pour tout ») : captures des 46 plugins et des fenêtres refaites sur la 1.2.1294 (`scripts/captures-studio.ts`,
+  FR et EN), textes périmés corrigés (Bass, Sampler, Wave, Filter EQ...), Repeat devient Glitch (l'ancienne adresse y
+  mène), batteries rangées à leur vraie largeur, images de partage refaites. Chaque page de style mène à ses clips dans
+  l'app ; l'app, elle, naît aux couleurs du site et ouvre ses pages (menu Aide, À propos, clic droit d'un style).
+  Une face refaite dans l'app se refait ici : textes, captures, partage.
 - **La page défile par-dessus les cartes, sur `main`** (27 déc 2026, demande de Mika) : sur les cinq cartes
   (`creerCarte`), la molette fait défiler la page tant qu'on n'a pas cliqué sur la carte ; au téléphone, un doigt fait
   défiler tant qu'on n'a pas tapé dessus. Pincer, Ctrl ou Cmd avec la molette, et les boutons zooment toujours.
@@ -591,6 +597,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 29 déc 2026, Claude Code : Sonaa Studio et sonaa.ca accordés, captures 1.2.1294, Glitch à la place de Repeat, liens
+  dans les deux sens. Publié.
 - 27 déc 2026, Claude Code : tête des news rangée (demande de Mika) : les vues (Le fil, Marques, Mon matos) sont des mots,
   les rayons et les genres une seule barre ; poussé sur `main`.
 - 27 déc 2026, Claude Code : tout le code du site commenté en anglais, une ligne `//ms comment :` par fonction, réglage

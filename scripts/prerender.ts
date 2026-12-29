@@ -45,6 +45,7 @@ import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langu
 import { etatDuStudio } from '../src/lib/studio.ts';
 import { FAMILLES_STUDIO, PLUGINS, mesureDe, nomDuPlugin } from '../src/studio/plugins.ts';
 import {
+  ANCIENS_PLUGINS,
   GUIDES_STUDIO,
   cheminDuGuide,
   familleDuPlugin,
@@ -1524,7 +1525,7 @@ for (const langue of ['fr', 'en'] as const) {
     const dim = mesureDe(slugP);
     const voisins = (FAMILLES_STUDIO.find(([f]) => f === famille)?.[1] ?? []).filter(([s]) => s !== slugP);
     const guidesLies = guidesPourPlugin(slugP);
-    ecrire({
+    const fiche: Page = {
       chemin: ch,
       langue: langue === 'en' ? 'en' : undefined,
       alterne: alt,
@@ -1567,7 +1568,11 @@ for (const langue of ['fr', 'en'] as const) {
           },
         },
       ],
-    });
+    };
+    ecrire(fiche);
+    // L'adresse d'un plugin qui a change de nom : la meme fiche, qui dit ou est la bonne
+    for (const [ancien, neuf] of Object.entries(ANCIENS_PLUGINS))
+      if (neuf === slugP) ecrire({ ...fiche, chemin: `${prefixeStudio}/plugin/${ancien}/`, alterne: undefined, canonique: ch });
   }
 }
 

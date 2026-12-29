@@ -251,7 +251,7 @@ const PLUGIN_FAMILLE: Record<SlugPlugin, FamilleStudio> = {
   chorus: 'espace',
   phaser: 'espace',
   autopan: 'espace',
-  repeat: 'espace',
+  glitch: 'espace',
   comp: 'dynamique',
   multiband: 'dynamique',
   punch: 'dynamique',
@@ -282,8 +282,18 @@ export const familleEstValide = (s: string): s is FamilleStudio =>
   (FAMILLES_IDS as readonly string[]).includes(s);
 
 //ms comment : Whether a text is a plugin
-export const pluginEstValide = (s: string): s is SlugPlugin =>
+const pluginEstValide = (s: string): s is SlugPlugin =>
   Object.prototype.hasOwnProperty.call(PLUGIN_FAMILLE, s);
+
+/* Repeat est devenu Glitch dans le logiciel le 28 decembre 2026 : son ancienne
+   adresse, deja dans les moteurs de recherche, mene a sa suite. */
+//ms comment : Old plugin addresses, and the plugin that replaced each one
+export const ANCIENS_PLUGINS: Readonly<Record<string, SlugPlugin>> = { repeat: 'glitch' };
+//ms comment : The plugin an address names, old names included
+export const pluginDeLAdresse = (s: string): SlugPlugin | undefined => {
+  const nom = ANCIENS_PLUGINS[s] ?? s;
+  return pluginEstValide(nom) ? nom : undefined;
+};
 
 //ms comment : Family of a plugin
 export const familleDuPlugin = (s: SlugPlugin): FamilleStudio => PLUGIN_FAMILLE[s];

@@ -1659,6 +1659,12 @@ interface Dictionnaire {
   readonly coursEtapes: string;
   //ms comment : Text: "Listen while you work"
   readonly coursReperes: string;
+  //ms comment : Text: "Start in Sonaa Studio"
+  readonly coursStudioTitre: string;
+  //ms comment : Text that says the clips of this style come with the app
+  readonly coursStudio: string;
+  //ms comment : Text: "Discover Sonaa Studio"
+  readonly coursStudioLien: string;
   //ms comment : Text: "Sources"
   readonly coursSources: string;
   //ms comment : Text: "Plugins and machines"
@@ -3769,6 +3775,9 @@ const FR: Dictionnaire = {
   coursMix: 'Le mix',
   coursEtapes: 'Pour commencer',
   coursReperes: 'À écouter en travaillant',
+  coursStudioTitre: 'Commencer dans Sonaa Studio',
+  coursStudio: 'L’app de SONAA, pour Mac et Windows, a au moins quatre clips de ce style tout prêts, de la basse à la mélodie, chacun avec son instrument et ses effets, tous dans la même tonalité.',
+  coursStudioLien: 'Découvrir Sonaa Studio',
   coursSources: 'Sources',
   coursOutils: 'Les plugins et machines',
   memeGenreQue: (nom) => `Même style que ${nom}`,
@@ -5518,6 +5527,9 @@ const EN: Dictionnaire = {
   coursMix: 'The mix',
   coursEtapes: 'Getting started',
   coursReperes: 'Listen while you work',
+  coursStudioTitre: 'Start in Sonaa Studio',
+  coursStudio: 'The SONAA app, for Mac and Windows, comes with at least four ready-made clips in this style, from bass to melody, each with its instrument and effects, all in the same key.',
+  coursStudioLien: 'Discover Sonaa Studio',
   coursSources: 'Sources',
   coursOutils: 'Plugins and machines',
   memeGenreQue: (nom) => `Same style as ${nom}`,

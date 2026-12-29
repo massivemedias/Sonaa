@@ -61,7 +61,7 @@
 /*ms comment : Venues: title; sets its text style */
 .lx-titre {
   margin: 0 0 12px;
-  font-size: clamp(2.3rem, 4.2vw, 3.8rem);
+  font-size: clamp(2.3rem, var(--pas-titre-lieu), 3.8rem);
   line-height: 0.95;
   color: var(--encre);
 }

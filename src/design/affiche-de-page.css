@@ -61,7 +61,7 @@
   display: flex;
   box-sizing: border-box;
   max-width: none;
-  min-height: clamp(230px, 21vw, 330px);
+  min-height: clamp(230px, var(--pas-bande), 330px);
   margin: calc(-1 * var(--sous)) calc(-1 * var(--bord)) var(--espace-24);
   padding: var(--espace-24) var(--bord) var(--espace-32);
   border: 0;
@@ -81,7 +81,7 @@
   border: 0;
   color: var(--encre-affiche);
   font-family: var(--police-titre);
-  font-size: clamp(2.6rem, 5.8vw, 5.2rem);
+  font-size: clamp(2.6rem, var(--pas-titre-affiche), 5.2rem);
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 0.94;
@@ -89,7 +89,7 @@
 }
 /* un titre qui est une phrase */
 :root[data-theme] body .tete-affiche.tete-affiche[data-titre='long'] :is(h1, h2) {
-  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  font-size: clamp(2.1rem, var(--pas-titre-lieu), 3.8rem);
   line-height: 0.98;
 }
 :root[data-theme] body .tete-affiche.tete-affiche > p {
