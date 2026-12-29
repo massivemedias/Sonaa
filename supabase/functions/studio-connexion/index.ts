@@ -18,10 +18,10 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
-//ms comment : Which sites can ask
+//ms comment : Which sites can ask, and the headers supabase-js really sends: without x-client-info the browser blocks the page
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 //ms comment : Makes an answer

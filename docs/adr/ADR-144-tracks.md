@@ -47,3 +47,8 @@ n'a vu que l'empreinte (PKCE), contre une session à lui
 vit deux minutes, sert une fois, et la base n'en garde que l'empreinte
 (`studio_codes`, fermée à tous). La page refuse tout retour ailleurs que
 `127.0.0.1`.
+
+Le 29 décembre 2026, premier essai sur un vrai Mac : la page échouait pour tout le
+monde. `supabase-js` envoie aussi l'en-tête `x-client-info`, que la fonction ne
+permettait pas, et le navigateur bloquait la demande. Toute fonction appelée depuis
+le site doit permettre cet en-tête.
