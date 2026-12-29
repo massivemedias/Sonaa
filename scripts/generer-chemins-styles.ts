@@ -22,15 +22,67 @@ import { slug } from '../src/lib/chemins.ts';
 
 //ms comment : File written for the site
 const SORTIE = fileURLToPath(new URL('../src/data/chemins-styles.json', import.meta.url));
+//ms comment : Light summary of families and styles, for the home page and small player
+const SORTIE_RESUME = fileURLToPath(new URL('../src/data/resume-styles.json', import.meta.url));
+
+/** La pochette qui represente une famille : celle de son genre majeur le
+    plus ancien qui en a une, ou de son premier genre a defaut. */
+//ms comment : Cover that stands for a family
+function pochetteDeLaFamille(fi: number): string | null {
+  const genres = STRUCTURES[fi]?.genres ?? [];
+  const majeurs = genres.filter((g) => g.major);
+  for (const g of [...majeurs, ...genres]) {
+    const p = g.tracks.find((tr) => tr.cover)?.cover ?? null;
+    if (p) return p;
+  }
+  return null;
+}
 
 //ms comment : Address of each style page
 const table: Record<string, string> = {};
+const familles: {
+  id: string;
+  label: string;
+  hue: number;
+  count: number;
+  description: string | null;
+  pochette: string | null;
+}[] = [];
+const genres: {
+  id: string;
+  label: string;
+  fi: number;
+  gl: number;
+  hue: number;
+  chemin: string;
+}[] = [];
+
 FAMILIES.forEach((f, fi) => {
-  table[`/styles/${slug(f.label)}/`] = `#/parcourir/${fi}`;
+  const cheminFamille = `/styles/${slug(f.label)}/`;
+  table[cheminFamille] = `#/parcourir/${fi}`;
+  familles.push({
+    id: f.id,
+    label: f.label,
+    hue: f.hue,
+    count: f.count,
+    description: f.description,
+    pochette: pochetteDeLaFamille(fi),
+  });
   (STRUCTURES[fi]?.genres ?? []).forEach((g, gl) => {
-    table[`/styles/${slug(f.label)}/${slug(g.label)}/`] = `#/parcourir/${fi}/${gl}`;
+    const cheminGenre = `/styles/${slug(f.label)}/${slug(g.label)}/`;
+    table[cheminGenre] = `#/parcourir/${fi}/${gl}`;
+    genres.push({
+      id: g.id,
+      label: g.label,
+      fi,
+      gl,
+      hue: f.hue,
+      chemin: cheminGenre,
+    });
   });
 });
 
 writeFileSync(SORTIE, `${JSON.stringify(table, null, 0)}\n`, 'utf8');
+writeFileSync(SORTIE_RESUME, `${JSON.stringify({ familles, genres }, null, 0)}\n`, 'utf8');
 console.log(`Chemins de styles : ${Object.keys(table).length} adresses ecrites dans src/data/chemins-styles.json.`);
+console.log(`Resume des styles : ${familles.length} familles et ${genres.length} genres ecrits dans src/data/resume-styles.json.`);

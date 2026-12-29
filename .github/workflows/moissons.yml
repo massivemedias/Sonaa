@@ -123,6 +123,16 @@ jobs:
         #ms comment : Command to run
         run: npm run ingerer:salles-mtl
 
+      # Calendriers directs des salles des autres villes (HTTP 200 sans CAPTCHA :
+      # Le Bikini Toulouse, Halle Tropisme Montpellier, Le Sucre et La Rayonne
+      # Lyon, La Machine et Petit Bain Paris).
+      #ms comment : Step: gets the parties from the official sites of venues across cities
+      - name: Salles des 20 villes (sites officiels)
+        #ms comment : If this step fails, the next ones still run
+        continue-on-error: true
+        #ms comment : Command to run
+        run: npm run ingerer:salles-monde
+
       # ── Les artistes ─────────────────────────────────────────────────
       #ms comment : Step: gets back the artist file of the night before
       - name: Releve des artistes (cache d'une nuit a l'autre)
@@ -172,19 +182,28 @@ jobs:
         #ms comment : Command to run
         run: npm run moissonner:actu-labels
 
+      # DATES OFFICIELLES DES FESTIVALS (JSON-LD gratuit, 0 jeton IA) : une
+      # tranche tournante de 50 festivals par nuit.
+      #ms comment : Step: refreshes official festival dates from JSON-LD at zero AI cost
+      - name: Dates officielles des festivals (JSON-LD)
+        #ms comment : If this step fails, the next ones still run
+        continue-on-error: true
+        #ms comment : Command to run
+        run: npm run moissonner:dates-festivals && npx vitest run src/data/lieux-et-festivals.test.ts || git checkout -- src/data/lieux-et-festivals.ts
+
       #ms comment : Step: saves the new data in the repository, only if it changed
       - name: Commettre si l'index a change
         #ms comment : Short name, so other steps can read its result
         id: commit
         #ms comment : Command to run
         run: |
-          if git diff --quiet -- src/data/artistes.json src/data/artistes-index.json src/data/labels.json src/data/labels-index.json src/data/labels-actu.json src/data/sorties-a-la-une.json; then
+          if git diff --quiet -- src/data/artistes.json src/data/artistes-index.json src/data/labels.json src/data/labels-index.json src/data/labels-actu.json src/data/sorties-a-la-une.json src/data/lieux-et-festivals.ts; then
             echo "change=non" >> "$GITHUB_OUTPUT"
             echo "Index inchange."
           else
             git config user.name "moissons"
             git config user.email "moissons@users.noreply.github.com"
-            git add src/data/artistes.json src/data/artistes-index.json src/data/labels.json src/data/labels-index.json src/data/labels-actu.json src/data/sorties-a-la-une.json
+            git add src/data/artistes.json src/data/artistes-index.json src/data/labels.json src/data/labels-index.json src/data/labels-actu.json src/data/sorties-a-la-une.json src/data/lieux-et-festivals.ts
             git commit -m "Artistes et labels : moisson de la nuit du $(date -u +%Y-%m-%d)"
             # LA BRANCHE A PU AVANCER PENDANT LES HUIT MINUTES DE MOISSON (une
             # publication, la moisson des news) : on se rebase avant de

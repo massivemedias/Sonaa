@@ -1507,6 +1507,9 @@ interface Dictionnaire {
   readonly lectureImpossible: string;
   //ms comment : Text: "member"
   readonly sourceMembre: string;
+  readonly sourceSalle: string;
+  readonly atlasResultats: (n: number) => string;
+  readonly atlasReinitialiser: string;
   //ms comment : Text: "Open the player"
   readonly ouvrirLecteur: string;
   //ms comment : Text: "Previous"
@@ -3700,6 +3703,9 @@ const FR: Dictionnaire = {
   soireeDepubliee: "Retirée du calendrier par un modérateur",
   lectureImpossible: "Lecture impossible.",
   sourceMembre: "membre",
+  sourceSalle: "site de la salle",
+  atlasResultats: (n) => `${n.toLocaleString("fr-CA")} résultat${n > 1 ? "s" : ""}`,
+  atlasReinitialiser: "Réinitialiser",
   ouvrirLecteur: "Ouvrir le lecteur",
   precedente: "Précédente",
   positionDansLaTrack: "Position dans la track",
@@ -5451,6 +5457,9 @@ const EN: Dictionnaire = {
   soireeDepubliee: "Removed from the calendar by a moderator",
   lectureImpossible: "Could not read.",
   sourceMembre: "member",
+  sourceSalle: "venue site",
+  atlasResultats: (n) => `${n.toLocaleString("en-CA")} result${n !== 1 ? "s" : ""}`,
+  atlasReinitialiser: "Reset",
   ouvrirLecteur: "Open the player",
   precedente: "Previous",
   positionDansLaTrack: "Position in the track",

@@ -25,7 +25,7 @@ import { Chapitre, ChapitresDuStudio, Vues } from './Chapitres.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { Familles, RangeeDAppareils, useProgramme } from './Programme.tsx';
 import { Ruban } from './Ruban.tsx';
-import { SectionsSeoStudio } from './StudioPagesSeo.tsx';
+import { SectionsSeoStudio, StudioFamillePage, StudioGuidePage, StudioPluginPage } from './StudioPagesSeo.tsx';
 import { familleEstValide, guideParId, pluginDeLAdresse, type GuideStudioId } from './seo-guides.ts';
 import { TitreStudio } from './TitreStudio.tsx';
 import type { FamilleStudio, SlugPlugin } from './plugins.ts';
@@ -49,12 +49,6 @@ const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: 
 /* SONAA STUDIO DEMANDE UN COMPTE : #/studio/connexion (ADR-144). */
 //ms comment : The page that links the app, loaded when needed
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
-//ms comment : The page of a guide, loaded when needed
-const StudioGuidePage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioGuidePage })));
-//ms comment : The page of a family, loaded when needed
-const StudioFamillePage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioFamillePage })));
-//ms comment : The page of a plugin, loaded when needed
-const StudioPluginPage = lazy(() => import('./StudioPagesSeo.tsx').then((m) => ({ default: m.StudioPluginPage })));
 
 //ms comment : Every page under the studio
 type SousRouteStudio =

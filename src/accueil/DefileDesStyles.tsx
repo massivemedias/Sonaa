@@ -15,8 +15,7 @@
  * l'atlas, seraient un mur. */
 
 import { useMemo } from 'react';
-import { FAMILIES, STRUCTURES } from '../atlas/structures.ts';
-import { slug } from '../lib/chemins.ts';
+import RESUME_STYLES from '../data/resume-styles.json';
 
 //ms comment : A style name that scrolls
 interface Nom {
@@ -43,8 +42,10 @@ export function DefileDesStyles() {
   const rangs = useMemo(() => {
     /* LES FAMILLES ENTREMELEES : un nom de chaque famille a tour de role,
        pour que chaque rang melange les couleurs. */
-    const parFamille = FAMILIES.map((f, fi) =>
-      (STRUCTURES[fi]?.genres ?? []).map((g): Nom => ({ id: g.id, nom: g.label, hue: f.hue, chemin: `/styles/${slug(f.label)}/${slug(g.label)}/` }))
+    const parFamille = RESUME_STYLES.familles.map((f, fi) =>
+      RESUME_STYLES.genres
+        .filter((g) => g.fi === fi)
+        .map((g): Nom => ({ id: g.id, nom: g.label, hue: f.hue, chemin: g.chemin }))
     );
     const tous: Nom[] = [];
     for (let rang = 0; parFamille.some((l) => l.length > rang); rang += 1) {

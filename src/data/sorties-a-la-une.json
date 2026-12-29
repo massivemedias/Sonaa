@@ -1,185 +1,185 @@
 {
- "labels": 2588,
- "sorties": [
-  {
-   "titre": "All Ages",
-   "artiste": "Lorenzo Senni",
-   "annee": 2026,
-   "image": "https://i.discogs.com/yjMEtb9JdxEdnS-r6Z01zgzd32fDxn_HqCgZeIGyt04/rs:fit/g:sm/q:90/h:585/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDk2/MzYzLTE3OTUyMTU2/MDgtOTI5MC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39096363",
-   "format": "LP, Album",
-   "label": "Warp Records",
-   "slug": "warp-records"
-  },
-  {
-   "titre": "I Am Your Darkness",
-   "artiste": "Suicide Commando",
-   "annee": 2026,
-   "image": "https://i.discogs.com/y7BXid-kG1DNJCGDV60Gbr22tYEkQcTHzUCksG7m6zA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI5/MTQ5LTE3OTYzNzcz/NTAtODk2MS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39229149",
-   "format": "5xFile, FLAC, EP, 16-",
-   "label": "Out Of Line",
-   "slug": "out-of-line"
-  },
-  {
-   "titre": "Nights Like This",
-   "artiste": "Above & Beyond",
-   "annee": 2026,
-   "image": "https://i.discogs.com/GAaro0PgHk6_2nkVeBi6Lwkq12KKac1zfM1IO_sadjU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTEw/NTc2LTE3OTM2MjEy/OTktOTA0MS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38910576",
-   "format": "2xFile, FLAC, Single, Hi-",
-   "label": "Anjunabeats",
-   "slug": "anjunabeats"
-  },
-  {
-   "titre": "Urban Skies",
-   "artiste": "Kebu",
-   "annee": 2026,
-   "image": "https://i.discogs.com/kWorThUd2idgfGL3CTxzjpLzGOT8aoHi9TQscyDzBG8/rs:fit/g:sm/q:90/h:600/w:549/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NzA5/ODk4LTE3ODIzMTk2/OTMtNDIwNS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/37709898",
-   "format": "2xLP, Album, TP",
-   "label": "ZYX Records",
-   "slug": "zyx-records"
-  },
-  {
-   "titre": "Private Firmament / Lifelight",
-   "artiste": "Rotersand",
-   "annee": 2026,
-   "image": "https://i.discogs.com/EiyVUMFHqwGPqbJoxUK6qD-211i5jt3h3X7ugS-edNs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDAy/MTE1LTE3OTcwMjkz/NjAtNTM0Mi5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39402115",
-   "format": "4xFile, MP3, Single, 320",
-   "label": "Metropolis",
-   "slug": "metropolis"
-  },
-  {
-   "titre": "When The Sandbox Has No Edge",
-   "artiste": "Saint Abdullah & Eomac",
-   "annee": 2026,
-   "image": "https://i.discogs.com/Wnf9D_a7V6mlN1_hC6x73aVbGO1fxsN8RsS4Pb7Av8o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTU4/Mzk0LTE3OTU3MTky/NTMtNDk4Ni5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39158394",
-   "format": "LP, Album",
-   "label": "Planet Mu",
-   "slug": "planet-mu"
-  },
-  {
-   "titre": "Shy Occult / Laters",
-   "artiste": "Burial",
-   "annee": 2026,
-   "image": "https://i.discogs.com/YEn3a6IceTX5IHkTJsBwVj7LXxWR2Rn_z-IiDMfV-xw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI2/OTQ0LTE3OTYzNDIz/NTgtOTEyNi5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39226944",
-   "format": "2xFile, FLAC, EP, Single",
-   "label": "Hyperdub",
-   "slug": "hyperdub"
-  },
-  {
-   "titre": "START TO CHANGE (REMIXES)",
-   "artiste": "TOTI COCO",
-   "annee": 2026,
-   "image": "https://i.discogs.com/QSKjlktgbDJqMvhskIEkKXXRAAVbMgFJcdGaNHbQa3M/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NzQ0/MTYwLTE3NzMyNDY0/NzgtOTI5Ni5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/36744160",
-   "format": "12\"",
-   "label": "Trax Records",
-   "slug": "trax-records"
-  },
-  {
-   "titre": "Frenchman",
-   "artiste": "Nina Kraviz",
-   "annee": 2026,
-   "image": "https://i.discogs.com/46ftt9MvZeDbJb6bMHtdK32YFRkcbQzA2RmQiTWBhCk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDAw/Mzc4LTE3OTcwMTUz/ODctMjY0Ny5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39400378",
-   "format": "File, FLAC, 24-",
-   "label": "трип",
-   "slug": ""
-  },
-  {
-   "titre": "Third Person",
-   "artiste": "Third Person",
-   "annee": 2026,
-   "image": "https://i.discogs.com/8klWUuwHCFpGRGczFaQeF58qIoZnXzit7gbQRq1wLkg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjIx/MTg0LTE3OTYzMDMw/MzgtMjM1OS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39221184",
-   "format": "8xFile, FLAC, Album, 16b",
-   "label": "R & S Records",
-   "slug": "r-et-s-records"
-  },
-  {
-   "titre": "Inversions",
-   "artiste": "The Infiltraitor*",
-   "annee": 2026,
-   "image": "https://i.discogs.com/APYavzgRGHENZS4UnWsGz6BL7OVb558vUFjJQceK1no/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTk2/MDQ1LTE3OTcwMjY3/NjItOTE1NC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38996045",
-   "format": "12\", Promo, W/Lbl",
-   "label": "Underground Resistance",
-   "slug": "underground-resistance"
-  },
-  {
-   "titre": "The Final Frontier (Nomadico Remix)",
-   "artiste": "Underground Resistance",
-   "annee": 2026,
-   "image": "https://i.discogs.com/enlHmx3UPf4pA1xIzJ1G5Hi0oPFF1HRIWBuL4etBh24/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTUy/NDkxLTE3OTgzMjg0/MTgtNTgwNC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39552491",
-   "format": "File, FLAC, Single",
-   "label": "Tresor",
-   "slug": "tresor"
-  },
-  {
-   "titre": "Live In Poland",
-   "artiste": "Cell",
-   "annee": 2026,
-   "image": "https://i.discogs.com/4_V4FcG8o630Fj-xOtA-oK22Hv1Jg7YPZNZpltgiNO4/rs:fit/g:sm/q:90/h:552/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTIz/MTU5LTE3OTM3MjY2/NTktNjEyMS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38923159",
-   "format": "CD, Album",
-   "label": "Ultimae Records",
-   "slug": "ultimae-records"
-  },
-  {
-   "titre": "Freak Frontier II",
-   "artiste": "Thys & Samurai Breaks",
-   "annee": 2026,
-   "image": "https://i.discogs.com/zj9lzAum_g9rqnXW1U2-v9g1TKSP48I184Muhw33gtg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTU1/NDU4LTE3OTQzMTYx/NzUtNDY1My5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/38955458",
-   "format": "12\", EP, pur",
-   "label": "Vision Recordings",
-   "slug": "vision-recordings"
-  },
-  {
-   "titre": "Mondegreen",
-   "artiste": "Simulcats",
-   "annee": 2026,
-   "image": "https://i.discogs.com/EkQsuU3Hp2mrkRXMzCYTISz45cuzdYhXZw8K5rTx2dE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDY0/NDE1LTE3OTc1NDk1/ODItMTQ2Ny5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39464415",
-   "format": "File, MP3, Single, 320",
-   "label": "Monstercat",
-   "slug": "monstercat"
-  },
-  {
-   "titre": "Distance In Static",
-   "artiste": "Bonobo",
-   "annee": 2026,
-   "image": "https://i.discogs.com/jafcKlv2ad9XhuXIjhWzQ7c6k1ZEZ__lkNFLwaJbv5M/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDky/NTY3LTE3OTc3OTM3/NzgtMjQ3Ni5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39492567",
-   "format": "2xLP, Album, Ltd, Blu",
-   "label": "Ninja Tune",
-   "slug": "ninja-tune"
-  },
-  {
-   "titre": "Collabs 3000 2025 EP",
-   "artiste": "Chris Liebing / Speedy J",
-   "annee": 2025,
-   "image": "https://i.discogs.com/PImxYbZF0otJP5gml4l6cHCfHyyuase9kLqz8vK3_OA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NjM0/MzYxLTE3NjMwNjkz/OTctOTgwNC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/35634361",
-   "format": "4xFile, WAV, EP, 24b",
-   "label": "NovaMute",
-   "slug": "novamute"
-  },
-  {
-   "titre": "Music For Two Films About Water",
-   "artiste": "Liz Harris",
-   "annee": 2026,
-   "image": "https://i.discogs.com/0XagRX-U6RRqBfmRT15Gi1O9Dqq5RMogzQjUp0sDbIU/rs:fit/g:sm/q:90/h:542/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcz/MjY3LTE3OTY2OTc0/MDEtODczMC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39273267",
-   "format": "CD, Album",
-   "label": "Kranky",
-   "slug": "kranky"
-  }
- ]
+  "labels": 2591,
+  "sorties": [
+    {
+      "titre": "All Ages",
+      "artiste": "Lorenzo Senni",
+      "annee": 2026,
+      "image": "https://i.discogs.com/yjMEtb9JdxEdnS-r6Z01zgzd32fDxn_HqCgZeIGyt04/rs:fit/g:sm/q:90/h:585/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDk2/MzYzLTE3OTUyMTU2/MDgtOTI5MC5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39096363",
+      "format": "LP, Album",
+      "label": "Warp Records",
+      "slug": "warp-records"
+    },
+    {
+      "titre": "I Am Your Darkness",
+      "artiste": "Suicide Commando",
+      "annee": 2026,
+      "image": "https://i.discogs.com/y7BXid-kG1DNJCGDV60Gbr22tYEkQcTHzUCksG7m6zA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI5/MTQ5LTE3OTYzNzcz/NTAtODk2MS5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39229149",
+      "format": "5xFile, FLAC, EP, 16-",
+      "label": "Out Of Line",
+      "slug": "out-of-line"
+    },
+    {
+      "titre": "Nights Like This",
+      "artiste": "Above & Beyond",
+      "annee": 2026,
+      "image": "https://i.discogs.com/GAaro0PgHk6_2nkVeBi6Lwkq12KKac1zfM1IO_sadjU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTEw/NTc2LTE3OTM2MjEy/OTktOTA0MS5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/38910576",
+      "format": "2xFile, FLAC, Single, Hi-",
+      "label": "Anjunabeats",
+      "slug": "anjunabeats"
+    },
+    {
+      "titre": "Urban Skies",
+      "artiste": "Kebu",
+      "annee": 2026,
+      "image": "https://i.discogs.com/kWorThUd2idgfGL3CTxzjpLzGOT8aoHi9TQscyDzBG8/rs:fit/g:sm/q:90/h:600/w:549/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NzA5/ODk4LTE3ODIzMTk2/OTMtNDIwNS5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/37709898",
+      "format": "2xLP, Album, TP",
+      "label": "ZYX Records",
+      "slug": "zyx-records"
+    },
+    {
+      "titre": "Private Firmament / Lifelight",
+      "artiste": "Rotersand",
+      "annee": 2026,
+      "image": "https://i.discogs.com/EiyVUMFHqwGPqbJoxUK6qD-211i5jt3h3X7ugS-edNs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDAy/MTE1LTE3OTcwMjkz/NjAtNTM0Mi5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39402115",
+      "format": "4xFile, MP3, Single, 320",
+      "label": "Metropolis",
+      "slug": "metropolis"
+    },
+    {
+      "titre": "When The Sandbox Has No Edge",
+      "artiste": "Saint Abdullah & Eomac",
+      "annee": 2026,
+      "image": "https://i.discogs.com/Wnf9D_a7V6mlN1_hC6x73aVbGO1fxsN8RsS4Pb7Av8o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTU4/Mzk0LTE3OTU3MTky/NTMtNDk4Ni5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39158394",
+      "format": "LP, Album",
+      "label": "Planet Mu",
+      "slug": "planet-mu"
+    },
+    {
+      "titre": "Shy Occult / Laters",
+      "artiste": "Burial",
+      "annee": 2026,
+      "image": "https://i.discogs.com/YEn3a6IceTX5IHkTJsBwVj7LXxWR2Rn_z-IiDMfV-xw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI2/OTQ0LTE3OTYzNDIz/NTgtOTEyNi5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39226944",
+      "format": "2xFile, FLAC, EP, Single",
+      "label": "Hyperdub",
+      "slug": "hyperdub"
+    },
+    {
+      "titre": "START TO CHANGE (REMIXES)",
+      "artiste": "TOTI COCO",
+      "annee": 2026,
+      "image": "https://i.discogs.com/QSKjlktgbDJqMvhskIEkKXXRAAVbMgFJcdGaNHbQa3M/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NzQ0/MTYwLTE3NzMyNDY0/NzgtOTI5Ni5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/36744160",
+      "format": "12\"",
+      "label": "Trax Records",
+      "slug": "trax-records"
+    },
+    {
+      "titre": "Frenchman",
+      "artiste": "Nina Kraviz",
+      "annee": 2026,
+      "image": "https://i.discogs.com/46ftt9MvZeDbJb6bMHtdK32YFRkcbQzA2RmQiTWBhCk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDAw/Mzc4LTE3OTcwMTUz/ODctMjY0Ny5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39400378",
+      "format": "File, FLAC, 24-",
+      "label": "трип",
+      "slug": ""
+    },
+    {
+      "titre": "Third Person",
+      "artiste": "Third Person",
+      "annee": 2026,
+      "image": "https://i.discogs.com/8klWUuwHCFpGRGczFaQeF58qIoZnXzit7gbQRq1wLkg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjIx/MTg0LTE3OTYzMDMw/MzgtMjM1OS5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39221184",
+      "format": "8xFile, FLAC, Album, 16b",
+      "label": "R & S Records",
+      "slug": "r-et-s-records"
+    },
+    {
+      "titre": "Inversions",
+      "artiste": "The Infiltraitor*",
+      "annee": 2026,
+      "image": "https://i.discogs.com/APYavzgRGHENZS4UnWsGz6BL7OVb558vUFjJQceK1no/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTk2/MDQ1LTE3OTcwMjY3/NjItOTE1NC5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/38996045",
+      "format": "12\", Promo, W/Lbl",
+      "label": "Underground Resistance",
+      "slug": "underground-resistance"
+    },
+    {
+      "titre": "The Final Frontier (Nomadico Remix)",
+      "artiste": "Underground Resistance",
+      "annee": 2026,
+      "image": "https://i.discogs.com/enlHmx3UPf4pA1xIzJ1G5Hi0oPFF1HRIWBuL4etBh24/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTUy/NDkxLTE3OTgzMjg0/MTgtNTgwNC5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39552491",
+      "format": "File, FLAC, Single",
+      "label": "Tresor",
+      "slug": "tresor"
+    },
+    {
+      "titre": "Live In Poland",
+      "artiste": "Cell",
+      "annee": 2026,
+      "image": "https://i.discogs.com/4_V4FcG8o630Fj-xOtA-oK22Hv1Jg7YPZNZpltgiNO4/rs:fit/g:sm/q:90/h:552/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTIz/MTU5LTE3OTM3MjY2/NTktNjEyMS5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/38923159",
+      "format": "CD, Album",
+      "label": "Ultimae Records",
+      "slug": "ultimae-records"
+    },
+    {
+      "titre": "Freak Frontier II",
+      "artiste": "Thys & Samurai Breaks",
+      "annee": 2026,
+      "image": "https://i.discogs.com/zj9lzAum_g9rqnXW1U2-v9g1TKSP48I184Muhw33gtg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTU1/NDU4LTE3OTQzMTYx/NzUtNDY1My5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/38955458",
+      "format": "12\", EP, pur",
+      "label": "Vision Recordings",
+      "slug": "vision-recordings"
+    },
+    {
+      "titre": "Mondegreen",
+      "artiste": "Simulcats",
+      "annee": 2026,
+      "image": "https://i.discogs.com/EkQsuU3Hp2mrkRXMzCYTISz45cuzdYhXZw8K5rTx2dE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDY0/NDE1LTE3OTc1NDk1/ODItMTQ2Ny5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39464415",
+      "format": "File, MP3, Single, 320",
+      "label": "Monstercat",
+      "slug": "monstercat"
+    },
+    {
+      "titre": "Distance In Static",
+      "artiste": "Bonobo",
+      "annee": 2026,
+      "image": "https://i.discogs.com/jafcKlv2ad9XhuXIjhWzQ7c6k1ZEZ__lkNFLwaJbv5M/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDky/NTY3LTE3OTc3OTM3/NzgtMjQ3Ni5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39492567",
+      "format": "2xLP, Album, Ltd, Blu",
+      "label": "Ninja Tune",
+      "slug": "ninja-tune"
+    },
+    {
+      "titre": "Collabs 3000 2025 EP",
+      "artiste": "Chris Liebing / Speedy J",
+      "annee": 2025,
+      "image": "https://i.discogs.com/PImxYbZF0otJP5gml4l6cHCfHyyuase9kLqz8vK3_OA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NjM0/MzYxLTE3NjMwNjkz/OTctOTgwNC5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/35634361",
+      "format": "4xFile, WAV, EP, 24b",
+      "label": "NovaMute",
+      "slug": "novamute"
+    },
+    {
+      "titre": "Music For Two Films About Water",
+      "artiste": "Liz Harris",
+      "annee": 2026,
+      "image": "https://i.discogs.com/0XagRX-U6RRqBfmRT15Gi1O9Dqq5RMogzQjUp0sDbIU/rs:fit/g:sm/q:90/h:542/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcz/MjY3LTE3OTY2OTc0/MDEtODczMC5qcGVn.jpeg",
+      "url": "https://www.discogs.com/release/39273267",
+      "format": "CD, Album",
+      "label": "Kranky",
+      "slug": "kranky"
+    }
+  ]
 }

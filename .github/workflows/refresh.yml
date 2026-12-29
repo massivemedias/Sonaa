@@ -97,7 +97,7 @@ jobs:
     #ms comment : Settings and keys given to the scripts
     env:
       #ms comment : What to refresh
-      PARTIES: ${{ inputs.parties || 'labels,artistes,festivals,lieux,styles' }}
+      PARTIES: ${{ inputs.parties || 'labels,artistes,calendrier,festivals,lieux,styles' }}
       #ms comment : How many festivals to search
       COMBIEN: ${{ inputs.combien || '30' }}
       # Le cron n'a pas d'entrees : budget 0, donc aucun jeton.
@@ -217,6 +217,15 @@ jobs:
         continue-on-error: true
         #ms comment : Command to run
         run: npm run ingerer:salles-mtl
+
+      #ms comment : Step: gets the parties from official venue sites across cities
+      - name: Calendrier (salles des 20 villes)
+        #ms comment : Only in this case
+        if: contains(env.PARTIES, 'calendrier')
+        #ms comment : If this step fails, the next ones still run
+        continue-on-error: true
+        #ms comment : Command to run
+        run: npm run ingerer:salles-monde
 
       # ── Les salles decouvertes sur les cartes (13 decembre 2026) ─────
       # Leur propre tache (lieux.yml), qui ecrit sur main et publie.

@@ -27,7 +27,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { Apparition } from '../design/mouvement.tsx';
-import { FAMILIES } from '../atlas/structures.ts';
+import RESUME_STYLES from '../data/resume-styles.json';
 import { slug } from '../lib/chemins.ts';
 import { langue, t } from '../langue/langue.ts';
 import { ImageDeSoiree } from '../atlas/AfficheGeneree.tsx';
@@ -150,7 +150,7 @@ export function Accueil() {
   }, []);
 
   //ms comment : Number of styles
-  const nStyles = useMemo(() => FAMILIES.reduce((n, f) => n + f.count, 0), []);
+  const nStyles = useMemo(() => RESUME_STYLES.familles.reduce((n, f) => n + f.count, 0), []);
   /* Le nombre de labels vient du petit fichier de l'accueil, pas de
      l'index entier, qui pese 370 Ko. */
   const nLabels = (A_LA_UNE as { labels: number }).labels;
@@ -272,14 +272,14 @@ export function Accueil() {
             pochette de son genre majeur. */}
         <Section
           id="ac-styles"
-          titre={t.accueilStylesTitre(nStyles, FAMILIES.length)}
+          titre={t.accueilStylesTitre(nStyles, RESUME_STYLES.familles.length)}
           sous={t.accueilStylesSous}
           lien="#/parcourir"
           libelle={t.accueilOuvrirAtlas}
         >
           <DefileDesStyles />
           <ul className="ac-familles">
-            {FAMILIES.map((f, i) => {
+            {RESUME_STYLES.familles.map((f, i) => {
               const pochette = pochetteDeLaFamille(i);
               return (
                 <Apparition as="li" i={i} key={f.id}>

@@ -33738,6 +33738,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "siam-songkran-bangkok-thailande",
+    "prochaineEdition": {"debut": "2027-04-10", "fin": "2027-04-13", "source": "https://siamsongkran.info"},
     "nom": "Siam Songkran Music Festival",
     "type": "festival",
     "paysCode": "TH",
@@ -36885,6 +36886,1704 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Rassemblement psytrance et électronique indépendant organisé par l’association Attrape Rêve à Saint-Christaud au sud de Toulouse, limité à 1 500 participants sur deux scènes (Doma et Selva) entre psytrance, psytech et ambient.",
       "en": "Independent psytrance and electronic gathering organized by Attrape Rêve in Saint-Christaud south of Toulouse, capped at 1,500 attendees across two stages (Doma and Selva) spanning psytrance, psytech and ambient."
+    }
+  },
+  {
+    "id": "downtown-factory-toulouse",
+    "nom": "Downtown Factory",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.6042,
+    "longitude": 1.4565,
+    "capacite": 600,
+    "styles": [
+      "Techno",
+      "House",
+      "Electro",
+      "Trance"
+    ],
+    "site": "https://ra.co/clubs/178553",
+    "description": {
+      "fr": "Complexe sur trois niveaux boulevard Pierre-Paul-Riquet dont le sous-sol, la Panic Room, accueille nuits techno, electro, hard bounce et trance au bord du canal.",
+      "en": "Three-level venue on Boulevard Pierre-Paul-Riquet whose basement room hosts techno, electro, hard bounce and trance nights along the canal."
+    }
+  },
+  {
+    "id": "pampa-club-toulouse",
+    "nom": "Pampa Club",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.6061,
+    "longitude": 1.4506,
+    "capacite": 350,
+    "annee": 2023,
+    "styles": [
+      "House",
+      "Tech House",
+      "Afro House"
+    ],
+    "site": "https://shotgun.live/venues/pampa",
+    "description": {
+      "fr": "Club central du quartier Jean-Jaurès dédié aux grooves house, tech house et afro house, avec système son moderne et programmation de DJs résidents et invités.",
+      "en": "Central club in the Jean-Jaurès district dedicated to house, tech house and afro house grooves with a modern sound system and resident and guest DJs."
+    }
+  },
+  {
+    "id": "le-sing-sing-toulouse",
+    "nom": "Le Sing Sing",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.6119,
+    "longitude": 1.3922,
+    "capacite": 1000,
+    "styles": [
+      "Techno",
+      "Tech House",
+      "House",
+      "Electro"
+    ],
+    "site": "https://www.lesingsing.com",
+    "description": {
+      "fr": "Grand espace industriel modulable de 1 500 m2 chemin de la Flambère avec cour extérieure, investi par les collectifs toulousains pour des nuits techno et house jusqu’au matin.",
+      "en": "Large 1,500 m2 modular industrial warehouse on Chemin de la Flambère with an outdoor yard, used by Toulouse collectives for techno and house nights until dawn."
+    }
+  },
+  {
+    "id": "la-station-toulouse",
+    "nom": "La Station",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.611,
+    "longitude": 1.4393,
+    "capacite": 220,
+    "styles": [
+      "Techno",
+      "Hard Techno",
+      "Industrial Techno",
+      "Tech House"
+    ],
+    "site": "https://shotgun.live/venues/la-station-14",
+    "description": {
+      "fr": "Bar-club carrelé façon station de métro place Arnaud-Bernard, repaire underground de la techno, hard techno et des afters toulousains.",
+      "en": "Subway-tiled bar-club on Place Arnaud-Bernard serving as an underground hub for techno, hard techno and Toulouse after-hours sessions."
+    }
+  },
+  {
+    "id": "le-petit-london-toulouse",
+    "nom": "Le Petit London",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.601,
+    "longitude": 1.4539,
+    "capacite": 200,
+    "styles": [
+      "House",
+      "UK Garage",
+      "Bass",
+      "Techno"
+    ],
+    "site": "https://www.instagram.com/lepetitlondon/",
+    "description": {
+      "fr": "Bar indépendant de la rue Pierre-Paul-Riquet dont la cave voûtée accueille chaque semaine collectifs locaux, house, UK garage, bass music et trance.",
+      "en": "Independent bar on Rue Pierre-Paul-Riquet whose vaulted basement hosts weekly local collectives spinning house, UK garage, bass music and trance."
+    }
+  },
+  {
+    "id": "obohem-toulouse",
+    "nom": "Ôbohem",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.591,
+    "longitude": 1.4452,
+    "capacite": 180,
+    "styles": [
+      "Electro",
+      "Acid Techno",
+      "UK Garage",
+      "Techno"
+    ],
+    "site": "https://www.instagram.com/obohemtoulouse/",
+    "description": {
+      "fr": "Bar culturel associatif de la Grande Rue Saint-Michel qui ouvre régulièrement ses platines aux collectifs électroniques, queer et acid de Toulouse.",
+      "en": "Community cultural bar on Grande Rue Saint-Michel regularly opening its decks to Toulouse electronic, queer and acid collectives."
+    }
+  },
+  {
+    "id": "la-cabane-cartoucherie-toulouse",
+    "nom": "La Cabane",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.601,
+    "longitude": 1.4074,
+    "capacite": 500,
+    "annee": 2023,
+    "styles": [
+      "House",
+      "Melodic Techno",
+      "Afro House",
+      "Minimal"
+    ],
+    "site": "https://hallesdelacartoucherie.fr",
+    "description": {
+      "fr": "Espace club et scène des Halles de la Cartoucherie, programmé pour des soirées melodic house, afro house et minimal dans l’ouest toulousain.",
+      "en": "Club and live space inside Les Halles de la Cartoucherie hosting melodic house, afro house and minimal nights in western Toulouse."
+    }
+  },
+  {
+    "id": "espace-cobalt-toulouse",
+    "nom": "Espace Cobalt",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.5769,
+    "longitude": 1.4767,
+    "capacite": 800,
+    "styles": [
+      "Techno",
+      "Electro",
+      "Industrial Techno"
+    ],
+    "site": "https://ra.co/clubs/178553",
+    "description": {
+      "fr": "Halle industrielle de l’avenue Louis-Bréguet investie pour des showcases électroniques et soirées techno de grand format.",
+      "en": "Industrial hall on Avenue Louis-Bréguet used for large-scale electronic showcases and underground techno nights."
+    }
+  },
+  {
+    "id": "after-lautre-toulouse",
+    "nom": "After L’Autre",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.6095,
+    "longitude": 1.4501,
+    "capacite": 250,
+    "styles": [
+      "Deep House",
+      "Minimal",
+      "Techno"
+    ],
+    "site": "https://www.instagram.com/afterlautre/",
+    "description": {
+      "fr": "Institution des fins de nuit toulousaines rue de Stalingrad, ouverte dès le petit matin les fins de semaine pour les amateurs de deep house, minimal et techno.",
+      "en": "Toulouse after-hours institution on Rue de Stalingrad opening early morning on weekends for deep house, minimal and techno fans."
+    }
+  },
+  {
+    "id": "le-moloko-toulouse",
+    "nom": "Le Moloko",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "toulouse-fr",
+    "ville": {
+      "fr": "Toulouse",
+      "en": "Toulouse"
+    },
+    "latitude": 43.5984,
+    "longitude": 1.4436,
+    "capacite": 200,
+    "styles": [
+      "House",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://www.instagram.com/lemolokotoulouse/",
+    "description": {
+      "fr": "Bar à cocktails du quartier des Carmes avec cave voûtée en briques roses accueillant DJ sets house, disco et electro jusqu’à tard.",
+      "en": "Cocktail bar in the Carmes neighborhood featuring a vaulted red-brick basement hosting house, disco and electro DJ sets."
+    }
+  },
+  {
+    "id": "le-baou-marseille",
+    "nom": "Le Baou",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.36,
+    "longitude": 5.3512,
+    "capacite": 2000,
+    "annee": 2022,
+    "styles": [
+      "House",
+      "Techno",
+      "Melodic Techno",
+      "Disco"
+    ],
+    "site": "https://www.instagram.com/lebaoumarseille/",
+    "description": {
+      "fr": "Grand open-air industriel perché au-dessus de l’Estaque avec vue panoramique sur la Méditerranée, accueillant têtes d’affiche house et techno à la belle saison.",
+      "en": "Large industrial open-air venue perched above L’Estaque with panoramic sea views, hosting international house and techno acts during warm months."
+    }
+  },
+  {
+    "id": "petit-cab-marseille",
+    "nom": "Petit CAB",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.3105,
+    "longitude": 5.39,
+    "capacite": 300,
+    "styles": [
+      "Techno",
+      "Trance",
+      "House",
+      "Electro"
+    ],
+    "site": "https://www.cabaret-aleatoire.com",
+    "description": {
+      "fr": "Salle compagnon plus intimiste du Cabaret Aléatoire à la Friche la Belle de Mai, taillée pour les sets prolongés et la scène locale marseillaise.",
+      "en": "Intimate sister room to Cabaret Aléatoire inside La Friche la Belle de Mai, built for extended sets and Marseille local collectives."
+    }
+  },
+  {
+    "id": "on-air-friche-marseille",
+    "nom": "On Air (La Friche)",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.3108,
+    "longitude": 5.3896,
+    "capacite": 1500,
+    "styles": [
+      "House",
+      "Disco",
+      "Techno",
+      "Electro"
+    ],
+    "site": "https://www.lafriche.org",
+    "description": {
+      "fr": "Toit-terrasse saisonnier de 8 000 m2 sur la Friche la Belle de Mai, rendez-vous estival emblématique des DJ sets house, disco et électroniques face au coucher de soleil.",
+      "en": "Seasonal 8,000 m2 rooftop atop La Friche la Belle de Mai, an iconic summer sunset destination for house, disco and electronic DJ sets."
+    }
+  },
+  {
+    "id": "l-intermediaire-marseille",
+    "nom": "L’Intermédiaire",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.294,
+    "longitude": 5.3865,
+    "capacite": 220,
+    "styles": [
+      "Bass",
+      "Techno",
+      "Electro",
+      "Breakbeat"
+    ],
+    "site": "https://www.instagram.com/lintermediaire/",
+    "description": {
+      "fr": "Bar musical incontournable de la Plaine (place Jean-Jaurès) qui bascule régulièrement en piste underground entre bass music, techno et collectifs locaux.",
+      "en": "Essential neighborhood music bar on Place Jean-Jaurès (La Plaine) regularly turning into an underground dancefloor for bass, techno and local crews."
+    }
+  },
+  {
+    "id": "le-vice-versa-marseille",
+    "nom": "Le Vice Versa",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.2934,
+    "longitude": 5.3851,
+    "capacite": 160,
+    "styles": [
+      "House",
+      "Disco",
+      "Minimal"
+    ],
+    "site": "https://www.instagram.com/leviceversa.marseille/",
+    "description": {
+      "fr": "Bar à cocktails du Cours Julien cachant une arrière-salle club dédiée à la house, au disco et aux sélections électroniques locales.",
+      "en": "Cours Julien cocktail bar concealing a back-room club focused on house, disco and local electronic selectors."
+    }
+  },
+  {
+    "id": "le-bouge-marseille",
+    "nom": "Le Bouge",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.2923,
+    "longitude": 5.3723,
+    "capacite": 300,
+    "styles": [
+      "House",
+      "Tech House",
+      "Afro House"
+    ],
+    "site": "https://www.instagram.com/lebougemarseille/",
+    "description": {
+      "fr": "Bar et club installé à l’étage des Grandes Halles du Vieux-Port, équipé d’un système son repensé pour les nuits house et électroniques du week-end.",
+      "en": "Bar and club located above Les Grandes Halles du Vieux-Port with a reworked sound system hosting weekend house and electronic nights."
+    }
+  },
+  {
+    "id": "le-trolleybus-marseille",
+    "nom": "Le Trolleybus",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.2929,
+    "longitude": 5.3697,
+    "capacite": 700,
+    "annee": 1995,
+    "styles": [
+      "House",
+      "Techno",
+      "Disco"
+    ],
+    "site": "https://www.letrolley.com",
+    "description": {
+      "fr": "Club historique multi-salles du quai de Rive Neuve sur le Vieux-Port, actif depuis les années 1990 avec des ambiances allant de la house à la techno.",
+      "en": "Historic multi-room nightclub on Quai de Rive Neuve by the Old Port, active since the 1990s with rooms spanning house to techno."
+    }
+  },
+  {
+    "id": "bounce-club-marseille",
+    "nom": "Bounce Club",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.2921,
+    "longitude": 5.3721,
+    "capacite": 250,
+    "styles": [
+      "House",
+      "Tech House",
+      "Techno"
+    ],
+    "site": "https://ra.co/clubs/172380",
+    "description": {
+      "fr": "Club intimiste du cours Honoré-d’Estienne-d’Orves accueillant DJ sets house, tech house et soirées électroniques au cœur du Vieux-Port.",
+      "en": "Intimate club on Cours Honoré-d’Estienne-d’Orves hosting house, tech house and electronic nights in the heart of the Old Port."
+    }
+  },
+  {
+    "id": "carry-nation-marseille",
+    "nom": "Carry Nation",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.2891,
+    "longitude": 5.3719,
+    "capacite": 100,
+    "annee": 2011,
+    "styles": [
+      "Downtempo",
+      "House",
+      "Disco"
+    ],
+    "site": "https://www.carrynation.fr",
+    "description": {
+      "fr": "Speakeasy marseillais à adresse secrète dans le 6e arrondissement, célèbre pour ses cocktails de création et ses ambiances musicales pointues.",
+      "en": "Secret-address Marseille speakeasy in the 6th arrondissement renowned for craft cocktails and curated late-night soundtracks."
+    }
+  },
+  {
+    "id": "morning-club-marseille",
+    "nom": "Morning Club",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "marseille-fr",
+    "ville": {
+      "fr": "Marseille",
+      "en": "Marseille"
+    },
+    "latitude": 43.2926,
+    "longitude": 5.3752,
+    "capacite": 300,
+    "styles": [
+      "Techno",
+      "Minimal",
+      "House"
+    ],
+    "site": "https://shotgun.live/cities/marseille",
+    "description": {
+      "fr": "Format after-hours marseillais dédié aux prolongations matinales entre minimal, house et techno.",
+      "en": "Marseille after-hours venue dedicated to early-morning continuations spanning minimal, house and techno."
+    }
+  },
+  {
+    "id": "terminal-club-lyon",
+    "nom": "Terminal Club",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7695,
+    "longitude": 4.8314,
+    "capacite": 300,
+    "styles": [
+      "Techno",
+      "House",
+      "Electro",
+      "Acid Techno"
+    ],
+    "site": "https://ra.co/clubs/29010",
+    "description": {
+      "fr": "Pilier underground de la rue Terme dans le 1er arrondissement, réputé pour sa cabine proche de la foule et sa programmation techno, electro et acid.",
+      "en": "Underground mainstay on Rue Terme in the 1st arrondissement, prized for its booth-level intimacy and techno, electro and acid bookings."
+    }
+  },
+  {
+    "id": "peniche-loupika-lyon",
+    "nom": "Péniche Loupika",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7367,
+    "longitude": 4.8146,
+    "capacite": 200,
+    "styles": [
+      "Minimal",
+      "Electro",
+      "Hard Techno",
+      "Trance"
+    ],
+    "site": "https://shotgun.live/venues/peniche-loupika",
+    "description": {
+      "fr": "Péniche alternative amarrée quai Rambaud à Confluence, refuge sans prétention des soirées minimal, electro, hard groove et trance.",
+      "en": "Alternative barge moored on Quai Rambaud in Confluence, an unpretentious refuge for minimal, electro, hard groove and trance nights."
+    }
+  },
+  {
+    "id": "la-maison-m-lyon",
+    "nom": "La Maison M.",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7685,
+    "longitude": 4.8299,
+    "capacite": 250,
+    "styles": [
+      "House",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://www.lamaisonm.com",
+    "description": {
+      "fr": "Quartier général des pentes de la Croix-Rousse place Gabriel-Rambaud, entre bar de quartier et mini-club house, disco et electro.",
+      "en": "Croix-Rousse institution on Place Gabriel-Rambaud bridging a neighborhood bar and a lively house, disco and electro mini-club."
+    }
+  },
+  {
+    "id": "le-lavoir-public-lyon",
+    "nom": "Le Lavoir Public",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7704,
+    "longitude": 4.8258,
+    "capacite": 180,
+    "styles": [
+      "House",
+      "Disco",
+      "Electro",
+      "Leftfield"
+    ],
+    "site": "https://www.lelavoirpublic.fr",
+    "description": {
+      "fr": "Espace culturel pluridisciplinaire et queer impasse Flesselles, accueillant performances et soirées électroniques engagées sur les pentes de la Croix-Rousse.",
+      "en": "Multidisciplinary queer cultural space on Impasse Flesselles hosting performances and forward-thinking electronic club nights in Croix-Rousse."
+    }
+  },
+  {
+    "id": "tank-lyon",
+    "nom": "Tank",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7398,
+    "longitude": 4.8406,
+    "capacite": 500,
+    "styles": [
+      "Hard Techno",
+      "Industrial Techno",
+      "Techno",
+      "Trance"
+    ],
+    "site": "https://shotgun.live/cities/lyon",
+    "description": {
+      "fr": "Lieu brut de la rue de Gerland fréquenté par les collectifs lyonnais de hard techno, schranz, industriel et trance.",
+      "en": "Raw venue on Rue de Gerland favored by Lyon collectives pushing hard techno, schranz, industrial and trance."
+    }
+  },
+  {
+    "id": "arene-club-lyon",
+    "nom": "Arène Club",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7628,
+    "longitude": 4.8285,
+    "capacite": 350,
+    "styles": [
+      "Hard Techno",
+      "Techno",
+      "Club"
+    ],
+    "site": "https://shotgun.live/cities/lyon",
+    "description": {
+      "fr": "Club central du 2e arrondissement orienté vers les formats techno puissants et les musiques club contemporaines.",
+      "en": "Central 2nd-arrondissement club geared toward high-energy techno and contemporary club sounds."
+    }
+  },
+  {
+    "id": "fk-bistroclub-lyon",
+    "nom": "F&K Bistroclub",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7673,
+    "longitude": 4.8598,
+    "capacite": 400,
+    "styles": [
+      "House",
+      "Disco",
+      "Indie Dance"
+    ],
+    "site": "https://www.fnk-bistroclub.com",
+    "description": {
+      "fr": "Ancienne gare des Brotteaux transformée en restaurant festif et club disco-house place Jules-Ferry.",
+      "en": "Former Brotteaux station hall transformed into a dining room and disco-house club on Place Jules-Ferry."
+    }
+  },
+  {
+    "id": "lambassade-club-lyon",
+    "nom": "L’Ambassade Club",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7606,
+    "longitude": 4.8364,
+    "capacite": 320,
+    "styles": [
+      "House",
+      "Tech House",
+      "Disco"
+    ],
+    "site": "https://www.instagram.com/ambassadeclublyon/",
+    "description": {
+      "fr": "Club élégant du 2e arrondissement rue Jacques-Stella, centré sur la house, le tech house et le disco festif.",
+      "en": "Stylish 2nd-arrondissement club on Rue Jacques-Stella focused on house, tech house and upbeat disco."
+    }
+  },
+  {
+    "id": "bambi-lyon",
+    "nom": "BAMBI",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "lyon-fr",
+    "ville": {
+      "fr": "Lyon",
+      "en": "Lyon"
+    },
+    "latitude": 45.7691,
+    "longitude": 4.8364,
+    "capacite": 150,
+    "styles": [
+      "House",
+      "Disco",
+      "Italo Disco",
+      "Indie Dance"
+    ],
+    "site": "https://www.instagram.com/bambilyon/",
+    "description": {
+      "fr": "Bar à cocktails audiophile petite rue des Feuillants rythmé par des sélections vinyle italo disco, house et indie dance.",
+      "en": "Audiophile cocktail bar on Petite Rue des Feuillants soundtracked by vinyl italo disco, house and indie dance selectors."
+    }
+  },
+  {
+    "id": "the-spotlight-losangeles",
+    "nom": "The Spotlight",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0999,
+    "longitude": -118.3298,
+    "capacite": 400,
+    "annee": 2023,
+    "styles": [
+      "House",
+      "Indie Dance",
+      "Disco",
+      "Techno"
+    ],
+    "site": "https://thespotlight.la",
+    "description": {
+      "fr": "Club hollywoodien à l’esthétique rétro-cinéma sur Cahuenga Boulevard, réputé pour sa programmation house, indie dance et disco.",
+      "en": "Hollywood club with retro-cinema styling on Cahuenga Boulevard known for house, indie dance and disco bookings."
+    }
+  },
+  {
+    "id": "station1640-losangeles",
+    "nom": "Station1640",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.1011,
+    "longitude": -118.3293,
+    "capacite": 600,
+    "styles": [
+      "House",
+      "Techno",
+      "Tech House",
+      "Disco"
+    ],
+    "site": "https://station1640.com",
+    "description": {
+      "fr": "Club inspiré du métro new-yorkais sur Cahuenga Boulevard, hôte de soirées house, tech house et techno parmi les plus constantes d’Hollywood.",
+      "en": "New York subway-inspired club on Cahuenga Boulevard hosting some of Hollywood’s most consistent house, tech house and techno nights."
+    }
+  },
+  {
+    "id": "kiss-kiss-bang-bang-losangeles",
+    "nom": "Kiss Kiss Bang Bang",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0621,
+    "longitude": -118.3015,
+    "capacite": 300,
+    "styles": [
+      "Disco",
+      "House",
+      "Nu-Disco",
+      "Indie Dance"
+    ],
+    "site": "https://kisskissbangbangca.com",
+    "description": {
+      "fr": "Club-lounge disco logé dans l’hôtel The LINE à Koreatown, avec piste lumineuse et programmation disco, nu-disco et house.",
+      "en": "Disco lounge-club tucked inside The LINE hotel in Koreatown with an illuminated dancefloor and disco, nu-disco and house programming."
+    }
+  },
+  {
+    "id": "gold-line-losangeles",
+    "nom": "Gold Line",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.1092,
+    "longitude": -118.194,
+    "capacite": 180,
+    "annee": 2018,
+    "styles": [
+      "House",
+      "Disco",
+      "Ambient",
+      "Downtempo"
+    ],
+    "site": "https://goldlinebar.com",
+    "description": {
+      "fr": "Bar hi-fi fondé par Peanut Butter Wolf (Stones Throw) à Highland Park, équipé d’un système McIntosh et Altec Lansing et d’une immense discothèque vinyle.",
+      "en": "Hi-fi bar founded by Peanut Butter Wolf (Stones Throw) in Highland Park featuring McIntosh and Altec Lansing gear and a massive vinyl library."
+    }
+  },
+  {
+    "id": "only-the-wild-ones-losangeles",
+    "nom": "Only The Wild Ones",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 33.9922,
+    "longitude": -118.4715,
+    "capacite": 120,
+    "styles": [
+      "Ambient",
+      "Downtempo",
+      "House",
+      "Leftfield"
+    ],
+    "site": "https://www.onlythewildones.com",
+    "description": {
+      "fr": "Bar d’écoute vinyle sur Abbot Kinney à Venice équipé d’enceintes Klipsch x Ojas et d’une table rotative pour des sélections électroniques profondes.",
+      "en": "Vinyl listening bar on Abbot Kinney in Venice featuring Klipsch x Ojas speakers and a rotary mixer for deep electronic selections."
+    }
+  },
+  {
+    "id": "melody-lounge-losangeles",
+    "nom": "Melody Lounge",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0656,
+    "longitude": -118.2383,
+    "capacite": 220,
+    "styles": [
+      "Bass",
+      "Electro",
+      "House",
+      "Leftfield"
+    ],
+    "site": "https://www.instagram.com/melodyloungela/",
+    "description": {
+      "fr": "Bar underground historique de Chinatown apprécié des collectifs de Los Angeles pour ses nuits bass, electro, dub et leftfield.",
+      "en": "Historic Chinatown underground bar beloved by Los Angeles collectives for bass, electro, dub and leftfield nights."
+    }
+  },
+  {
+    "id": "pattern-bar-losangeles",
+    "nom": "Pattern Bar",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0416,
+    "longitude": -118.2553,
+    "capacite": 200,
+    "styles": [
+      "House",
+      "Deep House",
+      "Disco",
+      "Minimal"
+    ],
+    "site": "https://www.instagram.com/patternbar/",
+    "description": {
+      "fr": "Bar intimiste du Fashion District à Downtown LA offrant une scène régulière pour la deep house, le disco et le minimalisme vinyle.",
+      "en": "Intimate bar in Downtown LA’s Fashion District offering a steady stage for deep house, disco and vinyl minimalism."
+    }
+  },
+  {
+    "id": "general-lees-losangeles",
+    "nom": "General Lee’s",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "losangeles-us",
+    "ville": {
+      "fr": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "latitude": 34.0658,
+    "longitude": -118.2375,
+    "capacite": 250,
+    "styles": [
+      "House",
+      "Bass",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://www.generallees.com",
+    "description": {
+      "fr": "Bar à cocktails emblématique de Gin Ling Way à Chinatown où les sélecteurs de l’est de Los Angeles font danser chaque fin de semaine.",
+      "en": "Iconic Chinatown cocktail bar on Gin Ling Way where Eastside Los Angeles selectors run packed weekend dance sessions."
+    }
+  },
+  {
+    "id": "hexagon-bruxelles",
+    "nom": "Hexagon (ex-Reset)",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.8492,
+    "longitude": 4.3612,
+    "capacite": 800,
+    "annee": 2026,
+    "styles": [
+      "Techno",
+      "House",
+      "Electro",
+      "Leftfield"
+    ],
+    "site": "https://ra.co/clubs/250082",
+    "description": {
+      "fr": "Nouveau chapitre rouvert en 2026 par l’équipe de Reset dans l’ancien bâtiment Dexia rue de Ligne, mêlant club underground, concerts et arts visuels.",
+      "en": "Next chapter reopened in 2026 by the Reset team inside the former Dexia building on Rue de Ligne, blending underground clubbing, concerts and visual arts."
+    }
+  },
+  {
+    "id": "buda-bxl-bruxelles",
+    "nom": "Buda BXL",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.9075,
+    "longitude": 4.4112,
+    "capacite": 1200,
+    "styles": [
+      "Techno",
+      "Hard Techno",
+      "Electro",
+      "Acid Techno"
+    ],
+    "site": "https://budabxl.be",
+    "description": {
+      "fr": "Entrepôt industriel brut le long du canal à Haren, terrain de jeu privilégié des collectifs bruxellois pour des raves et formats marathons.",
+      "en": "Raw industrial warehouse along the canal in Haren, a prime playground for Brussels collectives hosting raves and marathon sessions."
+    }
+  },
+  {
+    "id": "bloody-louis-bruxelles",
+    "nom": "Bloody Louis",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.8346,
+    "longitude": 4.3568,
+    "capacite": 750,
+    "styles": [
+      "House",
+      "Tech House",
+      "Afro House"
+    ],
+    "site": "https://www.bloodylouis.be",
+    "description": {
+      "fr": "Club majeur de l’avenue Louise associant soirées house, tech house et afro house à une forte production scénique.",
+      "en": "Major Avenue Louise nightclub pairing house, tech house and afro house nights with high-impact stage production."
+    }
+  },
+  {
+    "id": "cafe-central-bruxelles",
+    "nom": "Café Central",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.8477,
+    "longitude": 4.3477,
+    "capacite": 220,
+    "styles": [
+      "Electro",
+      "House",
+      "Bass",
+      "Leftfield"
+    ],
+    "site": "https://www.instagram.com/cafecentralbrussels/",
+    "description": {
+      "fr": "Adresse alternative du quartier Saint-Géry réunissant bar de nuit, DJ sets electro, house et soirées de collectifs émergents.",
+      "en": "Alternative Saint-Géry institution combining a late-night bar with electro, house and emerging collective DJ sets."
+    }
+  },
+  {
+    "id": "brasserie-illegaal-bruxelles",
+    "nom": "Brasserie Illegaal",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.8112,
+    "longitude": 4.3066,
+    "capacite": 350,
+    "styles": [
+      "Dub",
+      "Techno",
+      "Electro",
+      "Bass"
+    ],
+    "site": "https://brasserie-illegaal.com",
+    "description": {
+      "fr": "Brasserie indépendante et espace socioculturel à Forest qui organise des soirées électroniques underground, sound systems et Illegaal Feestjes.",
+      "en": "Independent brewery and socio-cultural hub in Forest hosting underground electronic nights, sound systems and Illegaal Feestjes."
+    }
+  },
+  {
+    "id": "la-vallee-bruxelles",
+    "nom": "La Vallée",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.8588,
+    "longitude": 4.3423,
+    "capacite": 600,
+    "styles": [
+      "House",
+      "Techno",
+      "Disco",
+      "Leftfield"
+    ],
+    "site": "https://lavallee.brussels",
+    "description": {
+      "fr": "Ancienne blanchisserie industrielle de Molenbeek convertie en tiers-lieu créatif, hôte de soirées électroniques, expositions et festivals locaux.",
+      "en": "Former industrial laundry in Molenbeek turned creative hub hosting electronic club nights, exhibitions and local festivals."
+    }
+  },
+  {
+    "id": "crevette-records-bruxelles",
+    "nom": "Crevette Records",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.8378,
+    "longitude": 4.3476,
+    "capacite": 100,
+    "styles": [
+      "House",
+      "Electro",
+      "Disco",
+      "Minimal"
+    ],
+    "site": "https://crevetterecords.be",
+    "description": {
+      "fr": "Disquaire électronique de référence rue Blaes dans les Marolles, qui organise régulièrement des sessions d’écoute et vitrines DJ en petit comité.",
+      "en": "Reference electronic record shop on Rue Blaes in the Marolles regularly hosting intimate listening sessions and DJ showcases."
+    }
+  },
+  {
+    "id": "bar-du-matin-bruxelles",
+    "nom": "Bar du Matin",
+    "type": "club",
+    "paysCode": "BE",
+    "villeSlug": "bruxelles-be",
+    "ville": {
+      "fr": "Bruxelles",
+      "en": "Brussels"
+    },
+    "latitude": 50.8218,
+    "longitude": 4.3425,
+    "capacite": 260,
+    "styles": [
+      "House",
+      "Disco",
+      "Electro",
+      "Leftfield"
+    ],
+    "site": "https://www.bardumatin.be",
+    "description": {
+      "fr": "Classique de la chaussée d’Alsemberg à Forest mêlant café-concert et DJ sets house, disco et électroniques jusqu’au bout de la nuit.",
+      "en": "Classic Forest venue on Chaussée d’Alsemberg mixing live sessions with late-night house, disco and electronic DJ sets."
+    }
+  },
+  {
+    "id": "sound-bar-chicago",
+    "nom": "Sound-Bar",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "chicago-us",
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.8934,
+    "longitude": -87.6354,
+    "capacite": 1200,
+    "annee": 2004,
+    "styles": [
+      "House",
+      "Techno",
+      "Tech House",
+      "Trance"
+    ],
+    "site": "https://sound-bar.com",
+    "description": {
+      "fr": "Institution multi-espaces de River North équipée d’écrans immersifs et d’un gros système son, étape historique des tournées house et techno à Chicago.",
+      "en": "Multi-room River North mainstay with immersive visuals and a heavy sound system, a longtime stop for touring house and techno DJs."
+    }
+  },
+  {
+    "id": "celeste-chicago",
+    "nom": "Celeste",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "chicago-us",
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.8899,
+    "longitude": -87.6316,
+    "capacite": 600,
+    "styles": [
+      "Disco",
+      "House",
+      "Deep House"
+    ],
+    "site": "https://celestedisco.com",
+    "description": {
+      "fr": "Établissement sur quatre niveaux à River North dont l’étage Disco et le toit-terrasse font vibrer la house et le disco de Chicago.",
+      "en": "Four-level River North venue whose Disco floor and rooftop garden showcase classic Chicago house and disco grooves."
+    }
+  },
+  {
+    "id": "arbella-chicago",
+    "nom": "Arbella",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "chicago-us",
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.8918,
+    "longitude": -87.6318,
+    "capacite": 180,
+    "styles": [
+      "House",
+      "Deep House",
+      "Disco"
+    ],
+    "site": "https://www.arbellachicago.com",
+    "description": {
+      "fr": "Bar à cocktails de River North accueillant des sélecteurs vinyle et des soirées house et disco dans sa salle B-Side.",
+      "en": "River North cocktail lounge hosting vinyl selectors, house and disco nights in its intimate B-Side room."
+    }
+  },
+  {
+    "id": "dorians-chicago",
+    "nom": "Dorian’s",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "chicago-us",
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.9104,
+    "longitude": -87.6766,
+    "capacite": 140,
+    "styles": [
+      "House",
+      "Downtempo",
+      "Leftfield",
+      "Disco"
+    ],
+    "site": "https://www.dorianschicago.com",
+    "description": {
+      "fr": "Salon d’écoute caché derrière un disquaire à Wicker Park, réunissant cocktails soignés, sets vinyle house et explorations électroniques.",
+      "en": "Listening lounge hidden behind a record shop in Wicker Park pairing craft cocktails with vinyl house and electronic explorations."
+    }
+  },
+  {
+    "id": "charis-listening-bar-chicago",
+    "nom": "Charis Listening Bar",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "chicago-us",
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.8343,
+    "longitude": -87.6508,
+    "capacite": 60,
+    "annee": 2025,
+    "styles": [
+      "Ambient",
+      "Downtempo",
+      "Deep House",
+      "Leftfield"
+    ],
+    "site": "https://ra.co/clubs/248999",
+    "description": {
+      "fr": "Bar d’écoute hi-fi en sous-sol à Bridgeport inspiré des kissaten japonais, équipé d’enceintes Klipsch sur mesure et dédié aux écoutes vinyle profondes.",
+      "en": "Basement hi-fi listening room in Bridgeport inspired by Japanese kissaten, outfitted with custom Klipsch speakers for deep vinyl listening."
+    }
+  },
+  {
+    "id": "easy-does-it-chicago",
+    "nom": "Easy Does It",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "chicago-us",
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.924,
+    "longitude": -87.6995,
+    "capacite": 200,
+    "styles": [
+      "House",
+      "Disco",
+      "Ambient",
+      "Downtempo"
+    ],
+    "site": "https://easydoes.it",
+    "description": {
+      "fr": "Bar de quartier de Logan Square réputé pour ses vins nature, sa terrasse et ses soirées DJ vinyle house, disco et ambient.",
+      "en": "Logan Square neighborhood bar known for natural wine, its patio and vinyl DJ nights spanning house, disco and ambient."
+    }
+  },
+  {
+    "id": "sleeping-village-chicago",
+    "nom": "Sleeping Village",
+    "type": "club",
+    "paysCode": "US",
+    "villeSlug": "chicago-us",
+    "ville": {
+      "fr": "Chicago",
+      "en": "Chicago"
+    },
+    "latitude": 41.9394,
+    "longitude": -87.7214,
+    "capacite": 300,
+    "annee": 2018,
+    "styles": [
+      "Leftfield",
+      "Ambient",
+      "Electro",
+      "House"
+    ],
+    "site": "https://sleeping-village.com",
+    "description": {
+      "fr": "Salle indépendante et bar à bières artisanales d’Avondale qui programme régulièrement musiques électroniques expérimentales, ambient et club.",
+      "en": "Independent Avondale venue and craft beer bar regularly programming experimental electronic, ambient and club showcases."
+    }
+  },
+  {
+    "id": "boum-boum-montpellier",
+    "nom": "Boum Boum",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "montpellier-fr",
+    "ville": {
+      "fr": "Montpellier",
+      "en": "Montpellier"
+    },
+    "latitude": 43.6059,
+    "longitude": 3.8773,
+    "capacite": 400,
+    "styles": [
+      "Techno",
+      "Hard Techno",
+      "House",
+      "Tech House"
+    ],
+    "site": "https://shotgun.live/cities/montpellier",
+    "description": {
+      "fr": "Club central de la rue d’Alger articulé autour de deux salles complémentaires, l’une orientée techno et hard techno, l’autre house et groove.",
+      "en": "Central Rue d’Alger club built around two complementary rooms, one dedicated to techno and hard techno and the other to house and groove."
+    }
+  },
+  {
+    "id": "le-discopathe-montpellier",
+    "nom": "Le Discopathe",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "montpellier-fr",
+    "ville": {
+      "fr": "Montpellier",
+      "en": "Montpellier"
+    },
+    "latitude": 43.6084,
+    "longitude": 3.8712,
+    "capacite": 120,
+    "styles": [
+      "House",
+      "Minimal",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://www.instagram.com/lediscopathe/",
+    "description": {
+      "fr": "Disquaire-café-bar hybride du faubourg du Courreau, repaire montpelliérain des diggers vinyle entre house, disco, minimal et musiques électroniques.",
+      "en": "Hybrid record shop, café and bar on Rue du Faubourg du Courreau, a Montpellier hangout for vinyl diggers into house, disco and minimal."
+    }
+  },
+  {
+    "id": "le-milk-famous-club-montpellier",
+    "nom": "Le Milk Famous Club",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "montpellier-fr",
+    "ville": {
+      "fr": "Montpellier",
+      "en": "Montpellier"
+    },
+    "latitude": 43.5723,
+    "longitude": 3.8513,
+    "capacite": 1500,
+    "styles": [
+      "House",
+      "Tech House",
+      "Afro House",
+      "Electro"
+    ],
+    "site": "https://lemilkfamousclub.fr",
+    "description": {
+      "fr": "Grand club historique du complexe Le Colisée à Saint-Jean-de-Védas accueillant soirées club de grand format et DJs invités.",
+      "en": "Long-running large club inside Le Colisée complex in Saint-Jean-de-Védas hosting big-room club nights and touring DJs."
+    }
+  },
+  {
+    "id": "aperture-montpellier",
+    "nom": "Aperture",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "montpellier-fr",
+    "ville": {
+      "fr": "Montpellier",
+      "en": "Montpellier"
+    },
+    "latitude": 43.6098,
+    "longitude": 3.8764,
+    "capacite": 100,
+    "styles": [
+      "Downtempo",
+      "House",
+      "Disco",
+      "Ambient"
+    ],
+    "site": "https://aperturemontpellier.com",
+    "description": {
+      "fr": "Club à cocktails et galerie d’art de l’Écusson à la curation sonore soignée, entre downtempo, disco et électronique feutrée.",
+      "en": "Cocktail club and art gallery in Montpellier’s historic center with tightly curated downtempo, disco and subtle electronic selections."
+    }
+  },
+  {
+    "id": "la-station-gare-des-mines-paris",
+    "nom": "La Station - Gare des Mines",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "paris-fr",
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.9012,
+    "longitude": 2.3699,
+    "capacite": 600,
+    "annee": 2016,
+    "styles": [
+      "Techno",
+      "EBM",
+      "Industrial Techno",
+      "Leftfield"
+    ],
+    "site": "https://lastation.paris",
+    "description": {
+      "fr": "Ancienne gare à charbon de la porte d’Aubervilliers devenue épicentre contre-culturel parisien, dédiée aux scènes techno, EBM et expérimentales.",
+      "en": "Former coal station at Porte d’Aubervilliers turned counter-cultural epicenter dedicated to techno, EBM and experimental scenes."
+    }
+  },
+  {
+    "id": "le-mazette-paris",
+    "nom": "Le Mazette",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "paris-fr",
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8433,
+    "longitude": 2.3694,
+    "capacite": 800,
+    "styles": [
+      "House",
+      "Disco",
+      "Minimal",
+      "Indie Dance"
+    ],
+    "site": "https://lemazette.com",
+    "description": {
+      "fr": "Péniche festive amarrée port de la Rapée avec terrasse panoramique et cale club, dédiée à la house, au disco et à la minimal.",
+      "en": "Festive barge moored at Port de la Rapée with a panoramic deck and lower club hold devoted to house, disco and minimal."
+    }
+  },
+  {
+    "id": "phantom-paris",
+    "nom": "Phantom",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "paris-fr",
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8374,
+    "longitude": 2.3822,
+    "capacite": 3400,
+    "annee": 2023,
+    "styles": [
+      "Techno",
+      "Hard Techno",
+      "Melodic Techno",
+      "Trance"
+    ],
+    "site": "https://phantom.paris",
+    "description": {
+      "fr": "Immense salle souterraine installée sous l’Accor Arena à Bercy, conçue pour les grandes productions techno, hard techno et melodic techno.",
+      "en": "Massive subterranean club beneath Accor Arena in Bercy engineered for large-scale techno, hard techno and melodic techno productions."
+    }
+  },
+  {
+    "id": "petit-bain-paris",
+    "nom": "Petit Bain",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "paris-fr",
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8355,
+    "longitude": 2.3767,
+    "capacite": 450,
+    "annee": 2011,
+    "styles": [
+      "Electro",
+      "Bass",
+      "Techno",
+      "House"
+    ],
+    "site": "https://petitbain.org",
+    "description": {
+      "fr": "Barge culturelle amarrée au pied de la BnF dans le 13e arrondissement, dotée d’un rooftop et d’une cale de 450 places pour concerts et club.",
+      "en": "Cultural barge moored beside the BnF library in the 13th arrondissement pairing a rooftop terrace with a 450-cap concert and club hold."
+    }
+  },
+  {
+    "id": "silencio-paris",
+    "nom": "Silencio",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "paris-fr",
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8689,
+    "longitude": 2.3434,
+    "capacite": 400,
+    "annee": 2011,
+    "styles": [
+      "Indie Dance",
+      "House",
+      "Disco",
+      "Electro"
+    ],
+    "site": "https://silencio-club.com",
+    "description": {
+      "fr": "Club souterrain du 2e arrondissement imaginé par David Lynch rue Montmartre, croisant cinéma, arts visuels et nuits électroniques sélectives.",
+      "en": "Subterranean 2nd-arrondissement club designed by David Lynch on Rue Montmartre crossing cinema, visual art and curated electronic nights."
+    }
+  },
+  {
+    "id": "bambino-paris",
+    "nom": "Bambino",
+    "type": "club",
+    "paysCode": "FR",
+    "villeSlug": "paris-fr",
+    "ville": {
+      "fr": "Paris",
+      "en": "Paris"
+    },
+    "latitude": 48.8614,
+    "longitude": 2.3698,
+    "capacite": 150,
+    "styles": [
+      "Disco",
+      "House",
+      "Italo Disco",
+      "Downtempo"
+    ],
+    "site": "https://www.bambinoparis.com",
+    "description": {
+      "fr": "Bar d’écoute audiophile rue Saint-Sébastien dans le 11e arrondissement, reconnu pour son système hi-fi et ses sélections vinyle disco et house.",
+      "en": "Audiophile listening bar on Rue Saint-Sébastien in the 11th arrondissement prized for its hi-fi rig and vinyl disco and house sets."
+    }
+  },
+  {
+    "id": "stardust-sala-cool-madrid",
+    "nom": "Stardust (Sala Cool)",
+    "type": "club",
+    "paysCode": "ES",
+    "villeSlug": "madrid-es",
+    "ville": {
+      "fr": "Madrid",
+      "en": "Madrid"
+    },
+    "latitude": 40.4211,
+    "longitude": -3.709,
+    "capacite": 800,
+    "styles": [
+      "Techno",
+      "Electro",
+      "Leftfield",
+      "EBM"
+    ],
+    "site": "https://www.stardustclub.es",
+    "description": {
+      "fr": "Soirée et club pilier de l’underground madrilène installé à Sala Cool près de Gran Vía, dédié à la techno exigeante, à l’electro et au leftfield.",
+      "en": "Pillar of Madrid’s underground hosted at Sala Cool off Gran Vía, focused on uncompromising techno, electro and leftfield sounds."
+    }
+  },
+  {
+    "id": "tempo-audiophile-club-madrid",
+    "nom": "Tempo Audiophile Club",
+    "type": "club",
+    "paysCode": "ES",
+    "villeSlug": "madrid-es",
+    "ville": {
+      "fr": "Madrid",
+      "en": "Madrid"
+    },
+    "latitude": 40.4253,
+    "longitude": -3.7119,
+    "capacite": 300,
+    "styles": [
+      "House",
+      "Disco",
+      "Deep House",
+      "Downtempo"
+    ],
+    "site": "https://www.tempoclub.es",
+    "description": {
+      "fr": "Club audiophile de la calle Duque de Osuna célèbre pour la chaleur de sa sonorisation et ses nuits deep house, disco et vinyle.",
+      "en": "Audiophile club on Calle Duque de Osuna renowned for its warm sound system and vinyl-driven deep house and disco nights."
+    }
+  },
+  {
+    "id": "la-analogica-madrid",
+    "nom": "La Analógica",
+    "type": "club",
+    "paysCode": "ES",
+    "villeSlug": "madrid-es",
+    "ville": {
+      "fr": "Madrid",
+      "en": "Madrid"
+    },
+    "latitude": 40.4132,
+    "longitude": -3.696,
+    "capacite": 90,
+    "styles": [
+      "Ambient",
+      "Downtempo",
+      "House",
+      "Leftfield"
+    ],
+    "site": "https://laanalogica.com",
+    "description": {
+      "fr": "Bar d’écoute strictement analogique du Barrio de las Letras (vinyle et cassette uniquement) mariant haute-fidélité et cocktails sur mesure.",
+      "en": "Strictly analog listening bar in Barrio de las Letras (vinyl and cassette only) pairing hi-fi playback with craft cocktails."
+    }
+  },
+  {
+    "id": "proper-sound-madrid",
+    "nom": "Proper Sound",
+    "type": "club",
+    "paysCode": "ES",
+    "villeSlug": "madrid-es",
+    "ville": {
+      "fr": "Madrid",
+      "en": "Madrid"
+    },
+    "latitude": 40.4327,
+    "longitude": -3.6987,
+    "capacite": 80,
+    "styles": [
+      "House",
+      "Minimal",
+      "Ambient",
+      "Disco"
+    ],
+    "site": "https://www.instagram.com/propersoundhifi/",
+    "description": {
+      "fr": "Bar d’écoute du quartier Chamberí équipé d’enceintes vintage calibrées et tourné vers les sélections vinyle pointues.",
+      "en": "Chamberí listening bar built around tuned vintage speakers and tightly curated vinyl selections."
+    }
+  },
+  {
+    "id": "macera-club-madrid",
+    "nom": "Macera Club",
+    "type": "club",
+    "paysCode": "ES",
+    "villeSlug": "madrid-es",
+    "ville": {
+      "fr": "Madrid",
+      "en": "Madrid"
+    },
+    "latitude": 40.4157,
+    "longitude": -3.6988,
+    "capacite": 200,
+    "styles": [
+      "House",
+      "Disco",
+      "Indie Dance",
+      "Electro"
+    ],
+    "site": "https://www.maceradrinks.com",
+    "description": {
+      "fr": "Bar-club madrilène à cocktails infusés maison où se succèdent DJ sets house, disco et indie dance en fin de semaine.",
+      "en": "Madrid cocktail bar-club known for house-infused spirits and weekend house, disco and indie dance DJ sets."
+    }
+  },
+  {
+    "id": "maravillas-club-madrid",
+    "nom": "Maravillas Club",
+    "type": "club",
+    "paysCode": "ES",
+    "villeSlug": "madrid-es",
+    "ville": {
+      "fr": "Madrid",
+      "en": "Madrid"
+    },
+    "latitude": 40.4257,
+    "longitude": -3.7043,
+    "capacite": 280,
+    "styles": [
+      "Indie Dance",
+      "Synth-Pop",
+      "Electro",
+      "Disco"
+    ],
+    "site": "https://maravillasclub.com",
+    "description": {
+      "fr": "Salle et club incontournable de Malasaña (calle de San Vicente Ferrer) entre concerts indie, synth-pop, electro et DJ sets jusqu’au matin.",
+      "en": "Malasaña staple on Calle de San Vicente Ferrer blending indie shows, synth-pop, electro and late-night DJ sets."
     }
   }
 ];

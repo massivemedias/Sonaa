@@ -45,6 +45,8 @@ const NOM_DE_SOURCE: Record<string, string> = {
   lepointdevente: "Lepointdevente",
   ticketmaster: "Ticketmaster",
   shotgun: "Shotgun",
+  "salles-mtl": t.sourceSalle,
+  "salles-monde": t.sourceSalle,
   membre: t.sourceMembre,
   main: t.sourceMain,
 };

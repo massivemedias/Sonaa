@@ -44,7 +44,7 @@ fi
 # accorde a la main : la moisson y echouerait chaque matin sans un mot.
 # Constate le 14 novembre 2026, ou le journal n'avait jamais ete cree.
 case "$DEPOT" in
-  "$HOME/Documents"*|"$HOME/Desktop"*|"$HOME/Downloads"*|"$HOME/Library/Mobile Documents"*)
+  "$HOME/Documents"*|"$HOME/Desktop"*|"$HOME/Downloads"*|"$HOME/Library/Mobile Documents"*|"$HOME/Library/CloudStorage"*)
     echo "ATTENTION : le depot est dans un dossier protege de macOS :"
     echo "  $DEPOT"
     echo "La moisson automatique ne pourra pas le lire. Deux solutions :"

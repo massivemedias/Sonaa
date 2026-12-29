@@ -17,7 +17,7 @@ import { faPlay, faPause, faXmark, faBackwardStep, faForwardStep } from '@fortaw
 import { arreterLeSet, basculerLeSet, chercherDansLeSet, useLectureSet } from '../lib/lecture-set.ts';
 import { ancreDuSet, mmss, urlAvatar, urlPochette } from '../lib/sets.ts';
 import { useLecteurPartage } from '../lecture/LecteurContexte.tsx';
-import { FAMILIES, STRUCTURES } from './structures.ts';
+import RESUME_STYLES from '../data/resume-styles.json';
 import { t } from '../langue/langue.ts';
 import './mini-lecteur.css';
 
@@ -30,11 +30,8 @@ export const CLASSE_AVEC_MINI = 'avec-mini-lecteur';
 //ms comment : Address of the page of a style
 function cheminDuGenre(id: string | null): string {
   if (!id) return '#/parcourir';
-  for (let fi = 0; fi < FAMILIES.length; fi += 1) {
-    const gl = STRUCTURES[fi]?.genres.findIndex((g) => g.id === id) ?? -1;
-    if (gl >= 0) return `#/parcourir/${fi}/${gl}`;
-  }
-  return '#/parcourir';
+  const g = RESUME_STYLES.genres.find((x) => x.id === id);
+  return g ? `#/parcourir/${g.fi}/${g.gl}` : '#/parcourir';
 }
 
 /* ═══ LE FILET SE TIRE ═══

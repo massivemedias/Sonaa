@@ -1297,9 +1297,7 @@ export function LieuxPage() {
 
             <div className="lx-resume-filtres">
               <span className="lx-resume-compte">
-                {langue === 'fr'
-                  ? `${lieuxFiltres.length.toLocaleString('fr-CA')} résultat${lieuxFiltres.length > 1 ? 's' : ''}`
-                  : `${lieuxFiltres.length.toLocaleString('en-CA')} result${lieuxFiltres.length !== 1 ? 's' : ''}`}
+                {t.atlasResultats(lieuxFiltres.length)}
                 {villeActive && villeMap.get(villeActive)
                   ? ` · ${villeMap.get(villeActive)!.nom[langue]}`
                   : paysActif && paysMap.get(paysActif)
@@ -1308,7 +1306,7 @@ export function LieuxPage() {
               </span>
               {(filtreType !== 'tout' || paysActif || villeActive || styleActif || moisActif || avecSoirees || requete || cadreVisible) && (
                 <button type="button" className="lx-reset" onClick={reinitialiser}>
-                  {langue === 'fr' ? 'Réinitialiser' : 'Reset'}
+                  {t.atlasReinitialiser}
                 </button>
               )}
             </div>

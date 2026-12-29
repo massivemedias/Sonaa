@@ -63,4 +63,8 @@ echo "--- Salles Montreal"
 #ms comment : gets the parties of the Montreal venues
 npx tsx scripts/ingerer-salles-mtl.ts || echo "Salles Montreal en echec."
 
+echo "--- Salles des 20 villes"
+#ms comment : gets the parties from official venue sites across cities
+npx tsx scripts/ingerer-salles-monde.ts || echo "Salles monde en echec."
+
 echo "=== fini a $(date '+%H:%M') ==="

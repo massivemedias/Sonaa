@@ -46,7 +46,7 @@ export interface Soiree {
      portent une, parce qu'un agenda qui melange des sources doit dire
      laquelle, sinon il donne a toutes le credit de la mieux tenue. */
   //ms comment : Service that announced the event; nothing means Resident Advisor
-  readonly origine?: 'ra' | 'main' | 'shotgun' | 'eventbrite' | 'lepointdevente' | 'ticketmaster' | 'membre';
+  readonly origine?: 'ra' | 'main' | 'shotgun' | 'eventbrite' | 'lepointdevente' | 'ticketmaster' | 'membre' | 'salle';
   /* LE COMPTE QUI L'A DEPOSEE, quand c'est un membre. C'est lui qui peut la
      retirer et en tirer l'image pour Instagram. */
   //ms comment : Author

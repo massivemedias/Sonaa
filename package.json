@@ -64,7 +64,9 @@
     "ingerer:eventbrite": "tsx scripts/ingerer-eventbrite.ts",
     "ingerer:lepointdevente": "tsx scripts/ingerer-lepointdevente.ts",
     "ingerer:salles-mtl": "tsx scripts/ingerer-salles-mtl.ts",
+    "ingerer:salles-monde": "tsx scripts/ingerer-salles-monde.ts",
     "ingerer:ticketmaster": "tsx scripts/ingerer-ticketmaster.ts",
+    "moissonner:dates-festivals": "tsx scripts/moissonner-dates-festivals.ts",
     "planifier:mac": "bash scripts/mac/planifier.sh",
     "deplanifier:mac": "bash scripts/mac/deplanifier.sh",
     "refresh:ia": "tsx --env-file-if-exists=.env scripts/refresh-ia.ts"

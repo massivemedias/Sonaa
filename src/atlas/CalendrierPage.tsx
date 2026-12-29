@@ -162,7 +162,7 @@ FAMILIES.forEach((f, i) => {
    une mention de qualite. Resident Advisor n'en a pas parce qu'il est le fond
    de la liste ; nommer le fond revient a le repeter trois cents fois. */
 //ms comment : Where an event comes from
-type Origine = 'main' | 'shotgun' | 'eventbrite' | 'lepointdevente' | 'ticketmaster' | 'membre';
+type Origine = 'main' | 'shotgun' | 'eventbrite' | 'lepointdevente' | 'ticketmaster' | 'membre' | 'salle';
 
 //ms comment : Source shown for each source of the database
 const ORIGINE_DE_SOURCE: Record<string, Origine> = {
@@ -172,6 +172,8 @@ const ORIGINE_DE_SOURCE: Record<string, Origine> = {
   eventbrite: 'eventbrite',
   lepointdevente: 'lepointdevente',
   ticketmaster: 'ticketmaster',
+  'salles-mtl': 'salle',
+  'salles-monde': 'salle',
   /* Ce qu'un membre connecte a depose lui-meme : voir AjouterSoiree. */
   membre: 'membre',
 };
@@ -183,6 +185,7 @@ const NOM_DE_SOURCE: Record<Origine, string> = {
   eventbrite: 'Eventbrite',
   lepointdevente: 'Lepointdevente',
   ticketmaster: 'Ticketmaster',
+  salle: t.sourceSalle,
   membre: t.sourceMembre,
 };
 
