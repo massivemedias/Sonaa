@@ -964,16 +964,23 @@
   --encre-bande: var(--encre-vive);
 }
 
-/* LES NOMS DES SEPT FAMILLES DE SONAA STUDIO, regles par Mika dans l'atelier de
-   design (le 26 decembre 2026, ADR-143) : Titan One, clair sur les deux oranges,
-   brun fonce ensuite. --nom-taille est une part de la taille du ruban : elle suit
-   l'ecran. « Outils » n'etait pas regle : la meme police, son encre claire. */
-:root[data-theme='retro'] .stu-famille-nom {
+/* LES NOMS DES SEPT FAMILLES DE SONAA STUDIO ET LES TITRES DE L'ACCUEIL :
+   Titan One, reglee par Mika (ADR-143, etendue a l'accueil le 29 decembre 2026).
+   Clair sur les deux oranges, brun fonce ensuite. */
+:root[data-theme='retro'] :is(.stu-famille-nom, .ac-porte-nom) {
   /*ms comment : size of the logo name in the band */
   --nom-corps: clamp(1.4rem, calc(var(--bande) * 0.47), 2.2rem);
   color: var(--nom-encre, inherit);
   font-family: 'Titan One', var(--police-titre);
   font-size: calc(var(--nom-corps) * var(--nom-taille, 1));
+}
+:root[data-theme='retro'] :is(.ac-section-titre, .ac-famille-nom, .ac-defile-nom, .ac .nst-mot) {
+  font-family: 'Titan One', var(--police-titre);
+}
+:root[data-theme='retro'] .ac-portes > li:nth-child(1),
+:root[data-theme='retro'] .ac-portes > li:nth-child(2) {
+  --encre-bande: var(--encre-vive);
+  --nom-encre: var(--encre-vive);
 }
 :root[data-theme='retro'] .stu-famille:nth-child(1) {
   /*ms comment : colour of the logo name */
