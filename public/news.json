@@ -1,6 +1,24 @@
 {
- "fait": "2026-12-28T22:40:29.842Z",
+ "fait": "2026-12-29T07:22:07.846Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "The Best-Selling Synths of 2026!",
+   "lien": "https://www.gearnews.com/the-best-selling-synths-of-2026/",
+   "date": "2026-12-29T07:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/best_selling_2026.jpg",
+   "resume": "Think you know what the best-selling synthesizers of 2026 were? I reckon a few of these will be a surprise! There’s always a lot of speculation within the community about which synths were best sellers and which…",
+   "integral": true
+  },
+  {
+   "source": "gearnews",
+   "titre": "Behringer Pro-800 Alternative Firmware Adds MPE & Layers!",
+   "lien": "https://www.gearnews.com/behringer-pro-800-synth/",
+   "date": "2026-12-29T01:23:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2023/04/klaine-pro-8000-T.jpg",
+   "resume": "Own a Behringer Pro-800? Then you’re in luck, as Klaine’s Pro-8000 firmware turns it into a powerful beast of a synth. An even beastlier synth! Behringer Pro-800 Behringer Pro-800 Alternative Firmware Clone of…",
+   "integral": true
+  },
   {
    "source": "attack",
    "titre": "Erica Synths Razornator Competition Winners Announced",
@@ -107,24 +125,6 @@
    "date": "2026-12-26T07:14:48.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-MOSTRA-2027-1130x386.png",
    "resume": "Moritz von Oswald Trio, Mike Parker and PLO Man b2b DJ Spence join Mostra Barcelona's sixth edition in March 2027 . Mostra Barcelona has completed the line-up for its sixth edition, which runs from 11 to 14 March 2027…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Best Free Plugins of 2026: 10 Freebies Worth Downloading",
-   "lien": "https://www.gearnews.com/best-free-plugins-freeware-2026/",
-   "date": "2026-12-26T07:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/best-free-plugins-2026.jpg",
-   "resume": "As the year draws to a close, we look back at the best gear of 2026. I’m the writer of the weekly freeware column here at GEARNEWS, so naturally, it’s my job to present you with the round-up of the best free plugins of…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "The Best Hardware Synths of 2026: Bangers All Year Long",
-   "lien": "https://www.gearnews.com/the-best-hardware-synths-of-2026-synth/",
-   "date": "2026-12-25T18:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/best-hardware-synths-of-2026-T.jpg",
-   "resume": "In a year of some real bangers, these are the synthesizers that we’re still going on about months later. These are the best hardware synths of 2026. The Best Hardware Synths of 2026 Bangers All Year Long Behringer JT-2…",
    "integral": true
   },
   {
