@@ -51,7 +51,7 @@ function poser(onChoisir = vi.fn()) {
       villes={VILLES}
       choisie={null}
       onChoisir={onChoisir}
-      etiquette="Votre ville"
+      etiquette="Ta ville"
     />
   );
   return { onChoisir, champ: screen.getByRole('searchbox') };

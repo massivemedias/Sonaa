@@ -1680,7 +1680,7 @@ export default {
 
     if (req.method === 'POST' && chemin === 'api/creer') {
       const { cle, type } = (await req.json()) as { cle: string; type: string };
-      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de votre dossier');
+      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de ton dossier');
       const envoi = await env.SETS.createMultipartUpload(cle, {
         httpMetadata: { contentType: type || 'application/octet-stream' },
       });
@@ -1693,7 +1693,7 @@ export default {
       const cle = url.searchParams.get('cle') ?? '';
       const envoiId = url.searchParams.get('envoi') ?? '';
       const numero = Number(url.searchParams.get('numero'));
-      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de votre dossier');
+      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de ton dossier');
       if (!envoiId || !Number.isInteger(numero) || numero < 1) {
         return refus(req, env, 400, 'envoi ou numero manquant');
       }
@@ -1710,7 +1710,7 @@ export default {
         envoi: string;
         parties: R2UploadedPart[];
       };
-      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de votre dossier');
+      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de ton dossier');
       const envoi = env.SETS.resumeMultipartUpload(cle, envoiId);
       const objet = await envoi.complete(parties);
       return new Response(JSON.stringify({ cle, octets: objet.size }), {
@@ -1720,7 +1720,7 @@ export default {
 
     if (req.method === 'POST' && chemin === 'api/annuler') {
       const { cle, envoi: envoiId } = (await req.json()) as { cle: string; envoi: string };
-      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de votre dossier');
+      if (!aMoi(cle)) return refus(req, env, 403, 'chemin hors de ton dossier');
       /* ABANDONNER UN ENVOI EST GRATUIT, ET NE PAS L'ABANDONNER COUTE. Les
          tranches deja envoyees d'un envoi jamais termine restent facturees
          comme du stockage tant que personne ne les efface. */
@@ -1737,7 +1737,7 @@ export default {
          is_moderator() que les politiques, et la reponse ne vaut que pour ce
          jeton. */
       if (!aMoi(chemin) && !(await estModerateur(req, env))) {
-        return refus(req, env, 403, 'chemin hors de votre dossier');
+        return refus(req, env, 403, 'chemin hors de ton dossier');
       }
       await env.SETS.delete(chemin);
       return new Response(null, { status: 204, headers: entetes(req, env) });

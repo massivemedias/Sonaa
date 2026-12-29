@@ -283,10 +283,10 @@ function messageLisible(error: { message?: string; code?: string }): string {
   if (brut.includes('Limite atteinte')) return brut;
 
   if (brut.includes('row-level security') || error.code === '42501') {
-    return "Cette action n'est pas permise. Si vous venez d'être déconnecté, reconnectez-vous.";
+    return "Cette action n'est pas permise. Si tu viens d'être déconnecté, reconnecte-toi.";
   }
   if (brut.includes('duplicate key')) {
-    return 'Vous avez déjà voté sur cette proposition.';
+    return 'Tu as déjà voté sur cette proposition.';
   }
   if (brut.includes('proposals_justification')) {
     return `La justification doit faire au moins ${JUSTIFICATION_MIN} caractères.`;

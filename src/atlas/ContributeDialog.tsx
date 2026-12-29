@@ -55,13 +55,13 @@ const TITRES: Record<ProposalKind, string> = {
 //ms comment : Sentence at the top for each kind of proposal
 const INTRODUCTIONS: Record<ProposalKind, string> = {
   track:
-    "Une track qui manque à ce genre. Dites d'où vous la tenez : c'est la justification " +
+    "Une track qui manque à ce genre. Dis d'où tu la tiens : c'est la justification " +
     'qui permet de trancher, pas le titre.',
   genre_edit:
-    'Une erreur ou un manque dans la fiche. Indiquez ce qui devrait être écrit à la place.',
+    'Une erreur ou un manque dans la fiche. Indique ce qui devrait être écrit à la place.',
   filiation:
-    'Vous pensez que ce genre descend d’ailleurs. Nommez le genre parent que vous défendez ' +
-    'et dites sur quoi vous vous appuyez.',
+    'Tu penses que ce genre descend d’ailleurs. Nomme le genre parent que tu défends ' +
+    'et dis sur quoi tu t’appuies.',
 };
 
 //ms comment : The form to propose something
@@ -231,7 +231,7 @@ export function ContributeDialog({
               {t.lienConnexionPartiVers} <strong>{email}</strong>.
             </p>
             <p className="contrib-note">
-              Ouvrez-le sur cet appareil : vous reviendrez sur SONAA avec votre brouillon intact,
+              Ouvre-le sur cet appareil : tu reviendras sur SONAA avec ton brouillon intact,
               prêt à être envoyé. Le lien ne sert qu&apos;une fois.
             </p>
             <div className="contrib-pied">
@@ -369,7 +369,7 @@ export function ContributeDialog({
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="vous@exemple.com"
+                    placeholder="toi@exemple.com"
                     autoComplete="email"
                   />
                 </label>

@@ -122,7 +122,7 @@ export function useFil(options: {
     (p: Proposition, valeur: 1 | -1) => {
       if (!session) {
         setErreur(
-          'Il faut être connecté pour voter. Déposez une proposition depuis la fiche d’un genre pour recevoir un lien de connexion.'
+          'Il faut être connecté pour voter. Dépose une proposition depuis la fiche d’un genre pour recevoir un lien de connexion.'
         );
         return;
       }

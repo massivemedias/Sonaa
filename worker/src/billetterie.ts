@@ -246,7 +246,7 @@ const liens = (b: readonly { code: string; type: string }[]): string => b.map((x
 function courrielDesBillets(p: Billets & { montant: number | null; invite?: string; message?: string | null }): { sujet: string; texte: string } {
   const en = p.langue === 'en';
   const total = p.montant === null || p.montant === 0 ? '' : en ? `\n\nTotal paid: ${dollars(p.montant, 'en-CA')}, all included.` : `\n\nTotal payé : ${dollars(p.montant)}, tout inclus.`;
-  const tete = p.invite ? (en ? `${p.invite} put you on the guest list for` : `${p.invite} vous a mis sur la liste d'invités de`) : en ? 'Your tickets for' : 'Vos billets pour';
+  const tete = p.invite ? (en ? `${p.invite} put you on the guest list for` : `${p.invite} t’a mis sur la liste d'invités de`) : en ? 'Your tickets for' : 'Tes billets pour';
   /* Le mot de l'organisateur, tel qu'il l'a ecrit. */
   const mot = p.message ? `\n\n${p.message}` : '';
   return en
@@ -255,8 +255,8 @@ function courrielDesBillets(p: Billets & { montant: number | null; invite?: stri
         texte: `Hello ${p.nom},\n\n${tete} "${p.titre}", ${p.lieu}, ${quand(p.debut, 'en')}.\n\n${liens(p.billets)}\n\nShow the QR code of each ticket at the door, on your phone or printed. Each code lets one person in, once. You can give a ticket to a friend from its page.${mot}${total}\n\nLost this email? ${SITE}/#/billets/retrouver\n\nSONAA`,
       }
     : {
-        sujet: `Vos billets : ${p.titre}`,
-        texte: `Bonjour ${p.nom},\n\n${tete} « ${p.titre} », ${p.lieu}, ${quand(p.debut, 'fr')}.\n\n${liens(p.billets)}\n\nPrésentez le code QR de chaque billet à la porte, sur votre téléphone ou imprimé. Chaque code fait entrer une personne, une fois. Vous pouvez donner un billet à un ami depuis sa page.${mot}${total}\n\nCourriel perdu ? ${SITE}/#/billets/retrouver\n\nSONAA`,
+        sujet: `Tes billets : ${p.titre}`,
+        texte: `Bonjour ${p.nom},\n\n${tete} « ${p.titre} », ${p.lieu}, ${quand(p.debut, 'fr')}.\n\n${liens(p.billets)}\n\nPrésente le code QR de chaque billet à la porte, sur ton téléphone ou imprimé. Chaque code fait entrer une personne, une fois. Tu peux donner un billet à un ami depuis sa page.${mot}${total}\n\nCourriel perdu ? ${SITE}/#/billets/retrouver\n\nSONAA`,
       };
 }
 
@@ -303,7 +303,7 @@ function apresPaiement(env: EnvBilletterie, ctx: ExecutionContext, p: Payee | un
     liste.push({
       to: p.org_courriel,
       sujet: `Vente : ${p.billets.length} billet${p.billets.length > 1 ? 's' : ''}, ${p.titre}`,
-      texte: `${p.nom} vient de prendre ${p.billets.length} billet${p.billets.length > 1 ? 's' : ''} pour « ${p.titre} » (${dollars(p.montant)}).\n\nVos chiffres : ${SITE}/#/organisateur\n\nSONAA`,
+      texte: `${p.nom} vient de prendre ${p.billets.length} billet${p.billets.length > 1 ? 's' : ''} pour « ${p.titre} » (${dollars(p.montant)}).\n\nTes chiffres : ${SITE}/#/organisateur\n\nSONAA`,
     });
   }
   ctx.waitUntil(ecrireTous(env, liste));
@@ -513,7 +513,7 @@ export async function transferer(env: EnvBilletterie, ctx: ExecutionContext, bru
     {
       to: courriel,
       sujet: c.sujet,
-      texte: (langue === 'en' ? `${t.ancien_nom} gave you a ticket.\n\n` : `${t.ancien_nom} vous a donné un billet.\n\n`) + c.texte,
+      texte: (langue === 'en' ? `${t.ancien_nom} gave you a ticket.\n\n` : `${t.ancien_nom} t’a donné un billet.\n\n`) + c.texte,
     },
   ];
   if (t.ancien_courriel) {
@@ -523,7 +523,7 @@ export async function transferer(env: EnvBilletterie, ctx: ExecutionContext, bru
       texte:
         t.langue === 'en'
           ? `Your ticket "${t.type}" for "${t.titre}" now belongs to ${nom}. The old QR code no longer lets anyone in.\n\nSONAA`
-          : `Votre billet « ${t.type} » pour « ${t.titre} » appartient maintenant à ${nom}. L'ancien code QR ne fait plus entrer personne.\n\nSONAA`,
+          : `Ton billet « ${t.type} » pour « ${t.titre} » appartient maintenant à ${nom}. L'ancien code QR ne fait plus entrer personne.\n\nSONAA`,
     });
   }
   ctx.waitUntil(ecrireTous(env, pour));
@@ -549,8 +549,8 @@ export async function retrouver(env: EnvBilletterie, ctx: ExecutionContext, brut
     ctx.waitUntil(
       ecrire(env, {
         to: courriel,
-        sujet: langue === 'en' ? 'Your SONAA tickets' : 'Vos billets SONAA',
-        texte: langue === 'en' ? `Hello,\n\nHere are your tickets for upcoming nights.\n\n${corps}\n\nSONAA` : `Bonjour,\n\nVoici vos billets pour les soirées à venir.\n\n${corps}\n\nSONAA`,
+        sujet: langue === 'en' ? 'Your SONAA tickets' : 'Tes billets SONAA',
+        texte: langue === 'en' ? `Hello,\n\nHere are your tickets for upcoming nights.\n\n${corps}\n\nSONAA` : `Bonjour,\n\nVoici tes billets pour les soirées à venir.\n\n${corps}\n\nSONAA`,
       })
     );
   }
@@ -1054,7 +1054,7 @@ export async function annulerSoiree(env: EnvBilletterie, ctx: ExecutionContext, 
         prevenir.push({
           to: x.courriel,
           sujet: `Soirée annulée : ${e.titre}`,
-          texte: `Bonjour ${x.nom},\n\n« ${e.titre} » est annulée. ${x.carte ? 'Votre commande est remboursée en entier sur votre carte, sous 5 à 10 jours.' : 'Vos billets sont annulés.'}\n\nThe night "${e.titre}" is cancelled. ${x.carte ? 'Your order is fully refunded to your card within 5 to 10 days.' : 'Your tickets are cancelled.'}\n\nSONAA`,
+          texte: `Bonjour ${x.nom},\n\n« ${e.titre} » est annulée. ${x.carte ? 'Ta commande est remboursée en entier sur ta carte, sous 5 à 10 jours.' : 'Tes billets sont annulés.'}\n\nThe night "${e.titre}" is cancelled. ${x.carte ? 'Your order is fully refunded to your card within 5 to 10 days.' : 'Your tickets are cancelled.'}\n\nSONAA`,
         });
     } else echecs.push(x.id);
   }
@@ -1160,7 +1160,7 @@ export async function reporter(env: EnvBilletterie, ctx: ExecutionContext, membr
           : {
               to: d.courriel,
               sujet: `Nouvelle date : ${x.titre}`,
-              texte: `Bonjour ${d.nom},\n\n« ${x.titre} » est reportée. Nouvelle date : ${quand(x.apres, 'fr')}, ${ou} (au lieu du ${quand(x.avant, 'fr')}).\n\nVos billets restent valides, rien à faire. Si vous ne pouvez pas venir à la nouvelle date, répondez à ce courriel pour écrire à ${x.organisateur}.\n\nSONAA`,
+              texte: `Bonjour ${d.nom},\n\n« ${x.titre} » est reportée. Nouvelle date : ${quand(x.apres, 'fr')}, ${ou} (au lieu du ${quand(x.avant, 'fr')}).\n\nTes billets restent valides, rien à faire. Si tu ne peux pas venir à la nouvelle date, réponds à ce courriel pour écrire à ${x.organisateur}.\n\nSONAA`,
               repondre: x.repondre,
             }
       )
@@ -1188,7 +1188,7 @@ export async function relancer(env: EnvBilletterie, ctx: ExecutionContext, membr
       env,
       x.langue === 'en'
         ? { to: x.courriel, sujet: `Your order: ${x.titre}`, texte: `Hello ${x.nom},\n\nYour order for "${x.titre}" was not completed. Tickets are still on sale here:\n${lien}\n\n${x.organisateur}, through SONAA`, repondre: x.repondre }
-        : { to: x.courriel, sujet: `Votre commande : ${x.titre}`, texte: `Bonjour ${x.nom},\n\nVotre commande pour « ${x.titre} » ne s'est pas terminée. Les billets sont toujours en vente ici :\n${lien}\n\n${x.organisateur}, par SONAA`, repondre: x.repondre }
+        : { to: x.courriel, sujet: `Ta commande : ${x.titre}`, texte: `Bonjour ${x.nom},\n\nTa commande pour « ${x.titre} » ne s'est pas terminée. Les billets sont toujours en vente ici :\n${lien}\n\n${x.organisateur}, par SONAA`, repondre: x.repondre }
     )
   );
   return json(200, { ok: true });
@@ -1228,7 +1228,7 @@ export async function message(env: EnvBilletterie, ctx: ExecutionContext, membre
       d.map((x) => ({
         to: x.courriel,
         sujet: `${r.data.titre} : ${sujet}`,
-        texte: `${texte}\n\n${x.langue === 'en' ? `${r.data.organisateur}, about "${r.data.titre}". Reply to this email to write to them.` : `${r.data.organisateur}, à propos de « ${r.data.titre} ». Répondez à ce courriel pour lui écrire.`}\n\nSONAA`,
+        texte: `${texte}\n\n${x.langue === 'en' ? `${r.data.organisateur}, about "${r.data.titre}". Reply to this email to write to them.` : `${r.data.organisateur}, à propos de « ${r.data.titre} ». Réponds à ce courriel pour lui écrire.`}\n\nSONAA`,
         repondre: r.data.repondre,
       }))
     )
@@ -1269,7 +1269,7 @@ export async function tache(env: EnvBilletterie): Promise<void> {
       liste.push(
         p.langue === 'en'
           ? { to: p.courriel, sujet: `Tomorrow: ${s.titre}`, texte: `Hello ${p.nom},\n\nSee you tomorrow at "${s.titre}", ${ou}, ${quand(s.debut, 'en')}.\n\nYour tickets:\n${liens(p.billets)}\n\nSONAA` }
-          : { to: p.courriel, sujet: `Demain : ${s.titre}`, texte: `Bonjour ${p.nom},\n\nOn se voit demain à « ${s.titre} », ${ou}, ${quand(s.debut, 'fr')}.\n\nVos billets :\n${liens(p.billets)}\n\nSONAA` }
+          : { to: p.courriel, sujet: `Demain : ${s.titre}`, texte: `Bonjour ${p.nom},\n\nOn se voit demain à « ${s.titre} », ${ou}, ${quand(s.debut, 'fr')}.\n\nTes billets :\n${liens(p.billets)}\n\nSONAA` }
       );
     }
   }

@@ -36,6 +36,11 @@ S'il y a une question, elle passe en premier : jamais au milieu ni à la fin d'u
 
 ## ÉTAT DE PUBLICATION (26 déc 2026)
 
+- **Tout le site dit « tu », sur la branche `claude/project-thread-980yk7`, pas en ligne** (29 déc 2026) : le site
+  disait « vous », Sonaa Studio et les posts « tu ». Les textes français (`src/langue/`, À propos, pages pré-rendues,
+  cours de production, courriels) sont tous au « tu » ; l'anglais ne change pas. Les courriels des billets
+  (`worker/src/`) changeront au prochain déploiement du worker, qui se fait à la main. La phrase d'accord de
+  « Me prévenir » change, donc sa version aussi (`ACCORD`, `src/lib/prevenir.ts`).
 - **Sonaa Studio, le logiciel de sonaa.ca, sur `main`** (29 déc 2026, demande de Mika : « une totale adéquation avec
   sonaa.ca.. pour tout ») : captures des 46 plugins et des fenêtres refaites sur la 1.2.1294 (`scripts/captures-studio.ts`,
   FR et EN), textes périmés corrigés (Bass, Sampler, Wave, Filter EQ...), Repeat devient Glitch (l'ancienne adresse y
@@ -597,6 +602,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 29 déc 2026, Claude Code : tout le site passe du « vous » au « tu », comme l'app. Sur une branche, attend la mise en
+  ligne.
 - 29 déc 2026, Claude Code : Sonaa Studio et sonaa.ca accordés, captures 1.2.1294, Glitch à la place de Repeat, liens
   dans les deux sens. Publié.
 - 27 déc 2026, Claude Code : tête des news rangée (demande de Mika) : les vues (Le fil, Marques, Mon matos) sont des mots,

@@ -116,7 +116,7 @@ export interface TexteStudioPage {
 export const STUDIO_PAGE_FR: TexteStudioPage = {
   phrase:
     'Un studio de musique électronique dans une seule fenêtre\u00a0: 46 instruments et effets faits maison, ' +
-    'des clips pour chaque style de l’atlas, et de la place pour vos plugins.',
+    'des clips pour chaque style de l’atlas, et de la place pour tes plugins.',
   menuTout: 'Les 46 plugins',
   programme: 'Les 46 plugins de Sonaa Studio',
   familles: {
@@ -136,11 +136,11 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     wave: 'Tables d’ondes, FM, samples et grains\u00a0: quatre oscillateurs et 245 tables.',
     bass: 'Vingt styles de basses, du sub au dubstep, chacun avec sa propre face. Un clic, et le son est prêt.',
     touch: 'Chaque doigt a son propre son. Fait pour les claviers MPE, il se joue aussi sans.',
-    'drum-box': 'Seize pistes, vingt-six machines de synthèse à marier à vos samples, 64 pas et huit effets.',
+    'drum-box': 'Seize pistes, vingt-six machines de synthèse à marier à tes samples, 64 pas et huit effets.',
     cargo: 'Soixante-quatre pads, et dans chacun un instrument et ses effets.',
     decks: 'Deux platines, un mixer et un looper dans une piste.',
-    arp: 'Tenez un accord\u00a0: il en fait une suite, avec son synthé et ses effets.',
-    patch: 'Reliez des modules et fabriquez votre instrument, jusqu’aux images qui bougent avec le son.',
+    arp: 'Tiens un accord\u00a0: il en fait une suite, avec son synthé et ses effets.',
+    patch: 'Relie des modules et fabrique ton instrument, jusqu’aux images qui bougent avec le son.',
     tandem: 'Le synthé de tous les jours\u00a0: deux oscillateurs, deux filtres, et six gestes pour tout changer.',
     vintage: 'Six synthés d’époque, chacun avec sa façade, ses vrais boutons et ses filtres.',
     filter: 'Un égaliseur qui bouge\u00a0: 24 filtres, quatre LFO et trois façons de traiter la phase.',
@@ -152,11 +152,11 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     delay: 'Des échos de bande calés au tempo, avec leur chorus et leur réverbe, jusqu’au gel.',
     multiband: 'Cinq bandes, et un seuil à tirer dans chacune.',
     vocoder: 'La forme d’une voix, posée sur un accord.',
-    resonator: 'Votre son fait vibrer des cordes, des tubes ou des cloches accordés.',
+    resonator: 'Ton son fait vibrer des cordes, des tubes ou des cloches accordés.',
     editor: 'Un morceau entier\u00a0: sa boucle, ses quatre voix, au tempo de la session.',
     glitch: 'Une grille où l’on pose des blocs\u00a0: dix effets coupent, répètent et tordent le son en rythme.',
     punch: 'Plus d’attaque, ou moins de queue.',
-    duck: 'La basse s’efface sous le kick, selon la courbe que vous dessinez.',
+    duck: 'La basse s’efface sous le kick, selon la courbe que tu dessines.',
     kick: 'Une grosse caisse en quatre couches, sa hauteur et son volume dessinés sur l’onde.',
     snare: 'Une caisse claire que l’on voit jouer, avec sa gated reverb.',
     hat: 'Des charleys, blancs, roses ou métalliques.',
@@ -166,7 +166,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     bell: 'Cloches, claves et cowbells.',
     perc: 'Des percussions FM, du bongo au zap.',
     'one-shot': 'Un son, une frappe, et neuf effets dans sa lecture.',
-    tuner: 'Vos playlists, écoutées dans une piste.',
+    tuner: 'Tes playlists, écoutées dans une piste.',
     chorus: 'Six machines, du chorus discret au haut-parleur qui tourne.',
     phaser: 'Phaser et flanger, et deux modes qui montent ou descendent sans fin.',
     autopan: 'Le son va de gauche à droite, calé au tempo.',
@@ -175,7 +175,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     gate: 'Une porte qui s’ouvre au volume, ou sur des notes.',
     clipper: 'Il coupe les crêtes et ne touche à rien d’autre.',
     limiter: 'Le dernier étage\u00a0: rien ne passe le plafond.',
-    scope: 'L’onde, le cercle, le spectre et le relief de ce que vous entendez.',
+    scope: 'L’onde, le cercle, le spectre et le relief de ce que tu entends.',
     utility: 'Largeur, phase, gain, basses en mono\u00a0: ce qu’il faut partout.',
     'patch-fx': 'Le même atelier que Patch, pour fabriquer un effet.',
   },
@@ -189,42 +189,42 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     arp: 'Il joue le reste.',
     patch: 'Le synthé qui n’existe pas encore.',
     'drum-box': 'La boîte qui cogne.',
-    cargo: 'Chargez, tout rentre.',
-    decks: 'Mixez dans votre morceau.',
-    sampler: 'Coupez, mélangez, rejouez.',
-    editor: 'Sortez la voix. Gardez la boucle.',
+    cargo: 'Charge, tout rentre.',
+    decks: 'Mixe dans ton morceau.',
+    sampler: 'Coupe, mélange, rejoue.',
+    editor: 'Sors la voix. Garde la boucle.',
     filter: 'Il ne tient pas en place.',
     disto: 'Du tiède au détruit.',
     reverb: 'Plus grand que la pièce.',
     hell: 'Chaque tour tombe plus bas.',
-    comp: 'Serrez fort, ça tient.',
+    comp: 'Serre fort, ça tient.',
   },
   pieces: { titre: 'Et huit pièces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell et Perc, sans un seul sample.' },
   habits: {
     titre: 'Quatre Rétro',
-    texte: 'La même session, quatre habits. Vous choisissez le vôtre dans un menu, sans arrêter la musique.',
+    texte: 'La même session, quatre habits. Tu choisis le tien dans un menu, sans arrêter la musique.',
     noms: ['Brun et ruban', 'Bleu nuit', 'Crème', 'Vert sapin'],
   },
   fenetre: {
-    titre: 'On vous écrit à la sortie.',
-    texte: 'Le 2 janvier, sur Mac et Windows. La bêta est gratuite, et le lien arrive dans votre boîte.',
+    titre: 'On t’écrit à la sortie.',
+    texte: 'Le 2 janvier, sur Mac et Windows. La bêta est gratuite, et le lien arrive dans ta boîte.',
     jours: (n) => (n === 1 ? 'jour avant la sortie' : 'jours avant la sortie'),
-    adresse: 'Votre adresse courriel',
+    adresse: 'Ton adresse courriel',
     bouton: 'S’inscrire à la bêta',
     envoi: 'Un instant',
     accord:
-      'En cliquant, vous acceptez de recevoir par courriel l’annonce de la sortie et les nouvelles de Sonaa Studio, ' +
-      'envoyées par SONAA, à Montréal (bonjour@sonaa.ca). Chaque envoi a son lien pour vous désabonner.',
+      'En cliquant, tu acceptes de recevoir par courriel l’annonce de la sortie et les nouvelles de Sonaa Studio, ' +
+      'envoyées par SONAA, à Montréal (bonjour@sonaa.ca). Chaque envoi a son lien pour te désabonner.',
     merciTitre: 'C’est noté.',
     merciTexte: (adresse) => `Le jour de la sortie, un courriel part vers ${adresse}.`,
     erreurAdresse: 'Cette adresse ne semble pas complète.',
-    erreurReseau: 'Ça n’a pas marché. Réessayez dans un instant, ou écrivez à bonjour@sonaa.ca.',
+    erreurReseau: 'Ça n’a pas marché. Réessaie dans un instant, ou écris à bonjour@sonaa.ca.',
     fermer: 'Fermer',
     stopTitre: 'Ne plus recevoir nos courriels\u00a0?',
-    stopTexte: 'Votre adresse sort de la liste de Sonaa Studio.',
+    stopTexte: 'Ton adresse sort de la liste de Sonaa Studio.',
     stopBouton: 'Me désabonner',
     stopFait: 'C’est fait.',
-    stopFaitTexte: 'Vous ne recevrez plus rien de cette liste.',
+    stopFaitTexte: 'Tu ne recevras plus rien de cette liste.',
   },
   attente: {
     onglet: 'Liste du Studio',
@@ -248,13 +248,13 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     recu: 'Reçu le',
     regler: 'Réglé',
     rouvrir: 'Rouvrir',
-    sujet: 'Votre message sur Sonaa Studio',
+    sujet: 'Ton message sur Sonaa Studio',
     genres: { bogue: 'Bogue', changement: 'Changement' },
   },
   vues: {
     titre: 'Live et Track',
     texte:
-      'Dans Live, vous lancez des clips et vous cherchez. Dans Track, vous montez le morceau de l’intro à ' +
+      'Dans Live, tu lances des clips et tu cherches. Dans Track, tu montes le morceau de l’intro à ' +
       'l’outro, avec son automation et ses prises. La touche Tab passe de l’un à l’autre, et la musique continue.',
   },
   synthes: {
@@ -266,13 +266,13 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   batteries: {
     titre: 'Batteries',
     texte:
-      'Drum Box, c’est la boîte à rythmes et ses seize pistes. Cargo, c’est votre kit à vous\u00a0: ce que vous ' +
-      'voulez sur chaque pad, à partir de 37 kits. Et huit pièces à prendre une par une, sans un seul sample.',
+      'Drum Box, c’est la boîte à rythmes et ses seize pistes. Cargo, c’est ton kit à toi\u00a0: ce que tu ' +
+      'veux sur chaque pad, à partir de 37 kits. Et huit pièces à prendre une par une, sans un seul sample.',
   },
   platines: {
     titre: 'Platines',
     texte:
-      'Decks pose deux platines dans une piste, et ce que vous mixez s’enregistre dans le morceau. ' +
+      'Decks pose deux platines dans une piste, et ce que tu mixes s’enregistre dans le morceau. ' +
       'Editor tire des boucles d’un titre entier. Sampler joue le reste au clavier.',
   },
   effets: {
@@ -284,10 +284,10 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   boiteTitre: 'Dans la boîte',
   boite: [
     ['Ordinateur', 'Mac Apple ou Intel (macOS 11 et plus), ou PC sous Windows 10 ou 11.'],
-    ['Vos plugins', 'VST3 et CLAP, et Audio Units sur Mac.'],
+    ['Tes plugins', 'VST3 et CLAP, et Audio Units sur Mac.'],
     ['Sons', '301 sons et boucles, tous joués par les instruments de Sonaa Studio.'],
     ['Clips', 'Les 257 styles de l’atlas, de la batterie à l’ambiance, à glisser dans une piste.'],
-    ['Machines', 'Vos synthés et boîtes à rythmes jouent en MIDI, calés sur la session.'],
+    ['Machines', 'Tes synthés et boîtes à rythmes jouent en MIDI, calés sur la session.'],
     ['Export', 'WAV, AIFF et FLAC, en un fichier ou piste par piste.'],
     ['Langues', 'Français, anglais et espagnol.'],
   ],

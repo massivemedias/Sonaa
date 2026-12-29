@@ -3953,7 +3953,7 @@
    "tuto": [
     {
      "titre": "Le tempo et la boîte",
-     "texte": "Entre 118 et 130, 125 étant le centre de gravité. La rythmique doit être pauvre, parce que toute l'attention ira ailleurs : une TR-808 ou une TR-909, grosse caisse sur les quatre temps sans variation, un charleston ouvert sur les contretemps, un clap sur le deux et le quatre. Rien de plus. Si vous vous surprenez à écrire un fill, vous êtes déjà en train de faire autre chose."
+     "texte": "Entre 118 et 130, 125 étant le centre de gravité. La rythmique doit être pauvre, parce que toute l'attention ira ailleurs : une TR-808 ou une TR-909, grosse caisse sur les quatre temps sans variation, un charleston ouvert sur les contretemps, un clap sur le deux et le quatre. Rien de plus. Si tu te surprends à écrire un fill, tu es déjà en train de faire autre chose."
     },
     {
      "titre": "La séquence de 303, et pourquoi elle est courte",
@@ -3961,11 +3961,11 @@
     },
     {
      "titre": "Le geste, qui est le vrai instrument",
-     "texte": "Lancez la boucle et laissez-la tourner. Ouvrez lentement la fréquence de coupure sur huit ou seize mesures, montez la résonance jusqu'au point où le filtre commence à siffler tout seul, raccourcissez la décroissance pour que chaque note claque au lieu de traîner. Puis refermez.\n\nC'est une trajectoire, pas un réglage. À l'époque rien de cela ne s'automatisait : c'était joué à deux mains, en direct, et cela s'entend. C'est aussi le piège des émulations d'aujourd'hui, qui reproduisent parfaitement le filtre mais pas le geste. Une séquence de 303 posée sans mouvement de boutons sonne comme une basse quelconque. Enregistrez vos mouvements en automation si vous voulez, mais jouez-les d'abord."
+     "texte": "Lance la boucle et laisse-la tourner. Ouvre lentement la fréquence de coupure sur huit ou seize mesures, monte la résonance jusqu'au point où le filtre commence à siffler tout seul, raccourcis la décroissance pour que chaque note claque au lieu de traîner. Puis referme.\n\nC'est une trajectoire, pas un réglage. À l'époque rien de cela ne s'automatisait : c'était joué à deux mains, en direct, et cela s'entend. C'est aussi le piège des émulations d'aujourd'hui, qui reproduisent parfaitement le filtre mais pas le geste. Une séquence de 303 posée sans mouvement de boutons sonne comme une basse quelconque. Enregistre tes mouvements en automation si tu veux, mais joue-les d'abord."
     },
     {
      "titre": "La chaîne qui suit, et l'ordre compte",
-     "texte": "Une saturation ou une distorsion AVANT l'égaliseur, jamais après : saturer un signal déjà égalisé ramène les fréquences qu'on venait d'enlever. Coupez le bas vers 85 Hz pour laisser la place à la grosse caisse, creusez les médiums, relevez les extrêmes.\n\nUn retard en croche pointée passé en coupe-bas ajoute du mouvement sans épaissir. Une réverbération à ressort courte, puis une plus longue dont on roule les basses en dessous de 400 Hz, pour que l'acide ait une place sans noyer le rythme.\n\nHardfloor a poussé cette saturation jusqu'à en faire un genre à part entière avec « Acperience » en 1992 : c'est la même chaîne, avec le curseur beaucoup plus loin."
+     "texte": "Une saturation ou une distorsion AVANT l'égaliseur, jamais après : saturer un signal déjà égalisé ramène les fréquences qu'on venait d'enlever. Coupe le bas vers 85 Hz pour laisser la place à la grosse caisse, creuse les médiums, relève les extrêmes.\n\nUn retard en croche pointée passé en coupe-bas ajoute du mouvement sans épaissir. Une réverbération à ressort courte, puis une plus longue dont on roule les basses en dessous de 400 Hz, pour que l'acide ait une place sans noyer le rythme.\n\nHardfloor a poussé cette saturation jusqu'à en faire un genre à part entière avec « Acperience » en 1992 : c'est la même chaîne, avec le curseur beaucoup plus loin."
     }
    ],
    "sonorites": [
@@ -7082,11 +7082,11 @@
     },
     {
      "titre": "Les accords, qui sont le sujet",
-     "texte": "La rythmique ne bouge pas, donc toute la tension est harmonique. Des nappes et des cordes synthétiques en mineur, avec une septième ou une neuvième, jouées sur un Prophet-5, un Poly-800, un DX7 ou un Ensoniq. Attaque lente, jamais percussive.\n\nOn les fait entrer et sortir au filtre plutôt que de les couper net : c'est cette lenteur posée sur une rythmique inflexible qui produit l'effet du genre, une musique de danse qui a l'air de regretter quelque chose.\n\nSur la basse, méfiez-vous des règles générales. « Strings of Life », le morceau le plus repris du catalogue, n'a pas une seule note de basse sur ses sept minutes et demie. Rien qu'une 909, des accords plaqués en si mineur et des cordes."
+     "texte": "La rythmique ne bouge pas, donc toute la tension est harmonique. Des nappes et des cordes synthétiques en mineur, avec une septième ou une neuvième, jouées sur un Prophet-5, un Poly-800, un DX7 ou un Ensoniq. Attaque lente, jamais percussive.\n\nOn les fait entrer et sortir au filtre plutôt que de les couper net : c'est cette lenteur posée sur une rythmique inflexible qui produit l'effet du genre, une musique de danse qui a l'air de regretter quelque chose.\n\nSur la basse, méfie-toi des règles générales. « Strings of Life », le morceau le plus repris du catalogue, n'a pas une seule note de basse sur ses sept minutes et demie. Rien qu'une 909, des accords plaqués en si mineur et des cordes."
     },
     {
      "titre": "Le mixage, et ce qu'il faut refuser",
-     "texte": "Peu de couches. Un morceau de Detroit tient rarement plus de six ou sept pistes, et c'est un principe, pas une limite de matériel. Beaucoup de réverbération sur les nappes, presque aucune sur la rythmique : c'est ce contraste qui creuse l'espace.\n\nLa tentation, aujourd'hui, est d'ajouter. Une nappe de plus, une percussion de plus, un effet de plus. Chaque ajout rapproche d'une techno générique et éloigne de Detroit. Si vous hésitez entre ajouter et retirer, retirez."
+     "texte": "Peu de couches. Un morceau de Detroit tient rarement plus de six ou sept pistes, et c'est un principe, pas une limite de matériel. Beaucoup de réverbération sur les nappes, presque aucune sur la rythmique : c'est ce contraste qui creuse l'espace.\n\nLa tentation, aujourd'hui, est d'ajouter. Une nappe de plus, une percussion de plus, un effet de plus. Chaque ajout rapproche d'une techno générique et éloigne de Detroit. Si tu hésites entre ajouter et retirer, retire."
     }
    ],
    "sonorites": [

@@ -367,7 +367,7 @@ export const DEMOS_FR: TexteDemos = {
   mesLabels: 'Mes labels',
   radarDe: (label) => `Le radar de ${label}`,
   autreLabel: 'Représenter un autre label',
-  vosStyles: 'Les styles que vous écoutez',
+  vosStyles: 'Les styles que tu écoutes',
   vosStylesAide: 'Le radar s’ouvre sur ces styles, et les artistes les voient avant d’envoyer.',
   enregistrer: 'Enregistrer',
   modifier: 'Modifier',

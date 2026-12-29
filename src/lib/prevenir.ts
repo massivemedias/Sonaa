@@ -11,7 +11,7 @@ import { supabase } from './supabase.ts';
    gardee avec chaque adresse : la loi demande de savoir a quoi chacun a dit
    oui. Changer la phrase, c'est changer cette date. */
 //ms comment : Version of the sentence of agreement
-const ACCORD = '2026-12-26';
+const ACCORD = '2026-12-29';
 
 //ms comment : What an answer can be
 export type Reponse = 'fait' | 'adresse' | 'echec';

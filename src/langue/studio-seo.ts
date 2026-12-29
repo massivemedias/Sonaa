@@ -133,7 +133,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     {
       q: 'Peut-on charger ses propres plugins VST3, CLAP et Audio Units ?',
-      r: 'Oui. En plus de ses 46 instruments et effets intégrés, Sonaa Studio charge les plugins VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac. Vos synthés et boîtes à rythmes externes se synchronisent en MIDI.',
+      r: 'Oui. En plus de ses 46 instruments et effets intégrés, Sonaa Studio charge les plugins VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac. Tes synthés et boîtes à rythmes externes se synchronisent en MIDI.',
     },
     {
       q: 'Combien d’instruments et d’effets sont intégrés ?',
@@ -141,15 +141,15 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     {
       q: 'Quelle est la différence entre les vues Live et Track ?',
-      r: 'Dans Live, vous lancez des clips et vous testez des idées librement. Dans Track, vous construisez le morceau de l’intro à l’outro avec son automation et ses prises. La touche Tab passe de l’une à l’autre sans couper le son.',
+      r: 'Dans Live, tu lances des clips et tu testes des idées librement. Dans Track, tu construis le morceau de l’intro à l’outro avec son automation et ses prises. La touche Tab passe de l’une à l’autre sans couper le son.',
     },
     {
       q: 'Decks permet-il vraiment de mixer dans un morceau ?',
-      r: 'Oui. Decks place deux platines, un mixer et un looper directement dans une piste, et tout ce que vous mixez s’enregistre dans la session. Editor isole aussi les quatre voix d’un morceau entier et cale ses boucles au tempo.',
+      r: 'Oui. Decks place deux platines, un mixer et un looper directement dans une piste, et tout ce que tu mixes s’enregistre dans la session. Editor isole aussi les quatre voix d’un morceau entier et cale ses boucles au tempo.',
     },
     {
       q: 'Dans quels formats peut-on exporter et publier ses morceaux ?',
-      r: 'Vous exportez en WAV, AIFF et FLAC, en un seul fichier stéréo ou piste par piste. Vous pouvez aussi publier directement vers sonaa.ca/tracks/, en public ou en privé, avec votre pochette ou une pochette dessinée par l’assistant Rétro.',
+      r: 'Tu exportes en WAV, AIFF et FLAC, en un seul fichier stéréo ou piste par piste. Tu peux aussi publier directement vers sonaa.ca/tracks/, en public ou en privé, avec ta pochette ou une pochette dessinée par l’assistant Rétro.',
     },
     {
       q: 'En quelles langues et thèmes le logiciel existe-t-il ?',
@@ -186,9 +186,9 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   guides: {
     'daw-gratuit': {
       titreSeo: 'Sonaa Studio : DAW gratuit sur Mac et Windows (bêta 2 janvier 2027) · SONAA',
-      description: 'Découvrez Sonaa Studio, un DAW gratuit en bêta le 2 janvier 2027 sur Mac et Windows : 46 plugins intégrés, VST3, CLAP, Audio Units, clips et arrangement.',
+      description: 'Découvre Sonaa Studio, un DAW gratuit en bêta le 2 janvier 2027 sur Mac et Windows : 46 plugins intégrés, VST3, CLAP, Audio Units, clips et arrangement.',
       h1: 'Un DAW gratuit sur Mac et Windows, dans une seule fenêtre',
-      chapeau: 'Sonaa Studio sort en bêta gratuite le 2 janvier 2027. Vous lancez une session complète dès la première minute avec 46 instruments et effets intégrés, 301 sons et boucles, et vos propres plugins VST3, CLAP et Audio Units.',
+      chapeau: 'Sonaa Studio sort en bêta gratuite le 2 janvier 2027. Tu lances une session complète dès la première minute avec 46 instruments et effets intégrés, 301 sons et boucles, et tes propres plugins VST3, CLAP et Audio Units.',
       sections: [
         {
           titre: 'Tout ce qu’il faut pour produire sans rien acheter de plus',
@@ -200,13 +200,13 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Un compte gratuit, zéro mot de passe dans l’app',
-          texte: 'Téléchargez la bêta en un clic, sans créer de compte sur le site, puis autorisez le logiciel dans le navigateur à la première ouverture. Votre mot de passe ne passe jamais par l’application, et une fois relié, Sonaa Studio s’ouvre aussi hors ligne.',
+          texte: 'Télécharge la bêta en un clic, sans créer de compte sur le site, puis autorise le logiciel dans le navigateur à la première ouverture. Ton mot de passe ne passe jamais par l’application, et une fois relié, Sonaa Studio s’ouvre aussi hors ligne.',
         },
       ],
       faq: [
         { q: 'Faut-il payer pendant la bêta ?', r: 'Non, la bêta du 2 janvier 2027 est entièrement gratuite sur Mac et Windows.' },
-        { q: 'L’export audio est-il bloqué ?', r: 'Non, vous exportez vos morceaux en WAV, AIFF et FLAC, en stéréo ou piste par piste.' },
-        { q: 'Le logiciel marche-t-il sans Internet ?', r: 'Oui, une fois votre compte SONAA relié la première fois, Sonaa Studio s’ouvre sans connexion.' },
+        { q: 'L’export audio est-il bloqué ?', r: 'Non, tu exportes tes morceaux en WAV, AIFF et FLAC, en stéréo ou piste par piste.' },
+        { q: 'Le logiciel marche-t-il sans Internet ?', r: 'Oui, une fois ton compte SONAA relié la première fois, Sonaa Studio s’ouvre sans connexion.' },
       ],
     },
     'logiciel-electro': {
@@ -221,42 +221,42 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Synthèse, échantillonnage et machines externes',
-          texte: 'Wave combine tables d’ondes, FM, samples et grains sur quatre oscillateurs. Tandem couvre le quotidien en un regard. Vos synthés et boîtes à rythmes matériels jouent en MIDI, parfaitement calés sur l’horloge de la session.',
+          texte: 'Wave combine tables d’ondes, FM, samples et grains sur quatre oscillateurs. Tandem couvre le quotidien en un regard. Tes synthés et boîtes à rythmes matériels jouent en MIDI, parfaitement calés sur l’horloge de la session.',
         },
         {
           titre: 'Pensé pour la scène comme pour le studio',
-          texte: 'Passez de la vue Live à la vue Track avec la touche Tab sans couper la musique. Quatre habits Rétro (Brun et ruban, Bleu nuit, Crème, Vert sapin) adaptent le contraste de la fenêtre à votre studio ou à une salle sombre.',
+          texte: 'Passe de la vue Live à la vue Track avec la touche Tab sans couper la musique. Quatre habits Rétro (Brun et ruban, Bleu nuit, Crème, Vert sapin) adaptent le contraste de la fenêtre à ton studio ou à une salle sombre.',
         },
       ],
       faq: [
-        { q: 'Peut-on brancher un synthé ou une boîte à rythmes MIDI ?', r: 'Oui, vos machines matérielles jouent en MIDI en synchronisation avec la session.' },
+        { q: 'Peut-on brancher un synthé ou une boîte à rythmes MIDI ?', r: 'Oui, tes machines matérielles jouent en MIDI en synchronisation avec la session.' },
         { q: 'Sonaa Studio est-il traduit en français ?', r: 'Oui, le logiciel est disponible en français, anglais et espagnol.' },
-        { q: 'Peut-on publier un morceau fini directement depuis l’app ?', r: 'Oui, vers sonaa.ca/tracks/, en public ou en privé, avec votre pochette ou un dessin généré en local.' },
+        { q: 'Peut-on publier un morceau fini directement depuis l’app ?', r: 'Oui, vers sonaa.ca/tracks/, en public ou en privé, avec ta pochette ou un dessin généré en local.' },
       ],
     },
     'clips-arrangement': {
       titreSeo: 'DAW avec lanceur de clips et vue arrangement : Live et Track · SONAA',
-      description: 'Composez avec des clips dans Live puis structurez votre morceau dans Track. La touche Tab passe d’une vue à l’autre dans Sonaa Studio sans arrêter la lecture.',
+      description: 'Compose avec des clips dans Live puis structure ton morceau dans Track. La touche Tab passe d’une vue à l’autre dans Sonaa Studio sans arrêter la lecture.',
       h1: 'Lanceur de clips et arrangement dans la même session',
       chapeau: 'Dans Sonaa Studio, l’improvisation et le montage ne sont pas séparés. Live et Track partagent les mêmes pistes, et une seule pression sur Tab bascule de l’une à l’autre pendant que la musique continue.',
       sections: [
         {
           titre: 'Live : chercher et déclencher sans frein',
-          texte: 'La vue Live rassemble vos boucles et motifs en grille. Démarrez avec un des 257 clips de styles de l’atlas ou vos propres boucles, testez des combinaisons, puis faites évoluer les réglages en direct.',
+          texte: 'La vue Live rassemble tes boucles et motifs en grille. Démarre avec un des 257 clips de styles de l’atlas ou tes propres boucles, teste des combinaisons, puis fais évoluer les réglages en direct.',
         },
         {
           titre: 'Track : bâtir de l’intro à l’outro',
-          texte: 'Lorsque la structure apparaît, basculez en vue Track pour étaler vos clips sur la timeline, enregistrer vos prises et dessiner les automations qui font respirer le morceau du début à la fin.',
+          texte: 'Lorsque la structure apparaît, bascule en vue Track pour étaler tes clips sur la timeline, enregistrer tes prises et dessiner les automations qui font respirer le morceau du début à la fin.',
         },
         {
           titre: 'Automatisation et modulation à portée de souris',
-          texte: 'Chaque réglage des vingt-trois effets peut suivre un LFO, une enveloppe ou le signal d’une autre piste. La courbe affichée à l’écran correspond toujours exactement à ce que vous entendez.',
+          texte: 'Chaque réglage des vingt-trois effets peut suivre un LFO, une enveloppe ou le signal d’une autre piste. La courbe affichée à l’écran correspond toujours exactement à ce que tu entends.',
         },
       ],
       faq: [
         { q: 'La musique s’arrête-t-elle quand on passe de Live à Track ?', r: 'Non, la touche Tab bascule instantanément d’une vue à l’autre sans couper la lecture.' },
         { q: 'Y a-t-il des clips fournis de base ?', r: 'Oui, 301 sons et boucles ainsi que des clips couvrant les 257 styles de l’atlas SONAA.' },
-        { q: 'Peut-on enregistrer des prises audio ou MIDI ?', r: 'Oui, la vue Track gère vos prises et votre automation sur la durée complète du morceau.' },
+        { q: 'Peut-on enregistrer des prises audio ou MIDI ?', r: 'Oui, la vue Track gère tes prises et ton automation sur la durée complète du morceau.' },
       ],
     },
     'plugins-integres': {
@@ -271,7 +271,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Cinq outils de platines et d’échantillonnage',
-          texte: 'Decks intègre deux platines et un mixer dans une piste. Editor découpe les quatre voix d’un titre entier au tempo. Sampler, One Shot et Tuner complètent la boîte à outils pour les samples et vos playlists.',
+          texte: 'Decks intègre deux platines et un mixer dans une piste. Editor découpe les quatre voix d’un titre entier au tempo. Sampler, One Shot et Tuner complètent la boîte à outils pour les samples et tes playlists.',
         },
         {
           titre: 'Vingt-trois effets dessinés pour être tirés à la souris',
@@ -286,9 +286,9 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     'vst3-clap-au': {
       titreSeo: 'DAW compatible VST3, CLAP et Audio Units : Sonaa Studio · SONAA',
-      description: 'Utilisez vos plugins VST3, CLAP et Audio Units (sur Mac) dans Sonaa Studio, aux côtés des 46 plugins maison et de vos synthés matériels en MIDI.',
-      h1: 'Vos plugins VST3, CLAP et Audio Units, chez eux dans Sonaa Studio',
-      chapeau: 'Ne repartez pas de zéro : Sonaa Studio accueille vos instruments et effets VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac, dans les mêmes pistes que ses 46 plugins intégrés.',
+      description: 'Utilise tes plugins VST3, CLAP et Audio Units (sur Mac) dans Sonaa Studio, aux côtés des 46 plugins maison et de tes synthés matériels en MIDI.',
+      h1: 'Tes plugins VST3, CLAP et Audio Units, chez eux dans Sonaa Studio',
+      chapeau: 'Ne repars pas de zéro : Sonaa Studio accueille tes instruments et effets VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac, dans les mêmes pistes que ses 46 plugins intégrés.',
       sections: [
         {
           titre: 'Formats modernes et standards du studio',
@@ -296,11 +296,11 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Chaînage libre avec les plugins maison',
-          texte: 'Mélangez librement un synthé tiers avec Filter EQ, Disto ou Reverb de Sonaa Studio, ou terminez une chaîne externe dans Comp, Clipper et Limiter. Tout passe dans le même moteur et s’exporte en WAV, AIFF ou FLAC.',
+          texte: 'Mélange librement un synthé tiers avec Filter EQ, Disto ou Reverb de Sonaa Studio, ou termine une chaîne externe dans Comp, Clipper et Limiter. Tout passe dans le même moteur et s’exporte en WAV, AIFF ou FLAC.',
         },
         {
-          titre: 'Pont direct avec vos machines externes',
-          texte: 'Au-delà des logiciels, Sonaa Studio pilote vos synthétiseurs et boîtes à rythmes matériels en MIDI, calés sur le tempo de la session. Note : VST est une marque déposée de Steinberg Media Technologies GmbH.',
+          titre: 'Pont direct avec tes machines externes',
+          texte: 'Au-delà des logiciels, Sonaa Studio pilote tes synthétiseurs et boîtes à rythmes matériels en MIDI, calés sur le tempo de la session. Note : VST est une marque déposée de Steinberg Media Technologies GmbH.',
         },
       ],
       faq: [
@@ -311,17 +311,17 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     'boite-a-rythmes': {
       titreSeo: 'Boîte à rythmes et synthèse de batterie dans un DAW : Drum Box et Cargo · SONAA',
-      description: 'Programmez vos rythmes avec Drum Box (16 pistes, 64 pas), Cargo (64 pads, 37 kits) et 8 synthés de batterie sans sample dans Sonaa Studio.',
+      description: 'Programme tes rythmes avec Drum Box (16 pistes, 64 pas), Cargo (64 pads, 37 kits) et 8 synthés de batterie sans sample dans Sonaa Studio.',
       h1: 'Drum Box, Cargo et huit pièces de batterie synthétisées',
       chapeau: 'Le groove est au cœur de la musique électronique. Sonaa Studio réunit un séquenceur 16 pistes à 64 pas, un rack de 64 pads entièrement modulable et huit instruments de batterie calculés en temps réel.',
       sections: [
         {
           titre: 'Drum Box : 16 pistes, 64 pas, huit effets',
-          texte: 'Pensée pour composer vite, Drum Box aligne seize pistes sur 64 pas avec des kits classés par style et huit effets intégrés. Passez d’un quatre-temps techno à un break syncopé sans quitter la même interface.',
+          texte: 'Pensée pour composer vite, Drum Box aligne seize pistes sur 64 pas avec des kits classés par style et huit effets intégrés. Passe d’un quatre-temps techno à un break syncopé sans quitter la même interface.',
         },
         {
-          titre: 'Cargo : votre kit à vous sur 64 pads',
-          texte: 'Cargo vous laisse choisir librement l’instrument et les effets de chacun de ses soixante-quatre pads. Partez d’un des 37 kits inclus ou assemblez le vôtre de toutes pièces avec vos samples et synthés.',
+          titre: 'Cargo : ton kit à toi sur 64 pads',
+          texte: 'Cargo te laisse choisir librement l’instrument et les effets de chacun de ses soixante-quatre pads. Pars d’un des 37 kits inclus ou assemble le tien de toutes pièces avec tes samples et synthés.',
         },
         {
           titre: 'Huit pièces pures, sans un seul sample',
@@ -336,32 +336,32 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     'platines-dj': {
       titreSeo: 'Platines DJ intégrées dans un DAW : Decks, Editor et Sampler · SONAA',
-      description: 'Mixez sur deux platines directement dans une piste avec Decks, isolez quatre voix au tempo avec Editor et jouez vos boucles dans Sampler.',
-      h1: 'Deux platines DJ et le sampling directement dans votre morceau',
+      description: 'Mixe sur deux platines directement dans une piste avec Decks, isole quatre voix au tempo avec Editor et joue tes boucles dans Sampler.',
+      h1: 'Deux platines DJ et le sampling directement dans ton morceau',
       chapeau: 'Plus besoin d’exporter une boucle vers un autre logiciel pour tester un enchaînement. Decks, Editor, Sampler, One Shot et Tuner font entrer la culture DJ au centre de la session.',
       sections: [
         {
           titre: 'Decks : deux platines, un mixer, un looper',
-          texte: 'Glissez Decks sur une piste pour charger deux titres, mixer au fader, boucler un passage et enregistrer votre geste directement dans la timeline du morceau.',
+          texte: 'Glisse Decks sur une piste pour charger deux titres, mixer au fader, boucler un passage et enregistrer ton geste directement dans la timeline du morceau.',
         },
         {
           titre: 'Editor : quatre voix et boucles calées au tempo',
-          texte: 'Importez un morceau entier dans Editor pour récupérer sa boucle et accéder à ses quatre voix séparées, automatiquement calées sur le tempo de votre session.',
+          texte: 'Importe un morceau entier dans Editor pour récupérer sa boucle et accéder à ses quatre voix séparées, automatiquement calées sur le tempo de ta session.',
         },
         {
           titre: 'Sampler, One Shot et Tuner',
-          texte: 'Sampler joue un son au clavier, d’un coup ou coupé en tranches, ou plusieurs sons répartis sur les touches. One Shot offre neuf effets rapides sur une frappe unique. Tuner vous permet d’écouter vos playlists directement dans une piste.',
+          texte: 'Sampler joue un son au clavier, d’un coup ou coupé en tranches, ou plusieurs sons répartis sur les touches. One Shot offre neuf effets rapides sur une frappe unique. Tuner te permet d’écouter tes playlists directement dans une piste.',
         },
       ],
       faq: [
-        { q: 'Ce que je mixe dans Decks s’enregistre-t-il dans le projet ?', r: 'Oui, tout ce que vous mixez sur les deux platines s’enregistre directement dans le morceau.' },
+        { q: 'Ce que je mixe dans Decks s’enregistre-t-il dans le projet ?', r: 'Oui, tout ce que tu mixes sur les deux platines s’enregistre directement dans le morceau.' },
         { q: 'Editor gère-t-il les voix séparées (stems) ?', r: 'Oui, il extrait la boucle et les quatre voix d’un morceau entier, au tempo de la session.' },
         { q: 'Peut-on découper un sample en tranches ?', r: 'Oui, Sampler lit un son d’un coup ou découpé en tranches jouables au clavier.' },
       ],
     },
     'synthes-mpe': {
       titreSeo: 'Synthés MPE et synthèse modulaire dans un DAW : Wave, Touch et Patch · SONAA',
-      description: 'Exploitez votre clavier MPE avec Wave, Tandem et Touch, sculptez des drones avec Limbo et câblez vos propres instruments et visuels dans Patch.',
+      description: 'Exploite ton clavier MPE avec Wave, Tandem et Touch, sculpte des drones avec Limbo et câble tes propres instruments et visuels dans Patch.',
       h1: 'Synthés MPE, drones évolutifs et atelier modulaire',
       chapeau: 'De la prise en main immédiate au patch expérimental, les huit synthés de Sonaa Studio couvrent la synthèse soustractive, les tables d’ondes, la FM, les grains, le MPE et la création modulaire.',
       sections: [
@@ -370,8 +370,8 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
           texte: 'Wave (quatre oscillateurs, 245 tables d’ondes, FM, samples et grains), Tandem (deux oscillateurs, deux filtres) et Touch lisent tous les trois le MPE : chaque doigt contrôle son propre timbre et sa propre hauteur. Touch reste aussi jouable sans clavier MPE.',
         },
         {
-          titre: 'Patch et Patch FX : fabriquez ce qui n’existe pas encore',
-          texte: 'Reliez librement des modules pour inventer votre instrument dans Patch, jusqu’aux visuels qui réagissent au son. Son jumeau Patch FX reprend le même atelier modulaire pour bâtir vos propres effets.',
+          titre: 'Patch et Patch FX : fabrique ce qui n’existe pas encore',
+          texte: 'Relie librement des modules pour inventer ton instrument dans Patch, jusqu’aux visuels qui réagissent au son. Son jumeau Patch FX reprend le même atelier modulaire pour bâtir tes propres effets.',
         },
         {
           titre: 'Limbo, Vintage, Bass et Arp',
@@ -392,7 +392,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       sections: [
         {
           titre: 'Construire un kick et une basse qui respirent',
-          texte: 'Kick bâtit votre grosse caisse en quatre couches, et vous dessinez sa hauteur et son volume sur l’onde. Posez Bass juste derrière (vingt styles prêts en un clic) et laissez Duck effacer le grave sous chaque frappe selon la courbe que vous dessinez.',
+          texte: 'Kick bâtit ta grosse caisse en quatre couches, et tu dessines sa hauteur et son volume sur l’onde. Pose Bass juste derrière (vingt styles prêts en un clic) et laisse Duck effacer le grave sous chaque frappe selon la courbe que tu dessines.',
         },
         {
           titre: 'Faire bouger la texture sur huit minutes',
@@ -400,28 +400,28 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Partir d’un vrai motif de l’atlas',
-          texte: 'Retrouvez les BPM, structures et motifs rythmiques des sous-genres house et techno dans l’atlas SONAA, puis glissez leurs clips directement dans la vue Live pour bâtir votre arrangement.',
+          texte: 'Retrouve les BPM, structures et motifs rythmiques des sous-genres house et techno dans l’atlas SONAA, puis glisse leurs clips directement dans la vue Live pour bâtir ton arrangement.',
         },
       ],
       faq: [
-        { q: 'Comment faire un sidechain propre entre kick et basse ?', r: 'Le plugin Duck est dédié à cet effet : vous dessinez exactement la courbe selon laquelle la basse s’efface sous le kick.' },
+        { q: 'Comment faire un sidechain propre entre kick et basse ?', r: 'Le plugin Duck est dédié à cet effet : tu dessines exactement la courbe selon laquelle la basse s’efface sous le kick.' },
         { q: 'Sonaa Studio convient-il au live techno ?', r: 'Oui, la vue Live lance des clips et la touche Tab bascule vers Track sans jamais couper la lecture.' },
         { q: 'Puis-je mettre mes basses en mono avant le mastering ?', r: 'Oui, Utility gère la largeur stéréo, la phase, le gain et la mise en mono des graves.' },
       ],
     },
     'drum-and-bass': {
       titreSeo: 'Produire de la drum and bass et bass music avec Sonaa Studio · SONAA',
-      description: 'Découpez vos breaks dans Sampler, sculptez le sub avec Bass, ajoutez du punch et tenez le plafond avec Multiband, Clipper et Limiter.',
+      description: 'Découpe tes breaks dans Sampler, sculpte le sub avec Bass, ajoute du punch et tiens le plafond avec Multiband, Clipper et Limiter.',
       h1: 'Produire de la drum and bass et de la bass music',
       chapeau: 'Transitoires nets, sub maîtrisé, breaks découpés à la main : Sonaa Studio réunit les processeurs de dynamique et d’échantillonnage qu’exige la bass music moderne.',
       sections: [
         {
           titre: 'Trancher les breaks et jouer les basses',
-          texte: 'Découpez une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combinez Drum Box et Cargo pour des couches modernes. Bass fournit vingt styles de graves jusqu’au dubstep.',
+          texte: 'Découpe une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combine Drum Box et Cargo pour des couches modernes. Bass fournit vingt styles de graves jusqu’au dubstep.',
         },
         {
           titre: 'Sculpter le punch et la saturation',
-          texte: 'Disto passe de la lampe tiède à la destruction sonore sur 22 circuits et trois étages. Punch règle exactement l’attaque et la queue de vos percussions, tandis que Hell empile un écho qui change de hauteur à chaque tour.',
+          texte: 'Disto passe de la lampe tiède à la destruction sonore sur 22 circuits et trois étages. Punch règle exactement l’attaque et la queue de tes percussions, tandis que Hell empile un écho qui change de hauteur à chaque tour.',
         },
         {
           titre: 'Tenir le mix avec précision',
@@ -438,19 +438,19 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'DAW gratuit pour Mac Apple Silicon et Intel (macOS 11+) · SONAA',
       description: 'Sonaa Studio tourne sur Mac Apple Silicon et Intel dès macOS 11. Bêta gratuite le 2 janvier 2027, avec Audio Units, VST3, CLAP et 46 plugins intégrés.',
       h1: 'Sonaa Studio sur Mac : Apple Silicon, Intel et Audio Units',
-      chapeau: 'Conçu pour tourner nativement sur Mac Apple Silicon comme sur Mac Intel dès macOS 11, Sonaa Studio combine ses 46 plugins intégrés avec vos Audio Units, VST3 et CLAP.',
+      chapeau: 'Conçu pour tourner nativement sur Mac Apple Silicon comme sur Mac Intel dès macOS 11, Sonaa Studio combine ses 46 plugins intégrés avec tes Audio Units, VST3 et CLAP.',
       sections: [
         {
           titre: 'Compatibilité macOS étendue',
-          texte: 'Que vous produisiez sur un MacBook récent à puce Apple ou sur un Mac Intel sous macOS 11 et plus, la session reste identique et s’échange sans conversion avec vos collaborations sur Windows.',
+          texte: 'Que tu produises sur un MacBook récent à puce Apple ou sur un Mac Intel sous macOS 11 et plus, la session reste identique et s’échange sans conversion avec tes collaborations sur Windows.',
         },
         {
-          titre: 'Vos Audio Units, VST3 et CLAP réunis',
-          texte: 'Sur Mac, Sonaa Studio charge les trois grands formats de plugins tiers : Audio Units, VST3 et CLAP. Gardez vos effets habituels et complétez-les avec les synthés et outils maison.',
+          titre: 'Tes Audio Units, VST3 et CLAP réunis',
+          texte: 'Sur Mac, Sonaa Studio charge les trois grands formats de plugins tiers : Audio Units, VST3 et CLAP. Garde tes effets habituels et complète-les avec les synthés et outils maison.',
         },
         {
           titre: 'Du studio au live mobile',
-          texte: 'Toute la session tient dans une seule fenêtre claire, déclinée en quatre thèmes Rétro. Reliez votre compte SONAA à la première ouverture, puis emportez votre studio partout, même sans Internet.',
+          texte: 'Toute la session tient dans une seule fenêtre claire, déclinée en quatre thèmes Rétro. Relie ton compte SONAA à la première ouverture, puis emporte ton studio partout, même sans Internet.',
         },
       ],
       faq: [
@@ -463,7 +463,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'DAW gratuit pour Windows (bêta 2 janvier 2027) : Sonaa Studio · SONAA',
       description: 'Un DAW gratuit sur PC Windows avec 46 plugins intégrés, VST3, CLAP, synthés MPE, boîte à rythmes 64 pas, platines Decks et export WAV, AIFF et FLAC.',
       h1: 'Sonaa Studio sur Windows : un studio électronique complet et gratuit',
-      chapeau: 'La bêta gratuite de Sonaa Studio sort sur PC Windows le même jour que sur Mac, le 2 janvier 2027, avec les mêmes 46 instruments et effets, vos plugins VST3 et CLAP et l’export sans perte.',
+      chapeau: 'La bêta gratuite de Sonaa Studio sort sur PC Windows le même jour que sur Mac, le 2 janvier 2027, avec les mêmes 46 instruments et effets, tes plugins VST3 et CLAP et l’export sans perte.',
       sections: [
         {
           titre: 'Même logiciel, mêmes 46 plugins dès le jour 1',
@@ -471,11 +471,11 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'VST3, CLAP et matériel MIDI',
-          texte: 'Chargez vos instruments et effets VST3 et CLAP directement dans vos pistes et synchronisez vos synthés ou boîtes à rythmes matériels en MIDI sur le tempo de la session.',
+          texte: 'Charge tes instruments et effets VST3 et CLAP directement dans tes pistes et synchronise tes synthés ou boîtes à rythmes matériels en MIDI sur le tempo de la session.',
         },
         {
           titre: 'Installation et export simples',
-          texte: 'Le téléchargement se lance en un clic dès la sortie, avec connexion au compte SONAA à la première ouverture. À l’export, vos morceaux sortent en WAV, AIFF ou FLAC, en un fichier ou piste par piste, prêts pour le mastering ou sonaa.ca/tracks/.',
+          texte: 'Le téléchargement se lance en un clic dès la sortie, avec connexion au compte SONAA à la première ouverture. À l’export, tes morceaux sortent en WAV, AIFF ou FLAC, en un fichier ou piste par piste, prêts pour le mastering ou sonaa.ca/tracks/.',
         },
       ],
       faq: [
@@ -488,7 +488,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   familles: {
     synthes: {
       titreSeo: 'Les 8 synthés de Sonaa Studio : Limbo, Wave, Bass, Touch, Tandem, Vintage, Arp, Patch · SONAA',
-      description: 'Découvrez les huit synthétiseurs intégrés de Sonaa Studio : tables d’ondes, FM, grains, MPE, basses prêtes en un clic, synthés d’époque et atelier modulaire.',
+      description: 'Découvre les huit synthétiseurs intégrés de Sonaa Studio : tables d’ondes, FM, grains, MPE, basses prêtes en un clic, synthés d’époque et atelier modulaire.',
       h1: 'Les 8 synthés de Sonaa Studio',
       chapeau: 'Huit synthés complémentaires, du drone de dix minutes à la basse immédiate. Wave, Tandem et Touch lisent le MPE : chaque doigt a son geste.',
       faq: [
@@ -500,7 +500,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'Les 10 batteries de Sonaa Studio : Drum Box, Cargo et 8 pièces synthétisées · SONAA',
       description: 'Drum Box (16 pistes, 64 pas), Cargo (64 pads, 37 kits) et huit synthétiseurs de batterie (Kick, Snare, Hat, Clap, Tom, Cymbal, Bell, Perc) sans sample.',
       h1: 'Les 10 plugins de batterie',
-      chapeau: 'Drum Box pour séquencer vite sur seize pistes et 64 pas, Cargo pour bâtir votre kit sur 64 pads à partir de 37 kits, et huit pièces à la synthèse sans un seul sample.',
+      chapeau: 'Drum Box pour séquencer vite sur seize pistes et 64 pas, Cargo pour bâtir ton kit sur 64 pads à partir de 37 kits, et huit pièces à la synthèse sans un seul sample.',
       faq: [
         { q: 'Les huit pièces de batterie utilisent-elles des samples ?', r: 'Non, Kick, Snare, Hat, Clap, Tom, Cymbal, Bell et Perc sont entièrement synthétisés.' },
         { q: 'Peut-on charger son propre instrument sur chaque pad de Cargo ?', r: 'Oui, chacun des 64 pads de Cargo accueille un instrument et ses effets.' },
@@ -508,9 +508,9 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     platines: {
       titreSeo: 'Platines et sampling dans Sonaa Studio : Decks, Sampler, Editor, One Shot, Tuner · SONAA',
-      description: 'Mixez sur deux platines dans une piste avec Decks, isolez quatre voix au tempo avec Editor et jouez vos samples dans Sampler, One Shot et Tuner.',
+      description: 'Mixe sur deux platines dans une piste avec Decks, isole quatre voix au tempo avec Editor et joue tes samples dans Sampler, One Shot et Tuner.',
       h1: 'Platines et échantillonnage',
-      chapeau: 'Decks pose deux platines dans une piste et enregistre votre mix dans le morceau. Editor extrait les boucles et quatre voix d’un titre entier. Sampler joue le reste au clavier.',
+      chapeau: 'Decks pose deux platines dans une piste et enregistre ton mix dans le morceau. Editor extrait les boucles et quatre voix d’un titre entier. Sampler joue le reste au clavier.',
       faq: [
         { q: 'Peut-on isoler la voix d’un morceau dans Editor ?', r: 'Oui, Editor extrait les quatre voix d’un morceau entier et cale la boucle au tempo de la session.' },
         { q: 'Decks fonctionne-t-il en direct dans une session ?', r: 'Oui, les deux platines, le mixer et le looper vivent dans une piste et s’enregistrent dans le morceau.' },
@@ -530,7 +530,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'Effets d’espace de Sonaa Studio : Reverb, Delay, Chorus, Phaser, Autopan, Glitch · SONAA',
       description: 'Reverb (avec gated reverb), échos de bande Delay, 6 chorus, phaser et flanger, panoramique rythmique, et Glitch pour découper le son en rythme.',
       h1: 'Les 6 effets d’espace',
-      chapeau: 'Placez vos sons dans une petite pièce ou une cathédrale, figez un écho de bande calé au tempo, ou posez des blocs sur la grille de Glitch pour couper, répéter et tordre le son.',
+      chapeau: 'Place tes sons dans une petite pièce ou une cathédrale, fige un écho de bande calé au tempo, ou pose des blocs sur la grille de Glitch pour couper, répéter et tordre le son.',
       faq: [
         { q: 'Reverb inclut-il une gated reverb ?', r: 'Oui, en plus des espaces allant de la petite pièce à la cathédrale.' },
         { q: 'Delay se synchronise-t-il au tempo ?', r: 'Oui, les échos de bande sont calés au tempo et vont jusqu’au gel sonore.' },
@@ -540,9 +540,9 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'Effets de dynamique de Sonaa Studio : Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter · SONAA',
       description: 'Sept processeurs de dynamique : quatre compresseurs en série, multibande cinq bandes, transient shaper, sidechain Duck, gate, clipper et limiteur.',
       h1: 'Les 7 effets de dynamique',
-      chapeau: 'Contrôlez l’impact, le groove et le niveau final avec des courbes lisibles à l’écran : exactement ce qui s’affiche est ce que vous entendez.',
+      chapeau: 'Contrôle l’impact, le groove et le niveau final avec des courbes lisibles à l’écran : exactement ce qui s’affiche est ce que tu entends.',
       faq: [
-        { q: 'Quel plugin utiliser pour le sidechain ?', r: 'Duck efface la basse sous le kick selon la courbe que vous dessinez.' },
+        { q: 'Quel plugin utiliser pour le sidechain ?', r: 'Duck efface la basse sous le kick selon la courbe que tu dessines.' },
         { q: 'Peut-on combiner plusieurs compresseurs dans Comp ?', r: 'Oui, Comp aligne quatre compresseurs à la suite, chacun avec son caractère.' },
       ],
     },
@@ -550,9 +550,9 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'Outils de Sonaa Studio : Notes, Scope, Utility et Patch FX · SONAA',
       description: 'Quatre outils essentiels intégrés : accords et gammes MIDI, analyseur visuel Scope, utilitaire stéréo/phase/mono et atelier d’effets modulaires Patch FX.',
       h1: 'Les 4 outils essentiels',
-      chapeau: 'Ce qui accompagne chaque piste et chaque mix : générer des accords, voir son signal sous tous les angles, mettre le grave en mono et bâtir vos propres effets modulaires.',
+      chapeau: 'Ce qui accompagne chaque piste et chaque mix : générer des accords, voir son signal sous tous les angles, mettre le grave en mono et bâtir tes propres effets modulaires.',
       faq: [
-        { q: 'Que montre Scope ?', r: 'L’onde, le cercle, le spectre et le relief de ce que vous entendez.' },
+        { q: 'Que montre Scope ?', r: 'L’onde, le cercle, le spectre et le relief de ce que tu entends.' },
         { q: 'À quoi sert Patch FX ?', r: 'C’est le même atelier modulaire que Patch, dédié à la fabrication d’effets audio.' },
       ],
     },

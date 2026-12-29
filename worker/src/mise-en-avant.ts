@@ -204,7 +204,7 @@ export async function confirmer(env: EnvMise, ctx: ExecutionContext, session: un
           m.langue === 'en' ? `SONAA: "${m.titre}" is now featured` : `SONAA : « ${m.titre} » est mise en avant`,
           m.langue === 'en'
             ? `Hello ${m.nom},\n\nThank you. "${m.titre}" is at the top of the SONAA calendar until ${jourDe(m.fin, 'en')}: in the list, in the home banner and on the map.\n\nhttps://sonaa.ca/soirees/${m.ville}/\n\nAny question: simply reply to this email.\n\nSONAA`
-            : `Bonjour ${m.nom},\n\nMerci. « ${m.titre} » est en tête du calendrier de SONAA jusqu'au ${jourDe(m.fin)} : dans la liste, dans la bannière d'accueil et sur la carte.\n\nhttps://sonaa.ca/soirees/${m.ville}/\n\nUne question : répondez simplement à ce courriel.\n\nSONAA`,
+            : `Bonjour ${m.nom},\n\nMerci. « ${m.titre} » est en tête du calendrier de SONAA jusqu'au ${jourDe(m.fin)} : dans la liste, dans la bannière d'accueil et sur la carte.\n\nhttps://sonaa.ca/soirees/${m.ville}/\n\nUne question : réponds simplement à ce courriel.\n\nSONAA`,
           MIKA
         ),
       ])

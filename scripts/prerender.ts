@@ -1232,10 +1232,10 @@ ecrire({
   noindex: true,
   titre: MARCHAND_ACTIF ? 'Panier · SONAA' : 'Bientôt · SONAA',
   description: MARCHAND_ACTIF
-    ? 'Votre panier sur SONAA.'
+    ? 'Ton panier sur SONAA.'
     : 'Il n’y a rien à acheter sur SONAA pour l’instant.',
   corps: MARCHAND_ACTIF
-    ? `${entete([{ nom: 'Panier', href: '/panier/' }])}<h1>Panier</h1><p>Votre panier est vide.</p>`
+    ? `${entete([{ nom: 'Panier', href: '/panier/' }])}<h1>Panier</h1><p>Ton panier est vide.</p>`
     : `${entete([{ nom: 'Bientôt', href: '/panier/' }])}<h1>Bientôt</h1><p>Il n’y a rien à acheter sur SONAA pour l’instant. Cette adresse restera la même le jour où la vente ouvrira.</p><p><a href="/">Voir les soirées</a></p>`,
   jsonld: [],
 });
@@ -1246,15 +1246,15 @@ const LEGALES: readonly { chemin: string; hash: string; titre: string; descripti
     chemin: '/conditions/',
     hash: '#/conditions',
     titre: 'Conditions d’utilisation · SONAA',
-    description: 'Les conditions d’utilisation de SONAA : le service, le compte, ce que vous déposez, la vente, les responsabilités.',
-    sections: ['Ce qu’est le service', 'Le compte', 'Ce que vous déposez', 'La vente', 'Responsabilités', 'Droit applicable'],
+    description: 'Les conditions d’utilisation de SONAA : le service, le compte, ce que tu déposes, la vente, les responsabilités.',
+    sections: ['Ce qu’est le service', 'Le compte', 'Ce que tu déposes', 'La vente', 'Responsabilités', 'Droit applicable'],
   },
   {
     chemin: '/confidentialite/',
     hash: '#/confidentialite',
     titre: 'Politique de confidentialité · SONAA',
-    description: 'Ce que SONAA collecte, à quoi cela sert, ce qui est partagé, combien de temps, et vos droits.',
-    sections: ['Ce qui est collecté', 'À quoi cela sert', 'Ce qui est partagé', 'Combien de temps', 'Vos droits', 'Nous écrire'],
+    description: 'Ce que SONAA collecte, à quoi cela sert, ce qui est partagé, combien de temps, et tes droits.',
+    sections: ['Ce qui est collecté', 'À quoi cela sert', 'Ce qui est partagé', 'Combien de temps', 'Tes droits', 'Nous écrire'],
   },
   {
     chemin: '/mentions/',
@@ -1306,15 +1306,15 @@ for (const l of LEGALES) {
 ecrire({
   chemin: '/annoncer/',
   hash: '#/annoncer',
-  titre: 'Annoncez sur SONAA',
-  description: 'Un encart au mois sur SONAA, posé là où la page parle déjà de ce que vous vendez : cours de production, pages de marques, calendrier des soirées. Sans cookie ni pistage.',
+  titre: 'Annoncer sur SONAA',
+  description: 'Un encart au mois sur SONAA, posé là où la page parle déjà de ce que tu vends : cours de production, pages de marques, calendrier des soirées. Sans cookie ni pistage.',
   corps:
-    `${entete([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])}<h1>Annoncez sur SONAA</h1>` +
-    '<p>Un encart au mois, posé là où la page parle déjà de ce que vous vendez : les synthés dans les cours de production, une marque sur sa page, votre ville dans le calendrier.</p>' +
+    `${entete([{ nom: 'Annoncer sur SONAA', href: '/annoncer/' }])}<h1>Annoncer sur SONAA</h1>` +
+    '<p>Un encart au mois, posé là où la page parle déjà de ce que tu vends : les synthés dans les cours de production, une marque sur sa page, ta ville dans le calendrier.</p>' +
     '<h2>Les emplacements</h2><p>L’accueil, les cours de production, les pages de marques et le calendrier d’une ville.</p>' +
     '<h2>Le format</h2><p>Une image de 1200 × 400 px, un lien, et une phrase en français et en anglais.</p>' +
     '<h2>Sans pistage</h2><p>Le ciblage vient de la page, jamais du visiteur. Aucun cookie, aucun profil, aucun script de régie.</p>',
-  jsonld: [filAriane([{ nom: 'Annoncez sur SONAA', href: '/annoncer/' }])],
+  jsonld: [filAriane([{ nom: 'Annoncer sur SONAA', href: '/annoncer/' }])],
 });
 
 /* ═══ SONAA STUDIO ═══ La page du logiciel (ADR-136), dans les deux langues :
@@ -1585,11 +1585,11 @@ ecrire({
   chemin: '/labels/demos/',
   hash: '#/labels/demos',
   titre: 'Envoyer une démo aux labels de musique électronique',
-  description: 'Déposez un morceau, choisissez vingt secondes : les labels vérifiés le trouvent par style et reçoivent votre contact quand ils le retiennent.',
+  description: 'Dépose un morceau, choisis vingt secondes : les labels vérifiés le trouvent par style et reçoivent ton contact quand ils le retiennent.',
   corps:
     `${entete([{ nom: 'Labels', href: '/labels/' }, { nom: 'Démos', href: '/labels/demos/' }])}<h1>Démos pour les labels</h1>` +
     '<p>Les artistes déposent un morceau et choisissent un extrait de vingt secondes. Les labels vérifiés les trouvent par style, retiennent ce qui leur plaît et reçoivent alors le contact.</p>' +
-    '<h2>Pour les artistes</h2><p>Envoyez votre démo au radar, que tous les labels vérifiés parcourent, ou en privé à un label qui écoute sur SONAA. Vous voyez quand un label l’écoute et quand il la retient.</p>' +
+    '<h2>Pour les artistes</h2><p>Envoie ta démo au radar, que tous les labels vérifiés parcourent, ou en privé à un label qui écoute sur SONAA. Tu vois quand un label l’écoute et quand il la retient.</p>' +
     '<h2>Pour les labels</h2><p>Chaque compte label est vérifié à la main. Le radar se filtre par style, BPM et tonalité ; retenir une démo débloque le morceau entier et le contact de l’artiste.</p>',
   jsonld: [filAriane([{ nom: 'Labels', href: '/labels/' }, { nom: 'Démos', href: '/labels/demos/' }])],
 });
@@ -1690,7 +1690,7 @@ if (existsSync(cheminNews)) {
      premier depuis le 26 decembre 2026 (ADR-139), puis les soirees. */
   const corps =
     studioEnTete('fr') +
-    `<h2>Ce soir, on sort où ?</h2><p>Les soirées électro de votre ville, et de quoi comprendre ce qu’on y entend : l’histoire des ${NB_GENRES} styles de la musique électronique, les sorties des labels et les news du studio.</p>` +
+    `<h2>Ce soir, on sort où ?</h2><p>Les soirées électro de ta ville, et de quoi comprendre ce qu’on y entend : l’histoire des ${NB_GENRES} styles de la musique électronique, les sorties des labels et les news du studio.</p>` +
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
@@ -2102,7 +2102,7 @@ if (actusMarques.length > 0) {
         machines.length > 0
           ? `<h2>Les machines</h2><ul>${machines.map((x) => `<li><a href="/news/marques/${m.id}/${x.p.id}/">${h(m.nom)} ${h(x.p.nom)}</a> (${x.actus.length})</li>`).join('')}</ul>`
           : ''
-      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}<p>Utilisez vos plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/">Toutes les marques</a></p>`,
+      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/">Toutes les marques</a></p>`,
       jsonld: [filAriane(filMarque), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${m.nom} : news`, about: { '@type': 'Brand', name: m.nom, url: m.site } }],
       noindex: siennes.length < SEUIL,
     });
@@ -2149,7 +2149,7 @@ if (actusMarques.length > 0) {
             (x) =>
               `<h2>${x.g === 'video' ? 'Les vidéos' : x.g === 'article' ? 'Les articles' : 'Les discussions'}</h2><ul>${x.liste.slice(0, 30).map(ligne).join('')}</ul>`
           )
-          .join('')}<p>Utilisez vos plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
+          .join('')}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
         jsonld: [filAriane(fil), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${nom} : news`, about: { '@type': 'Thing', name: nom } }],
       });
       ecrire({

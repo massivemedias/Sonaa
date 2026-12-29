@@ -134,8 +134,8 @@ export async function envoyerLienMagique(email: string): Promise<ResultatEnvoi> 
     const courte = secondes > 0 && secondes <= 120;
 
     const message = courte
-      ? `Un lien vient déjà d'être demandé pour cette adresse. Patientez ` +
-        `${delaiEnFrancais(secondes)} avant d'en redemander un, pensez à regarder ` +
+      ? `Un lien vient déjà d'être demandé pour cette adresse. Patiente ` +
+        `${delaiEnFrancais(secondes)} avant d'en redemander un, pense à regarder ` +
         `dans les indésirables, le premier est peut-être déjà arrivé.`
       /* LA SORTIE AVANT L'EXCUSE.
 
@@ -148,12 +148,12 @@ export async function envoyerLienMagique(email: string): Promise<ResultatEnvoi> 
          tient a l'autre chemin. Un message d'erreur qui commence par une
          excuse fait lire une excuse ; commencer par une issue fait agir. */
       : `Trop de liens de connexion ont été envoyés depuis SONAA dans la dernière ` +
-        `heure. Deux solutions : connectez-vous avec Google, c'est immédiat et sans ` +
-        `limite, ou réessayez le lien par courriel dans ` +
+        `heure. Deux solutions : connecte-toi avec Google, c'est immédiat et sans ` +
+        `limite, ou réessaie le lien par courriel dans ` +
         `${secondes > 0 ? delaiEnFrancais(secondes) : 'une heure'}. ` +
-        `Ce n'est pas votre faute, le quota est celui du site entier. Et si vous vous ` +
-        `êtes déjà connecté sur cet appareil, votre session est peut-être encore ` +
-        `valable : rechargez la page avant de redemander un lien.`;
+        `Ce n'est pas ta faute, le quota est celui du site entier. Et si tu t'` +
+        `es déjà connecté sur cet appareil, ta session est peut-être encore ` +
+        `valable : recharge la page avant de redemander un lien.`;
 
     return { ok: false, limiteAtteinte: true, message };
   }
