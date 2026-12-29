@@ -210,7 +210,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     texte: 'Le 2 janvier, sur Mac et Windows. La bêta est gratuite, et le lien arrive dans votre boîte.',
     jours: (n) => (n === 1 ? 'jour avant la sortie' : 'jours avant la sortie'),
     adresse: 'Votre adresse courriel',
-    bouton: 'Me prévenir',
+    bouton: 'S’inscrire à la bêta',
     envoi: 'Un instant',
     accord:
       'En cliquant, vous acceptez de recevoir par courriel l’annonce de la sortie et les nouvelles de Sonaa Studio, ' +
@@ -391,7 +391,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     texte: 'January 2, on Mac and Windows. The beta is free, and the link lands in your inbox.',
     jours: (n) => (n === 1 ? 'day until release' : 'days until release'),
     adresse: 'Your email address',
-    bouton: 'Tell me',
+    bouton: 'Sign up for the beta',
     envoi: 'One moment',
     accord:
       'By clicking, you agree to receive the release announcement and Sonaa Studio news by email, ' +
