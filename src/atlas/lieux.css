@@ -93,8 +93,57 @@
 .lx-filtres {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--filet-fort);
+}
+
+.lx-barre-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.lx-mode-n {
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.lx-resume-filtres {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--encre-douce);
+  font-variant-numeric: tabular-nums;
+}
+
+.lx-resume-compte {
+  white-space: nowrap;
+}
+
+.lx-reset {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--filet-fort);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.lx-reset:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--sur-accent);
 }
 
 /* MOINS DE BORDURES, le 14 novembre 2026. Mika : « encore vraiment trop
@@ -175,8 +224,91 @@
 /*ms comment : Venues: pickers; laid out as a grid */
 .lx-selecteurs {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 0 18px;
+  grid-template-columns: minmax(260px, 2.2fr) minmax(130px, 1fr) minmax(130px, 1fr) minmax(135px, 1fr) auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.lx-recherche-boite {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lx-recherche-icone {
+  position: absolute;
+  left: 14px;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.lx-recherche-boite .lx-recherche {
+  width: 100%;
+  padding-left: 40px;
+  padding-right: 36px;
+}
+
+.lx-recherche-effacer {
+  position: absolute;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--encre-douce);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lx-recherche-effacer:hover {
+  color: var(--encre);
+  background: var(--voile-08);
+}
+
+.lx-bascule-soirees {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--filet-fort);
+  border-radius: 6px;
+  background: var(--plaque);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.lx-bascule-soirees:hover {
+  border-color: var(--accent);
+}
+
+.lx-bascule-soirees[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--sur-accent);
+}
+
+.lx-bascule-point {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.lx-bascule-soirees[aria-pressed='true'] .lx-bascule-point {
+  background: var(--sur-accent);
 }
 
 /*ms comment : Venues: select box; sets its size */
@@ -1137,9 +1269,9 @@
 @media (min-width: 1100px) {
   .lx-plan {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
     grid-template-areas:
-      'filtres carte'
+      'filtres filtres'
       'liste carte';
     grid-template-rows: auto 1fr;
     column-gap: 32px;
@@ -1197,10 +1329,17 @@
 
   .lx-selecteurs {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
   }
 
-  .lx-recherche {
+  .lx-recherche-boite {
     grid-column: 1 / -1;
+  }
+
+  .lx-resume-filtres {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
   }
 
   .lx-surtitre {
