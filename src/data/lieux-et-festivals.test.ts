@@ -268,7 +268,7 @@ describe('Atlas des clubs et festivals', () => {
   });
   it('donne des prochaines editions bien formees, avec leur source (28 novembre 2026)', () => {
     const avecEdition = TOUS_LIEUX_ET_FESTIVALS.filter((f) => f.prochaineEdition);
-    expect(avecEdition.length).toBeGreaterThanOrEqual(80);
+    expect(avecEdition.length).toBeGreaterThanOrEqual(135);
     for (const f of avecEdition) {
       const e = f.prochaineEdition!;
       expect(e.debut).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -296,6 +296,9 @@ describe('Atlas des clubs et festivals', () => {
       'axe-ceremonia-mexico-mexique',
       'cabourg-mon-amour-france',
       'isle-of-light-saint-domingue-republique-dominicaine',
+      'sw4-londres-royaume-uni',
+      'delta-festival-marseille',
+      'defected-croatia-tisno',
     ]) {
       expect(LIEUX_ET_FESTIVALS.find((f) => f.id === idArchive)).toBeUndefined();
       expect(TOUS_LIEUX_ET_FESTIVALS.find((f) => f.id === idArchive)?.inactif).toBe(true);

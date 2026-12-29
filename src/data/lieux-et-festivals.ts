@@ -3100,6 +3100,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival électronique autour des douves du château de Ribaucourt, reconnu comme l’un des événements musicaux les plus écologiques au monde.",
       "en": "Electronic festival set around the moat of Ribaucourt Castle, recognized as one of the world’s most environmentally sustainable music events."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-02",
+      "fin": "2027-07-04",
+      "source": "https://paradisecity.be"
     }
   },
   {
@@ -3398,6 +3403,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Six jours autour d’un lac de l’Alentejo portugais dédiés à la dub techno, à la minimal, à l’ambient et aux performances live au lever du soleil.",
       "en": "Six-day lakeside gathering in Portugal’s Alentejo region dedicated to dub techno, minimal, ambient and sunrise live performances."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-16",
+      "fin": "2027-06-21",
+      "source": "https://wakinglife.pt"
     }
   },
   {
@@ -3426,6 +3436,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Rendez-vous techno majeur du nord du Portugal au pied du fort de Santiago da Barra et de l’océan Atlantique.",
       "en": "Flagship northern Portuguese techno festival held beside the historic Fort of Santiago da Barra on the Atlantic coast."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-05",
+      "fin": "2027-08-07",
+      "source": "https://neopopfestival.com"
     }
   },
   {
@@ -3640,6 +3655,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand festival des musiques électroniques de Pologne, réunissant techno, drum and bass, house et live électroniques.",
       "en": "Poland’s largest electronic music festival, uniting techno, drum and bass, house and electronic live acts."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-09",
+      "fin": "2027-07-11",
+      "source": "https://www.audioriver.pl"
     }
   },
   {
@@ -5179,6 +5199,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand festival électronique en plein air des Prairies canadiennes, organisé chaque mois d’août à Calgary sur plusieurs scènes.",
       "en": "Western Canada’s largest outdoor electronic music festival on the Prairies, held every August in Calgary."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-31",
+      "fin": "2027-08-01",
+      "source": "https://www.chasingsummerfestival.com"
     }
   },
   {
@@ -5208,6 +5233,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Marathon électronique de dix jours au centre-ville de Calgary en juillet, enchaînant têtes d’affiche house, drum and bass, techno et bass music.",
       "en": "Ten-day electronic marathon in downtown Calgary every July, featuring house, drum and bass, techno and bass music headliners."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-08",
+      "fin": "2027-07-18",
+      "source": "https://badlandsmusicfest.com"
     }
   },
   {
@@ -5266,6 +5296,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand festival d’été au parc Holland dans le Grand Vancouver, doté d’une programmation électronique de premier plan (house, UK garage, drum and bass, bass).",
       "en": "Major summer festival at Holland Park in Metro Vancouver featuring a heavyweight electronic lineup across house, UK garage, drum and bass and bass."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-09",
+      "fin": "2027-07-10",
+      "source": "https://www.fvdedinthepark.com"
     }
   },
   {
@@ -5835,6 +5870,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand festival en plein air au bord du barrage de Bleiloch en Thuringe, actif depuis 1997 avec scènes sur la plage et bateau de croisière électronique.",
       "en": "Major open-air electronic festival on the shores of the Bleiloch reservoir in Thuringia, running since 1997."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-06",
+      "fin": "2027-08-08",
+      "source": "https://www.sonnemondsterne.de"
     }
   },
   {
@@ -6001,6 +6041,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand rassemblement mondial consacré à la musique trance, fondé par Armin van Buuren et organisé dans les halls de Rotterdam Ahoy.",
       "en": "The world’s premier trance music gathering, founded by Armin van Buuren and staged across the halls of Rotterdam Ahoy."
+    },
+    "prochaineEdition": {
+      "debut": "2027-02-26",
+      "fin": "2027-02-27",
+      "source": "https://festival.astateoftrance.com"
     }
   },
   {
@@ -6223,6 +6268,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival électronique au bord de la plage et du lac de Vaires-Torcy en Île-de-France, ouvrant la saison des festivals d’été autour de cinq scènes.",
       "en": "Lakeside and beach electronic festival at Vaires-Torcy in Greater Paris, opening the French summer season across five stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-15",
+      "fin": "2027-05-16",
+      "source": "https://marvellous-island.fr"
     }
   },
   {
@@ -6517,6 +6567,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand festival de la côte andalouse à Almería avec son immense chapiteau Dreams Tent dédié à la techno et une scène majeure drum and bass.",
       "en": "Flagship Andalusian coast festival in Almería featuring the massive Dreams Tent for underground techno alongside a major drum and bass stage."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-06",
+      "fin": "2027-08-07",
+      "source": "https://www.dreambeach.es"
     }
   },
   {
@@ -6576,6 +6631,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours au bord du lac de De Plas dans le Limbourg belge, réunissant les plus grands labels house et techno européens.",
       "en": "Three days by the lake of De Plas in Belgian Limburg, hosting showcases by Europe’s leading house and techno labels."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-14",
+      "fin": "2027-05-16",
+      "source": "https://extrema.be"
     }
   },
   {
@@ -6604,6 +6664,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le plus grand festival de drum and bass et de dubstep de la planète, décliné en version plein air de quatre jours à Lommel.",
       "en": "The largest drum and bass and dubstep festival on the planet, staged across four open-air days in Lommel."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-01",
+      "fin": "2027-07-04",
+      "source": "https://www.rampage.eu"
     }
   },
   {
@@ -6812,6 +6877,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Vaste festival en plein air au pied des montagnes du lac de Côme en Lombardie, réunissant quatre scènes électroniques.",
       "en": "Expansive open-air festival at the foot of the Lake Como mountains in Lombardy across four electronic stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-04",
+      "fin": "2027-06-06",
+      "source": "https://namelessfestival.it"
     }
   },
   {
@@ -7103,6 +7173,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Célèbre festival électronique alpin suisse aux scènes vitrées panoramiques en altitude, désormais installé sur les sommets de Gstaad.",
       "en": "Iconic Swiss high-altitude electronic festival famed for its panoramic glass mountain stages, now hosted on the peaks of Gstaad."
+    },
+    "prochaineEdition": {
+      "debut": "2027-03-12",
+      "fin": "2027-03-21",
+      "source": "https://capricesfestival.com"
     }
   },
   {
@@ -7468,6 +7543,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement électronique en plein air dans la baie de Tokyo à Odaiba, doté d’une scène RESISTANCE consacrée à la techno et à la house.",
       "en": "Major open-air electronic festival on Tokyo Bay in Odaiba, featuring a dedicated RESISTANCE stage for techno and house."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-18",
+      "fin": "2027-09-19",
+      "source": "https://ultrajapan.com"
     }
   },
   {
@@ -7556,6 +7636,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "L’édition sud-américaine officielle de Time Warp à São Paulo, transposant les célèbres architectures lumineuses Cave 2.0 devant le public brésilien.",
       "en": "Official South American edition of Time Warp in São Paulo, bringing its signature Cave 2.0 lighting architecture to Brazil."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-24",
+      "fin": "2027-09-25",
+      "source": "https://www.time-warp.de"
     }
   },
   {
@@ -7585,6 +7670,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement au Parque Maeda d’Itu dans l’État de São Paulo, réunissant six scènes dont Core et Freedom.",
       "en": "Massive gathering at Parque Maeda in Itu, São Paulo state, uniting six stages including Core and Freedom."
+    },
+    "prochaineEdition": {
+      "debut": "2027-04-30",
+      "fin": "2027-05-02",
+      "source": "https://brasil.tomorrowland.com"
     }
   },
   {
@@ -7939,7 +8029,8 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Cinq jours les pieds dans l’eau sur les plages du Prado à Marseille avec plusieurs scènes dédiées à la techno, la hard techno et la house.",
       "en": "Five-day waterfront festival on the Prado beaches in Marseille featuring multiple stages dedicated to techno, hard techno and house."
-    }
+    },
+    "inactif": true
   },
   {
     "id": "electrobeach-barcares",
@@ -8321,6 +8412,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours sur l’esplanade du Musée canadien de l’histoire face à la colline du Parlement, réunissant techno, house et bass music.",
       "en": "Three-day festival on the plaza of the Canadian Museum of History facing Parliament Hill, uniting techno, house and bass music."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-10",
+      "fin": "2027-09-12",
+      "source": "https://www.festivalriverside.ca"
     }
   },
   {
@@ -8614,6 +8710,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Immense festival sur l’aérodrome de Neustadt-Glewe entre Hambourg et Berlin, avec des scènes monumentales dédiées au hardstyle, à la techno et à la psytrance.",
       "en": "Massive airfield festival in Neustadt-Glewe between Hamburg and Berlin with monumental stages dedicated to hardstyle, techno and psytrance."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-07",
+      "fin": "2027-07-11",
+      "source": "https://airbeat-one.de"
     }
   },
   {
@@ -8672,6 +8773,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Sept scènes autour et sur le lac Tunisee près de Fribourg, où l’on écoute la techno les pieds dans l’eau ou sur un téléski nautique.",
       "en": "Seven stages around Lake Tunisee near Freiburg, where dancers experience techno in the water and beside wakeboard cables."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-16",
+      "fin": "2027-07-18",
+      "source": "https://www.seayou-festival.de"
     }
   },
   {
@@ -8701,6 +8807,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Ancienne base aérienne militaire de Memmingen transformée en forêt féerique, hangars bruts et scènes techno et psytrance.",
       "en": "Former military airbase in Memmingen transformed into enchanted forest stages and raw hangars for techno and psytrance."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-25",
+      "fin": "2027-06-27",
+      "source": "https://www.ikarus-festival.de"
     }
   },
   {
@@ -8761,6 +8872,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Épicentre mondial de la nouvelle vague hard techno, industrial et schranz, remplissant aussi bien le lac de Strijkviertel que les 40 000 places de la Johan Cruijff ArenA.",
       "en": "Global epicenter of the new hard techno, industrial and schranz wave, filling both Lake Strijkviertel and the 40,000-capacity Johan Cruijff ArenA."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-05",
+      "fin": "2027-06-05",
+      "source": "https://www.verknipt.org"
     }
   },
   {
@@ -8914,6 +9030,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Co-produit par Q-dance et Art of Dance sur la plage d’Eersel, le plus grand festival hardcore et gabber en plein air au monde.",
       "en": "Co-produced by Q-dance and Art of Dance on the beach of Eersel, the world’s largest open-air hardcore and gabber festival."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-16",
+      "fin": "2027-07-17",
+      "source": "https://www.dominatorfestival.com"
     }
   },
   {
@@ -9171,6 +9292,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Deux nuits à la Ciudad del Rock près de Madrid pour lancer l’été espagnol autour des poids lourds de la techno, de la hard techno et de la trance.",
       "en": "Two nights at Madrid’s Ciudad del Rock launching the Spanish summer around heavyweights of techno, hard techno and trance."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-18",
+      "fin": "2027-06-19",
+      "source": "https://asummerstory.com"
     }
   },
   {
@@ -9266,6 +9392,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "La mecque européenne de la culture sound system britannique sur la côte dalmate : dubstep originel, jungle, drum & bass, UK garage et dub.",
       "en": "Europe’s spiritual home for sound-system culture on the Dalmatian coast, celebrating dubstep, jungle, drum & bass, UK garage and dub."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-22",
+      "fin": "2027-07-26",
+      "source": "https://www.outlookorigins.com"
     }
   },
   {
@@ -9295,7 +9426,8 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Cinq jours de house vocale, de disco et de boat parties sur l’Adriatique orchestrés par le label londonien Defected Records et Glitterbox.",
       "en": "Five days of vocal house, disco and Adriatic boat parties hosted by London powerhouse Defected Records and Glitterbox."
-    }
+    },
+    "inactif": true
   },
   {
     "id": "decibel-open-air-florence",
@@ -9324,6 +9456,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rendez-vous techno et melodic techno de fin d’été à Florence, réunissant des scènes géantes signées elrow et Terminal V.",
       "en": "Major late-summer techno and melodic techno gathering in Florence featuring giant stages curated with elrow and Terminal V."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-04",
+      "fin": "2027-09-05",
+      "source": "https://www.decibelopenair.com"
     }
   },
   {
@@ -9446,6 +9583,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement printanier d’Insomniac en Californie du Sud avec scènes Factory 93 (techno), Dreamstate (trance) et Bassrush.",
       "en": "Major spring Insomniac festival in Southern California featuring dedicated Factory 93 (techno), Dreamstate (trance) and Bassrush stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-03-26",
+      "fin": "2027-03-27",
+      "source": "https://socal.beyondwonderland.com"
     }
   },
   {
@@ -9948,6 +10090,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "La plus grande rave de Colombie à Corferias au cœur de Bogotá, témoignant de la ferveur exceptionnelle de la capitale colombienne pour la techno.",
       "en": "Colombia’s largest rave at Corferias in the heart of Bogotá, showcasing the Colombian capital’s extraordinary passion for techno."
+    },
+    "prochaineEdition": {
+      "debut": "2027-02-12",
+      "fin": "2027-02-13",
+      "source": "https://www.baumfestival.com"
     }
   },
   {
@@ -10652,6 +10799,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Dans les bois entourant le château de Humbeek aux portes de Bruxelles, cinq scènes scénographiées entre house, indie dance, melodic techno et techno.",
       "en": "In the woods surrounding Humbeek Castle near Brussels, featuring five bespoke stages spanning house, indie dance, melodic techno and techno."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-10",
+      "fin": "2027-09-12",
+      "source": "https://voodoovillage.be"
     }
   },
   {
@@ -11286,6 +11438,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival électronique spectaculaire investi dans l’enceinte bimillénaire du Théâtre Antique romain d’Orange en Provence, classé à l’UNESCO.",
       "en": "Spectacular electronic festival staged inside the 2,000-year-old UNESCO-listed Roman Theatre of Orange in Provence."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-13",
+      "fin": "2027-08-15",
+      "source": "https://positivfestival.fr"
     }
   },
   {
@@ -11435,6 +11592,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand rassemblement électronique estival dans la baie de Canche au Touquet-Paris-Plage, réunissant house, techno mélodique et french touch.",
       "en": "Summer beachside electronic festival in the Bay of Canche at Le Touquet-Paris-Plage celebrating house, melodic techno and French touch."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-27",
+      "fin": "2027-08-29",
+      "source": "https://www.touquetmusicbeach.com"
     }
   },
   {
@@ -11934,6 +12096,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Immense festival immersif et théâtral de la famille elrow à Madrid, réunissant neuf scènes monumentales de tech house et de techno.",
       "en": "Massive theatrical festival by the elrow family in Madrid uniting nine immersive stages of tech house and techno."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-01",
+      "fin": "2027-05-01",
+      "source": "https://elrow.com"
     }
   },
   {
@@ -12083,6 +12250,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Immense parade techno berlinoise lancée par Dr. Motte autour de la colonne de la Victoire au Tiergarten pour perpétuer l’esprit originel de la Love Parade.",
       "en": "Massive Berlin techno parade founded by Dr. Motte along the Tiergarten’s Straße des 17. Juni to carry forward the original spirit of the Love Parade."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-10",
+      "fin": "2027-07-10",
+      "source": "https://www.ravetheplanet.com"
     }
   },
   {
@@ -12141,6 +12313,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Grand festival au bord du lac de Düren près de Cologne, réunissant sur trois jours techno, drum & bass et psytrance.",
       "en": "Three-day lakeside festival in Düren near Cologne uniting dedicated stages for techno, drum & bass and psytrance."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-27",
+      "fin": "2027-08-29",
+      "source": "https://nibirii.com"
     }
   },
   {
@@ -19056,6 +19233,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival brésilien de musique électronique né en 2015, revenu en juin 2026 à l'autodrome d'Interlagos pour deux jours avec Boris Brejcha, Artbat, Above & Beyond et The Martinez Brothers.",
       "en": "Brazilian electronic music festival founded in 2015, which returned to the Interlagos racetrack for two days in June 2026 with Boris Brejcha, Artbat, Above & Beyond and The Martinez Brothers."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-28",
+      "fin": "2027-05-29",
+      "source": "https://sotrackboa.com.br"
     }
   },
   {
@@ -21819,6 +22001,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Édition argentine géante au Parque de la Ciudad de Buenos Aires, portée par la ferveur sud-américaine autour de la scène RESISTANCE dédiée à la techno et à la progressive house.",
       "en": "Massive Argentine edition at Parque de la Ciudad in Buenos Aires, fueled by South America’s passion around the dedicated RESISTANCE techno and progressive house stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-04-02",
+      "fin": "2027-04-03",
+      "source": "https://ultrabuenosaires.com"
     }
   },
   {
@@ -23468,6 +23655,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Première édition sud-est asiatique d’Electric Daisy Carnival à Cherngtalay sur l’île de Phuket, déployant kineticFIELD, circuitGROUNDS et stereoBLOOM.",
       "en": "Southeast Asian flagship of Electric Daisy Carnival in Phuket, deploying kineticFIELD, circuitGROUNDS and stereoBLOOM stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-12-17",
+      "fin": "2027-12-19",
+      "source": "https://thailand.electricdaisycarnival.com"
     }
   },
   {
@@ -25298,6 +25490,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours de rave non-stop sous les excavatrices géantes de Ferropolis en Allemagne, fer de lance européen de la nouvelle génération hard techno, groove et psytrance.",
       "en": "Three non-stop days beneath the giant industrial excavators of Ferropolis, spearheading Germany’s new-wave hard techno, groove and psytrance scene."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-18",
+      "fin": "2027-06-20",
+      "source": "https://hive-festival.de"
     }
   },
   {
@@ -25714,6 +25911,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours au bord du lac de Beekse Bergen produits par B2S (« The Loudest City on Earth »), monument mondial du hardstyle, du rawstyle et du hardcore.",
       "en": "Three lakeside days at Beekse Bergen produced by B2S (‘The Loudest City on Earth’), a global monument for hardstyle, rawstyle and hardcore."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-27",
+      "fin": "2027-08-29",
+      "source": "https://www.b2s.nl"
     }
   },
   {
@@ -25743,6 +25945,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Week-end géant du sud des Pays-Bas acclamé pour ses décors monumentaux et ses dix scènes entièrement dédiées aux harder styles.",
       "en": "Massive weekend camping festival in the southern Netherlands acclaimed for its monumental stage designs and ten stages dedicated to harder styles."
+    },
+    "prochaineEdition": {
+      "debut": "2027-06-04",
+      "fin": "2027-06-06",
+      "source": "https://www.intentsfestival.nl"
     }
   },
   {
@@ -26671,6 +26878,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Deux week-ends sur le sable de Zeebruges mêlant scénographies architecturales, mode indépendante et six scènes électroniques house, indie dance et techno.",
       "en": "Two weekends on the sands of Zeebrugge blending architectural stage design with six electronic stages spanning house, indie dance and techno."
+    },
+    "prochaineEdition": {
+      "debut": "2027-08-14",
+      "fin": "2027-08-15",
+      "source": "https://wecandance.be"
     }
   },
   {
@@ -27052,6 +27264,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Trois jours à Tinker Field en Floride réunissant 100 000 personnes par jour autour de NeonGARDEN (techno et house), CircuitGROUNDS et KineticFIELD.",
       "en": "Three-day November flagship at Orlando’s Tinker Field drawing 100,000 fans daily across NeonGARDEN (techno & house), CircuitGROUNDS and KineticFIELD."
+    },
+    "prochaineEdition": {
+      "debut": "2027-11-05",
+      "fin": "2027-11-07",
+      "source": "https://orlando.electricdaisycarnival.com"
     }
   },
   {
@@ -30315,6 +30532,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Festival indépendant né des fêtes du collectif Ghetto Funk dans le Sud-Ouest anglais, installé dans le domaine de Charlton Park autour du breakbeat, de la house, du dub et de la jungle.",
       "en": "Independent festival born from the Ghetto Funk collective, hosted at Charlton Park Estate in Wiltshire with seven stages of breaks, house, funk and drum & bass."
+    },
+    "prochaineEdition": {
+      "debut": "2027-05-27",
+      "fin": "2027-05-30",
+      "source": "https://shindigfestival.co.uk"
     }
   },
   {
@@ -30582,6 +30804,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "L’un des plus grands festivals électroniques du sud de l’Allemagne sur cinquante hectares de forêts et de prairies près de Nuremberg, réunissant trente mille festivaliers sur huit scènes.",
       "en": "One of Southern Germany’s largest electronic camping festivals across 50 hectares near Nuremberg, hosting 30,000 daily visitors across eight stages."
+    },
+    "prochaineEdition": {
+      "debut": "2027-07-23",
+      "fin": "2027-07-25",
+      "source": "https://www.openbeatz.de"
     }
   },
   {
@@ -30702,6 +30929,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Méga-festival sur le circuit automobile d’Hockenheim dont les immenses scènes électroniques Cloud 9 et Dopamin réunissent les poids lourds mondiaux de l’EDM, de la techno et du hardstyle.",
       "en": "Mega-festival at the Hockenheimring racetrack featuring colossal dedicated electronic stages headlined by global EDM, techno and hardstyle heavyweights."
+    },
+    "prochaineEdition": {
+      "debut": "2027-09-02",
+      "fin": "2027-09-05",
+      "source": "https://gluecksgefuehle-festival.de"
     }
   },
   {
@@ -33721,6 +33953,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Étape australienne d’Ultra Worldwide déployant Mainstage, scène underground RESISTANCE et scène hardstyle à l’hippodrome de Flemington à Melbourne ainsi que sur la Gold Coast.",
       "en": "Australian leg of Ultra Worldwide staging its Mainstage, underground RESISTANCE arena and hardstyle stage across Melbourne’s Flemington Racecourse and the Gold Coast."
+    },
+    "prochaineEdition": {
+      "debut": "2027-04-17",
+      "fin": "2027-04-18",
+      "source": "https://ultraaustralia.com"
     }
   },
   {
@@ -36034,7 +36271,8 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Le grand rendez-vous électronique du week-end férié d'août sur Clapham Common, au sud de Londres : house, techno, drum & bass et trance pour environ 40 000 personnes.",
       "en": "South London's big electronic weekend on Clapham Common over the August bank holiday: house, techno, drum & bass and trance for about 40,000 people."
-    }
+    },
+    "inactif": true
   },
   {
     "id": "ososphere-strasbourg-france",
