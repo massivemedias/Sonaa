@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-29T20:08:05.767Z",
+ "fait": "2026-12-30T06:47:13.199Z",
  "articles": [
+  {
+   "source": "musicradar",
+   "titre": "11 studio engineering secrets every producer should steal for 2027",
+   "lien": "https://www.musicradar.com/tutorials/music-production-tutorials/11-studio-engineering-secrets-every-producer-should-steal-for-2027",
+   "date": "2026-12-30T02:20:00.000Z",
+   "image": "https://cdn.mos.cms.futurecdn.net/UJdTGn2sqdDVR2nUd7uwsm-1920-80.jpg",
+   "resume": "I spent the last two years studying studio production and mastering at Spirit Studios . In my time there, I worked on Neve and Audient desks, engineering, mixing, and mastering music that covered everything from heavy…",
+   "integral": true
+  },
   {
    "source": "attack",
    "titre": "New Sample Packs, Books & More In The Attack Store",
@@ -71,15 +80,6 @@
    "date": "2026-12-28T00:59:06.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/kai-tracid-tb-303-T.jpg",
    "resume": "What could be better than a free Roland TB-303 plugin? How about one that models acid trance artist Kai Tracid’s TB-303? Kai Tracid’s TB-303 Looks like Santa’s come twice this year. Once on December 25 and again on the…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "2026 in Review: The Year Vibe-Coding Broke the Software Industry",
-   "lien": "https://www.gearnews.com/2026-in-review-the-year-vibe-coding-synth/",
-   "date": "2026-12-27T17:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/bestforbest-Alamy-Stock-Photo-scaled.jpg",
-   "resume": "Looking back at the year 2026, Adam ponders the vibe-coding music production plugin onslaught and wonders what comes next. 2026 in Review: The Year Vibe-Coding Broke the Software Industry Vibe-Coding Broke the Software…",
    "integral": true
   },
   {
