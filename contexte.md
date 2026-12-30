@@ -621,6 +621,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 29 déc 2026, Claude Code : le bouton « S'inscrire à la bêta » crée le compte du site et ajoute à la liste d'attente,
+  d'un seul geste (ADR-149). Publié.
 - 29 déc 2026, Claude Code : relier Sonaa Studio échouait pour tout le monde (`studio-connexion` refusait l'en-tête
   `x-client-info`) ; fonction redéployée, essai avec un vrai compte attendu.
 - 29 déc 2026, Claude Code : tout le site passe du « vous » au « tu », comme l'app. Publié.
