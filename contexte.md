@@ -83,6 +83,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   et ses fonctions déjà dans la base (accord de Mika). Aucun courriel d'avis ; jamais essayé avec un vrai compte.
 - **Infolettre de la sortie** : ENVOYÉE par Mika le 26 déc 2026 à 20 h 22, aux 101 membres, par Resend, en français puis en anglais.
   Désabonnements et retours : dans Resend, compte massivemedias.
+- **Infolettre « Quoi de neuf »** (30 déc 2026, demande de Mika) : images et texte dans `public/infolettre/nouveautes/`, lus par le
+  courriel. Ne pas les renommer ni les effacer. Le site ne montre rien de neuf ; c'est Mika qui envoie, depuis Resend.
 - **Images de l'infolettre de Sonaa Studio** (26 déc 2026, demande de Mika) : `public/infolettre/studio/`, lues par le
   courriel de sortie. Ne pas les renommer ni les effacer après l'envoi. Le site ne montre rien de neuf ; rien n'est envoyé.
 - **Référencement complet et 130 pages Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-146) :
@@ -628,6 +630,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 30 déc 2026, Claude Code : images de l'infolettre « Quoi de neuf » mises en ligne (`public/infolettre/nouveautes/`), courriel préparé dans Resend.
 - 29 déc 2026, Claude Code : petits textes des bandes de l'accueil en Fraunces italique (choix de Mika devant cinq
   polices en images). Publié.
 - 29 déc 2026, Claude Code : le bouton « S'inscrire à la bêta » crée le compte du site et ajoute à la liste d'attente,
