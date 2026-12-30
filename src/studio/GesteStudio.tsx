@@ -5,7 +5,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { t } from '../langue/langue.ts';
 import { reprendreBeta } from '../lib/beta-studio.ts';
 import { contributionsActives } from '../lib/config.ts';
-import { lienPrevenir, systemeDe, TELECHARGEMENT_STUDIO, type Systeme, type Telechargement } from '../lib/studio.ts';
+import { lienPrevenir, systemeDe, TELECHARGEMENT_STUDIO, VENTE_STUDIO, type Systeme, type Telechargement } from '../lib/studio.ts';
 import { useSession } from '../lib/useSession.ts';
 import './studio.css';
 
@@ -31,6 +31,11 @@ function Telecharger({ paquets }: { readonly paquets: Telechargement }) {
           </a>
         );
       })}
+      {VENTE_STUDIO && (
+        <a className="stu-autre" href="#/studio/licence">
+          {t.studioPage.licence.acheter}
+        </a>
+      )}
       <p className="stu-note" role="status">
         {pris === 'windows' ? t.studioWindows : pris === 'mac' ? t.studioApres : t.studioVersion(paquets.version)}
       </p>

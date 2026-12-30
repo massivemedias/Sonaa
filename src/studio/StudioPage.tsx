@@ -49,11 +49,15 @@ const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: 
 /* SONAA STUDIO DEMANDE UN COMPTE : #/studio/connexion (ADR-144). */
 //ms comment : The page that links the app, loaded when needed
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
+/* SA LICENCE, POUR ACHETER OU LIBERER UN ORDINATEUR : #/studio/licence (ADR-151). */
+//ms comment : Page of the licence, loaded when needed
+const LicenceStudio = lazy(() => import('./LicenceStudio.tsx').then((m) => ({ default: m.LicenceStudio })));
 
 //ms comment : Every page under the studio
 type SousRouteStudio =
   | { readonly genre: 'principal' }
   | { readonly genre: 'connexion' }
+  | { readonly genre: 'licence' }
   | { readonly genre: 'guide'; readonly id: GuideStudioId }
   | { readonly genre: 'famille'; readonly famille: FamilleStudio }
   | { readonly genre: 'plugin'; readonly slug: SlugPlugin };
@@ -62,6 +66,7 @@ type SousRouteStudio =
 const lireSousRoute = (): SousRouteStudio => {
   const hash = ancreCourante();
   if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
+  if (hash.startsWith('#/studio/licence')) return { genre: 'licence' };
   const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
   if (guide && guideParId(guide)) return { genre: 'guide', id: guide as GuideStudioId };
   const famille = /^#\/studio\/famille\/([a-z-]+)(?:\/|$|\?)/.exec(hash)?.[1];
@@ -114,6 +119,13 @@ export function StudioPage() {
     return (
       <Suspense fallback={null}>
         <StudioConnexion />
+      </Suspense>
+    );
+  }
+  if (vue.genre === 'licence') {
+    return (
+      <Suspense fallback={null}>
+        <LicenceStudio />
       </Suspense>
     );
   }

@@ -40,6 +40,10 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - **Bêta de Sonaa Studio du 2 au 29 janvier 2027 et son interrupteur** (30 déc 2026, demande de Mika, ADR-150) : onglet
   « Bêta du Studio » de l'admin (`#/admin/beta`) pour éteindre l'app à distance (tout le monde, vieilles versions, une
   personne), changer la date de fin, le message et le bouton. En ligne le 30 déc 2026, base comprise.
+- **Vendre Sonaa Studio le 29 janvier 2027** (30 déc 2026, demande de Mika, ADR-151) : page `#/studio/licence`, règles de
+  la vente et licences offertes sous l'onglet « Bêta du Studio » de l'admin, fonction `studio-licence`, passerelle
+  `api/studio/*`. Écrit et essayé en local seulement : vente fermée, prix pas décidé, aucun paiement réel essayé. À
+  installer avec l'accord de Mika : migration `20261230120000_vente_studio.sql`, fonction, passerelle (à la main).
 - **« S'inscrire à la bêta » crée le compte SONAA et met sur la liste d'attente, sur `main`** (29 déc 2026, demande de
   Mika, ADR-149) : courriel et mot de passe, ou Google ; un clic pour qui est déjà connecté. « Se connecter » en haut du
   site ne met toujours personne sur la liste. Code : `src/studio/Prevenir.tsx`, `src/lib/prevenir.ts`,

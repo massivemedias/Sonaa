@@ -44,6 +44,11 @@ export const systemeDe = (agent: string, doigts = 0): Systeme | null => {
 //ms comment : The files to download, null before the release
 export const TELECHARGEMENT_STUDIO: Telechargement | null = null;
 
+/** La vente (ADR-151). Faux, aucun bouton « Acheter » sur le site. A mettre a
+    vrai le jour de la 1.0, une fois la vente ouverte dans l'admin. */
+//ms comment : True once the app is sold: shows the button to buy
+export const VENTE_STUDIO: boolean = false;
+
 /** Ou en est la sortie, pour les titres des pages et leurs textes sans script.
     La meme phrase en grand : src/studio/TitreStudio.tsx. */
 //ms comment : Says whether the app is out or coming

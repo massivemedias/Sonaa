@@ -6,7 +6,9 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { langue, t } from '../langue/langue.ts';
+import { donnerLicence } from '../lib/licence-studio.ts';
 import { betaFinie, couperTesteur, dernierJour, finApres, lireBeta, listerTesteurs, reglerBeta, type ReglesBeta, type TesteurBeta } from '../lib/beta-admin.ts';
+import { VenteStudioAdmin } from './VenteStudioAdmin.tsx';
 
 //ms comment : Writes a date and time
 const moment = (iso: string): string =>
@@ -30,6 +32,8 @@ export function BetaStudioAdmin() {
   const [gens, setGens] = useState<TesteurBeta[]>([]);
   //ms comment : Sentence shown after an action
   const [mot, setMot] = useState<string | null>(null);
+  //ms comment : Counts the gifts, so that the list of owners is read again
+  const [tour, setTour] = useState(0);
   //ms comment : Shows saved rules in the form
   const montrer = (r: ReglesBeta): void => {
     setRegles(r);
@@ -80,6 +84,17 @@ export function BetaStudioAdmin() {
       await couperTesteur(g.user_id, coupee);
       setGens((avant) => avant.map((x) => (x.user_id === g.user_id ? { ...x, coupe_le: coupee ? new Date().toISOString() : null } : x)));
       setMot(null);
+    } catch (e) {
+      setMot(lireErreur(e));
+    }
+  };
+  //ms comment : Gives the app for life to one person
+  const offrir = async (g: TesteurBeta): Promise<void> => {
+    if (!window.confirm(t.studioPage.vente.offrirSur(g.courriel))) return;
+    try {
+      await donnerLicence(g.user_id, true);
+      setMot(t.studioPage.vente.offert(g.courriel));
+      setTour((n) => n + 1);
     } catch (e) {
       setMot(lireErreur(e));
     }
@@ -153,6 +168,9 @@ export function BetaStudioAdmin() {
                     <td>
                       <button type="button" onClick={() => void couper(g)}>
                         {g.coupe_le ? mots.rallumer : mots.couper}
+                      </button>{' '}
+                      <button type="button" onClick={() => void offrir(g)}>
+                        {t.studioPage.vente.offrir}
                       </button>
                     </td>
                   </tr>
@@ -162,6 +180,7 @@ export function BetaStudioAdmin() {
           </div>
         )}
       </section>
+      <VenteStudioAdmin tour={tour} />
     </>
   );
 }

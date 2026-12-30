@@ -113,6 +113,55 @@ export interface TexteStudioPage {
     readonly finie: (jour: string) => string;
     readonly compte: (n: number) => string;
   };
+  /** Sa licence : acheter, essai, ordinateurs (ADR-151). */
+  //ms comment : Texts of the page of the licence
+  readonly licence: {
+    readonly titre: string;
+    readonly fermee: string;
+    readonly achat: string;
+    readonly cadeau: string;
+    readonly essaiFini: string;
+    readonly acheter: string;
+    readonly postesAide: string;
+    readonly ordinateur: string;
+    readonly retirer: string;
+    readonly retirerSur: string;
+    readonly merci: string;
+    readonly pasPaye: string;
+    readonly panne: string;
+    readonly essai: (jour: string) => string;
+    readonly sans: (jours: number) => string;
+    readonly moitie: (prix: string) => string;
+    readonly comprend: (postes: number) => string;
+    readonly postes: (n: number, max: number) => string;
+  };
+  /** La vente, dans l'admin (ADR-151). */
+  //ms comment : Texts of the sale, in the admin
+  readonly vente: {
+    readonly ouverte: string;
+    readonly fermee: string;
+    readonly ouvrir: string;
+    readonly fermer: string;
+    readonly prix: string;
+    readonly devise: string;
+    readonly usd: string;
+    readonly cad: string;
+    readonly prixFaux: string;
+    readonly prixDabord: string;
+    readonly genre: string;
+    readonly cadeau: string;
+    readonly le: string;
+    readonly postes: string;
+    readonly retirer: string;
+    readonly rendre: string;
+    readonly offrir: string;
+    readonly regle: (jours: number, postes: number) => string;
+    readonly confirmer: (prix: string) => string;
+    readonly retirerSur: (courriel: string) => string;
+    readonly offrirSur: (courriel: string) => string;
+    readonly offert: (courriel: string) => string;
+    readonly compte: (n: number) => string;
+  };
   /** Les bogues et demandes envoyes depuis le logiciel, dans l'admin. */
   //ms comment : Texts of the messages about the app, in the admin
   readonly retours: {
@@ -300,6 +349,52 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     vu: 'Dernière ouverture',
     retours: 'Messages envoyés',
     couper: 'Éteindre',
+  },
+  licence: {
+    titre: 'Ta licence de Sonaa Studio',
+    fermee: 'Sonaa Studio n’est pas encore en vente.',
+    achat: 'Sonaa Studio est à toi pour toujours.',
+    cadeau: 'Sonaa Studio est à toi pour toujours. Merci pour ton aide pendant la bêta.',
+    essai: (jour) => `Ton essai gratuit va jusqu’au ${jour}.`,
+    essaiFini: 'Ton essai gratuit est fini. Tes projets s’ouvrent, s’enregistrent et s’exportent toujours.',
+    sans: (jours) => `Essaie-le gratuitement pendant ${jours} jours, ou achète-le une fois pour toutes.`,
+    moitie: (prix) => `Moitié prix parce que tu as essayé la bêta (${prix} pour les autres).`,
+    comprend: (postes) => `Un seul paiement, pas d’abonnement, sur ${postes} de tes ordinateurs, Mac ou Windows.`,
+    acheter: 'Acheter Sonaa Studio',
+    postes: (n, max) => `${n} de tes ${max} ordinateurs`,
+    postesAide: 'Un ordinateur s’ajoute tout seul quand tu y ouvres Sonaa Studio.',
+    ordinateur: 'Ordinateur',
+    retirer: 'Retirer',
+    retirerSur: 'Retirer cet ordinateur\u00a0? Sonaa Studio s’y arrêtera dans les 35 jours.',
+    merci: 'Merci\u00a0! Retourne dans Sonaa Studio, il s’ouvre tout seul.',
+    pasPaye: 'Le paiement n’est pas passé. Rien n’a été pris.',
+    panne: 'Impossible pour l’instant. Réessaie dans un moment.',
+  },
+  vente: {
+    ouverte: 'La vente est ouverte',
+    fermee: 'La vente est fermée',
+    regle: (jours, postes) =>
+      `Essai gratuit de ${jours} jours, ${postes} ordinateurs par licence, moitié prix pour ceux qui ont ouvert la bêta avant sa fin.`,
+    ouvrir: 'Ouvrir la vente',
+    fermer: 'Fermer la vente',
+    confirmer: (prix) => `Ouvrir la vente à ${prix}\u00a0?`,
+    prix: 'Prix normal (vide\u00a0: pas décidé)',
+    devise: 'Monnaie',
+    usd: 'Dollars américains',
+    cad: 'Dollars canadiens',
+    prixFaux: 'Écris un prix, par exemple 20 ou 19,50.',
+    prixDabord: 'Écris et enregistre d’abord un prix.',
+    compte: (n) => (n === 0 ? 'Personne n’a encore de licence' : n === 1 ? '1 licence' : `${n} licences`),
+    genre: 'Payé',
+    cadeau: 'Cadeau',
+    le: 'Depuis',
+    postes: 'Ordinateurs',
+    retirer: 'Retirer',
+    rendre: 'Rendre',
+    retirerSur: (courriel) => `Retirer la licence de ${courriel}\u00a0?`,
+    offrir: 'Offrir à vie',
+    offrirSur: (courriel) => `Offrir Sonaa Studio à vie à ${courriel}\u00a0?`,
+    offert: (courriel) => `Sonaa Studio est offert à ${courriel}.`,
   },
   retours: {
     onglet: 'Bogues du Studio',
@@ -512,6 +607,52 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     vu: 'Last opened',
     retours: 'Messages sent',
     couper: 'Turn off',
+  },
+  licence: {
+    titre: 'Your Sonaa Studio licence',
+    fermee: 'Sonaa Studio is not on sale yet.',
+    achat: 'Sonaa Studio is yours for good.',
+    cadeau: 'Sonaa Studio is yours for good. Thank you for your help during the beta.',
+    essai: (jour) => `Your free trial runs until ${jour}.`,
+    essaiFini: 'Your free trial is over. Your projects still open, save and export.',
+    sans: (jours) => `Try it free for ${jours} days, or buy it once and for all.`,
+    moitie: (prix) => `Half price because you tried the beta (${prix} for everybody else).`,
+    comprend: (postes) => `One payment, no subscription, on ${postes} of your computers, Mac or Windows.`,
+    acheter: 'Buy Sonaa Studio',
+    postes: (n, max) => `${n} of your ${max} computers`,
+    postesAide: 'A computer adds itself when you open Sonaa Studio on it.',
+    ordinateur: 'Computer',
+    retirer: 'Remove',
+    retirerSur: 'Remove this computer? Sonaa Studio will stop there within 35 days.',
+    merci: 'Thank you! Go back to Sonaa Studio, it opens by itself.',
+    pasPaye: 'The payment did not go through. Nothing was taken.',
+    panne: 'Not possible right now. Try again in a moment.',
+  },
+  vente: {
+    ouverte: 'The sale is open',
+    fermee: 'The sale is closed',
+    regle: (jours, postes) =>
+      `Free ${jours}-day trial, ${postes} computers per licence, half price for those who opened the beta before its end.`,
+    ouvrir: 'Open the sale',
+    fermer: 'Close the sale',
+    confirmer: (prix) => `Open the sale at ${prix}?`,
+    prix: 'Normal price (empty: not decided)',
+    devise: 'Currency',
+    usd: 'US dollars',
+    cad: 'Canadian dollars',
+    prixFaux: 'Type a price, such as 20 or 19.50.',
+    prixDabord: 'Type and save a price first.',
+    compte: (n) => (n === 0 ? 'Nobody has a licence yet' : n === 1 ? '1 licence' : `${n} licences`),
+    genre: 'Paid',
+    cadeau: 'Gift',
+    le: 'Since',
+    postes: 'Computers',
+    retirer: 'Take back',
+    rendre: 'Give back',
+    retirerSur: (courriel) => `Take back the licence of ${courriel}?`,
+    offrir: 'Give for life',
+    offrirSur: (courriel) => `Give Sonaa Studio for life to ${courriel}?`,
+    offert: (courriel) => `Sonaa Studio was given to ${courriel}.`,
   },
   retours: {
     onglet: 'Studio bugs',

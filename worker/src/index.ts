@@ -40,6 +40,7 @@ import { SOURCES } from '../../src/data/news-sources.ts';
 import { soirees, toutesLesSoirees } from './agenda.ts';
 import { lireDemande, situer } from './lieux.ts';
 import * as billetterie from './billetterie.ts';
+import { acheter as acheterStudio, confirmer as confirmerStudio } from './studio.ts';
 import { confirmer as confirmerMise, demande as demanderMise, devis as devisMise } from './mise-en-avant.ts';
 import { PasConfigure, chercher as chercherSoundcloud, connexion as connexionSoundcloud, deconnexion as deconnexionSoundcloud, flux as fluxSoundcloud, mesMorceaux, morceauxMm, piece as pieceSoundcloud, rappel as rappelSoundcloud, seance as seanceSoundcloud } from './soundcloud.ts';
 import { jourEtHeure, lireLaPage, lireLeLienSeul, sourceDuLien, texteNu } from '../../src/lib/lire-soiree.ts';
@@ -798,6 +799,19 @@ export default {
       }
       if (!r) return refus(req, env, 404, 'route inconnue');
       return new Response(JSON.stringify(r.corps), { status: r.statut, headers: entetes(req, env, { 'content-type': 'application/json' }) });
+    }
+
+    /* ACHETER SONAA STUDIO : voir studio.ts et ADR-151. */
+    if (req.method === 'POST' && (chemin === 'api/studio/acheter' || chemin === 'api/studio/confirmer')) {
+      if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
+      const corps = (await req.json().catch(() => null)) as { session?: unknown } | null;
+      let r: { statut: number; corps: unknown };
+      if (chemin === 'api/studio/confirmer') r = await confirmerStudio(env, ctx, corps?.session);
+      else {
+        if (!(await qui(req, env))) return refus(req, env, 401, 'connexion requise');
+        r = await acheterStudio(env, (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, ''), corps);
+      }
+      return new Response(JSON.stringify(r.corps), { status: r.statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
     }
 
     /* LA BILLETTERIE : voir billetterie.ts et ADR-129. Le webhook vient de
