@@ -29482,6 +29482,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "decadence-arizona-us",
+    "prochaineEdition": {"debut": "2026-12-30", "fin": "2027-01-01", "source": "https://decadencearizona.com"},
     "nom": "Decadence Arizona",
     "type": "festival",
     "paysCode": "US",
@@ -29777,6 +29778,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "edsea-miami-us",
+    "prochaineEdition": {"debut": "2027-01-26", "fin": "2027-01-31", "source": "https://www.edsea.com"},
     "nom": "EDSea",
     "type": "festival",
     "paysCode": "US",
