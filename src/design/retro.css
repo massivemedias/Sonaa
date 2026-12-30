@@ -101,7 +101,7 @@
 }
 /*ms comment : Loads the Central European letters of Fraunces italic */
 @font-face {
-  font-family: 'Fraunces';
+  font-family: 'Fraunces Ext';
   src: url('../../public/fonts/fraunces-italic-latin-ext.woff2') format('woff2');
   font-weight: 600;
   font-style: italic;
@@ -993,7 +993,7 @@
 }
 /*ms comment : Home page: the small text of each band, in Fraunces italic */
 :root[data-theme='retro'] .ac-porte-detail {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
   font-style: italic;
   font-size: 1.16rem;
   font-weight: 600;
