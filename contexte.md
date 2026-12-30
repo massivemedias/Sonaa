@@ -621,6 +621,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 29 déc 2026, Claude Code : petits textes des bandes de l'accueil en Fraunces italique (choix de Mika devant cinq
+  polices en images). Publié.
 - 29 déc 2026, Claude Code : le bouton « S'inscrire à la bêta » crée le compte du site et ajoute à la liste d'attente,
   d'un seul geste (ADR-149). Publié.
 - 29 déc 2026, Claude Code : relier Sonaa Studio échouait pour tout le monde (`studio-connexion` refusait l'en-tête
