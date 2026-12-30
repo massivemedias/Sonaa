@@ -1,18 +1,19 @@
 /* SONAA STUDIO SUR LE SITE. Voir docs/adr/ADR-135-annonce-sonaa-studio.md.
  *
- * L'ANNONCE A DEUX ETATS, et un seul endroit les separe : cette constante.
- * Nulle, le site annonce la beta gratuite du 2 janvier 2027 et propose
- * de laisser son adresse pour etre prevenu. Remplie, le meme bouton telecharge le paquet, et
- * la date s'en va. Rien d'autre n'est a toucher.
+ * L'ANNONCE A DEUX ETATS, et un seul endroit les separe : la base, que lit
+ * src/lib/sortie-studio.ts. Fermee, le site annonce la beta gratuite du
+ * 2 janvier 2027 et propose de laisser son adresse. Ouverte par le bouton
+ * « Activer la beta » de l'admin (ADR-152), le meme bouton telecharge le
+ * paquet, et la date s'en va. Rien d'autre n'est a toucher.
  *
  * MAC ET WINDOWS LE MEME JOUR : choix de Mika, le 26 decembre 2026 au matin
  * (« Sur windows Aussi le 2!! » ; avant, Windows venait plus tard). La version
  * Windows n'a pas encore tourne sur un vrai PC. Si elle attend, les phrases a
  * reprendre : ici, TitreStudio.tsx, et deux dans src/langue/studio-page.ts.
  *
- * NE LA REMPLIR QU'APRES LE « PUBLIE » DE MIKA, avec l'adresse d'un paquet
- * signe et essaye : un lien mort sur l'accueil serait pire que pas de lien.
- * Exemple : { version: '1.1.900', mac: 'https://...pkg', windows: 'https://...exe' }
+ * PERSONNE NE L'OUVRE A LA PLACE DE MIKA : c'est son clic. La fonction
+ * studio-sortie refuse tant que les deux paquets ne sont pas en ligne : un
+ * lien mort sur l'accueil serait pire que pas de lien.
  *
  * IL FAUT UN COMPTE POUR TELECHARGER (Mika, le 26 decembre 2026, ADR-145) : le
  * bouton ouvre la connexion a qui n'en a pas (GesteStudio.tsx), et le logiciel
@@ -41,14 +42,11 @@ export const systemeDe = (agent: string, doigts = 0): Systeme | null => {
   return /Macintosh/i.test(agent) && doigts < 2 ? 'mac' : null;
 };
 
-//ms comment : The files to download, null before the release
-export const TELECHARGEMENT_STUDIO: Telechargement | null = null;
-
 /** Ou en est la sortie, pour les titres des pages et leurs textes sans script.
     La meme phrase en grand : src/studio/TitreStudio.tsx. */
-//ms comment : Says whether the app is out or coming
-export const etatDuStudio = (langue: 'fr' | 'en'): string => {
-  if (TELECHARGEMENT_STUDIO) return langue === 'fr' ? 'bêta gratuite sur Mac et Windows' : 'free beta for Mac and Windows';
+//ms comment : Says whether the app is out or coming; sorti = true once the downloads are open
+export const etatDuStudio = (langue: 'fr' | 'en', sorti: boolean): string => {
+  if (sorti) return langue === 'fr' ? 'bêta gratuite sur Mac et Windows' : 'free beta for Mac and Windows';
   return langue === 'fr' ? 'bêta gratuite le 2 janvier 2027 sur Mac et Windows' : 'free beta on January 2, 2027 for Mac and Windows';
 };
 

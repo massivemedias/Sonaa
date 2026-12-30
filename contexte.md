@@ -37,6 +37,10 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (29 déc 2026)
 
+- **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
+  l'admin. Un clic ouvre les téléchargements sur le site et envoie le courriel de sortie aux membres et à la liste
+  d'attente. En ligne, fermé. Il attend deux choses : un paquet 1.2.1372 ou plus récent (« publie » de Mika) et la clé
+  `RESEND_API_KEY` posée par Mika dans les secrets de Supabase.
 - **Bêta de Sonaa Studio du 2 au 29 janvier 2027 et son interrupteur** (30 déc 2026, demande de Mika, ADR-150) : onglet
   « Bêta du Studio » de l'admin (`#/admin/beta`) pour éteindre l'app à distance (tout le monde, vieilles versions, une
   personne), changer la date de fin, le message et le bouton. En ligne le 30 déc 2026, base comprise.

@@ -712,6 +712,16 @@ async function lire<T>(chemin: string): Promise<T[]> {
   }
 }
 
+//ms comment : True once the downloads of Sonaa Studio are open (ADR-152); without an answer, not yet
+const STUDIO_SORTI = await (async (): Promise<boolean> => {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return false;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/sortie_studio`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'content-type': 'application/json' }, body: '{}' });
+    return r.ok && (await r.json()) !== null;
+  } catch {
+    return false;
+  }
+})();
 //ms comment : Whether a date carries its time zone
 const aFuseau = (iso: string): boolean => /(?:Z|[+-]\d{2}:\d{2})$/.test(iso);
 //ms comment : Writes a date for a reader, in the time zone of the city
@@ -1392,13 +1402,13 @@ const studioEnTete = (langue: 'fr' | 'en'): string => {
       return `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[id].h1)}</a></li>`;
     })
     .join('');
-  return `<h1>Sonaa Studio, ${etatDuStudio(langue)}</h1><p>${h(x.phrase)} <a href="${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}">${h(x.programme)}</a></p><ul>${liens}</ul>`;
+  return `<h1>Sonaa Studio, ${etatDuStudio(langue, STUDIO_SORTI)}</h1><p>${h(x.phrase)} <a href="${langue === 'fr' ? '/studio/' : cheminEn('/studio/')}">${h(x.programme)}</a></p><ul>${liens}</ul>`;
 };
 
 for (const langue of ['fr', 'en'] as const) {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
   const seo = langue === 'fr' ? STUDIO_SEO_FR : STUDIO_SEO_EN;
-  const etat = etatDuStudio(langue);
+  const etat = etatDuStudio(langue, STUDIO_SORTI);
   const chemin = langue === 'fr' ? '/studio/' : cheminEn('/studio/');
   const prefixeStudio = langue === 'fr' ? '/studio' : cheminEn('/studio');
   const tete = langue === 'fr' ? entete : enteteEn;

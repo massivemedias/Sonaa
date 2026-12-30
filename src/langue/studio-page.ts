@@ -86,6 +86,33 @@ export interface TexteStudioPage {
     readonly copie: string;
     readonly csv: string;
   };
+  /** Le bouton « Activer la beta », dans l'admin (ADR-152). */
+  //ms comment : Texts of the release button, in the admin
+  readonly sortie: {
+    readonly fermee: string;
+    readonly ouverte: (quand: string) => string;
+    readonly aucun: string;
+    readonly paquetsPrets: (mac: string, windows: string) => string;
+    readonly paquetsManquent: (mac: string, windows: string, minimum: string) => string;
+    readonly cleManque: string;
+    readonly lettrePrete: (n: number) => string;
+    readonly lettreEnCours: string;
+    readonly lettreRatee: string;
+    readonly lettrePartie: (n: number, quand: string) => string;
+    readonly activer: string;
+    readonly activation: string;
+    readonly renvoyer: string;
+    readonly confirmer: (n: number) => string;
+    readonly confirmerLiens: string;
+    readonly activee: string;
+    readonly essai: string;
+    readonly essaiParti: string;
+    readonly refermer: string;
+    readonly confirmerRefermer: string;
+    readonly refermee: string;
+    //ms comment : Sentence for each refusal, by its name
+    readonly erreurs: Readonly<Record<string, string>> & { readonly panne: string };
+  };
   /** La beta et son interrupteur, dans l'admin (ADR-150). */
   //ms comment : Texts of the beta switch, in the admin
   readonly beta: {
@@ -274,9 +301,40 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     copie: 'Copié',
     csv: 'Télécharger le fichier (CSV)',
   },
+  sortie: {
+    fermee: 'Les téléchargements sont fermés',
+    ouverte: (quand) => `Les téléchargements sont ouverts depuis le ${quand}`,
+    aucun: 'aucune',
+    paquetsPrets: (mac, windows) => `L’app est prête\u00a0: Mac ${mac}, Windows ${windows}.`,
+    paquetsManquent: (mac, windows, minimum) => `Il faut une version plus récente en ligne, ${minimum} au moins. En ce moment\u00a0: Mac ${mac}, Windows ${windows}.`,
+    cleManque: 'Le courriel ne peut pas partir\u00a0: il manque la clé de Resend dans Supabase (RESEND_API_KEY).',
+    lettrePrete: (n) => `Le courriel de sortie est prêt, il ira à ${n} personnes.`,
+    lettreEnCours: 'Le courriel de sortie est en train de partir.',
+    lettreRatee: 'Le courriel de sortie n’est pas parti.',
+    lettrePartie: (n, quand) => `Le courriel de sortie est parti à ${n} personnes le ${quand}.`,
+    activer: 'Activer la bêta',
+    activation: 'Ça part\u2026',
+    renvoyer: 'Envoyer le courriel',
+    confirmer: (n) => `Ouvrir les téléchargements et envoyer le courriel à ${n} personnes\u00a0? Un courriel parti ne revient pas.`,
+    confirmerLiens: 'Rouvrir les téléchargements\u00a0? Le courriel est déjà parti, il ne repartira pas.',
+    activee: 'La bêta est ouverte.',
+    essai: 'M’envoyer un essai',
+    essaiParti: 'L’essai est parti, regarde ta boîte de réception.',
+    refermer: 'Refermer les téléchargements',
+    confirmerRefermer: 'Retirer les liens de téléchargement du site\u00a0?',
+    refermee: 'Les liens sont retirés du site.',
+    erreurs: {
+      paquets: 'L’app en ligne est trop vieille, rien n’est parti.',
+      cle: 'Il manque la clé de Resend, rien n’est parti.',
+      en_cours: 'Le courriel est déjà en train de partir.',
+      lettre: 'Le courriel n’est pas parti. Réessaie\u00a0: personne ne le recevra deux fois.',
+      moderation: 'Ce bouton est réservé à la modération.',
+      panne: 'Ça n’a pas marché. Réessaie dans un instant.',
+    },
+  },
   beta: {
     onglet: 'Bêta du Studio',
-    ouverte: (jour) => `La bêta est ouverte jusqu’au ${jour}`,
+    ouverte: (jour) => `L’app marche jusqu’au ${jour}`,
     finie: (jour) => `La bêta est finie depuis le ${jour}`,
     eteinte: 'La bêta est éteinte',
     regle:
@@ -486,9 +544,40 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     copie: 'Copied',
     csv: 'Download the file (CSV)',
   },
+  sortie: {
+    fermee: 'Downloads are closed',
+    ouverte: (quand) => `Downloads have been open since ${quand}`,
+    aucun: 'none',
+    paquetsPrets: (mac, windows) => `The app is ready: Mac ${mac}, Windows ${windows}.`,
+    paquetsManquent: (mac, windows, minimum) => `A newer version must be online, ${minimum} at least. Right now: Mac ${mac}, Windows ${windows}.`,
+    cleManque: 'The email can’t go out: the Resend key is missing in Supabase (RESEND_API_KEY).',
+    lettrePrete: (n) => `The release email is ready, it will go to ${n} people.`,
+    lettreEnCours: 'The release email is going out.',
+    lettreRatee: 'The release email did not go out.',
+    lettrePartie: (n, quand) => `The release email went to ${n} people on ${quand}.`,
+    activer: 'Open the beta',
+    activation: 'Sending\u2026',
+    renvoyer: 'Send the email',
+    confirmer: (n) => `Open the downloads and send the email to ${n} people? A sent email can’t be taken back.`,
+    confirmerLiens: 'Open the downloads again? The email already went out, it won’t be sent again.',
+    activee: 'The beta is open.',
+    essai: 'Send me a test',
+    essaiParti: 'The test is on its way, check your inbox.',
+    refermer: 'Close the downloads',
+    confirmerRefermer: 'Take the download links off the site?',
+    refermee: 'The links are off the site.',
+    erreurs: {
+      paquets: 'The app online is too old, nothing was sent.',
+      cle: 'The Resend key is missing, nothing was sent.',
+      en_cours: 'The email is already going out.',
+      lettre: 'The email did not go out. Try again: nobody will get it twice.',
+      moderation: 'This button is for moderators only.',
+      panne: 'That didn’t work. Try again in a moment.',
+    },
+  },
   beta: {
     onglet: 'Studio beta',
-    ouverte: (jour) => `The beta is open until ${jour}`,
+    ouverte: (jour) => `The app works until ${jour}`,
     finie: (jour) => `The beta ended on ${jour}`,
     eteinte: 'The beta is off',
     regle:

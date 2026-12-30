@@ -21,6 +21,7 @@ import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { ancreCourante } from '../lib/chemins.ts';
 import { etatDuStudio, MENTION_VST, NOM_STUDIO } from '../lib/studio.ts';
+import { useSortieStudio } from '../lib/sortie-studio.ts';
 import { Chapitre, ChapitresDuStudio, Vues } from './Chapitres.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { Familles, RangeeDAppareils, useProgramme } from './Programme.tsx';
@@ -145,9 +146,13 @@ export function StudioPage() {
 function PageDuStudio() {
   //ms comment : Key to leave the list, null for none
   const [stop, setStop] = useState(jetonDuStop);
-  //ms comment : Sets the title and follows the address
+  const sorti = useSortieStudio() !== null;
+  //ms comment : Sets the title, again when the downloads open
   useEffect(() => {
-    document.title = `${NOM_STUDIO}, ${etatDuStudio(langue)} · SONAA`;
+    document.title = `${NOM_STUDIO}, ${etatDuStudio(langue, sorti)} · SONAA`;
+  }, [sorti]);
+  //ms comment : Follows the address
+  useEffect(() => {
     //ms comment : Reacts when the value changes
     const auChangement = (): void => {
       setStop(jetonDuStop());

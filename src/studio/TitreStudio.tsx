@@ -15,7 +15,8 @@
 
 import type { CSSProperties } from 'react';
 import { langue } from '../langue/langue.ts';
-import { NOM_STUDIO, TELECHARGEMENT_STUDIO } from '../lib/studio.ts';
+import { NOM_STUDIO } from '../lib/studio.ts';
+import { useSortieStudio } from '../lib/sortie-studio.ts';
 import './nom-studio.css';
 import './titre-studio.css';
 
@@ -49,7 +50,7 @@ const largeurs = ([sombre, retro]: Largeurs): CSSProperties => ({ '--ts-l': somb
 //ms comment : The big title
 export function TitreStudio({ niveau, id }: { readonly niveau: 1 | 2; readonly id?: string }) {
   const Titre = niveau === 1 ? 'h1' : 'h2';
-  const etat = ETATS[TELECHARGEMENT_STUDIO ? 'sorti' : 'bientot'][langue];
+  const etat = ETATS[useSortieStudio() ? 'sorti' : 'bientot'][langue];
   return (
     <div className="stt">
       <Titre className="stt-titre" id={id}>
