@@ -1,10 +1,12 @@
 /* LE GESTE DE SONAA STUDIO : le telecharger, ou etre prevenu de sa sortie.
  * L'etat vient de src/lib/studio.ts, et de nulle part ailleurs. */
 
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { t } from '../langue/langue.ts';
+import { reprendreBeta } from '../lib/beta-studio.ts';
 import { contributionsActives } from '../lib/config.ts';
 import { lienPrevenir, systemeDe, TELECHARGEMENT_STUDIO, type Systeme, type Telechargement } from '../lib/studio.ts';
+import { useSession } from '../lib/useSession.ts';
 import './studio.css';
 
 //ms comment : The small window, loaded when needed
@@ -40,6 +42,18 @@ function Telecharger({ paquets }: { readonly paquets: Telechargement }) {
 export function GesteStudio() {
   //ms comment : True when the small window is open
   const [ouverte, setOuverte] = useState(false);
+  //ms comment : True when the visitor comes back from Google to finish the sign-up
+  const [retour, setRetour] = useState(false);
+  const { session, chargement } = useSession();
+  /* LE RETOUR DE GOOGLE (ADR-149) : la page a ete quittee, la fenetre se
+     rouvre et finit l'inscription. Sans session, Google a ete refuse : rien
+     ne s'ouvre. Le premier bouton de la page qui lit la marque l'efface. */
+  //ms comment : Opens the window again after Google
+  useEffect(() => {
+    if (chargement || TELECHARGEMENT_STUDIO || !reprendreBeta() || !session) return;
+    setRetour(true);
+    setOuverte(true);
+  }, [chargement, session]);
   if (TELECHARGEMENT_STUDIO) {
     return <Telecharger paquets={TELECHARGEMENT_STUDIO} />;
   }
@@ -58,7 +72,13 @@ export function GesteStudio() {
       </button>
       {ouverte && (
         <Suspense fallback={null}>
-          <FenetrePrevenir onFermer={() => setOuverte(false)} />
+          <FenetrePrevenir
+            retour={retour}
+            onFermer={() => {
+              setOuverte(false);
+              setRetour(false);
+            }}
+          />
         </Suspense>
       )}
     </>

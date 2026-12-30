@@ -1,4 +1,4 @@
-/* LA PETITE FENETRE « ME PREVENIR ». Voir Prevenir.tsx et ADR-141.
+/* LA PETITE FENETRE « S'INSCRIRE A LA BETA ». Voir Prevenir.tsx, ADR-141 et ADR-149.
  *
  * Une affiche de plus : la moitie nuit avec le soleil de Limbo et les jours qui
  * restent, la moitie creme pour ecrire. Les memes couleurs dans les deux themes
@@ -95,6 +95,17 @@
 .prv-ligne {
   display: flex;
 }
+/*ms comment : Notify-me sheet: name of the second field, after a line; sets its spacing */
+.prv-ligne + label {
+  margin-top: 1rem;
+}
+/*ms comment : Notify-me sheet: buttons; in one row, or one under the other */
+.prv-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.2rem;
+}
 /*ms comment : Notify-me sheet: field, inside the line; sets its size */
 .prv .prv-ligne input.prv-champ {
   width: 100%;
@@ -116,9 +127,6 @@
   outline: 3px solid #1d6f66;
   outline-offset: 0;
 }
-.prv .prv-ligne input.prv-champ[aria-invalid] {
-  border-color: #a8320f;
-}
 /*ms comment : Notify-me sheet: send button, inside the notify-me sheet box; sets its size */
 .prv .prv-envoyer {
   flex: none;
@@ -137,6 +145,32 @@
 }
 .prv-mots > .prv-envoyer {
   margin-top: 1.5rem;
+}
+/*ms comment : Notify-me sheet: second button, inside the notify-me sheet box; sets its size */
+.prv .prv-autre {
+  flex: none;
+  height: 52px;
+  padding: 0 1.2rem;
+  border: 2px solid var(--brun);
+  border-radius: 0;
+  background: none;
+  color: var(--brun);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.prv .prv-autre:hover {
+  border-color: #c8431b;
+  color: #c8431b;
+}
+.prv .prv-autre:focus-visible {
+  outline: 3px solid #1d6f66;
+  outline-offset: 2px;
+}
+.prv .prv-autre:disabled {
+  cursor: default;
+  opacity: 0.7;
 }
 .prv .prv-envoyer:hover {
   background: #c8431b;
@@ -232,14 +266,10 @@
   .prv .prv-fermer {
     color: #f1faee;
   }
-  .prv-ligne {
+  .prv-gestes {
     flex-direction: column;
-    gap: 10px;
   }
-  .prv .prv-ligne input.prv-champ {
-    flex: none;
-  }
-  .prv .prv-ligne .prv-envoyer {
+  .prv .prv-gestes .prv-envoyer {
     align-self: stretch;
   }
 }

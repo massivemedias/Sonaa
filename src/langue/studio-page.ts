@@ -54,12 +54,17 @@ export interface TexteStudioPage {
     /** Sous le nombre de jours, ecrit en grand. */
     readonly jours: (n: number) => string;
     readonly adresse: string;
+    readonly motDePasse: (n: number) => string;
     readonly bouton: string;
     readonly envoi: string;
     /** L'accord. La changer demande de changer ACCORD dans src/lib/prevenir.ts. */
     readonly accord: string;
     readonly merciTitre: string;
     readonly merciTexte: (adresse: string) => string;
+    /** Pour qui avait deja un compte. */
+    readonly merciDeja: (adresse: string) => string;
+    /** Pour qui est deja connecte : un clic suffit. */
+    readonly dejaConnecte: (adresse: string) => string;
     readonly erreurAdresse: string;
     readonly erreurReseau: string;
     readonly fermer: string;
@@ -206,17 +211,21 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     noms: ['Brun et ruban', 'Bleu nuit', 'Crème', 'Vert sapin'],
   },
   fenetre: {
-    titre: 'On t’écrit à la sortie.',
-    texte: 'Le 2 janvier, sur Mac et Windows. La bêta est gratuite, et le lien arrive dans ta boîte.',
+    titre: 'Inscris-toi à la bêta.',
+    texte: 'Elle est gratuite, le 2 janvier, sur Mac et Windows. Le lien arrive dans ta boîte, et ton compte SONAA ouvre le logiciel.',
     jours: (n) => (n === 1 ? 'jour avant la sortie' : 'jours avant la sortie'),
     adresse: 'Ton adresse courriel',
+    motDePasse: (n) => `Mot de passe (${n} caractères au moins)`,
     bouton: 'S’inscrire à la bêta',
     envoi: 'Un instant',
     accord:
-      'En cliquant, tu acceptes de recevoir par courriel l’annonce de la sortie et les nouvelles de Sonaa Studio, ' +
-      'envoyées par SONAA, à Montréal (bonjour@sonaa.ca). Chaque envoi a son lien pour te désabonner.',
-    merciTitre: 'C’est noté.',
-    merciTexte: (adresse) => `Le jour de la sortie, un courriel part vers ${adresse}.`,
+      'En t’inscrivant, tu crées ton compte SONAA et tu acceptes de recevoir par courriel l’annonce de la sortie et les ' +
+      'nouvelles de Sonaa Studio, envoyées par SONAA, à Montréal (bonjour@sonaa.ca). Chaque envoi a son lien pour te désabonner.',
+    merciTitre: 'C’est fait.',
+    merciTexte: (adresse) => `Ton compte SONAA est prêt. Le jour de la sortie, un courriel part vers ${adresse}.`,
+    merciDeja: (adresse) =>
+      `Tu as déjà un compte SONAA, c’est lui qui ouvrira le logiciel. Le jour de la sortie, un courriel part vers ${adresse}.`,
+    dejaConnecte: (adresse) => `Ton compte SONAA est déjà prêt. Un clic, et le lien de la bêta gratuite part vers ${adresse} le 2 janvier.`,
     erreurAdresse: 'Cette adresse ne semble pas complète.',
     erreurReseau: 'Ça n’a pas marché. Réessaie dans un instant, ou écris à bonjour@sonaa.ca.',
     fermer: 'Fermer',
@@ -387,17 +396,21 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     noms: ['Brown and ribbon', 'Night blue', 'Cream', 'Fir green'],
   },
   fenetre: {
-    titre: 'We’ll write when it’s out.',
-    texte: 'January 2, on Mac and Windows. The beta is free, and the link lands in your inbox.',
+    titre: 'Sign up for the beta.',
+    texte: 'It is free, on January 2, on Mac and Windows. The link lands in your inbox, and your SONAA account opens the app.',
     jours: (n) => (n === 1 ? 'day until release' : 'days until release'),
     adresse: 'Your email address',
+    motDePasse: (n) => `Password (at least ${n} characters)`,
     bouton: 'Sign up for the beta',
     envoi: 'One moment',
     accord:
-      'By clicking, you agree to receive the release announcement and Sonaa Studio news by email, ' +
-      'sent by SONAA, in Montreal (bonjour@sonaa.ca). Every email has its own unsubscribe link.',
-    merciTitre: 'Got it.',
-    merciTexte: (adresse) => `On release day, an email goes out to ${adresse}.`,
+      'By signing up, you create your SONAA account and agree to receive the release announcement and Sonaa Studio news by ' +
+      'email, sent by SONAA, in Montreal (bonjour@sonaa.ca). Every email has its own unsubscribe link.',
+    merciTitre: 'You’re in.',
+    merciTexte: (adresse) => `Your SONAA account is ready. On release day, an email goes out to ${adresse}.`,
+    merciDeja: (adresse) =>
+      `You already have a SONAA account, and it will open the app. On release day, an email goes out to ${adresse}.`,
+    dejaConnecte: (adresse) => `Your SONAA account is ready. One click, and the free beta link goes out to ${adresse} on January 2.`,
     erreurAdresse: 'This address looks incomplete.',
     erreurReseau: 'That didn’t work. Try again in a moment, or write to bonjour@sonaa.ca.',
     fermer: 'Close',

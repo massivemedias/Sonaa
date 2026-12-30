@@ -1,8 +1,11 @@
-/* LA PETITE FENETRE « ME PREVENIR ». Voir
- * docs/adr/ADR-141-affiches-et-liste-d-attente.md.
+/* LA PETITE FENETRE « S'INSCRIRE A LA BETA ». Voir
+ * docs/adr/ADR-141-affiches-et-liste-d-attente.md et
+ * docs/adr/ADR-149-la-beta-cree-le-compte.md.
  *
  * Mika, le 26 decembre 2026 : « ca ouvre une petite fenetre a l'interieur et
- * les gens peuvent mettre leur adresse courriel ».
+ * les gens peuvent mettre leur adresse courriel ». Puis le 29 : « le bouton
+ * s'inscrire a la beta ca doit etre comme s'inscrire sur le site ». Elle cree
+ * donc le compte ET met l'adresse sur la liste, d'un seul geste.
  *
  * UN VRAI <dialog> : le navigateur garde lui-meme le clavier dedans, ferme sur
  * Echap et rend le foyer au bouton. Un clic a cote ferme aussi.
@@ -15,7 +18,11 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent,
 import { createPortal } from 'react-dom';
 import { langue, t } from '../langue/langue.ts';
 import { joursAvantLaSortie } from '../lib/studio.ts';
+import { MOT_DE_PASSE_MIN, connexionGoogle } from '../lib/auth.ts';
+import { googlePossible, memoriserBeta } from '../lib/beta-studio.ts';
+import { ancreCourante } from '../lib/chemins.ts';
 import type { Reponse } from '../lib/prevenir.ts';
+import { useSession } from '../lib/useSession.ts';
 import { Motif } from './Motifs.tsx';
 import './affiches.css';
 import './prevenir.css';
@@ -76,35 +83,107 @@ function Fenetre({ titre, onFermer, children }: { readonly titre: string; readon
 //ms comment : Where the form is
 type Etat = 'saisie' | 'envoi' | 'fait' | 'adresse' | 'echec';
 
-//ms comment : The window to be told of the release
-export function FenetrePrevenir({ onFermer }: { readonly onFermer: () => void }) {
+//ms comment : The window to sign up for the beta; retour: back from Google, sign up at once
+export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFermer: () => void; readonly retour?: boolean }) {
   const mots = t.studioPage.fenetre;
+  const { session } = useSession();
   //ms comment : Email typed
   const [adresse, setAdresse] = useState('');
+  //ms comment : Password typed
+  const [motDePasse, setMotDePasse] = useState('');
   //ms comment : Hidden field that only robots fill
   const [piege, setPiege] = useState('');
   //ms comment : Step of the form
-  const [etat, setEtat] = useState<Etat>('saisie');
+  const [etat, setEtat] = useState<Etat>(retour ? 'envoi' : 'saisie');
+  //ms comment : What went wrong, in words
+  const [faute, setFaute] = useState<string | null>(null);
+  //ms comment : Sentence shown once it is done
+  const [merci, setMerci] = useState('');
+  //ms comment : True once the form was sent, so the account just made does not change the form
+  const parFormulaire = useRef(false);
   const champ = useId();
+  const connecte = parFormulaire.current ? null : (session?.user.email ?? null);
+
+  //ms comment : Shows what went wrong and gives the form back
+  const rater = (mot: string): void => {
+    setFaute(mot);
+    setEtat('saisie');
+  };
+  //ms comment : Shows the last screen
+  const finir = (mot: string): void => {
+    setMerci(mot);
+    setEtat('fait');
+  };
+  //ms comment : Signs up someone who already has an open account
+  const inscrireLeCompte = async (courriel: string): Promise<void> => {
+    setFaute(null);
+    setEtat('envoi');
+    const reponse: Reponse = await import('../lib/prevenir.ts').then((m) => m.inscrireAuStudio(courriel, langue)).catch(() => 'echec' as const);
+    if (reponse === 'fait') finir(mots.merciTexte(courriel));
+    else rater(reponse === 'adresse' ? mots.erreurAdresse : mots.erreurReseau);
+  };
+  /* LE RETOUR DE GOOGLE : l'accord a ete donne avant de partir, sous la meme
+     phrase. Rien a redemander. */
+  //ms comment : Back from Google, joins the list without another click
+  useEffect(() => {
+    if (retour && connecte) void inscrireLeCompte(connecte);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     const propre = adresse.trim();
-    if (!ADRESSE.test(propre)) return setEtat('adresse');
+    if (!ADRESSE.test(propre)) return rater(mots.erreurAdresse);
+    if (motDePasse.length < MOT_DE_PASSE_MIN) return rater(t.motDePasseTropCourt(MOT_DE_PASSE_MIN));
     /* UN CHAMP QUE PERSONNE NE VOIT : seul un robot le remplit. */
-    if (piege) return setEtat('fait');
+    if (piege) return finir(mots.merciTexte(propre));
+    parFormulaire.current = true;
+    setFaute(null);
     setEtat('envoi');
-    const reponse: Reponse = await import('../lib/prevenir.ts').then((m) => m.inscrireAuStudio(propre, langue)).catch(() => 'echec' as const);
-    setEtat(reponse);
+    const r = await import('../lib/prevenir.ts').then((m) => m.inscrireALaBeta(propre, motDePasse, langue)).catch(() => ({ etat: 'echec' }) as const);
+    if (r.etat === 'fait') return finir(r.compte === 'deja' ? mots.merciDeja(propre) : mots.merciTexte(propre));
+    parFormulaire.current = false;
+    rater(r.etat === 'adresse' ? mots.erreurAdresse : (('message' in r && r.message) || mots.erreurReseau));
   };
+  //ms comment : Leaves for Google, and comes back to this same page
+  const parGoogle = async (): Promise<void> => {
+    setFaute(null);
+    memoriserBeta();
+    const r = await connexionGoogle({ route: ancreCourante() || '#/' });
+    if (!r.ok) setFaute(r.message);
+  };
+
   if (etat === 'fait') {
     return (
       <Fenetre titre={mots.merciTitre} onFermer={onFermer}>
-        <p role="status">{mots.merciTexte(adresse.trim())}</p>
+        <p role="status">{merci}</p>
       </Fenetre>
     );
   }
-  const faute = etat === 'adresse' ? mots.erreurAdresse : etat === 'echec' ? mots.erreurReseau : null;
+  const occupe = etat === 'envoi';
+  //ms comment : The sentence of agreement and the error, the same in both forms
+  const bas = (
+    <>
+      <p id={`${champ}-faute`} className="prv-faute" role="alert">
+        {faute}
+      </p>
+      <p id={`${champ}-accord`} className="prv-accord">
+        {mots.accord} <a href="#/confidentialite">{t.confidentialiteTitre}</a>
+      </p>
+    </>
+  );
+  if (connecte) {
+    return (
+      <Fenetre titre={mots.titre} onFermer={onFermer}>
+        <p>{mots.dejaConnecte(connecte)}</p>
+        <button type="button" className="prv-envoyer" disabled={occupe} aria-describedby={`${champ}-accord`} onClick={() => void inscrireLeCompte(connecte)}>
+          {occupe ? mots.envoi : mots.bouton}
+        </button>
+        {bas}
+      </Fenetre>
+    );
+  }
   return (
     <Fenetre titre={mots.titre} onFermer={onFermer}>
       <p>{mots.texte}</p>
@@ -121,24 +200,41 @@ export function FenetrePrevenir({ onFermer }: { readonly onFermer: () => void })
             autoFocus
             maxLength={254}
             value={adresse}
-            aria-invalid={etat === 'adresse' || undefined}
             aria-describedby={`${champ}-faute ${champ}-accord`}
             onChange={(e) => {
               setAdresse(e.target.value);
-              if (faute) setEtat('saisie');
+              setFaute(null);
             }}
           />
-          <button type="submit" className="prv-envoyer" disabled={etat === 'envoi'}>
-            {etat === 'envoi' ? mots.envoi : mots.bouton}
-          </button>
+        </div>
+        <label htmlFor={`${champ}-mdp`}>{mots.motDePasse(MOT_DE_PASSE_MIN)}</label>
+        <div className="prv-ligne">
+          <input
+            id={`${champ}-mdp`}
+            className="prv-champ"
+            type="password"
+            name="password"
+            autoComplete="new-password"
+            value={motDePasse}
+            aria-describedby={`${champ}-faute`}
+            onChange={(e) => {
+              setMotDePasse(e.target.value);
+              setFaute(null);
+            }}
+          />
         </div>
         <input className="prv-piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" value={piege} onChange={(e) => setPiege(e.target.value)} />
-        <p id={`${champ}-faute`} className="prv-faute" role="alert">
-          {faute}
-        </p>
-        <p id={`${champ}-accord`} className="prv-accord">
-          {mots.accord} <a href="#/confidentialite">{t.confidentialiteTitre}</a>
-        </p>
+        <div className="prv-gestes">
+          <button type="submit" className="prv-envoyer" disabled={occupe}>
+            {occupe ? mots.envoi : mots.bouton}
+          </button>
+          {googlePossible(navigator.userAgent) && (
+            <button type="button" className="prv-autre" disabled={occupe} onClick={() => void parGoogle()}>
+              {t.continuerGoogle}
+            </button>
+          )}
+        </div>
+        {bas}
       </form>
     </Fenetre>
   );

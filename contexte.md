@@ -37,6 +37,10 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (29 déc 2026)
 
+- **« S'inscrire à la bêta » crée le compte SONAA et met sur la liste d'attente, sur `main`** (29 déc 2026, demande de
+  Mika, ADR-149) : courriel et mot de passe, ou Google ; un clic pour qui est déjà connecté. « Se connecter » en haut du
+  site ne met toujours personne sur la liste. Code : `src/studio/Prevenir.tsx`, `src/lib/prevenir.ts`,
+  `src/lib/beta-studio.ts`. Avis de Mika attendu.
 - **Refonte éditoriale Atlas sans boîtes, tri curatorial et enrichissement Wikidata des labels, sur `main`** (29 déc 2026, retour visuel de Mika sur `#/clubs`) :
   - **Données Atlas nettoyées** : `src/lib/lieux-decouverts.ts` filtre désormais les lieux hors sujet (écoles de danse, spas, bibliothèques, bowling, coworking, etc.) et les doublons des lieux vérifiés (`6 915 -> 6 656`, Montréal `226 -> 212`). Par défaut dans `src/atlas/LieuxPage.tsx`, `inclureDecouverts` est à `false` : Montréal affiche ses **21 clubs vérifiés** (`01 Stereo`, `02 Club Electric Avenue`, `03 Newspeak`, `04 Le Salon Daomé`, `05 SAT...`) au lieu de 247 fiches brutes OSM/Google. Un lien discret `+ Autres lieux sur la carte (6 656)` permet toujours de les afficher.
   - **Tri éditorial** : ajout de `triClubs` (`Sélection` par défaut dans l'ordre curatorial de `LIEUX_ET_FESTIVALS`, `Soirées` ou `Capacité`).
