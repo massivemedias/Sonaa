@@ -1,6 +1,15 @@
 {
- "fait": "2026-12-30T06:47:13.199Z",
+ "fait": "2026-12-30T19:42:25.377Z",
  "articles": [
+  {
+   "source": "gearnews",
+   "titre": "My Highlights of 2026: My Equipment, Music, and Media Picks of the Year",
+   "lien": "https://www.gearnews.com/my-highlights-stefan/",
+   "date": "2026-12-30T17:00:00.000Z",
+   "image": "https://cdn-uploads.gearnews.com/uploads/2025/12/trentemoller-terrified-ft.jpg",
+   "resume": "A look back through some of my key gear releases, acquisitions, and my favourite music picks of the year. Here are my highlights of 2026! In this Article: My Highlights of 2026: Strymon NightSky Plugin My Highlights of…",
+   "integral": true
+  },
   {
    "source": "musicradar",
    "titre": "11 studio engineering secrets every producer should steal for 2027",
@@ -62,24 +71,6 @@
    "date": "2026-12-28T12:54:41.000Z",
    "image": "https://cdn-uploads.gearnews.com/uploads/2024/12/ProVS3.jpg",
    "resume": "Behringer’s Pro VS Mini receives a v3.0 firmware update that brings a collection of useful updates, including FM, new FX and audio over USB! [ UPDATE: December 28th, 2026 ] Almost two years to the day after their last…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Best-Selling Audio Interfaces of 2026",
-   "lien": "https://www.gearnews.com/best-selling-audio-interfaces-studio/",
-   "date": "2026-12-28T07:00:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/01/focusrite-scarlett-4th-gen-ft.jpg",
-   "resume": "We look at the best-selling audio interfaces this year, with options from top brands for budget recording and more professional studio applications. In this Article: Best-Selling Audio Interfaces: Focusrite Scarlett…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Get Your Hands on Kai Tracid’s TB-303 as a Free Plugin",
-   "lien": "https://www.gearnews.com/kai-tracids-tb-303-synth/",
-   "date": "2026-12-28T00:59:06.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2026/12/kai-tracid-tb-303-T.jpg",
-   "resume": "What could be better than a free Roland TB-303 plugin? How about one that models acid trance artist Kai Tracid’s TB-303? Kai Tracid’s TB-303 Looks like Santa’s come twice this year. Once on December 25 and again on the…",
    "integral": true
   },
   {
@@ -170,15 +161,6 @@
    "date": "2026-12-22T11:48:50.000Z",
    "image": "https://musictech.com/wp-content/uploads/2026/12/native-instruments-massive-xl-revew-hero@2000x1500.jpg",
    "resume": "[deals ids=”b6489c5d-ac87-451e-bef9-d99badba5477″] Following a long workout at the synth design gym, Native Instruments ‘ Massive is back in an all-new, XL-sized shirt, hoping to retake its former Super Synth crown from…",
-   "integral": true
-  },
-  {
-   "source": "musicradar",
-   "titre": "Universal Audio is giving away a $99 pitch correction plugin completely free until New Year’s Eve - no strings attached",
-   "lien": "https://www.musicradar.com/music-tech/plugins/universal-audio-free-pitch-correction-plugin-deal",
-   "date": "2026-12-22T01:00:00.000Z",
-   "image": "https://cdn.mos.cms.futurecdn.net/sHWqG77S9tWEek3KeCXfwn-1920-80.jpg",
-   "resume": "If you’re asked what your number one most-wanted VST plugin for Christmas is, it’s not likely that your first answer would be “vocal pitch correction! Vocal pitch correction!” But that’s just because you don’t know it…",
    "integral": true
   },
   {
