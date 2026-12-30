@@ -86,6 +86,33 @@ export interface TexteStudioPage {
     readonly copie: string;
     readonly csv: string;
   };
+  /** La beta et son interrupteur, dans l'admin (ADR-150). */
+  //ms comment : Texts of the beta switch, in the admin
+  readonly beta: {
+    readonly onglet: string;
+    readonly eteinte: string;
+    readonly regle: string;
+    readonly eteindre: string;
+    readonly rallumer: string;
+    readonly confirmer: string;
+    readonly garde: string;
+    readonly dateFausse: string;
+    readonly dernierJour: string;
+    readonly versionMin: string;
+    readonly messageFr: string;
+    readonly messageEn: string;
+    readonly boutonFr: string;
+    readonly boutonEn: string;
+    readonly lien: string;
+    readonly enregistrer: string;
+    readonly version: string;
+    readonly vu: string;
+    readonly retours: string;
+    readonly couper: string;
+    readonly ouverte: (jour: string) => string;
+    readonly finie: (jour: string) => string;
+    readonly compte: (n: number) => string;
+  };
   /** Les bogues et demandes envoyes depuis le logiciel, dans l'admin. */
   //ms comment : Texts of the messages about the app, in the admin
   readonly retours: {
@@ -246,6 +273,33 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     copier: 'Copier les adresses',
     copie: 'Copié',
     csv: 'Télécharger le fichier (CSV)',
+  },
+  beta: {
+    onglet: 'Bêta du Studio',
+    ouverte: (jour) => `La bêta est ouverte jusqu’au ${jour}`,
+    finie: (jour) => `La bêta est finie depuis le ${jour}`,
+    eteinte: 'La bêta est éteinte',
+    regle:
+      'Un changement compte au prochain lancement de l’app, jamais pendant que quelqu’un joue. Une fois finie, ' +
+      'l’app ouvre, enregistre et exporte toujours les projets déjà commencés.',
+    eteindre: 'Éteindre pour tout le monde',
+    rallumer: 'Rallumer',
+    confirmer: 'Éteindre la bêta pour tout le monde\u00a0?',
+    garde: 'C’est enregistré.',
+    dateFausse: 'Choisis une date.',
+    dernierJour: 'Dernier jour de la bêta, à Montréal',
+    versionMin: 'Plus vieille version permise, le dernier nombre (0\u00a0: toutes)',
+    messageFr: 'Message en français',
+    messageEn: 'Message en anglais',
+    boutonFr: 'Mot du bouton en français',
+    boutonEn: 'Mot du bouton en anglais',
+    lien: 'Page ouverte par le bouton',
+    enregistrer: 'Enregistrer',
+    compte: (n) => (n === 0 ? 'Personne n’a encore ouvert la bêta' : n === 1 ? '1 personne a ouvert la bêta' : `${n} personnes ont ouvert la bêta`),
+    version: 'Version',
+    vu: 'Dernière ouverture',
+    retours: 'Messages envoyés',
+    couper: 'Éteindre',
   },
   retours: {
     onglet: 'Bogues du Studio',
@@ -431,6 +485,33 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     copier: 'Copy the addresses',
     copie: 'Copied',
     csv: 'Download the file (CSV)',
+  },
+  beta: {
+    onglet: 'Studio beta',
+    ouverte: (jour) => `The beta is open until ${jour}`,
+    finie: (jour) => `The beta ended on ${jour}`,
+    eteinte: 'The beta is off',
+    regle:
+      'A change counts the next time the app opens, never while someone is playing. Once it is over, the app still ' +
+      'opens, saves and exports the projects already started.',
+    eteindre: 'Turn off for everybody',
+    rallumer: 'Turn back on',
+    confirmer: 'Turn the beta off for everybody?',
+    garde: 'Saved.',
+    dateFausse: 'Pick a date.',
+    dernierJour: 'Last day of the beta, in Montreal',
+    versionMin: 'Oldest version allowed, the last number (0: all of them)',
+    messageFr: 'Message in French',
+    messageEn: 'Message in English',
+    boutonFr: 'Button in French',
+    boutonEn: 'Button in English',
+    lien: 'Page the button opens',
+    enregistrer: 'Save',
+    compte: (n) => (n === 0 ? 'Nobody has opened the beta yet' : n === 1 ? '1 person opened the beta' : `${n} people opened the beta`),
+    version: 'Version',
+    vu: 'Last opened',
+    retours: 'Messages sent',
+    couper: 'Turn off',
   },
   retours: {
     onglet: 'Studio bugs',

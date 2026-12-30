@@ -37,6 +37,10 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (29 déc 2026)
 
+- **Bêta de Sonaa Studio du 2 au 29 janvier 2027 et son interrupteur** (30 déc 2026, demande de Mika, ADR-150) : onglet
+  « Bêta du Studio » de l'admin (`#/admin/beta`) pour éteindre l'app à distance (tout le monde, vieilles versions, une
+  personne), changer la date de fin, le message et le bouton. Sur la branche `claude/project-thread-980yk7`, à mettre en
+  ligne avec la migration `20261230060000_beta_studio.sql` avant le 2 janvier, après le oui de Mika.
 - **« S'inscrire à la bêta » crée le compte SONAA et met sur la liste d'attente, sur `main`** (29 déc 2026, demande de
   Mika, ADR-149) : courriel et mot de passe, ou Google ; un clic pour qui est déjà connecté. « Se connecter » en haut du
   site ne met toujours personne sur la liste. Code : `src/studio/Prevenir.tsx`, `src/lib/prevenir.ts`,
