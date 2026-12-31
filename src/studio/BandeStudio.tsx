@@ -63,10 +63,10 @@ export function BandeStudio({ sorte, sujet, labelSlug }: BandeStudioProps) {
 
   //ms comment : Reopens the sign-up dialog on return from Google OAuth on phones
   useEffect(() => {
-    if (!mobile || chargement || paquets || !reprendreBeta() || !session) return;
+    if (!mobile || chargement || !reprendreBeta() || !session) return;
     setRetour(true);
     setOuverte(true);
-  }, [mobile, chargement, paquets, session]);
+  }, [mobile, chargement, session]);
 
   //ms comment : Counts one impression when at least half of the strip enters the viewport
   useEffect(() => {
