@@ -34,14 +34,14 @@
 .pmo-mots::before {
   color: var(--accent);
   font-family: var(--police-titre);
-  font-size: clamp(3rem, 5vw, 4.4rem);
+  font-size: clamp(3rem, 4.9vw, 4.4rem);
   line-height: 0.9;
   content: counter(geste);
 }
 .pmo-mots h2 {
   margin: 0;
   color: var(--ink-primary);
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.6rem, 2.45vw, 2.2rem);
   line-height: 1.05;
   text-wrap: balance;
 }
