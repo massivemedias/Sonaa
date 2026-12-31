@@ -17,7 +17,8 @@ import { joursAvantLaSortie } from '../lib/studio.ts';
 import { MOT_DE_PASSE_MIN, connexionGoogle } from '../lib/auth.ts';
 import { googlePossible, memoriserBeta } from '../lib/beta-studio.ts';
 import { ancreCourante } from '../lib/chemins.ts';
-import type { Reponse } from '../lib/prevenir.ts';
+import type { Lien, Reponse } from '../lib/prevenir.ts';
+import { useSortieStudio } from '../lib/sortie-studio.ts';
 import { useSession } from '../lib/useSession.ts';
 import { ADRESSE, Fenetre } from './Fenetre.tsx';
 
@@ -53,6 +54,7 @@ type Etat = 'saisie' | 'envoi' | 'fait' | 'adresse' | 'echec';
 export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFermer: () => void; readonly retour?: boolean }) {
   const mots = t.studioPage.fenetre;
   const { session } = useSession();
+  const sorti = useSortieStudio() !== null;
   //ms comment : Email typed
   const [adresse, setAdresse] = useState('');
   //ms comment : Password typed
@@ -80,12 +82,20 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
     setMerci(mot);
     setEtat('fait');
   };
+  /* LE LIEN PART TOUT DE SUITE quand la beta est ouverte (ADR-160). Une panne
+     ici ne defait pas l'inscription : la page du Studio a les memes paquets. */
+  //ms comment : Asks for the links, then says what happened; avant = sentence to show while the beta is not open
+  const finirAvecLeLien = async (courriel: string, avant: string): Promise<void> => {
+    const lien: Lien = await import('../lib/prevenir.ts').then((m) => m.envoyerLeLien(courriel)).catch(() => 'rate' as const);
+    if (lien === 'parti') return finir(mots.lienParti(courriel));
+    finir(lien === 'rate' && sorti ? mots.lienRate : avant);
+  };
   //ms comment : Signs up someone who already has an open account
   const inscrireLeCompte = async (courriel: string): Promise<void> => {
     setFaute(null);
     setEtat('envoi');
     const reponse: Reponse = await import('../lib/prevenir.ts').then((m) => m.inscrireAuStudio(courriel, langue)).catch(() => 'echec' as const);
-    if (reponse === 'fait') finir(mots.merciTexte(courriel));
+    if (reponse === 'fait') await finirAvecLeLien(courriel, mots.merciTexte(courriel));
     else rater(reponse === 'adresse' ? mots.erreurAdresse : mots.erreurReseau);
   };
   /* LE RETOUR DE GOOGLE : l'accord a ete donne avant de partir, sous la meme
@@ -108,7 +118,7 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
     setFaute(null);
     setEtat('envoi');
     const r = await import('../lib/prevenir.ts').then((m) => m.inscrireALaBeta(propre, motDePasse, langue)).catch(() => ({ etat: 'echec' }) as const);
-    if (r.etat === 'fait') return finir(r.compte === 'deja' ? mots.merciDeja(propre) : mots.merciTexte(propre));
+    if (r.etat === 'fait') return finirAvecLeLien(propre, r.compte === 'deja' ? mots.merciDeja(propre) : mots.merciTexte(propre));
     parFormulaire.current = false;
     rater(r.etat === 'adresse' ? mots.erreurAdresse : (('message' in r && r.message) || mots.erreurReseau));
   };
@@ -142,7 +152,7 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
   if (connecte) {
     return (
       <FenetreBeta titre={mots.titre} onFermer={onFermer}>
-        <p>{mots.dejaConnecte(connecte)}</p>
+        <p>{sorti ? mots.dejaConnecteOuvert(connecte) : mots.dejaConnecte(connecte)}</p>
         <button type="button" className="prv-envoyer" disabled={occupe} aria-describedby={`${champ}-accord`} onClick={() => void inscrireLeCompte(connecte)}>
           {occupe ? mots.envoi : mots.bouton}
         </button>
@@ -152,7 +162,7 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
   }
   return (
     <FenetreBeta titre={mots.titre} onFermer={onFermer}>
-      <p>{mots.texte}</p>
+      <p>{sorti ? mots.texteOuvert : mots.texte}</p>
       <form onSubmit={(e) => void envoyer(e)} noValidate>
         <label htmlFor={champ}>{mots.adresse}</label>
         <div className="prv-ligne">

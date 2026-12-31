@@ -37,7 +37,7 @@
  * dans le Worker.
  */
 
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
@@ -70,6 +70,7 @@ import { AjouterSoiree } from './AjouterSoiree.tsx';
 import { PartageSoiree } from './PartageSoiree.tsx';
 import { MettreEnAvant } from './MettreEnAvant.tsx';
 import { BoutonBillets } from './BoutonBillets.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { confirmerMise, enAvantDabord, misesEnAvant, sessionDeLAdresse } from '../lib/mise-en-avant.ts';
 import { useSession } from '../lib/useSession.ts';
 import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
@@ -522,6 +523,9 @@ function troisEnTete(liste: readonly Soiree[], vedettes: ReadonlySet<string>): S
     )
     .slice(0, 3);
 }
+
+//ms comment : How many events of the first day come before the Sonaa Studio strip
+const AVANT_LA_BANDE = 8;
 
 //ms comment : The calendar page
 export function CalendrierPage() {
@@ -1286,6 +1290,11 @@ export function CalendrierPage() {
     );
   };
 
+  //ms comment : True while the events of the page are on their way
+  const listeEnRoute = avecPassees ? chargementPassees : chargement;
+  //ms comment : True when the Sonaa Studio strip stands inside the list, and not at the foot of the page
+  const bandeDansLaListe = ville != null && zoneRa != null && !panne && !enCarte && !enRecherche && parJour.length > 0;
+
   return (
     <>
       <EnTeteSite />
@@ -1649,7 +1658,7 @@ export function CalendrierPage() {
                     {t.reessayer}
                   </button>
                 </p>
-              ) : (avecPassees ? chargementPassees : chargement) ? (
+              ) : listeEnRoute ? (
                 <p className="cal-attente">{t.lectureAgenda}</p>
               ) : parJour.length === 0 ? (
                 <p className="cal-note">
@@ -1726,14 +1735,29 @@ export function CalendrierPage() {
                   ) : enRecherche ? (
                     horaire(filtrees ?? [])
                   ) : (
-                    parJour.map(([date, liste]) => (
-                    <section key={date} className="cal-jour">
+                    parJour.map(([date, liste], rangDuJour) => {
+                    const rangee = enAvantDabord(liste, vedettes);
+                    /* AU MILIEU DE LA LISTE (ADR-160) : au bout de la page, presque
+                       personne ne voyait la bande. Un premier jour bien rempli est
+                       coupe apres huit soirees, sinon elle le suit. */
+                    const coupe = rangDuJour === 0 && rangee.length > AVANT_LA_BANDE ? AVANT_LA_BANDE : rangee.length;
+                    return (
+                    <Fragment key={date}>
+                    <section className="cal-jour">
                       <h3>{jour(date, fuseau)}</h3>
                       <ul className="cal-liste">
-                        {enAvantDabord(liste, vedettes).map((s, rang) => carteDeSoiree(s, rang))}
+                        {rangee.slice(0, coupe).map((s, rang) => carteDeSoiree(s, rang))}
                       </ul>
+                      {rangDuJour === 0 && <BandeStudio sorte="calendrier" />}
+                      {coupe < rangee.length && (
+                        <ul className="cal-liste cal-liste-suite">
+                          {rangee.slice(coupe).map((s, rang) => carteDeSoiree(s, rang))}
+                        </ul>
+                      )}
                     </section>
-                    ))
+                    </Fragment>
+                    );
+                    })
                   )}
                 </>
               )}
@@ -1741,6 +1765,7 @@ export function CalendrierPage() {
           )}
         </div>
         {slugVille && <Encart emplacement="calendrier" contexte={{ ville: slugVille }} />}
+        {!bandeDansLaListe && !listeEnRoute && <BandeStudio sorte="calendrier" />}
         {/* LE PIED DE PAGE EST DANS LA COLONNE, PAS DEHORS.
             Il vivait apres </main>, donc a la largeur de la fenetre : ses
             quatre colonnes commencaient au bord gauche de l'ecran pendant que

@@ -117,3 +117,34 @@ export function mesurerEcoute(setId: string, secondes: number): void {
 export function mesurerEncart(encart: string, emplacement: string, action: 'affichage' | 'clic'): void {
   envoyer([{ type: 'encart', encart, emplacement, action }]);
 }
+
+//ms comment : Content page kinds displaying the Sonaa Studio inline strip (ADR-159)
+export type SortePageStudio = 'calendrier' | 'ville' | 'club' | 'festival' | 'style' | 'label' | 'machine' | 'news';
+
+//ms comment : Allowed placement slots matching worker/src/index.ts and Supabase mesure_encarts
+const EMPLACEMENT_STUDIO: Readonly<Record<SortePageStudio, 'accueil' | 'cours' | 'marque' | 'calendrier'>> = {
+  calendrier: 'calendrier',
+  ville: 'calendrier',
+  club: 'calendrier',
+  festival: 'calendrier',
+  style: 'cours',
+  label: 'accueil',
+  machine: 'marque',
+  news: 'marque',
+};
+
+//ms comment : Maps a Sonaa Studio strip kind to a valid mesure_encarts identifier and slot
+export function cibleMesureStudio(sorte: SortePageStudio): {
+  //ms comment : Stable identifier for the strip in stats_encarts
+  readonly encart: string;
+  //ms comment : Existing DB placement slot
+  readonly emplacement: 'accueil' | 'cours' | 'marque' | 'calendrier';
+} {
+  return { encart: `studio-${sorte}`, emplacement: EMPLACEMENT_STUDIO[sorte] };
+}
+
+//ms comment : Records an impression or click on the Sonaa Studio inline strip without cookies
+export function mesurerBandeStudio(sorte: SortePageStudio, action: 'affichage' | 'clic'): void {
+  const { encart, emplacement } = cibleMesureStudio(sorte);
+  mesurerEncart(encart, emplacement, action);
+}

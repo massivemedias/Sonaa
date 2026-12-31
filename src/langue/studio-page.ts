@@ -64,6 +64,15 @@ export interface TexteStudioPage {
     readonly merciDeja: (adresse: string) => string;
     /** Pour qui est deja connecte : un clic suffit. */
     readonly dejaConnecte: (adresse: string) => string;
+    /** Une fois la beta ouverte (ADR-160). */
+    //ms comment : Text above the form once the beta is open
+    readonly texteOuvert: string;
+    //ms comment : Text for someone signed in, once the beta is open
+    readonly dejaConnecteOuvert: (adresse: string) => string;
+    //ms comment : Said when the links left by email
+    readonly lienParti: (adresse: string) => string;
+    //ms comment : Said when the email could not leave
+    readonly lienRate: string;
     readonly erreurAdresse: string;
     readonly erreurReseau: string;
     readonly fermer: string;
@@ -287,6 +296,11 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     merciDeja: (adresse) =>
       `Tu as déjà un compte SONAA, c’est lui qui ouvrira le logiciel. Le jour de la sortie, un courriel part vers ${adresse}.`,
     dejaConnecte: (adresse) => `Ton compte SONAA est déjà prêt. Un clic, et le lien de la bêta gratuite part vers ${adresse} le 2 janvier.`,
+    texteOuvert: 'Elle est ouverte et gratuite, sur Mac et Windows. Le lien arrive dans ta boîte, et ton compte SONAA ouvre l’app.',
+    dejaConnecteOuvert: (adresse) => `Ton compte SONAA est déjà prêt. Un clic, et le lien de la bêta gratuite part vers ${adresse}.`,
+    lienParti: (adresse) =>
+      `Le lien est parti vers ${adresse}. Ouvre-le sur ton ordinateur. S’il n’arrive pas, regarde dans tes indésirables, ou va sur sonaa.ca/studio depuis ton ordinateur.`,
+    lienRate: 'Tu es sur la liste, mais le courriel n’est pas parti. Va sur sonaa.ca/studio depuis ton ordinateur, le lien y est.',
     erreurAdresse: 'Cette adresse ne semble pas complète.',
     erreurReseau: 'Ça n’a pas marché. Réessaie dans un instant, ou écris à bonjour@sonaa.ca.',
     fermer: 'Fermer',
@@ -538,6 +552,11 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     merciDeja: (adresse) =>
       `You already have a SONAA account, and it will open the app. On release day, an email goes out to ${adresse}.`,
     dejaConnecte: (adresse) => `Your SONAA account is ready. One click, and the free beta link goes out to ${adresse} on January 2.`,
+    texteOuvert: 'It is open and free, on Mac and Windows. The link lands in your inbox, and your SONAA account opens the app.',
+    dejaConnecteOuvert: (adresse) => `Your SONAA account is ready. One click, and the free beta link goes out to ${adresse}.`,
+    lienParti: (adresse) =>
+      `The link is on its way to ${adresse}. Open it on your computer. If it doesn’t show up, check your spam folder, or go to sonaa.ca/studio on your computer.`,
+    lienRate: 'You’re on the list, but the email didn’t leave. Go to sonaa.ca/studio on your computer, the link is there.',
     erreurAdresse: 'This address looks incomplete.',
     erreurReseau: 'That didn’t work. Try again in a moment, or write to bonjour@sonaa.ca.',
     fermer: 'Close',
