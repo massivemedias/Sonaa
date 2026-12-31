@@ -32,6 +32,13 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { TAILLE_CARTE, fabriquerCarte } from './lib/image-de-partage.ts';
+import {
+  calculerLastmodEtDiff,
+  construireIndexNow,
+  construireSitemaps,
+  empreinteContenu,
+  type TableEmpreintes,
+} from './lib/sitemaps.ts';
 import { fileURLToPath } from 'node:url';
 import { FAMILIES, STRUCTURES, type Genre } from '../src/atlas/structures.ts';
 import { ORIGINE, PREFIXE_ANGLAIS, ancreSuperflue, cheminsDesStyles, slug } from '../src/lib/chemins.ts';
@@ -196,6 +203,8 @@ interface Page {
 
 //ms comment : Every page already written
 const pages: Page[] = [];
+//ms comment : Content fingerprint recorded for each written path
+const hashParChemin = new Map<string, string>();
 
 //ms comment : Writes one page on the disk, with its title, its picture and its text
 function ecrire(p: Page): void {
@@ -269,6 +278,7 @@ function ecrire(p: Page): void {
   const dossier = join(DIST, p.chemin);
   mkdirSync(dossier, { recursive: true });
   writeFileSync(join(dossier, 'index.html'), html, 'utf8');
+  hashParChemin.set(p.chemin, empreinteContenu(p.titre, p.description, p.corps));
   pages.push(p);
 }
 
@@ -769,6 +779,17 @@ for (let depart = 0; depart < 10000; depart += 1000) {
 //ms comment : The same events, marked as ours
 const soireesManuelles = soireesManuellesBrutes.map((s): Soiree => ({ ...s, manuelle: true }));
 
+//ms comment : Past manual events from the last 90 days kept alive with noindex and canonical to their city
+const ilYa90Jours = new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
+const soireesPasseesManuelles: Soiree[] = [];
+for (let depart = 0; depart < 2000; depart += 1000) {
+  const tranche = await lire<Soiree>(
+    `soirees_manuelles?select=id,titre,debut,fin,lieu,adresse,lien,affiche,artistes,genres,organisateur,description,ville_id,prix,created_at&publiee=eq.true&debut=gte.${ilYa90Jours}&debut=lt.${new Date().toISOString()}&order=debut.desc,id.asc&limit=1000&offset=${depart}`
+  );
+  soireesPasseesManuelles.push(...tranche.map((s): Soiree => ({ ...s, manuelle: true })));
+  if (tranche.length < 1000) break;
+}
+
 /* LES SOIREES DE RESIDENT ADVISOR, VILLE PAR VILLE. Sans elles, seules les
    villes qui ont une ligne dans soirees_manuelles recevaient une page
    /soirees/<ville>/, et dix-neuf villes actives sur vingt-trois restaient
@@ -1070,6 +1091,26 @@ if (soirees.length > 0) {
       });
     }
   }
+}
+
+//ms comment : Ended manual events redirect softly to their city calendar via canonical + noindex
+for (const s of soireesPasseesManuelles) {
+  const v = villesConnues.find((x) => x.id === s.ville_id);
+  if (!v) continue;
+  const cheminVille = `/soirees/${v.slug}/`;
+  const quand = quandLisible(s.debut, v.timezone);
+  ecrire({
+    chemin: `${cheminVille}${s.id}/`,
+    hash: `#/calendrier?city=${v.slug}`,
+    canonique: cheminVille,
+    noindex: true,
+    titre: `${s.titre} (terminée) · ${v.name} · SONAA`,
+    description: couper(`Cette soirée (${quand}) est terminée. Découvre les prochaines soirées électroniques à ${v.name}.`, 158),
+    corps:
+      `${entete([{ nom: 'Soirées', href: cheminVille }, { nom: v.name, href: cheminVille }, { nom: s.titre, href: `${cheminVille}${s.id}/` }])}<h1>${h(s.titre)}</h1>` +
+      `<p>Cette soirée est terminée (${h(quand)}). <a href="${cheminVille}">Découvre les prochaines soirées à ${h(v.name)}</a>.</p>`,
+    jsonld: [filAriane([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }])],
+  });
 }
 
 //ms comment : Mixes and tracks put online by the members
@@ -2624,6 +2665,7 @@ const festivalLd = (f: (typeof festivalsPre)[number], langue: 'fr' | 'en'): unkn
 for (const f of festivalsPre) {
   const pays = paysNomMap.get(f.paysCode);
   const e = editionAVenirPre(f);
+  const ePassee = f.prochaineEdition && f.prochaineEdition.fin < aujourdhui ? f.prochaineEdition : null;
   const voisins = festivalsPre.filter((x) => x.paysCode === f.paysCode && x.id !== f.id).sort((a, b) => b.capacite - a.capacite).slice(0, 12);
   const clubsVille = f.villeSlug ? clubsPre.filter((c) => c.villeSlug === f.villeSlug).sort((a, b) => b.capacite - a.capacite).slice(0, 8) : [];
   const villeClub = f.villeSlug ? VILLES_CLUBS.find((v) => v.slug === f.villeSlug) : undefined;
@@ -2674,7 +2716,11 @@ for (const f of festivalsPre) {
         ? fr
           ? `<h2>Prochaine édition</h2><p>${h(f.nom)} ${e.debut.slice(0, 4)} a lieu ${h(quandTxt ?? '')} à ${h(f.ville.fr)}. <a href="${h(e.source)}" rel="noopener">Source de l’annonce</a>.</p>`
           : `<h2>Next edition</h2><p>${h(f.nom)} ${e.debut.slice(0, 4)} takes place ${h(quandTxt ?? '')} in ${h(f.ville.en)}. <a href="${h(e.source)}" rel="noopener">Announcement source</a>.</p>`
-        : '') +
+        : ePassee
+          ? fr
+            ? `<h2>Édition terminée</h2><p>L’édition ${h(ePassee.debut.slice(0, 4))} de ${h(f.nom)} est terminée. Prochaine édition à venir. ${villeClub?.aCalendrier ? `<a href="${L(`/soirees/${villeClub.slug}/`)}">Prochaines soirées à ${h(villeClub.nom.fr)}</a> · ` : ''}${villeClub ? `<a href="${L(`/clubs/${villeClub.slug}/`)}">Clubs à ${h(villeClub.nom.fr)}</a> · ` : ''}<a href="${L('/festivals/')}">Tous les festivals</a>.</p>`
+            : `<h2>Past edition</h2><p>The ${h(ePassee.debut.slice(0, 4))} edition of ${h(f.nom)} has ended. Next edition coming soon. ${villeClub?.aCalendrier ? `<a href="${L(`/soirees/${villeClub.slug}/`)}">Upcoming nights in ${h(villeClub.nom.en)}</a> · ` : ''}${villeClub ? `<a href="${L(`/clubs/${villeClub.slug}/`)}">Clubs in ${h(villeClub.nom.en)}</a> · ` : ''}<a href="${L('/festivals/')}">All festivals</a>.</p>`
+          : '') +
       (f.styles.length ? `<h2>${fr ? 'Les styles' : 'Styles'}</h2><p>${stylesEnLiens(f.styles, langue)}</p>` : '') +
       (f.site ? `<p><a href="${h(f.site)}" rel="noopener">${fr ? 'Le site officiel' : 'Official website'}</a></p>` : '') +
       (clubsVille.length && villeClub
@@ -2810,31 +2856,96 @@ for (const v of VILLES_CLUBS) {
   }
 }
 
+//ms comment : Keeps inactive clubs and festivals from becoming dead 404s via noindex + canonical to parent index
+for (const l of LIEUX_ET_FESTIVALS.filter((x) => x.inactif)) {
+  const cibleFr = l.type === 'festival' ? '/festivals/' : l.villeSlug ? `/clubs/${l.villeSlug}/` : '/clubs/';
+  const baseChemin = l.type === 'festival' ? cheminFestival(l) : l.villeSlug ? cheminLieu(l) : null;
+  if (!baseChemin) continue;
+  for (const langue of ['fr', 'en'] as const) {
+    const fr = langue === 'fr';
+    const L = (x: string): string => (fr ? x : cheminEn(x));
+    const chemin = L(baseChemin);
+    const cible = L(cibleFr);
+    ecrire({
+      chemin,
+      ...(fr ? {} : { langue: 'en' as const }),
+      canonique: cible,
+      noindex: true,
+      hash: l.type === 'festival' ? '#/clubs?type=festival' : l.villeSlug ? `#/clubs?city=${l.villeSlug}` : '#/clubs',
+      titre: fr ? `${l.nom} (fermé) · SONAA` : `${l.nom} (closed) · SONAA`,
+      description: fr
+        ? `${l.nom} n’est plus actif. Retrouve les lieux et festivals actifs sur SONAA.`
+        : `${l.nom} is no longer active. Browse active venues and festivals on SONAA.`,
+      corps: fr
+        ? `<p>${h(l.nom)} n’est plus actif. <a href="${cible}">${l.type === 'festival' ? 'Voir tous les festivals actifs' : 'Voir les clubs de la ville'}</a>.</p>`
+        : `<p>${h(l.nom)} is no longer active. <a href="${cible}">${l.type === 'festival' ? 'Browse active festivals' : 'Browse clubs in the city'}</a>.</p>`,
+      jsonld: [],
+    });
+  }
+}
+
 /* ═══ LE PLAN DU SITE ET LES ROBOTS ═══ */
 
-//ms comment : Every address of the site map
+//ms comment : Loads the previously published fingerprint table so lastmod reflects real content changes
+let empreintesPrecedentes: TableEmpreintes = {};
+const cheminEmpreintesLocal = join(DIST, 'sitemap-empreintes.json');
+try {
+  const r = await fetch(`${ORIGINE}/sitemap-empreintes.json?nocache=1`, { signal: AbortSignal.timeout(5000) });
+  if (r.ok) {
+    empreintesPrecedentes = (await r.json()) as TableEmpreintes;
+  }
+} catch {
+  /* fall back to local dist file below */
+}
+if (Object.keys(empreintesPrecedentes).length === 0 && existsSync(cheminEmpreintesLocal)) {
+  try {
+    empreintesPrecedentes = JSON.parse(readFileSync(cheminEmpreintesLocal, 'utf8')) as TableEmpreintes;
+  } catch {
+    empreintesPrecedentes = {};
+  }
+}
+
+//ms comment : Every canonical indexable address with its content fingerprint
 const urls = ['/', ...pages.filter((p) => !p.noindex && !p.canonique).map((p) => p.chemin)].filter(
   (x, i, a) => a.indexOf(x) === i
 );
+const hashRacine = empreinteContenu(
+  'SONAA',
+  String(soirees.length),
+  soirees.slice(0, 30).map((s) => s.id).join(',') + gabarit.slice(0, 200)
+);
+const entreesBrutes = urls.map((u) => {
+  const page = pages.find((p) => p.chemin === u);
+  return {
+    chemin: u,
+    hashContenu: u === '/' ? hashRacine : (hashParChemin.get(u) ?? empreinteContenu(page?.titre ?? '', page?.description ?? '', page?.corps ?? '')),
+    langue: page?.langue,
+    alterne: page?.alterne,
+  };
+});
+const { entreesAvecDate, empreintes, urlsChangees, bootstrap } = calculerLastmodEtDiff(
+  entreesBrutes,
+  empreintesPrecedentes,
+  aujourdhui
+);
+const { indexXml, enfants } = construireSitemaps(entreesAvecDate, ORIGINE);
+writeFileSync(join(DIST, 'sitemap.xml'), indexXml, 'utf8');
+for (const enf of enfants) writeFileSync(join(DIST, enf.fichier), enf.xml, 'utf8');
+writeFileSync(join(DIST, 'sitemap-empreintes.json'), JSON.stringify(empreintes), 'utf8');
+
+/* LA LISTE INCREMENTALE POUR INDEXNOW : le deploiement ne poste que les
+   adresses vraiment nouvelles ou modifiees (et rien lors du tout premier
+   amorcage, pour ne pas envoyer 10 000 URL d'un coup). Google lit les
+   sitemaps. */
 writeFileSync(
-  join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls
-    .map((u) => {
-      const page = pages.find((p) => p.chemin === u);
-      const alt = u === '/'
-        ? `<xhtml:link rel="alternate" hreflang="en" href="${h(ORIGINE + '/en/')}"/><xhtml:link rel="alternate" hreflang="fr" href="${h(ORIGINE + '/')}"/><xhtml:link rel="alternate" hreflang="x-default" href="${h(ORIGINE + '/')}"/>`
-        : page?.alterne
-          ? `<xhtml:link rel="alternate" hreflang="${page.langue === 'en' ? 'fr' : 'en'}" href="${h(ORIGINE + page.alterne)}"/><xhtml:link rel="alternate" hreflang="${page.langue === 'en' ? 'en' : 'fr'}" href="${h(ORIGINE + u)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${h(ORIGINE + (page.langue === 'en' ? page.alterne : u))}"/>`
-          : '';
-      return `  <url><loc>${h(ORIGINE + u)}</loc><lastmod>${aujourdhui}</lastmod>${alt}</url>`;
-    })
-    .join('\n')}\n</urlset>\n`,
+  join(DIST, 'indexnow.json'),
+  JSON.stringify(construireIndexNow(urlsChangees, ORIGINE, '64a555bdafa38ed40c635a4617d2200c')),
   'utf8'
 );
-/* LA LISTE POUR INDEXNOW : le deploiement la poste a Bing, Yandex, Naver et
-   Seznam, qui partagent le protocole, a chaque publication. Google ne le suit
-   pas ; lui lit le plan du site. */
-writeFileSync(join(DIST, 'indexnow.json'), JSON.stringify({ host: 'sonaa.ca', key: '64a555bdafa38ed40c635a4617d2200c', keyLocation: `${ORIGINE}/64a555bdafa38ed40c635a4617d2200c.txt`, urlList: urls.slice(0, 10000).map((u) => ORIGINE + u) }), 'utf8');
+const resumeSitemaps = enfants.map((e) => `${e.categorie}=${e.compte}`).join(', ');
+console.log(
+  `Sitemaps : index sitemap.xml + ${enfants.length} enfants (${resumeSitemaps}) | IndexNow : ${bootstrap ? '0 (amorcage)' : urlsChangees.length} adresse(s) modifiee(s).`
+);
 
 /* LA TABLE DES MATIERES POUR LES ASSISTANTS IA (/llms.txt).
    ChatGPT (OAI-SearchBot, ChatGPT-User), Claude et Perplexity lisent ce

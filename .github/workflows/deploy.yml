@@ -337,8 +337,13 @@ jobs:
           for essai in 1 2 3; do
             sleep 60
             curl -sL 'https://sonaa.ca/indexnow.json?nocache=1' -o /tmp/indexnow.json
+            nb=$(node -e "try{const j=JSON.parse(require('fs').readFileSync('/tmp/indexnow.json','utf8'));console.log(Array.isArray(j.urlList)?j.urlList.length:0)}catch{console.log(0)}")
+            if [ "$nb" = "0" ]; then
+              echo "IndexNow : aucune adresse nouvelle ou modifiee, rien a envoyer."
+              break
+            fi
             code=$(curl -s -o /tmp/indexnow.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
               -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/indexnow.json)
-            echo "IndexNow, essai $essai : $code $(cat /tmp/indexnow.txt)"
+            echo "IndexNow ($nb adresses), essai $essai : $code $(cat /tmp/indexnow.txt)"
             case "$code" in 200|202) break;; esac
           done
