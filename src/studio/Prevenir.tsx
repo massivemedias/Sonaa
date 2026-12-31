@@ -7,15 +7,11 @@
  * s'inscrire a la beta ca doit etre comme s'inscrire sur le site ». Elle cree
  * donc le compte ET met l'adresse sur la liste, d'un seul geste.
  *
- * UN VRAI <dialog> : le navigateur garde lui-meme le clavier dedans, ferme sur
- * Echap et rend le foyer au bouton. Un clic a cote ferme aussi.
- *
  * ELLE SERT DEUX FOIS : s'inscrire, et s'en aller (#/studio/stop/<jeton>, le
  * lien de chaque envoi). S'en aller demande un clic : des messageries ouvrent
  * les liens toutes seules pour les verifier. */
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { langue, t } from '../langue/langue.ts';
 import { joursAvantLaSortie } from '../lib/studio.ts';
 import { MOT_DE_PASSE_MIN, connexionGoogle } from '../lib/auth.ts';
@@ -23,60 +19,30 @@ import { googlePossible, memoriserBeta } from '../lib/beta-studio.ts';
 import { ancreCourante } from '../lib/chemins.ts';
 import type { Reponse } from '../lib/prevenir.ts';
 import { useSession } from '../lib/useSession.ts';
-import { Motif } from './Motifs.tsx';
-import './affiches.css';
-import './prevenir.css';
+import { ADRESSE, Fenetre } from './Fenetre.tsx';
 
-//ms comment : Shape of an email
-const ADRESSE = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/;
-
-//ms comment : A small window over the page
-function Fenetre({ titre, onFermer, children }: { readonly titre: string; readonly onFermer: () => void; readonly children: ReactNode }) {
-  //ms comment : The element of the window
-  const boite = useRef<HTMLDialogElement>(null);
-  const mots = t.studioPage.fenetre;
+//ms comment : The window, with the days left before the release on its poster
+function FenetreBeta({ titre, onFermer, children }: { readonly titre: string; readonly onFermer: () => void; readonly children: ReactNode }) {
   const jours = joursAvantLaSortie(new Date());
-  //ms comment : Opens the window and holds the page still
-  useEffect(() => {
-    boite.current?.showModal();
-    const avant = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = avant;
-    };
-  }, []);
-  /* le fond du dialogue lui appartient : un clic sur lui est un clic a cote */
-  //ms comment : A click outside closes the window
-  const aCote = (e: MouseEvent): void => {
-    if (e.target === boite.current) boite.current?.close();
-  };
-  return createPortal(
-    <dialog ref={boite} className="affiches prv" aria-label={titre} onClose={onFermer} onMouseDown={aCote}>
-      <div className="prv-feuille">
-        <div className="aff prv-affiche" data-fond="nuit" data-vue="true" style={{ '--lettres': 5 } as CSSProperties}>
-          <Motif nom="limbo" haut />
-          {jours > 0 ? (
-            <p>
-              <strong>{jours}</strong> <span>{mots.jours(jours)}</span>
-            </p>
-          ) : (
-            <p>
-              <span>Sonaa Studio</span>
-            </p>
-          )}
-        </div>
-        <div className="prv-mots">
-          <h2>{titre}</h2>
-          {children}
-        </div>
-        <button type="button" className="prv-fermer" onClick={() => boite.current?.close()} aria-label={mots.fermer}>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M3 3 17 17M17 3 3 17" />
-          </svg>
-        </button>
-      </div>
-    </dialog>,
-    document.body
+  return (
+    <Fenetre
+      titre={titre}
+      motif="limbo"
+      onFermer={onFermer}
+      affiche={
+        jours > 0 ? (
+          <p>
+            <strong>{jours}</strong> <span>{t.studioPage.fenetre.jours(jours)}</span>
+          </p>
+        ) : (
+          <p>
+            <span>Sonaa Studio</span>
+          </p>
+        )
+      }
+    >
+      {children}
+    </Fenetre>
   );
 }
 
@@ -156,9 +122,9 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
 
   if (etat === 'fait') {
     return (
-      <Fenetre titre={mots.merciTitre} onFermer={onFermer}>
+      <FenetreBeta titre={mots.merciTitre} onFermer={onFermer}>
         <p role="status">{merci}</p>
-      </Fenetre>
+      </FenetreBeta>
     );
   }
   const occupe = etat === 'envoi';
@@ -175,17 +141,17 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
   );
   if (connecte) {
     return (
-      <Fenetre titre={mots.titre} onFermer={onFermer}>
+      <FenetreBeta titre={mots.titre} onFermer={onFermer}>
         <p>{mots.dejaConnecte(connecte)}</p>
         <button type="button" className="prv-envoyer" disabled={occupe} aria-describedby={`${champ}-accord`} onClick={() => void inscrireLeCompte(connecte)}>
           {occupe ? mots.envoi : mots.bouton}
         </button>
         {bas}
-      </Fenetre>
+      </FenetreBeta>
     );
   }
   return (
-    <Fenetre titre={mots.titre} onFermer={onFermer}>
+    <FenetreBeta titre={mots.titre} onFermer={onFermer}>
       <p>{mots.texte}</p>
       <form onSubmit={(e) => void envoyer(e)} noValidate>
         <label htmlFor={champ}>{mots.adresse}</label>
@@ -236,7 +202,7 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
         </div>
         {bas}
       </form>
-    </Fenetre>
+    </FenetreBeta>
   );
 }
 
@@ -255,13 +221,13 @@ export function FenetreStop({ jeton, onFermer }: { readonly jeton: string; reado
       .then(setEtat);
   };
   return (
-    <Fenetre titre={etat === 'fait' ? mots.stopFait : mots.stopTitre} onFermer={onFermer}>
+    <FenetreBeta titre={etat === 'fait' ? mots.stopFait : mots.stopTitre} onFermer={onFermer}>
       <p role="status">{etat === 'fait' ? mots.stopFaitTexte : etat === 'echec' ? mots.erreurReseau : mots.stopTexte}</p>
       {etat !== 'fait' && (
         <button type="button" className="prv-envoyer" disabled={etat === 'envoi'} onClick={partir}>
           {etat === 'envoi' ? mots.envoi : mots.stopBouton}
         </button>
       )}
-    </Fenetre>
+    </FenetreBeta>
   );
 }

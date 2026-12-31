@@ -1,0 +1,1196 @@
+/* LE RTFM (ADR-155). Des bandes du ruban collees, des filets, jamais une carte.
+ * Les sept encres viennent de `data-bande`, partagees par les sons, les marches
+ * du tutoriel et les familles de l'accueil. */
+
+/*ms comment : Manual: a band of the ribbon, its colour and the colour of its words */
+.rtfm [data-bande] {
+  --bande: var(--ruban-1);
+  --sur-bande: #211710;
+}
+.rtfm [data-bande='2'] {
+  --bande: var(--ruban-2);
+}
+.rtfm [data-bande='3'] {
+  --bande: var(--ruban-3);
+}
+.rtfm [data-bande='4'] {
+  --bande: var(--ruban-4);
+}
+.rtfm [data-bande='5'] {
+  --bande: var(--ruban-5);
+}
+.rtfm [data-bande='6'] {
+  --bande: var(--ruban-6);
+}
+.rtfm [data-bande='7'] {
+  --bande: var(--ruban-7);
+  --sur-bande: #f1faee;
+}
+.rtfm button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.rtfm :is(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ruban-4);
+  outline-offset: 2px;
+}
+
+/* ═══ L'EN-TETE ═══ */
+:root[data-theme] body .rtfm .rtfm-tete > .rtfm-slogan {
+  color: var(--encre-affiche);
+  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
+  font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/*ms comment : Manual: buttons under the big title */
+.rtfm-gestes-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-12) var(--espace-16);
+  margin-top: var(--espace-24);
+  color: var(--douce-affiche);
+  font-size: 0.95rem;
+}
+/*ms comment : Manual: triangle or square of a play button */
+.rtfm-signe {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+}
+/*ms comment : Manual: big play button */
+.rtfm-grand-son {
+  gap: 0.7rem;
+}
+/*ms comment : Manual: quiet button, only a word */
+.rtfm-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.3em;
+}
+.rtfm-lien:hover {
+  color: var(--accent);
+}
+/*ms comment : Manual: small words */
+.rtfm-petit {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+/* ═══ LE GUIDE ═══ */
+/*ms comment : Manual: chapters on the left, text on the right */
+.rtfm-guide {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: var(--espace-48);
+  min-height: 100vh;
+  align-items: start;
+}
+/*ms comment : Manual: list of the chapters */
+.rtfm-sommaire {
+  position: sticky;
+  top: calc(var(--entete-h) + var(--bst-h) + var(--espace-24));
+}
+.rtfm-sommaire ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-sommaire a {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+.rtfm-sommaire a:hover {
+  color: var(--ink-primary);
+}
+.rtfm-sommaire a[aria-current] {
+  color: var(--accent);
+  font-weight: 700;
+}
+/*ms comment : Manual: one chapter */
+.rtfm-chapitre {
+  padding-bottom: clamp(56px, 9vh, 96px);
+  scroll-margin-top: calc(var(--entete-h) + var(--bst-h) + var(--espace-24));
+}
+.rtfm .rtfm-chapitre > * + * {
+  margin-top: var(--espace-32);
+}
+.rtfm-chapitre > h2 {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.rtfm-chapitre h3 {
+  margin: 0 0 var(--espace-12);
+  color: var(--ink-primary);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+/*ms comment : Manual: running text */
+.rtfm-texte {
+  max-width: 42rem;
+}
+.rtfm-texte p {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 1.16rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.rtfm-texte p + p {
+  margin-top: 0.7em;
+}
+.rtfm .rtfm-chapitre > h2 + .rtfm-texte {
+  margin-top: var(--espace-16);
+}
+
+/* les quatre gestes du debut : quatre bandes */
+/*ms comment : Manual: numbered steps, as bands */
+.rtfm-etapes {
+  margin: 0;
+  padding: 0;
+  counter-reset: etape;
+  list-style: none;
+}
+.rtfm-etapes li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 15rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--espace-16);
+  padding: var(--espace-16) var(--espace-24);
+  background: var(--bande);
+  color: var(--sur-bande);
+  counter-increment: etape;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+.rtfm-etapes li::before {
+  font-family: var(--police-titre);
+  font-size: 1.7rem;
+  content: counter(etape);
+}
+.rtfm-etapes strong {
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+/*ms comment : Manual: gestures and what they do */
+.rtfm-gestes,
+.rtfm-reglages dl,
+.rtfm-cousins dl {
+  margin-bottom: 0;
+}
+.rtfm-gestes > div {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--espace-4) var(--espace-24);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet-fort);
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+.rtfm-gestes > div:last-child {
+  border-bottom: 1px solid var(--filet-fort);
+}
+.rtfm-gestes dt {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.rtfm-gestes dd {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+/*ms comment : Manual: a tip */
+.rtfm-astuce {
+  max-width: 38rem;
+  color: var(--ruban-2);
+  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* ═══ IMAGES ET FILMS ═══ au telephone, elles defilent de cote */
+/*ms comment : Manual: picture of the plugin */
+.rtfm-image {
+  margin-inline: 0;
+  margin-bottom: 0;
+}
+.rtfm-image > div {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.rtfm-image :is(img, video) {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+.rtfm-image figcaption {
+  margin-top: var(--espace-12);
+  color: var(--ink-secondary);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.rtfm-image figcaption strong {
+  color: var(--ink-primary);
+}
+.rtfm-image figcaption a {
+  color: var(--accent);
+}
+/*ms comment : Manual: names of the parts of the plugin */
+.rtfm-visite-noms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-24);
+}
+.rtfm-visite-noms button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-secondary);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.rtfm-visite-noms button:hover {
+  color: var(--ink-primary);
+}
+.rtfm-visite-noms button[aria-pressed='true'] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+.rtfm-visite .rtfm-image {
+  margin-top: var(--espace-8);
+}
+/*ms comment : Manual: the plugin and its invisible doors */
+.rtfm-visite-face {
+  position: relative;
+  min-width: 640px;
+}
+.rtfm-visite-face button {
+  position: absolute;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+}
+.rtfm-visite-face button:hover {
+  border-color: var(--ruban-4);
+}
+
+/* ═══ LES SONS ═══ des bandes collees, celle qui joue grandit */
+.rtfm-sons ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-sons button {
+  display: grid;
+  grid-template-columns: 16px minmax(7rem, max-content) minmax(0, 1fr) minmax(0, max-content);
+  align-items: center;
+  gap: var(--espace-16);
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--espace-24);
+  border: 0;
+  background: var(--bande);
+  color: var(--sur-bande);
+  text-align: left;
+  transition: min-height 200ms ease;
+}
+.rtfm-sons button:is(:hover, [aria-pressed='true']) {
+  min-height: 76px;
+}
+.rtfm-sons strong {
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.rtfm-sons span {
+  max-width: 25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+/*ms comment : Manual: the sound that plays, drawn */
+.rtfm-onde {
+  display: block;
+  width: 100%;
+  height: 52px;
+  min-width: 0;
+}
+
+/* ═══ LES PRESETS ═══ */
+/*ms comment : Manual: presets, one row for each family */
+.rtfm-presets {
+  margin-bottom: 0;
+}
+.rtfm-presets > div {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+}
+.rtfm-presets dt {
+  padding: var(--espace-16) var(--espace-24);
+  background: var(--bande);
+  color: var(--sur-bande);
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.rtfm-presets dt span {
+  display: block;
+  margin-top: var(--espace-8);
+  font-family: var(--police);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.rtfm-presets dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0 var(--espace-24);
+  margin: 0;
+  padding: var(--espace-12) 0 var(--espace-12) var(--espace-24);
+  border-top: 1px solid var(--filet-fort);
+}
+.rtfm-presets > div:last-child dd {
+  border-bottom: 1px solid var(--filet-fort);
+}
+.rtfm-presets button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+}
+.rtfm-presets .rtfm-signe {
+  width: 11px;
+  height: 11px;
+  color: var(--ink-tertiary, var(--ink-secondary));
+}
+.rtfm-presets button:is(:hover, [aria-pressed='true']),
+.rtfm-presets button:is(:hover, [aria-pressed='true']) .rtfm-signe {
+  color: var(--accent);
+}
+.rtfm-presets .rtfm-onde {
+  width: 84px;
+  height: 32px;
+}
+
+/* ═══ LE TUTORIEL ═══ un escalier, le motif d'Arp */
+/*ms comment : Manual: the steps of the tutorial */
+.rtfm-marches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  height: 264px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-marches li {
+  height: calc(72px + var(--n) * 38px);
+}
+.rtfm-marches button {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: var(--espace-16);
+  border: 0;
+  background: color-mix(in srgb, var(--bande) 30%, var(--fond));
+  color: var(--ink-primary);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.rtfm-marches li[data-monte] button {
+  background: var(--bande);
+  color: var(--sur-bande);
+}
+.rtfm-marches button:hover {
+  background: var(--bande);
+  color: var(--sur-bande);
+}
+.rtfm-marches span {
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  line-height: 0.8;
+}
+/*ms comment : Manual: words of a step */
+.rtfm-marche-mots {
+  max-width: 42rem;
+  min-height: 15.5rem;
+  margin-top: var(--espace-24);
+}
+.rtfm-marche-mots p {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+.rtfm-marche-mots .rtfm-petit {
+  font-size: 0.95rem;
+}
+.rtfm-marche-mots h3 {
+  margin: var(--espace-4) 0 var(--espace-8);
+  font-size: 1.9rem;
+}
+.rtfm-marche-mots .rtfm-regle {
+  margin-top: var(--espace-12);
+  color: var(--ink-secondary);
+}
+.rtfm-regle strong {
+  color: var(--ruban-2);
+}
+.rtfm-marche-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-12) var(--espace-24);
+  margin-top: var(--espace-24);
+}
+
+/* ═══ LE PETIT ARP ═══ */
+/*ms comment : Manual: the small Arp */
+.rtfm-jouet {
+  padding: var(--espace-24);
+  background: #16303b;
+  color: #f1faee;
+}
+.rtfm-jouet-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-8) var(--espace-24);
+}
+/*ms comment : Manual: at random and start again, kept together */
+.rtfm-jouet-liens {
+  display: flex;
+  gap: var(--espace-24);
+  margin-left: auto;
+}
+.rtfm-jouet-jouer {
+  justify-content: center;
+  min-width: 8.5rem;
+}
+/*ms comment : Manual: choice of the wave */
+.rtfm-ondes {
+  display: flex;
+  margin-right: auto;
+}
+.rtfm-ondes button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 var(--espace-12);
+  border: 0;
+  background: #1f3f4b;
+  color: #c6d3cd;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.rtfm-ondes button[aria-pressed='true'] {
+  background: var(--ruban-4);
+  color: #211710;
+}
+.rtfm-ondes svg {
+  width: 28px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.6;
+}
+.rtfm-jouet-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: var(--espace-32);
+  margin-top: var(--espace-16);
+}
+/*ms comment : Manual: the sixteen steps */
+.rtfm-pas-grille {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  touch-action: pan-y;
+  user-select: none;
+}
+.rtfm-pas {
+  display: grid;
+  gap: 3px;
+  padding-right: 3px;
+}
+/*ms comment : Manual: a step, its height is the note */
+.rtfm-pas-colonne {
+  position: relative;
+  height: 192px;
+  background-color: #1f3f4b;
+  background-image: linear-gradient(#16303b 2px, transparent 2px);
+  background-size: 100% 12.5%;
+  cursor: pointer;
+}
+.rtfm-pas[data-temps] .rtfm-pas-colonne {
+  background-color: #274b58;
+}
+.rtfm-pas[data-ici] .rtfm-pas-colonne {
+  background-color: #35606e;
+}
+.rtfm-pas-colonne i {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--h) * 12.5%);
+  left: 0;
+  height: calc(12.5% - 2px);
+  background: var(--ruban-2);
+  transition: bottom 90ms ease;
+}
+.rtfm-pas-colonne i[data-accent] {
+  background: var(--ruban-1);
+}
+.rtfm-pas-colonne i[data-slide] {
+  right: -3px;
+}
+.rtfm-pas[data-ici] .rtfm-pas-colonne i {
+  background: var(--ruban-4);
+}
+/*ms comment : Manual: accent and slide of a step */
+.rtfm-pas-touche {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: #1f3f4b;
+}
+.rtfm-pas-touche:hover {
+  background-color: #35606e;
+}
+.rtfm-pas-touche[data-sorte='accent'][aria-pressed='true'] {
+  background-color: var(--ruban-1);
+}
+.rtfm-pas-touche[data-sorte='slide'][aria-pressed='true'] {
+  background-color: var(--ruban-6);
+}
+/*ms comment : Manual: what the two rows are */
+.rtfm-pas-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espace-4) var(--espace-16);
+  margin: var(--espace-8) 0 0;
+  color: #c6d3cd;
+  font-size: 0.95rem;
+}
+.rtfm-pas-legende span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #f1faee;
+  font-weight: 600;
+}
+.rtfm-pas-legende span::before {
+  width: 12px;
+  height: 12px;
+  background: var(--ruban-1);
+  content: '';
+}
+.rtfm-pas-legende span[data-sorte='slide']::before {
+  background: var(--ruban-6);
+}
+.rtfm-jouet-bas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: var(--espace-24);
+  margin-top: var(--espace-16);
+}
+/*ms comment : Manual: screen of the small Arp */
+.rtfm-jouet-ecran {
+  display: block;
+  width: 100%;
+  height: 128px;
+  background: #0f232b;
+}
+.rtfm-potards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--espace-8);
+}
+/*ms comment : Manual: a knob */
+.rtfm-potard {
+  display: grid;
+  justify-items: center;
+  gap: var(--espace-4);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.rtfm-potard[data-vise] {
+  color: var(--accent);
+}
+.rtfm-potard-rond {
+  position: relative;
+  width: min(100%, 84px);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.rtfm-potard-rond svg {
+  display: block;
+  width: 100%;
+  fill: none;
+}
+.rtfm-potard-rond path {
+  stroke-width: 9.5;
+}
+.rtfm-potard-rond .rtfm-potard-creux {
+  stroke: #1f3f4b;
+}
+.rtfm-potard-rond .rtfm-potard-aiguille {
+  stroke: #f1faee;
+  stroke-width: 5;
+}
+.rtfm-potard-rond input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.rtfm-potard-rond:has(input:focus-visible) {
+  outline: 3px solid var(--ruban-4);
+  outline-offset: 2px;
+}
+.rtfm-potard label {
+  line-height: 1.25;
+  text-align: center;
+}
+.rtfm-potard output {
+  display: block;
+  color: #c6d3cd;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+/*ms comment : Manual: the six missions */
+.rtfm-missions ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-chapitre .rtfm-missions h3 {
+  color: var(--accent);
+}
+.rtfm-missions li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--espace-12);
+  padding: var(--espace-8) 0;
+  border-top: 1px solid #35606e;
+  color: #c6d3cd;
+  line-height: 1.35;
+}
+.rtfm-missions li[data-ici] {
+  color: #f1faee;
+}
+.rtfm-missions strong,
+.rtfm-missions span {
+  display: block;
+}
+.rtfm-missions span {
+  margin-top: 2px;
+  color: #c6d3cd;
+  font-size: 0.95rem;
+}
+.rtfm-missions svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #7fa0a3;
+  stroke-width: 2;
+}
+.rtfm-missions li[data-ici] svg {
+  stroke: var(--accent);
+}
+.rtfm-missions li[data-faite] circle {
+  fill: var(--ruban-5);
+  stroke: none;
+}
+.rtfm-missions li[data-faite] path {
+  stroke: #16303b;
+  stroke-width: 3;
+}
+.rtfm-missions p {
+  min-height: 1.4em;
+  margin: var(--espace-12) 0 0;
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 1.15rem;
+}
+
+/* ═══ REGLAGES, COUSINS, QUESTIONS, VERSIONS ═══ */
+/*ms comment : Manual: search field */
+.rtfm-recherche {
+  display: grid;
+  gap: var(--espace-8);
+  max-width: 26rem;
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+.rtfm-recherche input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--espace-16);
+  border: 2px solid var(--filet-fort);
+  border-radius: 0;
+  background: var(--plaque);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 1.1rem;
+}
+/*ms comment : Manual: something that opens */
+.rtfm-reglages details,
+.rtfm-questions details {
+  border-top: 1px solid var(--filet-fort);
+}
+.rtfm-reglages > .rtfm-recherche {
+  margin-bottom: var(--espace-24);
+}
+.rtfm-reglages summary,
+.rtfm-questions summary {
+  min-height: 44px;
+  padding: var(--espace-12) 0;
+  color: var(--ink-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.rtfm-reglages summary:hover,
+.rtfm-questions summary:hover {
+  color: var(--accent);
+}
+.rtfm-reglages summary::marker,
+.rtfm-questions summary::marker {
+  color: var(--accent);
+}
+.rtfm-reglages summary span {
+  margin-left: 0.4rem;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.rtfm-questions p {
+  max-width: 42rem;
+  margin: 0;
+  padding-bottom: var(--espace-16);
+  color: var(--ink-secondary);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.rtfm-reglages dl {
+  margin-top: 0;
+  padding-bottom: var(--espace-16);
+}
+.rtfm-reglages dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--espace-4) var(--espace-24);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet-fort);
+}
+.rtfm-reglages dt {
+  color: var(--ruban-2);
+  font-weight: 700;
+}
+.rtfm-reglages dd {
+  margin: 0;
+}
+.rtfm-reglages dd p {
+  margin: 0;
+  line-height: 1.5;
+}
+.rtfm-reglages dd p + p,
+.rtfm-reglages dd li {
+  color: var(--ink-secondary);
+}
+.rtfm-reglages dd ul {
+  margin: var(--espace-8) 0 0;
+  padding: 0;
+  line-height: 1.5;
+  list-style: none;
+}
+.rtfm-reglages dd li strong {
+  margin-right: 0.4rem;
+  color: var(--ink-primary);
+}
+/*ms comment : Manual: other synths, compared */
+.rtfm-cousins dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) repeat(2, minmax(0, 1fr));
+  gap: var(--espace-8) var(--espace-32);
+  padding: var(--espace-16) 0;
+  border-top: 1px solid var(--filet-fort);
+  line-height: 1.5;
+}
+.rtfm-cousins dt {
+  color: var(--ink-primary);
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+.rtfm-cousins dd {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+.rtfm-cousins dd strong {
+  display: block;
+  color: var(--ruban-2);
+  font-size: 0.95rem;
+}
+/*ms comment : Manual: the versions, newest first */
+.rtfm-versions {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-versions li {
+  display: grid;
+  grid-template-columns: 7rem 11rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--espace-4) var(--espace-16);
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet-fort);
+  line-height: 1.45;
+}
+.rtfm-versions strong {
+  color: var(--accent);
+}
+.rtfm-versions span {
+  color: var(--ink-secondary);
+}
+.rtfm-versions p {
+  margin: 0;
+}
+/*ms comment : Manual: the personal note, on paper */
+.rtfm-note {
+  max-width: 40rem;
+  padding: var(--espace-32);
+  background: #f0dfb9;
+  color: #211710;
+}
+.rtfm-note p {
+  margin: 0;
+  font-size: 1.14rem;
+  line-height: 1.55;
+}
+.rtfm-note p + p {
+  margin-top: 0.8em;
+}
+.rtfm-note .rtfm-signature {
+  margin-top: 1.2em;
+  color: #a8370f;
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+/* ═══ L'ACCUEIL ═══ des images, un nom sous chacune */
+/*ms comment : Manual home: the guide that is ready, its picture and its words */
+.rtfm-vedette {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espace-24) var(--espace-48);
+  padding: var(--espace-48) 0;
+}
+.rtfm-vedette img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rtfm-vedette h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.95;
+}
+.rtfm-vedette p {
+  min-height: 2.6em;
+  margin: var(--espace-12) 0 var(--espace-24);
+  color: var(--ink-primary);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+/*ms comment : Manual home: the sound to try, under the button */
+.rtfm-vedette-son {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  min-height: 72px;
+  margin-top: var(--espace-16);
+  color: var(--ink-secondary);
+}
+/*ms comment : Manual home: the plugins whose guide is coming */
+.rtfm-suite {
+  padding-bottom: var(--espace-48);
+  scroll-margin-top: calc(var(--entete-h) + var(--bst-h));
+}
+.rtfm-suite > h2 {
+  margin: 0;
+  padding-top: var(--espace-16);
+  color: var(--ink-primary);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.rtfm-suite > p {
+  margin: var(--espace-8) 0 var(--espace-32);
+  color: var(--ink-secondary);
+  font-size: 1.1rem;
+}
+.rtfm-suite > p[data-demande] {
+  color: var(--accent);
+  font-weight: 700;
+}
+/*ms comment : Manual home: a family, a line of its colour, its name, its faces */
+.rtfm-famille {
+  padding: var(--espace-16) 0 var(--espace-48);
+  border-top: 3px solid var(--bande);
+}
+.rtfm-famille h3 {
+  margin: 0 0 var(--espace-16);
+  color: var(--ink-primary);
+  font-family: var(--police-titre);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+/* quatre faces par rangee, ou six petites */
+.rtfm-famille ul {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--espace-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-famille li {
+  grid-column: span 3;
+}
+.rtfm-famille li[data-petit] {
+  grid-column: span 2;
+}
+.rtfm-famille :is(a, div) {
+  display: block;
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+.rtfm-famille img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rtfm-famille [data-petit] img {
+  width: 72%;
+}
+.rtfm-famille span {
+  display: block;
+  padding-top: var(--espace-8);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.rtfm-famille a:hover span,
+.rtfm-famille li[data-demande] span {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 1099px) {
+  .rtfm-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rtfm-sommaire {
+    display: none;
+  }
+  /* la liste des chapitres prend sa place, dans la barre du Studio */
+  .bst .rtfm-chapitres {
+    display: block;
+  }
+  .rtfm-jouet-corps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 899px) {
+  /* le vide entre deux colonnes se touche aussi */
+  .rtfm-pas {
+    padding-right: 0;
+  }
+  .rtfm-pas-colonne,
+  .rtfm-pas-touche {
+    border: 0 solid transparent;
+    border-right-width: 3px;
+    background-clip: padding-box;
+  }
+  .rtfm .stu-fil a,
+  .rtfm-visite figcaption a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .rtfm-visite-noms button,
+  .rtfm-lien {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .rtfm-jouet {
+    margin-inline: calc(-1 * var(--marge-page));
+    padding: var(--espace-16) var(--marge-page) var(--espace-24);
+  }
+  .rtfm-jouet-bas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rtfm-vedette,
+  .rtfm-presets > div,
+  .rtfm-cousins dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rtfm-presets dd {
+    padding-left: 0;
+    border-top: 0;
+  }
+}
+@media (max-width: 767px) {
+  .rtfm-vedette {
+    padding: var(--espace-24) 0 var(--espace-32);
+  }
+  .rtfm-famille {
+    padding-bottom: var(--espace-32);
+  }
+  .rtfm-famille ul {
+    gap: var(--espace-16);
+  }
+  .rtfm-famille li {
+    grid-column: span 6;
+  }
+  .rtfm-famille li[data-petit] {
+    grid-column: span 4;
+  }
+  .rtfm-pas-grille {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    row-gap: var(--espace-12);
+  }
+}
+@media (max-width: 640px) {
+  .rtfm-etapes li {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    padding-inline: var(--espace-16);
+  }
+  .rtfm-etapes li span {
+    grid-column: 2;
+    margin-top: calc(-1 * var(--espace-12));
+  }
+  .rtfm-gestes > div,
+  .rtfm-reglages dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rtfm-versions li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .rtfm-versions p {
+    grid-column: 1 / -1;
+  }
+  .rtfm-sons button {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 0 var(--espace-12);
+    padding: var(--espace-8) var(--espace-16);
+  }
+  .rtfm-sons button > i {
+    display: none;
+  }
+  .rtfm-sons button > :is(.rtfm-onde, span) {
+    grid-column: 2;
+  }
+  .rtfm-sons .rtfm-onde {
+    height: 34px;
+  }
+  /* deux rangees de huit : une colonne reste assez large pour un doigt */
+  .rtfm-pas-grille {
+    margin-inline: calc(-1 * var(--espace-8));
+  }
+  .rtfm-pas-colonne {
+    height: 128px;
+  }
+  .rtfm-ondes {
+    width: 100%;
+  }
+  .rtfm-ondes button {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 0;
+  }
+  .rtfm-potards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espace-16);
+  }
+  .rtfm-marches {
+    height: 180px;
+  }
+  .rtfm-marches li {
+    height: calc(52px + var(--n) * 25px);
+  }
+  .rtfm-marches button {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--espace-8);
+    padding: var(--espace-12) 0;
+  }
+  .rtfm-marches span {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 367px) {
+  .rtfm-pas-grille {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rtfm-sons button,
+  .rtfm-marches button,
+  .rtfm-pas-colonne i {
+    transition: none;
+  }
+}

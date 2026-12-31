@@ -222,7 +222,8 @@ const cargo: Dessin = (haut) => {
   });
 };
 
-/* DECKS : deux disques, et la lumiere dessus. */
+/* DECKS : deux disques, et la lumiere dessus. Seule la lumiere tourne : un rond
+   qui tourne sur son centre ne se voit pas, et coutait une couche par anneau. */
 //ms comment : The drawing of Decks: two records
 const decks: Dessin = (haut) => {
   const disques: readonly (readonly [number, number, number, number, number])[] = haut
@@ -237,10 +238,8 @@ const decks: Dessin = (haut) => {
     }).join('');
   return disques.map(([x, y, r, ecart, de]) => (
     <g key={x}>
-      <g className="mo-tourne" style={{ transformOrigin: `${x}px ${y}px` }}>
-        <Disques x={x} y={y} r={r} ecart={ecart} de={de} />
-        <path d={reflet(x, y, r)} className="mo-reflet" />
-      </g>
+      <Disques x={x} y={y} r={r} ecart={ecart} de={de} />
+      <path d={reflet(x, y, r)} className="mo-reflet mo-tourne" style={{ transformOrigin: `${x}px ${y}px` }} />
       <circle cx={x} cy={y} r={ecart * 0.42} className="mo-trou" />
     </g>
   ));

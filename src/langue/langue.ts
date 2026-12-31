@@ -22,10 +22,12 @@
    force a le remplir en entier : il est impossible d'en publier un a moitie
    traduit sans que la compilation le refuse. */
 
-import { langueDuChemin } from '../lib/chemins.ts';
+import { ancreCourante, ancreSuperflue, cheminDansLangue, langueDeLAdresse } from '../lib/chemins.ts';
 import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
+import { RTFM_EN, RTFM_FR, type TexteRtfm } from './rtfm.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type StudioSeoDict } from './studio-seo.ts';
+import { CONTACT_EN, CONTACT_FR, type TexteContact } from './contact.ts';
 
 //ms comment : Languages of the site
 export type Langue = 'fr' | 'en';
@@ -91,19 +93,24 @@ function langueDuNavigateur(): Langue {
   return 'en';
 }
 
-/* UNE PAGE SOUS /en/ EST EN ANGLAIS : c'est ce que le lien promettait a qui
-   l'a suivi depuis un moteur de recherche. Le choix range garde la main. */
-//ms comment : Language of an address that starts with /en, or null
-function langueDeLAdresse(): Langue | null {
-  try {
-    return typeof location !== 'undefined' && langueDuChemin(location.pathname) === 'en' ? 'en' : null;
-  } catch {
-    return null;
-  }
-}
+//ms comment : Language declared in the pre-rendered HTML before React runs
+export const langueHtmlInitiale: Langue | null =
+  typeof document !== 'undefined' && (document.documentElement.lang === 'fr' || document.documentElement.lang === 'en')
+    ? document.documentElement.lang
+    : null;
+
+//ms comment : Language preferred by the browser settings
+export const langueNavigateur: Langue = langueDuNavigateur();
+
+/* CHAQUE ADRESSE DE CONTENU IMPOSE SA LANGUE : /en/... est en anglais, toute
+   autre adresse de contenu est en francais. Seule la racine nue suit encore
+   le navigateur. Le choix fait a la main garde la priorite. */
+//ms comment : Language imposed by the current URL path and hash, or null on bare root
+const langueAdresse: Langue | null =
+  typeof location !== 'undefined' ? langueDeLAdresse(location.pathname, location.hash) : null;
 
 //ms comment : Language of the site right now
-export const langue: Langue = langueRangee() ?? langueDeLAdresse() ?? langueDuNavigateur();
+export const langue: Langue = langueRangee() ?? langueAdresse ?? langueNavigateur;
 
 /** Vrai quand la langue vient d'un choix explicite et non de la detection.
     Le selecteur s'en sert pour ne pas allumer un bouton que personne n'a
@@ -112,18 +119,21 @@ export const langue: Langue = langueRangee() ?? langueDeLAdresse() ?? langueDuNa
 //ms comment : True when the visitor chose the language
 export const langueEstChoisie: boolean = langueRangee() !== null;
 
-/** Range le choix et recharge. Ne fait rien si c'est deja la langue en cours
-    ET qu'elle avait ete choisie : recharger pour rien ferait clignoter la
-    page sans rien changer. */
-//ms comment : Keeps the language chosen and loads the page again
+/** Range le choix et ouvre la page jumelle dans la langue voulue. */
+//ms comment : Keeps the language chosen and navigates to its twin URL
 export function choisirLangue(voulue: Langue): void {
   if (voulue === langue && langueEstChoisie) return;
   try {
     localStorage.setItem(CLE_LANGUE, voulue);
   } catch {
-    /* Sans stockage, le choix ne survivra pas au rechargement. On recharge
-       quand meme : la page repartira sur la detection, ce qui est visible et
-       donc comprehensible, alors qu'un bouton sans effet ne l'est pas. */
+    /* Sans stockage, l'adresse de la langue voulue porte quand meme le choix. */
+  }
+  const cible = cheminDansLangue(window.location.pathname, voulue);
+  if (cible !== window.location.pathname) {
+    const ancre = ancreCourante();
+    const hash = ancreSuperflue(ancre, cible) ? '' : window.location.hash;
+    window.location.assign(`${cible}${window.location.search}${hash}`);
+    return;
   }
   window.location.reload();
 }
@@ -852,6 +862,11 @@ interface Dictionnaire {
   /** Les guides, familles et FAQ SEO de Sonaa Studio (studio-seo.ts). */
   //ms comment : Texts of the guides about Sonaa Studio
   readonly studioSeo: StudioSeoDict;
+  //ms comment : Contact window, help page and order page of Sonaa Studio
+  readonly contact: TexteContact;
+  /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-155). */
+  //ms comment : Words of the manual of Sonaa Studio
+  readonly rtfm: TexteRtfm;
   //ms comment : Text: "Browse"
   readonly parcourir: string;
   //ms comment : Text: "Back"
@@ -3286,6 +3301,14 @@ interface Dictionnaire {
   readonly menuHamburgerOuvrir: string;
   //ms comment : Text: "Close menu"
   readonly menuHamburgerFermer: string;
+  //ms comment : Accessibility label for the language mismatch notice bar
+  readonly avisLangueRegion: string;
+  //ms comment : Short sentence telling the visitor the page is in the other language
+  readonly avisLangueTexte: string;
+  //ms comment : Link text leading to the twin URL in the visitor's browser language
+  readonly avisLangueLien: string;
+  //ms comment : Label for the dismiss button of the language notice bar
+  readonly avisLangueFermer: string;
   //ms comment : Text: "Account & tools"
   readonly menuSectionEspace: string;
   //ms comment : Text: "Legal information"
@@ -3406,6 +3429,8 @@ const FR: Dictionnaire = {
   demos: DEMOS_FR,
   studioPage: STUDIO_PAGE_FR,
   studioSeo: STUDIO_SEO_FR,
+  contact: CONTACT_FR,
+  rtfm: RTFM_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
   chercherUnGenre: 'Chercher un genre',
@@ -4556,7 +4581,7 @@ const FR: Dictionnaire = {
   confidentialiteTitre: 'Politique de confidentialité',
   confidentialiteCollecte: 'Ce qui est collecté',
   confidentialiteCollecteCorps:
-    'Si tu choisis une ville dans ton profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec ton adresse courriel. Elle n’est jamais publiée, et tu peux la retirer à tout moment depuis ton profil. Sans ville choisie, ton compte n’est rattaché à aucune ville. Si tu t’inscris à la bêta de Sonaa Studio, SONAA crée ton compte et met ton adresse courriel sur la liste de la bêta, avec la langue du site, la date et la phrase que tu as acceptée. Cette liste sert à l’annonce de la sortie et aux nouvelles de Sonaa Studio, seule la modération la voit, et chaque envoi porte un lien pour te désabonner. Ouvrir Sonaa Studio la première fois demande un compte ; le logiciel garde sur ton ordinateur de quoi le reconnaître, et n’envoie de ta musique que ce que tu publies. Pendant la bêta, Sonaa Studio demande à SONAA si elle est toujours ouverte ; SONAA garde alors ton compte, la version de l’app et la date de sa dernière ouverture. Ensuite, Sonaa Studio demande à SONAA si ton essai ou ta licence est valide ; SONAA garde alors ton compte, une empreinte qui reconnaît ton ordinateur sans dire lequel, s’il s’agit d’un Mac ou d’un PC, et la date de sa dernière ouverture. Le paiement se fait chez Stripe : SONAA ne voit jamais ta carte et garde seulement le montant et la date. Si tu signales un bogue depuis Sonaa Studio, SONAA garde ton message avec la version du logiciel, ton système et ton compte, pour corriger et te répondre. Pour faire effacer ton adresse, écris à bonjour@sonaa.ca.',
+    'Si tu choisis une ville dans ton profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec ton adresse courriel. Elle n’est jamais publiée, et tu peux la retirer à tout moment depuis ton profil. Sans ville choisie, ton compte n’est rattaché à aucune ville. Si tu t’inscris à la bêta de Sonaa Studio, SONAA crée ton compte et met ton adresse courriel sur la liste de la bêta, avec la langue du site, la date et la phrase que tu as acceptée. Cette liste sert à l’annonce de la sortie et aux nouvelles de Sonaa Studio, seule la modération la voit, et chaque envoi porte un lien pour te désabonner. Ouvrir Sonaa Studio la première fois demande un compte ; le logiciel garde sur ton ordinateur de quoi le reconnaître, et n’envoie de ta musique que ce que tu publies. Pendant la bêta, Sonaa Studio demande à SONAA si elle est toujours ouverte ; SONAA garde alors ton compte, la version de l’app et la date de sa dernière ouverture. Ensuite, Sonaa Studio demande à SONAA si ton essai ou ta licence est valide ; SONAA garde alors ton compte, une empreinte qui reconnaît ton ordinateur sans dire lequel, s’il s’agit d’un Mac ou d’un PC, et la date de sa dernière ouverture. Le paiement se fait chez Stripe : SONAA ne voit jamais ta carte et garde seulement le montant et la date. Si tu signales un bogue depuis Sonaa Studio, SONAA garde ton message avec la version du logiciel, ton système et ton compte, pour corriger et te répondre. Si tu écris par le bouton Contact, SONAA garde ton message pendant un an, avec le courriel que tu laisses, la page où tu étais et le nom de ton navigateur. Pour faire effacer ton adresse, écris à bonjour@sonaa.ca.',
   confidentialiteUsage: 'À quoi cela sert',
   confidentialiteConservation: 'Combien de temps',
   confidentialiteDroits: 'Tes droits',
@@ -4720,6 +4745,10 @@ const FR: Dictionnaire = {
   lieuReduireTop5: 'Réduire au top 5',
   menuHamburgerOuvrir: 'Ouvrir le menu',
   menuHamburgerFermer: 'Fermer le menu',
+  avisLangueRegion: 'Language notice',
+  avisLangueTexte: 'This page is in French.',
+  avisLangueLien: 'Read this page in English',
+  avisLangueFermer: 'Close language notice',
   menuSectionEspace: 'Espace & outils',
   menuSectionLegal: 'Informations légales',
   encartMention: (annonceur) => `Annonce · ${annonceur}`,
@@ -5170,6 +5199,8 @@ const EN: Dictionnaire = {
   demos: DEMOS_EN,
   studioPage: STUDIO_PAGE_EN,
   studioSeo: STUDIO_SEO_EN,
+  contact: CONTACT_EN,
+  rtfm: RTFM_EN,
   parcourir: 'Browse',
   revenir: 'Back',
   chercherUnGenre: 'Search a genre',
@@ -6322,7 +6353,7 @@ const EN: Dictionnaire = {
   confidentialiteTitre: 'Privacy policy',
   confidentialiteCollecte: 'What is collected',
   confidentialiteCollecteCorps:
-    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city. If you sign up for the Sonaa Studio beta, SONAA creates your account and puts your email address on the beta list, with the site language, the date and the sentence you agreed to. That list is used for the release announcement and Sonaa Studio news, only the moderators see it, and every email carries an unsubscribe link. Opening Sonaa Studio the first time requires an account; the app keeps what it needs to recognise it on your computer, and sends none of your music except what you publish. During the beta, Sonaa Studio asks SONAA whether it is still open; SONAA then keeps your account, the version of the app and the date it was last opened. After that, Sonaa Studio asks SONAA whether your trial or licence is valid; SONAA then keeps your account, a fingerprint that recognises your computer without saying which one it is, whether it is a Mac or a PC, and the date it was last opened there. Payment happens at Stripe: SONAA never sees your card and only keeps the amount and the date. If you report a bug from Sonaa Studio, SONAA keeps your message with the app version, your system and your account, to fix it and answer you. To have your address erased, write to bonjour@sonaa.ca.',
+    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city. If you sign up for the Sonaa Studio beta, SONAA creates your account and puts your email address on the beta list, with the site language, the date and the sentence you agreed to. That list is used for the release announcement and Sonaa Studio news, only the moderators see it, and every email carries an unsubscribe link. Opening Sonaa Studio the first time requires an account; the app keeps what it needs to recognise it on your computer, and sends none of your music except what you publish. During the beta, Sonaa Studio asks SONAA whether it is still open; SONAA then keeps your account, the version of the app and the date it was last opened. After that, Sonaa Studio asks SONAA whether your trial or licence is valid; SONAA then keeps your account, a fingerprint that recognises your computer without saying which one it is, whether it is a Mac or a PC, and the date it was last opened there. Payment happens at Stripe: SONAA never sees your card and only keeps the amount and the date. If you report a bug from Sonaa Studio, SONAA keeps your message with the app version, your system and your account, to fix it and answer you. If you write through the Contact button, SONAA keeps your message for a year, with the email you leave, the page you were on and the name of your browser. To have your address erased, write to bonjour@sonaa.ca.',
   confidentialiteUsage: 'What it is used for',
   confidentialiteConservation: 'How long it is kept',
   confidentialiteDroits: 'Your rights',
@@ -6481,6 +6512,10 @@ const EN: Dictionnaire = {
   lieuReduireTop5: 'Collapse to top 5',
   menuHamburgerOuvrir: 'Open menu',
   menuHamburgerFermer: 'Close menu',
+  avisLangueRegion: 'Avis de langue',
+  avisLangueTexte: 'Cette page est en anglais.',
+  avisLangueLien: 'Lire cette page en français',
+  avisLangueFermer: 'Fermer cet avis',
   menuSectionEspace: 'Account & tools',
   menuSectionLegal: 'Legal information',
   encartMention: (annonceur) => `Ad · ${annonceur}`,

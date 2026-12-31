@@ -1,0 +1,240 @@
+/* LE MENU DE SONAA STUDIO (ADR-156). Une ligne collee sous la barre du site :
+ * des mots, un trait sous celui de la page, un menu qui prolonge la barre. */
+
+/*ms comment : Every page: height of the bar of Sonaa Studio */
+:root {
+  --bst-h: 52px;
+}
+/*ms comment : Studio bar: stuck under the bar of the site */
+.bst {
+  position: sticky;
+  top: calc(var(--entete-h) + env(safe-area-inset-top, 0px));
+  z-index: 11;
+  margin-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px));
+  background: var(--plaque);
+  border-bottom: 1px solid var(--filet-fort);
+}
+/* l'avis de langue est colle sous la barre du site : celle-ci passe dessous */
+body:has(.avis-langue) .bst {
+  top: calc(var(--entete-h) + 44px);
+}
+.bst > div {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-32);
+  height: var(--bst-h);
+}
+.bst a {
+  color: inherit;
+  text-decoration: none;
+}
+.bst :is(a, summary):focus-visible {
+  outline: 3px solid var(--ruban-4);
+  outline-offset: 2px;
+}
+/*ms comment : Studio bar: the name, way back to its home */
+.bst > div > .bst-nom {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+/*ms comment : Studio bar: its words */
+.bst-mots {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--espace-24);
+  height: 100%;
+}
+/*ms comment : Studio bar: a word and its menu */
+.bst-porte {
+  position: relative;
+  height: 100%;
+}
+/*ms comment : Studio bar: one word */
+.bst .bst-mot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--ink-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* le trait de la barre du site, un cran plus gros */
+.bst-mot::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+  content: '';
+}
+.bst-mot:is(:hover, [aria-current], [aria-expanded='true'])::after {
+  transform: none;
+}
+.bst .bst-obtenir {
+  color: var(--accent);
+}
+.bst-mots > .bst-obtenir {
+  margin-left: auto;
+}
+/*ms comment : Studio bar: the menu under a word */
+.bst-sous {
+  position: absolute;
+  top: 100%;
+  left: calc(-1 * var(--espace-24));
+  display: flex;
+  gap: var(--espace-32);
+  min-width: 9rem;
+  padding: var(--espace-16) var(--espace-24) var(--espace-24);
+  background: var(--plaque);
+  border-bottom: 1px solid var(--filet-fort);
+}
+.bst-sous a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.bst-sous a:is(:hover, [aria-current]) {
+  color: var(--accent);
+}
+.bst-sous .bst-titre {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+/*ms comment : Studio bar: a list that opens, on a narrow screen */
+.bst-liste {
+  display: none;
+}
+.bst-liste > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink-primary);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.bst-liste > summary::-webkit-details-marker {
+  display: none;
+}
+.bst-liste > summary::after {
+  border: 5px solid transparent;
+  border-top-color: var(--accent);
+  transform: translateY(3px);
+  content: '';
+}
+.bst-liste[open] > summary::after {
+  transform: translateY(-3px) rotate(180deg);
+}
+.bst-liste > :not(summary) {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--entete-h) - var(--bst-h));
+  margin: 0;
+  overflow-y: auto;
+  padding: var(--espace-8) var(--marge-page) var(--espace-24);
+  background: var(--plaque);
+  border-bottom: 1px solid var(--filet-fort);
+  list-style: none;
+  overscroll-behavior: contain;
+}
+.bst-liste a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--filet);
+  color: var(--ink-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.bst-liste a[aria-current] {
+  color: var(--accent);
+}
+/* tous les plugins a la suite, en petit */
+.bst-tout p {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+  margin: var(--espace-12) 0 0;
+}
+.bst-tout p a {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* ═══ CE QUI EST SOUS ELLE ═══ la barre du site est deja comptee par sa marge */
+.bst + .stu .stu-seo-tete-cadre {
+  padding-top: var(--espace-24);
+}
+.bst + .stu .stu-ouverture {
+  padding-top: var(--espace-32);
+}
+.bst + .stu .stu-chapitre-titre {
+  scroll-margin-top: calc(var(--entete-h) + var(--bst-h) + var(--espace-48));
+}
+.bst + .stu .aff-bande {
+  top: calc(var(--entete-h) + var(--bst-h) + env(safe-area-inset-top, 0px));
+  scroll-margin-top: calc(var(--entete-h) + var(--bst-h));
+}
+
+@media (max-width: 999px) {
+  .bst > div {
+    justify-content: flex-end;
+    gap: var(--espace-24);
+  }
+  .bst > div > .bst-nom {
+    margin-right: auto;
+  }
+  .bst-mots {
+    display: none;
+  }
+  .bst-liste {
+    display: block;
+  }
+}
+@media (max-width: 479px) {
+  .bst > div {
+    gap: var(--espace-16);
+  }
+  .bst > div > .bst-nom {
+    font-size: 1.25rem;
+  }
+}
+@media (max-width: 379px) {
+  .bst > div > .bst-nom {
+    font-size: 1.05rem;
+  }
+  .bst-liste > summary {
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .bst-liste > summary::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bst-mot::after {
+    transition: none;
+  }
+}

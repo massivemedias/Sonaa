@@ -1,0 +1,70 @@
+/*ms comment : Subtle flat bar offering the twin page when URL and browser language differ */
+.avis-langue {
+  position: fixed;
+  top: var(--entete-h);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 14px;
+  min-height: 44px;
+  padding: 0 48px 0 16px;
+  background: var(--st-fenetre, var(--fond));
+  border-bottom: 1px solid var(--filet-fort);
+  color: var(--encre-douce);
+  font-size: 0.85rem;
+}
+
+/*ms comment : Reserves space below the fixed header when the notice bar is shown */
+body:has(.avis-langue) {
+  padding-top: 44px;
+}
+
+/*ms comment : Plain sentence in the visitor browser language */
+.avis-langue-texte {
+  color: var(--encre-douce);
+}
+
+/*ms comment : Direct link to the twin page */
+.avis-langue-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/*ms comment : Hover state for the twin page link */
+.avis-langue-lien:hover {
+  color: var(--accent-jaune, var(--encre-vive));
+}
+
+/*ms comment : Dismiss button pinned to the right edge */
+.avis-langue-fermer {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--encre-effacee);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/*ms comment : Hover state for the dismiss button */
+.avis-langue-fermer:hover {
+  color: var(--encre);
+}

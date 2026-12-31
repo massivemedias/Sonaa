@@ -112,6 +112,29 @@ body:has(.stu) .entete-site {
   line-height: 1.45;
 }
 
+/*ms comment : Studio page: the main button, and the manual under it */
+.stu-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-8);
+}
+/*ms comment : Studio page: link to the manual */
+.stu-manuel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.stu-manuel:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 /* LES DEUX GESTES DE L'ACCUEIL, sous la phrase : le premier est plein, le second
    n'a que son trait. */
 /*ms comment : Studio page: words, variant "gestures"; stacked in a column */
@@ -382,6 +405,9 @@ button.stu-nom:focus-visible {
 }
 
 @media (max-width: 899px) {
+  .stu-actions {
+    align-items: flex-start;
+  }
   .stu-mots {
     flex-direction: column;
     align-items: flex-start;

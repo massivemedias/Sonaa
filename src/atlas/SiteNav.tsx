@@ -64,7 +64,8 @@ type SiteCourant =
  * cachee par la feuille de style. Voir MenuHamburger.tsx et ADR-116. */
 //ms comment : The links of the menu, in order
 const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
-  /* SONAA STUDIO EN PREMIER, le 26 decembre 2026 (Mika, ADR-139). */
+  /* SONAA STUDIO EN PREMIER, le 26 decembre 2026 (Mika, ADR-139). Le reste du
+     Studio, RTFM compris, est dans son menu a lui (ADR-156, BarreStudio.tsx). */
   { href: '#/studio', id: 'studio', label: NOM_STUDIO },
   { href: '#/calendrier', id: 'calendrier', label: t.leCalendrier },
   { href: '#/news', id: 'news', label: t.leNews },

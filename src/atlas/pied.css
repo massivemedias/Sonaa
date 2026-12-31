@@ -8,11 +8,11 @@
    IL A PORTE, EN TROIS JOURS, TROIS ETATS. Trois colonnes et seize liens,
    puis une ligne sous un lavis de couleur, puis un fondu de 120 px depuis le
    noir. A chaque fois il prenait plus de place : le dernier faisait 247 px de
-   haut pour sept liens et une pastille, soit un quart d'ecran de telephone
+   haut pour huit liens et une pastille, soit un quart d'ecran de telephone
    donne a ce qu'on regarde en dernier.
 
    CINQUANTE-SIX PIXELS, et tout tient dedans : le nom a gauche, la presence
-   au milieu, les sept liens a droite. Le filet a 8 % de blanc est la seule
+   au milieu, les huit liens a droite. Le filet a 8 % de blanc est la seule
    chose qui le separe de la page, et c'est assez : un pied n'a pas besoin
    d'etre annonce, il a besoin d'etre trouve quand on le cherche.
 
@@ -126,7 +126,7 @@
   content: '· ';
 }
 
-/* LES SEPT LIENS, POUSSES A DROITE par la marge automatique : c'est elle qui
+/* LES HUIT LIENS, POUSSES A DROITE par la marge automatique : c'est elle qui
    place la presence au milieu, sans avoir a lui donner une largeur. */
 /*ms comment : Site footer: links; in one row */
 .pied-liens {
@@ -136,14 +136,33 @@
   gap: var(--espace-4) var(--espace-12);
   justify-content: flex-end;
 }
+/* ENTRE 1024 ET 1239 PX, UN PAS DE 8 : avec Contact, le huitieme lien, la
+   rangee francaise depassait de seize pixels (31 decembre 2026). */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .pied-liens {
+    column-gap: var(--espace-8);
+  }
+}
 
-.pied-liens a {
+.pied-liens a,
+.pied-liens button {
   color: var(--ink-secondary);
   text-decoration: none;
   white-space: nowrap;
 }
+/* CONTACT EST UN BOUTON QUI SE LIT COMME LES LIENS D'A COTE. */
+.pied-liens button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
 .pied-liens a:hover,
-.pied-liens a:focus-visible {
+.pied-liens a:focus-visible,
+.pied-liens button:hover,
+.pied-liens button:focus-visible {
   color: var(--ink-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -158,7 +177,7 @@
 }
 
 /* ═══ SOUS 1024 PX : LA PRESENCE AU-DESSUS, LES LIENS EN DESSOUS ═══
-   A 375 px, sept liens et une pastille sur une rangee donneraient huit
+   A 375 px, huit liens et une pastille sur une rangee donneraient huit
    lignes d'un mot. La rangee se replie : presence, puis les liens, qui
    passent d'eux-memes sur deux rangees, puis le nom.
 
@@ -178,7 +197,8 @@
   }
   /* DES CIBLES DE 44 PX AU DOIGT : chaque lien est une boite de 44 px de
      haut, le texte centre dedans, et la rangee garde son air. */
-  .pied-liens a {
+  .pied-liens a,
+  .pied-liens button {
     display: inline-flex;
     align-items: center;
     justify-content: center;

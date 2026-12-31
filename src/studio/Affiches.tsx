@@ -51,6 +51,20 @@ interface Affiche {
   readonly socle?: boolean;
 }
 
+/* UNE AFFICHE NE S'ANIME QUE PRES DE L'ECRAN. Une animation liee au defilement
+   garde chaque forme sur la carte graphique tant qu'elle existe : avec tout le
+   mur a la fois, plus de deux cents couches, et la page tombait vers Decks
+   (31 decembre 2026). Loin de l'ecran, le dessin est entier et ne coute rien.
+   La marge est d'un demi-ecran : l'animation est en place avant qu'on la voie. */
+//ms comment : Marks a poster while it is within half a screen of the window
+const guetterLaPresence = (el: HTMLElement): (() => void) => {
+  const guet = new IntersectionObserver((liste) => {
+    el.toggleAttribute('data-pres', liste[liste.length - 1]?.isIntersecting ?? false);
+  }, { rootMargin: '50% 0px' });
+  guet.observe(el);
+  return () => guet.disconnect();
+};
+
 /** Une affiche : son dessin, son nom, ce qu'il fait, et sa face. */
 //ms comment : The poster of a plugin
 function Affiche({ nom, fond, image, seule = false, socle = false }: Affiche) {
@@ -59,6 +73,8 @@ function Affiche({ nom, fond, image, seule = false, socle = false }: Affiche) {
   const boite = useRef<HTMLElement>(null);
   //ms comment : True once it has been seen
   const [vue, setVue] = useState(false);
+  //ms comment : Animates the poster only near the screen
+  useEffect(() => (boite.current ? guetterLaPresence(boite.current) : undefined), []);
   //ms comment : Starts the drawing when the poster arrives on the screen
   useEffect(() => {
     const el = boite.current;

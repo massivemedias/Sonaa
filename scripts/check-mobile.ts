@@ -76,6 +76,9 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   /* Sonaa Studio (ADR-136) : un titre et une affiche regles au pixel, a
      verifier aux deux bouts. */
   { nom: 'studio', chemin: '/studio/', attend: '.stu-familles' },
+  /* Le RTFM (ADR-155) : son accueil et un guide entier. */
+  { nom: 'rtfm', chemin: '/studio/rtfm/', attend: '.rtfm-tete' },
+  { nom: 'rtfm-arp', chemin: '/studio/rtfm/arp/', attend: '.rtfm-corps' },
 ];
 
 /* UN BUILD SANS SUPABASE, faute de `.env` (une session cloud, par exemple).
@@ -225,6 +228,8 @@ const SCRIPT_MESURE = `(() => {
       const s = getComputedStyle(e);
       if (s.visibility === 'hidden' || s.display === 'none') continue;
       if (e.closest('[aria-hidden="true"]')) continue;
+      /* Le contenu d'un <details> ferme garde une taille, mais rien ne s'y touche. */
+      if (e.closest('details:not([open])') && !e.closest('summary')) continue;
       if (e.tagName === 'A' && s.display === 'inline' && e.closest('p, li, dd, figcaption, .credits-lede, .intro-page')) continue;
       const r = e.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;

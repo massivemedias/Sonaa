@@ -7,13 +7,16 @@
  * Aucun libelle francais en dur : tout passe par t.studioSeo et t.studioPage. */
 
 import { useEffect } from 'react';
-import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
+import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage, type FigureDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { MENTION_VST } from '../lib/studio.ts';
+import { EnTeteStudio } from './BarreStudio.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, type FamilleStudio, type SlugPlugin } from './plugins.ts';
+import { aSonGuide } from './rtfm/guides.ts';
 import { Ruban } from './Ruban.tsx';
 import {
   familleDuPlugin,
@@ -49,7 +52,7 @@ const FOND_FAMILLE: Record<FamilleStudio, 'nuit' | 'sapin' | 'creme'> = {
 };
 
 //ms comment : The path back to the main page
-function FilAriane({ items }: { readonly items: readonly { readonly nom: string; readonly href?: string }[] }) {
+export function FilAriane({ items }: { readonly items: readonly { readonly nom: string; readonly href?: string }[] }) {
   return (
     <nav className="stu-fil" aria-label={t.studioSeo.filArianeLabel}>
       {items.map((item, i) => (
@@ -63,7 +66,7 @@ function FilAriane({ items }: { readonly items: readonly { readonly nom: string;
 }
 
 //ms comment : The bottom of these pages
-function FinStudio() {
+export function FinStudio() {
   return (
     <>
       <div className="stu-fin">
@@ -148,6 +151,24 @@ export function SectionsSeoStudio() {
           ))}
         </dl>
       </section>
+
+      <section className="stu-chapitre stu-large" aria-labelledby="stu-contact">
+        <div className="stu-chapitre-tete">
+          <h2 className="stu-chapitre-titre" id="stu-contact">
+            {t.contact.fin.titre}
+          </h2>
+          <p>{t.contact.fin.texte}</p>
+        </div>
+        <div className="stu-gestes">
+          <BoutonContact className="stu-savoir">{t.contact.aide.ecrireBouton}</BoutonContact>
+          <a className="stu-savoir" href="#/studio/aide">
+            {t.contact.aide.menu}
+          </a>
+          <a className="stu-savoir" href="#/studio/obtenir">
+            {t.contact.commande.menu}
+          </a>
+        </div>
+      </section>
     </>
   );
 }
@@ -161,13 +182,13 @@ export function StudioGuidePage({ id }: { readonly id: GuideStudioId }) {
 
   //ms comment : Sets the title and goes to the top
   useEffect(() => {
-    document.title = txt.titreSeo;
+    poserTitrePage(txt.titreSeo);
     window.scrollTo(0, 0);
   }, [txt.titreSeo]);
 
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond={def.fond ?? 'nuit'} data-titre="long">
@@ -268,13 +289,13 @@ export function StudioFamillePage({ famille }: { readonly famille: FamilleStudio
 
   //ms comment : Sets the title and goes to the top
   useEffect(() => {
-    document.title = txt.titreSeo;
+    poserTitrePage(txt.titreSeo);
     window.scrollTo(0, 0);
   }, [txt.titreSeo]);
 
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond={FOND_FAMILLE[famille]} data-titre="long">
@@ -363,13 +384,13 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
 
   //ms comment : Sets the title and goes to the top
   useEffect(() => {
-    document.title = seo.pluginTitreSeo(nom, nomFamille);
+    poserTitrePage(seo.pluginTitreSeo(nom, nomFamille));
     window.scrollTo(0, 0);
   }, [seo, nom, nomFamille]);
 
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond={FOND_FAMILLE[famille]}>
@@ -397,6 +418,14 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
               <strong>{nom}</strong> {desc}
             </figcaption>
           </figure>
+
+          {aSonGuide(slug) && (
+            <p className="stu-seo-action">
+              <a className="stu-geste" href={`#/studio/rtfm/${slug}`}>
+                {t.rtfm.lireLeGuide(nom)}
+              </a>
+            </p>
+          )}
 
           <h2 className="stu-seo-sous-titre">{seo.ficheTitre}</h2>
           <dl className="stu-boite">

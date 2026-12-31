@@ -35,8 +35,31 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
-## ÉTAT DE PUBLICATION (29 déc 2026)
+## ÉTAT DE PUBLICATION (31 déc 2026)
 
+- **Mission 1 SEO : chaque adresse de contenu impose sa langue, sur `main`** (31 déc 2026, ADR-153) : corrige le défaut Search Console où `/studio/plugin/bass/` (et les autres adresses françaises) s'affichait en anglais pour Googlebot. `langueDeLAdresse(chemin, hash)` impose `fr` ou `en` sur toute adresse de contenu (seule la racine nue `/` suit le navigateur, le choix manuel garde la priorité). `cheminDansLangue()` et `cheminDuHash(hash, cible)` gardent `/en/` pendant la navigation anglaise et font basculer `choisirLangue()` vers la jumelle. `src/atlas/AvisLangue.tsx` affiche un bandeau discret vers la jumelle sans redirection quand la langue de l'adresse diffère de celle du navigateur. `src/lib/seo-tete.ts` préserve le `<title>` pré-rendu au premier chargement et synchronise `canonical`, `og:url`, `hreflang` et `lang`. Contrôle Playwright `scripts/check-langue-seo.ts` (`npm run check:langue-seo`) ajouté à `npm run publier`. Validation des doublons Search Console à demander seulement après la mission 2.
+
+- **Contact, Aide et commande à 0 $** (31 déc 2026, demande de Mika, ADR-154) : « Contact » en premier dans le pied de
+  page, une fenêtre pour écrire sans compte, les messages dans l'onglet « Messages » de l'admin (`#/admin/retours`) avec
+  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). En ligne.
+  Reste à appliquer la migration `20261231090000_messages_site.sql` (Supabase demande un oui de Mika à l'écran) : d'ici là,
+  la fenêtre propose d'envoyer le message depuis sa propre boîte. Le vrai paiement est sur une autre branche (ADR-151) et
+  attend le prix.
+- **Les courriels de la passerelle ne partent pas** (vu le 31 déc 2026) : `sonaa-sets` répond 502, « could not find domain
+  config of sending domain ». Avis d'inscription, de message et billets : à activer pour sonaa.ca chez Cloudflare, avec
+  l'accord de Mika.
+- **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
+  celle de sonaa.ca, sur toutes ses pages (Synthés, Batteries, Platines, Effets, RTFM, Aide, Obtenir la bêta). RTFM ne
+  va plus jamais dans le menu de sonaa.ca. L'accueil du RTFM est refait en images. Code : `src/studio/BarreStudio.tsx`.
+- **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
+  Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
+  est complet (109 sons, 9 images, 3 films, un petit Arp jouable, tutoriels, histoire, versions, note de Mika). Les
+  autres plugins y ont leur place, leurs guides restent à écrire. La note personnelle est un brouillon, avis de Mika
+  attendu. Code : `src/studio/rtfm/`, médias : `public/studio/rtfm/`.
+- **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
+  l'admin. Un clic ouvre les téléchargements sur le site et envoie le courriel de sortie aux membres et à la liste
+  d'attente. En ligne, fermé. Il attend deux choses : un paquet 1.2.1372 ou plus récent (« publie » de Mika) et la clé
+  `RESEND_API_KEY` posée par Mika dans les secrets de Supabase.
 - **Bêta de Sonaa Studio du 2 au 29 janvier 2027 et son interrupteur** (30 déc 2026, demande de Mika, ADR-150) : onglet
   « Bêta du Studio » de l'admin (`#/admin/beta`) pour éteindre l'app à distance (tout le monde, vieilles versions, une
   personne), changer la date de fin, le message et le bouton. En ligne le 30 déc 2026, base comprise.
@@ -83,6 +106,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   et ses fonctions déjà dans la base (accord de Mika). Aucun courriel d'avis ; jamais essayé avec un vrai compte.
 - **Infolettre de la sortie** : ENVOYÉE par Mika le 26 déc 2026 à 20 h 22, aux 101 membres, par Resend, en français puis en anglais.
   Désabonnements et retours : dans Resend, compte massivemedias.
+- **Infolettre « Quoi de neuf »** (30 déc 2026, demande de Mika) : images et texte dans `public/infolettre/nouveautes/`, lus par le
+  courriel. Ne pas les renommer ni les effacer. Le site ne montre rien de neuf ; c'est Mika qui envoie, depuis Resend.
 - **Images de l'infolettre de Sonaa Studio** (26 déc 2026, demande de Mika) : `public/infolettre/studio/`, lues par le
   courriel de sortie. Ne pas les renommer ni les effacer après l'envoi. Le site ne montre rien de neuf ; rien n'est envoyé.
 - **Référencement complet et 130 pages Sonaa Studio, sur `main`** (26 déc 2026, demande de Mika, ADR-146) :
@@ -625,9 +650,24 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : Sonaa Studio a son propre menu sur toutes ses pages, RTFM quitte celui de sonaa.ca, et
+  l'accueil du RTFM montre les vraies faces des plugins (ADR-156).
+- 31 déc 2026, Claude Code : le menu du RTFM se voit, ses sept familles en mots dans sa barre ; un lien RTFM sur `/studio/`
+  et dans son sous-menu ; ses adresses viennent toujours du serveur, jamais de la coquille gardée par le navigateur.
+- 31 déc 2026, Claude Code : le RTFM de Sonaa Studio, `/studio/rtfm/`, et le guide complet d'Arp en français et en
+  anglais (ADR-155). RTFM dans les menus. Les autres guides restent à écrire.
+- 31 déc 2026, Claude Code : formulaire de contact, page Aide et commande à 0 $ de Sonaa Studio, après lecture du site
+  d'Ableton (ADR-154).
+- 31 déc 2026, Claude Code : première fenêtre « Contact », par courriel seulement (`e1ec1e45`) ; l'envoi échouait, elle est remplacée par celle d'ADR-154.
+- 31 déc 2026, Claude Code : `/studio/` plantait vers Decks. Une affiche ne s'anime plus que près de l'écran (`data-pres`), et un disque grandit par son rayon : 18 couches graphiques à Decks au lieu de 244, même dessin.
+- 30 déc 2026, Claude Code : capture de festivals psytrance de Mika, Flor da Vida ajouté (capacité estimée),
+  dates 2027 posées sur Indian Spirit, VooV, Burning Mountain, Dimension et Masters of Puppets (déplacé
+  à Valeč) ; Ozora garde le 23 juillet du site officiel. Poussé sur `main`.
+
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 30 déc 2026, Claude Code : images de l'infolettre « Quoi de neuf » mises en ligne (`public/infolettre/nouveautes/`), courriel préparé dans Resend.
 - 29 déc 2026, Claude Code : petits textes des bandes de l'accueil en Fraunces italique (choix de Mika devant cinq
   polices en images). Publié.
 - 29 déc 2026, Claude Code : le bouton « S'inscrire à la bêta » crée le compte du site et ajoute à la liste d'attente,

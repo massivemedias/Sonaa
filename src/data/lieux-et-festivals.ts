@@ -8605,6 +8605,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "indian-spirit-germany",
+    "prochaineEdition": {
+      "debut": "2027-08-25",
+      "fin": "2027-08-30",
+      "source": "https://www.indian-spirit.de"
+    },
     "nom": "Indian Spirit Festival",
     "type": "festival",
     "paysCode": "DE",
@@ -8662,6 +8667,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "voov-experience-germany",
+    "prochaineEdition": {
+      "debut": "2027-07-16",
+      "fin": "2027-07-19",
+      "source": "https://www.festivalhopper.de/festival/voov-experience-2027"
+    },
     "nom": "VooV Experience",
     "type": "festival",
     "paysCode": "DE",
@@ -9921,15 +9931,20 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "master-of-puppets-czechia",
-    "nom": "Master of Puppets Festival",
+    "prochaineEdition": {
+      "debut": "2027-07-05",
+      "fin": "2027-07-11",
+      "source": "https://www.mastersofpuppets.net"
+    },
+    "nom": "Masters of Puppets Festival",
     "type": "festival",
     "paysCode": "CZ",
     "ville": {
-      "fr": "Bystřice nad Pernštejnem (Moravie)",
-      "en": "Bystrice nad Pernstejnem (Moravia)"
+      "fr": "Valeč (Bohême)",
+      "en": "Valec (Bohemia)"
     },
-    "latitude": 49.5228,
-    "longitude": 16.2614,
+    "latitude": 50.1742,
+    "longitude": 13.2547,
     "capacite": 5000,
     "annee": 2014,
     "mois": {
@@ -10339,6 +10354,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "burning-mountain-switzerland",
+    "prochaineEdition": {
+      "debut": "2027-06-24",
+      "fin": "2027-06-27",
+      "source": "https://www.burning-mountain.ch"
+    },
     "nom": "Burning Mountain Festival",
     "type": "festival",
     "paysCode": "CH",
@@ -24305,6 +24325,11 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dimension-festival-nouvelle-zelande",
+    "prochaineEdition": {
+      "debut": "2027-02-05",
+      "fin": "2027-02-08",
+      "source": "https://www.technoairlines.com/festival/dimension-festival-northland-new-zealand-2027"
+    },
     "nom": "Dimension Festival",
     "type": "festival",
     "paysCode": "NZ",
@@ -29482,6 +29507,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "decadence-arizona-us",
+    "prochaineEdition": {"debut": "2026-12-30", "fin": "2027-01-01", "source": "https://decadencearizona.com"},
     "nom": "Decadence Arizona",
     "type": "festival",
     "paysCode": "US",
@@ -29777,6 +29803,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "edsea-miami-us",
+    "prochaineEdition": {"debut": "2027-01-26", "fin": "2027-01-31", "source": "https://www.edsea.com"},
     "nom": "EDSea",
     "type": "festival",
     "paysCode": "US",
@@ -38584,6 +38611,39 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
     "description": {
       "fr": "Salle et club incontournable de Malasaña (calle de San Vicente Ferrer) entre concerts indie, synth-pop, electro et DJ sets jusqu’au matin.",
       "en": "Malasaña staple on Calle de San Vicente Ferrer blending indie shows, synth-pop, electro and late-night DJ sets."
+    }
+  },
+  {
+    "id": "flor-da-vida-bresil",
+    "prochaineEdition": {
+      "debut": "2027-03-13",
+      "fin": "2027-03-14",
+      "source": "https://bio.site/Flordavida2027"
+    },
+    "nom": "Flor da Vida",
+    "type": "festival",
+    "paysCode": "BR",
+    "ville": {
+      "fr": "Itirapina (État de São Paulo)",
+      "en": "Itirapina (São Paulo state)"
+    },
+    "latitude": -22.25,
+    "longitude": -47.82,
+    "capacite": 5000,
+    "mois": {
+      "fr": "Mars",
+      "en": "March"
+    },
+    "styles": [
+      "Psy",
+      "Full-on",
+      "Progressive",
+      "Goa"
+    ],
+    "site": "https://www.instagram.com/floordavida/",
+    "description": {
+      "fr": "Open air psytrance de deux jours à la Fazenda Meia Lua, dans l'intérieur de l'État de São Paulo ; l'édition 2027 marque ses dix ans.",
+      "en": "Two-day psytrance open air at Fazenda Meia Lua in inland São Paulo state; the 2027 edition marks its tenth anniversary."
     }
   }
 ];

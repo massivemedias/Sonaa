@@ -24,7 +24,7 @@ import { DemosAdmin, LabelsAdmin } from './DemosAdmin.tsx';
 import { RefreshAdmin } from './RefreshAdmin.tsx';
 import { AttenteStudioAdmin } from './AttenteStudioAdmin.tsx';
 import { BetaStudioAdmin } from './BetaStudioAdmin.tsx';
-import { RetoursStudioAdmin } from './RetoursStudioAdmin.tsx';
+import { MessagesAdmin } from './MessagesAdmin.tsx';
 import { NouveautesAdmin } from './NouveautesAdmin.tsx';
 import { CommentsModeration } from './CommentsModeration.tsx';
 import { useSession } from '../lib/useSession.ts';
@@ -76,7 +76,7 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   /* LA FIN DE LA BETA ET SON INTERRUPTEUR (ADR-150). */
   { id: 'beta', label: () => t.studioPage.beta.onglet },
   /* CE QUE LES GENS SIGNALENT depuis le logiciel (ADR-147). */
-  { id: 'retours', label: () => t.studioPage.retours.onglet },
+  { id: 'retours', label: () => t.contact.admin.onglet },
   /* LE BOUTON REFRESH, depuis le 28 novembre 2026 : voir RefreshAdmin.tsx. */
   { id: 'refresh', label: () => t.adminRefresh },
   { id: 'nouveautes', label: () => t.adminNouveautes },
@@ -178,7 +178,7 @@ export function AdminPage() {
               {onglet === 'membres' && <Membres />}
               {onglet === 'studio' && <AttenteStudioAdmin />}
               {onglet === 'beta' && <BetaStudioAdmin />}
-              {onglet === 'retours' && <RetoursStudioAdmin />}
+              {onglet === 'retours' && <MessagesAdmin />}
               {onglet === 'stats' && <StatsSite />}
               {onglet === 'refresh' && <RefreshAdmin />}
               {onglet === 'nouveautes' && <NouveautesAdmin />}

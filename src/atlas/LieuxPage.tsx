@@ -40,6 +40,7 @@ import { chargerLieuxDecouverts, lienDecouvert } from '../lib/lieux-decouverts.t
 import { sansDoublons } from '../lib/sans-doublons.ts';
 import { soireesManuelles } from '../lib/soirees-manuelles.ts';
 import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import {
   heureLocale,
   noterVilleDeSession,
@@ -530,7 +531,7 @@ export function LieuxPage() {
 
   //ms comment : Sets the title of the tab
   useEffect(() => {
-    document.title = `${t.clubsEtFestivalsTitre} · SONAA`;
+    poserTitrePage(`${t.clubsEtFestivalsTitre} · SONAA`);
   }, []);
 
   //ms comment : Number of curated clubs

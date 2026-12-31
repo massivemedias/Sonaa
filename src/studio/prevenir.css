@@ -127,6 +127,50 @@
   outline: 3px solid #1d6f66;
   outline-offset: 0;
 }
+/*ms comment : Small window: list of subjects and message, like the other fields; sets its size */
+.prv .prv-ligne select.prv-champ,
+.prv .prv-ligne textarea.prv-champ {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  height: 52px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--brun);
+  border-radius: 0;
+  background: #fbf3df;
+  color: var(--brun);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.prv .prv-ligne textarea.prv-champ {
+  height: 7.5em;
+  min-height: 5em;
+  padding: 0.7rem 0.9rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.prv .prv-ligne select.prv-champ:focus-visible,
+.prv .prv-ligne textarea.prv-champ:focus-visible {
+  border-color: var(--brun);
+  outline: 3px solid #1d6f66;
+  outline-offset: 0;
+}
+/*ms comment : Small window: advice under a field; sets its text style */
+.prv-mots .prv-conseil {
+  margin: 0.5rem 0 0;
+  color: #59422f;
+  font-size: 0.86rem;
+  overflow-wrap: normal;
+}
+.prv-conseil + label {
+  margin-top: 1rem;
+}
+/*ms comment : Small window: words of the poster, one per line; sets its text style */
+.prv-affiche .prv-trois span {
+  margin-top: 0;
+  font-size: 13cqw;
+}
 /*ms comment : Notify-me sheet: send button, inside the notify-me sheet box; sets its size */
 .prv .prv-envoyer {
   flex: none;
@@ -198,6 +242,15 @@
   font-size: 0.94rem;
   font-weight: 700;
 }
+/*ms comment : Contact window: link to the mail app, on its own line under the mistake */
+.prv-mots .prv-faute a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.6rem;
+  color: var(--brun);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .prv-mots .prv-faute:empty {
   display: none;
 }
@@ -259,6 +312,9 @@
   }
   .prv-affiche span {
     font-size: 1.15rem;
+  }
+  .prv-affiche .prv-trois span {
+    font-size: 1.55rem;
   }
   .prv-mots {
     padding: 26px 22px 24px;

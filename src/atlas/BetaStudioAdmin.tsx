@@ -8,6 +8,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { langue, t } from '../langue/langue.ts';
 import { donnerLicence } from '../lib/licence-studio.ts';
 import { betaFinie, couperTesteur, dernierJour, finApres, lireBeta, listerTesteurs, reglerBeta, type ReglesBeta, type TesteurBeta } from '../lib/beta-admin.ts';
+import { SortieStudioAdmin } from './SortieStudioAdmin.tsx';
 import { VenteStudioAdmin } from './VenteStudioAdmin.tsx';
 
 //ms comment : Writes a date and time
@@ -110,6 +111,7 @@ export function BetaStudioAdmin() {
 
   return (
     <>
+      <SortieStudioAdmin />
       <section className="sets-bloc">
         <h2>{regles.eteinte ? mots.eteinte : finie ? mots.finie(jourEcrit(dernierJour(regles.fin))) : mots.ouverte(jourEcrit(dernierJour(regles.fin)))}</h2>
         <div className="sp-champs">
