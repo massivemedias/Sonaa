@@ -177,9 +177,14 @@ function PageDuStudio() {
   //ms comment : Key to leave the list, null for none
   const [stop, setStop] = useState(jetonDuStop);
   const sorti = useSortieStudio() !== null;
-  //ms comment : Sets the title, again when the downloads open
+  //ms comment : Sets the answer-first title, again when the downloads open
   useEffect(() => {
-    poserTitrePage(`${NOM_STUDIO}, ${etatDuStudio(langue, sorti)} · SONAA`);
+    const etat = etatDuStudio(langue, sorti);
+    poserTitrePage(
+      langue === 'en'
+        ? `Free DAW for Mac & Windows: ${NOM_STUDIO} (${etat}) · SONAA`
+        : `DAW gratuit Mac et Windows : ${NOM_STUDIO} (${etat}) · SONAA`
+    );
   }, [sorti]);
   //ms comment : Follows the address
   useEffect(() => {

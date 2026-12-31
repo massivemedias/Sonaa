@@ -29,6 +29,7 @@
 import CHEMINS_STYLES from '../data/chemins-styles.json';
 import { aSonGuide } from '../studio/rtfm/guides.ts';
 import { familleEstValide, guideParId, guideParSlug, pluginDeLAdresse } from '../studio/seo-guides.ts';
+import { cheminFestival2027, filtre2027DuSegment } from './festivals-2027-chemins.ts';
 
 //ms comment : Valid event family slugs matching the 14 families without importing the corpus
 const FAMILLES_SOIREES_SLUGS = new Set([
@@ -141,6 +142,11 @@ export function cheminDansLangue(chemin: string, cible: 'fr' | 'en'): string {
     const p = pageStudioDuNom(studioGuide[1]);
     if (p) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${p.en}/` : `/studio/${p.fr}/`;
   }
+  const fest2027 = nu.match(/^\/festivals\/2027\/([a-z0-9-]+)\/$/);
+  if (fest2027) {
+    const f = filtre2027DuSegment(fest2027[1] ?? '');
+    if (f) return cheminFestival2027(f, cible);
+  }
   if (cible === 'fr') return nu;
   const estSoireeUnitaire = /^\/soirees\/[a-z-]+\/[0-9a-f-]{36}\/$/.test(nu);
   if (ROUTES_AVEC_EN.test(nu) && !estSoireeUnitaire) return `${PREFIXE_ANGLAIS}${nu}`;
@@ -173,6 +179,15 @@ export function hashDuChemin(chemin: string): string | null {
   const lieu = c.match(/^\/clubs\/([a-z]+-[a-z]{2})\/([a-z0-9-]+)\/$/);
   if (lieu) return `#/clubs?city=${lieu[1]}&lieu=${lieu[2]}`;
   if (c === '/festivals/') return '#/clubs?type=festival';
+  const fest2027 = c.match(/^\/festivals\/2027\/([a-z0-9-]+)\/$/);
+  if (fest2027) {
+    const f = filtre2027DuSegment(fest2027[1] ?? '');
+    if (f) {
+      return f.genre === 'pays'
+        ? `#/clubs?type=festival&pays2027=${f.code}`
+        : `#/clubs?type=festival&mois2027=${f.mois}`;
+    }
+  }
   const festival = c.match(/^\/festivals\/([a-z0-9-]+)\/$/);
   if (festival) return `#/clubs?festival=${festival[1]}`;
   const label = c.match(/^\/labels\/([a-z0-9-]+)\/$/);
@@ -299,6 +314,10 @@ export function cheminDuHash(hash: string, cible: 'fr' | 'en' = 'fr'): string {
     const ville = q.get('city');
     const fest = q.get('festival');
     const lieu = q.get('lieu');
+    const pays2027 = q.get('pays2027');
+    const mois2027 = q.get('mois2027');
+    if (pays2027 && /^[A-Z]{2}$/.test(pays2027)) return cheminFestival2027({ genre: 'pays', code: pays2027 }, cible);
+    if (mois2027 && /^\d{4}-\d{2}$/.test(mois2027)) return cheminFestival2027({ genre: 'mois', mois: mois2027 }, cible);
     if (fest && /^[a-z0-9-]+$/.test(fest)) return versLangue(`/festivals/${fest}/`);
     if (q.get('type') === 'festival') return versLangue('/festivals/');
     if (lieu && ville && /^[a-z]+-[a-z]{2}$/.test(ville) && /^[a-z0-9-]+$/.test(lieu)) return versLangue(`/clubs/${ville}/${lieu}/`);

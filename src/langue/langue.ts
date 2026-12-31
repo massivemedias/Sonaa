@@ -3410,6 +3410,56 @@ interface Dictionnaire {
   readonly ficheLieuNatureSalle: string;
   //ms comment : Link text to the clubs atlas root
   readonly ficheLieuTousLesClubs: string;
+  //ms comment : SEO document title for the styles index page
+  readonly stylesIndexTitreSeo: string;
+  //ms comment : SEO document title for a style family page
+  readonly stylesFamilleTitreSeo: (famille: string, nb: number) => string;
+  //ms comment : H1 heading for the styles index page
+  readonly stylesIndexH1: string;
+  //ms comment : Heading for the full 257-genre comparison table
+  readonly stylesTableauTitre: string;
+  //ms comment : Placeholder for the genre table filter input
+  readonly stylesTableauFiltre: string;
+  //ms comment : Table column label for genre name
+  readonly stylesColGenre: string;
+  //ms comment : Table column label for family name
+  readonly stylesColFamille: string;
+  //ms comment : Table column label for emergence year
+  readonly stylesColAnnee: string;
+  //ms comment : Table column label for BPM range
+  readonly stylesColBpm: string;
+  //ms comment : Table column label for short origin
+  readonly stylesColOrigine: string;
+  //ms comment : Heading for the readable text drum pattern block
+  readonly motifBatterieTitre: string;
+  //ms comment : Button text to play a style drum pattern
+  readonly motifEcouter: string;
+  //ms comment : Button text to stop a style drum pattern
+  readonly motifArreter: string;
+  //ms comment : Heading for festivals featuring the current style
+  readonly styleFestivalsTitre: string;
+  //ms comment : Link text pointing from a style page to upcoming events
+  readonly styleSoireesLien: string;
+  //ms comment : Label for festivals whose next edition date is not yet announced
+  readonly dateAVenir: string;
+  //ms comment : Heading for 2027 festivals grouped by country
+  readonly festivals2027ParPays: string;
+  //ms comment : Heading for 2027 festivals grouped by month
+  readonly festivals2027ParMois: string;
+  //ms comment : SEO title for a 2027 country festivals page
+  readonly festivals2027TitrePays: (pays: string, n: number) => string;
+  //ms comment : SEO title for a 2027 month festivals page
+  readonly festivals2027TitreMois: (mois: string, n: number) => string;
+  //ms comment : H1 for a 2027 country festivals page
+  readonly festivals2027H1Pays: (pays: string) => string;
+  //ms comment : H1 for a 2027 month festivals page
+  readonly festivals2027H1Mois: (mois: string) => string;
+  //ms comment : Section heading for verified 2027 festival dates
+  readonly festivals2027DatesVerifiees: string;
+  //ms comment : Section heading for festivals awaiting 2027 date announcements
+  readonly festivals2027AutresPays: string;
+  //ms comment : SEO title for the festivals index page
+  readonly festivalsIndexTitreSeo: (n: number) => string;
   //ms comment : Text: "Account & tools"
   readonly menuSectionEspace: string;
   //ms comment : Text: "Legal information"
@@ -4900,12 +4950,12 @@ const FR: Dictionnaire = {
   ficheLieuChaqueAnnee: (mois) => `chaque année en ${mois.toLowerCase()}`,
   ficheLieuProchainesSoireesAu: (nom) => `Les prochaines soirées au ${nom}`,
   clubsVilleTitre: (ville) => `Les clubs de musique électronique à ${ville}`,
-  clubsVilleTitreSeo: (ville, n) => `Meilleurs clubs à ${ville} : ${n} clubs et bars électroniques · SONAA`,
-  festivalsIndexTitre: 'Festivals de musique électronique',
+  clubsVilleTitreSeo: (ville, n) => `Clubs techno et électro à ${ville} : ${n} adresses · SONAA`,
+  festivalsIndexTitre: 'Festivals techno et électroniques 2027',
   soireesVilleH1: (ville) => `Soirées électroniques à ${ville}`,
   soireesFamilleH1: (famille, ville) => `Soirées ${famille.toLowerCase()} à ${ville}`,
-  soireesVilleTitreSeo: (ville) => `Soirées électroniques à ${ville} : le calendrier des prochains jours · SONAA`,
-  soireesFamilleTitreSeo: (famille, ville) => `Soirées ${famille.toLowerCase()} à ${ville} : dates à venir · SONAA`,
+  soireesVilleTitreSeo: (ville) => `Soirées électro à ${ville} : dates à venir · SONAA`,
+  soireesFamilleTitreSeo: (famille, ville) => `Soirée ${famille.toLowerCase()} ${ville} : dates à venir · SONAA`,
   lieuCapacitePersonnes: (n) => `${n.toLocaleString('fr-CA')} personnes`,
   ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} à ${ville} · SONAA`,
   ficheLieuTitreFestival: (nom, ville) => `${nom} : festival électronique à ${ville} · SONAA`,
@@ -4913,6 +4963,31 @@ const FR: Dictionnaire = {
   ficheLieuNatureClub: 'club',
   ficheLieuNatureSalle: 'salle de concert',
   ficheLieuTousLesClubs: 'Tous les clubs',
+  stylesIndexTitreSeo: 'Genres de musique électronique : 257 styles, années, BPM et origines · SONAA',
+  stylesFamilleTitreSeo: (famille, nb) => `${famille} : les ${nb} genres, leur histoire et comment les produire · SONAA`,
+  stylesIndexH1: 'Genres de musique électronique',
+  stylesTableauTitre: 'Tableau complet des 257 genres',
+  stylesTableauFiltre: 'Filtrer un genre, une famille ou une ville...',
+  stylesColGenre: 'Genre',
+  stylesColFamille: 'Famille',
+  stylesColAnnee: 'Année',
+  stylesColBpm: 'BPM',
+  stylesColOrigine: 'Origine',
+  motifBatterieTitre: 'Motif de batterie (drum pattern)',
+  motifEcouter: 'Écouter le motif',
+  motifArreter: 'Arrêter',
+  styleFestivalsTitre: 'Festivals qui jouent ce style',
+  styleSoireesLien: 'Voir les soirées à venir',
+  dateAVenir: 'date à venir',
+  festivals2027ParPays: 'Festivals 2027 par pays',
+  festivals2027ParMois: 'Festivals 2027 par mois',
+  festivals2027TitrePays: (pays, n) => `Festivals techno et électroniques 2027 (${pays}) : ${n} dates vérifiées · SONAA`,
+  festivals2027TitreMois: (mois, n) => `Festivals techno et électroniques en ${mois.toLowerCase()} : ${n} dates vérifiées · SONAA`,
+  festivals2027H1Pays: (pays) => `Festivals électroniques 2027 : ${pays}`,
+  festivals2027H1Mois: (mois) => `Festivals électroniques en ${mois.toLowerCase()}`,
+  festivals2027DatesVerifiees: 'Dates 2027 vérifiées',
+  festivals2027AutresPays: 'Autres festivals du pays (date à venir)',
+  festivalsIndexTitreSeo: (n) => `Festivals techno et électroniques 2027 : ${n} dates vérifiées · SONAA`,
   menuSectionEspace: 'Espace & outils',
   menuSectionLegal: 'Informations légales',
   encartMention: (annonceur) => `Annonce · ${annonceur}`,
@@ -6730,11 +6805,11 @@ const EN: Dictionnaire = {
   ficheLieuChaqueAnnee: (mois) => `every year in ${mois}`,
   ficheLieuProchainesSoireesAu: (nom) => `Upcoming nights at ${nom}`,
   clubsVilleTitre: (ville) => `Electronic music clubs in ${ville}`,
-  clubsVilleTitreSeo: (ville, n) => `Best clubs in ${ville}: ${n} electronic clubs and music bars · SONAA`,
-  festivalsIndexTitre: 'Electronic music festivals',
+  clubsVilleTitreSeo: (ville, n) => `${ville} clubs: ${n} techno, house & electronic venues · SONAA`,
+  festivalsIndexTitre: 'Techno & electronic music festivals 2027',
   soireesVilleH1: (ville) => `Electronic music events in ${ville}`,
   soireesFamilleH1: (famille, ville) => `${famille} events in ${ville}`,
-  soireesVilleTitreSeo: (ville) => `Electronic music events in ${ville}: upcoming nights · SONAA`,
+  soireesVilleTitreSeo: (ville) => `${ville} electronic & EDM events: upcoming nights · SONAA`,
   soireesFamilleTitreSeo: (famille, ville) => `${famille} events in ${ville}: upcoming nights · SONAA`,
   lieuCapacitePersonnes: (n) => `${n.toLocaleString('en-CA')} capacity`,
   ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} in ${ville} · SONAA`,
@@ -6743,6 +6818,31 @@ const EN: Dictionnaire = {
   ficheLieuNatureClub: 'club',
   ficheLieuNatureSalle: 'concert venue',
   ficheLieuTousLesClubs: 'All clubs',
+  stylesIndexTitreSeo: 'Electronic music genres: 257 styles, years, BPM & origins · SONAA',
+  stylesFamilleTitreSeo: (famille, nb) => `${famille}: ${nb} genres, their history and how to produce them · SONAA`,
+  stylesIndexH1: 'Electronic music genres',
+  stylesTableauTitre: 'All 257 genres at a glance',
+  stylesTableauFiltre: 'Filter by genre, family or city...',
+  stylesColGenre: 'Genre',
+  stylesColFamille: 'Family',
+  stylesColAnnee: 'Year',
+  stylesColBpm: 'BPM',
+  stylesColOrigine: 'Origin',
+  motifBatterieTitre: 'Drum pattern',
+  motifEcouter: 'Play pattern',
+  motifArreter: 'Stop',
+  styleFestivalsTitre: 'Festivals featuring this style',
+  styleSoireesLien: 'Browse upcoming events',
+  dateAVenir: 'date TBA',
+  festivals2027ParPays: '2027 festivals by country',
+  festivals2027ParMois: '2027 festivals by month',
+  festivals2027TitrePays: (pays, n) => `Techno & electronic festivals 2027 (${pays}): ${n} verified dates · SONAA`,
+  festivals2027TitreMois: (mois, n) => `Techno & electronic festivals in ${mois}: ${n} verified dates · SONAA`,
+  festivals2027H1Pays: (pays) => `Electronic festivals 2027: ${pays}`,
+  festivals2027H1Mois: (mois) => `Electronic festivals in ${mois}`,
+  festivals2027DatesVerifiees: 'Verified 2027 dates',
+  festivals2027AutresPays: 'More festivals in this country (date TBA)',
+  festivalsIndexTitreSeo: (n) => `Techno & electronic music festivals 2027: ${n} verified dates · SONAA`,
   menuSectionEspace: 'Account & tools',
   menuSectionLegal: 'Legal information',
   encartMention: (annonceur) => `Ad · ${annonceur}`,

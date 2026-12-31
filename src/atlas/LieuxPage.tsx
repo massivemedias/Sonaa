@@ -32,6 +32,8 @@ import {
   estEspaceALouer,
 } from '../data/espaces-a-louer.ts';
 import { FicheLieuPage } from './FicheLieuPage.tsx';
+import { Festivals2027Page } from './Festivals2027Page.tsx';
+import type { FiltreFestivals2027 } from '../lib/festivals-2027-chemins.ts';
 import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { ZONES_RA_PAR_VILLE, soireesPourLieu } from './soirees-du-lieu.ts';
 import { agenda, ouJeSuis, type OuJeSuis, type Soiree } from '../lib/agenda.ts';
@@ -343,19 +345,35 @@ function lienFicheLieu(lieu: LieuOuFestival): string | null {
   return null;
 }
 
-//ms comment : Wrapper rendering a dedicated page for a single venue/festival or the full Atlas otherwise
+//ms comment : Reads a 2027 festival country or month filter from the hash query string
+function lireFiltre2027DuHash(hash: string): FiltreFestivals2027 | null {
+  const q = new URLSearchParams(hash.split('?')[1] ?? '');
+  const pays = q.get('pays2027');
+  if (pays && /^[A-Z]{2}$/.test(pays)) return { genre: 'pays', code: pays };
+  const mois = q.get('mois2027');
+  if (mois && /^\d{4}-\d{2}$/.test(mois)) return { genre: 'mois', mois };
+  return null;
+}
+
+//ms comment : Wrapper rendering a dedicated page for a single venue/festival, 2027 slice, or the full Atlas otherwise
 export function LieuxPage() {
   //ms comment : Single venue or festival targeted by the current URL
   const [lieuDedie, setLieuDedie] = useState<LieuOuFestival | null>(() => lireLieuDuHash(window.location.hash));
+  //ms comment : 2027 festival country or month filter targeted by the current URL
+  const [filtre2027, setFiltre2027] = useState<FiltreFestivals2027 | null>(() => lireFiltre2027DuHash(window.location.hash));
 
   //ms comment : Keeps dedicated page in sync with hash navigation
   useEffect(() => {
-    const suivre = (): void => setLieuDedie(lireLieuDuHash(window.location.hash));
+    const suivre = (): void => {
+      setLieuDedie(lireLieuDuHash(window.location.hash));
+      setFiltre2027(lireFiltre2027DuHash(window.location.hash));
+    };
     window.addEventListener('hashchange', suivre);
     return () => window.removeEventListener('hashchange', suivre);
   }, []);
 
   if (lieuDedie) return <FicheLieuPage lieu={lieuDedie} tousLieux={LIEUX} />;
+  if (filtre2027) return <Festivals2027Page filtre={filtre2027} />;
   return <AtlasLieux />;
 }
 
