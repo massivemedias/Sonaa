@@ -1,7 +1,7 @@
 # ADR-161 : ménage de l'index, sitemaps découpés, `lastmod` réel et IndexNow incrémental
 
 - **Date** : 31 décembre 2026
-- **Statut** : acceptée, en ligne (lot 1 ; `noindex` massif sur labels en attente de validation de Mika)
+- **Statut** : acceptée, en ligne (lots 1 et 2)
 - **Contexte** : Mission 3 SEO (après ADR-153, ADR-157 et ADR-159)
 
 ## Problème
@@ -34,4 +34,14 @@
 - Search Console peut désormais suivre séparément l'indexation de chaque type de page via `sitemap.xml`.
 - Les moteurs compatibles IndexNow ne reçoivent que les changements réels.
 - Les soirées manuelles passées et éditions terminées ne laissent plus de pages mortes.
-- Le passage en `noindex` du lot de labels gabarits/vides attend la confirmation oui/non de Mika.
+- Le passage en `noindex` du lot de labels gabarits/vides : voir le lot 2.
+
+## Lot 2 : les labels presque vides (31 décembre 2026)
+
+- Mika, sur une carte : « Oui, cache-les » (923 fiches proposées, réversible).
+- La règle vit dans `scripts/lib/labels-minces.ts` (avec tests) : `noindex, follow` en français et en anglais quand une
+  fiche n'a ni vrai texte de 120 caractères, ni sortie connue, ni morceau de l'atlas, ni trois sorties récentes.
+- Les fiches qui montrent trois sorties récentes ou plus restent dans Google : le premier compte ne regardait pas
+  `labels-actu.json`. Une fiche cachée revient toute seule dès qu'elle a de quoi se lire ; elle reste sur le site.
+- La phrase automatique « actif dans les courants Tech House, House, Deep House », la même sur 826 fiches et souvent
+  fausse, est retirée de `labels.json`, avec sa jumelle anglaise mal écrite. Le pays reste.
