@@ -37,6 +37,10 @@ export interface Telechargement {
   readonly windows: string;
 }
 
+//ms comment : True on phones and tablets where the desktop app cannot be installed
+export const estMobile = (agent: string, doigts = 0): boolean =>
+  /iPhone|iPad|iPod|Android|Mobile/i.test(agent) || (/Macintosh/i.test(agent) && doigts >= 2);
+
 /** Le systeme du visiteur, pour lui montrer d'abord le bon paquet. Nul sur un
     telephone, une tablette ou Linux : les deux paquets y sont proposes. */
 //ms comment : System of the visitor, or null

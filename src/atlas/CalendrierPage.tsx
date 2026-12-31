@@ -70,6 +70,7 @@ import { AjouterSoiree } from './AjouterSoiree.tsx';
 import { PartageSoiree } from './PartageSoiree.tsx';
 import { MettreEnAvant } from './MettreEnAvant.tsx';
 import { BoutonBillets } from './BoutonBillets.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { confirmerMise, enAvantDabord, misesEnAvant, sessionDeLAdresse } from '../lib/mise-en-avant.ts';
 import { useSession } from '../lib/useSession.ts';
 import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
@@ -1741,6 +1742,7 @@ export function CalendrierPage() {
           )}
         </div>
         {slugVille && <Encart emplacement="calendrier" contexte={{ ville: slugVille }} />}
+        <BandeStudio sorte="calendrier" />
         {/* LE PIED DE PAGE EST DANS LA COLONNE, PAS DEHORS.
             Il vivait apres </main>, donc a la largeur de la fenetre : ses
             quatre colonnes commencaient au bord gauche de l'ecran pendant que

@@ -39,6 +39,7 @@ import {
 import { FaIcon } from './FaIcon.tsx';
 import { SiteNav } from './SiteNav.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { ContributeActions } from './ContributeActions.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
@@ -643,6 +644,8 @@ export function ParcourirView() {
             allerFamille={() => aller({ k: 'famille', fi: niveau.fi })}
           />
         )}
+
+        <BandeStudio sorte="style" sujet={niveau.k === 'genre' ? genreCourant?.label : familleCourante?.label} />
 
         {/* LE PIED DE PAGE MANQUAIT ICI, ET SEULEMENT ICI.
 

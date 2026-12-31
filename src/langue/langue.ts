@@ -3312,6 +3312,40 @@ interface Dictionnaire {
   readonly avisLangueLien: string;
   //ms comment : Label for the dismiss button of the language notice bar
   readonly avisLangueFermer: string;
+  //ms comment : Accessibility label for the contextual Sonaa Studio strip
+  readonly bandeStudioRegion: string;
+  //ms comment : Primary desktop CTA when downloads are not open yet
+  readonly bandeStudioDecouvrir: string;
+  //ms comment : Primary desktop CTA once beta downloads are open
+  readonly bandeStudioEssayer: string;
+  //ms comment : Primary phone CTA opening the existing email-link dialog
+  readonly bandeStudioMobileBouton: string;
+  //ms comment : Secondary label page CTA leading to demo submission
+  readonly bandeStudioEnvoyerDemo: string;
+  //ms comment : Contextual strip heading on style, family and index pages
+  readonly bandeStudioStyleTitre: (nom?: string) => string;
+  //ms comment : Supporting sentence on style pages
+  readonly bandeStudioStyleTexte: string;
+  //ms comment : Contextual strip heading on event, club and festival pages
+  readonly bandeStudioSoireesTitre: string;
+  //ms comment : Supporting sentence on calendar and city pages
+  readonly bandeStudioCalendrierTexte: string;
+  //ms comment : Supporting sentence on dedicated club pages
+  readonly bandeStudioClubTexte: string;
+  //ms comment : Supporting sentence on dedicated festival pages
+  readonly bandeStudioFestivalTexte: string;
+  //ms comment : Contextual strip heading on brand and gear pages
+  readonly bandeStudioMachineTitre: string;
+  //ms comment : Supporting sentence on brand and gear pages
+  readonly bandeStudioMachineTexte: (nom?: string) => string;
+  //ms comment : Contextual strip heading on label pages
+  readonly bandeStudioLabelTitre: string;
+  //ms comment : Supporting sentence on label pages
+  readonly bandeStudioLabelTexte: (nom?: string) => string;
+  //ms comment : Contextual strip heading on the News feed
+  readonly bandeStudioNewsTitre: string;
+  //ms comment : Supporting sentence on the News feed
+  readonly bandeStudioNewsTexte: string;
   //ms comment : Heading for styles list on a dedicated venue or festival page
   readonly ficheLieuStylesTitre: string;
   //ms comment : Heading for the next edition block on a festival page
@@ -4813,6 +4847,32 @@ const FR: Dictionnaire = {
   avisLangueTexte: 'This page is in French.',
   avisLangueLien: 'Read this page in English',
   avisLangueFermer: 'Close language notice',
+  bandeStudioRegion: 'Sonaa Studio',
+  bandeStudioDecouvrir: 'Découvrir Sonaa Studio',
+  bandeStudioEssayer: 'Essayer Sonaa Studio',
+  bandeStudioMobileBouton: 'Reçois le lien sur ton ordinateur',
+  bandeStudioEnvoyerDemo: 'Envoie ta démo',
+  bandeStudioStyleTitre: (nom) =>
+    nom
+      ? `Fais ta propre boucle de ${nom} : les clips sont déjà dans Sonaa Studio`
+      : 'Fais ta propre boucle : les clips des 257 styles sont déjà dans Sonaa Studio',
+  bandeStudioStyleTexte: 'Des clips prêts à jouer dans ce style, avec leurs instruments et effets sur Mac et Windows.',
+  bandeStudioSoireesTitre: 'Tu produis aussi ?',
+  bandeStudioCalendrierTexte: 'Compose tes propres morceaux dans Sonaa Studio, notre app pour Mac et Windows.',
+  bandeStudioClubTexte: 'Prépare tes prochains morceaux pour le club dans Sonaa Studio, sur Mac et Windows.',
+  bandeStudioFestivalTexte: 'Entre deux festivals, compose tes propres morceaux dans Sonaa Studio, sur Mac et Windows.',
+  bandeStudioMachineTitre: 'Branche-la dans Sonaa Studio',
+  bandeStudioMachineTexte: (nom) =>
+    nom
+      ? `Pilote ${nom}, tes machines MIDI et tes plugins VST3, CLAP ou Audio Units dans Sonaa Studio.`
+      : 'Pilote tes machines MIDI et tes plugins VST3, CLAP ou Audio Units dans Sonaa Studio.',
+  bandeStudioLabelTitre: 'Envoie ta démo',
+  bandeStudioLabelTexte: (nom) =>
+    nom
+      ? `Finalise ta track dans Sonaa Studio, puis envoie ta démo à ${nom} et aux labels ouverts sur SONAA.`
+      : 'Finalise ta track dans Sonaa Studio, puis envoie ta démo aux labels ouverts sur SONAA.',
+  bandeStudioNewsTitre: 'Passe de l’actu à la prod',
+  bandeStudioNewsTexte: 'Teste tes idées dans Sonaa Studio, notre app de production pour Mac et Windows.',
   ficheLieuStylesTitre: 'Les styles',
   ficheLieuProchaineEditionTitre: 'Prochaine édition',
   ficheLieuSourceAnnonce: 'Source de l’annonce',
@@ -6614,6 +6674,32 @@ const EN: Dictionnaire = {
   avisLangueTexte: 'Cette page est en anglais.',
   avisLangueLien: 'Lire cette page en français',
   avisLangueFermer: 'Fermer cet avis',
+  bandeStudioRegion: 'Sonaa Studio',
+  bandeStudioDecouvrir: 'Discover Sonaa Studio',
+  bandeStudioEssayer: 'Try Sonaa Studio',
+  bandeStudioMobileBouton: 'Get the link on your computer',
+  bandeStudioEnvoyerDemo: 'Send your demo',
+  bandeStudioStyleTitre: (nom) =>
+    nom
+      ? `Make your own ${nom} loop: the clips are already in Sonaa Studio`
+      : 'Make your own loop: clips for all 257 styles are already in Sonaa Studio',
+  bandeStudioStyleTexte: 'Ready-to-play clips in this style, with instruments and effects for Mac and Windows.',
+  bandeStudioSoireesTitre: 'Do you produce too?',
+  bandeStudioCalendrierTexte: 'Write your own tracks in Sonaa Studio, our app for Mac and Windows.',
+  bandeStudioClubTexte: 'Build your next club tracks in Sonaa Studio, for Mac and Windows.',
+  bandeStudioFestivalTexte: 'Between festivals, write your own tracks in Sonaa Studio, for Mac and Windows.',
+  bandeStudioMachineTitre: 'Plug it into Sonaa Studio',
+  bandeStudioMachineTexte: (nom) =>
+    nom
+      ? `Run ${nom}, your MIDI gear and VST3, CLAP or Audio Units plugins inside Sonaa Studio.`
+      : 'Run your MIDI gear and VST3, CLAP or Audio Units plugins inside Sonaa Studio.',
+  bandeStudioLabelTitre: 'Send your demo',
+  bandeStudioLabelTexte: (nom) =>
+    nom
+      ? `Finish your track in Sonaa Studio, then send your demo to ${nom} and open labels on SONAA.`
+      : 'Finish your track in Sonaa Studio, then send your demo to open labels on SONAA.',
+  bandeStudioNewsTitre: 'Go from reading to producing',
+  bandeStudioNewsTexte: 'Try your ideas in Sonaa Studio, our production app for Mac and Windows.',
   ficheLieuStylesTitre: 'Styles',
   ficheLieuProchaineEditionTitre: 'Next edition',
   ficheLieuSourceAnnonce: 'Announcement source',

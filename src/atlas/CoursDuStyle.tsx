@@ -429,14 +429,6 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
      au meme identifiant, et chacun y renvoie ici. */
   const suite = cours && (
     <>
-      <section className="cours-section">
-        <h3 className="cours-section-titre">{t.coursStudioTitre}</h3>
-        <p>{t.coursStudio}</p>
-        <a className="cours-studio-lien" href="#/studio">
-          {t.coursStudioLien}
-        </a>
-      </section>
-
       {outils.autres.length > 0 && (
         <section className="cours-section">
           <h3 className="cours-section-titre">{t.coursAutresOutils}</h3>

@@ -1,0 +1,129 @@
+/*ms comment : Flat editorial inline strip introducing Sonaa Studio on content pages (ADR-159) */
+
+/*ms comment : Inline hairline-bounded strip placed in normal document flow */
+.bande-studio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin: 40px 0 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+}
+
+/*ms comment : Reading column holding status, heading and concise description */
+.bs-mots {
+  flex: 1 1 320px;
+  max-width: 62ch;
+}
+
+/*ms comment : Live app release status line sourced from studio.ts and sortie-studio.ts */
+.bs-etat {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+/*ms comment : Contextual strip heading */
+.bs-titre {
+  margin: 0 0 6px;
+  font-family: var(--police);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--encre);
+}
+
+/*ms comment : Supporting single-sentence pitch */
+.bs-texte {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Action links and button container */
+.bs-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/*ms comment : Primary flat square button matching the site accent */
+.bs-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border: 0;
+  background: var(--accent);
+  color: var(--fond);
+  font-family: var(--police);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/*ms comment : Secondary text link with comfortable touch target */
+.bs-secondaire {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 0;
+  color: var(--encre);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/*ms comment : Hover state on secondary text link */
+.bs-secondaire:hover {
+  color: var(--accent);
+}
+
+/*ms comment : Spacing adjustment inside the dedicated venue/festival column */
+.fl-corps .bande-studio {
+  margin-top: 0;
+  border-top: 0;
+}
+
+/*ms comment : Spacing adjustment inside the Atlas main wrapper */
+.page-lieux .bande-studio {
+  margin-top: 48px;
+}
+
+/*ms comment : Spacing adjustment inside the calendar main column */
+.cal .bande-studio {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 720px) {
+  /*ms comment : Stack text and actions vertically on narrow phones */
+  .bande-studio {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 28px;
+    padding: 20px 0;
+  }
+
+  /*ms comment : Reset flex-basis so vertical stacking never reserves 320px height */
+  .bs-mots {
+    flex: none;
+    width: 100%;
+  }
+
+  /*ms comment : Ensure action links wrap cleanly on phones */
+  .bs-gestes {
+    width: 100%;
+  }
+}

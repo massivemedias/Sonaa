@@ -168,6 +168,8 @@ interface MesurePage {
   readonly mainText: string;
   //ms comment : True when the full Atlas map/grid container is mounted
   readonly aAtlasPlan: boolean;
+  //ms comment : Number of inline Sonaa Studio strips rendered on the page
+  readonly nbBandesStudio: number;
 }
 
 //ms comment : Launches Chrome with Playwright, falling back to bundled Chromium
@@ -213,6 +215,7 @@ async function mesurerPage(
         avisHref: visible ? avis.getAttribute('href') : null,
         mainText: (document.querySelector('main')?.textContent ?? '').replace(/\\s+/g, ' ').trim(),
         aAtlasPlan: document.querySelector('.lx-plan') !== null,
+        nbBandesStudio: document.querySelectorAll('.bande-studio').length,
       };
     })()`)) as MesurePage;
   } finally {
@@ -251,6 +254,9 @@ try {
         erreurs.push(`${label} : h1="${vu.h1}", attendu="${attendu.h1}"`);
       }
       if (jumelle && vu.avisHref !== jumelle) erreurs.push(`${label} : avis langue=${vu.avisHref}, attendu=${jumelle}`);
+      if (paire.nom !== 'plugin' && paire.nom !== 'guide' && vu.nbBandesStudio !== 1) {
+        erreurs.push(`${label} : ${vu.nbBandesStudio} bande(s) .bande-studio, attendu=1`);
+      }
     }
     if (paire.h1Traduit && fr.h1 === en.h1) {
       erreurs.push(`${paire.nom} : h1 identique en FR et EN ("${fr.h1}")`);
@@ -332,6 +338,28 @@ try {
     if (textesUniques.size !== mesures.length) erreurs.push(`${groupe} : textes principaux identiques (${textesUniques.size}/${mesures.length})`);
     console.log(`  ${groupe.padEnd(10)} ${mesures.length} fiches distinctes sans .lx-plan`);
   }
+
+  // 6. Mobile iPhone check: calendar shows one strip with the email-link button that opens the existing dialog
+  {
+    const ctx = await navigateur.newContext({
+      locale: 'fr-CA',
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1',
+    });
+    const page = await ctx.newPage();
+    await page.goto(`${ORIGINE_LOCALE}${PAIRES_SOIREES.fr}`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction('document.querySelector("main.prerendu") === null && document.querySelector(".bande-studio") !== null', { timeout: 25000 });
+    const btn = page.locator('.bande-studio button.bs-action');
+    const texteBtn = ((await btn.textContent()) ?? '').trim();
+    if (texteBtn !== 'Reçois le lien sur ton ordinateur') {
+      erreurs.push(`mobile bande-studio : bouton="${texteBtn}", attendu="Reçois le lien sur ton ordinateur"`);
+    }
+    await btn.click();
+    await page.waitForSelector('dialog.prv[open]', { timeout: 10000 });
+    console.log('  mobile     bande-studio -> bouton iPhone ouvre FenetrePrevenir');
+    await ctx.close();
+  }
 } finally {
   await navigateur.close();
   arreter();
@@ -343,4 +371,4 @@ if (erreurs.length > 0) {
   process.exit(1);
 }
 
-console.log(`\nLangue SEO : ${PAIRES.length} paires FR/EN, fiches clubs/festivals dediees, avis de langue, racine et navigation /en/ conformes.`);
+console.log(`\nLangue SEO : ${PAIRES.length} paires FR/EN, fiches clubs/festivals dediees, bandes Studio, avis de langue, racine et navigation /en/ conformes.`);
