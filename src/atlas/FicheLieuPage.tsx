@@ -82,6 +82,10 @@ export function FicheLieuPage({ lieu, tousLieux }: FicheLieuProps) {
     estFestival && lieu.prochaineEdition && lieu.prochaineEdition.fin >= AUJOURDHUI_ISO
       ? lieu.prochaineEdition
       : null;
+  const editionPassee =
+    estFestival && lieu.prochaineEdition && lieu.prochaineEdition.fin < AUJOURDHUI_ISO
+      ? lieu.prochaineEdition
+      : null;
 
   const natureTexte = estFestival
     ? t.lieuTypeFestival
@@ -287,6 +291,25 @@ export function FicheLieuPage({ lieu, tousLieux }: FicheLieuProps) {
                 )}{' '}
                 <a className="fl-lien-texte" href={edition.source} target="_blank" rel="noreferrer noopener">
                   {t.ficheLieuSourceAnnonce}
+                </a>
+              </p>
+            </section>
+          )}
+
+          {editionPassee && (
+            <section className="fl-section" aria-labelledby="fl-edition-passee-titre">
+              <h2 id="fl-edition-passee-titre" className="fl-sous-titre">
+                {t.ficheLieuEditionTermineeTitre}
+              </h2>
+              <p className="fl-texte">
+                {t.ficheLieuEditionTermineeTexte(lieu.nom, editionPassee.debut.slice(0, 4))}{' '}
+                {lienCalendrierVille && (
+                  <a className="fl-lien-texte" href={lienCalendrierVille}>
+                    {t.lieuVoirCalendrierVille(villeAffichee)}
+                  </a>
+                )}{' '}
+                <a className="fl-lien-texte" href={lienIndexFestivals}>
+                  {t.ficheLieuTousFestivals}
                 </a>
               </p>
             </section>

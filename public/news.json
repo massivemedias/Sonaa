@@ -1,5 +1,5 @@
 {
- "fait": "2026-12-31T06:46:26.153Z",
+ "fait": "2026-12-31T19:58:27.151Z",
  "articles": [
   {
    "source": "midnightrebels",
@@ -56,30 +56,12 @@
    "integral": true
   },
   {
-   "source": "gearnews",
-   "titre": "Behringer Pro-800 Alternative Firmware Adds MPE & Layers!",
-   "lien": "https://www.gearnews.com/behringer-pro-800-synth/",
-   "date": "2026-12-29T01:23:00.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2023/04/klaine-pro-8000-T.jpg",
-   "resume": "Own a Behringer Pro-800? Then you’re in luck, as Klaine’s Pro-8000 firmware turns it into a powerful beast of a synth. An even beastlier synth! Behringer Pro-800 Behringer Pro-800 Alternative Firmware Clone of…",
-   "integral": true
-  },
-  {
    "source": "attack",
    "titre": "Erica Synths Razornator Competition Winners Announced",
    "lien": "https://www.attackmagazine.com/news/erica-synths-razornator-compeition-winners-announced/",
    "date": "2026-12-28T16:36:48.000Z",
    "image": "https://www.attackmagazine.com/wp-content/uploads/2026/12/Attack-Mag-News-Erica-Synths-Razornator-Winners-Announced-2-1130x386.png",
    "resume": "All names went into Santa's hat, and the winners were picked entirely at random. No naughty or nice list involved . Read on to see if it’s you . We are pleased to announce that we have now chosen, at random, the winner…",
-   "integral": true
-  },
-  {
-   "source": "gearnews",
-   "titre": "Behringer Pro VS Mini – UPDATE: 3.0 Firmware with New Features!",
-   "lien": "https://www.gearnews.com/behringer-pro-vs-mini-update/",
-   "date": "2026-12-28T12:54:41.000Z",
-   "image": "https://cdn-uploads.gearnews.com/uploads/2024/12/ProVS3.jpg",
-   "resume": "Behringer’s Pro VS Mini receives a v3.0 firmware update that brings a collection of useful updates, including FM, new FX and audio over USB! [ UPDATE: December 28th, 2026 ] Almost two years to the day after their last…",
    "integral": true
   },
   {

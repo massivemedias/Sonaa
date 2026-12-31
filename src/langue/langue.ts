@@ -3372,6 +3372,10 @@ interface Dictionnaire {
   readonly ficheLieuFilClubs: string;
   //ms comment : Breadcrumb label for the festivals index
   readonly ficheLieuFilFestivals: string;
+  //ms comment : Heading shown when a festival dated edition has already passed
+  readonly ficheLieuEditionTermineeTitre: string;
+  //ms comment : Sentence shown when a festival dated edition has ended
+  readonly ficheLieuEditionTermineeTexte: (nom: string, annee: string) => string;
   //ms comment : Sentence describing the next dated festival edition
   readonly ficheLieuProchaineEditionTexte: (nom: string, annee: string, debut: string, fin: string, ville: string) => string;
   //ms comment : Phrase indicating the usual month of an annual festival
@@ -4886,6 +4890,9 @@ const FR: Dictionnaire = {
   ficheLieuVoirFiche: 'Voir la fiche',
   ficheLieuFilClubs: 'Clubs',
   ficheLieuFilFestivals: 'Festivals',
+  ficheLieuEditionTermineeTitre: 'Édition terminée',
+  ficheLieuEditionTermineeTexte: (nom, annee) =>
+    `L’édition ${annee} de ${nom} est terminée. La prochaine édition sera ajoutée dès son annonce officielle.`,
   ficheLieuProchaineEditionTexte: (nom, annee, debut, fin, ville) =>
     debut === fin
       ? `${nom} ${annee} a lieu le ${debut} à ${ville}.`
@@ -6713,6 +6720,9 @@ const EN: Dictionnaire = {
   ficheLieuVoirFiche: 'View venue page',
   ficheLieuFilClubs: 'Clubs',
   ficheLieuFilFestivals: 'Festivals',
+  ficheLieuEditionTermineeTitre: 'Past edition',
+  ficheLieuEditionTermineeTexte: (nom, annee) =>
+    `The ${annee} edition of ${nom} has ended. The next edition will be listed as soon as it is officially announced.`,
   ficheLieuProchaineEditionTexte: (nom, annee, debut, fin, ville) =>
     debut === fin
       ? `${nom} ${annee} takes place on ${debut} in ${ville}.`
