@@ -1,18 +1,19 @@
-/* READ THE FUCKIN' MANUAL ! Un site dans le site (Mika, 31 decembre 2026) :
- * « avec un fil d'Ariane, on peut revenir a l'accueil, on garde toujours le menu
- * de sonaa.ca ». Voir docs/adr/ADR-155-rtfm.md.
+/* READ THE FUCKIN' MANUAL ! Le mode d'emploi de Sonaa Studio (Mika,
+ * 31 decembre 2026, ADR-155). Il vit dans Sonaa Studio : son menu est celui du
+ * Studio (BarreStudio.tsx, ADR-156), et le fil dit ou l'on est.
  *
- * Sa barre reste collee sous celle du site : le mot RTFM ramene a son accueil,
- * ses sept familles sont son menu, toujours en vue (Mika, le meme jour : « je
- * ne vois pas le menu, c'est cense etre un sous site »), et le fil dit ou l'on
- * est. Sur un ecran etroit, une seule liste porte tous les plugins. */
+ * SON ACCUEIL EST FAIT D'IMAGES. La premiere version etait une liste de textes
+ * en deux colonnes sous de grosses bandes : « c'est grossier, ca va pas, c'est
+ * pas clair ». Le guide pret en grand, puis la vraie face de chaque plugin et
+ * son nom, rien d'autre. */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
-import { EnTeteSite } from '../../atlas/EnTeteSite.tsx';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { AfficheDePage } from '../../design/AfficheDePage.tsx';
 import { langue, t } from '../../langue/langue.ts';
+import { EnTeteStudio } from '../BarreStudio.tsx';
+import { captureDe, mesureDe } from '../plugins.ts';
 import { FilAriane, FinStudio } from '../StudioPagesSeo.tsx';
-import { GrandSon, plat, UnBloc } from './Blocs.tsx';
+import { GrandSon, UnBloc } from './Blocs.tsx';
 import { chargerGuide, type GuideCharge } from './charger.ts';
 import CATALOGUE from './donnees/catalogue.json';
 import { aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
@@ -33,203 +34,131 @@ const descendre = (id: string, doux: boolean): void => {
   document.getElementById(id)?.scrollIntoView({ behavior: doux && !calme ? 'smooth' : 'auto', block: 'start' });
 };
 
-//ms comment : The bar of the manual, under the bar of the site
-function Barre({ slug, chapitres }: { readonly slug?: SlugGuide; readonly chapitres?: readonly { readonly id: string; readonly court: string }[] }) {
-  //ms comment : The bar, to close its lists
-  const barre = useRef<HTMLDivElement>(null);
-  //ms comment : Closes the open list
-  const fermer = useCallback((sauf?: EventTarget | null): void => {
-    barre.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((d) => {
-      if (!(sauf instanceof Node && d.contains(sauf))) d.open = false;
-    });
-  }, []);
-  //ms comment : A click elsewhere or Escape closes the lists
-  useEffect(() => {
-    //ms comment : Click elsewhere
-    const auClic = (e: globalThis.PointerEvent): void => fermer(e.target);
-    //ms comment : Escape
-    const auClavier = (e: globalThis.KeyboardEvent): void => {
-      if (e.key === 'Escape') fermer();
-    };
-    document.addEventListener('pointerdown', auClic);
-    document.addEventListener('keydown', auClavier);
-    return () => {
-      document.removeEventListener('pointerdown', auClic);
-      document.removeEventListener('keydown', auClavier);
-    };
-  }, [fermer]);
-  //ms comment : Clock that closes a family once the mouse has left
-  const minuterie = useRef(0);
-  //ms comment : Stops the clock at the end
-  useEffect(() => () => window.clearTimeout(minuterie.current), []);
-  //ms comment : Opens a family under the mouse, like the menu of the site
-  const auSurvol = (e: PointerEvent<HTMLDetailsElement>): void => {
-    if (e.pointerType !== 'mouse') return;
-    window.clearTimeout(minuterie.current);
-    fermer(e.currentTarget);
-    e.currentTarget.open = true;
-  };
-  //ms comment : Closes it a little after the mouse has left
-  const auDepart = (e: PointerEvent<HTMLDetailsElement>): void => {
-    if (e.pointerType === 'mouse') minuterie.current = window.setTimeout(() => fermer(), 180);
-  };
-  //ms comment : A click of the mouse keeps the family open; the keyboard and the finger open and close it
-  const auMot = (e: MouseEvent<HTMLElement>): void => {
-    if (e.detail > 0 && window.matchMedia('(hover: hover)').matches) e.preventDefault();
-  };
-  //ms comment : Links to the plugins of a family
-  const liens = (plugins: readonly PluginDuRtfm[]) =>
-    plugins.map((p) => (
-      <a key={p.slug} href={adresse(p.slug)} data-pret={aSonGuide(p.slug) ? '1' : undefined} aria-current={p.slug === slug ? 'page' : undefined}>
-        {p.nom}
-      </a>
-    ));
+//ms comment : Path back to the main page, for the home or a guide
+function Fil({ slug }: { readonly slug?: SlugGuide }) {
   return (
-    <div className="rtfm-barre" ref={barre}>
-      <div className="stu-large">
-        <a className="rtfm-mot" href={ACCUEIL} aria-current={slug ? undefined : 'page'}>
-          RTFM
-        </a>
-        <nav className="rtfm-familles" aria-label={t.rtfm.menu}>
-          {FAMILLES_RTFM.map(([famille, plugins]) => (
-            <details
-              key={famille}
-              className="rtfm-liste"
-              name="rtfm"
-              data-ici={plugins.some((p) => p.slug === slug) ? '1' : undefined}
-              onPointerEnter={auSurvol}
-              onPointerLeave={auDepart}
-            >
-              <summary onClick={auMot}>{t.studioPage.familles[famille]}</summary>
-              <div onClick={() => fermer()}>{liens(plugins)}</div>
-            </details>
-          ))}
-        </nav>
-        <FilAriane
-          items={[
-            { nom: 'SONAA', href: langue === 'en' ? '/en/' : '#/' },
-            { nom: 'Sonaa Studio', href: '#/studio' },
-            slug ? { nom: 'RTFM', href: ACCUEIL } : { nom: 'RTFM' },
-            ...(slug ? [{ nom: nomDuGuide(slug) }] : []),
-          ]}
-        />
-        {chapitres && (
-          <details className="rtfm-liste rtfm-liste-chapitres" name="rtfm">
-            <summary>{t.rtfm.chapitres}</summary>
-            <ol onClick={() => fermer()}>
-              {chapitres.map((c) => (
-                <li key={c.id}>
-                  <a href={`${adresse(slug ?? '')}/${c.id}`} onClick={() => descendre(`rtfm-${c.id}`, true)}>
-                    {c.court}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </details>
-        )}
-        <details className="rtfm-liste rtfm-liste-tous" name="rtfm">
-          <summary>{t.rtfm.plugins}</summary>
-          <div onClick={() => fermer()}>
-            {FAMILLES_RTFM.map(([famille, plugins]) => (
-              <div key={famille}>
-                <strong>{t.studioPage.familles[famille]}</strong>
-                {liens(plugins)}
-              </div>
-            ))}
-          </div>
-        </details>
-      </div>
-    </div>
+    <FilAriane
+      items={[
+        { nom: 'SONAA', href: langue === 'en' ? '/en/' : '#/' },
+        { nom: 'Sonaa Studio', href: '#/studio' },
+        slug ? { nom: 'RTFM', href: ACCUEIL } : { nom: 'RTFM' },
+        ...(slug ? [{ nom: nomDuGuide(slug) }] : []),
+      ]}
+    />
   );
 }
 
-//ms comment : One plugin of the home page
-function Ligne({ p, demande }: { readonly p: PluginDuRtfm; readonly demande: boolean }) {
-  const [quoi, usage] = FICHES.get(p.nom) ?? [];
-  const pret = aSonGuide(p.slug);
+//ms comment : A guide that is ready: the face of its plugin, large, a sound and the way in
+function Vedette({ slug }: { readonly slug: SlugGuide }) {
+  //ms comment : The guide, null while it loads
+  const [guide, setGuide] = useState<GuideCharge['guide'] | null>(null);
+  //ms comment : Loads the guide, for its sentence and its sound
+  useEffect(() => {
+    let la = true;
+    void chargerGuide(slug, langue).then((g) => {
+      if (la) setGuide(g.guide);
+    });
+    return () => {
+      la = false;
+      arreter();
+    };
+  }, [slug]);
+  const nom = nomDuGuide(slug);
   return (
-    <li id={`rtfm-${p.slug}`} data-demande={demande ? '1' : undefined}>
-      <h3>{pret ? <a href={adresse(p.slug)}>{p.nom}</a> : p.nom}</h3>
+    <section className="rtfm-vedette" aria-labelledby={`rtfm-v-${slug}`}>
+      <a href={adresse(slug)} tabIndex={-1} aria-hidden="true">
+        <img src={captureDe(slug)} {...mesureDe(slug)} alt="" />
+      </a>
       <div>
-        {demande && <p className="rtfm-demande">{t.rtfm.demande(p.nom)}</p>}
-        {quoi && <p>{quoi}</p>}
-        {usage && <p className="rtfm-petit">{usage}</p>}
+        <h2 id={`rtfm-v-${slug}`}>{nom}</h2>
+        <p>{guide?.slogan}</p>
+        <a className="stu-geste" href={adresse(slug)}>
+          {t.rtfm.ouvrir(nom)}
+        </a>
+        <div className="rtfm-vedette-son">
+          {guide && (
+            <>
+              <GrandSon slug={slug} son={guide.vedette} />
+              <span>{guide.vedette.mot}</span>
+            </>
+          )}
+        </div>
       </div>
-      <p className="rtfm-etat">
-        {pret ? <a href={adresse(p.slug)}>{t.rtfm.pret}</a> : <span>{t.rtfm.bientot}</span>}
-        {!pret && p.fiche && (
-          <a href={`#/studio/plugin/${p.fiche}`} aria-label={`${t.rtfm.fiche}, ${p.nom}`}>
-            {t.rtfm.fiche}
-          </a>
-        )}
-      </p>
+    </section>
+  );
+}
+
+//ms comment : The drums with a tall and narrow face, shown whole and side by side
+const PETITS: ReadonlySet<string> = new Set(['hat', 'clap', 'tom', 'cymbal', 'bell', 'perc']);
+
+//ms comment : A plugin whose guide is not written yet: its face and its name
+function Vignette({ p, demande }: { readonly p: PluginDuRtfm; readonly demande: boolean }) {
+  const quoi = FICHES.get(p.nom)?.[0];
+  const petit = PETITS.has(p.slug);
+  //ms comment : The face, at half the size of its file
+  const face = (
+    <>
+      <img src={`${import.meta.env.BASE_URL}studio/rtfm/faces/${p.slug}-${langue}.webp`} {...(petit ? { width: 120, height: 165 } : { width: 280, height: 108 })} alt="" loading="lazy" />
+      <span>{p.nom}</span>
+    </>
+  );
+  return (
+    <li id={`rtfm-${p.slug}`} data-petit={petit ? '1' : undefined} data-demande={demande ? '1' : undefined}>
+      {p.fiche ? (
+        <a href={`#/studio/plugin/${p.fiche}`} title={quoi}>
+          {face}
+        </a>
+      ) : (
+        <div title={quoi}>{face}</div>
+      )}
     </li>
   );
 }
 
 //ms comment : The home of the manual
-function Accueil({ demande }: { readonly demande?: string | undefined }) {
-  //ms comment : Words typed
-  const [mots, setMots] = useState('');
+function Accueil({ demande }: { readonly demande?: PluginDuRtfm | undefined }) {
   //ms comment : Title of the tab
   useEffect(() => {
     document.title = t.rtfm.titreSeo;
   }, []);
   //ms comment : Goes to the plugin asked by the app, or to the top
   useEffect(() => {
-    if (demande) descendre(`rtfm-${demande}`, false);
+    if (demande) descendre('rtfm-suite', false);
     else window.scrollTo(0, 0);
   }, [demande]);
-  const cherche = plat(mots.trim());
-  const familles = useMemo(
-    () =>
-      FAMILLES_RTFM.map(([famille, plugins]) => [famille, plugins.filter((p) => !cherche || plat([p.nom, ...(FICHES.get(p.nom) ?? [])].join(' ')).includes(cherche))] as const).filter(
-        ([, p]) => p.length > 0
-      ),
-    [cherche]
-  );
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo rtfm">
-        <Barre />
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche rtfm-tete" data-fond="nuit">
             <AfficheDePage de="livre" />
+            <Fil />
             <h1 lang="en">{t.rtfm.nom}</h1>
             <p>{t.rtfm.phrase}</p>
-            <div className="rtfm-gestes-tete">
-              {GUIDES_RTFM.map((slug) => (
-                <a key={slug} className="stu-geste" href={adresse(slug)}>
-                  {t.rtfm.ouvrir(nomDuGuide(slug))}
-                </a>
-              ))}
-            </div>
           </header>
         </div>
-        <section className="stu-large rtfm-accueil" aria-labelledby="rtfm-tous">
-          <div className="rtfm-accueil-tete">
-            <h2 className="stu-chapitre-titre" id="rtfm-tous">
-              {t.rtfm.tous}
-            </h2>
-            <p>{t.rtfm.tousTexte}</p>
-            <label className="rtfm-recherche">
-              <span>{t.rtfm.chercher}</span>
-              <input type="search" value={mots} onChange={(e) => setMots(e.target.value)} autoComplete="off" spellCheck={false} />
-            </label>
-          </div>
-          <div aria-live="polite">{familles.length === 0 && <p>{t.rtfm.rien}</p>}</div>
-          {familles.map(([famille, plugins]) => (
-            <section key={famille} className="rtfm-famille" data-bande={(FAMILLES_RTFM.findIndex(([f]) => f === famille) % 7) + 1}>
-              <h2>{t.studioPage.familles[famille]}</h2>
-              <ul>
-                {plugins.map((p) => (
-                  <Ligne key={p.slug} p={p} demande={p.slug === demande} />
-                ))}
-              </ul>
-            </section>
+        <div className="stu-large rtfm-accueil">
+          {GUIDES_RTFM.map((slug) => (
+            <Vedette key={slug} slug={slug} />
           ))}
-        </section>
+          <section id="rtfm-suite" className="rtfm-suite" aria-labelledby="rtfm-tous">
+            <h2 id="rtfm-tous">{t.rtfm.tous}</h2>
+            <p data-demande={demande ? '1' : undefined}>{demande ? t.rtfm.demande(demande.nom) : t.rtfm.tousTexte}</p>
+            {FAMILLES_RTFM.map(([famille, plugins], i) => (
+              <section key={famille} className="rtfm-famille" data-bande={(i % 7) + 1}>
+                <h3>{t.studioPage.familles[famille]}</h3>
+                <ul>
+                  {plugins
+                    .filter((p) => !aSonGuide(p.slug))
+                    .map((p) => (
+                      <Vignette key={p.slug} p={p} demande={p === demande} />
+                    ))}
+                </ul>
+              </section>
+            ))}
+          </section>
+        </div>
         <FinStudio />
       </main>
     </>
@@ -303,12 +232,25 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
   const guide = charge?.guide;
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio>
+        {guide && (
+          <details className="bst-liste rtfm-chapitres" name="bst">
+            <summary>{t.rtfm.chapitres}</summary>
+            <ol onClick={auClic}>
+              {guide.chapitres.map((c) => (
+                <li key={c.id}>
+                  <a href={vers(c.id)}>{c.court}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </EnTeteStudio>
       <main className="stu stu-seo rtfm" onClick={auClic}>
-        <Barre slug={slug} {...(guide ? { chapitres: guide.chapitres } : {})} />
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche rtfm-tete" data-fond="sapin">
             <AfficheDePage de="escalier" />
+            <Fil slug={slug} />
             <h1>{nomDuGuide(slug)}</h1>
             {guide && (
               <>
@@ -363,5 +305,5 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
 //ms comment : The manual: its home, or the guide of a plugin
 export default function RtfmPage({ slug, chapitre }: { readonly slug?: string | undefined; readonly chapitre?: string | undefined }) {
   if (slug && aSonGuide(slug)) return <PageDuGuide key={slug} slug={slug} chapitre={chapitre} />;
-  return <Accueil demande={PLUGINS_RTFM.find((p) => p.slug === slug)?.slug} />;
+  return <Accueil demande={PLUGINS_RTFM.find((p) => p.slug === slug)} />;
 }

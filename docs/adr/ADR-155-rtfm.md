@@ -43,3 +43,6 @@ Mika, devant la page de Sonaa Studio : « je ne vois pas le menu, c'est censé �
 
 - Son navigateur montrait la version d'avant la publication : la coquille gardée par le service worker ne connaissait pas `/studio/rtfm/` et ouvrait `/studio/`. Les adresses du RTFM sortent de cette règle (`navigateFallbackDenylist`, vite.config.ts) : elles viennent toujours du serveur, donc un guide neuf s'ouvre dès sa publication. Hors ligne, elles ne s'ouvrent pas.
 - Le menu du RTFM tenait sous un seul mot, « Plugins ». Ses sept familles sont maintenant dans sa barre, et se déroulent au survol comme le menu du site. Sous 1100 px, la liste unique reste.
+
+Remplacé le même jour par ADR-156 : le RTFM est rangé dans le menu de Sonaa Studio, il n'a plus de barre à lui, n'est
+plus dans le menu de sonaa.ca, et son accueil est fait d'images.

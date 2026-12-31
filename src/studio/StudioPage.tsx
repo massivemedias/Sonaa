@@ -16,13 +16,13 @@
  * et la langue du visiteur. */
 
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { ancreCourante } from '../lib/chemins.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
 import { etatDuStudio, MENTION_VST, NOM_STUDIO } from '../lib/studio.ts';
 import { useSortieStudio } from '../lib/sortie-studio.ts';
+import { EnTeteStudio } from './BarreStudio.tsx';
 import { Chapitre, ChapitresDuStudio, Vues } from './Chapitres.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { Familles, RangeeDAppareils, useProgramme } from './Programme.tsx';
@@ -195,7 +195,7 @@ function PageDuStudio() {
   }, []);
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu">
         <Ouverture />
         <Chapitre cle="vues">

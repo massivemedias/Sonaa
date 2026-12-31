@@ -2,11 +2,6 @@
  * Les sept encres viennent de `data-bande`, partagees par les sons, les marches
  * du tutoriel et les familles de l'accueil. */
 
-/*ms comment : Manual: the whole page */
-.rtfm {
-  /*ms comment : height of the bar of the manual */
-  --barre-h: 52px;
-}
 /*ms comment : Manual: a band of the ribbon, its colour and the colour of its words */
 .rtfm [data-bande] {
   --bande: var(--ruban-1);
@@ -38,143 +33,6 @@
 .rtfm :is(a, button, input, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--ruban-4);
   outline-offset: 2px;
-}
-
-/* ═══ LA BARRE ═══ collee sous celle du site */
-/*ms comment : Manual: its bar, stuck under the bar of the site */
-.rtfm-barre {
-  position: sticky;
-  top: calc(var(--entete-h) + env(safe-area-inset-top, 0px));
-  z-index: 11;
-  margin-top: calc(var(--entete-h) + env(safe-area-inset-top, 0px));
-  background: var(--plaque);
-  border-bottom: 1px solid var(--filet-fort);
-}
-.rtfm-barre > div {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-24);
-  height: var(--barre-h);
-}
-/*ms comment : Manual: the word RTFM, way back to its home */
-.rtfm-mot {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-family: var(--police-titre);
-  font-size: 1.5rem;
-  line-height: 1;
-  text-decoration: none;
-}
-/*ms comment : Manual: its menu, one word per family */
-.rtfm-familles {
-  display: flex;
-  flex: 1;
-  gap: var(--espace-24);
-}
-.rtfm-familles .rtfm-liste > summary::after {
-  display: none;
-}
-.rtfm-familles .rtfm-liste:is([open], [data-ici]) > summary,
-.rtfm-familles .rtfm-liste > summary:hover {
-  color: var(--accent);
-}
-.rtfm-familles .rtfm-liste > div {
-  right: auto;
-  left: calc(-1 * var(--espace-16));
-  top: 100%;
-  display: block;
-  min-width: 11rem;
-  padding: var(--espace-12) var(--espace-16);
-}
-.rtfm-liste-tous {
-  display: none;
-}
-.rtfm-barre .stu-fil {
-  flex-wrap: nowrap;
-  min-width: 0;
-  margin: 0;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-}
-.rtfm .stu-seo-tete-cadre {
-  padding-top: var(--espace-24);
-}
-/*ms comment : Manual: a list that opens from the bar */
-.rtfm-liste {
-  position: relative;
-}
-.rtfm-liste > summary {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  color: var(--ink-primary);
-  font-size: 0.95rem;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-.rtfm-liste > summary::-webkit-details-marker {
-  display: none;
-}
-.rtfm-liste > summary::after {
-  width: 0;
-  height: 0;
-  border: 5px solid transparent;
-  border-top-color: var(--accent);
-  transform: translateY(3px);
-  content: '';
-}
-.rtfm-liste[open] > summary::after {
-  transform: translateY(-3px) rotate(180deg);
-}
-.rtfm-liste > :not(summary) {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  z-index: 1;
-  box-sizing: border-box;
-  max-height: calc(100dvh - var(--entete-h) - var(--barre-h) - var(--espace-24));
-  margin: 0;
-  overflow-y: auto;
-  padding: var(--espace-16) var(--espace-24) var(--espace-24);
-  background: var(--plaque);
-  border: 1px solid var(--filet-fort);
-  list-style: none;
-  overscroll-behavior: contain;
-}
-.rtfm-liste > div {
-  display: grid;
-  grid-template-columns: repeat(7, max-content);
-  gap: var(--espace-16) var(--espace-24);
-}
-.rtfm-liste strong {
-  display: block;
-  padding-bottom: var(--espace-8);
-  color: var(--ink-secondary);
-  font-size: 0.85rem;
-}
-.rtfm-liste a {
-  display: flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--ink-secondary);
-  font-size: 0.98rem;
-  text-decoration: none;
-}
-.rtfm-liste a[data-pret] {
-  color: var(--accent);
-  font-weight: 700;
-}
-.rtfm-liste a:hover {
-  color: var(--ink-primary);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.rtfm-liste-chapitres {
-  display: none;
 }
 
 /* ═══ L'EN-TETE ═══ */
@@ -244,7 +102,7 @@
 /*ms comment : Manual: list of the chapters */
 .rtfm-sommaire {
   position: sticky;
-  top: calc(var(--entete-h) + var(--barre-h) + var(--espace-24));
+  top: calc(var(--entete-h) + var(--bst-h) + var(--espace-24));
 }
 .rtfm-sommaire ol {
   margin: 0;
@@ -269,7 +127,7 @@
 /*ms comment : Manual: one chapter */
 .rtfm-chapitre {
   padding-bottom: clamp(56px, 9vh, 96px);
-  scroll-margin-top: calc(var(--entete-h) + var(--barre-h) + var(--espace-24));
+  scroll-margin-top: calc(var(--entete-h) + var(--bst-h) + var(--espace-24));
 }
 .rtfm .rtfm-chapitre > * + * {
   margin-top: var(--espace-32);
@@ -1065,83 +923,114 @@
   line-height: 1.1;
 }
 
-/* ═══ L'ACCUEIL ═══ */
-.rtfm-accueil-tete {
+/* ═══ L'ACCUEIL ═══ des images, un nom sous chacune */
+/*ms comment : Manual home: the guide that is ready, its picture and its words */
+.rtfm-vedette {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-  align-items: end;
-  gap: var(--espace-8) var(--espace-32);
-  padding: var(--espace-32) 0;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espace-24) var(--espace-48);
+  padding: var(--espace-48) 0;
 }
-.rtfm-accueil-tete > p {
-  grid-row: 2;
+.rtfm-vedette img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rtfm-vedette h2 {
   margin: 0;
+  color: var(--accent);
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.95;
+}
+.rtfm-vedette p {
+  min-height: 2.6em;
+  margin: var(--espace-12) 0 var(--espace-24);
+  color: var(--ink-primary);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+/*ms comment : Manual home: the sound to try, under the button */
+.rtfm-vedette-son {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  min-height: 72px;
+  margin-top: var(--espace-16);
   color: var(--ink-secondary);
-  font-size: 1.12rem;
 }
-.rtfm-accueil-tete > label {
-  grid-row: 1 / span 2;
-  grid-column: 2;
+/*ms comment : Manual home: the plugins whose guide is coming */
+.rtfm-suite {
+  padding-bottom: var(--espace-48);
+  scroll-margin-top: calc(var(--entete-h) + var(--bst-h));
 }
-/*ms comment : Manual: a family of plugins, its name in a band */
-.rtfm-famille > h2 {
+.rtfm-suite > h2 {
   margin: 0;
-  padding: var(--espace-12) var(--espace-24);
-  background: var(--bande);
-  color: var(--sur-bande);
+  padding-top: var(--espace-16);
+  color: var(--ink-primary);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.rtfm-suite > p {
+  margin: var(--espace-8) 0 var(--espace-32);
+  color: var(--ink-secondary);
+  font-size: 1.1rem;
+}
+.rtfm-suite > p[data-demande] {
+  color: var(--accent);
+  font-weight: 700;
+}
+/*ms comment : Manual home: a family, a line of its colour, its name, its faces */
+.rtfm-famille {
+  padding: var(--espace-16) 0 var(--espace-48);
+  border-top: 3px solid var(--bande);
+}
+.rtfm-famille h3 {
+  margin: 0 0 var(--espace-16);
+  color: var(--ink-primary);
   font-family: var(--police-titre);
-  font-size: clamp(1.5rem, 2vw, 1.8rem);
+  font-size: 1.35rem;
   font-weight: 400;
   line-height: 1.1;
 }
+/* quatre faces par rangee, ou six petites */
 .rtfm-famille ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--espace-48);
-  margin: 0 0 var(--espace-32);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--espace-24);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .rtfm-famille li {
-  display: grid;
-  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
-  align-content: start;
-  gap: 0 var(--espace-16);
-  padding: var(--espace-16) 0;
-  border-bottom: 1px solid var(--filet-fort);
-  line-height: 1.45;
-  scroll-margin-top: calc(var(--entete-h) + var(--barre-h) + var(--espace-48));
+  grid-column: span 3;
 }
-.rtfm-famille li p {
-  margin: 0;
+.rtfm-famille li[data-petit] {
+  grid-column: span 2;
 }
-.rtfm-famille h3 {
-  margin: 0;
+.rtfm-famille :is(a, div) {
+  display: block;
   color: var(--ink-primary);
-  font-size: 1.35rem;
-  line-height: 1.1;
+  text-decoration: none;
 }
-.rtfm-famille h3 a {
+.rtfm-famille img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rtfm-famille [data-petit] img {
+  width: 72%;
+}
+.rtfm-famille span {
+  display: block;
+  padding-top: var(--espace-8);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.rtfm-famille a:hover span,
+.rtfm-famille li[data-demande] span {
   color: var(--accent);
-}
-.rtfm-famille li[data-demande] h3,
-.rtfm-famille .rtfm-demande {
-  color: var(--accent);
-  font-weight: 700;
-}
-.rtfm-famille .rtfm-etat {
-  display: flex;
-  grid-column: 2;
-  align-items: center;
-  gap: var(--espace-16);
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
-}
-.rtfm-etat a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--ink-primary);
+  text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
@@ -1152,18 +1041,9 @@
   .rtfm-sommaire {
     display: none;
   }
-  .rtfm-liste-chapitres,
-  .rtfm-liste-tous {
+  /* la liste des chapitres prend sa place, dans la barre du Studio */
+  .bst .rtfm-chapitres {
     display: block;
-  }
-  .rtfm-familles {
-    display: none;
-  }
-  .rtfm-barre .stu-fil {
-    flex: 1;
-  }
-  .rtfm-liste > div {
-    grid-template-columns: repeat(4, max-content);
   }
   .rtfm-jouet-corps {
     grid-template-columns: minmax(0, 1fr);
@@ -1180,42 +1060,17 @@
     border-right-width: 3px;
     background-clip: padding-box;
   }
-  .rtfm-barre > div {
-    gap: var(--espace-16);
-  }
-  /* le fil tient sur le telephone : le dernier pas et celui d'avant suffisent */
-  .rtfm-barre .stu-fil > span:not(:last-child) {
-    display: none;
-  }
-  .rtfm-liste a,
-  .rtfm-etat a,
-  .rtfm-famille h3 a,
+  .rtfm .stu-fil a,
   .rtfm-visite figcaption a {
     display: inline-flex;
     align-items: center;
     min-width: 44px;
     min-height: 44px;
   }
-  /* les noms se suivent sur la ligne : tout le menu tient dans l'ecran */
-  .rtfm-liste a {
-    margin-right: var(--espace-16);
-  }
   .rtfm-visite-noms button,
   .rtfm-lien {
     justify-content: center;
     min-width: 44px;
-  }
-  .rtfm-liste {
-    position: static;
-  }
-  .rtfm-liste > :not(summary) {
-    top: 100%;
-    right: 0;
-    left: 0;
-    border-width: 0 0 1px;
-  }
-  .rtfm-liste > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rtfm-jouet {
     margin-inline: calc(-1 * var(--marge-page));
@@ -1224,20 +1079,10 @@
   .rtfm-jouet-bas {
     grid-template-columns: minmax(0, 1fr);
   }
-  .rtfm-famille ul,
-  .rtfm-accueil-tete,
+  .rtfm-vedette,
   .rtfm-presets > div,
   .rtfm-cousins dl > div {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .rtfm-accueil-tete > * {
-    grid-row: auto;
-    grid-column: auto;
-  }
-  .rtfm-accueil-tete > label {
-    grid-row: auto;
-    grid-column: auto;
-    margin-top: var(--espace-16);
   }
   .rtfm-presets dd {
     padding-left: 0;
@@ -1245,6 +1090,21 @@
   }
 }
 @media (max-width: 767px) {
+  .rtfm-vedette {
+    padding: var(--espace-24) 0 var(--espace-32);
+  }
+  .rtfm-famille {
+    padding-bottom: var(--espace-32);
+  }
+  .rtfm-famille ul {
+    gap: var(--espace-16);
+  }
+  .rtfm-famille li {
+    grid-column: span 6;
+  }
+  .rtfm-famille li[data-petit] {
+    grid-column: span 4;
+  }
   .rtfm-pas-grille {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     row-gap: var(--espace-12);
@@ -1262,13 +1122,6 @@
   .rtfm-gestes > div,
   .rtfm-reglages dl > div {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .rtfm-famille li {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--espace-4);
-  }
-  .rtfm-famille .rtfm-etat {
-    grid-column: 1;
   }
   .rtfm-versions li {
     grid-template-columns: 6rem minmax(0, 1fr);
@@ -1330,10 +1183,6 @@
   }
 }
 @media (max-width: 367px) {
-  /* le nom du plugin est deja le grand titre */
-  .rtfm-barre .stu-fil {
-    display: none;
-  }
   .rtfm-pas-grille {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

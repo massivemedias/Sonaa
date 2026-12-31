@@ -16,28 +16,12 @@ export interface TexteRtfm {
   readonly phrase: string;
   //ms comment : Text: "Open the Arp guide"
   readonly ouvrir: (nom: string) => string;
-  //ms comment : Text: "Every plugin"
+  //ms comment : Text: "Coming next"
   readonly tous: string;
-  //ms comment : Text: "One guide at a time. Arp opens the way."
+  //ms comment : Text: "The other plugins get theirs one by one. Click a face to see what it does."
   readonly tousTexte: string;
-  //ms comment : Text: "Which plugin?"
-  readonly chercher: string;
-  //ms comment : Text: "No plugin by that name."
-  readonly rien: string;
-  //ms comment : Text: "Guide ready"
-  readonly pret: string;
-  //ms comment : Text: "Guide coming"
-  readonly bientot: string;
   //ms comment : Said on the plugin asked by the app when its guide is not ready
   readonly demande: (nom: string) => string;
-  //ms comment : Text: "See its page"
-  readonly fiche: string;
-  //ms comment : Text: "Plugins"
-  readonly plugins: string;
-  //ms comment : Name of the menu of the manual, for the screen readers
-  readonly menu: string;
-  //ms comment : Text: "The manual, plugin by plugin", in the menu of Sonaa Studio
-  readonly dansStudio: string;
   //ms comment : Text: "Chapters"
   readonly chapitres: string;
   //ms comment : Text: "Back to all the guides"
@@ -109,17 +93,9 @@ export const RTFM_FR: TexteRtfm = {
   description: 'Les guides des plugins de Sonaa Studio : on écoute, on essaie, on comprend. Sons, animations, tutoriels et réglages expliqués.',
   phrase: 'Le mode d’emploi de Sonaa Studio. On écoute, on essaie, on comprend.',
   ouvrir: (nom) => `Ouvrir le guide ${de(nom)}`,
-  tous: 'Tous les plugins',
-  tousTexte: 'Un guide à la fois. Arp ouvre le bal.',
-  chercher: 'Quel plugin ?',
-  rien: 'Aucun plugin de ce nom.',
-  pret: 'Guide prêt',
-  bientot: 'Guide bientôt',
-  demande: (nom) => `Le guide ${de(nom)} arrive. En attendant, l’essentiel est ici.`,
-  fiche: 'Voir sa page',
-  plugins: 'Plugins',
-  menu: 'Menu du mode d’emploi',
-  dansStudio: 'Le mode d’emploi (RTFM)',
+  tous: 'Les prochains',
+  tousTexte: 'Un guide à la fois. En attendant, touche un plugin pour voir ce qu’il fait.',
+  demande: (nom) => `Le guide ${de(nom)} arrive. En attendant, sa page dit l’essentiel.`,
   chapitres: 'Chapitres',
   retour: 'Tous les guides',
   suivant: 'Suivant',
@@ -166,17 +142,9 @@ export const RTFM_EN: TexteRtfm = {
   description: 'The guides to the Sonaa Studio plugins: listen, try, get it. Sounds, animations, tutorials and every setting explained.',
   phrase: 'The Sonaa Studio manual. Listen, try, get it.',
   ouvrir: (nom) => `Open the ${nom} guide`,
-  tous: 'Every plugin',
-  tousTexte: 'One guide at a time. Arp goes first.',
-  chercher: 'Which plugin?',
-  rien: 'No plugin by that name.',
-  pret: 'Guide ready',
-  bientot: 'Guide coming soon',
-  demande: (nom) => `The ${nom} guide is on its way. Until then, here is the short version.`,
-  fiche: 'See its page',
-  plugins: 'Plugins',
-  menu: 'Menu of the manual',
-  dansStudio: 'The manual (RTFM)',
+  tous: 'Coming next',
+  tousTexte: 'One guide at a time. Until then, tap a plugin to see what it does.',
+  demande: (nom) => `The ${nom} guide is on its way. Until then, its page has the short version.`,
   chapitres: 'Chapters',
   retour: 'All the guides',
   suivant: 'Next',

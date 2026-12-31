@@ -7,13 +7,13 @@
  * Aucun libelle francais en dur : tout passe par t.studioSeo et t.studioPage. */
 
 import { useEffect } from 'react';
-import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage, type FigureDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
 import { MENTION_VST } from '../lib/studio.ts';
+import { EnTeteStudio } from './BarreStudio.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, type FamilleStudio, type SlugPlugin } from './plugins.ts';
 import { aSonGuide } from './rtfm/guides.ts';
@@ -188,7 +188,7 @@ export function StudioGuidePage({ id }: { readonly id: GuideStudioId }) {
 
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond={def.fond ?? 'nuit'} data-titre="long">
@@ -295,7 +295,7 @@ export function StudioFamillePage({ famille }: { readonly famille: FamilleStudio
 
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond={FOND_FAMILLE[famille]} data-titre="long">
@@ -390,7 +390,7 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
 
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond={FOND_FAMILLE[famille]}>

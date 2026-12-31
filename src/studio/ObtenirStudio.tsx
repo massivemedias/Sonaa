@@ -8,12 +8,12 @@
  * vrai paiement est celui de l'ADR-151. */
 
 import { useEffect } from 'react';
-import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { t } from '../langue/langue.ts';
 import { MENTION_VST, systemeDe } from '../lib/studio.ts';
 import { useSortieStudio } from '../lib/sortie-studio.ts';
+import { EnTeteStudio } from './BarreStudio.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { FilAriane } from './StudioPagesSeo.tsx';
 import './aide-studio.css';
@@ -29,7 +29,7 @@ export function ObtenirStudio() {
   }, [mots.titreSeo]);
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond="nuit" data-titre="long">

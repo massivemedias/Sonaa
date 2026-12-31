@@ -27,6 +27,11 @@ const vues = (g: Guide): string[] =>
     c.blocs.flatMap((b) => (b.type === 'image' ? [`images/${b.src}`] : b.type === 'film' ? [`films/${b.src}`] : b.type === 'visite' ? b.zones.map((z) => `images/${z.image}`) : []))
   );
 
+it('montre la face de chaque plugin qui attend son guide, dans les deux langues, et aucune de trop', () => {
+  const attendues = PLUGINS_RTFM.filter((p) => !(GUIDES_RTFM as readonly string[]).includes(p.slug)).flatMap((p) => [`${p.slug}-en.webp`, `${p.slug}-fr.webp`]);
+  expect(readdirSync(dossier('faces')).sort()).toEqual(attendues.sort());
+});
+
 describe.each(GUIDES_RTFM)('le guide %s', (slug) => {
   it('dit la meme chose dans les deux langues', async () => {
     const [fr, en] = await Promise.all([chargerGuide(slug, 'fr'), chargerGuide(slug, 'en')]);

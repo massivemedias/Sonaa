@@ -48,8 +48,11 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - **Les courriels de la passerelle ne partent pas** (vu le 31 déc 2026) : `sonaa-sets` répond 502, « could not find domain
   config of sending domain ». Avis d'inscription, de message et billets : à activer pour sonaa.ca chez Cloudflare, avec
   l'accord de Mika.
+- **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
+  celle de sonaa.ca, sur toutes ses pages (Synthés, Batteries, Platines, Effets, RTFM, Aide, Obtenir la bêta). RTFM ne
+  va plus jamais dans le menu de sonaa.ca. L'accueil du RTFM est refait en images. Code : `src/studio/BarreStudio.tsx`.
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
-  Fuckin' Manual !, un site dans le site, en français et en anglais, avec son menu et son fil d'Ariane. Le guide d'Arp
+  Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
   est complet (109 sons, 9 images, 3 films, un petit Arp jouable, tutoriels, histoire, versions, note de Mika). Les
   autres plugins y ont leur place, leurs guides restent à écrire. La note personnelle est un brouillon, avis de Mika
   attendu. Code : `src/studio/rtfm/`, médias : `public/studio/rtfm/`.
@@ -643,6 +646,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : Sonaa Studio a son propre menu sur toutes ses pages, RTFM quitte celui de sonaa.ca, et
+  l'accueil du RTFM montre les vraies faces des plugins (ADR-156).
 - 31 déc 2026, Claude Code : le menu du RTFM se voit, ses sept familles en mots dans sa barre ; un lien RTFM sur `/studio/`
   et dans son sous-menu ; ses adresses viennent toujours du serveur, jamais de la coquille gardée par le navigateur.
 - 31 déc 2026, Claude Code : le RTFM de Sonaa Studio, `/studio/rtfm/`, et le guide complet d'Arp en français et en

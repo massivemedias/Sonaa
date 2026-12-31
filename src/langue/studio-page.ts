@@ -23,9 +23,8 @@ interface Chapitre {
 export interface TexteStudioPage {
   //ms comment : Text: "An electronic music studio in a single window: 46 instruments and..."
   readonly phrase: string;
-  /** La premiere ligne de son sous-menu. */
-  //ms comment : Text: "All 46 plugins"
-  readonly menuTout: string;
+  //ms comment : Text: "Menu", the list of the bar on a narrow screen
+  readonly menu: string;
   //ms comment : Text: "The 46 Sonaa Studio plugins"
   readonly programme: string;
   //ms comment : Name of each family of plugins
@@ -175,7 +174,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   phrase:
     'Un studio de musique électronique dans une seule fenêtre\u00a0: 46 instruments et effets faits maison, ' +
     'des clips pour chaque style de l’atlas, et de la place pour tes plugins.',
-  menuTout: 'Les 46 plugins',
+  menu: 'Menu',
   programme: 'Les 46 plugins de Sonaa Studio',
   familles: {
     synthes: 'Synthés',
@@ -417,7 +416,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   phrase:
     'An electronic music studio in a single window: 46 instruments and effects of our own, ' +
     'clips for every style in the atlas, and room for your plugins.',
-  menuTout: 'All 46 plugins',
+  menu: 'Menu',
   programme: 'The 46 Sonaa Studio plugins',
   familles: {
     synthes: 'Synths',

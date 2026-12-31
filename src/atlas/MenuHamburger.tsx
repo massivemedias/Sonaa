@@ -76,7 +76,6 @@ export function MenuHamburger() {
 
   const pagesPrincipales: readonly { id: string; label: string; href: string }[] = [
     { id: 'studio', label: NOM_STUDIO, href: '#/studio' },
-    { id: 'rtfm', label: 'RTFM', href: '#/studio/rtfm' },
     { id: 'calendrier', label: t.leCalendrier, href: '#/calendrier' },
     { id: 'parcourir', label: t.lesStyles, href: '#/parcourir' },
     { id: 'labels', label: t.navLabels, href: '#/labels' },

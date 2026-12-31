@@ -1653,12 +1653,13 @@ for (const langue of ['fr', 'en'] as const) {
     image: `${ORIGINE}/studio/rtfm/partage-${langue}.jpg`,
     imageTaille: [1200, 630],
     corps:
-      `${tete(filRtfm)}<h1>${h(rtfm.nom)}</h1><p>${h(rtfm.phrase)}</p><h2>${h(rtfm.tous)}</h2>` +
+      `${tete(filRtfm)}<h1>${h(rtfm.nom)}</h1><p>${h(rtfm.phrase)}</p>${GUIDES_RTFM.map((slug) => `<h2><a href="${prefixeStudio}/rtfm/${slug}/">${h(nomDuGuide(slug))}</a></h2><p>${h((fiches.get(nomDuGuide(slug)) ?? []).join(' '))}</p>`).join('')}<h2>${h(rtfm.tous)}</h2><p>${h(rtfm.tousTexte)}</p>` +
       FAMILLES_RTFM.map(
         ([famille, plugins]) =>
           `<h3>${h(x.familles[famille])}</h3><ul>${plugins
+            .filter((p) => !aSonGuide(p.slug))
             .map((p) => {
-              const vers = aSonGuide(p.slug) ? `${prefixeStudio}/rtfm/${p.slug}/` : p.fiche ? `${prefixeStudio}/plugin/${p.fiche}/` : null;
+              const vers = p.fiche ? `${prefixeStudio}/plugin/${p.fiche}/` : null;
               return `<li>${vers ? `<a href="${vers}">${h(p.nom)}</a>` : h(p.nom)} : ${h((fiches.get(p.nom) ?? []).join(' '))}</li>`;
             })
             .join('')}</ul>`

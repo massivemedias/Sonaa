@@ -5,9 +5,9 @@
 
 import { useEffect } from 'react';
 import { BoutonContact } from '../atlas/BoutonContact.tsx';
-import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { t } from '../langue/langue.ts';
+import { EnTeteStudio } from './BarreStudio.tsx';
 import { FilAriane, FinStudio } from './StudioPagesSeo.tsx';
 import './aide-studio.css';
 
@@ -22,7 +22,7 @@ export function AideStudio() {
   }, [mots.titreSeo]);
   return (
     <>
-      <EnTeteSite />
+      <EnTeteStudio />
       <main className="stu stu-seo">
         <div className="stu-seo-tete-cadre">
           <header className="tete-affiche" data-fond="sapin">
