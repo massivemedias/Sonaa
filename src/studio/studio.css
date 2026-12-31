@@ -112,29 +112,6 @@ body:has(.stu) .entete-site {
   line-height: 1.45;
 }
 
-/*ms comment : Studio page: main button and links aligned in a row */
-.stu-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-8) var(--espace-24);
-}
-/*ms comment : Studio page: link to the manual */
-.stu-manuel {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-family: var(--police-titre);
-  font-size: 0.95rem;
-  line-height: 1.2;
-  text-decoration: none;
-}
-.stu-manuel:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
 /* LES DEUX GESTES DE L'ACCUEIL, sous la phrase : le premier est plein, le second
    n'a que son trait. */
 .stu-gestes {
@@ -425,12 +402,6 @@ button.stu-nom:focus-visible {
   }
 }
 @media (max-width: 640px) {
-  /*ms comment : Studio page: stack main button and links on small screens */
-  .stu-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--espace-4);
-  }
   /* UNE FENETRE DE BUREAU REDUITE A 335 PIXELS NE SE LIT PAS : au telephone on
      en montre le coin gauche, a une taille ou l'on voit les reglages. */
   /*ms comment : Studio page: view track, its image, inside the view; sets its size */

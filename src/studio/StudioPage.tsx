@@ -107,15 +107,7 @@ function Ouverture() {
             <TitreStudio niveau={1} />
             <div className="stu-mots">
               <p className="stu-phrase">{t.studioPage.phrase}</p>
-              <div className="stu-actions">
-                <GesteStudio />
-                <a className="stu-manuel" href="#/studio/morceau">
-                  {t.premierMorceau.demo}
-                </a>
-                <a className="stu-manuel" href="#/studio/rtfm" lang="en">
-                  {t.rtfm.nom}
-                </a>
-              </div>
+              <GesteStudio />
             </div>
           </div>
           <Familles programme={programme} />
