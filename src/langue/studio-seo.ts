@@ -188,11 +188,11 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'Sonaa Studio : DAW gratuit sur Mac et Windows (bêta 2 janvier 2027) · SONAA',
       description: 'Découvre Sonaa Studio, un DAW gratuit en bêta le 2 janvier 2027 sur Mac et Windows : 46 plugins intégrés, VST3, CLAP, Audio Units, clips et arrangement.',
       h1: 'Un DAW gratuit sur Mac et Windows, dans une seule fenêtre',
-      chapeau: 'Sonaa Studio sort en bêta gratuite le 2 janvier 2027. Tu lances une session complète dès la première minute avec 46 instruments et effets intégrés, 301 sons et boucles, et tes propres plugins VST3, CLAP et Audio Units.',
+      chapeau: 'Sonaa Studio sort en bêta gratuite le 2 janvier 2027. Tu lances une session complète dès la première minute avec 46 instruments et effets intégrés, 329 sons et boucles, et tes propres plugins VST3, CLAP et Audio Units.',
       sections: [
         {
           titre: 'Tout ce qu’il faut pour produire sans rien acheter de plus',
-          texte: 'Contrairement à une version d’essai bridée, la bêta de Sonaa Studio réunit les huit synthés, la boîte à rythmes Drum Box, le kit modulaire Cargo, les platines Decks et les vingt-trois effets dans la même installation. Les 301 sons et boucles inclus sont tous joués par les instruments du logiciel.',
+          texte: 'Contrairement à une version d’essai bridée, la bêta de Sonaa Studio réunit les huit synthés, la boîte à rythmes Drum Box, le kit modulaire Cargo, les platines Decks et les vingt-trois effets dans la même installation. Les 329 sons et boucles inclus sont tous joués par les instruments du logiciel.',
         },
         {
           titre: 'Du premier clip au fichier final',
@@ -255,7 +255,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
       faq: [
         { q: 'La musique s’arrête-t-elle quand on passe de Live à Track ?', r: 'Non, la touche Tab bascule instantanément d’une vue à l’autre sans couper la lecture.' },
-        { q: 'Y a-t-il des clips fournis de base ?', r: 'Oui, 301 sons et boucles ainsi que des clips couvrant les 257 styles de l’atlas SONAA.' },
+        { q: 'Y a-t-il des clips fournis de base ?', r: 'Oui, 329 sons et boucles ainsi que des clips couvrant les 257 styles de l’atlas SONAA.' },
         { q: 'Peut-on enregistrer des prises audio ou MIDI ?', r: 'Oui, la vue Track gère tes prises et ton automation sur la durée complète du morceau.' },
       ],
     },
@@ -375,7 +375,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Limbo, Vintage, Bass et Arp',
-          texte: 'Limbo fait évoluer nappes et drones pendant des minutes. Vintage regroupe six synthés d’époque. Bass livre vingt styles de basses prêts en un clic, et Arp transforme un accord tenu en séquence complète.',
+          texte: 'Limbo fait évoluer nappes et drones pendant des minutes. Vintage regroupe huit synthés d’époque. Bass livre vingt et un styles de basses prêts en un clic, et Arp transforme un accord tenu en séquence complète.',
         },
       ],
       faq: [
@@ -386,17 +386,17 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     'techno-house': {
       titreSeo: 'Produire de la techno et de la house avec Sonaa Studio · SONAA',
-      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 20 styles, Duck pour le sidechain, Filter EQ 24 filtres et clips pour tous les sous-genres techno et house.',
+      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 21 styles, Duck pour le sidechain, Filter EQ 24 filtres et clips pour tous les sous-genres techno et house.',
       h1: 'Produire de la techno et de la house, du premier groove au club',
       chapeau: 'Des grooves hypnotiques de minimal et dub techno aux basses acides et house de Chicago, Sonaa Studio rassemble dans une seule fenêtre les outils exacts de la culture club.',
       sections: [
         {
           titre: 'Construire un kick et une basse qui respirent',
-          texte: 'Kick bâtit ta grosse caisse en quatre couches, et tu dessines sa hauteur et son volume sur l’onde. Pose Bass juste derrière (vingt styles prêts en un clic) et laisse Duck effacer le grave sous chaque frappe selon la courbe que tu dessines.',
+          texte: 'Kick bâtit ta grosse caisse en quatre couches, et tu dessines sa hauteur et son volume sur l’onde. Pose Bass juste derrière (vingt et un styles prêts en un clic) et laisse Duck effacer le grave sous chaque frappe selon la courbe que tu dessines.',
         },
         {
           titre: 'Faire bouger la texture sur huit minutes',
-          texte: 'Filter EQ propose 24 filtres, quatre LFO et trois modes de phase pour animer un accord ou un charley. Disto empile trois étages et 22 circuits, de la saturation douce au signal industriel. Delay et Reverb donnent l’espace.',
+          texte: 'Filter EQ propose 24 filtres, quatre LFO et trois modes de phase pour animer un accord ou un charley. Disto empile trois étages et 28 circuits, de la saturation douce au signal industriel. Delay et Reverb donnent l’espace.',
         },
         {
           titre: 'Partir d’un vrai motif de l’atlas',
@@ -417,11 +417,11 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       sections: [
         {
           titre: 'Trancher les breaks et jouer les basses',
-          texte: 'Découpe une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combine Drum Box et Cargo pour des couches modernes. Bass fournit vingt styles de graves jusqu’au dubstep.',
+          texte: 'Découpe une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combine Drum Box et Cargo pour des couches modernes. Bass fournit vingt et un styles de graves jusqu’au dubstep.',
         },
         {
           titre: 'Sculpter le punch et la saturation',
-          texte: 'Disto passe de la lampe tiède à la destruction sonore sur 22 circuits et trois étages. Punch règle exactement l’attaque et la queue de tes percussions, tandis que Hell empile un écho qui change de hauteur à chaque tour.',
+          texte: 'Disto passe de la lampe tiède à la destruction sonore sur 28 circuits et trois étages. Punch règle exactement l’attaque et la queue de tes percussions, tandis que Hell empile un écho qui change de hauteur à chaque tour.',
         },
         {
           titre: 'Tenir le mix avec précision',
@@ -467,7 +467,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       sections: [
         {
           titre: 'Même logiciel, mêmes 46 plugins dès le jour 1',
-          texte: 'Aucune fonction réservée à un seul système : la version Windows embarque Live et Track, les huit synthés, Drum Box, Cargo, Decks, Editor, les vingt-trois effets, les 301 sons et boucles et les 257 clips de l’atlas.',
+          texte: 'Aucune fonction réservée à un seul système : la version Windows embarque Live et Track, les huit synthés, Drum Box, Cargo, Decks, Editor, les vingt-trois effets, les 329 sons et boucles et les 257 clips de l’atlas.',
         },
         {
           titre: 'VST3, CLAP et matériel MIDI',
@@ -493,7 +493,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       chapeau: 'Huit synthés complémentaires, du drone de dix minutes à la basse immédiate. Wave, Tandem et Touch lisent le MPE : chaque doigt a son geste.',
       faq: [
         { q: 'Quels synthés supportent le MPE ?', r: 'Wave, Tandem et Touch sont compatibles avec les claviers MPE.' },
-        { q: 'Quel synthé choisir pour débuter rapidement ?', r: 'Tandem se règle en six gestes, de sombre à brillant ou de mince à gros, et Bass propose vingt styles de basses prêts en un clic.' },
+        { q: 'Quel synthé choisir pour débuter rapidement ?', r: 'Tandem se règle en six gestes, de sombre à brillant ou de mince à gros, et Bass propose vingt et un styles de basses prêts en un clic.' },
       ],
     },
     batteries: {
@@ -518,11 +518,11 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     timbre: {
       titreSeo: 'Effets de timbre de Sonaa Studio : Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift · SONAA',
-      description: 'Six effets de sculpture sonore intégrés : égaliseur animé 24 filtres, saturation 22 circuits, écho de hauteur, vocoder, résonateur et correction de voix.',
+      description: 'Six effets de sculpture sonore intégrés : égaliseur animé 24 filtres, saturation 28 circuits, écho de hauteur, vocoder, résonateur et correction de voix.',
       h1: 'Les 6 effets de timbre',
       chapeau: 'De l’égalisation chirurgicale en phase linéaire à la destruction sonore : chaque courbe se tire à la souris et chaque réglage suit un LFO, une enveloppe ou une autre piste.',
       faq: [
-        { q: 'Combien de filtres et de circuits offrent Filter EQ et Disto ?', r: 'Filter EQ aligne 24 filtres, quatre LFO et trois modes de phase. Disto réunit trois étages et 22 circuits.' },
+        { q: 'Combien de filtres et de circuits offrent Filter EQ et Disto ?', r: 'Filter EQ aligne 24 filtres, quatre LFO et trois modes de phase. Disto réunit trois étages et 28 circuits.' },
         { q: 'Autoshift sert-il uniquement aux voix robotiques ?', r: 'Non, il rend une voix juste, la transpose ou la pousse franchement vers l’effet robot.' },
       ],
     },
@@ -628,7 +628,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       titreSeo: 'Sonaa Studio: free DAW for Mac and Windows (beta Jan 2, 2027) · SONAA',
       description: 'Meet Sonaa Studio, a free DAW entering beta on January 2, 2027 for Mac and Windows: 46 built-in plugins, VST3, CLAP, Audio Units, clips and arrangement.',
       h1: 'A free DAW for Mac and Windows in a single window',
-      chapeau: 'Sonaa Studio launches its free beta on January 2, 2027. Open a full session right away with 46 built-in instruments and effects, 301 sounds and loops, and support for your VST3, CLAP and Audio Units plugins.',
+      chapeau: 'Sonaa Studio launches its free beta on January 2, 2027. Open a full session right away with 46 built-in instruments and effects, 329 sounds and loops, and support for your VST3, CLAP and Audio Units plugins.',
       sections: [
         {
           titre: 'Everything you need to finish a track',
@@ -695,7 +695,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
       faq: [
         { q: 'Does audio stop when switching between Live and Track?', r: 'No, Tab switches instantly while playback keeps running.' },
-        { q: 'Are starter clips included?', r: 'Yes, 301 sounds and loops plus clips covering all 257 styles of the SONAA atlas.' },
+        { q: 'Are starter clips included?', r: 'Yes, 329 sounds and loops plus clips covering all 257 styles of the SONAA atlas.' },
         { q: 'Can I record takes and automation?', r: 'Yes, Track view supports takes and full timeline automation.' },
       ],
     },
@@ -815,7 +815,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Limbo, Vintage, Bass and Arp',
-          texte: 'Limbo creates pads and drones that drift for minutes. Vintage gathers six classic-era synths. Bass ships twenty instant bass styles, and Arp turns any held chord into a full sequence.',
+          texte: 'Limbo creates pads and drones that drift for minutes. Vintage gathers eight classic-era synths. Bass ships twenty-one instant bass styles, and Arp turns any held chord into a full sequence.',
         },
       ],
       faq: [
@@ -826,17 +826,17 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
     },
     'techno-house': {
       titreSeo: 'Producing techno and house with Sonaa Studio · SONAA',
-      description: 'Synthesized kicks, 16-track Drum Box, 20-style Bass, Duck sidechain, 24-filter equalizer and style clips for techno and house production.',
+      description: 'Synthesized kicks, 16-track Drum Box, 21-style Bass, Duck sidechain, 24-filter equalizer and style clips for techno and house production.',
       h1: 'Produce techno and house from first groove to club master',
       chapeau: 'From hypnotic minimal and dub techno to classic house and acid basslines, Sonaa Studio puts core club production tools inside one uncluttered window.',
       sections: [
         {
           titre: 'Kick and bass that lock together',
-          texte: 'Build your kick in four layers in Kick, and draw its pitch and volume right on the wave. Pair it with Bass (twenty ready-made styles) and let Duck carve space underneath using a custom curve.',
+          texte: 'Build your kick in four layers in Kick, and draw its pitch and volume right on the wave. Pair it with Bass (twenty-one ready-made styles) and let Duck carve space underneath using a custom curve.',
         },
         {
           titre: 'Keep long arrangements alive',
-          texte: 'Filter EQ packs 24 filters, four LFOs and three phase modes to keep chords and hats moving. Disto stacks three stages and 22 circuits from warm drive to harsh grit, backed by Delay and Reverb.',
+          texte: 'Filter EQ packs 24 filters, four LFOs and three phase modes to keep chords and hats moving. Disto stacks three stages and 28 circuits from warm drive to harsh grit, backed by Delay and Reverb.',
         },
         {
           titre: 'Start from authentic atlas grooves',
@@ -857,11 +857,11 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       sections: [
         {
           titre: 'Slice breakbeats and dial in subs',
-          texte: 'Cut any drum loop into playable slices with Sampler, or layer hits across Drum Box and Cargo. Bass offers twenty low-end styles stretching up to dubstep.',
+          texte: 'Cut any drum loop into playable slices with Sampler, or layer hits across Drum Box and Cargo. Bass offers twenty-one low-end styles stretching up to dubstep.',
         },
         {
           titre: 'Push grit and transient snap',
-          texte: 'Disto moves from warm tube saturation to wrecked harmonics across three stages and 22 circuits. Punch dials attack and tail while Hell delivers pitch-shifting echoes.',
+          texte: 'Disto moves from warm tube saturation to wrecked harmonics across three stages and 28 circuits. Punch dials attack and tail while Hell delivers pitch-shifting echoes.',
         },
         {
           titre: 'Keep headroom under control',
@@ -907,7 +907,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       sections: [
         {
           titre: 'Full feature parity from day one',
-          texte: 'Nothing is held back: the Windows version ships Live and Track views, all eight synths, Drum Box, Cargo, Decks, Editor, twenty-three effects, 301 sounds and loops, and all 257 atlas clips.',
+          texte: 'Nothing is held back: the Windows version ships Live and Track views, all eight synths, Drum Box, Cargo, Decks, Editor, twenty-three effects, 329 sounds and loops, and all 257 atlas clips.',
         },
         {
           titre: 'VST3, CLAP and hardware MIDI',
@@ -962,7 +962,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       h1: 'The 6 tone effects',
       chapeau: 'From surgical phase-aware filtering to wrecked harmonics: every curve drags directly with the mouse and follows LFOs, envelopes or other tracks.',
       faq: [
-        { q: 'How many filters and circuits do Filter EQ and Disto include?', r: 'Filter EQ packs 24 filters, four LFOs and three phase modes. Disto offers three stages and 22 circuits.' },
+        { q: 'How many filters and circuits do Filter EQ and Disto include?', r: 'Filter EQ packs 24 filters, four LFOs and three phase modes. Disto offers three stages and 28 circuits.' },
         { q: 'Can Autoshift do subtle tuning as well as robot voices?', r: 'Yes, it keeps a voice in tune, transposes it, or pushes it into full robotic territory.' },
       ],
     },

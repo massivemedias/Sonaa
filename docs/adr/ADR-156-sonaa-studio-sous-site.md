@@ -25,4 +25,4 @@ pas, c'est pas clair ».
 - Une page neuve du Studio met `<EnTeteStudio />` à la place de `<EnTeteSite />` : la barre compte déjà la hauteur de
   celle du site, et `barre-studio.css` règle ce qui est dessous (`.bst + .stu`).
 - Les faces du RTFM sont dans `public/studio/rtfm/faces/<plugin>-<fr|en>.webp`, 560 x 216, coupées dans les captures
-  du site ; les six petites batteries sont entières, 236 x 330. Un plugin de plus : son image dans les deux langues.
+  du site. Un plugin de plus : son image dans les deux langues.
