@@ -22,7 +22,7 @@
    force a le remplir en entier : il est impossible d'en publier un a moitie
    traduit sans que la compilation le refuse. */
 
-import { langueDuChemin } from '../lib/chemins.ts';
+import { ancreCourante, ancreSuperflue, cheminDansLangue, langueDeLAdresse } from '../lib/chemins.ts';
 import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
 import { RTFM_EN, RTFM_FR, type TexteRtfm } from './rtfm.ts';
@@ -93,19 +93,24 @@ function langueDuNavigateur(): Langue {
   return 'en';
 }
 
-/* UNE PAGE SOUS /en/ EST EN ANGLAIS : c'est ce que le lien promettait a qui
-   l'a suivi depuis un moteur de recherche. Le choix range garde la main. */
-//ms comment : Language of an address that starts with /en, or null
-function langueDeLAdresse(): Langue | null {
-  try {
-    return typeof location !== 'undefined' && langueDuChemin(location.pathname) === 'en' ? 'en' : null;
-  } catch {
-    return null;
-  }
-}
+//ms comment : Language declared in the pre-rendered HTML before React runs
+export const langueHtmlInitiale: Langue | null =
+  typeof document !== 'undefined' && (document.documentElement.lang === 'fr' || document.documentElement.lang === 'en')
+    ? document.documentElement.lang
+    : null;
+
+//ms comment : Language preferred by the browser settings
+export const langueNavigateur: Langue = langueDuNavigateur();
+
+/* CHAQUE ADRESSE DE CONTENU IMPOSE SA LANGUE : /en/... est en anglais, toute
+   autre adresse de contenu est en francais. Seule la racine nue suit encore
+   le navigateur. Le choix fait a la main garde la priorite. */
+//ms comment : Language imposed by the current URL path and hash, or null on bare root
+const langueAdresse: Langue | null =
+  typeof location !== 'undefined' ? langueDeLAdresse(location.pathname, location.hash) : null;
 
 //ms comment : Language of the site right now
-export const langue: Langue = langueRangee() ?? langueDeLAdresse() ?? langueDuNavigateur();
+export const langue: Langue = langueRangee() ?? langueAdresse ?? langueNavigateur;
 
 /** Vrai quand la langue vient d'un choix explicite et non de la detection.
     Le selecteur s'en sert pour ne pas allumer un bouton que personne n'a
@@ -114,18 +119,21 @@ export const langue: Langue = langueRangee() ?? langueDeLAdresse() ?? langueDuNa
 //ms comment : True when the visitor chose the language
 export const langueEstChoisie: boolean = langueRangee() !== null;
 
-/** Range le choix et recharge. Ne fait rien si c'est deja la langue en cours
-    ET qu'elle avait ete choisie : recharger pour rien ferait clignoter la
-    page sans rien changer. */
-//ms comment : Keeps the language chosen and loads the page again
+/** Range le choix et ouvre la page jumelle dans la langue voulue. */
+//ms comment : Keeps the language chosen and navigates to its twin URL
 export function choisirLangue(voulue: Langue): void {
   if (voulue === langue && langueEstChoisie) return;
   try {
     localStorage.setItem(CLE_LANGUE, voulue);
   } catch {
-    /* Sans stockage, le choix ne survivra pas au rechargement. On recharge
-       quand meme : la page repartira sur la detection, ce qui est visible et
-       donc comprehensible, alors qu'un bouton sans effet ne l'est pas. */
+    /* Sans stockage, l'adresse de la langue voulue porte quand meme le choix. */
+  }
+  const cible = cheminDansLangue(window.location.pathname, voulue);
+  if (cible !== window.location.pathname) {
+    const ancre = ancreCourante();
+    const hash = ancreSuperflue(ancre, cible) ? '' : window.location.hash;
+    window.location.assign(`${cible}${window.location.search}${hash}`);
+    return;
   }
   window.location.reload();
 }
@@ -3293,6 +3301,14 @@ interface Dictionnaire {
   readonly menuHamburgerOuvrir: string;
   //ms comment : Text: "Close menu"
   readonly menuHamburgerFermer: string;
+  //ms comment : Accessibility label for the language mismatch notice bar
+  readonly avisLangueRegion: string;
+  //ms comment : Short sentence telling the visitor the page is in the other language
+  readonly avisLangueTexte: string;
+  //ms comment : Link text leading to the twin URL in the visitor's browser language
+  readonly avisLangueLien: string;
+  //ms comment : Label for the dismiss button of the language notice bar
+  readonly avisLangueFermer: string;
   //ms comment : Text: "Account & tools"
   readonly menuSectionEspace: string;
   //ms comment : Text: "Legal information"
@@ -4729,6 +4745,10 @@ const FR: Dictionnaire = {
   lieuReduireTop5: 'Réduire au top 5',
   menuHamburgerOuvrir: 'Ouvrir le menu',
   menuHamburgerFermer: 'Fermer le menu',
+  avisLangueRegion: 'Language notice',
+  avisLangueTexte: 'This page is in French.',
+  avisLangueLien: 'Read this page in English',
+  avisLangueFermer: 'Close language notice',
   menuSectionEspace: 'Espace & outils',
   menuSectionLegal: 'Informations légales',
   encartMention: (annonceur) => `Annonce · ${annonceur}`,
@@ -6492,6 +6512,10 @@ const EN: Dictionnaire = {
   lieuReduireTop5: 'Collapse to top 5',
   menuHamburgerOuvrir: 'Open menu',
   menuHamburgerFermer: 'Close menu',
+  avisLangueRegion: 'Avis de langue',
+  avisLangueTexte: 'Cette page est en anglais.',
+  avisLangueLien: 'Lire cette page en français',
+  avisLangueFermer: 'Fermer cet avis',
   menuSectionEspace: 'Account & tools',
   menuSectionLegal: 'Legal information',
   encartMention: (annonceur) => `Ad · ${annonceur}`,

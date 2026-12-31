@@ -20,6 +20,7 @@ import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { ancreCourante } from '../lib/chemins.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { etatDuStudio, MENTION_VST, NOM_STUDIO } from '../lib/studio.ts';
 import { useSortieStudio } from '../lib/sortie-studio.ts';
 import { Chapitre, ChapitresDuStudio, Vues } from './Chapitres.tsx';
@@ -174,7 +175,7 @@ function PageDuStudio() {
   const sorti = useSortieStudio() !== null;
   //ms comment : Sets the title, again when the downloads open
   useEffect(() => {
-    document.title = `${NOM_STUDIO}, ${etatDuStudio(langue, sorti)} · SONAA`;
+    poserTitrePage(`${NOM_STUDIO}, ${etatDuStudio(langue, sorti)} · SONAA`);
   }, [sorti]);
   //ms comment : Follows the address
   useEffect(() => {

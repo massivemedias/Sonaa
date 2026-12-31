@@ -32,7 +32,8 @@ import { peutEcouter } from '../lib/porte-ecoute.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, estMajor, lieuMaisonMere, nomDuPays, ordreDeNotoriete, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../lib/labels.ts';
 import { CarteLabels } from './CarteLabels.tsx';
 import { SOURCES } from '../data/news-sources.ts';
-import { slug } from '../lib/chemins.ts';
+import { cheminDansLangue, slug } from '../lib/chemins.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import INDEX from '../data/labels-index.json';
 import SORTIES_UNE from '../data/sorties-a-la-une.json';
 import { langue, t } from '../langue/langue.ts';
@@ -146,7 +147,7 @@ function styleParId(id: string): StyleDeLatlas | null {
   for (let fi = 0; fi < FAMILIES.length; fi += 1) {
     const f = FAMILIES[fi];
     const g = STRUCTURES[fi]?.genres.find((x) => x.id === id);
-    if (f && g) return { id, nom: g.label, chemin: `/styles/${slug(f.label)}/${slug(g.label)}/` };
+    if (f && g) return { id, nom: g.label, chemin: cheminDansLangue(`/styles/${slug(f.label)}/${slug(g.label)}/`, langue) };
   }
   return null;
 }
@@ -168,7 +169,7 @@ function pistesDuLabel(cles: readonly string[]): readonly PisteDuLabel[] {
           if (!deja.styles.includes(g.id)) deja.styles.push(g.id);
           continue;
         }
-        vues.set(tr.youtubeId, { track: tr, genre: g.label, famille: f.label, chemin: `/styles/${slug(f.label)}/${slug(g.label)}/`, hue: f.hue, styles: [g.id] });
+        vues.set(tr.youtubeId, { track: tr, genre: g.label, famille: f.label, chemin: cheminDansLangue(`/styles/${slug(f.label)}/${slug(g.label)}/`, langue), hue: f.hue, styles: [g.id] });
       }
     });
   });
@@ -238,7 +239,7 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
 
   //ms comment : Sets the title of the tab
   useEffect(() => {
-    document.title = `${fiche.nom} · SONAA`;
+    poserTitrePage(`${fiche.nom} · SONAA`);
   }, [fiche.nom]);
 
   //ms comment : True when the label accepts demos here
@@ -505,7 +506,7 @@ function Galerie() {
   const [slugCible, setSlugCible] = useState<string | null>(lireCarteInitiale);
   //ms comment : Sets the title and follows the address
   useEffect(() => {
-    document.title = `${t.lesLabels} · SONAA`;
+    poserTitrePage(`${t.lesLabels} · SONAA`);
     //ms comment : Follows the address
     const suivre = (): void => {
       setSlugCible(lireCarteInitiale());

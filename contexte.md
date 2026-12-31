@@ -37,6 +37,7 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (31 déc 2026)
 
+- **Mission 1 SEO : chaque adresse de contenu impose sa langue, sur `main`** (31 déc 2026, ADR-153) : corrige le défaut Search Console où `/studio/plugin/bass/` (et les autres adresses françaises) s'affichait en anglais pour Googlebot. `langueDeLAdresse(chemin, hash)` impose `fr` ou `en` sur toute adresse de contenu (seule la racine nue `/` suit le navigateur, le choix manuel garde la priorité). `cheminDansLangue()` et `cheminDuHash(hash, cible)` gardent `/en/` pendant la navigation anglaise et font basculer `choisirLangue()` vers la jumelle. `src/atlas/AvisLangue.tsx` affiche un bandeau discret vers la jumelle sans redirection quand la langue de l'adresse diffère de celle du navigateur. `src/lib/seo-tete.ts` préserve le `<title>` pré-rendu au premier chargement et synchronise `canonical`, `og:url`, `hreflang` et `lang`. Contrôle Playwright `scripts/check-langue-seo.ts` (`npm run check:langue-seo`) ajouté à `npm run publier`. Validation des doublons Search Console à demander seulement après la mission 2.
 - **Contact, Aide et commande à 0 $** (31 déc 2026, demande de Mika, ADR-154) : « Contact » en premier dans le pied de
   page, une fenêtre pour écrire sans compte, les messages dans l'onglet « Messages » de l'admin (`#/admin/retours`) avec
   ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). En ligne.

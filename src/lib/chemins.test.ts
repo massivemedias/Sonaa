@@ -7,7 +7,17 @@
  * anciennes adresses continuent de repondre. */
 
 import { describe, expect, it } from 'vitest';
-import { cheminAligne, cheminDuHash, hashDuChemin, langueDuChemin, slug, ancreDe, ancreSuperflue } from './chemins.ts';
+import {
+  ancreDe,
+  ancreSuperflue,
+  cheminAligne,
+  cheminDansLangue,
+  cheminDuHash,
+  hashDuChemin,
+  langueDeLAdresse,
+  langueDuChemin,
+  slug,
+} from './chemins.ts';
 
 //ms comment : Checks how the addresses of the pages are made
 describe('slug', () => {
@@ -138,6 +148,9 @@ describe('cheminDuHash', () => {
     expect(cheminDuHash('#/studio/obtenir')).toBe('/studio/obtenir/');
     expect(cheminAligne('#/studio/aide', '/en/studio/help/')).toBe('/en/studio/help/');
     expect(ancreSuperflue('#/studio/aide', '/en/studio/help/')).toBe(true);
+    expect(cheminDuHash('#/studio/aide', 'en')).toBe('/en/studio/help/');
+    expect(cheminDansLangue('/studio/obtenir/', 'en')).toBe('/en/studio/get/');
+    expect(cheminDansLangue('/en/studio/help/', 'fr')).toBe('/studio/aide/');
     expect(hashDuChemin('/studio/famille/inexistante/')).toBeNull();
     expect(hashDuChemin('/studio/plugin/inexistant/')).toBeNull();
     expect(cheminDuHash('#/studio/guide/daw-gratuit')).toBe('/studio/daw-gratuit-mac-windows/');
@@ -173,6 +186,39 @@ describe('cheminAligne', () => {
   it('revient a la racine en quittant une page qui a un chemin', () => {
     expect(cheminAligne('#/calendrier', `/mixtapes/${id}/`)).toBe('/');
     expect(cheminAligne('#/profil/xyz', '/labels/')).toBe('/');
+  });
+
+  it('garde le prefixe /en/ pendant la navigation en anglais', () => {
+    expect(cheminDuHash('#/studio/plugin/bass', 'en')).toBe('/en/studio/plugin/bass/');
+    expect(cheminDuHash('#/studio/guide/daw-gratuit', 'en')).toBe('/en/studio/free-daw-mac-windows/');
+    expect(cheminDuHash('#/calendrier?city=montreal-ca', 'en')).toBe('/en/soirees/montreal-ca/');
+    expect(cheminDuHash('#/tracks', 'en')).toBe('/en/');
+    expect(cheminAligne('#/studio/plugin/bass', '/en/studio/', 'en')).toBe('/en/studio/plugin/bass/');
+    expect(cheminAligne('#/studio/guide/daw-gratuit', '/en/studio/plugin/bass/', 'en')).toBe('/en/studio/free-daw-mac-windows/');
+    expect(cheminAligne('', '/', 'en')).toBe('/');
+  });
+});
+
+//ms comment : Checks URL-imposed language and twin path conversion
+describe('langueDeLAdresse et cheminDansLangue', () => {
+  it('impose la langue des adresses de contenu et laisse la racine nue au navigateur', () => {
+    expect(langueDeLAdresse('/', '')).toBeNull();
+    expect(langueDeLAdresse('/', '#/')).toBeNull();
+    expect(langueDeLAdresse('/', '#/accueil')).toBeNull();
+    expect(langueDeLAdresse('/studio/plugin/bass/', '')).toBe('fr');
+    expect(langueDeLAdresse('/styles/techno/dub-techno/', '')).toBe('fr');
+    expect(langueDeLAdresse('/en/', '')).toBe('en');
+    expect(langueDeLAdresse('/en/studio/plugin/bass/', '')).toBe('en');
+    expect(langueDeLAdresse('/', '#/labels/warp-records')).toBe('fr');
+  });
+
+  it('calcule la page jumelle entre francais et anglais', () => {
+    expect(cheminDansLangue('/studio/plugin/bass/', 'en')).toBe('/en/studio/plugin/bass/');
+    expect(cheminDansLangue('/en/studio/plugin/bass/', 'fr')).toBe('/studio/plugin/bass/');
+    expect(cheminDansLangue('/studio/daw-gratuit-mac-windows/', 'en')).toBe('/en/studio/free-daw-mac-windows/');
+    expect(cheminDansLangue('/en/studio/free-daw-mac-windows/', 'fr')).toBe('/studio/daw-gratuit-mac-windows/');
+    expect(cheminDansLangue('/tracks/', 'en')).toBe('/en/');
+    expect(cheminDansLangue('/soirees/montreal-ca/12345678-1234-1234-1234-1234567890ab/', 'en')).toBe('/en/');
   });
 });
 

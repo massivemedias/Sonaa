@@ -12,6 +12,7 @@ import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage, type FigureDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { MENTION_VST } from '../lib/studio.ts';
 import { GesteStudio } from './GesteStudio.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, type FamilleStudio, type SlugPlugin } from './plugins.ts';
@@ -181,7 +182,7 @@ export function StudioGuidePage({ id }: { readonly id: GuideStudioId }) {
 
   //ms comment : Sets the title and goes to the top
   useEffect(() => {
-    document.title = txt.titreSeo;
+    poserTitrePage(txt.titreSeo);
     window.scrollTo(0, 0);
   }, [txt.titreSeo]);
 
@@ -288,7 +289,7 @@ export function StudioFamillePage({ famille }: { readonly famille: FamilleStudio
 
   //ms comment : Sets the title and goes to the top
   useEffect(() => {
-    document.title = txt.titreSeo;
+    poserTitrePage(txt.titreSeo);
     window.scrollTo(0, 0);
   }, [txt.titreSeo]);
 
@@ -383,7 +384,7 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
 
   //ms comment : Sets the title and goes to the top
   useEffect(() => {
-    document.title = seo.pluginTitreSeo(nom, nomFamille);
+    poserTitrePage(seo.pluginTitreSeo(nom, nomFamille));
     window.scrollTo(0, 0);
   }, [seo, nom, nomFamille]);
 
