@@ -59,4 +59,7 @@ PowerPoint », « moins interactif aussi ». Sur la carte, il choisit « Une pag
   une image numérotée avec sa légende ; les réglages s'ouvrent par groupe.
 - Il ne reste que les sons à cliquer. Un film est une image fixe tant qu'on ne demande pas « Voir et écouter », et
   s'arrête quand il sort de l'écran. Rien ne bouge seul.
+- Deux polices à elle, à 12 h 42, devant les grosses lettres rondes (« trouve quelque chose de plus interessant que
+  cette font ») : Monoton pour le nom du plugin, en lignes comme le ruban ; Sansita Swashed pour les titres, le slogan et
+  la note, fine et à boucles. Licence OFL, servies par nous (`public/fonts/`).
 - L'accueil du RTFM ne change pas.

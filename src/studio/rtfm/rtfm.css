@@ -3,6 +3,31 @@
  * des filets, aucun aplat de couleur (Mika, 31 decembre 2026 : « plus fin »).
  * Les sept encres du ruban viennent de `data-bande`. */
 
+/* Les titres d'un guide (Mika, 31 decembre 2026, devant les grosses lettres
+   rondes : « trouve quelque chose de plus interessant que cette font »). Le nom
+   du plugin en lignes, comme le ruban ; les titres en lettres a boucles des
+   annees 70, fines. */
+/*ms comment : Loads the font Monoton, letters made of lines */
+@font-face {
+  font-family: 'Monoton';
+  src: url('../../../public/fonts/monoton-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+/*ms comment : Loads the font Sansita Swashed, thin letters with loops */
+@font-face {
+  font-family: 'Sansita Swashed';
+  src: url('../../../public/fonts/sansita-swashed-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+/*ms comment : Guide: fonts of its titles */
+.rtfm-lecture {
+  /*ms comment : font of the name of the plugin */
+  --lignes: 'Monoton', var(--police-titre);
+  /*ms comment : font of the titles and the note */
+  --boucles: 'Sansita Swashed', Georgia, serif;
+}
 /*ms comment : Manual: a colour of the ribbon */
 .rtfm [data-bande] {
   --bande: var(--ruban-1);
@@ -85,8 +110,8 @@
 .rtfm-ouverture h1 {
   margin: var(--espace-16) 0 0;
   color: var(--ink-primary);
-  font-family: var(--police-titre);
-  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  font-family: var(--lignes);
+  font-size: clamp(4.2rem, 6.7vw, 6rem);
   font-weight: 400;
   line-height: 1;
 }
@@ -100,10 +125,9 @@
 .rtfm-ouverture > .rtfm-slogan {
   margin-top: var(--espace-16);
   color: var(--ink-primary);
-  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
-  font-size: 1.45rem;
-  font-style: italic;
-  font-weight: 500;
+  font-family: var(--boucles);
+  font-size: 1.7rem;
+  font-weight: 400;
   line-height: 1.25;
 }
 /*ms comment : Guide: the seven thin lines, sitting on the rule */
@@ -134,7 +158,7 @@
 .rtfm-guide {
   display: grid;
   grid-template-columns: 168px minmax(0, 52rem);
-  gap: clamp(48px, 7vw, 104px);
+  gap: 88px;
   min-height: 100vh;
   padding-top: var(--espace-48);
   align-items: start;
@@ -179,10 +203,9 @@
 .rtfm-chapitre > h2 {
   margin: 0;
   color: var(--accent);
-  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
-  font-size: 1.9rem;
-  font-style: italic;
-  font-weight: 500;
+  font-family: var(--boucles);
+  font-size: 2.3rem;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.2;
   text-wrap: balance;
@@ -245,12 +268,7 @@
 /*ms comment : Guide: a tip */
 .rtfm-astuce {
   max-width: 36rem;
-  color: var(--ink-secondary);
-  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
-  font-size: 1.0625rem;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.5;
+  color: var(--accent);
   text-wrap: pretty;
 }
 
@@ -491,10 +509,9 @@
   padding-top: var(--espace-32);
   border-top: 1px solid var(--filet-fort);
   color: var(--ink-primary);
-  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
-  font-size: 1.125rem;
-  font-style: italic;
-  font-weight: 500;
+  font-family: var(--boucles);
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 .rtfm-note p + p {
   margin-top: 0.8em;
@@ -660,7 +677,7 @@
     padding-bottom: var(--espace-48);
   }
   .rtfm-chapitre > h2 {
-    font-size: 1.65rem;
+    font-size: 2rem;
   }
   .rtfm-gestes > div,
   .rtfm-etapes li,

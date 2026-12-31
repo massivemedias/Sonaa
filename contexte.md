@@ -660,7 +660,8 @@ que les labels aillent la chercher selon le style ».
 ## JOURNAL DES MISSIONS
 
 - 31 déc 2026, Claude Code : le guide d'Arp refait en page à lire, plus fine et sans jouet (ADR-155, « Suite : une page à
-  lire ») ; sons, images et films gardés, en français et en anglais.
+  lire ») ; nouvelles polices, Monoton et Sansita Swashed ; sons, images et
+  films gardés, en français et en anglais.
 - 31 déc 2026, Claude Code : grandes affiches de Hydra (des cous et leurs têtes), Zenith (le spectre autour d'un cadran) et
   Backline (une guitare dans le ruban) sur `/studio/`, slogans et captures en français et en anglais.
 - 31 déc 2026, Claude Code : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont leur page (« chaque plugin doit
