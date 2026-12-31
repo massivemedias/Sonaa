@@ -101,6 +101,41 @@
   margin-top: 48px;
 }
 
+/*ms comment : Inside the calendar list, the page styles of paragraphs and links would win over the strip */
+.credits-body .bs-etat {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/*ms comment : Strip heading inside the calendar list */
+.credits-body .bs-titre {
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--encre);
+}
+
+/*ms comment : Strip pitch inside the calendar list */
+.credits-body .bs-texte {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Strip button inside the calendar list */
+.credits-body .bs-action,
+.credits-body .bs-action:hover {
+  border: 0;
+  color: var(--fond);
+  text-decoration: none;
+}
+
+/*ms comment : Rest of the first day, under the strip */
+.cal .cal-liste-suite {
+  margin-top: 28px;
+}
+
 /*ms comment : Spacing adjustment inside the calendar main column */
 .cal .bande-studio {
   margin-bottom: 16px;
