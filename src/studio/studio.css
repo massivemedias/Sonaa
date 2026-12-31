@@ -40,17 +40,17 @@ body:has(.stu) .entete-site {
 .stu-tete {
   max-width: 47rem;
 }
-/*ms comment : Studio page: words; in one row */
+/*ms comment : Studio page: words; stacked in a column */
 .stu-mots {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espace-16) var(--espace-32);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-16);
   margin-top: clamp(16px, 2.6vh, 28px);
 }
 /*ms comment : Studio page: sentence; sets its text style */
 .stu-phrase {
-  max-width: 27rem;
+  max-width: 36rem;
   margin: 0;
   color: var(--ink-secondary);
   font-size: 1.1rem;
@@ -112,12 +112,12 @@ body:has(.stu) .entete-site {
   line-height: 1.45;
 }
 
-/*ms comment : Studio page: the main button, and the manual under it */
+/*ms comment : Studio page: main button and links aligned in a row */
 .stu-actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--espace-8);
+  gap: var(--espace-8) var(--espace-24);
 }
 /*ms comment : Studio page: link to the manual */
 .stu-manuel {
@@ -126,8 +126,8 @@ body:has(.stu) .entete-site {
   min-height: 44px;
   color: var(--accent);
   font-family: var(--police-titre);
-  font-size: 1.05rem;
-  line-height: 1.1;
+  font-size: 0.95rem;
+  line-height: 1.2;
   text-decoration: none;
 }
 .stu-manuel:hover {
@@ -137,14 +137,6 @@ body:has(.stu) .entete-site {
 
 /* LES DEUX GESTES DE L'ACCUEIL, sous la phrase : le premier est plein, le second
    n'a que son trait. */
-/*ms comment : Studio page: words, variant "gestures"; stacked in a column */
-.stu-mots:has(> .stu-gestes) {
-  flex-direction: column;
-  align-items: flex-start;
-}
-.stu-mots:has(> .stu-gestes) > .stu-phrase {
-  max-width: 36rem;
-}
 .stu-gestes {
   display: flex;
   flex-wrap: wrap;
@@ -405,13 +397,6 @@ button.stu-nom:focus-visible {
 }
 
 @media (max-width: 899px) {
-  .stu-actions {
-    align-items: flex-start;
-  }
-  .stu-mots {
-    flex-direction: column;
-    align-items: flex-start;
-  }
   .stu-famille {
     flex-direction: column;
     align-items: flex-start;
@@ -440,6 +425,12 @@ button.stu-nom:focus-visible {
   }
 }
 @media (max-width: 640px) {
+  /*ms comment : Studio page: stack main button and links on small screens */
+  .stu-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-4);
+  }
   /* UNE FENETRE DE BUREAU REDUITE A 335 PIXELS NE SE LIT PAS : au telephone on
      en montre le coin gauche, a une taille ou l'on voit les reglages. */
   /*ms comment : Studio page: view track, its image, inside the view; sets its size */

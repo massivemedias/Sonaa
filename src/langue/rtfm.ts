@@ -3,7 +3,7 @@
 
 //ms comment : Words of the manual
 export interface TexteRtfm {
-  //ms comment : Text: "Read The Fuckin' Manual!"
+  //ms comment : Text: "Read the Fu***** manual"
   readonly nom: string;
   //ms comment : Title for the search engines
   readonly titreSeo: string;
@@ -44,7 +44,7 @@ const de = (nom: string): string => (/^[aeiouh]/i.test(nom) ? `d’${nom}` : `de
 
 //ms comment : The manual in French
 export const RTFM_FR: TexteRtfm = {
-  nom: 'Read The Fuckin’ Manual\u00a0!',
+  nom: 'Read the Fu***** manual',
   titreSeo: 'RTFM, le mode d’emploi de Sonaa Studio, plugin par plugin · SONAA',
   description: 'Les guides des plugins de Sonaa Studio : on écoute, on essaie, on comprend. Sons, images, tutoriels et réglages expliqués.',
   phrase: 'Le mode d’emploi de Sonaa Studio. On écoute, on essaie, on comprend.',
@@ -65,7 +65,7 @@ export const RTFM_FR: TexteRtfm = {
 
 //ms comment : The manual in English
 export const RTFM_EN: TexteRtfm = {
-  nom: 'Read The Fuckin’ Manual!',
+  nom: 'Read the Fu***** manual',
   titreSeo: 'RTFM, the Sonaa Studio manual, plugin by plugin · SONAA',
   description: 'The guides to the Sonaa Studio plugins: listen, try, get it. Sounds, pictures, tutorials and every setting explained.',
   phrase: 'The Sonaa Studio manual. Listen, try, get it.',
