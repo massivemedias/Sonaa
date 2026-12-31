@@ -125,7 +125,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   faq: [
     {
       q: 'Sonaa Studio est-il gratuit ?',
-      r: 'Oui. La bêta publique de Sonaa Studio se télécharge directement et gratuitement dès le 2 janvier 2027 sur Mac et Windows. Un compte SONAA gratuit se relie une seule fois à la première ouverture.',
+      r: 'La bêta publique de Sonaa Studio est gratuite du 2 au 29 janvier 2027 sur Mac et Windows. Un compte SONAA gratuit se relie une seule fois à la première ouverture. Le tarif après la bêta n’est pas encore décidé.',
     },
     {
       q: 'Sur quels ordinateurs Sonaa Studio fonctionne-t-il ?',
@@ -179,16 +179,16 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   ficheLangues: 'Langues et thèmes',
   ficheLanguesVal: 'Français, anglais et espagnol, quatre thèmes Rétro',
   ficheDispo: 'Disponibilité',
-  ficheDispoVal: 'Bêta gratuite le 2 janvier 2027 sur Mac et Windows',
+  ficheDispoVal: 'Bêta gratuite du 2 au 29 janvier 2027 sur Mac et Windows',
   pluginTitreSeo: (nom, famille) => `${nom} : plugin ${famille.toLowerCase()} de Sonaa Studio · SONAA`,
-  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) dans Sonaa Studio : ${desc} Inclus dans la bêta gratuite sur Mac et Windows le 2 janvier 2027.`,
+  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) dans Sonaa Studio : ${desc} Inclus dans la bêta gratuite sur Mac et Windows du 2 au 29 janvier 2027.`,
   pluginSousTitre: (nom, famille) => `${nom} fait partie de la famille ${famille} de Sonaa Studio.`,
   guides: {
     'daw-gratuit': {
-      titreSeo: 'Sonaa Studio : DAW gratuit sur Mac et Windows (bêta 2 janvier 2027) · SONAA',
-      description: 'Découvre Sonaa Studio, un DAW gratuit en bêta le 2 janvier 2027 sur Mac et Windows : 52 plugins intégrés, VST3, CLAP, Audio Units, clips et arrangement.',
-      h1: 'Un DAW gratuit sur Mac et Windows, dans une seule fenêtre',
-      chapeau: 'Sonaa Studio sort en bêta gratuite le 2 janvier 2027. Tu lances une session complète dès la première minute avec 52 instruments et effets intégrés, 329 sons et boucles, et tes propres plugins VST3, CLAP et Audio Units.',
+      titreSeo: 'DAW gratuit sur Mac et Windows (bêta 2 au 29 janv. 2027) · SONAA',
+      description: 'Découvre Sonaa Studio, en bêta gratuite du 2 au 29 janvier 2027 sur Mac et Windows : 52 plugins intégrés, VST3, CLAP, Audio Units, clips et arrangement.',
+      h1: 'Un DAW gratuit pendant la bêta, dans une seule fenêtre',
+      chapeau: 'Sonaa Studio ouvre sa bêta publique gratuite du 2 au 29 janvier 2027. Tu lances une session complète dès la première minute avec 52 instruments et effets intégrés, 329 sons et boucles, et tes propres plugins VST3, CLAP et Audio Units.',
       sections: [
         {
           titre: 'Tout ce qu’il faut pour produire sans rien acheter de plus',
@@ -204,13 +204,13 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'Faut-il payer pendant la bêta ?', r: 'Non, la bêta du 2 janvier 2027 est entièrement gratuite sur Mac et Windows.' },
+        { q: 'Faut-il payer pendant la bêta ?', r: 'Non, la bêta du 2 au 29 janvier 2027 est entièrement gratuite sur Mac et Windows. Le tarif après la bêta n’est pas encore décidé.' },
         { q: 'L’export audio est-il bloqué ?', r: 'Non, tu exportes tes morceaux en WAV, AIFF et FLAC, en stéréo ou piste par piste.' },
         { q: 'Le logiciel marche-t-il sans Internet ?', r: 'Oui, une fois ton compte SONAA relié la première fois, Sonaa Studio s’ouvre sans connexion.' },
       ],
     },
     'logiciel-electro': {
-      titreSeo: 'Logiciel de musique électronique tout-en-un : Sonaa Studio · SONAA',
+      titreSeo: 'Logiciel MAO gratuit pour musique électronique : Sonaa Studio · SONAA',
       description: 'Un logiciel pensé pour la musique électronique : 52 plugins maison, clips prêts pour les 257 styles de l’atlas SONAA, MIDI matériel et export sans perte.',
       h1: 'Le logiciel conçu pour la musique électronique',
       chapeau: 'Des nappes de dix minutes aux kicks de club taillés à la synthèse, Sonaa Studio a été bâti pour écrire, arranger, mixer et publier des morceaux électroniques sans se perdre dans dix fenêtres.',
@@ -435,8 +435,8 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
     },
     'daw-mac': {
-      titreSeo: 'DAW gratuit pour Mac Apple Silicon et Intel (macOS 11+) · SONAA',
-      description: 'Sonaa Studio tourne sur Mac Apple Silicon et Intel dès macOS 11. Bêta gratuite le 2 janvier 2027, avec Audio Units, VST3, CLAP et 52 plugins intégrés.',
+      titreSeo: 'DAW gratuit sur Mac (Apple Silicon, Intel et Audio Units) · SONAA',
+      description: 'Sonaa Studio tourne sur Mac Apple Silicon et Intel dès macOS 11. Bêta gratuite du 2 au 29 janvier 2027, avec Audio Units, VST3, CLAP et 52 plugins intégrés.',
       h1: 'Sonaa Studio sur Mac : Apple Silicon, Intel et Audio Units',
       chapeau: 'Conçu pour tourner nativement sur Mac Apple Silicon comme sur Mac Intel dès macOS 11, Sonaa Studio combine ses 52 plugins intégrés avec tes Audio Units, VST3 et CLAP.',
       sections: [
@@ -460,10 +460,10 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
     },
     'daw-windows': {
-      titreSeo: 'DAW gratuit pour Windows (bêta 2 janvier 2027) : Sonaa Studio · SONAA',
-      description: 'Un DAW gratuit sur PC Windows avec 52 plugins intégrés, VST3, CLAP, synthés MPE, boîte à rythmes 64 pas, platines Decks et export WAV, AIFF et FLAC.',
-      h1: 'Sonaa Studio sur Windows : un studio électronique complet et gratuit',
-      chapeau: 'La bêta gratuite de Sonaa Studio sort sur PC Windows le même jour que sur Mac, le 2 janvier 2027, avec les mêmes 52 instruments et effets, tes plugins VST3 et CLAP et l’export sans perte.',
+      titreSeo: 'DAW gratuit sur Windows (52 plugins, VST3 et CLAP) · SONAA',
+      description: 'Sonaa Studio sur PC Windows en bêta gratuite du 2 au 29 janvier 2027 : 52 plugins intégrés, VST3, CLAP, synthés MPE, boîte à rythmes 64 pas, platines Decks et export sans perte.',
+      h1: 'Sonaa Studio sur Windows : un studio électronique complet en bêta gratuite',
+      chapeau: 'La bêta gratuite de Sonaa Studio sort sur PC Windows le même jour que sur Mac, du 2 au 29 janvier 2027, avec les mêmes 52 instruments et effets, tes plugins VST3 et CLAP et l’export sans perte.',
       sections: [
         {
           titre: 'Même logiciel, mêmes 52 plugins dès le jour 1',
@@ -479,9 +479,34 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'La version Windows sort-elle le même jour que la version Mac ?', r: 'Oui, la bêta gratuite sort le 2 janvier 2027 sur Mac et Windows.' },
+        { q: 'La version Windows sort-elle le même jour que la version Mac ?', r: 'Oui, la bêta gratuite se tient du 2 au 29 janvier 2027 sur Mac et Windows.' },
         { q: 'Quels plugins externes fonctionnent sur Windows ?', r: 'Les formats VST3 et CLAP sont pris en charge sur Windows.' },
-        { q: 'Faut-il payer pour exporter en WAV ou FLAC ?', r: 'Non, les exports WAV, AIFF et FLAC (mix complet ou pistes séparées) sont inclus.' },
+        { q: 'Faut-il payer pour exporter en WAV ou FLAC ?', r: 'Non, les exports WAV, AIFF et FLAC (mix complet ou pistes séparées) sont inclus dans la bêta.' },
+      ],
+    },
+    'comparatif-daw': {
+      titreSeo: 'Comparatif honnête des DAW gratuits : Sonaa Studio et alternatives · SONAA',
+      description: 'Ce que Sonaa Studio fait et ne fait pas face à GarageBand, Waveform Free, LMMS, Ardour, Ableton Live, FL Studio, Reaper et Bitwig.',
+      h1: 'Comparer honnêtement les DAW gratuits et leurs alternatives',
+      chapeau: 'Aucun logiciel n’est le meilleur pour tout le monde. Cette page explique clairement ce que fait Sonaa Studio, ce qu’il ne fait pas, et quand un autre DAW sera plus adapté à ta pratique.',
+      sections: [
+        {
+          titre: 'Ce que fait Sonaa Studio',
+          texte: 'Sonaa Studio rassemble dans une seule fenêtre 52 instruments et effets faits maison, les vues Live et Track (basculables avec Tab), les platines Decks, l’éditeur de stems Editor, les clips des 257 styles de l’atlas, les plugins VST3, CLAP et Audio Units (Mac), le MIDI matériel et l’export WAV, AIFF et FLAC. La bêta publique est gratuite du 2 au 29 janvier 2027 sur Mac et Windows ; la suite tarifaire n’est pas encore décidée.',
+        },
+        {
+          titre: 'Ce que Sonaa Studio ne fait pas',
+          texte: 'Sonaa Studio n’a pas de timeline vidéo pour la musique à l’image, pas d’éditeur de partitions, pas de mixage surround ni Dolby Atmos, pas de version Linux et pas d’application mobile. Il ne remplace pas un studio de post-production ou un outil d’enregistrement orchestral lourd.',
+        },
+        {
+          titre: 'Quand choisir une autre solution',
+          texte: 'GarageBand convient très bien pour démarrer vite sur Mac ou iPad avec des instruments acoustiques. Waveform Free et Ardour répondent bien aux projets multi-pistes généraux ou sous Linux. LMMS offre un flux gratuit et open source orienté motifs. Pour des écosystèmes établis à grande échelle, Ableton Live, FL Studio, Bitwig Studio et Reaper couvrent des besoins très larges, chacun avec sa logique et son modèle de licence.',
+        },
+      ],
+      faq: [
+        { q: 'Sonaa Studio restera-t-il gratuit après la bêta ?', r: 'Rien n’est décidé. La bêta publique est gratuite du 2 au 29 janvier 2027 sur Mac et Windows, sans promesse sur le tarif futur.' },
+        { q: 'Quel logiciel choisir pour enregistrer un groupe ou du son à l’image ?', r: 'Un outil pensé pour l’audio multi-pistes classique ou la vidéo, comme Ardour, Reaper ou GarageBand, sera mieux équipé pour ces tâches.' },
+        { q: 'Peut-on garder ses plugins VST3, CLAP ou Audio Units ?', r: 'Oui, Sonaa Studio ouvre VST3 et CLAP sur Mac et Windows, ainsi qu’Audio Units sur Mac, à côté de ses 52 plugins intégrés.' },
       ],
     },
   },
@@ -568,7 +593,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
   faq: [
     {
       q: 'Is Sonaa Studio free?',
-      r: 'Yes. The public beta of Sonaa Studio downloads directly for free starting January 2, 2027 for Mac and Windows. You link a free SONAA account once on first launch.',
+      r: 'The public beta of Sonaa Studio is free from January 2 to January 29, 2027 on Mac and Windows. You link a free SONAA account once on first launch. Pricing after the beta is not decided yet.',
     },
     {
       q: 'Which computers can run Sonaa Studio?',
@@ -622,16 +647,16 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
   ficheLangues: 'Languages and themes',
   ficheLanguesVal: 'English, French and Spanish, four Retro themes',
   ficheDispo: 'Availability',
-  ficheDispoVal: 'Free beta on January 2, 2027 for Mac and Windows',
+  ficheDispoVal: 'Free beta from January 2 to January 29, 2027 on Mac and Windows',
   pluginTitreSeo: (nom, famille) => `${nom}: ${famille.toLowerCase()} plugin in Sonaa Studio · SONAA`,
-  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) in Sonaa Studio: ${desc} Included in the free Mac and Windows beta on January 2, 2027.`,
+  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) in Sonaa Studio: ${desc} Included in the free Mac and Windows beta (January 2 to 29, 2027).`,
   pluginSousTitre: (nom, famille) => `${nom} is part of the ${famille} family in Sonaa Studio.`,
   guides: {
     'daw-gratuit': {
-      titreSeo: 'Sonaa Studio: free DAW for Mac and Windows (beta Jan 2, 2027) · SONAA',
-      description: 'Meet Sonaa Studio, a free DAW entering beta on January 2, 2027 for Mac and Windows: 52 built-in plugins, VST3, CLAP, Audio Units, clips and arrangement.',
-      h1: 'A free DAW for Mac and Windows in a single window',
-      chapeau: 'Sonaa Studio launches its free beta on January 2, 2027. Open a full session right away with 52 built-in instruments and effects, 329 sounds and loops, and support for your VST3, CLAP and Audio Units plugins.',
+      titreSeo: 'Free DAW walkthrough (Mac & Windows beta): Sonaa Studio · SONAA',
+      description: 'Walk through Sonaa Studio, in free public beta from January 2 to January 29, 2027 for Mac and Windows: 52 built-in plugins, VST3, CLAP, Audio Units, clips and arrangement.',
+      h1: 'Inside Sonaa Studio: free public beta in a single window',
+      chapeau: 'Sonaa Studio runs its free public beta from January 2 to January 29, 2027. Open a full session right away with 52 built-in instruments and effects, 329 sounds and loops, and support for your VST3, CLAP and Audio Units plugins.',
       sections: [
         {
           titre: 'Everything you need to finish a track',
@@ -647,13 +672,13 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'Does the beta cost anything?', r: 'No, the January 2, 2027 beta is completely free on Mac and Windows.' },
+        { q: 'Does the beta cost anything?', r: 'No, the public beta from January 2 to January 29, 2027 is free on Mac and Windows. Pricing after the beta is not decided yet.' },
         { q: 'Is audio export restricted?', r: 'No, you can export WAV, AIFF and FLAC as a single mix or track by track.' },
         { q: 'Can I use it offline?', r: 'Yes, once your SONAA account is linked on first launch, it opens without Internet.' },
       ],
     },
     'logiciel-electro': {
-      titreSeo: 'All-in-one electronic music production software: Sonaa Studio · SONAA',
+      titreSeo: 'Electronic music production software: Sonaa Studio · SONAA',
       description: 'Built for electronic music: 52 in-house plugins, clips for all 257 atlas styles, hardware MIDI sync, and lossless WAV, AIFF and FLAC export.',
       h1: 'Software built for electronic music production',
       chapeau: 'From ten-minute evolving drones to club kicks made from scratch, Sonaa Studio keeps sketching, arranging, mixing and publishing inside one focused window.',
@@ -878,8 +903,8 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
     },
     'daw-mac': {
-      titreSeo: 'Free DAW for Apple Silicon and Intel Mac (macOS 11+) · SONAA',
-      description: 'Sonaa Studio runs on Apple Silicon and Intel Macs (macOS 11+). Free beta launching January 2, 2027 with Audio Units, VST3, CLAP and 52 built-in plugins.',
+      titreSeo: 'Free DAW for Mac (Apple Silicon & Intel, AU/VST3/CLAP) · SONAA',
+      description: 'Sonaa Studio runs on Apple Silicon and Intel Macs (macOS 11+). Free beta from January 2 to 29, 2027 with Audio Units, VST3, CLAP and 52 built-in plugins.',
       h1: 'Sonaa Studio for Mac: Apple Silicon, Intel and Audio Units',
       chapeau: 'Built for both Apple Silicon and Intel Macs running macOS 11 or later, Sonaa Studio pairs 52 built-in plugins with your Audio Units, VST3 and CLAP collection.',
       sections: [
@@ -903,10 +928,10 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
     },
     'daw-windows': {
-      titreSeo: 'Free DAW for Windows (beta January 2, 2027): Sonaa Studio · SONAA',
-      description: 'A free Windows DAW with 52 built-in plugins, VST3, CLAP, MPE synths, 64-step Drum Box, Decks DJ turntables and lossless WAV, AIFF and FLAC export.',
-      h1: 'Sonaa Studio for Windows: a complete free electronic studio',
-      chapeau: 'The free beta lands on Windows PC on the exact same day as Mac, January 2, 2027, bringing all 52 built-in instruments and effects, VST3 and CLAP hosting, and lossless export.',
+      titreSeo: 'Free DAW for Windows (52 plugins, VST3 & CLAP) · SONAA',
+      description: 'Sonaa Studio on Windows PC in free beta from January 2 to 29, 2027: 52 built-in plugins, VST3, CLAP, MPE synths, 64-step Drum Box, Decks DJ turntables and lossless export.',
+      h1: 'Sonaa Studio for Windows: a complete electronic studio in free beta',
+      chapeau: 'The free beta lands on Windows PC on the exact same dates as Mac, January 2 to January 29, 2027, bringing all 52 built-in instruments and effects, VST3 and CLAP hosting, and lossless export.',
       sections: [
         {
           titre: 'Full feature parity from day one',
@@ -922,9 +947,34 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'Does Windows launch the same day as Mac?', r: 'Yes, the free beta launches on January 2, 2027 for both Mac and Windows.' },
+        { q: 'Does Windows launch the same day as Mac?', r: 'Yes, the free beta runs from January 2 to January 29, 2027 on both Mac and Windows.' },
         { q: 'Which plugin formats run on Windows?', r: 'VST3 and CLAP are supported on Windows.' },
-        { q: 'Is lossless export free?', r: 'Yes, WAV, AIFF and FLAC export (stereo or stems) is included.' },
+        { q: 'Is lossless export included in the beta?', r: 'Yes, WAV, AIFF and FLAC export (stereo or stems) is included during the beta.' },
+      ],
+    },
+    'comparatif-daw': {
+      titreSeo: 'Free DAWs compared honestly: Sonaa Studio vs alternatives · SONAA',
+      description: 'What Sonaa Studio does and does not do compared with GarageBand, Waveform Free, LMMS, Ardour, Ableton Live, FL Studio, Reaper and Bitwig.',
+      h1: 'An honest comparison of free DAWs and alternatives',
+      chapeau: 'No single DAW fits every musician. This guide states clearly what Sonaa Studio does, what it does not do, and where other DAWs make more sense.',
+      sections: [
+        {
+          titre: 'What Sonaa Studio does',
+          texte: 'Sonaa Studio combines 52 built-in instruments and effects, Live and Track views (switched with Tab), Decks turntables, Editor stem splitting, clips for all 257 atlas styles, VST3, CLAP and Audio Units (Mac) hosting, hardware MIDI, and WAV, AIFF and FLAC export inside one window. Its public beta is free from January 2 to January 29, 2027 on Mac and Windows; pricing after the beta is not decided yet.',
+        },
+        {
+          titre: 'What Sonaa Studio does not do',
+          texte: 'Sonaa Studio has no video timeline for film scoring, no sheet-music notation editor, no surround or Dolby Atmos mixing, no Linux build and no mobile app. It is built for electronic music production rather than post-production or orchestral scoring.',
+        },
+        {
+          titre: 'Where other DAWs fit better',
+          texte: 'GarageBand is a smooth starting point on Mac and iPad with acoustic instruments. Waveform Free and Ardour handle general multitrack recording well, including on Linux for Ardour. LMMS suits open-source pattern workflows. Established tools such as Ableton Live, FL Studio, Bitwig Studio and Reaper cover broad ecosystems, each with its own workflow and licensing model.',
+        },
+      ],
+      faq: [
+        { q: 'Will Sonaa Studio stay free after the beta?', r: 'Nothing is decided yet. The public beta is free from January 2 to January 29, 2027 on Mac and Windows, with no promise on future pricing.' },
+        { q: 'Which DAW works better for live bands or scoring to picture?', r: 'A general multitrack or video-capable DAW such as Ardour, Reaper or GarageBand is better suited for recording acoustic bands or scoring video.' },
+        { q: 'Can I keep using my VST3, CLAP or Audio Units plugins?', r: 'Yes, Sonaa Studio loads VST3 and CLAP on Mac and Windows, plus Audio Units on Mac, alongside its 52 built-in plugins.' },
       ],
     },
   },

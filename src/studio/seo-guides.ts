@@ -20,7 +20,8 @@ export type GuideStudioId =
   | 'techno-house'
   | 'drum-and-bass'
   | 'daw-mac'
-  | 'daw-windows';
+  | 'daw-windows'
+  | 'comparatif-daw';
 
 //ms comment : Background of a poster
 export type FondAffiche = 'nuit' | 'sapin' | 'creme';
@@ -201,6 +202,19 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/trance/', 'Trance'],
       ['/styles/bass/', 'Bass'],
       ['/styles/hardcore/', 'Hardcore'],
+    ],
+  },
+  {
+    id: 'comparatif-daw',
+    slugFr: 'comparatif-daw-gratuit',
+    slugEn: 'best-free-daw-comparison',
+    famille: 'synthes',
+    plugins: ['tandem', 'drum-box', 'decks', 'zenith'],
+    fond: 'creme',
+    styles: [
+      ['/styles/techno/', 'Techno'],
+      ['/styles/house/', 'House'],
+      ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
     ],
   },
 ];
