@@ -1,21 +1,23 @@
 /* LE GUIDE D'ARP, en anglais. Meme plan que arp.fr.ts : le test verifie que les
  * deux ont les memes chapitres et les memes sons. */
 
-import { ARP_PRESETS, ARP_REGLAGES } from './arp.commun.ts';
+import { ARP_AFFICHE, ARP_PRESETS, ARP_REGLAGES } from './arp.commun.ts';
 import type { Guide } from './modele.ts';
 
 //ms comment : The guide of Arp, in English
 export const ARP_EN: Guide = {
   titreSeo: 'Arp, the full guide: sequencer, synth and effects · Sonaa Studio RTFM',
   description: 'The full manual for Arp: 70 presets to hear, annotated pictures, a step by step tutorial and every setting explained.',
+  affiche: ARP_AFFICHE,
   slogan: 'You hold a chord. It plays the line.',
   phrase: 'A sequencer, a synth and its effects, in a single window.',
   vedette: { id: 'p-hypno-seq', nom: 'Hear Hypno Seq', mot: 'The sound Arp arrives with.' },
   chapitres: [
     {
       id: 'debut',
-      court: 'In 30 seconds',
-      titre: 'In 30 seconds',
+      court: '30 seconds',
+      titre: '30 seconds',
+      slogan: 'And it already plays.',
       blocs: [
         {
           type: 'pas',
@@ -33,8 +35,9 @@ export const ARP_EN: Guide = {
       id: 'visite',
       court: 'The tour',
       titre: 'The tour',
+      slogan: 'Eight tiles around a screen.',
       blocs: [
-        { type: 'texte', p: ['Eight tiles around one screen. In the app, click a tile: its detail opens in the middle.'] },
+        { type: 'texte', p: ['In the app, click a tile: its detail opens in the middle.'] },
         {
           type: 'visite',
           src: 'sequence',
@@ -58,8 +61,10 @@ export const ARP_EN: Guide = {
       id: 'sequence',
       court: 'Sequence',
       titre: 'The sequence',
+      slogan: 'Sixteen steps, and it rolls.',
       blocs: [
         { type: 'film', src: 'sequence', alt: 'Arp’s sequence plays Hypno Seq, the steps light up one by one', mesure: [1600, 490] },
+        { type: 'texte', p: ['Hold a chord: Arp plays it note by note, sixteen steps at a time.'] },
         {
           type: 'gestes',
           items: [
@@ -73,7 +78,7 @@ export const ARP_EN: Guide = {
         { type: 'texte', p: ['Above the notes, six lanes. They change the same melody without touching the notes. Listen: it is always the same sequence.'] },
         {
           type: 'sons',
-          titre: 'The same sequence, six times',
+          titre: 'The same sequence, six lanes',
           sons: [
             { id: 'piste-sans', nom: 'Nothing', mot: 'Straight. Correct. A bit dead.' },
             { id: 'piste-accent', nom: 'Accent', mot: 'Some steps hit harder.' },
@@ -98,9 +103,10 @@ export const ARP_EN: Guide = {
       id: 'ondes',
       court: 'The waves',
       titre: 'The waves',
+      slogan: 'Change it, and it is another instrument.',
       blocs: [
         { type: 'image', src: 'osc1', alt: 'Arp’s Osc 1 page: wave, register, semitones, Fine, Phase, Ring', mesure: [2200, 672] },
-        { type: 'texte', p: ['Everything starts with a wave. Change it, and it is another instrument.'] },
+        { type: 'texte', p: ['Everything starts with a wave. Hear the same line, six times.'] },
         {
           type: 'sons',
           titre: 'Six waves, the same line',
@@ -138,9 +144,10 @@ export const ARP_EN: Guide = {
       id: 'filtre',
       court: 'The filter',
       titre: 'The filter',
+      slogan: 'A door for the highs.',
       blocs: [
         { type: 'film', src: 'filtre', alt: 'Arp’s filter opens and closes while the line plays', mesure: [1600, 490] },
-        { type: 'texte', p: ['A door for the highs. Closed, the line is far away. Open, it is right in front of you. Drag the point: sideways for the cutoff, up for the resonance.'] },
+        { type: 'texte', p: ['Closed, the line is far away. Open, it is right in front of you. Drag the point: sideways for the cutoff, up for the resonance.'] },
         {
           type: 'sons',
           titre: 'Cutoff',
@@ -182,8 +189,9 @@ export const ARP_EN: Guide = {
     },
     {
       id: 'ampli',
-      court: 'Amp and voices',
-      titre: 'The amp and the voices',
+      court: 'The amp',
+      titre: 'The amp',
+      slogan: 'A short hit, or a pad.',
       blocs: [
         { type: 'image', src: 'ampli', alt: 'Arp’s Amp page: the volume envelope and its four settings', mesure: [2200, 672] },
         {
@@ -195,7 +203,6 @@ export const ARP_EN: Guide = {
             ['Bass Mono', 'The low end stays in the middle. A must on a big system.'],
           ],
         },
-        { type: 'image', src: 'voix', alt: 'Arp’s voices page: Poly, Mono, Legato, Unison, Stack, Glide', mesure: [2200, 672] },
         {
           type: 'sons',
           titre: 'One voice, or seven',
@@ -211,9 +218,10 @@ export const ARP_EN: Guide = {
       id: 'lfo',
       court: 'The LFOs',
       titre: 'Ten LFOs',
+      slogan: 'Ten hands on the knobs.',
       blocs: [
         { type: 'film', src: 'lfo', alt: 'An LFO in Arp draws a Lorenz butterfly and moves the filter', mesure: [1600, 490] },
-        { type: 'texte', p: ['An LFO turns a setting for you. There are ten of them, and they reach everything: the synth, the effects, even the other LFOs. 32 links in all.'] },
+        { type: 'texte', p: ['An LFO moves a setting for you. It reaches everything: the synth, the effects, even the other LFOs. 32 links in all.'] },
         {
           type: 'pas',
           items: [
@@ -238,9 +246,10 @@ export const ARP_EN: Guide = {
       id: 'effets',
       court: 'The effects',
       titre: 'The effects',
+      slogan: 'Twelve, four of them real plugins.',
       blocs: [
         { type: 'image', src: 'effets', alt: 'Arp’s Effects tab: the list on the left, Disto on the right', mesure: [2780, 672] },
-        { type: 'texte', p: ['Twelve effects on the left. Drag a box to set the amount, click its name to open it. Disto, Hell, Delay and Reverb are the real Sonaa Studio plugins, complete.'] },
+        { type: 'texte', p: ['Drag a box to set the amount, click its name to open it. Disto, Hell, Delay and Reverb are the real Sonaa Studio plugins, complete.'] },
         {
           type: 'gestes',
           items: [
@@ -255,10 +264,11 @@ export const ARP_EN: Guide = {
     },
     {
       id: 'tuto',
-      court: 'Build your line',
-      titre: 'Build your line, in six steps',
+      court: 'Your line',
+      titre: 'Your line',
+      slogan: 'From a bare wave to a track, in six steps.',
       blocs: [
-        { type: 'texte', p: ['We start with a bare wave. We end with a line that can carry a track. Hear each step, then do it in the app.'] },
+        { type: 'texte', p: ['Hear each step, then do it in the app.'] },
         {
           type: 'tuto',
           pas: [
@@ -276,9 +286,10 @@ export const ARP_EN: Guide = {
     {
       id: 'sons',
       court: '70 presets',
-      titre: '70 presets, all here to hear',
+      titre: '70 presets',
+      slogan: 'Click, listen.',
       blocs: [
-        { type: 'texte', p: ['Click and listen. The next one starts by itself. Each preset has its own sequence and its own sound.'] },
+        { type: 'texte', p: ['The next one starts by itself. Each preset has its own sequence and its own sound.'] },
         {
           type: 'presets',
           familles: [
@@ -295,7 +306,8 @@ export const ARP_EN: Guide = {
     {
       id: 'cousins',
       court: 'Its cousins',
-      titre: 'You already know its cousins',
+      titre: 'Its cousins',
+      slogan: 'You already know them.',
       blocs: [
         {
           type: 'cousins',
@@ -312,29 +324,10 @@ export const ARP_EN: Guide = {
       ],
     },
     {
-      id: 'reglages',
-      court: 'Every setting',
-      titre: 'Every setting',
-      blocs: [
-        { type: 'texte', p: ['The same words as in the app, group by group.'] },
-        {
-          type: 'reglages',
-          groupes: [
-            { nom: 'Sequence', ids: ARP_REGLAGES.sequence },
-            { nom: 'Waves, sub and noise', ids: ARP_REGLAGES.ondes },
-            { nom: 'Filter', ids: ARP_REGLAGES.filtre },
-            { nom: 'Envelopes and amp', ids: ARP_REGLAGES.ampli },
-            { nom: 'The voices', ids: ARP_REGLAGES.voix },
-            { nom: 'LFO', ids: ARP_REGLAGES.lfo },
-            { nom: 'Effects', ids: ARP_REGLAGES.effets },
-          ],
-        },
-      ],
-    },
-    {
       id: 'coince',
       court: 'Stuck?',
       titre: 'Stuck?',
+      slogan: 'It is often a detail.',
       blocs: [
         {
           type: 'questions',
@@ -351,9 +344,31 @@ export const ARP_EN: Guide = {
       ],
     },
     {
+      id: 'reglages',
+      court: 'Settings',
+      titre: 'Settings',
+      slogan: 'Every one, in the words of the app.',
+      blocs: [
+        { type: 'texte', p: ['Click a group to open it.'] },
+        {
+          type: 'reglages',
+          groupes: [
+            { nom: 'Sequence', ids: ARP_REGLAGES.sequence },
+            { nom: 'Waves, sub and noise', ids: ARP_REGLAGES.ondes },
+            { nom: 'Filter', ids: ARP_REGLAGES.filtre },
+            { nom: 'Envelopes and amp', ids: ARP_REGLAGES.ampli },
+            { nom: 'The voices', ids: ARP_REGLAGES.voix },
+            { nom: 'LFO', ids: ARP_REGLAGES.lfo },
+            { nom: 'Effects', ids: ARP_REGLAGES.effets },
+          ],
+        },
+      ],
+    },
+    {
       id: 'histoire',
       court: 'Its story',
       titre: 'Its story',
+      slogan: 'From a plugin on its own to this one.',
       blocs: [
         {
           type: 'texte',
@@ -375,6 +390,14 @@ export const ARP_EN: Guide = {
             ['December 24, 2026', '0.1.404', 'Arp joins Sonaa Studio. The same sound as MM‑ARP, bit for bit.'],
           ],
         },
+      ],
+    },
+    {
+      id: 'mot',
+      court: 'A word',
+      titre: 'A word',
+      slogan: 'from the one who wanted it.',
+      blocs: [
         {
           type: 'note',
           p: [

@@ -1,24 +1,9 @@
-/* LE RTFM (ADR-155). Son accueil est fait d'images ; un guide est une page a
- * lire, comme un mode d'emploi imprime : une colonne, des lettres de lecture,
- * des filets, aucun aplat de couleur (Mika, 31 decembre 2026 : « plus fin »).
- * Les sept encres du ruban viennent de `data-bande`. */
+/* LE RTFM (ADR-155). Son accueil est fait d'images ; un guide est un mur
+ * d'affiches, celles de la page du Studio (affiches.css), une par chapitre
+ * (Mika, 31 decembre 2026 : « fais quelque chose comme la page d'accueil de
+ * Studio quand tu presentes les plugins »). Ici, seulement ce qu'elles ont en
+ * plus : ce qu'il y a a savoir, pose sur leur fond. Les sept encres du ruban viennent de `data-bande`. */
 
-/* Les titres d'un guide (Mika, 31 decembre 2026, devant les grosses lettres
-   rondes : « trouve quelque chose de plus interessant que cette font ») : des
-   lettres a boucles des annees 70, fines. Le nom d'un plugin est toujours a cote
-   de son vrai dessin, celui de l'app (« met toujours le vrai logo du synth »). */
-/*ms comment : Loads the font Sansita Swashed, thin letters with loops */
-@font-face {
-  font-family: 'Sansita Swashed';
-  src: url('../../../public/fonts/sansita-swashed-latin.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-/*ms comment : Guide: font of its titles */
-.rtfm-lecture {
-  /*ms comment : font of the titles and the note */
-  --boucles: 'Sansita Swashed', Georgia, serif;
-}
 /*ms comment : Manual: a colour of the ribbon */
 .rtfm [data-bande] {
   --bande: var(--ruban-1);
@@ -89,78 +74,42 @@
   font-size: 0.875rem;
 }
 
-/* ═══ LE HAUT D'UN GUIDE ═══ pas d'affiche : le nom, une phrase, sept traits */
-/*ms comment : Guide: name of the plugin and what it does */
-.rtfm-ouverture {
+/* ═══ LE HAUT D'UN GUIDE ═══ l'affiche du plugin, comme sur la page du Studio */
+/*ms comment : Guide: the poster of the plugin, under the bar of the Studio */
+.rtfm-haut {
   /*ms comment : quieter text colour, read by the path back */
-  --douce-affiche: var(--ink-secondary);
-  position: relative;
-  padding-bottom: var(--espace-32);
-  border-bottom: 1px solid var(--filet-fort);
+  --douce-affiche: var(--doux);
+  min-height: 0;
 }
-.rtfm-ouverture h1 {
-  margin: var(--espace-16) 0 0;
-  color: var(--ink-primary);
-  font-family: var(--boucles);
-  font-size: 4rem;
-  font-weight: 400;
-  line-height: 1;
-}
-.rtfm-ouverture > p {
-  max-width: 34rem;
-  margin: var(--espace-8) 0 0;
-  color: var(--ink-secondary);
-  font-size: 1.0625rem;
-  line-height: 1.5;
-}
-.rtfm-ouverture > .rtfm-slogan {
-  margin-top: var(--espace-16);
-  color: var(--ink-primary);
-  font-family: var(--boucles);
-  font-size: 1.7rem;
-  font-weight: 400;
-  line-height: 1.25;
-}
-/*ms comment : Guide: the real emblem of the plugin, the one of the app */
-.rtfm-logo {
-  float: left;
-  width: 64px;
-  height: 64px;
-  margin: 0 var(--espace-16) 0 0;
-}
-.rtfm-vedette h2 img {
-  display: inline-block;
-  width: 0.85em;
-  height: 0.85em;
-  margin-right: 0.3em;
+.rtfm-haut .stu-fil {
+  margin: 0 0 1.4rem;
 }
 /*ms comment : Guide: the sound to try first */
-.rtfm-gestes-tete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--espace-16);
-  margin-top: var(--espace-12);
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
+.rtfm-premier {
+  margin-top: var(--espace-24);
 }
 
-/* ═══ LE GUIDE ═══ */
-/*ms comment : Guide: chapters on the left, text on the right */
-.rtfm-guide {
-  display: grid;
-  grid-template-columns: 168px minmax(0, 52rem);
-  gap: 88px;
-  min-height: 100vh;
-  padding-top: var(--espace-48);
-  align-items: start;
+/* ═══ LA BANDE ═══ celle de la page du Studio, avec le vrai logo du plugin
+   comme dans sa barre, et ses chapitres */
+/*ms comment : Guide: strip of the chapters, always at hand */
+.affiches .rtfm-sommaire {
+  --bande-couleur: var(--ruban-4);
+  top: calc(var(--entete-h) + var(--bst-h) + env(safe-area-inset-top, 0px) - 1px);
 }
-/*ms comment : Guide: list of the chapters */
-.rtfm-sommaire {
-  position: sticky;
-  top: calc(var(--entete-h) + var(--bst-h) + var(--espace-32));
+.rtfm-sommaire > .stu-large {
+  --largeur-page: 1720px;
+  gap: 0;
+  min-height: 52px;
+}
+.rtfm-sommaire span {
+  margin: 0 auto 0 0.5rem;
+  font-family: var(--police-affiche);
+  font-size: 1.6rem;
+  line-height: 1;
 }
 .rtfm-sommaire ol {
+  display: flex;
+  gap: clamp(0.7rem, 1.25vw, 1.7rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -168,355 +117,546 @@
 .rtfm-sommaire a {
   display: flex;
   align-items: center;
-  min-height: 30px;
-  color: var(--ink-secondary);
+  min-height: 44px;
+  color: inherit;
   font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 .rtfm-sommaire a:is(:hover, [aria-current]) {
-  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
 }
-/*ms comment : Guide: running text, and the width of the column of names */
-.rtfm-corps {
-  /*ms comment : width of the column of names, the same in the whole guide */
-  --noms: 11.5rem;
-  color: var(--ink-secondary);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+
+/* ═══ UN CHAPITRE, UNE AFFICHE ═══ en haut ses mots, puis son dessin d'un bord
+   a l'autre, ce qu'il y a a savoir, et le plugin coupe par le bord. */
+/*ms comment : Guide: the poster of a chapter; --vif is its bright colour, for the play signs */
+.rtfm-affiche {
+  /*ms comment : bright colour of the poster */
+  --vif: var(--ruban-3);
+  /*ms comment : space on the left and on the right */
+  --bord: 7cqw;
+  scroll-margin-top: calc(var(--entete-h) + var(--bst-h) + 50px);
 }
-/*ms comment : Guide: one chapter */
-.rtfm-chapitre {
-  padding-bottom: 64px;
-  scroll-margin-top: calc(var(--entete-h) + var(--bst-h) + var(--espace-32));
+.rtfm-affiche[data-fond='creme'] {
+  --vif: var(--rouille);
 }
-.rtfm .rtfm-chapitre > * + * {
-  margin-top: var(--espace-32);
+.rtfm-affiche .aff-mots {
+  padding: 6.4cqw var(--bord) 0;
 }
-.rtfm-chapitre > h2 {
-  margin: 0;
-  color: var(--accent);
-  font-family: var(--boucles);
-  font-size: 2.3rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.2;
-  text-wrap: balance;
+/*ms comment : Guide: the big word of a chapter, always on one line */
+.rtfm-affiche .aff-nom {
+  font-size: min(15cqw, 136cqw / var(--lettres));
+  white-space: nowrap;
 }
-.rtfm .rtfm-chapitre > h2 + * {
-  margin-top: var(--espace-16);
+.rtfm-affiche .aff-slogan {
+  max-width: none;
+  font-size: clamp(1.3rem, 3.7cqw, 1.95rem);
 }
-.rtfm-chapitre h3 {
-  margin: 0 0 var(--espace-8);
-  color: var(--ink-primary);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
+.rtfm-affiche .aff-detail {
+  max-width: 36em;
 }
-.rtfm-corps :is(p, dl, dd, ul, ol) {
+/*ms comment : Guide: the ribbon drawing of a chapter, from edge to edge */
+.rtfm-affiche .rtfm-dessin {
+  position: relative;
+  inset: auto;
+  display: block;
+  flex: none;
+  height: 37cqw;
+  margin-top: 3cqw;
+}
+/*ms comment : Guide: what there is to know, on the poster itself */
+.rtfm-dedans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.7rem 2.4rem;
+  align-items: start;
+  padding: 4.4cqw var(--bord) 5cqw;
+  color: var(--doux);
+  font-size: 1rem;
+  line-height: 1.42;
+}
+.rtfm-dedans :is(p, dl, dd, ul, ol) {
   margin: 0;
   padding: 0;
 }
-.rtfm-corps :is(ul, ol) {
+.rtfm-dedans :is(ul, ol) {
   list-style: none;
 }
-.rtfm-corps :is(dt, strong) {
-  color: var(--ink-primary);
-  font-weight: 500;
+.rtfm-dedans :is(dt, strong) {
+  color: var(--encre);
+  font-weight: 700;
 }
-.rtfm-texte {
-  max-width: 40rem;
-  color: var(--ink-primary);
+/*ms comment : Guide: name of a group, in the letters of the posters */
+.rtfm-dedans h3,
+.rtfm-presets dt {
+  margin: 0 0 0.35rem;
+  color: var(--encre);
+  font-family: var(--police-affiche);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+/*ms comment : Guide: a thing to do, then what it does */
+.rtfm-gestes > div + div,
+.rtfm-questions > div + div {
+  margin-top: 0.7rem;
+}
+/*ms comment : Guide: a tip, in the bright colour */
+.rtfm-astuce {
+  grid-column: 1 / -1;
+  color: var(--vif);
+  font-weight: 600;
   text-wrap: pretty;
 }
-.rtfm-texte p + p {
-  margin-top: 0.8em;
+/*ms comment : Guide: things to do after the sounds, on two columns */
+.rtfm-sons ~ .rtfm-gestes {
+  grid-column: 1 / -1;
+  columns: 2;
+  column-gap: 2.4rem;
 }
-
-/* une ligne : un nom, ce qu'il fait. La meme partout, donc tout tombe d'aplomb */
-/*ms comment : Guide: a line, a name then what it does */
-.rtfm-gestes > div,
-.rtfm-etapes li,
-.rtfm-tuto li,
-.rtfm-presets > div,
-.rtfm-reglages dl > div,
-.rtfm-versions li {
-  display: grid;
-  grid-template-columns: var(--noms) minmax(0, 1fr);
-  gap: 0 var(--espace-24);
-  padding: 10px 0;
-  border-top: 1px solid var(--filet-2);
+.rtfm-sons ~ .rtfm-gestes > div {
+  margin: 0;
+  padding-bottom: 0.7rem;
+  break-inside: avoid;
 }
-/*ms comment : Guide: numbered steps */
+/*ms comment : Guide: numbered steps, the number as big as a poster word */
 .rtfm-etapes {
   counter-reset: etape;
 }
 .rtfm-etapes li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   counter-increment: etape;
 }
-.rtfm-etapes strong::before {
-  color: var(--accent);
-  content: counter(etape) '. ';
+.rtfm-etapes li + li {
+  margin-top: 0.9rem;
 }
-/*ms comment : Guide: a tip */
-.rtfm-astuce {
-  max-width: 36rem;
-  color: var(--accent);
-  text-wrap: pretty;
+.rtfm-etapes li::before {
+  grid-row: 1 / span 2;
+  color: var(--vif);
+  font-family: var(--police-affiche);
+  font-size: 3rem;
+  line-height: 1;
+  content: counter(etape);
+}
+.rtfm-etapes strong {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.1rem;
 }
 
-/* ═══ IMAGES ET FILMS ═══ au telephone, elles defilent de cote */
-/*ms comment : Guide: picture of the plugin */
-.rtfm-image {
-  margin-inline: 0;
-  margin-bottom: 0;
+/* ═══ LE PLUGIN ═══ il part du bord des mots et sort par la droite */
+/*ms comment : Guide: the picture of the plugin at the foot of a poster */
+.rtfm-affiche .rtfm-face {
+  margin: auto 0 0 var(--bord);
 }
-.rtfm-image > div {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+.rtfm-face > div {
+  position: relative;
 }
-.rtfm-image :is(img, video) {
+.rtfm-affiche .rtfm-face :is(img, video) {
   display: block;
-  width: 100%;
-  min-width: 640px;
+  width: 158%;
+  max-width: none;
   height: auto;
 }
-/*ms comment : Guide: the picture whose parts are numbered */
-.rtfm-planche {
-  position: relative;
-  /* de quoi laisser depasser le numero de l'onglet */
-  margin-top: 9px;
-  min-width: 640px;
+/*ms comment : Guide: watch the film with its sound */
+.rtfm-voir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vif);
+  font-size: 1.05rem;
+  font-weight: 700;
 }
+/*ms comment : Guide: the numbered picture keeps its size in its box, so the numbers follow it */
+.rtfm-affiche .rtfm-planche {
+  overflow: visible;
+}
+.rtfm-affiche .rtfm-planche img {
+  width: 100%;
+}
+/*ms comment : Guide: a number on the picture */
 .rtfm-planche span {
   position: absolute;
   display: grid;
-  width: 17px;
-  height: 17px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--ruban-4);
   color: #211710;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1;
   place-items: center;
   transform: translate(-50%, -50%);
 }
-/*ms comment : Guide: what each number is, on two columns */
-.rtfm-corps .rtfm-legende {
+/*ms comment : Guide: what each number is */
+.rtfm-legende {
+  grid-column: 1 / -1;
   columns: 2;
-  column-gap: var(--espace-32);
-  margin-top: var(--espace-24);
+  column-gap: 2.4rem;
   counter-reset: repere;
 }
 .rtfm-legende li {
   position: relative;
-  padding: 0 0 var(--espace-16) 1.6rem;
-  font-size: 1rem;
-  line-height: 1.5;
+  padding: 0 0 0.9rem 1.7rem;
   break-inside: avoid;
   counter-increment: repere;
 }
 .rtfm-legende li::before {
   position: absolute;
   left: 0;
-  color: var(--accent);
+  color: var(--vif);
+  font-family: var(--police-affiche);
+  font-size: 1.15rem;
+  line-height: 1.25;
   content: counter(repere);
 }
 .rtfm-legende a {
-  color: var(--ink-primary);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--filet-fort);
-  text-underline-offset: 0.25em;
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
 }
 .rtfm-legende a:hover {
-  color: var(--accent);
+  color: var(--vif);
 }
 
-/* ═══ LES SONS ═══ un petit triangle devant un nom, rien de plus */
-.rtfm-sons li {
-  border-top: 1px solid var(--filet-2);
-}
+/* ═══ LES SONS ═══ un triangle devant un nom, rien de plus */
 /*ms comment : Guide: a sound to hear */
-.rtfm-corps :is(.rtfm-sons, .rtfm-tuto, .rtfm-presets) button {
-  align-items: center;
-  min-height: 44px;
+.rtfm-dedans button {
+  position: relative;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ink-secondary);
+  color: inherit;
   font-size: inherit;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: left;
 }
-.rtfm-sons button {
+.rtfm-sons button,
+.rtfm-tuto button {
   display: grid;
-  grid-template-columns: 9px calc(var(--noms) - 9px - 0.7rem) minmax(0, 1fr) 96px;
-  column-gap: 0.7rem;
+  grid-template-columns: 11px minmax(0, 1fr);
+  column-gap: 0.65rem;
   width: 100%;
+  min-height: 34px;
+  align-content: center;
+  align-items: center;
 }
 .rtfm-sons button > span {
-  padding-left: calc(var(--espace-24) - 0.7rem);
+  grid-column: 2;
 }
-.rtfm-corps li .rtfm-signe,
-.rtfm-presets .rtfm-signe {
-  width: 9px;
-  height: 9px;
-  color: var(--accent);
+.rtfm-sons li + li {
+  margin-top: 0.3rem;
 }
-.rtfm-corps :is(.rtfm-sons, .rtfm-tuto) button:is(:hover, [aria-pressed='true']) strong,
-.rtfm-corps .rtfm-presets button:is(:hover, [aria-pressed='true']) {
-  color: var(--accent);
+.rtfm-dedans .rtfm-signe {
+  width: 11px;
+  height: 11px;
+  color: var(--vif);
+}
+.rtfm-dedans button:is(:hover, [aria-pressed='true']) strong,
+.rtfm-presets button:is(:hover, [aria-pressed='true']) {
+  color: var(--vif);
 }
 /*ms comment : Guide: the sound that plays, drawn in a thin line */
 .rtfm-onde {
-  display: block;
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
   width: 100%;
-  height: 28px;
-  min-width: 0;
-  color: var(--accent);
+  height: 12px;
+  color: var(--vif);
 }
-/*ms comment : Guide: the steps of the tutorial */
-.rtfm-tuto li {
-  padding: 6px 0 14px;
-}
-.rtfm-tuto button {
+/*ms comment : Guide: the steps of the tutorial, one more ring each time */
+.rtfm-tuto {
   display: grid;
-  grid-template-columns: 9px minmax(0, 1fr);
-  column-gap: 0.7rem;
-  align-self: start;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8rem;
 }
-.rtfm-tuto li > div {
-  padding-top: 8px;
+.rtfm-disque {
+  display: block;
+  width: min(100%, 132px);
+  height: auto;
+  margin-bottom: 0.6rem;
 }
-.rtfm-tuto li > div p + p {
-  margin-top: 2px;
-  font-size: 1rem;
+.rtfm-tuto strong {
+  font-size: 1.08rem;
 }
-/*ms comment : Guide: presets, one row for each family */
-.rtfm-presets dt {
-  padding-top: 8px;
+/*ms comment : Guide: the titles of the steps start on the same line, one or two lines long */
+.rtfm-tuto button {
+  align-content: start;
+  align-items: start;
+  margin-top: 0.6rem;
+}
+.rtfm-tuto button > :first-child {
+  margin-top: 0.36rem;
+}
+.rtfm-tuto p + p {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+/*ms comment : Guide: the presets, a column for each family */
+.rtfm-presets {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.8rem 1.2rem;
 }
 .rtfm-presets dt span {
   display: block;
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
-  font-weight: 400;
-  line-height: 1.4;
-}
-.rtfm-presets dd {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  gap: 0 var(--espace-16);
+  margin-top: 0.15rem;
+  color: var(--doux);
+  font-family: var(--police);
+  font-size: 0.92rem;
 }
 .rtfm-presets button {
-  position: relative;
-  display: inline-flex;
-  gap: 0.6rem;
-}
-.rtfm-presets .rtfm-onde {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 29px;
+  color: var(--encre);
+  font-weight: 500;
 }
 
-/* ═══ REGLAGES, COUSINS, QUESTIONS, VERSIONS ═══ */
-.rtfm-reglages details {
-  border-top: 1px solid var(--filet-fort);
+/* ═══ REGLAGES, COUSINS, QUESTIONS, VERSIONS, UN MOT ═══ */
+/*ms comment : Guide: groups of settings, closed until asked */
+.rtfm-reglages {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 0 2.6rem;
 }
-.rtfm-reglages details:last-child {
-  border-bottom: 1px solid var(--filet-fort);
+.rtfm-reglages details[open] {
+  width: 100%;
+  order: 1;
 }
 .rtfm-reglages summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   min-height: 44px;
-  padding: 9px 0;
-  color: var(--ink-primary);
-  font-weight: 500;
+  color: var(--encre);
+  font-family: var(--police-affiche);
+  font-size: 1.2rem;
+  line-height: 1.1;
   cursor: pointer;
 }
-.rtfm-reglages summary:hover {
-  color: var(--accent);
-}
-.rtfm-reglages summary::marker {
-  color: var(--accent);
-  font-size: 0.75em;
+.rtfm-reglages summary:hover,
+.rtfm-reglages details[open] summary {
+  color: var(--vif);
 }
 .rtfm-reglages summary span {
-  margin-left: 0.3rem;
-  color: var(--ink-secondary);
-  font-size: 0.875rem;
-  font-weight: 400;
+  color: var(--doux);
+  font-family: var(--police);
+  font-size: 0.95rem;
 }
 .rtfm-reglages dl {
-  padding-bottom: var(--espace-24);
-  font-size: 1rem;
-  line-height: 1.5;
+  columns: 1;
+  column-gap: 2.6rem;
+  padding: 0.6rem 0 1.6rem;
+  font-size: 0.95rem;
 }
-.rtfm-reglages dd ul {
-  margin-top: var(--espace-4);
+.rtfm-reglages dl > div {
+  padding-bottom: 0.8rem;
+  break-inside: avoid;
 }
 .rtfm-reglages dd li strong {
-  margin-right: 0.4rem;
+  margin-right: 0.35rem;
 }
 /*ms comment : Guide: other synths, compared */
-.rtfm-cousins dl > div {
-  display: grid;
-  grid-template-columns: var(--noms) repeat(2, minmax(0, 1fr));
-  gap: var(--espace-4) var(--espace-24);
-  padding: var(--espace-12) 0;
-  border-top: 1px solid var(--filet-2);
-  font-size: 1rem;
-  line-height: 1.5;
+.rtfm-cousins,
+.rtfm-questions,
+.rtfm-versions,
+.rtfm-note,
+.rtfm-texte {
+  grid-column: 1 / -1;
 }
-.rtfm-cousins dd strong {
-  display: block;
-  color: var(--accent);
-  font-size: 0.875rem;
-  font-weight: 400;
+.rtfm-sons + .rtfm-texte,
+.rtfm-gestes + .rtfm-texte {
+  grid-column: auto;
 }
-.rtfm-cousins > p {
-  margin-top: var(--espace-16);
+.rtfm-cousins dl,
+.rtfm-questions {
+  columns: 2;
+  column-gap: 2.4rem;
 }
-/*ms comment : Guide: a question and its answer */
+.rtfm-cousins dl > div,
 .rtfm-questions > div {
-  max-width: 40rem;
+  margin: 0;
+  padding-bottom: 1rem;
+  break-inside: avoid;
 }
 .rtfm-questions > div + div {
-  margin-top: var(--espace-16);
+  margin: 0;
+}
+.rtfm-cousins dd strong {
+  color: var(--vif);
+  font-weight: 600;
+}
+.rtfm .rtfm-cousins .rtfm-petit {
+  color: var(--doux);
 }
 /*ms comment : Guide: the versions, newest first */
 .rtfm-versions li {
-  grid-template-columns: 5.5rem 10rem minmax(0, 1fr);
-  font-size: 1rem;
-  line-height: 1.5;
+  display: grid;
+  grid-template-columns: 5rem 9.6rem minmax(0, 1fr);
+  gap: 0 0.8rem;
+  padding: 0.28rem 0;
 }
 .rtfm-versions strong {
   font-variant-numeric: tabular-nums;
 }
-/*ms comment : Guide: the personal note */
+.rtfm-texte p + p {
+  margin-top: 0.7em;
+}
+/*ms comment : Guide: the personal note, larger than the rest */
 .rtfm-note {
-  max-width: 36rem;
-  padding-top: var(--espace-32);
-  border-top: 1px solid var(--filet-fort);
-  color: var(--ink-primary);
-  font-family: var(--boucles);
-  font-size: 1.3rem;
-  font-weight: 400;
+  color: var(--encre);
+  font-size: clamp(1.15rem, 3.1cqw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 .rtfm-note p + p {
   margin-top: 0.8em;
 }
 .rtfm-note .rtfm-signature {
-  color: var(--accent);
+  color: var(--vif);
+  font-family: var(--police-affiche);
+  font-weight: 400;
 }
-/* le ruban du pied de page suffit : pas de deuxieme sous un guide */
-.rtfm-lecture .stu-fin .ruban {
+.rtfm-retour {
+  margin-block: var(--espace-32) 0;
+}
+/* le mur d'affiches suffit : ni deuxieme ruban, ni grande fin sous un guide */
+.rtfm-lecture .stu-fin {
   display: none;
 }
 
+/* ═══ SUR ORDINATEUR ═══ deux affiches de front, ou une seule qui prend toute
+   la ligne : ses mots a gauche, son dessin a droite, jusqu'au bord. */
+@media (min-width: 900px) {
+  .rtfm-lecture .rtfm-haut {
+    min-height: min(var(--affiche-h), 100vh - var(--entete-h) - var(--bst-h) - 52px);
+  }
+  /*ms comment : Guide on a computer: a poster that takes the whole line */
+  .rtfm-affiche[data-seule] {
+    /*ms comment : space on the left and on the right */
+    --bord: 4.4cqw;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 46cqw minmax(0, 1fr);
+    align-items: start;
+  }
+  .rtfm-affiche[data-seule] > * {
+    grid-column: 1 / -1;
+  }
+  .rtfm-affiche[data-seule] > .aff-mots {
+    grid-row: 1;
+    grid-column: 1;
+    padding: 4cqw 0 0 var(--bord);
+  }
+  .rtfm-affiche[data-seule] .aff-nom {
+    font-size: min(9.4cqw, 66cqw / var(--lettres));
+  }
+  .rtfm-affiche[data-seule] .aff-slogan {
+    font-size: clamp(1.5rem, 2.5cqw, 3rem);
+  }
+  .rtfm-affiche[data-seule] > .rtfm-dessin {
+    grid-row: 1;
+    grid-column: 2;
+    height: 21.6cqw;
+    margin: 0;
+  }
+  .rtfm-affiche[data-seule] > .rtfm-dedans {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 2.6cqw var(--bord) 3.2cqw;
+  }
+  .rtfm-affiche[data-seule] :is(.rtfm-gestes, .rtfm-etapes) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 2.4rem;
+  }
+  .rtfm-affiche[data-seule] :is(.rtfm-gestes > div, .rtfm-etapes li) {
+    margin: 0;
+  }
+  .rtfm-affiche[data-seule] .rtfm-legende {
+    columns: 3;
+  }
+  .rtfm-affiche[data-seule] .rtfm-tuto {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .rtfm-affiche[data-seule] .rtfm-presets {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .rtfm-affiche[data-seule] .rtfm-reglages dl {
+    columns: 3;
+  }
+  /*ms comment : Guide on a computer: a long list of sounds takes two columns */
+  .rtfm-affiche[data-seule] .rtfm-sons:has(li:nth-child(5)) {
+    grid-column: span 2;
+  }
+  .rtfm-affiche[data-seule] .rtfm-sons:has(li:nth-child(5)) ul {
+    columns: 2;
+    column-gap: 2.4rem;
+  }
+  .rtfm-affiche[data-seule] .rtfm-sons li {
+    break-inside: avoid;
+  }
+  /*ms comment : Guide on a computer: the numbered picture beside the words, whole */
+  .rtfm-affiche:has(> .rtfm-planche) {
+    grid-template-columns: 36cqw minmax(0, 1fr);
+  }
+  .rtfm-affiche[data-seule] > .rtfm-planche {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 3.4cqw 0 0;
+  }
+  .rtfm-affiche:has(> .rtfm-planche) .aff-nom {
+    font-size: 6.3cqw;
+  }
+  .rtfm-affiche[data-seule] .rtfm-face :is(img, video) {
+    width: 100%;
+  }
+}
+@media (max-width: 1239px) {
+  /* les chapitres sont alors dans la barre du Studio */
+  .affiches .rtfm-sommaire {
+    display: none;
+  }
+  .rtfm-affiche {
+    scroll-margin-top: calc(var(--entete-h) + var(--bst-h) - 1px);
+  }
+}
+@media (min-width: 1240px) {
+  .bst .rtfm-chapitres {
+    display: none;
+  }
+}
+
 /* ═══ L'ACCUEIL ═══ des images, un nom sous chacune */
+/*ms comment : Manual home: the real emblem of the plugin, beside its name */
+.rtfm-vedette h2 img {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.3em;
+}
 /*ms comment : Manual home: the guide that is ready, its picture and its words */
 .rtfm-vedette {
   display: grid;
@@ -621,19 +761,6 @@
   text-underline-offset: 0.25em;
 }
 
-@media (max-width: 1099px) {
-  .rtfm-guide {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: var(--espace-32);
-  }
-  .rtfm-guide .rtfm-sommaire {
-    display: none;
-  }
-  /* la liste des chapitres prend sa place, dans la barre du Studio */
-  .bst .rtfm-chapitres {
-    display: block;
-  }
-}
 @media (max-width: 899px) {
   .rtfm .stu-fil a,
   .rtfm-legende a,
@@ -645,6 +772,9 @@
   }
   .rtfm-legende li::before {
     line-height: 44px;
+  }
+  .rtfm-dedans :is(.rtfm-sons, .rtfm-tuto, .rtfm-presets) button {
+    min-height: 44px;
   }
   .rtfm-vedette {
     grid-template-columns: minmax(0, 1fr);
@@ -665,332 +795,42 @@
   }
 }
 @media (max-width: 640px) {
-  .rtfm-chapitre {
-    padding-bottom: var(--espace-48);
-  }
-  .rtfm-chapitre > h2 {
-    font-size: 2rem;
-  }
-  .rtfm-gestes > div,
-  .rtfm-etapes li,
-  .rtfm-tuto li,
-  .rtfm-presets > div,
-  .rtfm-reglages dl > div,
-  .rtfm-cousins dl > div {
+  .rtfm-dedans {
     grid-template-columns: minmax(0, 1fr);
+    padding-block: 7cqw 8cqw;
   }
-  .rtfm-corps .rtfm-legende {
+  .rtfm-dedans > * {
+    grid-column: 1;
+  }
+  .rtfm-legende,
+  .rtfm-sons ~ .rtfm-gestes,
+  .rtfm-cousins dl,
+  .rtfm-questions {
     columns: 1;
   }
+  .rtfm-tuto,
+  .rtfm-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .rtfm-versions li {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-columns: 5rem minmax(0, 1fr);
   }
   .rtfm-versions p {
     grid-column: 1 / -1;
   }
-  .rtfm-corps .rtfm-sons button {
-    grid-template-columns: 9px minmax(0, 1fr) 72px;
-    padding-block: 8px;
+  .rtfm-affiche .rtfm-face :is(img, video) {
+    width: 210%;
   }
-  .rtfm-sons button > span {
-    grid-row: 2;
-    grid-column: 2 / -1;
-    padding-left: 0;
-  }
-  .rtfm-tuto li > div {
-    padding: 0 0 0 calc(9px + 0.7rem);
-  }
-  .rtfm-presets dd {
-    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  }
-}
-
-/* ═══ SUR ORDINATEUR ═══ tout a la fois (Mika, 31 decembre 2026 : « je veux pas
-   que ce soit trop scrollable pendant des heures », « je veux le max d'infos
-   quand on est en desktop ») : toute la largeur, les chapitres cote a cote, des
-   lignes serrees. Un doigt ne vient pas ici : une ligne peut faire 28 points. */
-@media (min-width: 1100px) {
-  /*ms comment : Guide on a computer: almost the whole width, for the bars and the footer too */
-  body:has(.rtfm-lecture) {
-    --largeur-page: 1720px;
-    --marge-page: 40px;
-  }
-  .rtfm-lecture .rtfm-guide {
-    display: block;
-  }
-  .bst + .rtfm-lecture .stu-seo-tete-cadre {
-    padding-top: var(--espace-8);
-  }
-  .rtfm-lecture .stu-fil a {
-    min-height: 28px;
-  }
-  /*ms comment : Guide on a computer: the bar already leads to the beta, no big ending */
-  .rtfm-lecture .stu-fin {
-    display: none;
-  }
-  .rtfm-lecture .stu-mention {
-    margin-top: 40px;
-  }
-  /*ms comment : Guide on a computer: logo, name, what it is, all on one line */
-  .rtfm-ouverture {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    column-gap: var(--espace-24);
-    align-items: center;
-    padding: 0 0 12px;
-  }
-  .rtfm-ouverture > * {
-    grid-row: 2 / span 2;
-    margin: 0;
-  }
-  .rtfm-ouverture > .stu-fil {
-    grid-row: 1;
-    grid-column: 1 / -1;
-    margin-bottom: 4px;
-  }
-  .rtfm-ouverture > .rtfm-slogan {
-    grid-row: 2;
-    margin: 0;
-  }
-  .rtfm-ouverture > .rtfm-slogan + p {
-    grid-row: 3;
-    grid-column: 3;
-    margin: 0;
-  }
-  .rtfm-logo {
-    float: none;
-    margin: 0;
-  }
-  /*ms comment : Guide on a computer: chapters in one line, always at hand */
-  .rtfm-guide .rtfm-sommaire {
-    top: calc(var(--entete-h) + var(--bst-h));
-    z-index: 2;
-    background: var(--fond);
-    border-bottom: 1px solid var(--filet-2);
-  }
-  .rtfm-sommaire ol {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 var(--espace-16);
-  }
-  .rtfm-sommaire a {
-    min-height: 38px;
-  }
-  .rtfm-guide {
-    padding-top: 0;
-  }
-  /*ms comment : Guide on a computer: two chapters side by side, small lines */
-  .rtfm-corps {
-    --noms: 12.5rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-flow: dense;
-    gap: 36px 56px;
-    align-items: start;
-    padding-top: 20px;
-    font-size: 0.9375rem;
-    line-height: 1.45;
-  }
-  .rtfm-chapitre {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 28px;
-    align-items: start;
-    padding: 0;
-    scroll-margin-top: calc(var(--entete-h) + var(--bst-h) + 52px);
-  }
-  .rtfm .rtfm-chapitre > *,
-  .rtfm .rtfm-chapitre > h2 + * {
-    grid-column: 1 / -1;
-    min-width: 0;
-    margin-block: 0;
-  }
-  .rtfm .rtfm-chapitre > :is(.rtfm-sons, .rtfm-astuce) {
-    grid-column: auto;
-  }
-  /*ms comment : Guide on a computer: a long list leaves the place beside it to a short one and the tip */
-  .rtfm .rtfm-chapitre > .rtfm-sons:has(+ .rtfm-sons + .rtfm-astuce) {
-    grid-row: span 2;
-  }
-  .rtfm-corps :is(.rtfm-texte, .rtfm-astuce, .rtfm-note, .rtfm-questions > div) {
-    max-width: none;
-  }
-  .rtfm-chapitre > h2 {
-    font-size: 1.75rem;
-    line-height: 1.1;
-  }
-  .rtfm-chapitre h3 {
-    margin-bottom: 4px;
-    font-size: 0.9375rem;
-  }
-  /*ms comment : Guide on a computer: these chapters take the whole width */
-  .rtfm-chapitre:is(:first-child, :has(.rtfm-legende), :has(.rtfm-presets), :has(.rtfm-reglages)) {
-    grid-column: 1 / -1;
-  }
-  .rtfm-chapitre:first-child {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 40px;
-  }
-  .rtfm .rtfm-chapitre:first-child > h2 {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-  .rtfm .rtfm-chapitre:first-child > :not(h2) {
-    grid-column: 2;
-  }
-  /*ms comment : Guide on a computer: steps side by side */
-  .rtfm-etapes ol,
-  ol.rtfm-etapes {
-    display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    gap: 24px;
-  }
-  .rtfm-etapes li {
-    display: block;
-    padding: 0;
-    border: 0;
-  }
-  .rtfm-etapes li > strong {
-    display: block;
-  }
-  :is(.rtfm-gestes > div, .rtfm-versions li) {
-    padding: 4px 0;
-  }
-  .rtfm-corps :is(.rtfm-sons, .rtfm-tuto, .rtfm-presets) button {
-    min-height: 28px;
-  }
-  .rtfm-sons button {
-    position: relative;
-    grid-template-columns: 9px 4.6rem minmax(0, 1fr);
-  }
-  .rtfm-sons button > span {
-    padding: 3px 0;
-  }
-  .rtfm-sons .rtfm-onde {
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 10px;
-  }
-  .rtfm-lien {
-    min-height: 32px;
-  }
-  /*ms comment : Guide on a computer: numbered picture on the left, its words on the right */
-  .rtfm-image:has(.rtfm-legende) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 56px;
-  }
-  .rtfm-corps .rtfm-legende {
-    margin: 9px 0 0;
-  }
-  .rtfm-legende li {
-    padding-bottom: 6px;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-  .rtfm-tuto li {
-    padding: 3px 0 5px;
-  }
-  .rtfm-tuto li > div {
-    padding-top: 4px;
-  }
-  .rtfm-tuto li > div p + p {
-    margin: 0;
-    font-size: inherit;
-  }
-  .rtfm-presets > div {
-    padding: 4px 0;
-  }
-  .rtfm-presets dt {
-    padding-top: 4px;
-  }
-  .rtfm-presets dt span {
-    font-size: 0.875rem;
-  }
-  .rtfm-presets dd {
-    grid-template-columns: repeat(auto-fill, minmax(8.8rem, 1fr));
-  }
-  /*ms comment : Guide on a computer: groups of settings side by side, the open one takes the whole width */
-  .rtfm-reglages {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    grid-auto-flow: dense;
-    gap: 0 24px;
-  }
-  .rtfm-reglages details:last-child {
-    border-bottom: 0;
-  }
-  .rtfm-reglages details[open] {
-    grid-column: 1 / -1;
-    order: 1;
-  }
-  .rtfm-reglages summary {
-    font-size: 0.9375rem;
-    white-space: nowrap;
-  }
-  .rtfm-reglages dl {
-    columns: 3;
-    column-gap: 40px;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-  .rtfm-reglages dl > div {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    column-gap: 14px;
-    padding: 6px 0;
-    break-inside: avoid;
-  }
-  .rtfm-cousins dl > div {
-    padding: 6px 0;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-  .rtfm-cousins > p {
-    margin-top: 6px;
-  }
-  .rtfm-questions > div + div {
-    margin-top: 9px;
-  }
-  .rtfm-versions li {
-    grid-template-columns: 4.6rem 8.6rem minmax(0, 1fr);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-  .rtfm-note {
+  /*ms comment : Guide on a phone: the numbered picture slides under the finger */
+  .rtfm-affiche .rtfm-planche {
+    overflow: auto clip;
     padding-top: 12px;
-    font-size: 1.15rem;
-    line-height: 1.4;
+    overscroll-behavior-x: contain;
   }
-  .rtfm-note p + p {
-    margin-top: 0.4em;
+  .rtfm-planche > div {
+    width: 210%;
   }
-}
-/* tres grand ecran : trois chapitres de front */
-@media (min-width: 1900px) {
-  body:has(.rtfm-lecture) {
-    --largeur-page: 2400px;
-  }
-  .rtfm-corps,
-  .rtfm-chapitre:has(.rtfm-versions) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  /* l'histoire, ses versions et le mot de la fin de front, d'un bord a l'autre */
-  .rtfm-chapitre:has(.rtfm-versions),
-  .rtfm-retour {
-    grid-column: 1 / -1;
-  }
-  .rtfm-chapitre:has(.rtfm-versions) {
-    column-gap: 56px;
-  }
-  .rtfm .rtfm-chapitre:has(.rtfm-versions) > :not(h2) {
-    grid-column: auto;
-  }
-  .rtfm-note {
-    padding-top: 0;
-    border-top: 0;
+  .rtfm-affiche .rtfm-planche img {
+    width: 100%;
   }
 }

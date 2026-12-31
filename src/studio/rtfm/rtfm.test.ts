@@ -52,6 +52,11 @@ describe.each(GUIDES_RTFM)('le guide %s', (slug) => {
     expect(readdirSync(`${dossier(slug)}/images`).filter((f) => !images.has(`images/${f.replace(/-(fr|en)\.webp$/, '')}`))).toEqual([]);
   });
 
+  it('a une affiche pour chaque chapitre, et aucune de trop', async () => {
+    const { guide } = await chargerGuide(slug, 'fr');
+    expect(Object.keys(guide.affiche.chapitres).sort()).toEqual(guide.chapitres.map((c) => c.id).sort());
+  });
+
   it('explique chaque reglage demande, et mene a de vrais chapitres', async () => {
     const { guide, reglages } = await chargerGuide(slug, 'fr');
     const chapitres = new Set(guide.chapitres.map((c) => c.id));

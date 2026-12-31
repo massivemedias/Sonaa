@@ -60,4 +60,4 @@ function blocEnHtml(b: Bloc, dossier: string, langue: 'fr' | 'en', reglages: Rea
 //ms comment : The whole guide, under its title
 export const guideEnHtml = (nom: string, guide: Guide, dossier: string, langue: 'fr' | 'en', reglages: Readonly<Record<string, Reglage>>): string =>
   `<h1>${h(nom)}</h1><p>${h(guide.slogan)}</p><p>${h(guide.phrase)}</p>` +
-  guide.chapitres.map((c) => `<h2>${h(c.titre)}</h2>${c.blocs.map((b) => blocEnHtml(b, dossier, langue, reglages)).join('')}`).join('');
+  guide.chapitres.map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.slogan)}</p>${c.blocs.map((b) => blocEnHtml(b, dossier, langue, reglages)).join('')}`).join('');

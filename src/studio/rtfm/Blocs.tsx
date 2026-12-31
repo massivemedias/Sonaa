@@ -1,15 +1,16 @@
 /* LES BLOCS D'UN GUIDE DU RTFM (ADR-155). Un bloc dit une seule chose, et tout
  * ce qui peut s'ecouter s'ecoute la ou on en parle.
  *
- * C'EST UNE PAGE A LIRE (Mika, 31 decembre 2026 : « plus fin », « trop grossier
- * comme une presentation powerpoint », « moins interactif »). Le nom a gauche,
- * ce qu'il fait a droite, un filet entre deux lignes. Rien ne bouge seul, et la
- * seule chose a cliquer est un son. */
+ * ILS SONT POSES SUR L'AFFICHE de leur chapitre (Mika, 31 decembre 2026 :
+ * « fais quelque chose comme la page d'accueil de Studio »), directement sur son
+ * fond : ni boite, ni filet. La seule chose a cliquer est un son. L'image du
+ * plugin (`Face`) va au pied de l'affiche, le reste au milieu. */
 
 import { useEffect, useMemo, useRef } from 'react';
 import { langue, t } from '../../langue/langue.ts';
 import type { Bloc, Reglage, SonDuGuide } from './modele.ts';
 import { cleDuPreset, dossierDuGuide } from './adresses.ts';
+import { DisqueDuPas } from './Dessins.tsx';
 import { analyseur, avancee, basculerPreset, basculerTon, prendreLaMain, rendreLaMain, useSon } from './son.ts';
 
 //ms comment : Settings of a plugin, by their name in the app's help
@@ -183,14 +184,14 @@ function Film({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'fi
     v.play().catch(() => rendreLaMain(id));
   };
   return (
-    <figure className="rtfm-image">
-      <div>
-        <video ref={film} src={`${base}.mp4`} poster={`${base}.webp`} width={largeur} height={hauteur} loop playsInline preload="none" aria-label={bloc.alt} />
-      </div>
-      <button type="button" className="rtfm-lien" aria-pressed={joue} onClick={basculer}>
+    <figure className="aff-face rtfm-face">
+      <button type="button" className="rtfm-voir" aria-pressed={joue} onClick={basculer}>
         <Signe joue={joue} />
         {joue ? t.rtfm.stop : t.rtfm.avecSon}
       </button>
+      <div>
+        <video ref={film} src={`${base}.mp4`} poster={`${base}.webp`} width={largeur} height={hauteur} loop playsInline preload="none" aria-label={bloc.alt} />
+      </div>
     </figure>
   );
 }
@@ -199,7 +200,7 @@ function Film({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'fi
 function Image({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'image'> }) {
   const [largeur, hauteur] = bloc.mesure;
   return (
-    <figure className="rtfm-image">
+    <figure className="aff-face rtfm-face">
       <div>
         <img src={`${dossierDuGuide(slug)}images/${bloc.src}-${langue}.webp`} alt={bloc.alt} width={largeur} height={hauteur} loading="lazy" decoding="async" />
       </div>
@@ -207,33 +208,45 @@ function Image({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'i
   );
 }
 
-//ms comment : The picture of the plugin, its parts numbered, then what each one is
-function Visite({ slug, bloc, vers }: { readonly slug: string; readonly bloc: BlocDe<'visite'>; readonly vers: VersChapitre }) {
+//ms comment : The picture of the plugin, its parts numbered
+function Planche({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'visite'> }) {
   const [largeur, hauteur] = bloc.mesure;
   return (
-    <figure className="rtfm-image">
+    <figure className="aff-face rtfm-face rtfm-planche">
       <div>
-        <div className="rtfm-planche">
-          <img src={`${dossierDuGuide(slug)}images/${bloc.src}-${langue}.webp`} alt={bloc.alt} width={largeur} height={hauteur} loading="lazy" decoding="async" />
-          {bloc.zones.map((z, i) => (
-            <span key={z.nom} aria-hidden="true" style={{ left: `${z.repere[0]}%`, top: `${z.repere[1]}%` }}>
-              {i + 1}
-            </span>
-          ))}
-        </div>
+        <img src={`${dossierDuGuide(slug)}images/${bloc.src}-${langue}.webp`} alt={bloc.alt} width={largeur} height={hauteur} loading="lazy" decoding="async" />
+        {bloc.zones.map((z, i) => (
+          <span key={z.nom} aria-hidden="true" style={{ left: `${z.repere[0]}%`, top: `${z.repere[1]}%` }}>
+            {i + 1}
+          </span>
+        ))}
       </div>
-      <figcaption>
-        <ol className="rtfm-legende">
-          {bloc.zones.map((z) => (
-            <li key={z.nom}>
-              <a href={vers(z.chapitre)}>{z.nom}</a>
-              <p>{z.texte}</p>
-            </li>
-          ))}
-        </ol>
-      </figcaption>
     </figure>
   );
+}
+
+//ms comment : What each number of the picture is
+function Legende({ bloc, vers }: { readonly bloc: BlocDe<'visite'>; readonly vers: VersChapitre }) {
+  return (
+    <ol className="rtfm-legende">
+      {bloc.zones.map((z) => (
+        <li key={z.nom}>
+          <a href={vers(z.chapitre)}>{z.nom}</a>
+          <p>{z.texte}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+//ms comment : The picture or the film at the foot of a poster
+export function Face({ slug, blocs }: { readonly slug: string; readonly blocs: readonly Bloc[] }) {
+  for (const bloc of blocs) {
+    if (bloc.type === 'image') return <Image slug={slug} bloc={bloc} />;
+    if (bloc.type === 'film') return <Film slug={slug} bloc={bloc} />;
+    if (bloc.type === 'visite') return <Planche slug={slug} bloc={bloc} />;
+  }
+  return null;
 }
 
 //ms comment : The tutorial: each step can be heard, then done in the app
@@ -245,11 +258,10 @@ function Tuto({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'tu
         const joue = s.id === x.son;
         return (
           <li key={x.son}>
+            <DisqueDuPas n={i + 1} />
             <button type="button" aria-pressed={joue} onClick={() => basculerTon(x.son, `${dossierDuGuide(slug)}sons/${x.son}.mp3`, 'tuto')}>
               <Signe joue={joue} />
-              <strong>
-                {i + 1}. {x.titre}
-              </strong>
+              <strong>{x.titre}</strong>
             </button>
             <div>
               <p>{s.panne === x.son ? t.rtfm.panne : x.texte}</p>
@@ -340,14 +352,14 @@ export function UnBloc({ slug, bloc, reglages, vers }: { readonly slug: string; 
       );
     case 'astuce':
       return <p className="rtfm-astuce">{bloc.texte}</p>;
+    /* au pied de l'affiche : Face */
     case 'image':
-      return <Image slug={slug} bloc={bloc} />;
     case 'film':
-      return <Film slug={slug} bloc={bloc} />;
+      return null;
     case 'sons':
       return <Sons slug={slug} bloc={bloc} />;
     case 'visite':
-      return <Visite vers={vers} slug={slug} bloc={bloc} />;
+      return <Legende vers={vers} bloc={bloc} />;
     case 'tuto':
       return <Tuto slug={slug} bloc={bloc} />;
     case 'presets':
