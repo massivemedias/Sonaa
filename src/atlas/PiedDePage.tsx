@@ -109,7 +109,7 @@ export function PiedDePage() {
           </p>
         )}
 
-        {/* LES SEPT LIENS EN UN SEUL GROUPE. Ils etaient en deux navigations,
+        {/* LES LIENS ET CONTACT EN UN SEUL GROUPE. Ils etaient en deux navigations,
             l'une pour les gestes et l'autre pour le legal, ce qui se
             justifiait sur trois colonnes. Sur une seule rangee, deux groupes
             cote a cote ne se distinguent plus : ils n'en font qu'un, et le

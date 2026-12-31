@@ -180,7 +180,7 @@ for (const lang of LANGUES) {
         presence.innerHTML = '<span class="pied-pouls"></span>' + pire.n + ' ' + mot + '<span class="pied-villes">' + pire.ville + '</span>';
         void ligne.offsetHeight;
         const haut = (e) => Math.round(e.getBoundingClientRect().top);
-        const a = [...liens.querySelectorAll('a')];
+        const a = [...liens.querySelectorAll('a, button')];
         return JSON.stringify({
           lang: document.documentElement.lang,
           direction: getComputedStyle(ligne).flexDirection,
@@ -200,7 +200,7 @@ for (const lang of LANGUES) {
 
     const ou = `${lang} a ${largeur} px`;
     if (m.lang !== lang) erreurs.push(`${ou} : la page est en « ${m.lang} », la langue rangee n a pas ete lue`);
-    if (m.liens !== 8) erreurs.push(`${ou} : ${m.liens} liens au lieu de 8`);
+    if (m.liens !== 8) erreurs.push(`${ou} : ${m.liens} liens au lieu de 8 (Contact compris, lien ou bouton)`);
 
     if (largeur === LARGEUR_REPLIEE) {
       if (m.direction !== 'column') erreurs.push(`${ou} : la rangee devrait etre repliee en colonne, elle est en « ${m.direction} »`);
