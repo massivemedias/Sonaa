@@ -93,7 +93,7 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   (`worker/src/`) changeront au prochain déploiement du worker, qui se fait à la main. La phrase d'accord de
   « Me prévenir » change, donc sa version aussi (`ACCORD`, `src/lib/prevenir.ts`).
 - **Sonaa Studio, le logiciel de sonaa.ca, sur `main`** (29 déc 2026, demande de Mika : « une totale adéquation avec
-  sonaa.ca.. pour tout ») : captures des 46 plugins et des fenêtres refaites sur la 1.2.1294 (`scripts/captures-studio.ts`,
+  sonaa.ca.. pour tout ») : captures des 46 plugins et des fenêtres refaites sur la 1.2.1446 le 31 déc (`scripts/captures-studio.ts`,
   FR et EN), textes périmés corrigés (Bass, Sampler, Wave, Filter EQ...), Repeat devient Glitch (l'ancienne adresse y
   mène), batteries rangées à leur vraie largeur, images de partage refaites. Chaque page de style mène à ses clips dans
   l'app ; l'app, elle, naît aux couleurs du site et ouvre ses pages (menu Aide, À propos, clic droit d'un style).
@@ -654,6 +654,8 @@ que les labels aillent la chercher selon le style ».
 
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
+- 31 déc 2026, Claude Code : toutes les images de Sonaa Studio refaites sur la 1.2.1446 (« attention on a évolué ! », Mika) :
+  46 plugins, fenêtres, affiches, RTFM ; textes accordés (21 styles de Bass, 8 machines de Vintage, 28 circuits, batteries).
 - 31 déc 2026, Claude Code : Sonaa Studio a son propre menu sur toutes ses pages, RTFM quitte celui de sonaa.ca, et
   l'accueil du RTFM montre les vraies faces des plugins (ADR-156).
 - 31 déc 2026, Claude Code : le menu du RTFM se voit, ses sept familles en mots dans sa barre ; un lien RTFM sur `/studio/`

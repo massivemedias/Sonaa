@@ -88,22 +88,18 @@ function Vedette({ slug }: { readonly slug: SlugGuide }) {
   );
 }
 
-//ms comment : The drums with a tall and narrow face, shown whole and side by side
-const PETITS: ReadonlySet<string> = new Set(['hat', 'clap', 'tom', 'cymbal', 'bell', 'perc']);
-
 //ms comment : A plugin whose guide is not written yet: its face and its name
 function Vignette({ p, demande }: { readonly p: PluginDuRtfm; readonly demande: boolean }) {
   const quoi = FICHES.get(p.nom)?.[0];
-  const petit = PETITS.has(p.slug);
   //ms comment : The face, at half the size of its file
   const face = (
     <>
-      <img src={`${import.meta.env.BASE_URL}studio/rtfm/faces/${p.slug}-${langue}.webp`} {...(petit ? { width: 120, height: 165 } : { width: 280, height: 108 })} alt="" loading="lazy" />
+      <img src={`${import.meta.env.BASE_URL}studio/rtfm/faces/${p.slug}-${langue}.webp`} width={280} height={108} alt="" loading="lazy" />
       <span>{p.nom}</span>
     </>
   );
   return (
-    <li id={`rtfm-${p.slug}`} data-petit={petit ? '1' : undefined} data-demande={demande ? '1' : undefined}>
+    <li id={`rtfm-${p.slug}`} data-demande={demande ? '1' : undefined}>
       {p.fiche ? (
         <a href={`#/studio/plugin/${p.fiche}`} title={quoi}>
           {face}
