@@ -56,7 +56,12 @@ const PAIRES_SOIREES: { fr: string; en: string } = existsSync(join(DIST, 'soiree
   ? { fr: '/soirees/montreal-ca/', en: '/en/soirees/montreal-ca/' }
   : { fr: '/soirees/', en: '/en/soirees/' };
 
-//ms comment : Ten FR/EN pairs covering every content type on the site
+//ms comment : Optional 11th pair covering city + event-family pages when present in dist
+const PAIRES_SOIREES_FAMILLE: readonly PaireSeo[] = existsSync(join(DIST, 'soirees', 'montreal-ca', 'techno', 'index.html'))
+  ? [{ nom: 'soirees-famille', fr: '/soirees/montreal-ca/techno/', en: '/en/soirees/montreal-ca/techno/', h1Traduit: true }]
+  : [];
+
+//ms comment : FR/EN pairs covering every content type on the site
 const PAIRES: readonly PaireSeo[] = [
   { nom: 'style', fr: '/styles/techno/dub-techno/', en: '/en/styles/techno/dub-techno/', h1Traduit: false },
   { nom: 'famille', fr: '/styles/techno/', en: '/en/styles/techno/', h1Traduit: false },
@@ -65,9 +70,23 @@ const PAIRES: readonly PaireSeo[] = [
   { nom: 'club', fr: '/clubs/berlin-de/berghain-berlin/', en: '/en/clubs/berlin-de/berghain-berlin/', h1Traduit: false },
   { nom: 'ville', fr: '/clubs/berlin-de/', en: '/en/clubs/berlin-de/', h1Traduit: true },
   { nom: 'soirees', fr: PAIRES_SOIREES.fr, en: PAIRES_SOIREES.en, h1Traduit: true },
+  ...PAIRES_SOIREES_FAMILLE,
   { nom: 'machine', fr: '/news/marques/elektron/analog-rytm/', en: '/en/news/marques/elektron/analog-rytm/', h1Traduit: false },
   { nom: 'plugin', fr: '/studio/plugin/bass/', en: '/en/studio/plugin/bass/', h1Traduit: false },
   { nom: 'guide', fr: '/studio/daw-gratuit-mac-windows/', en: '/en/studio/free-daw-mac-windows/', h1Traduit: true },
+];
+
+//ms comment : Dedicated club pages verified for unique title, h1, body text and absence of full Atlas
+const CLUBS_UNIQUES: readonly string[] = [
+  '/clubs/toronto-ca/rhythm-toronto/',
+  '/clubs/berlin-de/berghain-berlin/',
+  '/clubs/berlin-de/tresor-berlin/',
+];
+
+//ms comment : Dedicated festival pages verified for unique title, h1, body text and absence of full Atlas
+const FESTIVALS_UNIQUES: readonly string[] = [
+  '/festivals/sonus-croatie/',
+  '/festivals/ade-amsterdam-pays-bas/',
 ];
 
 //ms comment : Starts a static server for dist and returns its stop function
@@ -104,16 +123,19 @@ interface MetaAttendue {
   readonly ogLocale: string;
   readonly altFr: string;
   readonly altEn: string;
+  //ms comment : Pre-rendered H1 text stripped of HTML tags
+  readonly h1: string;
 }
 
 //ms comment : Decodes basic HTML entities used by prerender.ts
 const decoderEntites = (s: string): string =>
-  s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
 
-//ms comment : Reads expected head metadata from the pre-rendered index.html
+//ms comment : Reads expected head metadata and pre-rendered H1 from index.html
 function lireMetaAttendue(chemin: string): MetaAttendue {
   const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
   const attr = (motif: RegExp): string => decoderEntites((html.match(motif)?.[1] ?? '').trim());
+  const h1Brut = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
   return {
     lang: attr(/<html[^>]*lang="([^"]+)"/),
     title: attr(/<title>([^<]+)<\/title>/),
@@ -124,6 +146,7 @@ function lireMetaAttendue(chemin: string): MetaAttendue {
     ogLocale: attr(/<meta\s+property="og:locale"\s+content="([^"]*)"/),
     altFr: attr(/<link\s+rel="alternate"\s+hreflang="fr"\s+href="([^"]*)"/),
     altEn: attr(/<link\s+rel="alternate"\s+hreflang="en"\s+href="([^"]*)"/),
+    h1: decoderEntites(h1Brut.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(),
   };
 }
 
@@ -141,6 +164,10 @@ interface MesurePage {
   readonly altEn: string;
   readonly h1: string;
   readonly avisHref: string | null;
+  //ms comment : Normalized text content inside the main element
+  readonly mainText: string;
+  //ms comment : True when the full Atlas map/grid container is mounted
+  readonly aAtlasPlan: boolean;
 }
 
 //ms comment : Launches Chrome with Playwright, falling back to bundled Chromium
@@ -184,6 +211,8 @@ async function mesurerPage(
         altEn: m('link[rel="alternate"][hreflang="en"]', 'href'),
         h1: (document.querySelector('h1')?.textContent ?? '').replace(/\\s+/g, ' ').trim(),
         avisHref: visible ? avis.getAttribute('href') : null,
+        mainText: (document.querySelector('main')?.textContent ?? '').replace(/\\s+/g, ' ').trim(),
+        aAtlasPlan: document.querySelector('.lx-plan') !== null,
       };
     })()`)) as MesurePage;
   } finally {
@@ -218,6 +247,9 @@ try {
       if (vu.altFr !== attendu.altFr) erreurs.push(`${label} : hreflang fr=${vu.altFr}, attendu=${attendu.altFr}`);
       if (vu.altEn !== attendu.altEn) erreurs.push(`${label} : hreflang en=${vu.altEn}, attendu=${attendu.altEn}`);
       if (!vu.h1) erreurs.push(`${label} : h1 vide apres rendu`);
+      else if (attendu.h1 && vu.h1.toLowerCase() !== attendu.h1.toLowerCase()) {
+        erreurs.push(`${label} : h1="${vu.h1}", attendu="${attendu.h1}"`);
+      }
       if (jumelle && vu.avisHref !== jumelle) erreurs.push(`${label} : avis langue=${vu.avisHref}, attendu=${jumelle}`);
     }
     if (paire.h1Traduit && fr.h1 === en.h1) {
@@ -263,6 +295,43 @@ try {
     }
     await ctx.close();
   }
+
+  // 5. Verify dedicated venue and festival pages are distinct and never mount the full Atlas
+  for (const [groupe, chemins] of [
+    ['clubs', CLUBS_UNIQUES],
+    ['festivals', FESTIVALS_UNIQUES],
+  ] as const) {
+    const mesures: { chemin: string; vu: MesurePage; attendu: MetaAttendue }[] = [];
+    for (const c of chemins) {
+      if (!existsSync(join(DIST, c, 'index.html'))) {
+        erreurs.push(`${groupe} : ${c} absent de dist/`);
+        continue;
+      }
+      const attendu = lireMetaAttendue(c);
+      const vu = await mesurerPage(navigateur, c, 'en-US');
+      mesures.push({ chemin: c, vu, attendu });
+      if (vu.aAtlasPlan) erreurs.push(`${groupe} ${c} : .lx-plan present (l'atlas complet ne doit pas etre rendu)`);
+      if (vu.h1.toLowerCase() !== attendu.h1.toLowerCase()) {
+        erreurs.push(`${groupe} ${c} : h1="${vu.h1}", attendu="${attendu.h1}"`);
+      }
+      if (!vu.mainText.toLowerCase().includes(attendu.h1.toLowerCase())) {
+        erreurs.push(`${groupe} ${c} : le texte principal ne contient pas le nom "${attendu.h1}"`);
+      }
+      // Check that the rendered body carries content beyond the heading (snippet from description)
+      const descPropre = attendu.description.replace(/^.*?\.\s*/, '').trim();
+      const extrait = (descPropre.length >= 24 ? descPropre : attendu.description).slice(0, 28).toLowerCase();
+      if (extrait.length >= 12 && !vu.mainText.toLowerCase().includes(extrait)) {
+        erreurs.push(`${groupe} ${c} : le texte principal ne contient pas "${extrait}"`);
+      }
+    }
+    const titresUniques = new Set(mesures.map((m) => m.vu.title));
+    const h1Uniques = new Set(mesures.map((m) => m.vu.h1));
+    const textesUniques = new Set(mesures.map((m) => m.vu.mainText));
+    if (titresUniques.size !== mesures.length) erreurs.push(`${groupe} : titres en double (${titresUniques.size}/${mesures.length})`);
+    if (h1Uniques.size !== mesures.length) erreurs.push(`${groupe} : h1 en double (${h1Uniques.size}/${mesures.length})`);
+    if (textesUniques.size !== mesures.length) erreurs.push(`${groupe} : textes principaux identiques (${textesUniques.size}/${mesures.length})`);
+    console.log(`  ${groupe.padEnd(10)} ${mesures.length} fiches distinctes sans .lx-plan`);
+  }
 } finally {
   await navigateur.close();
   arreter();
@@ -274,4 +343,4 @@ if (erreurs.length > 0) {
   process.exit(1);
 }
 
-console.log(`\nLangue SEO : ${PAIRES.length} paires FR/EN, avis de langue, racine et navigation /en/ conformes.`);
+console.log(`\nLangue SEO : ${PAIRES.length} paires FR/EN, fiches clubs/festivals dediees, avis de langue, racine et navigation /en/ conformes.`);

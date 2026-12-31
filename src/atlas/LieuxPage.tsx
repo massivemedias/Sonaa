@@ -31,6 +31,7 @@ import {
   IDS_DEPLACES_VERS_ESPACES,
   estEspaceALouer,
 } from '../data/espaces-a-louer.ts';
+import { FicheLieuPage } from './FicheLieuPage.tsx';
 import { ZONES_RA_PAR_VILLE, soireesPourLieu } from './soirees-du-lieu.ts';
 import { agenda, ouJeSuis, type OuJeSuis, type Soiree } from '../lib/agenda.ts';
 import { quandEnLettres } from '../lib/date-soiree.ts';
@@ -324,8 +325,41 @@ function correspondAuMois(lieu: LieuOuFestival, moisCode: string): boolean {
   return info.mots.some((mot) => texte.includes(mot));
 }
 
-//ms comment : The page of the clubs and festivals
+//ms comment : Reads the requested single club or festival from the current hash URL
+function lireLieuDuHash(hash: string): LieuOuFestival | null {
+  const i = hash.indexOf('?');
+  if (i < 0) return null;
+  const q = new URLSearchParams(hash.slice(i + 1));
+  const id = q.get('festival') ?? q.get('lieu');
+  return id ? (LIEUX.find((l) => l.id === id) ?? null) : null;
+}
+
+//ms comment : Builds the in-app hash link pointing to a venue or festival dedicated page
+function lienFicheLieu(lieu: LieuOuFestival): string | null {
+  if (lieu.decouvert || estEspaceALouer(lieu)) return null;
+  if (lieu.type === 'festival') return `#/clubs?festival=${lieu.id}`;
+  if (lieu.villeSlug) return `#/clubs?city=${lieu.villeSlug}&lieu=${lieu.id}`;
+  return null;
+}
+
+//ms comment : Wrapper rendering a dedicated page for a single venue/festival or the full Atlas otherwise
 export function LieuxPage() {
+  //ms comment : Single venue or festival targeted by the current URL
+  const [lieuDedie, setLieuDedie] = useState<LieuOuFestival | null>(() => lireLieuDuHash(window.location.hash));
+
+  //ms comment : Keeps dedicated page in sync with hash navigation
+  useEffect(() => {
+    const suivre = (): void => setLieuDedie(lireLieuDuHash(window.location.hash));
+    window.addEventListener('hashchange', suivre);
+    return () => window.removeEventListener('hashchange', suivre);
+  }, []);
+
+  if (lieuDedie) return <FicheLieuPage lieu={lieuDedie} tousLieux={LIEUX} />;
+  return <AtlasLieux />;
+}
+
+//ms comment : The full Atlas page with interactive map, filters and rankings
+function AtlasLieux() {
   //ms comment : Kind of place chosen
   const [filtreType, setFiltreType] = useState<FiltreType>(() => parametreDuLien('type', TYPES_DU_LIEN) ?? 'tout');
   //ms comment : Part of the world shown
@@ -358,20 +392,8 @@ export function LieuxPage() {
   const [triClubs, setTriClubs] = useState<TriClubs>('selection');
   //ms comment : True when unverified raw public map venues are mixed into the Atlas
   const [inclureDecouverts, setInclureDecouverts] = useState<boolean>(false);
-  /* UNE FICHE OUVERTE PAR SON ADRESSE (19 decembre 2026) : /festivals/<id>/
-     et /clubs/<ville>/<id>/ arrivent ici avec ?festival= ou ?lieu=, et la
-     page s'ouvre sur ce lieu, centree dessus, comme la page pre-rendue. */
-  //ms comment : Place asked by the address
-  const [lieuDuLien] = useState<LieuOuFestival | null>(() => {
-    const h = window.location.hash;
-    const i = h.indexOf('?');
-    if (i < 0) return null;
-    const q = new URLSearchParams(h.slice(i + 1));
-    const id = q.get('festival') ?? q.get('lieu');
-    return id ? (LIEUX.find((l) => l.id === id) ?? null) : null;
-  });
-  //ms comment : Place chosen
-  const [selection, setSelection] = useState<LieuOuFestival | null>(lieuDuLien);
+  //ms comment : Place chosen on the map
+  const [selection, setSelection] = useState<LieuOuFestival | null>(null);
   /* LES SALLES DECOUVERTES SUR LES CARTES (13 decembre 2026) : ~2 000 fiches
      legeres chargees apres l'atlas fait main, sans le retarder. */
   //ms comment : Venues found on public maps, loaded after the page
@@ -529,11 +551,6 @@ export function LieuxPage() {
   //ms comment : True while we move the map ourselves
   const mouvementProgrammatiqueRef = useRef<boolean>(false);
 
-  //ms comment : Sets the title of the tab
-  useEffect(() => {
-    poserTitrePage(`${t.clubsEtFestivalsTitre} · SONAA`);
-  }, []);
-
   //ms comment : Number of curated clubs
   const totalClubs = useMemo(
     () => LIEUX.filter((x) => x.type === 'club' && !x.estSalle).length,
@@ -554,6 +571,39 @@ export function LieuxPage() {
   const paysMap = useMemo(() => new Map(PAYS_LIEUX.map((p) => [p.code, p])), []);
   //ms comment : Cities by short name
   const villeMap = useMemo(() => new Map(VILLES_CLUBS.map((v) => [v.slug, v])), []);
+
+  //ms comment : Keeps the active city aligned when navigating via hash links
+  useEffect(() => {
+    const suivre = (): void => {
+      const explicite = trouverSlugVilleClub(villeDuLien());
+      const type = parametreDuLien('type', TYPES_DU_LIEN);
+      if (explicite) {
+        interactionUtilisateurRef.current = true;
+        setVilleActive(explicite);
+      } else if (type === 'festival') {
+        setVilleActive('');
+      }
+    };
+    window.addEventListener('hashchange', suivre);
+    return () => window.removeEventListener('hashchange', suivre);
+  }, []);
+
+  //ms comment : Updates the document title according to the active city or festival mode
+  useEffect(() => {
+    if (villeActive && filtreType !== 'festival') {
+      const v = villeMap.get(villeActive);
+      if (v) {
+        const nb = LIEUX.filter((x) => x.type === 'club' && !estEspaceALouer(x) && !x.inactif && x.villeSlug === villeActive).length;
+        poserTitrePage(t.clubsVilleTitreSeo(v.nom[langue], nb));
+        return;
+      }
+    }
+    if (filtreType === 'festival') {
+      poserTitrePage(`${t.festivalsIndexTitre} · SONAA`);
+      return;
+    }
+    poserTitrePage(`${t.clubsEtFestivalsTitre} · SONAA`);
+  }, [villeActive, filtreType, villeMap]);
 
   //ms comment : Cities of the chosen country
   const villesFiltreesParPays = useMemo(
@@ -752,9 +802,7 @@ export function LieuxPage() {
         mouvementProgrammatiqueRef.current = false;
       });
       const vInit = VILLES_CLUBS.find((x) => x.slug === villeActive);
-      if (lieuDuLien) {
-        carte.jumpTo({ center: [lieuDuLien.longitude, lieuDuLien.latitude], zoom: lieuDuLien.type === 'festival' ? 6.5 : 14 });
-      } else if (vInit) {
+      if (vInit) {
         carte.jumpTo({ center: [vInit.longitude, vInit.latitude], zoom: 11.5 });
       } else if (zoneCarte === 'monde') {
         carte.fitBounds(CADRES_ZONES.monde, { padding: 28, duration: 0 });
@@ -1150,7 +1198,13 @@ export function LieuxPage() {
         <header className="lx-entete tete-affiche" data-fond="nuit" data-titre="long">
           <AfficheDePage de="atlas" />
           <p className="lx-surtitre">{t.clubsCarteMondiale}</p>
-          <h1 className="lx-titre">{t.clubsEtFestivalsTitre}</h1>
+          <h1 className="lx-titre">
+            {villeActive && filtreType !== 'festival' && villeMap.get(villeActive)
+              ? t.clubsVilleTitre(villeMap.get(villeActive)!.nom[langue])
+              : filtreType === 'festival'
+                ? t.festivalsIndexTitre
+                : t.clubsEtFestivalsTitre}
+          </h1>
           <p className="lx-chapeau">
             {t.clubsEtFestivalsChapeau(
               totalClubs + totalSalles,
@@ -1555,6 +1609,11 @@ export function LieuxPage() {
                   >
                     {selection.decouvert ? lienDecouvert(selection.site) : siteEstInstagram(selection.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                   </a>
+                  {lienFicheLieu(selection) && (
+                    <a className="lx-lien-secondaire" href={lienFicheLieu(selection)!}>
+                      {t.ficheLieuVoirFiche}
+                    </a>
+                  )}
                   <LienInstagram lieu={selection} className="lx-lien-secondaire" />
                   {selection.villeSlug && villeMap.get(selection.villeSlug)?.aCalendrier && (
                     <a
@@ -1729,6 +1788,11 @@ export function LieuxPage() {
                                   >
                                     {club.decouvert ? lienDecouvert(club.site) : siteEstInstagram(club.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  {lienFicheLieu(club) && (
+                                    <a className="lx-lien-secondaire" href={lienFicheLieu(club)!}>
+                                      {t.ficheLieuVoirFiche}
+                                    </a>
+                                  )}
                                   <LienInstagram lieu={club} className="lx-lien-site" />
                                   {ville.aCalendrier && (
                                     <a
@@ -1905,6 +1969,11 @@ export function LieuxPage() {
                                   >
                                     {fest.decouvert ? lienDecouvert(fest.site) : siteEstInstagram(fest.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  {lienFicheLieu(fest) && (
+                                    <a className="lx-lien-secondaire" href={lienFicheLieu(fest)!}>
+                                      {t.ficheLieuVoirFiche}
+                                    </a>
+                                  )}
                                   <LienInstagram lieu={fest} className="lx-lien-site" />
                                   {fest.villeSlug && villeMap.get(fest.villeSlug)?.aCalendrier && (
                                     <a
@@ -2230,6 +2299,11 @@ export function LieuxPage() {
                                   >
                                     {salle.decouvert ? lienDecouvert(salle.site) : siteEstInstagram(salle.site) ? t.lieuInstagram : t.lieuSiteOfficiel}
                                   </a>
+                                  {lienFicheLieu(salle) && (
+                                    <a className="lx-lien-secondaire" href={lienFicheLieu(salle)!}>
+                                      {t.ficheLieuVoirFiche}
+                                    </a>
+                                  )}
                                   <LienInstagram lieu={salle} className="lx-lien-site" />
                                   <button
                                     type="button"
