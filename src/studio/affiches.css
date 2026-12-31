@@ -389,43 +389,51 @@
 
    LE DESSIN DONNE SON PROPRE TEMPS (`view-timeline`) : en hauteur, il commence
    sous les mots, bien apres le haut de l'affiche. L'affiche coupe par `clip` et
-   non par `hidden`, qui ferait d'elle la zone de defilement mesuree. */
+   non par `hidden`, qui ferait d'elle la zone de defilement mesuree.
+
+   SEULEMENT PRES DE L'ECRAN (`data-pres`, Affiches.tsx) : tout le mur anime a
+   la fois remplissait la carte graphique et faisait tomber la page. */
 @media (prefers-reduced-motion: no-preference) {
   /*ms comment : Only for browsers with scroll-driven animation */
   @supports (animation-timeline: view()) {
-    .affiches .mo {
+    .aff[data-pres] .mo {
       view-timeline: --trace block;
     }
     /*ms comment : Poster motif: strip, variant "circle", variant "rising part", variant "falling part", variant "spinning part", inside the poster motif box; animated */
-    .affiches .mo :is(.mo-bande, .mo-rond, .mo-monte, .mo-tombe, .mo-tourne) {
+    .aff[data-pres] .mo :is(.mo-bande, .mo-rond, .mo-monte, .mo-tombe, .mo-tourne) {
       animation: mo-monte linear both;
       animation-timeline: --trace;
       animation-range: cover calc(17% + min(var(--rang, 0), 8) * 1.3%) cover calc(39% + min(var(--rang, 0), 8) * 1.5%);
     }
-    .affiches .mo .mo-bande {
+    .aff[data-pres] .mo .mo-bande {
       stroke-dasharray: 1.002;
       animation-name: mo-trace;
     }
-    .affiches .mo .mo-rond {
+    .aff[data-pres] .mo .mo-rond {
       transform-box: fill-box;
       transform-origin: center;
       animation-name: mo-gonfle;
     }
-    .affiches .mo .mo-monte {
+    /* un disque grandit par son rayon : le meme mouvement, sans une couche de
+       carte graphique par anneau (Sampler en a quarante-deux) */
+    .aff[data-pres] .mo circle.mo-rond {
+      animation-name: mo-rayon;
+    }
+    .aff[data-pres] .mo .mo-monte {
       transform-box: fill-box;
     }
-    .affiches .mo .mo-tombe {
+    .aff[data-pres] .mo .mo-tombe {
       animation-name: mo-tombe;
     }
-    .affiches .mo .mo-tourne {
+    .aff[data-pres] .mo .mo-tourne {
       animation-name: mo-tourne;
       animation-range: cover 10% cover 70%;
     }
     /* la face monte un peu plus vite que la page, et se pose avec le dessin */
-    .affiches .aff:not(.aff-pieces) .aff-face {
+    .affiches .aff[data-pres] .aff-face {
       view-timeline: --face block;
     }
-    .affiches .aff:not(.aff-pieces) .aff-face img {
+    .affiches .aff[data-pres] .aff-face img {
       animation: mo-face linear both;
       animation-timeline: --face;
       animation-range: cover 0% cover 42%;
@@ -443,6 +451,12 @@
     @keyframes mo-gonfle {
       from {
         transform: scale(0);
+      }
+    }
+    /*ms comment : Movement: the disc grows from nothing, by its radius */
+    @keyframes mo-rayon {
+      from {
+        r: 0;
       }
     }
     /*ms comment : Movement: the shape rises into the poster */
