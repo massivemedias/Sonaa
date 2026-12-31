@@ -1,80 +1,190 @@
-/* LA PAGE D'UNE FAMILLE D'EFFETS : courte, sans affiches ni rubans (Mika, 31
- * decembre 2026). Une ligne par effet. Les trois sons d'un effet gardent la
- * meme place dans la boucle : on compare avec et sans au meme moment. */
+/* LA PAGE D'UNE FAMILLE D'EFFETS : un manuel complet, sans affiches ni rubans
+ * (Mika, 31 decembre 2026). Un effet a l'ecran a la fois, choisi en haut. Ses
+ * trois sons gardent la meme place dans la boucle : on compare avec et sans. */
 
-import { useEffect } from 'react';
-import { langue, t } from '../../langue/langue.ts';
-import { EnTeteStudio } from '../BarreStudio.tsx';
-import { FilAriane } from '../StudioPagesSeo.tsx';
-import { dossierDuGuide } from './adresses.ts';
-import { Signe } from './Blocs.tsx';
-import type { Effet, Famille } from './familles.ts';
-import { arreter, basculerTon, useSon } from './son.ts';
-import './rtfm.css';
+import { useEffect } from "react";
+import { langue, t } from "../../langue/langue.ts";
+import { EnTeteStudio } from "../BarreStudio.tsx";
+import { FilAriane } from "../StudioPagesSeo.tsx";
+import { dossierDuGuide } from "./adresses.ts";
+import { Signe } from "./Blocs.tsx";
+import type { Effet, Famille } from "./familles.ts";
+import { MANUELS, type Manuel } from "./manuel.ts";
+import { arreter, basculerTon, useSon } from "./son.ts";
+import "./rtfm.css";
 
 //ms comment : 0 for French, 1 for English
-const L = langue === 'en' ? 1 : 0;
+const L = langue === "en" ? 1 : 0;
 
-//ms comment : One effect: its face, what it does, its sounds and its settings
-function UnEffet({ famille, effet }: { readonly famille: string; readonly effet: Effet }) {
+//ms comment : Words of the manual
+const MOTS = {
+  debut: ["Pour commencer", "First steps"],
+  reglages: ["Tous les réglages", "Every setting"],
+  recettes: ["Recettes", "Recipes"],
+  effets: ["Les effets", "The effects"],
+} as const;
+//ms comment : Above this many settings, only the first part starts open
+const LONG = 45;
+
+//ms comment : One part of the screen and its settings
+function UnGroupe({
+  groupe,
+  ouvert,
+}: {
+  readonly groupe: Manuel["groupes"][number];
+  readonly ouvert: boolean;
+}) {
+  return (
+    <details className="rtfm-groupe" open={ouvert}>
+      <summary>
+        <h4>{groupe.titre[L]}</h4>
+        <span aria-hidden="true">{groupe.reglages.length}</span>
+      </summary>
+      <dl>
+        {groupe.reglages.map((r) => (
+          <div key={r.nom[0]}>
+            <dt>{r.nom[L]}</dt>
+            <dd>
+              {r.quoi[L]}
+              {r.usage && <em>{r.usage[L]}</em>}
+              {r.choix && (
+                <ul>
+                  {r.choix.map((c) => (
+                    <li key={c.nom}>
+                      <b>{c.nom}</b> {c.quoi[L]}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}
+
+//ms comment : One effect: its face and sounds, then its manual
+function UnEffet({
+  famille,
+  effet,
+  montre,
+}: {
+  readonly famille: string;
+  readonly effet: Effet;
+  readonly montre: boolean;
+}) {
   const s = useSon();
   const dossier = dossierDuGuide(famille);
+  const manuel = MANUELS[effet.slug];
+  const court =
+    (manuel?.groupes.reduce((n, g) => n + g.reglages.length, 0) ?? 0) <= LONG;
   return (
-    <section id={`rtfm-${effet.slug}`} className="rtfm-effet" aria-labelledby={`rtfm-t-${effet.slug}`}>
-      <img
-        className="rtfm-effet-face"
-        src={`${dossier}images/${effet.slug}-${langue}.webp`}
-        width={effet.image[0]}
-        height={effet.image[1]}
-        alt={effet.nom}
-        loading="lazy"
-        decoding="async"
-      />
-      <div>
-        <h2 id={`rtfm-t-${effet.slug}`}>
-          <img src={`${dossier}${effet.slug}.svg`} width={30} height={30} alt="" />
-          {effet.nom}
-        </h2>
-        <p className="rtfm-effet-quoi">{effet.quoi[L]}</p>
-        <div className="rtfm-effet-sons" role="group" aria-label={effet.boucle[L]}>
-          <span>{effet.boucle[L]}</span>
-          {effet.sons.map((x) => {
-            const id = `${effet.slug}-${x.id}`;
-            const joue = s.id === id;
-            return (
-              <button key={x.id} type="button" aria-pressed={joue} onClick={() => basculerTon(id, `${dossier}sons/${id}.mp3`, effet.slug)}>
-                <Signe joue={joue} />
-                {x.preset ?? (L ? 'Dry' : 'Sans')}
-              </button>
-            );
-          })}
+    <section
+      id={`rtfm-${effet.slug}`}
+      className="rtfm-effet"
+      aria-labelledby={`rtfm-t-${effet.slug}`}
+      hidden={!montre}
+    >
+      <div className="rtfm-effet-haut">
+        <div>
+          <h2 id={`rtfm-t-${effet.slug}`}>
+            <img
+              src={`${dossier}${effet.slug}.svg`}
+              width={30}
+              height={30}
+              alt=""
+            />
+            {effet.nom}
+          </h2>
+          <p className="rtfm-effet-quoi">{effet.quoi[L]}</p>
+          <div
+            className="rtfm-effet-sons"
+            role="group"
+            aria-label={effet.boucle[L]}
+          >
+            <span>{effet.boucle[L]}</span>
+            {effet.sons.map((x) => {
+              const id = `${effet.slug}-${x.id}`;
+              const joue = s.id === id;
+              return (
+                <button
+                  key={x.id}
+                  type="button"
+                  aria-pressed={joue}
+                  onClick={() =>
+                    basculerTon(id, `${dossier}sons/${id}.mp3`, effet.slug)
+                  }
+                >
+                  <Signe joue={joue} />
+                  {x.preset ?? (L ? "Dry" : "Sans")}
+                </button>
+              );
+            })}
+          </div>
+          {manuel && (
+            <>
+              <h3>{MOTS.debut[L]}</h3>
+              <ol>
+                {manuel.debut.map((d) => (
+                  <li key={d[0]}>{d[L]}</li>
+                ))}
+              </ol>
+            </>
+          )}
+          <p className="rtfm-effet-astuce">{effet.astuce[L]}</p>
         </div>
-        <dl>
-          {effet.reglages.map(([nom, ...quoi]) => (
-            <div key={nom}>
-              <dt>{nom}</dt>
-              <dd>{quoi[L]}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="rtfm-effet-astuce">{effet.astuce[L]}</p>
+        <img
+          className="rtfm-effet-face"
+          src={`${dossier}images/${effet.slug}-${langue}.webp`}
+          width={effet.image[0]}
+          height={effet.image[1]}
+          alt={effet.nom}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
+      {manuel && (
+        <>
+          <h3>{MOTS.reglages[L]}</h3>
+          {manuel.groupes.map((g, i) => (
+            <UnGroupe key={g.titre[0]} groupe={g} ouvert={court || i === 0} />
+          ))}
+          <h3>{MOTS.recettes[L]}</h3>
+          <dl className="rtfm-recettes">
+            {manuel.recettes.map(([nom, quoi]) => (
+              <div key={nom[0]}>
+                <dt>{nom[L]}</dt>
+                <dd>{quoi[L]}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
     </section>
   );
 }
 
 //ms comment : The page of a family of effects
-export default function PageFamille({ famille, effet }: { readonly famille: Famille; readonly effet?: string | undefined }) {
+export default function PageFamille({
+  famille,
+  effet,
+}: {
+  readonly famille: Famille;
+  readonly effet?: string | undefined;
+}) {
   //ms comment : Title of the tab
   useEffect(() => {
     document.title = `${famille.titre[L]}, RTFM | Sonaa Studio`;
     return arreter;
   }, [famille]);
-  //ms comment : Goes to the effect asked by the address, or to the top
+  //ms comment : The effect on screen: the one of the address, else the first
+  const courant = effet ?? famille.effets[0]?.slug;
+  //ms comment : A change of effect stops the sound and starts again from the top
   useEffect(() => {
-    if (effet) document.getElementById(`rtfm-${effet}`)?.scrollIntoView({ block: 'start' });
-    else window.scrollTo(0, 0);
-  }, [effet]);
+    arreter();
+    window.scrollTo(0, 0);
+  }, [courant]);
   return (
     <>
       <EnTeteStudio />
@@ -82,27 +192,42 @@ export default function PageFamille({ famille, effet }: { readonly famille: Fami
         <header className="rtfm-famille-tete">
           <FilAriane
             items={[
-              { nom: 'SONAA', href: L ? '/en/' : '#/' },
-              { nom: 'Sonaa Studio', href: '#/studio' },
-              { nom: 'RTFM', href: '#/studio/rtfm' },
+              { nom: "SONAA", href: L ? "/en/" : "#/" },
+              { nom: "Sonaa Studio", href: "#/studio" },
+              { nom: "RTFM", href: "#/studio/rtfm" },
               { nom: famille.titre[L] },
             ]}
           />
           <h1>{famille.titre[L]}</h1>
           <p>{famille.phrase[L]}</p>
-          <ul>
-            {famille.effets.map((e) => (
-              <li key={e.slug}>
-                <a href={`#/studio/rtfm/${e.slug}`}>
-                  <img src={`${dossierDuGuide(famille.slug)}${e.slug}.svg`} width={24} height={24} alt="" />
-                  {e.nom}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <nav aria-label={MOTS.effets[L]}>
+            <ul>
+              {famille.effets.map((e) => (
+                <li key={e.slug}>
+                  <a
+                    href={`#/studio/rtfm/${e.slug}`}
+                    aria-current={e.slug === courant ? "page" : undefined}
+                  >
+                    <img
+                      src={`${dossierDuGuide(famille.slug)}${e.slug}.svg`}
+                      width={24}
+                      height={24}
+                      alt=""
+                    />
+                    {e.nom}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </header>
         {famille.effets.map((e) => (
-          <UnEffet key={e.slug} famille={famille.slug} effet={e} />
+          <UnEffet
+            key={e.slug}
+            famille={famille.slug}
+            effet={e}
+            montre={e.slug === courant}
+          />
         ))}
         <p className="rtfm-famille-retour">
           <a className="rtfm-lien" href="#/studio/rtfm">

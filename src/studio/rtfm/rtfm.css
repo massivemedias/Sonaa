@@ -914,7 +914,7 @@
 .rtfm-famille-tete > p {
   margin: 0;
 }
-.rtfm-famille-tete > ul {
+.rtfm-famille-tete nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.6rem;
@@ -922,30 +922,114 @@
   padding: 0;
   list-style: none;
 }
-.rtfm-famille-tete > ul li a,
+.rtfm-famille-tete nav a,
 .rtfm-effet h2 {
   display: flex;
   align-items: center;
   gap: 0.55rem;
 }
-.rtfm-famille-tete > ul li a {
+.rtfm-famille-tete nav a {
   min-height: 44px;
   color: inherit;
   text-decoration: none;
 }
-/*ms comment : Effects: one line each, a hairline between them */
+/*ms comment : Effects: one manual at a time, under a hairline */
 .rtfm-effet {
+  padding-block: 1.8rem;
+  border-top: 1px solid rgb(241 250 238 / 18%);
+}
+.rtfm-effet[hidden] {
+  display: none;
+}
+/*ms comment : Effects: words and sounds beside the face */
+.rtfm-famille .rtfm-effet-haut {
   display: grid;
   gap: 1rem 2.4rem;
   align-items: start;
-  padding-block: 1.8rem;
-  border-top: 1px solid rgb(241 250 238 / 18%);
-  scroll-margin-top: calc(var(--entete-h) + var(--bst-h));
 }
 @media (min-width: 900px) {
-  .rtfm-effet {
-    grid-template-columns: 1.15fr 1fr;
+  .rtfm-famille .rtfm-effet-haut {
+    grid-template-columns: 1fr 1.15fr;
   }
+}
+/*ms comment : Effects: the titles of the parts of a manual */
+.rtfm-effet > h3,
+.rtfm-famille .rtfm-effet h3 {
+  margin: 1.4rem 0 0.6rem;
+  color: #ffc857;
+  font-size: 1.35rem;
+}
+.rtfm-effet ol {
+  margin: 0 0 0.8rem;
+  padding-left: 1.2rem;
+}
+/*ms comment : Effects: one foldable part of the screen */
+.rtfm-groupe {
+  border-top: 1px solid rgb(241 250 238 / 18%);
+}
+.rtfm-groupe summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.rtfm-groupe summary::before {
+  content: '+';
+  width: 1.4rem;
+  color: #ffc857;
+  font-size: 1.3rem;
+}
+.rtfm-groupe[open] summary::before {
+  content: '-';
+}
+.rtfm-groupe summary h4 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.05rem;
+}
+.rtfm-famille .rtfm-groupe summary span {
+  padding: 0;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+/*ms comment : Effects: the settings flow in columns, like a printed manual */
+.rtfm-groupe dl {
+  columns: 22rem;
+  column-gap: 2.4rem;
+  margin: 0 0 1rem;
+}
+.rtfm-groupe dl > div,
+.rtfm-recettes > div {
+  break-inside: avoid;
+  padding-bottom: 0.7rem;
+}
+.rtfm-effet dt {
+  color: #ffc857;
+  font-weight: 600;
+}
+.rtfm-effet dd {
+  margin: 0;
+}
+.rtfm-effet dd em {
+  display: block;
+  opacity: 0.75;
+}
+.rtfm-famille .rtfm-effet dd :is(ul, li) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-famille .rtfm-effet dd li {
+  padding-left: 0.8rem;
+  font-size: 0.92rem;
+}
+.rtfm-recettes {
+  columns: 22rem;
+  column-gap: 2.4rem;
+  margin: 0;
 }
 .rtfm-effet-face {
   width: 100%;
@@ -958,7 +1042,7 @@
 .rtfm-effet p {
   margin: 0;
 }
-.rtfm-effet-sons {
+.rtfm-famille .rtfm-effet-sons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -987,22 +1071,6 @@
   background: #ffc857;
   color: #211710;
 }
-.rtfm-effet dl {
-  margin: 0 0 0.8rem;
-}
-.rtfm-effet dl div {
-  display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  gap: 0.6rem;
-  padding-block: 0.15rem;
-}
-.rtfm-effet dt {
-  color: #ffc857;
-  font-weight: 600;
-}
-.rtfm-effet dd {
-  margin: 0;
-}
 .rtfm-effet-astuce {
   font-size: 0.92rem;
   opacity: 0.8;
@@ -1010,8 +1078,17 @@
 .rtfm-famille-retour {
   padding-block: 1rem 2rem;
 }
+/*ms comment : Effects: the effect on screen is underlined */
+.rtfm-famille .rtfm-famille-tete nav a[aria-current='page'] {
+  color: #ffc857;
+  box-shadow: inset 0 -3px 0 #ffc857;
+}
+.rtfm-famille-tete nav li,
+.rtfm-famille .rtfm-famille-tete nav li {
+  grid-column: auto;
+}
 /*ms comment : Effects: the emblems stay small, whatever the pages do with pictures */
-.rtfm-famille .rtfm-famille-tete > ul li img {
+.rtfm-famille .rtfm-famille-tete nav img {
   flex: none;
   width: 24px;
   height: 24px;
