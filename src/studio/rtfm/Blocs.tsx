@@ -68,7 +68,7 @@ function Onde() {
 }
 
 //ms comment : Triangle or square: play or stop
-function Signe({ joue }: { readonly joue: boolean }) {
+export function Signe({ joue }: { readonly joue: boolean }) {
   return (
     <svg className="rtfm-signe" viewBox="0 0 24 24" aria-hidden="true">
       <path d={joue ? 'M5 5h14v14H5z' : 'M6 3.5v17L21 12z'} />

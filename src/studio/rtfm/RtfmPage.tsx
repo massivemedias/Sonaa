@@ -17,6 +17,8 @@ import { captureDe, mesureDe } from '../plugins.ts';
 import { FilAriane, FinStudio } from '../StudioPagesSeo.tsx';
 import { Face, GrandSon, UnBloc } from './Blocs.tsx';
 import { chargerGuide, type GuideCharge } from './charger.ts';
+import { familleDe } from './familles.ts';
+import PageFamille from './PageFamille.tsx';
 import { Dessin } from './Dessins.tsx';
 import CATALOGUE from './donnees/catalogue.json';
 import { aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
@@ -385,6 +387,9 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
 
 //ms comment : The manual: its home, or the guide of a plugin
 export default function RtfmPage({ slug, chapitre }: { readonly slug?: string | undefined; readonly chapitre?: string | undefined }) {
+  //ms comment : The family of effects of this address, if any
+  const famille = slug ? familleDe(slug) : undefined;
+  if (famille) return <PageFamille famille={famille} effet={slug === famille.slug ? undefined : slug} />;
   if (slug && aSonGuide(slug)) return <PageDuGuide key={slug} slug={slug} chapitre={chapitre} />;
   return <Accueil demande={PLUGINS_RTFM.find((p) => p.slug === slug)} />;
 }
