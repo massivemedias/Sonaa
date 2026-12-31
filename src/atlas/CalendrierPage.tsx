@@ -526,6 +526,8 @@ function troisEnTete(liste: readonly Soiree[], vedettes: ReadonlySet<string>): S
 
 //ms comment : How many events of the first day come before the Sonaa Studio strip
 const AVANT_LA_BANDE = 8;
+//ms comment : Time in ms after which the strip shows at the foot of the page, when the events are still not there
+const ATTENTE_DE_LA_BANDE = 6000;
 
 //ms comment : The calendar page
 export function CalendrierPage() {
@@ -1292,8 +1294,17 @@ export function CalendrierPage() {
 
   //ms comment : True while the events of the page are on their way
   const listeEnRoute = avecPassees ? chargementPassees : chargement;
+  //ms comment : True once the events have taken so long that the page stops holding the Sonaa Studio strip back
+  const [attenteLongue, setAttenteLongue] = useState(false);
+  //ms comment : Measures how long the events take
+  useEffect(() => {
+    setAttenteLongue(false);
+    if (!listeEnRoute) return;
+    const minuterie = setTimeout(() => setAttenteLongue(true), ATTENTE_DE_LA_BANDE);
+    return () => clearTimeout(minuterie);
+  }, [listeEnRoute]);
   //ms comment : True when the Sonaa Studio strip stands inside the list, and not at the foot of the page
-  const bandeDansLaListe = ville != null && zoneRa != null && !panne && !enCarte && !enRecherche && parJour.length > 0;
+  const bandeDansLaListe = ville != null && zoneRa != null && !panne && !listeEnRoute && !enCarte && !enRecherche && parJour.length > 0;
 
   return (
     <>
@@ -1765,7 +1776,7 @@ export function CalendrierPage() {
           )}
         </div>
         {slugVille && <Encart emplacement="calendrier" contexte={{ ville: slugVille }} />}
-        {!bandeDansLaListe && !listeEnRoute && <BandeStudio sorte="calendrier" />}
+        {!bandeDansLaListe && (!listeEnRoute || attenteLongue) && <BandeStudio sorte="calendrier" />}
         {/* LE PIED DE PAGE EST DANS LA COLONNE, PAS DEHORS.
             Il vivait apres </main>, donc a la largeur de la fenetre : ses
             quatre colonnes commencaient au bord gauche de l'ecran pendant que
