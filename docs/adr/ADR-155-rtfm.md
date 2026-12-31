@@ -53,13 +53,27 @@ Mika, le 31 décembre 2026 à 12 h 33, devant le guide d'Arp : « plus fin », �
 PowerPoint », « moins interactif aussi ». Sur la carte, il choisit « Une page calme à lire, avec les images et les sons
 à écouter, sans jouet ». Un guide est donc un mode d'emploi imprimé, et les suivants feront pareil :
 
-- Plus d'affiche en haut, plus d'aplats du ruban, plus de grosses lettres dans la page : le nom du plugin, sept traits
-  fins, puis des lignes de deux colonnes (un nom, ce qu'il fait) séparées par un filet.
+- Plus d'affiche en haut, plus d'aplats du ruban, plus de grosses lettres dans la page : le nom du plugin, son logo,
+  puis des lignes de deux colonnes (un nom, ce qu'il fait) séparées par un filet.
 - Le petit Arp jouable, la face à cliquer, l'escalier du tutoriel et la recherche de réglages sont retirés. La face est
   une image numérotée avec sa légende ; les réglages s'ouvrent par groupe.
 - Il ne reste que les sons à cliquer. Un film est une image fixe tant qu'on ne demande pas « Voir et écouter », et
   s'arrête quand il sort de l'écran. Rien ne bouge seul.
-- Deux polices à elle, à 12 h 42, devant les grosses lettres rondes (« trouve quelque chose de plus interessant que
-  cette font ») : Monoton pour le nom du plugin, en lignes comme le ruban ; Sansita Swashed pour les titres, le slogan et
-  la note, fine et à boucles. Licence OFL, servies par nous (`public/fonts/`).
+- Une police à elle, à 12 h 42, devant les grosses lettres rondes (« trouve quelque chose de plus interessant que
+  cette font ») : Sansita Swashed pour le nom, les titres, le slogan et la note, fine et à boucles. Licence OFL, servie
+  par nous (`public/fonts/`). Des lettres en lignes pour le nom du plugin ont duré dix minutes : refusées.
 - L'accueil du RTFM ne change pas.
+
+## Suite : le vrai logo, et tout à l'écran sur ordinateur
+
+Mika, le 31 décembre 2026 à 12 h 54, devant un nom en lettres rayées et un escalier dessiné pour la page : « attention met
+toujours le vrai logo du synth », « je veux pas que ce soit trop scrollable pendant des heures », « je veux le max
+d'infos quand on est en desktop ». Pour tous les guides :
+
+- Le nom d'un plugin est toujours à côté de son dessin à lui, `public/studio/rtfm/<slug>/logo.svg`, copié forme pour
+  forme et couleur pour couleur d'`Emblem.cpp` dans l'app. Jamais un dessin inventé. Un test refuse un guide sans logo.
+- À partir de 1100 px : toute la largeur (1720 px, 2400 sur un très grand écran, barres et pied compris), le sommaire en
+  une ligne qui reste sous le menu, les chapitres deux par deux (trois au-delà de 1900 px), des lignes de 28 px. Le
+  guide d'Arp passe de 17 à 6 écrans. La visite, les presets et les réglages prennent toute la largeur.
+- Pas de grande fin « Sonaa Studio » sous un guide sur ordinateur : la barre mène déjà à la bêta.
+- Sous 1100 px, une colonne et des cibles de 44 px, comme avant.

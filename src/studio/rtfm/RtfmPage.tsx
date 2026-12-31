@@ -20,6 +20,7 @@ import { aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
 import { FAMILLES_RTFM, nomDuGuide, PLUGINS_RTFM, type PluginDuRtfm } from './registre.ts';
 import { arreter } from './son.ts';
 import './rtfm.css';
+import { dossierDuGuide } from './adresses.ts';
 
 //ms comment : What each plugin is and what it is for, by its name
 const FICHES = new Map(CATALOGUE.map((p) => [p.nom, p[langue]]));
@@ -70,7 +71,10 @@ function Vedette({ slug }: { readonly slug: SlugGuide }) {
         <img src={captureDe(slug)} {...mesureDe(slug)} alt="" />
       </a>
       <div>
-        <h2 id={`rtfm-v-${slug}`}>{nom}</h2>
+        <h2 id={`rtfm-v-${slug}`}>
+          <img src={`${dossierDuGuide(slug)}logo.svg`} width={48} height={48} alt="" />
+          {nom}
+        </h2>
         <p>{guide?.slogan}</p>
         <a className="stu-geste" href={adresse(slug)}>
           {t.rtfm.ouvrir(nom)}
@@ -186,17 +190,6 @@ function useChapitre(charge: GuideCharge | null): string {
   return ici;
 }
 
-//ms comment : The staircase of Arp, in seven thin lines
-function Escalier() {
-  return (
-    <svg className="rtfm-escalier" viewBox="0 0 420 200" aria-hidden="true">
-      {[0, 1, 2, 3, 4, 5, 6].map((k) => (
-        <path key={k} data-bande={k + 1} d={`M${6 + k * 9} 200V${146 + k * 9}h90v-46h90v-46h90v-46h160`} />
-      ))}
-    </svg>
-  );
-}
-
 //ms comment : The guide of a plugin
 function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly chapitre?: string | undefined }) {
   //ms comment : The guide, null while it loads
@@ -257,7 +250,7 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
         <div className="stu-seo-tete-cadre">
           <header className="rtfm-tete rtfm-ouverture">
             <Fil slug={slug} />
-            <Escalier />
+            <img className="rtfm-logo" src={`${dossierDuGuide(slug)}logo.svg`} width={96} height={96} alt="" />
             <h1>{nomDuGuide(slug)}</h1>
             {guide && (
               <>
