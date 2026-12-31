@@ -37,7 +37,12 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (31 déc 2026)
 
-- **Mission 3 SEO (lot 1) : ménage de l'index, sitemaps découpés, `lastmod` réel et IndexNow incrémental, sur `main`** (31 déc 2026, ADR-161) : `scripts/lib/sitemaps.ts` (+ tests) découpe `sitemap.xml` en index `<sitemapindex>` vers 8 sitemaps par sorte de page (`studio`, `styles`, `festivals`, `clubs`, `soirees`, `labels`, `machines`, `autres`), garde la vraie date `<lastmod>` par empreinte SHA-1 (`sitemap-empreintes.json`) et limite `indexnow.json` aux adresses vraiment nouvelles ou modifiées (`.github/workflows/deploy.yml` n'envoie rien si la liste est vide). `scripts/prerender.ts` garde vivantes les soirées manuelles passées (90 derniers jours, `noindex` + `canonical` vers la ville), les lieux/festivals `inactif: true` (`noindex` + `canonical` parent) et affiche « Édition terminée » sur les festivals passés (`FicheLieuPage.tsx` + `langue.ts`). `scripts/mesurer-pages-minces.ts` (`npm run audit:seo`) mesure le texte propre, les liens internes cassés et les labels minces. Arbitrage ouvert : feu vert de Mika attendu avant d'appliquer `noindex` au lot de labels gabarits/vides (voir ADR-161).
+- **Mission 3 SEO (lot 2) : 796 labels presque vides cachés aux moteurs, sur `main`** (31 déc 2026, ADR-161, « Oui,
+  cache-les » de Mika) : `noindex, follow` en français et en anglais, règle dans `scripts/lib/labels-minces.ts`. Une fiche
+  revient toute seule dès qu'elle a un vrai texte ou trois sorties. Phrase automatique « Tech House, House, Deep House »
+  retirée de 826 fiches. Suite : mission 5.
+
+- **Mission 3 SEO (lot 1) : ménage de l'index, sitemaps découpés, `lastmod` réel et IndexNow incrémental, sur `main`** (31 déc 2026, ADR-161) : `scripts/lib/sitemaps.ts` (+ tests) découpe `sitemap.xml` en index `<sitemapindex>` vers 8 sitemaps par sorte de page (`studio`, `styles`, `festivals`, `clubs`, `soirees`, `labels`, `machines`, `autres`), garde la vraie date `<lastmod>` par empreinte SHA-1 (`sitemap-empreintes.json`) et limite `indexnow.json` aux adresses vraiment nouvelles ou modifiées (`.github/workflows/deploy.yml` n'envoie rien si la liste est vide). `scripts/prerender.ts` garde vivantes les soirées manuelles passées (90 derniers jours, `noindex` + `canonical` vers la ville), les lieux/festivals `inactif: true` (`noindex` + `canonical` parent) et affiche « Édition terminée » sur les festivals passés (`FicheLieuPage.tsx` + `langue.ts`). `scripts/mesurer-pages-minces.ts` (`npm run audit:seo`) mesure le texte propre, les liens internes cassés et les labels minces. Le lot des labels vides : voir le lot 2 au-dessus.
 
 - **Le lien de la bêta part aussi après l'ouverture, sur `main`** (31 déc 2026, ADR-160, demande de Mika) : la fonction `studio-lien` envoie la lettre de sortie à qui s'inscrit une fois la bêta ouverte, une seule fois par adresse, 80 par jour (migration `20261231190000_lien_studio.sql`). Avant l'ouverture, rien ne part. Sur le calendrier, la bande de Sonaa Studio passe au milieu de la liste, après huit soirées au plus. Si l'agenda met plus de six secondes à répondre, elle se montre en bas de la page en attendant (sinon le contrôle « seo langue » ne la trouve pas).
 
@@ -669,6 +674,7 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : 796 labels presque vides cachés aux moteurs, phrase automatique retirée de 826 fiches (ADR-161, lot 2).
 - 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits avec une vraie track indie dance, réglée sur
   les mesures de six tracks du style, et le mastering montré à l'écran ; dix gestes au lieu de neuf, images neuves (ADR-158).
 - 31 déc 2026, Claude Code : le guide d'Arp refait en quinze affiches, comme les plugins sur `/studio/`, chacune son

@@ -44,6 +44,7 @@ import { FAMILIES, STRUCTURES, type Genre } from '../src/atlas/structures.ts';
 import { ORIGINE, PREFIXE_ANGLAIS, ancreSuperflue, cheminsDesStyles, slug } from '../src/lib/chemins.ts';
 import { ranger, vocabulaire } from '../src/lib/correspondance-styles.ts';
 import { MARCHAND_ACTIF } from '../src/config.ts';
+import { estLabelMince } from './lib/labels-minces.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, lieuMaisonMere, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../src/lib/labels.ts';
 import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
@@ -2066,6 +2067,8 @@ if (FICHES_LABELS.length > 0) {
   });
 }
 
+//ms comment : Number of label pages kept out of search engines
+let nLabelsMinces = 0;
 for (const f of FICHES_LABELS) {
   const morceaux = f.cles.flatMap((k) => morceauxParCle.get(k) ?? []);
   const lieuFr = lieuMaisonMere(f.ville, f.pays, f.quebec, 'fr');
@@ -2120,7 +2123,13 @@ for (const f of FICHES_LABELS) {
      ni presentation ni sortie connue : un nom et un morceau. Elles restent
      servies, mais un moteur qui en lirait sept cents jugerait le site sur
      elles. */
-  ecrire({ ...page, noindex: !resume && f.sorties.length === 0 });
+  /* Mika, le 31 decembre 2026 (« Oui, cache-les ») : pareil pour celles qui
+     n'ont qu'une phrase de gabarit. La regle est dans lib/labels-minces.ts ;
+     une fiche revient toute seule des qu'elle a un vrai texte ou des sorties. */
+  //ms comment : True when search engines must skip this label, in both languages
+  const mince = (!resume && f.sorties.length === 0) || estLabelMince(f, morceaux.length);
+  if (mince) nLabelsMinces++;
+  ecrire({ ...page, noindex: mince });
   if (aPageEn && f.resume.en) {
     const faitsEn = [lieuEn, f.annee ? `founded in ${f.annee}` : null, f.fondateurs.length > 0 ? `by ${f.fondateurs.join(', ')}` : null].filter(Boolean).join(', ');
     const filEn = [
@@ -2153,6 +2162,7 @@ for (const f of FICHES_LABELS) {
           : ''
       }<p><a href="${cheminEn('/labels/')}">All record labels</a> · <a href="/labels/${f.slug}/" hreflang="fr">En français</a></p>`,
       jsonld: [filAriane(filEn), orgLd],
+      noindex: mince,
     });
   }
   /* LA FICHE SEULE, A COTE DE SA PAGE. Avec plus de mille labels, le fichier
@@ -3126,6 +3136,6 @@ const nImagesOg = pages.filter((p) => /^\/(mixtapes|tracks|artistes)\//.test(p.c
 const nArtistes = pages.filter((p) => p.chemin.startsWith('/artistes/')).length;
 //ms comment : Number of brand pages
 const nMarques = pages.filter((p) => p.chemin.startsWith('/news/marques/')).length;
-console.log(`Pre-rendu : ${pages.length} pages (${nStyles} styles, ${nSoirees} soirees, ${nTracks} tracks, ${nArtistes} artistes, ${nLabels} labels, ${nMarques} marques et machines), sitemap de ${urls.length} adresses, ${nImagesOg} images de partage en JPEG.`);
+console.log(`Pre-rendu : ${pages.length} pages (${nStyles} styles, ${nSoirees} soirees, ${nTracks} tracks, ${nArtistes} artistes, ${nLabels} labels dont ${nLabelsMinces} caches aux moteurs, ${nMarques} marques et machines), sitemap de ${urls.length} adresses, ${nImagesOg} images de partage en JPEG.`);
 if (!SUPABASE_URL || !SUPABASE_KEY) console.log('  (sans base : pas de pages de soirees ni de sets)');
 if (!existsSync(join(DIST, 'styles', 'techno', 'dub-techno', 'index.html'))) throw new Error('la page temoin /styles/techno/dub-techno/ manque');
