@@ -1,0 +1,3021 @@
+{
+ "volets": {
+  "fr": [
+   "Les volets",
+   "Le trajet du son, un morceau à la fois : les canaux A, B et C, puis Main. Ensuite les enveloppes, la modulation, la façon de jouer et la mutation."
+  ],
+  "en": [
+   "The panels",
+   "The path of the sound, one piece at a time: channels A, B and C, then Main. After that the envelopes, the modulation, how it plays and the mutation."
+  ]
+ },
+ "pages": {
+  "fr": [
+   "Le bas de l'écran",
+   "Module montre tout ce que règle la case choisie en haut. À côté : les enveloppes, la modulation, la façon de jouer et la mutation."
+  ],
+  "en": [
+   "The bottom of the screen",
+   "Module shows everything the box chosen above can set. Next to it: the envelopes, the modulation, how it plays and the mutation."
+  ]
+ },
+ "avant": {
+  "fr": [
+   "Son d'avant, d'après",
+   "Passe d'un son à l'autre. Tes réglages non enregistrés sont remplacés : Cmd Z les rend."
+  ],
+  "en": [
+   "Previous, next sound",
+   "Goes from one sound to the next. Settings you didn't save are replaced: Cmd Z brings them back."
+  ]
+ },
+ "presets": {
+  "fr": [
+   "Les sons",
+   "Tous les sons de Limbo par familles, puis les tiens. En haut du menu, Random en fabrique un nouveau.",
+   "Pars du plus proche et change un seul canal : c'est déjà un autre son."
+  ],
+  "en": [
+   "The sounds",
+   "All of Limbo's sounds by family, then yours. At the top of the menu, Random makes a new one.",
+   "Start from the closest one and change a single channel: it's already another sound."
+  ]
+ },
+ "ecran-source": {
+  "fr": [
+   "La source",
+   "Ce que joue ce canal, tel que tu l'entends. Tire l'écran pour le changer, dépose un fichier audio pour en faire un son."
+  ],
+  "en": [
+   "The source",
+   "What this channel plays, just as you hear it. Drag the screen to change it, drop an audio file to turn it into a sound."
+  ],
+  "choix": [
+   {
+    "nom": "Wave",
+    "fr": "Tire de côté : la position dans la table.",
+    "en": "Drag sideways: the position in the table."
+   },
+   {
+    "nom": "Double",
+    "fr": "De gauche à droite la position. De haut en bas, d'une onde à l'autre.",
+    "en": "Left to right the position. Up and down, from one wave to the other."
+   },
+   {
+    "nom": "FM",
+    "fr": "De gauche à droite la position, de haut en bas Index.",
+    "en": "Left to right the position, up and down Index."
+   },
+   {
+    "nom": "Ring",
+    "fr": "De gauche à droite la position, de haut en bas Ring.",
+    "en": "Left to right the position, up and down Ring."
+   },
+   {
+    "nom": "Fractal",
+    "fr": "De gauche à droite Warp, de haut en bas Depth.",
+    "en": "Left to right Warp, up and down Depth."
+   },
+   {
+    "nom": "Sync Grains",
+    "fr": "De gauche à droite Spray, de haut en bas Formant.",
+    "en": "Left to right Spray, up and down Formant."
+   },
+   {
+    "nom": "Sample",
+    "fr": "Tire les deux bords : où on commence, où on arrête.",
+    "en": "Drag the two edges: where it starts, where it stops."
+   },
+   {
+    "nom": "Grains",
+    "fr": "Tire l'endroit où on lit, et de haut en bas Spray. Les traits sont les grains qui jouent.",
+    "en": "Drag the place being read, and up and down Spray. The lines are the grains playing."
+   },
+   {
+    "nom": "Noise",
+    "fr": "De gauche à droite Tone, de haut en bas Dust.",
+    "en": "Left to right Tone, up and down Dust."
+   },
+   {
+    "nom": "Input",
+    "fr": "De haut en bas Gain, de gauche à droite Width.",
+    "en": "Up and down Gain, left to right Width."
+   },
+   {
+    "nom": "Haze",
+    "fr": "De gauche à droite la position, de haut en bas Blur.",
+    "en": "Left to right the position, up and down Blur."
+   },
+   {
+    "nom": "Body",
+    "fr": "De gauche à droite Strike, de haut en bas Ring.",
+    "en": "Left to right Strike, up and down Ring."
+   }
+  ]
+ },
+ "ecran-module": {
+  "fr": [
+   "Le module",
+   "Ce qu'il fait au son. Tire le point : de gauche à droite la hauteur, de haut en bas la force. Double-clic : comme au départ."
+  ],
+  "en": [
+   "The module",
+   "What it does to the sound. Drag the dot: left to right for the pitch, up and down for the strength. Double-click: back to the start."
+  ]
+ },
+ "ecran-effet": {
+  "fr": [
+   "L'effet de sortie",
+   "Il reçoit les trois canaux mélangés. Tire les points pour le régler."
+  ],
+  "en": [
+   "The output effect",
+   "It receives the three channels mixed together. Drag the dots to set it."
+  ],
+  "choix": [
+   {
+    "nom": "Orbit",
+    "fr": "Vu d'en haut, ta tête au milieu. Tire un point pour écarter les voies, le centre pour tourner le groupe.",
+    "en": "Seen from above, your head in the middle. Drag a dot to spread the paths, the centre to turn the group."
+   }
+  ]
+ },
+ "horizon": {
+  "fr": [
+   "Le paysage",
+   "Le son que tu entends : graves à gauche, aigus à droite, le présent devant. Tire le point : de côté la première macro, de haut en bas la deuxième.",
+   "Enregistre ce geste avec Record : la nappe fait tout le chemin avec toi."
+  ],
+  "en": [
+   "The landscape",
+   "The sound you hear: lows on the left, highs on the right, the present in front. Drag the point: sideways for the first macro, up and down for the second.",
+   "Record this move with Record: the pad travels with you."
+  ]
+ },
+ "carte": {
+  "fr": [
+   "La carte des sons",
+   "Tous les sons de Limbo, chacun à sa place : sombre à gauche, clair à droite, calme en bas, agité en haut. Un clic charge celui que tu vises. Annuler rend le tien.",
+   "Garde un accord tenu et promène-toi de voisin en voisin."
+  ],
+  "en": [
+   "The sound map",
+   "Every Limbo sound, each in its place: dark on the left, bright on the right, calm at the bottom, restless at the top. A click loads the one you point at. Undo brings yours back.",
+   "Hold a chord and wander from neighbour to neighbour."
+  ]
+ },
+ "carte-familles": {
+  "fr": [
+   "Les familles",
+   "Un clic n'allume que cette famille et montre ses noms. Toutes les rend toutes."
+  ],
+  "en": [
+   "The families",
+   "A click lights up only this family and shows its names. All brings every family back."
+  ]
+ },
+ "sources": {
+  "fr": [
+   "La bande des mouvements",
+   "Tout ce qui peut bouger un réglage. Tire une case jusqu'au réglage : ils sont reliés. Une case allumée sert déjà."
+  ],
+  "en": [
+   "The movement strip",
+   "Everything that can move a control. Drag a tile onto a control: they are linked. A lit tile is already in use."
+  ]
+ },
+ "source-lfo": {
+  "fr": [
+   "LFO",
+   "Une onde qui va et vient. Tire la case sur un réglage pour le faire bouger, un clic ouvre ses réglages."
+  ],
+  "en": [
+   "LFO",
+   "A wave that comes and goes. Drag the tile onto a control to move it, click to open its settings."
+  ]
+ },
+ "source-enveloppe": {
+  "fr": [
+   "Une enveloppe",
+   "Le chemin de ce réglage pendant la note. Le point dit où elle en est, un clic l'ouvre."
+  ],
+  "en": [
+   "An envelope",
+   "The path of this control during the note. The point shows where it is, a click opens it."
+  ]
+ },
+ "source-velocity": {
+  "fr": [
+   "Velocity",
+   "La force de la frappe. Tire la case sur un réglage : jouer fort le bouge."
+  ],
+  "en": [
+   "Velocity",
+   "How hard you play. Drag the tile onto a control: playing hard moves it."
+  ]
+ },
+ "source-key": {
+  "fr": [
+   "Key",
+   "La hauteur de la note. Tire la case sur un réglage : les aigus et les graves ne sonnent plus pareil."
+  ],
+  "en": [
+   "Key",
+   "The pitch of the note. Drag the tile onto a control: high and low notes no longer sound the same."
+  ]
+ },
+ "source-mod-wheel": {
+  "fr": [
+   "Mod Wheel",
+   "La molette de modulation du clavier. Tire la case sur un réglage pour le tenir sous ta main gauche."
+  ],
+  "en": [
+   "Mod Wheel",
+   "The keyboard's mod wheel. Drag the tile onto a control to keep it under your left hand."
+  ]
+ },
+ "source-pressure": {
+  "fr": [
+   "Pressure",
+   "Le poids du doigt sur la touche. Tire la case sur un réglage : appuyer le bouge."
+  ],
+  "en": [
+   "Pressure",
+   "The weight of your finger on the key. Drag the tile onto a control: pressing moves it."
+  ]
+ },
+ "source-random": {
+  "fr": [
+   "Random",
+   "Une valeur au hasard à chaque note. Tire la case sur un réglage : aucune note n'est tout à fait la même."
+  ],
+  "en": [
+   "Random",
+   "A random value for each note. Drag the tile onto a control: no two notes are quite the same."
+  ]
+ },
+ "source-pitch-bend": {
+  "fr": [
+   "Pitch Bend",
+   "La molette de hauteur. Tire la case sur un réglage pour la faire servir à autre chose aussi."
+  ],
+  "en": [
+   "Pitch Bend",
+   "The pitch wheel. Drag the tile onto a control to make it do something else too."
+  ]
+ },
+ "source-slide": {
+  "fr": [
+   "Slide",
+   "Le doigt qui avance sur la touche d'un clavier MPE ou sur le trackpad. Tire la case sur un réglage."
+  ],
+  "en": [
+   "Slide",
+   "The finger moving along the key of an MPE keyboard or on the trackpad. Drag the tile onto a control."
+  ]
+ },
+ "source-follower": {
+  "fr": [
+   "Follower",
+   "La force d'une autre piste, choisie dans Jeu. Tire la case sur un réglage : la nappe respire avec ton rythme."
+  ],
+  "en": [
+   "Follower",
+   "The level of another track, chosen in Play. Drag the tile onto a control: the pad breathes with your beat."
+  ]
+ },
+ "parties": {
+  "fr": [
+   "Les étapes",
+   "Le trajet du son dans cette case. Un clic montre les réglages de cette étape."
+  ],
+  "en": [
+   "The stages",
+   "The sound's path through this tile. A click shows the settings of that stage."
+  ]
+ },
+ "retour": {
+  "fr": [
+   "Fermer",
+   "Referme ce détail et rend le paysage et les macros."
+  ],
+  "en": [
+   "Close",
+   "Closes this detail and brings back the landscape and macros."
+  ]
+ },
+ "voies": {
+  "fr": [
+   "Les six voies",
+   "Montre le temps, le retour, le volume et la place de chaque voie de l'effet."
+  ],
+  "en": [
+   "The six taps",
+   "Shows the time, feedback, level and position of each tap of the effect."
+  ]
+ },
+ "ecran-finition": {
+  "fr": [
+   "La finition",
+   "Le dernier passage, après la réverbe : ce qui rend le son épais, chaud et large. L'onde s'arrondit avec Warmth. Tire de côté Width, de haut en bas Warmth."
+  ],
+  "en": [
+   "The finish",
+   "The last stage, after the reverb: what makes the sound thick, warm and wide. The wave rounds off with Warmth. Drag sideways for Width, up and down for Warmth."
+  ]
+ },
+ "machine-avant": {
+  "fr": [
+   "La machine d'avant",
+   "Remplace cette machine par celle d'avant dans la liste. Tes réglages restent.",
+   "Garde une note tenue et passe-les toutes : le plus court chemin vers un son qu'on ne cherchait pas."
+  ],
+  "en": [
+   "The previous machine",
+   "Swaps this machine for the previous one in the list. Your settings stay.",
+   "Hold a note and go through them all: the shortest way to a sound you were not looking for."
+  ]
+ },
+ "machine-apres": {
+  "fr": [
+   "La machine d'après",
+   "Remplace cette machine par la suivante dans la liste. Tes réglages restent.",
+   "Garde une note tenue et passe-les toutes : le plus court chemin vers un son qu'on ne cherchait pas."
+  ],
+  "en": [
+   "The next machine",
+   "Swaps this machine for the next one in the list. Your settings stay.",
+   "Hold a note and go through them all: the shortest way to a sound you were not looking for."
+  ]
+ },
+ "ecran-reverbe": {
+  "fr": [
+   "La réverbe",
+   "Le lieu où tout se perd. De gauche à droite sa durée, de haut en bas sa dose."
+  ],
+  "en": [
+   "The reverb",
+   "The place where everything gets lost. Left to right for its length, up and down for its amount."
+  ]
+ },
+ "ecran-lfo": {
+  "fr": [
+   "LFO",
+   "L'onde qui va et vient. De gauche à droite la vitesse, de haut en bas la force."
+  ],
+  "en": [
+   "LFO",
+   "The wave that comes and goes. Left to right for the speed, up and down for the strength."
+  ]
+ },
+ "vel": {
+  "fr": [
+   "Velocity",
+   "Combien la force de la frappe change le volume."
+  ],
+  "en": [
+   "Velocity",
+   "How much the strength of the hit changes the volume."
+  ]
+ },
+ "volume": {
+  "fr": [
+   "Volume",
+   "Le niveau à la sortie. Rien ne dépasse 0 dB, même quand tout s'emballe."
+  ],
+  "en": [
+   "Volume",
+   "The output level. Nothing goes over 0 dB, even when everything runs wild."
+  ]
+ },
+ "hold": {
+  "fr": [
+   "Hold",
+   "Les notes que tu joues continuent quand tu lâches les touches. La suivante les remplace. Un clip n'est pas concerné.",
+   "Tiens un accord et tourne les réglages à deux mains : c'est comme ça qu'on trouve une nappe."
+  ],
+  "en": [
+   "Hold",
+   "The notes you play go on when you release the keys. The next one replaces them. A clip isn't affected.",
+   "Hold a chord and turn the settings with both hands: that's how you find a pad."
+  ]
+ },
+ "enveloppe": {
+  "fr": [
+   "L'enveloppe",
+   "Un dessin de 64 points au plus. Un clic dans le vide en pose un, la molette zoome, clic droit pour le reste. Ici, une attaque peut durer une minute.",
+   "Fais-la plus longue que ton accord : la nappe ne se répète jamais au même endroit."
+  ],
+  "en": [
+   "The envelope",
+   "A drawing of up to 64 points. A click in the empty space adds one, the wheel zooms, right-click for the rest. Here, an attack can last a minute.",
+   "Make it longer than your chord: the pad never repeats in the same place."
+  ]
+ },
+ "env-point": {
+  "fr": [
+   "Un point",
+   "Tire-le : de côté le temps, de haut en bas la hauteur. Double-clic l'enlève. Clic droit : ce qu'il peut faire de plus."
+  ],
+  "en": [
+   "A point",
+   "Drag it: sideways for time, up and down for height. Double-click removes it. Right-click: what else it can do."
+  ]
+ },
+ "env-courbe": {
+  "fr": [
+   "La courbe",
+   "Le chemin entre deux points. Tire-le vers le haut ou le bas : il part vite ou il part lentement."
+  ],
+  "en": [
+   "The curve",
+   "The way between two points. Drag it up or down: it starts fast or it starts slowly."
+  ]
+ },
+ "env-boucle": {
+  "fr": [
+   "La boucle",
+   "Tant que tu tiens la note, l'enveloppe tourne entre ces deux crochets. Tire-les d'un point à l'autre.",
+   "Une boucle longue et de travers, six ou sept secondes, fait un drone qui vit tout seul."
+  ],
+  "en": [
+   "The loop",
+   "As long as you hold the note, the envelope goes round between these two brackets. Drag them from one point to another.",
+   "A long, crooked loop, six or seven seconds, makes a drone that lives on its own."
+  ]
+ },
+ "env-repere": {
+  "fr": [
+   "Le repère",
+   "L'enveloppe attend ici tant que tu tiens la note. Ce qui suit se joue quand tu lâches."
+  ],
+  "en": [
+   "The marker",
+   "The envelope waits here as long as you hold the note. What follows plays when you let go."
+  ]
+ },
+ "env-mode": {
+  "fr": [
+   "Le mode",
+   "Ce que fait l'enveloppe pendant que la note tient."
+  ],
+  "en": [
+   "The mode",
+   "What the envelope does while the note is held."
+  ],
+  "choix": [
+   {
+    "nom": "Libre",
+    "fr": "va d'un trait jusqu'au bout, même si tu lâches.",
+    "en": "goes straight to the end, even if you let go."
+   },
+   {
+    "nom": "Tenue",
+    "fr": "attend au repère, finit quand tu lâches.",
+    "en": "waits at the marker, finishes when you let go."
+   },
+   {
+    "nom": "Boucle",
+    "fr": "tourne entre les deux crochets.",
+    "en": "goes round between the two brackets."
+   },
+   {
+    "nom": "Relance",
+    "fr": "repart du début tous les tant de temps.",
+    "en": "starts over every so many beats."
+   },
+   {
+    "nom": "Contrôle",
+    "fr": "c'est ta main qui la parcourt : une molette, une macro.",
+    "en": "your hand moves through it: a wheel, a macro."
+   },
+   {
+    "nom": "Lien",
+    "fr": "copie une autre enveloppe, plus vite ou plus fort.",
+    "en": "copies another envelope, faster or stronger."
+   }
+  ]
+ },
+ "env-sync": {
+  "fr": [
+   "Sync",
+   "Les points se posent sur les temps de la Session au lieu des secondes. Les durées déjà dessinées sont gardées."
+  ],
+  "en": [
+   "Sync",
+   "The points land on the beats of the Session instead of seconds. The lengths already drawn are kept."
+  ]
+ },
+ "env-transformer": {
+  "fr": [
+   "Transformer",
+   "Refait le dessin d'un seul geste : l'étirer, le retourner, le hacher en pas, en faire des coups réguliers.",
+   "Une nappe hachée en seize pas devient une séquence, sans toucher au son."
+  ],
+  "en": [
+   "Transform",
+   "Redraws it in one move: stretch it, flip it, chop it into steps, turn it into regular hits.",
+   "A pad chopped into sixteen steps becomes a sequence, without touching the sound."
+  ]
+ },
+ "env-temps": {
+  "fr": [
+   "Time",
+   "Le temps depuis le point d'avant."
+  ],
+  "en": [
+   "Time",
+   "The time since the point before."
+  ]
+ },
+ "env-niveau": {
+  "fr": [
+   "Level",
+   "La hauteur de ce point."
+  ],
+  "en": [
+   "Level",
+   "The height of this point."
+  ]
+ },
+ "env-tremble": {
+  "fr": [
+   "Tremolo",
+   "Ce point tremble : le tremblement grandit ou s'éteint jusqu'au suivant.",
+   "Un seul point qui tremble au milieu d'une longue note : elle se met à respirer."
+  ],
+  "en": [
+   "Tremolo",
+   "This point trembles: the tremble grows or dies away until the next one.",
+   "A single trembling point in the middle of a long note: it starts to breathe."
+  ]
+ },
+ "env-vitesse": {
+  "fr": [
+   "Rate",
+   "La vitesse de ce tremblement. Elle glisse vers celle du point suivant."
+  ],
+  "en": [
+   "Rate",
+   "The speed of this tremble. It glides towards the next point's speed."
+  ]
+ },
+ "env-forme": {
+  "fr": [
+   "Forme du tremblement",
+   "L'onde qui fait trembler les points de cette enveloppe."
+  ],
+  "en": [
+   "Shape of the tremble",
+   "The wave that makes this envelope's points tremble."
+  ]
+ },
+ "env-main-niveau": {
+  "fr": [
+   "Ce qui lève le point",
+   "Une molette, une macro, la pression ou la vélocité monte ou descend ce seul point.",
+   "La vélocité sur le deuxième point : jouer fort change l'attaque, pas la suite."
+  ],
+  "en": [
+   "What lifts the point",
+   "A wheel, a macro, pressure or velocity raises or lowers this one point.",
+   "Velocity on the second point: playing hard changes the attack, not the rest."
+  ]
+ },
+ "env-main-temps": {
+  "fr": [
+   "Ce qui étire le temps",
+   "Une molette, une macro, la pression ou la vélocité allonge ou raccourcit le chemin jusqu'à ce point."
+  ],
+  "en": [
+   "What stretches time",
+   "A wheel, a macro, pressure or velocity lengthens or shortens the way to this point."
+  ]
+ },
+ "env-main": {
+  "fr": [
+   "Main",
+   "Ce qui parcourt l'enveloppe à la place du temps."
+  ],
+  "en": [
+   "Main",
+   "What moves through the envelope in place of time."
+  ]
+ },
+ "env-relance": {
+  "fr": [
+   "Tous les",
+   "Au bout de combien de temps l'enveloppe repart, comptés sur le tempo.",
+   "Trois temps contre une mesure de quatre : le motif se décale sans arrêt."
+  ],
+  "en": [
+   "Every",
+   "How long before the envelope starts over, counted on the tempo.",
+   "Three beats against a bar of four: the pattern keeps shifting."
+  ]
+ },
+ "env-lien": {
+  "fr": [
+   "L'autre enveloppe",
+   "Celle qu'on copie. La changer change aussi celle-ci."
+  ],
+  "en": [
+   "The other envelope",
+   "The one being copied. Changing it changes this one too."
+  ]
+ },
+ "env-lien-vitesse": {
+  "fr": [
+   "Speed",
+   "Plus vite ou plus lentement que l'autre."
+  ],
+  "en": [
+   "Speed",
+   "Faster or slower than the other one."
+  ]
+ },
+ "env-lien-taille": {
+  "fr": [
+   "Size",
+   "Plus grande ou plus petite que l'autre."
+  ],
+  "en": [
+   "Size",
+   "Bigger or smaller than the other one."
+  ]
+ },
+ "env-ajouter": {
+  "fr": [
+   "Une enveloppe de plus",
+   "Choisis ce qu'elle bouge, puis dessine-la. Trois font les volumes de A, B et C, seize autres vont où tu veux."
+  ],
+  "en": [
+   "One more envelope",
+   "Choose what it moves, then draw it. Three shape the volumes of A, B and C, sixteen more go wherever you like."
+  ]
+ },
+ "env-dose": {
+  "fr": [
+   "Sa force",
+   "Jusqu'où cette enveloppe pousse son réglage. En négatif, elle le descend. Tire de haut en bas."
+  ],
+  "en": [
+   "Its strength",
+   "How far this envelope pushes its setting. Negative, it pulls it down. Drag up and down."
+  ]
+ },
+ "liste": {
+  "fr": [
+   "Les enveloppes",
+   "Celles qui servent, et ce que chacune bouge. Un clic la dessine en jaune, les autres restent derrière."
+  ],
+  "en": [
+   "The envelopes",
+   "The ones in use, and what each one moves. A click draws it in yellow, the others stay behind."
+  ]
+ },
+ "liaisons": {
+  "fr": [
+   "Les liaisons",
+   "Qui bouge quoi : à gauche ce qui bouge, au milieu le réglage, à droite combien. Seize au plus."
+  ],
+  "en": [
+   "The links",
+   "Who moves what: on the left what moves, in the middle the setting, on the right how much. Sixteen at most."
+  ]
+ },
+ "liaison-source": {
+  "fr": [
+   "Ce qui bouge",
+   "Un LFO, une macro, la vélocité, la molette, le hasard... Un clic ouvre la liste."
+  ],
+  "en": [
+   "What moves",
+   "An LFO, a macro, velocity, the wheel, chance... A click opens the list."
+  ]
+ },
+ "liaison-cible": {
+  "fr": [
+   "Le réglage bougé",
+   "Celui que cette liaison fait bouger. La liste ne montre que ceux qui servent en ce moment."
+  ],
+  "en": [
+   "The setting that moves",
+   "The one this link moves. The list only shows the ones in use right now."
+  ]
+ },
+ "liaison-force": {
+  "fr": [
+   "Combien",
+   "Tire de haut en bas : la force de cette liaison, dans un sens ou dans l'autre. La croix l'enlève."
+  ],
+  "en": [
+   "How much",
+   "Drag up and down: the strength of this link, one way or the other. The cross removes it."
+  ]
+ },
+ "dessin": {
+  "fr": [
+   "Dessine l'onde",
+   "Trace avec la souris : ce que tu vois est un tour d'onde, et c'est ce que tu entends. Maj : une ligne droite depuis le dernier point.",
+   "Une forme molle fait un son rond, des angles le rendent brillant."
+  ],
+  "en": [
+   "Draw the wave",
+   "Trace with the mouse: what you see is one cycle of the wave, and it is what you hear. Shift: a straight line from the last point.",
+   "A soft shape makes a round sound, corners make it bright."
+  ]
+ },
+ "harmoniques": {
+  "fr": [
+   "Les harmoniques",
+   "Les soixante-quatre sons purs dont l'onde est faite, du grave à l'aigu. Tire une barre pour en mettre plus ou moins, passe sur plusieurs d'un seul geste.",
+   "Seulement la première, la troisième et la cinquième : un orgue creux."
+  ],
+  "en": [
+   "The harmonics",
+   "The sixty-four pure tones the wave is made of, from low to high. Drag a bar for more or less of it, sweep across several in one move.",
+   "Only the first, the third and the fifth: a hollow organ."
+  ]
+ },
+ "dessiner": {
+  "fr": [
+   "Dessiner",
+   "Ouvre l'onde pour la tracer à la main, ou régler ses harmoniques une par une. Allumé : elle est déjà de toi."
+  ],
+  "en": [
+   "Draw",
+   "Opens the wave so you can trace it by hand, or set its harmonics one by one. On: it is already yours."
+  ]
+ },
+ "dessin-bout": {
+  "fr": [
+   "Début et Fin",
+   "Deux ondes à dessiner. Position passe de l'une à l'autre.",
+   "Un début très simple, une fin très riche, et une enveloppe lente sur Position."
+  ],
+  "en": [
+   "Start and End",
+   "Two waves to draw. Position moves from one to the other.",
+   "A very simple start, a very rich end, and a slow envelope on Position."
+  ],
+  "choix": [
+   {
+    "nom": "Début",
+    "fr": "l'onde quand Position est à zéro.",
+    "en": "the wave when Position is at zero."
+   },
+   {
+    "nom": "Fin",
+    "fr": "l'onde quand Position est au bout.",
+    "en": "the wave when Position is at the end."
+   }
+  ]
+ },
+ "dessin-onde": {
+  "fr": [
+   "Onde 1, Onde 2",
+   "Laquelle des deux ondes de cette source tu dessines."
+  ],
+  "en": [
+   "Wave 1, Wave 2",
+   "Which of this source's two waves you are drawing."
+  ]
+ },
+ "dessin-transformer": {
+  "fr": [
+   "Transformer",
+   "Refait l'onde d'un seul geste : l'adoucir, la replier, la couper en marches, en tirer une au hasard."
+  ],
+  "en": [
+   "Transform",
+   "Reshapes the wave in one move: soften it, fold it, cut it into steps, draw one at random."
+  ]
+ },
+ "dessin-table": {
+  "fr": [
+   "Revenir à la table",
+   "Enlève ton dessin et reprend l'onde de la liste. Annuler le ramène."
+  ],
+  "en": [
+   "Back to the table",
+   "Removes your drawing and takes the wave from the list again. Undo brings it back."
+  ]
+ },
+ "dessin-fermer": {
+  "fr": [
+   "Fermer",
+   "Range le dessin. L'onde reste comme tu l'as faite."
+  ],
+  "en": [
+   "Close",
+   "Puts the drawing away. The wave stays as you made it."
+  ]
+ },
+ "muter": {
+  "fr": [
+   "Muter",
+   "Fait huit nouveaux sons à partir de celui que tu entends. Rien ne change avant que tu en choisisses un.",
+   "Choisis le plus beau, puis Muter encore : le son avance de proche en proche."
+  ],
+  "en": [
+   "Mutate",
+   "Makes eight new sounds from the one you hear. Nothing changes until you choose one.",
+   "Choose the best one, then Mutate again: the sound moves forward step by step."
+  ]
+ },
+ "mutation-force": {
+  "fr": [
+   "Force",
+   "Jusqu'où les nouveaux sons s'éloignent. À gauche des cousins, à droite presque un autre son."
+  ],
+  "en": [
+   "Strength",
+   "How far the new sounds wander. To the left, cousins; to the right, almost another sound."
+  ]
+ },
+ "mutation-vers": {
+  "fr": [
+   "Vers",
+   "Tire les nouveaux sons vers une famille de presets. Partout : ils vont où ils veulent."
+  ],
+  "en": [
+   "To",
+   "Pulls the new sounds towards a family of presets. Anywhere: they go where they like."
+  ]
+ },
+ "mutation-part-*": {
+  "fr": [
+   "Ce qui change",
+   "Allumé : cette partie du son a le droit de changer. Éteint : elle reste comme elle est.",
+   "Éteins Sources pour garder la matière et ne chercher que le mouvement."
+  ],
+  "en": [
+   "What changes",
+   "On: this part of the sound may change. Off: it stays as it is.",
+   "Turn Sources off to keep the material and only search for the movement."
+  ]
+ },
+ "portee-depart": {
+  "fr": [
+   "Le son de départ",
+   "Celui d'où viennent les huit autres. Un clic le reprend."
+  ],
+  "en": [
+   "The starting sound",
+   "The one the other eight come from. One click takes it back."
+  ]
+ },
+ "portee": {
+  "fr": [
+   "Un nouveau son",
+   "Le dessin montre sa force pendant une note, plus clair quand le son est plus brillant. Un clic le met à la place du tien, joue une note pour l'entendre. Annuler revient en arrière."
+  ],
+  "en": [
+   "A new sound",
+   "The drawing shows its strength during one note, lighter when the sound is brighter. One click puts it in place of yours, play a note to hear it. Undo goes back."
+  ]
+ },
+ "zones-touches": {
+  "fr": [
+   "Les touches",
+   "Les notes où ce canal répond. Tire un bout, ou la zone entière par son milieu. Double-clic : tout le clavier.",
+   "Un drone dans le grave sur A, une nappe claire au-dessus sur B : deux sons sous deux mains."
+  ],
+  "en": [
+   "The keys",
+   "The notes this channel answers. Drag one end, or the whole zone by its middle. Double-click: the whole keyboard.",
+   "A low drone on A, a clear pad above on B: two sounds under two hands."
+  ]
+ },
+ "zones-forces": {
+  "fr": [
+   "Les forces",
+   "Les vélocités où ce canal répond. Tire un bout, ou la zone entière par son milieu. Double-clic : toutes.",
+   "Un canal qui n'arrive que quand tu frappes fort."
+  ],
+  "en": [
+   "The velocities",
+   "The velocities this channel answers. Drag one end, or the whole zone by its middle. Double-click: all of them.",
+   "A channel that only comes in when you hit hard."
+  ]
+ },
+ "ecoute-piste": {
+  "fr": [
+   "La piste écoutée",
+   "Limbo entend une autre piste. La source Input en fait sa matière, et sa force peut bouger tout ce que tu vises avec Map.",
+   "Ta voix dans un canal, puis des grains et la réverbe : une nappe qui chante."
+  ],
+  "en": [
+   "The track it hears",
+   "Limbo hears another track. The Input source makes it its material, and its strength can move anything you aim at with Map.",
+   "Your voice in a channel, then grains and the reverb: a pad that sings."
+  ]
+ },
+ "ecoute": {
+  "fr": [
+   "Ce qu'il entend",
+   "La ligne jaune suit la force de l'autre piste. C'est elle qui bouge les réglages."
+  ],
+  "en": [
+   "What it hears",
+   "The yellow line follows the strength of the other track. That line is what moves the controls."
+  ]
+ },
+ "f.gain": {
+  "fr": [
+   "Gain",
+   "Monte ou baisse ce que le suiveur entend. La ligne doit bien remplir l'écran."
+  ],
+  "en": [
+   "Gain",
+   "Raises or lowers what the follower hears. The line should fill the screen well."
+  ]
+ },
+ "f.rise": {
+  "fr": [
+   "Rise",
+   "Le temps que met la ligne à monter quand le son arrive."
+  ],
+  "en": [
+   "Rise",
+   "How long the line takes to rise when the sound comes in."
+  ]
+ },
+ "f.fall": {
+  "fr": [
+   "Fall",
+   "Le temps que met la ligne à redescendre après.",
+   "Une seconde ou deux : la nappe respire derrière la grosse caisse sans trembler."
+  ],
+  "en": [
+   "Fall",
+   "How long the line takes to come back down afterwards.",
+   "A second or two: the pad breathes behind the kick without shaking."
+  ]
+ },
+ "tuning": {
+  "fr": [
+   "Accordage",
+   "Où tombent les notes. Equal est celui du piano. Les autres viennent d'ailleurs, ou d'avant. Tu peux aussi importer une gamme en .scl.",
+   "Just : les accords tenus ne battent plus, ils se posent."
+  ],
+  "en": [
+   "Tuning",
+   "Where the notes fall. Equal is the one of the piano. The others come from elsewhere, or from before. You can also import a scale as .scl.",
+   "Just: held chords stop beating, they settle."
+  ]
+ },
+ "tonic": {
+  "fr": [
+   "Tonic",
+   "La note d'où part l'accordage : celle de ton morceau."
+  ],
+  "en": [
+   "Tonic",
+   "The note the tuning starts from: the one of your track."
+  ]
+ },
+ "viser": {
+  "fr": [
+   "Vise un réglage",
+   "Clique celui que tu veux faire bouger, et garde le clic pour doser. Maj : plusieurs de suite. Échap : laisser tomber."
+  ],
+  "en": [
+   "Aim at a setting",
+   "Click the one you want to move, and keep holding to set how much. Shift: several in a row. Esc: give up."
+  ]
+ },
+ "viser-source": {
+  "fr": [
+   "Lui donner un réglage",
+   "Un clic ici, puis un clic sur le réglage à bouger. L'écriture est jaune quand ça sert déjà."
+  ],
+  "en": [
+   "Give it a setting",
+   "A click here, then a click on the setting to move. The text is yellow when it's already in use."
+  ]
+ },
+ "source haze blur": {
+  "fr": [
+   "Blur",
+   "Chaque harmonique devient un petit nuage. À gauche une onde nette, à droite trente violons pour une seule note.",
+   "Lent sous une enveloppe : la note se dissout sans jamais baisser."
+  ],
+  "en": [
+   "Blur",
+   "Each harmonic becomes a small cloud. On the left a clean wave, on the right thirty violins for a single note.",
+   "Slow under an envelope: the note dissolves without ever dropping."
+  ]
+ },
+ "source haze shine": {
+  "fr": [
+   "Shine",
+   "Éclaire ou assombrit la brume, sans filtre."
+  ],
+  "en": [
+   "Shine",
+   "Brightens or darkens the haze, without a filter."
+  ]
+ },
+ "source body ring": {
+  "fr": [
+   "Ring",
+   "Combien de temps ce corps résonne : de quelques centièmes à une minute."
+  ],
+  "en": [
+   "Ring",
+   "How long this body rings: from a few hundredths of a second to a minute."
+  ]
+ },
+ "source body strike": {
+  "fr": [
+   "Strike",
+   "Où on le frappe. Au bord, un son fin ; au milieu, un son plein et creux."
+  ],
+  "en": [
+   "Strike",
+   "Where you hit it. At the edge, thin; in the middle, full and hollow."
+  ]
+ },
+ "source body mallet": {
+  "fr": [
+   "Mallet",
+   "La tête du maillet : feutre à gauche, métal à droite."
+  ],
+  "en": [
+   "Mallet",
+   "The mallet head: felt on the left, metal on the right."
+  ]
+ },
+ "source body bow": {
+  "fr": [
+   "Bow",
+   "Un archet le frotte au lieu de le laisser s'éteindre. À fond, il chante tant que tu tiens la note.",
+   "Un verre, Bow à fond et une attaque lente : l'orgue de verre."
+  ],
+  "en": [
+   "Bow",
+   "A bow rubs it instead of letting it die away. All the way up, it sings as long as you hold the note.",
+   "Glass, Bow all the way up and a slow attack: a glass organ."
+  ]
+ },
+ "source body beating": {
+  "fr": [
+   "Beating",
+   "Chaque partiel se dédouble d'un rien : il bat lentement, comme une vraie cloche."
+  ],
+  "en": [
+   "Beating",
+   "Each partial splits by a hair: it beats slowly, like a real bell."
+  ]
+ },
+ "source body loose": {
+  "fr": [
+   "Loose",
+   "Chaque note tombe sur un corps un peu différent : jamais deux coups pareils."
+  ],
+  "en": [
+   "Loose",
+   "Each note lands on a slightly different body: never two identical hits."
+  ]
+ },
+ "source fm index": {
+  "fr": [
+   "Index",
+   "Combien la deuxième onde tord la première. Un peu : plus de brillance. Beaucoup : du métal, des cloches.",
+   "Fais-le bouger très lentement par une enveloppe : l'accord se déplie tout seul."
+  ],
+  "en": [
+   "Index",
+   "How much the second wave twists the first. A little: more shine. A lot: metal, bells.",
+   "Move it very slowly with an envelope: the chord unfolds on its own."
+  ]
+ },
+ "source double morph": {
+  "fr": [
+   "Morph",
+   "Passe d'une onde à l'autre."
+  ],
+  "en": [
+   "Morph",
+   "Goes from one wave to the other."
+  ]
+ },
+ "source ring ring": {
+  "fr": [
+   "Ring",
+   "De la première onde seule à sa multiplication par la deuxième. Le son devient creux, métallique, un peu faux."
+  ],
+  "en": [
+   "Ring",
+   "From the first wave alone to its product with the second. The sound turns hollow, metallic, slightly off."
+  ]
+ },
+ "source fractal depth": {
+  "fr": [
+   "Depth",
+   "Combien l'onde se recopie en petit à l'intérieur d'elle-même.",
+   "À mi-course, avec Warp modulé : une matière qui grouille sans jamais bouger de note."
+  ],
+  "en": [
+   "Depth",
+   "How much the wave copies itself, smaller, inside itself.",
+   "Halfway, with Warp modulated: a matter that swarms without ever changing note."
+  ]
+ },
+ "source fractal steps": {
+  "fr": [
+   "Steps",
+   "Combien de petites copies tiennent dans un tour."
+  ],
+  "en": [
+   "Steps",
+   "How many small copies fit in one turn."
+  ]
+ },
+ "source fractal warp": {
+  "fr": [
+   "Warp",
+   "Tord les copies : elles se resserrent d'un côté."
+  ],
+  "en": [
+   "Warp",
+   "Twists the copies: they squeeze together on one side."
+  ]
+ },
+ "source sync grains formant": {
+  "fr": [
+   "Formant",
+   "La taille des petits bouts d'onde, sans changer la note : le timbre glisse comme une bouche."
+  ],
+  "en": [
+   "Formant",
+   "The size of the little bits of wave, without changing the note: the timbre glides like a mouth."
+  ]
+ },
+ "source sync grains grains": {
+  "fr": [
+   "Grains",
+   "Combien de petits bouts d'onde se superposent à chaque tour."
+  ],
+  "en": [
+   "Grains",
+   "How many little bits of wave overlap on each turn."
+  ]
+ },
+ "source sync grains spray": {
+  "fr": [
+   "Spray",
+   "Chaque bout tombe un peu à côté de sa place : du net au soufflé."
+  ],
+  "en": [
+   "Spray",
+   "Each bit lands slightly off its place: from sharp to breathy."
+  ]
+ },
+ "source noise tone": {
+  "fr": [
+   "Tone",
+   "Du grondement au souffle clair."
+  ],
+  "en": [
+   "Tone",
+   "From a rumble to a clear breath."
+  ]
+ },
+ "source noise dust": {
+  "fr": [
+   "Dust",
+   "Le souffle se troue jusqu'à devenir des grains de poussière.",
+   "Tout en haut et dans la réverbe : la pluie sur un toit, très loin."
+  ],
+  "en": [
+   "Dust",
+   "The noise fills with holes until it becomes specks of dust.",
+   "All the way up and into the reverb: rain on a roof, very far away."
+  ]
+ },
+ "source noise pitch": {
+  "fr": [
+   "Pitch",
+   "Déplace la couleur du souffle, comme une note."
+  ],
+  "en": [
+   "Pitch",
+   "Shifts the colour of the noise, like a note."
+  ]
+ },
+ "source sample speed": {
+  "fr": [
+   "Speed",
+   "La vitesse de lecture. En négatif, le son se lit à l'envers. La hauteur suit."
+  ],
+  "en": [
+   "Speed",
+   "The playback speed. Negative, the sound plays backwards. The pitch follows."
+  ]
+ },
+ "source input gain": {
+  "fr": [
+   "Gain",
+   "Le volume du son écouté dans ce canal. Au milieu, il passe tel quel."
+  ],
+  "en": [
+   "Gain",
+   "The volume of the heard sound in this channel. In the middle, it goes through as it is."
+  ]
+ },
+ "source input width": {
+  "fr": [
+   "Width",
+   "Du centre à toute la largeur du son écouté."
+  ],
+  "en": [
+   "Width",
+   "From the centre to the full width of the heard sound."
+  ]
+ },
+ "source * position 2": {
+  "fr": [
+   "Position 2",
+   "Où on lit dans la deuxième table d'ondes."
+  ],
+  "en": [
+   "Position 2",
+   "Where the second wavetable is read."
+  ]
+ },
+ "source * position": {
+  "fr": [
+   "Position",
+   "Où on lit dans la table : le timbre change quand tu tournes.",
+   "Quelques pour cent, bougés par un LFO très lent : l'accord ne se fige plus."
+  ],
+  "en": [
+   "Position",
+   "Where the table is read: the timbre changes as you turn.",
+   "A few percent, moved by a very slow LFO: the chord never freezes again."
+  ]
+ },
+ "source * pitch": {
+  "fr": [
+   "Pitch",
+   "Transpose ce canal, en demi-tons.",
+   "Un canal une octave plus bas, un autre une quinte plus haut : la nappe devient un choeur."
+  ],
+  "en": [
+   "Pitch",
+   "Transposes this channel, in semitones.",
+   "One channel an octave lower, another a fifth higher: the pad becomes a choir."
+  ]
+ },
+ "source * ratio": {
+  "fr": [
+   "Ratio",
+   "La hauteur de la deuxième onde contre la première. 1 : la même note. 2 : l'octave. Entre deux : des cloches."
+  ],
+  "en": [
+   "Ratio",
+   "The pitch of the second wave against the first. 1: the same note. 2: the octave. In between: bells."
+  ]
+ },
+ "source * fine 2": {
+  "fr": [
+   "Fine 2",
+   "Désaccorde la deuxième onde seule : le timbre se met à tourner."
+  ],
+  "en": [
+   "Fine 2",
+   "Detunes the second wave only: the timbre starts to turn."
+  ]
+ },
+ "source * freq*": {
+  "fr": [
+   "Freq",
+   "La fréquence de cette onde quand Fixed est allumé : elle ne suit plus le clavier."
+  ],
+  "en": [
+   "Freq",
+   "This wave's frequency when Fixed is on: it no longer follows the keyboard."
+  ]
+ },
+ "source * fine": {
+  "fr": [
+   "Fine",
+   "Désaccorde un peu ce canal. Contre un autre, ça bat et ça élargit.",
+   "3 à 8 centièmes entre deux canaux : large et vivant."
+  ],
+  "en": [
+   "Fine",
+   "Detunes this channel slightly. Against another one, it beats and widens.",
+   "3 to 8 cents between two channels: wide and alive."
+  ]
+ },
+ "source * unison": {
+  "fr": [
+   "Unison",
+   "Combien de copies de chaque note, huit au plus."
+  ],
+  "en": [
+   "Unison",
+   "How many copies of each note, eight at most."
+  ]
+ },
+ "source * detune": {
+  "fr": [
+   "Detune",
+   "L'écart entre les copies d'Unison."
+  ],
+  "en": [
+   "Detune",
+   "The gap between the Unison copies."
+  ]
+ },
+ "source * drift": {
+  "fr": [
+   "Drift",
+   "Chaque copie dérive toute seule autour de sa note, lentement, comme un vieux circuit."
+  ],
+  "en": [
+   "Drift",
+   "Each copy drifts on its own around its note, slowly, like an old circuit."
+  ]
+ },
+ "source grains width": {
+  "fr": [
+   "Width",
+   "Répartit les grains entre la gauche et la droite."
+  ],
+  "en": [
+   "Width",
+   "Spreads the grains between left and right."
+  ]
+ },
+ "source noise width": {
+  "fr": [
+   "Width",
+   "Du souffle au centre au souffle tout autour."
+  ],
+  "en": [
+   "Width",
+   "From noise in the centre to noise all around."
+  ]
+ },
+ "source * width": {
+  "fr": [
+   "Width",
+   "Écarte les copies entre la gauche et la droite."
+  ],
+  "en": [
+   "Width",
+   "Spreads the copies between left and right."
+  ]
+ },
+ "source * phase": {
+  "fr": [
+   "Phase",
+   "Où l'onde commence quand la note part."
+  ],
+  "en": [
+   "Phase",
+   "Where the wave starts when the note begins."
+  ]
+ },
+ "source * start": {
+  "fr": [
+   "Start",
+   "Où on commence à lire dans le son."
+  ],
+  "en": [
+   "Start",
+   "Where reading starts in the sound."
+  ]
+ },
+ "source * end": {
+  "fr": [
+   "End",
+   "Où on arrête de lire."
+  ],
+  "en": [
+   "End",
+   "Where reading stops."
+  ]
+ },
+ "source * root": {
+  "fr": [
+   "Root",
+   "La note d'origine du son : jouée, elle le rend tel quel."
+  ],
+  "en": [
+   "Root",
+   "The sound's original note: played, it comes out unchanged."
+  ]
+ },
+ "source * speed": {
+  "fr": [
+   "Speed",
+   "À quelle vitesse on avance dans le son. À 0, il est figé ; en négatif, il recule. La hauteur ne change pas.",
+   "À 5 %, une syllabe dure une minute."
+  ],
+  "en": [
+   "Speed",
+   "How fast you move through the sound. At 0 it is frozen; negative, it goes backwards. The pitch doesn't change.",
+   "At 5 %, one syllable lasts a minute."
+  ]
+ },
+ "source * size": {
+  "fr": [
+   "Size",
+   "La longueur d'un grain. Court : un grésillement. Long : on reconnaît le son."
+  ],
+  "en": [
+   "Size",
+   "The length of a grain. Short: a buzz. Long: you recognize the sound."
+  ]
+ },
+ "source * density": {
+  "fr": [
+   "Density",
+   "Combien de grains partent chaque seconde. Peu : des gouttes. Beaucoup : une nappe."
+  ],
+  "en": [
+   "Density",
+   "How many grains start each second. Few: drops. Many: a pad."
+  ]
+ },
+ "source * spray": {
+  "fr": [
+   "Spray",
+   "Chaque grain part un peu ailleurs dans le son : de plus en plus flou."
+  ],
+  "en": [
+   "Spray",
+   "Each grain starts somewhere a little different in the sound: blurrier and blurrier."
+  ]
+ },
+ "source * scatter": {
+  "fr": [
+   "Scatter",
+   "Chaque grain a une hauteur un peu différente, jusqu'à une octave."
+  ],
+  "en": [
+   "Scatter",
+   "Each grain has a slightly different pitch, up to one octave."
+  ]
+ },
+ "source * reverse": {
+  "fr": [
+   "Reverse",
+   "La part des grains lus à l'envers."
+  ],
+  "en": [
+   "Reverse",
+   "The share of grains read backwards."
+  ]
+ },
+ "source * level": {
+  "fr": [
+   "Level",
+   "Le volume de ce canal dans le mélange. Son enveloppe s'y ajoute."
+  ],
+  "en": [
+   "Level",
+   "This channel's volume in the mix. Its envelope comes on top."
+  ]
+ },
+ "source * pan": {
+  "fr": [
+   "Pan",
+   "Place ce canal entre la gauche et la droite."
+  ],
+  "en": [
+   "Pan",
+   "Places this channel between left and right."
+  ]
+ },
+ "module comb freq": {
+  "fr": [
+   "Freq",
+   "La note du peigne : toutes ses dents en dépendent. Key à 100 % : elle suit le clavier."
+  ],
+  "en": [
+   "Freq",
+   "The comb's note: all its teeth depend on it. Key at 100 %: it follows the keyboard."
+  ]
+ },
+ "module comb feedback": {
+  "fr": [
+   "Feedback",
+   "Combien le peigne se réécoute. Fort, il chante sa note tout seul ; en négatif, une octave plus bas et plus creux.",
+   "Mets un souffle dedans et monte-le : le vent se met à jouer juste."
+  ],
+  "en": [
+   "Feedback",
+   "How much the comb listens to itself. Strong, it sings its note on its own; negative, an octave lower and more hollow.",
+   "Put noise into it and turn it up: the wind starts playing in tune."
+  ]
+ },
+ "module tube freq": {
+  "fr": [
+   "Freq",
+   "La longueur de la corde : plus elle est courte, plus elle est aiguë. Key à 100 % : elle suit le clavier."
+  ],
+  "en": [
+   "Freq",
+   "The length of the string: the shorter it is, the higher it sounds. Key at 100 %: it follows the keyboard."
+  ]
+ },
+ "module tube feedback": {
+  "fr": [
+   "Feedback",
+   "Combien de temps la corde vibre."
+  ],
+  "en": [
+   "Feedback",
+   "How long the string rings."
+  ]
+ },
+ "module tube position": {
+  "fr": [
+   "Position",
+   "Où on frotte la corde. Au bord, un son fin ; au milieu, un son creux."
+  ],
+  "en": [
+   "Position",
+   "Where the string is bowed. At the edge, a thin sound; in the middle, a hollow one."
+  ]
+ },
+ "module shift shift": {
+  "fr": [
+   "Shift",
+   "Monte ou descend toutes les fréquences d'autant de Hz. Les harmoniques ne tombent plus justes : le son se décolle de sa note.",
+   "Moins de 1 Hz : un mouvement sans fin, comme un phaser qui ne redescend jamais."
+  ],
+  "en": [
+   "Shift",
+   "Moves all the frequencies up or down by the same number of Hz. The harmonics no longer line up: the sound comes loose from its note.",
+   "Under 1 Hz: an endless movement, like a phaser that never comes back down."
+  ]
+ },
+ "module shift feedback": {
+  "fr": [
+   "Feedback",
+   "Chaque passage est décalé encore une fois : un escalier qui monte ou descend sans arriver."
+  ],
+  "en": [
+   "Feedback",
+   "Each pass is shifted once more: a staircase going up or down without ever arriving."
+  ]
+ },
+ "module ring mod freq": {
+  "fr": [
+   "Freq",
+   "La fréquence qui multiplie le son. Basse, il tremble ; haute, il devient cloche."
+  ],
+  "en": [
+   "Freq",
+   "The frequency that multiplies the sound. Low, it trembles; high, it becomes a bell."
+  ]
+ },
+ "module vowel vowel": {
+  "fr": [
+   "Vowel",
+   "Passe de A à E, I, O, puis U.",
+   "Lie-le à la molette : la nappe parle quand tu la bouges."
+  ],
+  "en": [
+   "Vowel",
+   "Goes from A to E, I, O, then U.",
+   "Link it to the wheel: the pad talks when you move it."
+  ]
+ },
+ "module vowel focus": {
+  "fr": [
+   "Focus",
+   "Le resserrement des trois bosses de la voyelle : du flou au nasal."
+  ],
+  "en": [
+   "Focus",
+   "How tight the vowel's three bumps are: from blurry to nasal."
+  ]
+ },
+ "module vowel pitch": {
+  "fr": [
+   "Pitch",
+   "La taille de la bouche : vers le bas un géant, vers le haut un enfant."
+  ],
+  "en": [
+   "Pitch",
+   "The size of the mouth: down for a giant, up for a child."
+  ]
+ },
+ "module shaper drive": {
+  "fr": [
+   "Drive",
+   "Combien le son entre fort dans l'onde qui le redessine. Fort, il la parcourt plusieurs fois."
+  ],
+  "en": [
+   "Drive",
+   "How hard the sound goes into the wave that redraws it. Hard, it runs through it several times."
+  ]
+ },
+ "module shaper phase": {
+  "fr": [
+   "Phase",
+   "Par où le son entre dans l'onde : change les harmoniques sans changer le volume."
+  ],
+  "en": [
+   "Phase",
+   "Where the sound enters the wave: changes the harmonics without changing the volume."
+  ]
+ },
+ "module cloud size": {
+  "fr": [
+   "Size",
+   "La longueur des grains que le nuage prend dans le son qui passe."
+  ],
+  "en": [
+   "Size",
+   "The length of the grains the cloud takes from the sound going through."
+  ]
+ },
+ "module cloud scatter": {
+  "fr": [
+   "Scatter",
+   "Combien les grains partent dans tous les sens : la place, le moment et la hauteur."
+  ],
+  "en": [
+   "Scatter",
+   "How much the grains fly off in all directions: place, moment and pitch."
+  ]
+ },
+ "module cloud pitch": {
+  "fr": [
+   "Pitch",
+   "Les grains rejouent le son plus haut ou plus bas.",
+   "+12 et Mix à la moitié : une octave de brume au-dessus de l'accord."
+  ],
+  "en": [
+   "Pitch",
+   "The grains replay the sound higher or lower.",
+   "+12 with Mix halfway: an octave of mist above the chord."
+  ]
+ },
+ "module cloud rate": {
+  "fr": [
+   "Rate",
+   "Combien de grains par seconde."
+  ],
+  "en": [
+   "Rate",
+   "How many grains per second."
+  ]
+ },
+ "module * loop": {
+  "fr": [
+   "Loop",
+   "Combien le traitement au milieu de la boucle agit. À chaque tour, il agit encore."
+  ],
+  "en": [
+   "Loop",
+   "How much the treatment in the middle of the loop does. It acts again on every turn."
+  ]
+ },
+ "module * shift": {
+  "fr": [
+   "Shift",
+   "De combien de Hz la boucle décale ce qui y repasse."
+  ],
+  "en": [
+   "Shift",
+   "How many Hz the loop shifts what goes through it again."
+  ]
+ },
+ "module * feedback": {
+  "fr": [
+   "Feedback",
+   "Combien le filtre se réécoute. Près du bout, il siffle sa propre note."
+  ],
+  "en": [
+   "Feedback",
+   "How much the filter listens to itself. Near the end, it whistles its own note."
+  ]
+ },
+ "module * damp": {
+  "fr": [
+   "Damp",
+   "Les aigus s'éteignent plus vite que les graves : vers la gauche, le son devient du bois, puis du feutre."
+  ],
+  "en": [
+   "Damp",
+   "The highs die faster than the lows: to the left, the sound turns to wood, then felt."
+  ]
+ },
+ "module * low cut": {
+  "fr": [
+   "Low Cut",
+   "Enlève du grave à chaque tour de la boucle : elle ne s'empâte pas."
+  ],
+  "en": [
+   "Low Cut",
+   "Takes out some low end on every turn of the loop: it never gets muddy."
+  ]
+ },
+ "module * position": {
+  "fr": [
+   "Position",
+   "Où on lit dans la table de l'onde choisie à côté."
+  ],
+  "en": [
+   "Position",
+   "Where the table of the wave chosen next to it is read."
+  ]
+ },
+ "module * freq": {
+  "fr": [
+   "Freq",
+   "L'endroit du spectre où travaille ce module : graves à gauche, aigus à droite.",
+   "C'est lui qui fait le voyage : donne-lui une enveloppe de vingt secondes."
+  ],
+  "en": [
+   "Freq",
+   "Where in the spectrum this module works: lows on the left, highs on the right.",
+   "This is the one that makes the journey: give it a twenty-second envelope."
+  ]
+ },
+ "module * res": {
+  "fr": [
+   "Res",
+   "Fait ressortir ce qui est juste à la coupure. Beaucoup : ça siffle."
+  ],
+  "en": [
+   "Res",
+   "Brings out what's right at the cutoff. A lot: it whistles."
+  ]
+ },
+ "module * drive": {
+  "fr": [
+   "Drive",
+   "Pousse le son dans le module : plus chaud, puis plus sale."
+  ],
+  "en": [
+   "Drive",
+   "Pushes the sound into the module: warmer, then dirtier."
+  ]
+ },
+ "module * key": {
+  "fr": [
+   "Key",
+   "Le module suit le clavier. À 100 %, il monte avec les notes et le timbre reste le même partout."
+  ],
+  "en": [
+   "Key",
+   "The module follows the keyboard. At 100 %, it rises with the notes and the timbre stays the same everywhere."
+  ]
+ },
+ "module * mix": {
+  "fr": [
+   "Mix",
+   "Le mélange entre le son d'avant et celui du module."
+  ],
+  "en": [
+   "Mix",
+   "The balance between the sound before and the module's."
+  ]
+ },
+ "module * out": {
+  "fr": [
+   "Out",
+   "Le niveau qui sort de ce module, pour rattraper ce qu'il enlève ou ajoute."
+  ],
+  "en": [
+   "Out",
+   "The level coming out of this module, to make up for what it takes away or adds."
+  ]
+ },
+ "fx cloud time": {
+  "fr": [
+   "Time",
+   "Jusqu'où le nuage va chercher dans le passé, quatre secondes au plus."
+  ],
+  "en": [
+   "Time",
+   "How far back into the past the cloud reaches, four seconds at most."
+  ]
+ },
+ "fx cloud size": {
+  "fr": [
+   "Size",
+   "La longueur des grains du nuage."
+  ],
+  "en": [
+   "Size",
+   "The length of the cloud's grains."
+  ]
+ },
+ "fx cloud pitch": {
+  "fr": [
+   "Pitch",
+   "Les grains rejouent le son plus haut ou plus bas. Avec Feedback, il monte encore à chaque tour.",
+   "+12 et Feedback à la moitié : l'accord s'évapore vers le haut."
+  ],
+  "en": [
+   "Pitch",
+   "The grains replay the sound higher or lower. With Feedback, it climbs again on every turn.",
+   "+12 with Feedback halfway: the chord evaporates upwards."
+  ]
+ },
+ "fx cloud scatter": {
+  "fr": [
+   "Scatter",
+   "Combien les grains partent dans tous les sens."
+  ],
+  "en": [
+   "Scatter",
+   "How much the grains fly off in all directions."
+  ]
+ },
+ "fx cloud rate": {
+  "fr": [
+   "Rate",
+   "Combien de grains par seconde."
+  ],
+  "en": [
+   "Rate",
+   "How many grains per second."
+  ]
+ },
+ "fx cloud freq": {
+  "fr": [
+   "Freq",
+   "La couleur des grains, quand Band ou Comb est choisi."
+  ],
+  "en": [
+   "Freq",
+   "The colour of the grains, when Band or Comb is chosen."
+  ]
+ },
+ "fx cloud res": {
+  "fr": [
+   "Res",
+   "Combien chaque grain chante sa note, quand Band ou Comb est choisi."
+  ],
+  "en": [
+   "Res",
+   "How much each grain sings its note, when Band or Comb is chosen."
+  ]
+ },
+ "fx bodies freq": {
+  "fr": [
+   "Freq",
+   "La note du corps qui résonne."
+  ],
+  "en": [
+   "Freq",
+   "The note of the resonating body."
+  ]
+ },
+ "fx bodies size": {
+  "fr": [
+   "Size",
+   "Étire ou resserre ses résonances : du petit objet à la grande tôle."
+  ],
+  "en": [
+   "Size",
+   "Stretches or tightens its resonances: from a small object to a big metal sheet."
+  ]
+ },
+ "fx bodies decay": {
+  "fr": [
+   "Decay",
+   "Combien de temps il résonne après le son."
+  ],
+  "en": [
+   "Decay",
+   "How long it rings after the sound."
+  ]
+ },
+ "fx bodies spread": {
+  "fr": [
+   "Spread",
+   "Accorde ses six parties un peu autrement : elles battent entre elles."
+  ],
+  "en": [
+   "Spread",
+   "Tunes its six parts slightly differently: they beat against each other."
+  ]
+ },
+ "fx * wobble": {
+  "fr": [
+   "Wobble",
+   "Les temps flottent, comme une bande fatiguée."
+  ],
+  "en": [
+   "Wobble",
+   "The times float, like a tired tape."
+  ]
+ },
+ "fx tube in": {
+  "fr": [
+   "In",
+   "Où le son entre dans le tube."
+  ],
+  "en": [
+   "In",
+   "Where the sound enters the tube."
+  ]
+ },
+ "fx tube left": {
+  "fr": [
+   "Left",
+   "Où l'oreille gauche écoute le tube."
+  ],
+  "en": [
+   "Left",
+   "Where the left ear listens to the tube."
+  ]
+ },
+ "fx tube right": {
+  "fr": [
+   "Right",
+   "Où l'oreille droite écoute le tube."
+  ],
+  "en": [
+   "Right",
+   "Where the right ear listens to the tube."
+  ]
+ },
+ "fx tube time": {
+  "fr": [
+   "Time",
+   "La longueur du tube : court, il fait une note ; long, un écho."
+  ],
+  "en": [
+   "Time",
+   "The length of the tube: short, it makes a note; long, an echo."
+  ]
+ },
+ "fx combs time": {
+  "fr": [
+   "Time",
+   "La longueur des six peignes : court, ils font un accord de métal ; long, des échos serrés."
+  ],
+  "en": [
+   "Time",
+   "The length of the six combs: short, they make a metal chord; long, tight echoes."
+  ]
+ },
+ "fx * time": {
+  "fr": [
+   "Time",
+   "Le temps de l'écho le plus long. Chaque voie en prend sa part."
+  ],
+  "en": [
+   "Time",
+   "The time of the longest echo. Each path takes its share."
+  ]
+ },
+ "fx * feedback": {
+  "fr": [
+   "Feedback",
+   "Ce qui revient dans l'effet. Près du bout, il ne s'arrête presque plus, mais il ne s'emballe pas."
+  ],
+  "en": [
+   "Feedback",
+   "What comes back into the effect. Near the end it almost never stops, but it doesn't run away."
+  ]
+ },
+ "fx * damp": {
+  "fr": [
+   "Damp",
+   "Chaque retour devient plus sombre que le précédent."
+  ],
+  "en": [
+   "Damp",
+   "Each return gets darker than the one before."
+  ]
+ },
+ "fx * low cut": {
+  "fr": [
+   "Low Cut",
+   "Enlève du grave à chaque retour, pour garder la place de la basse."
+  ],
+  "en": [
+   "Low Cut",
+   "Takes out some low end on each return, to keep room for the bass."
+  ]
+ },
+ "fx * drive": {
+  "fr": [
+   "Drive",
+   "Salit ce qui revient dans l'effet, un peu plus à chaque tour."
+  ],
+  "en": [
+   "Drive",
+   "Dirties what comes back into the effect, a little more on every turn."
+  ]
+ },
+ "fx * cross": {
+  "fr": [
+   "Cross",
+   "Chaque voie nourrit sa voisine au lieu d'elle-même : le son voyage d'une oreille à l'autre."
+  ],
+  "en": [
+   "Cross",
+   "Each path feeds its neighbour instead of itself: the sound travels from ear to ear."
+  ]
+ },
+ "fx * diffuse": {
+  "fr": [
+   "Diffuse",
+   "Les échos s'étalent jusqu'à devenir une brume."
+  ],
+  "en": [
+   "Diffuse",
+   "The echoes spread until they become a mist."
+  ]
+ },
+ "fx * pitch": {
+  "fr": [
+   "Pitch",
+   "Chaque retour monte ou descend d'autant de demi-tons.",
+   "+12 : l'écho grimpe d'octave en octave. +7 : une échelle de quintes."
+  ],
+  "en": [
+   "Pitch",
+   "Each return goes up or down by that many semitones.",
+   "+12: the echo climbs octave by octave. +7: a ladder of fifths."
+  ]
+ },
+ "x.orbit": {
+  "fr": [
+   "Orbit",
+   "Les six voies tournent autour de ta tête : devant, sur les côtés, derrière. Au casque, c'est là que ça se passe.",
+   "Très lent et Spread en grand : le son t'entoure sans que tu le voies bouger."
+  ],
+  "en": [
+   "Orbit",
+   "The six paths turn around your head: in front, on the sides, behind. This one is for headphones.",
+   "Very slow with a wide Spread: the sound surrounds you without you noticing it move."
+  ]
+ },
+ "x.angle": {
+  "fr": [
+   "Angle",
+   "Où se place le groupe autour de ta tête."
+  ],
+  "en": [
+   "Angle",
+   "Where the group sits around your head."
+  ]
+ },
+ "x.spread": {
+  "fr": [
+   "Spread",
+   "L'écart entre les six voies : toutes au même endroit, ou tout autour."
+  ],
+  "en": [
+   "Spread",
+   "The gap between the six paths: all in one place, or all around."
+  ]
+ },
+ "x.turn": {
+  "fr": [
+   "Speed",
+   "La vitesse du tour, dans un sens ou dans l'autre."
+  ],
+  "en": [
+   "Speed",
+   "The speed of the turn, one way or the other."
+  ]
+ },
+ "x.low": {
+  "fr": [
+   "In High Cut",
+   "Enlève des aigus avant que le son entre dans l'effet. Le son direct n'est pas touché."
+  ],
+  "en": [
+   "In High Cut",
+   "Takes out highs before the sound enters the effect. The direct sound is untouched."
+  ]
+ },
+ "x.high": {
+  "fr": [
+   "In Low Cut",
+   "Enlève des graves avant que le son entre dans l'effet : la basse reste nette."
+  ],
+  "en": [
+   "In Low Cut",
+   "Takes out lows before the sound enters the effect: the bass stays clean."
+  ]
+ },
+ "x.dry": {
+  "fr": [
+   "Dry",
+   "Le son sans l'effet."
+  ],
+  "en": [
+   "Dry",
+   "The sound without the effect."
+  ]
+ },
+ "x.wet": {
+  "fr": [
+   "Wet",
+   "Le son de l'effet seul.",
+   "Dry à zéro : on n'entend plus que la trace du son, jamais son attaque."
+  ],
+  "en": [
+   "Wet",
+   "The sound of the effect alone.",
+   "Dry at zero: all that's left is the trace of the sound, never its attack."
+  ]
+ },
+ "x.kind": {
+  "fr": [
+   "L'effet",
+   "Ce que traverse le mélange des trois canaux avant la réverbe."
+  ],
+  "en": [
+   "The effect",
+   "What the mix of the three channels goes through before the reverb."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "le mélange va droit dans la réverbe.",
+    "en": "the mix goes straight into the reverb."
+   },
+   {
+    "nom": "Cloud",
+    "fr": "des grains de ce que tu viens de jouer, montés ou descendus.",
+    "en": "grains of what you just played, higher or lower."
+   },
+   {
+    "nom": "Combs",
+    "fr": "six peignes : un accord de métal.",
+    "en": "six combs: a metal chord."
+   },
+   {
+    "nom": "Bodies",
+    "fr": "un objet qui résonne : bois, métal, verre.",
+    "en": "an object that rings: wood, metal, glass."
+   },
+   {
+    "nom": "Tube",
+    "fr": "une longue corde qu'on frotte et qu'on écoute à deux endroits.",
+    "en": "a long bowed string heard from two places."
+   },
+   {
+    "nom": "Echoes",
+    "fr": "six échos qui tournent et se fondent.",
+    "en": "six echoes that turn and melt together."
+   },
+   {
+    "nom": "Taps",
+    "fr": "six départs, chacun à son moment et à sa place.",
+    "en": "six starts, each at its own time and place."
+   }
+  ]
+ },
+ "x.div": {
+  "fr": [
+   "Au tempo",
+   "Free : Time se règle en millisecondes. Sinon, il se cale sur le tempo de la Session."
+  ],
+  "en": [
+   "In tempo",
+   "Free: Time is set in milliseconds. Otherwise it locks to the Session's tempo."
+  ]
+ },
+ "x.filter": {
+  "fr": [
+   "Filtre des grains",
+   "Off : les grains gardent leur son. Band ou Comb : chacun sonne sur une note."
+  ],
+  "en": [
+   "Grain filter",
+   "Off: the grains keep their sound. Band or Comb: each one rings on a note."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "les grains gardent leur son.",
+    "en": "the grains keep their sound."
+   },
+   {
+    "nom": "Band",
+    "fr": "chaque grain ne garde qu'une note du son.",
+    "en": "each grain keeps only one note of the sound."
+   },
+   {
+    "nom": "Comb",
+    "fr": "chaque grain chante sa note.",
+    "en": "each grain sings its note."
+   }
+  ]
+ },
+ "x.scale": {
+  "fr": [
+   "Gamme",
+   "Les notes permises aux grains. Off : ils tombent n'importe où entre les notes.",
+   "Minor avec Scatter en grand : une pluie de notes, toutes justes."
+  ],
+  "en": [
+   "Scale",
+   "The notes the grains may use. Off: they land anywhere between the notes.",
+   "Minor with a wide Scatter: a rain of notes, all in key."
+  ]
+ },
+ "x.shape": {
+  "fr": [
+   "Le corps",
+   "La matière qui résonne : ses notes ne sont pas les mêmes."
+  ],
+  "en": [
+   "The body",
+   "The material that rings: its notes are not the same."
+  ],
+  "choix": [
+   {
+    "nom": "Clean",
+    "fr": "des harmoniques justes, comme une corde.",
+    "en": "true harmonics, like a string."
+   },
+   {
+    "nom": "Wood",
+    "fr": "une lame de bois.",
+    "en": "a wooden bar."
+   },
+   {
+    "nom": "Metal",
+    "fr": "une tôle, un gong.",
+    "en": "a metal sheet, a gong."
+   },
+   {
+    "nom": "Glass",
+    "fr": "un verre qu'on frotte.",
+    "en": "a glass being rubbed."
+   }
+  ]
+ },
+ "x.*": {
+  "fr": [
+   "Effet",
+   "Un réglage de l'effet de sortie."
+  ],
+  "en": [
+   "Effect",
+   "A setting of the output effect."
+  ]
+ },
+ "p?.time": {
+  "fr": [
+   "Time d'une voie",
+   "Quand cette voie part, en part de Time."
+  ],
+  "en": [
+   "A path's Time",
+   "When this path starts, as a share of Time."
+  ]
+ },
+ "p?.fb": {
+  "fr": [
+   "Feedback d'une voie",
+   "Ce que cette voie garde de Feedback : à zéro, elle ne sonne qu'une fois."
+  ],
+  "en": [
+   "A path's Feedback",
+   "How much of Feedback this path keeps: at zero, it sounds only once."
+  ]
+ },
+ "p?.level": {
+  "fr": [
+   "Level d'une voie",
+   "Le volume de cette voie."
+  ],
+  "en": [
+   "A path's Level",
+   "The volume of this path."
+  ]
+ },
+ "p?.pan": {
+  "fr": [
+   "Pan d'une voie",
+   "Sa place entre la gauche et la droite. Avec Orbit, sa place sur le cercle."
+  ],
+  "en": [
+   "A path's Pan",
+   "Its place between left and right. With Orbit, its place on the circle."
+  ]
+ },
+ "v.wet": {
+  "fr": [
+   "Reverb",
+   "Met tout dans un lieu. À 0 %, elle est éteinte."
+  ],
+  "en": [
+   "Reverb",
+   "Puts everything in a place. At 0 %, it is off."
+  ]
+ },
+ "v.time": {
+  "fr": [
+   "Time",
+   "Le temps qu'elle met à disparaître, jusqu'à trente secondes."
+  ],
+  "en": [
+   "Time",
+   "How long it takes to fade away, up to thirty seconds."
+  ]
+ },
+ "v.size": {
+  "fr": [
+   "Size",
+   "La grandeur du lieu."
+  ],
+  "en": [
+   "Size",
+   "How big the space is."
+  ]
+ },
+ "v.tone": {
+  "fr": [
+   "Tone",
+   "Vers la gauche, un lieu sombre ; vers la droite, un lieu clair."
+  ],
+  "en": [
+   "Tone",
+   "To the left, a dark space; to the right, a bright one."
+  ]
+ },
+ "v.shim": {
+  "fr": [
+   "Shimmer",
+   "Ajoute à la réverbe des notes une octave plus haut, qui s'envolent."
+  ],
+  "en": [
+   "Shimmer",
+   "Adds notes one octave higher to the reverb, taking off."
+  ]
+ },
+ "v.kind": {
+  "fr": [
+   "La réverbe",
+   "Le lieu : une pièce, ou un espace sans murs."
+  ],
+  "en": [
+   "The reverb",
+   "The place: a room, or a space without walls."
+  ],
+  "choix": [
+   {
+    "nom": "Room",
+    "fr": "un lieu réel, de la pièce à la cathédrale.",
+    "en": "a real place, from a room to a cathedral."
+   },
+   {
+    "nom": "Vast",
+    "fr": "un espace sans murs, jusqu'à une minute.",
+    "en": "a space without walls, up to a minute."
+   }
+  ]
+ },
+ "v.freeze": {
+  "fr": [
+   "Freeze",
+   "Fige la réverbe : ce qui sonne maintenant reste là, sans fin, et tu joues par-dessus. Un autre clic la libère.",
+   "Un accord, Freeze, puis une mélodie : le fond est fait."
+  ],
+  "en": [
+   "Freeze",
+   "Freezes the reverb: what sounds now stays there endlessly, and you play over it. Another click lets it go.",
+   "A chord, Freeze, then a melody: your backdrop is done."
+  ]
+ },
+ "o.ens": {
+  "fr": [
+   "Ensemble",
+   "Plusieurs copies qui dérivent doucement, comme les vieilles machines à cordes. Le grave reste au centre."
+  ],
+  "en": [
+   "Ensemble",
+   "Several copies drifting gently, like old string machines. The low end stays centred."
+  ]
+ },
+ "o.warm": {
+  "fr": [
+   "Warmth",
+   "Arrondit tout le son comme une bande : les crêtes s'adoucissent, le grave prend du corps."
+  ],
+  "en": [
+   "Warmth",
+   "Rounds the whole sound like tape: peaks soften, the low end gains body."
+  ]
+ },
+ "o.air": {
+  "fr": [
+   "Air",
+   "Ajoute du brillant tout en haut, seulement s'il en manque : un son sourd s'ouvre, un son clair ne siffle pas."
+  ],
+  "en": [
+   "Air",
+   "Adds sparkle at the very top, only where it is missing: a dull sound opens up, a bright one does not hiss."
+  ]
+ },
+ "o.wide": {
+  "fr": [
+   "Width",
+   "La largeur de tout le son. À 0 %, en mono ; à 200 %, il passe derrière toi. Le grave reste au centre."
+  ],
+  "en": [
+   "Width",
+   "The width of the whole sound. At 0 %, mono; at 200 %, it wraps behind you. The low end stays centred."
+  ]
+ },
+ "mac?": {
+  "fr": [
+   "Macro",
+   "Un potard à toi. Map lui donne autant de réglages que tu veux, chacun avec sa force.",
+   "Une macro qui ouvre les filtres et allonge la réverbe : tout le morceau tient sous un doigt."
+  ],
+  "en": [
+   "Macro",
+   "A knob of your own. Map gives it as many settings as you like, each with its own strength.",
+   "One macro that opens the filters and lengthens the reverb: the whole track sits under one finger."
+  ]
+ },
+ "voices": {
+  "fr": [
+   "Voices",
+   "Combien de notes peuvent sonner en même temps, avec celles qui finissent de s'éteindre.",
+   "Des queues de vingt secondes en demandent beaucoup : huit suffisent souvent."
+  ],
+  "en": [
+   "Voices",
+   "How many notes can sound at once, including the ones still fading out.",
+   "Twenty-second tails need many of them: eight is often enough."
+  ]
+ },
+ "poly": {
+  "fr": [
+   "Poly, Mono, Legato",
+   "Des accords, ou une seule note à la fois."
+  ],
+  "en": [
+   "Poly, Mono, Legato",
+   "Chords, or a single note at a time."
+  ],
+  "choix": [
+   {
+    "nom": "Poly",
+    "fr": "des accords, chaque note a sa voix.",
+    "en": "chords, each note has its voice."
+   },
+   {
+    "nom": "Mono",
+    "fr": "une seule note, les enveloppes repartent à chaque fois.",
+    "en": "a single note, the envelopes start over each time."
+   },
+   {
+    "nom": "Legato",
+    "fr": "une seule note, et les notes liées glissent.",
+    "en": "one note at a time, and tied notes slide."
+   }
+  ]
+ },
+ "glide": {
+  "fr": [
+   "Glide",
+   "Le temps pour glisser d'une note à la suivante, jusqu'à cinq secondes."
+  ],
+  "en": [
+   "Glide",
+   "The time to glide from one note to the next, up to five seconds."
+  ]
+ },
+ "bend": {
+  "fr": [
+   "Bend",
+   "Combien de demi-tons fait la molette de pitch de ton clavier."
+  ],
+  "en": [
+   "Bend",
+   "How many semitones your keyboard's pitch wheel covers."
+  ]
+ },
+ "trans": {
+  "fr": [
+   "Transpose",
+   "Monte ou descend tout le son, en demi-tons."
+  ],
+  "en": [
+   "Transpose",
+   "Moves the whole sound up or down, in semitones."
+  ]
+ },
+ "stretch": {
+  "fr": [
+   "Env Time",
+   "Toutes les enveloppes plus courtes ou plus longues, d'un seul geste.",
+   "À 4, la même nappe met quatre fois plus de temps à se déplier."
+  ],
+  "en": [
+   "Env Time",
+   "All the envelopes shorter or longer, in one move.",
+   "At 4, the same pad takes four times longer to unfold."
+  ]
+ },
+ "l?.shape": {
+  "fr": [
+   "Forme",
+   "Le dessin du mouvement."
+  ],
+  "en": [
+   "Shape",
+   "The drawing of the movement."
+  ]
+ },
+ "l?.rate": {
+  "fr": [
+   "Rate",
+   "La vitesse. La plus lente met plus de trois minutes à faire un tour.",
+   "Deux LFO lents à des vitesses qui ne tombent pas ensemble : le mouvement ne se répète pas."
+  ],
+  "en": [
+   "Rate",
+   "The speed. The slowest takes more than three minutes to go round.",
+   "Two slow LFOs at speeds that never line up: the movement doesn't repeat."
+  ]
+ },
+ "l?.div": {
+  "fr": [
+   "Beat",
+   "Free : la vitesse se règle en Hz. Sinon, un tour dure ce nombre de temps."
+  ],
+  "en": [
+   "Beat",
+   "Free: the speed is set in Hz. Otherwise, one turn lasts that many beats."
+  ]
+ },
+ "l?.phase": {
+  "fr": [
+   "Phase",
+   "Où l'onde commence."
+  ],
+  "en": [
+   "Phase",
+   "Where the wave starts."
+  ]
+ },
+ "l?.fade": {
+  "fr": [
+   "Fade",
+   "Le LFO arrive petit à petit après le début de la note, jusqu'à vingt secondes."
+  ],
+  "en": [
+   "Fade",
+   "The LFO comes in little by little after the note starts, up to twenty seconds."
+  ]
+ },
+ "l?.hold": {
+  "fr": [
+   "Hold Steps",
+   "Le nombre de marches par tour : l'onde avance par paliers. À 0, elle est lisse."
+  ],
+  "en": [
+   "Hold Steps",
+   "The number of steps per turn: the wave moves in stairs. At 0, it is smooth."
+  ]
+ },
+ "l?.one": {
+  "fr": [
+   "Common",
+   "Allumé : toutes les notes bougent ensemble. Éteint : chacune a son propre mouvement, parti quand elle est jouée.",
+   "Éteint, un accord bouge de partout à la fois : c'est ce qui le rend vivant."
+  ],
+  "en": [
+   "Common",
+   "On: all the notes move together. Off: each one has its own movement, started when it is played.",
+   "Off, a chord moves everywhere at once: that's what makes it alive."
+  ]
+ },
+ "l?.amt": {
+  "fr": [
+   "Amount",
+   "La force de ce LFO, sur tout ce qu'il bouge."
+  ],
+  "en": [
+   "Amount",
+   "The strength of this LFO, on everything it moves."
+  ]
+ },
+ "r??.*": {
+  "fr": [
+   "Liaison",
+   "Une source, un réglage, une force."
+  ],
+  "en": [
+   "Link",
+   "A source, a setting, a strength."
+  ]
+ },
+ "e??.*": {
+  "fr": [
+   "Enveloppe libre",
+   "Le réglage qu'elle bouge, et combien."
+  ],
+  "en": [
+   "Free envelope",
+   "The setting it moves, and how much."
+  ]
+ },
+ "?.on": {
+  "fr": [
+   "Le canal",
+   "Allume ou éteint ce canal. Il y en a trois : chacun a sa source, ses deux modules et son enveloppe."
+  ],
+  "en": [
+   "The channel",
+   "Turns this channel on or off. There are three: each has its source, its two modules and its envelope."
+  ]
+ },
+ "?.kind": {
+  "fr": [
+   "La source",
+   "La machine qui fait le son de ce canal."
+  ],
+  "en": [
+   "The source",
+   "The machine that makes this channel's sound."
+  ],
+  "choix": [
+   {
+    "nom": "Wave",
+    "fr": "une onde, avec toutes ses copies.",
+    "en": "one wave, with all its copies."
+   },
+   {
+    "nom": "Double",
+    "fr": "deux ondes, de l'une à l'autre.",
+    "en": "two waves, from one to the other."
+   },
+   {
+    "nom": "FM",
+    "fr": "une onde en tord une autre : verre et métal.",
+    "en": "one wave twists another: glass and metal."
+   },
+   {
+    "nom": "Ring",
+    "fr": "deux ondes multipliées : creux, étrange.",
+    "en": "two waves multiplied: hollow, strange."
+   },
+   {
+    "nom": "Fractal",
+    "fr": "une onde qui se recopie dans elle-même.",
+    "en": "a wave copying itself inside itself."
+   },
+   {
+    "nom": "Sync Grains",
+    "fr": "des bouts d'onde sur la note, façon voix.",
+    "en": "bits of wave on the note, voice-like."
+   },
+   {
+    "nom": "Sample",
+    "fr": "un son, lu d'un bout à l'autre.",
+    "en": "a sound, played from end to end."
+   },
+   {
+    "nom": "Grains",
+    "fr": "un son en poussière, étiré autant que tu veux.",
+    "en": "a sound turned to dust, stretched as far as you like."
+   },
+   {
+    "nom": "Noise",
+    "fr": "un souffle : le vent, la mer, la pluie.",
+    "en": "a breath: the wind, the sea, the rain."
+   },
+   {
+    "nom": "Input",
+    "fr": "le son d'une autre piste, ouvert par tes notes.",
+    "en": "the sound of another track, opened by your notes."
+   },
+   {
+    "nom": "Haze",
+    "fr": "une onde changée en brume : trente violons, un souffle accordé.",
+    "en": "a wave turned to haze: thirty violins, a tuned breath."
+   },
+   {
+    "nom": "Body",
+    "fr": "un corps frappé ou frotté : corde, cloche, verre, gong.",
+    "en": "a body struck or bowed: string, bell, glass, gong."
+   }
+  ]
+ },
+ "?.body": {
+  "fr": [
+   "Le corps",
+   "L'objet qu'on frappe ou qu'on frotte."
+  ],
+  "en": [
+   "The body",
+   "The object you strike or bow."
+  ],
+  "choix": [
+   {
+    "nom": "String",
+    "fr": "une corde longue, juste.",
+    "en": "a long string, in tune."
+   },
+   {
+    "nom": "Bar",
+    "fr": "une lame de métal ou de bois.",
+    "en": "a metal or wooden bar."
+   },
+   {
+    "nom": "Plate",
+    "fr": "une plaque, dense et froide.",
+    "en": "a plate, dense and cold."
+   },
+   {
+    "nom": "Bell",
+    "fr": "une cloche d'église.",
+    "en": "a church bell."
+   },
+   {
+    "nom": "Glass",
+    "fr": "un verre qu'on fait chanter.",
+    "en": "a singing glass."
+   },
+   {
+    "nom": "Skin",
+    "fr": "une peau, courte et sourde.",
+    "en": "a drum skin, short and dull."
+   },
+   {
+    "nom": "Gong",
+    "fr": "un gong, qui s'éclaire après le coup.",
+    "en": "a gong that brightens after the hit."
+   },
+   {
+    "nom": "Tube",
+    "fr": "un tuyau fermé, creux.",
+    "en": "a closed pipe, hollow."
+   }
+  ]
+ },
+ "?.wave": {
+  "fr": [
+   "L'onde",
+   "L'onde de départ, prise dans les 245 tables de Sonaa Studio. En haut de la liste : dessine la tienne."
+  ],
+  "en": [
+   "The wave",
+   "The starting wave, taken from the 245 tables of Sonaa Studio. At the top of the list: draw your own."
+  ]
+ },
+ "?.wave2": {
+  "fr": [
+   "La deuxième onde",
+   "Celle qui se mélange à la première, la tord ou la multiplie. Tu peux aussi la dessiner."
+  ],
+  "en": [
+   "The second wave",
+   "The one that mixes with the first, bends it or multiplies it. You can also draw it."
+  ]
+ },
+ "?.sound": {
+  "fr": [
+   "Le son",
+   "Ce que lit ce canal. Tu peux aussi déposer un fichier audio.",
+   "Une voix, une porte, une rue : en grains, tout devient une nappe."
+  ],
+  "en": [
+   "The sound",
+   "What this channel reads. You can also drop an audio file.",
+   "A voice, a door, a street: in grains, everything becomes a pad."
+  ]
+ },
+ "?.loop": {
+  "fr": [
+   "La boucle du son",
+   "Ce qui se passe au bout du son tant que la note tient."
+  ],
+  "en": [
+   "The sound's loop",
+   "What happens at the end of the sound while the note is held."
+  ],
+  "choix": [
+   {
+    "nom": "Loop Off",
+    "fr": "le son va au bout, une seule fois.",
+    "en": "the sound plays through, just once."
+   },
+   {
+    "nom": "Loop",
+    "fr": "la fin se fond dans le début.",
+    "en": "the end melts into the start."
+   },
+   {
+    "nom": "Ping Pong",
+    "fr": "aller et retour, sans raccord.",
+    "en": "back and forth, no seam."
+   }
+  ]
+ },
+ "?.fixed": {
+  "fr": [
+   "Fixed",
+   "La hauteur ne suit plus le clavier : elle reste à la fréquence que tu donnes."
+  ],
+  "en": [
+   "Fixed",
+   "The pitch no longer follows the keyboard: it stays at the frequency you give."
+  ]
+ },
+ "?.fixed2": {
+  "fr": [
+   "Fixed 2",
+   "La deuxième onde ne suit plus le clavier. Très bas, elle fait battre la première."
+  ],
+  "en": [
+   "Fixed 2",
+   "The second wave no longer follows the keyboard. Very low, it makes the first one beat."
+  ]
+ },
+ "?.sync": {
+  "fr": [
+   "Retrig",
+   "Allumé : l'onde repart du même point à chaque note. Éteint : elle continue, chaque attaque est un peu différente."
+  ],
+  "en": [
+   "Retrig",
+   "On: the wave starts from the same point on every note. Off: it carries on, each attack is a little different."
+  ]
+ },
+ "?.invert": {
+  "fr": [
+   "Invert",
+   "Retourne l'onde. Contre un autre canal sur la même note, une partie du son disparaît."
+  ],
+  "en": [
+   "Invert",
+   "Flips the wave. Against another channel on the same note, part of the sound disappears."
+  ]
+ },
+ "?.*": {
+  "fr": [
+   "Canal",
+   "Un réglage de ce canal."
+  ],
+  "en": [
+   "Channel",
+   "A setting of this channel."
+  ]
+ },
+ "??.type": {
+  "fr": [
+   "Le module",
+   "Ce que traverse le son ici. Chaque canal en a deux à la suite, Main aussi."
+  ],
+  "en": [
+   "The module",
+   "What the sound goes through here. Each channel has two in a row, and so does Main."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "le son passe tel quel.",
+    "en": "the sound goes through unchanged."
+   },
+   {
+    "nom": "Low Pass",
+    "fr": "garde les graves, le filtre de toujours.",
+    "en": "keeps the lows, the usual filter."
+   },
+   {
+    "nom": "Band Pass",
+    "fr": "ne garde qu'une bande.",
+    "en": "keeps only one band."
+   },
+   {
+    "nom": "High Pass",
+    "fr": "enlève les graves.",
+    "en": "removes the lows."
+   },
+   {
+    "nom": "Notch",
+    "fr": "creuse un seul endroit.",
+    "en": "digs a single spot."
+   },
+   {
+    "nom": "Loop Pass",
+    "fr": "un passe-bas qui se réécoute.",
+    "en": "a low pass that listens to itself."
+   },
+   {
+    "nom": "All Pass",
+    "fr": "des creux qui balaient, façon phaser.",
+    "en": "sweeping notches, phaser style."
+   },
+   {
+    "nom": "Comb",
+    "fr": "une rangée de dents : du souffle à la note.",
+    "en": "a row of teeth: from breath to note."
+   },
+   {
+    "nom": "Tube",
+    "fr": "une corde qui vibre avec le son.",
+    "en": "a string vibrating with the sound."
+   },
+   {
+    "nom": "Vowel",
+    "fr": "une bouche : A, E, I, O, U.",
+    "en": "a mouth: A, E, I, O, U."
+   },
+   {
+    "nom": "Shift",
+    "fr": "décale toutes les fréquences.",
+    "en": "shifts all the frequencies."
+   },
+   {
+    "nom": "Ring Mod",
+    "fr": "multiplie le son par une onde.",
+    "en": "multiplies the sound by a wave."
+   },
+   {
+    "nom": "Shaper",
+    "fr": "redessine le son avec une onde.",
+    "en": "redraws the sound with a wave."
+   },
+   {
+    "nom": "Cloud",
+    "fr": "le met en poussière et le rejoue.",
+    "en": "turns it to dust and replays it."
+   }
+  ]
+ },
+ "??.slope": {
+  "fr": [
+   "Pente",
+   "À quel point la coupe est raide."
+  ],
+  "en": [
+   "Slope",
+   "How steep the cut is."
+  ]
+ },
+ "??.loop": {
+  "fr": [
+   "Dans la boucle",
+   "Ce qu'il y a au milieu de la boucle du module. Le son y repasse, donc ça s'ajoute à chaque tour."
+  ],
+  "en": [
+   "Inside the loop",
+   "What sits in the middle of the module's loop. The sound goes through it again, so it adds up on every turn."
+  ],
+  "choix": [
+   {
+    "nom": "Clean",
+    "fr": "rien : le module reste propre.",
+    "en": "nothing: the module stays clean."
+   },
+   {
+    "nom": "Shaped",
+    "fr": "une onde redessine le son à chaque tour.",
+    "en": "a wave redraws the sound on every turn."
+   },
+   {
+    "nom": "Shifted",
+    "fr": "chaque tour monte ou descend un peu plus.",
+    "en": "every turn goes up or down a little more."
+   },
+   {
+    "nom": "Ringed",
+    "fr": "chaque tour est multiplié par une onde.",
+    "en": "every turn is multiplied by a wave."
+   }
+  ]
+ },
+ "??.wave": {
+  "fr": [
+   "L'onde du module",
+   "Celle qui redessine ou multiplie le son. Tu peux aussi la dessiner."
+  ],
+  "en": [
+   "The module's wave",
+   "The one that reshapes or multiplies the sound. You can also draw it."
+  ]
+ },
+ "??.*": {
+  "fr": [
+   "Module",
+   "Un réglage de ce module."
+  ],
+  "en": [
+   "Module",
+   "A setting of this module."
+  ]
+ }
+}
