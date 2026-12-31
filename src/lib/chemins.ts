@@ -30,6 +30,24 @@ import CHEMINS_STYLES from '../data/chemins-styles.json';
 import { aSonGuide } from '../studio/rtfm/guides.ts';
 import { familleEstValide, guideParId, guideParSlug, pluginDeLAdresse } from '../studio/seo-guides.ts';
 
+//ms comment : Valid event family slugs matching the 14 families without importing the corpus
+const FAMILLES_SOIREES_SLUGS = new Set([
+  'disco',
+  'house',
+  'techno',
+  'minimal',
+  'trance',
+  'psy',
+  'industrial',
+  'roots',
+  'breaks',
+  'bass',
+  'electro',
+  'hardcore',
+  'ambient',
+  'downtempo',
+]);
+
 //ms comment : Address of the site
 export const ORIGINE = 'https://sonaa.ca';
 
@@ -151,7 +169,11 @@ export function hashDuChemin(chemin: string): string | null {
   if (style) return style;
   /* /soirees/montreal-ca/, /soirees/montreal-ca/techno/ (une famille) et
      /soirees/montreal-ca/<id>/ (une soiree) ouvrent tous le calendrier de la
-     ville : la page pre-rendue a deja dit ce qu'il y avait a dire. */
+     ville ; une famille connue est passee en parametre pour garder son filtre. */
+  const soireeFamille = c.match(/^\/soirees\/([a-z-]+)\/([a-z]+)\/$/);
+  if (soireeFamille && FAMILLES_SOIREES_SLUGS.has(soireeFamille[2] ?? '')) {
+    return `#/calendrier?city=${soireeFamille[1]}&famille=${soireeFamille[2]}`;
+  }
   const soiree = c.match(/^\/soirees\/([a-z-]+)\/(?:[^/]+\/)?$/);
   if (soiree) return `#/calendrier?city=${soiree[1]}`;
   if (c.startsWith('/soirees/')) return '#/calendrier';
@@ -230,11 +252,17 @@ let ancresDesStyles: Map<string, string> | null = null;
 export function cheminDuHash(hash: string, cible: 'fr' | 'en' = 'fr'): string {
   const [base = '', query = ''] = hash.split('?');
   const versLangue = (cheminFr: string): string => (cible === 'en' ? cheminDansLangue(cheminFr, 'en') : cheminFr);
-  if (cible === 'en' && base === '#/calendrier') {
+  if (base === '#/calendrier') {
     const q = new URLSearchParams(query);
     const ville = q.get('city');
-    if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `${PREFIXE_ANGLAIS}/soirees/${ville}/`;
-    return `${PREFIXE_ANGLAIS}/soirees/`;
+    const famille = q.get('famille');
+    if (ville && /^[a-z]+-[a-z]{2}$/.test(ville) && famille && FAMILLES_SOIREES_SLUGS.has(famille)) {
+      return versLangue(`/soirees/${ville}/${famille}/`);
+    }
+    if (cible === 'en') {
+      if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `${PREFIXE_ANGLAIS}/soirees/${ville}/`;
+      return `${PREFIXE_ANGLAIS}/soirees/`;
+    }
   }
   const artiste = base.match(/^#\/(?:tracks|mixtapes|sets)\/a\/([0-9a-f-]{36})(?:\/|$)/);
   if (artiste) return versLangue(`/artistes/${artiste[1]}/`);

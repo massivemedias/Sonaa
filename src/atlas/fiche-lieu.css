@@ -1,0 +1,261 @@
+/*ms comment : Editorial styles for dedicated club, concert venue and festival pages (ADR-157) */
+
+/*ms comment : Outer wrapper for a dedicated venue or festival page matching the site column */
+.page-fiche-lieu .fl-main {
+  padding: calc(var(--entete-h) + 24px) max(var(--marge-page), calc((100vw - var(--largeur-page)) / 2)) 88px;
+}
+
+/*ms comment : Header block carrying the page poster artwork and title */
+.fl-tete {
+  margin-bottom: 32px;
+}
+
+/*ms comment : Breadcrumb navigation above the venue heading */
+.fl-fil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Breadcrumb links with comfortable touch height */
+.fl-fil a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--encre-douce);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/*ms comment : Hover state on breadcrumb links */
+.fl-fil a:hover {
+  color: var(--encre);
+}
+
+/*ms comment : Plain text kicker identifying the venue type */
+.fl-nature {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+/*ms comment : Main heading displaying the venue or festival name */
+.fl-titre {
+  margin: 0 0 12px;
+  font-family: var(--police-titre);
+  font-size: clamp(2.2rem, var(--pas-titre-lieu), 3.8rem);
+  line-height: 1.02;
+  color: var(--encre);
+}
+
+/*ms comment : Concise line of factual metadata under the title */
+.fl-faits {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Single-column reading body for venue content */
+.fl-corps {
+  max-width: 72ch;
+}
+
+/*ms comment : Individual editorial section separated by hairlines */
+.fl-section {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+/*ms comment : First section sits right beneath the header hairline */
+.fl-presentation {
+  padding-top: 0;
+}
+
+/*ms comment : Section heading inside the dedicated page */
+.fl-sous-titre {
+  margin: 0 0 14px;
+  font-family: var(--police);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--encre);
+}
+
+/*ms comment : Venue street address when applicable */
+.fl-adresse {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Main venue description paragraph */
+.fl-desc {
+  margin: 0 0 20px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--encre);
+}
+
+/*ms comment : Running prose paragraph inside secondary sections */
+.fl-texte {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Inline text link within prose and style lists */
+.fl-lien-texte {
+  color: var(--encre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/*ms comment : Hover state on inline prose links */
+.fl-lien-texte:hover {
+  color: var(--accent);
+}
+
+/*ms comment : Horizontal action row under the description */
+.fl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+/*ms comment : Primary flat square button pointing to the official website */
+.fl-action-principale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: var(--fond);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+/*ms comment : Secondary flat text link with comfortable touch target */
+.fl-action-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 0;
+  color: var(--encre);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/*ms comment : Hover state on secondary text links */
+.fl-action-lien:hover {
+  color: var(--accent);
+}
+
+/*ms comment : Comma-separated styles line */
+.fl-styles {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Flat hairline-separated list for events and neighbors */
+.fl-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*ms comment : Single row inside the hairline list */
+.fl-ligne {
+  border-top: 1px solid var(--filet);
+}
+
+/*ms comment : Remove top rule on the first list row */
+.fl-ligne:first-child {
+  border-top: 0;
+}
+
+/*ms comment : Clickable row for neighboring venues and festivals */
+.fl-ligne-lien {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+/*ms comment : Hover state on neighbor rows */
+.fl-ligne-lien:hover .fl-ligne-nom {
+  color: var(--accent);
+}
+
+/*ms comment : Date label on upcoming event rows */
+.fl-ligne-quand {
+  display: block;
+  padding-top: 10px;
+  font-size: 0.84rem;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Venue or event title in a list row */
+.fl-ligne-nom {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--encre);
+}
+
+/*ms comment : Link inside an upcoming event row */
+.fl-ligne-nom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--encre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/*ms comment : Metadata shown right of a neighboring venue row */
+.fl-ligne-meta {
+  font-size: 0.84rem;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Muted note for loading or empty upcoming nights */
+.fl-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Bottom navigation links back to the city list and full Atlas */
+.fl-retour {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 24px;
+}
+
+@media (max-width: 720px) {
+  /*ms comment : Tighter vertical padding on phones */
+  .page-fiche-lieu .fl-main {
+    padding-bottom: 64px;
+  }
+}
