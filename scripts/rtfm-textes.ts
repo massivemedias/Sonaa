@@ -50,8 +50,9 @@ for (const plugin of plugins) {
   const reglages: Record<string, { fr: string[]; en: string[]; choix?: { nom: string; fr: string; en: string }[] }> = {};
   for (const ligne of readFileSync(join(depot, 'src/ui/HelpText.inc'), 'utf8').split('\n')) {
     const [ou, ids = '', titre = '', texte = '', , usage] = ligne.split('|');
-    if (ou !== plugin.toUpperCase()) continue;
-    const [id = '', choix] = ids.split('=');
+    if (ou?.toUpperCase() !== plugin.toUpperCase()) continue;
+    //ms comment : The circuits of a pedal of Backline are told with the pedal itself
+    const [id = '', choix] = ids.replace(/^circuit-(.+=)/, 'p:$1').split('=');
     if (choix === undefined) reglages[id.split(',')[0] ?? id] = { fr: [titre, texte, ...(usage ? [usage] : [])], en: [enAnglais(titre), enAnglais(texte), ...(usage ? [enAnglais(usage)] : [])] };
     else {
       const cle = reglages[id] ? id : reglages[id.replace(/\d$/, '?')] ? id.replace(/\d$/, '?') : id;

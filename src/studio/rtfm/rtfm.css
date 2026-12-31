@@ -109,7 +109,7 @@
 }
 .rtfm-sommaire ol {
   display: flex;
-  gap: clamp(0.7rem, 1.25vw, 1.7rem);
+  gap: clamp(0.5rem, 2.3vw - 20px, 1.7rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -615,7 +615,15 @@
     columns: 2;
     column-gap: 2.4rem;
   }
-  .rtfm-affiche[data-seule] .rtfm-sons li {
+  /*ms comment : Guide on a computer: on half a page, from eight sounds, both columns */
+  .rtfm-affiche:not([data-seule]) .rtfm-sons:has(li:nth-child(8)) {
+    grid-column: 1 / -1;
+  }
+  .rtfm-affiche:not([data-seule]) .rtfm-sons:has(li:nth-child(8)) ul {
+    columns: 2;
+    column-gap: 2.4rem;
+  }
+  .rtfm-affiche .rtfm-sons li {
     break-inside: avoid;
   }
   /*ms comment : Guide on a computer: the numbered picture beside the words, whole */

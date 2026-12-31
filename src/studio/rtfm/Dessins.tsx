@@ -2,7 +2,7 @@
  * comme sur la page du Studio (Mika, 31 decembre 2026 : « fais quelque chose
  * comme la page d'accueil de Studio quand tu presentes les plugins »), et chaque
  * affiche a son dessin : les sept bandes du ruban qui prennent la forme de ce
- * dont on parle. Ils servent a tous les guides, rien ici n'est propre a Arp.
+ * dont on parle. Ils servent a tous les guides ; seules les grilles de presets sont a un plugin.
  *
  * UN SEUL CADRE, 900 sur 360. Les bandes sont calculees : une ligne, puis ses
  * paralleles. Leurs couleurs sont celles de l'affiche (affiches.css). */
@@ -109,22 +109,87 @@ const echos = (): ReactNode =>
     </g>
   ));
 
-//ms comment : Seventy dots, one colour for each family of presets
-const points = (): ReactNode => {
-  const familles = [14, 15, 9, 8, 8, 16];
-  const couleurs = [0, 1, 2, 3, 4, 5];
-  let famille = 0;
-  let reste = familles[0] ?? 0;
-  return Array.from({ length: 70 }, (_, i) => {
-    if (!reste) {
-      famille += 1;
-      reste = familles[famille] ?? 99;
-    }
-    reste -= 1;
+//ms comment : One dot for each preset, one colour for each family, five in a column
+const grille = (familles: readonly number[]): ReactNode => {
+  const toutes = familles.flatMap((combien, f) => Array.from({ length: combien }, () => f));
+  const pas = Math.min(60, 840 / Math.ceil(toutes.length / 5));
+  return toutes.map((f, i) => {
     const colonne = Math.floor(i / 5);
-    return <circle key={i} className="mo-rond" cx={60 + colonne * 60} cy={60 + (i % 5) * 60} r={23} style={{ fill: couleur(couleurs[famille] ?? 0), '--rang': colonne / 2 } as CSSProperties} />;
+    return <circle key={i} className="mo-rond" cx={n1(30 + pas / 2 + colonne * pas)} cy={n1(180 + ((i % 5) - 2) * pas)} r={n1(pas * 0.385)} style={{ fill: f < 7 ? couleur(f) : 'var(--encre)', '--rang': colonne / 2 } as CSSProperties} />;
   });
 };
+//ms comment : The seventy presets of Arp
+const points = (): ReactNode => grille([14, 15, 9, 8, 8, 16]);
+//ms comment : The seventy-seven presets of Backline
+const pointsBackline = (): ReactNode => grille([10, 10, 6, 10, 8, 8, 17, 8]);
+
+//ms comment : Three guitar picks, their colours one inside the other
+const mediators = (): ReactNode =>
+  ([[170, 190, 150, -14], [462, 172, 172, 6], [744, 190, 150, 20]] as const).map(([x, y, taille, angle], i) => (
+    <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
+      {BANDES.map((k) => (
+        <path key={k} className="mo-rond" d="M0 98C-20 98 -30 80 -52 46C-76 8 -98 -30 -94 -54C-88 -86 -44 -98 0 -98S88 -86 94 -54C98 -30 76 8 52 46C30 80 20 98 0 98Z" transform={`translate(0 ${n1(-k * 1.6)}) scale(${((taille / 98) * (1 - k / 7.6)).toFixed(3)})`} style={{ fill: couleur(k), '--rang': i * 2 + k / 2 } as CSSProperties} />
+      ))}
+    </g>
+  ));
+
+//ms comment : Seven strings, pulled by one finger
+const cordes = (): ReactNode =>
+  BANDES.map((k) => {
+    const y = 42 + k * 46;
+    const tire = Math.max(0, 1 - Math.abs(k - 3) / 3.4);
+    return <path key={k} className="mo-bande" pathLength={1} d={`M-20 ${y}L560 ${n1(y - tire * 92)}L920 ${y}`} style={{ stroke: couleur(k), strokeWidth: 21 - k * 2, strokeLinejoin: 'round', '--rang': k } as CSSProperties} />;
+  });
+
+//ms comment : Two reels and the tape between them
+const bobines = (): ReactNode => (
+  <>
+    <Ruban e={9} points={[[-40, 318], [230, 318], [670, 318], [940, 318]]} />
+    {[230, 670].map((x, i) => (
+      <g key={x}>
+        <Disques x={x} y={150} r={142} rang={i} />
+        {[0, 120, 240].map((a) => <circle key={a} className="mo-trou" cx={n1(x + 34 * Math.cos((a * Math.PI) / 180))} cy={n1(150 + 34 * Math.sin((a * Math.PI) / 180))} r={11} />)}
+      </g>
+    ))}
+  </>
+);
+
+//ms comment : A flat sound goes through a pedal and comes out alive
+const pedale = (): ReactNode => (
+  <>
+    <Ruban e={9} points={[[-40, 180], [400, 180]]} />
+    <Ruban e={9} points={courbe(450, 980, (x): Point => [x, 180 - 74 * Math.sin(((x - 450) / 150) * Math.PI)])} />
+    <rect x={300} y={26} width={220} height={308} rx={22} style={{ fill: 'var(--encre)' }} />
+    {[354, 466].map((x) => <Disques key={x} x={x} y={92} r={36} n={3} />)}
+    <Disques x={410} y={246} r={58} />
+  </>
+);
+
+//ms comment : A wave pushed until its top is cut flat, then torn
+const ecrase = (): ReactNode => (
+  <Ruban
+    e={9}
+    points={[...courbe(-60, 360, (x): Point => [x, 180 - 62 * Math.sin(((x - 360) / 140) * Math.PI)]), [398, 88], [496, 88], [540, 272], [644, 272], [644, 88], [752, 88], [752, 272], [860, 272], [860, 88], [980, 88]]}
+  />
+);
+
+//ms comment : A thread of sound that comes out as wide as a wall
+const cornet = (): ReactNode =>
+  BANDES.map((k) => {
+    const [haut, bas] = [k, k + 1.03].map((i) => ({ pres: n1(166 + i * 4), loin: n1(-20 + (i * 400) / 7) }));
+    if (!haut || !bas) return null;
+    const dessus = `M-20 ${haut.pres}H250C480 ${haut.pres} 470 ${haut.loin} 720 ${haut.loin}H920`;
+    const dessous = `V${bas.loin}H720C470 ${bas.loin} 480 ${bas.pres} 250 ${bas.pres}H-20Z`;
+    return <path key={k} className="mo-rond" d={dessus + dessous} style={{ fill: couleur(k), '--rang': k } as CSSProperties} />;
+  });
+
+//ms comment : Eight speakers in two rows
+const enceintes = (): ReactNode =>
+  Array.from({ length: 8 }, (_, i) => (
+    <g key={i}>
+      <Disques x={187 + (i % 4) * 175} y={94 + Math.floor(i / 4) * 172} r={80} rang={(i % 4) + Math.floor(i / 4)} />
+    </g>
+  ));
 
 //ms comment : Two rings held together
 const anneaux = (): ReactNode => (
@@ -158,7 +223,7 @@ const question = (): ReactNode => (
 const route = (): ReactNode => <Ruban e={12} points={[[-40, 60], ...arc(700, 120, 60, -90, 90), ...arc(200, 240, 60, 270, 90), [960, 300]]} />;
 
 //ms comment : Every drawing by name
-const DESSINS = { depart, suite, ondes, filtre, volume, boucle, echos, points, anneaux, potard, question, route } satisfies Record<string, () => ReactNode>;
+const DESSINS = { depart, suite, ondes, filtre, volume, boucle, echos, points, pointsBackline, mediators, cordes, bobines, pedale, ecrase, cornet, enceintes, anneaux, potard, question, route } satisfies Record<string, () => ReactNode>;
 //ms comment : Name of a drawing
 export type NomDeDessin = keyof typeof DESSINS;
 

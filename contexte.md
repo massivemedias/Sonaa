@@ -70,7 +70,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   indexée. Un plugin de plus : `src/studio/plugins.ts`, `seo-guides.ts`, `src/langue/studio-page.ts`, `studio-seo.ts`.
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
-  est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika). Un guide est fait des mêmes
+  est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika).
+  Celui de Backline aussi (206 sons, dont les 77 presets, 5 images, 3 films), le 31 déc 2026. Un guide est fait des mêmes
   affiches que `/studio/`, une par chapitre (Mika, le même jour : « fais quelque chose comme la page d'accueil de
   studio ») : un grand nom, un ruban dessiné, le vrai écran, sans jouet, avec le vrai logo du plugin (`logo.svg`, copié
   de l'app). Les colonnes de texte serrées et les lettres cursives sont refusées. Les
@@ -683,6 +684,8 @@ que les labels aillent la chercher selon le style ».
   Backline (une guitare dans le ruban) sur `/studio/`, slogans et captures en français et en anglais.
 - 31 déc 2026, Claude Code : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont leur page (« chaque plugin doit
   avoir sa place », Mika) : 52 plugins partout, textes et images en français et en anglais, images de partage refaites.
+- 31 déc 2026, Claude Code : le guide de Backline dans le RTFM, en français et en anglais, neuf rubans dessinés de plus ;
+  la barre des chapitres d'un guide ne dépasse plus de l'écran à 1280 points de large.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
 - 31 déc 2026, Claude Code : toutes les images de Sonaa Studio refaites sur la 1.2.1446 (« attention on a évolué ! », Mika) :
