@@ -214,7 +214,7 @@ function AfficheDuHaut({ slug, guide }: { readonly slug: SlugGuide; readonly gui
     </div>
   );
   return (
-    <header ref={boite} className={`rtfm-tete rtfm-haut aff${mur ? ' aff-large' : ''}`} data-fond={fond} style={lettres(nom)}>
+    <header ref={boite} className={`rtfm-tete rtfm-haut aff${mur ? ' aff-large' : ''}`} data-fond={fond} data-plugin={slug} style={lettres(nom)}>
       {mur && dessin}
       <div className="aff-mots">
         <Fil slug={slug} />

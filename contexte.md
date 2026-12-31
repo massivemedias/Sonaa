@@ -73,8 +73,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
   est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika).
-  Celui de Backline aussi (206 sons, dont les 77 presets, 5 images, 3 films), le 31 déc 2026. Celui de Bass est écrit sur la branche (343 sons, les 21 faces en images,
-  3 films), avis de Mika attendu avant de publier. Un guide est fait des mêmes
+  Celui de Backline aussi (206 sons, dont les 77 presets, 5 images, 3 films), le 31 déc 2026. Celui de Bass est en ligne (343 sons, les 21 faces en images,
+  3 films). Celui de Tandem est écrit sur la branche (219 sons, 3 films), avis de Mika attendu avant de publier. Un guide est fait des mêmes
   affiches que `/studio/`, une par chapitre (Mika, le même jour : « fais quelque chose comme la page d'accueil de
   studio ») : un grand nom, un ruban dessiné, le vrai écran, sans jouet, avec le vrai logo du plugin (`logo.svg`, copié
   de l'app). Les colonnes de texte serrées et les lettres cursives sont refusées. Les
@@ -690,7 +690,8 @@ que les labels aillent la chercher selon le style ».
 - 31 déc 2026, Claude Code : le guide de Backline dans le RTFM, en français et en anglais, neuf rubans dessinés de plus ;
   la barre des chapitres d'un guide ne dépasse plus de l'écran à 1280 points de large.
 - 31 déc 2026, Claude Code : le guide de Bass dans le RTFM, en français et en anglais, avec une grille de ses 21 faces à
-  écouter ; pas encore publié.
+  écouter ; publié le même jour.
+- 31 déc 2026, Claude Code : le guide de Tandem dans le RTFM, en français et en anglais ; pas encore publié.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
 - 31 déc 2026, Claude Code : toutes les images de Sonaa Studio refaites sur la 1.2.1446 (« attention on a évolué ! », Mika) :

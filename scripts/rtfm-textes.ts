@@ -23,6 +23,15 @@ const anglais = new Map(
     .map((l) => l.split('\t') as [string, string])
     .map(([fr, en]) => [fr, en] as const)
 );
+//ms comment : English of the help lines the app has not translated yet
+for (const [fr, en] of [
+  ['La hauteur de A, en demi-tons.', 'The pitch of A, in semitones.'],
+  ['La hauteur de B, en demi-tons. +7 : une quinte. +12 : une octave.', 'The pitch of B, in semitones. +7: a fifth. +12: an octave.'],
+  ['Le volume de A avant les filtres.', 'The level of A before the filters.'],
+  ['Le volume de B avant les filtres. Tout en bas, il se tait.', 'The level of B before the filters. All the way down, it is silent.'],
+  ['Combien de notes à la fois.', 'How many notes at once.'],
+  ["Combien de copies de chaque oscillateur. Plus il y en a, plus c'est épais.", 'How many copies of each oscillator. The more there are, the thicker it gets.'],
+] as const) if (!anglais.has(fr)) anglais.set(fr, en);
 //ms comment : Texts without an English version, told at the end
 const oublies: string[] = [];
 //ms comment : Gives the English text, or keeps the French one and remembers it

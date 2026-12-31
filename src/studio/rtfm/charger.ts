@@ -36,6 +36,13 @@ const GUIDES: Readonly<Record<SlugGuide, (langue: Langue) => Promise<GuideCharge
     ]);
     return { guide, reglages };
   },
+  tandem: async (langue) => {
+    const [guide, reglages] = await Promise.all([
+      langue === 'fr' ? import('./tandem.fr.ts').then((m) => m.TANDEM_FR) : import('./tandem.en.ts').then((m) => m.TANDEM_EN),
+      import('./donnees/tandem.json').then((m) => m.default as unknown as GuideCharge['reglages']),
+    ]);
+    return { guide, reglages };
+  },
 };
 
 //ms comment : Loads a guide
