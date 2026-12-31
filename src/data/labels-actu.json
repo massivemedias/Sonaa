@@ -52063,11 +52063,11 @@
     "format": "CD, Album"
    },
    {
-    "titre": "Sid Vicious With The Idols",
-    "artiste": "Sid Vicious With The Idols",
+    "titre": "Live At The Longbranch Saloon",
+    "artiste": "The Modern Lovers",
     "annee": 1995,
-    "image": "https://i.discogs.com/odx2W9uYpXlFjs05DACnsUPUkY6Utno27f_d3ILIqTU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3NzI0/ODMtMTQyNjMyMjk5/Ni01MDgzLmpwZWc.jpeg",
-    "url": "https://www.discogs.com/release/6772483",
+    "image": "https://i.discogs.com/5x_tnLjXGAwGVIXRZipw190TSzXrebyLI0g2vk-f3Zo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDcx/NjU5LTE2MDI5MzM2/MTMtOTM1OC5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/16071659",
     "format": "CD, Album"
    }
   ],
@@ -55419,6 +55419,14 @@
  "out-of-season": {
   "recentes": [
    {
+    "titre": "III",
+    "artiste": "Fief",
+    "annee": 2026,
+    "image": null,
+    "url": "https://www.discogs.com/release/39602900",
+    "format": "CD"
+   },
+   {
     "titre": "Medieval Noir",
     "artiste": "Erang",
     "annee": 2026,
@@ -55449,14 +55457,6 @@
     "image": null,
     "url": "https://www.discogs.com/release/39074276",
     "format": "CD, Album, Ltd"
-   },
-   {
-    "titre": "Between The Sun And The Moon On Mount Blue Job",
-    "artiste": "Hoarfrost",
-    "annee": 2026,
-    "image": "https://i.discogs.com/EJKliPly0LNS_1d9ZH2qmJWWaXOOzq4SjoXHrYg-G9M/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODY3/ODkyLTE3OTMyNDM2/NTMtMTUyMS5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/38867892",
-    "format": "Cass, Ele"
    }
   ],
   "recentesLe": "2026-12-31"
