@@ -79,7 +79,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
   est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika).
   Celui de Backline aussi (206 sons, dont les 77 presets, 5 images, 3 films), le 31 déc 2026. Celui de Bass est en ligne (343 sons, les 21 faces en images,
-  3 films). Celui de Tandem est en ligne. Celui de Limbo est écrit sur la branche, avis de Mika attendu avant de publier. Un guide est fait des mêmes
+  3 films). Celui de Tandem est en ligne. Ceux de Limbo (212 sons) et de Touch
+  (170 sons) sont écrits sur la branche, avis de Mika attendu avant de publier. Un guide est fait des mêmes
   affiches que `/studio/`, une par chapitre (Mika, le même jour : « fais quelque chose comme la page d'accueil de
   studio ») : un grand nom, un ruban dessiné, le vrai écran, sans jouet, avec le vrai logo du plugin (`logo.svg`, copié
   de l'app). Les colonnes de texte serrées et les lettres cursives sont refusées. Les
@@ -699,6 +700,7 @@ que les labels aillent la chercher selon le style ».
   écouter ; publié le même jour.
 - 31 déc 2026, Claude Code : le guide de Tandem dans le RTFM, en français et en anglais ; publié le soir même.
 - 31 déc 2026, Claude Code : le guide de Limbo dans le RTFM, en français et en anglais (sons, captures, 3 films) ; pas encore publié.
+- 31 déc 2026, Claude Code : le guide de Touch dans le RTFM, en français et en anglais (170 sons, captures, 3 films) ; pas encore publié.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
 - 31 déc 2026, Claude Code : toutes les images de Sonaa Studio refaites sur la 1.2.1446 (« attention on a évolué ! », Mika) :

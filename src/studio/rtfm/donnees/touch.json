@@ -1,0 +1,1089 @@
+{
+ "doigts": {
+  "fr": [
+   "L'écran des doigts",
+   "Un rond par doigt : de côté la note, de haut en bas Slide, et plus tu appuies, plus il grossit. Tu peux y jouer à la souris.",
+   "La molette change d'octave ; pendant que tu tiens un rond, elle règle la pression."
+  ],
+  "en": [
+   "The finger screen",
+   "One circle per finger: sideways is the note, up and down is Slide, and the harder you press, the bigger it gets. You can play it with the mouse.",
+   "The wheel changes octave; while you hold a circle, it sets the pressure."
+  ]
+ },
+ "geste0": {
+  "fr": [
+   "Strike",
+   "La frappe : la vitesse à laquelle le doigt se pose.",
+   "Doucement, la note arrive de loin. Fort, elle claque."
+  ],
+  "en": [
+   "Strike",
+   "The strike: how fast the finger lands.",
+   "Softly, the note comes from afar. Hard, it snaps."
+  ]
+ },
+ "geste1": {
+  "fr": [
+   "Glide",
+   "Le doigt qui va de côté. La note le suit déjà : ici, ce que sa vitesse change en plus.",
+   "Un peu de Vibrato ou de Cutoff, et le son s'anime dès que tu bouges."
+  ],
+  "en": [
+   "Glide",
+   "The finger moving sideways. The note already follows it: here, what its speed changes on top.",
+   "A little Vibrato or Cutoff, and the sound comes alive as soon as you move."
+  ]
+ },
+ "geste2": {
+  "fr": [
+   "Slide",
+   "Le doigt qui monte ou descend le long de la touche.",
+   "Sur une matière, il change son timbre sans toucher à la note."
+  ],
+  "en": [
+   "Slide",
+   "The finger moving up or down along the key.",
+   "On a material, it changes the tone without touching the note."
+  ]
+ },
+ "geste3": {
+  "fr": [
+   "Press",
+   "La pression, une fois le doigt posé. C'est elle qui fait vivre la note.",
+   "Volume à 100 : sans appuyer, un souffle ; à fond, tout le son."
+  ],
+  "en": [
+   "Press",
+   "The pressure, once the finger is down. It is what brings the note to life.",
+   "Volume at 100: without pressing, a whisper; all the way down, the full sound."
+  ]
+ },
+ "geste4": {
+  "fr": [
+   "Lift",
+   "Le doigt qui se lève : sa vitesse au départ.",
+   "Avec Release, un doigt levé d'un coup laisse la note s'envoler, ou la coupe net."
+  ],
+  "en": [
+   "Lift",
+   "The finger lifting: how fast it leaves.",
+   "With Release, a finger lifted quickly lets the note fly away, or cuts it dead."
+  ]
+ },
+ "*.curve": {
+  "fr": [
+   "Le ruban",
+   "Un brin par réglage que ce geste change, large comme sa force. Tire vers le haut : tout arrive dès le début. Vers le bas : seulement à la fin."
+  ],
+  "en": [
+   "The ribbon",
+   "One strand per setting this gesture changes, as wide as its strength. Drag up: everything comes right away. Down: only at the end."
+  ]
+ },
+ "weight": {
+  "fr": [
+   "Weight",
+   "Le poids du doigt. À 0 %, le son colle au moindre tremblement. Plus haut, il suit avec lenteur, comme un archet lourd.",
+   "20 à 40 % calment un contrôleur nerveux."
+  ],
+  "en": [
+   "Weight",
+   "The weight of the finger. At 0 %, the sound sticks to the slightest tremble. Higher, it follows slowly, like a heavy bow.",
+   "20 to 40 % calms a nervous controller."
+  ]
+ },
+ "slide": {
+  "fr": [
+   "Slide part de",
+   "L'endroit de la touche où Slide ne change rien."
+  ],
+  "en": [
+   "Slide starts from",
+   "The spot on the key where Slide changes nothing."
+  ],
+  "choix": [
+   {
+    "nom": "Middle",
+    "fr": "le milieu de la touche. En haut et en bas, l'inverse l'un de l'autre.",
+    "en": "the middle of the key. Up and down do the opposite of each other."
+   },
+   {
+    "nom": "Landing",
+    "fr": "l'endroit où le doigt se pose. Chaque note part du même son.",
+    "en": "the spot where the finger lands. Every note starts from the same sound."
+   },
+   {
+    "nom": "Bottom",
+    "fr": "tout en bas. Tout en haut, le geste est entier.",
+    "en": "the very bottom. At the very top, the gesture is complete."
+   }
+  ]
+ },
+ "intune": {
+  "fr": [
+   "In Tune",
+   "Ramène la note juste quand le doigt s'arrête. Le vibrato et les glissés restent entiers.",
+   "30 à 50 % : tu joues juste, et ça ne s'entend pas."
+  ],
+  "en": [
+   "In Tune",
+   "Brings the note back in tune when the finger stops. Vibrato and slides stay whole.",
+   "30 to 50 %: you play in tune, and nobody hears it working."
+  ]
+ },
+ "bend": {
+  "fr": [
+   "Bend",
+   "Combien le doigt qui va de côté change la note. À 100 %, elle le suit exactement. À 0 %, elle ne bouge plus."
+  ],
+  "en": [
+   "Bend",
+   "How much the finger moving sideways changes the note. At 100 %, it follows exactly. At 0 %, it no longer moves."
+  ]
+ },
+ "?.model": {
+  "fr": [
+   "Matière",
+   "Ce qui sonne : un archet, une anche, une corde, du verre, un synthé. Il y en a treize, et deux jouent ensemble, A et B."
+  ],
+  "en": [
+   "Material",
+   "What makes the sound: a bow, a reed, a string, glass, a synth. There are thirteen, and two play together, A and B."
+  ],
+  "choix": [
+   {
+    "nom": "Bow",
+    "fr": "un archet sur une corde. Il ne sonne que si tu pousses.",
+    "en": "a bow on a string. It only sounds if you push."
+   },
+   {
+    "nom": "Reed",
+    "fr": "une anche : clarinette, saxophone. La pression est ton souffle.",
+    "en": "a reed: clarinet, saxophone. Pressure is your breath."
+   },
+   {
+    "nom": "Flute",
+    "fr": "un jet d'air. Plus tu pousses, plus il s'éclaire.",
+    "en": "a jet of air. The harder you push, the brighter it gets."
+   },
+   {
+    "nom": "String",
+    "fr": "une corde pincée, de la main posée dessus à la guitare sans fin.",
+    "en": "a plucked string, from a muted one to an endless guitar."
+   },
+   {
+    "nom": "Mallet",
+    "fr": "des lames, des bols, des cloches, des peaux.",
+    "en": "bars, bowls, bells, skins."
+   },
+   {
+    "nom": "Glass",
+    "fr": "le bord d'un verre, frotté du doigt.",
+    "en": "the rim of a glass, rubbed with a finger."
+   },
+   {
+    "nom": "Saw",
+    "fr": "sept dents de scie, le gros synthé.",
+    "en": "seven saws, the big synth."
+   },
+   {
+    "nom": "Sync",
+    "fr": "une onde ramenée au départ : le son qui crie sous le doigt.",
+    "en": "a wave pulled back to its start: the sound that screams under the finger."
+   },
+   {
+    "nom": "Fold",
+    "fr": "une onde pliée, de la flûte au grondement.",
+    "en": "a folded wave, from flute to growl."
+   },
+   {
+    "nom": "FM",
+    "fr": "une onde qui en module une autre : pianos électriques, métal.",
+    "en": "one wave modulating another: electric pianos, metal."
+   },
+   {
+    "nom": "Voice",
+    "fr": "une gorge et ses voyelles.",
+    "en": "a throat and its vowels."
+   },
+   {
+    "nom": "Tones",
+    "fr": "quarante-huit harmoniques, un orgue très souple.",
+    "en": "forty-eight harmonics, a very supple organ."
+   },
+   {
+    "nom": "Air",
+    "fr": "du vent dans un tuyau.",
+    "en": "wind in a pipe."
+   }
+  ]
+ },
+ "?.tune": {
+  "fr": [
+   "Tune",
+   "La hauteur de cette matière, en demi-tons.",
+   "B une octave au-dessus de A : le son s'ouvre."
+  ],
+  "en": [
+   "Tune",
+   "The pitch of this material, in semitones.",
+   "B an octave above A: the sound opens up."
+  ]
+ },
+ "?.fine": {
+  "fr": [
+   "Fine",
+   "La hauteur, au centième de demi-ton.",
+   "3 à 8 centièmes d'écart entre A et B : ça bat doucement, c'est plus large."
+  ],
+  "en": [
+   "Fine",
+   "The pitch, in hundredths of a semitone.",
+   "3 to 8 cents between A and B: it beats gently, it feels wider."
+  ]
+ },
+ "blend": {
+  "fr": [
+   "Blend",
+   "Le mélange entre A et B. À 0 %, A seule. À 100 %, B seule. L'onde montre tout le chemin : tire le trait.",
+   "Relie-le à Slide ou à Press : une matière devient l'autre sous ton doigt."
+  ],
+  "en": [
+   "Blend",
+   "The mix between A and B. At 0 %, A alone. At 100 %, B alone. The wave shows the whole way: drag the line.",
+   "Link it to Slide or Press: one material turns into the other under your finger."
+  ]
+ },
+ "sub": {
+  "fr": [
+   "Sub",
+   "Une onde pure, une octave sous A. Elle reste pleine même quand le filtre est fermé ou que ton doigt appuie à peine.",
+   "Le son est trop maigre ou il siffle ? Monte-le."
+  ],
+  "en": [
+   "Sub",
+   "A pure wave, one octave below A. It stays full even when the filter is closed or your finger barely presses.",
+   "Is the sound too thin or whistling? Turn it up."
+  ]
+ },
+ "type": {
+  "fr": [
+   "Filtre",
+   "Ce que le filtre laisse passer."
+  ],
+  "en": [
+   "Filter",
+   "What the filter lets through."
+  ],
+  "choix": [
+   {
+    "nom": "Low 24",
+    "fr": "coupe les aigus franchement.",
+    "en": "cuts the highs firmly."
+   },
+   {
+    "nom": "Low 12",
+    "fr": "coupe les aigus en douceur.",
+    "en": "cuts the highs gently."
+   },
+   {
+    "nom": "Band",
+    "fr": "garde le milieu.",
+    "en": "keeps the middle."
+   },
+   {
+    "nom": "High",
+    "fr": "enlève les graves.",
+    "en": "removes the lows."
+   }
+  ]
+ },
+ "cutoff": {
+  "fr": [
+   "Cutoff",
+   "Où le filtre coupe. Bas, le son est sombre. Haut, tout passe.",
+   "La bande jaune montre jusqu'où tes gestes l'emmènent."
+  ],
+  "en": [
+   "Cutoff",
+   "Where the filter cuts. Low, the sound is dark. High, everything passes.",
+   "The yellow band shows how far your gestures take it."
+  ]
+ },
+ "res": {
+  "fr": [
+   "Res",
+   "Fait ressortir ce qui est juste à la coupure. Beaucoup : elle chante une note."
+  ],
+  "en": [
+   "Res",
+   "Brings out what sits right at the cutoff. A lot: it sings a note."
+  ]
+ },
+ "drive": {
+  "fr": [
+   "Drive",
+   "Pousse le son dans une saturation, doigt par doigt : un accord reste clair.",
+   "Relié à Press, il ne mord que quand tu appuies."
+  ],
+  "en": [
+   "Drive",
+   "Pushes the sound into saturation, finger by finger: a chord stays clear.",
+   "Linked to Press, it only bites when you press."
+  ]
+ },
+ "key": {
+  "fr": [
+   "Key",
+   "Le filtre s'ouvre avec les notes aiguës. À 100 %, le timbre reste le même partout."
+  ],
+  "en": [
+   "Key",
+   "The filter opens with high notes. At 100 %, the tone stays the same everywhere."
+  ]
+ },
+ "env": {
+  "fr": [
+   "Env",
+   "Combien chaque note ouvre le filtre au départ. À gauche du centre, elle le ferme."
+  ],
+  "en": [
+   "Env",
+   "How much each note opens the filter at the start. Left of centre, it closes it."
+  ]
+ },
+ "edecay": {
+  "fr": [
+   "Decay du filtre",
+   "Le temps que met le filtre à revenir après la frappe."
+  ],
+  "en": [
+   "Filter Decay",
+   "How long the filter takes to come back after the strike."
+  ]
+ },
+ "attack": {
+  "fr": [
+   "Attack",
+   "Le temps que met la note à arriver.",
+   "Relié à Strike : une frappe douce entre lentement, une frappe forte tout de suite."
+  ],
+  "en": [
+   "Attack",
+   "How long the note takes to arrive.",
+   "Linked to Strike: a soft strike fades in slowly, a hard one comes at once."
+  ]
+ },
+ "decay": {
+  "fr": [
+   "Decay",
+   "Le temps pour descendre du sommet jusqu'à Sustain."
+  ],
+  "en": [
+   "Decay",
+   "The time to fall from the peak to Sustain."
+  ]
+ },
+ "sustain": {
+  "fr": [
+   "Sustain",
+   "Le niveau gardé tant que le doigt reste posé. Press agit par-dessus."
+  ],
+  "en": [
+   "Sustain",
+   "The level kept while the finger stays down. Press acts on top of it."
+  ]
+ },
+ "release": {
+  "fr": [
+   "Release",
+   "Le temps pour s'éteindre une fois le doigt levé."
+  ],
+  "en": [
+   "Release",
+   "How long it takes to fade once the finger lifts."
+  ]
+ },
+ "filtre": {
+  "fr": [
+   "Le filtre",
+   "Ce que le filtre laisse passer, du grave à gauche à l'aigu à droite. Tire le point : de côté Cutoff, de haut en bas Res.",
+   "Quand tu joues, il bouge avec ton doigt."
+  ],
+  "en": [
+   "The filter",
+   "What the filter lets through, from low on the left to high on the right. Drag the dot: sideways for Cutoff, up and down for Res.",
+   "As you play, it moves with your finger."
+  ]
+ },
+ "enveloppe": {
+  "fr": [
+   "L'enveloppe",
+   "Comment la note arrive, descend, tient et s'éteint. Tire les points."
+  ],
+  "en": [
+   "The envelope",
+   "How the note arrives, drops, holds and fades. Drag the dots."
+  ]
+ },
+ "vib.rate": {
+  "fr": [
+   "Vitesse du vibrato",
+   "La vitesse du vibrato qui se fait tout seul.",
+   "5 à 6 Hz, celle d'un violoniste."
+  ],
+  "en": [
+   "Vibrato speed",
+   "The speed of the automatic vibrato.",
+   "5 to 6 Hz, a violinist's speed."
+  ]
+ },
+ "vib": {
+  "fr": [
+   "Vibrato",
+   "Un vibrato qui entre tout seul après le début de la note. Avec une machine MPE, ton doigt le fait mieux : laisse-le à 0 %."
+  ],
+  "en": [
+   "Vibrato",
+   "A vibrato that comes in by itself after the note starts. With an MPE controller, your finger does it better: leave it at 0 %."
+  ]
+ },
+ "poly": {
+  "fr": [
+   "Poly, Mono, Legato",
+   "Poly : une voix par doigt. Mono : une seule note. Legato : une seule, et elle ne repart pas quand les doigts se suivent."
+  ],
+  "en": [
+   "Poly, Mono, Legato",
+   "Poly: one voice per finger. Mono: a single note. Legato: a single one, and it does not restart when fingers overlap."
+  ],
+  "choix": [
+   {
+    "nom": "Poly",
+    "fr": "une voix par doigt.",
+    "en": "one voice per finger."
+   },
+   {
+    "nom": "Mono",
+    "fr": "une seule note, qui repart à chaque fois.",
+    "en": "a single note, restarting each time."
+   },
+   {
+    "nom": "Legato",
+    "fr": "une seule note, qui glisse d'un doigt à l'autre.",
+    "en": "a single note, sliding from one finger to the next."
+   }
+  ]
+ },
+ "glide": {
+  "fr": [
+   "Glide Time",
+   "Le temps pour glisser d'une note à la suivante. En Legato, un doigt posé avant de lever l'autre fait glisser la note."
+  ],
+  "en": [
+   "Glide Time",
+   "How long it takes to slide from one note to the next. In Legato, landing a finger before lifting the other slides the note."
+  ]
+ },
+ "drift": {
+  "fr": [
+   "Drift",
+   "Chaque note bouge un peu toute seule, en hauteur et en timbre, comme un vrai instrument."
+  ],
+  "en": [
+   "Drift",
+   "Every note moves a little by itself, in pitch and tone, like a real instrument."
+  ]
+ },
+ "width": {
+  "fr": [
+   "Width",
+   "L'ouverture entre la gauche et la droite.",
+   "0 % sur une basse, pour qu'elle tienne en mono."
+  ],
+  "en": [
+   "Width",
+   "The width between left and right.",
+   "0 % on a bass, so it holds up in mono."
+  ]
+ },
+ "chorus": {
+  "fr": [
+   "Chorus",
+   "Des copies du son un peu désaccordées, à gauche et à droite."
+  ],
+  "en": [
+   "Chorus",
+   "Slightly detuned copies of the sound, left and right."
+  ]
+ },
+ "delay": {
+  "fr": [
+   "Delay",
+   "Le volume des échos. À 0 %, l'effet est éteint."
+  ],
+  "en": [
+   "Delay",
+   "The volume of the echoes. At 0 %, the effect is off."
+  ]
+ },
+ "time": {
+  "fr": [
+   "Temps du delay",
+   "L'écart entre deux échos, calé sur le tempo."
+  ],
+  "en": [
+   "Delay time",
+   "The gap between two echoes, locked to the tempo."
+  ]
+ },
+ "fb": {
+  "fr": [
+   "Feedback",
+   "Combien de fois l'écho revient."
+  ],
+  "en": [
+   "Feedback",
+   "How many times the echo comes back."
+  ]
+ },
+ "reverb": {
+  "fr": [
+   "Reverb",
+   "La part du son qui part dans la pièce. Chaque doigt a la sienne : relie-la à Press ou à Slide, et une seule note s'éloigne."
+  ],
+  "en": [
+   "Reverb",
+   "How much of the sound goes into the room. Each finger has its own: link it to Press or Slide, and a single note moves away."
+  ]
+ },
+ "size": {
+  "fr": [
+   "Size",
+   "La grandeur de la pièce, et le temps qu'elle résonne."
+  ],
+  "en": [
+   "Size",
+   "The size of the room, and how long it rings."
+  ]
+ },
+ "shimmer": {
+  "fr": [
+   "Shimmer",
+   "Ajoute à la réverbe une octave au-dessus, qui s'envole."
+  ],
+  "en": [
+   "Shimmer",
+   "Adds an octave above to the reverb, taking off."
+  ]
+ },
+ "out": {
+  "fr": [
+   "Volume",
+   "Le volume à la sortie."
+  ],
+  "en": [
+   "Volume",
+   "The output volume."
+  ]
+ },
+ "presets": {
+  "fr": [
+   "Presets",
+   "Les sons tout prêts de Touch, par familles, et les tiens.",
+   "Appuie, glisse, monte le long de la touche : chacun répond autrement."
+  ],
+  "en": [
+   "Presets",
+   "Touch's ready-made sounds, by family, and yours.",
+   "Press, glide, move up the key: each one responds differently."
+  ]
+ },
+ "plus": {
+  "fr": [
+   "Un lien de plus",
+   "Choisis ce que ce geste va changer. Il apparaît au-dessus, prêt à régler."
+  ],
+  "en": [
+   "One more link",
+   "Choose what this gesture will change. It shows up above, ready to adjust."
+  ]
+ },
+ "trackpad": {
+  "fr": [
+   "Trackpad",
+   "Joue cet instrument du bout des doigts, sur le trackpad du Mac. Chaque doigt a sa note, sa force, son glissé et sa pression.",
+   "Un doigt qui glisse de côté change la note, vers le haut il ouvre Slide, et plus il appuie, plus ça vit."
+  ],
+  "en": [
+   "Trackpad",
+   "Play this instrument with your fingertips, on the Mac's trackpad. Each finger has its own note, strike, slide and pressure.",
+   "A finger sliding sideways changes the note, upwards it opens Slide, and the harder it presses, the more it comes alive."
+  ]
+ },
+ "calibrer": {
+  "fr": [
+   "Calibrer",
+   "Règle Sonaa Studio sur ta main : cinq notes toutes douces, puis cinq à fond. Ensuite, toute la course répond, dans tous les instruments.",
+   "Une seule fois par machine : il s'en souvient."
+  ],
+  "en": [
+   "Calibrate",
+   "Sets Sonaa Studio to your hand: five very soft notes, then five as hard as you can. After that, the whole range responds, in every instrument.",
+   "Only once per controller: it remembers."
+  ]
+ },
+ "machine": {
+  "fr": [
+   "Ta machine MPE",
+   "Jaune : Sonaa Studio la reconnaît, chaque doigt a son canal. Sinon, coche MPE à côté de son nom dans Préférences > MIDI.",
+   "Un clavier ordinaire joue aussi : la frappe et l'aftertouch remplacent la pression."
+  ],
+  "en": [
+   "Your MPE controller",
+   "Yellow: Sonaa Studio recognises it, each finger has its own channel. Otherwise, tick MPE next to its name in Preferences > MIDI.",
+   "An ordinary keyboard plays too: velocity and aftertouch stand in for pressure."
+  ]
+ },
+ "x.ashape": {
+  "fr": [
+   "A, premier réglage",
+   "Le geste tourne le premier réglage de la matière A."
+  ],
+  "en": [
+   "A, first control",
+   "The gesture turns the first control of material A."
+  ]
+ },
+ "x.acolor": {
+  "fr": [
+   "A, deuxième réglage",
+   "Le geste tourne le deuxième réglage de la matière A."
+  ],
+  "en": [
+   "A, second control",
+   "The gesture turns the second control of material A."
+  ]
+ },
+ "x.bshape": {
+  "fr": [
+   "B, premier réglage",
+   "Le geste tourne le premier réglage de la matière B."
+  ],
+  "en": [
+   "B, first control",
+   "The gesture turns the first control of material B."
+  ]
+ },
+ "x.bcolor": {
+  "fr": [
+   "B, deuxième réglage",
+   "Le geste tourne le deuxième réglage de la matière B."
+  ],
+  "en": [
+   "B, second control",
+   "The gesture turns the second control of material B."
+  ]
+ },
+ "x.blend": {
+  "fr": [
+   "Vers Blend",
+   "Le geste passe de la matière A à la matière B."
+  ],
+  "en": [
+   "To Blend",
+   "The gesture goes from material A to material B."
+  ]
+ },
+ "x.drive": {
+  "fr": [
+   "Vers Drive",
+   "Le geste fait saturer cette note, et elle seule."
+  ],
+  "en": [
+   "To Drive",
+   "The gesture saturates this note, and only this one."
+  ]
+ },
+ "x.cutoff": {
+  "fr": [
+   "Vers Cutoff",
+   "Le geste ouvre le filtre de cette note : elle s'éclaire."
+  ],
+  "en": [
+   "To Cutoff",
+   "The gesture opens this note's filter: it brightens."
+  ]
+ },
+ "x.res": {
+  "fr": [
+   "Vers Res",
+   "Le geste fait siffler le filtre de cette note."
+  ],
+  "en": [
+   "To Res",
+   "The gesture makes this note's filter whistle."
+  ]
+ },
+ "x.volume": {
+  "fr": [
+   "Vers Volume",
+   "À 100, sans le geste, la note est muette. À 0, il n'y touche pas."
+  ],
+  "en": [
+   "To Volume",
+   "At 100, without the gesture, the note is silent. At 0, it leaves it alone."
+  ]
+ },
+ "x.vibrato": {
+  "fr": [
+   "Vers Vibrato",
+   "Le geste fait trembler la note."
+  ],
+  "en": [
+   "To Vibrato",
+   "The gesture makes the note tremble."
+  ]
+ },
+ "x.reverb": {
+  "fr": [
+   "Vers Reverb",
+   "Le geste envoie cette note, et elle seule, dans la pièce."
+  ],
+  "en": [
+   "To Reverb",
+   "The gesture sends this note, and only this one, into the room."
+  ]
+ },
+ "x.attack": {
+  "fr": [
+   "Vers Attack",
+   "Le geste rallonge l'attaque. À gauche du centre, il la raccourcit."
+  ],
+  "en": [
+   "To Attack",
+   "The gesture lengthens the attack. Left of centre, it shortens it."
+  ]
+ },
+ "x.release": {
+  "fr": [
+   "Vers Release",
+   "Le geste laisse la note résonner plus longtemps."
+  ],
+  "en": [
+   "To Release",
+   "The gesture lets the note ring longer."
+  ]
+ },
+ "x.pitch": {
+  "fr": [
+   "Vers Pitch",
+   "Le geste tire la note, jusqu'à une octave."
+  ],
+  "en": [
+   "To Pitch",
+   "The gesture pulls the note, up to an octave."
+  ]
+ },
+ "a.shape": {
+  "fr": [
+   "A Shape",
+   "Le premier potard de la matière A. Il porte le nom de ce qu'il change : la place de l'archet, la voyelle, les plis."
+  ],
+  "en": [
+   "A Shape",
+   "The first knob of material A. It is named after what it changes: the bow position, the vowel, the folds."
+  ]
+ },
+ "a.color": {
+  "fr": [
+   "A Color",
+   "Le deuxième potard de la matière A. Il porte le nom de ce qu'il change : la caisse, le souffle, la brillance."
+  ],
+  "en": [
+   "A Color",
+   "The second knob of material A. It is named after what it changes: the body, the breath, the brightness."
+  ]
+ },
+ "b.shape": {
+  "fr": [
+   "B Shape",
+   "Le premier potard de la matière B. Il porte le nom de ce qu'il change."
+  ],
+  "en": [
+   "B Shape",
+   "The first knob of material B. It is named after what it changes."
+  ]
+ },
+ "b.color": {
+  "fr": [
+   "B Color",
+   "Le deuxième potard de la matière B. Il porte le nom de ce qu'il change."
+  ],
+  "en": [
+   "B Color",
+   "The second knob of material B. It is named after what it changes."
+  ]
+ },
+ "forme0": {
+  "fr": [
+   "Position",
+   "Où l'archet frotte. À gauche, près de la touche : doux et voilé. À droite, près du chevalet : il grince."
+  ],
+  "en": [
+   "Position",
+   "Where the bow rubs. Left, over the fingerboard: soft and veiled. Right, near the bridge: it squeaks."
+  ]
+ },
+ "forme1": {
+  "fr": [
+   "Bore",
+   "Le tuyau. À gauche, droit : une clarinette. À droite, évasé : un saxophone."
+  ],
+  "en": [
+   "Bore",
+   "The tube. Left, straight: a clarinet. Right, flared: a saxophone."
+  ]
+ },
+ "forme2": {
+  "fr": [
+   "Jet",
+   "La longueur du jet d'air sur l'arête. Court, la flûte est ronde. Long, elle mord et cherche l'octave."
+  ],
+  "en": [
+   "Jet",
+   "The length of the air jet on the edge. Short, the flute is round. Long, it bites and reaches for the octave."
+  ]
+ },
+ "forme3": {
+  "fr": [
+   "Pick",
+   "Où la corde est pincée. À gauche, le pouce au milieu. À droite, l'ongle près du chevalet."
+  ],
+  "en": [
+   "Pick",
+   "Where the string is plucked. Left, the thumb in the middle. Right, the nail near the bridge."
+  ]
+ },
+ "forme4": {
+  "fr": [
+   "Material",
+   "Ce qu'on frappe : une peau, du bois, une tige, du métal, un bol, une cloche."
+  ],
+  "en": [
+   "Material",
+   "What you hit: a skin, wood, a rod, metal, a bowl, a bell."
+  ]
+ },
+ "forme5": {
+  "fr": [
+   "Bowl",
+   "Du bord d'un verre à un grand bol qui chante."
+  ],
+  "en": [
+   "Bowl",
+   "From the rim of a glass to a big singing bowl."
+  ]
+ },
+ "forme6": {
+  "fr": [
+   "Spread",
+   "L'écart entre les sept copies. À 0 %, une seule note. À fond, un mur."
+  ],
+  "en": [
+   "Spread",
+   "The gap between the seven copies. At 0 %, a single note. All the way up, a wall."
+  ]
+ },
+ "forme7": {
+  "fr": [
+   "Ratio",
+   "Jusqu'où la seconde onde court avant qu'on la ramène au départ. C'est lui qui crie."
+  ],
+  "en": [
+   "Ratio",
+   "How far the second wave runs before it is pulled back to the start. This is what screams."
+  ]
+ },
+ "forme8": {
+  "fr": [
+   "Folds",
+   "Combien de fois l'onde se replie sur elle-même. De la flûte au grondement."
+  ],
+  "en": [
+   "Folds",
+   "How many times the wave folds onto itself. From flute to growl."
+  ]
+ },
+ "forme9": {
+  "fr": [
+   "Amount",
+   "La force de la modulation. Peu : un piano électrique. Beaucoup : du métal."
+  ],
+  "en": [
+   "Amount",
+   "The strength of the modulation. A little: an electric piano. A lot: metal."
+  ]
+ },
+ "forme10": {
+  "fr": [
+   "Vowel",
+   "La voyelle : ou, o, a, é, i."
+  ],
+  "en": [
+   "Vowel",
+   "The vowel: oo, oh, ah, eh, ee."
+  ]
+ },
+ "forme11": {
+  "fr": [
+   "Bright",
+   "Jusqu'où montent les harmoniques. À gauche, un sinus. À droite, quarante-huit."
+  ],
+  "en": [
+   "Bright",
+   "How high the harmonics go. Left, a sine. Right, forty-eight of them."
+  ]
+ },
+ "forme12": {
+  "fr": [
+   "Focus",
+   "Du vent large au sifflement sur la note."
+  ],
+  "en": [
+   "Focus",
+   "From wide wind to a whistle on the note."
+  ]
+ },
+ "couleur0": {
+  "fr": [
+   "Body",
+   "La taille de la caisse : du violon au violoncelle."
+  ],
+  "en": [
+   "Body",
+   "The size of the body: from violin to cello."
+  ]
+ },
+ "couleur1": {
+  "fr": [
+   "Bite",
+   "La dureté de l'anche. Souple, elle est ronde. Dure, elle nasille."
+  ],
+  "en": [
+   "Bite",
+   "The hardness of the reed. Soft, it is round. Hard, it turns nasal."
+  ]
+ },
+ "couleur2": {
+  "fr": [
+   "Air",
+   "La part du souffle qu'on entend autour de la note."
+  ],
+  "en": [
+   "Air",
+   "How much breath you hear around the note."
+  ]
+ },
+ "couleur3": {
+  "fr": [
+   "Ring",
+   "Combien de temps la corde sonne. À gauche, la main posée dessus. À fond, elle ne s'arrête plus."
+  ],
+  "en": [
+   "Ring",
+   "How long the string rings. Left, the hand resting on it. All the way up, it never stops."
+  ]
+ },
+ "couleur4": {
+  "fr": [
+   "Hardness",
+   "Ce qui frappe : du feutre à gauche, du métal à droite."
+  ],
+  "en": [
+   "Hardness",
+   "What does the hitting: felt on the left, metal on the right."
+  ]
+ },
+ "couleur5": {
+  "fr": [
+   "Shine",
+   "L'éclat du verre : ses harmoniques et leurs battements."
+  ],
+  "en": [
+   "Shine",
+   "The shine of the glass: its harmonics and their beating."
+  ]
+ },
+ "couleur6": {
+  "fr": [
+   "Pulse",
+   "La forme de l'onde : une dent de scie, un carré, puis une impulsion très fine."
+  ],
+  "en": [
+   "Pulse",
+   "The shape of the wave: a saw, a square, then a very thin pulse."
+  ]
+ },
+ "couleur7": {
+  "fr": [
+   "Edge",
+   "Le tranchant de l'onde : ronde à gauche, en dents à droite."
+  ],
+  "en": [
+   "Edge",
+   "The edge of the wave: round on the left, jagged on the right."
+  ]
+ },
+ "couleur8": {
+  "fr": [
+   "Skew",
+   "Décale l'onde avant de la plier : les harmoniques paires arrivent, le son devient plus creux ou plus plein."
+  ],
+  "en": [
+   "Skew",
+   "Shifts the wave before folding it: even harmonics come in, the sound gets hollower or fuller."
+  ]
+ },
+ "couleur9": {
+  "fr": [
+   "Ratio",
+   "La hauteur de ce qui module, par paliers justes : l'octave, la quinte, puis des cloches."
+  ],
+  "en": [
+   "Ratio",
+   "The pitch of the modulator, in tuned steps: the octave, the fifth, then bells."
+  ]
+ },
+ "couleur10": {
+  "fr": [
+   "Effort",
+   "Du murmure à la voix serrée."
+  ],
+  "en": [
+   "Effort",
+   "From a murmur to a tight voice."
+  ]
+ },
+ "couleur11": {
+  "fr": [
+   "Comb",
+   "Retire une harmonique sur deux : le son se creuse, comme un orgue."
+  ],
+  "en": [
+   "Comb",
+   "Removes every other harmonic: the sound hollows out, like an organ."
+  ]
+ },
+ "couleur12": {
+  "fr": [
+   "Tone",
+   "Ce qu'on entend au-dessus de la note : sombre à gauche, sifflant à droite."
+  ],
+  "en": [
+   "Tone",
+   "What you hear above the note: dark on the left, whistling on the right."
+  ]
+ }
+}
