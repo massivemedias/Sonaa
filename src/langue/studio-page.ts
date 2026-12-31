@@ -172,6 +172,12 @@ export interface TexteStudioPage {
     readonly devise: string;
     readonly usd: string;
     readonly cad: string;
+    readonly eur: string;
+    readonly rembourser: string;
+    readonly rembourseRate: string;
+    readonly rembourserSur: (courriel: string, prix: string) => string;
+    readonly rembourse: (courriel: string) => string;
+    readonly rembourseGarde: (courriel: string) => string;
     readonly prixFaux: string;
     readonly prixDabord: string;
     readonly genre: string;
@@ -434,12 +440,18 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     ouvrir: 'Ouvrir la vente',
     fermer: 'Fermer la vente',
     confirmer: (prix) => `Ouvrir la vente à ${prix}\u00a0?`,
-    prix: 'Prix normal (vide\u00a0: pas décidé)',
+    prix: 'Prix normal, dans chaque monnaie (vide\u00a0: pas décidé)',
     devise: 'Monnaie',
     usd: 'Dollars américains',
     cad: 'Dollars canadiens',
-    prixFaux: 'Écris un prix, par exemple 20 ou 19,50.',
-    prixDabord: 'Écris et enregistre d’abord un prix.',
+    eur: 'Euros',
+    rembourser: 'Rembourser',
+    rembourserSur: (courriel, prix) => `Rembourser ${prix} à ${courriel} et retirer son accès\u00a0? Ça ne s’annule pas.`,
+    rembourse: (courriel) => `${courriel} est remboursé et n’a plus accès à Sonaa Studio.`,
+    rembourseGarde: (courriel) => `${courriel} est remboursé, mais garde l’accès : une autre licence est encore active.`,
+    rembourseRate: 'Le remboursement n’a pas pu être confirmé. Réessaie\u00a0: Stripe ne rembourse jamais deux fois.',
+    prixFaux: 'Écris les trois prix, par exemple 20 ou 19,50.',
+    prixDabord: 'Écris et enregistre d’abord les trois prix.',
     compte: (n) => (n === 0 ? 'Personne n’a encore de licence' : n === 1 ? '1 licence' : `${n} licences`),
     genre: 'Payé',
     cadeau: 'Cadeau',
@@ -722,12 +734,18 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     ouvrir: 'Open the sale',
     fermer: 'Close the sale',
     confirmer: (prix) => `Open the sale at ${prix}?`,
-    prix: 'Normal price (empty: not decided)',
+    prix: 'Normal price, in each currency (empty: not decided)',
     devise: 'Currency',
     usd: 'US dollars',
     cad: 'Canadian dollars',
-    prixFaux: 'Type a price, such as 20 or 19.50.',
-    prixDabord: 'Type and save a price first.',
+    eur: 'Euros',
+    rembourser: 'Refund',
+    rembourserSur: (courriel, prix) => `Refund ${prix} to ${courriel} and take the access back? This cannot be undone.`,
+    rembourse: (courriel) => `${courriel} was refunded and has lost access to Sonaa Studio.`,
+    rembourseGarde: (courriel) => `${courriel} was refunded but keeps access: another licence is still active.`,
+    rembourseRate: 'The refund could not be confirmed. Try again: Stripe never refunds twice.',
+    prixFaux: 'Type the three prices, such as 20 or 19.50.',
+    prixDabord: 'Type and save the three prices first.',
     compte: (n) => (n === 0 ? 'Nobody has a licence yet' : n === 1 ? '1 licence' : `${n} licences`),
     genre: 'Paid',
     cadeau: 'Gift',

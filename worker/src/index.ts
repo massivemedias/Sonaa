@@ -40,7 +40,8 @@ import { SOURCES } from '../../src/data/news-sources.ts';
 import { soirees, toutesLesSoirees } from './agenda.ts';
 import { lireDemande, situer } from './lieux.ts';
 import * as billetterie from './billetterie.ts';
-import { acheter as acheterStudio, confirmer as confirmerStudio } from './studio.ts';
+import { acheter as acheterStudio, confirmer as confirmerStudio, rembourser as rembourserStudio, webhook as webhookStudio } from './studio.ts';
+import { deviseDuPays } from '../../src/lib/achat-studio.ts';
 import { confirmer as confirmerMise, demande as demanderMise, devis as devisMise } from './mise-en-avant.ts';
 import { PasConfigure, chercher as chercherSoundcloud, connexion as connexionSoundcloud, deconnexion as deconnexionSoundcloud, flux as fluxSoundcloud, mesMorceaux, morceauxMm, piece as pieceSoundcloud, rappel as rappelSoundcloud, seance as seanceSoundcloud } from './soundcloud.ts';
 import { jourEtHeure, lireLaPage, lireLeLienSeul, sourceDuLien, texteNu } from '../../src/lib/lire-soiree.ts';
@@ -112,6 +113,11 @@ interface Env {
      navigateur suffit a payer une commande. Voir billetterie.ts. */
   //ms comment : Secret that proves a message comes from Stripe
   readonly STRIPE_WEBHOOK_BILLETS?: string;
+  /* LE SECRET DU WEBHOOK DE SONAA STUDIO (ADR-151), pose par `wrangler secret
+     put STRIPE_WEBHOOK_STUDIO`. Absent, un remboursement fait chez Stripe ne
+     retire pas l'acces ; celui de l'admin, si. */
+  //ms comment : Secret that proves a message about the app comes from Stripe
+  readonly STRIPE_WEBHOOK_STUDIO?: string;
   /* L'IDENTIFIANT PUBLIC DE LA PLATEFORME CONNECT (ca_...), dans
      wrangler.toml : il sert a brancher un compte Stripe qui existe deja
      (OAuth). Vide, le bouton reste cache. Voir billetterie.ts. */
@@ -801,15 +807,28 @@ export default {
       return new Response(JSON.stringify(r.corps), { status: r.statut, headers: entetes(req, env, { 'content-type': 'application/json' }) });
     }
 
-    /* ACHETER SONAA STUDIO : voir studio.ts et ADR-151. */
-    if (req.method === 'POST' && (chemin === 'api/studio/acheter' || chemin === 'api/studio/confirmer')) {
+    /* ACHETER SONAA STUDIO : voir studio.ts et ADR-151. Le webhook vient de
+       Stripe, sans origine : sa signature fait foi. */
+    if (req.method === 'POST' && chemin === 'api/studio/webhook') {
+      const r = await webhookStudio(env, req);
+      return new Response(JSON.stringify(r.corps), { status: r.statut, headers: { 'content-type': 'application/json' } });
+    }
+    if (req.method === 'GET' && chemin === 'api/studio/monnaie') {
+      if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
+      const pays = (req.cf as { country?: unknown } | undefined)?.country;
+      return new Response(JSON.stringify({ devise: deviseDuPays(pays) }), { headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'private, no-store' }) });
+    }
+    if (req.method === 'POST' && (chemin === 'api/studio/acheter' || chemin === 'api/studio/confirmer' || chemin === 'api/studio/rembourser')) {
       if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
       const corps = (await req.json().catch(() => null)) as { session?: unknown } | null;
       let r: { statut: number; corps: unknown };
       if (chemin === 'api/studio/confirmer') r = await confirmerStudio(env, ctx, corps?.session);
       else {
         if (!(await qui(req, env))) return refus(req, env, 401, 'connexion requise');
-        r = await acheterStudio(env, (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, ''), corps);
+        const jeton = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+        if (chemin === 'api/studio/acheter') r = await acheterStudio(env, jeton, corps);
+        else if (await estModerateur(req, env)) r = await rembourserStudio(env, jeton, corps);
+        else return refus(req, env, 403, 'reserve a la moderation');
       }
       return new Response(JSON.stringify(r.corps), { status: r.statut, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) });
     }

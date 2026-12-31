@@ -12,7 +12,8 @@ import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
-import { confirmerAchat, lireMaLicence, ouvrirAchat, prixEcrit, retirerPoste, sessionDuRetour, type MaLicence, type Poste } from '../lib/licence-studio.ts';
+import { confirmerAchat, lireMaLicence, lireMonnaie, ouvrirAchat, prixEcrit, retirerPoste, sessionDuRetour, type MaLicence, type Poste } from '../lib/licence-studio.ts';
+import { DEVISES, deviseValide, type Devise } from '../lib/achat-studio.ts';
 import { useSession } from '../lib/useSession.ts';
 import '../atlas/credits.css';
 import '../atlas/admin.css';
@@ -28,6 +29,8 @@ export function LicenceStudio() {
   const compte = session?.user.id;
   //ms comment : What the account may do, null while it loads
   const [ma, setMa] = useState<MaLicence | null>(null);
+  //ms comment : Currency of the price, null until the country is known
+  const [devise, setDevise] = useState<Devise | null>(null);
   //ms comment : Sentence shown after an action
   const [mot, setMot] = useState<string | null>(null);
   //ms comment : True while something is being asked
@@ -44,6 +47,11 @@ export function LicenceStudio() {
       return null;
     }
   }, [mots.panne]);
+  //ms comment : Asks for the currency of the country, once there is something to buy
+  const aVendre = ma?.ouverte === true && !ma.genre;
+  useEffect(() => {
+    if (aVendre) void lireMonnaie().then((d) => setDevise((choisie) => choisie ?? d));
+  }, [aVendre]);
   //ms comment : Sets the title of the tab
   useEffect(() => {
     document.title = `${mots.titre} · SONAA`;
@@ -69,8 +77,9 @@ export function LicenceStudio() {
 
   //ms comment : Goes to the payment page
   const acheter = async (): Promise<void> => {
+    if (!devise) return;
     setOccupe(true);
-    const url = await ouvrirAchat(langue);
+    const url = await ouvrirAchat(langue, devise);
     if (url) {
       window.location.assign(url);
       return;
@@ -102,8 +111,8 @@ export function LicenceStudio() {
             ? mots.essai(jour(essai))
             : mots.essaiFini
           : mots.sans(ma.essai_jours);
-  const prix = ma?.ouverte && !ma.genre ? (ma.mon_prix ?? ma.prix) : null;
-  const moitie = prix !== null && ma !== null && ma.prix !== null && prix < ma.prix;
+  const prix = aVendre && devise ? ((ma.mon_prix ?? ma.prix)?.[devise] ?? null) : null;
+  const normal = (devise && ma?.prix?.[devise]) ?? null;
   return (
     <>
       <EnTeteSite />
@@ -118,14 +127,24 @@ export function LicenceStudio() {
             {mot}
           </p>
         )}
-        {prix !== null && ma && (
+        {prix !== null && ma && devise && (
           <section className="sets-bloc">
-            <h2>{prixEcrit(prix, ma.devise, langue)}</h2>
+            <h2>{prixEcrit(prix, devise, langue)}</h2>
             <div className="sp-champs">
             <p className="sp-aide">
-              {moitie && ma.prix !== null && `${mots.moitie(prixEcrit(ma.prix, ma.devise, langue))} `}
+              {normal !== null && prix < normal && `${mots.moitie(prixEcrit(normal, devise, langue))} `}
               {mots.comprend(ma.postes_max)}
             </p>
+            <label className="sp-label">
+              {t.studioPage.vente.devise}
+              <select value={devise} onChange={(e) => deviseValide(e.target.value) && setDevise(e.target.value)}>
+                {DEVISES.map((d) => (
+                  <option key={d} value={d}>
+                    {t.studioPage.vente[d]}
+                  </option>
+                ))}
+              </select>
+            </label>
             {session ? (
               <button type="button" className="sp-action" disabled={occupe} onClick={() => void acheter()}>
                 {mots.acheter}
@@ -138,7 +157,7 @@ export function LicenceStudio() {
             </div>
           </section>
         )}
-        {!session && !chargement && prix === null && (
+        {!session && !chargement && !aVendre && (
           <div className="sp-modif-actions">
             <button type="button" className="sp-action" onClick={() => window.dispatchEvent(new Event('sonaa:connexion'))}>
               {t.seConnecter}

@@ -5,7 +5,8 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { langue, t } from '../langue/langue.ts';
-import { donnerLicence, lireVente, listerProprietaires, prixEcrit, prixTape, reglerVente, type Proprietaire, type ReglesVente } from '../lib/licence-studio.ts';
+import { DEVISES, type Devise } from '../lib/achat-studio.ts';
+import { donnerLicence, lireVente, listerProprietaires, prixEcrit, prixEcrits, prixTape, reglerVente, rembourserAchat, type Proprietaire, type ReglesVente } from '../lib/licence-studio.ts';
 
 //ms comment : Writes a day
 const jour = (iso: string): string => new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
@@ -19,10 +20,10 @@ export function VenteStudioAdmin({ tour }: { readonly tour: number }) {
   const mots = t.studioPage.vente;
   //ms comment : Rules saved on the site, null while they load
   const [regles, setRegles] = useState<ReglesVente | null>(null);
-  //ms comment : Price being typed
-  const [prix, setPrix] = useState('');
-  //ms comment : Currency being chosen
-  const [devise, setDevise] = useState('usd');
+  //ms comment : Prices being typed, one per currency
+  const [prix, setPrix] = useState<Readonly<Record<Devise, string>>>({ cad: '', usd: '', eur: '' });
+  //ms comment : Purchase being paid back, null at rest
+  const [enCours, setEnCours] = useState<string | null>(null);
   //ms comment : Who owns the app
   const [gens, setGens] = useState<Proprietaire[]>([]);
   //ms comment : Sentence shown after an action
@@ -34,8 +35,7 @@ export function VenteStudioAdmin({ tour }: { readonly tour: number }) {
       .then((r) => {
         if (!r) return;
         setRegles(r);
-        setPrix(enTexte(r.prix_cents));
-        setDevise(r.devise);
+        setPrix({ cad: enTexte(r.prix_cad), usd: enTexte(r.prix_usd), eur: enTexte(r.prix_eur) });
       })
       .catch((e: unknown) => setMot(lireErreur(e)));
   }, []);
@@ -58,23 +58,24 @@ export function VenteStudioAdmin({ tour }: { readonly tour: number }) {
       setMot(lireErreur(e));
     }
   };
-  //ms comment : Saves the price
+  //ms comment : Saves the three prices
   const envoyer = (e: FormEvent): void => {
     e.preventDefault();
-    const cents = prixTape(prix);
-    if (cents === undefined || (cents === null && regles.ouverte)) {
+    const [cad, usd, eur] = [prixTape(prix.cad), prixTape(prix.usd), prixTape(prix.eur)];
+    if (cad === undefined || usd === undefined || eur === undefined || (regles.ouverte && (cad === null || usd === null || eur === null))) {
       setMot(mots.prixFaux);
       return;
     }
-    void garder({ ...regles, prix_cents: cents, devise });
+    void garder({ ...regles, prix_cad: cad, prix_usd: usd, prix_eur: eur });
   };
   //ms comment : Opens or closes the sale, at the saved price
   const basculer = (): void => {
-    if (regles.prix_cents === null) {
+    const ecrits = prixEcrits(regles, langue);
+    if (ecrits === null) {
       setMot(mots.prixDabord);
       return;
     }
-    if (!regles.ouverte && !window.confirm(mots.confirmer(prixEcrit(regles.prix_cents, regles.devise, langue)))) return;
+    if (!regles.ouverte && !window.confirm(mots.confirmer(ecrits))) return;
     void garder({ ...regles, ouverte: !regles.ouverte });
   };
   //ms comment : Takes a licence back, or gives it again
@@ -87,6 +88,18 @@ export function VenteStudioAdmin({ tour }: { readonly tour: number }) {
     } catch (e) {
       setMot(lireErreur(e));
     }
+  };
+  //ms comment : Pays somebody back, which also takes the licence back
+  const rembourser = async (g: Proprietaire): Promise<void> => {
+    if (!g.achat || g.paye === null || !g.devise || !window.confirm(mots.rembourserSur(g.courriel, prixEcrit(g.paye, g.devise, langue)))) return;
+    setEnCours(g.achat);
+    try {
+      setMot((await rembourserAchat(g.achat)) ? mots.rembourse(g.courriel) : mots.rembourseGarde(g.courriel));
+    } catch {
+      setMot(mots.rembourseRate);
+    }
+    setEnCours(null);
+    relire();
   };
 
   return (
@@ -106,17 +119,13 @@ export function VenteStudioAdmin({ tour }: { readonly tour: number }) {
             </p>
           )}
           <form className="sp-champs" style={{ width: '100%' }} onSubmit={envoyer}>
-            <label className="sp-label">
-              {mots.prix}
-              <input type="text" inputMode="decimal" value={prix} onChange={(e) => setPrix(e.target.value)} />
-            </label>
-            <label className="sp-label">
-              {mots.devise}
-              <select value={devise} onChange={(e) => setDevise(e.target.value)}>
-                <option value="usd">{mots.usd}</option>
-                <option value="cad">{mots.cad}</option>
-              </select>
-            </label>
+            <p className="sp-aide">{mots.prix}</p>
+            {DEVISES.map((d) => (
+              <label key={d} className="sp-label">
+                {mots[d]}
+                <input type="text" inputMode="decimal" value={prix[d]} onChange={(e) => setPrix({ ...prix, [d]: e.target.value })} />
+              </label>
+            ))}
             <button type="submit" className="sp-action">
               {t.studioPage.beta.enregistrer}
             </button>
@@ -145,6 +154,11 @@ export function VenteStudioAdmin({ tour }: { readonly tour: number }) {
                     <td>{jour(g.le)}</td>
                     <td>{g.postes}</td>
                     <td>
+                      {g.achat && (
+                        <button type="button" disabled={enCours !== null} onClick={() => void rembourser(g)}>
+                          {mots.rembourser}
+                        </button>
+                      )}
                       <button type="button" onClick={() => void retirer(g)}>
                         {g.retiree_le ? mots.rendre : mots.retirer}
                       </button>

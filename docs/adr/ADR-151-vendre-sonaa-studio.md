@@ -18,19 +18,29 @@ aidé, à moitié prix pour les autres testeurs, avec un essai de 14 jours pour 
 - L'essai est à la personne et à l'ordinateur : un deuxième compte sur le même ordinateur reprend le même essai.
 - Paiement sur la page de Stripe, par la passerelle (`worker/src/studio.ts`). Le prix vient de la base, jamais de la page.
   Un onglet fermé trop tôt ne perd rien : la page reprend les paiements en attente.
-- L'admin (`#/admin/beta`) porte le prix, la monnaie, l'ouverture de la vente, et offre ou retire une licence.
+- L'admin (`#/admin/beta`) porte les prix, l'ouverture de la vente, et offre ou retire une licence.
+- **Trois monnaies** (Mika, 31 décembre 2026) : dollar canadien, dollar américain, euro, un prix rond écrit pour chacune,
+  jamais une conversion. Le pays du visiteur propose la sienne, il peut en choisir une autre. La base refuse d'ouvrir la
+  vente tant qu'il en manque un.
+- **Rembourser retire l'accès** (Mika, le même jour : « si je dois rembourser il faut que puisse defaire le compte ») :
+  un bouton de l'admin rend l'argent chez Stripe, puis retire la licence. Un remboursement complet fait chez Stripe la
+  retire aussi, par le webhook. Un paiement en double remboursé laisse l'accès, un cadeau aussi. L'app l'apprend à la
+  prochaine ouverture avec Internet, 35 jours au plus tard. Une licence retirée n'ouvre jamais d'essai gratuit.
+- Pas de prix étudiant (Mika, le même jour).
 - Le site ne montre « Acheter » que si `VENTE_STUDIO` est vrai (`src/lib/studio.ts`).
 
 ## Ce que ça ne fait pas
 
 - Aucun prix n'est écrit dans le code ni dans ce fichier. La base refuse d'ouvrir une vente sans prix.
-- Un remboursement se fait dans Stripe, puis « Retirer » dans l'admin : rien ne relie les deux.
+- Un remboursement partiel fait chez Stripe ne retire rien.
 - Les taxes ne sont pas calculées. À décider avant d'ouvrir.
 - Quelqu'un qui modifie l'app elle-même passe outre : la signature empêche seulement d'inventer une licence.
 
 ## Le jour venu
 
-1. Migration `20261230120000_vente_studio.sql`, fonction `studio-licence` (sans verify_jwt), passerelle à la main.
+1. Migration `20261231120000_vente_studio.sql`, fonction `studio-licence` (sans verify_jwt), passerelle à la main.
 2. Copier la moitié publique (`action: cle`) dans l'app, faire le paquet avec `BASE_SOLD`.
-3. Un achat réel, puis son remboursement.
-4. Prix et ouverture dans l'admin, `VENTE_STUDIO` à vrai.
+3. Chez Stripe, un webhook sur `/api/studio/webhook` pour `charge.refunded` (compte SONAA, pas Connect), et son secret :
+   `wrangler secret put STRIPE_WEBHOOK_STUDIO`, tapé par Mika.
+4. Un achat réel, puis son remboursement.
+5. Prix et ouverture dans l'admin, `VENTE_STUDIO` à vrai.

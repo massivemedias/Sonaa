@@ -1,7 +1,7 @@
 import { webcrypto } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { finDe, nouvelleCle, SANS_INTERNET, signer } from '../../supabase/functions/studio-licence/signature.ts';
-import { corpsDAchat, lireAchat } from './achat-studio.ts';
+import { achatDuPaiement, corpsDAchat, deviseDuPays, lireAchat, paiementValide } from './achat-studio.ts';
 import { prixEcrit, prixTape, sessionDuRetour } from './licence-studio.ts';
 
 //ms comment : A payment number for the tests
@@ -15,13 +15,22 @@ describe('acheter Sonaa Studio', () => {
     expect(p.get('success_url')).toBe('https://sonaa.ca/en/studio/?session={CHECKOUT_SESSION_ID}#/studio/licence');
   });
   it('ne prend pour un achat que ce qui en est un, paye', () => {
-    const bon = { id: SESSION, payment_status: 'paid', currency: 'usd', amount_total: 2501, metadata: { achat_studio: 'x' }, customer_details: { email: 'a@x.ca' } };
-    expect(lireAchat(bon)).toEqual({ session: SESSION, payee: true, montant: 2501, devise: 'usd', courriel: 'a@x.ca' });
+    const bon = { id: SESSION, payment_status: 'paid', currency: 'usd', amount_total: 2501, metadata: { achat_studio: 'x' }, customer_details: { email: 'a@x.ca' }, payment_intent: 'pi_3Abcdefgh12' };
+    expect(lireAchat(bon)).toEqual({ session: SESSION, payee: true, montant: 2501, devise: 'usd', courriel: 'a@x.ca', paiement: 'pi_3Abcdefgh12' });
     expect(lireAchat({ ...bon, payment_status: 'unpaid' })?.payee).toBe(false);
     /* une mise en avant payee n'est pas un achat du logiciel */
     expect(lireAchat({ ...bon, metadata: { mise_id: 'x' } })).toBeNull();
     expect(lireAchat({ ...bon, id: 'x' })).toBeNull();
     expect(lireAchat(null)).toBeNull();
+  });
+  it('propose la monnaie du pays', () => {
+    expect(['CA', 'FR', 'BE', 'US', 'JP', undefined].map(deviseDuPays)).toEqual(['cad', 'eur', 'eur', 'usd', 'usd', 'usd']);
+  });
+  it('ne retire une licence que pour un paiement du logiciel', () => {
+    const id = '3f2b8c1a-0d4e-4f6a-9b7c-1a2b3c4d5e6f';
+    expect(achatDuPaiement({ metadata: { achat_studio: id } })).toBe(id);
+    expect(achatDuPaiement({ metadata: { commande_id: id } })).toBeNull();
+    expect([paiementValide('pi_3Abcdefgh12'), paiementValide('pi_3/../x'), paiementValide(null)]).toEqual([true, false, false]);
   });
   it('lit le retour et les prix', () => {
     expect(sessionDuRetour(`?session=${SESSION}`)).toBe(SESSION);
@@ -29,6 +38,7 @@ describe('acheter Sonaa Studio', () => {
     expect([prixTape('20'), prixTape('19,50'), prixTape(' '), prixTape('abc'), prixTape('0,5')]).toEqual([2000, 1950, null, undefined, undefined]);
     expect(prixEcrit(2501, 'usd', 'fr')).toBe('25,01\u00a0$\u00a0US');
     expect(prixEcrit(2000, 'cad', 'en')).toBe('CA$20');
+    expect(prixEcrit(2000, 'eur', 'fr')).toBe('20\u00a0€');
   });
 });
 

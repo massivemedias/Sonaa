@@ -65,8 +65,9 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   personne), changer la date de fin, le message et le bouton. En ligne le 30 déc 2026, base comprise.
 - **Vendre Sonaa Studio le 29 janvier 2027** (30 déc 2026, demande de Mika, ADR-151) : page `#/studio/licence`, règles de
   la vente et licences offertes sous l'onglet « Bêta du Studio » de l'admin, fonction `studio-licence`, passerelle
-  `api/studio/*`. Écrit et essayé en local seulement : vente fermée, prix pas décidé, aucun paiement réel essayé. À
-  installer avec l'accord de Mika : migration `20261230120000_vente_studio.sql`, fonction, passerelle (à la main).
+  `api/studio/*`. Écrit et essayé en local seulement : vente fermée, prix pas décidé, aucun paiement réel essayé. Depuis
+  le 31 déc : prix en CAD, USD et EUR selon le pays, et rembourser retire l'accès d'un seul geste. À
+  installer avec l'accord de Mika : migration `20261231120000_vente_studio.sql`, fonction, passerelle (à la main).
 - **« S'inscrire à la bêta » crée le compte SONAA et met sur la liste d'attente, sur `main`** (29 déc 2026, demande de
   Mika, ADR-149) : courriel et mot de passe, ou Google ; un clic pour qui est déjà connecté. « Se connecter » en haut du
   site ne met toujours personne sur la liste. Code : `src/studio/Prevenir.tsx`, `src/lib/prevenir.ts`,
@@ -668,6 +669,7 @@ Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a cha
 est la publication.
 
 - 30 déc 2026, Claude Code : images de l'infolettre « Quoi de neuf » mises en ligne (`public/infolettre/nouveautes/`), courriel préparé dans Resend.
+- 31 déc 2026, Claude Code : vente du Studio, sur la branche seulement : trois monnaies, bouton « Rembourser » qui retire l'accès (ADR-151).
 - 29 déc 2026, Claude Code : petits textes des bandes de l'accueil en Fraunces italique (choix de Mika devant cinq
   polices en images). Publié.
 - 29 déc 2026, Claude Code : le bouton « S'inscrire à la bêta » crée le compte du site et ajoute à la liste d'attente,

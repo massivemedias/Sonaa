@@ -15,15 +15,17 @@ create table if not exists public.studio_vente (
   id smallint primary key default 1 check (id = 1),
   --ms comment : true when people can buy
   ouverte boolean not null default false,
-  --ms comment : normal price in cents, empty until Mika decides
-  prix_cents integer check (prix_cents between 100 and 100000),
-  --ms comment : currency of the price
-  devise text not null default 'usd' check (devise in ('usd', 'cad')),
+  --ms comment : normal price in Canadian cents, empty until Mika decides
+  prix_cad integer check (prix_cad between 100 and 100000),
+  --ms comment : normal price in American cents, empty until Mika decides
+  prix_usd integer check (prix_usd between 100 and 100000),
+  --ms comment : normal price in euro cents, empty until Mika decides
+  prix_eur integer check (prix_eur between 100 and 100000),
   --ms comment : length of the free trial, in days
   essai_jours integer not null default 14 check (essai_jours between 1 and 90),
   --ms comment : number of computers for one licence
   postes_max integer not null default 3 check (postes_max between 1 and 20),
-  constraint studio_vente_prix check (not ouverte or prix_cents is not null)
+  constraint studio_vente_prix check (not ouverte or (prix_cad is not null and prix_usd is not null and prix_eur is not null))
 );
 --ms comment : The one row, closed and without a price
 insert into public.studio_vente (id) values (1) on conflict (id) do nothing;
@@ -57,7 +59,9 @@ create table if not exists public.studio_achats (
   --ms comment : date the payment was started
   cree_le timestamptz not null default now(),
   --ms comment : date it was paid
-  payee_le timestamptz
+  payee_le timestamptz,
+  --ms comment : date the money was given back
+  remboursee_le timestamptz
 );
 --ms comment : Finds quickly the payments of one account
 create index if not exists studio_achats_user on public.studio_achats (user_id);
@@ -111,7 +115,9 @@ grant select, insert on table public.studio_cles to service_role;
 
 -- ═══ LE LOGICIEL ═══ Il passe par la fonction studio-licence, qui a verifie
 -- le compte. L'essai suit l'ordinateur autant que le compte : un deuxieme
--- compte sur le meme ordinateur reprend l'essai du premier.
+-- compte sur le meme ordinateur reprend l'essai du premier. Il part aussi le
+-- jour ou une licence sert la premiere fois, et une licence retiree n'en ouvre
+-- jamais un : un achat rembourse ne donne pas quatorze jours de plus.
 --ms comment : Function: what an account may do on a computer; la_personne = account, le_poste = fingerprint of the computer, le_nom = kind of computer
 create or replace function public.licence_studio(la_personne uuid, le_poste text, le_nom text)
 returns jsonb
@@ -140,8 +146,12 @@ begin
         return jsonb_build_object('etat', 'trop', 'postes', v.postes_max);
       end if;
       insert into public.studio_postes (user_id, poste, nom) values (la_personne, le_poste, left(coalesce(le_nom, ''), 40));
+      insert into public.studio_essais (user_id, poste) values (la_personne, le_poste) on conflict (user_id) do nothing;
     end if;
     return jsonb_build_object('etat', l.genre);
+  end if;
+  if exists (select 1 from public.studio_licences x where x.user_id = la_personne) then
+    return jsonb_build_object('etat', 'finie');
   end if;
   select min(e.debut) into depart from public.studio_essais e where e.user_id = la_personne or e.poste = le_poste;
   depart := coalesce(depart, now());
@@ -155,16 +165,22 @@ revoke all on function public.licence_studio(uuid, text, text) from public, anon
 grant execute on function public.licence_studio(uuid, text, text) to service_role;
 
 -- ═══ LE MEMBRE ═══
---ms comment : Function: price for one account, half for those who opened the beta before its end; la_personne = account
-create or replace function public.prix_studio(la_personne uuid)
+--ms comment : Function: normal price in one currency, whether the sale is open or not; v = rules of the sale, la_devise = currency
+create or replace function public.tarif_studio(v public.studio_vente, la_devise text)
+returns integer
+language sql immutable set search_path = '' as $$
+  select case la_devise when 'cad' then v.prix_cad when 'usd' then v.prix_usd when 'eur' then v.prix_eur end;
+$$;
+--ms comment : Function: price for one account, half for those who opened the beta before its end; la_personne = account, la_devise = currency
+create or replace function public.prix_studio(la_personne uuid, la_devise text)
 returns integer
 language sql stable security definer set search_path = '' as $$
   select case when exists (select 1 from public.studio_beta_gens g join public.studio_beta b on b.id = 1 where g.user_id = la_personne and g.coupe_le is null and g.depuis < b.fin)
-              then (v.prix_cents + 1) / 2 else v.prix_cents end
+              then (public.tarif_studio(v, la_devise) + 1) / 2 else public.tarif_studio(v, la_devise) end
     from public.studio_vente v where v.id = 1 and v.ouverte;
 $$;
---ms comment : Takes back every right from everybody, visitors and members: prix_studio()
-revoke all on function public.prix_studio(uuid) from public, anon, authenticated;
+--ms comment : Takes back every right from everybody, visitors and members: tarif_studio() and prix_studio()
+revoke all on function public.tarif_studio(public.studio_vente, text), public.prix_studio(uuid, text) from public, anon, authenticated;
 
 --ms comment : Function: what the page shows, sale, own price, licence, trial and computers
 create or replace function public.ma_licence_studio()
@@ -172,15 +188,14 @@ returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
     'ouverte', v.ouverte,
-    'prix', case when v.ouverte then v.prix_cents end,
-    'mon_prix', case when auth.uid() is not null then public.prix_studio(auth.uid()) end,
-    'devise', v.devise,
+    'prix', case when v.ouverte then jsonb_build_object('cad', v.prix_cad, 'usd', v.prix_usd, 'eur', v.prix_eur) end,
+    'mon_prix', case when v.ouverte and auth.uid() is not null then jsonb_build_object('cad', public.prix_studio(auth.uid(), 'cad'), 'usd', public.prix_studio(auth.uid(), 'usd'), 'eur', public.prix_studio(auth.uid(), 'eur')) end,
     'essai_jours', v.essai_jours,
     'postes_max', v.postes_max,
     'genre', (select l.genre from public.studio_licences l where l.user_id = auth.uid() and l.retiree_le is null),
     'essai_fin', (select e.debut + make_interval(days => v.essai_jours) from public.studio_essais e where e.user_id = auth.uid()),
     'postes', coalesce((select jsonb_agg(jsonb_build_object('poste', p.poste, 'nom', p.nom, 'vu_le', p.vu_le) order by p.vu_le desc) from public.studio_postes p where p.user_id = auth.uid()), '[]'::jsonb),
-    'en_attente', coalesce((select jsonb_agg(a.session order by a.cree_le desc) from public.studio_achats a where a.user_id = auth.uid() and a.payee_le is null and a.session is not null and a.cree_le > now() - interval '7 days'), '[]'::jsonb))
+    'en_attente', coalesce((select jsonb_agg(a.session order by a.cree_le desc) from public.studio_achats a where a.user_id = auth.uid() and a.payee_le is null and a.remboursee_le is null and a.session is not null and a.cree_le > now() - interval '7 days'), '[]'::jsonb))
     from public.studio_vente v where v.id = 1;
 $$;
 --ms comment : Function: frees a place among the computers of the caller; le_poste = fingerprint of the computer
@@ -189,8 +204,8 @@ returns void
 language sql security definer set search_path = '' as $$
   delete from public.studio_postes p where p.user_id = auth.uid() and p.poste = le_poste;
 $$;
---ms comment : Function: starts a purchase for the caller, at the price of the day
-create or replace function public.preparer_achat_studio()
+--ms comment : Function: starts a purchase for the caller, at the price of the day; la_devise = currency shown on the page
+create or replace function public.preparer_achat_studio(la_devise text)
 returns table (id uuid, prix_cents integer, devise text)
 language plpgsql security definer set search_path = '' as $$
 #variable_conflict use_column
@@ -203,7 +218,7 @@ begin
   if moi is null then
     raise exception 'connexion' using errcode = '42501';
   end if;
-  prix := public.prix_studio(moi);
+  prix := public.prix_studio(moi, la_devise);
   if prix is null then
     raise exception 'vente fermee' using errcode = 'P0001';
   end if;
@@ -215,13 +230,13 @@ begin
   end if;
   return query
   insert into public.studio_achats (user_id, prix_cents, devise)
-  select moi, prix, v.devise from public.studio_vente v where v.id = 1
+  values (moi, prix, la_devise)
   returning studio_achats.id, studio_achats.prix_cents, studio_achats.devise;
 end; $$;
 --ms comment : Takes back every right from everybody, visitors: retirer_poste_studio() and preparer_achat_studio()
-revoke all on function public.retirer_poste_studio(text), public.preparer_achat_studio() from public, anon;
+revoke all on function public.retirer_poste_studio(text), public.preparer_achat_studio(text) from public, anon;
 --ms comment : Gives the right to call to members: retirer_poste_studio() and preparer_achat_studio()
-grant execute on function public.retirer_poste_studio(text), public.preparer_achat_studio() to authenticated;
+grant execute on function public.retirer_poste_studio(text), public.preparer_achat_studio(text) to authenticated;
 --ms comment : Takes back every right from everybody: ma_licence_studio()
 revoke all on function public.ma_licence_studio() from public;
 --ms comment : Gives the right to call to visitors and members: ma_licence_studio()
@@ -251,7 +266,7 @@ begin
     raise exception 'secret refuse' using errcode = 'insufficient_privilege';
   end if;
   update public.studio_achats a set payee_le = now()
-   where a.session = la_session and a.payee_le is null and paye >= a.prix_cents and la_devise = a.devise
+   where a.session = la_session and a.payee_le is null and a.remboursee_le is null and paye >= a.prix_cents and la_devise = a.devise
   returning a.user_id into acheteur;
   if acheteur is null then
     return false;
@@ -260,10 +275,33 @@ begin
   on conflict (user_id) do update set genre = 'achat', le = now(), retiree_le = null;
   return true;
 end; $$;
---ms comment : Takes back every right from everybody: noter_session_studio() and payer_achat_studio()
-revoke all on function public.noter_session_studio(text, uuid, text), public.payer_achat_studio(text, text, integer, text) from public;
+-- UN REMBOURSEMENT RETIRE L'ACCES (Mika, 31 decembre 2026), qu'il parte de
+-- l'admin ou de la page de Stripe. Un paiement en double rembourse ne retire
+-- rien, un cadeau non plus.
+--ms comment : Function: records a full refund and takes the licence back, true when the access is gone; secret = password of our own server, achat = purchase
+create or replace function public.rembourser_achat_studio(secret text, achat uuid)
+returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare
+  --ms comment : account that was paid back
+  acheteur uuid;
+begin
+  if not public.secret_de_la_passerelle(secret) then
+    raise exception 'secret refuse' using errcode = 'insufficient_privilege';
+  end if;
+  update public.studio_achats a set remboursee_le = coalesce(a.remboursee_le, now()) where a.id = achat returning a.user_id into acheteur;
+  if acheteur is null then
+    return false;
+  end if;
+  update public.studio_licences l set retiree_le = now()
+   where l.user_id = acheteur and l.genre = 'achat' and l.retiree_le is null
+     and not exists (select 1 from public.studio_achats a where a.user_id = acheteur and a.payee_le is not null and a.remboursee_le is null);
+  return not exists (select 1 from public.studio_licences l where l.user_id = acheteur and l.retiree_le is null);
+end; $$;
+--ms comment : Takes back every right from everybody: the three functions of our own server
+revoke all on function public.noter_session_studio(text, uuid, text), public.payer_achat_studio(text, text, integer, text), public.rembourser_achat_studio(text, uuid) from public;
 --ms comment : Gives the right to call to visitors and members, who are refused without the password of our own server
-grant execute on function public.noter_session_studio(text, uuid, text), public.payer_achat_studio(text, text, integer, text) to anon, authenticated;
+grant execute on function public.noter_session_studio(text, uuid, text), public.payer_achat_studio(text, text, integer, text), public.rembourser_achat_studio(text, uuid) to anon, authenticated;
 
 -- ═══ LA MODERATION ═══ rien a tout autre appelant
 --ms comment : Function: rules of the sale, for the admin page
@@ -273,28 +311,34 @@ language sql stable security definer set search_path = '' as $$
   select * from public.studio_vente where public.is_moderator();
 $$;
 --ms comment : Function: changes the rules of the sale; same names as the columns, with le_, la_ or les_ in front
-create or replace function public.admin_vente_studio_regler(est_ouverte boolean, le_prix_cents integer, la_devise text, les_essai_jours integer, les_postes_max integer)
+create or replace function public.admin_vente_studio_regler(est_ouverte boolean, le_prix_cad integer, le_prix_usd integer, le_prix_eur integer, les_essai_jours integer, les_postes_max integer)
 returns void
 language plpgsql security definer set search_path = '' as $$
 begin
   if not coalesce(public.is_moderator(), false) then
     raise exception 'moderation' using errcode = '42501';
   end if;
-  update public.studio_vente set ouverte = est_ouverte, prix_cents = le_prix_cents, devise = la_devise, essai_jours = les_essai_jours, postes_max = les_postes_max where id = 1;
+  update public.studio_vente set ouverte = est_ouverte, prix_cad = le_prix_cad, prix_usd = le_prix_usd, prix_eur = le_prix_eur, essai_jours = les_essai_jours, postes_max = les_postes_max where id = 1;
 end; $$;
 --ms comment : Function: everybody who owns the app, for the admin page
 create or replace function public.admin_licences_studio()
-returns table (user_id uuid, courriel text, genre text, le timestamptz, retiree_le timestamptz, postes bigint, paye integer, devise text)
+returns table (user_id uuid, courriel text, genre text, le timestamptz, retiree_le timestamptz, postes bigint, achat uuid, paye integer, devise text)
 language sql stable security definer set search_path = '' as $$
   select l.user_id, u.email::text, l.genre, l.le, l.retiree_le,
          (select count(*) from public.studio_postes p where p.user_id = l.user_id),
-         a.prix_cents, a.devise
+         a.id, a.prix_cents, a.devise
     from public.studio_licences l
     join auth.users u on u.id = l.user_id
-    left join lateral (select x.prix_cents, x.devise from public.studio_achats x where x.user_id = l.user_id and x.payee_le is not null order by x.payee_le desc limit 1) a on true
+    left join lateral (select x.id, x.prix_cents, x.devise from public.studio_achats x where x.user_id = l.user_id and x.payee_le is not null and x.remboursee_le is null order by x.payee_le desc limit 1) a on true
    where public.is_moderator()
    order by l.le desc
    limit 5000;
+$$;
+--ms comment : Function: Stripe payment page of a purchase to pay back, nothing when it is not paid or already paid back; achat = purchase
+create or replace function public.admin_achat_studio(achat uuid)
+returns text
+language sql stable security definer set search_path = '' as $$
+  select a.session from public.studio_achats a where a.id = achat and a.payee_le is not null and a.remboursee_le is null and public.is_moderator();
 $$;
 --ms comment : Function: gives the app for life, or takes it back; la_personne = account, donnee = true to give it
 create or replace function public.admin_licence_studio(la_personne uuid, donnee boolean)
@@ -305,19 +349,20 @@ begin
     raise exception 'moderation' using errcode = '42501';
   end if;
   if donnee then
-    /* quelqu'un qui a paye garde son achat */
+    /* quelqu'un qui a paye garde son achat ; rembourse, c'est un cadeau */
     insert into public.studio_licences (user_id, genre) values (la_personne, 'cadeau')
-    on conflict (user_id) do update set retiree_le = null;
+    on conflict (user_id) do update set retiree_le = null,
+      genre = case when exists (select 1 from public.studio_achats a where a.user_id = la_personne and a.payee_le is not null and a.remboursee_le is null) then 'achat' else 'cadeau' end;
   else
     update public.studio_licences set retiree_le = now() where user_id = la_personne and retiree_le is null;
   end if;
 end; $$;
---ms comment : Takes back every right from everybody, visitors: the four admin functions
-revoke all on function public.admin_vente_studio(), public.admin_vente_studio_regler(boolean, integer, text, integer, integer),
-  public.admin_licences_studio(), public.admin_licence_studio(uuid, boolean) from public, anon;
+--ms comment : Takes back every right from everybody, visitors: the five admin functions
+revoke all on function public.admin_vente_studio(), public.admin_vente_studio_regler(boolean, integer, integer, integer, integer, integer),
+  public.admin_licences_studio(), public.admin_achat_studio(uuid), public.admin_licence_studio(uuid, boolean) from public, anon;
 --ms comment : Gives the right to call to members, who get nothing unless they are moderators
-grant execute on function public.admin_vente_studio(), public.admin_vente_studio_regler(boolean, integer, text, integer, integer),
-  public.admin_licences_studio(), public.admin_licence_studio(uuid, boolean) to authenticated;
+grant execute on function public.admin_vente_studio(), public.admin_vente_studio_regler(boolean, integer, integer, integer, integer, integer),
+  public.admin_licences_studio(), public.admin_achat_studio(uuid), public.admin_licence_studio(uuid, boolean) to authenticated;
 
 --ms comment : Note kept in the database about the table studio_vente
 comment on table public.studio_vente is 'La vente de Sonaa Studio : ouverte ou non, prix, essai, ordinateurs. Aucun droit de table.';
