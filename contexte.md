@@ -39,9 +39,13 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 - **Contact, Aide et commande à 0 $** (31 déc 2026, demande de Mika, ADR-153) : « Contact » en premier dans le pied de
   page, une fenêtre pour écrire sans compte, les messages dans l'onglet « Messages » de l'admin (`#/admin/retours`) avec
-  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). Codé et vérifié. À publier
-  seulement après la migration `20261231090000_messages_site.sql`, sans quoi l'envoi échoue. Le vrai paiement est sur une
-  autre branche (ADR-151) et attend le prix.
+  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). En ligne.
+  Reste à appliquer la migration `20261231090000_messages_site.sql` (Supabase demande un oui de Mika à l'écran) : d'ici là,
+  la fenêtre propose d'envoyer le message depuis sa propre boîte. Le vrai paiement est sur une autre branche (ADR-151) et
+  attend le prix.
+- **Les courriels de la passerelle ne partent pas** (vu le 31 déc 2026) : `sonaa-sets` répond 502, « could not find domain
+  config of sending domain ». Avis d'inscription, de message et billets : à activer pour sonaa.ca chez Cloudflare, avec
+  l'accord de Mika.
 - **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
   l'admin. Un clic ouvre les téléchargements sur le site et envoie le courriel de sortie aux membres et à la liste
   d'attente. En ligne, fermé. Il attend deux choses : un paquet 1.2.1372 ou plus récent (« publie » de Mika) et la clé
@@ -634,6 +638,7 @@ que les labels aillent la chercher selon le style ».
 
 - 31 déc 2026, Claude Code : formulaire de contact, page Aide et commande à 0 $ de Sonaa Studio, après lecture du site
   d'Ableton (ADR-153).
+- 31 déc 2026, Claude Code : première fenêtre « Contact », par courriel seulement (`e1ec1e45`) ; l'envoi échouait, elle est remplacée par celle d'ADR-153.
 - 31 déc 2026, Claude Code : `/studio/` plantait vers Decks. Une affiche ne s'anime plus que près de l'écran (`data-pres`), et un disque grandit par son rayon : 18 couches graphiques à Decks au lieu de 244, même dessin.
 - 30 déc 2026, Claude Code : capture de festivals psytrance de Mika, Flor da Vida ajouté (capacité estimée),
   dates 2027 posées sur Indian Spirit, VooV, Burning Mountain, Dimension et Masters of Puppets (déplacé
