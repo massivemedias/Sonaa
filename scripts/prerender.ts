@@ -1510,12 +1510,13 @@ for (const langue of ['fr', 'en'] as const) {
     jsonld: [filAriane(filObtenir), appLd, schemaFaq(mots.commande.questions)],
   });
 
-  /* Ton premier morceau et la demo d'une minute (ADR-158) */
+  /* Ta premiere track et la demo d'une minute (ADR-158) */
   const pas = langue === 'fr' ? PREMIER_MORCEAU_FR : PREMIER_MORCEAU_EN;
-  const cheminPas = { fr: '/studio/premier-morceau/', en: cheminEn('/studio/first-track/') };
+  const cheminPas = { fr: '/studio/premiere-track/', en: cheminEn('/studio/first-track/') };
   const filPas = [...fil, { nom: pas.titre, href: cheminPas[langue] }];
   const film = `${ORIGINE}/studio/premier/film-${langue}`;
-  ecrire({
+  //ms comment : The page that leads to a first track, film included
+  const pagePas: Page = {
     chemin: cheminPas[langue],
     langue: langue === 'en' ? 'en' : undefined,
     alterne: cheminPas[autre],
@@ -1544,7 +1545,11 @@ for (const langue of ['fr', 'en'] as const) {
         inLanguage: langue,
       },
     ],
-  });
+  };
+  ecrire(pagePas);
+  /* Son adresse du premier jour (« ton premier morceau ») a ete donnee : elle
+     sert la meme page et dit, par un canonique, ou est la bonne. */
+  if (langue === 'fr') ecrire({ ...pagePas, chemin: '/studio/premier-morceau/', canonique: cheminPas.fr, alterne: undefined });
 
   /* 12 guides SEO par langue (24 pages) */
   for (const g of GUIDES_STUDIO) {
@@ -2866,7 +2871,7 @@ const lignesLlms: string[] = [
   `- [Sonaa Studio help: install, sound, plug-ins (EN)](${ORIGINE}/en/studio/help/)`,
   `- [Get the Sonaa Studio beta, $0 (FR)](${ORIGINE}/studio/obtenir/)`,
   `- [Get the Sonaa Studio beta, $0 (EN)](${ORIGINE}/en/studio/get/)`,
-  `- [Your first track in Sonaa Studio, step by step, with a one-minute video (FR)](${ORIGINE}/studio/premier-morceau/)`,
+  `- [Your first track in Sonaa Studio, step by step, with a one-minute video (FR)](${ORIGINE}/studio/premiere-track/)`,
   `- [Your first track in Sonaa Studio, step by step, with a one-minute video (EN)](${ORIGINE}/en/studio/first-track/)`,
   `- [Home / Electronic music calendar (FR)](${ORIGINE}/)`,
   `- [Home / Electronic music calendar (EN)](${ORIGINE}/en/)`,

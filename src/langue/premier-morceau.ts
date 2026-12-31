@@ -1,4 +1,4 @@
-/* LES MOTS DE LA PAGE « TON PREMIER MORCEAU ». Voir docs/adr/ADR-158-premier-morceau.md.
+/* LES MOTS DE LA PAGE « TA PREMIERE TRACK ». Voir docs/adr/ADR-158-premier-morceau.md.
  * Les noms des boutons, des menus et des clips sont ceux que le logiciel
  * affiche, dans chaque langue : ils se changent la-bas d'abord. */
 
@@ -37,12 +37,12 @@ export interface TextePremierMorceau {
 
 //ms comment : The French texts
 export const PREMIER_MORCEAU_FR: TextePremierMorceau = {
-  menu: 'Ton premier morceau',
+  menu: 'Ta première track',
   demo: 'La démo en une minute',
-  titre: 'Ton premier morceau',
-  titreSeo: 'Ton premier morceau dans Sonaa Studio, étape par étape · SONAA',
+  titre: 'Ta première track',
+  titreSeo: 'Ta première track dans Sonaa Studio, étape par étape · SONAA',
   chapeau: 'Neuf gestes, de la fenêtre vide au fichier fini. Aucune note à écrire.',
-  film: 'La démo de Sonaa Studio\u00a0: un premier morceau en une minute, du premier clip à l’export.',
+  film: 'La démo de Sonaa Studio\u00a0: une première track en une minute, du premier clip à l’export.',
   etapes: [
     { image: 'chercher', nom: 'Trouve un style', texte: 'À gauche, ouvre Clips. En haut, tape un style\u00a0: indie dance, par exemple. Il y en a 257.', alt: 'La liste des clips du style Indie Dance, à gauche de la fenêtre' },
     { image: 'ecouter', nom: 'Écoute', texte: 'Un clic sur un clip le fait entendre. Ici, Back Alley, une batterie.', alt: 'Le clip Back Alley choisi dans la liste' },
@@ -51,7 +51,7 @@ export const PREMIER_MORCEAU_FR: TextePremierMorceau = {
     { image: 'trois', nom: 'Ajoute une basse et une mélodie', texte: 'Octave Sidewalk sur la piste 2, Sixteen Lanes sur la piste 3, et tu les lances. Chaque clip attend la mesure suivante pour entrer\u00a0: tu tombes toujours juste.', alt: 'Trois clips qui jouent ensemble : batterie, basse et mélodie' },
     { image: 'tourner', nom: 'Change le son', texte: 'En bas, les potards du clip choisi. Tourne Filter vers le bas\u00a0: le son s’assombrit. Vers le haut, il s’ouvre.', alt: 'Le potard Filter de la mélodie en train de tourner' },
     { image: 'dupliquer', nom: 'Fais une intro', texte: 'À droite, un clic droit sur la ligne 1, puis Dupliquer. Sur la ligne 1, clique sur la mélodie et efface-la avec la touche Suppr\u00a0: la ligne 1 est ton intro, la ligne 2 ton moment fort.', alt: 'Le menu de la ligne 1, sur Dupliquer' },
-    { image: 'track', nom: 'Monte le morceau', texte: 'Un clic droit sur chaque ligne, puis «\u00a0Ajouter à la fin de Track\u00a0». Ouvre Track, en haut à droite, et appuie sur le bouton Track puis sur Lecture. Tout choisir, puis Dupliquer, dans le menu Édition, double le morceau.', alt: 'Le morceau posé dans la vue Track, avec ses trois pistes' },
+    { image: 'track', nom: 'Monte ta track', texte: 'Un clic droit sur chaque ligne, puis «\u00a0Ajouter à la fin de Track\u00a0». Ouvre Track, en haut à droite, et appuie sur le bouton Track puis sur Lecture. Tout choisir, puis Dupliquer, dans le menu Édition, double ta track.', alt: 'La track posée dans la vue Track, avec ses trois pistes' },
     { image: 'exporter', nom: 'Exporte', texte: 'Menu Fichier, «\u00a0Exporter...\u00a0», puis Exporter. Tu as un vrai fichier WAV, à envoyer à qui tu veux. Au même endroit, sonaa.ca le publie sur ta page.', alt: 'La fenêtre Exporter' },
   ],
   suiteTitre: 'Et après',

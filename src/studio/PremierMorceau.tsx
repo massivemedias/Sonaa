@@ -1,4 +1,4 @@
-/* TON PREMIER MORCEAU, #/studio/morceau (Mika, 31 decembre 2026 : « on fait
+/* TA PREMIERE TRACK (« ton premier morceau » le premier jour), #/studio/morceau (Mika, 31 decembre 2026 : « on fait
  * ca ! », puis, pour le film, « il nous faut ca a mort ! »). Voir
  * docs/adr/ADR-158-premier-morceau.md.
  *
