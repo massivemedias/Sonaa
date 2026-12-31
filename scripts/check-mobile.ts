@@ -76,7 +76,7 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   /* Sonaa Studio (ADR-136) : un titre et une affiche regles au pixel, a
      verifier aux deux bouts. */
   { nom: 'studio', chemin: '/studio/', attend: '.stu-familles' },
-  /* Le RTFM (ADR-154) : son accueil et un guide entier. */
+  /* Le RTFM (ADR-155) : son accueil et un guide entier. */
   { nom: 'rtfm', chemin: '/studio/rtfm/', attend: '.rtfm-tete' },
   { nom: 'rtfm-arp', chemin: '/studio/rtfm/arp/', attend: '.rtfm-corps' },
 ];

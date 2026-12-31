@@ -9,6 +9,7 @@
 import { useEffect } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
+import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage, type FigureDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
@@ -149,6 +150,24 @@ export function SectionsSeoStudio() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="stu-chapitre stu-large" aria-labelledby="stu-contact">
+        <div className="stu-chapitre-tete">
+          <h2 className="stu-chapitre-titre" id="stu-contact">
+            {t.contact.fin.titre}
+          </h2>
+          <p>{t.contact.fin.texte}</p>
+        </div>
+        <div className="stu-gestes">
+          <BoutonContact className="stu-savoir">{t.contact.aide.ecrireBouton}</BoutonContact>
+          <a className="stu-savoir" href="#/studio/aide">
+            {t.contact.aide.menu}
+          </a>
+          <a className="stu-savoir" href="#/studio/obtenir">
+            {t.contact.commande.menu}
+          </a>
+        </div>
       </section>
     </>
   );

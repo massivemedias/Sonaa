@@ -17,7 +17,6 @@
 
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
-import { BoutonContact } from '../atlas/Contact.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { ancreCourante } from '../lib/chemins.ts';
@@ -53,13 +52,19 @@ const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: 
 //ms comment : The page that links the app, loaded when needed
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
 
-/* LE MODE D'EMPLOI, READ THE FUCKIN' MANUAL : #/studio/rtfm (ADR-154). */
+//ms comment : The help page, loaded when needed
+const AideStudio = lazy(() => import('./AideStudio.tsx').then((m) => ({ default: m.AideStudio })));
+//ms comment : The order page, loaded when needed
+const ObtenirStudio = lazy(() => import('./ObtenirStudio.tsx').then((m) => ({ default: m.ObtenirStudio })));
+/* LE MODE D'EMPLOI, READ THE FUCKIN' MANUAL : #/studio/rtfm (ADR-155). */
 //ms comment : The manual, loaded when needed
 const RtfmPage = lazy(() => import('./rtfm/RtfmPage.tsx'));
 
 //ms comment : Every page under the studio
 type SousRouteStudio =
   | { readonly genre: 'principal' }
+  | { readonly genre: 'aide' }
+  | { readonly genre: 'obtenir' }
   | { readonly genre: 'connexion' }
   | { readonly genre: 'rtfm'; readonly slug?: string | undefined; readonly chapitre?: string | undefined }
   | { readonly genre: 'guide'; readonly id: GuideStudioId }
@@ -70,6 +75,8 @@ type SousRouteStudio =
 const lireSousRoute = (): SousRouteStudio => {
   const hash = ancreCourante();
   if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
+  if (/^#\/studio\/aide(?:\/|$|\?)/.test(hash)) return { genre: 'aide' };
+  if (/^#\/studio\/obtenir(?:\/|$|\?)/.test(hash)) return { genre: 'obtenir' };
   const rtfm = /^#\/studio\/rtfm(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?(?:\/|$|\?)/.exec(hash);
   if (rtfm) return { genre: 'rtfm', slug: rtfm[1], chapitre: rtfm[2] };
   const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
@@ -131,6 +138,9 @@ export function StudioPage() {
         <StudioConnexion />
       </Suspense>
     );
+  }
+  if (vue.genre === 'aide' || vue.genre === 'obtenir') {
+    return <Suspense fallback={null}>{vue.genre === 'aide' ? <AideStudio /> : <ObtenirStudio />}</Suspense>;
   }
   if (vue.genre === 'rtfm') {
     return (
@@ -205,9 +215,6 @@ function PageDuStudio() {
         </div>
         <p className="stu-large stu-mention" lang="en">
           {MENTION_VST}
-        </p>
-        <p className="stu-large stu-ecrire">
-          <BoutonContact>{t.contact.invite}</BoutonContact>
         </p>
         <PiedDePage />
       </main>

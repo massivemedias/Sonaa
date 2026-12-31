@@ -1,6 +1,6 @@
 /* READ THE FUCKIN' MANUAL ! Un site dans le site (Mika, 31 decembre 2026) :
  * « avec un fil d'Ariane, on peut revenir a l'accueil, on garde toujours le menu
- * de sonaa.ca ». Voir docs/adr/ADR-154-rtfm.md.
+ * de sonaa.ca ». Voir docs/adr/ADR-155-rtfm.md.
  *
  * Sa barre reste collee sous celle du site : le mot RTFM ramene a son accueil,
  * ses sept familles sont son menu, toujours en vue (Mika, le meme jour : « je

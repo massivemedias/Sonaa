@@ -1,4 +1,4 @@
-/* LE MODELE D'UN GUIDE DU RTFM (ADR-154).
+/* LE MODELE D'UN GUIDE DU RTFM (ADR-155).
  *
  * Un guide est une suite de chapitres, un chapitre une suite de blocs. Le guide
  * suivant s'ecrit donc en texte, sans une ligne de mise en page : la page, le

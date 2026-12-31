@@ -93,6 +93,13 @@ export function langueDeLAdresse(chemin: string, hash = ''): 'fr' | 'en' | null 
   return 'fr';
 }
 
+/* L'AIDE ET LA COMMANDE (ADR-154) ont un nom d'adresse par langue. */
+//ms comment : Studio pages whose address differs in English: page, French slug, English slug
+const PAGES_STUDIO = [
+  { page: 'aide', fr: 'aide', en: 'help' },
+  { page: 'obtenir', fr: 'obtenir', en: 'get' },
+] as const;
+
 //ms comment : Returns the twin path for the target language, handling Studio guide slugs
 export function cheminDansLangue(chemin: string, cible: 'fr' | 'en'): string {
   const sansPrefixe = langueDuChemin(chemin) === 'en' ? chemin.slice(PREFIXE_ANGLAIS.length) || '/' : chemin || '/';
@@ -101,6 +108,8 @@ export function cheminDansLangue(chemin: string, cible: 'fr' | 'en'): string {
   if (studioGuide) {
     const g = guideParSlug(studioGuide[1] ?? '');
     if (g) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${g.slugEn}/` : `/studio/${g.slugFr}/`;
+    const p = PAGES_STUDIO.find((x) => x.fr === studioGuide[1] || x.en === studioGuide[1]);
+    if (p) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${p.en}/` : `/studio/${p.fr}/`;
   }
   if (cible === 'fr') return nu;
   const estSoireeUnitaire = /^\/soirees\/[a-z-]+\/[0-9a-f-]{36}\/$/.test(nu);
@@ -176,7 +185,10 @@ export function hashDuChemin(chemin: string): string | null {
   const studioPlugin = c.match(/^\/studio\/plugin\/([a-z-]+)\/$/);
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
   if (pluginLu) return `#/studio/plugin/${pluginLu}`;
-  /* LE RTFM (ADR-154) : son accueil, et une page par guide deja ecrit. */
+  const studioPage = c.match(/^\/studio\/([a-z]+)\/$/)?.[1];
+  const pageLue = PAGES_STUDIO.find((x) => x.fr === studioPage || x.en === studioPage);
+  if (pageLue) return `#/studio/${pageLue.page}`;
+  /* LE RTFM (ADR-155) : son accueil, et une page par guide deja ecrit. */
   if (c === '/studio/rtfm/') return '#/studio/rtfm';
   const rtfm = c.match(/^\/studio\/rtfm\/([a-z0-9-]+)\/$/);
   if (rtfm && aSonGuide(rtfm[1] ?? '')) return `#/studio/rtfm/${rtfm[1]}`;
@@ -265,6 +277,8 @@ export function cheminDuHash(hash: string, cible: 'fr' | 'en' = 'fr'): string {
     const g = guideParId(studioGuide[1] ?? '');
     if (g) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${g.slugEn}/` : `/studio/${g.slugFr}/`;
   }
+  const studioPage = PAGES_STUDIO.find((x) => x.page === base.match(/^#\/studio\/([a-z]+)(?:\/|$)/)?.[1]);
+  if (studioPage) return versLangue(`/studio/${studioPage.fr}/`);
   const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|clubs|studio)(?:\/|$)/);
   if (simple) return versLangue(`/${simple[1]}/`);
   return versLangue('/');

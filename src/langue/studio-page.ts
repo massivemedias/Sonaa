@@ -143,7 +143,6 @@ export interface TexteStudioPage {
   /** Les bogues et demandes envoyes depuis le logiciel, dans l'admin. */
   //ms comment : Texts of the messages about the app, in the admin
   readonly retours: {
-    readonly onglet: string;
     readonly compte: (n: number) => string;
     readonly vide: string;
     readonly message: string;
@@ -360,7 +359,6 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     couper: 'Éteindre',
   },
   retours: {
-    onglet: 'Bogues du Studio',
     compte: (n) => (n === 0 ? 'Tout est réglé' : n === 1 ? '1 message à régler' : `${n} messages à régler`),
     vide: 'Aucun message pour l’instant. Ils arrivent depuis Sonaa Studio, menu Aide.',
     message: 'Message',
@@ -603,7 +601,6 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     couper: 'Turn off',
   },
   retours: {
-    onglet: 'Studio bugs',
     compte: (n) => (n === 0 ? 'Everything is sorted' : n === 1 ? '1 message to sort' : `${n} messages to sort`),
     vide: 'No messages yet. They come from Sonaa Studio, Help menu.',
     message: 'Message',

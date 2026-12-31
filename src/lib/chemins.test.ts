@@ -142,6 +142,15 @@ describe('cheminDuHash', () => {
     expect(hashDuChemin('/studio/daw-gratuit-mac-windows/')).toBe('#/studio/guide/daw-gratuit');
     expect(hashDuChemin('/en/studio/famille/batteries/')).toBe('#/studio/famille/batteries');
     expect(hashDuChemin('/en/studio/plugin/drum-box/')).toBe('#/studio/plugin/drum-box');
+    expect(hashDuChemin('/studio/aide/')).toBe('#/studio/aide');
+    expect(hashDuChemin('/en/studio/help/')).toBe('#/studio/aide');
+    expect(hashDuChemin('/en/studio/get/')).toBe('#/studio/obtenir');
+    expect(cheminDuHash('#/studio/obtenir')).toBe('/studio/obtenir/');
+    expect(cheminAligne('#/studio/aide', '/en/studio/help/')).toBe('/en/studio/help/');
+    expect(ancreSuperflue('#/studio/aide', '/en/studio/help/')).toBe(true);
+    expect(cheminDuHash('#/studio/aide', 'en')).toBe('/en/studio/help/');
+    expect(cheminDansLangue('/studio/obtenir/', 'en')).toBe('/en/studio/get/');
+    expect(cheminDansLangue('/en/studio/help/', 'fr')).toBe('/studio/aide/');
     expect(hashDuChemin('/studio/famille/inexistante/')).toBeNull();
     expect(hashDuChemin('/studio/plugin/inexistant/')).toBeNull();
     expect(cheminDuHash('#/studio/guide/daw-gratuit')).toBe('/studio/daw-gratuit-mac-windows/');

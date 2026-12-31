@@ -470,18 +470,3 @@ button.stu-nom:focus-visible {
     font-size: 1.05rem;
   }
 }
-
-/*ms comment : Line under the page that opens the contact form */
-.stu-ecrire button {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 700;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}

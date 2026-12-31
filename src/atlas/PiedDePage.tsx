@@ -20,7 +20,7 @@
 import { t } from '../langue/langue.ts';
 import { PROPOSITIONS_OUVERTES } from '../lib/config.ts';
 import { usePresence } from '../lib/presence.ts';
-import { BoutonContact } from './Contact.tsx';
+import { BoutonContact } from './BoutonContact.tsx';
 import './pied.css';
 
 //ms comment : One link at the bottom of the page
@@ -92,7 +92,7 @@ export function PiedDePage() {
   return (
     <footer className="pied">
       {/* UNE SEULE RANGEE, TROIS GROUPES. Le nom a gauche, la presence au
-          milieu, les sept liens a droite. La presence etait une ligne a elle
+          milieu, les huit liens a droite. La presence etait une ligne a elle
           seule au-dessus ; elle tient dans la meme rangee, reduite, et le
           pied passe de 247 px a 56. */}
       <div className="pied-ligne">
@@ -115,8 +115,10 @@ export function PiedDePage() {
             cote a cote ne se distinguent plus : ils n'en font qu'un, et le
             legal garde son cran de gris. */}
         <nav className="pied-liens" aria-label={t.navigationDuSite}>
+          {/* ECRIRE A SONAA (Mika, le 31 decembre 2026, ADR-154) : une petite
+              fenetre, sur la page meme, donc un bouton et non un lien. */}
+          <BoutonContact>{t.contact.bouton}</BoutonContact>
           {centre.map(lien)}
-          <BoutonContact className="pied-contact">{t.contact.lien}</BoutonContact>
           {legal.map((l) => (
             <a key={l.href} href={l.href} className="pied-lien-legal">
               {l.label}

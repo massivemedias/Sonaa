@@ -67,7 +67,7 @@ type SiteCourant =
 const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
   /* SONAA STUDIO EN PREMIER, le 26 decembre 2026 (Mika, ADR-139). */
   { href: '#/studio', id: 'studio', label: NOM_STUDIO },
-  /* RTFM, le mode d'emploi du Studio, « disponible partout » (Mika, ADR-154). */
+  /* RTFM, le mode d'emploi du Studio, « disponible partout » (Mika, ADR-155). */
   { href: '#/studio/rtfm', id: 'rtfm', label: 'RTFM' },
   { href: '#/calendrier', id: 'calendrier', label: t.leCalendrier },
   { href: '#/news', id: 'news', label: t.leNews },

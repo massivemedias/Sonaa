@@ -1,4 +1,4 @@
-/* LE RTFM EN HTML SIMPLE (ADR-154) : ce que lisent les moteurs avant que la page
+/* LE RTFM EN HTML SIMPLE (ADR-155) : ce que lisent les moteurs avant que la page
  * ne s'anime. Le meme texte que src/studio/rtfm/Blocs.tsx, tire du meme modele. */
 
 import type { Bloc, Guide, Reglage } from '../../src/studio/rtfm/modele.ts';

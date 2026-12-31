@@ -27,6 +27,7 @@ import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
 import { RTFM_EN, RTFM_FR, type TexteRtfm } from './rtfm.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type StudioSeoDict } from './studio-seo.ts';
+import { CONTACT_EN, CONTACT_FR, type TexteContact } from './contact.ts';
 
 //ms comment : Languages of the site
 export type Langue = 'fr' | 'en';
@@ -861,7 +862,9 @@ interface Dictionnaire {
   /** Les guides, familles et FAQ SEO de Sonaa Studio (studio-seo.ts). */
   //ms comment : Texts of the guides about Sonaa Studio
   readonly studioSeo: StudioSeoDict;
-  /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-154). */
+  //ms comment : Contact window, help page and order page of Sonaa Studio
+  readonly contact: TexteContact;
+  /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-155). */
   //ms comment : Words of the manual of Sonaa Studio
   readonly rtfm: TexteRtfm;
   //ms comment : Text: "Browse"
@@ -3039,25 +3042,6 @@ interface Dictionnaire {
   readonly piedPropositions: string;
   //ms comment : Text: "GitHub"
   readonly piedCode: string;
-  //ms comment : Words of the contact form
-  readonly contact: {
-    readonly lien: string;
-    readonly invite: string;
-    readonly titre: string;
-    readonly texte: string;
-    readonly message: string;
-    readonly adresse: string;
-    readonly envoyer: string;
-    readonly envoi: string;
-    readonly fait: string;
-    readonly faitTexte: string;
-    readonly vide: string;
-    readonly mauvaiseAdresse: string;
-    readonly tropSouvent: string;
-    readonly echec: string;
-    readonly accord: string;
-    readonly fermer: string;
-  };
   /** « 2 en ligne » : le nombre seul, la ville vient a cote. */
   //ms comment : Text that changes with its values, such as "... online"
   readonly piedEnLigne: (n: number) => string;
@@ -3445,6 +3429,7 @@ const FR: Dictionnaire = {
   demos: DEMOS_FR,
   studioPage: STUDIO_PAGE_FR,
   studioSeo: STUDIO_SEO_FR,
+  contact: CONTACT_FR,
   rtfm: RTFM_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
@@ -4596,7 +4581,7 @@ const FR: Dictionnaire = {
   confidentialiteTitre: 'Politique de confidentialité',
   confidentialiteCollecte: 'Ce qui est collecté',
   confidentialiteCollecteCorps:
-    'Si tu choisis une ville dans ton profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec ton adresse courriel. Elle n’est jamais publiée, et tu peux la retirer à tout moment depuis ton profil. Sans ville choisie, ton compte n’est rattaché à aucune ville. Si tu t’inscris à la bêta de Sonaa Studio, SONAA crée ton compte et met ton adresse courriel sur la liste de la bêta, avec la langue du site, la date et la phrase que tu as acceptée. Cette liste sert à l’annonce de la sortie et aux nouvelles de Sonaa Studio, seule la modération la voit, et chaque envoi porte un lien pour te désabonner. Ouvrir Sonaa Studio la première fois demande un compte ; le logiciel garde sur ton ordinateur de quoi le reconnaître, et n’envoie de ta musique que ce que tu publies. Pendant la bêta, Sonaa Studio demande à SONAA si elle est toujours ouverte ; SONAA garde alors ton compte, la version de l’app et la date de sa dernière ouverture. Si tu signales un bogue depuis Sonaa Studio, SONAA garde ton message avec la version du logiciel, ton système et ton compte, pour corriger et te répondre. Pour faire effacer ton adresse, écris à bonjour@sonaa.ca.',
+    'Si tu choisis une ville dans ton profil ou dans la liste du calendrier, la modération de SONAA la voit dans la liste des comptes, avec ton adresse courriel. Elle n’est jamais publiée, et tu peux la retirer à tout moment depuis ton profil. Sans ville choisie, ton compte n’est rattaché à aucune ville. Si tu t’inscris à la bêta de Sonaa Studio, SONAA crée ton compte et met ton adresse courriel sur la liste de la bêta, avec la langue du site, la date et la phrase que tu as acceptée. Cette liste sert à l’annonce de la sortie et aux nouvelles de Sonaa Studio, seule la modération la voit, et chaque envoi porte un lien pour te désabonner. Ouvrir Sonaa Studio la première fois demande un compte ; le logiciel garde sur ton ordinateur de quoi le reconnaître, et n’envoie de ta musique que ce que tu publies. Pendant la bêta, Sonaa Studio demande à SONAA si elle est toujours ouverte ; SONAA garde alors ton compte, la version de l’app et la date de sa dernière ouverture. Si tu signales un bogue depuis Sonaa Studio, SONAA garde ton message avec la version du logiciel, ton système et ton compte, pour corriger et te répondre. Si tu écris par le bouton Contact, SONAA garde ton message pendant un an, avec le courriel que tu laisses, la page où tu étais et le nom de ton navigateur. Pour faire effacer ton adresse, écris à bonjour@sonaa.ca.',
   confidentialiteUsage: 'À quoi cela sert',
   confidentialiteConservation: 'Combien de temps',
   confidentialiteDroits: 'Tes droits',
@@ -4616,24 +4601,6 @@ const FR: Dictionnaire = {
   piedIndex: 'Index des 257 genres',
   piedPropositions: 'Propositions du public',
   piedCode: 'GitHub',
-  contact: {
-    lien: 'Contact',
-    invite: 'Un bogue, une idée, quelque chose à signaler? Écris-nous',
-    titre: 'Écris-nous',
-    texte: 'Un commentaire, un problème, une demande : tout est lu.',
-    message: 'Ton message',
-    adresse: 'Ton courriel (facultatif, pour avoir une réponse)',
-    envoyer: 'Envoyer',
-    envoi: 'Envoi...',
-    fait: 'Message envoyé',
-    faitTexte: 'Merci! Il est bien parti.',
-    vide: 'Écris au moins quelques mots.',
-    mauvaiseAdresse: 'Cette adresse courriel ne semble pas valide.',
-    tropSouvent: 'Trop de messages pour le moment. Réessaie plus tard.',
-    echec: 'Le message n’est pas parti. Réessaie dans un instant.',
-    accord: 'Ton message et ton adresse servent seulement à te répondre.',
-    fermer: 'Fermer',
-  },
   piedEnLigne: (n) => `${n} en ligne`,
   conditionsCourt: 'Conditions',
   confidentialiteCourt: 'Confidentialité',
@@ -5232,6 +5199,7 @@ const EN: Dictionnaire = {
   demos: DEMOS_EN,
   studioPage: STUDIO_PAGE_EN,
   studioSeo: STUDIO_SEO_EN,
+  contact: CONTACT_EN,
   rtfm: RTFM_EN,
   parcourir: 'Browse',
   revenir: 'Back',
@@ -6385,7 +6353,7 @@ const EN: Dictionnaire = {
   confidentialiteTitre: 'Privacy policy',
   confidentialiteCollecte: 'What is collected',
   confidentialiteCollecteCorps:
-    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city. If you sign up for the Sonaa Studio beta, SONAA creates your account and puts your email address on the beta list, with the site language, the date and the sentence you agreed to. That list is used for the release announcement and Sonaa Studio news, only the moderators see it, and every email carries an unsubscribe link. Opening Sonaa Studio the first time requires an account; the app keeps what it needs to recognise it on your computer, and sends none of your music except what you publish. During the beta, Sonaa Studio asks SONAA whether it is still open; SONAA then keeps your account, the version of the app and the date it was last opened. If you report a bug from Sonaa Studio, SONAA keeps your message with the app version, your system and your account, to fix it and answer you. To have your address erased, write to bonjour@sonaa.ca.',
+    'If you choose a city in your profile or in the calendar list, SONAA’s moderators see it in the list of accounts, with your email address. It is never published, and you can remove it at any time from your profile. Without a chosen city, your account is not linked to any city. If you sign up for the Sonaa Studio beta, SONAA creates your account and puts your email address on the beta list, with the site language, the date and the sentence you agreed to. That list is used for the release announcement and Sonaa Studio news, only the moderators see it, and every email carries an unsubscribe link. Opening Sonaa Studio the first time requires an account; the app keeps what it needs to recognise it on your computer, and sends none of your music except what you publish. During the beta, Sonaa Studio asks SONAA whether it is still open; SONAA then keeps your account, the version of the app and the date it was last opened. If you report a bug from Sonaa Studio, SONAA keeps your message with the app version, your system and your account, to fix it and answer you. If you write through the Contact button, SONAA keeps your message for a year, with the email you leave, the page you were on and the name of your browser. To have your address erased, write to bonjour@sonaa.ca.',
   confidentialiteUsage: 'What it is used for',
   confidentialiteConservation: 'How long it is kept',
   confidentialiteDroits: 'Your rights',
@@ -6405,24 +6373,6 @@ const EN: Dictionnaire = {
   piedIndex: 'Index of all 257 genres',
   piedPropositions: 'Public proposals',
   piedCode: 'GitHub',
-  contact: {
-    lien: 'Contact',
-    invite: 'A bug, an idea, something to report? Write to us',
-    titre: 'Write to us',
-    texte: 'A comment, a problem, a request: everything gets read.',
-    message: 'Your message',
-    adresse: 'Your email (optional, to get an answer)',
-    envoyer: 'Send',
-    envoi: 'Sending...',
-    fait: 'Message sent',
-    faitTexte: 'Thank you! It is on its way.',
-    vide: 'Write at least a few words.',
-    mauvaiseAdresse: 'This email address does not look valid.',
-    tropSouvent: 'Too many messages for now. Try again later.',
-    echec: 'The message was not sent. Try again in a moment.',
-    accord: 'Your message and address are only used to answer you.',
-    fermer: 'Close',
-  },
   piedEnLigne: (n) => `${n} online`,
   conditionsCourt: 'Terms',
   confidentialiteCourt: 'Privacy',

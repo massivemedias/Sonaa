@@ -1,4 +1,4 @@
-/* LE PETIT ARP QUI SE JOUE DANS LA PAGE (ADR-154) : le son.
+/* LE PETIT ARP QUI SE JOUE DANS LA PAGE (ADR-155) : le son.
  *
  * Ce n'est pas le vrai : une onde doublee, un filtre raide, une enveloppe, un
  * LFO et un echo, assez pour sentir ce que fait chaque potard d'Arp. Les vrais

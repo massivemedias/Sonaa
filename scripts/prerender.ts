@@ -42,6 +42,7 @@ import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langue/studio-seo.ts';
+import { CONTACT_EN, CONTACT_FR } from '../src/langue/contact.ts';
 import { etatDuStudio } from '../src/lib/studio.ts';
 import { FAMILLES_STUDIO, PLUGINS, mesureDe, nomDuPlugin } from '../src/studio/plugins.ts';
 import {
@@ -1445,7 +1446,8 @@ for (const langue of ['fr', 'en'] as const) {
       ).join('') +
       `<h2>${h(seo.guidesTitre)}</h2><ul><li><a href="${prefixeStudio}/rtfm/">${h(rtfm.nom)}</a> ${h(rtfm.phrase)}</li>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
       `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>` +
-      listeFaqHtml(seo.faqTitre, seo.faq),
+      listeFaqHtml(seo.faqTitre, seo.faq) +
+      `<p><a href="${prefixeStudio}/${langue === 'fr' ? 'obtenir' : 'get'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).commande.menu)}</a> · <a href="${prefixeStudio}/${langue === 'fr' ? 'aide' : 'help'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).aide.menu)}</a></p>`,
     jsonld: [
       filAriane(fil),
       appLd,
@@ -1463,6 +1465,48 @@ for (const langue of ['fr', 'en'] as const) {
         })),
       },
     ],
+  });
+
+  /* L'aide et la commande a 0 $ (ADR-154) */
+  const mots = langue === 'fr' ? CONTACT_FR : CONTACT_EN;
+  const cheminAide = { fr: '/studio/aide/', en: cheminEn('/studio/help/') };
+  const cheminObtenir = { fr: '/studio/obtenir/', en: cheminEn('/studio/get/') };
+  const autre = langue === 'fr' ? 'en' : 'fr';
+  const filAide = [...fil, { nom: mots.aide.titre, href: cheminAide[langue] }];
+  ecrire({
+    chemin: cheminAide[langue],
+    langue: langue === 'en' ? 'en' : undefined,
+    alterne: cheminAide[autre],
+    hash: '#/studio/aide',
+    titre: mots.aide.titreSeo,
+    description: mots.aide.chapeau,
+    image: `${ORIGINE}/studio/partage-${langue}.jpg`,
+    imageTaille: [1200, 630],
+    corps:
+      `${tete(filAide)}<h1>${h(mots.aide.titre)}</h1><p>${h(mots.aide.chapeau)}</p><h2>${h(mots.aide.installer)}</h2>` +
+      mots.aide.etapes.map((s) => `<h3>${h(s.nom)}</h3><ol>${s.suite.map((e) => `<li>${h(e)}</li>`).join('')}</ol>`).join('') +
+      `<h2>${h(mots.aide.manuelTitre)}</h2><p>${h(mots.aide.manuelTexte)}</p>` +
+      `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a></p>` +
+      listeFaqHtml(mots.aide.pannesTitre, mots.aide.pannes),
+    jsonld: [filAriane(filAide), schemaFaq(mots.aide.pannes)],
+  });
+  const filObtenir = [...fil, { nom: mots.commande.titre, href: cheminObtenir[langue] }];
+  ecrire({
+    chemin: cheminObtenir[langue],
+    langue: langue === 'en' ? 'en' : undefined,
+    alterne: cheminObtenir[autre],
+    hash: '#/studio/obtenir',
+    titre: mots.commande.titreSeo,
+    description: `${mots.commande.chapeau} ${mots.commande.sansCarte}`,
+    image: `${ORIGINE}/studio/partage-${langue}.jpg`,
+    imageTaille: [1200, 630],
+    corps:
+      `${tete(filObtenir)}<h1>${h(mots.commande.titre)}</h1><p>${h(mots.commande.chapeau)}</p>` +
+      `<h2>${h(mots.commande.recu)}</h2><p>${h(mots.commande.produit)} : ${h(mots.commande.zero)}. ${h(mots.commande.sansCarte)}</p>` +
+      `<h2>${h(mots.commande.suiteTitre)}</h2><ol>${(STUDIO_SORTI ? mots.commande.suiteApres : mots.commande.suiteAvant).map((e) => `<li>${h(e)}</li>`).join('')}</ol>` +
+      listeFaqHtml(mots.commande.questionsTitre, mots.commande.questions) +
+      `<p><a href="${cheminAide[langue]}">${h(mots.aide.menu)}</a></p>`,
+    jsonld: [filAriane(filObtenir), appLd, schemaFaq(mots.commande.questions)],
   });
 
   /* 12 guides SEO par langue (24 pages) */
@@ -1595,7 +1639,7 @@ for (const langue of ['fr', 'en'] as const) {
       if (neuf === slugP) ecrire({ ...fiche, chemin: `${prefixeStudio}/plugin/${ancien}/`, alterne: undefined, canonique: ch });
   }
 
-  /* LE RTFM (ADR-154) : son accueil, puis chaque guide deja ecrit. */
+  /* LE RTFM (ADR-155) : son accueil, puis chaque guide deja ecrit. */
   const autreStudio = langue === 'fr' ? cheminEn('/studio') : '/studio';
   const filRtfm = [...fil, { nom: 'RTFM', href: `${prefixeStudio}/rtfm/` }];
   const fiches = new Map(CATALOGUE_RTFM.map((p) => [p.nom, p[langue]]));
@@ -2780,6 +2824,10 @@ const lignesLlms: string[] = [
   '',
   `- [Sonaa Studio: free DAW for Mac & Windows (FR)](${ORIGINE}/studio/)`,
   `- [Sonaa Studio: free DAW for Mac & Windows (EN)](${ORIGINE}/en/studio/)`,
+  `- [Sonaa Studio help: install, sound, plug-ins (FR)](${ORIGINE}/studio/aide/)`,
+  `- [Sonaa Studio help: install, sound, plug-ins (EN)](${ORIGINE}/en/studio/help/)`,
+  `- [Get the Sonaa Studio beta, $0 (FR)](${ORIGINE}/studio/obtenir/)`,
+  `- [Get the Sonaa Studio beta, $0 (EN)](${ORIGINE}/en/studio/get/)`,
   `- [Home / Electronic music calendar (FR)](${ORIGINE}/)`,
   `- [Home / Electronic music calendar (EN)](${ORIGINE}/en/)`,
   `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/)`,

@@ -265,3 +265,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/*ms comment : Studio page: buttons under the question title; sets their distance to the title */
+.stu-chapitre-tete + .stu-gestes {
+  margin-top: var(--espace-24);
+}
