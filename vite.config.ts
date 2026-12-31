@@ -95,11 +95,13 @@ export default defineConfig({
            /v2/ Y A VECU UN JOUR, le 21 septembre 2026 : le prototype de
            comparaison qui a decide du portage. Il n'existe plus, le site
            entier EST la v2. Voir ADR-086. */
-        /* LE RTFM VIENT TOUJOURS DU SERVEUR (Mika, 31 decembre 2026) : l'app
-           ouvre ses guides par leur adresse, et la coquille gardee d'avant une
-           publication ne connait pas le guide neuf : elle montrait la page de
-           Sonaa Studio a la place. */
-        navigateFallbackDenylist: [/^\/covers\//, /^\/(en\/)?studio\/rtfm(\/|$)/],
+        /* TOUT SONAA STUDIO VIENT DU SERVEUR (31 decembre 2026). D'abord le RTFM
+           (Mika) : l'app ouvre ses guides par leur adresse, et la coquille
+           gardee d'avant une publication ne connait pas le guide neuf. Puis le
+           meme jour « Ton premier morceau », vu en ligne : qui etait deja venu
+           recevait l'accueil a la place de la page neuve. Les liens internes,
+           eux, marchent toujours sans connexion. */
+        navigateFallbackDenylist: [/^\/covers\//, /^\/(en\/)?studio(\/|$)/],
         cleanupOutdatedCaches: true,
         /* Le chunk des structures pèse 680 Ko : au-dessus du défaut, et il
            n'est pas question de le laisser hors du cache, c'est le corpus. */
