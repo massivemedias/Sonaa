@@ -1,5 +1,5 @@
 /* LA COMMANDE DE SONAA STUDIO, #/studio/obtenir. Voir
- * docs/adr/ADR-153-ecrire-a-sonaa.md.
+ * docs/adr/ADR-154-ecrire-a-sonaa.md.
  *
  * Mika, le 31 decembre 2026 : « il va falloir que je fasse une interface de
  * paiement.. pour le coup Sonaa Studio Beta est gratuit et ce sera 0$ ». Un

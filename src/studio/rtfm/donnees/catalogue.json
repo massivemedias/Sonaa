@@ -1,0 +1,638 @@
+[
+ {
+  "slug": "wave",
+  "nom": "Wave",
+  "fr": [
+   "Synthé à tables d'ondes : quatre oscillateurs, deux filtres, des LFO et des effets. Tu vois l'onde pendant qu'elle change.",
+   "Basses, leads, nappes et sons qui bougent."
+  ],
+  "en": [
+   "Wavetable synth: four oscillators, two filters, LFOs and effects. You see the wave as it changes.",
+   "Basses, leads, pads and moving sounds."
+  ]
+ },
+ {
+  "slug": "vintage",
+  "nom": "Vintage",
+  "fr": [
+   "Huit grands synthés d'époque recréés, chacun avec sa façade, ses vrais réglages et leurs sons.",
+   "Pour un grain analogique : basses rondes, leads, cuivres, claviers."
+  ],
+  "en": [
+   "Eight classic synths recreated, each with its own panel, real controls and sounds.",
+   "For an analog grain: round basses, leads, brass, keys."
+  ]
+ },
+ {
+  "slug": "limbo",
+  "nom": "Limbo",
+  "fr": [
+   "Synthé d'ambiance : des sources, des effets et de grandes enveloppes qui font évoluer le son pendant des minutes.",
+   "Nappes, drones, textures et intros."
+  ],
+  "en": [
+   "Ambient synth: sources, effects and long envelopes that keep the sound evolving for minutes.",
+   "Pads, drones, textures and intros."
+  ]
+ },
+ {
+  "slug": "bass",
+  "nom": "Bass",
+  "fr": [
+   "Synthé de basse par styles : un clic sur un style et le son est prêt, avec sa ligne de notes et son sub.",
+   "Quand il te faut une basse qui roule, vite."
+  ],
+  "en": [
+   "Bass synth by styles: click a style and the sound is ready, with its note line and sub.",
+   "When you need a rolling bass, fast."
+  ]
+ },
+ {
+  "slug": "backline",
+  "nom": "Backline",
+  "fr": [
+   "Guitares, basses, claviers et synthés à jouer au clavier, ou ton propre son, dans des pédales, un ampli et un baffle.",
+   "Riffs, basses, accords et textures passés dans un ampli."
+  ],
+  "en": [
+   "Guitars, basses, keys and synths to play from the keyboard, or your own sound, through pedals, an amp and a cabinet.",
+   "Riffs, basses, chords and textures played through an amp."
+  ]
+ },
+ {
+  "slug": "tandem",
+  "nom": "Tandem",
+  "fr": [
+   "Synthé analogique de tous les jours : deux oscillateurs, deux filtres, deux enveloppes et des LFO.",
+   "Basses, leads, accords et percussions courtes."
+  ],
+  "en": [
+   "Everyday analog synth: two oscillators, two filters, two envelopes and LFOs.",
+   "Basses, leads, chords and short percussion."
+  ]
+ },
+ {
+  "slug": "touch",
+  "nom": "Touch",
+  "fr": [
+   "Instrument expressif : chaque doigt a son propre son, avec la pression, le glissé et le lâcher.",
+   "Avec un contrôleur MPE ou le trackpad. Un clavier marche aussi."
+  ],
+  "en": [
+   "Expressive instrument: each finger has its own sound, with pressure, slide and lift.",
+   "With an MPE controller or the trackpad. A keyboard works too."
+  ]
+ },
+ {
+  "slug": "patch",
+  "nom": "Patch",
+  "fr": [
+   "Synthé modulaire : tu relies de petits modules avec des câbles pour fabriquer ton propre instrument.",
+   "Pour inventer un son, ou tirer un patch au hasard."
+  ],
+  "en": [
+   "Modular synth: connect small modules with cables to build your own instrument.",
+   "To invent a sound, or roll a random patch."
+  ]
+ },
+ {
+  "slug": "arp",
+  "nom": "Arp",
+  "fr": [
+   "Synthé avec séquenceur et arpégiateur intégrés : il joue tout seul une ligne ou des accords, avec ses effets.",
+   "Lignes hypnotiques et motifs qui tournent."
+  ],
+  "en": [
+   "Synth with a built-in sequencer and arpeggiator: it plays a line or chords by itself, with effects.",
+   "Hypnotic lines and looping patterns."
+  ]
+ },
+ {
+  "slug": "drum-box",
+  "nom": "Drum Box",
+  "fr": [
+   "Boîte à rythmes : seize sons, un séquenceur de 64 pas, des samples mariés à un synthé et des effets.",
+   "Pour construire tout ton beat au même endroit."
+  ],
+  "en": [
+   "Drum machine: sixteen sounds, a 64-step sequencer, samples merged with a synth, and effects.",
+   "To build your whole beat in one place."
+  ]
+ },
+ {
+  "slug": "cargo",
+  "nom": "Cargo",
+  "fr": [
+   "Rack de 64 pads : chaque pad porte son son ou son instrument, avec ses effets et sa sous-piste.",
+   "Pour faire ton propre kit, ou en charger un tout prêt."
+  ],
+  "en": [
+   "Rack of 64 pads: each pad holds its own sound or instrument, with its effects and sub-track.",
+   "To make your own kit, or load a ready one."
+  ]
+ },
+ {
+  "slug": "kick",
+  "nom": "Kick",
+  "fr": [
+   "Grosse caisse : quatre couches (corps, clic, bruit, sample), avec la hauteur et le volume dessinés sur l'onde.",
+   "Pour sculpter le kick de ton morceau."
+  ],
+  "en": [
+   "Kick drum: four layers (body, click, noise, sample), with pitch and volume drawn on the wave.",
+   "To shape the kick of your track."
+  ]
+ },
+ {
+  "slug": "snare",
+  "nom": "Snare",
+  "fr": [
+   "Caisse claire : la peau, le timbre, l'attaque et une réverbe gated. Tu peux y déposer ton son.",
+   "Pour la caisse sur les temps 2 et 4."
+  ],
+  "en": [
+   "Snare drum: head, snares, attack and a gated reverb. You can drop your own sound on it.",
+   "For the snare on beats 2 and 4."
+  ]
+ },
+ {
+  "slug": "hat",
+  "nom": "Hat",
+  "fr": [
+   "Charleston à façonner : cinq métaux, la baguette, le pied, et une gated reverb.",
+   "Pour le mouvement entre les kicks, fermé, ouvert ou étranglé."
+  ],
+  "en": [
+   "A hi-hat you shape: five metals, the stick, the foot, and a gated reverb.",
+   "For movement between the kicks, closed, open or choked."
+  ]
+ },
+ {
+  "slug": "tom",
+  "nom": "Tom",
+  "fr": [
+   "Tom à construire : huit fûts, deux peaux, la baguette et l'endroit où elle tombe, des roulements, et une gated reverb.",
+   "Pour les roulements et les relances, du tom électronique au taiko."
+  ],
+  "en": [
+   "A tom you build: eight shells, two heads, the stick and where it lands, rolls, and a gated reverb.",
+   "For rolls and fills, from the electronic tom to the taiko."
+  ]
+ },
+ {
+  "slug": "clap",
+  "nom": "Clap",
+  "fr": [
+   "Claquement de mains à régler : qui frappe, combien, comment, et une gated reverb.",
+   "Avec la caisse, ou à sa place, sur les temps 2 et 4."
+  ],
+  "en": [
+   "A hand clap you set up: who claps, how many, how, and a gated reverb.",
+   "With the snare, or instead of it, on beats 2 and 4."
+  ]
+ },
+ {
+  "slug": "cymbal",
+  "nom": "Cymbal",
+  "fr": [
+   "Cymbale à façonner : six métaux, du crash au gong, la baguette, les rivets, et une gated reverb.",
+   "Pour marquer un départ ou un changement."
+  ],
+  "en": [
+   "A cymbal you shape: six metals, from crash to gong, the stick, the rivets, and a gated reverb.",
+   "To mark a start or a change."
+  ]
+ },
+ {
+  "slug": "bell",
+  "nom": "Bell",
+  "fr": [
+   "Cloches à configurer : huit objets, leur matière, où et avec quoi tu les frappes, un tube dessous, et une gated reverb.",
+   "Accents, motifs de cloche et petites mélodies de métal."
+  ],
+  "en": [
+   "Bells you configure: eight objects, what they are made of, where and with what you strike them, a pipe underneath, and a gated reverb.",
+   "Accents, bell patterns and small metal melodies."
+  ]
+ },
+ {
+  "slug": "perc",
+  "nom": "Perc",
+  "fr": [
+   "Percussion à huit moteurs : FM, bois, peau, métal, corde, graines, laser et souffle, avec roulements et gated reverb.",
+   "Pour habiller le rythme, ou inventer un coup que personne n'a."
+  ],
+  "en": [
+   "Percussion with eight engines: FM, wood, skin, metal, string, seeds, laser and noise, with rolls and a gated reverb.",
+   "To dress up the rhythm, or invent a hit nobody has."
+  ]
+ },
+ {
+  "slug": "sampler",
+  "nom": "Sampler",
+  "fr": [
+   "Joue tes sons : au clavier, en une fois, découpés en tranches ou répartis sur les notes, avec filtre et effets.",
+   "Pour transformer un son ou une boucle en instrument."
+  ],
+  "en": [
+   "Plays your sounds: on the keys, one shot, sliced, or mapped across notes, with filter and effects.",
+   "To turn a sound or loop into an instrument."
+  ]
+ },
+ {
+  "slug": "one-shot",
+  "nom": "One Shot",
+  "fr": [
+   "Sampler d'un seul son : tu le déposes, tu le tailles sur son onde et tu le déformes avec neuf effets.",
+   "Kicks, voix, bruits et coups uniques."
+  ],
+  "en": [
+   "Single-sound sampler: drop it, trim it on its wave and bend it with nine effects.",
+   "Kicks, vocals, noises and single hits."
+  ]
+ },
+ {
+  "slug": "editor",
+  "nom": "Editor",
+  "fr": [
+   "Ouvre un morceau entier : tempo, boucle et séparation des voix (batterie, basse, voix, le reste).",
+   "Pour prélever une boucle ou une voix dans un morceau."
+  ],
+  "en": [
+   "Opens a whole track: tempo, loop and stem separation (drums, bass, vocals, the rest).",
+   "To grab a loop or a vocal from a track."
+  ]
+ },
+ {
+  "slug": "tuner",
+  "nom": "Tuner",
+  "fr": [
+   "Lecteur de tes playlists, dans une piste.",
+   "Pour écouter des morceaux sans quitter la session."
+  ],
+  "en": [
+   "Player for your playlists, on a track.",
+   "To listen to tracks without leaving the session."
+  ]
+ },
+ {
+  "slug": "decks",
+  "nom": "Decks",
+  "fr": [
+   "Deux platines avec table de mixage, synchro, boucles, effets et enregistrement.",
+   "Pour mixer des morceaux, ou en capturer un passage."
+  ],
+  "en": [
+   "Two decks with mixer, sync, loops, effects and recording.",
+   "To mix tracks, or capture a part of one."
+  ]
+ },
+ {
+  "slug": "autopan",
+  "nom": "Autopan",
+  "fr": [
+   "Fait voyager le son de gauche à droite, ou monter et descendre son volume, au rythme.",
+   "Pour donner du mouvement à une nappe ou à des percussions."
+  ],
+  "en": [
+   "Moves the sound left and right, or its volume up and down, in time.",
+   "To give movement to a pad or percussion."
+  ]
+ },
+ {
+  "slug": "autoshift",
+  "nom": "Autoshift",
+  "fr": [
+   "Corrige ou déplace la hauteur d'un son pour le garder dans la gamme.",
+   "Voix justes, transposition et harmonies."
+  ],
+  "en": [
+   "Corrects or shifts the pitch of a sound to keep it in the scale.",
+   "Tuned vocals, transposing and harmonies."
+  ]
+ },
+ {
+  "slug": "backline-fx",
+  "nom": "Backline FX",
+  "fr": [
+   "Ampli et pédales pour guitare et basse : dix places de pédales, des amplis, des baffles et un accordeur.",
+   "Pour jouer en direct, ou salir un synthé."
+  ],
+  "en": [
+   "Amp and pedals for guitar and bass: ten pedal slots, amps, cabinets and a tuner.",
+   "To play live, or to dirty up a synth."
+  ]
+ },
+ {
+  "slug": "chorus",
+  "nom": "Chorus",
+  "fr": [
+   "Ajoute des copies légèrement décalées qui élargissent et épaississent le son.",
+   "Nappes, claviers et guitares plus larges."
+  ],
+  "en": [
+   "Adds slightly shifted copies that widen and thicken the sound.",
+   "Wider pads, keys and guitars."
+  ]
+ },
+ {
+  "slug": "clipper",
+  "nom": "Clipper",
+  "fr": [
+   "Rabote les crêtes au plafond, sans toucher à ce qui est dessous.",
+   "Pour gagner du volume sur un kick, la batterie ou le mix."
+  ],
+  "en": [
+   "Shaves peaks at the ceiling without touching what is below.",
+   "To gain level on a kick, the drums or the mix."
+  ]
+ },
+ {
+  "slug": "comp",
+  "nom": "Comp",
+  "fr": [
+   "Compresseur à quatre machines : il resserre les écarts de volume et colore le son.",
+   "Voix, basse, batterie, ou coller un mix."
+  ],
+  "en": [
+   "Compressor with four machines: it evens out levels and colors the sound.",
+   "Vocals, bass, drums, or gluing a mix."
+  ]
+ },
+ {
+  "slug": "delay",
+  "nom": "Delay",
+  "fr": [
+   "Échos calés sur le tempo, avec filtre, saturation, réverbe et chorus sur les répétitions.",
+   "Profondeur et rythme sur une voix, un lead ou une percussion."
+  ],
+  "en": [
+   "Tempo-synced echoes, with filter, drive, reverb and chorus on the repeats.",
+   "Depth and rhythm on a vocal, lead or percussion."
+  ]
+ },
+ {
+  "slug": "disto",
+  "nom": "Disto",
+  "fr": [
+   "Saturation et distorsion : trois étages, six caractères et vingt-deux circuits, une boucle, et le son que l'on voit se tordre.",
+   "De la chaleur légère à la destruction."
+  ],
+  "en": [
+   "Saturation and distortion: three stages, six characters and twenty-two circuits, a loop, and the sound you see being twisted.",
+   "From light warmth to destruction."
+  ]
+ },
+ {
+  "slug": "duck",
+  "nom": "Duck",
+  "fr": [
+   "Baisse le volume en rythme, ou quand un autre son joue, comme un sidechain.",
+   "Pour laisser la place au kick et faire pomper le reste."
+  ],
+  "en": [
+   "Lowers the volume in time, or when another sound plays, like a sidechain.",
+   "To make room for the kick and pump the rest."
+  ]
+ },
+ {
+  "slug": "filter-eq",
+  "nom": "Filter EQ",
+  "fr": [
+   "Égaliseur et filtres : tu dessines la courbe et tu montes ou coupes les fréquences, avec LFO et dynamique.",
+   "Pour nettoyer un son, ou faire un filtre qui balaie."
+  ],
+  "en": [
+   "Equalizer and filters: draw the curve, boost or cut frequencies, with LFOs and dynamics.",
+   "To clean up a sound, or sweep a filter."
+  ]
+ },
+ {
+  "slug": "gate",
+  "nom": "Gate",
+  "fr": [
+   "Porte qui ne laisse passer le son que lorsqu'il est assez fort, ou quand des notes l'ouvrent.",
+   "Couper le bruit, ou hacher une nappe en rythme."
+  ],
+  "en": [
+   "A gate that lets sound through only when loud enough, or when notes open it.",
+   "Cut noise, or chop a pad in rhythm."
+  ]
+ },
+ {
+  "slug": "glitch",
+  "nom": "Glitch",
+  "fr": [
+   "Grille d'effets en rythme : répétitions, bégaiements, inversions, ralentis, posés pas par pas.",
+   "Pour casser une boucle et faire des transitions."
+  ],
+  "en": [
+   "Rhythmic effects grid: repeats, stutters, reverses, tape stops, placed step by step.",
+   "To break up a loop and make transitions."
+  ]
+ },
+ {
+  "slug": "hell",
+  "nom": "Hell",
+  "fr": [
+   "Écho dont chaque répétition est décalée en fréquence : il monte, descend et part en spirale.",
+   "Effets étranges, montées et fins de phrase."
+  ],
+  "en": [
+   "An echo whose every repeat is shifted in frequency: it rises, falls and spirals.",
+   "Strange effects, risers and phrase endings."
+  ]
+ },
+ {
+  "slug": "hydra",
+  "nom": "Hydra",
+  "fr": [
+   "Gros multi-effet rythmique : dix effets à la suite, chacun avec ses pas et ses enveloppes.",
+   "Pour transformer complètement une boucle."
+  ],
+  "en": [
+   "Big rhythmic multi-effect: ten effects in a row, each with its own steps and envelopes.",
+   "To completely transform a loop."
+  ]
+ },
+ {
+  "slug": "limiter",
+  "nom": "Limiter",
+  "fr": [
+   "Empêche le son de dépasser le plafond.",
+   "Tout au bout du mix, pour monter le volume sans saturer."
+  ],
+  "en": [
+   "Keeps the sound from going over the ceiling.",
+   "At the very end of the mix, to get louder without clipping."
+  ]
+ },
+ {
+  "slug": "multiband",
+  "nom": "Multiband",
+  "fr": [
+   "Compresseur en cinq bandes : graves, médiums et aigus sont réglés chacun de leur côté.",
+   "Pour équilibrer un mix ou dompter une zone qui ressort."
+  ],
+  "en": [
+   "Five-band compressor: lows, mids and highs are each handled on their own.",
+   "To balance a mix or tame a range that sticks out."
+  ]
+ },
+ {
+  "slug": "notes",
+  "nom": "Notes",
+  "fr": [
+   "Effet de notes, avant l'instrument : accords, gamme, égrené, hasard, force et écho.",
+   "Un seul doigt joue un accord juste."
+  ],
+  "en": [
+   "Note effect, before the instrument: chords, scale, strum, chance, velocity and echo.",
+   "One finger plays a chord in key."
+  ]
+ },
+ {
+  "slug": "patch-fx",
+  "nom": "Patch FX",
+  "fr": [
+   "Effet modulaire : tu relies de petits modules pour fabriquer ton propre effet.",
+   "Quand aucun effet tout fait ne fait ce que tu veux."
+  ],
+  "en": [
+   "Modular effect: connect small modules to build your own effect.",
+   "When no ready-made effect does what you want."
+  ]
+ },
+ {
+  "slug": "phaser",
+  "nom": "Phaser",
+  "fr": [
+   "Phaser et flanger : des creux qui se promènent dans le son et le font tourbillonner.",
+   "Mouvement sur les nappes, les hats et les guitares."
+  ],
+  "en": [
+   "Phaser and flanger: notches sweeping through the sound, making it swirl.",
+   "Movement on pads, hats and guitars."
+  ]
+ },
+ {
+  "slug": "punch",
+  "nom": "Punch",
+  "fr": [
+   "Façonneur d'attaque : plus ou moins de claquant au début d'un coup, plus ou moins de queue.",
+   "Pour faire claquer un kick ou assécher une batterie."
+  ],
+  "en": [
+   "Transient shaper: more or less snap at the start of a hit, more or less tail.",
+   "To make a kick snap or dry up drums."
+  ]
+ },
+ {
+  "slug": "radar",
+  "nom": "Radar",
+  "fr": [
+   "Mesure ta pièce avec un micro et montre ce qu'elle change au son.",
+   "Pour placer tes enceintes et ne plus te faire tromper."
+  ],
+  "en": [
+   "Measures your room with a microphone and shows what it does to the sound.",
+   "To place your speakers and stop being fooled."
+  ]
+ },
+ {
+  "slug": "reference",
+  "nom": "Reference",
+  "fr": [
+   "Compare ton mix à des morceaux de référence : spectre, stéréo, volume et conseils.",
+   "Sur le Main, pendant que tu mixes."
+  ],
+  "en": [
+   "Compares your mix with reference tracks: spectrum, stereo, loudness and advice.",
+   "On the Main, while mixing."
+  ]
+ },
+ {
+  "slug": "resonator",
+  "nom": "Resonator",
+  "fr": [
+   "Le son frappe des cordes ou des cloches accordées, qui sonnent sur un accord ou sur tes notes.",
+   "Donner une note à un bruit ou à une batterie."
+  ],
+  "en": [
+   "The sound strikes tuned strings or bells, which ring on a chord or on your notes.",
+   "Give pitch to noise or drums."
+  ]
+ },
+ {
+  "slug": "reverb",
+  "nom": "Reverb",
+  "fr": [
+   "Met le son dans un espace, de la petite pièce à la cathédrale, avec convolution et gate.",
+   "Profondeur sur les voix, les caisses et les nappes."
+  ],
+  "en": [
+   "Puts the sound in a space, from a small room to a cathedral, with convolution and gate.",
+   "Depth on vocals, snares and pads."
+  ]
+ },
+ {
+  "slug": "scope",
+  "nom": "Scope",
+  "fr": [
+   "Oscilloscope et spectre : il montre le son sans le toucher.",
+   "Pour voir la note, la forme d'onde et les fréquences."
+  ],
+  "en": [
+   "Oscilloscope and spectrum: it shows the sound without touching it.",
+   "To see the note, the waveform and the frequencies."
+  ]
+ },
+ {
+  "slug": "utility",
+  "nom": "Utility",
+  "fr": [
+   "Les petits réglages : gain, balance, largeur stéréo, mono des graves et phase.",
+   "Pour ajuster un niveau ou vérifier ton mix en mono."
+  ],
+  "en": [
+   "The small settings: gain, balance, stereo width, mono bass and phase.",
+   "To set a level or check your mix in mono."
+  ]
+ },
+ {
+  "slug": "vocoder",
+  "nom": "Vocoder",
+  "fr": [
+   "Donne à un synthé la forme d'une voix ou d'un autre son.",
+   "Voix robot et nappes qui parlent."
+  ],
+  "en": [
+   "Gives a synth the shape of a voice or another sound.",
+   "Robot voices and talking pads."
+  ]
+ },
+ {
+  "slug": "zenith",
+  "nom": "Zenith",
+  "fr": [
+   "Suite de mastering : quatorze étages, des mesures et un assistant qui règle tout en écoutant.",
+   "Sur le Main, pour finir un morceau."
+  ],
+  "en": [
+   "Mastering suite: fourteen stages, meters and an assistant that sets everything by listening.",
+   "On the Main, to finish a track."
+  ]
+ },
+ {
+  "slug": "channel-mixer",
+  "nom": "Channel Mixer",
+  "fr": [
+   "Six potards au bout de la piste : gain, grave, disto, clip, duck et auto.",
+   "Les retouches rapides d'une piste."
+  ],
+  "en": [
+   "Six knobs at the end of the track: gain, low, disto, clip, duck and auto.",
+   "Quick tweaks on a track."
+  ]
+ }
+]

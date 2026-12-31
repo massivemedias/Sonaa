@@ -1,0 +1,1685 @@
+{
+ "prio": {
+  "fr": [
+   "Clip d'abord",
+   "Allumé : quand un clip joue sur la piste, ses notes passent devant la suite."
+  ],
+  "en": [
+   "Clip first",
+   "On: when a clip plays on the track, its notes come before the line."
+  ]
+ },
+ "res": {
+  "fr": [
+   "Res",
+   "Fait chanter le filtre juste à la coupure.",
+   "Avec Env, c'est le son acide. Avec Cutoff à la main, une montée."
+  ],
+  "en": [
+   "Res",
+   "Makes the filter sing right at the cutoff.",
+   "With Env, it is the acid sound. With Cutoff by hand, a build-up."
+  ]
+ },
+ "cutoff": {
+  "fr": [
+   "Cutoff",
+   "Jusqu'où montent les aigus. Fermé : sombre et loin. Ouvert : clair et devant.",
+   "C'est le réglage à bouger pendant tout le morceau."
+  ],
+  "en": [
+   "Cutoff",
+   "How far the highs go. Closed: dark and distant. Open: bright and up front.",
+   "The one to move all through the track."
+  ]
+ },
+ "lforate": {
+  "fr": [
+   "Vitesse du LFO",
+   "La durée d'un tour, calée sur le tempo.",
+   "2 ou 4 mesures : le son évolue sans qu'on voie d'où ça vient."
+  ],
+  "en": [
+   "LFO speed",
+   "The length of a turn, locked to the tempo.",
+   "2 or 4 bars: the sound evolves and nobody sees where it comes from."
+  ]
+ },
+ "lfoshape": {
+  "fr": [
+   "Forme du LFO",
+   "Le dessin du mouvement : rond, en pente, carré ou au hasard."
+  ],
+  "en": [
+   "LFO shape",
+   "The drawing of the movement: round, sloped, square or random."
+  ]
+ },
+ "lfodest": {
+  "fr": [
+   "Cible du LFO",
+   "Le réglage qui bouge tout seul.",
+   "CUTOFF respire, WAVE change le timbre, PITCH fait un vibrato."
+  ],
+  "en": [
+   "LFO target",
+   "The setting that moves on its own.",
+   "CUTOFF breathes, WAVE changes the tone, PITCH makes a vibrato."
+  ]
+ },
+ "lfoamt": {
+  "fr": [
+   "Depth",
+   "La force du LFO. À zéro, rien ne bouge."
+  ],
+  "en": [
+   "Depth",
+   "How strong the LFO is. At zero, nothing moves."
+  ]
+ },
+ "xengine": {
+  "fr": [
+   "Moteur",
+   "PRO est plus fin, CLASSIC garde le son d'avant. Pour les vieux projets."
+  ],
+  "en": [
+   "Engine",
+   "PRO is finer, CLASSIC keeps the earlier sound. For old projects."
+  ]
+ },
+ "xlatency": {
+  "fr": [
+   "Retard",
+   "ZERO : aucun retard, pour jouer en direct. EXACT : les filtres des vieux projets, avec un peu de retard."
+  ],
+  "en": [
+   "Latency",
+   "ZERO: no latency, for playing live. EXACT: the filters of old projects, with a little latency."
+  ]
+ },
+ "xexporthq": {
+  "fr": [
+   "Export en haute qualité",
+   "Un calcul plus fin quand tu exportes. En direct, rien ne change."
+  ],
+  "en": [
+   "High-quality export",
+   "A finer calculation when you export. Live, nothing changes."
+  ]
+ },
+ "xvoicemode": {
+  "fr": [
+   "Poly, Mono, Legato",
+   "Poly : des accords. Mono : une seule note. Legato : une seule, et l'enveloppe ne repart pas quand les notes se touchent."
+  ],
+  "en": [
+   "Poly, Mono, Legato",
+   "Poly: chords. Mono: a single note. Legato: a single one, and the envelope doesn't restart when notes touch."
+  ],
+  "choix": [
+   {
+    "nom": "POLY",
+    "fr": "plusieurs notes à la fois.",
+    "en": "several notes at once."
+   },
+   {
+    "nom": "MONO",
+    "fr": "une seule, chacune repart de zéro.",
+    "en": "just one, each starting from zero."
+   },
+   {
+    "nom": "LEGATO",
+    "fr": "une seule, qui glisse sans repartir quand tu lies.",
+    "en": "just one, gliding without restarting when you tie notes."
+   }
+  ]
+ },
+ "xampmode": {
+  "fr": [
+   "Ampli de sortie",
+   "Le grain à la toute fin : propre, une lampe ronde, une lampe plus franche, ou saturé."
+  ],
+  "en": [
+   "Output amp",
+   "The grain at the very end: clean, a round tube, a firmer tube, or saturated."
+  ]
+ },
+ "xdlsat": {
+  "fr": [
+   "Drive",
+   "Pousse les échos pour les saturer : plus chauds, puis plus sales."
+  ],
+  "en": [
+   "Drive",
+   "Pushes the echoes into saturation: warmer, then dirtier."
+  ]
+ },
+ "dist": {
+  "fr": [
+   "Disto",
+   "Combien de saturation sur le synthé."
+  ],
+  "en": [
+   "Disto",
+   "How much saturation on the synth."
+  ]
+ },
+ "delay": {
+  "fr": [
+   "Delay",
+   "Combien d'échos sur le synthé, calés sur le tempo."
+  ],
+  "en": [
+   "Delay",
+   "How much echo on the synth, in time with the tempo."
+  ]
+ },
+ "duck": {
+  "fr": [
+   "Duck",
+   "Combien le volume plonge à chaque temps, comme sous un kick."
+  ],
+  "en": [
+   "Duck",
+   "How much the volume dips on each beat, as if under a kick."
+  ]
+ },
+ "xdldiv": {
+  "fr": [
+   "Temps du delay",
+   "L'écart entre deux échos, calé sur le tempo. Droit, pointé ou en triolet."
+  ],
+  "en": [
+   "Delay time",
+   "The gap between two echoes, in time with the tempo. Straight, dotted or triplet."
+  ]
+ },
+ "xdlmode": {
+  "fr": [
+   "Trajet des échos",
+   "Au centre, d'un côté à l'autre, très large, ou sur un rythme."
+  ],
+  "en": [
+   "Echo path",
+   "In the centre, side to side, very wide, or on a rhythm."
+  ]
+ },
+ "xdlrhythm": {
+  "fr": [
+   "Rythme des échos",
+   "Le motif que jouent les échos au lieu d'un seul écart régulier."
+  ],
+  "en": [
+   "Echo rhythm",
+   "The pattern the echoes play instead of one even gap."
+  ]
+ },
+ "xdlprime": {
+  "fr": [
+   "Prime",
+   "Décale un peu les deux côtés pour que les échos ne tombent jamais ensemble."
+  ],
+  "en": [
+   "Prime",
+   "Offsets both sides a little so the echoes never land together."
+  ]
+ },
+ "xdllofi": {
+  "fr": [
+   "Lo-fi",
+   "Les échos s'abîment à chaque tour."
+  ],
+  "en": [
+   "Lo-fi",
+   "The echoes wear out on every pass."
+  ]
+ },
+ "xdbox": {
+  "fr": [
+   "Baffle",
+   "Le haut-parleur qui rejoue la saturation : petit ampli, gros baffle ou radio."
+  ],
+  "en": [
+   "Cabinet",
+   "The speaker that plays the saturation back: small amp, big cabinet or radio."
+  ]
+ },
+ "xdauto": {
+  "fr": [
+   "Auto Gain",
+   "Garde le même volume quand tu montes Drive. Tu entends la couleur, pas juste plus fort."
+  ],
+  "en": [
+   "Auto Gain",
+   "Keeps the same volume when you raise Drive. You hear the color, not just louder."
+  ]
+ },
+ "xq?on": {
+  "fr": [
+   "Bande",
+   "Allume ou éteint cette bande."
+  ],
+  "en": [
+   "Band",
+   "Turns this band on or off."
+  ]
+ },
+ "xq?type": {
+  "fr": [
+   "Type",
+   "Ce que fait cette bande : couper un bout, monter une bosse ou creuser."
+  ],
+  "en": [
+   "Type",
+   "What this band does: cut one end, raise a bump or dig a notch."
+  ]
+ },
+ "xqana": {
+  "fr": [
+   "Spectre",
+   "Le spectre dessiné derrière la courbe, avant ou après l'égaliseur."
+  ],
+  "en": [
+   "Spectrum",
+   "The spectrum drawn behind the curve, before or after the EQ."
+  ]
+ },
+ "xarprun": {
+  "fr": [
+   "Suite en marche",
+   "La suite joue sans attendre une note."
+  ],
+  "en": [
+   "Line running",
+   "The line plays without waiting for a note."
+  ]
+ },
+ "xhellv2": {
+  "fr": [
+   "Les cercles",
+   "Allume les cinq cercles de Hell dans le synthé."
+  ],
+  "en": [
+   "The circles",
+   "Turns on the five circles of Hell inside the synth."
+  ]
+ },
+ "xscale": {
+  "fr": [
+   "Gamme",
+   "Les notes permises."
+  ],
+  "en": [
+   "Scale",
+   "The allowed notes."
+  ]
+ },
+ "xhelllp": {
+  "fr": [
+   "High Cut",
+   "Assombrit les échos de Hell à chaque tour."
+  ],
+  "en": [
+   "High Cut",
+   "Darkens Hell's echoes on each round."
+  ]
+ },
+ "xhellhp": {
+  "fr": [
+   "Low Cut",
+   "Enlève les graves des échos : la basse reste nette."
+  ],
+  "en": [
+   "Low Cut",
+   "Removes the lows from the echoes: the bass stays clean."
+  ]
+ },
+ "xhellrange": {
+  "fr": [
+   "Plage",
+   "Jusqu'où Shift peut aller."
+  ],
+  "en": [
+   "Range",
+   "How far Shift can go."
+  ]
+ },
+ "xhellantirefl": {
+  "fr": [
+   "Anti refl",
+   "Empêche les fréquences de rebondir sous zéro : la descente reste propre."
+  ],
+  "en": [
+   "Anti refl",
+   "Keeps frequencies from bouncing back below zero: the descent stays clean."
+  ]
+ },
+ "xhellupdown": {
+  "fr": [
+   "Sideband",
+   "Les échos montent d'un côté, descendent de l'autre. Au centre : les deux."
+  ],
+  "en": [
+   "Sideband",
+   "The echoes go up on one side, down on the other. In the center: both."
+  ]
+ },
+ "arp": {
+  "fr": [
+   "Arpège",
+   "Allumé : l'accord est joué note par note. Éteint : toutes ensemble."
+  ],
+  "en": [
+   "Arpeggio",
+   "On: the chord is played note by note. Off: all together."
+  ]
+ },
+ "mode": {
+  "fr": [
+   "Sens",
+   "Dans quel ordre jouent les notes de ton accord, quand la suite vient de l'accord."
+  ],
+  "en": [
+   "Direction",
+   "The order in which the notes of your chord play, when the line comes from the chord."
+  ],
+  "choix": [
+   {
+    "nom": "UP",
+    "fr": "du grave à l'aigu, ça monte et ça recommence.",
+    "en": "from low to high, then again."
+   },
+   {
+    "nom": "DOWN",
+    "fr": "de l'aigu au grave.",
+    "en": "from high to low."
+   },
+   {
+    "nom": "UP/DN",
+    "fr": "elle monte, puis redescend.",
+    "en": "it climbs, then comes back down."
+   },
+   {
+    "nom": "RAND",
+    "fr": "au hasard, jamais deux tours pareils.",
+    "en": "at random, never the same round twice."
+   }
+  ]
+ },
+ "rate": {
+  "fr": [
+   "Vitesse",
+   "La durée d'une note, calée sur le tempo."
+  ],
+  "en": [
+   "Rate",
+   "The length of a note, locked to the tempo."
+  ],
+  "choix": [
+   {
+    "nom": "1/4",
+    "fr": "une note par temps, lente et lourde.",
+    "en": "one note per beat, slow and heavy."
+   },
+   {
+    "nom": "1/8",
+    "fr": "deux par temps, le pas de l'Indie Dance.",
+    "en": "two per beat, the Indie Dance step."
+   },
+   {
+    "nom": "1/16",
+    "fr": "quatre par temps, ça roule.",
+    "en": "four per beat, it rolls."
+   },
+   {
+    "nom": "1/32",
+    "fr": "huit par temps, un frisson.",
+    "en": "eight per beat, a shiver."
+   }
+  ]
+ },
+ "suite": {
+  "fr": [
+   "Séquence ou Accord",
+   "Séquence : les pas que tu dessines. Accord : la suite se fait toute seule avec les notes de l'accord."
+  ],
+  "en": [
+   "Sequence or Chord",
+   "Sequence: the steps you draw. Chord: the pattern builds itself from the notes of the chord."
+  ]
+ },
+ "nouvelle": {
+  "fr": [
+   "Nouvelle",
+   "Une nouvelle suite dans le style choisi. Le son, lui, ne bouge pas."
+  ],
+  "en": [
+   "New",
+   "A new sequence in the chosen style. The sound doesn't move."
+  ]
+ },
+ "style": {
+  "fr": [
+   "Style",
+   "Le caractère des suites que Nouvelle et Random inventent. Change-le, puis clique Nouvelle : le son ne bouge pas, seules les notes changent."
+  ],
+  "en": [
+   "Style",
+   "The character of the lines that Nouvelle and Random invent. Change it, then click New: the sound stays, only the notes change."
+  ],
+  "choix": [
+   {
+    "nom": "Hypnotique",
+    "fr": "notes longues et liées, un petit motif qui tourne sans fin.",
+    "en": "long, tied notes, a small pattern that turns forever."
+   },
+   {
+    "nom": "Pulsé",
+    "fr": "notes courtes et des silences, ça rebondit entre les kicks.",
+    "en": "short notes and gaps, it bounces between the kicks."
+   },
+   {
+    "nom": "Roulant",
+    "fr": "presque pas de silence, ça roule sur seize pas.",
+    "en": "almost no gaps, it rolls over sixteen steps."
+   }
+  ]
+ },
+ "clip": {
+  "fr": [
+   "Clip",
+   "Prend la suite en clip : clique ensuite la case de la Session où le poser. Échap annule."
+  ],
+  "en": [
+   "Clip",
+   "Takes the sequence as a clip: then click the Session slot to drop it in. Esc cancels."
+  ]
+ },
+ "pas": {
+  "fr": [
+   "Pas",
+   "Combien de pas avant de recommencer. Un nombre impair décale la suite contre la mesure."
+  ],
+  "en": [
+   "Step",
+   "How many steps before starting over. An odd number shifts the sequence against the bar."
+  ]
+ },
+ "gate": {
+  "fr": [
+   "Gate",
+   "La longueur de chaque note. Court : sec. Long : elles se touchent."
+  ],
+  "en": [
+   "Gate",
+   "The length of each note. Short: dry. Long: they touch."
+  ]
+ },
+ "xswing": {
+  "fr": [
+   "Swing",
+   "Retarde un pas sur deux."
+  ],
+  "en": [
+   "Swing",
+   "Delays every other step."
+  ]
+ },
+ "accent": {
+  "fr": [
+   "Accent",
+   "De combien certains pas frappent plus fort."
+  ],
+  "en": [
+   "Accent",
+   "How much harder some steps hit."
+  ]
+ },
+ "glide": {
+  "fr": [
+   "Glide",
+   "Le temps pour glisser d'une note à la suivante."
+  ],
+  "en": [
+   "Glide",
+   "The time to slide from one note to the next."
+  ]
+ },
+ "octave": {
+  "fr": [
+   "Octave",
+   "Monte ou descend toute la suite, une octave à la fois."
+  ],
+  "en": [
+   "Octave",
+   "Moves the whole line up or down, one octave at a time."
+  ]
+ },
+ "xkey": {
+  "fr": [
+   "Ton",
+   "La tonique et la gamme de l'arpège."
+  ],
+  "en": [
+   "Key",
+   "The key and scale of the arpeggio."
+  ]
+ },
+ "range": {
+  "fr": [
+   "Étendue",
+   "Sur combien d'octaves la suite se promène."
+  ],
+  "en": [
+   "Range",
+   "How many octaves the sequence covers."
+  ],
+  "choix": [
+   {
+    "nom": "1 OCT",
+    "fr": "elle reste serrée, plus hypnotique.",
+    "en": "it stays tight, more hypnotic."
+   },
+   {
+    "nom": "2 OCT",
+    "fr": "elle saute d'une octave à l'autre.",
+    "en": "it jumps from one octave to the next."
+   },
+   {
+    "nom": "3 OCT",
+    "fr": "elle traverse tout le clavier.",
+    "en": "it crosses the whole keyboard."
+   }
+  ]
+ },
+ "chord": {
+  "fr": [
+   "Accord",
+   "Les accords de la suite, une mesure chacun."
+  ],
+  "en": [
+   "Chord",
+   "The chords of the sequence, one bar each."
+  ],
+  "choix": [
+   {
+    "nom": "BASIC",
+    "fr": "la note et sa quinte, sombre et neutre.",
+    "en": "the note and its fifth, dark and neutral."
+   },
+   {
+    "nom": "TRIAD",
+    "fr": "trois notes, l'accord de base.",
+    "en": "three notes, the basic chord."
+   },
+   {
+    "nom": "7TH",
+    "fr": "une note de plus, plus doux.",
+    "en": "one more note, softer."
+   },
+   {
+    "nom": "9TH",
+    "fr": "encore une, plus rêveur.",
+    "en": "one more again, dreamier."
+   },
+   {
+    "nom": "11TH",
+    "fr": "le plus riche, presque flottant.",
+    "en": "the richest, almost floating."
+   }
+  ]
+ },
+ "accords": {
+  "fr": [
+   "Accords",
+   "Une mesure chacun. Clique pour en changer un, tire-le de côté pour le déplacer."
+  ],
+  "en": [
+   "Chords",
+   "One bar each. Click one to change it, drag it sideways to move it."
+  ]
+ },
+ "notes": {
+  "fr": [
+   "Notes",
+   "Combien de notes sont prises dans l'accord."
+  ],
+  "en": [
+   "Notes",
+   "How many notes are taken from the chord."
+  ]
+ },
+ "hold": {
+  "fr": [
+   "Hold",
+   "Garde l'accord quand tu lâches les touches. Un nouveau le remplace, Stop le coupe."
+  ],
+  "en": [
+   "Hold",
+   "Keeps the chord when you release the keys. A new one replaces it, Stop cuts it."
+  ]
+ },
+ "xmidiin": {
+  "fr": [
+   "Clip et touches",
+   "Tes notes, ou celles d'un clip : jouées telles quelles à la place de la suite, ou arpégées."
+  ],
+  "en": [
+   "Clip and keys",
+   "Your notes, or a clip's: played as they are instead of the sequence, or arpeggiated."
+  ],
+  "choix": [
+   {
+    "nom": "NOTES",
+    "fr": "le clip joue ses propres notes, la suite se tait.",
+    "en": "the clip plays its own notes, the line stays silent."
+   },
+   {
+    "nom": "ARP",
+    "fr": "les notes du clip sont arpégées.",
+    "en": "the clip's notes are arpeggiated."
+   },
+   {
+    "nom": "LAYER",
+    "fr": "les deux ensemble.",
+    "en": "both together."
+   }
+  ]
+ },
+ "dose:*": {
+  "fr": [
+   "Dose",
+   "Combien de cet effet. Tire pour l'allumer, à zéro il est éteint."
+  ],
+  "en": [
+   "Amount",
+   "How much of this effect. Drag to turn it on, at zero it's off."
+  ]
+ },
+ "fx?": {
+  "fr": [
+   "Effet",
+   "Clique son nom pour voir ses réglages."
+  ],
+  "en": [
+   "Effect",
+   "Click its name to see its settings."
+  ]
+ },
+ "cible?": {
+  "fr": [
+   "Ajouter une cible",
+   "Clique ce bouton, puis le réglage que ce LFO doit bouger, n'importe où dans Arp.",
+   "Tirer le numéro du LFO sur le réglage fait la même chose, en un geste."
+  ],
+  "en": [
+   "Add a target",
+   "Click this button, then the setting this LFO should move, anywhere in Arp.",
+   "Dragging the LFO number onto the control does the same thing in one move."
+  ]
+ },
+ "cibles": {
+  "fr": [
+   "Toutes les cibles",
+   "La liste de tout ce que ce LFO peut bouger : le synthé, les effets, et les autres LFO.",
+   "Pour ce qui n'est pas à l'écran, comme les réglages d'un effet."
+  ],
+  "en": [
+   "All targets",
+   "The list of everything this LFO can move: the synth, the effects and the other LFOs.",
+   "For what is not on screen, like the controls of an effect."
+  ]
+ },
+ "options": {
+  "fr": [
+   "Cette cible",
+   "Le sens, la courbe, l'axe Y, ce qui la dose, la couper ou l'enlever.",
+   "La molette peut doser un vibrato : il ne vient que quand tu la montes."
+  ],
+  "en": [
+   "This target",
+   "Its direction, curve, Y axis, what scales it, muting or removing it.",
+   "The mod wheel can scale a vibrato: it only comes in when you raise it."
+  ]
+ },
+ "forme": {
+  "fr": [
+   "Forme du LFO",
+   "Quinze ondes toutes prêtes, le hasard, deux chaos, et des trajets sur deux axes. Tout se redessine ensuite à la souris.",
+   "Pompe creuse le son à chaque temps, comme un sidechain."
+  ],
+  "en": [
+   "LFO shape",
+   "Fifteen ready-made waves, randomness, two kinds of chaos, and paths on two axes. Everything can then be redrawn with the mouse.",
+   "Pump ducks the sound on every beat, like a sidechain."
+  ]
+ },
+ "crayon": {
+  "fr": [
+   "Crayon",
+   "Dessine l'onde d'un trait : une marche par case de la grille."
+  ],
+  "en": [
+   "Pencil",
+   "Draws the wave in one stroke: one step per grid cell."
+  ]
+ },
+ "grillex": {
+  "fr": [
+   "Grille, de côté",
+   "En combien de cases le tour est coupé. Les points s'y calent.",
+   "3 ou 6 : des triolets. Cmd en tirant un point : sans la grille."
+  ],
+  "en": [
+   "Grid, sideways",
+   "How many cells the cycle is split into. Points snap to them.",
+   "3 or 6: triplets. Cmd while dragging a point: no grid."
+  ]
+ },
+ "grilley": {
+  "fr": [
+   "Grille, en hauteur",
+   "En combien d'étages la hauteur est coupée.",
+   "12 sur Pitch, dosé à une octave : un étage par demi-ton."
+  ],
+  "en": [
+   "Grid, up and down",
+   "How many levels the height is split into.",
+   "12 on Pitch, scaled to one octave: one level per semitone."
+  ]
+ },
+ "calage": {
+  "fr": [
+   "Sync",
+   "Allumé : le LFO suit le tempo. Éteint : sa vitesse est libre, en Hz."
+  ],
+  "en": [
+   "Sync",
+   "On: the LFO follows the tempo. Off: its rate is free, in Hz."
+  ]
+ },
+ "tour": {
+  "fr": [
+   "Durée d'un tour",
+   "Le temps que met le LFO à refaire son dessin, calé sur le tempo.",
+   "2 ou 4 mesures : le son évolue sans qu'on voie d'où ça vient."
+  ],
+  "en": [
+   "Cycle length",
+   "How long the LFO takes to repeat its drawing, synced to the tempo.",
+   "2 or 4 bars: the sound evolves and nobody sees where it comes from."
+  ]
+ },
+ "depart": {
+  "fr": [
+   "Départ",
+   "Libre : il tourne sans s'arrêter. Note : chaque note le relance. Une fois : chaque note le lance, un seul tour.",
+   "Une fois en fait une enveloppe de plus, avec la forme que tu veux."
+  ],
+  "en": [
+   "Start",
+   "Free: it runs without stopping. Note: each note restarts it. Once: each note starts it, for a single cycle.",
+   "Once turns it into an extra envelope, in any shape you want."
+  ]
+ },
+ "sens": {
+  "fr": [
+   "Sens",
+   "Avant, arrière, ou un tour dans chaque sens."
+  ],
+  "en": [
+   "Direction",
+   "Forward, backward, or one cycle each way."
+  ]
+ },
+ "xl?rate": {
+  "fr": [
+   "Vitesse libre",
+   "Le nombre de tours par seconde, sans suivre le tempo.",
+   "Au-delà de 20 Hz, on n'entend plus un mouvement, mais un grain."
+  ],
+  "en": [
+   "Free rate",
+   "Cycles per second, without following the tempo.",
+   "Above 20 Hz you no longer hear movement, but grain."
+  ]
+ },
+ "xl?phase": {
+  "fr": [
+   "Phase",
+   "À quel endroit du dessin le tour commence.",
+   "Deux LFO pareils, à un quart de tour l'un de l'autre : le son tourne en rond."
+  ],
+  "en": [
+   "Phase",
+   "Where in the drawing the cycle starts.",
+   "Two identical LFOs a quarter cycle apart: the sound moves in circles."
+  ]
+ },
+ "xl?delay": {
+  "fr": [
+   "Delay",
+   "Le temps que le LFO attend après la note avant de bouger."
+  ],
+  "en": [
+   "Delay",
+   "How long the LFO waits after the note before moving."
+  ]
+ },
+ "xl?rise": {
+  "fr": [
+   "Rise",
+   "Le temps qu'il met ensuite à prendre toute sa force.",
+   "Un vibrato qui arrive doucement sur une note tenue."
+  ],
+  "en": [
+   "Rise",
+   "How long it then takes to reach full strength.",
+   "A vibrato that comes in gently on a held note."
+  ]
+ },
+ "xl?smooth": {
+  "fr": [
+   "Smooth",
+   "Arrondit les angles et les sauts.",
+   "Un peu, sur un carré ou des marches : plus de clic."
+  ],
+  "en": [
+   "Smooth",
+   "Rounds off corners and jumps.",
+   "A little, on a square or steps: no more clicks."
+  ]
+ },
+ "xl?swing": {
+  "fr": [
+   "Swing",
+   "Un tour sur deux part en retard."
+  ],
+  "en": [
+   "Swing",
+   "Every other cycle starts late."
+  ]
+ },
+ "xl?type": {
+  "fr": [
+   "Type du LFO",
+   "Une onde dessinée, le hasard, un chaos ou un trajet."
+  ],
+  "en": [
+   "LFO type",
+   "A drawn wave, randomness, chaos or a path."
+  ]
+ },
+ "xl?sync": {
+  "fr": [
+   "Sync",
+   "Allumé : le LFO suit le tempo. Éteint : sa vitesse est libre, en Hz."
+  ],
+  "en": [
+   "Sync",
+   "On: the LFO follows the tempo. Off: its rate is free, in Hz."
+  ]
+ },
+ "xl?div": {
+  "fr": [
+   "Durée d'un tour",
+   "Le temps que met le LFO à refaire son dessin, calé sur le tempo."
+  ],
+  "en": [
+   "Cycle length",
+   "How long the LFO takes to repeat its drawing, synced to the tempo."
+  ]
+ },
+ "xl?trig": {
+  "fr": [
+   "Départ",
+   "Libre : il tourne sans s'arrêter. Note : chaque note le relance. Une fois : chaque note le lance, un seul tour."
+  ],
+  "en": [
+   "Start",
+   "Free: it runs without stopping. Note: each note restarts it. Once: each note starts it, for a single cycle."
+  ]
+ },
+ "xl?way": {
+  "fr": [
+   "Sens",
+   "Avant, arrière, ou un tour dans chaque sens."
+  ],
+  "en": [
+   "Direction",
+   "Forward, backward, or one cycle each way."
+  ]
+ },
+ "xr?amt": {
+  "fr": [
+   "Dose",
+   "De combien le LFO bouge cette cible, et dans quel sens. Clic droit : son sens, sa courbe, l'enlever."
+  ],
+  "en": [
+   "Amount",
+   "How far the LFO moves this target, and which way. Right-click: its direction, its curve, remove it."
+  ]
+ },
+ "wave?": {
+  "fr": [
+   "Onde",
+   "La forme de l'oscillateur : de la plus douce à la plus riche."
+  ],
+  "en": [
+   "Wave",
+   "The oscillator's shape: from the softest to the richest."
+  ],
+  "choix": [
+   {
+    "nom": "SINE",
+    "fr": "ronde, une seule note pure.",
+    "en": "round, one pure tone."
+   },
+   {
+    "nom": "TRI",
+    "fr": "douce, à peine plus claire.",
+    "en": "soft, barely brighter."
+   },
+   {
+    "nom": "SAW",
+    "fr": "riche et mordante, la base d'une basse.",
+    "en": "rich and biting, the root of a bass."
+   },
+   {
+    "nom": "SQUARE",
+    "fr": "creuse et droite.",
+    "en": "hollow and straight."
+   },
+   {
+    "nom": "PULSE",
+    "fr": "fine et nasale.",
+    "en": "thin and nasal."
+   },
+   {
+    "nom": "FM",
+    "fr": "métallique, tordue par l'autre.",
+    "en": "metallic, bent by the other one."
+   }
+  ]
+ },
+ "range?": {
+  "fr": [
+   "Registre",
+   "L'octave de cet oscillateur."
+  ],
+  "en": [
+   "Register",
+   "This oscillator's octave."
+  ]
+ },
+ "semi?": {
+  "fr": [
+   "Demi-tons",
+   "Décale cet oscillateur en demi-tons. +7 fait une quinte."
+  ],
+  "en": [
+   "Semitones",
+   "Shifts this oscillator in semitones. +7 makes a fifth."
+  ]
+ },
+ "fine?": {
+  "fr": [
+   "Fine",
+   "Le désaccord fin entre les deux oscillateurs : ça bat, c'est plus large."
+  ],
+  "en": [
+   "Fine",
+   "The fine detuning between the two oscillators: it beats, it's wider."
+  ]
+ },
+ "osc?": {
+  "fr": [
+   "Niveau",
+   "Le volume de cet oscillateur dans le mélange."
+  ],
+  "en": [
+   "Level",
+   "This oscillator's volume in the mix."
+  ]
+ },
+ "sub": {
+  "fr": [
+   "Sub",
+   "Une onde plus grave sous le son."
+  ],
+  "en": [
+   "Sub",
+   "A lower wave under the sound."
+  ]
+ },
+ "suboct": {
+  "fr": [
+   "Octave du sub",
+   "Une ou deux octaves plus bas."
+  ],
+  "en": [
+   "Sub octave",
+   "One or two octaves lower."
+  ],
+  "choix": [
+   {
+    "nom": "-1",
+    "fr": "une octave plus bas.",
+    "en": "one octave down."
+   },
+   {
+    "nom": "-2",
+    "fr": "deux octaves plus bas, pour un gros système.",
+    "en": "two octaves down, for a big system."
+   }
+  ]
+ },
+ "subwave": {
+  "fr": [
+   "Onde du sub",
+   "La forme du sub : ronde ou plus présente."
+  ],
+  "en": [
+   "Sub wave",
+   "The shape of the sub: round or more present."
+  ],
+  "choix": [
+   {
+    "nom": "SINE",
+    "fr": "rond, on le sent plus qu'on l'entend.",
+    "en": "round, felt more than heard."
+   },
+   {
+    "nom": "TRI",
+    "fr": "un peu plus présent.",
+    "en": "a little more present."
+   },
+   {
+    "nom": "SQUARE",
+    "fr": "il s'entend aussi sur de petits haut-parleurs.",
+    "en": "you hear it on small speakers too."
+   }
+  ]
+ },
+ "fm": {
+  "fr": [
+   "FM",
+   "Un oscillateur module l'autre : plus métallique."
+  ],
+  "en": [
+   "FM",
+   "One oscillator modulates the other: more metallic."
+  ]
+ },
+ "ratio": {
+  "fr": [
+   "Ratio",
+   "Le rapport entre les deux en FM : entier, c'est juste ; entre deux, c'est une cloche."
+  ],
+  "en": [
+   "Ratio",
+   "The ratio between the two in FM: whole, it's in tune; in between, it's a bell."
+  ],
+  "choix": [
+   {
+    "nom": "1/2",
+    "fr": "une octave plus bas, gros et rond.",
+    "en": "one octave down, big and round."
+   },
+   {
+    "nom": "1",
+    "fr": "à l'unisson, brillant et juste.",
+    "en": "in unison, bright and in tune."
+   },
+   {
+    "nom": "3/2",
+    "fr": "une quinte, creux et un peu étrange.",
+    "en": "a fifth, hollow and a little strange."
+   },
+   {
+    "nom": "2",
+    "fr": "une octave plus haut, clair et creux.",
+    "en": "one octave up, clear and hollow."
+   },
+   {
+    "nom": "3",
+    "fr": "nasal, presque un orgue.",
+    "en": "nasal, almost an organ."
+   },
+   {
+    "nom": "7/2",
+    "fr": "faux exprès : une cloche.",
+    "en": "out of tune on purpose: a bell."
+   },
+   {
+    "nom": "4",
+    "fr": "deux octaves plus haut, du verre.",
+    "en": "two octaves up, glass."
+   },
+   {
+    "nom": "5",
+    "fr": "dur et brillant.",
+    "en": "hard and bright."
+   },
+   {
+    "nom": "7",
+    "fr": "du métal.",
+    "en": "metal."
+   }
+  ]
+ },
+ "noise": {
+  "fr": [
+   "Noise",
+   "Ajoute du souffle au son."
+  ],
+  "en": [
+   "Noise",
+   "Adds breath to the sound."
+  ]
+ },
+ "xnoisecolor": {
+  "fr": [
+   "Couleur du bruit",
+   "Du bruit sombre au bruit brillant."
+  ],
+  "en": [
+   "Noise color",
+   "From dark noise to bright noise."
+  ]
+ },
+ "sync": {
+  "fr": [
+   "Sync",
+   "Le second oscillateur recommence avec le premier : un son mordant."
+  ],
+  "en": [
+   "Sync",
+   "The second oscillator restarts with the first: a biting sound."
+  ]
+ },
+ "xring": {
+  "fr": [
+   "Ring",
+   "Multiplie les deux oscillateurs : cloches et robots."
+  ],
+  "en": [
+   "Ring",
+   "Multiplies the two oscillators: bells and robots."
+  ]
+ },
+ "xfold": {
+  "fr": [
+   "Fold",
+   "Replie l'onde sur elle-même : beaucoup d'harmoniques."
+  ],
+  "en": [
+   "Fold",
+   "Folds the wave onto itself: lots of harmonics."
+  ]
+ },
+ "xunison": {
+  "fr": [
+   "Unison",
+   "Des copies de chaque note, un peu désaccordées. Stack dit de combien."
+  ],
+  "en": [
+   "Unison",
+   "Copies of each note, slightly out of tune. Stack sets by how much."
+  ],
+  "choix": [
+   {
+    "nom": "OFF",
+    "fr": "une seule voix, nette.",
+    "en": "one voice, clean."
+   },
+   {
+    "nom": "5",
+    "fr": "cinq copies, large et épais.",
+    "en": "five copies, wide and thick."
+   },
+   {
+    "nom": "7",
+    "fr": "sept copies, encore plus gros.",
+    "en": "seven copies, bigger still."
+   }
+  ]
+ },
+ "stack": {
+  "fr": [
+   "Stack",
+   "Écarte les copies en hauteur : plus large, puis presque un chœur."
+  ],
+  "en": [
+   "Stack",
+   "Spreads the copies in pitch: wider, then almost a choir."
+  ]
+ },
+ "width": {
+  "fr": [
+   "Largeur",
+   "Étale les notes de gauche à droite. À zéro, tout est au centre."
+  ],
+  "en": [
+   "Width",
+   "Spreads the notes left to right. At zero, everything is in the centre."
+  ]
+ },
+ "monolow": {
+  "fr": [
+   "Bass Mono",
+   "Ramène les graves au centre : la basse garde sa force sur un gros système."
+  ],
+  "en": [
+   "Bass Mono",
+   "Brings the lows to the centre: the bass keeps its power on a big system."
+  ]
+ },
+ "xlfo1sync": {
+  "fr": [
+   "Sync",
+   "Allumé : le LFO suit le tempo. Éteint : sa vitesse est libre, en Hz."
+  ],
+  "en": [
+   "Sync",
+   "On: the LFO follows the tempo. Off: its rate is free, in Hz."
+  ]
+ },
+ "xlfo1hz": {
+  "fr": [
+   "Vitesse libre",
+   "Le nombre de tours par seconde, sans suivre le tempo."
+  ],
+  "en": [
+   "Free rate",
+   "Cycles per second, without following the tempo."
+  ]
+ },
+ "gauche": {
+  "fr": [
+   "Décaler à gauche",
+   "La piste montrée recule d'un pas, celui du début passe à la fin."
+  ],
+  "en": [
+   "Shift left",
+   "The lane shown moves back one step; the first one goes to the end."
+  ]
+ },
+ "droite": {
+  "fr": [
+   "Décaler à droite",
+   "La piste montrée avance d'un pas, celui de la fin passe au début."
+  ],
+  "en": [
+   "Shift right",
+   "The lane shown moves forward one step; the last one goes to the start."
+  ]
+ },
+ "vider": {
+  "fr": [
+   "Vider",
+   "Remet la piste montrée à zéro. Les autres ne bougent pas."
+  ],
+  "en": [
+   "Clear",
+   "Resets the lane shown. The others do not change."
+  ]
+ },
+ "phase": {
+  "fr": [
+   "Phase",
+   "Le décalage de départ entre les deux oscillateurs."
+  ],
+  "en": [
+   "Phase",
+   "The starting offset between the two oscillators."
+  ]
+ },
+ "drift": {
+  "fr": [
+   "Drift",
+   "La hauteur dérive un tout petit peu, comme un vieux synthé."
+  ],
+  "en": [
+   "Drift",
+   "The pitch drifts a tiny bit, like an old synth."
+  ]
+ },
+ "fmode": {
+  "fr": [
+   "Type de filtre",
+   "Ce que le filtre laisse passer."
+  ],
+  "en": [
+   "Filter type",
+   "What the filter lets through."
+  ],
+  "choix": [
+   {
+    "nom": "LP24",
+    "fr": "il coupe les aigus franchement.",
+    "en": "it cuts the highs firmly."
+   },
+   {
+    "nom": "LP12",
+    "fr": "il coupe les aigus en douceur.",
+    "en": "it cuts the highs gently."
+   },
+   {
+    "nom": "DIRTY",
+    "fr": "sale, il crie quand Res monte.",
+    "en": "dirty, it screams when Res goes up."
+   },
+   {
+    "nom": "BP",
+    "fr": "seulement autour de la fréquence.",
+    "en": "only around the frequency."
+   },
+   {
+    "nom": "HP",
+    "fr": "il enlève les graves.",
+    "en": "it removes the lows."
+   }
+  ]
+ },
+ "fpol": {
+  "fr": [
+   "Sens de l'enveloppe",
+   "POS : l'enveloppe ouvre le filtre. NEG : elle le ferme, le son part clair et se rouvre après l'attaque."
+  ],
+  "en": [
+   "Envelope direction",
+   "POS: the envelope opens the filter. NEG: it closes it, and the sound opens up again after the attack."
+  ]
+ },
+ "envamt": {
+  "fr": [
+   "Env",
+   "Combien l'enveloppe ouvre le filtre à chaque note."
+  ],
+  "en": [
+   "Env",
+   "How much the envelope opens the filter on each note."
+  ]
+ },
+ "keytrack": {
+  "fr": [
+   "Key",
+   "Le filtre s'ouvre avec les notes aiguës et se ferme sur les graves."
+  ],
+  "en": [
+   "Key",
+   "The filter opens with high notes and closes on low ones."
+  ]
+ },
+ "accflt": {
+  "fr": [
+   "Accent du filtre",
+   "Les pas accentués ouvrent aussi le filtre. Le secret d'une ligne acide."
+  ],
+  "en": [
+   "Filter accent",
+   "Accented steps also open the filter. The secret of an acid line."
+  ]
+ },
+ "xhpf": {
+  "fr": [
+   "High Pass",
+   "Enlève les graves, pour laisser la place à la basse."
+  ],
+  "en": [
+   "High Pass",
+   "Removes the lows, to leave room for the bass."
+  ]
+ },
+ "xcomb": {
+  "fr": [
+   "Comb",
+   "Un filtre en peigne, une quinte au-dessus de la note : un son de tube."
+  ],
+  "en": [
+   "Comb",
+   "A comb filter, a fifth above the note: a tube sound."
+  ]
+ },
+ "xcombfb": {
+  "fr": [
+   "Comb Feedback",
+   "La résonance du peigne. La tourner ouvre Comb s'il est à zéro."
+  ],
+  "en": [
+   "Comb Feedback",
+   "The comb's resonance. Turning it opens Comb if it is at zero."
+  ]
+ },
+ "fa": {
+  "fr": [
+   "Attack",
+   "Le temps pour monter au début de la note."
+  ],
+  "en": [
+   "Attack",
+   "The time to rise at the start of the note."
+  ]
+ },
+ "fd": {
+  "fr": [
+   "Decay",
+   "Le temps pour redescendre jusqu'à Sustain."
+  ],
+  "en": [
+   "Decay",
+   "The time to come back down to Sustain."
+  ]
+ },
+ "fs": {
+  "fr": [
+   "Sustain",
+   "Le niveau gardé tant que la note tient."
+  ],
+  "en": [
+   "Sustain",
+   "The level kept while the note holds."
+  ]
+ },
+ "fr": {
+  "fr": [
+   "Release",
+   "Le temps pour s'éteindre après la note."
+  ],
+  "en": [
+   "Release",
+   "The time to die away after the note."
+  ]
+ },
+ "volume": {
+  "fr": [
+   "Volume",
+   "Le volume du synthé."
+  ],
+  "en": [
+   "Volume",
+   "The synth's volume."
+  ]
+ },
+ "glue": {
+  "fr": [
+   "Glue",
+   "Serre tout le son ensemble, un compresseur doux."
+  ],
+  "en": [
+   "Glue",
+   "Squeezes the whole sound together, a gentle compressor."
+  ]
+ },
+ "xwarmth": {
+  "fr": [
+   "Warmth",
+   "Une saturation légère, de la chaleur."
+  ],
+  "en": [
+   "Warmth",
+   "A light saturation, some warmth."
+  ]
+ },
+ "xbass": {
+  "fr": [
+   "Bass",
+   "Monte ou baisse les graves."
+  ],
+  "en": [
+   "Bass",
+   "Raises or lowers the lows."
+  ]
+ },
+ "xair": {
+  "fr": [
+   "Air",
+   "Monte ou baisse les aigus."
+  ],
+  "en": [
+   "Air",
+   "Raises or lowers the highs."
+  ]
+ },
+ "space": {
+  "fr": [
+   "Space",
+   "La profondeur du son dans la pièce."
+  ],
+  "en": [
+   "Space",
+   "The depth of the sound in the room."
+  ]
+ },
+ "tape": {
+  "fr": [
+   "Tape",
+   "La couleur et le flottement d'une bande."
+  ],
+  "en": [
+   "Tape",
+   "The color and the wobble of a tape."
+  ]
+ },
+ "load": {
+  "fr": [
+   "Load",
+   "Pousse le son dans le filtre : plus épais, puis sale et serré."
+  ],
+  "en": [
+   "Load",
+   "Pushes the sound into the filter: thicker, then dirty and tight."
+  ]
+ },
+ "random": {
+  "fr": [
+   "Random",
+   "Un son et une suite au hasard. Cmd Z revient en arrière."
+  ],
+  "en": [
+   "Random",
+   "A random sound and sequence. Cmd Z goes back."
+  ]
+ },
+ "xcrushbits": {
+  "fr": [
+   "Bits",
+   "Moins de bits : des marches dans l'onde, un grain numérique."
+  ],
+  "en": [
+   "Bits",
+   "Fewer bits: steps in the wave, a digital grain."
+  ]
+ },
+ "xcrushrate": {
+  "fr": [
+   "Downsample",
+   "Baisse la cadence : des sifflements de vieux sampler."
+  ],
+  "en": [
+   "Downsample",
+   "Lowers the rate: the whistles of an old sampler."
+  ]
+ },
+ "xpump*": {
+  "fr": [
+   "Pump",
+   "Le volume plonge puis remonte, comme sous un kick."
+  ],
+  "en": [
+   "Pump",
+   "The volume dives then comes back up, as under a kick."
+  ]
+ },
+ "xhellwarp*": {
+  "fr": [
+   "Warp",
+   "Le premier cercle : la vitesse du son se tord."
+  ],
+  "en": [
+   "Warp",
+   "The first circle: the speed of the sound bends."
+  ]
+ },
+ "xhellspin*": {
+  "fr": [
+   "Spin",
+   "Le son tourne autour de la tête, plus ou moins droit."
+  ],
+  "en": [
+   "Spin",
+   "The sound turns around your head, more or less evenly."
+  ]
+ },
+ "xhellshatter*": {
+  "fr": [
+   "Shatter",
+   "Le son éclate en petits morceaux."
+  ],
+  "en": [
+   "Shatter",
+   "The sound shatters into small pieces."
+  ]
+ },
+ "xhellchop*": {
+  "fr": [
+   "Chop",
+   "Découpe le son au tempo."
+  ],
+  "en": [
+   "Chop",
+   "Cuts the sound up on tempo."
+  ]
+ },
+ "xhellring*": {
+  "fr": [
+   "Metal",
+   "Le dernier cercle : le son devient du métal."
+  ],
+  "en": [
+   "Metal",
+   "The last circle: the sound turns to metal."
+  ]
+ },
+ "xmx?amt": {
+  "fr": [
+   "Dose",
+   "De combien cette source bouge sa cible, et dans quel sens. Clic droit : l'enlever."
+  ],
+  "en": [
+   "Amount",
+   "How far this source moves its target, and which way. Right-click: remove it."
+  ]
+ },
+ "xPbRange": {
+  "fr": [
+   "Bend",
+   "De combien de demi-tons la molette de hauteur du clavier peut monter ou descendre."
+  ],
+  "en": [
+   "Bend",
+   "How many semitones the keyboard's pitch wheel can go up or down."
+  ]
+ }
+}

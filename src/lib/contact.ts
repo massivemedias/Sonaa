@@ -1,5 +1,5 @@
 /* ECRIRE A SONAA : le bouton Contact du pied de page, et la liste dans l'admin.
- * Voir docs/adr/ADR-153-ecrire-a-sonaa.md et la migration
+ * Voir docs/adr/ADR-154-ecrire-a-sonaa.md et la migration
  * 20261231090000_messages_site.sql.
  *
  * SANS COMPTE. La base borne le nombre de messages pour tout le site, et ne

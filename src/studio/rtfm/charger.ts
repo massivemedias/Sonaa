@@ -1,0 +1,28 @@
+/* LES GUIDES, charges a la demande (ADR-153) : le texte d'un plugin ne pese rien
+ * sur les autres pages. Un guide de plus a sa ligne ici. */
+
+import type { Langue } from '../../langue/langue.ts';
+import type { Guide, Reglage } from './modele.ts';
+import type { SlugGuide } from './guides.ts';
+
+//ms comment : A guide and the settings it explains
+export interface GuideCharge {
+  //ms comment : Its text
+  readonly guide: Guide;
+  //ms comment : The settings, as the app explains them
+  readonly reglages: Readonly<Record<string, Reglage>>;
+}
+
+//ms comment : How to load each guide, in each language
+const GUIDES: Readonly<Record<SlugGuide, (langue: Langue) => Promise<GuideCharge>>> = {
+  arp: async (langue) => {
+    const [guide, reglages] = await Promise.all([
+      langue === 'fr' ? import('./arp.fr.ts').then((m) => m.ARP_FR) : import('./arp.en.ts').then((m) => m.ARP_EN),
+      import('./donnees/arp.json').then((m) => m.default as unknown as GuideCharge['reglages']),
+    ]);
+    return { guide, reglages };
+  },
+};
+
+//ms comment : Loads a guide
+export const chargerGuide = (slug: SlugGuide, langue: Langue): Promise<GuideCharge> => GUIDES[slug](langue);

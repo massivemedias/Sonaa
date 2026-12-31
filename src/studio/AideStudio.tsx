@@ -1,4 +1,4 @@
-/* L'AIDE DE SONAA STUDIO, #/studio/aide. Voir docs/adr/ADR-153-ecrire-a-sonaa.md.
+/* L'AIDE DE SONAA STUDIO, #/studio/aide. Voir docs/adr/ADR-154-ecrire-a-sonaa.md.
  *
  * Installer, puis ce qui coince le plus souvent, puis ecrire. Le mode d'emploi
  * des plugins a ses pages a lui : ici, rien que ce qui empeche de commencer. */
@@ -56,6 +56,12 @@ export function AideStudio() {
               <dd>{seo.fichePluginsVal}</dd>
             </div>
           </dl>
+
+          <h2 className="stu-seo-sous-titre">{mots.manuelTitre}</h2>
+          <p className="aid-texte">{mots.manuelTexte}</p>
+          <a className="stu-geste" href="#/studio/rtfm">
+            {mots.manuelBouton}
+          </a>
 
           <h2 className="stu-seo-sous-titre">{mots.pannesTitre}</h2>
           <dl className="stu-boite">

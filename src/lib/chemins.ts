@@ -27,6 +27,7 @@
  * (scripts/generer-chemins-styles.ts). Le corpus reste dans le morceau que la
  * page des styles charge a la demande. */
 import CHEMINS_STYLES from '../data/chemins-styles.json';
+import { aSonGuide } from '../studio/rtfm/guides.ts';
 import { familleEstValide, guideParId, guideParSlug, pluginDeLAdresse } from '../studio/seo-guides.ts';
 
 //ms comment : Address of the site
@@ -148,9 +149,13 @@ export function hashDuChemin(chemin: string): string | null {
   const studioPlugin = c.match(/^\/studio\/plugin\/([a-z-]+)\/$/);
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
   if (pluginLu) return `#/studio/plugin/${pluginLu}`;
-  /* L'AIDE ET LA COMMANDE (ADR-153), dans les deux langues. */
+  /* L'AIDE ET LA COMMANDE (ADR-154), dans les deux langues. */
   if (c === '/studio/aide/' || c === '/studio/help/') return '#/studio/aide';
   if (c === '/studio/obtenir/' || c === '/studio/get/') return '#/studio/obtenir';
+  /* LE RTFM (ADR-153) : son accueil, et une page par guide deja ecrit. */
+  if (c === '/studio/rtfm/') return '#/studio/rtfm';
+  const rtfm = c.match(/^\/studio\/rtfm\/([a-z0-9-]+)\/$/);
+  if (rtfm && aSonGuide(rtfm[1] ?? '')) return `#/studio/rtfm/${rtfm[1]}`;
   const studioGuide = c.match(/^\/studio\/([a-z0-9-]+)\/$/);
   if (studioGuide) {
     const g = guideParSlug(studioGuide[1] ?? '');
@@ -220,6 +225,9 @@ export function cheminDuHash(hash: string): string {
   const studioPlugin = base.match(/^#\/studio\/plugin\/([a-z-]+)(?:\/|$)/);
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
   if (pluginLu) return `/studio/plugin/${pluginLu}/`;
+  /* un chapitre est dans la page de son guide, un plugin sans guide dans l'accueil */
+  const rtfm = base.match(/^#\/studio\/rtfm(?:\/([a-z0-9-]+))?(?:\/|$)/);
+  if (rtfm) return aSonGuide(rtfm[1] ?? '') ? `/studio/rtfm/${rtfm[1]}/` : '/studio/rtfm/';
   const studioGuide = base.match(/^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$)/);
   if (studioGuide) {
     const g = guideParId(studioGuide[1] ?? '');

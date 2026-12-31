@@ -28,7 +28,7 @@ import { mesurerEcoute } from './mesure.ts';
 /* 'demo' : le lecteur des demos pour les labels (DemoLecteur.tsx), depuis
    le 12 decembre 2026. */
 //ms comment : Players that can make sound on the site
-export type SourceDeLecture = 'set' | 'youtube' | 'demo';
+export type SourceDeLecture = 'set' | 'youtube' | 'demo' | 'rtfm';
 
 /** L'evenement par lequel un lecteur annonce qu'il vient de demarrer. */
 //ms comment : Event sent when a player starts

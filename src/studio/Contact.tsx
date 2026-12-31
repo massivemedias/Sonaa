@@ -1,4 +1,4 @@
-/* LA FENETRE « ECRIS-NOUS ». Voir docs/adr/ADR-153-ecrire-a-sonaa.md.
+/* LA FENETRE « ECRIS-NOUS ». Voir docs/adr/ADR-154-ecrire-a-sonaa.md.
  *
  * Mika, le 31 decembre 2026 : « met en bas du site pour faire un commentaire ou
  * n'importe quoi d'important a signaler par un formulaire de contact ». Et

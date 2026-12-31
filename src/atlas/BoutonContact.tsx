@@ -1,5 +1,5 @@
 /* LE BOUTON QUI ECRIT A SONAA, partout le meme : pied de page, aide et page de
- * Sonaa Studio. Voir docs/adr/ADR-153-ecrire-a-sonaa.md. La fenetre se charge au
+ * Sonaa Studio. Voir docs/adr/ADR-154-ecrire-a-sonaa.md. La fenetre se charge au
  * premier clic, le pied est sur toutes les pages. */
 
 import { Suspense, lazy, useState, type ReactNode } from 'react';

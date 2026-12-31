@@ -1,4 +1,4 @@
-/* LES MESSAGES, dans l'admin : ceux du bouton Contact du site (ADR-153), puis
+/* LES MESSAGES, dans l'admin : ceux du bouton Contact du site (ADR-154), puis
  * ceux du menu Aide de Sonaa Studio (ADR-147).
  *
  * Ce qui reste a faire en haut, ce qui est regle dessous, pali. */

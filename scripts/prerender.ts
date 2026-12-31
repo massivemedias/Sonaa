@@ -54,6 +54,11 @@ import {
   guidePourFamilleStyle,
   guidesPourPlugin,
 } from '../src/studio/seo-guides.ts';
+import { RTFM_EN, RTFM_FR } from '../src/langue/rtfm.ts';
+import { chargerGuide } from '../src/studio/rtfm/charger.ts';
+import { GUIDES_RTFM, aSonGuide } from '../src/studio/rtfm/guides.ts';
+import { FAMILLES_RTFM, nomDuGuide } from '../src/studio/rtfm/registre.ts';
+import { guideEnHtml } from './lib/rtfm-html.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
 import type { Reglage, TutoDeStyle } from '../src/lib/tuto-sons.ts';
 
@@ -1334,6 +1339,9 @@ ecrire({
 //ms comment : Plugins of Sonaa Studio
 const nomsStudio = PLUGINS;
 
+//ms comment : What each plugin is, in the words of the app
+const CATALOGUE_RTFM = JSON.parse(readFileSync(fileURLToPath(new URL('../src/studio/rtfm/donnees/catalogue.json', import.meta.url)), 'utf8')) as { nom: string; fr: string[]; en: string[] }[];
+
 //ms comment : Sonaa Studio in the format of the search engines
 const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
@@ -1415,6 +1423,7 @@ for (const langue of ['fr', 'en'] as const) {
   const tete = langue === 'fr' ? entete : enteteEn;
   const fil = [{ nom: 'Sonaa Studio', href: chemin }];
   const appLd = schemaStudioApp(langue);
+  const rtfm = langue === 'fr' ? RTFM_FR : RTFM_EN;
 
   /* Page principale /studio/ et /en/studio/ */
   ecrire({
@@ -1435,7 +1444,7 @@ for (const langue of ['fr', 'en'] as const) {
           `<h3><a href="${prefixeStudio}/famille/${famille}/">${h(x.familles[famille])}</a></h3>` +
           `<ul>${plugins.map(([s, nom]) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nom)}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>`
       ).join('') +
-      `<h2>${h(seo.guidesTitre)}</h2><ul>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
+      `<h2>${h(seo.guidesTitre)}</h2><ul><li><a href="${prefixeStudio}/rtfm/">${h(rtfm.nom)}</a> ${h(rtfm.phrase)}</li>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
       `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>` +
       listeFaqHtml(seo.faqTitre, seo.faq) +
       `<p><a href="${prefixeStudio}/${langue === 'fr' ? 'obtenir' : 'get'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).commande.menu)}</a> · <a href="${prefixeStudio}/${langue === 'fr' ? 'aide' : 'help'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).aide.menu)}</a></p>`,
@@ -1458,7 +1467,7 @@ for (const langue of ['fr', 'en'] as const) {
     ],
   });
 
-  /* L'aide et la commande a 0 $ (ADR-153) */
+  /* L'aide et la commande a 0 $ (ADR-154) */
   const mots = langue === 'fr' ? CONTACT_FR : CONTACT_EN;
   const cheminAide = { fr: '/studio/aide/', en: cheminEn('/studio/help/') };
   const cheminObtenir = { fr: '/studio/obtenir/', en: cheminEn('/studio/get/') };
@@ -1476,6 +1485,8 @@ for (const langue of ['fr', 'en'] as const) {
     corps:
       `${tete(filAide)}<h1>${h(mots.aide.titre)}</h1><p>${h(mots.aide.chapeau)}</p><h2>${h(mots.aide.installer)}</h2>` +
       mots.aide.etapes.map((s) => `<h3>${h(s.nom)}</h3><ol>${s.suite.map((e) => `<li>${h(e)}</li>`).join('')}</ol>`).join('') +
+      `<h2>${h(mots.aide.manuelTitre)}</h2><p>${h(mots.aide.manuelTexte)}</p>` +
+      `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a></p>` +
       listeFaqHtml(mots.aide.pannesTitre, mots.aide.pannes),
     jsonld: [filAriane(filAide), schemaFaq(mots.aide.pannes)],
   });
@@ -1589,6 +1600,7 @@ for (const langue of ['fr', 'en'] as const) {
       corps:
         `${tete(filP)}<h1>${h(nom)}</h1>` +
         `<p>${h(slogan ? `${slogan} ${desc}` : `${desc} ${seo.pluginSousTitre(nom, nomFamille)}`)}</p>` +
+        (aSonGuide(slugP) ? `<p><a href="${prefixeStudio}/rtfm/${slugP}/">${h(rtfm.lireLeGuide(nom))}</a></p>` : '') +
         `<h2>${h(seo.ficheTitre)}</h2><dl>` +
         `<dt>${h(seo.ficheFamille)}</dt><dd><a href="${prefixeStudio}/famille/${famille}/">${h(nomFamille)}</a></dd>` +
         `<dt>${h(seo.ficheSystemes)}</dt><dd>${h(seo.ficheSystemesVal)}</dd>` +
@@ -1625,6 +1637,67 @@ for (const langue of ['fr', 'en'] as const) {
     // L'adresse d'un plugin qui a change de nom : la meme fiche, qui dit ou est la bonne
     for (const [ancien, neuf] of Object.entries(ANCIENS_PLUGINS))
       if (neuf === slugP) ecrire({ ...fiche, chemin: `${prefixeStudio}/plugin/${ancien}/`, alterne: undefined, canonique: ch });
+  }
+
+  /* LE RTFM (ADR-153) : son accueil, puis chaque guide deja ecrit. */
+  const autreStudio = langue === 'fr' ? cheminEn('/studio') : '/studio';
+  const filRtfm = [...fil, { nom: 'RTFM', href: `${prefixeStudio}/rtfm/` }];
+  const fiches = new Map(CATALOGUE_RTFM.map((p) => [p.nom, p[langue]]));
+  ecrire({
+    chemin: `${prefixeStudio}/rtfm/`,
+    langue: langue === 'en' ? 'en' : undefined,
+    alterne: `${autreStudio}/rtfm/`,
+    hash: '#/studio/rtfm',
+    titre: rtfm.titreSeo,
+    description: rtfm.description,
+    image: `${ORIGINE}/studio/rtfm/partage-${langue}.jpg`,
+    imageTaille: [1200, 630],
+    corps:
+      `${tete(filRtfm)}<h1>${h(rtfm.nom)}</h1><p>${h(rtfm.phrase)}</p><h2>${h(rtfm.tous)}</h2>` +
+      FAMILLES_RTFM.map(
+        ([famille, plugins]) =>
+          `<h3>${h(x.familles[famille])}</h3><ul>${plugins
+            .map((p) => {
+              const vers = aSonGuide(p.slug) ? `${prefixeStudio}/rtfm/${p.slug}/` : p.fiche ? `${prefixeStudio}/plugin/${p.fiche}/` : null;
+              return `<li>${vers ? `<a href="${vers}">${h(p.nom)}</a>` : h(p.nom)} : ${h((fiches.get(p.nom) ?? []).join(' '))}</li>`;
+            })
+            .join('')}</ul>`
+      ).join(''),
+    jsonld: [filAriane(filRtfm)],
+  });
+  for (const slugG of GUIDES_RTFM) {
+    const { guide, reglages } = await chargerGuide(slugG, langue);
+    const nom = nomDuGuide(slugG);
+    const ch = `${prefixeStudio}/rtfm/${slugG}/`;
+    const filG = [...filRtfm, { nom, href: ch }];
+    const image = `${ORIGINE}/studio/rtfm/${slugG}/partage-${langue}.jpg`;
+    ecrire({
+      chemin: ch,
+      langue: langue === 'en' ? 'en' : undefined,
+      alterne: `${autreStudio}/rtfm/${slugG}/`,
+      hash: `#/studio/rtfm/${slugG}`,
+      titre: guide.titreSeo,
+      description: guide.description,
+      image,
+      imageTaille: [1200, 630],
+      corps: `${tete(filG)}${guideEnHtml(nom, guide, `/studio/rtfm/${slugG}/`, langue, reglages)}`,
+      jsonld: [
+        filAriane(filG),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: guide.titreSeo,
+          description: guide.description,
+          image,
+          inLanguage: langue,
+          url: ORIGINE + ch,
+          about: { '@id': `${ORIGINE}/studio/#app` },
+          author: { '@id': `${ORIGINE}/#org` },
+          publisher: { '@id': `${ORIGINE}/#org` },
+        },
+        schemaFaq(guide.chapitres.flatMap((c) => c.blocs.flatMap((b) => (b.type === 'questions' ? b.items.map(([q, r]) => ({ q, r })) : [])))),
+      ],
+    });
   }
 }
 
@@ -2778,6 +2851,11 @@ const lignesLlms: string[] = [
   ...GUIDES_STUDIO.map(
     (g) => `- [${STUDIO_SEO_EN.guides[g.id].h1}](${ORIGINE}${cheminDuGuide(g, 'en')}) · [FR](${ORIGINE}${cheminDuGuide(g, 'fr')})`
   ),
+  '',
+  '### RTFM, the interactive manual',
+  '',
+  `- [Every plugin](${ORIGINE}/en/studio/rtfm/) · [FR](${ORIGINE}/studio/rtfm/)`,
+  ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)}, the full guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
   '',
   '### 7 plugin families and 46 plugins',
   '',

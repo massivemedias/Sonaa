@@ -1,5 +1,5 @@
 /* LES MOTS DE LA FENETRE DE CONTACT, DE LA PAGE D'AIDE ET DE LA COMMANDE A 0 $.
- * Voir docs/adr/ADR-153-ecrire-a-sonaa.md. Les noms des boutons et des menus du
+ * Voir docs/adr/ADR-154-ecrire-a-sonaa.md. Les noms des boutons et des menus du
  * logiciel sont ceux qu'il affiche : ils se changent la-bas d'abord. */
 
 import type { SujetDeMessage } from '../lib/contact.ts';
@@ -59,6 +59,9 @@ export interface TexteContact {
     readonly chapeau: string;
     readonly installer: string;
     readonly etapes: readonly { readonly nom: string; readonly suite: readonly string[] }[];
+    readonly manuelTitre: string;
+    readonly manuelTexte: string;
+    readonly manuelBouton: string;
     readonly pannesTitre: string;
     readonly pannes: readonly QuestionReponse[];
     readonly ecrireTitre: string;
@@ -158,6 +161,9 @@ export const CONTACT_FR: TexteContact = {
         ],
       },
     ],
+    manuelTitre: 'Le mode d’emploi des plugins',
+    manuelTexte: 'Comment on joue de chaque plugin, avec des sons à écouter. Arp est prêt, les autres arrivent.',
+    manuelBouton: 'Ouvrir le RTFM',
     pannesTitre: 'Quand ça coince',
     pannes: [
       { q: 'Je n’entends rien', r: 'Dans Préférences, onglet Audio, choisis ta carte ou tes haut-parleurs comme sortie. Sur Windows, essaie aussi un autre mode de la liste, WASAPI partagé par exemple.' },
@@ -279,6 +285,9 @@ export const CONTACT_EN: TexteContact = {
         ],
       },
     ],
+    manuelTitre: 'The plugin manual',
+    manuelTexte: 'How to play each plugin, with sounds to listen to. Arp is ready, the others are on their way.',
+    manuelBouton: 'Open the RTFM',
     pannesTitre: 'When it gets stuck',
     pannes: [
       { q: 'I hear nothing', r: 'In Preferences, Audio tab, choose your sound card or speakers as the output. On Windows, also try another mode from the list, WASAPI shared for example.' },

@@ -11,6 +11,8 @@
  * lisent pas. `sous-menus.test.ts` refuse une liste qui n'est plus la bonne. */
 
 import { t } from '../langue/langue.ts';
+import { GUIDES_RTFM } from '../studio/rtfm/guides.ts';
+import { nomDuGuide } from '../studio/rtfm/registre.ts';
 
 //ms comment : One link of a submenu
 export interface SousLien {
@@ -40,6 +42,11 @@ export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
     { href: '#/studio/boite', label: t.studioPage.boiteTitre },
     { href: '#/studio/obtenir', label: t.contact.commande.menu },
     { href: '#/studio/aide', label: t.contact.aide.menu },
+  ],
+  /* Le mode d'emploi, et chaque guide deja ecrit (ADR-153). */
+  rtfm: [
+    { href: '#/studio/rtfm', label: t.rtfm.tous },
+    ...GUIDES_RTFM.map((slug) => ({ href: `#/studio/rtfm/${slug}`, label: nomDuGuide(slug) })),
   ],
   calendrier: [
     { href: '#/calendrier?quand=aujourdhui', label: t.ceSoir },

@@ -1,5 +1,5 @@
 -- LES MESSAGES ECRITS DEPUIS LE SITE (31 decembre 2026). Voir
--- docs/adr/ADR-153-ecrire-a-sonaa.md et src/lib/contact.ts.
+-- docs/adr/ADR-154-ecrire-a-sonaa.md et src/lib/contact.ts.
 --
 -- Mika : « met en bas du site pour faire un commentaire ou n'importe quoi
 -- d'important a signaler par un formulaire de contact on peut le faire la.

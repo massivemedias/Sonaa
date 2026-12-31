@@ -1,0 +1,86 @@
+/* LE MODELE D'UN GUIDE DU RTFM (ADR-153).
+ *
+ * Un guide est une suite de chapitres, un chapitre une suite de blocs. Le guide
+ * suivant s'ecrit donc en texte, sans une ligne de mise en page : la page, le
+ * menu des chapitres et la version lue par les moteurs en sortent. */
+
+//ms comment : A sound of the guide: its file, its name, what it does
+export interface SonDuGuide {
+  //ms comment : Name of the file, without its ending
+  readonly id: string;
+  //ms comment : Name on the button
+  readonly nom: string;
+  //ms comment : What you hear, in a few words
+  readonly mot?: string;
+}
+
+//ms comment : A part of the plugin that can be clicked on its picture
+export interface Zone {
+  //ms comment : Picture that opens
+  readonly image: string;
+  //ms comment : Name of the part
+  readonly nom: string;
+  //ms comment : What it is for
+  readonly texte: string;
+  //ms comment : Chapter that says more
+  readonly chapitre: string;
+  //ms comment : Left, top, width and height on the picture, in percent
+  readonly place: readonly [number, number, number, number];
+}
+
+//ms comment : One block of a chapter
+export type Bloc =
+  | { readonly type: 'texte'; readonly p: readonly string[] }
+  | { readonly type: 'pas'; readonly items: readonly (readonly [string, string])[] }
+  | { readonly type: 'image'; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number] }
+  | { readonly type: 'film'; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number] }
+  | { readonly type: 'sons'; readonly titre: string; readonly sons: readonly SonDuGuide[] }
+  | { readonly type: 'gestes'; readonly items: readonly (readonly [string, string])[] }
+  | { readonly type: 'astuce'; readonly texte: string }
+  | { readonly type: 'jouet' }
+  | { readonly type: 'visite'; readonly zones: readonly Zone[] }
+  | { readonly type: 'tuto'; readonly pas: readonly { readonly son: string; readonly titre: string; readonly texte: string; readonly regle: string }[] }
+  | { readonly type: 'presets'; readonly familles: readonly { readonly nom: string; readonly mot: string; readonly sons: readonly string[] }[] }
+  | { readonly type: 'cousins'; readonly items: readonly { readonly nom: string; readonly pareil: string; readonly ici: string }[]; readonly mention: string }
+  | { readonly type: 'reglages'; readonly groupes: readonly { readonly nom: string; readonly ids: readonly string[] }[] }
+  | { readonly type: 'questions'; readonly items: readonly (readonly [string, string])[] }
+  | { readonly type: 'versions'; readonly items: readonly (readonly [string, string, string])[] }
+  | { readonly type: 'note'; readonly p: readonly string[]; readonly signature: string };
+
+//ms comment : One chapter
+export interface Chapitre {
+  //ms comment : Its name in the address
+  readonly id: string;
+  //ms comment : Its name in the menu
+  readonly court: string;
+  //ms comment : Its title
+  readonly titre: string;
+  //ms comment : What it holds
+  readonly blocs: readonly Bloc[];
+}
+
+//ms comment : A setting explained by the app itself
+export interface Reglage {
+  //ms comment : French title, text and use
+  readonly fr: readonly string[];
+  //ms comment : English title, text and use
+  readonly en: readonly string[];
+  //ms comment : What each choice does
+  readonly choix?: readonly { readonly nom: string; readonly fr: string; readonly en: string }[];
+}
+
+//ms comment : A whole guide
+export interface Guide {
+  //ms comment : Title for the search engines
+  readonly titreSeo: string;
+  //ms comment : Description for the search engines
+  readonly description: string;
+  //ms comment : The big sentence at the top
+  readonly slogan: string;
+  //ms comment : The sentence under it
+  readonly phrase: string;
+  //ms comment : Sound of the big button at the top
+  readonly vedette: SonDuGuide;
+  //ms comment : Its chapters, in order
+  readonly chapitres: readonly Chapitre[];
+}

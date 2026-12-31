@@ -115,7 +115,7 @@ export function PiedDePage() {
             cote a cote ne se distinguent plus : ils n'en font qu'un, et le
             legal garde son cran de gris. */}
         <nav className="pied-liens" aria-label={t.navigationDuSite}>
-          {/* ECRIRE A SONAA (Mika, le 31 decembre 2026, ADR-153) : une petite
+          {/* ECRIRE A SONAA (Mika, le 31 decembre 2026, ADR-154) : une petite
               fenetre, sur la page meme, donc un bouton et non un lien. */}
           <BoutonContact>{t.contact.bouton}</BoutonContact>
           {centre.map(lien)}
