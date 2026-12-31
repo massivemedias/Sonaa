@@ -45,6 +45,7 @@ import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { Apparition } from '../design/mouvement.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { LectureArticle } from './LectureArticle.tsx';
 import { ColonneLecture, type ArticleVoisin } from './ColonneLecture.tsx';
 import { lireVueMarques, MarquesNews, VuesNews } from './MarquesNews.tsx';
@@ -680,6 +681,8 @@ export function NewsPage() {
 
         <FilMagazine titre={null} articles={resteDuFil} fin={t.newsToutLu} />
         {livre && <p className="news-note">{t.newsMisesAJour(ilYa(livre.fait, maintenant))}</p>}
+
+        <BandeStudio sorte="news" />
 
         <section className="news-sources" aria-labelledby="news-sources-titre">
           <h2 id="news-sources-titre">{t.lesSources}</h2>

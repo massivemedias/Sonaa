@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { ZONES_RA_PAR_VILLE, soireesPourLieu } from './soirees-du-lieu.ts';
 import { PAYS_LIEUX, VILLES_CLUBS, type LieuOuFestival } from '../data/lieux-et-festivals.ts';
 import { estEspaceALouer } from '../data/espaces-a-louer.ts';
@@ -404,6 +405,8 @@ export function FicheLieuPage({ lieu, tousLieux }: FicheLieuProps) {
               </ul>
             </section>
           )}
+
+          <BandeStudio sorte={estFestival ? 'festival' : 'club'} />
 
           <nav className="fl-retour" aria-label={t.navigationDuSite}>
             {estFestival ? (

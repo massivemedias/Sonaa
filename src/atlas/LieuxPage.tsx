@@ -32,6 +32,7 @@ import {
   estEspaceALouer,
 } from '../data/espaces-a-louer.ts';
 import { FicheLieuPage } from './FicheLieuPage.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { ZONES_RA_PAR_VILLE, soireesPourLieu } from './soirees-du-lieu.ts';
 import { agenda, ouJeSuis, type OuJeSuis, type Soiree } from '../lib/agenda.ts';
 import { quandEnLettres } from '../lib/date-soiree.ts';
@@ -2340,6 +2341,7 @@ function AtlasLieux() {
         )}
         </div>
         </div>
+        <BandeStudio sorte={filtreType === 'festival' ? 'festival' : 'ville'} />
       </main>
       <PiedDePage />
     </div>
