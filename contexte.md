@@ -37,7 +37,7 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (31 déc 2026)
 
-- **Le lien de la bêta part aussi après l'ouverture, sur `main`** (31 déc 2026, ADR-160, demande de Mika) : la fonction `studio-lien` envoie la lettre de sortie à qui s'inscrit une fois la bêta ouverte, une seule fois par adresse, 80 par jour (migration `20261231190000_lien_studio.sql`). Avant l'ouverture, rien ne part. Sur le calendrier, la bande de Sonaa Studio passe au milieu de la liste, après huit soirées au plus.
+- **Le lien de la bêta part aussi après l'ouverture, sur `main`** (31 déc 2026, ADR-160, demande de Mika) : la fonction `studio-lien` envoie la lettre de sortie à qui s'inscrit une fois la bêta ouverte, une seule fois par adresse, 80 par jour (migration `20261231190000_lien_studio.sql`). Avant l'ouverture, rien ne part. Sur le calendrier, la bande de Sonaa Studio passe au milieu de la liste, après huit soirées au plus. Si l'agenda met plus de six secondes à répondre, elle se montre en bas de la page en attendant (sinon le contrôle « seo langue » ne la trouve pas).
 
 - **Mission 4 SEO : une bande sobre Sonaa Studio sur chaque page de contenu, sur `main`** (31 déc 2026, ADR-159) : nouveau composant `src/studio/BandeStudio.tsx` (+ `bande-studio.css`), posé en un seul exemplaire sur `CalendrierPage`, `LieuxPage`, `FicheLieuPage`, `ParcourirView` (avec retrait de l'ancien bloc statique de `CoursDuStyle`), `LabelPage`, `MarquesNews` et `NewsPage`. Texte contextuel FR/EN dans `src/langue/langue.ts`, état en direct via `useSortieStudio()` et `etatDuStudio()`, action téléphone « Reçois le lien sur ton ordinateur » ouvrant `src/studio/Prevenir.tsx` (`estMobile()` dans `src/lib/studio.ts`), et mesure sans cookie par sorte de page via `mesurerBandeStudio()` / `cibleMesureStudio()` dans `src/lib/mesure.ts` (branchée sur `mesurerEncart` / `mesure_encarts`, visible dans l'onglet Annonces de l'admin sans redéployer le worker ni migrer la base). Liste des 52 plugins intacte. `scripts/check-langue-seo.ts` vérifie la présence d'exactement 1 `.bande-studio` par page de contenu et l'ouverture de `FenetrePrevenir` sur iPhone.
 
@@ -70,9 +70,10 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   indexée. Un plugin de plus : `src/studio/plugins.ts`, `seo-guides.ts`, `src/langue/studio-page.ts`, `studio-seo.ts`.
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
-  est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika). Un guide est une page calme à
-  lire, sans jouet ni aplat de couleur (Mika, le même jour : « plus fin », « moins interactif »), avec le vrai
-  logo du plugin (`logo.svg`, copié de l'app) et, sur ordinateur, tout en colonnes, le moins de défilement possible. Les
+  est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika). Un guide est fait des mêmes
+  affiches que `/studio/`, une par chapitre (Mika, le même jour : « fais quelque chose comme la page d'accueil de
+  studio ») : un grand nom, un ruban dessiné, le vrai écran, sans jouet, avec le vrai logo du plugin (`logo.svg`, copié
+  de l'app). Les colonnes de texte serrées et les lettres cursives sont refusées. Les
   autres plugins y ont leur place, leurs guides restent à écrire. La note personnelle est un brouillon, avis de Mika
   attendu. Code : `src/studio/rtfm/`, médias : `public/studio/rtfm/`.
 - **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
@@ -667,6 +668,8 @@ que les labels aillent la chercher selon le style ».
 
 - 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits avec une vraie track indie dance, réglée sur
   les mesures de six tracks du style, et le mastering montré à l'écran ; dix gestes au lieu de neuf, images neuves (ADR-158).
+- 31 déc 2026, Claude Code : le guide d'Arp refait en quinze affiches, comme les plugins sur `/studio/`, chacune son
+  ruban (`src/studio/rtfm/Dessins.tsx`) ; la page serrée en lettres cursives est retirée, sa police aussi (ADR-155).
 - 31 déc 2026, Claude Code : le serveur Discord « Sonaa Studio » créé, son lien sur la page Aide et au bas de `/studio/`
   (`DISCORD_STUDIO` dans `src/lib/studio.ts`), en français et en anglais.
 - 31 déc 2026, Claude Code : « Ton premier morceau » devient « Ta première track » (page, menus, adresse, film) ; messages

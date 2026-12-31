@@ -7,17 +7,21 @@
  * pas clair ». Le guide pret en grand, puis la vraie face de chaque plugin et
  * son nom, rien d'autre. */
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { AfficheDePage } from '../../design/AfficheDePage.tsx';
 import { langue, t } from '../../langue/langue.ts';
 import { EnTeteStudio } from '../BarreStudio.tsx';
+import { guetterLaPresence, useMurLarge } from '../Affiches.tsx';
+import { Motif } from '../Motifs.tsx';
 import { captureDe, mesureDe } from '../plugins.ts';
 import { FilAriane, FinStudio } from '../StudioPagesSeo.tsx';
-import { GrandSon, UnBloc } from './Blocs.tsx';
+import { Face, GrandSon, UnBloc } from './Blocs.tsx';
 import { chargerGuide, type GuideCharge } from './charger.ts';
+import { Dessin } from './Dessins.tsx';
 import CATALOGUE from './donnees/catalogue.json';
 import { aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
 import { FAMILLES_RTFM, nomDuGuide, PLUGINS_RTFM, type PluginDuRtfm } from './registre.ts';
+import type { Chapitre } from './modele.ts';
 import { arreter } from './son.ts';
 import './rtfm.css';
 import { dossierDuGuide } from './adresses.ts';
@@ -190,6 +194,93 @@ function useChapitre(charge: GuideCharge | null): string {
   return ici;
 }
 
+//ms comment : Letters of a title, for the size of the big words
+const lettres = (mots: string): CSSProperties => ({ '--lettres': mots.length }) as CSSProperties;
+
+/** L'affiche du plugin, la meme que sur la page du Studio, avec son vrai logo. */
+//ms comment : The poster at the top of a guide
+function AfficheDuHaut({ slug, guide }: { readonly slug: SlugGuide; readonly guide: GuideCharge['guide'] }) {
+  const mur = useMurLarge();
+  //ms comment : The element of the poster
+  const boite = useRef<HTMLElement>(null);
+  //ms comment : Draws the ribbon only near the screen
+  useEffect(() => (boite.current ? guetterLaPresence(boite.current) : undefined), []);
+  const { motif, capture, fond } = guide.affiche;
+  const nom = nomDuGuide(slug);
+  const dessin = <Motif nom={motif} haut={!mur} />;
+  const face = (
+    <div className="aff-face">
+      <img src={`${import.meta.env.BASE_URL}studio/affiches/${capture}-${langue}.webp`} alt="" {...mesureDe(capture)} decoding="async" />
+    </div>
+  );
+  return (
+    <header ref={boite} className={`rtfm-tete rtfm-haut aff${mur ? ' aff-large' : ''}`} data-fond={fond} style={lettres(nom)}>
+      {mur && dessin}
+      <div className="aff-mots">
+        <Fil slug={slug} />
+        <h1 className="aff-nom">{nom}</h1>
+        <p className="aff-slogan">{guide.slogan}</p>
+        <p className="aff-detail">{guide.phrase}</p>
+        <div className="rtfm-premier">
+          <GrandSon slug={slug} son={guide.vedette} />
+        </div>
+      </div>
+      {mur ? face : (
+        <div className="aff-scene">
+          {dessin}
+          {face}
+        </div>
+      )}
+    </header>
+  );
+}
+
+/** Un chapitre, une affiche : son grand mot, sa phrase, son dessin, ce qu'il y a
+    a savoir, et le plugin qui sort par le bord. */
+//ms comment : The poster of a chapter
+function AfficheDuChapitre({ slug, charge, chapitre, vers }: { readonly slug: SlugGuide; readonly charge: GuideCharge; readonly chapitre: Chapitre; readonly vers: (id: string) => string }) {
+  //ms comment : The element of the poster
+  const boite = useRef<HTMLElement>(null);
+  //ms comment : Draws the ribbon only near the screen
+  useEffect(() => (boite.current ? guetterLaPresence(boite.current) : undefined), []);
+  const { fond = 'brun', dessin, seule = false } = charge.guide.affiche.chapitres[chapitre.id] ?? {};
+  /* la premiere phrase va sous le slogan, comme sur les affiches du Studio */
+  const suite = chapitre.blocs.filter((b) => b.type !== 'image' && b.type !== 'film');
+  const [premier, ...reste] = suite;
+  const phrase = premier?.type === 'texte' ? premier.p : [];
+  return (
+    <section
+      ref={boite}
+      id={`rtfm-${chapitre.id}`}
+      className="aff rtfm-affiche"
+      data-fond={fond}
+      data-seule={seule || undefined}
+      data-dessin={dessin}
+      aria-labelledby={`rtfm-t-${chapitre.id}`}
+      style={lettres(chapitre.titre)}
+    >
+      <div className="aff-mots">
+        <h2 id={`rtfm-t-${chapitre.id}`} className="aff-nom">
+          {chapitre.titre}
+        </h2>
+        <p className="aff-slogan">{chapitre.slogan}</p>
+        {phrase.map((p) => (
+          <p key={p} className="aff-detail">
+            {p}
+          </p>
+        ))}
+      </div>
+      {dessin && <Dessin nom={dessin} />}
+      <div className="rtfm-dedans">
+        {(phrase.length ? reste : suite).map((b, i) => (
+          <UnBloc vers={vers} key={i} slug={slug} bloc={b} reglages={charge.reglages} />
+        ))}
+      </div>
+      <Face slug={slug} blocs={chapitre.blocs} />
+    </section>
+  );
+}
+
 //ms comment : The guide of a plugin
 function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly chapitre?: string | undefined }) {
   //ms comment : The guide, null while it loads
@@ -247,53 +338,43 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
         )}
       </EnTeteStudio>
       <main className="stu stu-seo rtfm rtfm-lecture" onClick={auClic}>
-        <div className="stu-seo-tete-cadre">
-          <header className="rtfm-tete rtfm-ouverture">
-            <Fil slug={slug} />
-            <img className="rtfm-logo" src={`${dossierDuGuide(slug)}logo.svg`} width={96} height={96} alt="" />
-            <h1>{nomDuGuide(slug)}</h1>
-            {guide && (
-              <>
-                <p className="rtfm-slogan">{guide.slogan}</p>
-                <p>{guide.phrase}</p>
-                <div className="rtfm-gestes-tete">
-                  <GrandSon slug={slug} son={guide.vedette} discret />
-                  <span>{guide.vedette.mot}</span>
-                </div>
-              </>
-            )}
-          </header>
-        </div>
-        <div className="stu-large rtfm-guide" aria-busy={!guide}>
-          {guide && charge && (
+        <div className="affiches" aria-busy={!guide}>
+          {guide && charge ? (
             <>
-              <nav className="rtfm-sommaire" aria-label={t.rtfm.chapitres}>
-                <ol>
-                  {guide.chapitres.map((c) => (
-                    <li key={c.id}>
-                      <a href={vers(c.id)} aria-current={ici === c.id ? 'location' : undefined}>
-                        {c.court}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-              <div className="rtfm-corps">
-                {guide.chapitres.map((c) => (
-                  <section key={c.id} id={`rtfm-${c.id}`} className="rtfm-chapitre" aria-labelledby={`rtfm-t-${c.id}`}>
-                    <h2 id={`rtfm-t-${c.id}`}>{c.titre}</h2>
-                    {c.blocs.map((b, i) => (
-                      <UnBloc vers={vers} key={i} slug={slug} bloc={b} reglages={charge.reglages} />
+              <AfficheDuHaut slug={slug} guide={guide} />
+              <nav className="aff-bande rtfm-sommaire" aria-label={t.rtfm.chapitres}>
+                <div className="stu-large">
+                  <img src={`${dossierDuGuide(slug)}logo.svg`} width={30} height={30} alt="" />
+                  <span>{nomDuGuide(slug)}</span>
+                  <ol>
+                    {guide.chapitres.map((c) => (
+                      <li key={c.id}>
+                        <a href={vers(c.id)} aria-current={ici === c.id ? 'location' : undefined}>
+                          {c.court}
+                        </a>
+                      </li>
                     ))}
-                  </section>
+                  </ol>
+                </div>
+              </nav>
+              <div className="aff-mur">
+                {guide.chapitres.map((c) => (
+                  <AfficheDuChapitre vers={vers} key={c.id} slug={slug} charge={charge} chapitre={c} />
                 ))}
-                <p className="rtfm-retour">
-                  <a className="rtfm-lien" href={ACCUEIL}>
-                    {t.rtfm.retour}
-                  </a>
-                </p>
               </div>
+              <p className="stu-large rtfm-retour">
+                <a className="rtfm-lien" href={ACCUEIL}>
+                  {t.rtfm.retour}
+                </a>
+              </p>
             </>
+          ) : (
+            <header className="rtfm-tete rtfm-haut aff aff-large" data-fond="brun" style={lettres(nomDuGuide(slug))}>
+              <div className="aff-mots">
+                <Fil slug={slug} />
+                <h1 className="aff-nom">{nomDuGuide(slug)}</h1>
+              </div>
+            </header>
           )}
         </div>
         <FinStudio />

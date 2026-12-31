@@ -1,8 +1,12 @@
 /* LE MODELE D'UN GUIDE DU RTFM (ADR-155).
  *
  * Un guide est une suite de chapitres, un chapitre une suite de blocs. Le guide
- * suivant s'ecrit donc en texte, sans une ligne de mise en page : la page, le
+ * suivant s'ecrit donc en texte, sans une ligne de mise en page : ses affiches, le
  * menu des chapitres et la version lue par les moteurs en sortent. */
+
+import type { NomDeMotif } from '../Motifs.tsx';
+import type { NomDeCapture } from '../plugins.ts';
+import type { NomDeDessin } from './Dessins.tsx';
 
 //ms comment : A sound of the guide: its file, its name, what it does
 export interface SonDuGuide {
@@ -44,14 +48,38 @@ export type Bloc =
   | { readonly type: 'versions'; readonly items: readonly (readonly [string, string, string])[] }
   | { readonly type: 'note'; readonly p: readonly string[]; readonly signature: string };
 
+//ms comment : How the poster of a chapter looks
+export interface AfficheDeChapitre {
+  //ms comment : Its background
+  readonly fond: 'brun' | 'nuit' | 'sapin' | 'creme';
+  //ms comment : Its drawing
+  readonly dessin?: NomDeDessin;
+  //ms comment : True when it takes the whole line
+  readonly seule?: boolean;
+}
+
+//ms comment : The poster at the top of a guide: the one of the Studio page
+export interface AfficheDuGuide {
+  //ms comment : Drawing of the plugin
+  readonly motif: NomDeMotif;
+  //ms comment : Its picture
+  readonly capture: NomDeCapture;
+  //ms comment : Its background
+  readonly fond: AfficheDeChapitre['fond'];
+  //ms comment : The poster of each chapter, by its name in the address
+  readonly chapitres: Readonly<Record<string, AfficheDeChapitre>>;
+}
+
 //ms comment : One chapter
 export interface Chapitre {
   //ms comment : Its name in the address
   readonly id: string;
   //ms comment : Its name in the menu
   readonly court: string;
-  //ms comment : Its title
+  //ms comment : Its title, short: it is the big word of its poster
   readonly titre: string;
+  //ms comment : The sentence under it
+  readonly slogan: string;
   //ms comment : What it holds
   readonly blocs: readonly Bloc[];
 }
@@ -72,6 +100,8 @@ export interface Guide {
   readonly titreSeo: string;
   //ms comment : Description for the search engines
   readonly description: string;
+  //ms comment : How its posters look
+  readonly affiche: AfficheDuGuide;
   //ms comment : The big sentence at the top
   readonly slogan: string;
   //ms comment : The sentence under it

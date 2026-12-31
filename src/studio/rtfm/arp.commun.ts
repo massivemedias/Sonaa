@@ -1,6 +1,32 @@
 /* CE QUE LES DEUX LANGUES DU GUIDE D'ARP ONT EN COMMUN : les noms des presets et
  * l'ordre des reglages. Les noms des presets ne se traduisent pas. */
 
+import type { AfficheDuGuide } from './modele.ts';
+
+//ms comment : The posters of the guide: their background and their drawing
+export const ARP_AFFICHE: AfficheDuGuide = {
+  motif: 'arp',
+  capture: 'arp-grand',
+  fond: 'brun',
+  chapitres: {
+    debut: { fond: 'creme', dessin: 'depart', seule: true },
+    visite: { fond: 'nuit', seule: true },
+    sequence: { fond: 'brun', dessin: 'suite', seule: true },
+    ondes: { fond: 'creme', dessin: 'ondes' },
+    filtre: { fond: 'sapin', dessin: 'filtre' },
+    ampli: { fond: 'nuit', dessin: 'volume' },
+    lfo: { fond: 'brun', dessin: 'boucle' },
+    effets: { fond: 'creme', dessin: 'echos', seule: true },
+    tuto: { fond: 'sapin', seule: true },
+    sons: { fond: 'brun', dessin: 'points', seule: true },
+    cousins: { fond: 'nuit', dessin: 'anneaux' },
+    coince: { fond: 'creme', dessin: 'question' },
+    reglages: { fond: 'sapin', dessin: 'potard', seule: true },
+    histoire: { fond: 'brun', dessin: 'route' },
+    mot: { fond: 'creme' },
+  },
+};
+
 //ms comment : The presets of Arp, family by family
 export const ARP_PRESETS = {
   basses: ['Rubber Sub', 'Munich Engine', 'Acid Tongue', 'Wet Cardboard', 'EBM Piston', 'Hollow Reed', 'Growl Motor', 'Glass Knuckle', 'Tape Funk', 'Folded Steel', 'Hoover Low', 'Dust Kicker', 'Italo Runner', 'Comb Crawler'],

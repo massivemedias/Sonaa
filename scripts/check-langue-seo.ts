@@ -185,7 +185,8 @@ async function ouvrirNavigateur() {
 async function mesurerPage(
   navigateur: Awaited<ReturnType<typeof ouvrirNavigateur>>,
   chemin: string,
-  locale: string
+  locale: string,
+  attendBande = false
 ): Promise<MesurePage> {
   const contexte = await navigateur.newContext({ locale, viewport: { width: 1280, height: 800 } });
   const page = await contexte.newPage();
@@ -195,6 +196,21 @@ async function mesurerPage(
       'document.querySelector("main.prerendu") === null && document.querySelector("h1") !== null && document.querySelector("h1").textContent.trim().length > 0',
       { timeout: 25000 }
     );
+    // The calendar moves its strip once its nights are loaded: wait until it has stood still for 1.5 s, the count is still judged below
+    if (attendBande) {
+      await page
+        .waitForFunction(
+          `(() => {
+            const pret = document.querySelectorAll('.bande-studio').length === 1 && document.querySelector('.cal-attente') === null;
+            if (!pret) { window.__bandeDepuis = undefined; return false; }
+            window.__bandeDepuis ??= performance.now();
+            return performance.now() - window.__bandeDepuis > 1500;
+          })()`,
+          undefined,
+          { timeout: 20000, polling: 100 }
+        )
+        .catch(() => null);
+    }
     await page.waitForTimeout(300);
     return (await page.evaluate(`(() => {
       const m = (sel, attr = 'content') => document.head.querySelector(sel)?.getAttribute(attr) ?? '';
@@ -232,8 +248,10 @@ try {
   for (const paire of PAIRES) {
     const attendueFr = lireMetaAttendue(paire.fr);
     const attendueEn = lireMetaAttendue(paire.en);
-    const fr = await mesurerPage(navigateur, paire.fr, 'en-US');
-    const en = await mesurerPage(navigateur, paire.en, 'en-US');
+    //ms comment : Whether this kind of page carries the Sonaa Studio strip
+    const avecBande = paire.nom !== 'plugin' && paire.nom !== 'guide';
+    const fr = await mesurerPage(navigateur, paire.fr, 'en-US', avecBande);
+    const en = await mesurerPage(navigateur, paire.en, 'en-US', avecBande);
 
     for (const [label, attendu, vu, jumelle] of [
       [`${paire.nom} (fr)`, attendueFr, fr, paire.en],
@@ -254,7 +272,7 @@ try {
         erreurs.push(`${label} : h1="${vu.h1}", attendu="${attendu.h1}"`);
       }
       if (jumelle && vu.avisHref !== jumelle) erreurs.push(`${label} : avis langue=${vu.avisHref}, attendu=${jumelle}`);
-      if (paire.nom !== 'plugin' && paire.nom !== 'guide' && vu.nbBandesStudio !== 1) {
+      if (avecBande && vu.nbBandesStudio !== 1) {
         erreurs.push(`${label} : ${vu.nbBandesStudio} bande(s) .bande-studio, attendu=1`);
       }
     }

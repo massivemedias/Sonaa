@@ -10,6 +10,8 @@
   --rouille: #c8431b;
   /*ms comment : font of the posters */
   --police-affiche: var(--police-titre);
+  /*ms comment : least height of a poster as wide as the screen */
+  --affiche-h: 53.75vw;
 }
 /*ms comment : Studio posters: outer box */
 .aff {
@@ -177,7 +179,7 @@
   }
 }
 .aff-large {
-  min-height: 53.75vw;
+  min-height: var(--affiche-h);
   flex-direction: row;
 }
 .aff-large .aff-mots {

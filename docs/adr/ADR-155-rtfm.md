@@ -77,3 +77,17 @@ d'infos quand on est en desktop ». Pour tous les guides :
   guide d'Arp passe de 17 à 6 écrans. La visite, les presets et les réglages prennent toute la largeur.
 - Pas de grande fin « Sonaa Studio » sous un guide sur ordinateur : la barre mène déjà à la bêta.
 - Sous 1100 px, une colonne et des cibles de 44 px, comme avant.
+
+## Suite : des affiches, comme la page de Studio
+
+Mika, le 31 décembre 2026 à 13 h 13, devant la page à lire en colonnes et en lettres cursives : « non c'est horrible »,
+« c'est le bordel meme le logo », « fait quelque chose comme la page d'accueil de studio quand tu presente les plugins ».
+Ceci remplace le dessin des deux suites d'avant ; restent les sons à cliquer sans jouet et le vrai logo.
+
+- Un guide est une suite d'affiches, celles de `/studio/` (`affiches.css`, `Motif`) : le plugin en grand, puis une par
+  chapitre, son nom, une phrase, un ruban dessiné, ce qu'il y a à savoir, et le vrai écran au pied.
+- Chaque guide dit ses affiches dans `<plugin>.commun.ts` (`ARP_AFFICHE` : le fond, le dessin, pleine largeur ou deux par
+  deux). Les dessins sont dans `src/studio/rtfm/Dessins.tsx`. Un test refuse un chapitre sans affiche.
+- Le sommaire est une bande claire qui reste sous le menu, avec le vrai logo du plugin.
+- La page est plus longue que celle en colonnes, 12 écrans au lieu de 6 sur un ordinateur de 1440 points.
+- Sansita Swashed est retirée du dépôt : les titres reprennent la police des affiches.
