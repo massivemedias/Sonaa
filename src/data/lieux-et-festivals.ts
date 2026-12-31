@@ -11574,6 +11574,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "les-nuits-secretes-aulnoye",
+    "prochaineEdition": {"debut": "2027-07-23", "fin": "2027-07-25", "source": "https://lesnuitssecretes.com"},
     "nom": "Les Nuits Secrètes",
     "type": "festival",
     "paysCode": "FR",
