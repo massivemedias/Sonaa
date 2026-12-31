@@ -3542,6 +3542,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sonus-croatie",
+    "prochaineEdition": {"debut": "2027-08-20", "fin": "2027-08-25", "source": "https://www.sonus-festival.com"},
     "nom": "Sonus Festival",
     "type": "festival",
     "paysCode": "HR",
