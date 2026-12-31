@@ -57,6 +57,12 @@ export function AideStudio() {
             </div>
           </dl>
 
+          <h2 className="stu-seo-sous-titre">{t.premierMorceau.titre}</h2>
+          <p className="aid-texte">{t.premierMorceau.chapeau}</p>
+          <a className="stu-geste" href="#/studio/morceau">
+            {t.premierMorceau.demo}
+          </a>
+
           <h2 className="stu-seo-sous-titre">{mots.manuelTitre}</h2>
           <p className="aid-texte">{mots.manuelTexte}</p>
           <a className="stu-geste" href="#/studio/rtfm">

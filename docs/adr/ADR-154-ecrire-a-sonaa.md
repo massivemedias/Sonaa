@@ -22,10 +22,11 @@ sera 0$ ».
   à l'administration.
 - **L'admin** : l'onglet « Messages » (`#/admin/retours`, `src/atlas/MessagesAdmin.tsx`) réunit les
   messages du site et ceux de la fenêtre du logiciel (ADR-147), ce qui reste à régler en haut.
-  Un courriel prévient Mika de chaque nouveau message, par la même passerelle que les
-  inscriptions (`notifier_mika`). Le 31 décembre 2026 elle répond 502, « could not find domain
-  config of sending domain » : l'envoi n'est pas activé pour sonaa.ca chez Cloudflare. Le message
-  est gardé quand même.
+  Un courriel prévient Mika de chaque nouveau message, comme pour les inscriptions et les sets
+  (`notifier_mika`). L'envoi de Cloudflare répondait 502 (« could not find domain config of sending
+  domain ») ; Mika a dit oui à Resend le même jour : la base appelle la fonction `prevenir-mika`
+  (migration `20261231100000`), avec le même secret du coffre, au plus 60 avis par jour pour rester
+  sous le forfait gratuit. Les billets passent encore par la passerelle, pas par ici.
 - **Aide** (`/studio/aide/`, `/en/studio/help/`) : installer sur Mac et sur Windows, sept pannes
   courantes, puis le formulaire.
 - **Obtenir la bêta** (`/studio/obtenir/`, `/en/studio/get/`) : une commande à 0 $, avec ce qui est
@@ -44,5 +45,6 @@ ne fait que prévenir.
 - Le vrai paiement n'est pas ici : il est écrit dans ADR-151, sur sa branche, et attend le prix.
   Cette page en est la place : la même commande, un autre total.
 - Pas de pièce jointe : les images d'un inconnu demanderaient une modération.
-- Pas encore : notes de version, lien envoyé par courriel depuis un téléphone, tutoriels vidéo,
-  communauté, prix étudiant, conditions de remboursement.
+- La page « ton premier morceau » et la démo : ADR-158.
+- Mika, le 31 décembre 2026 : pas de page des nouveautés pour l'instant, pas de prix étudiant, un
+  Discord oui. Un remboursement doit retirer l'accès (ADR-151, sur sa branche).

@@ -56,6 +56,8 @@ const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => (
 const AideStudio = lazy(() => import('./AideStudio.tsx').then((m) => ({ default: m.AideStudio })));
 //ms comment : The order page, loaded when needed
 const ObtenirStudio = lazy(() => import('./ObtenirStudio.tsx').then((m) => ({ default: m.ObtenirStudio })));
+//ms comment : The page of the first track, loaded when needed
+const PremierMorceau = lazy(() => import('./PremierMorceau.tsx').then((m) => ({ default: m.PremierMorceau })));
 /* LE MODE D'EMPLOI, READ THE FUCKIN' MANUAL : #/studio/rtfm (ADR-155). */
 //ms comment : The manual, loaded when needed
 const RtfmPage = lazy(() => import('./rtfm/RtfmPage.tsx'));
@@ -65,6 +67,7 @@ type SousRouteStudio =
   | { readonly genre: 'principal' }
   | { readonly genre: 'aide' }
   | { readonly genre: 'obtenir' }
+  | { readonly genre: 'morceau' }
   | { readonly genre: 'connexion' }
   | { readonly genre: 'rtfm'; readonly slug?: string | undefined; readonly chapitre?: string | undefined }
   | { readonly genre: 'guide'; readonly id: GuideStudioId }
@@ -77,6 +80,7 @@ const lireSousRoute = (): SousRouteStudio => {
   if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
   if (/^#\/studio\/aide(?:\/|$|\?)/.test(hash)) return { genre: 'aide' };
   if (/^#\/studio\/obtenir(?:\/|$|\?)/.test(hash)) return { genre: 'obtenir' };
+  if (/^#\/studio\/morceau(?:\/|$|\?)/.test(hash)) return { genre: 'morceau' };
   const rtfm = /^#\/studio\/rtfm(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?(?:\/|$|\?)/.exec(hash);
   if (rtfm) return { genre: 'rtfm', slug: rtfm[1], chapitre: rtfm[2] };
   const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
@@ -105,6 +109,9 @@ function Ouverture() {
               <p className="stu-phrase">{t.studioPage.phrase}</p>
               <div className="stu-actions">
                 <GesteStudio />
+                <a className="stu-manuel" href="#/studio/morceau">
+                  {t.premierMorceau.demo}
+                </a>
                 <a className="stu-manuel" href="#/studio/rtfm" lang="en">
                   {t.rtfm.nom}
                 </a>
@@ -139,8 +146,8 @@ export function StudioPage() {
       </Suspense>
     );
   }
-  if (vue.genre === 'aide' || vue.genre === 'obtenir') {
-    return <Suspense fallback={null}>{vue.genre === 'aide' ? <AideStudio /> : <ObtenirStudio />}</Suspense>;
+  if (vue.genre === 'aide' || vue.genre === 'obtenir' || vue.genre === 'morceau') {
+    return <Suspense fallback={null}>{vue.genre === 'aide' ? <AideStudio /> : vue.genre === 'obtenir' ? <ObtenirStudio /> : <PremierMorceau />}</Suspense>;
   }
   if (vue.genre === 'rtfm') {
     return (

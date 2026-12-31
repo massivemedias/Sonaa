@@ -145,6 +145,10 @@ describe('cheminDuHash', () => {
     expect(hashDuChemin('/studio/aide/')).toBe('#/studio/aide');
     expect(hashDuChemin('/en/studio/help/')).toBe('#/studio/aide');
     expect(hashDuChemin('/en/studio/get/')).toBe('#/studio/obtenir');
+    expect(hashDuChemin('/studio/premier-morceau/')).toBe('#/studio/morceau');
+    expect(hashDuChemin('/en/studio/first-track/')).toBe('#/studio/morceau');
+    expect(cheminDuHash('#/studio/morceau', 'en')).toBe('/en/studio/first-track/');
+    expect(cheminDansLangue('/studio/premier-morceau/', 'en')).toBe('/en/studio/first-track/');
     expect(cheminDuHash('#/studio/obtenir')).toBe('/studio/obtenir/');
     expect(cheminAligne('#/studio/aide', '/en/studio/help/')).toBe('/en/studio/help/');
     expect(ancreSuperflue('#/studio/aide', '/en/studio/help/')).toBe(true);

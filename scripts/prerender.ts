@@ -43,6 +43,7 @@ import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langue/studio-seo.ts';
 import { CONTACT_EN, CONTACT_FR } from '../src/langue/contact.ts';
+import { PREMIER_MORCEAU_EN, PREMIER_MORCEAU_FR } from '../src/langue/premier-morceau.ts';
 import { etatDuStudio } from '../src/lib/studio.ts';
 import { FAMILLES_STUDIO, PLUGINS, mesureDe, nomDuPlugin } from '../src/studio/plugins.ts';
 import {
@@ -1509,6 +1510,42 @@ for (const langue of ['fr', 'en'] as const) {
     jsonld: [filAriane(filObtenir), appLd, schemaFaq(mots.commande.questions)],
   });
 
+  /* Ton premier morceau et la demo d'une minute (ADR-158) */
+  const pas = langue === 'fr' ? PREMIER_MORCEAU_FR : PREMIER_MORCEAU_EN;
+  const cheminPas = { fr: '/studio/premier-morceau/', en: cheminEn('/studio/first-track/') };
+  const filPas = [...fil, { nom: pas.titre, href: cheminPas[langue] }];
+  const film = `${ORIGINE}/studio/premier/film-${langue}`;
+  ecrire({
+    chemin: cheminPas[langue],
+    langue: langue === 'en' ? 'en' : undefined,
+    alterne: cheminPas[autre],
+    hash: '#/studio/morceau',
+    titre: pas.titreSeo,
+    description: pas.film,
+    image: `${film}.jpg`,
+    imageTaille: [1200, 675],
+    corps:
+      `${tete(filPas)}<h1>${h(pas.titre)}</h1><p>${h(pas.chapeau)}</p>` +
+      `<p><a href="/studio/premier/film-${langue}.mp4">${h(pas.film)}</a></p>` +
+      `<ol>${pas.etapes.map((e) => `<li><h2>${h(e.nom)}</h2><p>${h(e.texte)}</p></li>`).join('')}</ol>` +
+      listeFaqHtml(pas.suiteTitre, pas.suite) +
+      `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a> · <a href="${cheminAide[langue]}">${h(mots.aide.menu)}</a></p>`,
+    jsonld: [
+      filAriane(filPas),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: pas.titreSeo.replace(' · SONAA', ''),
+        description: pas.film,
+        thumbnailUrl: [`${film}.jpg`],
+        uploadDate: '2026-12-31T12:00:00-05:00',
+        duration: 'PT1M1S',
+        contentUrl: `${film}.mp4`,
+        inLanguage: langue,
+      },
+    ],
+  });
+
   /* 12 guides SEO par langue (24 pages) */
   for (const g of GUIDES_STUDIO) {
     const gt = seo.guides[g.id];
@@ -2829,6 +2866,8 @@ const lignesLlms: string[] = [
   `- [Sonaa Studio help: install, sound, plug-ins (EN)](${ORIGINE}/en/studio/help/)`,
   `- [Get the Sonaa Studio beta, $0 (FR)](${ORIGINE}/studio/obtenir/)`,
   `- [Get the Sonaa Studio beta, $0 (EN)](${ORIGINE}/en/studio/get/)`,
+  `- [Your first track in Sonaa Studio, step by step, with a one-minute video (FR)](${ORIGINE}/studio/premier-morceau/)`,
+  `- [Your first track in Sonaa Studio, step by step, with a one-minute video (EN)](${ORIGINE}/en/studio/first-track/)`,
   `- [Home / Electronic music calendar (FR)](${ORIGINE}/)`,
   `- [Home / Electronic music calendar (EN)](${ORIGINE}/en/)`,
   `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/)`,

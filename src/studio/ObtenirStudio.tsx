@@ -87,6 +87,7 @@ export function ObtenirStudio() {
               ))}
             </dl>
             <p className="stu-seo-liens-rangee">
+              <a href="#/studio/morceau">{t.premierMorceau.menu}</a>
               <a href="#/studio/aide">{t.contact.aide.menu}</a>
               <a href="#/studio">{t.studioSeo.retourStudio}</a>
             </p>

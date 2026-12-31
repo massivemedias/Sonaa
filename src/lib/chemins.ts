@@ -98,6 +98,7 @@ export function langueDeLAdresse(chemin: string, hash = ''): 'fr' | 'en' | null 
 const PAGES_STUDIO = [
   { page: 'aide', fr: 'aide', en: 'help' },
   { page: 'obtenir', fr: 'obtenir', en: 'get' },
+  { page: 'morceau', fr: 'premier-morceau', en: 'first-track' },
 ] as const;
 
 //ms comment : Returns the twin path for the target language, handling Studio guide slugs
@@ -185,7 +186,7 @@ export function hashDuChemin(chemin: string): string | null {
   const studioPlugin = c.match(/^\/studio\/plugin\/([a-z-]+)\/$/);
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
   if (pluginLu) return `#/studio/plugin/${pluginLu}`;
-  const studioPage = c.match(/^\/studio\/([a-z]+)\/$/)?.[1];
+  const studioPage = c.match(/^\/studio\/([a-z-]+)\/$/)?.[1];
   const pageLue = PAGES_STUDIO.find((x) => x.fr === studioPage || x.en === studioPage);
   if (pageLue) return `#/studio/${pageLue.page}`;
   /* LE RTFM (ADR-155) : son accueil, et une page par guide deja ecrit. */

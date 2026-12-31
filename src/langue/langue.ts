@@ -28,6 +28,7 @@ import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-p
 import { RTFM_EN, RTFM_FR, type TexteRtfm } from './rtfm.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type StudioSeoDict } from './studio-seo.ts';
 import { CONTACT_EN, CONTACT_FR, type TexteContact } from './contact.ts';
+import { PREMIER_MORCEAU_EN, PREMIER_MORCEAU_FR, type TextePremierMorceau } from './premier-morceau.ts';
 
 //ms comment : Languages of the site
 export type Langue = 'fr' | 'en';
@@ -864,6 +865,8 @@ interface Dictionnaire {
   readonly studioSeo: StudioSeoDict;
   //ms comment : Contact window, help page and order page of Sonaa Studio
   readonly contact: TexteContact;
+  //ms comment : Texts of the page that leads to a first track
+  readonly premierMorceau: TextePremierMorceau;
   /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-155). */
   //ms comment : Words of the manual of Sonaa Studio
   readonly rtfm: TexteRtfm;
@@ -3430,6 +3433,7 @@ const FR: Dictionnaire = {
   studioPage: STUDIO_PAGE_FR,
   studioSeo: STUDIO_SEO_FR,
   contact: CONTACT_FR,
+  premierMorceau: PREMIER_MORCEAU_FR,
   rtfm: RTFM_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
@@ -5200,6 +5204,7 @@ const EN: Dictionnaire = {
   studioPage: STUDIO_PAGE_EN,
   studioSeo: STUDIO_SEO_EN,
   contact: CONTACT_EN,
+  premierMorceau: PREMIER_MORCEAU_EN,
   rtfm: RTFM_EN,
   parcourir: 'Browse',
   revenir: 'Back',

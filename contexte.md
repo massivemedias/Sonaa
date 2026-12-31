@@ -45,9 +45,13 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   Reste à appliquer la migration `20261231090000_messages_site.sql` (Supabase demande un oui de Mika à l'écran) : d'ici là,
   la fenêtre propose d'envoyer le message depuis sa propre boîte. Le vrai paiement est sur une autre branche (ADR-151) et
   attend le prix.
-- **Les courriels de la passerelle ne partent pas** (vu le 31 déc 2026) : `sonaa-sets` répond 502, « could not find domain
-  config of sending domain ». Avis d'inscription, de message et billets : à activer pour sonaa.ca chez Cloudflare, avec
-  l'accord de Mika.
+- **Avis à Mika par Resend** (31 déc 2026, « Oui » de Mika, ADR-154) : la passerelle Cloudflare répond 502 pour sonaa.ca.
+  La fonction `prevenir-mika` est déployée ; elle attend la migration `20261231100000_avis_par_resend.sql`, à installer
+  avec celle de `messages_site`. Les billets passent encore par Cloudflare.
+- **« Ton premier morceau » et la démo en une minute** (31 déc 2026, demande de Mika, ADR-158) :
+  `/studio/premier-morceau/` et `/en/studio/first-track/`, un film d'une minute par langue puis neuf gestes en images,
+  liés depuis l'accueil du Studio, le menu Aide, la page Aide et la commande à 0 $. Tout vient de la vraie app : une face
+  refaite se corrige aussi ici (sources dans `/mnt/project-files/sonaa/demo/sources/`).
 - **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
   celle de sonaa.ca, sur toutes ses pages (Synthés, Batteries, Platines, Effets, RTFM, Aide, Obtenir la bêta). RTFM ne
   va plus jamais dans le menu de sonaa.ca. L'accueil du RTFM est refait en images. Code : `src/studio/BarreStudio.tsx`.
@@ -646,6 +650,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
+  anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
 - 31 déc 2026, Claude Code : Sonaa Studio a son propre menu sur toutes ses pages, RTFM quitte celui de sonaa.ca, et
   l'accueil du RTFM montre les vraies faces des plugins (ADR-156).
 - 31 déc 2026, Claude Code : le menu du RTFM se voit, ses sept familles en mots dans sa barre ; un lien RTFM sur `/studio/`
