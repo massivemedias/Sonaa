@@ -50,6 +50,7 @@ import { ColonneLecture, type ArticleVoisin } from './ColonneLecture.tsx';
 import { lireVueMarques, MarquesNews, VuesNews } from './MarquesNews.tsx';
 import { SOURCES, type Categorie } from '../data/news-sources.ts';
 import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { langue, t } from '../langue/langue.ts';
 import './credits.css';
 import './news.css';
@@ -464,7 +465,7 @@ export function NewsPage() {
   const surLeFil = vueMarques === null;
   //ms comment : Sets the title of the tab
   useEffect(() => {
-    if (surLeFil) document.title = `${t.leNews} · SONAA`;
+    if (surLeFil) poserTitrePage(`${t.leNews} · SONAA`);
   }, [surLeFil]);
 
   //ms comment : Reads the file of news
@@ -557,7 +558,11 @@ export function NewsPage() {
           <>
             <header className="news-manchette mq-manchette tete-affiche" data-fond="nuit">
           <AfficheDePage de="news" />
-              <h1>{t.leNews}</h1>
+              {vueMarques.k === 'marque' ? (
+                <p className="news-manchette-titre">{t.leNews}</p>
+              ) : (
+                <h1>{t.leNews}</h1>
+              )}
             </header>
             <VuesNews actif={vueMarques.k === 'suivis' ? 'suivis' : 'marques'} />
             <MarquesNews vue={vueMarques} />

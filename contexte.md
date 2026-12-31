@@ -35,7 +35,9 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
-## ÉTAT DE PUBLICATION (29 déc 2026)
+## ÉTAT DE PUBLICATION (31 déc 2026)
+
+- **Mission 1 SEO : chaque adresse de contenu impose sa langue, sur `main`** (31 déc 2026, ADR-153) : corrige le défaut Search Console où `/studio/plugin/bass/` (et les autres adresses françaises) s'affichait en anglais pour Googlebot. `langueDeLAdresse(chemin, hash)` impose `fr` ou `en` sur toute adresse de contenu (seule la racine nue `/` suit le navigateur, le choix manuel garde la priorité). `cheminDansLangue()` et `cheminDuHash(hash, cible)` gardent `/en/` pendant la navigation anglaise et font basculer `choisirLangue()` vers la jumelle. `src/atlas/AvisLangue.tsx` affiche un bandeau discret vers la jumelle sans redirection quand la langue de l'adresse diffère de celle du navigateur. `src/lib/seo-tete.ts` préserve le `<title>` pré-rendu au premier chargement et synchronise `canonical`, `og:url`, `hreflang` et `lang`. Contrôle Playwright `scripts/check-langue-seo.ts` (`npm run check:langue-seo`) ajouté à `npm run publier`. Validation des doublons Search Console à demander seulement après la mission 2.
 
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-153) : `/studio/rtfm/`, Read The
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son menu et son fil d'Ariane. Le guide d'Arp

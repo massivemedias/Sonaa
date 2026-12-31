@@ -33,6 +33,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { faReddit, faYoutube } from '@fortawesome/free-brands-svg-icons';
 import { FaIcon } from './FaIcon.tsx';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { MARQUES, MARQUE_PAR_ID, type GroupeMarque, type Marque } from '../data/marques.ts';
 import {
   actus,
@@ -233,7 +234,7 @@ function Annuaire({ suivis }: { suivis: EtatSuivis }) {
   const [q, setQ] = useState('');
   //ms comment : Sets the title and reads the numbers
   useEffect(() => {
-    document.title = `${t.marquesTitre} · ${t.leNews} · SONAA`;
+    poserTitrePage(`${t.marquesTitre} · ${t.leNews} · SONAA`);
     void comptesDesMarques().then(setComptes);
   }, []);
 
@@ -340,7 +341,7 @@ function PageMarque({
   //ms comment : Sets the title and reads the numbers
   useEffect(() => {
     if (!m) return;
-    document.title = `${pr ? `${m.nom} ${pr.nom}` : m.nom} · ${t.leNews} · SONAA`;
+    poserTitrePage(`${pr ? `${m.nom} ${pr.nom}` : m.nom} · ${t.leNews} · SONAA`);
     void comptesDesMarques().then((x) => setCompte(x.get(m.id) ?? null));
   }, [m, pr]);
 
@@ -365,10 +366,10 @@ function PageMarque({
       <header className="mq-tete">
         <div className="mq-tete-mots">
           <p className="mq-surtitre">{NOM_DU_GROUPE.get(m.groupe)?.()}</p>
-          <h2 id="mq-marque-titre" className="mq-titre-marque">
+          <h1 id="mq-marque-titre" className="mq-titre-marque">
             {m.nom}
             {pr && <span className="mq-titre-produit"> {pr.nom}</span>}
-          </h2>
+          </h1>
           <p className="mq-tete-faits">
             {compte && !pr ? <span>{t.nActus(compte.n)}</span> : null}
             <a href={m.site} target="_blank" rel="noreferrer noopener" className="mq-site">
@@ -695,7 +696,7 @@ function MesMachines({ suivis, onVideo }: { suivis: EtatSuivis; onVideo: (a: Act
   const [genre, setGenre] = useState<GenreActu | null>(null);
   //ms comment : Sets the title of the tab
   useEffect(() => {
-    document.title = `${t.mesMachinesTitre} · ${t.leNews} · SONAA`;
+    poserTitrePage(`${t.mesMachinesTitre} · ${t.leNews} · SONAA`);
   }, []);
   const cle = [...suivis.cles].sort().join(',');
 

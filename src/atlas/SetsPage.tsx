@@ -36,7 +36,7 @@ import { FaIcon } from './FaIcon.tsx';
 import { FAMILIES, STRUCTURES } from './structures.ts';
 import { adresseDuSet, AutresMixtapes, BoutonJaime, BoutonPartager, CarteArtiste, Commentaires, FicheMixtape, Tracklist } from './MixtapeSociale.tsx';
 import { adresseCourte, liensAffiches } from '../lib/reseaux.ts';
-import { slug } from '../lib/chemins.ts';
+import { cheminDansLangue, slug } from '../lib/chemins.ts';
 import { langue, t } from '../langue/langue.ts';
 import { Apparition } from '../design/mouvement.tsx';
 import './credits.css';
@@ -661,7 +661,7 @@ function styleDuGenre(id: string): StyleDuSet | null {
   for (let fi = 0; fi < FAMILIES.length; fi += 1) {
     const f = FAMILIES[fi];
     const g = STRUCTURES[fi]?.genres.find((x) => x.id === id);
-    if (f && g) return { id, nom: g.label, chemin: `/styles/${slug(f.label)}/${slug(g.label)}/` };
+    if (f && g) return { id, nom: g.label, chemin: cheminDansLangue(`/styles/${slug(f.label)}/${slug(g.label)}/`, langue) };
   }
   return null;
 }

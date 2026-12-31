@@ -81,6 +81,33 @@ export function langueDuChemin(chemin: string): 'fr' | 'en' {
   return chemin === PREFIXE_ANGLAIS || chemin.startsWith(`${PREFIXE_ANGLAIS}/`) ? 'en' : 'fr';
 }
 
+//ms comment : Routes that have a pre-rendered English twin under /en/
+const ROUTES_AVEC_EN = /^\/(?:$|styles\/|soirees\/|news\/|labels\/|clubs\/|festivals\/|studio\/)/;
+
+//ms comment : Language imposed by a URL path and anchor, or null on the bare root
+export function langueDeLAdresse(chemin: string, hash = ''): 'fr' | 'en' | null {
+  if (langueDuChemin(chemin) === 'en') return 'en';
+  const estRacine = chemin === '' || chemin === '/';
+  const estAncreRacine = !hash.startsWith('#/') || hash === '#/' || /^#\/accueil(?:[/?]|$)/.test(hash);
+  if (estRacine && estAncreRacine) return null;
+  return 'fr';
+}
+
+//ms comment : Returns the twin path for the target language, handling Studio guide slugs
+export function cheminDansLangue(chemin: string, cible: 'fr' | 'en'): string {
+  const sansPrefixe = langueDuChemin(chemin) === 'en' ? chemin.slice(PREFIXE_ANGLAIS.length) || '/' : chemin || '/';
+  const nu = sansPrefixe.endsWith('/') ? sansPrefixe.replace(/\/+$/, '/') : `${sansPrefixe}/`;
+  const studioGuide = nu.match(/^\/studio\/([a-z0-9-]+)\/$/);
+  if (studioGuide) {
+    const g = guideParSlug(studioGuide[1] ?? '');
+    if (g) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${g.slugEn}/` : `/studio/${g.slugFr}/`;
+  }
+  if (cible === 'fr') return nu;
+  const estSoireeUnitaire = /^\/soirees\/[a-z-]+\/[0-9a-f-]{36}\/$/.test(nu);
+  if (ROUTES_AVEC_EN.test(nu) && !estSoireeUnitaire) return `${PREFIXE_ANGLAIS}${nu}`;
+  return `${PREFIXE_ANGLAIS}/`;
+}
+
 /** L'ancre qui correspond a un chemin, ou null si le chemin n'est pas un
     chemin du site. Le pre-rendu ecrit ces chemins ; l'app les relit. */
 //ms comment : Page for an address, or null when it is not one of ours
@@ -185,63 +212,77 @@ export function hashDuChemin(chemin: string): string | null {
 let ancresDesStyles: Map<string, string> | null = null;
 
 /** Le chemin de la page qu'ouvre une ancre, ou la racine si l'ancre n'a pas
-    de page a elle. Le calendrier rend la racine, qui est sa page. */
-//ms comment : Address of the page opened by an anchor
-export function cheminDuHash(hash: string): string {
-  const [base = ''] = hash.split('?');
+    de page a elle. Le calendrier rend la racine en francais, et /en/soirees/
+    en anglais. */
+//ms comment : Address of the page opened by an anchor, in the chosen language
+export function cheminDuHash(hash: string, cible: 'fr' | 'en' = 'fr'): string {
+  const [base = '', query = ''] = hash.split('?');
+  const versLangue = (cheminFr: string): string => (cible === 'en' ? cheminDansLangue(cheminFr, 'en') : cheminFr);
+  if (cible === 'en' && base === '#/calendrier') {
+    const q = new URLSearchParams(query);
+    const ville = q.get('city');
+    if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `${PREFIXE_ANGLAIS}/soirees/${ville}/`;
+    return `${PREFIXE_ANGLAIS}/soirees/`;
+  }
   const artiste = base.match(/^#\/(?:tracks|mixtapes|sets)\/a\/([0-9a-f-]{36})(?:\/|$)/);
-  if (artiste) return `/artistes/${artiste[1]}/`;
+  if (artiste) return versLangue(`/artistes/${artiste[1]}/`);
   const mixtape = base.match(/^#\/(?:mixtapes|sets)\/([0-9a-f-]{36})(?:\/|$)/);
-  if (mixtape) return `/mixtapes/${mixtape[1]}/`;
+  if (mixtape) return versLangue(`/mixtapes/${mixtape[1]}/`);
   const morceau = base.match(/^#\/tracks\/([0-9a-f-]{36})(?:\/|$)/);
-  if (morceau) return `/tracks/${morceau[1]}/`;
-  if (/^#\/(?:tracks|mixtapes|sets)\/?$/.test(base)) return '/tracks/';
+  if (morceau) return versLangue(`/tracks/${morceau[1]}/`);
+  if (/^#\/(?:tracks|mixtapes|sets)\/?$/.test(base)) return versLangue('/tracks/');
   const style = base.match(/^#\/parcourir(?:\/(\d+)(?:\/(\d+))?)?(?:\/|$)/);
   if (style) {
-    if (!style[1]) return '/styles/';
+    if (!style[1]) return versLangue('/styles/');
     ancresDesStyles ??= new Map(Object.entries(CHEMINS_STYLES as Record<string, string>).map(([chemin, ancre]) => [ancre, chemin]));
-    return ancresDesStyles.get(`#/parcourir/${style[1]}/${style[2] ?? ''}`.replace(/\/$/, '')) ?? ancresDesStyles.get(`#/parcourir/${style[1]}`) ?? '/styles/';
+    return versLangue(ancresDesStyles.get(`#/parcourir/${style[1]}/${style[2] ?? ''}`.replace(/\/$/, '')) ?? ancresDesStyles.get(`#/parcourir/${style[1]}`) ?? '/styles/');
   }
   const label = base.match(/^#\/labels(?:\/([a-z0-9-]+))?(?:\/|$)/);
-  if (label) return label[1] ? `/labels/${label[1]}/` : '/labels/';
+  if (label) return versLangue(label[1] ? `/labels/${label[1]}/` : '/labels/');
   const marque = base.match(/^#\/news\/marques(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?(?:\/|$)/);
-  if (marque) return `/news/marques/${marque[1] ? `${marque[1]}/` : ''}${marque[2] ? `${marque[2]}/` : ''}`;
+  if (marque) return versLangue(`/news/marques/${marque[1] ? `${marque[1]}/` : ''}${marque[2] ? `${marque[2]}/` : ''}`);
   /* L'atlas ouvert sur une ville a sa page a lui : /clubs/<ville>/. */
   if (base === '#/clubs') {
-    const q = new URLSearchParams(hash.split('?')[1] ?? '');
+    const q = new URLSearchParams(query);
     const ville = q.get('city');
     const fest = q.get('festival');
     const lieu = q.get('lieu');
-    if (fest && /^[a-z0-9-]+$/.test(fest)) return `/festivals/${fest}/`;
-    if (q.get('type') === 'festival') return '/festivals/';
-    if (lieu && ville && /^[a-z]+-[a-z]{2}$/.test(ville) && /^[a-z0-9-]+$/.test(lieu)) return `/clubs/${ville}/${lieu}/`;
-    if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return `/clubs/${ville}/`;
+    if (fest && /^[a-z0-9-]+$/.test(fest)) return versLangue(`/festivals/${fest}/`);
+    if (q.get('type') === 'festival') return versLangue('/festivals/');
+    if (lieu && ville && /^[a-z]+-[a-z]{2}$/.test(ville) && /^[a-z0-9-]+$/.test(lieu)) return versLangue(`/clubs/${ville}/${lieu}/`);
+    if (ville && /^[a-z]+-[a-z]{2}$/.test(ville)) return versLangue(`/clubs/${ville}/`);
   }
   const studioFamille = base.match(/^#\/studio\/famille\/([a-z-]+)(?:\/|$)/);
-  if (studioFamille && familleEstValide(studioFamille[1] ?? '')) return `/studio/famille/${studioFamille[1]}/`;
+  if (studioFamille && familleEstValide(studioFamille[1] ?? '')) return versLangue(`/studio/famille/${studioFamille[1]}/`);
   const studioPlugin = base.match(/^#\/studio\/plugin\/([a-z-]+)(?:\/|$)/);
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
-  if (pluginLu) return `/studio/plugin/${pluginLu}/`;
+  if (pluginLu) return versLangue(`/studio/plugin/${pluginLu}/`);
   /* un chapitre est dans la page de son guide, un plugin sans guide dans l'accueil */
   const rtfm = base.match(/^#\/studio\/rtfm(?:\/([a-z0-9-]+))?(?:\/|$)/);
-  if (rtfm) return aSonGuide(rtfm[1] ?? '') ? `/studio/rtfm/${rtfm[1]}/` : '/studio/rtfm/';
+  if (rtfm) return versLangue(aSonGuide(rtfm[1] ?? '') ? `/studio/rtfm/${rtfm[1]}/` : '/studio/rtfm/');
   const studioGuide = base.match(/^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$)/);
   if (studioGuide) {
     const g = guideParId(studioGuide[1] ?? '');
-    if (g) return `/studio/${g.slugFr}/`;
+    if (g) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${g.slugEn}/` : `/studio/${g.slugFr}/`;
   }
   const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|clubs|studio)(?:\/|$)/);
-  if (simple) return `/${simple[1]}/`;
-  return '/';
+  if (simple) return versLangue(`/${simple[1]}/`);
+  return versLangue('/');
 }
 
 /** Le chemin a mettre dans la barre pour l'ancre en cours. Celui qui y est
     reste quand il mene a la meme page : /sons/<id>/, /en/styles/... ou la
     page d'une soiree ouverte depuis un moteur ne sont pas des erreurs. */
-//ms comment : Address to show for the current page
-export function cheminAligne(hash: string, cheminActuel: string): string {
-  const voulu = cheminDuHash(hash);
-  return cheminDuHash(hashDuChemin(cheminActuel) ?? '') === voulu ? cheminActuel : voulu;
+//ms comment : Address to show for the current page, preserving the active language
+export function cheminAligne(hash: string, cheminActuel: string, cible?: 'fr' | 'en'): string {
+  if (!hash && (cheminActuel === '' || cheminActuel === '/')) return cheminActuel;
+  const lang = cible ?? langueDuChemin(cheminActuel);
+  const vouluFr = cheminDuHash(hash, 'fr');
+  const actuelFr = cheminDuHash(hashDuChemin(cheminActuel) ?? '', 'fr');
+  if (actuelFr === vouluFr && (cible === undefined || langueDuChemin(cheminActuel) === cible || (cheminActuel === '/' && hash === ''))) {
+    return cheminActuel;
+  }
+  return cheminDuHash(hash, lang);
 }
 
 /* LES PAGES DE SONAA STUDIO N'ONT PAS D'ANCRE DANS LA BARRE (Mika, le 26

@@ -52,6 +52,7 @@
     "audit:decalage": "tsx scripts/audit-decalage.ts",
     "ingerer:shotgun": "tsx scripts/ingerer-shotgun.ts",
     "check:langue": "tsx scripts/check-langue.ts",
+    "check:langue-seo": "tsx scripts/check-langue-seo.ts",
     "moissonner:artistes": "tsx scripts/moissonner-artistes.ts",
     "deriver:artistes": "tsx scripts/deriver-artistes.ts",
     "moissonner:news": "tsx scripts/moissonner-news.ts",
