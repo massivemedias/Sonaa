@@ -1511,7 +1511,7 @@ for (const langue of ['fr', 'en'] as const) {
     jsonld: [filAriane(filObtenir), appLd, schemaFaq(mots.commande.questions)],
   });
 
-  /* Ta premiere track et la demo d'une minute (ADR-158) */
+  /* Ta premiere track et la demo filmee (ADR-158) */
   const pas = langue === 'fr' ? PREMIER_MORCEAU_FR : PREMIER_MORCEAU_EN;
   const cheminPas = { fr: '/studio/premiere-track/', en: cheminEn('/studio/first-track/') };
   const filPas = [...fil, { nom: pas.titre, href: cheminPas[langue] }];
@@ -2872,8 +2872,8 @@ const lignesLlms: string[] = [
   `- [Sonaa Studio help: install, sound, plug-ins (EN)](${ORIGINE}/en/studio/help/)`,
   `- [Get the Sonaa Studio beta, $0 (FR)](${ORIGINE}/studio/obtenir/)`,
   `- [Get the Sonaa Studio beta, $0 (EN)](${ORIGINE}/en/studio/get/)`,
-  `- [Your first track in Sonaa Studio, step by step, with a one-minute video (FR)](${ORIGINE}/studio/premiere-track/)`,
-  `- [Your first track in Sonaa Studio, step by step, with a one-minute video (EN)](${ORIGINE}/en/studio/first-track/)`,
+  `- [Your first track in Sonaa Studio, step by step, mastering included, with a video (FR)](${ORIGINE}/studio/premiere-track/)`,
+  `- [Your first track in Sonaa Studio, step by step, mastering included, with a video (EN)](${ORIGINE}/en/studio/first-track/)`,
   `- [Home / Electronic music calendar (FR)](${ORIGINE}/)`,
   `- [Home / Electronic music calendar (EN)](${ORIGINE}/en/)`,
   `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/)`,

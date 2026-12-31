@@ -2,7 +2,7 @@
  * ca ! », puis, pour le film, « il nous faut ca a mort ! »). Voir
  * docs/adr/ADR-158-premier-morceau.md.
  *
- * Le film d'une minute en haut, puis les memes gestes un par un. Les images
+ * Le film en haut, puis les memes gestes un par un. Les images
  * sortent du meme tournage que le film : ce qu'on lit est ce qu'on vient de voir. */
 
 import { useEffect } from 'react';
