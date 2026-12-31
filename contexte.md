@@ -66,7 +66,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
   est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika). Un guide est une page calme à
-  lire, sans jouet ni aplat de couleur (Mika, le même jour : « plus fin », « moins interactif »), à garder pour les suivants. Les
+  lire, sans jouet ni aplat de couleur (Mika, le même jour : « plus fin », « moins interactif »), avec le vrai
+  logo du plugin (`logo.svg`, copié de l'app) et, sur ordinateur, tout en colonnes, le moins de défilement possible. Les
   autres plugins y ont leur place, leurs guides restent à écrire. La note personnelle est un brouillon, avis de Mika
   attendu. Code : `src/studio/rtfm/`, médias : `public/studio/rtfm/`.
 - **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
@@ -659,6 +660,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : le guide d'Arp porte le vrai logo d'Arp et tient en 6 écrans sur ordinateur au lieu de 17,
+  chapitres côte à côte (ADR-155).
 - 31 déc 2026, Claude Code : le guide d'Arp refait en page à lire, plus fine et sans jouet (ADR-155, « Suite : une page à
   lire ») ; nouvelles polices, Monoton et Sansita Swashed ; sons, images et
   films gardés, en français et en anglais.

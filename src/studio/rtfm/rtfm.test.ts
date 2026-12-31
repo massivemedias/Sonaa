@@ -48,6 +48,7 @@ describe.each(GUIDES_RTFM)('le guide %s', (slug) => {
     const images = new Set(vues(guide));
     for (const v of images) for (const l of ['fr', 'en']) expect(existsSync(`${dossier(slug)}/${v}-${l}.webp`), `${v}-${l}`).toBe(true);
     for (const v of images) if (v.startsWith('films/')) for (const l of ['fr', 'en']) expect(existsSync(`${dossier(slug)}/${v}-${l}.mp4`), `${v}-${l}`).toBe(true);
+    expect(existsSync(`${dossier(slug)}/logo.svg`), 'logo.svg').toBe(true);
     expect(readdirSync(`${dossier(slug)}/images`).filter((f) => !images.has(`images/${f.replace(/-(fr|en)\.webp$/, '')}`))).toEqual([]);
   });
 
