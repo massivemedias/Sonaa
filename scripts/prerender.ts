@@ -997,7 +997,7 @@ if (soirees.length > 0) {
       ecrire({
         chemin: cheminFamille,
         alterne: cheminFamilleEn,
-        hash: `#/calendrier?city=${v.slug}`,
+        hash: `#/calendrier?city=${v.slug}&famille=${f.id}`,
         titre: `Soirées ${f.label.toLowerCase()} à ${v.name} : ${sous.length} dates à venir · SONAA`,
         description: `${sous.length} soirées ${f.label.toLowerCase()} à ${v.name} dans les 60 prochains jours, avec la salle, l’heure, les artistes et les billets. Relevé chaque jour.`,
         image: cartesVille.fr ?? sous.find((s) => s.affiche)?.affiche ?? undefined,
@@ -1011,7 +1011,7 @@ if (soirees.length > 0) {
         chemin: cheminFamilleEn,
         langue: 'en',
         alterne: cheminFamille,
-        hash: `#/calendrier?city=${v.slug}`,
+        hash: `#/calendrier?city=${v.slug}&famille=${f.id}`,
         titre: `${f.label} events in ${v.name}: ${sous.length} upcoming nights · SONAA`,
         description: `${sous.length} upcoming ${f.label.toLowerCase()} events and club nights in ${v.name} over the next 60 days, with venues, hours, lineups and tickets. Updated daily.`,
         image: cartesVille.en ?? sous.find((s) => s.affiche)?.affiche ?? undefined,
@@ -2306,7 +2306,7 @@ if (actusMarques.length > 0) {
           158
         ),
         image: actus.find((a) => a.image)?.image ?? undefined,
-        corps: `${entete(fil)}<h1>${h(nom)} : les news</h1><p>Les articles, les vidéos et les discussions qui parlent ${h(de(nom))}, rassemblés deux fois par jour.</p>${genres
+        corps: `${entete(fil)}<h1>${h(nom)}</h1><p>Les articles, les vidéos et les discussions qui parlent ${h(de(nom))}, rassemblés deux fois par jour.</p>${genres
           .filter((x) => x.liste.length > 0)
           .map(
             (x) =>
@@ -2326,7 +2326,7 @@ if (actusMarques.length > 0) {
           158
         ),
         image: actus.find((a) => a.image)?.image ?? undefined,
-        corps: `${enteteEn(filEn)}<h1>${h(nom)} news</h1><p>Articles, videos and community discussions about ${h(nom)}, updated twice daily.</p>${genres
+        corps: `${enteteEn(filEn)}<h1>${h(nom)}</h1><p>Articles, videos and community discussions about ${h(nom)}, updated twice daily.</p>${genres
           .filter((x) => x.liste.length > 0)
           .map(
             (x) =>

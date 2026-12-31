@@ -45,6 +45,8 @@ import { Apparition } from '../design/mouvement.tsx';
 import { HeroAccueil, type AfficheHero } from './HeroAccueil.tsx';
 import { ChoixStyles, EST_FAMILLE, LABEL_DE_STYLE } from './ChoixStyles.tsx';
 import { FAMILIES, STRUCTURES } from './structures.ts';
+import { VILLES_CLUBS } from '../data/lieux-et-festivals.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { resoudreVille, type Ville } from '../lib/ville-active.ts';
 import {
   enregistrerVilleDattache,
@@ -542,10 +544,18 @@ export function CalendrierPage() {
   //ms comment : True when the city is known
   const [prete, setPrete] = useState(false);
 
+  //ms comment : Event family requested by the URL anchor, read once
+  const [familleLien] = useState<string | null>(() => {
+    const h = window.location.hash;
+    const i = h.indexOf('?');
+    if (i < 0) return null;
+    const f = new URLSearchParams(h.slice(i + 1)).get('famille');
+    return f && EST_FAMILLE.has(f) ? f : null;
+  });
   //ms comment : Styles followed by the visitor
   const [styles, setStyles] = useState<string[]>(() => stylesSuivis());
   //ms comment : Style used as a filter
-  const [styleActif, setStyleActif] = useState<string | null>(null);
+  const [styleActif, setStyleActif] = useState<string | null>(() => familleLien);
   //ms comment : Period shown
   const [vue, setVue] = useState<Vue>(() => parametreDuLien('quand', QUANDS) ?? 'aujourdhui');
   //ms comment : Text typed in the search
@@ -875,6 +885,34 @@ export function CalendrierPage() {
   useEffect(charger, [charger]);
 
   const slugVille = ville?.slug ?? null;
+  //ms comment : City name available synchronously on first render for city event pages
+  const nomVilleAffiche =
+    ville?.name ??
+    (slugVille || slugLien
+      ? (VILLES_CLUBS.find((v) => v.slug === (slugVille ?? slugLien))?.nom[langue] ?? null)
+      : null);
+  //ms comment : Dynamic heading for city and style-family event URLs
+  const titreCalendrier = useMemo(() => {
+    if (!nomVilleAffiche) return undefined;
+    if (familleLien && styleActif === familleLien) {
+      return t.soireesFamilleH1(LABEL_DE_STYLE[familleLien] ?? familleLien, nomVilleAffiche);
+    }
+    if (slugLien) return t.soireesVilleH1(nomVilleAffiche);
+    return undefined;
+  }, [nomVilleAffiche, familleLien, styleActif, slugLien]);
+
+  //ms comment : Updates document.title to match the open city or style-family events page
+  useEffect(() => {
+    if (!nomVilleAffiche) return;
+    if (familleLien && styleActif === familleLien) {
+      poserTitrePage(t.soireesFamilleTitreSeo(LABEL_DE_STYLE[familleLien] ?? familleLien, nomVilleAffiche));
+      return;
+    }
+    if (slugLien) {
+      poserTitrePage(t.soireesVilleTitreSeo(nomVilleAffiche));
+    }
+  }, [nomVilleAffiche, familleLien, styleActif, slugLien]);
+
   //ms comment : Reads the events put forward
   useEffect(() => {
     if (!slugVille) return;
@@ -1262,6 +1300,7 @@ export function CalendrierPage() {
         {avecHero && (
           <HeroAccueil
             ville={ville?.name ?? null}
+            titre={titreCalendrier}
             nCeSoir={nombreDe([cleDuJour(new Date())])}
             nWeekend={nombreDe(clesWeekend)}
             affiches={affichesHero}
@@ -1296,7 +1335,7 @@ export function CalendrierPage() {
         ) : (
           <header className="credits-head tete-affiche">
           <AfficheDePage de="calendrier" />
-            <h1>{t.leCalendrier}</h1>
+            <h1>{titreCalendrier ?? t.leCalendrier}</h1>
             <p className="credits-lede intro-page">{t.ledeCalendrier}</p>
           </header>
         )}

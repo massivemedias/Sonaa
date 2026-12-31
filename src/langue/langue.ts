@@ -3312,6 +3312,66 @@ interface Dictionnaire {
   readonly avisLangueLien: string;
   //ms comment : Label for the dismiss button of the language notice bar
   readonly avisLangueFermer: string;
+  //ms comment : Heading for styles list on a dedicated venue or festival page
+  readonly ficheLieuStylesTitre: string;
+  //ms comment : Heading for the next edition block on a festival page
+  readonly ficheLieuProchaineEditionTitre: string;
+  //ms comment : Link text pointing to the announcement source of a festival edition
+  readonly ficheLieuSourceAnnonce: string;
+  //ms comment : Heading for neighboring clubs in the same city
+  readonly ficheLieuAutresClubs: (ville: string) => string;
+  //ms comment : Heading for festivals hosted in the same city
+  readonly ficheLieuFestivalsVille: (ville: string) => string;
+  //ms comment : Heading for other festivals in the same country
+  readonly ficheLieuAutresFestivals: (pays: string) => string;
+  //ms comment : Heading for clubs in the festival host city
+  readonly ficheLieuClubsVille: (ville: string) => string;
+  //ms comment : Link back to all clubs in a city
+  readonly ficheLieuTousClubsVille: (ville: string) => string;
+  //ms comment : Link back to the festivals index
+  readonly ficheLieuTousFestivals: string;
+  //ms comment : Link back to the full interactive Atlas
+  readonly ficheLieuAtlasComplet: string;
+  //ms comment : Link to open a venue or festival dedicated page from the Atlas
+  readonly ficheLieuVoirFiche: string;
+  //ms comment : Breadcrumb label for the clubs index
+  readonly ficheLieuFilClubs: string;
+  //ms comment : Breadcrumb label for the festivals index
+  readonly ficheLieuFilFestivals: string;
+  //ms comment : Sentence describing the next dated festival edition
+  readonly ficheLieuProchaineEditionTexte: (nom: string, annee: string, debut: string, fin: string, ville: string) => string;
+  //ms comment : Phrase indicating the usual month of an annual festival
+  readonly ficheLieuChaqueAnnee: (mois: string) => string;
+  //ms comment : Heading for upcoming events at a named venue
+  readonly ficheLieuProchainesSoireesAu: (nom: string) => string;
+  //ms comment : Dynamic H1 for a city clubs page
+  readonly clubsVilleTitre: (ville: string) => string;
+  //ms comment : Dynamic document title for a city clubs page
+  readonly clubsVilleTitreSeo: (ville: string, n: number) => string;
+  //ms comment : Dynamic H1 for the festivals index view
+  readonly festivalsIndexTitre: string;
+  //ms comment : Dynamic H1 for a city events calendar page
+  readonly soireesVilleH1: (ville: string) => string;
+  //ms comment : Dynamic H1 for a city and style family events page
+  readonly soireesFamilleH1: (famille: string, ville: string) => string;
+  //ms comment : Dynamic document title for a city events page
+  readonly soireesVilleTitreSeo: (ville: string) => string;
+  //ms comment : Dynamic document title for a city and style family events page
+  readonly soireesFamilleTitreSeo: (famille: string, ville: string) => string;
+  //ms comment : Formatted festival capacity label
+  readonly lieuCapacitePersonnes: (n: number) => string;
+  //ms comment : Document title for a club or concert venue dedicated page
+  readonly ficheLieuTitreClub: (nom: string, nature: string, ville: string) => string;
+  //ms comment : Document title for a festival page without announced upcoming dates
+  readonly ficheLieuTitreFestival: (nom: string, ville: string) => string;
+  //ms comment : Document title for a festival page with announced upcoming dates
+  readonly ficheLieuTitreFestivalDate: (nom: string, annee: string, ville: string) => string;
+  //ms comment : Lowercase nature label for a club
+  readonly ficheLieuNatureClub: string;
+  //ms comment : Lowercase nature label for a concert venue
+  readonly ficheLieuNatureSalle: string;
+  //ms comment : Link text to the clubs atlas root
+  readonly ficheLieuTousLesClubs: string;
   //ms comment : Text: "Account & tools"
   readonly menuSectionEspace: string;
   //ms comment : Text: "Legal information"
@@ -4753,6 +4813,39 @@ const FR: Dictionnaire = {
   avisLangueTexte: 'This page is in French.',
   avisLangueLien: 'Read this page in English',
   avisLangueFermer: 'Close language notice',
+  ficheLieuStylesTitre: 'Les styles',
+  ficheLieuProchaineEditionTitre: 'Prochaine édition',
+  ficheLieuSourceAnnonce: 'Source de l’annonce',
+  ficheLieuAutresClubs: (ville) => `Les autres clubs à ${ville}`,
+  ficheLieuFestivalsVille: (ville) => `Les festivals à ${ville}`,
+  ficheLieuAutresFestivals: (pays) => (pays ? `Les autres festivals (${pays})` : 'Les autres festivals'),
+  ficheLieuClubsVille: (ville) => `Les clubs à ${ville}`,
+  ficheLieuTousClubsVille: (ville) => `Tous les clubs à ${ville}`,
+  ficheLieuTousFestivals: 'Tous les festivals',
+  ficheLieuAtlasComplet: 'Ouvrir l’atlas complet et la carte',
+  ficheLieuVoirFiche: 'Voir la fiche',
+  ficheLieuFilClubs: 'Clubs',
+  ficheLieuFilFestivals: 'Festivals',
+  ficheLieuProchaineEditionTexte: (nom, annee, debut, fin, ville) =>
+    debut === fin
+      ? `${nom} ${annee} a lieu le ${debut} à ${ville}.`
+      : `${nom} ${annee} a lieu du ${debut} au ${fin} à ${ville}.`,
+  ficheLieuChaqueAnnee: (mois) => `chaque année en ${mois.toLowerCase()}`,
+  ficheLieuProchainesSoireesAu: (nom) => `Les prochaines soirées au ${nom}`,
+  clubsVilleTitre: (ville) => `Les clubs de musique électronique à ${ville}`,
+  clubsVilleTitreSeo: (ville, n) => `Meilleurs clubs à ${ville} : ${n} clubs et bars électroniques · SONAA`,
+  festivalsIndexTitre: 'Festivals de musique électronique',
+  soireesVilleH1: (ville) => `Soirées électroniques à ${ville}`,
+  soireesFamilleH1: (famille, ville) => `Soirées ${famille.toLowerCase()} à ${ville}`,
+  soireesVilleTitreSeo: (ville) => `Soirées électroniques à ${ville} : le calendrier des prochains jours · SONAA`,
+  soireesFamilleTitreSeo: (famille, ville) => `Soirées ${famille.toLowerCase()} à ${ville} : dates à venir · SONAA`,
+  lieuCapacitePersonnes: (n) => `${n.toLocaleString('fr-CA')} personnes`,
+  ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} à ${ville} · SONAA`,
+  ficheLieuTitreFestival: (nom, ville) => `${nom} : festival électronique à ${ville} · SONAA`,
+  ficheLieuTitreFestivalDate: (nom, annee, ville) => `${nom} ${annee} (${ville}) : dates et infos · SONAA`,
+  ficheLieuNatureClub: 'club',
+  ficheLieuNatureSalle: 'salle de concert',
+  ficheLieuTousLesClubs: 'Tous les clubs',
   menuSectionEspace: 'Espace & outils',
   menuSectionLegal: 'Informations légales',
   encartMention: (annonceur) => `Annonce · ${annonceur}`,
@@ -6521,6 +6614,39 @@ const EN: Dictionnaire = {
   avisLangueTexte: 'Cette page est en anglais.',
   avisLangueLien: 'Lire cette page en français',
   avisLangueFermer: 'Fermer cet avis',
+  ficheLieuStylesTitre: 'Styles',
+  ficheLieuProchaineEditionTitre: 'Next edition',
+  ficheLieuSourceAnnonce: 'Announcement source',
+  ficheLieuAutresClubs: (ville) => `Other clubs in ${ville}`,
+  ficheLieuFestivalsVille: (ville) => `Festivals in ${ville}`,
+  ficheLieuAutresFestivals: (pays) => (pays ? `Other festivals in ${pays}` : 'Other festivals'),
+  ficheLieuClubsVille: (ville) => `Clubs in ${ville}`,
+  ficheLieuTousClubsVille: (ville) => `All clubs in ${ville}`,
+  ficheLieuTousFestivals: 'All festivals',
+  ficheLieuAtlasComplet: 'Open the full atlas and map',
+  ficheLieuVoirFiche: 'View venue page',
+  ficheLieuFilClubs: 'Clubs',
+  ficheLieuFilFestivals: 'Festivals',
+  ficheLieuProchaineEditionTexte: (nom, annee, debut, fin, ville) =>
+    debut === fin
+      ? `${nom} ${annee} takes place on ${debut} in ${ville}.`
+      : `${nom} ${annee} takes place from ${debut} to ${fin} in ${ville}.`,
+  ficheLieuChaqueAnnee: (mois) => `every year in ${mois}`,
+  ficheLieuProchainesSoireesAu: (nom) => `Upcoming nights at ${nom}`,
+  clubsVilleTitre: (ville) => `Electronic music clubs in ${ville}`,
+  clubsVilleTitreSeo: (ville, n) => `Best clubs in ${ville}: ${n} electronic clubs and music bars · SONAA`,
+  festivalsIndexTitre: 'Electronic music festivals',
+  soireesVilleH1: (ville) => `Electronic music events in ${ville}`,
+  soireesFamilleH1: (famille, ville) => `${famille} events in ${ville}`,
+  soireesVilleTitreSeo: (ville) => `Electronic music events in ${ville}: upcoming nights · SONAA`,
+  soireesFamilleTitreSeo: (famille, ville) => `${famille} events in ${ville}: upcoming nights · SONAA`,
+  lieuCapacitePersonnes: (n) => `${n.toLocaleString('en-CA')} capacity`,
+  ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} in ${ville} · SONAA`,
+  ficheLieuTitreFestival: (nom, ville) => `${nom}: electronic festival in ${ville} · SONAA`,
+  ficheLieuTitreFestivalDate: (nom, annee, ville) => `${nom} ${annee} (${ville}): dates and info · SONAA`,
+  ficheLieuNatureClub: 'club',
+  ficheLieuNatureSalle: 'concert venue',
+  ficheLieuTousLesClubs: 'All clubs',
   menuSectionEspace: 'Account & tools',
   menuSectionLegal: 'Legal information',
   encartMention: (annonceur) => `Ad · ${annonceur}`,

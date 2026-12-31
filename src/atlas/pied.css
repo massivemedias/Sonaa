@@ -60,6 +60,7 @@
    La page de Sonaa Studio (ADR-136) est faite pareil. */
 /*ms comment : Site footer: outer box, inside the venues; sets its spacing */
 .page-lieux > .pied,
+.page-fiche-lieu > .pied,
 .stu > .pied {
   margin-left: 0;
   margin-right: 0;

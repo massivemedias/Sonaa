@@ -42,6 +42,7 @@ import { PiedDePage } from './PiedDePage.tsx';
 import { ContributeActions } from './ContributeActions.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { artistesDuGenre, moissonFaiteLe } from '../lib/artistes.ts';
 import { ancreDuSet, setsDunGenre, type SetDJ } from '../lib/sets.ts';
 import { contributionsActives } from '../lib/config.ts';
@@ -368,6 +369,17 @@ export function ParcourirView() {
   const familleEn = useFamilleAnglaise(familleCourante?.id ?? '');
   const descriptionFamille = familleEn?.description ?? familleCourante?.description ?? null;
   const articleFamille = familleEn?.article ?? familleCourante?.article ?? [];
+
+  //ms comment : Updates document.title when browsing between root, family and style pages
+  useEffect(() => {
+    if (niveau.k === 'genre' && genreCourant) {
+      poserTitrePage(`${genreCourant.label} · SONAA`);
+    } else if (niveau.k === 'famille' && familleCourante) {
+      poserTitrePage(`${familleCourante.label} · SONAA`);
+    } else {
+      poserTitrePage(`${t.lesStyles} · SONAA`);
+    }
+  }, [niveau.k, genreCourant, familleCourante]);
 
   /* --- Rendu ------------------------------------------------------------- */
 
