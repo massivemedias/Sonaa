@@ -32,3 +32,7 @@ dans le dépôt du Studio.
   prises, pas retoucher les images.
 - Les noms des clips (Back Alley, Octave Sidewalk, Sixteen Lanes) sont ceux de la banque de l'app.
 - Pas de sous-titres : le film n'a pas de voix, chaque geste est écrit à l'image.
+- Une page neuve de `/studio/` est toujours demandée au serveur (`navigateFallbackDenylist` dans
+  `vite.config.ts`) : la coquille gardée par le navigateur d'un habitué ne la connaissait pas et
+  montrait l'accueil à la place. Qui a encore la version d'avant doit accepter la mise à jour une
+  fois, ou ouvrir le lien avec `?nocache=1`.
