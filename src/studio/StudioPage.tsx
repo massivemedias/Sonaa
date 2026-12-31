@@ -17,6 +17,7 @@
 
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
+import { BoutonContact } from '../atlas/Contact.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { ancreCourante } from '../lib/chemins.ts';
@@ -184,6 +185,9 @@ function PageDuStudio() {
         </div>
         <p className="stu-large stu-mention" lang="en">
           {MENTION_VST}
+        </p>
+        <p className="stu-large stu-ecrire">
+          <BoutonContact>{t.contact.invite}</BoutonContact>
         </p>
         <PiedDePage />
       </main>

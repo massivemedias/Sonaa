@@ -971,6 +971,53 @@ export default {
       return new Response(JSON.stringify({ envoye: true }), { headers: { 'content-type': 'application/json' } });
     }
 
+    //ms comment : Public contact form of the site: sends the message to the owner by email
+    if (req.method === 'POST' && chemin === 'api/contact') {
+      if (!origineAutorisee(req, env)) return refus(req, env, 403, 'origine refusee');
+      if (!env.EMAIL || !env.DEMANDES) return refus(req, env, 503, 'envoi de courriel non configure');
+      //ms comment : What the visitor sent
+      let recu: { message?: unknown; courriel?: unknown; page?: unknown; piege?: unknown };
+      try {
+        recu = JSON.parse((await req.text()).slice(0, 20000)) as typeof recu;
+      } catch {
+        return refus(req, env, 400, 'corps illisible');
+      }
+      //ms comment : Reads one field as trimmed text
+      const champ = (x: unknown): string => (typeof x === 'string' ? x.trim() : '');
+      const message = champ(recu?.message);
+      const courriel = champ(recu?.courriel);
+      const page = champ(recu?.page).replace(/[\r\n]+/g, ' ').slice(0, 200);
+      if (message.length < 3 || message.length > 4000) return refus(req, env, 400, 'message vide ou trop long');
+      if (courriel && (courriel.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(courriel))) return refus(req, env, 400, 'adresse invalide');
+      const json = { status: 200, headers: entetes(req, env, { 'content-type': 'application/json', 'cache-control': 'no-store' }) };
+      //ms comment : Only robots fill the hidden field: they get a success and nothing is sent
+      if (champ(recu?.piege)) return new Response('{"envoye":true}', json);
+      //ms comment : Limits: 5 messages an hour for one address, 100 a day in all
+      const ip = req.headers.get('cf-connecting-ip') ?? '';
+      const empreinte = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip)))].slice(0, 12).map((o) => o.toString(16).padStart(2, '0')).join('');
+      const maintenant = new Date().toISOString();
+      for (const [cle, plafond, duree] of [
+        [`contact:${empreinte}:${maintenant.slice(0, 13)}`, 5, 3700],
+        [`contact:jour:${maintenant.slice(0, 10)}`, 100, 90000],
+      ] as const) {
+        const vus = Number((await env.DEMANDES.get(cle)) ?? '0');
+        if (vus >= plafond) return refus(req, env, 429, 'trop de messages');
+        await env.DEMANDES.put(cle, String(vus + 1), { expirationTtl: duree });
+      }
+      try {
+        await env.EMAIL.send({
+          to: 'massivemedias@gmail.com',
+          from: { email: 'bonjour@sonaa.ca', name: 'SONAA' },
+          ...(courriel ? { replyTo: courriel } : {}),
+          subject: `SONAA : message du site${courriel ? ` de ${courriel}` : ''}`,
+          text: `${message}\n\n--\nDe : ${courriel || 'sans adresse'}\nPage : ${page || '?'}`,
+        });
+      } catch {
+        return refus(req, env, 502, 'courriel non parti');
+      }
+      return new Response('{"envoye":true}', json);
+    }
+
     /* ═══ LE CORPS D'UN ARTICLE, DEPUIS SON FLUX ═══
      *
      * GET api/article-flux?source=<id>&lien=<url>

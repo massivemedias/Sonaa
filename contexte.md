@@ -627,6 +627,7 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : formulaire « Contact » au pied de toutes les pages et au bas de `/studio/` ; la passerelle (`api/contact`) l'envoie par courriel à Mika, 5 par heure et par adresse.
 - 31 déc 2026, Claude Code : `/studio/` plantait vers Decks. Une affiche ne s'anime plus que près de l'écran (`data-pres`), et un disque grandit par son rayon : 18 couches graphiques à Decks au lieu de 244, même dessin.
 - 30 déc 2026, Claude Code : capture de festivals psytrance de Mika, Flor da Vida ajouté (capacité estimée),
   dates 2027 posées sur Indian Spirit, VooV, Burning Mountain, Dimension et Masters of Puppets (déplacé

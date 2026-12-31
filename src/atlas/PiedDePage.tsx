@@ -20,6 +20,7 @@
 import { t } from '../langue/langue.ts';
 import { PROPOSITIONS_OUVERTES } from '../lib/config.ts';
 import { usePresence } from '../lib/presence.ts';
+import { BoutonContact } from './Contact.tsx';
 import './pied.css';
 
 //ms comment : One link at the bottom of the page
@@ -115,6 +116,7 @@ export function PiedDePage() {
             legal garde son cran de gris. */}
         <nav className="pied-liens" aria-label={t.navigationDuSite}>
           {centre.map(lien)}
+          <BoutonContact className="pied-contact">{t.contact.lien}</BoutonContact>
           {legal.map((l) => (
             <a key={l.href} href={l.href} className="pied-lien-legal">
               {l.label}
