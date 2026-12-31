@@ -37,7 +37,7 @@
  * dans le Worker.
  */
 
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
@@ -1287,6 +1287,11 @@ export function CalendrierPage() {
     );
   };
 
+  //ms comment : True while the events of the page are on their way
+  const listeEnRoute = avecPassees ? chargementPassees : chargement;
+  //ms comment : True when the Sonaa Studio strip stands after the first day, and not at the foot of the page
+  const bandeDansLaListe = ville != null && zoneRa != null && !panne && !enCarte && !enRecherche && parJour.length > 1;
+
   return (
     <>
       <EnTeteSite />
@@ -1650,7 +1655,7 @@ export function CalendrierPage() {
                     {t.reessayer}
                   </button>
                 </p>
-              ) : (avecPassees ? chargementPassees : chargement) ? (
+              ) : listeEnRoute ? (
                 <p className="cal-attente">{t.lectureAgenda}</p>
               ) : parJour.length === 0 ? (
                 <p className="cal-note">
@@ -1727,13 +1732,18 @@ export function CalendrierPage() {
                   ) : enRecherche ? (
                     horaire(filtrees ?? [])
                   ) : (
-                    parJour.map(([date, liste]) => (
-                    <section key={date} className="cal-jour">
+                    parJour.map(([date, liste], rangDuJour) => (
+                    <Fragment key={date}>
+                    <section className="cal-jour">
                       <h3>{jour(date, fuseau)}</h3>
                       <ul className="cal-liste">
                         {enAvantDabord(liste, vedettes).map((s, rang) => carteDeSoiree(s, rang))}
                       </ul>
                     </section>
+                    {/* APRES LE PREMIER JOUR (ADR-160) : au bout de la page, presque
+                        personne ne la voyait. */}
+                    {rangDuJour === 0 && <BandeStudio sorte="calendrier" />}
+                    </Fragment>
                     ))
                   )}
                 </>
@@ -1742,7 +1752,7 @@ export function CalendrierPage() {
           )}
         </div>
         {slugVille && <Encart emplacement="calendrier" contexte={{ ville: slugVille }} />}
-        <BandeStudio sorte="calendrier" />
+        {!bandeDansLaListe && !listeEnRoute && <BandeStudio sorte="calendrier" />}
         {/* LE PIED DE PAGE EST DANS LA COLONNE, PAS DEHORS.
             Il vivait apres </main>, donc a la largeur de la fenetre : ses
             quatre colonnes commencaient au bord gauche de l'ecran pendant que

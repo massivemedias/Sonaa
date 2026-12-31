@@ -27,6 +27,19 @@ export async function inscrireAuStudio(adresse: string, langue: 'fr' | 'en'): Pr
   return error.code === '23514' ? 'adresse' : 'echec';
 }
 
+/* APRES L'OUVERTURE, le lien part tout de suite (ADR-160). Avant, la fonction
+   repond « ferme » et rien ne part : la lettre de sortie s'en charge. */
+//ms comment : What became of the email with the download links
+export type Lien = 'parti' | 'ferme' | 'rate';
+
+//ms comment : Asks for the download links by email, for an address already on the list
+export async function envoyerLeLien(adresse: string): Promise<Lien> {
+  if (!supabase) return 'rate';
+  const { data, error } = await supabase.functions.invoke<{ lien?: string }>('studio-lien', { body: { adresse } });
+  const l = error ? '' : data?.lien;
+  return l === 'parti' || l === 'ferme' ? l : 'rate';
+}
+
 //ms comment : What signing up for the beta can answer
 export type Inscription =
   | { readonly etat: 'fait'; readonly compte: 'cree' | 'deja' }

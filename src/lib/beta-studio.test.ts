@@ -10,7 +10,11 @@ const inscrire = vi.fn();
 const creer = vi.fn();
 //ms comment : Stand-in for the call that signs in
 const entrer = vi.fn();
-vi.mock('./supabase.ts', () => ({ supabase: { rpc: (...a: unknown[]) => inscrire(...a) as unknown } }));
+//ms comment : Stand-in for the call that asks for the download links
+const demanderLien = vi.fn();
+vi.mock('./supabase.ts', () => ({
+  supabase: { rpc: (...a: unknown[]) => inscrire(...a) as unknown, functions: { invoke: (...a: unknown[]) => demanderLien(...a) as unknown } },
+}));
 vi.mock('./auth.ts', () => ({
   creerCompte: (...a: unknown[]) => creer(...a) as unknown,
   connexionMotDePasse: (...a: unknown[]) => entrer(...a) as unknown,
@@ -76,5 +80,19 @@ describe('inscrireALaBeta', () => {
     inscrire.mockResolvedValue({ error: { code: '23514' } });
     expect(await inscrireALaBeta('a@b', 'motdepasse', 'fr')).toEqual({ etat: 'adresse' });
     expect(creer).not.toHaveBeenCalled();
+  });
+});
+
+//ms comment : Checks what is said of the email with the links (ADR-160)
+describe('envoyerLeLien', () => {
+  it('lit la reponse, et prend toute panne pour un envoi rate', async () => {
+    const { envoyerLeLien } = await import('./prevenir.ts');
+    demanderLien.mockResolvedValue({ data: { lien: 'parti' }, error: null });
+    expect(await envoyerLeLien('a@b.ca')).toBe('parti');
+    expect(demanderLien).toHaveBeenCalledWith('studio-lien', { body: { adresse: 'a@b.ca' } });
+    demanderLien.mockResolvedValue({ data: { lien: 'ferme' }, error: null });
+    expect(await envoyerLeLien('a@b.ca')).toBe('ferme');
+    demanderLien.mockResolvedValue({ data: null, error: new Error('502') });
+    expect(await envoyerLeLien('a@b.ca')).toBe('rate');
   });
 });
