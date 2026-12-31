@@ -34,6 +34,7 @@ export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
   /* Les chapitres de sa page : l'adresse y descend (StudioPage.tsx). */
   studio: [
     { href: '#/studio', label: t.studioPage.menuTout },
+    { href: '#/studio/rtfm', label: t.rtfm.dansStudio },
     { href: '#/studio/vues', label: t.studioPage.vues.titre },
     { href: '#/studio/synthes', label: t.studioPage.synthes.titre },
     { href: '#/studio/batteries', label: t.studioPage.batteries.titre },

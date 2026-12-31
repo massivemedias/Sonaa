@@ -3,9 +3,11 @@
  * de sonaa.ca ». Voir docs/adr/ADR-153-rtfm.md.
  *
  * Sa barre reste collee sous celle du site : le mot RTFM ramene a son accueil,
- * le fil dit ou l'on est, et la liste des plugins va partout. */
+ * ses sept familles sont son menu, toujours en vue (Mika, le meme jour : « je
+ * ne vois pas le menu, c'est cense etre un sous site »), et le fil dit ou l'on
+ * est. Sur un ecran etroit, une seule liste porte tous les plugins. */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
 import { EnTeteSite } from '../../atlas/EnTeteSite.tsx';
 import { AfficheDePage } from '../../design/AfficheDePage.tsx';
 import { langue, t } from '../../langue/langue.ts';
@@ -56,12 +58,53 @@ function Barre({ slug, chapitres }: { readonly slug?: SlugGuide; readonly chapit
       document.removeEventListener('keydown', auClavier);
     };
   }, [fermer]);
+  //ms comment : Clock that closes a family once the mouse has left
+  const minuterie = useRef(0);
+  //ms comment : Stops the clock at the end
+  useEffect(() => () => window.clearTimeout(minuterie.current), []);
+  //ms comment : Opens a family under the mouse, like the menu of the site
+  const auSurvol = (e: PointerEvent<HTMLDetailsElement>): void => {
+    if (e.pointerType !== 'mouse') return;
+    window.clearTimeout(minuterie.current);
+    fermer(e.currentTarget);
+    e.currentTarget.open = true;
+  };
+  //ms comment : Closes it a little after the mouse has left
+  const auDepart = (e: PointerEvent<HTMLDetailsElement>): void => {
+    if (e.pointerType === 'mouse') minuterie.current = window.setTimeout(() => fermer(), 180);
+  };
+  //ms comment : A click of the mouse keeps the family open; the keyboard and the finger open and close it
+  const auMot = (e: MouseEvent<HTMLElement>): void => {
+    if (e.detail > 0 && window.matchMedia('(hover: hover)').matches) e.preventDefault();
+  };
+  //ms comment : Links to the plugins of a family
+  const liens = (plugins: readonly PluginDuRtfm[]) =>
+    plugins.map((p) => (
+      <a key={p.slug} href={adresse(p.slug)} data-pret={aSonGuide(p.slug) ? '1' : undefined} aria-current={p.slug === slug ? 'page' : undefined}>
+        {p.nom}
+      </a>
+    ));
   return (
     <div className="rtfm-barre" ref={barre}>
       <div className="stu-large">
         <a className="rtfm-mot" href={ACCUEIL} aria-current={slug ? undefined : 'page'}>
           RTFM
         </a>
+        <nav className="rtfm-familles" aria-label={t.rtfm.menu}>
+          {FAMILLES_RTFM.map(([famille, plugins]) => (
+            <details
+              key={famille}
+              className="rtfm-liste"
+              name="rtfm"
+              data-ici={plugins.some((p) => p.slug === slug) ? '1' : undefined}
+              onPointerEnter={auSurvol}
+              onPointerLeave={auDepart}
+            >
+              <summary onClick={auMot}>{t.studioPage.familles[famille]}</summary>
+              <div onClick={() => fermer()}>{liens(plugins)}</div>
+            </details>
+          ))}
+        </nav>
         <FilAriane
           items={[
             { nom: 'SONAA', href: langue === 'en' ? '/en/' : '#/' },
@@ -84,17 +127,13 @@ function Barre({ slug, chapitres }: { readonly slug?: SlugGuide; readonly chapit
             </ol>
           </details>
         )}
-        <details className="rtfm-liste" name="rtfm">
+        <details className="rtfm-liste rtfm-liste-tous" name="rtfm">
           <summary>{t.rtfm.plugins}</summary>
           <div onClick={() => fermer()}>
             {FAMILLES_RTFM.map(([famille, plugins]) => (
               <div key={famille}>
                 <strong>{t.studioPage.familles[famille]}</strong>
-                {plugins.map((p) => (
-                  <a key={p.slug} href={adresse(p.slug)} data-pret={aSonGuide(p.slug) ? '1' : undefined} aria-current={p.slug === slug ? 'page' : undefined}>
-                    {p.nom}
-                  </a>
-                ))}
+                {liens(plugins)}
               </div>
             ))}
           </div>

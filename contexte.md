@@ -632,6 +632,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : le menu du RTFM se voit, ses sept familles en mots dans sa barre ; un lien RTFM sur `/studio/`
+  et dans son sous-menu ; ses adresses viennent toujours du serveur, jamais de la coquille gardée par le navigateur.
 - 31 déc 2026, Claude Code : le RTFM de Sonaa Studio, `/studio/rtfm/`, et le guide complet d'Arp en français et en
   anglais (ADR-153). RTFM dans les menus. Les autres guides restent à écrire.
 - 31 déc 2026, Claude Code : formulaire « Contact » au pied de toutes les pages et au bas de `/studio/` ; la passerelle (`api/contact`) l'envoie par courriel à Mika, 5 par heure et par adresse.

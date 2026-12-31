@@ -36,3 +36,10 @@ sonaa.ca/studio/rtfm/, et « commence par Arp et on verra pour le reste apres »
 - `guides.ts` n'importe rien : `chemins.ts` le lit avant que la langue soit connue. Un import qui mène à `langue.ts`
   ouvrait toutes les pages `/en/` en français ; `src/langue/langue-adresse.test.ts` le surveille.
 - Le petit Arp de la page est un jouet écrit pour elle, pas le moteur de l'app.
+
+## Suite, le même jour
+
+Mika, devant la page de Sonaa Studio : « je ne vois pas le menu, c'est censé être un sous-site ». Deux causes.
+
+- Son navigateur montrait la version d'avant la publication : la coquille gardée par le service worker ne connaissait pas `/studio/rtfm/` et ouvrait `/studio/`. Les adresses du RTFM sortent de cette règle (`navigateFallbackDenylist`, vite.config.ts) : elles viennent toujours du serveur, donc un guide neuf s'ouvre dès sa publication. Hors ligne, elles ne s'ouvrent pas.
+- Le menu du RTFM tenait sous un seul mot, « Plugins ». Ses sept familles sont maintenant dans sa barre, et se déroulent au survol comme le menu du site. Sous 1100 px, la liste unique reste.

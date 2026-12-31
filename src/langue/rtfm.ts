@@ -34,6 +34,10 @@ export interface TexteRtfm {
   readonly fiche: string;
   //ms comment : Text: "Plugins"
   readonly plugins: string;
+  //ms comment : Name of the menu of the manual, for the screen readers
+  readonly menu: string;
+  //ms comment : Text: "The manual, plugin by plugin", in the menu of Sonaa Studio
+  readonly dansStudio: string;
   //ms comment : Text: "Chapters"
   readonly chapitres: string;
   //ms comment : Text: "Back to all the guides"
@@ -114,6 +118,8 @@ export const RTFM_FR: TexteRtfm = {
   demande: (nom) => `Le guide ${de(nom)} arrive. En attendant, l’essentiel est ici.`,
   fiche: 'Voir sa page',
   plugins: 'Plugins',
+  menu: 'Menu du mode d’emploi',
+  dansStudio: 'Le mode d’emploi (RTFM)',
   chapitres: 'Chapitres',
   retour: 'Tous les guides',
   suivant: 'Suivant',
@@ -169,6 +175,8 @@ export const RTFM_EN: TexteRtfm = {
   demande: (nom) => `The ${nom} guide is on its way. Until then, here is the short version.`,
   fiche: 'See its page',
   plugins: 'Plugins',
+  menu: 'Menu of the manual',
+  dansStudio: 'The manual (RTFM)',
   chapitres: 'Chapters',
   retour: 'All the guides',
   suivant: 'Next',
