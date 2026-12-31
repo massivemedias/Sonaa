@@ -1,0 +1,32 @@
+/* The contact window. Built on the sheet of prevenir.css. */
+
+/*ms comment : Contact window: narrower than the sign-up sheet */
+.prv.ct {
+  width: min(520px, calc(100vw - 32px));
+}
+/*ms comment : Contact window: text fields */
+.prv .ct-champ {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--brun);
+  border-radius: 0;
+  background: #fbf3df;
+  color: var(--brun);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  resize: vertical;
+}
+.prv .ct-champ:focus-visible {
+  outline: 3px solid #1d6f66;
+  outline-offset: 0;
+}
+/*ms comment : Contact window: on a phone the close button stays dark, there is no poster */
+@media (max-width: 700px) {
+  .prv.ct .prv-fermer {
+    color: var(--brun);
+  }
+}

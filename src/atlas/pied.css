@@ -137,16 +137,27 @@
   justify-content: flex-end;
 }
 
-.pied-liens a {
+.pied-liens a,
+.pied-liens .pied-contact {
   color: var(--ink-secondary);
   text-decoration: none;
   white-space: nowrap;
 }
 .pied-liens a:hover,
-.pied-liens a:focus-visible {
+.pied-liens a:focus-visible,
+.pied-liens .pied-contact:hover,
+.pied-liens .pied-contact:focus-visible {
   color: var(--ink-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.pied-liens .pied-contact {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
 
 /* Le legal se distingue sans crier : un pixel plus petit. PAS D'OPACITE
@@ -178,7 +189,8 @@
   }
   /* DES CIBLES DE 44 PX AU DOIGT : chaque lien est une boite de 44 px de
      haut, le texte centre dedans, et la rangee garde son air. */
-  .pied-liens a {
+  .pied-liens a,
+  .pied-liens .pied-contact {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -199,5 +211,12 @@
   .pied-nom {
     order: 3;
     font-size: 0.76rem;
+  }
+}
+
+/*ms comment : Narrow desktop: tighter links, so the French row stays on one line */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .pied-liens {
+    column-gap: var(--espace-8);
   }
 }

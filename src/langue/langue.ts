@@ -3031,6 +3031,25 @@ interface Dictionnaire {
   readonly piedPropositions: string;
   //ms comment : Text: "GitHub"
   readonly piedCode: string;
+  //ms comment : Words of the contact form
+  readonly contact: {
+    readonly lien: string;
+    readonly invite: string;
+    readonly titre: string;
+    readonly texte: string;
+    readonly message: string;
+    readonly adresse: string;
+    readonly envoyer: string;
+    readonly envoi: string;
+    readonly fait: string;
+    readonly faitTexte: string;
+    readonly vide: string;
+    readonly mauvaiseAdresse: string;
+    readonly tropSouvent: string;
+    readonly echec: string;
+    readonly accord: string;
+    readonly fermer: string;
+  };
   /** « 2 en ligne » : le nombre seul, la ville vient a cote. */
   //ms comment : Text that changes with its values, such as "... online"
   readonly piedEnLigne: (n: number) => string;
@@ -4581,6 +4600,24 @@ const FR: Dictionnaire = {
   piedIndex: 'Index des 257 genres',
   piedPropositions: 'Propositions du public',
   piedCode: 'GitHub',
+  contact: {
+    lien: 'Contact',
+    invite: 'Un bogue, une idée, quelque chose à signaler? Écris-nous',
+    titre: 'Écris-nous',
+    texte: 'Un commentaire, un problème, une demande : tout est lu.',
+    message: 'Ton message',
+    adresse: 'Ton courriel (facultatif, pour avoir une réponse)',
+    envoyer: 'Envoyer',
+    envoi: 'Envoi...',
+    fait: 'Message envoyé',
+    faitTexte: 'Merci! Il est bien parti.',
+    vide: 'Écris au moins quelques mots.',
+    mauvaiseAdresse: 'Cette adresse courriel ne semble pas valide.',
+    tropSouvent: 'Trop de messages pour le moment. Réessaie plus tard.',
+    echec: 'Le message n’est pas parti. Réessaie dans un instant.',
+    accord: 'Ton message et ton adresse servent seulement à te répondre.',
+    fermer: 'Fermer',
+  },
   piedEnLigne: (n) => `${n} en ligne`,
   conditionsCourt: 'Conditions',
   confidentialiteCourt: 'Confidentialité',
@@ -6348,6 +6385,24 @@ const EN: Dictionnaire = {
   piedIndex: 'Index of all 257 genres',
   piedPropositions: 'Public proposals',
   piedCode: 'GitHub',
+  contact: {
+    lien: 'Contact',
+    invite: 'A bug, an idea, something to report? Write to us',
+    titre: 'Write to us',
+    texte: 'A comment, a problem, a request: everything gets read.',
+    message: 'Your message',
+    adresse: 'Your email (optional, to get an answer)',
+    envoyer: 'Send',
+    envoi: 'Sending...',
+    fait: 'Message sent',
+    faitTexte: 'Thank you! It is on its way.',
+    vide: 'Write at least a few words.',
+    mauvaiseAdresse: 'This email address does not look valid.',
+    tropSouvent: 'Too many messages for now. Try again later.',
+    echec: 'The message was not sent. Try again in a moment.',
+    accord: 'Your message and address are only used to answer you.',
+    fermer: 'Close',
+  },
   piedEnLigne: (n) => `${n} online`,
   conditionsCourt: 'Terms',
   confidentialiteCourt: 'Privacy',
