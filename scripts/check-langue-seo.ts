@@ -196,8 +196,21 @@ async function mesurerPage(
       'document.querySelector("main.prerendu") === null && document.querySelector("h1") !== null && document.querySelector("h1").textContent.trim().length > 0',
       { timeout: 25000 }
     );
-    // The calendar shows its strip only once its nights are loaded: wait for it, the count is still judged below
-    if (attendBande) await page.waitForSelector('.bande-studio', { state: 'attached', timeout: 20000 }).catch(() => null);
+    // The calendar moves its strip once its nights are loaded: wait until it has stood still for 1.5 s, the count is still judged below
+    if (attendBande) {
+      await page
+        .waitForFunction(
+          `(() => {
+            const pret = document.querySelectorAll('.bande-studio').length === 1 && document.querySelector('.cal-attente') === null;
+            if (!pret) { window.__bandeDepuis = undefined; return false; }
+            window.__bandeDepuis ??= performance.now();
+            return performance.now() - window.__bandeDepuis > 1500;
+          })()`,
+          undefined,
+          { timeout: 20000, polling: 100 }
+        )
+        .catch(() => null);
+    }
     await page.waitForTimeout(300);
     return (await page.evaluate(`(() => {
       const m = (sel, attr = 'content') => document.head.querySelector(sel)?.getAttribute(attr) ?? '';

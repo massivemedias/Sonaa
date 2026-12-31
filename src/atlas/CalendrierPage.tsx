@@ -1294,15 +1294,17 @@ export function CalendrierPage() {
 
   //ms comment : True while the events of the page are on their way
   const listeEnRoute = avecPassees ? chargementPassees : chargement;
+  //ms comment : True while the cities or the events are on their way, so that the strip does not show, leave, then come back
+  const bandeEnAttente = !villesChargees || listeEnRoute || (zoneRa != null && soirees === null && !panne);
   //ms comment : True once the events have taken so long that the page stops holding the Sonaa Studio strip back
   const [attenteLongue, setAttenteLongue] = useState(false);
   //ms comment : Measures how long the events take
   useEffect(() => {
     setAttenteLongue(false);
-    if (!listeEnRoute) return;
+    if (!bandeEnAttente) return;
     const minuterie = setTimeout(() => setAttenteLongue(true), ATTENTE_DE_LA_BANDE);
     return () => clearTimeout(minuterie);
-  }, [listeEnRoute]);
+  }, [bandeEnAttente]);
   //ms comment : True when the Sonaa Studio strip stands inside the list, and not at the foot of the page
   const bandeDansLaListe = ville != null && zoneRa != null && !panne && !listeEnRoute && !enCarte && !enRecherche && parJour.length > 0;
 
@@ -1776,7 +1778,7 @@ export function CalendrierPage() {
           )}
         </div>
         {slugVille && <Encart emplacement="calendrier" contexte={{ ville: slugVille }} />}
-        {!bandeDansLaListe && (!listeEnRoute || attenteLongue) && <BandeStudio sorte="calendrier" />}
+        {!bandeDansLaListe && (!bandeEnAttente || attenteLongue) && <BandeStudio sorte="calendrier" />}
         {/* LE PIED DE PAGE EST DANS LA COLONNE, PAS DEHORS.
             Il vivait apres </main>, donc a la largeur de la fenetre : ses
             quatre colonnes commencaient au bord gauche de l'ecran pendant que
