@@ -5,16 +5,6 @@ import { fileURLToPath } from 'node:url';
 
 //ms comment : Path to the built static site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
-//ms comment : Path to the full labels catalog
-const LABELS_JSON = fileURLToPath(new URL('../src/data/labels.json', import.meta.url));
-//ms comment : Path to the atlas corpus
-const CORPUS_JSON = fileURLToPath(new URL('../src/data/corpus.json', import.meta.url));
-
-//ms comment : Detects template-generated French label sentences that add no unique editorial content
-const estGabaritLabel = (s: string | null | undefined): boolean =>
-  /^Label de musique électronique basé(?:e|s)?\s/.test((s ?? '').trim()) ||
-  /^Label de musique électronique indépendant,\sactif dans les courants\b/.test((s ?? '').trim());
-
 //ms comment : Audits indexable pre-rendered HTML body lengths for one section folder
 function auditerSection(dossier: string, nom: string): void {
   if (!existsSync(dossier)) {
@@ -121,53 +111,8 @@ for (const [dossier, nom] of [
   auditerSection(join(DIST, dossier), nom);
 }
 
-console.log('\n=== 2. Analyse des labels minces (proposition avant noindex) ===');
-const labels = (
-  JSON.parse(readFileSync(LABELS_JSON, 'utf8')) as {
-    slug: string;
-    nom: string;
-    horsElectronique?: boolean;
-    resume?: { fr?: string | null; en?: string | null };
-    profil?: string | null;
-    sorties?: unknown[];
-  }[]
-).filter((l) => !l.horsElectronique);
-const corpus = JSON.parse(readFileSync(CORPUS_JSON, 'utf8')) as {
-  families?: { genres?: { tracks?: { release?: { label?: string | null } | null }[] }[] }[];
-};
-const pistesParLabel = new Map<string, number>();
-for (const f of corpus.families ?? []) {
-  for (const g of f.genres ?? []) {
-    for (const tr of g.tracks ?? []) {
-      const lbl = (tr.release?.label ?? '').toLowerCase().trim();
-      if (lbl) pistesParLabel.set(lbl, (pistesParLabel.get(lbl) ?? 0) + 1);
-    }
-  }
-}
-
-const dejaNoindex = labels.filter((l) => !(l.resume?.fr || l.resume?.en || l.profil) && (l.sorties?.length ?? 0) === 0);
-const indexablesAvant = labels.length - dejaNoindex.length;
-const candidatsNoindex = labels.filter((l) => {
-  if (!(l.resume?.fr || l.resume?.en || l.profil) && (l.sorties?.length ?? 0) === 0) return false;
-  const fr = estGabaritLabel(l.resume?.fr) ? '' : (l.resume?.fr ?? '').trim();
-  const en = estGabaritLabel(l.resume?.en) ? '' : (l.resume?.en ?? '').trim();
-  const prof = estGabaritLabel(l.profil) ? '' : (l.profil ?? '').trim();
-  const vraiTexte = Math.max(fr.length, en.length, prof.length);
-  const sorties = l.sorties?.length ?? 0;
-  const pistes = pistesParLabel.get(l.nom.toLowerCase().trim()) ?? 0;
-  return vraiTexte < 120 && sorties === 0 && pistes === 0;
-});
-const urlsEnImpactees = candidatsNoindex.filter((l) => Boolean(l.resume?.en)).length;
-console.log(`  Labels actifs                      : ${labels.length}`);
-console.log(`  Deja en noindex                    : ${dejaNoindex.length}`);
-console.log(`  Indexables actuellement (FR)       : ${indexablesAvant}`);
-console.log(`  Candidats noindex (gabarit/vide)   : ${candidatsNoindex.length} FR (+${urlsEnImpactees} EN = ${candidatsNoindex.length + urlsEnImpactees} URLs)`);
-console.log(`  Indexables apres lot (FR)          : ${indexablesAvant - candidatsNoindex.length}`);
-console.log('  10 exemples concrets :');
-for (const l of candidatsNoindex.slice(0, 10)) {
-  const apercu = (l.resume?.fr ?? l.profil ?? '').replace(/\s+/g, ' ').trim().slice(0, 95);
-  console.log(`    - /labels/${l.slug}/ (${l.nom}) : ${JSON.stringify(apercu)}`);
-}
+console.log('\n=== 2. Labels minces : regle dans scripts/lib/labels-minces.ts, comptes ci-dessus (noindex) ===');
+auditerSection(join(DIST, 'en/labels'), 'labels en');
 
 console.log('\n=== 3. Liens internes casses et liens /emplois/ dans dist/ ===');
 const { casses, emplois } = auditerLiensInternes();
