@@ -14,6 +14,7 @@ import { langue, t } from '../langue/langue.ts';
 import { MENTION_VST } from '../lib/studio.ts';
 import { GesteStudio } from './GesteStudio.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, type FamilleStudio, type SlugPlugin } from './plugins.ts';
+import { aSonGuide } from './rtfm/guides.ts';
 import { Ruban } from './Ruban.tsx';
 import {
   familleDuPlugin,
@@ -49,7 +50,7 @@ const FOND_FAMILLE: Record<FamilleStudio, 'nuit' | 'sapin' | 'creme'> = {
 };
 
 //ms comment : The path back to the main page
-function FilAriane({ items }: { readonly items: readonly { readonly nom: string; readonly href?: string }[] }) {
+export function FilAriane({ items }: { readonly items: readonly { readonly nom: string; readonly href?: string }[] }) {
   return (
     <nav className="stu-fil" aria-label={t.studioSeo.filArianeLabel}>
       {items.map((item, i) => (
@@ -63,7 +64,7 @@ function FilAriane({ items }: { readonly items: readonly { readonly nom: string;
 }
 
 //ms comment : The bottom of these pages
-function FinStudio() {
+export function FinStudio() {
   return (
     <>
       <div className="stu-fin">
@@ -397,6 +398,14 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
               <strong>{nom}</strong> {desc}
             </figcaption>
           </figure>
+
+          {aSonGuide(slug) && (
+            <p className="stu-seo-action">
+              <a className="stu-geste" href={`#/studio/rtfm/${slug}`}>
+                {t.rtfm.lireLeGuide(nom)}
+              </a>
+            </p>
+          )}
 
           <h2 className="stu-seo-sous-titre">{seo.ficheTitre}</h2>
           <dl className="stu-boite">

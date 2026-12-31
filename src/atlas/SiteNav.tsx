@@ -27,6 +27,7 @@ type SiteCourant =
   | 'labels'
   | 'clubs'
   | 'studio'
+  | 'rtfm'
   | 'tracks'
   | 'boutique'
   | 'panier'
@@ -66,6 +67,8 @@ type SiteCourant =
 const VUES: readonly { href: string; id: SiteCourant; label: string }[] = [
   /* SONAA STUDIO EN PREMIER, le 26 decembre 2026 (Mika, ADR-139). */
   { href: '#/studio', id: 'studio', label: NOM_STUDIO },
+  /* RTFM, le mode d'emploi du Studio, « disponible partout » (Mika, ADR-153). */
+  { href: '#/studio/rtfm', id: 'rtfm', label: 'RTFM' },
   { href: '#/calendrier', id: 'calendrier', label: t.leCalendrier },
   { href: '#/news', id: 'news', label: t.leNews },
   { href: '#/parcourir', id: 'parcourir', label: t.lesStyles },
@@ -125,6 +128,7 @@ export function courantDuSite(hash: string): SiteCourant {
      ci-dessous, et le menu soulignait « Styles » pendant qu'on gerait les
      membres (vu le 23 novembre 2026). */
   if (hash.startsWith('#/admin')) return 'autre';
+  if (hash.startsWith('#/studio/rtfm')) return 'rtfm';
   if (hash.startsWith('#/studio')) return 'studio';
   /* La racine est l'accueil, comme dans main.tsx : les deux doivent dire
      la meme chose, sinon le menu allume « Styles » sur la page d'accueil.

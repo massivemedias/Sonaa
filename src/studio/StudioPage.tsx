@@ -51,10 +51,15 @@ const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: 
 //ms comment : The page that links the app, loaded when needed
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
 
+/* LE MODE D'EMPLOI, READ THE FUCKIN' MANUAL : #/studio/rtfm (ADR-153). */
+//ms comment : The manual, loaded when needed
+const RtfmPage = lazy(() => import('./rtfm/RtfmPage.tsx'));
+
 //ms comment : Every page under the studio
 type SousRouteStudio =
   | { readonly genre: 'principal' }
   | { readonly genre: 'connexion' }
+  | { readonly genre: 'rtfm'; readonly slug?: string | undefined; readonly chapitre?: string | undefined }
   | { readonly genre: 'guide'; readonly id: GuideStudioId }
   | { readonly genre: 'famille'; readonly famille: FamilleStudio }
   | { readonly genre: 'plugin'; readonly slug: SlugPlugin };
@@ -63,6 +68,8 @@ type SousRouteStudio =
 const lireSousRoute = (): SousRouteStudio => {
   const hash = ancreCourante();
   if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
+  const rtfm = /^#\/studio\/rtfm(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?(?:\/|$|\?)/.exec(hash);
+  if (rtfm) return { genre: 'rtfm', slug: rtfm[1], chapitre: rtfm[2] };
   const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
   if (guide && guideParId(guide)) return { genre: 'guide', id: guide as GuideStudioId };
   const famille = /^#\/studio\/famille\/([a-z-]+)(?:\/|$|\?)/.exec(hash)?.[1];
@@ -115,6 +122,13 @@ export function StudioPage() {
     return (
       <Suspense fallback={null}>
         <StudioConnexion />
+      </Suspense>
+    );
+  }
+  if (vue.genre === 'rtfm') {
+    return (
+      <Suspense fallback={null}>
+        <RtfmPage slug={vue.slug} chapitre={vue.chapitre} />
       </Suspense>
     );
   }

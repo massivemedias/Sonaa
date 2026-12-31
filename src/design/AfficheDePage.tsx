@@ -100,6 +100,14 @@ const FIGURES = {
       <Disques x={630} y={128} r={112} ecart={26} n={4} de={1} />
     </>
   ),
+  /* LE RTFM : un livre ouvert. Les pages montent de la reliure et se couchent,
+     les virages d'un cote ont le meme centre (ADR-153). */
+  livre: SEPT.flatMap((k) => {
+    const r = 215 - k * 30;
+    return [1, -1].map((s) => <Bande key={`${k}${s}`} k={k} e={30} d={`M${590 + s * (15 + k * 30)} 460V300a${r} ${r} 0 0 ${s > 0 ? 1 : 0} ${s * r} ${-r}h${s * (90 + (s > 0 ? 40 : 0))}`} />);
+  }),
+  /* ARP : la ligne qui monte marche par marche, son affiche en plus grand. */
+  escalier: SEPT.map((k) => <Bande key={k} k={k} e={30} d={`M${215 + k * 30} 480V${318 + k * 30}h150v-104h150v-104h150v-104h400`} />),
 } satisfies Record<string, ReactNode>;
 
 //ms comment : Names of the drawings

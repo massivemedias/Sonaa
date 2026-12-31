@@ -25,6 +25,7 @@
 import { langueDuChemin } from '../lib/chemins.ts';
 import { DEMOS_EN, DEMOS_FR, type TexteDemos } from './demos.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-page.ts';
+import { RTFM_EN, RTFM_FR, type TexteRtfm } from './rtfm.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type StudioSeoDict } from './studio-seo.ts';
 
 //ms comment : Languages of the site
@@ -852,6 +853,9 @@ interface Dictionnaire {
   /** Les guides, familles et FAQ SEO de Sonaa Studio (studio-seo.ts). */
   //ms comment : Texts of the guides about Sonaa Studio
   readonly studioSeo: StudioSeoDict;
+  /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-153). */
+  //ms comment : Words of the manual of Sonaa Studio
+  readonly rtfm: TexteRtfm;
   //ms comment : Text: "Browse"
   readonly parcourir: string;
   //ms comment : Text: "Back"
@@ -3406,6 +3410,7 @@ const FR: Dictionnaire = {
   demos: DEMOS_FR,
   studioPage: STUDIO_PAGE_FR,
   studioSeo: STUDIO_SEO_FR,
+  rtfm: RTFM_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
   chercherUnGenre: 'Chercher un genre',
@@ -5170,6 +5175,7 @@ const EN: Dictionnaire = {
   demos: DEMOS_EN,
   studioPage: STUDIO_PAGE_EN,
   studioSeo: STUDIO_SEO_EN,
+  rtfm: RTFM_EN,
   parcourir: 'Browse',
   revenir: 'Back',
   chercherUnGenre: 'Search a genre',

@@ -37,6 +37,11 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (29 déc 2026)
 
+- **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-153) : `/studio/rtfm/`, Read The
+  Fuckin' Manual !, un site dans le site, en français et en anglais, avec son menu et son fil d'Ariane. Le guide d'Arp
+  est complet (109 sons, 9 images, 3 films, un petit Arp jouable, tutoriels, histoire, versions, note de Mika). Les
+  autres plugins y ont leur place, leurs guides restent à écrire. La note personnelle est un brouillon, avis de Mika
+  attendu. Code : `src/studio/rtfm/`, médias : `public/studio/rtfm/`.
 - **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
   l'admin. Un clic ouvre les téléchargements sur le site et envoie le courriel de sortie aux membres et à la liste
   d'attente. En ligne, fermé. Il attend deux choses : un paquet 1.2.1372 ou plus récent (« publie » de Mika) et la clé
@@ -627,6 +632,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : le RTFM de Sonaa Studio, `/studio/rtfm/`, et le guide complet d'Arp en français et en
+  anglais (ADR-153). RTFM dans les menus. Les autres guides restent à écrire.
 - 31 déc 2026, Claude Code : `/studio/` plantait vers Decks. Une affiche ne s'anime plus que près de l'écran (`data-pres`), et un disque grandit par son rayon : 18 couches graphiques à Decks au lieu de 244, même dessin.
 - 30 déc 2026, Claude Code : capture de festivals psytrance de Mika, Flor da Vida ajouté (capacité estimée),
   dates 2027 posées sur Indian Spirit, VooV, Burning Mountain, Dimension et Masters of Puppets (déplacé
