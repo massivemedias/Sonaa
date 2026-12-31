@@ -821,3 +821,5 @@ est la publication.
 - 23 nov 2026 : création de ce fichier (`0f89230`). Publié.
 - 23 nov 2026 : carte mondiale des maisons mères, un point par label (`8a74cda`).
   Remplacée par la carte par ville.
+- 31 déc 2026, Claude Code : la page française « Ton premier morceau » s’appelle « Ta première track » (demande de
+  Mika). L’adresse `/studio/premier-morceau/` ne change pas.
