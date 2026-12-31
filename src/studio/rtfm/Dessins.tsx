@@ -122,6 +122,14 @@ const grille = (familles: readonly number[]): ReactNode => {
 const points = (): ReactNode => grille([14, 15, 9, 8, 8, 16]);
 //ms comment : The seventy-seven presets of Backline
 const pointsBackline = (): ReactNode => grille([10, 10, 6, 10, 8, 8, 17, 8]);
+//ms comment : The presets of Bass: ten in a column, one colour after another for its styles
+const pointsBass = (): ReactNode => {
+  const toutes = [14, 14, 13, 12, 16, 12, 12, 12, 18, 20, 51, 12, 17, 17, 14, 14, 13, 14, 12, 19, 17].flatMap((n, f) => Array.from({ length: n }, () => f));
+  return toutes.map((f, i) => {
+    const colonne = Math.floor(i / 10);
+    return <circle key={i} className="mo-rond" cx={n1(30 + colonne * 24)} cy={n1(72 + (i % 10) * 24)} r={9} style={{ fill: couleur(f), '--rang': colonne / 2 } as CSSProperties} />;
+  });
+};
 
 //ms comment : Three guitar picks, their colours one inside the other
 const mediators = (): ReactNode =>
@@ -223,7 +231,7 @@ const question = (): ReactNode => (
 const route = (): ReactNode => <Ruban e={12} points={[[-40, 60], ...arc(700, 120, 60, -90, 90), ...arc(200, 240, 60, 270, 90), [960, 300]]} />;
 
 //ms comment : Every drawing by name
-const DESSINS = { depart, suite, ondes, filtre, volume, boucle, echos, points, pointsBackline, mediators, cordes, bobines, pedale, ecrase, cornet, enceintes, anneaux, potard, question, route } satisfies Record<string, () => ReactNode>;
+const DESSINS = { depart, suite, ondes, filtre, volume, boucle, echos, points, pointsBackline, pointsBass, mediators, cordes, bobines, pedale, ecrase, cornet, enceintes, anneaux, potard, question, route } satisfies Record<string, () => ReactNode>;
 //ms comment : Name of a drawing
 export type NomDeDessin = keyof typeof DESSINS;
 

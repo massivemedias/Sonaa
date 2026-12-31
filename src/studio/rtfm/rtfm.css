@@ -430,6 +430,49 @@
   font-weight: 500;
 }
 
+/*ms comment : Guide: the faces of a plugin, a grid of pictures, one button under each */
+.rtfm-faces {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.6rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rtfm-faces img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rtfm-faces button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 0.55rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rtfm-faces button :is(span, em) {
+  grid-column: 2;
+  color: var(--doux);
+  font-size: 0.92rem;
+}
+.rtfm-faces button em {
+  font-style: italic;
+}
+.rtfm-faces button:is(:hover, [aria-pressed='true']) strong {
+  color: var(--vif);
+}
+
 /* ═══ REGLAGES, COUSINS, QUESTIONS, VERSIONS, UN MOT ═══ */
 /*ms comment : Guide: groups of settings, closed until asked */
 .rtfm-reglages {

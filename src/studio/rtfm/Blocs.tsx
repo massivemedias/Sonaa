@@ -115,6 +115,31 @@ function Sons({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'so
   );
 }
 
+//ms comment : Every face of a plugin, each with a button for its own sound
+function Faces({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'faces'> }) {
+  const s = useSon();
+  return (
+    <ul className="rtfm-faces">
+      {bloc.items.map((f) => {
+        const id = `face/${f.son}`;
+        const joue = s.id === id;
+        return (
+          <li key={f.src}>
+            <img src={`${dossierDuGuide(slug)}images/${f.src}-${langue}.webp`} alt={f.nom} width={2480} height={672} loading="lazy" decoding="async" />
+            <button type="button" aria-pressed={joue} onClick={() => basculerTon(id, `${dossierDuGuide(slug)}sons/${f.son}.mp3`, 'faces')}>
+              <Signe joue={joue} />
+              <strong>{f.nom}</strong>
+              <span>{s.panne === id ? t.rtfm.panne : f.mot}</span>
+              <em>{f.ecoute}</em>
+              {joue && !s.charge && <Onde />}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 //ms comment : Every preset, by family
 function Presets({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'presets'> }) {
   const s = useSon();
@@ -356,6 +381,8 @@ export function UnBloc({ slug, bloc, reglages, vers }: { readonly slug: string; 
     case 'image':
     case 'film':
       return null;
+    case 'faces':
+      return <Faces slug={slug} bloc={bloc} />;
     case 'sons':
       return <Sons slug={slug} bloc={bloc} />;
     case 'visite':

@@ -30,12 +30,27 @@ export interface Zone {
   readonly repere: readonly [number, number];
 }
 
+//ms comment : One face of a plugin that has several: its picture and the sound it arrives on
+export interface Facette {
+  //ms comment : Name of the picture, without language nor ending
+  readonly src: string;
+  //ms comment : Name under the picture
+  readonly nom: string;
+  //ms comment : What sets it apart, in a few words
+  readonly mot: string;
+  //ms comment : Name of the sound file, without its ending
+  readonly son: string;
+  //ms comment : Name of the preset heard
+  readonly ecoute: string;
+}
+
 //ms comment : One block of a chapter
 export type Bloc =
   | { readonly type: 'texte'; readonly p: readonly string[] }
   | { readonly type: 'pas'; readonly items: readonly (readonly [string, string])[] }
   | { readonly type: 'image'; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number] }
   | { readonly type: 'film'; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number] }
+  | { readonly type: 'faces'; readonly items: readonly Facette[] }
   | { readonly type: 'sons'; readonly titre: string; readonly sons: readonly SonDuGuide[] }
   | { readonly type: 'gestes'; readonly items: readonly (readonly [string, string])[] }
   | { readonly type: 'astuce'; readonly texte: string }

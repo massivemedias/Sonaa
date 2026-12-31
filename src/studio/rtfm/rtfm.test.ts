@@ -17,6 +17,7 @@ const sonsDe = (b: Bloc): string[] => {
   if (b.type === 'sons') return b.sons.map((s) => s.id);
   if (b.type === 'tuto') return b.pas.map((p) => p.son);
   if (b.type === 'presets') return b.familles.flatMap((f) => f.sons.map(cleDuPreset));
+  if (b.type === 'faces') return b.items.map((f) => f.son);
   return [];
 };
 //ms comment : Every sound of a guide
@@ -24,7 +25,7 @@ const sons = (g: Guide): string[] => [g.vedette.id, ...g.chapitres.flatMap((c) =
 //ms comment : Pictures and films of a guide, without the language
 const vues = (g: Guide): string[] =>
   g.chapitres.flatMap((c) =>
-    c.blocs.flatMap((b) => (b.type === 'image' || b.type === 'visite' ? [`images/${b.src}`] : b.type === 'film' ? [`films/${b.src}`] : []))
+    c.blocs.flatMap((b) => (b.type === 'image' || b.type === 'visite' ? [`images/${b.src}`] : b.type === 'film' ? [`films/${b.src}`] : b.type === 'faces' ? b.items.map((f) => `images/${f.src}`) : []))
   );
 
 it('montre la face de chaque plugin qui attend son guide, dans les deux langues, et aucune de trop', () => {

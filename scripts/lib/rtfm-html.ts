@@ -21,6 +21,8 @@ function blocEnHtml(b: Bloc, dossier: string, langue: 'fr' | 'en', reglages: Rea
       return `<img src="${dossier}images/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy">`;
     case 'film':
       return `<img src="${dossier}films/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy">`;
+    case 'faces':
+      return b.items.map((f) => `<img src="${dossier}images/${f.src}-${langue}.webp" alt="${h(f.nom)}" width="2480" height="672" loading="lazy"><h3>${h(f.nom)}</h3><p>${h(f.mot)} ${h(f.ecoute)}</p>`).join('');
     case 'sons':
       return `<h3>${h(b.titre)}</h3>${paires(b.sons.map((s) => [s.nom, s.mot ?? '']))}`;
     case 'gestes':

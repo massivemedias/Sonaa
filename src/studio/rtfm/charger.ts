@@ -29,6 +29,13 @@ const GUIDES: Readonly<Record<SlugGuide, (langue: Langue) => Promise<GuideCharge
     ]);
     return { guide, reglages };
   },
+  bass: async (langue) => {
+    const [guide, reglages] = await Promise.all([
+      langue === 'fr' ? import('./bass.fr.ts').then((m) => m.BASS_FR) : import('./bass.en.ts').then((m) => m.BASS_EN),
+      import('./donnees/bass.json').then((m) => m.default as unknown as GuideCharge['reglages']),
+    ]);
+    return { guide, reglages };
+  },
 };
 
 //ms comment : Loads a guide
