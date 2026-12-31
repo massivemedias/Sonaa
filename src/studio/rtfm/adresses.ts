@@ -1,4 +1,4 @@
-/* OU SONT LES FICHIERS D'UN GUIDE (ADR-153) : public/studio/rtfm/<plugin>/. */
+/* OU SONT LES FICHIERS D'UN GUIDE (ADR-154) : public/studio/rtfm/<plugin>/. */
 
 //ms comment : Folder of the sounds, pictures and films of a guide
 export const dossierDuGuide = (slug: string): string => `${import.meta.env?.BASE_URL ?? '/'}studio/rtfm/${slug}/`;

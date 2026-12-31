@@ -101,7 +101,7 @@ const FIGURES = {
     </>
   ),
   /* LE RTFM : un livre ouvert. Les pages montent de la reliure et se couchent,
-     les virages d'un cote ont le meme centre (ADR-153). */
+     les virages d'un cote ont le meme centre (ADR-154). */
   livre: SEPT.flatMap((k) => {
     const r = 215 - k * 30;
     return [1, -1].map((s) => <Bande key={`${k}${s}`} k={k} e={30} d={`M${590 + s * (15 + k * 30)} 460V300a${r} ${r} 0 0 ${s > 0 ? 1 : 0} ${s * r} ${-r}h${s * (90 + (s > 0 ? 40 : 0))}`} />);

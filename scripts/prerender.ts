@@ -1595,7 +1595,7 @@ for (const langue of ['fr', 'en'] as const) {
       if (neuf === slugP) ecrire({ ...fiche, chemin: `${prefixeStudio}/plugin/${ancien}/`, alterne: undefined, canonique: ch });
   }
 
-  /* LE RTFM (ADR-153) : son accueil, puis chaque guide deja ecrit. */
+  /* LE RTFM (ADR-154) : son accueil, puis chaque guide deja ecrit. */
   const autreStudio = langue === 'fr' ? cheminEn('/studio') : '/studio';
   const filRtfm = [...fil, { nom: 'RTFM', href: `${prefixeStudio}/rtfm/` }];
   const fiches = new Map(CATALOGUE_RTFM.map((p) => [p.nom, p[langue]]));

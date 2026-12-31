@@ -1,4 +1,4 @@
-/* LES GUIDES, charges a la demande (ADR-153) : le texte d'un plugin ne pese rien
+/* LES GUIDES, charges a la demande (ADR-154) : le texte d'un plugin ne pese rien
  * sur les autres pages. Un guide de plus a sa ligne ici. */
 
 import type { Langue } from '../../langue/langue.ts';

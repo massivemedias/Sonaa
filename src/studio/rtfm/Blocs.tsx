@@ -1,4 +1,4 @@
-/* LES BLOCS D'UN GUIDE DU RTFM (ADR-153). Un bloc dit une seule chose, et tout
+/* LES BLOCS D'UN GUIDE DU RTFM (ADR-154). Un bloc dit une seule chose, et tout
  * ce qui peut s'ecouter s'ecoute la ou on en parle.
  *
  * LES SONS SONT DES BANDES DU RUBAN, collees l'une a l'autre ; celle qui joue

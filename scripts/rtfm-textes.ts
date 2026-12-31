@@ -1,4 +1,4 @@
-/* LES TEXTES DU RTFM QUI VIENNENT DU LOGICIEL (ADR-153).
+/* LES TEXTES DU RTFM QUI VIENNENT DU LOGICIEL (ADR-154).
  *
  * Le guide d'un plugin explique ses reglages avec les mots des bulles d'aide de
  * l'app, et l'accueil du RTFM presente chaque plugin avec ceux de sa fiche.

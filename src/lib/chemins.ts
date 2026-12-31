@@ -176,7 +176,7 @@ export function hashDuChemin(chemin: string): string | null {
   const studioPlugin = c.match(/^\/studio\/plugin\/([a-z-]+)\/$/);
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
   if (pluginLu) return `#/studio/plugin/${pluginLu}`;
-  /* LE RTFM (ADR-153) : son accueil, et une page par guide deja ecrit. */
+  /* LE RTFM (ADR-154) : son accueil, et une page par guide deja ecrit. */
   if (c === '/studio/rtfm/') return '#/studio/rtfm';
   const rtfm = c.match(/^\/studio\/rtfm\/([a-z0-9-]+)\/$/);
   if (rtfm && aSonGuide(rtfm[1] ?? '')) return `#/studio/rtfm/${rtfm[1]}`;

@@ -1,4 +1,4 @@
-/* LES MOTS DU RTFM, hors des guides eux-memes (ADR-153). Le texte de chaque
+/* LES MOTS DU RTFM, hors des guides eux-memes (ADR-154). Le texte de chaque
  * guide est dans src/studio/rtfm/<plugin>.fr.ts et .en.ts. */
 
 //ms comment : A mission of the small Arp: what to do, then what you hear

@@ -1,4 +1,4 @@
-/* LES GUIDES DEJA ECRITS (ADR-153). Ce fichier n'importe rien, et c'est voulu :
+/* LES GUIDES DEJA ECRITS (ADR-154). Ce fichier n'importe rien, et c'est voulu :
  * les adresses du site le lisent avant que la langue soit connue. Avec un import
  * qui mene a langue.ts, chaque page sous /en/ s'ouvrait en francais. */
 

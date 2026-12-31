@@ -1,4 +1,4 @@
-/* QUI EST DANS LE RTFM (ADR-153) : tous les plugins de Sonaa Studio, meme le
+/* QUI EST DANS LE RTFM (ADR-154) : tous les plugins de Sonaa Studio, meme le
  * plus petit. Ceux du site d'abord, dans leurs sept familles, puis ceux qui
  * n'ont pas encore de fiche ici. Ceux qui ont leur guide : guides.ts. */
 

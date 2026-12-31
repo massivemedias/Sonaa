@@ -53,7 +53,7 @@ const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: 
 //ms comment : The page that links the app, loaded when needed
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
 
-/* LE MODE D'EMPLOI, READ THE FUCKIN' MANUAL : #/studio/rtfm (ADR-153). */
+/* LE MODE D'EMPLOI, READ THE FUCKIN' MANUAL : #/studio/rtfm (ADR-154). */
 //ms comment : The manual, loaded when needed
 const RtfmPage = lazy(() => import('./rtfm/RtfmPage.tsx'));
 

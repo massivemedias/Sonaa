@@ -861,7 +861,7 @@ interface Dictionnaire {
   /** Les guides, familles et FAQ SEO de Sonaa Studio (studio-seo.ts). */
   //ms comment : Texts of the guides about Sonaa Studio
   readonly studioSeo: StudioSeoDict;
-  /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-153). */
+  /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-154). */
   //ms comment : Words of the manual of Sonaa Studio
   readonly rtfm: TexteRtfm;
   //ms comment : Text: "Browse"

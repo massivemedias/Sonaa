@@ -1,4 +1,4 @@
-# ADR-153 : le RTFM, un guide par plugin
+# ADR-154 : le RTFM, un guide par plugin
 
 Date : 31 décembre 2026. Statut : accepté. Le guide d'Arp est écrit, les autres suivront.
 

@@ -1,4 +1,4 @@
-/* LE SON DU RTFM : un seul a la fois, dans toute la page (ADR-153).
+/* LE SON DU RTFM : un seul a la fois, dans toute la page (ADR-154).
  *
  * DEUX SORTES. Un ton tourne en boucle, et passer d'un ton a l'autre dans la
  * meme bande garde l'endroit de la boucle : on compare deux sons au meme moment

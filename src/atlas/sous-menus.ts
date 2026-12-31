@@ -42,7 +42,7 @@ export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
     { href: '#/studio/effets', label: t.studioPage.effets.titre },
     { href: '#/studio/boite', label: t.studioPage.boiteTitre },
   ],
-  /* Le mode d'emploi, et chaque guide deja ecrit (ADR-153). */
+  /* Le mode d'emploi, et chaque guide deja ecrit (ADR-154). */
   rtfm: [
     { href: '#/studio/rtfm', label: t.rtfm.tous },
     ...GUIDES_RTFM.map((slug) => ({ href: `#/studio/rtfm/${slug}`, label: nomDuGuide(slug) })),
