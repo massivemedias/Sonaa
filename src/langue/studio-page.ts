@@ -21,11 +21,11 @@ interface Chapitre {
 
 //ms comment : Every text of the Sonaa Studio page
 export interface TexteStudioPage {
-  //ms comment : Text: "An electronic music studio in a single window: 46 instruments and..."
+  //ms comment : Text: "An electronic music studio in a single window: 52 instruments and..."
   readonly phrase: string;
   //ms comment : Text: "Menu", the list of the bar on a narrow screen
   readonly menu: string;
-  //ms comment : Text: "The 46 Sonaa Studio plugins"
+  //ms comment : Text: "The 52 Sonaa Studio plugins"
   readonly programme: string;
   //ms comment : Name of each family of plugins
   readonly familles: Record<FamilleStudio, string>;
@@ -172,10 +172,10 @@ export interface TexteStudioPage {
 //ms comment : The French texts
 export const STUDIO_PAGE_FR: TexteStudioPage = {
   phrase:
-    'Un studio de musique électronique dans une seule fenêtre\u00a0: 46 instruments et effets faits maison, ' +
+    'Un studio de musique électronique dans une seule fenêtre\u00a0: 52 instruments et effets faits maison, ' +
     'des clips pour chaque style de l’atlas, et de la place pour tes plugins.',
   menu: 'Menu',
-  programme: 'Les 46 plugins de Sonaa Studio',
+  programme: 'Les 52 plugins de Sonaa Studio',
   familles: {
     synthes: 'Synthés',
     batteries: 'Batteries',
@@ -235,6 +235,12 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     scope: 'L’onde, le cercle, le spectre et le relief de ce que tu entends.',
     utility: 'Largeur, phase, gain, basses en mono\u00a0: ce qu’il faut partout.',
     'patch-fx': 'Le même atelier que Patch, pour fabriquer un effet.',
+    backline: 'Vingt guitares, basses, claviers et synthés à jouer au clavier, à travers tes pédales et ton ampli.',
+    'backline-fx': 'Quarante-six pédales, dix amplis et huit baffles, pour une guitare, une voix ou un synthé.',
+    hydra: 'Dix effets à la suite, parmi soixante-sept, et chacun bouge avec ses pas et ses courbes.',
+    zenith: 'Le mastering\u00a0: il écoute douze secondes, règle ses quatorze étages et te dit pourquoi.',
+    reference: 'Ton mix à côté des morceaux que tu admires, au même volume, avec des conseils.',
+    radar: 'Un micro, un bruit rose, et tu vois ce que ta pièce fait à ton son.',
   },
   slogans: {
     limbo: 'Un accord, et dix minutes de voyage.',
@@ -378,7 +384,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   synthes: {
     titre: 'Synthés',
     texte:
-      'Huit synthés, du drone qui évolue pendant dix minutes à la basse prête en un clic. ' +
+      'Neuf synthés, du drone qui évolue pendant dix minutes à la basse prête en un clic. ' +
       'Wave, Tandem et Touch lisent le MPE\u00a0: chaque doigt a son geste.',
   },
   batteries: {
@@ -396,7 +402,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   effets: {
     titre: 'Effets',
     texte:
-      'Vingt-trois effets où tout se tire à la souris, et où la courbe à l’écran est celle qu’on entend. ' +
+      'Vingt-huit effets où tout se tire à la souris, et où la courbe à l’écran est celle qu’on entend. ' +
       'Chaque réglage peut suivre un LFO, une enveloppe ou une autre piste.',
   },
   boiteTitre: 'Dans la boîte',
@@ -414,10 +420,10 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
 //ms comment : The English texts
 export const STUDIO_PAGE_EN: TexteStudioPage = {
   phrase:
-    'An electronic music studio in a single window: 46 instruments and effects of our own, ' +
+    'An electronic music studio in a single window: 52 instruments and effects of our own, ' +
     'clips for every style in the atlas, and room for your plugins.',
   menu: 'Menu',
-  programme: 'The 46 Sonaa Studio plugins',
+  programme: 'The 52 Sonaa Studio plugins',
   familles: {
     synthes: 'Synths',
     batteries: 'Drums',
@@ -477,6 +483,12 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     scope: 'The wave, circle, spectrum and relief of what you hear.',
     utility: 'Width, phase, gain, mono bass: what every track needs.',
     'patch-fx': 'The same workshop as Patch, for building an effect.',
+    backline: 'Twenty guitars, basses, keys and synths to play from a keyboard, through your pedals and your amp.',
+    'backline-fx': 'Forty-six pedals, ten amps and eight cabinets, for a guitar, a voice or a synth.',
+    hydra: 'Ten effects in a row, out of sixty-seven, each one moving with its own steps and curves.',
+    zenith: 'Mastering: it listens for twelve seconds, sets its fourteen stages and tells you why.',
+    reference: 'Your mix next to the tracks you admire, at the same volume, with advice.',
+    radar: 'One microphone, some pink noise, and you see what your room does to your sound.',
   },
   slogans: {
     limbo: 'One chord, and ten minutes of travel.',
@@ -620,7 +632,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   synthes: {
     titre: 'Synths',
     texte:
-      'Eight synths, from a drone that evolves for ten minutes to a bass that is ready in one click. ' +
+      'Nine synths, from a drone that evolves for ten minutes to a bass that is ready in one click. ' +
       'Wave, Tandem and Touch read MPE: every finger has its own gesture.',
   },
   batteries: {
@@ -638,7 +650,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   effets: {
     titre: 'Effects',
     texte:
-      'Twenty-three effects where everything drags with the mouse, and the curve on screen is the one you hear. ' +
+      'Twenty-eight effects where everything drags with the mouse, and the curve on screen is the one you hear. ' +
       'Any setting can follow an LFO, an envelope or another track.',
   },
   boiteTitre: 'In the box',

@@ -1,4 +1,4 @@
-/* PAGES SEO DE SONAA STUDIO : 12 guides, 7 familles et 46 fiches plugins.
+/* PAGES SEO DE SONAA STUDIO : 12 guides, 7 familles et 52 fiches plugins.
  * Voir docs/adr/ADR-146-seo-complet-sonaa-studio.md.
  *
  * Meme grammaire visuelle que le site (ADR-142) : en-tete en affiche

@@ -57,6 +57,10 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
   celle de sonaa.ca, sur toutes ses pages (Synthés, Batteries, Platines, Effets, RTFM, Aide, Obtenir la bêta). RTFM ne
   va plus jamais dans le menu de sonaa.ca. L'accueil du RTFM est refait en images. Code : `src/studio/BarreStudio.tsx`.
+- **52 plugins sur le site** (31 déc 2026, demande de Mika) : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont
+  leur page, leur image et leur phrase, en français et en anglais. Seul Channel Mixer n'a pas de page (il est déjà sur
+  chaque piste), il reste nommé dans le RTFM. L'adresse `46-plugins-synthes-effets-integres` garde son nombre : elle est
+  indexée. Un plugin de plus : `src/studio/plugins.ts`, `seo-guides.ts`, `src/langue/studio-page.ts`, `studio-seo.ts`.
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
   est complet (109 sons, 9 images, 3 films, un petit Arp jouable, tutoriels, histoire, versions, note de Mika). Les
@@ -652,6 +656,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont leur page (« chaque plugin doit
+  avoir sa place », Mika) : 52 plugins partout, textes et images en français et en anglais, images de partage refaites.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
 - 31 déc 2026, Claude Code : toutes les images de Sonaa Studio refaites sur la 1.2.1446 (« attention on a évolué ! », Mika) :

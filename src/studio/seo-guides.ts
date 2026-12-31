@@ -86,6 +86,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
   },
   {
     id: 'plugins-integres',
+    /* L'ADRESSE GARDE SON 46 : elle est deja dans les moteurs de recherche. Le
+       nombre du texte, lui, suit le logiciel (52 depuis le 31 decembre 2026). */
     slugFr: '46-plugins-synthes-effets-integres',
     slugEn: '46-built-in-synths-and-effects',
     famille: 'timbre',
@@ -225,6 +227,7 @@ const PLUGIN_FAMILLE: Record<SlugPlugin, FamilleStudio> = {
   vintage: 'synthes',
   arp: 'synthes',
   patch: 'synthes',
+  backline: 'synthes',
   'drum-box': 'batteries',
   cargo: 'batteries',
   kick: 'batteries',
@@ -246,12 +249,14 @@ const PLUGIN_FAMILLE: Record<SlugPlugin, FamilleStudio> = {
   vocoder: 'timbre',
   resonator: 'timbre',
   autoshift: 'timbre',
+  'backline-fx': 'timbre',
   reverb: 'espace',
   delay: 'espace',
   chorus: 'espace',
   phaser: 'espace',
   autopan: 'espace',
   glitch: 'espace',
+  hydra: 'espace',
   comp: 'dynamique',
   multiband: 'dynamique',
   punch: 'dynamique',
@@ -259,10 +264,13 @@ const PLUGIN_FAMILLE: Record<SlugPlugin, FamilleStudio> = {
   gate: 'dynamique',
   clipper: 'dynamique',
   limiter: 'dynamique',
+  zenith: 'dynamique',
   notes: 'outils',
   scope: 'outils',
   utility: 'outils',
   'patch-fx': 'outils',
+  reference: 'outils',
+  radar: 'outils',
 };
 
 //ms comment : Finds a guide by its identifier

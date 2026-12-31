@@ -1335,7 +1335,7 @@ ecrire({
 });
 
 /* ═══ SONAA STUDIO ═══ La page du logiciel (ADR-136), dans les deux langues :
-   les 46 plugins, chacun avec sa phrase, sortent des textes de la page. Le
+   les 52 plugins, chacun avec sa phrase, sortent des textes de la page. Le
    nom affiche est celui de `PLUGINS`. */
 //ms comment : Plugins of Sonaa Studio
 const nomsStudio = PLUGINS;
@@ -1364,7 +1364,7 @@ const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
     image: `${ORIGINE}/studio/partage-${langue}.jpg`,
     screenshot: `${ORIGINE}/studio/partage-${langue}.jpg`,
     featureList: [
-      langue === 'fr' ? '46 instruments et effets intégrés en 7 familles' : '46 built-in instruments and effects across 7 families',
+      langue === 'fr' ? '52 instruments et effets intégrés en 7 familles' : '52 built-in instruments and effects across 7 families',
       langue === 'fr' ? 'Plugins externes VST3, CLAP et Audio Units sur Mac' : 'VST3, CLAP and Audio Units (Mac) third-party plugins',
       langue === 'fr' ? 'Vues Live (clips) et Track (arrangement) sans coupure' : 'Seamless Live (clip) and Track (arrangement) views',
       langue === 'fr' ? 'Support MPE sur Wave, Tandem et Touch' : 'MPE support on Wave, Tandem and Touch',
@@ -1613,7 +1613,7 @@ for (const langue of ['fr', 'en'] as const) {
     });
   }
 
-  /* 46 fiches plugins par langue (92 pages) */
+  /* 52 fiches plugins par langue (104 pages) */
   for (const [slugP, nom] of nomsStudio) {
     const famille = familleDuPlugin(slugP);
     const nomFamille = x.familles[famille];
@@ -1857,7 +1857,7 @@ if (existsSync(cheminNews)) {
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
-    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/studio/">Sonaa Studio : 46 plugins et DAW gratuit</a></li><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
+    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/studio/">Sonaa Studio : 52 plugins et DAW gratuit</a></li><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
 
   ecrire({
     chemin: `${PREFIXE_ANGLAIS}/`,
@@ -1865,14 +1865,14 @@ if (existsSync(cheminNews)) {
     alterne: '/',
     hash: '',
     titre: `Sonaa Studio & SONAA · Electronic music DAW, events calendar and atlas of ${NB_GENRES} styles`,
-    description: `Sonaa Studio, free beta on January 2, 2027 for Mac and Windows (46 built-in plugins, VST3, CLAP, Audio Units). Plus electronic events and the atlas of ${NB_GENRES} genres.`,
+    description: `Sonaa Studio, free beta on January 2, 2027 for Mac and Windows (52 built-in plugins, VST3, CLAP, Audio Units). Plus electronic events and the atlas of ${NB_GENRES} genres.`,
     corps:
       studioEnTete('en') +
       `<h2>Where to tonight?</h2><p>Electronic music events in your city, and everything to understand what you hear: the history of ${NB_GENRES} electronic music styles, record labels and studio gear news.</p>` +
       (prochainesEn
         ? `<h2>Upcoming events in ${h(montreal?.name ?? '')}</h2><ul>${prochainesEn}</ul><p><a href="${cheminEn(`/soirees/${montreal?.slug ?? ''}/`)}">Full calendar for ${h(montreal?.name ?? '')}</a></p>`
         : '') +
-      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/studio/')}">Sonaa Studio: 46 plugins and free DAW</a></li><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/tracks/">Tracks: originals and mixtapes by artists</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
+      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/studio/')}">Sonaa Studio: 52 plugins and free DAW</a></li><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/tracks/">Tracks: originals and mixtapes by artists</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -2841,11 +2841,11 @@ const nbLabelsLlms = INDEX_LABELS.length || 2400;
 const lignesLlms: string[] = [
   '# SONAA & Sonaa Studio',
   '',
-  `> Sonaa Studio (free electronic music DAW entering beta January 2, 2027 on Mac and Windows with 46 built-in plugins, VST3, CLAP and Audio Units) plus the complete electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms}+ record labels, synth/DJ gear news, and club/rave calendar. Bilingual French and English.`,
+  `> Sonaa Studio (free electronic music DAW entering beta January 2, 2027 on Mac and Windows with 52 built-in plugins, VST3, CLAP and Audio Units) plus the complete electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms}+ record labels, synth/DJ gear news, and club/rave calendar. Bilingual French and English.`,
   '',
   'SONAA (https://sonaa.ca) is an independent electronic music platform created in Montréal by Michael Sanchez (Maudite Machine). Every page is pre-rendered in plain HTML in French and English (`/en/`):',
   '',
-  '- **Sonaa Studio (DAW)**: free public beta launching January 2, 2027 for Mac (Apple Silicon/Intel, macOS 11+) and Windows. 46 built-in instruments and effects in 7 families, VST3/CLAP/Audio Units hosting, MPE (Wave, Tandem, Touch), Live and Track views, 329 sounds and loops, clips for all 257 atlas styles, hardware MIDI sync, WAV/AIFF/FLAC export, and direct publishing to sonaa.ca/tracks/.',
+  '- **Sonaa Studio (DAW)**: free public beta launching January 2, 2027 for Mac (Apple Silicon/Intel, macOS 11+) and Windows. 52 built-in instruments and effects in 7 families, VST3/CLAP/Audio Units hosting, MPE (Wave, Tandem, Touch), Live and Track views, 329 sounds and loops, clips for all 257 atlas styles, hardware MIDI sync, WAV/AIFF/FLAC export, and direct publishing to sonaa.ca/tracks/.',
   `- **${NB_GENRES} electronic music genres across 14 families**: history, key artists, machines, reference tracks, interactive 16-step rhythm pattern with audio synthesis, and a full step-by-step music production course.`,
   '- **Electronic music events calendar**: upcoming club nights, raves and festivals in Montréal and 22 cities worldwide, filtered by genre family.',
   `- **${nbLabelsLlms}+ record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.`,
@@ -2884,7 +2884,7 @@ const lignesLlms: string[] = [
   `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
   `- [Tracks: community originals and DJ mixtapes](${ORIGINE}/tracks/)`,
   '',
-  '## Sonaa Studio: guides, 7 families and 46 built-in plugins',
+  '## Sonaa Studio: guides, 7 families and 52 built-in plugins',
   '',
   '### Guides',
   '',
@@ -2897,7 +2897,7 @@ const lignesLlms: string[] = [
   `- [Every plugin](${ORIGINE}/en/studio/rtfm/) · [FR](${ORIGINE}/studio/rtfm/)`,
   ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)}, the full guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
   '',
-  '### 7 plugin families and 46 plugins',
+  '### 7 plugin families and 52 plugins',
   '',
   ...FAMILLES_STUDIO.flatMap(([famille, plugins]) => [
     `- **${STUDIO_PAGE_EN.familles[famille]}**: [EN](${ORIGINE}/en/studio/famille/${famille}/) · [FR](${ORIGINE}/studio/famille/${famille}/)`,

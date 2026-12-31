@@ -186,8 +186,8 @@ export const CONTACT_FR: TexteContact = {
     recu: 'Ta commande',
     produit: 'Sonaa Studio, version bêta',
     lignes: [
-      ['46 instruments et effets', 'Compris'],
-      ['301 sons et boucles', 'Compris'],
+      ['52 instruments et effets', 'Compris'],
+      ['329 sons et boucles', 'Compris'],
       ['Clips des 257 styles', 'Compris'],
       ['Mises à jour de la bêta', 'Comprises'],
     ],
@@ -310,8 +310,8 @@ export const CONTACT_EN: TexteContact = {
     recu: 'Your order',
     produit: 'Sonaa Studio, beta version',
     lignes: [
-      ['46 instruments and effects', 'Included'],
-      ['301 sounds and loops', 'Included'],
+      ['52 instruments and effects', 'Included'],
+      ['329 sounds and loops', 'Included'],
       ['Clips for the 257 styles', 'Included'],
       ['Beta updates', 'Included'],
     ],

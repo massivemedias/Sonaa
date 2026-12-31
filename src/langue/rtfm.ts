@@ -88,7 +88,7 @@ const de = (nom: string): string => (/^[aeiouh]/i.test(nom) ? `d’${nom}` : `de
 
 //ms comment : The manual in French
 export const RTFM_FR: TexteRtfm = {
-  nom: 'Read The Fuckin’ Manual !',
+  nom: 'Read The Fuckin’ Manual\u00a0!',
   titreSeo: 'RTFM, le mode d’emploi de Sonaa Studio, plugin par plugin · SONAA',
   description: 'Les guides des plugins de Sonaa Studio : on écoute, on essaie, on comprend. Sons, animations, tutoriels et réglages expliqués.',
   phrase: 'Le mode d’emploi de Sonaa Studio. On écoute, on essaie, on comprend.',

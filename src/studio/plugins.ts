@@ -25,6 +25,7 @@ export const FAMILLES_STUDIO = [
       ['vintage', 'Vintage'],
       ['arp', 'Arp'],
       ['patch', 'Patch'],
+      ['backline', 'Backline'],
     ],
   ],
   [
@@ -61,6 +62,7 @@ export const FAMILLES_STUDIO = [
       ['vocoder', 'Vocoder'],
       ['resonator', 'Resonator'],
       ['autoshift', 'Autoshift'],
+      ['backline-fx', 'Backline FX'],
     ],
   ],
   [
@@ -72,6 +74,7 @@ export const FAMILLES_STUDIO = [
       ['phaser', 'Phaser'],
       ['autopan', 'Autopan'],
       ['glitch', 'Glitch'],
+      ['hydra', 'Hydra'],
     ],
   ],
   [
@@ -84,6 +87,7 @@ export const FAMILLES_STUDIO = [
       ['gate', 'Gate'],
       ['clipper', 'Clipper'],
       ['limiter', 'Limiter'],
+      ['zenith', 'Zenith'],
     ],
   ],
   [
@@ -93,6 +97,8 @@ export const FAMILLES_STUDIO = [
       ['scope', 'Scope'],
       ['utility', 'Utility'],
       ['patch-fx', 'Patch FX'],
+      ['reference', 'Reference'],
+      ['radar', 'Radar'],
     ],
   ],
 ] as const;

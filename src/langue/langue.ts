@@ -2931,7 +2931,7 @@ interface Dictionnaire {
   //ms comment : Text that changes with its values, such as "... style..."
   readonly accueilNStyles: (n: number) => string;
   /* L'ANNONCE DE SONAA STUDIO, voir src/accueil/AnnonceStudio.tsx. */
-  //ms comment : Text: "46 instruments and effects"
+  //ms comment : Text: "52 instruments and effects"
   readonly studioPorte: string;
   //ms comment : Text: "Tell me when it's out"
   readonly studioPrevenir: string;
@@ -4589,7 +4589,7 @@ const FR: Dictionnaire = {
   accueilPorteAtlas: (n) => `Les clubs de ${n} villes`,
   accueilMixtapesTitre: 'Tracks',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
-  studioPorte: '46 instruments et effets',
+  studioPorte: '52 instruments et effets',
   studioPrevenir: 'S’inscrire à la bêta',
   studioPrevenirSujet: 'Sonaa Studio, inscription à la bêta',
   studioTelecharger: { mac: 'Télécharger pour Mac', windows: 'Télécharger pour Windows' },
@@ -6396,7 +6396,7 @@ const EN: Dictionnaire = {
   accueilPorteAtlas: (n) => `Clubs in ${n} cities`,
   accueilMixtapesTitre: 'Tracks',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
-  studioPorte: '46 instruments and effects',
+  studioPorte: '52 instruments and effects',
   studioPrevenir: 'Sign up for the beta',
   studioPrevenirSujet: 'Sonaa Studio, beta sign-up',
   studioTelecharger: { mac: 'Download for Mac', windows: 'Download for Windows' },
