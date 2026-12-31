@@ -9,6 +9,7 @@
 import { useEffect } from 'react';
 import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
+import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage, type FigureDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { MENTION_VST } from '../lib/studio.ts';
@@ -49,7 +50,7 @@ const FOND_FAMILLE: Record<FamilleStudio, 'nuit' | 'sapin' | 'creme'> = {
 };
 
 //ms comment : The path back to the main page
-function FilAriane({ items }: { readonly items: readonly { readonly nom: string; readonly href?: string }[] }) {
+export function FilAriane({ items }: { readonly items: readonly { readonly nom: string; readonly href?: string }[] }) {
   return (
     <nav className="stu-fil" aria-label={t.studioSeo.filArianeLabel}>
       {items.map((item, i) => (
@@ -63,7 +64,7 @@ function FilAriane({ items }: { readonly items: readonly { readonly nom: string;
 }
 
 //ms comment : The bottom of these pages
-function FinStudio() {
+export function FinStudio() {
   return (
     <>
       <div className="stu-fin">
@@ -147,6 +148,24 @@ export function SectionsSeoStudio() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="stu-chapitre stu-large" aria-labelledby="stu-contact">
+        <div className="stu-chapitre-tete">
+          <h2 className="stu-chapitre-titre" id="stu-contact">
+            {t.contact.fin.titre}
+          </h2>
+          <p>{t.contact.fin.texte}</p>
+        </div>
+        <div className="stu-gestes">
+          <BoutonContact className="stu-savoir">{t.contact.aide.ecrireBouton}</BoutonContact>
+          <a className="stu-savoir" href="#/studio/aide">
+            {t.contact.aide.menu}
+          </a>
+          <a className="stu-savoir" href="#/studio/obtenir">
+            {t.contact.commande.menu}
+          </a>
+        </div>
       </section>
     </>
   );

@@ -35,8 +35,13 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
-## ÉTAT DE PUBLICATION (29 déc 2026)
+## ÉTAT DE PUBLICATION (31 déc 2026)
 
+- **Contact, Aide et commande à 0 $** (31 déc 2026, demande de Mika, ADR-153) : « Contact » en premier dans le pied de
+  page, une fenêtre pour écrire sans compte, les messages dans l'onglet « Messages » de l'admin (`#/admin/retours`) avec
+  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). Codé et vérifié. À publier
+  seulement après la migration `20261231090000_messages_site.sql`, sans quoi l'envoi échoue. Le vrai paiement est sur une
+  autre branche (ADR-151) et attend le prix.
 - **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
   l'admin. Un clic ouvre les téléchargements sur le site et envoie le courriel de sortie aux membres et à la liste
   d'attente. En ligne, fermé. Il attend deux choses : un paquet 1.2.1372 ou plus récent (« publie » de Mika) et la clé
@@ -627,6 +632,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : formulaire de contact, page Aide et commande à 0 $ de Sonaa Studio, après lecture du site
+  d'Ableton (ADR-153).
 - 31 déc 2026, Claude Code : `/studio/` plantait vers Decks. Une affiche ne s'anime plus que près de l'écran (`data-pres`), et un disque grandit par son rayon : 18 couches graphiques à Decks au lieu de 244, même dessin.
 - 30 déc 2026, Claude Code : capture de festivals psytrance de Mika, Flor da Vida ajouté (capacité estimée),
   dates 2027 posées sur Indian Spirit, VooV, Burning Mountain, Dimension et Masters of Puppets (déplacé

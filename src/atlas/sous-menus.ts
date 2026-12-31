@@ -38,6 +38,8 @@ export const SOUS_MENUS: Readonly<Record<string, readonly SousLien[]>> = {
     { href: '#/studio/platines', label: t.studioPage.platines.titre },
     { href: '#/studio/effets', label: t.studioPage.effets.titre },
     { href: '#/studio/boite', label: t.studioPage.boiteTitre },
+    { href: '#/studio/obtenir', label: t.contact.commande.menu },
+    { href: '#/studio/aide', label: t.contact.aide.menu },
   ],
   calendrier: [
     { href: '#/calendrier?quand=aujourdhui', label: t.ceSoir },

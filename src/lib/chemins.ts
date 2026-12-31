@@ -148,6 +148,9 @@ export function hashDuChemin(chemin: string): string | null {
   const studioPlugin = c.match(/^\/studio\/plugin\/([a-z-]+)\/$/);
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
   if (pluginLu) return `#/studio/plugin/${pluginLu}`;
+  /* L'AIDE ET LA COMMANDE (ADR-153), dans les deux langues. */
+  if (c === '/studio/aide/' || c === '/studio/help/') return '#/studio/aide';
+  if (c === '/studio/obtenir/' || c === '/studio/get/') return '#/studio/obtenir';
   const studioGuide = c.match(/^\/studio\/([a-z0-9-]+)\/$/);
   if (studioGuide) {
     const g = guideParSlug(studioGuide[1] ?? '');
@@ -222,6 +225,8 @@ export function cheminDuHash(hash: string): string {
     const g = guideParId(studioGuide[1] ?? '');
     if (g) return `/studio/${g.slugFr}/`;
   }
+  const studioPage = base.match(/^#\/studio\/(aide|obtenir)(?:\/|$)/);
+  if (studioPage) return `/studio/${studioPage[1]}/`;
   const simple = base.match(/^#\/(news|tracks|panier|conditions|confidentialite|mentions|annoncer|clubs|studio)(?:\/|$)/);
   if (simple) return `/${simple[1]}/`;
   return '/';

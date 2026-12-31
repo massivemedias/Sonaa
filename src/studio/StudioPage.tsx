@@ -51,9 +51,16 @@ const FenetreStop = lazy(() => import('./Prevenir.tsx').then((m) => ({ default: 
 //ms comment : The page that links the app, loaded when needed
 const StudioConnexion = lazy(() => import('./StudioConnexion.tsx').then((m) => ({ default: m.StudioConnexion })));
 
+//ms comment : The help page, loaded when needed
+const AideStudio = lazy(() => import('./AideStudio.tsx').then((m) => ({ default: m.AideStudio })));
+//ms comment : The order page, loaded when needed
+const ObtenirStudio = lazy(() => import('./ObtenirStudio.tsx').then((m) => ({ default: m.ObtenirStudio })));
+
 //ms comment : Every page under the studio
 type SousRouteStudio =
   | { readonly genre: 'principal' }
+  | { readonly genre: 'aide' }
+  | { readonly genre: 'obtenir' }
   | { readonly genre: 'connexion' }
   | { readonly genre: 'guide'; readonly id: GuideStudioId }
   | { readonly genre: 'famille'; readonly famille: FamilleStudio }
@@ -63,6 +70,8 @@ type SousRouteStudio =
 const lireSousRoute = (): SousRouteStudio => {
   const hash = ancreCourante();
   if (hash.startsWith('#/studio/connexion')) return { genre: 'connexion' };
+  if (/^#\/studio\/aide(?:\/|$|\?)/.test(hash)) return { genre: 'aide' };
+  if (/^#\/studio\/obtenir(?:\/|$|\?)/.test(hash)) return { genre: 'obtenir' };
   const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
   if (guide && guideParId(guide)) return { genre: 'guide', id: guide as GuideStudioId };
   const famille = /^#\/studio\/famille\/([a-z-]+)(?:\/|$|\?)/.exec(hash)?.[1];
@@ -117,6 +126,9 @@ export function StudioPage() {
         <StudioConnexion />
       </Suspense>
     );
+  }
+  if (vue.genre === 'aide' || vue.genre === 'obtenir') {
+    return <Suspense fallback={null}>{vue.genre === 'aide' ? <AideStudio /> : <ObtenirStudio />}</Suspense>;
   }
   if (vue.genre === 'guide') {
     return (

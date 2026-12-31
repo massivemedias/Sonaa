@@ -1,0 +1,192 @@
+/* L'AIDE ET LA COMMANDE DE SONAA STUDIO (ADR-153). Des filets, des chiffres, et
+ * un recu en papier creme : ni carte arrondie, ni crochet, ni ombre. */
+
+/*ms comment : Studio help: the two systems side by side; laid out as a grid */
+.aid-systemes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-32);
+}
+.aid-systemes h3 {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+/*ms comment : Studio help: numbered steps; sets its spacing */
+.aid-etapes {
+  margin: var(--espace-16) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+.aid-etapes li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: var(--espace-12);
+  border-top: 1px solid var(--filet-fort);
+  color: var(--ink-secondary);
+  font-size: 1.08rem;
+  line-height: 1.45;
+  counter-increment: etape;
+}
+.aid-etapes li::before {
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  line-height: 1;
+  content: counter(etape);
+}
+/*ms comment : Studio help: sentence before a button; sets its spacing */
+.aid-texte {
+  margin: 0 0 var(--espace-24);
+  color: var(--ink-secondary);
+  font-size: 1.12rem;
+}
+
+/* ═══ LA COMMANDE ═══ le recu a gauche, la suite a droite */
+/*ms comment : Studio order: receipt and next steps; laid out as a grid */
+.cmd {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  align-items: start;
+  gap: var(--espace-48);
+  padding-top: var(--espace-32);
+}
+/*ms comment : Studio order: the receipt, on cream paper; sets its colours */
+.cmd-recu {
+  /*ms comment : text on the paper */
+  --ink-primary: #211710;
+  /*ms comment : softer text on the paper */
+  --ink-secondary: #59422f;
+  padding: 0 clamp(22px, 3vw, 40px) clamp(24px, 3vw, 36px);
+  background: #f0dfb9;
+  color: var(--ink-primary);
+}
+/*ms comment : Studio order: ribbon at the top of the receipt; stacked in a column */
+.cmd-bandes {
+  display: flex;
+  flex-direction: column;
+  height: 42px;
+  margin-inline: calc(-1 * clamp(22px, 3vw, 40px));
+}
+.cmd-bandes i {
+  flex: 1;
+  background: var(--ruban-1);
+}
+.cmd-bandes i:nth-child(2) {
+  background: var(--ruban-2);
+}
+.cmd-bandes i:nth-child(3) {
+  background: var(--ruban-3);
+}
+.cmd-bandes i:nth-child(4) {
+  background: var(--ruban-4);
+}
+.cmd-bandes i:nth-child(5) {
+  background: var(--ruban-5);
+}
+.cmd-bandes i:nth-child(6) {
+  background: var(--ruban-6);
+}
+.cmd-bandes i:nth-child(7) {
+  background: var(--ruban-7);
+}
+.cmd-recu h2 {
+  margin: clamp(22px, 3vw, 34px) 0 var(--espace-12);
+  color: inherit;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1;
+}
+.cmd-recu dl {
+  margin: 0 0 var(--espace-24);
+}
+.cmd-recu dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-16);
+  padding-block: 0.7rem;
+  border-top: 1px solid rgb(33 23 16 / 0.28);
+  color: var(--ink-secondary);
+  font-size: 1.05rem;
+}
+.cmd-recu dd {
+  margin: 0;
+  white-space: nowrap;
+}
+/*ms comment : Studio order: first line of the receipt; sets its text style */
+.cmd-recu dl > .cmd-produit {
+  border-top: 2px solid var(--ink-primary);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+/*ms comment : Studio order: the total, in big; sets its text style */
+.cmd-recu dl > .cmd-total {
+  align-items: center;
+  border-top: 2px solid var(--ink-primary);
+  color: var(--ink-primary);
+  font-family: var(--police-titre);
+  font-size: 1.7rem;
+}
+.cmd-total dd {
+  font-size: clamp(4rem, 8vw, 6.4rem);
+  line-height: 0.9;
+  word-spacing: -0.14em;
+}
+/*ms comment : Studio order: small print of the receipt; sets its text style */
+.cmd-note {
+  margin: var(--espace-16) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.cmd-suite h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  line-height: 1;
+}
+/*ms comment : Studio order: second title of the right column; sets its spacing */
+.cmd-suite .cmd-questions {
+  margin-top: var(--espace-48);
+}
+.cmd-suite .stu-boite {
+  margin-top: var(--espace-16);
+}
+.cmd-suite .stu-boite > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-4);
+  padding-block: var(--espace-12);
+  font-size: 1.02rem;
+}
+.cmd-suite .stu-seo-liens-rangee {
+  margin-top: var(--espace-16);
+}
+@media (max-width: 899px) {
+  .aid-systemes,
+  .cmd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* LE BOUTON DU RECU : l'encre du papier, d'un bord a l'autre, le seul de la
+ * page. :root double, comme les exceptions de retro.css, pour passer devant la
+ * liste des boutons du theme. */
+/*ms comment : Studio order: the button of the receipt; sets its size and colours */
+:root:root[data-theme='retro'] body .cmd-recu .stu-geste {
+  /*ms comment : background of a button */
+  --bt-fond: #211710;
+  /*ms comment : text colour of a button */
+  --bt-encre: #f1faee;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 0;
+  font-size: 1.02rem;
+}
+/*ms comment : Studio order: the button of the receipt under the mouse */
+:root:root[data-theme='retro'] body .cmd-recu .stu-geste:hover {
+  --bt-fond: #c8431b;
+}

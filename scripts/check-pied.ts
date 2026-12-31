@@ -17,7 +17,7 @@
  * ═══ CE QUI EST MESURE ═══
  *
  * A 1024, 1240 et 1440 px, en francais puis en anglais :
- * 1. les sept liens partagent un meme haut : aucun n'est passe dessous ;
+ * 1. les huit liens partagent un meme haut : aucun n'est passe dessous ;
  * 2. le nom, la presence et les liens partagent ce meme haut ;
  * 3. la navigation des liens ne fait qu'une hauteur de ligne.
  * A 1023 px, la rangee doit etre repliee en colonne : c'est l'autre moitie
@@ -200,7 +200,7 @@ for (const lang of LANGUES) {
 
     const ou = `${lang} a ${largeur} px`;
     if (m.lang !== lang) erreurs.push(`${ou} : la page est en « ${m.lang} », la langue rangee n a pas ete lue`);
-    if (m.liens !== 7) erreurs.push(`${ou} : ${m.liens} liens au lieu de 7`);
+    if (m.liens !== 8) erreurs.push(`${ou} : ${m.liens} liens au lieu de 8`);
 
     if (largeur === LARGEUR_REPLIEE) {
       if (m.direction !== 'column') erreurs.push(`${ou} : la rangee devrait etre repliee en colonne, elle est en « ${m.direction} »`);

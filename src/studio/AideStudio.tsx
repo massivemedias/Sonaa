@@ -1,0 +1,78 @@
+/* L'AIDE DE SONAA STUDIO, #/studio/aide. Voir docs/adr/ADR-153-ecrire-a-sonaa.md.
+ *
+ * Installer, puis ce qui coince le plus souvent, puis ecrire. Le mode d'emploi
+ * des plugins a ses pages a lui : ici, rien que ce qui empeche de commencer. */
+
+import { useEffect } from 'react';
+import { BoutonContact } from '../atlas/BoutonContact.tsx';
+import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
+import { AfficheDePage } from '../design/AfficheDePage.tsx';
+import { t } from '../langue/langue.ts';
+import { FilAriane, FinStudio } from './StudioPagesSeo.tsx';
+import './aide-studio.css';
+
+//ms comment : The help page of Sonaa Studio
+export function AideStudio() {
+  const mots = t.contact.aide;
+  const seo = t.studioSeo;
+  //ms comment : Sets the title and goes to the top
+  useEffect(() => {
+    document.title = mots.titreSeo;
+    window.scrollTo(0, 0);
+  }, [mots.titreSeo]);
+  return (
+    <>
+      <EnTeteSite />
+      <main className="stu stu-seo">
+        <div className="stu-seo-tete-cadre">
+          <header className="tete-affiche" data-fond="sapin">
+            <AfficheDePage de="profil" />
+            <FilAriane items={[{ nom: 'SONAA', href: '#/' }, { nom: 'Sonaa Studio', href: '#/studio' }, { nom: mots.titre }]} />
+            <h1>{mots.titre}</h1>
+            <p>{mots.chapeau}</p>
+          </header>
+        </div>
+        <section className="stu-large stu-seo-corps">
+          <h2 className="stu-seo-sous-titre">{mots.installer}</h2>
+          <div className="aid-systemes">
+            {mots.etapes.map((s) => (
+              <section key={s.nom}>
+                <h3>{s.nom}</h3>
+                <ol className="aid-etapes">
+                  {s.suite.map((e) => (
+                    <li key={e}>{e}</li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
+          <dl className="stu-boite">
+            <div>
+              <dt>{seo.ficheSystemes}</dt>
+              <dd>{seo.ficheSystemesVal}</dd>
+            </div>
+            <div>
+              <dt>{seo.fichePlugins}</dt>
+              <dd>{seo.fichePluginsVal}</dd>
+            </div>
+          </dl>
+
+          <h2 className="stu-seo-sous-titre">{mots.pannesTitre}</h2>
+          <dl className="stu-boite">
+            {mots.pannes.map((p) => (
+              <div key={p.q}>
+                <dt>{p.q}</dt>
+                <dd>{p.r}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <h2 className="stu-seo-sous-titre">{mots.ecrireTitre}</h2>
+          <p className="aid-texte">{mots.ecrireTexte}</p>
+          <BoutonContact className="stu-geste">{mots.ecrireBouton}</BoutonContact>
+        </section>
+        <FinStudio />
+      </main>
+    </>
+  );
+}
