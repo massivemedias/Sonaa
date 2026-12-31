@@ -28,7 +28,8 @@ import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { Apparition } from '../design/mouvement.tsx';
 import RESUME_STYLES from '../data/resume-styles.json';
-import { slug } from '../lib/chemins.ts';
+import { cheminDansLangue, slug } from '../lib/chemins.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { langue, t } from '../langue/langue.ts';
 import { ImageDeSoiree } from '../atlas/AfficheGeneree.tsx';
 import { dateCourte, heureInsecable, quandEnLettres } from '../lib/date-soiree.ts';
@@ -125,7 +126,7 @@ function Section({
 export function Accueil() {
   //ms comment : Sets the title of the tab
   useEffect(() => {
-    document.title = `SONAA · ${t.accueilOnglet}`;
+    poserTitrePage(`SONAA · ${t.accueilOnglet}`);
   }, []);
 
   const { ville, soirees, nVilles, sansVille } = useSoireesAVenir(10);
@@ -283,7 +284,7 @@ export function Accueil() {
               const pochette = pochetteDeLaFamille(i);
               return (
                 <Apparition as="li" i={i} key={f.id}>
-                  <a href={`/styles/${slug(f.label)}/`} className="ac-famille" style={{ ['--teinte' as string]: f.hue }}>
+                  <a href={cheminDansLangue(`/styles/${slug(f.label)}/`, langue)} className="ac-famille" style={{ ['--teinte' as string]: f.hue }}>
                     {pochette && <img className="ac-famille-image" src={pochette} alt="" loading="lazy" decoding="async" />}
                     <span className="ac-famille-nom">{f.label}</span>
                     <span className="ac-famille-n">{t.accueilNStyles(f.count)}</span>

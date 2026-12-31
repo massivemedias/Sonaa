@@ -14,7 +14,9 @@
   border-bottom: 1px solid var(--filet);
 }
 /* Le titre est en encre pleine, comme tous les titres de section. */
-.news-manchette h1 {
+/*ms comment : News: masthead heading, rendered as h1 or p on machine pages */
+.news-manchette h1,
+.news-manchette-titre {
   margin: var(--espace-24) 0 0;
   font-size: var(--titre-page);
   font-weight: 800;

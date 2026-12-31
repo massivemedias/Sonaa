@@ -1,0 +1,277 @@
+/* CONTROLE SEO DE LANGUE ET DE PARITE HTML PRE-RENDU / REACT (ADR-153).
+ *
+ * Ouvre dix paires FR/EN de pages dans un vrai Chrome regle en en-US avec
+ * stockage vide (comme Googlebot). Verifie que chaque adresse francaise
+ * reste en francais (lang, titre, description, canonique, hreflang, og:*, h1)
+ * et propose un lien direct vers la jumelle anglaise, que chaque adresse /en/
+ * reste en anglais, et que la navigation interne anglaise garde /en/.
+ *
+ * Usage : npm run check:langue-seo   (apres npm run build) */
+
+import { createServer } from 'node:http';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+//ms comment : Folder of the built site
+const DIST = fileURLToPath(new URL('../dist', import.meta.url));
+//ms comment : Port of the local static server
+const PORT = 4189;
+//ms comment : Origin of the built site
+const ORIGINE_LOCALE = `http://127.0.0.1:${PORT}`;
+//ms comment : Public production origin
+const ORIGINE_PROD = 'https://sonaa.ca';
+
+//ms comment : MIME types for the static server
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain',
+  '.xml': 'application/xml',
+  '.webmanifest': 'application/manifest+json',
+};
+
+//ms comment : One FR/EN page pair to audit
+interface PaireSeo {
+  //ms comment : Human label of the page type
+  readonly nom: string;
+  //ms comment : French path
+  readonly fr: string;
+  //ms comment : English twin path
+  readonly en: string;
+  //ms comment : True when FR and EN h1 must differ
+  readonly h1Traduit: boolean;
+}
+
+//ms comment : Picks the events page pair present in dist
+const PAIRES_SOIREES: { fr: string; en: string } = existsSync(join(DIST, 'soirees', 'montreal-ca', 'index.html'))
+  ? { fr: '/soirees/montreal-ca/', en: '/en/soirees/montreal-ca/' }
+  : { fr: '/soirees/', en: '/en/soirees/' };
+
+//ms comment : Ten FR/EN pairs covering every content type on the site
+const PAIRES: readonly PaireSeo[] = [
+  { nom: 'style', fr: '/styles/techno/dub-techno/', en: '/en/styles/techno/dub-techno/', h1Traduit: false },
+  { nom: 'famille', fr: '/styles/techno/', en: '/en/styles/techno/', h1Traduit: false },
+  { nom: 'label', fr: '/labels/warp-records/', en: '/en/labels/warp-records/', h1Traduit: false },
+  { nom: 'festival', fr: '/festivals/ade-amsterdam-pays-bas/', en: '/en/festivals/ade-amsterdam-pays-bas/', h1Traduit: false },
+  { nom: 'club', fr: '/clubs/berlin-de/berghain-berlin/', en: '/en/clubs/berlin-de/berghain-berlin/', h1Traduit: false },
+  { nom: 'ville', fr: '/clubs/berlin-de/', en: '/en/clubs/berlin-de/', h1Traduit: true },
+  { nom: 'soirees', fr: PAIRES_SOIREES.fr, en: PAIRES_SOIREES.en, h1Traduit: true },
+  { nom: 'machine', fr: '/news/marques/elektron/analog-rytm/', en: '/en/news/marques/elektron/analog-rytm/', h1Traduit: false },
+  { nom: 'plugin', fr: '/studio/plugin/bass/', en: '/en/studio/plugin/bass/', h1Traduit: false },
+  { nom: 'guide', fr: '/studio/daw-gratuit-mac-windows/', en: '/en/studio/free-daw-mac-windows/', h1Traduit: true },
+];
+
+//ms comment : Starts a static server for dist and returns its stop function
+function servir(): Promise<() => void> {
+  const serveur = createServer((req, res) => {
+    const brut = decodeURIComponent((req.url ?? '/').split('?')[0] ?? '/');
+    let chemin = normalize(join(DIST, brut));
+    if (!chemin.startsWith(DIST)) {
+      res.writeHead(403).end();
+      return;
+    }
+    try {
+      if (statSync(chemin).isDirectory()) chemin = join(chemin, 'index.html');
+      const corps = readFileSync(chemin);
+      res.writeHead(200, { 'content-type': TYPES[extname(chemin)] ?? 'application/octet-stream' });
+      res.end(corps);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  return new Promise((ok) => {
+    serveur.listen(PORT, '127.0.0.1', () => ok(() => serveur.close()));
+  });
+}
+
+//ms comment : Metadata extracted from a pre-rendered HTML file
+interface MetaAttendue {
+  readonly lang: string;
+  readonly title: string;
+  readonly description: string;
+  readonly canonical: string;
+  readonly ogTitle: string;
+  readonly ogUrl: string;
+  readonly ogLocale: string;
+  readonly altFr: string;
+  readonly altEn: string;
+}
+
+//ms comment : Decodes basic HTML entities used by prerender.ts
+const decoderEntites = (s: string): string =>
+  s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+//ms comment : Reads expected head metadata from the pre-rendered index.html
+function lireMetaAttendue(chemin: string): MetaAttendue {
+  const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
+  const attr = (motif: RegExp): string => decoderEntites((html.match(motif)?.[1] ?? '').trim());
+  return {
+    lang: attr(/<html[^>]*lang="([^"]+)"/),
+    title: attr(/<title>([^<]+)<\/title>/),
+    description: attr(/<meta\s+name="description"\s+content="([^"]*)"/),
+    canonical: attr(/<link\s+rel="canonical"\s+href="([^"]*)"/),
+    ogTitle: attr(/<meta\s+property="og:title"\s+content="([^"]*)"/),
+    ogUrl: attr(/<meta\s+property="og:url"\s+content="([^"]*)"/),
+    ogLocale: attr(/<meta\s+property="og:locale"\s+content="([^"]*)"/),
+    altFr: attr(/<link\s+rel="alternate"\s+hreflang="fr"\s+href="([^"]*)"/),
+    altEn: attr(/<link\s+rel="alternate"\s+hreflang="en"\s+href="([^"]*)"/),
+  };
+}
+
+//ms comment : Measured DOM snapshot after React has mounted
+interface MesurePage {
+  readonly lang: string;
+  readonly pathname: string;
+  readonly title: string;
+  readonly description: string;
+  readonly canonical: string;
+  readonly ogTitle: string;
+  readonly ogUrl: string;
+  readonly ogLocale: string;
+  readonly altFr: string;
+  readonly altEn: string;
+  readonly h1: string;
+  readonly avisHref: string | null;
+}
+
+//ms comment : Launches Chrome with Playwright, falling back to bundled Chromium
+async function ouvrirNavigateur() {
+  try {
+    return await chromium.launch({ channel: 'chrome', headless: true });
+  } catch {
+    return await chromium.launch({ headless: true });
+  }
+}
+
+//ms comment : Audits a single page after React hydration
+async function mesurerPage(
+  navigateur: Awaited<ReturnType<typeof ouvrirNavigateur>>,
+  chemin: string,
+  locale: string
+): Promise<MesurePage> {
+  const contexte = await navigateur.newContext({ locale, viewport: { width: 1280, height: 800 } });
+  const page = await contexte.newPage();
+  try {
+    await page.goto(`${ORIGINE_LOCALE}${chemin}`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(
+      'document.querySelector("main.prerendu") === null && document.querySelector("h1") !== null && document.querySelector("h1").textContent.trim().length > 0',
+      { timeout: 25000 }
+    );
+    await page.waitForTimeout(300);
+    return (await page.evaluate(`(() => {
+      const m = (sel, attr = 'content') => document.head.querySelector(sel)?.getAttribute(attr) ?? '';
+      const avis = document.querySelector('.avis-langue a[href]');
+      const visible = avis && getComputedStyle(avis).display !== 'none' && avis.getBoundingClientRect().height > 0;
+      return {
+        lang: document.documentElement.lang,
+        pathname: location.pathname,
+        title: document.title,
+        description: m('meta[name="description"]'),
+        canonical: m('link[rel="canonical"]', 'href'),
+        ogTitle: m('meta[property="og:title"]'),
+        ogUrl: m('meta[property="og:url"]'),
+        ogLocale: m('meta[property="og:locale"]'),
+        altFr: m('link[rel="alternate"][hreflang="fr"]', 'href'),
+        altEn: m('link[rel="alternate"][hreflang="en"]', 'href'),
+        h1: (document.querySelector('h1')?.textContent ?? '').replace(/\\s+/g, ' ').trim(),
+        avisHref: visible ? avis.getAttribute('href') : null,
+      };
+    })()`)) as MesurePage;
+  } finally {
+    await contexte.close();
+  }
+}
+
+const arreter = await servir();
+const navigateur = await ouvrirNavigateur();
+const erreurs: string[] = [];
+
+try {
+  // 1. Audit all 10 FR/EN pairs with an English browser and empty storage
+  for (const paire of PAIRES) {
+    const attendueFr = lireMetaAttendue(paire.fr);
+    const attendueEn = lireMetaAttendue(paire.en);
+    const fr = await mesurerPage(navigateur, paire.fr, 'en-US');
+    const en = await mesurerPage(navigateur, paire.en, 'en-US');
+
+    for (const [label, attendu, vu, jumelle] of [
+      [`${paire.nom} (fr)`, attendueFr, fr, paire.en],
+      [`${paire.nom} (en)`, attendueEn, en, null],
+    ] as const) {
+      if (vu.lang !== attendu.lang) erreurs.push(`${label} : lang=${vu.lang}, attendu=${attendu.lang}`);
+      if (vu.pathname !== attendu.canonical.replace(ORIGINE_PROD, '')) erreurs.push(`${label} : redirect vers ${vu.pathname}`);
+      if (vu.title !== attendu.title) erreurs.push(`${label} : title="${vu.title}", attendu="${attendu.title}"`);
+      if (vu.description !== attendu.description) erreurs.push(`${label} : description differente du pre-rendu`);
+      if (vu.canonical !== attendu.canonical) erreurs.push(`${label} : canonical=${vu.canonical}, attendu=${attendu.canonical}`);
+      if (vu.ogTitle !== attendu.ogTitle) erreurs.push(`${label} : og:title different du pre-rendu`);
+      if (vu.ogUrl !== attendu.ogUrl) erreurs.push(`${label} : og:url=${vu.ogUrl}, attendu=${attendu.ogUrl}`);
+      if (vu.ogLocale !== attendu.ogLocale) erreurs.push(`${label} : og:locale=${vu.ogLocale}, attendu=${attendu.ogLocale}`);
+      if (vu.altFr !== attendu.altFr) erreurs.push(`${label} : hreflang fr=${vu.altFr}, attendu=${attendu.altFr}`);
+      if (vu.altEn !== attendu.altEn) erreurs.push(`${label} : hreflang en=${vu.altEn}, attendu=${attendu.altEn}`);
+      if (!vu.h1) erreurs.push(`${label} : h1 vide apres rendu`);
+      if (jumelle && vu.avisHref !== jumelle) erreurs.push(`${label} : avis langue=${vu.avisHref}, attendu=${jumelle}`);
+    }
+    if (paire.h1Traduit && fr.h1 === en.h1) {
+      erreurs.push(`${paire.nom} : h1 identique en FR et EN ("${fr.h1}")`);
+    }
+    console.log(`  ${paire.nom.padEnd(10)} fr=${fr.lang} ("${fr.h1.slice(0, 32)}") | en=${en.lang} ("${en.h1.slice(0, 32)}")`);
+  }
+
+  // 2. French browser on an English URL keeps English and links back to French
+  const enDepuisFr = await mesurerPage(navigateur, '/studio/plugin/bass/'.replace(/^/, '/en'), 'fr-FR');
+  if (enDepuisFr.lang !== 'en') erreurs.push(`plugin en (fr-FR) : lang=${enDepuisFr.lang}, attendu=en`);
+  if (enDepuisFr.avisHref !== '/studio/plugin/bass/') erreurs.push(`plugin en (fr-FR) : avis langue=${enDepuisFr.avisHref}, attendu=/studio/plugin/bass/`);
+
+  // 3. Bare root follows browser language when storage is empty
+  for (const [loc, attendu] of [
+    ['en-US', 'en'],
+    ['fr-FR', 'fr'],
+  ] as const) {
+    const ctx = await navigateur.newContext({ locale: loc });
+    const page = await ctx.newPage();
+    await page.goto(`${ORIGINE_LOCALE}/`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction('document.querySelector("main.prerendu") === null', { timeout: 25000 });
+    const lang = (await page.evaluate('document.documentElement.lang')) as string;
+    if (lang !== attendu) erreurs.push(`racine / (${loc}) : lang=${lang}, attendu=${attendu}`);
+    await ctx.close();
+  }
+
+  // 4. English in-app navigation stays on /en/ URLs across reload
+  {
+    const ctx = await navigateur.newContext({ locale: 'en-US' });
+    const page = await ctx.newPage();
+    await page.goto(`${ORIGINE_LOCALE}/en/studio/`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction('document.querySelector("main.prerendu") === null', { timeout: 25000 });
+    await page.evaluate('location.hash = "#/studio/plugin/bass"');
+    await page.waitForFunction('location.pathname === "/en/studio/plugin/bass/"', { timeout: 10000 });
+    await page.evaluate('location.hash = "#/studio/guide/daw-gratuit"');
+    await page.waitForFunction('location.pathname === "/en/studio/free-daw-mac-windows/"', { timeout: 10000 });
+    await page.reload({ waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction('document.querySelector("main.prerendu") === null', { timeout: 25000 });
+    const apres = (await page.evaluate('({ lang: document.documentElement.lang, path: location.pathname })')) as { lang: string; path: string };
+    if (apres.lang !== 'en' || apres.path !== '/en/studio/free-daw-mac-windows/') {
+      erreurs.push(`navigation en : apres rechargement lang=${apres.lang} path=${apres.path}`);
+    }
+    await ctx.close();
+  }
+} finally {
+  await navigateur.close();
+  arreter();
+}
+
+if (erreurs.length > 0) {
+  console.error(`\nECHEC check:langue-seo (${erreurs.length} erreur(s)) :`);
+  for (const e of erreurs) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+console.log(`\nLangue SEO : ${PAIRES.length} paires FR/EN, avis de langue, racine et navigation /en/ conformes.`);

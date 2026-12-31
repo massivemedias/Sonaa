@@ -13,6 +13,9 @@ import { LecteurProvider } from './lecture/LecteurContexte.tsx';
 import { MARCHAND_ACTIF } from './config.ts';
 import { compterLaVisite, enregistrerLeServiceWorker, purgerSiDemande } from './lib/pwa.ts';
 import { ancreCourante, ancreEnClair, ancreSuperflue, cheminAligne, hashDuChemin } from './lib/chemins.ts';
+import { langue } from './langue/langue.ts';
+import { synchroniserMetaRoute } from './lib/seo-tete.ts';
+import { AvisLangue } from './atlas/AvisLangue.tsx';
 import { demarrerMesure } from './lib/mesure.ts';
 import { PwaLayer } from './atlas/PwaLayer.tsx';
 import { AuthButton } from './atlas/AuthButton.tsx';
@@ -53,20 +56,11 @@ let derniereAncre = '';
 function alignerLeChemin(): void {
   const precedent = window.location.pathname;
   const ancre = ancreCourante();
-  const chemin = cheminAligne(ancre, precedent);
+  const chemin = cheminAligne(ancre, precedent, langue);
   const montree = ancreSuperflue(ancre, chemin) ? '' : window.location.hash;
   if (chemin !== precedent || montree !== window.location.hash) window.history.replaceState(window.history.state, '', chemin + window.location.search + montree);
   derniereAncre = ancre;
-  const canonique = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (canonique && !document.head.querySelector('meta[name="sonaa-introuvable"]')) {
-    /* Si la coquille de la racine (canonique /) a ete servie pour une autre
-       adresse, ou si la navigation vient de changer de page, le canonique
-       suit l'adresse officielle de la page ouverte. */
-    if (chemin !== precedent || (canonique.getAttribute('href') === 'https://sonaa.ca/' && chemin !== '/')) {
-      const officiel = /^\/(sons|mixtapes)\/$/.test(chemin) ? '/tracks/' : chemin.replace(/^\/sons\//, '/mixtapes/');
-      canonique.setAttribute('href', `https://sonaa.ca${officiel}`);
-    }
-  }
+  synchroniserMetaRoute(chemin, precedent);
 }
 alignerLeChemin();
 window.addEventListener('hashchange', alignerLeChemin);
@@ -436,6 +430,7 @@ function App() {
       <RechercheGlobale />
       {/* Hors du Suspense : un bandeau « hors ligne » doit pouvoir s'afficher
           même si le chunk de la page en cours n'a pas pu être chargé. */}
+      <AvisLangue />
       <PwaLayer />
     </LecteurProvider>
     </MotionRacine>

@@ -88,7 +88,10 @@ const CONTROLES = [
   /* MEME RAISON, MEME PLACE : neuf pages a huit largeurs dans un vrai
      Chrome, aucun debordement, les deux barres a leur hauteur, les cibles
      a 44 px, le repli du verre. Voir scripts/check-mobile.ts et ADR-089. */
-  ['mobile', 'npm run check:mobile --silent']
+  ['mobile', 'npm run check:mobile --silent'],
+  /* PARITE DE LANGUE ET DE METADONNEES SEO (ADR-153) : dix paires FR/EN
+     ouvertes dans un Chrome regle en en-US avec stockage vide. */
+  ['seo langue', 'npm run check:langue-seo --silent']
 ];
 
 /* LA BARRIERE VERIFIE QU'ELLE COUVRE LE DEPLOIEMENT, et elle le fait toute
