@@ -5,6 +5,7 @@
   "autoshift": [832, 336],
   "backline": [880, 336],
   "backline-fx": [880, 336],
+  "backline-grand": [1180, 590],
   "bass": [1240, 336],
   "bell": [799, 336],
   "cargo": [651, 336],
@@ -33,6 +34,7 @@
   "hell": [876, 336],
   "hell-grand": [1140, 530],
   "hydra": [880, 336],
+  "hydra-grand": [1180, 630],
   "kick": [880, 336],
   "limbo": [880, 336],
   "limbo-grand": [1399, 971],
@@ -66,5 +68,6 @@
   "vocoder": [812, 336],
   "wave": [1240, 336],
   "wave-grand": [1289, 890],
-  "zenith": [1240, 336]
+  "zenith": [1240, 336],
+  "zenith-grand": [1289, 730]
 }

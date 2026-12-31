@@ -202,6 +202,7 @@ export function MurDAffiches() {
         <Affiche nom="vintage" fond="creme" image="vintage" />
         <Affiche nom="arp" fond="brun" image="arp-grand" />
         <Affiche nom="patch" fond="nuit" image="patch-grand" />
+        <Affiche nom="backline" fond="creme" image="backline-grand" seule />
       </Famille>
       <Famille cle="batteries" bande={2}>
         <Affiche nom="drum-box" fond="brun" image="drum-box-grand" seule />
@@ -214,11 +215,13 @@ export function MurDAffiches() {
         <Affiche nom="editor" fond="creme" image="editor-grand" />
       </Famille>
       <Famille cle="effets" bande={6}>
+        <Affiche nom="hydra" fond="creme" image="hydra-grand" seule />
         <Affiche nom="filter" fond="sapin" image="filter-grand" />
         <Affiche nom="disto" fond="brun" image="disto-grand" />
         <Affiche nom="reverb" fond="nuit" image="reverb-grand" seule />
         <Affiche nom="comp" fond="creme" image="comp-grand" />
         <Affiche nom="hell" fond="brun" image="hell-grand" />
+        <Affiche nom="zenith" fond="sapin" image="zenith-grand" seule />
       </Famille>
       <Habits />
     </div>

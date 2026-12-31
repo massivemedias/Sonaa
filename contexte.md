@@ -57,6 +57,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
   celle de sonaa.ca, sur toutes ses pages (Synthés, Batteries, Platines, Effets, RTFM, Aide, Obtenir la bêta). RTFM ne
   va plus jamais dans le menu de sonaa.ca. L'accueil du RTFM est refait en images. Code : `src/studio/BarreStudio.tsx`.
+- **Trois affiches de plus sur `/studio/`** (31 déc 2026) : Hydra, Zenith et Backline ont leur affiche plein écran, chacune son
+  motif (`src/studio/Motifs.tsx`) : 21 affiches de plugin. Backline ferme les synthés, Hydra ouvre les effets, Zenith les ferme.
 - **52 plugins sur le site** (31 déc 2026, demande de Mika) : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont
   leur page, leur image et leur phrase, en français et en anglais. Seul Channel Mixer n'a pas de page (il est déjà sur
   chaque piste), il reste nommé dans le RTFM. L'adresse `46-plugins-synthes-effets-integres` garde son nombre : elle est
@@ -162,7 +164,7 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 - **Une affiche par plugin et la liste d'attente du Studio publiées sur `main`** (26 déc 2026, demandes de
   Mika, ADR-141) : l'accueil ne garde que l'essentiel du Studio (nom, sortie, une image, « En savoir plus »).
-  Sur `/studio/`, 18 plugins ont chacun leur affiche (figure, couleurs, nom en
+  Sur `/studio/`, 18 plugins (21 depuis le 31 déc) ont chacun leur affiche (figure, couleurs, nom en
   grand, vraie face), captures refaites en 1.1.833 avec les nouveaux Rétro du logiciel et la nouvelle Drum Box. « Me prévenir à la
   sortie » ouvre une petite fenêtre avec un champ courriel ; la liste est dans l'admin, « Liste du Studio »,
   avec le lien de désabonnement de chacun. Aucun envoi sans l'accord de Mika ; les membres du site n'ont pas
@@ -656,6 +658,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : grandes affiches de Hydra (des cous et leurs têtes), Zenith (le spectre autour d'un cadran) et
+  Backline (une guitare dans le ruban) sur `/studio/`, slogans et captures en français et en anglais.
 - 31 déc 2026, Claude Code : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont leur page (« chaque plugin doit
   avoir sa place », Mika) : 52 plugins partout, textes et images en français et en anglais, images de partage refaites.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en

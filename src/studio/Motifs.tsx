@@ -348,11 +348,83 @@ const comp: Dessin = (haut) => {
   });
 };
 
+/* BACKLINE : une guitare, et le son qui s'elargit autour d'elle. */
+//ms comment : The drawing of Backline: a guitar and its rings of sound
+const backline: Dessin = (haut) => {
+  const [x, y, taille, angle, e] = haut ? [300, 662, 0.9, -7, 19] : [1130, 176, 0.98, -7, 32];
+  const corps = 'M128 -26C138 -62 168 -84 196 -112C212 -140 180 -156 140 -146C92 -132 62 -98 12 -98C-48 -98 -84 -146 -152 -146C-234 -146 -266 -74 -266 2C-266 86 -224 156 -142 156C-70 156 -50 108 2 108C52 108 84 138 124 136C156 134 170 112 154 90C138 66 128 52 128 26Z';
+  const manche = 'M110 -20H640L664 -40L792 -52C812 -50 812 -20 792 -14L690 20H110Z';
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${taille})`}>
+      {TOURS.slice(0, 6).map((k) => (
+        <path key={k} className="mo-rond" d={`${corps}${manche}`} strokeLinejoin="round" style={{ fill: c(k), stroke: c(k), strokeWidth: (6 - k) * 2 * e, '--rang': k } as CSSProperties} />
+      ))}
+      <path d={corps} style={{ fill: c(6) }} />
+      <path d={manche} className="mo-trou" />
+      {[-96, 22].map((px) => <rect key={px} x={px} y="-44" width="40" height="88" rx="10" className="mo-trou" />)}
+      <rect x="-196" y="-50" width="26" height="100" rx="8" className="mo-trou" />
+      {[-9, 0, 9].map((c1, i) => <path key={c1} d={`M-184 ${c1 * 3.2}L110 ${c1 * 1.4}H664`} style={{ fill: 'none', stroke: c(i + 1), strokeWidth: 5 }} />)}
+      {[[-132, 104], [-84, 84]].map(([px, py]) => <circle key={px} cx={px} cy={py} r="17" className="mo-trou" />)}
+    </g>
+  );
+};
+
+/* HYDRA : un seul corps, et des tetes qui se relevent de partout. */
+//ms comment : The drawing of Hydra: necks that rise, each with its head
+const hydra: Dessin = (haut) => {
+  //ms comment : Each neck: foot, height of the bend, radius of the bend (negative bends left), first colour
+  const cous: readonly (readonly [number, number, number, number])[] = haut
+    ? [[345, 700, -112, 3], [610, 650, 112, 5], [475, 550, -92, 0]]
+    : [[1070, 232, -92, 3], [1370, 168, 92, 5], [1225, 122, -78, 0], [190, 690, 104, 1]];
+  const e = haut ? 92 : 84;
+  return cous.map(([x, y, r, k], i) => {
+    const a = Math.abs(r);
+    const [tx, ty] = [x + 2 * r, y + e * 0.34];
+    const d = `M${x} 1500V${y}a${a} ${a} 0 0 ${r > 0 ? 1 : 0} ${2 * r} 0V${ty}`;
+    return (
+      <g key={i}>
+        {[1, 0.62, 0.24].map((q, j) => <Bande key={q} k={k + j} rang={i} e={e * q} d={d} />)}
+        <path d={`M${tx} ${ty + e}v${e * 0.52}m${-e * 0.24} ${e * 0.3}l${e * 0.24} ${-e * 0.3}l${e * 0.24} ${e * 0.3}`} style={{ fill: 'none', stroke: c(k + 6), strokeWidth: e * 0.13 }} />
+        <Disques x={tx} y={ty + e * 0.3} r={e * 0.84} ecart={e * 0.19} de={k} n={4} />
+        <circle cx={tx} cy={ty + e * 0.3} r={e * 0.17} className="mo-trou" />
+      </g>
+    );
+  });
+};
+
+/* ZENITH : le spectre du morceau, monte tout en haut du cadran. */
+//ms comment : The drawing of Zenith: the spectrum of a track around a dial
+const zenith: Dessin = (haut) => {
+  const [x, y, r, long, n] = haut ? [450, 850, 176, 190, 41] : [1180, 300, 150, 230, 45];
+  //ms comment : Length of a bar, from its place on the half circle
+  const force = (q: number): number => 0.5 + 0.28 * Math.sin(q * Math.PI) + 0.13 * Math.sin(q * 19) + 0.09 * Math.sin(q * 47);
+  return (
+    <>
+      {TOURS.map((k) => (
+        <path
+          key={k}
+          className="mo-bande"
+          pathLength={1}
+          d={Array.from({ length: n }, (_, i) => i).filter((i) => Math.min(6, Math.floor((Math.abs(i / (n - 1) - 0.5) * 2) * 7)) === k).map((i) => {
+            const q = i / (n - 1);
+            const a = Math.PI * (1 + q);
+            const [u, v] = [Math.cos(a), Math.sin(a)];
+            const f = r + 26 + long * force(q);
+            return `M${n1(x + u * (r + 26))} ${n1(y + v * (r + 26))}L${n1(x + u * f)} ${n1(y + v * f)}`;
+          }).join('')}
+          style={{ stroke: c(k), strokeWidth: haut ? 12 : 11, '--rang': k } as CSSProperties}
+        />
+      ))}
+      <Disques x={x} y={y} r={r} ecart={r / 7} />
+    </>
+  );
+};
+
 //ms comment : Every drawing by name
 const DESSINS = {
   limbo, wave, bass, touch, tandem, vintage, arp, patch,
   'drum-box': drumBox, cargo, decks, sampler, editor,
-  filter, disto, reverb, hell, comp,
+  filter, disto, reverb, hell, comp, backline, hydra, zenith,
 } satisfies Record<string, Dessin>;
 //ms comment : Name of a drawing
 export type NomDeMotif = keyof typeof DESSINS;
@@ -362,7 +434,7 @@ export type NomDeMotif = keyof typeof DESSINS;
 const HAUT_DE = {
   limbo: 425, wave: 395, bass: 375, touch: 425, tandem: 405, vintage: 505, arp: 420, patch: 380,
   'drum-box': 450, cargo: 450, decks: 280, sampler: 425, editor: 395,
-  filter: 435, disto: 380, reverb: 425, hell: 425, comp: 420,
+  filter: 435, disto: 380, reverb: 425, hell: 425, comp: 420, backline: 394, hydra: 408, zenith: 420,
 } satisfies Record<NomDeMotif, number>;
 
 //ms comment : Shows a drawing

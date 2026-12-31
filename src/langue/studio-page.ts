@@ -261,6 +261,9 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     reverb: 'Plus grand que la pièce.',
     hell: 'Chaque tour tombe plus bas.',
     comp: 'Serre fort, ça tient.',
+    backline: 'Joue de la guitare, sans guitare.',
+    hydra: 'Un son entre, dix têtes le croquent.',
+    zenith: 'Ton morceau, prêt à sortir.',
   },
   pieces: { titre: 'Et huit pièces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell et Perc, sans un seul sample.' },
   habits: {
@@ -509,6 +512,9 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     reverb: 'Bigger than the room.',
     hell: 'Every pass falls lower.',
     comp: 'Squeeze hard, it holds.',
+    backline: 'Play guitar. No guitar needed.',
+    hydra: 'One sound in, ten heads bite.',
+    zenith: 'Your track, ready to go out.',
   },
   pieces: { titre: 'Plus eight pieces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell and Perc, without a single sample.' },
   habits: {

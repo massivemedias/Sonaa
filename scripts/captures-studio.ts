@@ -93,6 +93,7 @@ const AFFICHES: Record<string, string> = {
   kick: 'ruban', snare: 'ruban', hat: 'ruban', clap: 'ruban', tom: 'ruban', cymbal: 'ruban', bell: 'ruban', perc: 'ruban',
   'decks-grand': 'ruban', 'sampler-grand': 'retrocreme', 'editor-grand': 'retronuit',
   'filter-grand': 'retrocreme', 'disto-grand': 'retronuit', 'reverb-grand': 'retrocreme', 'comp-grand': 'ruban', 'hell-grand': 'retrocreme',
+  'backline-grand': 'ruban', 'hydra-grand': 'retronuit', 'zenith-grand': 'retrocreme',
 };
 //ms comment : Size of each picture written
 const mesures: Record<string, [number, number]> = {};
