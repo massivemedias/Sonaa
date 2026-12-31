@@ -28,7 +28,8 @@ sera 0$ ».
   (migration `20261231100000`), avec le même secret du coffre, au plus 60 avis par jour pour rester
   sous le forfait gratuit. Les billets passent encore par la passerelle, pas par ici.
 - **Aide** (`/studio/aide/`, `/en/studio/help/`) : installer sur Mac et sur Windows, sept pannes
-  courantes, puis le formulaire.
+  courantes, puis le formulaire et le serveur Discord « Sonaa Studio » (créé le 31 décembre 2026, son
+  adresse est `DISCORD_STUDIO` dans `src/lib/studio.ts`, aussi au bas de `/studio/`).
 - **Obtenir la bêta** (`/studio/obtenir/`, `/en/studio/get/`) : une commande à 0 $, avec ce qui est
   compris. Aucune carte n'est demandée. Le bouton est `GesteStudio` : l'inscription avant la
   sortie, les deux téléchargements après, sans rien à changer ici.

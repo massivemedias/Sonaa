@@ -12,7 +12,7 @@ import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage, type FigureDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
-import { MENTION_VST } from '../lib/studio.ts';
+import { DISCORD_STUDIO, MENTION_VST } from '../lib/studio.ts';
 import { EnTeteStudio } from './BarreStudio.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, type FamilleStudio, type SlugPlugin } from './plugins.ts';
@@ -161,6 +161,9 @@ export function SectionsSeoStudio() {
         </div>
         <div className="stu-gestes">
           <BoutonContact className="stu-savoir">{t.contact.aide.ecrireBouton}</BoutonContact>
+          <a className="stu-savoir" href={DISCORD_STUDIO} target="_blank" rel="noopener noreferrer">
+            {t.contact.aide.discordBouton}
+          </a>
           <a className="stu-savoir" href="#/studio/aide">
             {t.contact.aide.menu}
           </a>

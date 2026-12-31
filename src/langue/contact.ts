@@ -67,6 +67,9 @@ export interface TexteContact {
     readonly ecrireTitre: string;
     readonly ecrireTexte: string;
     readonly ecrireBouton: string;
+    readonly discordTitre: string;
+    readonly discordTexte: string;
+    readonly discordBouton: string;
   };
   //ms comment : Texts of the order page, free during the beta
   readonly commande: {
@@ -125,7 +128,7 @@ export const CONTACT_FR: TexteContact = {
     echec: 'Ton message n’est pas parti, mais il est toujours là.',
   },
   secours: 'L’envoyer depuis ta boîte courriel',
-  fin: { titre: 'Une question\u00a0?', texte: 'L’aide répond aux plus fréquentes. Pour le reste, écris-nous.' },
+  fin: { titre: 'Une question\u00a0?', texte: 'L’aide répond aux plus fréquentes. Pour le reste, écris-nous ou passe sur Discord.' },
   admin: {
     onglet: 'Messages',
     titre: 'Depuis le site',
@@ -177,6 +180,9 @@ export const CONTACT_FR: TexteContact = {
     ecrireTitre: 'Pas trouvé\u00a0?',
     ecrireTexte: 'Un message par problème, c’est plus facile à suivre.',
     ecrireBouton: 'Nous écrire',
+    discordTitre: 'Discord',
+    discordTexte: 'Pour parler aux autres, faire écouter tes tracks, demander un coup de main ou proposer une idée. En français et en anglais.',
+    discordBouton: 'Rejoindre le Discord',
   },
   commande: {
     menu: 'Obtenir la bêta',
@@ -249,7 +255,7 @@ export const CONTACT_EN: TexteContact = {
     echec: 'Your message was not sent, but it is still here.',
   },
   secours: 'Send it from your mail app',
-  fin: { titre: 'A question?', texte: 'The help page answers the usual ones. For the rest, write to us.' },
+  fin: { titre: 'A question?', texte: 'The help page answers the usual ones. For the rest, write to us or drop by Discord.' },
   admin: {
     onglet: 'Messages',
     titre: 'From the site',
@@ -301,6 +307,9 @@ export const CONTACT_EN: TexteContact = {
     ecrireTitre: 'Didn’t find it?',
     ecrireTexte: 'One message per problem is easier to follow.',
     ecrireBouton: 'Write to us',
+    discordTitre: 'Discord',
+    discordTexte: 'To talk with other users, share your tracks, ask for a hand or suggest an idea. In English and in French.',
+    discordBouton: 'Join the Discord',
   },
   commande: {
     menu: 'Get the beta',

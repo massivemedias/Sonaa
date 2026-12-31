@@ -1,4 +1,4 @@
-/* LES MOTS DE LA PAGE « TA PREMIÈRE TRACK ». Voir docs/adr/ADR-158-premier-morceau.md.
+/* LES MOTS DE LA PAGE « TA PREMIERE TRACK ». Voir docs/adr/ADR-158-premier-morceau.md.
  * Les noms des boutons, des menus et des clips sont ceux que le logiciel
  * affiche, dans chaque langue : ils se changent la-bas d'abord. */
 
@@ -51,7 +51,7 @@ export const PREMIER_MORCEAU_FR: TextePremierMorceau = {
     { image: 'trois', nom: 'Ajoute une basse et une mélodie', texte: 'Octave Sidewalk sur la piste 2, Sixteen Lanes sur la piste 3, et tu les lances. Chaque clip attend la mesure suivante pour entrer\u00a0: tu tombes toujours juste.', alt: 'Trois clips qui jouent ensemble : batterie, basse et mélodie' },
     { image: 'tourner', nom: 'Change le son', texte: 'En bas, les potards du clip choisi. Tourne Filter vers le bas\u00a0: le son s’assombrit. Vers le haut, il s’ouvre.', alt: 'Le potard Filter de la mélodie en train de tourner' },
     { image: 'dupliquer', nom: 'Fais une intro', texte: 'À droite, un clic droit sur la ligne 1, puis Dupliquer. Sur la ligne 1, clique sur la mélodie et efface-la avec la touche Suppr\u00a0: la ligne 1 est ton intro, la ligne 2 ton moment fort.', alt: 'Le menu de la ligne 1, sur Dupliquer' },
-    { image: 'track', nom: 'Monte ta track', texte: 'Un clic droit sur chaque ligne, puis «\u00a0Ajouter à la fin de Track\u00a0». Ouvre Track, en haut à droite, et appuie sur le bouton Track puis sur Lecture. Tout choisir, puis Dupliquer, dans le menu Édition, double la track.', alt: 'La track posée dans la vue Track, avec ses trois pistes' },
+    { image: 'track', nom: 'Monte ta track', texte: 'Un clic droit sur chaque ligne, puis «\u00a0Ajouter à la fin de Track\u00a0». Ouvre Track, en haut à droite, et appuie sur le bouton Track puis sur Lecture. Tout choisir, puis Dupliquer, dans le menu Édition, double ta track.', alt: 'La track posée dans la vue Track, avec ses trois pistes' },
     { image: 'exporter', nom: 'Exporte', texte: 'Menu Fichier, «\u00a0Exporter...\u00a0», puis Exporter. Tu as un vrai fichier WAV, à envoyer à qui tu veux. Au même endroit, sonaa.ca le publie sur ta page.', alt: 'La fenêtre Exporter' },
   ],
   suiteTitre: 'Et après',

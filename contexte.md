@@ -43,15 +43,14 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 - **Contact, Aide et commande à 0 $** (31 déc 2026, demande de Mika, ADR-154) : « Contact » en premier dans le pied de
   page, une fenêtre pour écrire sans compte, les messages dans l'onglet « Messages » de l'admin (`#/admin/retours`) avec
-  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). En ligne.
-  Reste à appliquer la migration `20261231090000_messages_site.sql` (Supabase demande un oui de Mika à l'écran) : d'ici là,
-  la fenêtre propose d'envoyer le message depuis sa propre boîte. Le vrai paiement est sur une autre branche (ADR-151) et
-  attend le prix.
+  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). En ligne, base comprise :
+  la migration `20261231090000_messages_site.sql` est installée depuis le 31 déc 2026 à midi (collée par Mika, ne pas la
+  rejouer). Le vrai paiement est sur une autre branche (ADR-151) ; le prix est choisi, la vente reste éteinte.
 - **Avis à Mika par Resend** (31 déc 2026, « Oui » de Mika, ADR-154) : la passerelle Cloudflare répond 502 pour sonaa.ca.
-  La fonction `prevenir-mika` est déployée ; elle attend la migration `20261231100000_avis_par_resend.sql`, à installer
-  avec celle de `messages_site`. Les billets passent encore par Cloudflare.
-- **« Ton premier morceau » et la démo en une minute** (31 déc 2026, demande de Mika, ADR-158) :
-  `/studio/premier-morceau/` et `/en/studio/first-track/`, un film d'une minute par langue puis neuf gestes en images,
+  La fonction `prevenir-mika` est déployée et la migration `20261231100000_avis_par_resend.sql` installée (31 déc 2026,
+  collée par Mika) : un vrai message d'essai est parti de bout en bout. Les billets passent encore par Cloudflare.
+- **« Ta première track » et la démo en une minute** (31 déc 2026, demande de Mika, ADR-158 ; « Ton premier morceau »
+  jusqu'à midi, l'ancienne adresse marche) : `/studio/premiere-track/` et `/en/studio/first-track/`, un film d'une minute par langue puis neuf gestes en images,
   liés depuis l'accueil du Studio, le menu Aide, la page Aide et la commande à 0 $. Tout vient de la vraie app : une face
   refaite se corrige aussi ici (sources dans `/mnt/project-files/sonaa/demo/sources/`).
 - **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
@@ -663,6 +662,10 @@ que les labels aillent la chercher selon le style ».
 
 - 31 déc 2026, Claude Code : le guide d'Arp refait en quinze affiches, comme les plugins sur `/studio/`, chacune son
   ruban (`src/studio/rtfm/Dessins.tsx`) ; la page serrée en lettres cursives est retirée, sa police aussi (ADR-155).
+- 31 déc 2026, Claude Code : le serveur Discord « Sonaa Studio » créé, son lien sur la page Aide et au bas de `/studio/`
+  (`DISCORD_STUDIO` dans `src/lib/studio.ts`), en français et en anglais.
+- 31 déc 2026, Claude Code : « Ton premier morceau » devient « Ta première track » (page, menus, adresse, film) ; messages
+  du site et avis par courriel installés dans la base et essayés de bout en bout.
 - 31 déc 2026, Claude Code : le guide d'Arp porte le vrai logo d'Arp et tient en 6 écrans sur ordinateur au lieu de 17,
   chapitres côte à côte (ADR-155).
 - 31 déc 2026, Claude Code : le guide d'Arp refait en page à lire, plus fine et sans jouet (ADR-155, « Suite : une page à
@@ -831,5 +834,3 @@ est la publication.
 - 23 nov 2026 : création de ce fichier (`0f89230`). Publié.
 - 23 nov 2026 : carte mondiale des maisons mères, un point par label (`8a74cda`).
   Remplacée par la carte par ville.
-- 31 déc 2026, Claude Code : la page française « Ton premier morceau » s’appelle « Ta première track » (demande de
-  Mika). L’adresse `/studio/premier-morceau/` ne change pas.

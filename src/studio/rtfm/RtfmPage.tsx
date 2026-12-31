@@ -359,7 +359,7 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
               </nav>
               <div className="aff-mur">
                 {guide.chapitres.map((c) => (
-                  <AfficheDuChapitre key={c.id} vers={vers} slug={slug} charge={charge} chapitre={c} />
+                  <AfficheDuChapitre vers={vers} key={c.id} slug={slug} charge={charge} chapitre={c} />
                 ))}
               </div>
               <p className="stu-large rtfm-retour">

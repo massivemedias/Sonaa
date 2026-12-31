@@ -116,8 +116,19 @@ export function langueDeLAdresse(chemin: string, hash = ''): 'fr' | 'en' | null 
 const PAGES_STUDIO = [
   { page: 'aide', fr: 'aide', en: 'help' },
   { page: 'obtenir', fr: 'obtenir', en: 'get' },
-  { page: 'morceau', fr: 'premier-morceau', en: 'first-track' },
+  { page: 'morceau', fr: 'premiere-track', en: 'first-track' },
 ] as const;
+
+/* « TON PREMIER MORCEAU » S'APPELLE « TA PREMIERE TRACK » depuis le 31
+   decembre 2026 (Mika). L'adresse d'avant a ete donnee : elle ouvre la meme page. */
+//ms comment : Older addresses of Studio pages that still open them: old slug, new slug
+const ANCIENNES_PAGES_STUDIO: Readonly<Record<string, string>> = { 'premier-morceau': 'premiere-track' };
+
+//ms comment : Studio page for a slug, in French or English, older slugs included
+function pageStudioDuNom(nom: string | undefined): (typeof PAGES_STUDIO)[number] | undefined {
+  const vrai = nom === undefined ? undefined : (ANCIENNES_PAGES_STUDIO[nom] ?? nom);
+  return PAGES_STUDIO.find((x) => x.fr === vrai || x.en === vrai);
+}
 
 //ms comment : Returns the twin path for the target language, handling Studio guide slugs
 export function cheminDansLangue(chemin: string, cible: 'fr' | 'en'): string {
@@ -127,7 +138,7 @@ export function cheminDansLangue(chemin: string, cible: 'fr' | 'en'): string {
   if (studioGuide) {
     const g = guideParSlug(studioGuide[1] ?? '');
     if (g) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${g.slugEn}/` : `/studio/${g.slugFr}/`;
-    const p = PAGES_STUDIO.find((x) => x.fr === studioGuide[1] || x.en === studioGuide[1]);
+    const p = pageStudioDuNom(studioGuide[1]);
     if (p) return cible === 'en' ? `${PREFIXE_ANGLAIS}/studio/${p.en}/` : `/studio/${p.fr}/`;
   }
   if (cible === 'fr') return nu;
@@ -209,7 +220,7 @@ export function hashDuChemin(chemin: string): string | null {
   const pluginLu = studioPlugin && pluginDeLAdresse(studioPlugin[1] ?? '');
   if (pluginLu) return `#/studio/plugin/${pluginLu}`;
   const studioPage = c.match(/^\/studio\/([a-z-]+)\/$/)?.[1];
-  const pageLue = PAGES_STUDIO.find((x) => x.fr === studioPage || x.en === studioPage);
+  const pageLue = pageStudioDuNom(studioPage);
   if (pageLue) return `#/studio/${pageLue.page}`;
   /* LE RTFM (ADR-155) : son accueil, et une page par guide deja ecrit. */
   if (c === '/studio/rtfm/') return '#/studio/rtfm';

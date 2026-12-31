@@ -1,4 +1,4 @@
-# ADR-158 : ton premier morceau, et la démo en une minute
+# ADR-158 : ta première track, et la démo en une minute
 
 Date : 31 décembre 2026. Statut : accepté ; l'avis de Mika à l'écran est attendu.
 
@@ -10,7 +10,7 @@ faut ça à mort ! »). Pas de page des nouveautés pour l'instant.
 
 ## Ce que c'est
 
-- `/studio/premier-morceau/` et `/en/studio/first-track/` : le film en haut, puis neuf gestes, une
+- `/studio/premiere-track/` et `/en/studio/first-track/` : le film en haut, puis neuf gestes, une
   image chacun, de la fenêtre vide au fichier exporté. Aucune note à écrire : trois clips de la
   banque, une intro, le morceau monté dans Track, l'export.
 - Liens : « La démo en une minute » sur l'accueil du Studio, un menu sous « Aide » dans la barre du
@@ -28,6 +28,9 @@ dans le dépôt du Studio.
 
 ## À savoir
 
+- « Ton premier morceau » s'appelle « Ta première track » depuis le 31 décembre 2026, à midi (Mika) :
+  dans la page, les menus, l'adresse et le film. L'ancienne adresse, `/studio/premier-morceau/`,
+  ouvre toujours la page et dit par un canonique où est la bonne.
 - Une face refaite dans l'app, un clip renommé ou un menu déplacé se corrige aussi ici : refaire les
   prises, pas retoucher les images.
 - Les noms des clips (Back Alley, Octave Sidewalk, Sixteen Lanes) sont ceux de la banque de l'app.
