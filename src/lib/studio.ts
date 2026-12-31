@@ -20,6 +20,11 @@
  * demande le meme compte a sa premiere ouverture. Ce fichier ne cache rien :
  * l'adresse des paquets reste publique, c'est le logiciel qui tient la porte. */
 
+/** Le serveur Discord de Sonaa Studio (Mika, 31 decembre 2026 : « une communaute
+    discord.. pourquoi pas »). Une invitation sans fin et sans limite. */
+//ms comment : Address that opens the Discord server of Sonaa Studio
+export const DISCORD_STUDIO = 'https://discord.gg/GsSf8RemAb';
+
 //ms comment : Systems that Sonaa Studio runs on
 export type Systeme = 'mac' | 'windows';
 //ms comment : Files to download

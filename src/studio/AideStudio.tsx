@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { t } from '../langue/langue.ts';
+import { DISCORD_STUDIO } from '../lib/studio.ts';
 import { EnTeteStudio } from './BarreStudio.tsx';
 import { FilAriane, FinStudio } from './StudioPagesSeo.tsx';
 import './aide-studio.css';
@@ -82,6 +83,12 @@ export function AideStudio() {
           <h2 className="stu-seo-sous-titre">{mots.ecrireTitre}</h2>
           <p className="aid-texte">{mots.ecrireTexte}</p>
           <BoutonContact className="stu-geste">{mots.ecrireBouton}</BoutonContact>
+
+          <h2 className="stu-seo-sous-titre">{mots.discordTitre}</h2>
+          <p className="aid-texte">{mots.discordTexte}</p>
+          <a className="stu-geste" href={DISCORD_STUDIO} target="_blank" rel="noopener noreferrer">
+            {mots.discordBouton}
+          </a>
         </section>
         <FinStudio />
       </main>

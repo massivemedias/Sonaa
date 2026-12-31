@@ -44,7 +44,7 @@ import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langue/studio-seo.ts';
 import { CONTACT_EN, CONTACT_FR } from '../src/langue/contact.ts';
 import { PREMIER_MORCEAU_EN, PREMIER_MORCEAU_FR } from '../src/langue/premier-morceau.ts';
-import { etatDuStudio } from '../src/lib/studio.ts';
+import { DISCORD_STUDIO, etatDuStudio } from '../src/lib/studio.ts';
 import { FAMILLES_STUDIO, PLUGINS, mesureDe, nomDuPlugin } from '../src/studio/plugins.ts';
 import {
   ANCIENS_PLUGINS,
@@ -1488,7 +1488,8 @@ for (const langue of ['fr', 'en'] as const) {
       mots.aide.etapes.map((s) => `<h3>${h(s.nom)}</h3><ol>${s.suite.map((e) => `<li>${h(e)}</li>`).join('')}</ol>`).join('') +
       `<h2>${h(mots.aide.manuelTitre)}</h2><p>${h(mots.aide.manuelTexte)}</p>` +
       `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a></p>` +
-      listeFaqHtml(mots.aide.pannesTitre, mots.aide.pannes),
+      listeFaqHtml(mots.aide.pannesTitre, mots.aide.pannes) +
+      `<h2>${h(mots.aide.discordTitre)}</h2><p>${h(mots.aide.discordTexte)}</p><p><a href="${DISCORD_STUDIO}">${h(mots.aide.discordBouton)}</a></p>`,
     jsonld: [filAriane(filAide), schemaFaq(mots.aide.pannes)],
   });
   const filObtenir = [...fil, { nom: mots.commande.titre, href: cheminObtenir[langue] }];

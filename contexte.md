@@ -658,6 +658,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : le serveur Discord « Sonaa Studio » créé, son lien sur la page Aide et au bas de `/studio/`
+  (`DISCORD_STUDIO` dans `src/lib/studio.ts`), en français et en anglais.
 - 31 déc 2026, Claude Code : « Ton premier morceau » devient « Ta première track » (page, menus, adresse, film) ; messages
   du site et avis par courriel installés dans la base et essayés de bout en bout.
 - 31 déc 2026, Claude Code : le guide d'Arp refait en page à lire, plus fine et sans jouet (ADR-155, « Suite : une page à
