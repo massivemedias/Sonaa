@@ -213,3 +213,10 @@
     font-size: 0.76rem;
   }
 }
+
+/*ms comment : Narrow desktop: tighter links, so the French row stays on one line */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .pied-liens {
+    column-gap: var(--espace-8);
+  }
+}
