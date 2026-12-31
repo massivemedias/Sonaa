@@ -46,3 +46,20 @@ Mika, devant la page de Sonaa Studio : « je ne vois pas le menu, c'est censé �
 
 Remplacé le même jour par ADR-156 : le RTFM est rangé dans le menu de Sonaa Studio, il n'a plus de barre à lui, n'est
 plus dans le menu de sonaa.ca, et son accueil est fait d'images.
+
+## Suite : une page à lire
+
+Mika, le 31 décembre 2026 à 12 h 33, devant le guide d'Arp : « plus fin », « trop grossier comme une présentation
+PowerPoint », « moins interactif aussi ». Sur la carte, il choisit « Une page calme à lire, avec les images et les sons
+à écouter, sans jouet ». Un guide est donc un mode d'emploi imprimé, et les suivants feront pareil :
+
+- Plus d'affiche en haut, plus d'aplats du ruban, plus de grosses lettres dans la page : le nom du plugin, sept traits
+  fins, puis des lignes de deux colonnes (un nom, ce qu'il fait) séparées par un filet.
+- Le petit Arp jouable, la face à cliquer, l'escalier du tutoriel et la recherche de réglages sont retirés. La face est
+  une image numérotée avec sa légende ; les réglages s'ouvrent par groupe.
+- Il ne reste que les sons à cliquer. Un film est une image fixe tant qu'on ne demande pas « Voir et écouter », et
+  s'arrête quand il sort de l'écran. Rien ne bouge seul.
+- Deux polices à elle, à 12 h 42, devant les grosses lettres rondes (« trouve quelque chose de plus interessant que
+  cette font ») : Monoton pour le nom du plugin, en lignes comme le ruban ; Sansita Swashed pour les titres, le slogan et
+  la note, fine et à boucles. Licence OFL, servies par nous (`public/fonts/`).
+- L'accueil du RTFM ne change pas.

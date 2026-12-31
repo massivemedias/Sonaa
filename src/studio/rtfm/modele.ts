@@ -14,18 +14,16 @@ export interface SonDuGuide {
   readonly mot?: string;
 }
 
-//ms comment : A part of the plugin that can be clicked on its picture
+//ms comment : A part of the plugin, numbered on its picture
 export interface Zone {
-  //ms comment : Picture that opens
-  readonly image: string;
   //ms comment : Name of the part
   readonly nom: string;
   //ms comment : What it is for
   readonly texte: string;
   //ms comment : Chapter that says more
   readonly chapitre: string;
-  //ms comment : Left, top, width and height on the picture, in percent
-  readonly place: readonly [number, number, number, number];
+  //ms comment : Middle of its number on the picture, from the left and the top, in percent
+  readonly repere: readonly [number, number];
 }
 
 //ms comment : One block of a chapter
@@ -37,8 +35,7 @@ export type Bloc =
   | { readonly type: 'sons'; readonly titre: string; readonly sons: readonly SonDuGuide[] }
   | { readonly type: 'gestes'; readonly items: readonly (readonly [string, string])[] }
   | { readonly type: 'astuce'; readonly texte: string }
-  | { readonly type: 'jouet' }
-  | { readonly type: 'visite'; readonly zones: readonly Zone[] }
+  | { readonly type: 'visite'; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number]; readonly zones: readonly Zone[] }
   | { readonly type: 'tuto'; readonly pas: readonly { readonly son: string; readonly titre: string; readonly texte: string; readonly regle: string }[] }
   | { readonly type: 'presets'; readonly familles: readonly { readonly nom: string; readonly mot: string; readonly sons: readonly string[] }[] }
   | { readonly type: 'cousins'; readonly items: readonly { readonly nom: string; readonly pareil: string; readonly ici: string }[]; readonly mention: string }
