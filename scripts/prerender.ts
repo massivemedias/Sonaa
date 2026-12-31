@@ -1541,7 +1541,7 @@ for (const langue of ['fr', 'en'] as const) {
         description: pas.film,
         thumbnailUrl: [`${film}.jpg`],
         uploadDate: '2026-12-31T12:00:00-05:00',
-        duration: 'PT1M1S',
+        duration: 'PT1M19S',
         contentUrl: `${film}.mp4`,
         inLanguage: langue,
       },

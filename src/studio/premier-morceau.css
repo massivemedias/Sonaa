@@ -28,7 +28,7 @@
 /*ms comment : First track: number and words of a step; laid out as a grid */
 .pmo-mots {
   display: grid;
-  grid-template-columns: 4.4rem minmax(0, 1fr);
+  grid-template-columns: 5.6rem minmax(0, 1fr);
   align-items: baseline;
 }
 .pmo-mots::before {
@@ -65,6 +65,6 @@
     gap: var(--espace-16);
   }
   .pmo-mots {
-    grid-template-columns: 3.2rem minmax(0, 1fr);
+    grid-template-columns: 4.2rem minmax(0, 1fr);
   }
 }
