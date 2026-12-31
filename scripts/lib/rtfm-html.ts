@@ -27,10 +27,8 @@ function blocEnHtml(b: Bloc, dossier: string, langue: 'fr' | 'en', reglages: Rea
       return paires(b.items);
     case 'astuce':
       return `<p>${h(b.texte)}</p>`;
-    case 'jouet':
-      return `<ol>${x.jouet.liste.map(([a, c]) => `<li><strong>${h(a)}</strong> ${h(c)}</li>`).join('')}</ol>`;
     case 'visite':
-      return paires(b.zones.map((z) => [z.nom, z.texte]));
+      return `<img src="${dossier}images/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy">${paires(b.zones.map((z) => [z.nom, z.texte]))}`;
     case 'tuto':
       return `<ol>${b.pas.map((p) => `<li><strong>${h(p.titre)}</strong> ${h(p.texte)} ${h(x.dansLApp)} : ${h(p.regle)}</li>`).join('')}</ol>`;
     case 'presets':

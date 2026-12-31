@@ -7,7 +7,7 @@ import type { Guide } from './modele.ts';
 //ms comment : The guide of Arp, in English
 export const ARP_EN: Guide = {
   titreSeo: 'Arp, the full guide: sequencer, synth and effects · Sonaa Studio RTFM',
-  description: 'Learn Arp by playing it: a mini Arp in the page, 70 presets to hear, animations, a step by step tutorial and every setting explained.',
+  description: 'The full manual for Arp: 70 presets to hear, annotated pictures, a step by step tutorial and every setting explained.',
   slogan: 'You hold a chord. It plays the line.',
   phrase: 'A sequencer, a synth and its effects, in a single window.',
   vedette: { id: 'p-hypno-seq', nom: 'Hear Hypno Seq', mot: 'The sound Arp arrives with.' },
@@ -30,32 +30,26 @@ export const ARP_EN: Guide = {
       ],
     },
     {
-      id: 'jouer',
-      court: 'Play with it',
-      titre: 'Play with it, right here',
-      blocs: [
-        { type: 'texte', p: ['A small Arp inside your page. Six missions. Nothing to install.'] },
-        { type: 'jouet' },
-      ],
-    },
-    {
       id: 'visite',
       court: 'The tour',
       titre: 'The tour',
       blocs: [
-        { type: 'texte', p: ['Eight tiles around one screen. Click a tile, as in the app: its detail opens in the middle.'] },
+        { type: 'texte', p: ['Eight tiles around one screen. In the app, click a tile: its detail opens in the middle.'] },
         {
           type: 'visite',
+          src: 'sequence',
+          alt: 'The face of Arp, its eight tiles and the Effects tab, numbered 1 to 9',
+          mesure: [2200, 672],
           zones: [
-            { image: 'sequence', nom: 'Sequence', texte: 'The notes. Sixteen steps, a chord, and six lanes to bring them to life.', chapitre: 'sequence', place: [0.6, 9, 21.6, 21] },
-            { image: 'osc1', nom: 'Osc 1', texte: 'The first wave. The character of the sound starts here.', chapitre: 'ondes', place: [0.6, 31.5, 21.2, 21.3] },
-            { image: 'osc2', nom: 'Osc 2', texte: 'The second wave. Slightly out of tune, it widens. A fifth up, it hardens.', chapitre: 'ondes', place: [0.6, 54.4, 21.2, 21.2] },
-            { image: 'sub', nom: 'Sub and noise', texte: 'Low end underneath, breath on top.', chapitre: 'ondes', place: [0.6, 77, 21.2, 21.3] },
-            { image: 'filtre', nom: 'Filter', texte: 'It takes the highs away and gives them back. This is what makes the line move.', chapitre: 'filtre', place: [78.3, 9, 21.2, 21] },
-            { image: 'ampli', nom: 'Amp', texte: 'The volume of each note: dry, round or held.', chapitre: 'ampli', place: [78.3, 31.5, 21.2, 21.3] },
-            { image: 'lfo', nom: 'LFO', texte: 'Ten invisible hands turning the knobs for you.', chapitre: 'lfo', place: [78.3, 54.4, 21.2, 21.2] },
-            { image: 'voix', nom: 'The voices', texte: 'One note or several, sliding or stacked.', chapitre: 'ampli', place: [78.3, 77, 21.2, 21.3] },
-            { image: 'effets', nom: 'Effects', texte: 'The other tab. Twelve effects, four of them full Sonaa Studio plugins.', chapitre: 'effets', place: [94.1, 0, 5.4, 7.6] },
+            { nom: 'Sequence', texte: 'The notes. Sixteen steps, a chord, and six lanes to bring them to life.', chapitre: 'sequence', repere: [16.4, 12.4] },
+            { nom: 'Osc 1', texte: 'The first wave. The character of the sound starts here.', chapitre: 'ondes', repere: [16.4, 35] },
+            { nom: 'Osc 2', texte: 'The second wave. Slightly out of tune, it widens. A fifth up, it hardens.', chapitre: 'ondes', repere: [16.4, 57.7] },
+            { nom: 'Sub and noise', texte: 'Low end underneath, breath on top.', chapitre: 'ondes', repere: [16.4, 80.4] },
+            { nom: 'Filter', texte: 'It takes the highs away and gives them back. This is what makes the line move.', chapitre: 'filtre', repere: [94.1, 12.4] },
+            { nom: 'Amp', texte: 'The volume of each note: dry, round or held.', chapitre: 'ampli', repere: [94.1, 35] },
+            { nom: 'LFO', texte: 'Ten invisible hands turning the knobs for you.', chapitre: 'lfo', repere: [94.1, 57.7] },
+            { nom: 'The voices', texte: 'One note or several, sliding or stacked.', chapitre: 'ampli', repere: [94.1, 80.4] },
+            { nom: 'Effects', texte: 'The other tab. Twelve effects, four of them full Sonaa Studio plugins.', chapitre: 'effets', repere: [98.9, -0.5] },
           ],
         },
       ],
@@ -322,7 +316,7 @@ export const ARP_EN: Guide = {
       court: 'Every setting',
       titre: 'Every setting',
       blocs: [
-        { type: 'texte', p: ['The same words as in the app. Type a name to find it.'] },
+        { type: 'texte', p: ['The same words as in the app, group by group.'] },
         {
           type: 'reglages',
           groupes: [

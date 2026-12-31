@@ -7,7 +7,7 @@
  * pas clair ». Le guide pret en grand, puis la vraie face de chaque plugin et
  * son nom, rien d'autre. */
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AfficheDePage } from '../../design/AfficheDePage.tsx';
 import { langue, t } from '../../langue/langue.ts';
 import { EnTeteStudio } from '../BarreStudio.tsx';
@@ -186,6 +186,17 @@ function useChapitre(charge: GuideCharge | null): string {
   return ici;
 }
 
+//ms comment : The staircase of Arp, in seven thin lines
+function Escalier() {
+  return (
+    <svg className="rtfm-escalier" viewBox="0 0 420 200" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5, 6].map((k) => (
+        <path key={k} data-bande={k + 1} d={`M${6 + k * 9} 200V${146 + k * 9}h90v-46h90v-46h90v-46h160`} />
+      ))}
+    </svg>
+  );
+}
+
 //ms comment : The guide of a plugin
 function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly chapitre?: string | undefined }) {
   //ms comment : The guide, null while it loads
@@ -242,18 +253,18 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
           </details>
         )}
       </EnTeteStudio>
-      <main className="stu stu-seo rtfm" onClick={auClic}>
+      <main className="stu stu-seo rtfm rtfm-lecture" onClick={auClic}>
         <div className="stu-seo-tete-cadre">
-          <header className="tete-affiche rtfm-tete" data-fond="sapin">
-            <AfficheDePage de="escalier" />
+          <header className="rtfm-tete rtfm-ouverture">
             <Fil slug={slug} />
+            <Escalier />
             <h1>{nomDuGuide(slug)}</h1>
             {guide && (
               <>
                 <p className="rtfm-slogan">{guide.slogan}</p>
                 <p>{guide.phrase}</p>
                 <div className="rtfm-gestes-tete">
-                  <GrandSon slug={slug} son={guide.vedette} />
+                  <GrandSon slug={slug} son={guide.vedette} discret />
                   <span>{guide.vedette.mot}</span>
                 </div>
               </>
@@ -265,8 +276,8 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
             <>
               <nav className="rtfm-sommaire" aria-label={t.rtfm.chapitres}>
                 <ol>
-                  {guide.chapitres.map((c, i) => (
-                    <li key={c.id} style={{ '--n': i } as CSSProperties}>
+                  {guide.chapitres.map((c) => (
+                    <li key={c.id}>
                       <a href={vers(c.id)} aria-current={ici === c.id ? 'location' : undefined}>
                         {c.court}
                       </a>
@@ -284,7 +295,7 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
                   </section>
                 ))}
                 <p className="rtfm-retour">
-                  <a className="stu-geste" href={ACCUEIL}>
+                  <a className="rtfm-lien" href={ACCUEIL}>
                     {t.rtfm.retour}
                   </a>
                 </p>

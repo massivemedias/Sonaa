@@ -7,7 +7,7 @@ import type { Guide } from './modele.ts';
 //ms comment : The guide of Arp, in French
 export const ARP_FR: Guide = {
   titreSeo: 'Arp, le guide complet : séquenceur, synthé et effets · RTFM Sonaa Studio',
-  description: 'Apprends Arp en jouant : un mini Arp dans la page, 70 presets à écouter, des animations, un tutoriel pas à pas et tous les réglages expliqués.',
+  description: 'Le mode d’emploi complet d’Arp : 70 presets à écouter, des images annotées, un tutoriel pas à pas et tous les réglages expliqués.',
   slogan: 'Tu tiens un accord. Il joue la ligne.',
   phrase: 'Un séquenceur, un synthé et ses effets, dans une seule fenêtre.',
   vedette: { id: 'p-hypno-seq', nom: 'Écouter Hypno Seq', mot: 'Le son qui arrive avec Arp.' },
@@ -30,32 +30,26 @@ export const ARP_FR: Guide = {
       ],
     },
     {
-      id: 'jouer',
-      court: 'Joue avec',
-      titre: 'Joue avec, ici',
-      blocs: [
-        { type: 'texte', p: ['Un petit Arp, dans ta page. Six missions. Rien à installer.'] },
-        { type: 'jouet' },
-      ],
-    },
-    {
       id: 'visite',
       court: 'La visite',
       titre: 'La visite',
       blocs: [
-        { type: 'texte', p: ['Huit cases autour d’un écran. Clique une case, comme dans l’app : son détail s’ouvre au milieu.'] },
+        { type: 'texte', p: ['Huit cases autour d’un écran. Dans l’app, clique une case : son détail s’ouvre au milieu.'] },
         {
           type: 'visite',
+          src: 'sequence',
+          alt: 'La face d’Arp, ses huit cases et l’onglet Effets, numérotés de 1 à 9',
+          mesure: [2200, 672],
           zones: [
-            { image: 'sequence', nom: 'Séquence', texte: 'Les notes. Seize pas, un accord, et six pistes pour les faire vivre.', chapitre: 'sequence', place: [0.6, 9, 21.6, 21] },
-            { image: 'osc1', nom: 'Osc 1', texte: 'La première onde. Le caractère du son vient d’abord d’ici.', chapitre: 'ondes', place: [0.6, 31.5, 21.2, 21.3] },
-            { image: 'osc2', nom: 'Osc 2', texte: 'La deuxième onde. Un peu désaccordée, elle élargit. Une quinte plus haut, elle durcit.', chapitre: 'ondes', place: [0.6, 54.4, 21.2, 21.2] },
-            { image: 'sub', nom: 'Sub et bruit', texte: 'Du grave dessous, du souffle dessus.', chapitre: 'ondes', place: [0.6, 77, 21.2, 21.3] },
-            { image: 'filtre', nom: 'Filtre', texte: 'Il coupe les aigus et les rend. C’est lui qui fait bouger la ligne.', chapitre: 'filtre', place: [78.3, 9, 21.2, 21] },
-            { image: 'ampli', nom: 'Ampli', texte: 'Le volume de chaque note : sèche, ronde ou tenue.', chapitre: 'ampli', place: [78.3, 31.5, 21.2, 21.3] },
-            { image: 'lfo', nom: 'LFO', texte: 'Dix mains invisibles qui tournent les réglages pour toi.', chapitre: 'lfo', place: [78.3, 54.4, 21.2, 21.2] },
-            { image: 'voix', nom: 'Les voix', texte: 'Une note ou plusieurs, qui glissent ou qui s’empilent.', chapitre: 'ampli', place: [78.3, 77, 21.2, 21.3] },
-            { image: 'effets', nom: 'Effets', texte: 'L’autre onglet. Douze effets, dont quatre vrais plugins de Sonaa Studio.', chapitre: 'effets', place: [94.1, 0, 5.4, 7.6] },
+            { nom: 'Séquence', texte: 'Les notes. Seize pas, un accord, et six pistes pour les faire vivre.', chapitre: 'sequence', repere: [16.4, 12.4] },
+            { nom: 'Osc 1', texte: 'La première onde. Le caractère du son vient d’abord d’ici.', chapitre: 'ondes', repere: [16.4, 35] },
+            { nom: 'Osc 2', texte: 'La deuxième onde. Un peu désaccordée, elle élargit. Une quinte plus haut, elle durcit.', chapitre: 'ondes', repere: [16.4, 57.7] },
+            { nom: 'Sub et bruit', texte: 'Du grave dessous, du souffle dessus.', chapitre: 'ondes', repere: [16.4, 80.4] },
+            { nom: 'Filtre', texte: 'Il coupe les aigus et les rend. C’est lui qui fait bouger la ligne.', chapitre: 'filtre', repere: [94.1, 12.4] },
+            { nom: 'Ampli', texte: 'Le volume de chaque note : sèche, ronde ou tenue.', chapitre: 'ampli', repere: [94.1, 35] },
+            { nom: 'LFO', texte: 'Dix mains invisibles qui tournent les réglages pour toi.', chapitre: 'lfo', repere: [94.1, 57.7] },
+            { nom: 'Les voix', texte: 'Une note ou plusieurs, qui glissent ou qui s’empilent.', chapitre: 'ampli', repere: [94.1, 80.4] },
+            { nom: 'Effets', texte: 'L’autre onglet. Douze effets, dont quatre vrais plugins de Sonaa Studio.', chapitre: 'effets', repere: [98.9, -0.5] },
           ],
         },
       ],
@@ -322,7 +316,7 @@ export const ARP_FR: Guide = {
       court: 'Tous les réglages',
       titre: 'Tous les réglages',
       blocs: [
-        { type: 'texte', p: ['Les mêmes mots que dans l’app. Tape un nom pour le trouver.'] },
+        { type: 'texte', p: ['Les mêmes mots que dans l’app, groupe par groupe.'] },
         {
           type: 'reglages',
           groupes: [

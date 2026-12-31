@@ -53,14 +53,14 @@ let duree = 0;
 let groupe: string | null = null;
 //ms comment : Number of the last request: an older one that arrives late is ignored
 let demande = 0;
-//ms comment : How to stop what is not a file: the small Arp or a film
+//ms comment : How to stop what is not a file: a film
 let occupant: (() => void) | null = null;
 //ms comment : Files already read
 const tampons = new Map<string, Promise<AudioBuffer>>();
 
 /** Le moteur, reveille dans le geste. */
 //ms comment : Wakes the engine, during the click
-export function moteur(): { readonly ac: AudioContext; readonly sortie: AnalyserNode } {
+function moteur(): { readonly ac: AudioContext; readonly sortie: AnalyserNode } {
   if (!ac || !analyse) {
     ac = new AudioContext({ latencyHint: 'interactive' });
     analyse = ac.createAnalyser();
@@ -108,8 +108,7 @@ export function arreter(): void {
   publier(SILENCE);
 }
 
-/** Quelqu'un d'autre prend la parole : le petit Arp, un film. `fin` le fait
-    taire quand un autre son part. */
+/** Un film prend la parole. `fin` le fait taire quand un autre son part. */
 //ms comment : Something else takes the floor
 export function prendreLaMain(id: string, fin: () => void): void {
   arreter();

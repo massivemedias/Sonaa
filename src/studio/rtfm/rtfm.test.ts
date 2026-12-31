@@ -24,7 +24,7 @@ const sons = (g: Guide): string[] => [g.vedette.id, ...g.chapitres.flatMap((c) =
 //ms comment : Pictures and films of a guide, without the language
 const vues = (g: Guide): string[] =>
   g.chapitres.flatMap((c) =>
-    c.blocs.flatMap((b) => (b.type === 'image' ? [`images/${b.src}`] : b.type === 'film' ? [`films/${b.src}`] : b.type === 'visite' ? b.zones.map((z) => `images/${z.image}`) : []))
+    c.blocs.flatMap((b) => (b.type === 'image' || b.type === 'visite' ? [`images/${b.src}`] : b.type === 'film' ? [`films/${b.src}`] : []))
   );
 
 it('montre la face de chaque plugin qui attend son guide, dans les deux langues, et aucune de trop', () => {

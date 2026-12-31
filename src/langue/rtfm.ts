@@ -1,9 +1,6 @@
 /* LES MOTS DU RTFM, hors des guides eux-memes (ADR-155). Le texte de chaque
  * guide est dans src/studio/rtfm/<plugin>.fr.ts et .en.ts. */
 
-//ms comment : A mission of the small Arp: what to do, then what you hear
-type Mission = readonly [string, string];
-
 //ms comment : Words of the manual
 export interface TexteRtfm {
   //ms comment : Text: "Read The Fuckin' Manual!"
@@ -26,61 +23,20 @@ export interface TexteRtfm {
   readonly chapitres: string;
   //ms comment : Text: "Back to all the guides"
   readonly retour: string;
-  //ms comment : Text: "Next"
-  readonly suivant: string;
-  //ms comment : Text: "Previous"
-  readonly precedent: string;
-  //ms comment : Text: "Play"
-  readonly jouer: string;
   //ms comment : Text: "Stop"
   readonly stop: string;
-  //ms comment : Text: "With sound"
+  //ms comment : Text: "Watch and listen"
   readonly avecSon: string;
-  //ms comment : Text: "Mute"
-  readonly sansSon: string;
-  //ms comment : Text: "Read more"
-  readonly plus: string;
   //ms comment : Text: "Same as there"
   readonly pareil: string;
   //ms comment : Text: "Here"
   readonly ici: string;
-  //ms comment : Text: "Find a setting"
-  readonly chercherReglage: string;
-  //ms comment : Text: "No setting by that name."
-  readonly rienReglage: string;
   //ms comment : Text: "In the app"
   readonly dansLApp: string;
-  //ms comment : Text: "Step 2 of 6"
-  readonly pasSur: (n: number, total: number) => string;
   //ms comment : Text: "Read the Arp guide", on the page of the plugin
   readonly lireLeGuide: (nom: string) => string;
   //ms comment : Text: "Sound not loaded. Try again."
   readonly panne: string;
-  //ms comment : Words of the small Arp
-  readonly jouet: {
-    //ms comment : Text: "Shuffle"
-    readonly hasard: string;
-    //ms comment : Text: "Start over"
-    readonly refaire: string;
-    //ms comment : Text: "Wave"
-    readonly onde: string;
-    //ms comment : Text: "Step 3"
-    readonly pas: (n: number) => string;
-    //ms comment : Text: "silence"
-    readonly silence: string;
-    //ms comment : Text: "Accent"
-    readonly accent: string;
-    //ms comment : Text: "Slide"
-    readonly slide: string;
-    //ms comment : How to use the grid
-    readonly mode: string;
-    //ms comment : Text: "Missions"
-    readonly missions: string;
-    //ms comment : The six missions, in the order of the code
-    readonly liste: readonly [Mission, Mission, Mission, Mission, Mission, Mission];
-    //ms comment : Said when all is done
-    readonly bravo: string;
-  };
 }
 
 //ms comment : The French 'of' in front of a name: d'Arp, de Wave
@@ -90,7 +46,7 @@ const de = (nom: string): string => (/^[aeiouh]/i.test(nom) ? `d’${nom}` : `de
 export const RTFM_FR: TexteRtfm = {
   nom: 'Read The Fuckin’ Manual\u00a0!',
   titreSeo: 'RTFM, le mode d’emploi de Sonaa Studio, plugin par plugin · SONAA',
-  description: 'Les guides des plugins de Sonaa Studio : on écoute, on essaie, on comprend. Sons, animations, tutoriels et réglages expliqués.',
+  description: 'Les guides des plugins de Sonaa Studio : on écoute, on essaie, on comprend. Sons, images, tutoriels et réglages expliqués.',
   phrase: 'Le mode d’emploi de Sonaa Studio. On écoute, on essaie, on comprend.',
   ouvrir: (nom) => `Ouvrir le guide ${de(nom)}`,
   tous: 'Les prochains',
@@ -98,48 +54,20 @@ export const RTFM_FR: TexteRtfm = {
   demande: (nom) => `Le guide ${de(nom)} arrive. En attendant, sa page dit l’essentiel.`,
   chapitres: 'Chapitres',
   retour: 'Tous les guides',
-  suivant: 'Suivant',
-  precedent: 'Précédent',
-  jouer: 'Écouter',
   stop: 'Arrêter',
-  avecSon: 'Avec le son',
-  sansSon: 'Couper le son',
-  plus: 'En savoir plus',
+  avecSon: 'Voir et écouter',
   pareil: 'Comme là-bas',
   ici: 'Ici, en plus',
-  chercherReglage: 'Trouver un réglage',
-  rienReglage: 'Aucun réglage de ce nom.',
   dansLApp: 'Dans l’app',
-  pasSur: (n, total) => `Pas ${n} sur ${total}`,
   lireLeGuide: (nom) => `Lire le guide complet ${de(nom)}`,
   panne: 'Le son n’est pas venu. Réessaie.',
-  jouet: {
-    hasard: 'Au hasard',
-    refaire: 'Recommencer',
-    onde: 'Onde',
-    pas: (n) => `Pas ${n}`,
-    silence: 'silence',
-    accent: 'Accent',
-    slide: 'Slide',
-    mode: 'Clique dans une colonne pour poser une note, reclique dessus pour l’enlever.',
-    missions: 'Six missions',
-    liste: [
-      ['Appuie sur Écouter', 'La ligne tourne.'],
-      ['Baisse Cutoff', 'Elle s’éloigne, comme derrière un mur.'],
-      ['Monte Res', 'Le filtre se met à chanter.'],
-      ['Pose trois accents de plus', 'La ligne commence à danser.'],
-      ['Allume un slide', 'La note coule dans la suivante.'],
-      ['Monte LFO', 'Le filtre bouge tout seul.'],
-    ],
-    bravo: 'Voilà. Tu sais te servir d’Arp.',
-  },
 };
 
 //ms comment : The manual in English
 export const RTFM_EN: TexteRtfm = {
   nom: 'Read The Fuckin’ Manual!',
   titreSeo: 'RTFM, the Sonaa Studio manual, plugin by plugin · SONAA',
-  description: 'The guides to the Sonaa Studio plugins: listen, try, get it. Sounds, animations, tutorials and every setting explained.',
+  description: 'The guides to the Sonaa Studio plugins: listen, try, get it. Sounds, pictures, tutorials and every setting explained.',
   phrase: 'The Sonaa Studio manual. Listen, try, get it.',
   ouvrir: (nom) => `Open the ${nom} guide`,
   tous: 'Coming next',
@@ -147,39 +75,11 @@ export const RTFM_EN: TexteRtfm = {
   demande: (nom) => `The ${nom} guide is on its way. Until then, its page has the short version.`,
   chapitres: 'Chapters',
   retour: 'All the guides',
-  suivant: 'Next',
-  precedent: 'Previous',
-  jouer: 'Listen',
   stop: 'Stop',
-  avecSon: 'With sound',
-  sansSon: 'Mute',
-  plus: 'Read more',
+  avecSon: 'Watch and listen',
   pareil: 'Just like there',
   ici: 'Here, on top',
-  chercherReglage: 'Find a setting',
-  rienReglage: 'No setting by that name.',
   dansLApp: 'In the app',
-  pasSur: (n, total) => `Step ${n} of ${total}`,
   lireLeGuide: (nom) => `Read the full ${nom} guide`,
   panne: 'The sound did not load. Try again.',
-  jouet: {
-    hasard: 'Shuffle',
-    refaire: 'Start over',
-    onde: 'Wave',
-    pas: (n) => `Step ${n}`,
-    silence: 'silence',
-    accent: 'Accent',
-    slide: 'Slide',
-    mode: 'Click in a column to set a note, click it again to remove it.',
-    missions: 'Six missions',
-    liste: [
-      ['Press Listen', 'The line goes round.'],
-      ['Lower Cutoff', 'It moves away, as if behind a wall.'],
-      ['Raise Res', 'The filter starts to sing.'],
-      ['Add three more accents', 'The line starts to dance.'],
-      ['Turn on a slide', 'The note flows into the next.'],
-      ['Raise LFO', 'The filter moves on its own.'],
-    ],
-    bravo: 'There you go. You know how to use Arp.',
-  },
 };
