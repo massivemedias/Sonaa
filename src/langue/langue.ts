@@ -3396,6 +3396,10 @@ interface Dictionnaire {
   readonly soireesVilleTitreSeo: (ville: string) => string;
   //ms comment : Dynamic document title for a city and style family events page
   readonly soireesFamilleTitreSeo: (famille: string, ville: string) => string;
+  //ms comment : One-sentence city calendar summary with event count, furthest date, and harvest date
+  readonly resumeVilleSoirees: (ville: string, n: number, jusquAu: string, releveLe: string) => string;
+  //ms comment : One-sentence city and style-family calendar summary with event count, furthest date, and harvest date
+  readonly resumeFamilleSoirees: (famille: string, ville: string, n: number, jusquAu: string, releveLe: string) => string;
   //ms comment : Formatted festival capacity label
   readonly lieuCapacitePersonnes: (n: number) => string;
   //ms comment : Document title for a club or concert venue dedicated page
@@ -4956,6 +4960,14 @@ const FR: Dictionnaire = {
   soireesFamilleH1: (famille, ville) => `Soirées ${famille.toLowerCase()} à ${ville}`,
   soireesVilleTitreSeo: (ville) => `Soirées électro à ${ville} : dates à venir · SONAA`,
   soireesFamilleTitreSeo: (famille, ville) => `Soirée ${famille.toLowerCase()} ${ville} : dates à venir · SONAA`,
+  resumeVilleSoirees: (ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 soirée électronique à venir à ${ville} (${jusquAu}), relevé le ${releveLe}.`
+      : `${n} soirées électroniques à venir à ${ville} jusqu’au ${jusquAu}, relevé le ${releveLe}.`,
+  resumeFamilleSoirees: (famille, ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 soirée ${famille.toLowerCase()} à venir à ${ville} (${jusquAu}), relevé le ${releveLe}.`
+      : `${n} soirées ${famille.toLowerCase()} à venir à ${ville} jusqu’au ${jusquAu}, relevé le ${releveLe}.`,
   lieuCapacitePersonnes: (n) => `${n.toLocaleString('fr-CA')} personnes`,
   ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} à ${ville} · SONAA`,
   ficheLieuTitreFestival: (nom, ville) => `${nom} : festival électronique à ${ville} · SONAA`,
@@ -6811,6 +6823,14 @@ const EN: Dictionnaire = {
   soireesFamilleH1: (famille, ville) => `${famille} events in ${ville}`,
   soireesVilleTitreSeo: (ville) => `${ville} electronic & EDM events: upcoming nights · SONAA`,
   soireesFamilleTitreSeo: (famille, ville) => `${famille} events in ${ville}: upcoming nights · SONAA`,
+  resumeVilleSoirees: (ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 upcoming electronic music event in ${ville} (${jusquAu}), updated ${releveLe}.`
+      : `${n} upcoming electronic music events in ${ville} through ${jusquAu}, updated ${releveLe}.`,
+  resumeFamilleSoirees: (famille, ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 upcoming ${famille.toLowerCase()} event in ${ville} (${jusquAu}), updated ${releveLe}.`
+      : `${n} upcoming ${famille.toLowerCase()} events in ${ville} through ${jusquAu}, updated ${releveLe}.`,
   lieuCapacitePersonnes: (n) => `${n.toLocaleString('en-CA')} capacity`,
   ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} in ${ville} · SONAA`,
   ficheLieuTitreFestival: (nom, ville) => `${nom}: electronic festival in ${ville} · SONAA`,

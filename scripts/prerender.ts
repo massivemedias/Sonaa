@@ -42,6 +42,7 @@ import {
 import { fileURLToPath } from 'node:url';
 import { FAMILIES, STRUCTURES, type Genre } from '../src/atlas/structures.ts';
 import { ORIGINE, PREFIXE_ANGLAIS, ancreSuperflue, cheminsDesStyles, slug } from '../src/lib/chemins.ts';
+import { derniereDateSoirees, formaterDateCourte } from '../src/lib/resume-ville-soirees.ts';
 import { ranger, vocabulaire } from '../src/lib/correspondance-styles.ts';
 import { MARCHAND_ACTIF } from '../src/config.ts';
 import { estLabelMince } from './lib/labels-minces.ts';
@@ -1023,6 +1024,13 @@ const prixLisible = (p: string | null): number | null => {
 };
 //ms comment : Supposed end of an event: six hours later
 const finPresumee = (debut: string): string => new Date(new Date(aFuseau(debut) ? debut : `${debut}Z`).getTime() + 6 * 3600 * 1000).toISOString();
+//ms comment : Uses the announced end date only when it is valid and not before startDate
+const finEvenement = (debut: string, fin: string | null): string => {
+  if (!fin) return finPresumee(debut);
+  const td = new Date(aFuseau(debut) ? debut : `${debut}Z`).getTime();
+  const tf = new Date(aFuseau(fin) ? fin : `${fin}Z`).getTime();
+  return !Number.isNaN(td) && !Number.isNaN(tf) && tf >= td ? fin : finPresumee(debut);
+};
 //ms comment : An event in the format Google expects
 const evenementDe = (s: Soiree, v: Ville, cheminVille: string): unknown => {
   const prix = prixLisible(s.prix);
@@ -1032,7 +1040,7 @@ const evenementDe = (s: Soiree, v: Ville, cheminVille: string): unknown => {
     '@type': 'MusicEvent',
     name: s.titre,
     startDate: s.debut,
-    endDate: s.fin ?? finPresumee(s.debut),
+    endDate: finEvenement(s.debut, s.fin),
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     location: { '@type': 'Place', name: s.lieu ?? v.name, address: s.adresse ?? `${v.name}, ${v.country_code}` },
@@ -1130,10 +1138,23 @@ if (soirees.length > 0) {
     const liensFamillesEn = famillesIci.length
       ? `<h2>By style</h2><ul>${famillesIci.map((f) => `<li><a href="${cheminVilleEn}${slug(f.label)}/">${h(f.label)} events in ${h(v.name)}</a>: ${parFamille.get(f.id)?.length ?? 0}</li>`).join('')}</ul>`
       : '';
+    const releveFr = formaterDateCourte(aujourdhui, v.timezone, 'fr-CA');
+    const releveEn = formaterDateCourte(aujourdhui, v.timezone, 'en-CA');
     for (const f of famillesIci) {
       const sous = parFamille.get(f.id) ?? [];
       const cheminFamille = `${cheminVille}${slug(f.label)}/`;
       const cheminFamilleEn = cheminEn(cheminFamille);
+      const derniereFam = derniereDateSoirees(sous.map((s) => s.debut));
+      const jusquAuFamFr = derniereFam ? formaterDateCourte(derniereFam, v.timezone, 'fr-CA') : releveFr;
+      const jusquAuFamEn = derniereFam ? formaterDateCourte(derniereFam, v.timezone, 'en-CA') : releveEn;
+      const resumeFamFr =
+        sous.length === 1
+          ? `1 soirée ${f.label.toLowerCase()} à venir à ${v.name} (${jusquAuFamFr}), relevé le ${releveFr}.`
+          : `${sous.length} soirées ${f.label.toLowerCase()} à venir à ${v.name} jusqu’au ${jusquAuFamFr}, relevé le ${releveFr}.`;
+      const resumeFamEn =
+        sous.length === 1
+          ? `1 upcoming ${f.label.toLowerCase()} event in ${v.name} (${jusquAuFamEn}), updated ${releveEn}.`
+          : `${sous.length} upcoming ${f.label.toLowerCase()} events in ${v.name} through ${jusquAuFamEn}, updated ${releveEn}.`;
       ecrire({
         chemin: cheminFamille,
         alterne: cheminFamilleEn,
@@ -1142,7 +1163,7 @@ if (soirees.length > 0) {
         description: `${sous.length} soirées ${f.label.toLowerCase()} à ${v.name} dans les 60 prochains jours, avec la salle, l’heure, les artistes et les billets. Relevé chaque jour.`,
         image: cartesVille.fr ?? sous.find((s) => s.affiche)?.affiche ?? undefined,
         imageTaille: cartesVille.fr ? TAILLE_CARTE : undefined,
-        corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }, { nom: f.label, href: cheminFamille }])}<h1>Soirées ${h(f.label.toLowerCase())} à ${h(v.name)}</h1><p>${sous.length} dates à venir. <a href="/styles/${slug(f.label)}/">Ce qu’est la ${h(f.label.toLowerCase())}</a>, et ses genres.</p><ul>${sous
+        corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }, { nom: f.label, href: cheminFamille }])}<h1>Soirées ${h(f.label.toLowerCase())} à ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeFamFr)}</p><p><a href="/styles/${slug(f.label)}/">Ce qu’est la ${h(f.label.toLowerCase())}</a>, et ses genres.</p><ul>${sous
           .map((s) => ligneSoireeFr(s, v, cheminVille))
           .join('')}</ul><p><a href="${cheminVille}">Toutes les soirées à ${h(v.name)}</a> · <a href="${cheminFamilleEn}" hreflang="en">In English</a></p>`,
         jsonld: [filAriane([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }, { nom: f.label, href: cheminFamille }]), ...sous.slice(0, 50).map((s) => evenementDe(s, v, cheminVille))],
@@ -1156,13 +1177,24 @@ if (soirees.length > 0) {
         description: `${sous.length} upcoming ${f.label.toLowerCase()} events and club nights in ${v.name} over the next 60 days, with venues, hours, lineups and tickets. Updated daily.`,
         image: cartesVille.en ?? sous.find((s) => s.affiche)?.affiche ?? undefined,
         imageTaille: cartesVille.en ? TAILLE_CARTE : undefined,
-        corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }, { nom: f.label, href: cheminFamilleEn }])}<h1>${h(f.label)} events in ${h(v.name)}</h1><p>${sous.length} upcoming dates. <a href="${cheminEn(`/styles/${slug(f.label)}/`)}">Explore ${h(f.label)}</a> and its subgenres.</p><ul>${sous
+        corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }, { nom: f.label, href: cheminFamilleEn }])}<h1>${h(f.label)} events in ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeFamEn)}</p><p><a href="${cheminEn(`/styles/${slug(f.label)}/`)}">Explore ${h(f.label)}</a> and its subgenres.</p><ul>${sous
           .map((s) => ligneSoireeEn(s, v, cheminVille))
           .join('')}</ul><p><a href="${cheminVilleEn}">All events in ${h(v.name)}</a> · <a href="${cheminFamille}" hreflang="fr">En français</a></p>`,
         jsonld: [filAriane([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }, { nom: f.label, href: cheminFamilleEn }]), ...sous.slice(0, 50).map((s) => evenementDe(s, v, cheminVille))],
       });
     }
     const evenement = (s: Soiree): unknown => evenementDe(s, v, cheminVille);
+    const derniereVille = derniereDateSoirees(liste.map((s) => s.debut));
+    const jusquAuVilleFr = derniereVille ? formaterDateCourte(derniereVille, v.timezone, 'fr-CA') : releveFr;
+    const jusquAuVilleEn = derniereVille ? formaterDateCourte(derniereVille, v.timezone, 'en-CA') : releveEn;
+    const resumeVilleFr =
+      liste.length === 1
+        ? `1 soirée électronique à venir à ${v.name} (${jusquAuVilleFr}), relevé le ${releveFr}.`
+        : `${liste.length} soirées électroniques à venir à ${v.name} jusqu’au ${jusquAuVilleFr}, relevé le ${releveFr}.`;
+    const resumeVilleEn =
+      liste.length === 1
+        ? `1 upcoming electronic music event in ${v.name} (${jusquAuVilleEn}), updated ${releveEn}.`
+        : `${liste.length} upcoming electronic music events in ${v.name} through ${jusquAuVilleEn}, updated ${releveEn}.`;
     ecrire({
       chemin: cheminVille,
       alterne: cheminVilleEn,
@@ -1171,7 +1203,7 @@ if (soirees.length > 0) {
       hash: `#/calendrier?city=${v.slug}`,
       titre: `Soirées électro à ${v.name} : ${liste.length} dates à venir · SONAA`,
       description: `${liste.length} soirées de musique électronique à ${v.name} dans les 60 prochains jours : techno, house, drum and bass, avec la salle, l’heure et les billets.`,
-      corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }])}<h1>Soirées électroniques à ${h(v.name)}</h1><p>${liste.length} soirées à venir, relevées chaque jour.</p>${liensFamilles}<h2>Toutes les dates</h2><ul>${liste
+      corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }])}<h1>Soirées électroniques à ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeVilleFr)}</p>${liensFamilles}<h2>Toutes les dates</h2><ul>${liste
         .map((s) => ligneSoireeFr(s, v, cheminVille))
         .join('')}</ul><p>${VILLES_CLUBS.some((c) => c.slug === v.slug) ? `<a href="/clubs/${v.slug}/">Les clubs de ${h(v.name)}</a> · ` : ''}<a href="${cheminVilleEn}" hreflang="en">Electronic music events in ${h(v.name)} (English)</a></p>`,
       jsonld: [filAriane([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }]), ...liste.slice(0, 50).map(evenement)],
@@ -1185,7 +1217,7 @@ if (soirees.length > 0) {
       hash: `#/calendrier?city=${v.slug}`,
       titre: `${v.name} electronic & EDM events: ${liste.length} upcoming nights · SONAA`,
       description: `${liste.length} upcoming electronic music events in ${v.name} over the next 60 days: techno, house, drum and bass, trance, with venues, hours and tickets.`,
-      corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }])}<h1>Electronic music events in ${h(v.name)}</h1><p>${liste.length} upcoming nights, updated daily.</p>${liensFamillesEn}<h2>All upcoming dates</h2><ul>${liste
+      corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }])}<h1>Electronic music events in ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeVilleEn)}</p>${liensFamillesEn}<h2>All upcoming dates</h2><ul>${liste
         .map((s) => ligneSoireeEn(s, v, cheminVille))
         .join('')}</ul><p>${VILLES_CLUBS.some((c) => c.slug === v.slug) ? `<a href="${cheminEn(`/clubs/${v.slug}/`)}">Clubs in ${h(v.name)}</a> · ` : ''}<a href="${cheminVille}" hreflang="fr">Soirées électroniques à ${h(v.name)} (français)</a></p>`,
       jsonld: [filAriane([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }]), ...liste.slice(0, 50).map(evenement)],
@@ -1509,6 +1541,26 @@ const nomsStudio = PLUGINS;
 //ms comment : What each plugin is, in the words of the app
 const CATALOGUE_RTFM = JSON.parse(readFileSync(fileURLToPath(new URL('../src/studio/rtfm/donnees/catalogue.json', import.meta.url)), 'utf8')) as { nom: string; fr: string[]; en: string[] }[];
 
+//ms comment : Shared Organization schema for SONAA, embedded on pages referencing it
+const SCHEMA_ORG = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${ORIGINE}/#org`,
+  name: 'SONAA',
+  url: `${ORIGINE}/`,
+  logo: `${ORIGINE}/brand/sonaa-logo.png`,
+  foundingLocation: 'Montréal',
+  founder: { '@type': 'Person', name: 'Michael Sanchez', alternateName: 'Maudite Machine' },
+  sameAs: ['https://www.instagram.com/sonaa.ca/', 'https://github.com/massivemedias/Sonaa'],
+};
+//ms comment : Compact inline publisher reference so standalone SoftwareApplication nodes never dangle
+const PUBLISHER_ORG = {
+  '@type': 'Organization',
+  '@id': `${ORIGINE}/#org`,
+  name: 'SONAA',
+  url: `${ORIGINE}/`,
+};
+
 //ms comment : Sonaa Studio in the format of the search engines
 const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
   const x = langue === 'fr' ? STUDIO_PAGE_FR : STUDIO_PAGE_EN;
@@ -1539,13 +1591,14 @@ const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
       langue === 'fr' ? 'Clips pour les 257 styles de l’atlas et 329 sons/boucles' : 'Clips for all 257 atlas styles and 329 sounds and loops',
       langue === 'fr' ? 'Export WAV, AIFF et FLAC, publication vers sonaa.ca/tracks/' : 'WAV, AIFF and FLAC export plus direct publish to sonaa.ca/tracks/',
     ],
-    publisher: { '@id': `${ORIGINE}/#org` },
+    publisher: PUBLISHER_ORG,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'CAD',
-      availability: 'https://schema.org/PreOrder',
+      availability: STUDIO_SORTI ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
       availabilityStarts: '2027-01-02',
+      availabilityEnds: '2027-01-29',
     },
   };
 };
@@ -1837,13 +1890,14 @@ for (const langue of ['fr', 'en'] as const) {
           description: desc,
           image: `${ORIGINE}/studio/plugins/${slugP}-retro-${langue}.webp`,
           isPartOf: { '@id': `${ORIGINE}/studio/#app` },
-          publisher: { '@id': `${ORIGINE}/#org` },
+          publisher: PUBLISHER_ORG,
           offers: {
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'CAD',
-            availability: 'https://schema.org/PreOrder',
+            availability: STUDIO_SORTI ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
             availabilityStarts: '2027-01-02',
+            availabilityEnds: '2027-01-29',
           },
         },
       ],
@@ -2063,6 +2117,7 @@ if (existsSync(cheminNews)) {
         description: `Sonaa Studio (free DAW beta January 2, 2027), electronic music events calendar and genealogical atlas of ${NB_GENRES} electronic music styles, with a production course for each style.`,
         publisher: { '@id': `${ORIGINE}/#org` },
       },
+      SCHEMA_ORG,
       schemaStudioApp('en'),
     ],
   });
@@ -2280,6 +2335,7 @@ for (const f of FICHES_LABELS_VALIDES) {
     { nom: f.nom, href: `/labels/${f.slug}/` },
   ];
   const premiere = resume.split(/(?<=\.)\s/)[0] ?? '';
+  const memeAsLabel = [f.wiki.fr, f.wiki.en, f.discogs].filter(Boolean);
   const orgLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -2287,7 +2343,7 @@ for (const f of FICHES_LABELS_VALIDES) {
     ...(f.annee ? { foundingDate: String(f.annee) } : {}),
     ...(f.fondateurs.length > 0 ? { founder: f.fondateurs.map((n) => ({ '@type': 'Person', name: n })) } : {}),
     ...(f.site ? { url: f.site } : {}),
-    sameAs: [f.wiki.fr, f.wiki.en, f.discogs].filter(Boolean),
+    ...(memeAsLabel.length > 0 ? { sameAs: memeAsLabel } : {}),
   };
   const page = {
     chemin: `/labels/${f.slug}/`,
@@ -2922,7 +2978,7 @@ const festivalLd = (f: (typeof festivalsPre)[number], langue: 'fr' | 'en'): unkn
     ...(f.site ? { sameAs: f.site } : {}),
     ...(f.capacite ? { maximumAttendeeCapacity: f.capacite } : {}),
     organizer: { '@type': 'Organization', name: f.nom, ...(f.site ? { url: f.site } : {}) },
-    image: [REPLI[langue]].filter(Boolean),
+    ...(REPLI[langue] ? { image: [REPLI[langue]] } : {}),
   };
 };
 
@@ -3323,56 +3379,58 @@ console.log(
    fichier a la racine du domaine pour decouvrir d'un coup Sonaa Studio,
    l'atlas des styles, les cours de production, les soirees par ville, les
    labels et les machines. */
-//ms comment : Number of labels written for the assistants
-const nbLabelsLlms = INDEX_LABELS.length || 2400;
-//ms comment : Lines of llms.txt, the table of contents for the AI assistants
+//ms comment : Live counts computed from real datasets for llms.txt
+const nbPluginsLlms = PLUGINS.length;
+const nbLabelsLlms = INDEX_LABELS.length;
+const villesLlms = villesConnues.filter((v) => soirees.some((s) => s.ville_id === v.id));
+const nbVillesLlms = villesLlms.length || villesConnues.length;
+const etatBetaLlms = STUDIO_SORTI
+  ? 'open now through January 29, 2027'
+  : 'launching January 2, 2027 (runs through January 29, 2027)';
+const listeVillesLlms = (villesLlms.length > 0 ? villesLlms : []).map((v) => {
+  const liste = soirees.filter((s) => s.ville_id === v.id);
+  const derniere = derniereDateSoirees(liste.map((s) => s.debut));
+  const jusquAu = derniere ? ` through ${formaterDateCourte(derniere, v.timezone, 'en-CA')}` : '';
+  return `- [${v.name} (${v.country_code})](${ORIGINE}/soirees/${v.slug}/) · [EN](${ORIGINE}/en/soirees/${v.slug}/): ${liste.length} upcoming nights${jusquAu}`;
+});
+//ms comment : Concise lines of llms.txt for AI assistants
 const lignesLlms: string[] = [
   '# SONAA & Sonaa Studio',
   '',
-  `> Sonaa Studio (free electronic music DAW entering beta January 2, 2027 on Mac and Windows with 52 built-in plugins, VST3, CLAP and Audio Units) plus the complete electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms}+ record labels, synth/DJ gear news, and club/rave calendar. Bilingual French and English.`,
+  `> Sonaa Studio (electronic music DAW in free public beta from January 2 to January 29, 2027 on Mac and Windows, ${nbPluginsLlms} built-in plugins, VST3, CLAP and Audio Units) plus the electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms} record labels, ${clubsPre.length} clubs, ${festivalsPre.length} festivals, synth/DJ gear news, and club calendar across ${nbVillesLlms} cities. Bilingual French and English. Updated: ${aujourdhui}.`,
   '',
   'SONAA (https://sonaa.ca) is an independent electronic music platform created in Montréal by Michael Sanchez (Maudite Machine). Every page is pre-rendered in plain HTML in French and English (`/en/`):',
   '',
-  '- **Sonaa Studio (DAW)**: free public beta launching January 2, 2027 for Mac (Apple Silicon/Intel, macOS 11+) and Windows. 52 built-in instruments and effects in 7 families, VST3/CLAP/Audio Units hosting, MPE (Wave, Tandem, Touch), Live and Track views, 329 sounds and loops, clips for all 257 atlas styles, hardware MIDI sync, WAV/AIFF/FLAC export, and direct publishing to sonaa.ca/tracks/.',
-  `- **${NB_GENRES} electronic music genres across 14 families**: history, key artists, machines, reference tracks, interactive 16-step rhythm pattern with audio synthesis, and a full step-by-step music production course.`,
-  '- **Electronic music events calendar**: upcoming club nights, raves and festivals in Montréal and 22 cities worldwide, filtered by genre family.',
-  `- **${nbLabelsLlms}+ record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.`,
-  `- **Synth, drum machine and DJ gear news**: daily curated articles, videos and discussions for ${MARQUES.length} brands and 400+ hardware/software instruments.`,
-  '- **Tracks**: original productions and full-length DJ mixtapes by community artists, including direct exports from Sonaa Studio.',
+  `- **Sonaa Studio (DAW)**: free public beta ${etatBetaLlms} for Mac (Apple Silicon/Intel, macOS 11+) and Windows. Pricing after the beta is not decided yet. ${nbPluginsLlms} built-in instruments and effects in 7 families, VST3/CLAP/Audio Units hosting, MPE (Wave, Tandem, Touch), Live and Track views, 329 sounds and loops, clips for all ${NB_GENRES} atlas styles, hardware MIDI sync, WAV/AIFF/FLAC export, and direct publishing to sonaa.ca/tracks/.`,
+  `- **${NB_GENRES} electronic music genres across 14 families**: history, key artists, machines, reference tracks, readable drum patterns with audio synthesis, and step-by-step production courses.`,
+  `- **Electronic music events calendar**: upcoming club nights and festivals in ${nbVillesLlms} cities worldwide, updated daily, filtered by genre family.`,
+  `- **${nbLabelsLlms} record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.`,
+  `- **Clubs and festivals**: ${clubsPre.length} electronic music clubs in ${VILLES_CLUBS.length} cities and ${festivalsPre.length} festivals (1,000+ capacity) in ${PAYS_LIEUX.length} countries, including 2027 schedules by country and month.`,
+  `- **Synth, drum machine and DJ gear news**: daily curated articles and videos for ${MARQUES.length} brands and 400+ hardware/software instruments.`,
+  '- **Tracks**: original productions and DJ mixtapes by community artists, including exports from Sonaa Studio.',
   '',
-  '## Quick answers (FAQ)',
+  '## Quick answers',
   '',
   ...STUDIO_SEO_EN.faq.map((item) => `- **${item.q}** ${item.r}`),
-  `- **Where to discover all ${NB_GENRES} electronic music genres and drum patterns?** On the SONAA atlas: ${ORIGINE}/styles/ (FR) and ${ORIGINE}/en/styles/ (EN).`,
-  `- **Where to find tonight's electronic music events?** On the SONAA events calendar across 23 cities: ${ORIGINE}/soirees/ (FR) and ${ORIGINE}/en/soirees/ (EN).`,
+  `- **Where to explore all ${NB_GENRES} electronic music genres and drum patterns?** On the SONAA atlas: ${ORIGINE}/styles/ (FR) and ${ORIGINE}/en/styles/ (EN).`,
+  `- **Where to find tonight's electronic music events?** On the SONAA events calendar across ${nbVillesLlms} cities: ${ORIGINE}/soirees/ (FR) and ${ORIGINE}/en/soirees/ (EN).`,
   '',
   '## Main sections',
   '',
-  `- [Sonaa Studio: free DAW for Mac & Windows (FR)](${ORIGINE}/studio/)`,
-  `- [Sonaa Studio: free DAW for Mac & Windows (EN)](${ORIGINE}/en/studio/)`,
-  `- [Sonaa Studio help: install, sound, plug-ins (FR)](${ORIGINE}/studio/aide/)`,
-  `- [Sonaa Studio help: install, sound, plug-ins (EN)](${ORIGINE}/en/studio/help/)`,
-  `- [Get the Sonaa Studio beta, $0 (FR)](${ORIGINE}/studio/obtenir/)`,
-  `- [Get the Sonaa Studio beta, $0 (EN)](${ORIGINE}/en/studio/get/)`,
-  `- [Your first track in Sonaa Studio, step by step, mastering included, with a video (FR)](${ORIGINE}/studio/premiere-track/)`,
-  `- [Your first track in Sonaa Studio, step by step, mastering included, with a video (EN)](${ORIGINE}/en/studio/first-track/)`,
-  `- [Home / Electronic music calendar (FR)](${ORIGINE}/)`,
-  `- [Home / Electronic music calendar (EN)](${ORIGINE}/en/)`,
-  `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/)`,
-  `- [Atlas of ${NB_GENRES} electronic music styles (EN)](${ORIGINE}/en/styles/)`,
-  `- [Upcoming electronic events by city (FR)](${ORIGINE}/soirees/)`,
-  `- [Upcoming electronic events by city (EN)](${ORIGINE}/en/soirees/)`,
-  `- [Electronic music record labels (FR)](${ORIGINE}/labels/)`,
-  `- [Electronic music record labels (EN)](${ORIGINE}/en/labels/)`,
-  `- [Best electronic music clubs by city & 1,000+ festivals by country + world map (FR)](${ORIGINE}/clubs/)`,
-  `- [Best electronic music clubs by city & 1,000+ festivals by country + world map (EN)](${ORIGINE}/en/clubs/)`,
-  `- [Electronic music festivals ${anneeFestivals}, one page per festival with dates (FR)](${ORIGINE}/festivals/)`,
-  `- [Electronic music festivals ${anneeFestivals}, one page per festival with dates (EN)](${ORIGINE}/en/festivals/)`,
-  `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/)`,
-  `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
+  `- [Sonaa Studio: DAW beta for Mac & Windows (FR)](${ORIGINE}/studio/) · [EN](${ORIGINE}/en/studio/)`,
+  `- [Sonaa Studio help: install, sound, plug-ins (FR)](${ORIGINE}/studio/aide/) · [EN](${ORIGINE}/en/studio/help/)`,
+  `- [Get the Sonaa Studio beta (FR)](${ORIGINE}/studio/obtenir/) · [EN](${ORIGINE}/en/studio/get/)`,
+  `- [Your first track in Sonaa Studio, step by step with video (FR)](${ORIGINE}/studio/premiere-track/) · [EN](${ORIGINE}/en/studio/first-track/)`,
+  `- [Home / Electronic music calendar (FR)](${ORIGINE}/) · [EN](${ORIGINE}/en/)`,
+  `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/) · [EN](${ORIGINE}/en/styles/)`,
+  `- [Upcoming electronic events by city (FR)](${ORIGINE}/soirees/) · [EN](${ORIGINE}/en/soirees/)`,
+  `- [Electronic music record labels (FR)](${ORIGINE}/labels/) · [EN](${ORIGINE}/en/labels/)`,
+  `- [Electronic music clubs (${clubsPre.length} in ${VILLES_CLUBS.length} cities) & festivals (${festivalsPre.length}, 1,000+ capacity, in ${PAYS_LIEUX.length} countries) (FR)](${ORIGINE}/clubs/) · [EN](${ORIGINE}/en/clubs/)`,
+  `- [Electronic music festivals ${anneeFestivals}, dates & 2027 pages by country and month (FR)](${ORIGINE}/festivals/) · [EN](${ORIGINE}/en/festivals/)`,
+  `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/) · [EN](${ORIGINE}/en/news/marques/)`,
   `- [Tracks: community originals and DJ mixtapes](${ORIGINE}/tracks/)`,
   '',
-  '## Sonaa Studio: guides, 7 families and 52 built-in plugins',
+  `## Sonaa Studio: ${GUIDES_STUDIO.length} guides, 7 families and ${nbPluginsLlms} plugins`,
   '',
   '### Guides',
   '',
@@ -3383,46 +3441,33 @@ const lignesLlms: string[] = [
   '### RTFM, the manual',
   '',
   `- [Every plugin](${ORIGINE}/en/studio/rtfm/) · [FR](${ORIGINE}/studio/rtfm/)`,
-  ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)}, the full guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
+  ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)} guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
   '',
-  '### 7 plugin families and 52 plugins',
+  `### 7 plugin families (${nbPluginsLlms} built-in plugins)`,
   '',
-  ...FAMILLES_STUDIO.flatMap(([famille, plugins]) => [
-    `- **${STUDIO_PAGE_EN.familles[famille]}**: [EN](${ORIGINE}/en/studio/famille/${famille}/) · [FR](${ORIGINE}/studio/famille/${famille}/)`,
-    ...plugins.map(
-      ([s, nom]) => `  - [${nom}](${ORIGINE}/en/studio/plugin/${s}/) ([FR](${ORIGINE}/studio/plugin/${s}/)): ${STUDIO_PAGE_EN.plugins[s]}`
-    ),
-  ]),
-  '',
-  '## Electronic events by city (Calendrier des soirées)',
-  '',
-  ...villesConnues.map(
-    (v) => `- [${v.name} (${v.country_code})](${ORIGINE}/soirees/${v.slug}/) · [EN](${ORIGINE}/en/soirees/${v.slug}/)`
+  ...FAMILLES_STUDIO.map(
+    ([famille, plugins]) =>
+      `- **${STUDIO_PAGE_EN.familles[famille]}** (${plugins.length}): [EN](${ORIGINE}/en/studio/famille/${famille}/) · [FR](${ORIGINE}/studio/famille/${famille}/) - ${plugins.map(([, nom]) => nom).join(', ')}`
   ),
   '',
-  `## The 14 families and ${NB_GENRES} electronic music styles (history, rhythm pattern & production course)`,
+  '## Electronic events by city',
   '',
-  ...FAMILIES.flatMap((f, fi) => {
-    const s = STRUCTURES[fi];
-    if (!s) return [];
+  ...(listeVillesLlms.length > 0
+    ? listeVillesLlms
+    : [`- Full calendar across ${nbVillesLlms} cities: [FR](${ORIGINE}/soirees/) · [EN](${ORIGINE}/en/soirees/)`]),
+  '',
+  `## The 14 style families (${NB_GENRES} genres, full table on /styles/ and /en/styles/)`,
+  '',
+  ...FAMILIES.map((f, fi) => {
+    const nb = STRUCTURES[fi]?.genres.length ?? 0;
     const fSlug = slug(f.label);
-    return [
-      `### [${f.label}](${ORIGINE}/styles/${fSlug}/) ([EN](${ORIGINE}/en/styles/${fSlug}/))`,
-      '',
-      ...s.genres.map((g) => {
-        const ch = cheminDuGenre.get(g.id) ?? `/styles/${fSlug}/${slug(g.label)}/`;
-        const bpm = g.bpmRange ? `, ${g.bpmRange[0]}-${g.bpmRange[1]} BPM` : '';
-        const an = g.annee > 0 ? ` (${g.annee}${bpm})` : '';
-        return `- [${g.label}](${ORIGINE}${ch})${an} · [EN](${ORIGINE}/en${ch})`;
-      }),
-      '',
-    ];
+    return `- [${f.label}](${ORIGINE}/styles/${fSlug}/) · [EN](${ORIGINE}/en/styles/${fSlug}/) (${nb} genres)`;
   }),
-  '## Synth, drum machine & DJ gear brands',
   '',
-  ...MARQUES.map(
-    (m) => `- [${m.nom}](${ORIGINE}/news/marques/${m.id}/) · [EN](${ORIGINE}/en/news/marques/${m.id}/)`
-  ),
+  `## Synth, drum machine & DJ gear brands (${MARQUES.length})`,
+  '',
+  `- [Browse all brands (FR)](${ORIGINE}/news/marques/) · [EN](${ORIGINE}/en/news/marques/)`,
+  `- ${MARQUES.map((m) => m.nom).join(', ')}`,
   '',
 ];
 writeFileSync(join(DIST, 'llms.txt'), lignesLlms.join('\n'), 'utf8');
