@@ -47,6 +47,16 @@ import { MARCHAND_ACTIF } from '../src/config.ts';
 import { estLabelMince } from './lib/labels-minces.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, lieuMaisonMere, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../src/lib/labels.ts';
 import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
+import { moisFestivals2027, paysFestivals2027 } from '../src/lib/festivals-2027.ts';
+import { cheminFestival2027 } from '../src/lib/festivals-2027-chemins.ts';
+import {
+  FAMILLE_MOTIF_ID,
+  TOP_30_STYLES,
+  extraireOrigineCourte,
+  formaterMotifTexte,
+  legendeMotifTexte,
+  titreStyleSeo,
+} from '../src/lib/motif-texte.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langue/studio-seo.ts';
@@ -93,20 +103,61 @@ const RYTHMES = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/rythm
    un point pour un silence, par groupes d'un temps. « acid house drum
    pattern » est une recherche que les gens font. */
 //ms comment : Writes a drum pattern as text, because search engines cannot read the canvas
-function motifEnTexte(id: string, langue: 'fr' | 'en'): string {
+function motifEnTexte(id: string, langue: 'fr' | 'en', nomAffiche?: string): string {
   const m = RYTHMES[id];
   if (!m) return '';
-  const parTemps = m.pas === 12 ? 3 : 4;
-  const largeur = Math.max(...m.pistes.map((p) => p[langue].length));
-  const lignes = m.pistes.map((p) => {
-    const cases = p.pas.map((v) => (v === 2 ? 'X' : v === 1 ? 'x' : '.'));
-    const groupes: string[] = [];
-    for (let i = 0; i < cases.length; i += parTemps) groupes.push(cases.slice(i, i + parTemps).join(''));
-    return `${p[langue].padEnd(largeur)}  ${groupes.join(' ')}`;
-  });
-  const titre = langue === 'fr' ? 'Le motif rythmique' : 'The drum pattern';
+  const grille = formaterMotifTexte(m, langue);
+  const legende = legendeMotifTexte(langue);
+  const titre = nomAffiche
+    ? langue === 'fr'
+      ? `${nomAffiche} : motif de batterie (drum pattern)`
+      : `${nomAffiche} drum pattern`
+    : langue === 'fr'
+      ? 'Le motif rythmique (drum pattern)'
+      : 'The drum pattern';
   const mesure = langue === 'fr' ? 'mesure' : 'bar';
-  return `<h2>${titre}</h2><p>${m.bpm} BPM, ${mesure} ${h(m.mesure)}${langue === 'fr' ? ' :' : ':'} ${h(m.resume[langue].toLowerCase())}. ${h(m.racine[langue])}</p><pre>${h(lignes.join('\n'))}</pre>`;
+  return `<h2>${h(titre)}</h2><p>${m.bpm} BPM, ${mesure} ${h(m.mesure)}${langue === 'fr' ? ' :' : ':'} ${h(m.resume[langue].toLowerCase())}. ${h(m.racine[langue])}</p><pre>${h(grille)}</pre><p>${h(legende)}</p>`;
+}
+
+//ms comment : Renders a full HTML table of all 257 genres for /styles/ and /en/styles/
+function tableauGenresHtml(langue: 'fr' | 'en'): string {
+  const fr = langue === 'fr';
+  const L = (c: string): string => (fr ? c : cheminEn(c));
+  const lignes = FAMILIES.flatMap((f, fi) =>
+    (STRUCTURES[fi]?.genres ?? []).map((g) => {
+      const cGenre = L(cheminDuGenre.get(g.id) ?? '/styles/');
+      const cFam = L(`/styles/${slug(f.label)}/`);
+      const origine = extraireOrigineCourte(RYTHMES[g.id]?.racine?.[langue]);
+      const bpm = g.bpmRange ? `${g.bpmRange[0]}-${g.bpmRange[1]}` : '-';
+      const annee = g.annee > 0 ? String(g.annee) : '-';
+      return `<tr><td><a href="${cGenre}">${h(g.label)}</a></td><td><a href="${cFam}">${h(f.label)}</a></td><td>${annee}</td><td>${bpm}</td><td>${h(origine)}</td></tr>`;
+    })
+  ).join('');
+  return `<h2>${fr ? `Tableau complet des ${NB_GENRES} genres` : `All ${NB_GENRES} genres at a glance`}</h2><table><thead><tr><th>${fr ? 'Genre' : 'Genre'}</th><th>${fr ? 'Famille' : 'Family'}</th><th>${fr ? 'Année' : 'Year'}</th><th>BPM</th><th>${fr ? 'Origine' : 'Origin'}</th></tr></thead><tbody>${lignes}</tbody></table>`;
+}
+
+//ms comment : Renders related festivals matching a genre or family label
+function festivalsDuStyleHtml(genreLabel: string, familleLabel: string, langue: 'fr' | 'en'): string {
+  const fr = langue === 'fr';
+  const L = (c: string): string => (fr ? c : cheminEn(c));
+  const cible = genreLabel.toLowerCase();
+  const fam = familleLabel.toLowerCase();
+  const liste = LIEUX_ET_FESTIVALS.filter(
+    (l) =>
+      l.type === 'festival' &&
+      !l.inactif &&
+      l.styles.some((st) => st.toLowerCase() === cible || st.toLowerCase() === fam)
+  )
+    .sort((a, b) => b.capacite - a.capacite)
+    .slice(0, 6);
+  if (liste.length === 0) return '';
+  const items = liste
+    .map((f) => {
+      const quand = f.prochaineEdition?.debut ? f.prochaineEdition.debut.slice(0, 4) : fr ? 'date à venir' : 'date TBA';
+      return `<li><a href="${L(`/festivals/${f.id}/`)}">${h(f.nom)}</a> (${h(f.ville[langue])}, ${quand})</li>`;
+    })
+    .join('');
+  return `<h2>${fr ? 'Festivals qui jouent ce style' : 'Festivals featuring this style'}</h2><ul>${items}</ul><p><a href="${L('/soirees/')}">${fr ? 'Voir les soirées à venir' : 'Browse upcoming events'}</a></p>`;
 }
 /* LE TUTO DES SONS, EN TEXTE (ADR-132) : les memes gestes et les memes
    reglages que sur la page, sans les sons. */
@@ -388,20 +439,13 @@ const carteDeStyle = (langue: 'fr' | 'en', cle: string): { image?: string; image
 ecrire({
   chemin: '/styles/',
   hash: '#/parcourir',
-  titre: `Les styles de musique électronique : ${NB_GENRES} genres, 14 familles · SONAA`,
+  alterne: `${PREFIXE_ANGLAIS}/styles/`,
+  titre: `Genres de musique électronique : ${NB_GENRES} styles, années, BPM et origines · SONAA`,
   description:
-    `Un atlas généalogique des musiques électroniques : ${NB_GENRES} genres classés en 14 familles, avec pour chacun son histoire, ses morceaux de référence, ses machines et un cours de production.`,
-  /* LA LISTE DES QUATORZE FAMILLES RESTE DANS LE HTML STATIQUE, en liens
-     simples : c'est ce que lit un moteur, et c'est ce que voit quelqu'un qui
-     arrive avant que le bundle soit la. Le nuage de bulles s'y substitue a
-     l'hydratation. Voir NuageFamilles.tsx.
-
-     LE LIEN VERS L'INDEX A PLAT EST PARTI d'ici aussi, le 22 septembre
-     2026 : Mika ne veut plus aucun lien visible vers lui depuis cette page.
-     La route `#/index` reste servie par l'application. */
-  corps: `${entete([{ nom: 'Atlas', href: '/styles/' }])}<h1>Les styles de musique électronique</h1><p>${NB_GENRES} genres, 14 familles, écrits et vérifiés à la main.</p><ul>${FAMILIES.map(
+    `Les ${NB_GENRES} genres de musique électronique classés en 14 familles : tableau complet avec année, BPM, origine, morceaux de référence et motifs de batterie.`,
+  corps: `${entete([{ nom: 'Atlas', href: '/styles/' }])}<h1>Genres de musique électronique</h1><p>${NB_GENRES} genres, 14 familles, écrits et vérifiés à la main.</p><ul>${FAMILIES.map(
     (f, fi) => `<li><a href="/styles/${slug(f.label)}/">${h(f.label)}</a> : ${STRUCTURES[fi]?.genres.length ?? 0} genres</li>`
-  ).join('')}</ul>`,
+  ).join('')}</ul>${tableauGenresHtml('fr')}`,
   jsonld: [filAriane([{ nom: 'Atlas', href: '/styles/' }])],
 });
 
@@ -422,7 +466,7 @@ for (const s of styles) {
       ...carteDeStyle('fr', `famille:${famille.id}`),
       titre: `${famille.label} : les ${struct.genres.length} genres, leur histoire et comment les produire · SONAA`,
       description: couper(desc || `La famille ${famille.label} de la musique électronique : ${struct.genres.length} genres, avec leur histoire, leurs morceaux et un cours de production pour chacun.`, 158),
-      corps: `${entete([{ nom: 'Atlas', href: '/styles/' }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1>${desc ? `<p>${h(desc)}</p>` : ''}<h2>Les genres</h2><ul>${struct.genres
+      corps: `${entete([{ nom: 'Atlas', href: '/styles/' }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1>${desc ? `<p>${h(desc)}</p>` : ''}${FAMILLE_MOTIF_ID[famille.id] ? motifEnTexte(FAMILLE_MOTIF_ID[famille.id]!, 'fr', famille.label) : ''}<h2>Les genres</h2><ul>${struct.genres
         .map((g) => `<li><a href="${cheminDuGenre.get(g.id) ?? '#'}">${h(g.label)}</a>${g.annee > 0 ? ` (${g.annee})` : ''}${g.description ? ` : ${h(couper(g.description, 160))}` : ''}</li>`)
         .join('')}</ul>`,
       jsonld: [filAriane([{ nom: 'Atlas', href: '/styles/' }, { nom: famille.label, href: cheminFamille }])],
@@ -461,7 +505,7 @@ for (const s of styles) {
   const faqLd = questions.length
     ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) }
     : null;
-  const titre = `${g.label} : histoire, morceaux de référence et cours de production · SONAA`;
+  const titre = titreStyleSeo(g.label, g.bpmRange, 'fr', TOP_30_STYLES.has(g.id));
   const description = couper(g.description || `${g.label}, un genre de la famille ${famille.label}.`, 158);
   const brut = g.tracks.find((t) => t.cover)?.cover;
   const cover = brut ? (brut.startsWith('http') ? brut : `${ORIGINE}/${brut.replace(/^\/+/, '')}`) : undefined;
@@ -503,7 +547,8 @@ for (const s of styles) {
       (g.description ? `<p>${h(g.description)}</p>` : '') +
       (g.tracks.length ? `<h2>${g.tracks.length} morceaux de référence</h2><ol>${g.tracks.map((t) => `<li>${h(t.artist)} : ${h(t.title)}${t.year ? ` (${t.year})` : ''}</li>`).join('')}</ol>` : '') +
       (fiche ? `<h2>Fiche technique</h2><ul>${fiche}</ul>` : '') +
-      motifEnTexte(g.id, 'fr') +
+      motifEnTexte(g.id, 'fr', g.label) +
+      festivalsDuStyleHtml(g.label, famille.label, 'fr') +
       (artistes.length ? `<h2>Artistes du style</h2><p>${h(artistes.slice(0, 30).join(', '))}</p>` : '') +
       (cours ? `<h2>Produire ce style</h2><p>Un cours écrit pour SONAA, en français, à partir des sources citées : un point de départ, pas une recette.</p>${rubriques}` : '') +
       tutoEnTexte(g.id, 'fr') +
@@ -555,11 +600,11 @@ ecrire({
   hash: '#/parcourir',
   langue: 'en',
   alterne: '/styles/',
-  titre: `Electronic music styles: ${NB_GENRES} genres in 14 families · SONAA`,
-  description: `A family tree of electronic music: ${NB_GENRES} genres in 14 families, each with its history, reference tracks, machines and a production guide.`,
-  corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }])}<h1>Electronic music styles</h1><p>${NB_GENRES} genres, 14 families, written and checked by hand.</p><ul>${FAMILIES.map(
+  titre: `Electronic music genres: ${NB_GENRES} styles, years, BPM & origins · SONAA`,
+  description: `All ${NB_GENRES} electronic music genres across 14 families: full table with emergence year, BPM, origin, key tracks and drum patterns.`,
+  corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }])}<h1>Electronic music genres</h1><p>${NB_GENRES} genres, 14 families, written and checked by hand.</p><ul>${FAMILIES.map(
     (f, fi) => `<li><a href="${cheminEn(`/styles/${slug(f.label)}/`)}">${h(f.label)}</a>: ${STRUCTURES[fi]?.genres.length ?? 0} genres</li>`
-  ).join('')}</ul>`,
+  ).join('')}</ul>${tableauGenresHtml('en')}`,
   jsonld: [filAriane([{ nom: 'Atlas', href: cheminEn('/styles/') }])],
 });
 
@@ -577,7 +622,7 @@ for (const s of styles) {
       titre: `${famille.label}: ${struct.genres.length} genres, their history and how to produce them · SONAA`,
       ...carteDeStyle('en', `famille:${famille.id}`),
       description: `The ${famille.label} family of electronic music: ${struct.genres.length} genres, each with its history, reference tracks and a production guide.`,
-      corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1><h2>The genres</h2><ul>${struct.genres
+      corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1>${FAMILLE_MOTIF_ID[famille.id] ? motifEnTexte(FAMILLE_MOTIF_ID[famille.id]!, 'en', famille.label) : ''}<h2>The genres</h2><ul>${struct.genres
         .map((g) => `<li><a href="${cheminEn(cheminDuGenre.get(g.id) ?? '/styles/')}">${h(g.label)}</a>${g.annee > 0 ? ` (${g.annee})` : ''}${EN[g.id] ? `: ${h(couper(EN[g.id]?.description ?? '', 160))}` : ''}</li>`)
         .join('')}</ul>`,
       jsonld: [filAriane([{ nom: 'Atlas', href: cheminEn('/styles/') }, { nom: famille.label, href: cheminFamille }])],
@@ -609,7 +654,7 @@ for (const s of styles) {
     (enfantsEn.length ? `<h3>Led to</h3><ul>${enfantsEn.map((x) => `<li>${lienEn({ label: x.label, href: cheminDuGenre.get(x.id) ? cheminEn(cheminDuGenre.get(x.id)!) : null })}</li>`).join('')}</ul>` : '');
   const brut = g.tracks.find((t) => t.cover)?.cover;
   const cover = brut ? (brut.startsWith('http') ? brut : `${ORIGINE}/${brut.replace(/^\/+/, '')}`) : undefined;
-  const titre = `${g.label}: history, key tracks and production guide · SONAA`;
+  const titre = titreStyleSeo(g.label, g.bpmRange, 'en', TOP_30_STYLES.has(g.id));
   const description = couper(en.description, 158);
   const fiche = [
     g.bpmRange ? `<li>Tempo: ${g.bpmRange[0]} to ${g.bpmRange[1]} BPM</li>` : '',
@@ -663,7 +708,8 @@ for (const s of styles) {
       `<p>${h(en.description)}</p>` +
       (g.tracks.length ? `<h2>${g.tracks.length} reference tracks</h2><ol>${g.tracks.map((t) => `<li>${h(t.artist)}: ${h(t.title)}${t.year ? ` (${t.year})` : ''}</li>`).join('')}</ol>` : '') +
       (fiche ? `<h2>At a glance</h2><ul>${fiche}</ul>` : '') +
-      motifEnTexte(g.id, 'en') +
+      motifEnTexte(g.id, 'en', g.label) +
+      festivalsDuStyleHtml(g.label, famille.label, 'en') +
       `<h2>Producing ${h(g.label)}</h2><p>${h(en.production)}</p>${rubriquesEn}` +
       tutoEnTexte(g.id, 'en') +
       (filiationEn ? `<h2>Lineage</h2>${filiationEn}` : '') +
@@ -1023,7 +1069,7 @@ if (soirees.length > 0) {
         chemin: cheminFamille,
         alterne: cheminFamilleEn,
         hash: `#/calendrier?city=${v.slug}&famille=${f.id}`,
-        titre: `Soirées ${f.label.toLowerCase()} à ${v.name} : ${sous.length} dates à venir · SONAA`,
+        titre: `Soirée ${f.label.toLowerCase()} ${v.name} : ${sous.length} dates à venir · SONAA`,
         description: `${sous.length} soirées ${f.label.toLowerCase()} à ${v.name} dans les 60 prochains jours, avec la salle, l’heure, les artistes et les billets. Relevé chaque jour.`,
         image: cartesVille.fr ?? sous.find((s) => s.affiche)?.affiche ?? undefined,
         imageTaille: cartesVille.fr ? TAILLE_CARTE : undefined,
@@ -1054,7 +1100,7 @@ if (soirees.length > 0) {
       image: cartesVille.fr ?? undefined,
       imageTaille: cartesVille.fr ? TAILLE_CARTE : undefined,
       hash: `#/calendrier?city=${v.slug}`,
-      titre: `Soirées électroniques à ${v.name} : le calendrier des prochains jours · SONAA`,
+      titre: `Soirées électro à ${v.name} : ${liste.length} dates à venir · SONAA`,
       description: `${liste.length} soirées de musique électronique à ${v.name} dans les 60 prochains jours : techno, house, drum and bass, avec la salle, l’heure et les billets.`,
       corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }])}<h1>Soirées électroniques à ${h(v.name)}</h1><p>${liste.length} soirées à venir, relevées chaque jour.</p>${liensFamilles}<h2>Toutes les dates</h2><ul>${liste
         .map((s) => ligneSoireeFr(s, v, cheminVille))
@@ -1068,7 +1114,7 @@ if (soirees.length > 0) {
       image: cartesVille.en ?? undefined,
       imageTaille: cartesVille.en ? TAILLE_CARTE : undefined,
       hash: `#/calendrier?city=${v.slug}`,
-      titre: `Electronic music events in ${v.name}: tonight and upcoming club nights · SONAA`,
+      titre: `${v.name} electronic & EDM events: ${liste.length} upcoming nights · SONAA`,
       description: `${liste.length} upcoming electronic music events in ${v.name} over the next 60 days: techno, house, drum and bass, trance, with venues, hours and tickets.`,
       corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }])}<h1>Electronic music events in ${h(v.name)}</h1><p>${liste.length} upcoming nights, updated daily.</p>${liensFamillesEn}<h2>All upcoming dates</h2><ul>${liste
         .map((s) => ligneSoireeEn(s, v, cheminVille))
@@ -1477,7 +1523,7 @@ for (const langue of ['fr', 'en'] as const) {
     langue: langue === 'en' ? 'en' : undefined,
     alterne: langue === 'fr' ? cheminEn('/studio/') : '/studio/',
     hash: '#/studio',
-    titre: `Sonaa Studio, ${etat} · SONAA`,
+    titre: langue === 'en' ? `Free DAW for Mac & Windows: Sonaa Studio (${etat}) · SONAA` : `DAW gratuit Mac et Windows : Sonaa Studio (${etat}) · SONAA`,
     description: x.phrase,
     image: `${ORIGINE}/studio/partage-${langue}.jpg`,
     imageTaille: [1200, 630],
@@ -2577,7 +2623,7 @@ for (const v of VILLES_CLUBS) {
     chemin: cheminFr,
     alterne: cheminAn,
     hash: `#/clubs?city=${v.slug}`,
-    titre: `Clubs de musique électronique à ${v.nom.fr} : les ${clubs.length} adresses de référence · SONAA`,
+    titre: `Clubs techno et électro à ${v.nom.fr} : ${clubs.length} adresses · SONAA`,
     description: couper(
       `Les ${clubs.length} clubs${salles.length ? ` et ${salles.length} salles` : ''} de musique électronique à ${v.nom.fr}${tete ? ` : ${tete}` : ''}${styles.length ? `, en ${styles.join(', ').toLowerCase()}` : ''}, avec capacité, histoire et prochaines soirées.`,
       158
@@ -2609,7 +2655,7 @@ for (const v of VILLES_CLUBS) {
     langue: 'en',
     alterne: cheminFr,
     hash: `#/clubs?city=${v.slug}`,
-    titre: `Electronic music clubs in ${v.nom.en}: the ${clubs.length} essential venues · SONAA`,
+    titre: `${v.nom.en} clubs: ${clubs.length} techno, house & electronic venues · SONAA`,
     description: couper(
       `The ${clubs.length} electronic music clubs${salles.length ? ` and ${salles.length} concert venues` : ''} in ${v.nom.en}${tete ? `: ${tete}` : ''}${styles.length ? `, for ${styles.join(', ').toLowerCase()}` : ''}, with capacity, history and upcoming nights.`,
       158
@@ -2742,8 +2788,8 @@ for (const f of festivalsPre) {
         ? `du ${jourLisible(e.debut, loc)} au ${jourLisible(e.fin, loc)}`
         : `from ${jourLisible(e.debut, loc)} to ${jourLisible(e.fin, loc)}`
       : f.mois
-        ? fr ? `chaque année en ${f.mois.fr.toLowerCase()}` : `every year in ${f.mois.en}`
-        : null;
+        ? fr ? `date à venir (${f.mois.fr.toLowerCase()})` : `date TBA (${f.mois.en})`
+        : fr ? 'date à venir' : 'date TBA';
     const faits = [
       `${f.ville[langue]}${pays ? `, ${pays.nom[langue]}` : ''}`,
       fr ? `${f.capacite.toLocaleString(loc)} personnes` : `${f.capacite.toLocaleString(loc)} capacity`,
@@ -2803,7 +2849,113 @@ for (const f of festivalsPre) {
 }
 
 /* L'INDEX DES FESTIVALS : d'abord les prochaines editions datees, par date,
-   puis tous les festivals par pays. */
+   puis les regroupements 2027 (>= 5 dates verifiees), puis tous les festivals. */
+const groupesPays2027 = paysFestivals2027();
+const groupesMois2027 = moisFestivals2027();
+const nav2027Html = (langue: 'fr' | 'en'): string => {
+  const fr = langue === 'fr';
+  const liensPays = groupesPays2027
+    .map((g) => `<li><a href="${cheminFestival2027({ genre: 'pays', code: g.def.code }, langue)}">${h(fr ? g.def.nomFr : g.def.nomEn)}</a> (${g.datesVerifiees.length})</li>`)
+    .join('');
+  const liensMois = groupesMois2027
+    .map((g) => `<li><a href="${cheminFestival2027({ genre: 'mois', mois: g.def.mois }, langue)}">${h(fr ? g.def.nomFr : g.def.nomEn)}</a> (${g.datesVerifiees.length})</li>`)
+    .join('');
+  return `<h2>${fr ? 'Festivals 2027 par pays' : '2027 festivals by country'}</h2><ul>${liensPays}</ul><h2>${fr ? 'Festivals 2027 par mois' : '2027 festivals by month'}</h2><ul>${liensMois}</ul>`;
+};
+
+for (const g of groupesPays2027) {
+  for (const langue of ['fr', 'en'] as const) {
+    const fr = langue === 'fr';
+    const L = (c: string): string => (fr ? c : cheminEn(c));
+    const loc = fr ? 'fr-CA' : 'en-CA';
+    const nom = fr ? g.def.nomFr : g.def.nomEn;
+    const chemin = cheminFestival2027({ genre: 'pays', code: g.def.code }, langue);
+    const alt = cheminFestival2027({ genre: 'pays', code: g.def.code }, fr ? 'en' : 'fr');
+    const fil = [{ nom: 'Festivals', href: L('/festivals/') }, { nom, href: chemin }];
+    const itemsVerifies = g.datesVerifiees
+      .map((f) => {
+        const e = f.prochaineEdition!;
+        return `<li><a href="${L(cheminFestival(f))}">${h(f.nom)}</a> : ${h(jourLisible(e.debut, loc))}${e.fin !== e.debut ? ` ${fr ? 'au' : 'to'} ${h(jourLisible(e.fin, loc))}` : ''}, ${h(f.ville[langue])}</li>`;
+      })
+      .join('');
+    const itemsAttente = g.datesAVenir.length
+      ? `<h2>${fr ? 'Autres festivals du pays (date à venir)' : 'More festivals in this country (date TBA)'}</h2><ul>${g.datesAVenir.map((f) => `<li><a href="${L(cheminFestival(f))}">${h(f.nom)}</a> (${h(f.ville[langue])}, ${fr ? 'date à venir' : 'date TBA'})</li>`).join('')}</ul>`
+      : '';
+    ecrire({
+      chemin,
+      ...(fr ? {} : { langue: 'en' as const }),
+      alterne: alt,
+      hash: `#/clubs?type=festival&pays2027=${g.def.code}`,
+      titre: fr
+        ? `Festivals techno et électroniques 2027 (${nom}) : ${g.datesVerifiees.length} dates vérifiées · SONAA`
+        : `Techno & electronic festivals 2027 (${nom}): ${g.datesVerifiees.length} verified dates · SONAA`,
+      description: couper(
+        fr
+          ? `${g.datesVerifiees.length} festivals de musique électronique confirmés en 2027 (${nom}), dates sourcées et autres éditions à venir.`
+          : `${g.datesVerifiees.length} verified 2027 electronic music festivals in ${nom}, with sourced dates and upcoming editions.`,
+        158
+      ),
+      corps: `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals électroniques 2027 : ${h(nom)}` : `Electronic festivals 2027: ${h(nom)}`}</h1><h2>${fr ? 'Dates 2027 vérifiées' : 'Verified 2027 dates'}</h2><ol>${itemsVerifies}</ol>${itemsAttente}${nav2027Html(langue)}`,
+      jsonld: [
+        filAriane(fil),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: fr ? `Festivals électroniques 2027 (${nom})` : `Electronic festivals 2027 (${nom})`,
+          url: ORIGINE + chemin,
+          numberOfItems: g.datesVerifiees.length,
+          itemListElement: g.datesVerifiees.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGINE + L(cheminFestival(f)), name: f.nom })),
+        },
+      ],
+    });
+  }
+}
+
+for (const g of groupesMois2027) {
+  for (const langue of ['fr', 'en'] as const) {
+    const fr = langue === 'fr';
+    const L = (c: string): string => (fr ? c : cheminEn(c));
+    const loc = fr ? 'fr-CA' : 'en-CA';
+    const nom = fr ? g.def.nomFr : g.def.nomEn;
+    const chemin = cheminFestival2027({ genre: 'mois', mois: g.def.mois }, langue);
+    const alt = cheminFestival2027({ genre: 'mois', mois: g.def.mois }, fr ? 'en' : 'fr');
+    const fil = [{ nom: 'Festivals', href: L('/festivals/') }, { nom, href: chemin }];
+    const itemsVerifies = g.datesVerifiees
+      .map((f) => {
+        const e = f.prochaineEdition!;
+        return `<li><a href="${L(cheminFestival(f))}">${h(f.nom)}</a> : ${h(jourLisible(e.debut, loc))}${e.fin !== e.debut ? ` ${fr ? 'au' : 'to'} ${h(jourLisible(e.fin, loc))}` : ''}, ${h(f.ville[langue])}</li>`;
+      })
+      .join('');
+    ecrire({
+      chemin,
+      ...(fr ? {} : { langue: 'en' as const }),
+      alterne: alt,
+      hash: `#/clubs?type=festival&mois2027=${g.def.mois}`,
+      titre: fr
+        ? `Festivals techno et électroniques en ${nom.toLowerCase()} : ${g.datesVerifiees.length} dates vérifiées · SONAA`
+        : `Techno & electronic festivals in ${nom}: ${g.datesVerifiees.length} verified dates · SONAA`,
+      description: couper(
+        fr
+          ? `${g.datesVerifiees.length} festivals de musique électronique confirmés en ${nom.toLowerCase()}, classés par date avec leurs sources.`
+          : `${g.datesVerifiees.length} verified electronic music festivals in ${nom}, sorted chronologically with sources.`,
+        158
+      ),
+      corps: `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals électroniques en ${h(nom.toLowerCase())}` : `Electronic festivals in ${h(nom)}`}</h1><h2>${fr ? 'Dates 2027 vérifiées' : 'Verified 2027 dates'}</h2><ol>${itemsVerifies}</ol>${nav2027Html(langue)}`,
+      jsonld: [
+        filAriane(fil),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: fr ? `Festivals électroniques en ${nom.toLowerCase()}` : `Electronic festivals in ${nom}`,
+          url: ORIGINE + chemin,
+          numberOfItems: g.datesVerifiees.length,
+          itemListElement: g.datesVerifiees.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGINE + L(cheminFestival(f)), name: f.nom })),
+        },
+      ],
+    });
+  }
+}
+
 for (const langue of ['fr', 'en'] as const) {
   const fr = langue === 'fr';
   const L = (c: string): string => (fr ? c : cheminEn(c));
@@ -2816,7 +2968,7 @@ for (const langue of ['fr', 'en'] as const) {
   const parPays = PAYS_LIEUX.map((p) => {
     const fs = festivalsPre.filter((x) => x.paysCode === p.code).sort((a, b) => b.capacite - a.capacite);
     if (!fs.length) return '';
-    return `<h3>${h(p.nom[langue])}</h3><ul>${fs.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])}${x.mois ? `, ${h(x.mois[langue])}` : ''})</li>`).join('')}</ul>`;
+    return `<h3>${h(p.nom[langue])}</h3><ul>${fs.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])}, ${x.prochaineEdition?.debut ? x.prochaineEdition.debut.slice(0, 4) : fr ? 'date à venir' : 'date TBA'})</li>`).join('')}</ul>`;
   }).join('');
   ecrire({
     chemin,
@@ -2824,8 +2976,8 @@ for (const langue of ['fr', 'en'] as const) {
     alterne: fr ? cheminEn('/festivals/') : '/festivals/',
     hash: '#/clubs?type=festival',
     titre: fr
-      ? `Festivals de musique électronique ${anneeFestivals} : ${festivalsPre.length} festivals · SONAA`
-      : `Electronic music festivals ${anneeFestivals}: ${festivalsPre.length} festivals · SONAA`,
+      ? `Festivals techno et électroniques ${anneeFestivals} : ${editionsDatees.length} dates vérifiées · SONAA`
+      : `Techno & electronic music festivals ${anneeFestivals}: ${editionsDatees.length} verified dates · SONAA`,
     description: couper(
       fr
         ? `Les ${festivalsPre.length} festivals de musique électronique de l’atlas, dans ${PAYS_LIEUX.length} pays : techno, house, trance, drum and bass. Les dates ${anneeFestivals} des ${editionsDatees.length} éditions déjà annoncées.`
@@ -2833,8 +2985,9 @@ for (const langue of ['fr', 'en'] as const) {
       158
     ),
     corps:
-      `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals de musique électronique ${anneeFestivals}` : `Electronic music festivals ${anneeFestivals}`}</h1>` +
+      `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals techno et électroniques ${anneeFestivals}` : `Techno & electronic music festivals ${anneeFestivals}`}</h1>` +
       `<p>${fr ? `${festivalsPre.length} festivals électroniques dans ${PAYS_LIEUX.length} pays, avec la carte, la capacité et le mois de chaque édition.` : `${festivalsPre.length} electronic festivals across ${PAYS_LIEUX.length} countries, with the map, capacity and month of each edition.`}</p>` +
+      nav2027Html(langue) +
       (prochaines ? `<h2>${fr ? 'Les prochaines éditions annoncées' : 'Upcoming announced editions'}</h2><ol>${prochaines}</ol>` : '') +
       `<h2>${fr ? 'Tous les festivals par pays' : 'All festivals by country'}</h2>${parPays}` +
       `<p><a href="${L('/clubs/')}">${fr ? 'L’atlas des clubs' : 'The clubs atlas'}</a> · <a href="${fr ? cheminEn('/festivals/') : '/festivals/'}" hreflang="${fr ? 'en' : 'fr'}">${fr ? 'In English' : 'En français'}</a></p>`,

@@ -43,6 +43,12 @@ describe('hashDuChemin', () => {
     expect(hashDuChemin('/soirees/montreal-ca/')).toBe('#/calendrier?city=montreal-ca');
     expect(hashDuChemin('/clubs/berlin-de/')).toBe('#/clubs?city=berlin-de');
     expect(hashDuChemin('/en/clubs/berlin-de/')).toBe('#/clubs?city=berlin-de');
+    expect(hashDuChemin('/festivals/2027/pays-bas/')).toBe('#/clubs?type=festival&pays2027=NL');
+    expect(hashDuChemin('/en/festivals/2027/july/')).toBe('#/clubs?type=festival&mois2027=2027-07');
+    expect(cheminDansLangue('/festivals/2027/pays-bas/', 'en')).toBe('/en/festivals/2027/netherlands/');
+    expect(cheminDansLangue('/en/festivals/2027/july/', 'fr')).toBe('/festivals/2027/juillet/');
+    expect(cheminDuHash('#/clubs?type=festival&pays2027=NL', 'en')).toBe('/en/festivals/2027/netherlands/');
+    expect(cheminDuHash('#/clubs?type=festival&mois2027=2027-07', 'fr')).toBe('/festivals/2027/juillet/');
     expect(hashDuChemin('/soirees/montreal-ca/techno/')).toBe('#/calendrier?city=montreal-ca&famille=techno');
     expect(hashDuChemin('/soirees/')).toBe('#/calendrier');
     expect(hashDuChemin('/emplois/montreal-ca/')).toBe('#/');

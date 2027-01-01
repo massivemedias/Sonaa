@@ -37,6 +37,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (31 déc 2026)
 
+- **Mission 5 SEO : pages à fort potentiel, tableau des 257 genres, motifs texte, festivals 2027 et guide comparatif honnête, sur `main`** (31 déc 2026, ADR-162) : `/styles/` et `/en/styles/` affichent un vrai tableau filtrable (genre, famille, année, BPM, origine sourcée) ; `src/lib/motif-texte.ts` ajoute les grilles de batterie lisibles en texte (`<pre>`) sur les 14 familles, les 30 styles majeurs et dans `CoursDuStyle.tsx` avec liens vers les festivals et soirées ; 34 pages dédiées `/festivals/2027/<pays|mois>/` (9 pays et 8 mois avec >= 5 dates vérifiées, `src/atlas/Festivals2027Page.tsx` sans MapLibre) et mention explicite `date à venir` / `date TBA` ; guide `comparatif-daw` honnête sans promesse tarifaire après la bêta (2 au 29 janv. 2027) ; titres orientés clic sur `/studio/`, `/clubs/<ville>/`, `/soirees/<ville>/`, `/festivals/` et les styles. Suite : mission 6.
+
 - **Mission 3 SEO (lot 2) : 796 labels presque vides cachés aux moteurs, sur `main`** (31 déc 2026, ADR-161, « Oui,
   cache-les » de Mika) : `noindex, follow` en français et en anglais, règle dans `scripts/lib/labels-minces.ts`. Une fiche
   revient toute seule dès qu'elle a un vrai texte ou trois sorties. Phrase automatique « Tech House, House, Deep House »

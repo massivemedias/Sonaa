@@ -315,6 +315,23 @@ export function FicheLieuPage({ lieu, tousLieux }: FicheLieuProps) {
             </section>
           )}
 
+          {estFestival && !edition && !editionPassee && (
+            <section className="fl-section" aria-labelledby="fl-edition-tba-titre">
+              <h2 id="fl-edition-tba-titre" className="fl-sous-titre">
+                {t.ficheLieuProchaineEditionTitre}
+              </h2>
+              <p className="fl-texte">
+                {lieu.nom}
+                {langue === 'fr' ? ' : ' : ': '}
+                {t.dateAVenir}
+                {lieu.mois ? ` (${t.ficheLieuChaqueAnnee(lieu.mois[langue])})` : ''}.{' '}
+                <a className="fl-lien-texte" href={lienIndexFestivals}>
+                  {t.ficheLieuTousFestivals}
+                </a>
+              </p>
+            </section>
+          )}
+
           {lieu.styles.length > 0 && (
             <section className="fl-section" aria-labelledby="fl-styles-titre">
               <h2 id="fl-styles-titre" className="fl-sous-titre">

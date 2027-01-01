@@ -208,6 +208,20 @@ function GrilleRythmique({
         </button>
         <p className="cours-aide">{t.coursGrilleAide}</p>
       </div>
+      <div className="pv-motif-cadre">
+        <pre className="pv-motif-pre">
+          {pistes
+            .map((p) => {
+              const nom = NOM_INSTRUMENT[p.id].padEnd(14);
+              const pasTxt = Array.from(p.pas)
+                .map((c) => (c === "X" || c === "x" || c === "." ? c : "."))
+                .join("")
+                .replace(/(.{4})(?=.)/g, "$1 ");
+              return `${nom}  ${pasTxt}`;
+            })
+            .join("\n")}
+        </pre>
+      </div>
     </div>
   );
 }

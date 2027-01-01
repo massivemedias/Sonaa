@@ -74,6 +74,9 @@ const PAIRES: readonly PaireSeo[] = [
   { nom: 'machine', fr: '/news/marques/elektron/analog-rytm/', en: '/en/news/marques/elektron/analog-rytm/', h1Traduit: false },
   { nom: 'plugin', fr: '/studio/plugin/bass/', en: '/en/studio/plugin/bass/', h1Traduit: false },
   { nom: 'guide', fr: '/studio/daw-gratuit-mac-windows/', en: '/en/studio/free-daw-mac-windows/', h1Traduit: true },
+  { nom: 'styles-idx', fr: '/styles/', en: '/en/styles/', h1Traduit: true },
+  { nom: 'comparatif', fr: '/studio/comparatif-daw-gratuit/', en: '/en/studio/best-free-daw-comparison/', h1Traduit: true },
+  { nom: 'fest-2027', fr: '/festivals/2027/juillet/', en: '/en/festivals/2027/july/', h1Traduit: true },
 ];
 
 //ms comment : Dedicated club pages verified for unique title, h1, body text and absence of full Atlas
@@ -249,7 +252,7 @@ try {
     const attendueFr = lireMetaAttendue(paire.fr);
     const attendueEn = lireMetaAttendue(paire.en);
     //ms comment : Whether this kind of page carries the Sonaa Studio strip
-    const avecBande = paire.nom !== 'plugin' && paire.nom !== 'guide';
+    const avecBande = paire.nom !== 'plugin' && paire.nom !== 'guide' && paire.nom !== 'comparatif';
     const fr = await mesurerPage(navigateur, paire.fr, 'en-US', avecBande);
     const en = await mesurerPage(navigateur, paire.en, 'en-US', avecBande);
 
@@ -378,6 +381,21 @@ try {
     console.log('  mobile     bande-studio -> bouton iPhone ouvre FenetrePrevenir');
     await ctx.close();
   }
+
+  // 7. Mission 5 structural checks: 257-genre table on /styles/ and readable <pre> drum pattern on Drum and Bass
+  for (const chemin of ['/styles/', '/en/styles/']) {
+    const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
+    if (!html.includes('<table>') || !html.includes('<tr><td>')) {
+      erreurs.push(`${chemin} : tableau HTML des genres absent du pre-rendu`);
+    }
+  }
+  for (const chemin of ['/en/styles/breaks/drum-and-bass/', '/en/styles/techno/', '/en/styles/house/']) {
+    const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
+    if (!html.includes('<pre>')) {
+      erreurs.push(`${chemin} : motif rythmique texte (<pre>) absent du pre-rendu`);
+    }
+  }
+  console.log('  mission 5  tableau /styles/ et motifs texte (<pre>) presents');
 } finally {
   await navigateur.close();
   arreter();
