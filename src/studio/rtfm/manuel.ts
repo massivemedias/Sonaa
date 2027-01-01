@@ -10063,4 +10063,3244 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
       ],
     ],
   },
+  notes: {
+    debut: [
+      [
+        "Pose Notes devant un instrument : il change les notes avant qu'elles sonnent.",
+        "Put Notes before an instrument: it changes the notes before they sound.",
+      ],
+      [
+        "Choisis la tonique et la gamme de ton morceau.",
+        "Pick the key and scale of your track.",
+      ],
+      [
+        "Choisis un accord : une touche en joue plusieurs.",
+        "Pick a chord: one key plays several.",
+      ],
+      [
+        "Ajoute de l'écho ou du hasard pour faire bouger.",
+        "Add echo or chance to make it move.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["L’écran et la gamme", "Screen and scale"],
+        reglages: [
+          {
+            nom: ["Presets", "Presets"],
+            quoi: [
+              "Les réglages tout prêts de Notes, et les tiens. La tonique reste la tienne.",
+              "The ready-made settings of Notes, and yours. The key stays yours.",
+            ],
+          },
+          {
+            nom: ["Les notes", "The notes"],
+            quoi: [
+              "Contour pâle : ce que tu joues. En couleur : ce qui part vers l'instrument, une couleur par note de l'accord. Tire de haut en bas pour transposer, de côté pour égrener l'accord.",
+              "Pale outline: what you play. In color: what goes to the instrument, one color per note of the chord. Drag up and down to transpose, sideways to strum the chord.",
+            ],
+            usage: [
+              "Les notes du clip ne changent pas : éteins l'effet, tu retrouves les tiennes.",
+              "The notes of the clip do not change: turn the effect off and yours are back.",
+            ],
+          },
+          {
+            nom: ["Transpose", "Transpose"],
+            quoi: [
+              "Monte ou descend tout ce que tu joues, avant la gamme.",
+              "Moves everything you play up or down, before the scale.",
+            ],
+            usage: [
+              "-12 : la même ligne, une octave plus bas.",
+              "-12: the same line, one octave lower.",
+            ],
+          },
+          {
+            nom: ["Key", "Key"],
+            quoi: [
+              "La tonique du morceau. Un preset ne la change jamais.",
+              "The key of the track. A preset never changes it.",
+            ],
+          },
+          {
+            nom: ["Scale", "Scale"],
+            quoi: [
+              "Ramène chaque note à la plus proche de la gamme : plus de fausse note.",
+              "Brings each note to the closest one in the scale: no more wrong notes.",
+            ],
+            usage: [
+              "Les accords la suivent aussi : chaque degré prend le sien, mineur ou majeur.",
+              "Chords follow it too: each degree takes its own, minor or major.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["aucune, tout passe.", "none, everything goes through."],
+              },
+              {
+                nom: "Minor",
+                quoi: ["la gamme du dark disco.", "the scale of dark disco."],
+              },
+              {
+                nom: "Dorian",
+                quoi: [
+                  "mineure, un peu plus claire.",
+                  "minor, a little brighter.",
+                ],
+              },
+              {
+                nom: "Phrygian",
+                quoi: [
+                  "mineure, orientale et inquiète.",
+                  "minor, eastern and uneasy.",
+                ],
+              },
+              {
+                nom: "Harmonic Minor",
+                quoi: ["mineure, dramatique.", "minor, dramatic."],
+              },
+              {
+                nom: "Minor Penta",
+                quoi: [
+                  "cinq notes, impossible de se tromper.",
+                  "five notes, impossible to go wrong.",
+                ],
+              },
+              {
+                nom: "Blues",
+                quoi: [
+                  "la pentatonique et sa note bleue.",
+                  "the pentatonic and its blue note.",
+                ],
+              },
+              {
+                nom: "Major",
+                quoi: ["claire, joyeuse.", "bright, happy."],
+              },
+              {
+                nom: "Mixolydian",
+                quoi: ["majeure, plus funk.", "major, funkier."],
+              },
+              {
+                nom: "Lydian",
+                quoi: ["majeure, rêveuse.", "major, dreamy."],
+              },
+              {
+                nom: "Major Penta",
+                quoi: [
+                  "cinq notes, toujours souriante.",
+                  "five notes, always smiling.",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les accords", "Chords"],
+        reglages: [
+          {
+            nom: ["Chord", "Chord"],
+            quoi: [
+              "Une touche joue tout un accord. Sans gamme, il est mineur.",
+              "One key plays a whole chord. Without a scale, it is minor.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["une seule note.", "a single note."],
+              },
+              {
+                nom: "Octave",
+                quoi: ["la note et son octave.", "the note and its octave."],
+              },
+              {
+                nom: "Fifth",
+                quoi: [
+                  "note, quinte, octave : dur et neutre.",
+                  "note, fifth, octave: hard and neutral.",
+                ],
+              },
+              {
+                nom: "Triad",
+                quoi: [
+                  "l'accord simple, trois notes.",
+                  "the plain chord, three notes.",
+                ],
+              },
+              {
+                nom: "Seventh",
+                quoi: ["quatre notes, plus doux.", "four notes, softer."],
+              },
+              {
+                nom: "Ninth",
+                quoi: [
+                  "cinq notes, le plus riche.",
+                  "five notes, the richest.",
+                ],
+              },
+              {
+                nom: "Sus 2",
+                quoi: [
+                  "ouvert, sans dire majeur ni mineur.",
+                  "open, neither major nor minor.",
+                ],
+              },
+              {
+                nom: "Sus 4",
+                quoi: [
+                  "en suspens, il attend la suite.",
+                  "hanging, it waits for what comes next.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Voicing", "Voicing"],
+            quoi: [
+              "Quelle note de l'accord est en bas.",
+              "Which note of the chord sits at the bottom.",
+            ],
+            choix: [
+              {
+                nom: "Smooth",
+                quoi: [
+                  "il reste près de l'accord d'avant : un seul doigt sonne comme deux mains.",
+                  "it stays close to the chord before: one finger sounds like two hands.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Spread", "Spread"],
+            quoi: [
+              "Écarte les notes de l'accord. Serré : un bloc. Large : il respire.",
+              "Spreads the notes of the chord. Tight: a block. Wide: it breathes.",
+            ],
+          },
+          {
+            nom: ["Bass", "Bass"],
+            quoi: [
+              "Ajoute la note de l'accord une octave plus bas.",
+              "Adds the root of the chord one octave lower.",
+            ],
+            usage: [
+              "Coupe-la si une vraie basse joue déjà en dessous.",
+              "Turn it off if a real bass already plays below.",
+            ],
+          },
+          {
+            nom: ["Strum", "Strum"],
+            quoi: [
+              "Les notes de l'accord partent l'une après l'autre, comme sur une guitare.",
+              "The notes of the chord start one after another, as on a guitar.",
+            ],
+            usage: [
+              "10 à 20 ms : à peine, et l'accord est moins raide. 100 : une harpe.",
+              "10 to 20 ms: barely, and the chord is less stiff. 100: a harp.",
+            ],
+          },
+          {
+            nom: ["Direction", "Direction"],
+            quoi: [
+              "Dans quel sens l'accord s'égrène.",
+              "Which way the chord is strummed.",
+            ],
+            choix: [
+              {
+                nom: "Both",
+                quoi: [
+                  "un accord monte, le suivant descend.",
+                  "one chord goes up, the next comes down.",
+                ],
+              },
+              {
+                nom: "Random",
+                quoi: ["dans le désordre.", "in no order."],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le hasard", "Chance"],
+        reglages: [
+          {
+            nom: ["Chance", "Chance"],
+            quoi: [
+              "La chance que chaque note soit jouée. Plus bas, il y a des trous, jamais les mêmes.",
+              "The chance that each note plays. Lower, there are gaps, never the same ones.",
+            ],
+            usage: [
+              "80 % sur des charlestons : la boucle ne lasse plus.",
+              "80 % on hi-hats: the loop stops being tiring.",
+            ],
+          },
+          {
+            nom: ["Wander", "Wander"],
+            quoi: [
+              "La chance que chaque note parte ailleurs, dans la gamme.",
+              "The chance that each note goes somewhere else, inside the scale.",
+            ],
+            usage: [
+              "30 % avec Octave : une basse disco qui saute toute seule.",
+              "30 % with Octave: a disco bass that jumps by itself.",
+            ],
+          },
+          {
+            nom: ["Distance", "Distance"],
+            quoi: [
+              "Jusqu'où une note peut partir : en degrés de la gamme, ou une octave.",
+              "How far a note can go: in steps of the scale, or one octave.",
+            ],
+          },
+          {
+            nom: ["Loop", "Loop"],
+            quoi: [
+              "Le hasard se répète toutes les 1, 2, 4 ou 8 mesures. Éteint : il change sans cesse.",
+              "The randomness repeats every 1, 2, 4 or 8 bars. Off: it keeps changing.",
+            ],
+            usage: [
+              "C'est ce qui fait d'un hasard un groove.",
+              "This is what turns chance into a groove.",
+            ],
+          },
+          {
+            nom: ["Dice", "Dice"],
+            quoi: [
+              "Un autre hasard. Clique jusqu'à ce que ça groove, il est gardé avec le projet.",
+              "Another roll. Click until it grooves, it is kept with the project.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La force et la durée", "Strength and length"],
+        reglages: [
+          {
+            nom: ["Dynamics", "Dynamics"],
+            quoi: [
+              "À 0 toutes les notes ont la même force. À 200 % les nuances sont doublées.",
+              "At 0 every note has the same strength. At 200 % the nuances are doubled.",
+            ],
+          },
+          {
+            nom: ["Velocity", "Velocity"],
+            quoi: [
+              "Toutes les notes plus fortes ou plus douces, sans perdre les nuances.",
+              "All the notes louder or softer, without losing the nuances.",
+            ],
+          },
+          {
+            nom: ["Human", "Human"],
+            quoi: [
+              "La force de chaque note varie un peu, au hasard.",
+              "The strength of each note varies a little, at random.",
+            ],
+            usage: [
+              "20 à 40 % sur une ligne écrite à la souris.",
+              "20 to 40 % on a line drawn with the mouse.",
+            ],
+          },
+          {
+            nom: ["Loose", "Loose"],
+            quoi: [
+              "Chaque note arrive un peu en retard, jamais du même temps.",
+              "Each note comes a little late, never by the same time.",
+            ],
+            usage: [
+              "5 à 15 ms : un musicien. 40 : il a bu.",
+              "5 to 15 ms: a musician. 40: he has been drinking.",
+            ],
+          },
+          {
+            nom: ["Length", "Length"],
+            quoi: [
+              "Toutes les notes durent pareil, quelle que soit la façon dont tu les joues.",
+              "All the notes last the same, however you play them.",
+            ],
+          },
+          {
+            nom: ["Length", "Length"],
+            quoi: [
+              "La durée de chaque note, au tempo de la Session.",
+              "How long each note lasts, at the tempo of the Session.",
+            ],
+            usage: [
+              "1/16 : un stab sec, même si tu gardes la touche.",
+              "1/16: a dry stab, even if you hold the key.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["L’écho", "Echo"],
+        reglages: [
+          {
+            nom: ["Echo", "Echo"],
+            quoi: [
+              "Combien de fois la note se rejoue. Ce sont de vraies notes : le filtre et l'enveloppe repartent à chacune.",
+              "How many times the note plays again. They are real notes: the filter and envelope restart on each.",
+            ],
+          },
+          {
+            nom: ["Echo Beat", "Echo Beat"],
+            quoi: [
+              "Le temps entre deux répétitions, calé sur la Session et son swing.",
+              "The time between two repeats, locked to the Session and its swing.",
+            ],
+            usage: [
+              "1/8 D : le rebond qui remplit une ligne vide.",
+              "1/8 D: the bounce that fills an empty line.",
+            ],
+          },
+          {
+            nom: ["Fade", "Fade"],
+            quoi: [
+              "De combien chaque répétition est plus douce que la précédente.",
+              "How much softer each repeat is than the one before.",
+            ],
+          },
+          {
+            nom: ["Climb", "Climb"],
+            quoi: [
+              "Chaque répétition monte ou descend de tant de degrés dans la gamme.",
+              "Each repeat goes up or down by that many steps in the scale.",
+            ],
+            usage: [
+              "2 avec une gamme : un arpège qui grimpe. 7 : une octave à chaque fois.",
+              "2 with a scale: an arpeggio that climbs. 7: an octave each time.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Un doigt, des accords", "One finger, chords"],
+        [
+          "Gamme Minor, Chord Triad, Voicing Smooth.",
+          "Minor scale, Triad chord, Smooth voicing.",
+        ],
+      ],
+      [
+        ["Une montée", "A climb"],
+        [
+          "Echo 4, Echo Beat 1/16, Climb +1, Fade 30 %.",
+          "Echo 4, Echo Beat 1/16, Climb +1, Fade 30%.",
+        ],
+      ],
+    ],
+  },
+  scope: {
+    debut: [
+      [
+        "Pose Scope au bout d'une piste : il montre sans rien changer au son.",
+        "Put Scope at the end of a track: it shows without changing the sound.",
+      ],
+      [
+        "Choisis la vue : Onde, Cercle, Spectre ou Relief.",
+        "Pick the view: Wave, Circle, Spectrum or Relief.",
+      ],
+      [
+        "Règle Sync sur Tempo pour que l'image tienne en place.",
+        "Set Sync to Tempo so the picture holds still.",
+      ],
+      [
+        "Gèle l'image pour zoomer et mesurer.",
+        "Freeze the picture to zoom and measure.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Les quatre vues", "The four views"],
+        reglages: [
+          {
+            nom: ["L'onde", "The wave"],
+            quoi: [
+              "Le son dessiné, sa couleur change avec sa force. Molette pour zoomer, clique pour mesurer.",
+              "The sound drawn, its color changes with its strength. Wheel to zoom, click to measure.",
+            ],
+          },
+          {
+            nom: ["Le cercle", "The circle"],
+            quoi: [
+              "La largeur et la phase : une ligne debout, c'est du mono ; un nuage, c'est large ; couché, c'est en opposition.",
+              "Width and phase: a standing line is mono; a cloud is wide; lying down, it's out of phase.",
+            ],
+          },
+          {
+            nom: ["Le spectre", "The spectrum"],
+            quoi: [
+              "Les graves à gauche, les aigus à droite. Survole pour lire la fréquence et la note.",
+              "Lows on the left, highs on the right. Hover to read the frequency and the note.",
+            ],
+          },
+          {
+            nom: ["Mesures", "Bars"],
+            quoi: [
+              "Le niveau, la crête, la phase et la note de ce qui passe. Un clic remet la crête et le LUFS à zéro.",
+              "The level, the peak, the phase and the note of what's passing. A click resets the peak and the LUFS.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Tenir l’image", "Holding the picture"],
+        reglages: [
+          {
+            nom: ["Sync", "Sync"],
+            quoi: [
+              "Ce qui tient l'image en place : rien, le tempo, la note jouée, ou un coup qui dépasse le seuil.",
+              "What holds the image still: nothing, the tempo, the note played, or a hit over the threshold.",
+            ],
+            choix: [
+              {
+                nom: "Libre",
+                quoi: [
+                  "l'image défile, rien ne la tient.",
+                  "the picture runs, nothing holds it.",
+                ],
+              },
+              {
+                nom: "Tempo",
+                quoi: [
+                  "une mesure reste en place : parfait pour un kick.",
+                  "a bar stays in place: perfect for a kick.",
+                ],
+              },
+              {
+                nom: "Note",
+                quoi: [
+                  "l'onde d'une note reste immobile.",
+                  "the wave of a note stays still.",
+                ],
+              },
+              {
+                nom: "Seuil",
+                quoi: [
+                  "chaque coup lance une nouvelle image.",
+                  "each hit starts a new picture.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Rate", "Rate"],
+            quoi: [
+              "Combien de temps musical tient dans l'image.",
+              "How much musical time fits in the image.",
+            ],
+          },
+          {
+            nom: ["Time", "Time"],
+            quoi: [
+              "Combien de temps tient dans l'image.",
+              "How much time fits in the image.",
+            ],
+          },
+          {
+            nom: ["Cycles", "Cycles"],
+            quoi: [
+              "Combien de périodes de la note on voit.",
+              "How many periods of the note you see.",
+            ],
+          },
+          {
+            nom: ["Seuil", "Threshold"],
+            quoi: [
+              "Le niveau qu'un coup doit dépasser pour lancer l'image.",
+              "The level a hit must go over to start the image.",
+            ],
+          },
+          {
+            nom: ["Hold", "Hold"],
+            quoi: [
+              "Le temps minimum avant une nouvelle image.",
+              "The minimum time before a new image.",
+            ],
+          },
+          {
+            nom: ["Single", "Single"],
+            quoi: [
+              "Attend le prochain coup, le montre, et fige.",
+              "Waits for the next hit, shows it, and freezes.",
+            ],
+          },
+          {
+            nom: ["Gel", "Freeze"],
+            quoi: [
+              "Fige l'image. On peut encore zoomer et mesurer.",
+              "Freezes the image. You can still zoom and measure.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les canaux et l’autre piste", "Channels and the other track"],
+        reglages: [
+          {
+            nom: ["Canaux", "Channels"],
+            quoi: [
+              "Mono, gauche et droite, milieu et côtés, ou trois bandes de couleurs.",
+              "Mono, left and right, mid and side, or three colored bands.",
+            ],
+            choix: [
+              {
+                nom: "Mono",
+                quoi: [
+                  "une seule onde, les deux côtés ensemble.",
+                  "a single wave, both sides together.",
+                ],
+              },
+              {
+                nom: "L R",
+                quoi: [
+                  "la gauche et la droite, séparées.",
+                  "left and right, apart.",
+                ],
+              },
+              {
+                nom: "M S",
+                quoi: ["le milieu et les côtés.", "the middle and the sides."],
+              },
+              {
+                nom: "Bandes",
+                quoi: [
+                  "graves, médiums, aigus, une couleur chacun.",
+                  "lows, mids, highs, one colour each.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Autre piste", "Other track"],
+            quoi: [
+              "Une autre piste à voir en même temps, ton kick par exemple.",
+              "Another track to see at the same time, your kick for example.",
+            ],
+          },
+          {
+            nom: ["Follow", "Follow"],
+            quoi: [
+              "Allumé : c'est l'autre piste qui cale l'image. Parfait pour voir une basse contre ton kick.",
+              "On: the other track holds the image. Perfect to see a bass against your kick.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["L’affichage", "Display"],
+        reglages: [
+          {
+            nom: ["Zoom", "Zoom"],
+            quoi: [
+              "Agrandit l'onde. Le son ne change jamais.",
+              "Enlarges the wave. The sound never changes.",
+            ],
+          },
+          {
+            nom: ["Auto", "Auto"],
+            quoi: [
+              "L'onde remplit l'écran toute seule, quel que soit son niveau.",
+              "The wave fills the screen by itself, whatever its level.",
+            ],
+          },
+          {
+            nom: ["Trail", "Trail"],
+            quoi: [
+              "Combien de temps la lumière reste après le passage.",
+              "How long the light stays after the pass.",
+            ],
+          },
+          {
+            nom: ["Beam", "Beam"],
+            quoi: [
+              "L'épaisseur et la lumière du trait.",
+              "The thickness and the light of the line.",
+            ],
+          },
+          {
+            nom: ["Cercle", "Circle"],
+            quoi: [
+              "Stéréo : la largeur et la phase. Anneau : l'onde enroulée sur elle-même.",
+              "Stereo: the width and the phase. Ring: the wave wound around itself.",
+            ],
+            choix: [
+              {
+                nom: "Stéréo",
+                quoi: ["la largeur et la phase.", "width and phase."],
+              },
+              {
+                nom: "Anneau",
+                quoi: [
+                  "l'onde enroulée sur elle-même.",
+                  "the wave rolled up on itself.",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Spectre et relief", "Spectrum and relief"],
+        reglages: [
+          {
+            nom: ["Style", "Style"],
+            quoi: [
+              "La courbe, le sonogramme qui défile, ou les deux.",
+              "The curve, the scrolling sonogram, or both.",
+            ],
+            choix: [
+              {
+                nom: "Courbe",
+                quoi: ["le spectre du moment.", "the spectrum right now."],
+              },
+              {
+                nom: "Sonogramme",
+                quoi: [
+                  "le spectre qui défile dans le temps.",
+                  "the spectrum scrolling through time.",
+                ],
+              },
+              {
+                nom: "Les deux",
+                quoi: [
+                  "la courbe, et son passé dessous.",
+                  "the curve, with its past below.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Slope", "Slope"],
+            quoi: [
+              "Penche le spectre pour qu'un mix équilibré paraisse plat. 4,5 dB est un bon repère.",
+              "Tilts the spectrum so a balanced mix looks flat. 4.5 dB is a good reference.",
+            ],
+          },
+          {
+            nom: ["Range", "Range"],
+            quoi: [
+              "Jusqu'où on descend dans le faible.",
+              "How far down into the quiet we go.",
+            ],
+          },
+          {
+            nom: ["Fall", "Fall"],
+            quoi: [
+              "La vitesse à laquelle les crêtes retombent.",
+              "How fast the peaks fall back.",
+            ],
+          },
+          {
+            nom: ["Relief", "Relief"],
+            quoi: [
+              "Le son en trois dimensions, le temps qui s'éloigne. Des vagues, ou des montagnes.",
+              "The sound in three dimensions, time moving away. Waves, or mountains.",
+            ],
+            choix: [
+              {
+                nom: "Onde",
+                quoi: ["des vagues qui s'éloignent.", "waves moving away."],
+              },
+              {
+                nom: "Spectre",
+                quoi: [
+                  "des montagnes : les graves à gauche.",
+                  "mountains: lows on the left.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Height", "Height"],
+            quoi: ["La hauteur du relief.", "The height of the relief."],
+          },
+          {
+            nom: ["Rows", "Rows"],
+            quoi: [
+              "Combien de lignes, donc combien de temps on voit derrière.",
+              "How many lines, so how much time you see behind.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Kick contre basse", "Kick against bass"],
+        [
+          "Sur la basse, Autre piste : le kick. Sync Tempo, regarde qui passe en premier.",
+          "On the bass, Other track: the kick. Tempo sync, see who comes first.",
+        ],
+      ],
+      [
+        ["Mix en mono ?", "Mono safe?"],
+        [
+          "Vue Cercle : une ligne debout, c’est du mono ; un nuage couché, attention.",
+          "Circle view: an upright line is mono; a flat cloud, watch out.",
+        ],
+      ],
+    ],
+  },
+  utility: {
+    debut: [
+      [
+        "Pose Utility où tu en as besoin : au départ, le son passe tel quel.",
+        "Put Utility where you need it: at first the sound goes through untouched.",
+      ],
+      [
+        "Gain pour le volume, Width pour la largeur.",
+        "Gain for level, Width for stereo width.",
+      ],
+      [
+        "Allume Bass Mono pour centrer le grave.",
+        "Turn on Bass Mono to centre the low end.",
+      ],
+      ["Clique Mono pour vérifier ton mix.", "Click Mono to check your mix."],
+    ],
+    groupes: [
+      {
+        titre: ["Les canaux", "Channels"],
+        reglages: [
+          {
+            nom: ["Presets", "Presets"],
+            quoi: [
+              "Les sons tout prêts d'Utility, et les tiens. Un preset ne touche ni à Gain ni à Mute.",
+              "Utility's ready-made sounds, and yours. A preset never touches Gain or Mute.",
+            ],
+          },
+          {
+            nom: ["Les canaux", "Channels"],
+            quoi: [
+              "Stereo : tout passe. Left ou Right : un seul côté, au centre. Swap : les deux échangés. Side : seulement ce qui diffère entre les deux.",
+              "Stereo: everything passes. Left or Right: one side only, in the centre. Swap: both sides trade places. Side: only what differs between them.",
+            ],
+            choix: [
+              {
+                nom: "Stereo",
+                quoi: [
+                  "tout passe, chacun de son côté.",
+                  "everything passes, each on its side.",
+                ],
+              },
+              {
+                nom: "Left",
+                quoi: [
+                  "la gauche seule, au centre.",
+                  "the left only, in the centre.",
+                ],
+              },
+              {
+                nom: "Right",
+                quoi: [
+                  "la droite seule, au centre.",
+                  "the right only, in the centre.",
+                ],
+              },
+              {
+                nom: "Swap",
+                quoi: [
+                  "la gauche et la droite échangées.",
+                  "left and right swapped.",
+                ],
+              },
+              {
+                nom: "Side",
+                quoi: [
+                  "seulement ce qui diffère entre les deux.",
+                  "only what differs between the two.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Phase L", "Phase L"],
+            quoi: [
+              "Retourne la gauche. Si la basse revient d'un coup, les deux côtés se battaient.",
+              "Flips the left side. If the bass suddenly comes back, the two sides were fighting.",
+            ],
+          },
+          {
+            nom: ["Phase R", "Phase R"],
+            quoi: [
+              "Retourne la droite. Si la basse revient d'un coup, les deux côtés se battaient.",
+              "Flips the right side. If the bass suddenly comes back, the two sides were fighting.",
+            ],
+          },
+          {
+            nom: ["Delay L", "Delay L"],
+            quoi: [
+              "Retarde la gauche. De 5 à 30 ms, le son s'élargit et penche à droite. Vérifie toujours en mono.",
+              "Delays the left side. From 5 to 30 ms, the sound widens and leans right. Always check in mono.",
+            ],
+          },
+          {
+            nom: ["Delay R", "Delay R"],
+            quoi: [
+              "Retarde la droite. De 5 à 30 ms, le son s'élargit et penche à gauche. Vérifie toujours en mono.",
+              "Delays the right side. From 5 to 30 ms, the sound widens and leans left. Always check in mono.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La largeur et le grave", "Width and low end"],
+        reglages: [
+          {
+            nom: ["Width", "Width"],
+            quoi: [
+              "La largeur. 0 % : mono. 100 % : comme à l'entrée. Au-dessus, les côtés montent. Ce qu'on entend en mono ne change jamais.",
+              "The width. 0%: mono. 100%: same as the input. Above that, the sides get louder. What you hear in mono never changes.",
+            ],
+          },
+          {
+            nom: ["Mono", "Mono"],
+            quoi: [
+              "Tout au centre, pour entendre ton morceau comme sur un système mono.",
+              "Everything in the centre, to hear your track as on a mono system.",
+            ],
+          },
+          {
+            nom: ["Bass Mono", "Bass Mono"],
+            quoi: [
+              "Met au centre tout ce qui est sous la fréquence d'à côté. Le kick et la basse restent solides, le reste garde sa largeur.",
+              "Puts everything below the frequency next to it in the centre. Kick and bass stay solid, the rest keeps its width.",
+            ],
+          },
+          {
+            nom: ["La coupure", "The cutoff"],
+            quoi: [
+              "Sous cette fréquence, tout est au centre. 120 Hz pour un kick et une basse.",
+              "Below this frequency, everything is in the centre. 120 Hz for a kick and a bass.",
+            ],
+          },
+          {
+            nom: ["Écouter la basse", "Listen to the bass"],
+            quoi: [
+              "N'entendre que ce que Bass Mono met au centre, le temps de choisir la fréquence. Le projet ne le garde pas.",
+              "Hear only what Bass Mono puts in the centre, while you choose the frequency. The project doesn't keep it.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le volume", "Level"],
+        reglages: [
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "Le volume, de rien du tout à +35 dB.",
+              "The volume, from nothing at all to +35 dB.",
+            ],
+          },
+          {
+            nom: ["Balance", "Balance"],
+            quoi: [
+              "Penche le son d'un côté : l'autre baisse, rien ne monte.",
+              "Leans the sound to one side: the other goes down, nothing goes up.",
+            ],
+          },
+          {
+            nom: ["Mute", "Mute"],
+            quoi: [
+              "Coupe le son, sans clic.",
+              "Cuts the sound, without a click.",
+            ],
+          },
+          {
+            nom: ["DC", "DC"],
+            quoi: [
+              "Enlève le décalage continu, tout ce qui est sous 4 Hz. Ça ne s'entend pas, mais ça rend de la place aux crêtes.",
+              "Removes the DC offset, everything below 4 Hz. You can't hear it, but it gives the peaks some room back.",
+            ],
+          },
+          {
+            nom: ["Normaliser", "Normalize"],
+            quoi: [
+              "Règle Gain une fois, pour que la plus haute crête entendue tombe sur le niveau d'à côté. Fais d'abord jouer le passage le plus fort.",
+              "Sets Gain once, so the highest peak heard lands on the level next to it. Play the loudest part first.",
+            ],
+          },
+          {
+            nom: ["Le niveau visé", "Target level"],
+            quoi: [
+              "Où Normaliser pose la crête. -6 dB laisse de la place aux effets d'après.",
+              "Where Normalize puts the peak. -6 dB leaves room for the effects that follow.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les mesures", "Meters"],
+        reglages: [
+          {
+            nom: ["L'image stéréo", "The stereo image"],
+            quoi: [
+              "Où est le son : en haut le centre, à 45° un seul côté, plus bas ce qui s'annule en mono. Le trait clair : la basse. Tire l'arc pour Width, la pointe pour Balance. Double-clic : départ.",
+              "Where the sound is: the center at the top, one side only at 45°, lower down what cancels in mono. The pale line: the bass. Drag the arc for Width, the tip for Balance. Double-click: default.",
+            ],
+          },
+          {
+            nom: ["La corrélation", "Correlation"],
+            quoi: [
+              "À +1, les deux côtés disent la même chose. À 0, ils n'ont rien en commun. Sous 0, une partie du son disparaît en mono.",
+              "At +1, both sides say the same thing. At 0, they have nothing in common. Below 0, part of the sound disappears in mono.",
+            ],
+          },
+          {
+            nom: ["Crête et LUFS", "Peak and LUFS"],
+            quoi: [
+              "La plus haute crête depuis le début, et le volume tel qu'on l'entend sur trois secondes. Un clic repart de zéro.",
+              "The highest peak since the start, and the loudness you hear over three seconds. A click starts again from zero.",
+            ],
+          },
+          {
+            nom: ["Le niveau", "The level"],
+            quoi: [
+              "Ce qui sort d'Utility, à gauche et à droite : la crête en doux, le volume moyen en vif. Un clic remet la crête à zéro.",
+              "What comes out of Utility, left and right: the peak in a soft tone, the average level in a bright one. A click resets the peak.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Grave solide en club", "Solid club low end"],
+        ["Bass Mono, coupure à 120 Hz.", "Bass Mono, cut at 120 Hz."],
+      ],
+      [
+        ["Élargir une nappe", "Widening a pad"],
+        [
+          "Width 140 %, puis vérifie en Mono.",
+          "Width 140%, then check in Mono.",
+        ],
+      ],
+    ],
+  },
+  "patch-fx": {
+    debut: [
+      [
+        "Pose Patch FX sur une piste, puis ouvre l'atelier en l'agrandissant.",
+        "Put Patch FX on a track, then open the workshop by enlarging it.",
+      ],
+      [
+        "Pars d'un patch prêt, ou tire un module sur un câble.",
+        "Start from a ready patch, or drag a module onto a cable.",
+      ],
+      [
+        "Relie une sortie qui bouge à un réglage : il s'anime.",
+        "Link a moving output to a setting: it comes alive.",
+      ],
+      [
+        "Choisis huit potards pour la piste, ou dessine ta face.",
+        "Choose eight knobs for the track, or draw your own panel.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["L’atelier", "The workshop"],
+        reglages: [
+          {
+            nom: ["Atelier, Face ou Image", "Workshop, Panel or Picture"],
+            quoi: [
+              "Atelier : tes modules et leurs câbles. Face : ce que tu montres du plugin, dessiné par toi. Image : ce que ton schéma dessine.",
+              "Workshop: your modules and their cables. Panel: what you show of the plugin, drawn by you. Picture: what your patch draws.",
+            ],
+            usage: [
+              "Tu passes de l'un à l'autre quand tu veux, le son continue.",
+              "Switch between them any time, the sound keeps going.",
+            ],
+          },
+          {
+            nom: ["Partir d'ici", "Start from here"],
+            quoi: [
+              "Pose un patch prêt à jouer de cette famille. Un autre clic passe au suivant.",
+              "Loads a ready-to-play patch from this family. Another click moves to the next one.",
+            ],
+            usage: [
+              "Annuler rend celui d'avant.",
+              "Undo brings the previous one back.",
+            ],
+          },
+          {
+            nom: ["Surprise", "Surprise"],
+            quoi: [
+              "Invente un patch entier : ses modules, ses câbles, ses réglages. Il est écouté à part avant d'arriver, donc il sonne toujours, à un volume normal.",
+              "Invents a whole patch: its modules, its cables, its settings. It is checked on the side before it arrives, so it always makes sound, at a normal volume.",
+            ],
+            usage: [
+              "Reclique tant que rien ne te plaît.",
+              "Keep clicking until you like something.",
+            ],
+          },
+          {
+            nom: ["Muter", "Mutate"],
+            quoi: [
+              "Garde le schéma et décale un peu ses réglages : le même son, en cousin. Le volume ne bouge pas.",
+              "Keeps the patch and shifts its settings a little: the same sound, as a cousin. The volume stays put.",
+            ],
+            usage: [
+              "Pour décliner un son que tu aimes déjà.",
+              "To make variations of a sound you already like.",
+            ],
+          },
+          {
+            nom: ["Ranger", "Tidy"],
+            quoi: [
+              "Remet les modules en ordre, de gauche à droite, dans le sens du son. Rien ne change à l'oreille.",
+              "Puts the modules back in order, left to right, the way the sound flows. Nothing changes to the ear.",
+            ],
+          },
+          {
+            nom: ["Le schéma", "The diagram"],
+            quoi: [
+              "Ce que fait ce plugin, en petit. Un clic sur un module montre ses potards ici. Double-clic : ouvrir l'atelier.",
+              "What this plugin does, in small. Click a module to show its knobs here. Double-click: open the workshop.",
+            ],
+          },
+          {
+            nom: ["Revenir", "Back"],
+            quoi: [
+              "Revient aux potards choisis pour la piste.",
+              "Goes back to the knobs chosen for the track.",
+            ],
+          },
+          {
+            nom: ["Le son en rond", "The sound in a circle"],
+            quoi: [
+              "L'onde qui sort de Patch, enroulée sur elle-même : la basse fait de grandes vagues, l'aigu des dents. Au milieu, son niveau.",
+              "The wave coming out of Patch, wrapped around itself: bass makes big swells, treble makes teeth. In the middle, its level.",
+            ],
+          },
+          {
+            nom: ["Glisser un module ici", "Slip a module in here"],
+            quoi: [
+              "Un clic : la liste des modules de son. Celui que tu prends se branche sur ce câble.",
+              "One click: the list of sound modules. The one you pick plugs into this cable.",
+            ],
+          },
+          {
+            nom: ["Nombre de voix", "Voices"],
+            quoi: [
+              "Combien de notes peuvent sonner en même temps. À 1, les notes liées glissent sans relancer l'enveloppe.",
+              "How many notes can sound at once. At 1, tied notes glide without restarting the envelope.",
+            ],
+            usage: [
+              "1 pour une basse, 8 pour des accords.",
+              "1 for a bass, 8 for chords.",
+            ],
+          },
+          {
+            nom: ["Glide", "Glide"],
+            quoi: [
+              "Le temps pour glisser d'une note à la suivante.",
+              "The time to slide from one note to the next.",
+            ],
+          },
+          {
+            nom: ["Sortie protégée", "Output protected"],
+            quoi: [
+              "Le son montait trop fort : Patch le retient. Baisse Volume, Feedback ou un Gain.",
+              "The sound was getting too loud: Patch holds it back. Lower Volume, Feedback or a Gain.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["L’atelier : gestes", "Workshop moves"],
+        reglages: [
+          {
+            nom: ["L'atelier", "The workshop"],
+            quoi: [
+              "Tire le fond pour te déplacer, Cmd et la molette pour zoomer, Maj W pour tout voir. Double-clic ou clic droit : ajouter un module.",
+              "Drag the background to move around, Cmd and scroll to zoom, Shift W to see everything. Double-click or right-click: add a module.",
+            ],
+            usage: [
+              "Glisse un module sur un câble : il s'y branche tout seul.",
+              "Drop a module on a cable: it plugs itself in.",
+            ],
+          },
+          {
+            nom: ["Un câble", "A cable"],
+            quoi: [
+              "Bleu : du son. Jaune : un mouvement. Blanc : une image. Tire son bout pour le débrancher, Suppr pour l'enlever, double-clic pour glisser un module au milieu.",
+              "Blue: sound. Yellow: a movement. White: a picture. Pull its end to unplug it, Delete to remove it, double-click to slip a module in the middle.",
+            ],
+          },
+          {
+            nom: ["Le dosage", "The amount"],
+            quoi: [
+              "De combien ce câble fait bouger le réglage. Tire de côté : plus, moins, ou à l'envers. Double-clic : la valeur de départ.",
+              "How much this cable moves the setting. Drag sideways: more, less, or reversed. Double-click: the starting value.",
+            ],
+          },
+          {
+            nom: ["Chercher un module", "Find a module"],
+            quoi: [
+              "Écris un nom, ou ce que tu veux faire : hasard, voix, rythme. Entrée pose le premier.",
+              "Type a name, or what you want to do: random, voice, rhythm. Enter adds the first one.",
+            ],
+          },
+          {
+            nom: ["Les pas", "The steps"],
+            quoi: [
+              "Un clic allume ou éteint un pas. Tire de haut en bas pour sa hauteur, de côté pour dessiner les suivants. Double-clic : zéro.",
+              "Click to turn a step on or off. Drag up and down for its height, sideways to draw the next ones. Double-click: zero.",
+            ],
+          },
+          {
+            nom: ["La courbe du filtre", "The filter curve"],
+            quoi: [
+              "Tire-la : de côté pour Freq, de haut en bas pour Res. Elle bouge avec ce que les câbles lui font.",
+              "Drag it: sideways for Freq, up and down for Res. It moves with what the cables do to it.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les modules de son", "Sound modules"],
+        reglages: [
+          {
+            nom: ["In", "In"],
+            quoi: [
+              "Relie-le aussi directement à Mix : tu gardes le son d'origine à côté de l'effet.",
+              "Also wire it straight to Mix: you keep the dry sound next to the effect.",
+            ],
+          },
+          {
+            nom: ["Osc", "Osc"],
+            quoi: [
+              "Deux Osc à peine désaccordés avec Fine, dans un Mix : déjà un gros son.",
+              "Two Osc barely detuned with Fine, into a Mix: already a big sound.",
+            ],
+          },
+          {
+            nom: ["Noise", "Noise"],
+            quoi: [
+              "Avec une enveloppe très courte sur un Amp : l'attaque d'une caisse ou une charley.",
+              "With a very short envelope on an Amp: the attack of a snare, or a hat.",
+            ],
+          },
+          {
+            nom: ["String", "String"],
+            quoi: [
+              "Suivi d'un Drive et d'un Space, une corde seule fait déjà un lead sombre.",
+              "Followed by a Drive and a Space, a single string already makes a dark lead.",
+            ],
+          },
+          {
+            nom: ["Table", "Table"],
+            quoi: [
+              "Un LFO lent sur Position : le timbre se transforme sans jamais claquer.",
+              "A slow LFO on Position: the timbre changes shape without ever clicking.",
+            ],
+          },
+          {
+            nom: ["FM", "FM"],
+            quoi: [
+              "Une Env courte sur Amount : une cloche. Longue : un cuivre qui s'ouvre.",
+              "A short Env on Amount: a bell. A long one: a brass that opens up.",
+            ],
+          },
+          {
+            nom: ["Swarm", "Swarm"],
+            quoi: [
+              "Douze voix, Spread vers 30 %, puis un Ladder : la nappe épaisse des grands morceaux lents.",
+              "Twelve voices, Spread around 30 %, then a Ladder: the thick pad of big slow tracks.",
+            ],
+          },
+          {
+            nom: ["Sample", "Sample"],
+            quoi: [
+              "Un Euclid sur Gate et un Random sur Start : une boucle qui se découpe toute seule.",
+              "A Euclid on Gate and a Random on Start: a loop that slices itself.",
+            ],
+          },
+          {
+            nom: ["Grains", "Grains"],
+            quoi: [
+              "Glisse une voix dedans, Speed à zéro, un Chaos sur Position : elle flotte sans fin.",
+              "Drop a voice in, Speed at zero, a Chaos on Position: it floats forever.",
+            ],
+          },
+          {
+            nom: ["Body", "Body"],
+            quoi: [
+              "Branche un Noise très court dans In : tu frappes l'objet avec ce que tu veux.",
+              "Plug a very short Noise into In: you hit the object with whatever you like.",
+            ],
+          },
+          {
+            nom: ["Drum", "Drum"],
+            quoi: [
+              "Relie Clock à Hit : un kick qui tourne sans clip.",
+              "Link Clock to Hit: a kick that runs without a clip.",
+            ],
+          },
+          {
+            nom: ["Voice", "Voice"],
+            quoi: [
+              "Un LFO lent sur Vowel et beaucoup de Space : un chœur au loin.",
+              "A slow LFO on Vowel and lots of Space: a distant choir.",
+            ],
+          },
+          {
+            nom: ["Track", "Track"],
+            quoi: [
+              "Dans Press, sur Side : ton patch s'efface sous le kick. Dans Vowel : ta batterie parle.",
+              "Into Press, on Side: your patch ducks under the kick. Into Vowel: your drums talk.",
+            ],
+          },
+          {
+            nom: ["Filter", "Filter"],
+            quoi: [
+              "Low 24, Res vers 60 % et une enveloppe sur Freq : une basse acide.",
+              "Low 24, Res around 60 % and an envelope on Freq: an acid bass.",
+            ],
+          },
+          {
+            nom: ["Ladder", "Ladder"],
+            quoi: [
+              "Drive vers 18 dB et Res vers 70 % : la basse acide qui crie.",
+              "Drive around 18 dB and Res around 70 %: the screaming acid bass.",
+            ],
+          },
+          {
+            nom: ["Vowel", "Vowel"],
+            quoi: [
+              "Sur une basse, avec un Steps vers Vowel : elle articule une phrase.",
+              "On a bass, with a Steps into Vowel: it speaks a phrase.",
+            ],
+          },
+          {
+            nom: ["Comb", "Comb"],
+            quoi: [
+              "Après un Noise court : une corde. Après une batterie : du métal accordé.",
+              "After a short Noise: a string. After drums: tuned metal.",
+            ],
+          },
+          {
+            nom: ["Amp", "Amp"],
+            quoi: [
+              "Sans rien sur Level, il laisse passer le son en continu : pose une Env dessus pour faire des notes.",
+              "With nothing on Level, it lets the sound through all the time: put an Env on it to make notes.",
+            ],
+          },
+          {
+            nom: ["Drive", "Drive"],
+            quoi: [
+              "Avant un filtre, il lui donne de la matière. Après, il mord dans la résonance.",
+              "Before a filter, it gives it something to chew on. After, it bites into the resonance.",
+            ],
+          },
+          {
+            nom: ["Fold", "Fold"],
+            quoi: [
+              "Nourris-le d'un sinus et mets une Env sur Folds : le timbre s'ouvre comme un filtre, en plus sauvage.",
+              "Feed it a sine and put an Env on Folds: the timbre opens like a filter, only wilder.",
+            ],
+          },
+          {
+            nom: ["Crush", "Crush"],
+            quoi: [
+              "Une Env sur Rate : l'attaque est propre, la fin s'effrite.",
+              "An Env on Rate: the attack is clean, the tail crumbles.",
+            ],
+          },
+          {
+            nom: ["Pan", "Pan"],
+            quoi: [
+              "Un LFO sur Pan : le son se promène. Garde le grave au milieu.",
+              "An LFO on Pan: the sound wanders. Keep the low end in the middle.",
+            ],
+          },
+          {
+            nom: ["Mix", "Mix"],
+            quoi: [
+              "Un LFO lent sur Blend : le son change de couleur tout seul.",
+              "A slow LFO on Blend: the sound changes colour by itself.",
+            ],
+          },
+          {
+            nom: ["Mixer", "Mixer"],
+            quoi: [
+              "Quatre sources, quatre enveloppes sur leurs Level : un son en couches.",
+              "Four sources, four envelopes on their Level: a layered sound.",
+            ],
+          },
+          {
+            nom: ["Split", "Split"],
+            quoi: [
+              "Drive sur Mid, rien sur Low : ça mord sans salir la basse.",
+              "Drive on Mid, nothing on Low: it bites without dirtying the bass.",
+            ],
+          },
+          {
+            nom: ["Switch", "Switch"],
+            quoi: [
+              "Quatre sources et un Steps sur Pick : un son différent à chaque pas.",
+              "Four sources and a Steps on Pick: a different sound on every step.",
+            ],
+          },
+          {
+            nom: ["EQ", "EQ"],
+            quoi: [
+              "Un LFO sur Mid Freq avec Mid à +12 : une voyelle qui se balade.",
+              "An LFO on Mid Freq with Mid at +12: a wandering vowel.",
+            ],
+          },
+          {
+            nom: ["Delay", "Delay"],
+            quoi: [
+              "Time à 1/8 D et un peu de Ping Pong : le rebond de la dub.",
+              "Time at 1/8 D with a little Ping Pong: the dub bounce.",
+            ],
+          },
+          {
+            nom: ["Space", "Space"],
+            quoi: [
+              "Un Filter High 12 juste après : la réverbe reste grande sans brouiller la basse.",
+              "A High 12 Filter right after: the reverb stays big without muddying the bass.",
+            ],
+          },
+          {
+            nom: ["Chorus", "Chorus"],
+            quoi: [
+              "Garde le grave en dehors : Split, puis Chorus sur High seulement.",
+              "Keep the lows out: Split, then Chorus on High only.",
+            ],
+          },
+          {
+            nom: ["Phaser", "Phaser"],
+            quoi: [
+              "Un LFO de 8 mesures sur Freq : la nappe tourne sans qu'on sache pourquoi.",
+              "An 8 bar LFO on Freq: the pad turns and nobody knows why.",
+            ],
+          },
+          {
+            nom: ["Shift", "Shift"],
+            quoi: [
+              "De 0,2 à 2 Hz avec un peu de Feedback : un phaser qui monte sans fin.",
+              "From 0.2 to 2 Hz with a little Feedback: a phaser that rises forever.",
+            ],
+          },
+          {
+            nom: ["Pitch", "Pitch"],
+            quoi: [
+              "+12 et Feedback devant un Space : le halo brillant des nappes d'ambiance.",
+              "+12 and Feedback before a Space: the bright halo of ambient pads.",
+            ],
+          },
+          {
+            nom: ["Freeze", "Freeze"],
+            quoi: [
+              "Un Clock vers Hold : le son se fige et repart, en cadence.",
+              "A Clock into Hold: the sound freezes and starts again, in time.",
+            ],
+          },
+          {
+            nom: ["Out", "Out"],
+            quoi: [
+              "Plusieurs sons peuvent y arriver : ils s'additionnent, et la sortie reste protégée.",
+              "Several sounds can arrive here: they add up, and the output stays protected.",
+            ],
+          },
+          {
+            nom: ["Scope", "Scope"],
+            quoi: [
+              "Glisse-le sur un câble pour voir ce qui y passe.",
+              "Drop it on a cable to see what runs through it.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les modules qui font bouger", "Movement modules"],
+        reglages: [
+          {
+            nom: ["Env", "Env"],
+            quoi: [
+              "La même enveloppe sur Level et sur Freq : le son s'ouvre et se ferme avec la note.",
+              "The same envelope on Level and on Freq: the sound opens and closes with the note.",
+            ],
+          },
+          {
+            nom: ["LFO", "LFO"],
+            quoi: [
+              "Deux LFO de vitesses différentes sur le même réglage : ça ne se répète presque jamais.",
+              "Two LFOs at different speeds on the same setting: it hardly ever repeats.",
+            ],
+          },
+          {
+            nom: ["Steps", "Steps"],
+            quoi: [
+              "Gate vers une Env et Value vers Tune : une séquence complète dans une seule carte.",
+              "Gate to an Env and Value to Tune: a whole sequence in a single card.",
+            ],
+          },
+          {
+            nom: ["Follow", "Follow"],
+            quoi: [
+              "Sur le Freq d'un filtre : plus tu joues fort, plus il s'ouvre.",
+              "On a filter's Freq: the louder you play, the more it opens.",
+            ],
+          },
+          {
+            nom: ["Math", "Math"],
+            quoi: [
+              "A x B avec un LFO et une Env : le mouvement n'arrive que quand la note est là.",
+              "A x B with an LFO and an Env: the movement only comes while the note is there.",
+            ],
+          },
+          {
+            nom: ["Smooth", "Smooth"],
+            quoi: [
+              "Après Steps ou Random : les sauts deviennent un glissé.",
+              "After Steps or Random: the jumps turn into a glide.",
+            ],
+          },
+          {
+            nom: ["Euclid", "Euclid"],
+            quoi: [
+              "5 coups sur 16, un deuxième Euclid à 7 sur 16 : ils se croisent et ça roule.",
+              "5 hits over 16, a second Euclid at 7 over 16: they cross and it rolls.",
+            ],
+          },
+          {
+            nom: ["Curve", "Curve"],
+            quoi: [
+              "Dessine une pompe et envoie-la vers Level d'un Amp : le sidechain sans kick.",
+              "Draw a pump and send it to an Amp's Level: sidechain without a kick.",
+            ],
+          },
+          {
+            nom: ["Random", "Random"],
+            quoi: [
+              "Vers Scale puis vers Pitch : une mélodie qui s'écrit toute seule, toujours juste.",
+              "Into Scale then Pitch: a melody that writes itself, always in key.",
+            ],
+          },
+          {
+            nom: ["Chaos", "Chaos"],
+            quoi: [
+              "X sur le filtre, Y sur le panoramique, Z sur la réverbe : tout bouge ensemble sans se répéter.",
+              "X on the filter, Y on the pan, Z on the reverb: everything moves together, never the same.",
+            ],
+          },
+          {
+            nom: ["Clock", "Clock"],
+            quoi: [
+              "Vers Divide, Chance et Logic : tu construis ton propre séquenceur.",
+              "Into Divide, Chance and Logic: you build your own sequencer.",
+            ],
+          },
+          {
+            nom: ["Express", "Express"],
+            quoi: [
+              "Slide vers Freq, Press vers Level : chaque doigt a son son.",
+              "Slide to Freq, Press to Level: every finger has its own sound.",
+            ],
+          },
+          {
+            nom: ["Scale", "Scale"],
+            quoi: [
+              "New vers Gate d'une Env : une note part chaque fois que la hauteur change.",
+              "New into an Env's Gate: a note starts each time the pitch changes.",
+            ],
+          },
+          {
+            nom: ["Chord", "Chord"],
+            quoi: [
+              "Sous un Steps : la même suite d'accords, une seule note à écrire.",
+              "Below a Steps: the same run of chords, only one note to write.",
+            ],
+          },
+          {
+            nom: ["Chance", "Chance"],
+            quoi: [
+              "Yes vers une caisse, No vers une charley : jamais deux mesures pareilles.",
+              "Yes to a snare, No to a hat: never two bars alike.",
+            ],
+          },
+          {
+            nom: ["Divide", "Divide"],
+            quoi: [
+              "Count vers Pick d'un Switch : on change de son tous les quatre coups.",
+              "Count into a Switch's Pick: a new sound every four hits.",
+            ],
+          },
+          {
+            nom: ["Logic", "Logic"],
+            quoi: [
+              "Deux Euclid dans And : seulement les coups qu'ils ont en commun.",
+              "Two Euclids into And: only the hits they share.",
+            ],
+          },
+          {
+            nom: ["Wait", "Wait"],
+            quoi: [
+              "Entre une Env et le volume d'une deuxième couche : elle répond à la première.",
+              "Between an Env and the volume of a second layer: it answers the first.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Tes mains", "Your hands"],
+        reglages: [
+          {
+            nom: ["Notes", "Notes"],
+            quoi: [
+              "Pitch vers Tune d'un second Osc, ou Velocity vers Freq : jouer fort ouvre le filtre.",
+              "Pitch to Tune on a second Osc, or Velocity to Freq: playing hard opens the filter.",
+            ],
+          },
+          {
+            nom: ["Press", "Press"],
+            quoi: [
+              "Un Track vers Side, le kick dedans : le patch pompe avec lui.",
+              "A Track into Side with the kick in it: the patch pumps with it.",
+            ],
+          },
+          {
+            nom: ["Knob", "Knob"],
+            quoi: [
+              "Clic droit : le montrer dans la piste. Un seul geste ouvre le filtre, la réverbe et le grain.",
+              "Right-click: show it in the track. One move opens the filter, the reverb and the grit.",
+            ],
+          },
+          {
+            nom: ["Button", "Button"],
+            quoi: [
+              "Vers Hold d'un Freeze : un clic et tout se fige.",
+              "Into a Freeze's Hold: one click and everything freezes.",
+            ],
+          },
+          {
+            nom: ["Pad", "Pad"],
+            quoi: [
+              "X vers Freq, Y vers Folds : tu joues le timbre du bout du doigt.",
+              "X to Freq, Y to Folds: you play the timbre with a fingertip.",
+            ],
+          },
+          {
+            nom: ["Memo", "Memo"],
+            quoi: [
+              "Pour te rappeler quoi tourner, ou l'expliquer à quelqu'un.",
+              "To remember what to turn, or explain it to someone.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les modules d’image", "Picture modules"],
+        reglages: [
+          {
+            nom: ["Bands", "Bands"],
+            quoi: [
+              "Le son d'entrée sur In, puis Low vers la taille d'un Tunnel et Hit vers un flash : l'image danse avec le kick.",
+              "Your sound into In, then Low to the size of a Tunnel and Hit to a flash: the picture dances with the kick.",
+            ],
+          },
+          {
+            nom: ["Tunnel", "Tunnel"],
+            quoi: [
+              "Low de Bands sur Width, puis un Trail derrière : le tunnel respire avec la basse.",
+              "Low from Bands to Width, then a Trail after it: the tunnel breathes with the bass.",
+            ],
+          },
+          {
+            nom: ["Points", "Dots"],
+            quoi: [
+              "Un peu de Trail et de Glow derrière : des étoiles qui filent.",
+              "A little Trail and Glow after it: shooting stars.",
+            ],
+          },
+          {
+            nom: ["Trace", "Trace"],
+            quoi: [
+              "Relie-y le son que tu veux voir. Floor avec un Trail derrière : un relief qui s'éloigne.",
+              "Connect the sound you want to see. Floor with a Trail after it: a landscape moving away.",
+            ],
+          },
+          {
+            nom: ["Shape", "Shape"],
+            quoi: [
+              "Avec Copies et un peu de Turn, une seule forme devient un vortex.",
+              "With Copies and a bit of Turn, a single shape becomes a vortex.",
+            ],
+          },
+          {
+            nom: ["Lines", "Lines"],
+            quoi: [
+              "Passe-les dans un Mirror : elles deviennent une rosace.",
+              "Run them through a Mirror: they become a rosette.",
+            ],
+          },
+          {
+            nom: ["Cloud", "Cloud"],
+            quoi: [
+              "Une bonne matière de départ : mets un Colour derrière pour choisir ses teintes.",
+              "Good raw material: put a Colour after it to choose its shades.",
+            ],
+          },
+          {
+            nom: ["Photo", "Photo"],
+            quoi: [
+              "Ta pochette dans un Mirror ou un Glitch : un visuel de soirée en dix secondes.",
+              "Your cover through a Mirror or a Glitch: club visuals in ten seconds.",
+            ],
+          },
+          {
+            nom: ["Word", "Word"],
+            quoi: [
+              "Écris ton nom / ton label / la date, et branche Hit de Bands : un mot par coup de kick.",
+              "Write your name / your label / the date, and connect Hit from Bands: one word per kick.",
+            ],
+          },
+          {
+            nom: ["Mirror", "Mirror"],
+            quoi: [
+              "Un LFO très lent sur X : le kaléidoscope ne refait jamais la même figure.",
+              "A very slow LFO on X: the kaleidoscope never makes the same figure twice.",
+            ],
+          },
+          {
+            nom: ["Trail", "Trail"],
+            quoi: [
+              "Presque tout devient hypnotique devant lui. Garde Zoom petit.",
+              "Almost anything turns hypnotic in front of it. Keep Zoom small.",
+            ],
+          },
+          {
+            nom: ["Warp", "Warp"],
+            quoi: [
+              "Low de Bands sur Amount : l'image ondule avec la basse.",
+              "Low from Bands to Amount: the picture ripples with the bass.",
+            ],
+          },
+          {
+            nom: ["Glitch", "Glitch"],
+            quoi: [
+              "Hit de Bands sur Hit : il ne casse que sur les coups.",
+              "Hit from Bands to Hit: it only breaks on the beats.",
+            ],
+          },
+          {
+            nom: ["Colour", "Colour"],
+            quoi: [
+              "Juste avant Screen : toutes tes images prennent les mêmes couleurs, comme une affiche.",
+              "Right before Screen: all your pictures share the same colours, like a poster.",
+            ],
+          },
+          {
+            nom: ["Blend", "Blend"],
+            quoi: [
+              "Difference entre un Cloud et un Word : le mot reste lisible sur tout.",
+              "Difference between a Cloud and a Word: the word stays readable over anything.",
+            ],
+          },
+          {
+            nom: ["Move", "Move"],
+            quoi: [
+              "Un Pad sur X et Y : tu promènes l'image du doigt.",
+              "A Pad on X and Y: you move the picture with your finger.",
+            ],
+          },
+          {
+            nom: ["Glow", "Glow"],
+            quoi: [
+              "En dernier, avant Screen. Un peu suffit.",
+              "Last, before Screen. A little is enough.",
+            ],
+          },
+          {
+            nom: ["Fractal", "Fractal"],
+            quoi: [
+              "Tint à zéro et un Colour derrière : la même plongée change d'époque. Un Pad sur X et Y : tu passes d'une fractale à l'autre du doigt.",
+              "Tint at zero and a Colour after it: the same dive changes era. A Pad on X and Y: you slide from one fractal to another with a finger.",
+            ],
+          },
+          {
+            nom: ["World", "World"],
+            quoi: [
+              "Low de Bands sur Shape : les murs respirent avec la basse. Hit de Bands : les creux s'allument à chaque kick.",
+              "Low from Bands on Shape: the walls breathe with the bass. Hit from Bands: the hollows light up on every kick.",
+            ],
+          },
+          {
+            nom: ["Nest", "Nest"],
+            quoi: [
+              "Mets-y ta pochette, un World ou un Word : Spiral la fait tomber dans elle-même sans fin.",
+              "Put your cover art, a World or a Word in it: Spiral makes it fall into itself forever.",
+            ],
+          },
+          {
+            nom: ["Screen", "Screen"],
+            quoi: [
+              "Un seul par schéma. Relie Hit de Bands à Hit pour un éclat sur chaque kick.",
+              "Only one per patch. Connect Hit from Bands to Hit for a flash on every kick.",
+            ],
+          },
+          {
+            nom: ["L'image", "The picture"],
+            quoi: [
+              "Ce que montre ton module Screen, en direct. Tire dedans : tu tournes le premier Pad de ton schéma. Double-clic : plein écran.",
+              "What your Screen module shows, live. Drag inside: you turn the first Pad of your patch. Double-click: full screen.",
+            ],
+            usage: [
+              "Pose un Pad, relie X et Y à deux réglages, et joue l'image comme un instrument.",
+              "Add a Pad, connect X and Y to two controls, and play the picture like an instrument.",
+            ],
+          },
+          {
+            nom: ["Images toutes prêtes", "Ready-made pictures"],
+            quoi: [
+              "Un clic en pose une dans ton schéma, déjà branchée sur ton son. Elle remplace l'image d'avant, Annuler la rend.",
+              "One click puts it in your patch, already wired to your sound. It replaces the previous picture, Undo brings it back.",
+            ],
+            usage: [
+              "Prends-en une, puis change un module ou une palette : c'est la tienne.",
+              "Take one, then change a module or a palette: it is yours.",
+            ],
+          },
+          {
+            nom: ["Plein écran", "Full screen"],
+            quoi: [
+              "L'image seule, sur tout l'écran ou sur le projecteur. Échap ou un double-clic la ferme.",
+              "The picture alone, filling your screen or the projector. Escape or a double-click closes it.",
+            ],
+            usage: [
+              "Deuxième écran branché : tu choisis lequel, et Sonaa Studio reste sur l'autre.",
+              "With a second screen connected, you choose which one, and Sonaa Studio stays on the other.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les blocs prêts", "Ready blocks"],
+        reglages: [
+          {
+            nom: ["Plus de blocs", "More blocks"],
+            quoi: [
+              "Les blocs qui ne tiennent pas ici.",
+              "The blocks that do not fit here.",
+            ],
+          },
+          {
+            nom: ["Bloc Sub", "Sub block"],
+            quoi: [
+              "Ajoute un sinus une octave dessous, avec sa propre enveloppe.",
+              "Adds a sine one octave below, with its own envelope.",
+            ],
+            usage: [
+              "Quand le son manque de poids.",
+              "When the sound lacks weight.",
+            ],
+          },
+          {
+            nom: ["Bloc Stack", "Stack block"],
+            quoi: [
+              "Ajoute sept dents de scie désaccordées et leur filtre.",
+              "Adds seven detuned saws and their filter.",
+            ],
+            usage: [
+              "Quand le son est trop maigre.",
+              "When the sound is too thin.",
+            ],
+          },
+          {
+            nom: ["Bloc Air", "Air block"],
+            quoi: [
+              "Ajoute un souffle aigu et large par-dessus le son.",
+              "Adds a high, wide breath on top of the sound.",
+            ],
+            usage: ["Pour qu'une nappe respire.", "To let a pad breathe."],
+          },
+          {
+            nom: ["Bloc Bell", "Bell block"],
+            quoi: [
+              "Ajoute une cloche FM sur chaque note.",
+              "Adds an FM bell on each note.",
+            ],
+            usage: [
+              "Pour une attaque qui brille.",
+              "For an attack that shines.",
+            ],
+          },
+          {
+            nom: ["Bloc Sweep", "Sweep block"],
+            quoi: [
+              "Ajoute un filtre qu'un LFO ouvre et ferme en une mesure.",
+              "Adds a filter that an LFO opens and closes over one bar.",
+            ],
+          },
+          {
+            nom: ["Bloc Acid", "Acid block"],
+            quoi: [
+              "Ajoute un filtre en échelle, très résonant, que chaque note ouvre d'un coup.",
+              "Adds a very resonant ladder filter that each note snaps open.",
+            ],
+            usage: ["Sur une basse qui roule.", "On a rolling bass."],
+          },
+          {
+            nom: ["Bloc Dirt", "Dirt block"],
+            quoi: [
+              "Ajoute une saturation : plus d'harmoniques, plus de grain.",
+              "Adds saturation: more harmonics, more grit.",
+            ],
+          },
+          {
+            nom: ["Bloc Wobble", "Wobble block"],
+            quoi: [
+              "Fait onduler la couleur du son au tempo.",
+              "Makes the colour of the sound sway in tempo.",
+            ],
+            usage: [
+              "Tourne Wobble pour changer sa vitesse.",
+              "Turn Wobble to change its speed.",
+            ],
+          },
+          {
+            nom: ["Bloc Drift", "Drift block"],
+            quoi: [
+              "Fait dériver la couleur du son sans jamais se répéter.",
+              "Lets the colour of the sound drift without ever repeating.",
+            ],
+            usage: [
+              "Pour qu'un son tenu reste vivant.",
+              "To keep a held sound alive.",
+            ],
+          },
+          {
+            nom: ["Bloc Melody", "Melody block"],
+            quoi: [
+              "Une suite de seize pas joue la mélodie : tiens une note, elle fait le reste.",
+              "A sixteen-step sequence plays the melody: hold a note, it does the rest.",
+            ],
+            usage: [
+              "Clique les pas dans l'atelier pour la changer.",
+              "Click the steps in the workshop to change it.",
+            ],
+          },
+          {
+            nom: ["Bloc Rhythm", "Rhythm block"],
+            quoi: [
+              "Un rythme euclidien rejoue la note tenue, chaque coup d'une couleur un peu différente.",
+              "A Euclidean rhythm replays the held note, each hit in a slightly different colour.",
+            ],
+          },
+          {
+            nom: ["Bloc Echo", "Echo block"],
+            quoi: [
+              "Ajoute un écho calé sur le tempo, d'un côté à l'autre.",
+              "Adds an echo locked to the tempo, from side to side.",
+            ],
+          },
+          {
+            nom: ["Bloc Hall", "Hall block"],
+            quoi: ["Ajoute une grande réverbération.", "Adds a large reverb."],
+          },
+          {
+            nom: ["Bloc Pump", "Pump block"],
+            quoi: [
+              "Le son s'efface sur chaque temps et remonte, comme sous un kick.",
+              "The sound ducks on every beat and rises back, as if under a kick.",
+            ],
+          },
+          {
+            nom: ["Bloc Wide", "Wide block"],
+            quoi: [
+              "Ajoute un chorus large : le son s'ouvre en stéréo.",
+              "Adds a wide chorus: the sound opens up in stereo.",
+            ],
+          },
+          {
+            nom: ["Bloc Talk", "Talk block"],
+            quoi: [
+              "Ajoute un filtre à voyelles qui bouge tout seul : le son parle.",
+              "Adds a vowel filter that moves by itself: the sound talks.",
+            ],
+          },
+          {
+            nom: ["Bloc Phase", "Phase block"],
+            quoi: ["Ajoute un phaser lent.", "Adds a slow phaser."],
+          },
+          {
+            nom: ["Bloc Chop", "Chop block"],
+            quoi: [
+              "Hache le son en doubles croches, neuf coups sur seize.",
+              "Chops the sound in sixteenths, nine hits out of sixteen.",
+            ],
+            usage: ["Sur un accord tenu.", "On a held chord."],
+          },
+          {
+            nom: ["Bloc Crush", "Crush block"],
+            quoi: [
+              "Baisse la résolution du son : granuleux, numérique.",
+              "Lowers the resolution of the sound: gritty, digital.",
+            ],
+          },
+          {
+            nom: ["Bloc Ring", "Ring block"],
+            quoi: [
+              "Fait résonner un petit tube accordé derrière le son : du métal.",
+              "Makes a small tuned tube ring behind the sound: metal.",
+            ],
+          },
+          {
+            nom: ["Bloc Touch", "Touch block"],
+            quoi: [
+              "Le volume de ce qui entre ouvre la couleur du son : plus tu joues fort, plus ça s'ouvre.",
+              "The level of what comes in opens the colour of the sound: the louder you play, the more it opens.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Ta face", "Your panel"],
+        reglages: [
+          {
+            nom: ["Essayer", "Try it"],
+            quoi: [
+              "Allumé, tes pièces se jouent : tu tournes les potards pour de vrai. Éteint, tu les déplaces.",
+              "On, your pieces play: the knobs really turn. Off, you move them around.",
+            ],
+            usage: [
+              "Un tour pour vérifier que tout tombe sous la main.",
+              "A quick check that everything falls under your hand.",
+            ],
+          },
+          {
+            nom: ["Ta face", "Your panel"],
+            quoi: [
+              "Glisse une pièce de gauche, ou un réglage : il arrive déjà relié. Tire dans le vide pour en choisir plusieurs.",
+              "Drag a piece from the left, or a control: it arrives already linked. Drag on empty space to select several.",
+            ],
+            usage: [
+              "Clic droit : tout choisir, ou une face proposée.",
+              "Right-click: select all, or a suggested panel.",
+            ],
+          },
+          {
+            nom: ["Une pièce", "A piece"],
+            quoi: [
+              "Tire pour la déplacer, elle s'aimante aux autres. Alt : une copie. Cmd : sans l'aimant. Maj : tout droit.",
+              "Drag to move it, it snaps to the others. Alt: a copy. Cmd: no snapping. Shift: in a straight line.",
+            ],
+            usage: [
+              "Les flèches du clavier la bougent d'un point, de huit avec Maj.",
+              "The arrow keys move it by one point, by eight with Shift.",
+            ],
+          },
+          {
+            nom: ["Changer sa taille", "Resize it"],
+            quoi: [
+              "Tire un coin ou un côté. Maj garde les proportions.",
+              "Drag a corner or a side. Shift keeps the proportions.",
+            ],
+            usage: [
+              "Un potard peut remplir toute la face.",
+              "A knob can fill the whole panel.",
+            ],
+          },
+          {
+            nom: ["La largeur de la face", "The panel width"],
+            quoi: [
+              "Tire ce bord : la face s'élargit ou se resserre. Sa hauteur est celle de la piste.",
+              "Drag this edge: the panel gets wider or narrower. Its height is the track's.",
+            ],
+            usage: [
+              "Étroite, elle laisse de la place aux effets d'à côté.",
+              "Narrow, it leaves room for the effects next to it.",
+            ],
+          },
+          {
+            nom: ["Ce qu'elle commande", "What it controls"],
+            quoi: [
+              "Le module et le réglage que cette pièce fait bouger, ou montre.",
+              "The module and the control this piece moves, or shows.",
+            ],
+            usage: [
+              "Deux pièces peuvent commander le même réglage.",
+              "Two pieces can drive the same control.",
+            ],
+          },
+          {
+            nom: ["De haut en bas", "Up and down"],
+            quoi: [
+              "Le second réglage du pad : celui que la hauteur fait bouger.",
+              "The pad's second control: the one that height moves.",
+            ],
+            usage: [
+              "Prends-en un qui va bien avec le premier.",
+              "Pick one that goes well with the first.",
+            ],
+          },
+          {
+            nom: ["Son nom", "Its name"],
+            quoi: [
+              "Ce qui est écrit sur la pièce. Vide, elle porte le nom de son réglage. Sur un Pad, une barre sépare les deux : Cutoff / Res.",
+              "What is written on the piece. Empty, it carries its control's name. On a Pad, a slash separates the two: Cutoff / Res.",
+            ],
+            usage: [
+              "Un mot à toi se retient mieux que Freq 2.",
+              "Your own word is easier to remember than Freq 2.",
+            ],
+          },
+          {
+            nom: ["Le texte", "The text"],
+            quoi: ["Ce qui est écrit.", "What is written."],
+            usage: [
+              "Double-clic sur le texte l'écrit aussi, sur place.",
+              "Double-clicking the text edits it in place too.",
+            ],
+          },
+          {
+            nom: ["Le style", "The style"],
+            quoi: [
+              "La façon dont la pièce est dessinée. Ce qu'elle fait ne change pas.",
+              "How the piece is drawn. What it does doesn't change.",
+            ],
+            usage: [
+              "Un seul style par rangée, la face reste claire.",
+              "One style per row keeps the panel clear.",
+            ],
+          },
+          {
+            nom: ["La couleur", "The colour"],
+            quoi: [
+              "Les premières suivent ton thème, les autres restent les mêmes partout. Le plus ouvre toutes les couleurs.",
+              "The first ones follow your theme, the others stay the same everywhere. The plus opens every colour.",
+            ],
+            usage: [
+              "Une couleur par rôle : le son, le mouvement.",
+              "One colour per role: the sound, the movement.",
+            ],
+          },
+          {
+            nom: ["Ta couleur", "Your color"],
+            quoi: [
+              "Tire dans le champ, choisis la teinte dessous, ou tape son code.",
+              "Drag in the field, pick the hue below, or type its code.",
+            ],
+            usage: [
+              "Le code vient d'une pochette ? Colle-le ici.",
+              "Is the code from a cover? Paste it here.",
+            ],
+          },
+          {
+            nom: ["De côté", "Sideways"],
+            quoi: [
+              "Sa place depuis le bord gauche, en points.",
+              "Its place from the left edge, in points.",
+            ],
+            usage: [
+              "Deux pièces au même X sont alignées.",
+              "Two pieces with the same X are aligned.",
+            ],
+          },
+          {
+            nom: ["De haut en bas", "Up and down"],
+            quoi: [
+              "Sa place depuis le haut, en points.",
+              "Its place from the top, in points.",
+            ],
+            usage: [
+              "Le même Y pour toute une rangée.",
+              "The same Y for a whole row.",
+            ],
+          },
+          {
+            nom: ["Sa largeur", "Its width"],
+            quoi: ["En points.", "In points."],
+            usage: [
+              "La même pour chaque potard d'une rangée.",
+              "The same for every knob in a row.",
+            ],
+          },
+          {
+            nom: ["Sa hauteur", "Its height"],
+            quoi: ["En points.", "In points."],
+            usage: ["La face en fait 208.", "The panel is 208 high."],
+          },
+          {
+            nom: ["La taille du texte", "The text size"],
+            quoi: ["De 12 à 72 points.", "From 12 to 72 points."],
+            usage: [
+              "Grand pour le nom, petit pour le reste.",
+              "Big for the name, small for the rest.",
+            ],
+          },
+          {
+            nom: ["L'arrondi", "The roundness"],
+            quoi: [
+              "Des coins droits aux coins tout ronds. Pour un trait, son épaisseur.",
+              "From square corners to fully round ones. For a line, its thickness.",
+            ],
+            usage: [
+              "Le même partout, la face se tient.",
+              "The same everywhere holds the panel together.",
+            ],
+          },
+          {
+            nom: ["Le bas de la course", "The bottom of the travel"],
+            quoi: [
+              "D'où part la pièce quand elle est tout en bas.",
+              "Where the piece starts when it is all the way down.",
+            ],
+            usage: [
+              "Un filtre qui ne se ferme jamais tout à fait.",
+              "A filter that never closes completely.",
+            ],
+          },
+          {
+            nom: ["Le haut de la course", "The top of the travel"],
+            quoi: [
+              "Où s'arrête la pièce quand elle est tout en haut.",
+              "Where the piece stops when it is all the way up.",
+            ],
+            usage: [
+              "Plus bas que le début, la pièce va à l'envers.",
+              "Lower than the start, the piece runs backwards.",
+            ],
+          },
+          {
+            nom: ["La transparence", "The transparency"],
+            quoi: [
+              "À 100 % elle est pleine, plus bas on voit ce qu'il y a derrière.",
+              "At 100% it is solid, lower you see what is behind.",
+            ],
+            usage: [
+              "Une image à 20 % fait un fond.",
+              "A picture at 20% makes a background.",
+            ],
+          },
+          {
+            nom: ["Nom visible", "Show name"],
+            quoi: [
+              "Montre ou cache le nom au-dessus.",
+              "Shows or hides the name above.",
+            ],
+            usage: [
+              "Sans nom quand le dessin parle tout seul.",
+              "No name when the drawing speaks for itself.",
+            ],
+          },
+          {
+            nom: ["Valeur visible", "Show value"],
+            quoi: ["Montre ou cache le chiffre.", "Shows or hides the number."],
+            usage: [
+              "Cache-la et joue à l'oreille.",
+              "Hide it and play by ear.",
+            ],
+          },
+          {
+            nom: ["Son geste", "Its gesture"],
+            quoi: [
+              "Il reste allumé jusqu'au prochain clic, ou seulement tant que tu appuies.",
+              "It stays on until the next click, or only while you hold it.",
+            ],
+            usage: [
+              "Tant qu'on appuie : parfait pour un Freeze ou un Repeat.",
+              "While held: perfect for a Freeze or a Repeat.",
+            ],
+          },
+          {
+            nom: ["Devant", "Front"],
+            quoi: [
+              "La pièce passe par-dessus les autres.",
+              "The piece goes on top of the others.",
+            ],
+            usage: ["Un texte sur une image.", "Text over a picture."],
+          },
+          {
+            nom: ["Derrière", "Back"],
+            quoi: [
+              "La pièce passe sous les autres.",
+              "The piece goes under the others.",
+            ],
+            usage: ["Un bloc sous ses potards.", "A block under its knobs."],
+          },
+          {
+            nom: ["Enlever", "Remove"],
+            quoi: [
+              "La pièce s'en va. Le module et son réglage restent.",
+              "The piece goes away. The module and its control stay.",
+            ],
+            usage: ["Suppr fait pareil.", "Delete does the same."],
+          },
+          {
+            nom: ["À gauche", "Left"],
+            quoi: [
+              "Les pièces choisies s'alignent sur celle qui est le plus à gauche.",
+              "The selected pieces line up with the leftmost one.",
+            ],
+          },
+          {
+            nom: ["Au milieu", "Middle"],
+            quoi: [
+              "Les pièces choisies se mettent sur une même colonne.",
+              "The selected pieces line up in one column.",
+            ],
+          },
+          {
+            nom: ["À droite", "Right"],
+            quoi: [
+              "Les pièces choisies s'alignent sur celle qui est le plus à droite.",
+              "The selected pieces line up with the rightmost one.",
+            ],
+          },
+          {
+            nom: ["En haut", "Top"],
+            quoi: [
+              "Les pièces choisies s'alignent sur la plus haute.",
+              "The selected pieces line up with the highest one.",
+            ],
+          },
+          {
+            nom: ["Au centre", "Centre"],
+            quoi: [
+              "Les pièces choisies se mettent sur une même rangée.",
+              "The selected pieces line up in one row.",
+            ],
+          },
+          {
+            nom: ["En bas", "Bottom"],
+            quoi: [
+              "Les pièces choisies s'alignent sur la plus basse.",
+              "The selected pieces line up with the lowest one.",
+            ],
+          },
+          {
+            nom: ["Répartir de côté", "Spread across"],
+            quoi: [
+              "Le même vide entre chacune, de gauche à droite.",
+              "The same gap between each, from left to right.",
+            ],
+          },
+          {
+            nom: ["Répartir de haut en bas", "Spread from top to bottom"],
+            quoi: [
+              "Le même vide entre chacune, de haut en bas.",
+              "The same gap between each, from top to bottom.",
+            ],
+          },
+          {
+            nom: ["Proposer une face", "Suggest a panel"],
+            quoi: [
+              "Une face toute faite pour ton schéma : ses réglages qui comptent et son plus beau dessin. Un autre clic en propose une autre.",
+              "A ready-made panel for your patch: its key controls and its best picture. Click again for another one.",
+            ],
+            usage: [
+              "Pars de là, puis change ce que tu veux.",
+              "Start there, then change what you like.",
+            ],
+          },
+          {
+            nom: ["La largeur", "The width"],
+            quoi: [
+              "La largeur de ta face, en points.",
+              "Your panel's width, in points.",
+            ],
+            usage: [
+              "Son bord droit se tire aussi, au milieu.",
+              "Its right edge can be dragged too.",
+            ],
+          },
+          {
+            nom: ["Dans la piste", "In the track"],
+            quoi: [
+              "Ce que la piste montre : ta face, ou les huit potards et le petit schéma.",
+              "What the track shows: your panel, or the eight knobs and the small patch.",
+            ],
+            usage: [
+              "Garde le schéma le temps de finir.",
+              "Keep the patch until you are done.",
+            ],
+          },
+          {
+            nom: ["Tout enlever", "Remove all"],
+            quoi: [
+              "La face redevient vide. Le schéma ne change pas.",
+              "The panel is empty again. The patch doesn't change.",
+            ],
+            usage: ["Cmd Z la rend.", "Cmd Z brings it back."],
+          },
+          {
+            nom: ["L'image", "The picture"],
+            quoi: [
+              "Un fichier PNG, JPG ou SVG. Il est copié avec la session.",
+              "A PNG, JPG or SVG file. It is copied with the session.",
+            ],
+            usage: [
+              "Une texture sombre à 30 % derrière les potards.",
+              "A dark texture at 30% behind the knobs.",
+            ],
+          },
+          {
+            nom: ["En faire un plugin", "Make it a plugin"],
+            quoi: [
+              "Ton schéma et sa face deviennent un plugin à ton nom, rangé avec les autres dans le navigateur.",
+              "Your patch and its panel become a plugin with your name on it, next to the others in the browser.",
+            ],
+            usage: [
+              "Il se pose sur une piste, et il a ses propres presets.",
+              "Drop it on a track; it has its own presets.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les pièces d’une face", "Panel parts"],
+        reglages: [
+          {
+            nom: ["Potard", "Knob"],
+            quoi: [
+              "Se tourne en tirant de haut en bas. Quatre styles.",
+              "Drag up and down to turn it. Four styles.",
+            ],
+            usage: [
+              "Le grand au milieu pour ce qui compte, les petits autour.",
+              "The big one in the middle for what matters, the small ones around it.",
+            ],
+          },
+          {
+            nom: ["Fader", "Fader"],
+            quoi: [
+              "Debout s'il est plus haut que large, couché sinon.",
+              "Upright if it is taller than wide, otherwise flat.",
+            ],
+            usage: [
+              "Une rangée de faders pour doser plusieurs modules.",
+              "A row of faders to balance several modules.",
+            ],
+          },
+          {
+            nom: ["Bouton", "Button"],
+            quoi: [
+              "Allume et éteint. Sur un réglage qui n'est pas un bouton, il saute d'un bout à l'autre de sa course.",
+              "Turns on and off. On a control that is not a switch, it jumps from one end of its travel to the other.",
+            ],
+            usage: [
+              "Un filtre ouvert ou fermé d'un clic.",
+              "A filter open or closed in one click.",
+            ],
+          },
+          {
+            nom: ["Liste", "List"],
+            quoi: [
+              "Choisit dans une liste : une onde, un type de filtre, un son.",
+              "Picks from a list: a wave, a filter type, a sound.",
+            ],
+            usage: [
+              "En cases quand il y a peu de choix, tout se voit.",
+              "As boxes when there are few choices, everything shows.",
+            ],
+          },
+          {
+            nom: ["Pad", "Pad"],
+            quoi: [
+              "Deux réglages d'un seul geste : un de côté, un de haut en bas.",
+              "Two controls in one gesture: one sideways, one up and down.",
+            ],
+            usage: [
+              "Freq de côté et Res de haut en bas : le filtre au doigt.",
+              "Freq sideways and Res up and down: the filter at your fingertip.",
+            ],
+          },
+          {
+            nom: ["Écran", "Display"],
+            quoi: [
+              "Le dessin vivant d'un module, comme sur sa carte. Il se tire aussi.",
+              "A module's live picture, as on its card. You can drag it too.",
+            ],
+            usage: [
+              "La table d'ondes ou le nuage de grains, en grand sur ta face.",
+              "The wavetable or the grain cloud, big on your panel.",
+            ],
+          },
+          {
+            nom: ["Vumètre", "VU meter"],
+            quoi: [
+              "Le niveau de la sortie, ou de n'importe quel module.",
+              "The level of the output, or of any module.",
+            ],
+            usage: [
+              "En rond, il bat avec le kick.",
+              "As a circle, it beats with the kick.",
+            ],
+          },
+          {
+            nom: ["Texte", "Text"],
+            quoi: [
+              "Un nom, un titre, un mot. Double-clic pour l'écrire.",
+              "A name, a title, a word. Double-click to write it.",
+            ],
+            usage: [
+              "Le nom de ta machine en grand.",
+              "Your machine's name in big letters.",
+            ],
+          },
+          {
+            nom: ["Image", "Picture"],
+            quoi: [
+              "Une photo, un logo, une texture : PNG, JPG ou SVG.",
+              "A photo, a logo, a texture: PNG, JPG or SVG.",
+            ],
+            usage: [
+              "Lâche un fichier directement sur la face.",
+              "Drop a file straight onto the panel.",
+            ],
+          },
+          {
+            nom: ["Forme", "Shape"],
+            quoi: [
+              "Un bloc, un cadre, un rond ou un trait.",
+              "A block, a frame, a circle or a line.",
+            ],
+            usage: [
+              "Derrière un groupe de potards, il les range ensemble.",
+              "Behind a group of knobs, it holds them together.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Écho dub", "Dub echo"],
+        [
+          "Delay à 1/8 D, Feedback 60 %, un filtre sur le retour.",
+          "Delay at 1/8 D, Feedback 60%, a filter on the return.",
+        ],
+      ],
+      [
+        ["Filtre qui suit le son", "Filter that follows"],
+        [
+          "In vers Follow, Follow sur Freq d’un filtre.",
+          "In into Follow, Follow onto a filter Freq.",
+        ],
+      ],
+    ],
+  },
+  reference: {
+    debut: [
+      [
+        "Reference est déjà au bout du Main. Glisse-y des morceaux que tu aimes.",
+        "Reference already sits at the end of Main. Drop tracks you love onto it.",
+      ],
+      [
+        "Clique A pour ton mix, B pour la référence.",
+        "Click A for your mix, B for the reference.",
+      ],
+      [
+        "Laisse Match : comparer plus fort, c'est tricher.",
+        "Keep Match on: comparing louder is cheating.",
+      ],
+      [
+        "Lis l'écran Conseils, corrige, recompare.",
+        "Read the Advice screen, fix, compare again.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["A contre B", "A against B"],
+        reglages: [
+          {
+            nom: ["Le duel", "The duel"],
+            quoi: [
+              "À gauche ton mix, à droite la référence. Plus ils se ressemblent, plus ils se recouvrent : au milieu, le pourcentage. Chaque couronne est une partie du son, du grave dehors à l'aigu dedans.",
+              "Your mix on the left, the reference on the right. The closer they sound, the more they overlap: the percentage is in the middle. Each ring is a part of the sound, from the lows outside to the highs inside.",
+            ],
+            usage: [
+              "Le chiffre guide, il ne juge pas : 100 % serait une copie.",
+              "The number is a guide, not a judge: 100% would be a copy.",
+            ],
+          },
+          {
+            nom: ["A, ton mix", "A, your mix"],
+            quoi: [
+              "Tu entends ton morceau. Tant que Match ne le touche pas, il sort au bit près. C'est là que la session s'ouvre.",
+              "You hear your song. As long as Match leaves it alone, it comes out bit for bit. This is where the session opens.",
+            ],
+          },
+          {
+            nom: ["B, la référence", "B, the reference"],
+            quoi: [
+              "Tu entends le morceau choisi à la place de ton mix. Un clic sur A et tu reviens. L'export ne l'entend jamais.",
+              "You hear the chosen track instead of your mix. Click A to come back. Export never hears it.",
+            ],
+            usage: [
+              "Passe de l'un à l'autre toutes les quelques secondes : les différences sautent aux oreilles.",
+              "Switch every few seconds: the differences jump out.",
+            ],
+          },
+          {
+            nom: ["Match", "Match"],
+            quoi: [
+              "Met les deux au même volume, pour ne pas préférer le plus fort.",
+              "Puts both at the same volume, so the louder one does not win.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Mix",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Cible",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Réf",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Égal",
+                quoi: ["", ""],
+              },
+            ],
+          },
+          {
+            nom: ["Cible", "Target"],
+            quoi: [
+              "Le niveau où Match met les deux, en LUFS.",
+              "The level where Match puts both, in LUFS.",
+            ],
+            usage: [
+              "-14 pour les plateformes d'écoute, autour de -8 pour un club.",
+              "-14 for streaming, around -8 for a club.",
+            ],
+          },
+          {
+            nom: ["Trim", "Trim"],
+            quoi: [
+              "Monte ou baisse la référence, en plus du réglage Match.",
+              "Raises or lowers the reference, on top of Match.",
+            ],
+          },
+          {
+            nom: ["Reset", "Reset"],
+            quoi: [
+              "Reprend la mesure de ton mix à zéro.",
+              "Starts measuring your mix again from zero.",
+            ],
+            usage: [
+              "Après un gros changement dans ton mix.",
+              "After a big change in your mix.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les morceaux", "The tracks"],
+        reglages: [
+          {
+            nom: ["Les références", "The references"],
+            quoi: [
+              "16 morceaux au plus, les mêmes dans tous tes projets. Le chiffre dit à quel point ton mix lui ressemble. Tire une ligne pour la ranger.",
+              "16 tracks at most, the same in all your projects. The number says how close your mix is to it. Drag a line to move it.",
+            ],
+          },
+          {
+            nom: ["Morceau de référence", "Reference track"],
+            quoi: [
+              "Celui que B fait entendre. La liste est la même dans tous tes projets.",
+              "The one B plays. The list is the same in all your projects.",
+            ],
+          },
+          {
+            nom: ["Ajouter des morceaux", "Add tracks"],
+            quoi: [
+              "WAV, AIFF, MP3, M4A ou FLAC. Tu peux aussi les glisser sur Reference, un dossier entier compris.",
+              "WAV, AIFF, MP3, M4A or FLAC. You can also drag them onto Reference, a whole folder included.",
+            ],
+          },
+          {
+            nom: ["Le morceau de référence", "The reference track"],
+            quoi: [
+              "Un clic y va. Tire pour faire une boucle, double-clic pour l'enlever. Les chiffres sont les repères, la molette zoome.",
+              "Click to go there. Drag to make a loop, double-click to remove it. The numbers are the markers, the wheel zooms.",
+            ],
+          },
+          {
+            nom: ["Boucle", "Loop"],
+            quoi: [
+              "Le passage le plus fort, quatre mesures d'ici, moitié, double, avancer, reculer, et caler la référence sur ton morceau.",
+              "The loudest passage, four bars from here, half, double, forward, back, and lining the reference up with your song.",
+            ],
+          },
+          {
+            nom: ["Repères", "Markers"],
+            quoi: [
+              "Quatre endroits du morceau, chacun avec sa boucle. Clic droit sur la forme d'onde pour les poser.",
+              "Four places in the track, each with its own loop. Right-click the waveform to set them.",
+            ],
+            usage: [
+              "L'intro, le drop, le break et la fin : la même partie se compare à la même partie.",
+              "Intro, drop, break and ending: compare the same part with the same part.",
+            ],
+          },
+          {
+            nom: ["Lecture", "Playback"],
+            quoi: [
+              "Où en est la référence quand tu passes sur B.",
+              "Where the reference is when you switch to B.",
+            ],
+            choix: [
+              {
+                nom: "Libre",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Synchro",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Repère",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Manuel",
+                quoi: ["", ""],
+              },
+            ],
+          },
+          {
+            nom: ["Lecture de la référence", "Play the reference"],
+            quoi: [
+              "Lance ou arrête la référence, sans toucher à ta session.",
+              "Starts or stops the reference without touching your session.",
+            ],
+          },
+          {
+            nom: ["Décalage", "Offset"],
+            quoi: [
+              "En Synchro, avance ou retarde la référence de quelques millisecondes.",
+              "In Sync, moves the reference earlier or later by a few milliseconds.",
+            ],
+            usage: [
+              "Quand les deux kicks ne tombent pas tout à fait ensemble.",
+              "When the two kicks do not quite land together.",
+            ],
+          },
+          {
+            nom: ["Garder ce mix", "Keep this mix"],
+            quoi: [
+              "Enregistre ton mix tel qu'il joue maintenant et l'ajoute à la liste, calé sur le morceau.",
+              "Records your mix as it plays now and adds it to the list, in time with the song.",
+            ],
+            usage: [
+              "Garde la version d'hier, et compare celle d'aujourd'hui d'un clic.",
+              "Keep yesterday's version and compare today's with one click.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["L’écoute", "Listening"],
+        reglages: [
+          {
+            nom: ["Écoute par bande", "Band listening"],
+            quoi: [
+              "N'écoute qu'une partie du spectre, pour ton mix comme pour la référence.",
+              "Hear only one part of the spectrum, for your mix and the reference alike.",
+            ],
+            usage: [
+              "Sub seul : le grave de ton morceau tient-il à côté ?",
+              "Sub alone: does the low end of your song hold up next to it?",
+            ],
+            choix: [
+              {
+                nom: "Libre",
+                quoi: ["", ""],
+              },
+            ],
+          },
+          {
+            nom: ["Low", "Low"],
+            quoi: [
+              "Le bas de la partie écoutée, quand Écoute est sur Libre.",
+              "The bottom of the part you hear, when Listen is on Free.",
+            ],
+          },
+          {
+            nom: ["High", "High"],
+            quoi: [
+              "Le haut de la partie écoutée, quand Écoute est sur Libre.",
+              "The top of the part you hear, when Listen is on Free.",
+            ],
+          },
+          {
+            nom: ["Coupure des bandes", "Band slope"],
+            quoi: [
+              "À quel point ce qui est autour de la partie écoutée est coupé net.",
+              "How sharply what lies around the part you hear is cut.",
+            ],
+          },
+          {
+            nom: ["Sortie", "Output"],
+            quoi: [
+              "Comment les deux côtés sont entendus. Ton mix n'est pas changé à l'export.",
+              "How the two sides are heard. Your export is not changed.",
+            ],
+            choix: [
+              {
+                nom: "Stéréo",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Mono",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Gauche",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Droite",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Côtés",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Inversé",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Différence",
+                quoi: ["", ""],
+              },
+            ],
+          },
+          {
+            nom: ["Boucle seule", "Loop only"],
+            quoi: [
+              "Les mesures ne tiennent compte que de la boucle, pas du morceau entier.",
+              "The measurements only look at the loop, not at the whole track.",
+            ],
+            usage: [
+              "Ton drop contre son drop : une intro calme ne fausse plus rien.",
+              "Your drop against its drop: a quiet intro no longer skews anything.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les écrans", "The screens"],
+        reglages: [
+          {
+            nom: ["L'analyse", "The analysis"],
+            quoi: [
+              "Ton mix en bleu, la référence en couleurs chaudes. Clique dans le spectre pour n'écouter que cette partie, tire pour choisir la tienne, double-clic pour tout rendre.",
+              "Your mix in blue, the reference in warm colors. Click in the spectrum to hear only that part, drag to pick your own, double-click to get everything back.",
+            ],
+            usage: [
+              "Écart montre ce que ton mix a en trop ou en moins, et Conseils par où commencer.",
+              "Gap shows what your mix has too much or too little of, and Advice where to start.",
+            ],
+          },
+          {
+            nom: ["Le deuxième écran", "The second screen"],
+            quoi: [
+              "Choisis ce qui se voit à côté du grand écran : une autre page, ou la liste de tes morceaux.",
+              "Choose what sits beside the main screen: another page, or the list of your songs.",
+            ],
+            usage: [
+              "Niveaux à côté du Spectre : le ton et le volume d'un seul coup d'œil.",
+              "Levels beside Spectrum: tone and loudness at a glance.",
+            ],
+          },
+          {
+            nom: ["À côté", "Beside it"],
+            quoi: [
+              "Une autre page, vivante en même temps que la première. Son nom, en haut, la change.",
+              "Another page, live at the same time as the first. Its name, at the top, changes it.",
+            ],
+          },
+          {
+            nom: ["Les six écrans", "The six screens"],
+            quoi: [
+              "Spectre, Écart, Stéréo, Dynamique, Niveaux et Conseils, tous en direct. Un clic ouvre l'écran en grand.",
+              "Spectrum, Gap, Stereo, Dynamics, Levels and Advice, all live. Click to open one full size.",
+            ],
+          },
+          {
+            nom: ["Affichage", "Display"],
+            quoi: [
+              "Le dessin du spectre, sa vitesse, sa pente, son échelle, et ce qui reste à l'écran : les crêtes ou une photo du mix.",
+              "How the spectrum is drawn, its speed, tilt and scale, and what stays on screen: the peaks or a picture of the mix.",
+            ],
+            usage: [
+              "Prends une photo, change ton mix, et regarde ce qui a bougé.",
+              "Take a picture, change your mix, and see what moved.",
+            ],
+          },
+          {
+            nom: ["Poser un EQ", "Add an EQ"],
+            quoi: [
+              "Pose un Filter EQ sur le Main, réglé pour rapprocher le ton de ton mix de celui de la référence. Jamais plus de 6 dB.",
+              "Puts a Filter EQ on the Main, set to bring the tone of your mix closer to the reference. Never more than 6 dB.",
+            ],
+            usage: [
+              "Coupe-le et rallume-le : s'il a raison, corrige plutôt la piste en cause.",
+              "Switch it off and on: if it is right, fix the track behind it instead.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le test à l’aveugle", "Blind test"],
+        reglages: [
+          {
+            nom: ["Test à l'aveugle", "Blind test"],
+            quoi: [
+              "Huit manches : deux sons sans nom, au même volume. Trouve lequel est ton mix.",
+              "Eight rounds: two sounds without a name, at the same volume. Find which one is your mix.",
+            ],
+            usage: [
+              "Si tu te trompes une fois sur deux, ton mix tient à côté.",
+              "If you are wrong half the time, your mix holds up.",
+            ],
+          },
+          {
+            nom: ["Le son 1", "Sound 1"],
+            quoi: [
+              "Fait entendre le premier des deux sons cachés.",
+              "Plays the first of the two hidden sounds.",
+            ],
+          },
+          {
+            nom: ["Le son 2", "Sound 2"],
+            quoi: [
+              "Fait entendre le deuxième des deux sons cachés.",
+              "Plays the second of the two hidden sounds.",
+            ],
+          },
+          {
+            nom: ["Ta réponse", "Your answer"],
+            quoi: [
+              "Dis lequel est ton mix, et la manche suivante commence.",
+              "Say which one is your mix, and the next round starts.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Vérifier le grave", "Checking the low end"],
+        [
+          "Écoute Grave, passe A puis B.",
+          "Listen to Low only, switch A then B.",
+        ],
+      ],
+      [
+        ["Drop contre drop", "Drop against drop"],
+        [
+          "Lecture Synchro, pose un repère sur son drop.",
+          "Sync playback, put a cue on its drop.",
+        ],
+      ],
+    ],
+  },
+  radar: {
+    debut: [
+      [
+        "Branche un micro et place-le où tu écoutes.",
+        "Plug in a microphone and put it where you listen.",
+      ],
+      [
+        "Choisis son entrée, monte Level doucement.",
+        "Pick its input, raise Level gently.",
+      ],
+      [
+        "Lance Test quelques secondes et lis la note.",
+        "Run the Test for a few seconds and read the score.",
+      ],
+      [
+        "Déplace enceintes ou chaise, mesure encore, puis Correction.",
+        "Move speakers or chair, measure again, then Correction.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Mesurer", "Measuring"],
+        reglages: [
+          {
+            nom: ["Choisir un micro", "Choose a mic"],
+            quoi: [
+              "Ouvre la page Audio des Préférences, où se choisit l'entrée.",
+              "Opens the Audio page of Preferences, where the input is chosen.",
+            ],
+          },
+          {
+            nom: ["Entrée du micro", "Mic input"],
+            quoi: [
+              "Le numéro de l'entrée de ta carte son où est branché le micro. Il n'est jamais envoyé dans tes enceintes.",
+              "The number of the input of your audio interface the mic is plugged into. It is never sent to your speakers.",
+            ],
+            usage: [
+              "Un micro de mesure dit vrai. Celui de l'ordinateur donne juste une idée.",
+              "A measurement mic tells the truth. The one in the computer only gives an idea.",
+            ],
+          },
+          {
+            nom: ["Niveau du micro", "Mic level"],
+            quoi: [
+              "Ce que le micro entend en ce moment.",
+              "What the mic hears right now.",
+            ],
+          },
+          {
+            nom: ["Test", "Test"],
+            quoi: [
+              "Remplace la musique par un son de mesure, le temps de mesurer. Il s'éteint tout seul si tu fermes Radar, et ne part jamais dans un export.",
+              "Replaces the music with a test sound while it measures. It stops by itself if you close Radar, and never goes into an export.",
+            ],
+            usage: [
+              "Pose le micro à la place de ta tête, attends dix secondes.",
+              "Put the mic where your head goes, wait ten seconds.",
+            ],
+          },
+          {
+            nom: ["Son de test", "Test sound"],
+            quoi: [
+              "Ce que tes enceintes jouent pendant le test.",
+              "What your speakers play during the test.",
+            ],
+            choix: [
+              {
+                nom: "Bruit rose",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Balayage",
+                quoi: ["", ""],
+              },
+            ],
+          },
+          {
+            nom: ["Enceintes", "Speakers"],
+            quoi: [
+              "Les deux ensemble, ou une seule.",
+              "Both together, or only one.",
+            ],
+            usage: [
+              "Mesure la gauche, puis la droite : une différence dans le grave vient de la pièce.",
+              "Measure the left, then the right: a difference in the low end comes from the room.",
+            ],
+          },
+          {
+            nom: ["Level", "Level"],
+            quoi: [
+              "Le volume du test. Commence bas.",
+              "The volume of the test. Start low.",
+            ],
+            usage: [
+              "Assez fort pour couvrir le bruit de la pièce, sans te faire mal aux oreilles.",
+              "Loud enough to cover the noise of the room, without hurting your ears.",
+            ],
+          },
+          {
+            nom: ["Ce qui est mesuré", "What is measured"],
+            quoi: [
+              "Ce qui sort de Sonaa Studio, ou ce que le micro entend.",
+              "What comes out of Sonaa Studio, or what the mic hears.",
+            ],
+          },
+          {
+            nom: ["Étalonner", "Calibrate"],
+            quoi: [
+              "Cale les dB du micro sur un vrai sonomètre : tourne jusqu'à lire le même chiffre. Avant ça, c'est une estimation.",
+              "Sets the dB of the mic against a real sound meter: turn until you read the same number. Before that, it is an estimate.",
+            ],
+          },
+          {
+            nom: ["Reset", "Reset"],
+            quoi: [
+              "Reprend toutes les mesures à zéro.",
+              "Starts all the measurements again from zero.",
+            ],
+            usage: [
+              "Après avoir bougé le micro ou une enceinte.",
+              "After moving the mic or a speaker.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Lire", "Reading"],
+        reglages: [
+          {
+            nom: ["Le radar", "The radar"],
+            quoi: [
+              "Ta pièce d'un coup d'oeil : chaque rayon est une tranche du son, du grave à l'aigu. Il dépasse là où la pièce en rajoute, il rentre là où elle en mange. Au milieu, la note sur 100.",
+              "Your room at a glance: each ray is a slice of the sound, from low to high. It sticks out where the room adds, it pulls in where the room eats. In the middle, the score out of 100.",
+            ],
+            usage: [
+              "Correction allumée, il montre ce que tu entends vraiment.",
+              "With Correct on, it shows what you really hear.",
+            ],
+          },
+          {
+            nom: ["L'écran", "The screen"],
+            quoi: [
+              "Pièce : ce que ta pièce fait au son. Échos : ce qui rebondit, et de combien de mètres. Bandes et Niveaux : ce qui sort ou ce que le micro entend. Conseils : par quoi commencer.",
+              "Room: what your room does to the sound. Echoes: what bounces, and by how many metres. Bands and Levels: what goes out or what the mic hears. Advice: where to start.",
+            ],
+            usage: [
+              "La courbe pâlit là où la mesure est peu sûre.",
+              "The curve fades where the measurement is unsure.",
+            ],
+          },
+          {
+            nom: ["Les cinq écrans", "The five screens"],
+            quoi: [
+              "Pièce, Échos, Bandes, Niveaux et Conseils, tous en direct. Un clic ouvre l'écran en grand.",
+              "Room, Echoes, Bands, Levels and Advice, all live. A click opens the screen large.",
+            ],
+          },
+          {
+            nom: ["But", "Target"],
+            quoi: [
+              "La forme que tu veux dans ta pièce. La note, les conseils et la correction la suivent.",
+              "The shape you want in your room. The score, the advice and the correction follow it.",
+            ],
+            choix: [
+              {
+                nom: "Plat",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Doux",
+                quoi: ["", ""],
+              },
+              {
+                nom: "Club",
+                quoi: ["", ""],
+              },
+            ],
+          },
+          {
+            nom: ["Lissage", "Smoothing"],
+            quoi: [
+              "En parts d'octave. Fin, on voit chaque détail ; large, on voit la tendance.",
+              "In parts of an octave. Fine shows every detail; wide shows the trend.",
+            ],
+          },
+          {
+            nom: ["Vitesse", "Rate"],
+            quoi: [
+              "Combien de temps la mesure se souvient. Sans fin garde tout depuis le Reset.",
+              "How long the measurement remembers. Endless keeps everything since Reset.",
+            ],
+            usage: [
+              "Lente ou Sans fin quand la pièce est bruyante.",
+              "Slow or endless when the room is noisy.",
+            ],
+          },
+          {
+            nom: ["Phase", "Phase"],
+            quoi: [
+              "Montre en plus si les fréquences arrivent en même temps. Une ligne calme est bon signe.",
+              "Also shows whether the frequencies arrive together. A calm line is a good sign.",
+            ],
+          },
+          {
+            nom: ["Pente", "Slope"],
+            quoi: [
+              "Penche l'affichage pour qu'un mix équilibré paraisse droit, en dB par octave.",
+              "Tilts the display so that a balanced mix looks straight, in dB per octave.",
+            ],
+          },
+          {
+            nom: ["Pondération", "Weighting"],
+            quoi: [
+              "A suit l'oreille à volume normal, C à fort volume, Z ne pèse rien.",
+              "A follows the ear at normal volume, C at high volume, Z weighs nothing.",
+            ],
+            usage: [
+              "A pour protéger tes oreilles, C pour surveiller le grave.",
+              "A to protect your ears, C to watch the low end.",
+            ],
+          },
+          {
+            nom: ["But", "Target"],
+            quoi: [
+              "Le niveau à viser, tracé dans l'historique.",
+              "The level to aim for, drawn in the history.",
+            ],
+            usage: [
+              "-14 pour les plateformes d'écoute, autour de -8 pour un club.",
+              "-14 for streaming, around -8 for a club.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Corriger", "Correcting"],
+        reglages: [
+          {
+            nom: ["Places", "Places"],
+            quoi: [
+              "Garde la mesure de plusieurs endroits, six au plus. La correction se fait sur leur moyenne.",
+              "Keeps the measurement of several places, six at most. The correction is made from their average.",
+            ],
+            usage: [
+              "Ta place, puis une main à gauche, à droite et devant.",
+              "Your seat, then a hand to the left, to the right and in front.",
+            ],
+          },
+          {
+            nom: ["Correction", "Correct"],
+            quoi: [
+              "Quelques filtres qui rapprochent ta pièce du but. Pour ton écoute seulement : jamais dans un export. La même dans tous tes projets.",
+              "A few filters that bring your room closer to the target. For your listening only: never in an export. The same in all your projects.",
+            ],
+            usage: [
+              "Coupe-la et rallume-la pour comparer. Éteins-la au casque.",
+              "Turn it off and on to compare. Turn it off on headphones.",
+            ],
+          },
+          {
+            nom: ["Corriger ma pièce", "Correct my room"],
+            quoi: [
+              "Calcule la correction depuis la mesure et l'allume. Elle baisse les bosses et ne remplit presque pas les creux.",
+              "Works out the correction from the measurement and turns it on. It lowers the bumps and hardly fills the dips.",
+            ],
+            usage: [
+              "Un creux vient de deux sons qui s'annulent : le monter ne sert à rien.",
+              "A dip comes from two sounds that cancel out: boosting it is useless.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Trouver la bonne place", "Finding the spot"],
+        [
+          "Mesure, bouge la chaise de 20 cm, garde la meilleure note.",
+          "Measure, move the chair 20 cm, keep the best score.",
+        ],
+      ],
+      [
+        ["Correction sage", "Gentle correction"],
+        [
+          "Six places autour de ta tête, But Doux, puis Corriger.",
+          "Six places around your head, Soft goal, then Correct.",
+        ],
+      ],
+    ],
+  },
 };

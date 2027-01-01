@@ -484,6 +484,126 @@ export const FAMILLES: readonly Famille[] = [
       },
     ],
   },
+  {
+    slug: "outils",
+    titre: ["Outils", "Tools"],
+    phrase: [
+      "Six outils qui aident sans colorer : jouer, voir, régler, fabriquer, comparer, mesurer.",
+      "Six tools that help without colouring: play, see, adjust, build, compare, measure.",
+    ],
+    effets: [
+      {
+        slug: "notes",
+        nom: "Notes",
+        image: [1640, 672],
+        sons: [
+          SEC,
+          son("one-finger-minor", "One Finger Minor"),
+          son("climbing-steps", "Climbing Steps"),
+        ],
+        quoi: [
+          "Change les notes avant l’instrument : accords, gamme, hasard, écho.",
+          "Changes the notes before the instrument: chords, scale, chance, echo.",
+        ],
+        boucle: [
+          "Une ligne de notes jouée dans un synthé",
+          "A line of notes played into a synth",
+        ],
+        astuce: [
+          "Choisis d’abord la gamme : ensuite tu ne peux plus jouer faux.",
+          "Pick the scale first: after that you cannot play a wrong note.",
+        ],
+      },
+      {
+        slug: "scope",
+        nom: "Scope",
+        image: [1552, 672],
+        sons: [],
+        quoi: [
+          "L’oscilloscope : tu vois le son, il n’y touche pas.",
+          "The oscilloscope: you see the sound, it never touches it.",
+        ],
+        boucle: [
+          "Rien à écouter, le son sort tel quel",
+          "Nothing to hear, the sound goes through untouched",
+        ],
+        astuce: [
+          "Écoute ton kick depuis la piste de basse : tu vois s’ils se marchent dessus.",
+          "Watch your kick from the bass track: you see whether they collide.",
+        ],
+      },
+      {
+        slug: "utility",
+        nom: "Utility",
+        image: [1328, 672],
+        sons: [SEC, son("huge", "Huge"), son("mono-check", "Mono Check")],
+        quoi: [
+          "Les petits réglages qu’il faut partout : volume, largeur, mono, phase.",
+          "The small settings you need everywhere: level, width, mono, phase.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Passe en Mono avant de finir un mix : ce qui disparaît là disparaîtra en club.",
+          "Switch to Mono before finishing a mix: what vanishes there will vanish in the club.",
+        ],
+      },
+      {
+        slug: "patch-fx",
+        nom: "Patch FX",
+        image: [1092, 672],
+        sons: [
+          SEC,
+          son("dub-echo", "Dub Echo"),
+          son("auto-filter", "Auto Filter"),
+        ],
+        quoi: [
+          "Fabrique ton propre effet en reliant des petits modules.",
+          "Build your own effect by linking small modules.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Pars d’un patch prêt et change un seul câble à la fois.",
+          "Start from a ready patch and change one cable at a time.",
+        ],
+      },
+      {
+        slug: "reference",
+        nom: "Reference",
+        image: [2480, 672],
+        sons: [],
+        quoi: [
+          "Ton mix face aux morceaux que tu aimes, au même volume.",
+          "Your mix against the tracks you love, at the same level.",
+        ],
+        boucle: [
+          "Rien à écouter, il compare tes propres morceaux",
+          "Nothing to hear, it compares your own tracks",
+        ],
+        astuce: [
+          "Compare le passage le plus fort à celui de la référence, pas l’intro.",
+          "Compare your loudest part with the reference’s, not the intro.",
+        ],
+      },
+      {
+        slug: "radar",
+        nom: "Radar",
+        image: [1752, 672],
+        sons: [],
+        quoi: [
+          "Mesure ta pièce au micro et dit quoi corriger.",
+          "Measures your room with a microphone and says what to fix.",
+        ],
+        boucle: [
+          "Rien à écouter, il écoute ta pièce",
+          "Nothing to hear, it listens to your room",
+        ],
+        astuce: [
+          "Bouge la chaise avant de toucher à la correction : c’est gratuit et plus efficace.",
+          "Move your chair before touching the correction: it is free and works better.",
+        ],
+      },
+    ],
+  },
 ];
 
 //ms comment : The family of an address: its own name, or the name of one of its effects

@@ -1640,4 +1640,371 @@ export const REPERES: Readonly<
       },
     ],
   },
+  notes: {
+    haut: [
+      {
+        x: 528,
+        y: 92,
+        nom: ["Gamme", "Scale"],
+        quoi: ["Plus de fausse note", "No more wrong notes"],
+      },
+      {
+        x: 655,
+        y: 25,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 915,
+        y: 180,
+        nom: ["Chance", "Chance"],
+        quoi: ["Des trous, au hasard", "Random gaps"],
+      },
+      {
+        x: 1228,
+        y: 188,
+        nom: ["Dynamics", "Dynamics"],
+        quoi: ["Les nuances", "The shading"],
+      },
+      {
+        x: 1432,
+        y: 92,
+        nom: ["Length", "Length"],
+        quoi: ["Toutes les notes pareilles", "Every note the same"],
+      },
+    ],
+    bas: [
+      {
+        x: 225,
+        y: 389,
+        nom: ["Les notes", "Notes"],
+        quoi: ["Ce qui entre, ce qui sort", "What goes in, what goes out"],
+      },
+      {
+        x: 552,
+        y: 389,
+        nom: ["Transpose", "Transpose"],
+        quoi: ["Monte ou descend", "Up or down"],
+      },
+      {
+        x: 716,
+        y: 368,
+        nom: ["Strum", "Strum"],
+        quoi: ["L’accord égrené", "The chord rolled"],
+      },
+      {
+        x: 1054,
+        y: 440,
+        nom: ["Loose", "Loose"],
+        quoi: ["Un peu en retard", "Slightly late"],
+      },
+      {
+        x: 1432,
+        y: 430,
+        nom: ["Echo", "Echo"],
+        quoi: ["La note se rejoue", "The note repeats"],
+      },
+    ],
+  },
+  scope: {
+    haut: [
+      {
+        x: 614,
+        y: 26,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 900,
+        y: 87,
+        nom: ["Mesures", "Readouts"],
+        quoi: ["Note, fréquence, niveau", "Note, frequency, level"],
+      },
+      {
+        x: 1269,
+        y: 26,
+        nom: ["Les vues", "Views"],
+        quoi: [
+          "Onde, Cercle, Spectre, Relief",
+          "Wave, Circle, Spectrum, Relief",
+        ],
+      },
+      {
+        x: 1279,
+        y: 95,
+        nom: ["Sync", "Sync"],
+        quoi: ["Tient l’image en place", "Holds the picture"],
+      },
+      {
+        x: 1489,
+        y: 204,
+        nom: ["Gel", "Freeze"],
+        quoi: ["Fige pour mesurer", "Freeze to measure"],
+      },
+    ],
+    bas: [
+      {
+        x: 532,
+        y: 341,
+        nom: ["L’écran", "Screen"],
+        quoi: ["Molette : zoom", "Wheel: zoom"],
+      },
+      {
+        x: 1146,
+        y: 204,
+        nom: ["Écouter", "Listen to"],
+        quoi: [
+          "Une autre piste en même temps",
+          "Another track at the same time",
+        ],
+      },
+      {
+        x: 1168,
+        y: 341,
+        nom: ["Rate", "Rate"],
+        quoi: ["La durée dans l’image", "How much time is shown"],
+      },
+      {
+        x: 1168,
+        y: 546,
+        nom: ["Trail", "Trail"],
+        quoi: ["La traînée de lumière", "The light trail"],
+      },
+      {
+        x: 1404,
+        y: 546,
+        nom: ["Beam", "Beam"],
+        quoi: ["L’épaisseur du trait", "Line thickness"],
+      },
+    ],
+  },
+  utility: {
+    haut: [
+      {
+        x: 180,
+        y: 91,
+        nom: ["Canaux", "Channels"],
+        quoi: ["Stéréo, gauche, droite, côtés", "Stereo, left, right, sides"],
+      },
+      {
+        x: 593,
+        y: 23,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 685,
+        y: 191,
+        nom: ["L’éventail", "The fan"],
+        quoi: ["Où est le son", "Where the sound sits"],
+      },
+      { x: 1191, y: 191, nom: ["Gain", "Gain"], quoi: ["Le volume", "Level"] },
+      {
+        x: 1191,
+        y: 488,
+        nom: ["Balance", "Balance"],
+        quoi: ["Pencher d’un côté", "Lean to one side"],
+      },
+    ],
+    bas: [
+      {
+        x: 123,
+        y: 396,
+        nom: ["Width", "Width"],
+        quoi: ["La largeur", "Stereo width"],
+      },
+      {
+        x: 123,
+        y: 627,
+        nom: ["Bass Mono", "Bass Mono"],
+        quoi: ["Le grave au centre", "Low end in the centre"],
+      },
+      {
+        x: 552,
+        y: 641,
+        nom: ["Normaliser", "Normalise"],
+        quoi: ["La crête à la cible", "Peak to the target"],
+      },
+      {
+        x: 859,
+        y: 580,
+        nom: ["LUFS", "LUFS"],
+        quoi: ["Le volume ressenti", "Perceived loudness"],
+      },
+      {
+        x: 1172,
+        y: 627,
+        nom: ["Mute, DC", "Mute, DC"],
+        quoi: ["Couper, nettoyer", "Cut, clean"],
+      },
+    ],
+  },
+  "patch-fx": {
+    haut: [
+      {
+        x: 270,
+        y: 25,
+        nom: ["Agrandir", "Enlarge"],
+        quoi: ["Ouvre l’atelier", "Opens the workshop"],
+      },
+      {
+        x: 655,
+        y: 25,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des patchs tout faits", "Ready-made patches"],
+      },
+      {
+        x: 737,
+        y: 256,
+        nom: ["L’écran", "Screen"],
+        quoi: ["Le dessin d’un module", "A module’s picture"],
+      },
+    ],
+    bas: [
+      {
+        x: 235,
+        y: 430,
+        nom: ["Potard", "Knob"],
+        quoi: ["Ceux que tu as choisis", "The ones you chose"],
+      },
+      {
+        x: 737,
+        y: 409,
+        nom: ["Time, Tone", "Time, Tone"],
+        quoi: ["Se tirent de côté", "Drag sideways"],
+      },
+      {
+        x: 978,
+        y: 512,
+        nom: ["Dosage", "Amount"],
+        quoi: ["La part d’effet", "How much effect"],
+      },
+    ],
+  },
+  reference: {
+    haut: [
+      {
+        x: 205,
+        y: 228,
+        nom: ["A et B", "A and B"],
+        quoi: ["Ton mix, la référence", "Your mix, the reference"],
+      },
+      {
+        x: 655,
+        y: 26,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 1800,
+        y: 177,
+        nom: ["Mesures", "Readings"],
+        quoi: ["Les deux côte à côte", "Both side by side"],
+      },
+      {
+        x: 2230,
+        y: 26,
+        nom: ["Les écrans", "Screens"],
+        quoi: ["Six façons de comparer", "Six ways to compare"],
+      },
+      {
+        x: 2312,
+        y: 239,
+        nom: ["Écoute", "Listen"],
+        quoi: ["Une bande seule", "One band alone"],
+      },
+    ],
+    bas: [
+      {
+        x: 205,
+        y: 584,
+        nom: ["Match", "Match"],
+        quoi: ["Même volume", "Same level"],
+      },
+      {
+        x: 982,
+        y: 341,
+        nom: ["Spectre", "Spectrum"],
+        quoi: ["Ton mix en bleu", "Your mix in blue"],
+      },
+      {
+        x: 1228,
+        y: 640,
+        nom: ["Lecture", "Playback"],
+        quoi: ["Libre, Synchro, Repère", "Free, Sync, Cue"],
+      },
+      {
+        x: 2066,
+        y: 640,
+        nom: ["Garder", "Keep"],
+        quoi: ["Ton mix devient référence", "Your mix becomes a reference"],
+      },
+      {
+        x: 2312,
+        y: 464,
+        nom: ["Sortie", "Output"],
+        quoi: ["Mono, côtés, différence", "Mono, sides, difference"],
+      },
+    ],
+  },
+  radar: {
+    haut: [
+      {
+        x: 655,
+        y: 25,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 1412,
+        y: 25,
+        nom: ["Les écrans", "Screens"],
+        quoi: ["Pièce, échos, bandes", "Room, echoes, bands"],
+      },
+      {
+        x: 1588,
+        y: 140,
+        nom: ["Son de test", "Test sound"],
+        quoi: ["Bruit rose ou balayage", "Pink noise or sweep"],
+      },
+    ],
+    bas: [
+      {
+        x: 215,
+        y: 314,
+        nom: ["La note", "Score"],
+        quoi: ["Ta pièce sur 100", "Your room out of 100"],
+      },
+      {
+        x: 215,
+        y: 625,
+        nom: ["Test", "Test"],
+        quoi: ["Lance la mesure", "Starts measuring"],
+      },
+      {
+        x: 614,
+        y: 637,
+        nom: ["Lissage, vitesse", "Smoothing, speed"],
+        quoi: ["Détail et mémoire", "Detail and memory"],
+      },
+      {
+        x: 931,
+        y: 375,
+        nom: ["Micro", "Microphone"],
+        quoi: ["Choisis le tien", "Pick yours"],
+      },
+      {
+        x: 1228,
+        y: 637,
+        nom: ["Places, Correction", "Places, Correction"],
+        quoi: ["Corriger l’écoute", "Fix your monitoring"],
+      },
+      {
+        x: 1588,
+        y: 416,
+        nom: ["Level, But", "Level, Goal"],
+        quoi: ["Le volume, la forme visée", "Level, target shape"],
+      },
+    ],
+  },
 };

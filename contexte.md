@@ -714,6 +714,7 @@ que les labels aillent la chercher selon le style ».
 - 31 déc 2026, Claude Code : le guide de Tandem dans le RTFM, en français et en anglais ; publié le soir même.
 - 31 déc 2026, Claude Code : le guide de Limbo dans le RTFM, en français et en anglais (sons, captures, 3 films) ; pas encore publié.
 - 31 déc 2026 : RTFM des effets, une page par famille avec le mode d'emploi complet (manuel.ts, écrit par studio/rtfm/manuel.py depuis les textes d'aide de l'app). Mode d'emploi d'Espace validé par Mika, qui veut des flèches sur chaque face (reperes.ts, Reperes.tsx). Branchée (adresses, pré-rendu, accueil, tests), pas encore publiée.
+- 1er janv 2027 : Espace, Couleur et Dynamique en ligne (ac3ce536). Famille Outils (notes, scope, utility, patch-fx, reference, radar) prête sur la branche, pas publiée ; noms autour des faces réalignés quand une rangée en a moins de quatre.
 - 1er janv 2027 : famille Couleur (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX) écrite de la même façon, sons et faces captés ; sur la branche, pas publiée.
 - 1er janv 2027 : famille Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith) écrite de la même façon, avec flèches ; pas publiée, oui de Mika attendu.
 - 31 déc 2026, Claude Code : le guide de Touch dans le RTFM, en français et en anglais (170 sons, captures, 3 films) ; pas encore publié.

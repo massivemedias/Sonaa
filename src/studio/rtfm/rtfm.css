@@ -1038,6 +1038,11 @@
 .rtfm-effet p {
   margin: 0;
 }
+/*ms comment : A tool with nothing to play shows no row */
+.rtfm-famille .rtfm-effet-sons[hidden] {
+  display: none;
+}
+/*ms comment : The row of sounds of one effect */
 .rtfm-famille .rtfm-effet-sons {
   display: flex;
   flex-wrap: wrap;
@@ -1202,9 +1207,8 @@
     position: absolute;
     right: 0;
     left: 0;
-    display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
+    display: flex;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1213,13 +1217,16 @@
   }
   .rtfm-famille .rtfm-noms-haut {
     bottom: calc(86.0515% + 4px);
-    align-items: end;
+    align-items: flex-end;
   }
   .rtfm-famille .rtfm-noms-bas {
     top: calc(86.0515% + 4px);
-    align-items: start;
+    align-items: flex-start;
   }
+  /*ms comment : One name takes one share, whatever the number of names */
   .rtfm-famille .rtfm-noms li {
+    flex: 1 1 0;
+    min-width: 0;
     padding: 0 0.3rem;
   }
   .rtfm-famille .rtfm-noms strong {

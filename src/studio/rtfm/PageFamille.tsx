@@ -99,7 +99,9 @@ function UnEffet({
             {effet.nom}
           </h2>
           <p className="rtfm-effet-quoi">{effet.quoi[L]}</p>
+          {/* A tool that changes no sound has nothing to play */}
           <div
+            hidden={effet.sons.length === 0}
             className="rtfm-effet-sons"
             role="group"
             aria-label={effet.boucle[L]}
