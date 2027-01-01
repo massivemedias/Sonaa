@@ -39,7 +39,7 @@ function Telecharger({ paquets }: { readonly paquets: Telechargement }) {
   );
 }
 
-/* SUR LA PAGE DE COMMANDE (ADR-163), le compte vient d'abord, meme une fois la
+/* SUR LA PAGE DE COMMANDE (ADR-164), le compte vient d'abord, meme une fois la
    beta ouverte, et les fichiers ensuite. Ailleurs, les fichiers partent tout de
    suite, comme Mika l'a voulu le 26 decembre 2026. */
 //ms comment : The main button: download, or be told of the release; commande: words of the order button, on the order page only

@@ -7,7 +7,7 @@
  * le bouton. AUCUNE CARTE N'EST DEMANDEE, et aucun prix a venir n'est ecrit. Le
  * vrai paiement est celui de l'ADR-151.
  *
- * LE COMPTE ET LES JOURS QUI RESTENT depuis l'ADR-163 : « c'est relie au compte
+ * LE COMPTE ET LES JOURS QUI RESTENT depuis l'ADR-164 : « c'est relie au compte
  * donc quoiqu'il arrive il y a un decompte » (Mika, le meme soir). */
 
 import { useEffect } from 'react';

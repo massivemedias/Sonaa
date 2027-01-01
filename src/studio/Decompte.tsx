@@ -1,5 +1,5 @@
 /* LE DECOMPTE AVANT L'OUVERTURE DE LA BETA. Voir
- * docs/adr/ADR-163-la-commande-et-le-decompte.md.
+ * docs/adr/ADR-164-la-commande-et-le-decompte.md.
  *
  * Mika, le 31 decembre 2026 : « peut etre aussi le decompte avant l'ouverture de
  * la beta sur le site ». C'est lui qui ouvre, d'un clic, a 14 h : a zero, le

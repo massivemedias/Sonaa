@@ -53,6 +53,7 @@
     "ingerer:shotgun": "tsx scripts/ingerer-shotgun.ts",
     "check:langue": "tsx scripts/check-langue.ts",
     "check:langue-seo": "tsx scripts/check-langue-seo.ts",
+    "check:maillage": "tsx scripts/check-maillage.ts",
     "audit:seo": "tsx scripts/mesurer-pages-minces.ts",
     "moissonner:artistes": "tsx scripts/moissonner-artistes.ts",
     "deriver:artistes": "tsx scripts/deriver-artistes.ts",

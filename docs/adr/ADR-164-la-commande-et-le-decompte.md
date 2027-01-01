@@ -1,4 +1,4 @@
-# ADR-163 : la commande liée au compte, et les deux décomptes
+# ADR-164 : la commande liée au compte, et les deux décomptes
 
 - **Date** : 31 décembre 2026
 - **Statut** : acceptée

@@ -1,5 +1,5 @@
 /* LE DECOMPTE DE LA BETA, sur la page de commande. Voir
- * docs/adr/ADR-163-la-commande-et-le-decompte.md.
+ * docs/adr/ADR-164-la-commande-et-le-decompte.md.
  *
  * La fin vient de la base, celle que l'onglet Beta de l'admin regle et que le
  * logiciel lit : repousser la beta la repousse partout. La question part SANS
