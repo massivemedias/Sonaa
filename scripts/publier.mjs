@@ -80,6 +80,9 @@ const CONTROLES = [
   /* MAILLAGE INTERNE (ADR-163) : zero orpheline indexable, zero lien interne
      casse, profondeur maximale de 4 clics depuis la racine. */
   ['maillage', 'npm run check:maillage --silent'],
+  /* DONNEES STRUCTUREES ET llms.txt (ADR-164) : JSON-LD valide, aucune note
+     inventee, llms.txt court et juste avec liens valides. */
+  ['jsonld', 'npm run check:jsonld --silent'],
   /* LES MEMES MOTIFS DE SECRET QUE LE DEPLOIEMENT, sur le site construit,
      avant de pousser. Voir scripts/check-secrets-dist.mjs. */
   ['secrets', 'npm run check:secrets --silent'],

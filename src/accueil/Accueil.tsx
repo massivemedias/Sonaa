@@ -41,6 +41,7 @@ import { AnnonceStudio } from './AnnonceStudio.tsx';
 import { DefileDesStyles } from './DefileDesStyles.tsx';
 import { GesteStudio } from '../studio/GesteStudio.tsx';
 import { NomStudio } from '../studio/NomStudio.tsx';
+import { Decompte } from '../studio/Decompte.tsx';
 import { TitreStudio } from '../studio/TitreStudio.tsx';
 import { pochetteDeLaFamille } from './pochettes.ts';
 import { useSoireesAVenir } from './soirees-a-venir.ts';
@@ -170,6 +171,7 @@ export function Accueil() {
               <TitreStudio niveau={1} id="ac-titre" />
               <div className="stu-mots">
                 <p className="stu-phrase">{t.studioPage.phrase}</p>
+                <Decompte />
                 {/* TOUT LE RESTE EST SUR SA PAGE (Mika, le 26 decembre 2026). */}
                 <div className="stu-gestes">
                   <GesteStudio />

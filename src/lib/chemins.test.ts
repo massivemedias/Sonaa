@@ -176,6 +176,12 @@ describe('cheminDuHash', () => {
     expect(cheminDuHash('#/calendrier?city=montreal-ca&famille=techno', 'en')).toBe('/en/soirees/montreal-ca/techno/');
     expect(cheminDuHash('#/clubs?city=berlin-de')).toBe('/clubs/berlin-de/');
     expect(cheminDuHash('#/clubs')).toBe('/clubs/');
+    expect(cheminDuHash('#/calendrier/')).toBe('/');
+    expect(cheminDuHash('#/calendrier/?city=montreal-ca&famille=techno')).toBe('/soirees/montreal-ca/techno/');
+    expect(cheminDuHash('#/calendrier/?city=berlin-de', 'en')).toBe('/en/soirees/berlin-de/');
+    expect(cheminDuHash('#/clubs/')).toBe('/clubs/');
+    expect(cheminDuHash('#/clubs/?city=berlin-de')).toBe('/clubs/berlin-de/');
+    expect(cheminDuHash('#/clubs/?type=festival')).toBe('/festivals/');
     expect(cheminDuHash('#/profil/xyz')).toBe('/');
     expect(cheminDuHash('')).toBe('/');
   });

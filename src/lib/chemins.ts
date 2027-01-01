@@ -278,8 +278,10 @@ let ancresDesStyles: Map<string, string> | null = null;
 //ms comment : Address of the page opened by an anchor, in the chosen language
 export function cheminDuHash(hash: string, cible: 'fr' | 'en' = 'fr'): string {
   const [base = '', query = ''] = hash.split('?');
+  //ms comment : Strips trailing slashes so ChatGPT links like #/calendrier/ or #/clubs/ resolve cleanly
+  const basePropre = base.replace(/\/+$/, '');
   const versLangue = (cheminFr: string): string => (cible === 'en' ? cheminDansLangue(cheminFr, 'en') : cheminFr);
-  if (base === '#/calendrier') {
+  if (basePropre === '#/calendrier') {
     const q = new URLSearchParams(query);
     const ville = q.get('city');
     const famille = q.get('famille');
@@ -309,7 +311,7 @@ export function cheminDuHash(hash: string, cible: 'fr' | 'en' = 'fr'): string {
   const marque = base.match(/^#\/news\/marques(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?(?:\/|$)/);
   if (marque) return versLangue(`/news/marques/${marque[1] ? `${marque[1]}/` : ''}${marque[2] ? `${marque[2]}/` : ''}`);
   /* L'atlas ouvert sur une ville a sa page a lui : /clubs/<ville>/. */
-  if (base === '#/clubs') {
+  if (basePropre === '#/clubs') {
     const q = new URLSearchParams(query);
     const ville = q.get('city');
     const fest = q.get('festival');

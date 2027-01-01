@@ -84,6 +84,15 @@ export interface TexteContact {
     readonly taxes: string;
     readonly total: string;
     readonly zero: string;
+    readonly compte: string;
+    readonly compteCree: string;
+    readonly acces: string;
+    readonly accesJusquau: (jour: string) => string;
+    readonly joursRestants: (n: number) => string;
+    readonly bouton: string;
+    readonly commandee: string;
+    readonly finieTitre: string;
+    readonly finieTexte: string;
     readonly sansCarte: string;
     readonly surTelephone: string;
     readonly suiteTitre: string;
@@ -201,15 +210,29 @@ export const CONTACT_FR: TexteContact = {
     taxes: 'Taxes',
     total: 'Total',
     zero: '0\u00a0$',
+    compte: 'Ton compte',
+    compteCree: 'Créé avec la commande',
+    acces: 'Ton accès',
+    accesJusquau: (jour) => `Jusqu’au ${jour}`,
+    joursRestants: (n) => (n === 1 ? 'jour de bêta restant' : 'jours de bêta restants'),
+    bouton: 'Commander pour 0\u00a0$',
+    commandee: 'C’est commandé. Le lien arrive dans ta boîte dès l’ouverture, samedi 2 janvier à 14\u00a0h, heure de Montréal.',
+    finieTitre: 'Merci d’avoir participé à cette bêta\u00a0!',
+    finieTexte: 'Elle est finie. Tes projets s’ouvrent, s’enregistrent et s’exportent toujours.',
     sansCarte: 'Aucune carte demandée.',
     surTelephone: 'Sonaa Studio s’installe sur un ordinateur\u00a0: ouvre sonaa.ca/studio/ sur ton Mac ou ton PC.',
     suiteTitre: 'Comment ça se passe',
     suiteAvant: [
-      'Tu t’inscris\u00a0: ça crée ton compte SONAA, gratuit lui aussi.',
+      'Tu commandes\u00a0: ça crée ton compte SONAA, gratuit lui aussi.',
       'Le 2 janvier, le lien arrive dans ta boîte.',
       'Tu installes, tu ouvres, et ton compte relie le logiciel.',
     ],
-    suiteApres: ['Tu télécharges le fichier de ton ordinateur.', 'Tu l’installes, puis tu ouvres Sonaa Studio.', 'Ton compte SONAA, gratuit lui aussi, relie le logiciel. Une seule fois.'],
+    suiteApres: [
+      'Tu commandes\u00a0: ça crée ton compte SONAA, gratuit lui aussi.',
+      'Tu télécharges le fichier de ton ordinateur et tu l’installes.',
+      'Tu ouvres Sonaa Studio, et ton compte le relie. Une seule fois.',
+      'Le logiciel te dit combien de jours il te reste.',
+    ],
     questionsTitre: 'Avant de dire oui',
     questions: [
       { q: 'Pourquoi c’est gratuit\u00a0?', r: 'C’est une bêta\u00a0: tu fais ta musique, et tu nous dis ce qui coince.' },
@@ -328,11 +351,25 @@ export const CONTACT_EN: TexteContact = {
     taxes: 'Taxes',
     total: 'Total',
     zero: '$0',
+    compte: 'Your account',
+    compteCree: 'Created with the order',
+    acces: 'Your access',
+    accesJusquau: (jour) => `Until ${jour}`,
+    joursRestants: (n) => (n === 1 ? 'day of beta left' : 'days of beta left'),
+    bouton: 'Order for $0',
+    commandee: 'It is ordered. The link lands in your inbox at the opening, Saturday January 2 at 2 pm, Montreal time.',
+    finieTitre: 'Thank you for taking part in this beta!',
+    finieTexte: 'It is over. Your projects still open, save and export.',
     sansCarte: 'No card needed.',
     surTelephone: 'Sonaa Studio installs on a computer: open sonaa.ca/en/studio/ on your Mac or PC.',
     suiteTitre: 'How it goes',
-    suiteAvant: ['You sign up: it creates your SONAA account, free as well.', 'On January 2, the link lands in your inbox.', 'You install, you open, and your account connects the app.'],
-    suiteApres: ['You download the file for your computer.', 'You install it, then open Sonaa Studio.', 'Your SONAA account, free as well, connects the app. Just once.'],
+    suiteAvant: ['You order: it creates your SONAA account, free as well.', 'On January 2, the link lands in your inbox.', 'You install, you open, and your account connects the app.'],
+    suiteApres: [
+      'You order: it creates your SONAA account, free as well.',
+      'You download the file for your computer and install it.',
+      'You open Sonaa Studio, and your account connects it. Just once.',
+      'The app tells you how many days you have left.',
+    ],
     questionsTitre: 'Before you say yes',
     questions: [
       { q: 'Why is it free?', r: 'It is a beta: you make your music, and you tell us what gets stuck.' },

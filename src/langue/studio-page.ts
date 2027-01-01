@@ -23,6 +23,8 @@ interface Chapitre {
 export interface TexteStudioPage {
   //ms comment : Text: "An electronic music studio in a single window: 52 instruments and..."
   readonly phrase: string;
+  //ms comment : Countdown before the beta opens
+  readonly decompte: { readonly titre: string; readonly quand: string; readonly toutDeSuite: string; readonly unites: readonly string[] };
   //ms comment : Text: "Menu", the list of the bar on a narrow screen
   readonly menu: string;
   //ms comment : Text: "The 52 Sonaa Studio plugins"
@@ -180,6 +182,12 @@ export interface TexteStudioPage {
 
 //ms comment : The French texts
 export const STUDIO_PAGE_FR: TexteStudioPage = {
+  decompte: {
+    titre: 'Avant l’ouverture de la bêta',
+    quand: 'Ouverture samedi 2 janvier, 14\u00a0h à Montréal, 20\u00a0h à Paris.',
+    toutDeSuite: 'Ça ouvre d’une minute à l’autre. Reste ici, le téléchargement arrive tout seul.',
+    unites: ['jours', 'heures', 'min', 's'],
+  },
   phrase:
     'Un studio de musique électronique dans une seule fenêtre\u00a0: 52 instruments et effets faits maison, ' +
     'des clips pour chaque style de l’atlas, et de la place pour tes plugins.',
@@ -436,6 +444,12 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
 
 //ms comment : The English texts
 export const STUDIO_PAGE_EN: TexteStudioPage = {
+  decompte: {
+    titre: 'Until the beta opens',
+    quand: 'Opening Saturday January 2, 2 pm in Montreal, 8 pm in Paris.',
+    toutDeSuite: 'Opening any minute now. Stay here, the download shows up by itself.',
+    unites: ['days', 'hours', 'min', 's'],
+  },
   phrase:
     'An electronic music studio in a single window: 52 instruments and effects of our own, ' +
     'clips for every style in the atlas, and room for your plugins.',
