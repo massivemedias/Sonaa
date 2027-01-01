@@ -1914,6 +1914,7 @@ for (const langue of ['fr', 'en'] as const) {
   /* LE RTFM (ADR-155) : son accueil, puis chaque guide deja ecrit. */
   const autreStudio = langue === 'fr' ? cheminEn('/studio') : '/studio';
   const filRtfm = [...fil, { nom: 'RTFM', href: `${prefixeStudio}/rtfm/` }];
+  //ms comment : The family pages are linked from the manual's home, so no page is more than four clicks away
   const fiches = new Map(CATALOGUE_RTFM.map((p) => [p.nom, p[langue]]));
   ecrire({
     chemin: `${prefixeStudio}/rtfm/`,
@@ -1925,7 +1926,7 @@ for (const langue of ['fr', 'en'] as const) {
     image: `${ORIGINE}/studio/rtfm/partage-${langue}.jpg`,
     imageTaille: [1200, 630],
     corps:
-      `${tete(filRtfm)}<h1>${h(rtfm.nom)}</h1><p>${h(rtfm.phrase)}</p>${GUIDES_RTFM.map((slug) => `<h2><a href="${prefixeStudio}/rtfm/${slug}/">${h(nomDuGuide(slug))}</a></h2><p>${h((fiches.get(nomDuGuide(slug)) ?? []).join(' '))}</p>`).join('')}<h2>${h(rtfm.tous)}</h2><p>${h(rtfm.tousTexte)}</p>` +
+      `${tete(filRtfm)}<h1>${h(rtfm.nom)}</h1><p>${h(rtfm.phrase)}</p>${GUIDES_RTFM.map((slug) => `<h2><a href="${prefixeStudio}/rtfm/${slug}/">${h(nomDuGuide(slug))}</a></h2><p>${h((fiches.get(nomDuGuide(slug)) ?? []).join(' '))}</p>`).join('')}<ul>${FAMILLES.map((f) => `<li><a href="${prefixeStudio}/rtfm/${f.slug}/">${h(f.titre[langue === 'en' ? 1 : 0])}</a> : ${h(f.phrase[langue === 'en' ? 1 : 0])}</li>`).join('')}</ul><h2>${h(rtfm.tous)}</h2><p>${h(rtfm.tousTexte)}</p>` +
       FAMILLES_RTFM.map(
         ([famille, plugins]) =>
           `<h3>${h(x.familles[famille])}</h3><ul>${plugins
