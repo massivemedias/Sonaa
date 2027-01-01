@@ -604,6 +604,82 @@ export const FAMILLES: readonly Famille[] = [
       },
     ],
   },
+  {
+    slug: "samplers",
+    titre: ["Samplers", "Samplers"],
+    phrase: [
+      "Quatre instruments qui jouent des sons : au clavier, en un coup, sur des pads ou en pattern.",
+      "Four instruments that play sounds: on the keys, in one hit, on pads or as a pattern.",
+    ],
+    effets: [
+      {
+        slug: "sampler",
+        nom: "Sampler",
+        image: [1760, 672],
+        sons: [son("soft-keys", "Soft Keys"), son("acid-chop", "Acid Chop")],
+        quoi: [
+          "Joue n'importe quel son au clavier, le découpe en tranches ou en range plusieurs sur les notes.",
+          "Plays any sound on the keyboard, slices it, or spreads several across the notes.",
+        ],
+        boucle: ["Un accord de synthé échantillonné", "A sampled synth chord"],
+        astuce: [
+          "Une boucle lâchée dessus : mode Slice, puis le bouton Clip te donne les notes.",
+          "Drop a loop on it: Slice mode, then the Clip button gives you the notes.",
+        ],
+      },
+      {
+        slug: "one-shot",
+        nom: "One Shot",
+        image: [1760, 672],
+        sons: [son("punchy", "Punchy"), son("laser-drop", "Laser Drop")],
+        quoi: [
+          "Un seul son, neuf effets qui le transforment.",
+          "One sound, nine effects that reshape it.",
+        ],
+        boucle: ["Un stab joué huit fois", "A stab played eight times"],
+        astuce: [
+          "L'onde montre ce que tu entends : effet et filtre la déforment en direct.",
+          "The wave shows what you hear: effect and filter reshape it live.",
+        ],
+      },
+      {
+        slug: "cargo",
+        nom: "Cargo",
+        image: [1118, 672],
+        sons: [
+          son("concrete-kit", "Concrete Kit"),
+          son("neon-jacket", "Neon Jacket"),
+        ],
+        quoi: [
+          "64 pads : chaque pad a son son, son instrument et ses effets.",
+          "64 pads: each one has its sound, instrument and effects.",
+        ],
+        boucle: ["Un rythme simple, deux kits", "A simple beat, two kits"],
+        astuce: [
+          "Un effet posé sur un pad ne touche que ce son-là.",
+          "An effect on a pad only touches that sound.",
+        ],
+      },
+      {
+        slug: "drum-box",
+        nom: "Drum Box",
+        image: [2460, 672],
+        sons: [
+          son("indie-dance-1", "Indie Dance 1"),
+          son("minimal-2", "Minimal 2"),
+        ],
+        quoi: [
+          "La boîte à rythmes : seize pistes, un séquenceur, des samples et un synthé mariés.",
+          "The drum machine: sixteen tracks, a sequencer, samples married to a synth.",
+        ],
+        boucle: ["Les patterns de deux presets", "The patterns of two presets"],
+        astuce: [
+          "Page Synth : marie un sample et une machine avec Blend.",
+          "Synth page: marry a sample and a machine with Blend.",
+        ],
+      },
+    ],
+  },
 ];
 
 //ms comment : The family of an address: its own name, or the name of one of its effects

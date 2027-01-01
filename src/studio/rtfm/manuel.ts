@@ -10139,7 +10139,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Minor",
-                quoi: ["la gamme du dark disco.", "the scale of dark disco."],
+                quoi: ["une gamme sombre du disco.", "a dark scale for disco."],
               },
               {
                 nom: "Dorian",
@@ -13299,6 +13299,3464 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
         [
           "Six places autour de ta tête, But Doux, puis Corriger.",
           "Six places around your head, Soft goal, then Correct.",
+        ],
+      ],
+    ],
+  },
+  sampler: {
+    debut: [
+      [
+        "Pose Sampler sur une piste MIDI, puis lâche un son dessus.",
+        "Put Sampler on a MIDI track, then drop a sound on it.",
+      ],
+      [
+        "Classic : au clavier. 1-Shot : un coup. Slice : une tranche par note. Map : plusieurs sons.",
+        "Classic: on the keyboard. 1-Shot: one hit. Slice: one cut per note. Map: several sounds.",
+      ],
+      [
+        "Tire les bords de l'onde pour garder le bon morceau.",
+        "Drag the edges of the wave to keep the right part.",
+      ],
+      [
+        "Bouton Clip : les tranches deviennent un clip MIDI sur ta piste.",
+        "Clip button: the slices become a MIDI clip on your track.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Modes et son", "Modes and sound"],
+        reglages: [
+          {
+            nom: ["Mode", "Mode"],
+            quoi: [
+              "Classic : le son se joue au clavier et peut boucler. 1-Shot : il part au complet à chaque frappe. Slice : il est coupé, une tranche par note à partir de C1. Map : plusieurs sons, chacun sur ses notes.",
+              "Classic: the sound plays on the keyboard and can loop. 1-Shot: it plays whole on every hit. Slice: it is cut, one slice per note from C1. Map: several sounds, each on its own notes.",
+            ],
+            choix: [
+              {
+                nom: "Map",
+                quoi: [
+                  "plusieurs sons, chacun sur ses notes et ses forces.",
+                  "several sounds, each on its own notes and velocities.",
+                ],
+              },
+              {
+                nom: "Classic",
+                quoi: [
+                  "il se joue au clavier et peut boucler.",
+                  "it plays on the keyboard and can loop.",
+                ],
+              },
+              {
+                nom: "1-Shot",
+                quoi: [
+                  "il part au complet à chaque frappe.",
+                  "it plays in full on every hit.",
+                ],
+              },
+              {
+                nom: "Slice",
+                quoi: [
+                  "il est coupé, une tranche par note dès C1.",
+                  "it is cut up, one slice per note from C1.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Onde", "Waveform"],
+            quoi: [
+              "Le fichier et les sons du même dossier. Dépose un son sur la face pour le remplacer.",
+              "The file and the sounds in the same folder. Drop a sound on the face to replace it.",
+            ],
+          },
+          {
+            nom: ["Ajouter des sons", "Add sounds"],
+            quoi: [
+              "Choisis un ou plusieurs fichiers : chacun prend la première note libre.",
+              "Choose one or more files: each takes the first free note.",
+            ],
+          },
+          {
+            nom: ["Les pages", "The pages"],
+            quoi: [
+              "Une page à la fois : clique un mot pour ouvrir ses réglages. Le point s'allume quand la page change le son.",
+              "One page at a time: click a word to open its settings. The dot lights up when the page changes the sound.",
+            ],
+          },
+          {
+            nom: ["Clip", "Clip"],
+            quoi: [
+              "Tire-le dans une case ou sur une piste : les notes qui rejouent ton son, tes tranches ou ta carte. Un simple clic le met sous la souris.",
+              "Drag it to a slot or a track: the notes that replay your sound, your slices or your map. A plain click puts it under the mouse.",
+            ],
+          },
+          {
+            nom: ["Start", "Start"],
+            quoi: [
+              "Où la lecture commence dans le fichier. Saute un silence ou une attaque trop lente.",
+              "Where playback starts in the file. Skip a silence or an attack that's too slow.",
+            ],
+          },
+          {
+            nom: ["End", "End"],
+            quoi: [
+              "Où la lecture s'arrête dans le fichier.",
+              "Where playback stops in the file.",
+            ],
+          },
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "Le niveau du fichier, avant tout le reste.",
+              "The level of the file, before everything else.",
+            ],
+          },
+          {
+            nom: ["Pitch", "Pitch"],
+            quoi: [
+              "Transpose le son, en demi-tons. Sans Warp, plus haut veut aussi dire plus court.",
+              "Transposes the sound, in semitones. Without Warp, higher also means shorter.",
+            ],
+          },
+          {
+            nom: ["Fine", "Fine"],
+            quoi: [
+              "L'accord fin, en centièmes de demi-ton.",
+              "Fine tuning, in hundredths of a semitone.",
+            ],
+          },
+          {
+            nom: ["Reverse", "Reverse"],
+            quoi: ["Joue le son à l'envers.", "Plays the sound backwards."],
+          },
+          {
+            nom: ["Root", "Root"],
+            quoi: [
+              "La touche qui joue le son à sa hauteur d'origine. Mets-y la note du sample pour rester accordé.",
+              "The key that plays the sound at its original pitch. Put the sample's note here to stay in tune.",
+            ],
+          },
+          {
+            nom: ["Voix", "Vocals"],
+            quoi: [
+              "Combien de notes sonnent en même temps. À 1, une note coupe l'autre et Glide se fait entendre.",
+              "How many notes sound at once. At 1, one note cuts the other and Glide is heard.",
+            ],
+          },
+          {
+            nom: ["Glide", "Glide"],
+            quoi: [
+              "Le temps pour glisser d'une note à la suivante.",
+              "The time to slide from one note to the next.",
+            ],
+          },
+          {
+            nom: ["Vélocité vers volume", "Velocity to volume"],
+            quoi: [
+              "Combien la force de la frappe change le volume.",
+              "How much the strength of the hit changes the volume.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La boucle et le temps", "Loop and time"],
+        reglages: [
+          {
+            nom: ["Boucle", "Loop"],
+            quoi: [
+              "Allumé : le passage choisi tourne tant que la touche est tenue. Idéal pour une nappe.",
+              "On: the chosen passage loops while the key is held. Ideal for a pad.",
+            ],
+          },
+          {
+            nom: ["Sens de la boucle", "Loop direction"],
+            quoi: [
+              "Forward : elle recommence du début. Ping-Pong : elle va et revient, ce qui cache souvent le raccord.",
+              "Forward: it starts over. Ping-Pong: it goes back and forth, which often hides the seam.",
+            ],
+            choix: [
+              {
+                nom: "Forward",
+                quoi: [
+                  "elle recommence du début.",
+                  "it starts over from the beginning.",
+                ],
+              },
+              {
+                nom: "Ping-Pong",
+                quoi: [
+                  "elle va et revient, sans raccord.",
+                  "it goes back and forth, no seam.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Début de boucle", "Loop start"],
+            quoi: ["Où la boucle recommence.", "Where the loop starts over."],
+          },
+          {
+            nom: ["Fin de boucle", "Loop end"],
+            quoi: [
+              "Où la boucle repart en arrière.",
+              "Where the loop goes back.",
+            ],
+          },
+          {
+            nom: ["Fondu de boucle", "Loop fade"],
+            quoi: [
+              "Mélange la fin de la boucle avec son début. Monte-le si tu entends un clic à chaque tour.",
+              "Blends the end of the loop with its start. Raise it if you hear a click on each pass.",
+            ],
+          },
+          {
+            nom: ["Fade In", "Fade In"],
+            quoi: [
+              "Adoucit le début. Quelques millisecondes enlèvent un clic.",
+              "Softens the start. A few milliseconds remove a click.",
+            ],
+          },
+          {
+            nom: ["Fade Out", "Fade Out"],
+            quoi: [
+              "Adoucit la fin, ou le relâchement de la touche.",
+              "Softens the end, or the release of the key.",
+            ],
+          },
+          {
+            nom: ["Warp", "Warp"],
+            quoi: [
+              "Allumé : le son suit le tempo de la Session, et la note change sa hauteur sans changer sa durée.",
+              "On: the sound follows the Session tempo, and the note changes its pitch without changing its length.",
+            ],
+          },
+          {
+            nom: ["Type de Warp", "Warp type"],
+            quoi: [
+              "Complex garde le timbre d'un morceau ou d'une voix. Beats garde le claquant d'une batterie.",
+              "Complex keeps the timbre of a song or a voice. Beats keeps the snap of drums.",
+            ],
+            choix: [
+              {
+                nom: "Complex",
+                quoi: [
+                  "garde le timbre : morceau, voix, nappe.",
+                  "keeps the tone: track, voice, pad.",
+                ],
+              },
+              {
+                nom: "Beats",
+                quoi: [
+                  "garde le claquant : batterie, boucle.",
+                  "keeps the snap: drums, loops.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["BPM du son", "Sound BPM"],
+            quoi: [
+              "Le tempo d'origine du fichier. S'il est faux, le Warp tombe à côté.",
+              "The file's original tempo. If it's wrong, Warp lands off the beat.",
+            ],
+          },
+          {
+            nom: ["Grain", "Grain"],
+            quoi: [
+              "La taille des morceaux de Beats. Courts pour une batterie, longs pour un son tenu.",
+              "The size of the Beats pieces. Short for drums, long for a held sound.",
+            ],
+          },
+          {
+            nom: ["Time", "Time"],
+            quoi: [
+              "La vitesse de lecture, sans changer la note : 0,5 deux fois plus lent, 2 deux fois plus vite.",
+              "Playback speed, without changing the note: 0.5 is half speed, 2 is double speed.",
+            ],
+          },
+          {
+            nom: ["Mode de frappe", "Trigger mode"],
+            quoi: [
+              "Trigger : la frappe va au bout. Gate : elle dure tant que la touche est tenue.",
+              "Trigger: the hit plays to the end. Gate: it lasts while the key is held.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les tranches (Slice)", "Slices"],
+        reglages: [
+          {
+            nom: ["Façon de couper", "Slicing method"],
+            quoi: [
+              "Transients : à chaque attaque. Beats : à durée fixe. Regions : en parts égales. Manual : là où tu cliques.",
+              "Transients: at every attack. Beats: at a fixed length. Regions: in equal parts. Manual: where you click.",
+            ],
+          },
+          {
+            nom: ["Durée des tranches", "Slice length"],
+            quoi: [
+              "La durée de chaque tranche, en temps musical.",
+              "The length of each slice, in musical time.",
+            ],
+          },
+          {
+            nom: ["Sensibilité", "Sensitivity"],
+            quoi: [
+              "Plus haut, les petites attaques créent aussi une tranche.",
+              "Higher, small attacks also make a slice.",
+            ],
+          },
+          {
+            nom: ["Nombre de tranches", "Number of slices"],
+            quoi: [
+              "En combien de parts égales le son est coupé.",
+              "How many equal parts the sound is cut into.",
+            ],
+          },
+          {
+            nom: ["Lecture des tranches", "Slice playback"],
+            quoi: [
+              "Mono : une tranche coupe la précédente. Poly : elles se superposent. Thru : la lecture continue dans les tranches suivantes.",
+              "Mono: a slice cuts the previous one. Poly: they overlap. Thru: playback continues into the next slices.",
+            ],
+            choix: [
+              {
+                nom: "Mono",
+                quoi: [
+                  "une tranche coupe la précédente.",
+                  "a slice cuts the previous one.",
+                ],
+              },
+              {
+                nom: "Poly",
+                quoi: ["elles se superposent.", "they overlap."],
+              },
+              {
+                nom: "Thru",
+                quoi: [
+                  "la lecture continue dans les suivantes.",
+                  "playback carries on into the next ones.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Hauteur de la tranche", "Slice pitch"],
+            quoi: [
+              "Transpose seulement la tranche choisie.",
+              "Transposes only the chosen slice.",
+            ],
+          },
+          {
+            nom: ["Gain de la tranche", "Slice gain"],
+            quoi: [
+              "Le niveau de la tranche choisie seulement.",
+              "The level of the chosen slice only.",
+            ],
+          },
+          {
+            nom: ["Pan de la tranche", "Slice pan"],
+            quoi: [
+              "Place la tranche choisie entre la gauche et la droite.",
+              "Places the chosen slice between left and right.",
+            ],
+          },
+          {
+            nom: ["Reverse", "Reverse"],
+            quoi: [
+              "Joue la tranche choisie à l'envers.",
+              "Plays the chosen slice backwards.",
+            ],
+          },
+          {
+            nom: ["Mute", "Mute"],
+            quoi: [
+              "La tranche choisie ne joue plus.",
+              "The chosen slice no longer plays.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La carte (Map)", "The map"],
+        reglages: [
+          {
+            nom: ["La carte", "The map"],
+            quoi: [
+              "Un son par plaque : de gauche à droite ses notes, de bas en haut la force de la frappe. Clique pour l'entendre, tire-la pour la changer de note, ses bords pour l'étendre, Alt pour la copier. Dépose plusieurs sons d'un coup.",
+              "One plate per sound: left to right its notes, bottom to top the velocity. Click to hear it, drag it to another note, its edges to widen it, Alt to copy it. Drop several sounds at once.",
+            ],
+          },
+          {
+            nom: ["Layers", "Layers"],
+            quoi: [
+              "Ce qui se passe quand plusieurs sons sont sur la même note et la même force.",
+              "What happens when several sounds share the same note and velocity.",
+            ],
+            choix: [
+              {
+                nom: "Layer",
+                quoi: ["ils jouent tous ensemble.", "they all play together."],
+              },
+              {
+                nom: "Round Robin",
+                quoi: ["chacun son tour.", "each in turn."],
+              },
+              {
+                nom: "Random",
+                quoi: [
+                  "un au hasard à chaque frappe.",
+                  "a random one on each hit.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Root du son", "Root of the sound"],
+            quoi: [
+              "La note qui joue ce son à sa hauteur d'origine.",
+              "The note that plays this sound at its original pitch.",
+            ],
+          },
+          {
+            nom: ["Hauteur du son", "Pitch of the sound"],
+            quoi: [
+              "Transpose seulement le son choisi dans la carte.",
+              "Transposes only the sound chosen in the map.",
+            ],
+          },
+          {
+            nom: ["Gain du son", "Gain of the sound"],
+            quoi: [
+              "Le niveau du son choisi seulement.",
+              "The level of the chosen sound only.",
+            ],
+          },
+          {
+            nom: ["Pan du son", "Pan of the sound"],
+            quoi: [
+              "Place le son choisi entre la gauche et la droite.",
+              "Places the chosen sound between left and right.",
+            ],
+          },
+          {
+            nom: ["Reverse", "Reverse"],
+            quoi: [
+              "Joue le son choisi à l'envers.",
+              "Plays the chosen sound backwards.",
+            ],
+          },
+          {
+            nom: ["Loop", "Loop"],
+            quoi: [
+              "Le son choisi tourne tant que la touche est tenue. Mets la carte sur Gate.",
+              "The chosen sound loops while the key is held. Set the map to Gate.",
+            ],
+          },
+          {
+            nom: ["Mute", "Mute"],
+            quoi: [
+              "Le son choisi ne joue plus.",
+              "The chosen sound no longer plays.",
+            ],
+          },
+          {
+            nom: ["Choke", "Choke"],
+            quoi: [
+              "Deux sons du même groupe se coupent l'un l'autre, comme un hat qu'on ferme.",
+              "Two sounds of the same group cut each other, like a hat being closed.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La matière", "Grit"],
+        reglages: [
+          {
+            nom: ["Punch", "Punch"],
+            quoi: [
+              "Fait ressortir l'attaque de chaque note et creuse ce qui suit.",
+              "Brings out the attack of each note and hollows what follows.",
+            ],
+          },
+          {
+            nom: ["Punch Time", "Punch Time"],
+            quoi: [
+              "La durée du creux qui suit l'attaque.",
+              "How long the dip after the attack lasts.",
+            ],
+          },
+          {
+            nom: ["8-Bit", "8-Bit"],
+            quoi: [
+              "De ton son intact, à zéro, au vieux sampler, à fond.",
+              "From your untouched sound, at zero, to the old sampler, at full.",
+            ],
+          },
+          {
+            nom: ["8-Bit Rate", "8-Bit Rate"],
+            quoi: [
+              "La cadence du vieux sampler : plus bas, plus de grain.",
+              "The rate of the old sampler: lower, more grain.",
+            ],
+          },
+          {
+            nom: ["FM", "FM"],
+            quoi: [
+              "Un oscillateur tord la lecture du son : du grondement au métal.",
+              "An oscillator bends the playback: from rumble to metal.",
+            ],
+          },
+          {
+            nom: ["FM Freq", "FM Freq"],
+            quoi: [
+              "La note de l'oscillateur qui tord. Grave : ça gronde. Aigu : ça sonne métal.",
+              "The note of the bending oscillator. Low: it growls. High: it sounds metallic.",
+            ],
+          },
+          {
+            nom: ["Ring", "Ring"],
+            quoi: [
+              "Multiplie le son par une note pure : cloches et robots.",
+              "Multiplies the sound by a pure note: bells and robots.",
+            ],
+          },
+          {
+            nom: ["Ring Freq", "Ring Freq"],
+            quoi: [
+              "La note qui multiplie. Très grave : un tremblement. Plus haut : une cloche.",
+              "The tone that multiplies. Very low: a tremble. Higher: a bell.",
+            ],
+          },
+          {
+            nom: ["Sub", "Sub"],
+            quoi: [
+              "Ajoute une onde grave sous le son, le temps de la note.",
+              "Adds a low wave under the sound, for as long as the note.",
+            ],
+          },
+          {
+            nom: ["Sub Freq", "Sub Freq"],
+            quoi: [
+              "La note de l'onde grave. 50 Hz est entre un sol et un sol dièse.",
+              "The note of the low wave. 50 Hz sits between G and G sharp.",
+            ],
+          },
+          {
+            nom: ["Noise", "Noise"],
+            quoi: [
+              "Ajoute un souffle qui suit le volume du son.",
+              "Adds a hiss that follows the level of the sound.",
+            ],
+          },
+          {
+            nom: ["Noise Freq", "Noise Freq"],
+            quoi: [
+              "La couleur du souffle : sourd à gauche, clair à droite.",
+              "The colour of the hiss: dull on the left, bright on the right.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le filtre", "Filter"],
+        reglages: [
+          {
+            nom: ["Filtre", "Filter"],
+            quoi: [
+              "Allume ou éteint le filtre.",
+              "Turns the filter on or off.",
+            ],
+          },
+          {
+            nom: ["Courbe", "Courbe"],
+            quoi: [
+              "Tire le point : de côté pour la fréquence, en hauteur pour la résonance.",
+              "Drag the point: sideways for the frequency, up for the resonance.",
+            ],
+          },
+          {
+            nom: ["Type de filtre", "Filter type"],
+            quoi: [
+              "Ce qu'il garde : les graves, les aigus, ou le milieu.",
+              "What it keeps: the lows, the highs, or the middle.",
+            ],
+          },
+          {
+            nom: ["Key", "Key"],
+            quoi: [
+              "Le filtre s'ouvre avec les notes aiguës.",
+              "The filter opens with high notes.",
+            ],
+          },
+          {
+            nom: ["Vélocité vers filtre", "Velocity to filter"],
+            quoi: [
+              "Une frappe forte ouvre le filtre. En négatif, elle le ferme.",
+              "A hard hit opens the filter. Negative, it closes it.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les enveloppes", "Envelopes"],
+        reglages: [
+          {
+            nom: ["Enveloppe du volume", "Volume envelope"],
+            quoi: [
+              "La forme du son dans le temps. Tire ses poignées.",
+              "The shape of the sound over time. Drag its handles.",
+            ],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Le temps pour monter au début de la note.",
+              "The time to rise at the start of the note.",
+            ],
+          },
+          {
+            nom: ["Decay", "Decay"],
+            quoi: [
+              "Le temps pour redescendre jusqu'à Sustain.",
+              "The time to come back down to Sustain.",
+            ],
+          },
+          {
+            nom: ["Sustain", "Sustain"],
+            quoi: [
+              "Le niveau gardé tant que la note tient.",
+              "The level kept while the note holds.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Le temps pour s'éteindre une fois la touche relâchée.",
+              "The time to die away once the key is released.",
+            ],
+          },
+          {
+            nom: ["Amp", "Amp"],
+            quoi: [
+              "L'enveloppe du volume : comment chaque note arrive, tient et s'éteint.",
+              "The volume envelope: how each note comes in, holds and dies away.",
+            ],
+          },
+          {
+            nom: ["Env 2", "Env 2"],
+            quoi: [
+              "L'enveloppe libre : elle bouge le filtre, la hauteur, et tout ce que la matrice lui donne.",
+              "The free envelope: it moves the filter, the pitch, and everything the matrix gives it.",
+            ],
+          },
+          {
+            nom: ["Enveloppe libre", "Free envelope"],
+            quoi: [
+              "La deuxième enveloppe : elle bouge le filtre, la hauteur, et tout ce que la matrice lui donne. Tire ses points.",
+              "The second envelope: it moves the filter, the pitch, and anything the matrix gives it. Drag its points.",
+            ],
+          },
+          {
+            nom: ["Env 2 Attack", "Env 2 Attack"],
+            quoi: [
+              "Le temps que met la deuxième enveloppe à monter.",
+              "How long the second envelope takes to rise.",
+            ],
+          },
+          {
+            nom: ["Env 2 Decay", "Env 2 Decay"],
+            quoi: [
+              "Le temps que met la deuxième enveloppe à redescendre jusqu'à Sustain.",
+              "How long the second envelope takes to come back down to Sustain.",
+            ],
+          },
+          {
+            nom: ["Env 2 Sustain", "Env 2 Sustain"],
+            quoi: [
+              "Le niveau que garde la deuxième enveloppe tant que la note tient.",
+              "The level the second envelope keeps while the note holds.",
+            ],
+          },
+          {
+            nom: ["Env 2 Release", "Env 2 Release"],
+            quoi: [
+              "Le temps que met la deuxième enveloppe à finir, touche relâchée.",
+              "How long the second envelope takes to finish, once the key is released.",
+            ],
+          },
+          {
+            nom: ["Enveloppe vers filtre", "Envelope to filter"],
+            quoi: [
+              "De combien l'enveloppe ouvre le filtre. En négatif, elle le ferme.",
+              "How far the envelope opens the filter. Negative, it closes it.",
+            ],
+          },
+          {
+            nom: ["Enveloppe vers hauteur", "Envelope to pitch"],
+            quoi: [
+              "De combien l'enveloppe monte ou baisse la note. Un petit coup vers le haut donne de l'attaque.",
+              "How far the envelope raises or lowers the note. A small jump up adds attack.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les LFO", "LFOs"],
+        reglages: [
+          {
+            nom: ["Courbe du LFO", "LFO curve"],
+            quoi: [
+              "Le mouvement qui se répète : il peut bouger le filtre, la hauteur, le volume et le pan.",
+              "The movement that repeats: it can move the filter, the pitch, the volume and the pan.",
+            ],
+          },
+          {
+            nom: ["LFO 1", "LFO 1"],
+            quoi: [
+              "Le premier mouvement qui se répète, avec ses quatre doses : filtre, hauteur, volume et pan.",
+              "The first repeating movement, with its four amounts: filter, pitch, volume and pan.",
+            ],
+          },
+          {
+            nom: ["LFO 2", "LFO 2"],
+            quoi: [
+              "Le deuxième mouvement. Choisis dans la page Matrice ce qu'il bouge.",
+              "The second movement. Choose what it moves in the Matrix page.",
+            ],
+          },
+          {
+            nom: ["Forme du LFO 1", "LFO 1 shape"],
+            quoi: [
+              "Le dessin du mouvement : rond, en pente, carré ou au hasard.",
+              "The drawing of the movement: round, sloped, square or random.",
+            ],
+          },
+          {
+            nom: ["Vitesse du LFO 1", "LFO 1 rate"],
+            quoi: [
+              "Combien de fois par seconde le mouvement se répète.",
+              "How many times per second the movement repeats.",
+            ],
+          },
+          {
+            nom: ["Sync du LFO 1", "LFO 1 sync"],
+            quoi: [
+              "Allumé : le LFO suit le tempo de la Session. Éteint : il se règle en Hz.",
+              "On: the LFO follows the Session tempo. Off: it's set in Hz.",
+            ],
+          },
+          {
+            nom: ["Division du LFO 1", "LFO 1 division"],
+            quoi: [
+              "La durée d'un tour, calée sur le tempo.",
+              "The length of a turn, locked to the tempo.",
+            ],
+          },
+          {
+            nom: ["Retrig du LFO 1", "LFO 1 retrig"],
+            quoi: [
+              "Allumé : le LFO repart à chaque note. Éteint : il tourne librement.",
+              "On: the LFO restarts on every note. Off: it runs freely.",
+            ],
+          },
+          {
+            nom: ["LFO vers filtre", "LFO to filter"],
+            quoi: [
+              "De combien le LFO ouvre et ferme le filtre.",
+              "How far the LFO opens and closes the filter.",
+            ],
+          },
+          {
+            nom: ["LFO vers hauteur", "LFO to pitch"],
+            quoi: [
+              "De combien le LFO bouge la note. Un peu : un vibrato.",
+              "How far the LFO moves the note. A little: a vibrato.",
+            ],
+          },
+          {
+            nom: ["LFO vers volume", "LFO to volume"],
+            quoi: [
+              "De combien le LFO creuse le volume. En carré et calé au tempo : un gate.",
+              "How far the LFO dips the volume. Square and locked to the tempo: a gate.",
+            ],
+          },
+          {
+            nom: ["LFO vers pan", "LFO to pan"],
+            quoi: [
+              "De combien le son se promène de gauche à droite.",
+              "How far the sound wanders from left to right.",
+            ],
+          },
+          {
+            nom: ["Courbe du LFO 2", "LFO 2 curve"],
+            quoi: [
+              "Un deuxième mouvement qui se répète. Choisis dans la matrice ce qu'il bouge.",
+              "A second repeating movement. Choose what it moves in the matrix.",
+            ],
+          },
+          {
+            nom: ["Forme du LFO 2", "LFO 2 shape"],
+            quoi: [
+              "Le dessin du mouvement : rond, en pente, carré ou au hasard.",
+              "The drawing of the movement: round, sloped, square or random.",
+            ],
+          },
+          {
+            nom: ["Vitesse du LFO 2", "LFO 2 rate"],
+            quoi: [
+              "Combien de fois par seconde le mouvement se répète.",
+              "How many times per second the movement repeats.",
+            ],
+          },
+          {
+            nom: ["Sync du LFO 2", "LFO 2 sync"],
+            quoi: [
+              "Allumé : le LFO suit le tempo de la Session. Éteint : il se règle en Hz.",
+              "On: the LFO follows the Session tempo. Off: it's set in Hz.",
+            ],
+          },
+          {
+            nom: ["Division du LFO 2", "LFO 2 division"],
+            quoi: [
+              "La durée d'un tour, calée sur le tempo.",
+              "The length of a turn, locked to the tempo.",
+            ],
+          },
+          {
+            nom: ["Retrig du LFO 2", "LFO 2 retrig"],
+            quoi: [
+              "Allumé : le LFO repart à chaque note. Éteint : il tourne librement.",
+              "On: the LFO restarts on every note. Off: it runs freely.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La matrice", "Matrix"],
+        reglages: [
+          {
+            nom: ["Source", "Source"],
+            quoi: [
+              "Ce qui fait bouger le réglage d'à côté, note par note.",
+              "What moves the setting beside it, note by note.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["la ligne ne fait rien.", "the line does nothing."],
+              },
+              {
+                nom: "Velocity",
+                quoi: ["la force de ta frappe.", "how hard you hit."],
+              },
+              {
+                nom: "Key",
+                quoi: [
+                  "la note jouée : grave ou aiguë.",
+                  "the note played: low or high.",
+                ],
+              },
+              {
+                nom: "Env 2",
+                quoi: ["la deuxième enveloppe.", "the second envelope."],
+              },
+              {
+                nom: "LFO 1",
+                quoi: ["le premier LFO.", "the first LFO."],
+              },
+              {
+                nom: "LFO 2",
+                quoi: ["le deuxième LFO.", "the second LFO."],
+              },
+              {
+                nom: "Random",
+                quoi: [
+                  "une valeur au hasard, une par note.",
+                  "a random value, one per note.",
+                ],
+              },
+              {
+                nom: "Wheel",
+                quoi: [
+                  "la molette de ton clavier.",
+                  "the wheel of your keyboard.",
+                ],
+              },
+              {
+                nom: "Pressure",
+                quoi: [
+                  "l'appui du doigt après la frappe.",
+                  "the finger's pressure after the hit.",
+                ],
+              },
+              {
+                nom: "Slide",
+                quoi: [
+                  "le glissé du doigt sur ton contrôleur.",
+                  "your finger sliding on the controller.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Cible", "Target"],
+            quoi: [
+              "Le réglage qui bouge. Chaque note bouge le sien.",
+              "The setting that moves. Each note moves its own.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["la ligne ne fait rien.", "the line does nothing."],
+              },
+              {
+                nom: "Pitch",
+                quoi: ["la hauteur de la note.", "how high the note is."],
+              },
+              {
+                nom: "Cutoff",
+                quoi: [
+                  "le filtre s'ouvre ou se ferme.",
+                  "the filter opens or closes.",
+                ],
+              },
+              {
+                nom: "Res",
+                quoi: [
+                  "le filtre siffle plus ou moins.",
+                  "the filter whistles more or less.",
+                ],
+              },
+              {
+                nom: "Volume",
+                quoi: ["le volume de la note.", "the level of the note."],
+              },
+              {
+                nom: "Pan",
+                quoi: [
+                  "sa place entre la gauche et la droite.",
+                  "its place between left and right.",
+                ],
+              },
+              {
+                nom: "Start",
+                quoi: [
+                  "l'endroit du son où la note part.",
+                  "where in the sound the note starts.",
+                ],
+              },
+              {
+                nom: "Time",
+                quoi: [
+                  "la vitesse de lecture, sans changer la note.",
+                  "playback speed, without changing the note.",
+                ],
+              },
+              {
+                nom: "Punch",
+                quoi: [
+                  "l'attaque ressort plus ou moins.",
+                  "the attack stands out more or less.",
+                ],
+              },
+              {
+                nom: "8-Bit",
+                quoi: ["plus ou moins de grain.", "more or less grit."],
+              },
+              {
+                nom: "FM",
+                quoi: ["du grondement au métal.", "from rumble to metal."],
+              },
+              {
+                nom: "Ring",
+                quoi: ["des cloches et des robots.", "bells and robots."],
+              },
+              {
+                nom: "Sub",
+                quoi: ["une onde grave dessous.", "a low wave underneath."],
+              },
+              {
+                nom: "Noise",
+                quoi: [
+                  "un souffle qui suit le coup.",
+                  "a hiss that follows the hit.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Dose", "Amount"],
+            quoi: [
+              "De combien ça bouge, et dans quel sens. Au milieu : rien. Double-clic pour y revenir.",
+              "How much it moves, and which way. In the middle: nothing. Double-click to go back there.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Effets : Drive, EQ, Comp", "Effects: Drive, EQ, Comp"],
+        reglages: [
+          {
+            nom: ["Drive", "Drive"],
+            quoi: [
+              "La saturation : onze circuits, de la bande au bit crusher. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "Saturation: eleven circuits, from tape to bit crusher. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Circuit", "Circuit"],
+            quoi: [
+              "Ce qui sature : chacun son grain.",
+              "What saturates: each has its own grit.",
+            ],
+            choix: [
+              {
+                nom: "Tape",
+                quoi: ["une bande : rond et doux.", "tape: round and soft."],
+              },
+              {
+                nom: "Triode",
+                quoi: [
+                  "une lampe : chaude, un peu de travers.",
+                  "a tube: warm, slightly skewed.",
+                ],
+              },
+              {
+                nom: "Console",
+                quoi: [
+                  "une vieille table : à peine, mais plus dense.",
+                  "an old desk: barely there, but denser.",
+                ],
+              },
+              {
+                nom: "Germanium",
+                quoi: [
+                  "un vieux transistor : rugueux et maigre.",
+                  "an old transistor: rough and thin.",
+                ],
+              },
+              {
+                nom: "Screamer",
+                quoi: [
+                  "une pédale verte : les médiums devant.",
+                  "a green pedal: mids up front.",
+                ],
+              },
+              {
+                nom: "Muff",
+                quoi: [
+                  "un mur épais qui tient.",
+                  "a thick wall that sustains.",
+                ],
+              },
+              {
+                nom: "Fuzz",
+                quoi: ["presque un carré, sauvage.", "almost a square, wild."],
+              },
+              {
+                nom: "Clip",
+                quoi: ["coupe net : dur et fort.", "cuts flat: hard and loud."],
+              },
+              {
+                nom: "Fold",
+                quoi: [
+                  "replie l'onde : métallique.",
+                  "folds the wave: metallic.",
+                ],
+              },
+              {
+                nom: "Rectify",
+                quoi: [
+                  "retourne le bas de l'onde : une octave de plus.",
+                  "flips the bottom of the wave: an octave up.",
+                ],
+              },
+              {
+                nom: "Crush",
+                quoi: [
+                  "des marches dans l'onde : numérique.",
+                  "steps in the wave: digital.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Force du Drive", "Drive amount"],
+            quoi: [
+              "Pousse le son dans le circuit. Le volume reste à peu près le même.",
+              "Pushes the sound into the circuit. The level stays about the same.",
+            ],
+          },
+          {
+            nom: ["Tone", "Tone"],
+            quoi: [
+              "Plus sombre à gauche, plus clair à droite, après la saturation.",
+              "Darker on the left, brighter on the right, after the saturation.",
+            ],
+          },
+          {
+            nom: ["Bias", "Bias"],
+            quoi: [
+              "Sature un côté de l'onde plus que l'autre : plus chaud, plus cassé.",
+              "Saturates one side of the wave more than the other: warmer, more broken.",
+            ],
+          },
+          {
+            nom: ["EQ", "EQ"],
+            quoi: [
+              "Un égaliseur : une coupure grave et trois bandes. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "An equaliser: a low cut and three bands. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Low Cut", "Low Cut"],
+            quoi: [
+              "Enlève tout ce qui est plus grave.",
+              "Removes everything lower.",
+            ],
+          },
+          {
+            nom: ["Low", "Low"],
+            quoi: [
+              "Monte ou baisse les graves, sous 120 Hz environ.",
+              "Raises or lowers the lows, below about 120 Hz.",
+            ],
+          },
+          {
+            nom: ["Mid", "Mid"],
+            quoi: [
+              "Monte ou creuse les médiums, autour de Freq.",
+              "Raises or dips the mids, around Freq.",
+            ],
+          },
+          {
+            nom: ["Freq", "Freq"],
+            quoi: [
+              "L'endroit que Mid monte ou creuse.",
+              "The spot that Mid raises or dips.",
+            ],
+          },
+          {
+            nom: ["High", "High"],
+            quoi: ["Monte ou baisse les aigus.", "Raises or lowers the highs."],
+          },
+          {
+            nom: ["Comp", "Comp"],
+            quoi: [
+              "Resserre le son et le fait frapper. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "Tightens the sound and makes it hit. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Amount", "Amount"],
+            quoi: [
+              "De combien le son est serré. Le volume est rattrapé tout seul.",
+              "How tight the sound gets. The level is made up by itself.",
+            ],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Long : l'attaque passe, le son claque. Court : tout est tenu.",
+              "Long: the attack gets through, the sound snaps. Short: everything is held.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Le temps pour relâcher. Cale-le à l'oreille sur le rythme.",
+              "The time to let go. Set it by ear to the rhythm.",
+            ],
+          },
+          {
+            nom: ["Punch", "Punch"],
+            quoi: [
+              "Fait ressortir les attaques à droite, les adoucit à gauche.",
+              "Brings out the attacks to the right, softens them to the left.",
+            ],
+          },
+          {
+            nom: ["Mix", "Mix"],
+            quoi: [
+              "Le mélange entre le son qui arrive et l'effet.",
+              "The blend between the incoming sound and the effect.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: [
+          "Effets : Stutter, Chorus, Phaser",
+          "Effects: Stutter, Chorus, Phaser",
+        ],
+        reglages: [
+          {
+            nom: ["Stutter", "Stutter"],
+            quoi: [
+              "Attrape un morceau et le répète sur la grille. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "Grabs a piece and repeats it on the grid. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Every", "Every"],
+            quoi: [
+              "Tous les combien le passage revient. Hold : sans arrêt.",
+              "How often the passage comes back. Hold: all the time.",
+            ],
+          },
+          {
+            nom: ["Grid", "Grid"],
+            quoi: [
+              "La durée du morceau répété.",
+              "The length of the repeated piece.",
+            ],
+          },
+          {
+            nom: ["Length", "Length"],
+            quoi: [
+              "La durée du passage, en seizièmes du cycle : à 4, le dernier quart.",
+              "The length of the passage, in sixteenths of the cycle: at 4, the last quarter.",
+            ],
+          },
+          {
+            nom: ["Pitch", "Pitch"],
+            quoi: [
+              "Chaque répétition monte ou descend un peu plus.",
+              "Each repeat goes a little higher or lower.",
+            ],
+          },
+          {
+            nom: ["Chance", "Chance"],
+            quoi: [
+              "La chance que le passage arrive. Plus bas : une surprise de temps en temps.",
+              "The odds that the passage happens. Lower: a surprise now and then.",
+            ],
+          },
+          {
+            nom: ["Chorus", "Chorus"],
+            quoi: [
+              "Des copies qui bougent : plus large, plus épais. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "Moving copies: wider and thicker. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Type de Chorus", "Chorus type"],
+            quoi: [
+              "La machine : combien de copies, et comment elles bougent.",
+              "The machine: how many copies, and how they move.",
+            ],
+            choix: [
+              {
+                nom: "Classic",
+                quoi: [
+                  "une copie de chaque côté, le chorus des synthés.",
+                  "one copy on each side, the synth chorus.",
+                ],
+              },
+              {
+                nom: "Ensemble",
+                quoi: [
+                  "trois copies par côté et un petit tremblement, l'orgue à cordes.",
+                  "three copies per side and a small tremble, the string machine.",
+                ],
+              },
+              {
+                nom: "Mirror",
+                quoi: [
+                  "les deux côtés se croisent à l'envers : large, presque sans mouvement.",
+                  "both sides cross over, inverted: wide, almost without movement.",
+                ],
+              },
+              {
+                nom: "Cloud",
+                quoi: [
+                  "six copies par côté qui errent chacune à sa vitesse.",
+                  "six copies per side, each wandering at its own speed.",
+                ],
+              },
+              {
+                nom: "Vibrato",
+                quoi: [
+                  "la copie seule : la note monte et descend.",
+                  "the copy alone: the note goes up and down.",
+                ],
+              },
+              {
+                nom: "Rotary",
+                quoi: [
+                  "un haut-parleur qui tourne, celui des orgues. Il met du temps à accélérer.",
+                  "a spinning speaker, the one for organs. It takes time to speed up.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Vitesse du Chorus", "Chorus rate"],
+            quoi: [
+              "La vitesse du va-et-vient des copies.",
+              "How fast the copies move back and forth.",
+            ],
+          },
+          {
+            nom: ["Force du Chorus", "Chorus amount"],
+            quoi: [
+              "De combien les copies bougent.",
+              "How much the copies move.",
+            ],
+          },
+          {
+            nom: ["Width", "Width"],
+            quoi: [
+              "La place des copies entre les deux enceintes.",
+              "The place of the copies between the speakers.",
+            ],
+          },
+          {
+            nom: ["Phaser", "Phaser"],
+            quoi: [
+              "Des creux qui voyagent dans le son. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "Notches travelling through the sound. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Type de Phaser", "Phaser type"],
+            quoi: [
+              "Phaser : quelques creux. Flanger : partout. Rise et Fall ne reviennent jamais.",
+              "Phaser: a few notches. Flanger: everywhere. Rise and Fall never come back.",
+            ],
+            choix: [
+              {
+                nom: "Phaser",
+                quoi: [
+                  "quelques creux qui vont et viennent, ronds.",
+                  "a few round notches that come and go.",
+                ],
+              },
+              {
+                nom: "Flanger",
+                quoi: [
+                  "une copie en retard : des creux réguliers, le son du jet.",
+                  "a delayed copy: evenly spaced notches, the jet sound.",
+                ],
+              },
+              {
+                nom: "Rise",
+                quoi: [
+                  "les creux montent sans jamais redescendre.",
+                  "the notches rise and never come back down.",
+                ],
+              },
+              {
+                nom: "Fall",
+                quoi: [
+                  "ils descendent sans jamais remonter.",
+                  "they fall and never climb back.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Vitesse du Phaser", "Phaser rate"],
+            quoi: [
+              "La vitesse du voyage des creux.",
+              "How fast the notches travel.",
+            ],
+          },
+          {
+            nom: ["Force du Phaser", "Phaser amount"],
+            quoi: [
+              "Jusqu'où les creux voyagent.",
+              "How far the notches travel.",
+            ],
+          },
+          {
+            nom: ["Feedback", "Feedback"],
+            quoi: [
+              "Renvoie l'effet dans lui-même : il se met à siffler.",
+              "Feeds the effect back into itself: it starts to whistle.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Effets : Echo, Reverb", "Effects: Echo, Reverb"],
+        reglages: [
+          {
+            nom: ["Echo", "Echo"],
+            quoi: [
+              "Des répétitions calées sur le tempo. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "Repeats locked to the tempo. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Time", "Time"],
+            quoi: [
+              "L'écart entre deux échos, calé sur le tempo.",
+              "The gap between two echoes, locked to the tempo.",
+            ],
+          },
+          {
+            nom: ["Feedback", "Feedback"],
+            quoi: [
+              "Combien d'échos. Près de 100 %, ils ne s'arrêtent presque plus.",
+              "How many echoes. Near 100 %, they hardly stop.",
+            ],
+          },
+          {
+            nom: ["Couleur de l’écho", "Echo tone"],
+            quoi: [
+              "La couleur des échos : sourds à gauche, maigres à droite.",
+              "The colour of the echoes: dull on the left, thin on the right.",
+            ],
+          },
+          {
+            nom: ["Ping-Pong", "Ping-Pong"],
+            quoi: [
+              "À droite, les échos sautent d'un côté à l'autre. À gauche, ils restent au milieu.",
+              "To the right, the echoes jump from side to side. To the left, they stay in the middle.",
+            ],
+          },
+          {
+            nom: ["Reverb", "Reverb"],
+            quoi: [
+              "Le lieu autour du son, de la petite pièce au ciel. Clique son point pour l'allumer. Tire la vignette pour changer l'ordre.",
+              "The space around the sound, from a small room to the sky. Click its dot to turn it on. Drag the tile to change the order.",
+            ],
+          },
+          {
+            nom: ["Size", "Size"],
+            quoi: [
+              "La taille du lieu, de la petite pièce au hangar.",
+              "The size of the space, from a small room to a hangar.",
+            ],
+          },
+          {
+            nom: ["Decay", "Decay"],
+            quoi: [
+              "Le temps que met la réverbe à s'éteindre.",
+              "How long the reverb takes to die away.",
+            ],
+          },
+          {
+            nom: ["Couleur de la réverbe", "Reverb tone"],
+            quoi: [
+              "La clarté de la réverbe : sombre à gauche, brillante à droite.",
+              "How bright the reverb is: dark on the left, shiny on the right.",
+            ],
+          },
+          {
+            nom: ["Shimmer", "Shimmer"],
+            quoi: [
+              "Ajoute à la réverbe des notes une octave plus haut, qui s'envolent.",
+              "Adds notes one octave higher to the reverb, taking off.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Un break retourné", "A chopped break"],
+        [
+          "Mode Slice, coupe aux attaques, bouton Clip, puis change l’ordre des notes.",
+          "Slice mode, cut on attacks, Clip button, then reorder the notes.",
+        ],
+      ],
+      [
+        ["Une nappe d’un seul son", "A pad from one sound"],
+        [
+          "Loop allumée, Loop fade, Attack lente, Reverb.",
+          "Loop on, Loop fade, slow Attack, Reverb.",
+        ],
+      ],
+    ],
+  },
+  "one-shot": {
+    debut: [
+      [
+        "Pose One Shot et lâche un seul son dessus.",
+        "Put One Shot down and drop a single sound on it.",
+      ],
+      [
+        "Tire l'onde de côté pour régler Decay, ses bords pour Start et Length.",
+        "Drag the wave sideways for Decay, its edges for Start and Length.",
+      ],
+      [
+        "Choisis un effet et monte Amount : l'onde montre ce qu'on entend.",
+        "Pick an effect and raise Amount: the wave shows what you hear.",
+      ],
+      [
+        "Clique dans l'écran de l'effet pour écouter le coup.",
+        "Click in the effect screen to hear the hit.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Le son", "The sound"],
+        reglages: [
+          {
+            nom: ["Le son", "The sound"],
+            quoi: [
+              "Le fichier, son dossier, et des traitements tout prêts. Dépose un son sur la face pour le remplacer.",
+              "The file, its folder, and ready-made treatments. Drop a sound on the face to replace it.",
+            ],
+          },
+          {
+            nom: ["Start", "Start"],
+            quoi: [
+              "Où la lecture commence dans le fichier. Saute un silence ou une attaque trop lente.",
+              "Where playback starts in the file. Skip a silence or an attack that's too slow.",
+            ],
+          },
+          {
+            nom: ["Length", "Length"],
+            quoi: [
+              "Quelle part du fichier est jouée.",
+              "How much of the file is played.",
+            ],
+          },
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "Le niveau du fichier, avant tout le reste.",
+              "The level of the file, before everything else.",
+            ],
+          },
+          {
+            nom: ["Hold", "Hold"],
+            quoi: [
+              "Le temps gardé à plein volume avant la descente.",
+              "The time held at full volume before the fall.",
+            ],
+          },
+          {
+            nom: ["Transp", "Transp"],
+            quoi: [
+              "Transpose le son, en demi-tons. Plus haut, il est aussi plus court.",
+              "Transposes the sound, in semitones. Higher, it's also shorter.",
+            ],
+          },
+          {
+            nom: ["Mode", "Mode"],
+            quoi: [
+              "Trigger : la frappe va au bout. Gate : elle dure tant que la touche est tenue, puis descend.",
+              "Trigger: the hit plays to the end. Gate: it lasts while the key is held, then falls.",
+            ],
+          },
+          {
+            nom: ["Vélocité", "Velocity"],
+            quoi: [
+              "Combien la force de la frappe change le volume.",
+              "How much the strength of the hit changes the volume.",
+            ],
+          },
+          {
+            nom: ["Key", "Key"],
+            quoi: [
+              "Allumé : la note jouée change la hauteur, C3 donne la hauteur du fichier. Éteint : toutes les notes font la même frappe.",
+              "On: the note played changes the pitch, C3 gives the file's pitch. Off: every note plays the same hit.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le filtre et la modulation", "Filter and modulation"],
+        reglages: [
+          {
+            nom: ["Type de filtre", "Filter type"],
+            quoi: [
+              "Ce qu'il garde : les graves, les aigus, ou le milieu.",
+              "What it keeps: the lows, the highs, or the middle.",
+            ],
+          },
+          {
+            nom: ["Filtre", "Filter"],
+            quoi: [
+              "Allume ou éteint le filtre.",
+              "Turns the filter on or off.",
+            ],
+          },
+          {
+            nom: ["Source", "Source"],
+            quoi: [
+              "Ce qui bouge le réglage choisi : la vélocité, le slide ou le hasard.",
+              "What moves the chosen setting: velocity, slide or chance.",
+            ],
+            choix: [
+              {
+                nom: "Velocity",
+                quoi: ["la force de ta frappe.", "how hard you hit."],
+              },
+              {
+                nom: "Slide",
+                quoi: [
+                  "le glissé du doigt sur ton contrôleur.",
+                  "your finger sliding on the controller.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Cible", "Target"],
+            quoi: [
+              "Le réglage que la source fait bouger.",
+              "The setting the source moves.",
+            ],
+            choix: [
+              {
+                nom: "Filter",
+                quoi: [
+                  "le filtre s'ouvre ou se ferme.",
+                  "the filter opens or closes.",
+                ],
+              },
+              {
+                nom: "Res",
+                quoi: [
+                  "le filtre siffle plus ou moins.",
+                  "the filter whistles more or less.",
+                ],
+              },
+              {
+                nom: "Attack",
+                quoi: [
+                  "le son arrive plus ou moins vite.",
+                  "the sound comes in faster or slower.",
+                ],
+              },
+              {
+                nom: "Hold",
+                quoi: [
+                  "le corps du son, plus ou moins long.",
+                  "the body of the sound, longer or shorter.",
+                ],
+              },
+              {
+                nom: "Decay",
+                quoi: [
+                  "le coup est court, ou long.",
+                  "the hit is short, or long.",
+                ],
+              },
+              {
+                nom: "Pitch",
+                quoi: [
+                  "la hauteur, jamais tout à fait la même.",
+                  "the pitch, never quite the same.",
+                ],
+              },
+              {
+                nom: "FX ?",
+                quoi: [
+                  "le réglage de l'effet choisi.",
+                  "the setting of the chosen effect.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Force", "Strength"],
+            quoi: [
+              "De combien il bouge, et dans quel sens.",
+              "How far it moves, and which way.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les neuf effets", "The nine effects"],
+        reglages: [
+          {
+            nom: ["Effet", "Effect"],
+            quoi: [
+              "Allume ou éteint l'effet choisi dessous.",
+              "Turns the effect chosen below on or off.",
+            ],
+          },
+          {
+            nom: ["Type d'effet", "Effect type"],
+            quoi: [
+              "Neuf façons de transformer le son pendant qu'il est lu.",
+              "Nine ways to transform the sound while it plays.",
+            ],
+            choix: [
+              {
+                nom: "Stretch",
+                quoi: [
+                  "étire le son sans changer sa note.",
+                  "stretches the sound without changing its pitch.",
+                ],
+              },
+              {
+                nom: "Loop",
+                quoi: [
+                  "répète un tout petit morceau, un bégaiement.",
+                  "repeats a tiny piece, a stutter.",
+                ],
+              },
+              {
+                nom: "Pitch Env",
+                quoi: [
+                  "la hauteur plonge au début, un coup de poing.",
+                  "the pitch dives at the start, a punch.",
+                ],
+              },
+              {
+                nom: "Punch",
+                quoi: [
+                  "l'attaque ressort, la suite se creuse.",
+                  "the attack stands out, what follows dips.",
+                ],
+              },
+              {
+                nom: "8-Bit",
+                quoi: ["un vieux sampler, rugueux.", "an old sampler, rough."],
+              },
+              {
+                nom: "FM",
+                quoi: ["du grondement au métal.", "from rumble to metal."],
+              },
+              {
+                nom: "Ring Mod",
+                quoi: ["des cloches et des robots.", "bells and robots."],
+              },
+              {
+                nom: "Sub Osc",
+                quoi: ["une onde grave dessous.", "a low wave underneath."],
+              },
+              {
+                nom: "Noise",
+                quoi: [
+                  "un souffle qui suit le coup.",
+                  "a hiss that follows the hit.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Stretch", "Stretch"],
+            quoi: [
+              "Étire le son sans changer sa hauteur.",
+              "Stretches the sound without changing its pitch.",
+            ],
+          },
+          {
+            nom: ["Grain", "Grain"],
+            quoi: [
+              "La taille des petits morceaux répétés. Courts : robotique. Longs : on les entend.",
+              "The size of the small repeated pieces. Short: robotic. Long: you hear them.",
+            ],
+          },
+          {
+            nom: ["Loop", "Loop"],
+            quoi: [
+              "Combien on entend la petite boucle. À zéro, ton son est intact ; à fond, il ne reste qu'elle.",
+              "How much of the small loop you hear. At zero your sound is untouched; at full only the loop is left.",
+            ],
+          },
+          {
+            nom: ["Loop Length", "Loop Length"],
+            quoi: [
+              "La longueur de la petite boucle. Longue : un bégaiement. Très courte : une note.",
+              "The length of the small loop. Long: a stutter. Very short: a note.",
+            ],
+          },
+          {
+            nom: ["Offset", "Offset"],
+            quoi: [
+              "Où la petite boucle se place dans le son.",
+              "Where the small loop sits in the sound.",
+            ],
+          },
+          {
+            nom: ["Pitch Env", "Pitch Env"],
+            quoi: [
+              "De combien la hauteur part plus haut, ou plus bas, avant de retomber.",
+              "How much higher, or lower, the pitch starts before settling.",
+            ],
+          },
+          {
+            nom: ["Pitch Time", "Pitch Time"],
+            quoi: [
+              "Le temps pour revenir à la bonne hauteur.",
+              "The time to come back to the right pitch.",
+            ],
+          },
+          {
+            nom: ["Punch", "Punch"],
+            quoi: [
+              "Fait ressortir l'attaque et creuse ce qui suit.",
+              "Brings out the attack and dips what follows.",
+            ],
+          },
+          {
+            nom: ["Punch Time", "Punch Time"],
+            quoi: [
+              "La durée du creux qui suit l'attaque.",
+              "How long the dip after the attack lasts.",
+            ],
+          },
+          {
+            nom: ["8-Bit", "8-Bit"],
+            quoi: [
+              "De ton son intact, à zéro, au vieux sampler, à fond.",
+              "From your untouched sound, at zero, to the old sampler, at full.",
+            ],
+          },
+          {
+            nom: ["8-Bit Rate", "8-Bit Rate"],
+            quoi: [
+              "La cadence du vieux sampler : plus bas, plus de grain.",
+              "The rate of the old sampler: lower, more grain.",
+            ],
+          },
+          {
+            nom: ["8-Bit Decay", "8-Bit Decay"],
+            quoi: [
+              "Les aigus s'éteignent au fil du son. Court : vite sourd. Long : il reste clair.",
+              "The highs fade along the sound. Short: quickly dull. Long: it stays bright.",
+            ],
+          },
+          {
+            nom: ["FM", "FM"],
+            quoi: [
+              "Un oscillateur tord la lecture du son : du grondement au métal.",
+              "An oscillator bends the playback: from rumble to metal.",
+            ],
+          },
+          {
+            nom: ["Ring Mod", "Ring Mod"],
+            quoi: [
+              "Multiplie le son par une note pure : cloches et robots.",
+              "Multiplies the sound by a pure note: bells and robots.",
+            ],
+          },
+          {
+            nom: ["Sub", "Sub"],
+            quoi: [
+              "Ajoute une onde grave sous le son, idéale pour un kick trop mince. Elle dure le temps de Hold et Decay.",
+              "Adds a low wave under the sound, ideal for a kick that's too thin. It lasts as long as Hold and Decay.",
+            ],
+          },
+          {
+            nom: ["Noise", "Noise"],
+            quoi: [
+              "Ajoute un souffle par-dessus le son. Il dure le temps de Hold et Decay.",
+              "Adds a breath on top of the sound. It lasts as long as Hold and Decay.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Kick qui tape", "A punchy kick"],
+        [
+          "Effet Punch, Decay court, Sub au besoin.",
+          "Punch effect, short Decay, Sub if needed.",
+        ],
+      ],
+      [
+        ["Stab lo-fi", "Lo-fi stab"],
+        [
+          "Effet 8-Bit, baisse la fréquence, filtre passe-bas.",
+          "8-Bit effect, lower the rate, low-pass filter.",
+        ],
+      ],
+    ],
+  },
+  cargo: {
+    debut: [
+      [
+        "Pose Cargo sur une piste MIDI et choisis un kit.",
+        "Put Cargo on a MIDI track and pick a kit.",
+      ],
+      [
+        "64 pads, une note chacun à partir de C1.",
+        "64 pads, one note each from C1 up.",
+      ],
+      [
+        "Lâche un son ou un instrument sur un pad : il a sa sous-piste et ses effets.",
+        "Drop a sound or an instrument on a pad: it gets its own lane and effects.",
+      ],
+      [
+        "Agrandis Cargo pour voir la console des seize pads.",
+        "Enlarge Cargo to see the mixer of the sixteen pads.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Les pads", "The pads"],
+        reglages: [
+          {
+            nom: ["Un pad", "A pad"],
+            quoi: [
+              "Un clic le joue et montre ses plugins à droite. Tire-le sur un autre pour échanger leurs places, avec Alt pour le copier. Dépose un son ou un plugin dessus. Clic droit : choke, note et le reste.",
+              "Click to play it and show its plugins on the right. Drag it onto another to swap them, with Alt to copy. Drop a sound or a plugin on it. Right-click for choke, note and the rest.",
+            ],
+            usage: [
+              "Sa note est celle du clip : C1 pour le premier, un demi-ton par pad.",
+              "Its note is the clip's: C1 for the first, one semitone per pad.",
+            ],
+          },
+          {
+            nom: ["Pad vide", "Empty pad"],
+            quoi: [
+              "Dépose un son du navigateur ou du Finder, ou un plugin. Plusieurs sons d'un coup : un par pad, à la suite.",
+              "Drop a sound from the browser or the Finder, or a plugin. Several sounds at once: one per pad, in order.",
+            ],
+          },
+          {
+            nom: ["Les 64 pads", "The 64 pads"],
+            quoi: [
+              "Cinq pages de seize pads, chacune part d'un C. Les points clairs ont un son, ils s'allument quand ils jouent. Clique pour voir une page.",
+              "Five pages of sixteen pads, each starting on a C. Bright dots have a sound and light up when they play. Click to see a page.",
+            ],
+            usage: [
+              "La première suffit pour une batterie. Ses quatre pads du haut reviennent en bas de la suivante.",
+              "The first is enough for a drum kit. Its top four pads come back at the bottom of the next one.",
+            ],
+          },
+          {
+            nom: ["Le nom du pad", "The pad's name"],
+            quoi: [
+              "Double-clique pour l'écrire. Tu le retrouves dans la vue Clip, à la place des touches du clavier.",
+              "Double-click to type it. It also shows in the Clip view, in place of the piano keys.",
+            ],
+          },
+          {
+            nom: ["Note", "Note"],
+            quoi: [
+              "La note que reçoivent les plugins de ce pad. C3 : le son à sa hauteur d'origine.",
+              "The note this pad's plugins receive. C3: the sound at its original pitch.",
+            ],
+            usage: [
+              "Une basse ou un stab sur un pad : choisis ici la note qu'il joue.",
+              "A bass or a stab on a pad: choose here which note it plays.",
+            ],
+          },
+          {
+            nom: ["Choke", "Choke"],
+            quoi: [
+              "Deux pads du même groupe se coupent l'un l'autre, comme un hat qu'on ferme.",
+              "Two pads in the same group cut each other off, like closing a hi-hat.",
+            ],
+            usage: [
+              "Mets le hat ouvert et le hat fermé dans le même groupe.",
+              "Put the open hat and the closed hat in the same group.",
+            ],
+            choix: [
+              {
+                nom: "Aucun",
+                quoi: ["rien ne coupe ce pad.", "nothing cuts this pad."],
+              },
+              {
+                nom: "1",
+                quoi: [
+                  "groupe 1 : dans nos kits, les hats.",
+                  "group 1: the hats, in our kits.",
+                ],
+              },
+              {
+                nom: "2",
+                quoi: ["groupe 2.", "group 2."],
+              },
+              {
+                nom: "3",
+                quoi: ["groupe 3.", "group 3."],
+              },
+              {
+                nom: "4",
+                quoi: ["groupe 4.", "group 4."],
+              },
+              {
+                nom: "5",
+                quoi: ["groupe 5.", "group 5."],
+              },
+              {
+                nom: "6",
+                quoi: ["groupe 6.", "group 6."],
+              },
+              {
+                nom: "7",
+                quoi: ["groupe 7.", "group 7."],
+              },
+              {
+                nom: "8",
+                quoi: ["groupe 8.", "group 8."],
+              },
+            ],
+          },
+          {
+            nom: ["Couper ce pad", "Mute this pad"],
+            quoi: [
+              "Il se tait, les autres continuent.",
+              "It goes quiet, the others keep playing.",
+            ],
+          },
+          {
+            nom: ["Solo de ce pad", "Solo this pad"],
+            quoi: [
+              "On n'entend plus que lui, et les autres pads en solo.",
+              "You only hear this one, and any other soloed pads.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La console", "The mixer"],
+        reglages: [
+          {
+            nom: ["Volume", "Volume"],
+            quoi: [
+              "Le volume de ce pad, après ses effets.",
+              "This pad's volume, after its effects.",
+            ],
+            usage: [
+              "Baisse les hats et le shaker avant de monter le kick.",
+              "Turn the hats and shaker down before turning the kick up.",
+            ],
+          },
+          {
+            nom: ["Pan", "Pan"],
+            quoi: [
+              "Place ce pad entre la gauche et la droite.",
+              "Places this pad between left and right.",
+            ],
+            usage: [
+              "Le kick et le snare au centre, les toms et les percussions de chaque côté.",
+              "Kick and snare in the middle, toms and percussion on each side.",
+            ],
+          },
+          {
+            nom: ["Mute", "Mute"],
+            quoi: [
+              "Coupe ce pad. Les autres continuent.",
+              "Mutes this pad. The others keep playing.",
+            ],
+          },
+          {
+            nom: ["Solo", "Solo"],
+            quoi: [
+              "On n'entend plus que ce pad, et les autres pads en solo.",
+              "You only hear this pad, and any other soloed pads.",
+            ],
+          },
+          {
+            nom: ["La console", "The mixer"],
+            quoi: [
+              "Seize tranches, une par pad de la page : volume, pan, Mute, Solo, choke et note.",
+              "Sixteen strips, one per pad on the page: volume, pan, Mute, Solo, choke and note.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Kits et macros", "Kits and macros"],
+        reglages: [
+          {
+            nom: ["Kits", "Kits"],
+            quoi: [
+              "Les kits tout prêts, et les tiens.",
+              "The ready-made kits, and yours.",
+            ],
+          },
+          {
+            nom: ["Changer de kit", "Change kit"],
+            quoi: [
+              "Ouvre la liste des kits dans le navigateur. Celui que tu choisis remplace tous les pads.",
+              "Opens the list of kits in the browser. The one you choose replaces all the pads.",
+            ],
+          },
+          {
+            nom: ["Enregistrer le kit", "Save the kit"],
+            quoi: [
+              "Garde le kit entier dans ta Sonaa Library : chaque pad, ses plugins, son volume, et les macros.",
+              "Keeps the whole kit in your Sonaa Library: each pad, its plugins, its volume, and the macros.",
+            ],
+          },
+          {
+            nom: ["Macros de Cargo", "Cargo's macros"],
+            quoi: [
+              "Montre ou cache ses macros : chacune peut piloter des réglages de plusieurs pads à la fois. Nos kits arrivent avec les leurs.",
+              "Shows or hides its macros: each can drive settings on several pads at once. Our kits come with their own.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Charleys qui se coupent", "Hats that choke"],
+        [
+          "Mets le charley ouvert et le fermé dans le même Choke.",
+          "Put the open and closed hats in the same Choke.",
+        ],
+      ],
+      [
+        ["Sidechain sur le kick", "Sidechain on the kick"],
+        [
+          "Sur la basse, Duck écoute Cargo, son : le kick.",
+          "On the bass, Duck listens to Cargo, sound: the kick.",
+        ],
+      ],
+    ],
+  },
+  "drum-box": {
+    debut: [
+      [
+        "Pose Drum Box et choisis un preset : le pattern joue avec Play.",
+        "Put Drum Box down and pick a preset: the pattern plays with Play.",
+      ],
+      [
+        "Les seize pistes sont les colonnes. Clique les pas en bas.",
+        "The sixteen tracks are the columns. Click the steps below.",
+      ],
+      [
+        "Les onglets en haut changent la page : Source, Synth, Shape, Filter...",
+        "The tabs at the top change the page: Source, Synth, Shape, Filter...",
+      ],
+      [
+        "Bouton Clip : le pattern devient un clip MIDI.",
+        "Clip button: the pattern becomes a MIDI clip.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Général", "General"],
+        reglages: [
+          {
+            nom: ["Volume", "Volume"],
+            quoi: [
+              "Le volume de la boîte à rythmes.",
+              "The drum machine's volume.",
+            ],
+          },
+          {
+            nom: ["Filter", "Filter"],
+            quoi: [
+              "Un filtre DJ sur tout : à gauche les aigus partent, à droite les graves.",
+              "A DJ filter over everything: on the left the highs go, on the right the lows.",
+            ],
+          },
+          {
+            nom: ["Sidechain", "Sidechain"],
+            quoi: [
+              "Combien le kick creuse le reste.",
+              "How much the kick dips the rest.",
+            ],
+          },
+          {
+            nom: ["Seq", "Seq"],
+            quoi: [
+              "Le séquenceur joue avec la lecture de Sonaa Studio. Éteint : seules les notes de tes clips jouent.",
+              "The sequencer plays along with Sonaa Studio. Off: only the notes of your clips play.",
+            ],
+          },
+          {
+            nom: ["Swing", "Swing"],
+            quoi: [
+              "Retarde un pas sur deux. Le swing de Sonaa Studio agit déjà : le plus fort des deux gagne.",
+              "Delays every other step. Sonaa Studio's swing already applies: the stronger of the two wins.",
+            ],
+          },
+          {
+            nom: ["Crossfader", "Crossfader"],
+            quoi: [
+              "Passe de la scène A à la scène B.",
+              "Goes from scene A to scene B.",
+            ],
+            usage: [
+              "Une scène sombre, une scène ouverte : la montée se joue d'un seul doigt.",
+              "One dark scene, one open scene: play the build-up with one finger.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La source", "Source"],
+        reglages: [
+          {
+            nom: ["Level", "Level"],
+            quoi: ["Le volume de la piste.", "The volume of the track."],
+          },
+          {
+            nom: ["Pan", "Pan"],
+            quoi: [
+              "La place de la piste entre gauche et droite.",
+              "Where the track sits between left and right.",
+            ],
+          },
+          {
+            nom: ["Tune", "Tune"],
+            quoi: [
+              "La hauteur du son, en demi-tons.",
+              "The pitch of the sound, in semitones.",
+            ],
+          },
+          {
+            nom: ["Fine", "Fine"],
+            quoi: [
+              "La hauteur, au centième près.",
+              "The pitch, to the nearest cent.",
+            ],
+          },
+          {
+            nom: ["Start", "Start"],
+            quoi: ["Le son démarre plus loin.", "The sound starts further in."],
+          },
+          {
+            nom: ["Length", "Length"],
+            quoi: [
+              "La part du son qui est jouée.",
+              "How much of the sound is played.",
+            ],
+          },
+          {
+            nom: ["Reverse", "Reverse"],
+            quoi: ["Le son se joue à l'envers.", "The sound plays backwards."],
+          },
+          {
+            nom: ["Decay", "Decay"],
+            quoi: [
+              "Le temps que met le son à s'éteindre. Full : jusqu'au bout.",
+              "How long the sound takes to die away. Full: to the very end.",
+            ],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Le son monte doucement au lieu de claquer.",
+              "The sound rises gently instead of snapping.",
+            ],
+          },
+          {
+            nom: ["Hold", "Hold"],
+            quoi: [
+              "Le temps à plein volume avant de descendre.",
+              "Time at full volume before it falls.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La synthèse", "Synth"],
+        reglages: [
+          {
+            nom: ["Blend", "Blend"],
+            quoi: [
+              "Le sample d'un côté, le synthé de l'autre. Au milieu, les deux à pleine force.",
+              "The sample on one side, the synth on the other. In the middle, both at full strength.",
+            ],
+          },
+          {
+            nom: ["Split", "Split"],
+            quoi: [
+              "Le synthé garde le grave, le sample prend l'aigu : les deux ne se marchent plus dessus.",
+              "The synth keeps the lows, the sample takes the highs: they stop fighting.",
+            ],
+            usage: [
+              "Un sub du synthé sous un vrai kick.",
+              "A synth sub under a real kick.",
+            ],
+          },
+          {
+            nom: ["Pitch", "Pitch"],
+            quoi: [
+              "La hauteur du synthé seul, en demi-tons. Le sample ne bouge pas.",
+              "The pitch of the synth alone, in semitones. The sample stays put.",
+            ],
+          },
+          {
+            nom: ["Decay", "Decay"],
+            quoi: [
+              "Le temps que le synthé met à s'éteindre.",
+              "How long the synth takes to die out.",
+            ],
+          },
+          {
+            nom: ["Réglage A", "Setting A"],
+            quoi: [
+              "Chaque machine a ses quatre réglages à elle, avec leur nom.",
+              "Each machine has its own four settings, with their names.",
+            ],
+          },
+          {
+            nom: ["Réglage B", "Setting B"],
+            quoi: [
+              "Chaque machine a ses quatre réglages à elle, avec leur nom.",
+              "Each machine has its own four settings, with their names.",
+            ],
+          },
+          {
+            nom: ["Réglage C", "Setting C"],
+            quoi: [
+              "Chaque machine a ses quatre réglages à elle, avec leur nom.",
+              "Each machine has its own four settings, with their names.",
+            ],
+          },
+          {
+            nom: ["Réglage D", "Setting D"],
+            quoi: [
+              "Chaque machine a ses quatre réglages à elle, avec leur nom.",
+              "Each machine has its own four settings, with their names.",
+            ],
+          },
+          {
+            nom: ["Phase", "Phase"],
+            quoi: [
+              "Retourne l'onde du synthé. Essaie quand le grave disparaît : les deux sons se retrouvent.",
+              "Flips the synth's wave. Try it when the low end vanishes: the two sounds line up again.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La forme du coup", "Shape"],
+        reglages: [
+          {
+            nom: ["Punch", "Punch"],
+            quoi: [
+              "Plus d'attaque, ou un coup plus doux.",
+              "More attack, or a softer hit.",
+            ],
+          },
+          {
+            nom: ["Body", "Body"],
+            quoi: [
+              "Ce qui suit l'attaque : plus long et plein, ou sec.",
+              "What follows the attack: long and full, or dry.",
+            ],
+          },
+          {
+            nom: ["Grit", "Grit"],
+            quoi: [
+              "La saturation du coup, avant le filtre.",
+              "The hit's saturation, before the filter.",
+            ],
+          },
+          {
+            nom: ["Style", "Style"],
+            quoi: [
+              "De quelle façon Grit salit le son.",
+              "How Grit dirties the sound.",
+            ],
+            choix: [
+              {
+                nom: "Tape",
+                quoi: [
+                  "rond, comme une bande poussée trop fort.",
+                  "round, like tape pushed too hard.",
+                ],
+              },
+              {
+                nom: "Tube",
+                quoi: [
+                  "chaud, un côté plus que l'autre.",
+                  "warm, one side more than the other.",
+                ],
+              },
+              {
+                nom: "Clip",
+                quoi: ["coupé net, dur.", "cut flat, hard."],
+              },
+              {
+                nom: "Fold",
+                quoi: [
+                  "l'onde se replie : du métal.",
+                  "the wave folds back: metal.",
+                ],
+              },
+              {
+                nom: "Diode",
+                quoi: [
+                  "un petit circuit qui grince.",
+                  "a small circuit that squeaks.",
+                ],
+              },
+              {
+                nom: "Rectify",
+                quoi: [
+                  "une octave de plus, comme une fuzz.",
+                  "an extra octave, like a fuzz.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Bits", "Bits"],
+            quoi: [
+              "Moins de définition : le grain des vieux samplers.",
+              "Less definition: the grain of old samplers.",
+            ],
+          },
+          {
+            nom: ["Rate", "Rate"],
+            quoi: [
+              "Une fréquence plus basse : l'aigu se casse en métal.",
+              "A lower sample rate: the highs break into metal.",
+            ],
+          },
+          {
+            nom: ["Low", "Low"],
+            quoi: ["Le grave de ce coup seul.", "The lows of this hit alone."],
+          },
+          {
+            nom: ["High", "High"],
+            quoi: ["L'aigu de ce coup seul.", "The highs of this hit alone."],
+          },
+        ],
+      },
+      {
+        titre: ["Le filtre", "Filter"],
+        reglages: [
+          {
+            nom: ["Filtre", "Filter"],
+            quoi: [
+              "LP garde les graves, HP les aigus, BP seulement le milieu.",
+              "LP keeps the lows, HP the highs, BP only the middle.",
+            ],
+            choix: [
+              {
+                nom: "LP",
+                quoi: [
+                  "garde les graves, enlève les aigus.",
+                  "keeps the lows, removes the highs.",
+                ],
+              },
+              {
+                nom: "HP",
+                quoi: [
+                  "garde les aigus, enlève les graves.",
+                  "keeps the highs, removes the lows.",
+                ],
+              },
+              {
+                nom: "BP",
+                quoi: [
+                  "ne garde que ce qui est autour de la fréquence.",
+                  "keeps only what's around the frequency.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Freq", "Freq"],
+            quoi: [
+              "La fréquence du filtre de la piste.",
+              "The frequency of the track's filter.",
+            ],
+          },
+          {
+            nom: ["Reso", "Reso"],
+            quoi: [
+              "Fait siffler le filtre autour de sa fréquence.",
+              "Makes the filter whistle around its frequency.",
+            ],
+          },
+          {
+            nom: ["Env", "Env"],
+            quoi: [
+              "Chaque coup ouvre le filtre, ou le ferme à gauche.",
+              "Each hit opens the filter, or closes it to the left.",
+            ],
+          },
+          {
+            nom: ["Attack du filtre", "Filter attack"],
+            quoi: [
+              "Le temps que met le filtre à bouger.",
+              "How long the filter takes to move.",
+            ],
+          },
+          {
+            nom: ["Decay du filtre", "Filter decay"],
+            quoi: [
+              "Le temps que met le filtre à revenir.",
+              "How long the filter takes to come back.",
+            ],
+          },
+          {
+            nom: ["Slope", "Slope"],
+            quoi: ["La pente du filtre.", "The filter's slope."],
+            choix: [
+              {
+                nom: "12 dB",
+                quoi: [
+                  "douce, elle laisse passer un peu.",
+                  "gentle, it lets a little through.",
+                ],
+              },
+              {
+                nom: "24 dB",
+                quoi: ["raide, elle coupe net.", "steep, it cuts clean."],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Envois", "Sends"],
+        reglages: [
+          {
+            nom: ["Tone", "Tone"],
+            quoi: [
+              "À gauche plus sombre, à droite plus brillant.",
+              "Darker to the left, brighter to the right.",
+            ],
+          },
+          {
+            nom: ["Dist", "Dist"],
+            quoi: [
+              "Combien la piste envoie dans Drive.",
+              "How much the track sends to Drive.",
+            ],
+          },
+          {
+            nom: ["Chorus", "Chorus"],
+            quoi: [
+              "Combien la piste envoie dans Chorus.",
+              "How much the track sends to Chorus.",
+            ],
+          },
+          {
+            nom: ["Delay", "Delay"],
+            quoi: [
+              "Combien la piste envoie dans Delay.",
+              "How much the track sends to Delay.",
+            ],
+          },
+          {
+            nom: ["Reverb", "Reverb"],
+            quoi: [
+              "Combien la piste envoie dans Reverb.",
+              "How much the track sends to Reverb.",
+            ],
+          },
+          {
+            nom: ["Hell", "Hell"],
+            quoi: [
+              "Combien la piste envoie dans Hell.",
+              "How much the track sends to Hell.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les deux LFO", "The two LFOs"],
+        reglages: [
+          {
+            nom: ["LFO 1 vitesse", "LFO 1 rate"],
+            quoi: [
+              "La durée d'un tour, calée sur le tempo.",
+              "The length of a turn, locked to the tempo.",
+            ],
+          },
+          {
+            nom: ["LFO 1 forme", "LFO 1 shape"],
+            quoi: [
+              "Le dessin que suit le mouvement.",
+              "The shape the movement follows.",
+            ],
+            choix: [
+              {
+                nom: "Saw",
+                quoi: [
+                  "monte, puis retombe d'un coup.",
+                  "rises, then drops at once.",
+                ],
+              },
+              {
+                nom: "Ramp",
+                quoi: ["tombe, comme après un coup.", "falls, as after a hit."],
+              },
+              {
+                nom: "Exp",
+                quoi: [
+                  "monte de plus en plus vite, puis retombe d'un coup.",
+                  "climbs faster and faster, then drops at once.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["LFO 1 cible", "LFO 1 target"],
+            quoi: [
+              "Le réglage de la piste que le LFO fait bouger.",
+              "The track setting the LFO moves.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["il ne bouge rien.", "it moves nothing."],
+              },
+              {
+                nom: "Pitch",
+                quoi: [
+                  "la hauteur : un laser, ou un kick qui plonge.",
+                  "the pitch: a laser, or a kick that dives.",
+                ],
+              },
+              {
+                nom: "Freq",
+                quoi: [
+                  "le filtre s'ouvre et se ferme.",
+                  "the filter opens and closes.",
+                ],
+              },
+              {
+                nom: "Reso",
+                quoi: [
+                  "le filtre siffle plus ou moins.",
+                  "the filter whistles more or less.",
+                ],
+              },
+              {
+                nom: "Volume",
+                quoi: [
+                  "des coups fantômes, jamais au même niveau.",
+                  "ghost hits, never at the same level.",
+                ],
+              },
+              {
+                nom: "Pan",
+                quoi: [
+                  "le son se promène de gauche à droite.",
+                  "the sound wanders from left to right.",
+                ],
+              },
+              {
+                nom: "Dist",
+                quoi: [
+                  "la saturation va et vient.",
+                  "the saturation comes and goes.",
+                ],
+              },
+              {
+                nom: "Delay",
+                quoi: [
+                  "un coup sur deux part dans l'écho.",
+                  "every other hit goes into the echo.",
+                ],
+              },
+              {
+                nom: "Reverb",
+                quoi: [
+                  "la pièce s'ouvre par moments.",
+                  "the room opens up now and then.",
+                ],
+              },
+              {
+                nom: "Tone",
+                quoi: [
+                  "plus sombre, puis plus clair.",
+                  "darker, then brighter.",
+                ],
+              },
+              {
+                nom: "Decay",
+                quoi: [
+                  "le coup est court, puis long.",
+                  "the hit is short, then long.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["LFO 1 Depth", "LFO 1 Depth"],
+            quoi: [
+              "La force du LFO, dans un sens ou dans l'autre.",
+              "How strong the LFO is, one way or the other.",
+            ],
+          },
+          {
+            nom: ["LFO 1 Phase", "LFO 1 Phase"],
+            quoi: ["Où le tour commence.", "Where the cycle starts."],
+          },
+          {
+            nom: ["LFO 1 mode", "LFO 1 mode"],
+            quoi: [
+              "Free tourne sans arrêt, Trig repart à chaque coup, Hold se fige, One fait un tour, Half un demi.",
+              "Free never stops, Trig restarts on each hit, Hold freezes, One plays one cycle, Half plays half.",
+            ],
+            usage: [
+              "Clic droit : choisir les coups qui le relancent.",
+              "Right-click: choose the hits that restart it.",
+            ],
+            choix: [
+              {
+                nom: "Free",
+                quoi: ["il tourne sans arrêt.", "it runs non-stop."],
+              },
+              {
+                nom: "Trig",
+                quoi: ["il repart à chaque coup.", "it restarts on every hit."],
+              },
+              {
+                nom: "Hold",
+                quoi: [
+                  "chaque coup fige une valeur.",
+                  "each hit freezes a value.",
+                ],
+              },
+              {
+                nom: "One",
+                quoi: [
+                  "un seul tour, comme une enveloppe.",
+                  "a single cycle, like an envelope.",
+                ],
+              },
+              {
+                nom: "Half",
+                quoi: [
+                  "un demi-tour, puis il reste là.",
+                  "half a cycle, then it stays there.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["LFO 1 Fade", "LFO 1 Fade"],
+            quoi: [
+              "Le mouvement arrive peu à peu, ou s'éteint.",
+              "The movement comes in gradually, or dies away.",
+            ],
+          },
+          {
+            nom: ["LFO 2 vitesse", "LFO 2 rate"],
+            quoi: [
+              "La durée d'un tour, calée sur le tempo.",
+              "The length of a turn, locked to the tempo.",
+            ],
+          },
+          {
+            nom: ["LFO 2 forme", "LFO 2 shape"],
+            quoi: [
+              "Le dessin que suit le mouvement.",
+              "The shape the movement follows.",
+            ],
+            choix: [
+              {
+                nom: "Saw",
+                quoi: [
+                  "monte, puis retombe d'un coup.",
+                  "rises, then drops at once.",
+                ],
+              },
+              {
+                nom: "Ramp",
+                quoi: ["tombe, comme après un coup.", "falls, as after a hit."],
+              },
+              {
+                nom: "Exp",
+                quoi: [
+                  "monte de plus en plus vite, puis retombe d'un coup.",
+                  "climbs faster and faster, then drops at once.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["LFO 2 cible", "LFO 2 target"],
+            quoi: [
+              "Le réglage de la piste que le LFO fait bouger.",
+              "The track setting the LFO moves.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["il ne bouge rien.", "it moves nothing."],
+              },
+              {
+                nom: "Pitch",
+                quoi: [
+                  "la hauteur : un laser, ou un kick qui plonge.",
+                  "the pitch: a laser, or a kick that dives.",
+                ],
+              },
+              {
+                nom: "Freq",
+                quoi: [
+                  "le filtre s'ouvre et se ferme.",
+                  "the filter opens and closes.",
+                ],
+              },
+              {
+                nom: "Reso",
+                quoi: [
+                  "le filtre siffle plus ou moins.",
+                  "the filter whistles more or less.",
+                ],
+              },
+              {
+                nom: "Volume",
+                quoi: [
+                  "des coups fantômes, jamais au même niveau.",
+                  "ghost hits, never at the same level.",
+                ],
+              },
+              {
+                nom: "Pan",
+                quoi: [
+                  "le son se promène de gauche à droite.",
+                  "the sound wanders from left to right.",
+                ],
+              },
+              {
+                nom: "Dist",
+                quoi: [
+                  "la saturation va et vient.",
+                  "the saturation comes and goes.",
+                ],
+              },
+              {
+                nom: "Delay",
+                quoi: [
+                  "un coup sur deux part dans l'écho.",
+                  "every other hit goes into the echo.",
+                ],
+              },
+              {
+                nom: "Reverb",
+                quoi: [
+                  "la pièce s'ouvre par moments.",
+                  "the room opens up now and then.",
+                ],
+              },
+              {
+                nom: "Tone",
+                quoi: [
+                  "plus sombre, puis plus clair.",
+                  "darker, then brighter.",
+                ],
+              },
+              {
+                nom: "Decay",
+                quoi: [
+                  "le coup est court, puis long.",
+                  "the hit is short, then long.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["LFO 2 Depth", "LFO 2 Depth"],
+            quoi: [
+              "La force du LFO, dans un sens ou dans l'autre.",
+              "How strong the LFO is, one way or the other.",
+            ],
+          },
+          {
+            nom: ["LFO 2 Phase", "LFO 2 Phase"],
+            quoi: ["Où le tour commence.", "Where the cycle starts."],
+          },
+          {
+            nom: ["LFO 2 mode", "LFO 2 mode"],
+            quoi: [
+              "Free tourne sans arrêt, Trig repart à chaque coup, Hold se fige, One fait un tour, Half un demi.",
+              "Free never stops, Trig restarts on each hit, Hold freezes, One plays one cycle, Half plays half.",
+            ],
+            usage: [
+              "Clic droit : choisir les coups qui le relancent.",
+              "Right-click: choose the hits that restart it.",
+            ],
+            choix: [
+              {
+                nom: "Free",
+                quoi: ["il tourne sans arrêt.", "it runs non-stop."],
+              },
+              {
+                nom: "Trig",
+                quoi: ["il repart à chaque coup.", "it restarts on every hit."],
+              },
+              {
+                nom: "Hold",
+                quoi: [
+                  "chaque coup fige une valeur.",
+                  "each hit freezes a value.",
+                ],
+              },
+              {
+                nom: "One",
+                quoi: [
+                  "un seul tour, comme une enveloppe.",
+                  "a single cycle, like an envelope.",
+                ],
+              },
+              {
+                nom: "Half",
+                quoi: [
+                  "un demi-tour, puis il reste là.",
+                  "half a cycle, then it stays there.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["LFO 2 Fade", "LFO 2 Fade"],
+            quoi: [
+              "Le mouvement arrive peu à peu, ou s'éteint.",
+              "The movement comes in gradually, or dies away.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Drive et Crush", "Drive and Crush"],
+        reglages: [
+          {
+            nom: ["Drive Amount", "Drive Amount"],
+            quoi: [
+              "La dose de saturation sur toute la machine.",
+              "The amount of saturation on the whole machine.",
+            ],
+          },
+          {
+            nom: ["Style", "Style"],
+            quoi: [
+              "Le caractère de la saturation : bande, console, transfo ou lampes.",
+              "The character of the saturation: tape, desk, transformer or tubes.",
+            ],
+            choix: [
+              {
+                nom: "MM",
+                quoi: [
+                  "le mélange maison, dense et rond.",
+                  "the house blend, dense and round.",
+                ],
+              },
+              {
+                nom: "Tape",
+                quoi: [
+                  "la bande : arrondit les coups et les aigus.",
+                  "tape: rounds the hits and the highs.",
+                ],
+              },
+              {
+                nom: "Desk",
+                quoi: [
+                  "une grosse console, à peine de grain.",
+                  "a big console, barely any grain.",
+                ],
+              },
+              {
+                nom: "Iron",
+                quoi: [
+                  "un transformateur, épaissit les graves.",
+                  "a transformer, thickens the lows.",
+                ],
+              },
+              {
+                nom: "Tube",
+                quoi: [
+                  "lampe de préampli, ronde et chaude.",
+                  "preamp tube, round and warm.",
+                ],
+              },
+              {
+                nom: "Pent",
+                quoi: [
+                  "lampe de puissance, plus franche.",
+                  "power tube, more direct.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Punish", "Punish"],
+            quoi: [
+              "Pousse la saturation beaucoup plus loin.",
+              "Pushes the saturation much further.",
+            ],
+          },
+          {
+            nom: ["Auto", "Auto"],
+            quoi: [
+              "Garde le même volume quand tu pousses.",
+              "Keeps the same volume when you push.",
+            ],
+          },
+          {
+            nom: ["Output", "Output"],
+            quoi: [
+              "Le volume après la saturation.",
+              "The volume after the saturation.",
+            ],
+          },
+          {
+            nom: ["Drive Mix", "Drive Mix"],
+            quoi: [
+              "À 0 % le son propre, à 100 % seulement le son saturé.",
+              "At 0 % the clean sound, at 100 % only the saturated one.",
+            ],
+          },
+          {
+            nom: ["Low cut", "Low cut"],
+            quoi: [
+              "Enlève les basses avant la saturation : le kick reste net.",
+              "Removes the lows before the saturation: the kick stays clean.",
+            ],
+          },
+          {
+            nom: ["Thump", "Thump"],
+            quoi: [
+              "Rend du poids au bas du spectre.",
+              "Gives weight back to the low end.",
+            ],
+          },
+          {
+            nom: ["Tone", "Tone"],
+            quoi: [
+              "À gauche plus sombre, à droite plus brillant.",
+              "Darker to the left, brighter to the right.",
+            ],
+          },
+          {
+            nom: ["High cut", "High cut"],
+            quoi: [
+              "Adoucit le haut après la saturation.",
+              "Softens the top after the saturation.",
+            ],
+          },
+          {
+            nom: ["Steep", "Steep"],
+            quoi: ["Une coupe des aigus plus raide.", "A steeper high cut."],
+          },
+          {
+            nom: ["Crush Amount", "Crush Amount"],
+            quoi: [
+              "La dose de grain numérique.",
+              "The amount of digital grit.",
+            ],
+          },
+          {
+            nom: ["Crush Rate", "Crush Rate"],
+            quoi: [
+              "Divise la cadence du son : plus rauque, plus vieux.",
+              "Divides the sample rate: rougher, older.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Chorus, Delay, Reverb", "Chorus, Delay, Reverb"],
+        reglages: [
+          {
+            nom: ["Chorus Amount", "Chorus Amount"],
+            quoi: ["La dose de chorus.", "The amount of chorus."],
+          },
+          {
+            nom: ["Chorus Rate", "Chorus Rate"],
+            quoi: [
+              "La vitesse à laquelle le chorus ondule.",
+              "How fast the chorus sways.",
+            ],
+          },
+          {
+            nom: ["Depth", "Depth"],
+            quoi: ["La profondeur de l'ondulation.", "How deep the sway goes."],
+          },
+          {
+            nom: ["Delay Amount", "Delay Amount"],
+            quoi: ["Le volume des échos.", "The volume of the echoes."],
+          },
+          {
+            nom: ["Time", "Time"],
+            quoi: [
+              "Le temps entre deux échos, calé sur le tempo.",
+              "The time between two echoes, locked to the tempo.",
+            ],
+          },
+          {
+            nom: ["Feedback", "Feedback"],
+            quoi: [
+              "Combien de fois l'écho revient.",
+              "How many times the echo comes back.",
+            ],
+          },
+          {
+            nom: ["Delay Tone", "Delay Tone"],
+            quoi: [
+              "Des échos plus sombres ou plus clairs.",
+              "Darker or brighter echoes.",
+            ],
+          },
+          {
+            nom: ["Reverb Amount", "Reverb Amount"],
+            quoi: ["Le volume de la réverbe.", "The volume of the reverb."],
+          },
+          {
+            nom: ["Size", "Size"],
+            quoi: ["La durée de la réverbe.", "The length of the reverb."],
+          },
+          {
+            nom: ["Reverb Tone", "Reverb Tone"],
+            quoi: [
+              "La brillance de la réverbe.",
+              "The brightness of the reverb.",
+            ],
+          },
+          {
+            nom: ["Pre delay", "Pre delay"],
+            quoi: [
+              "Le silence avant la réverbe : le coup reste devant.",
+              "The silence before the reverb: the hit stays in front.",
+            ],
+          },
+          {
+            nom: ["Gate", "Gate"],
+            quoi: [
+              "Coupe la réverbe net après chaque coup, façon années 80.",
+              "Cuts the reverb short after each hit, eighties style.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Hell (décalage de fréquence)", "Hell (frequency shifter)"],
+        reglages: [
+          {
+            nom: ["Mix", "Mix"],
+            quoi: [
+              "Le mélange entre le son et l'enfer.",
+              "The mix between the sound and hell.",
+            ],
+          },
+          {
+            nom: ["Range", "Range"],
+            quoi: [
+              "Jusqu'où Shift peut aller. Sync le cale sur le tempo.",
+              "How far Shift can go. Sync locks it to the tempo.",
+            ],
+            choix: [
+              {
+                nom: "Fine",
+                quoi: [
+                  "de 0 à 200 Hz, pour la dérive et les battements.",
+                  "0 to 200 Hz, for drift and beating.",
+                ],
+              },
+              {
+                nom: "Wide",
+                quoi: [
+                  "jusqu'à plusieurs kHz, pour tout casser.",
+                  "up to several kHz, to break everything.",
+                ],
+              },
+              {
+                nom: "Sync",
+                quoi: [
+                  "le décalage bat sur le tempo.",
+                  "the shift beats with the tempo.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Shift", "Shift"],
+            quoi: [
+              "Décale toutes les fréquences vers le haut ou le bas.",
+              "Shifts every frequency up or down.",
+            ],
+            usage: [
+              "Clic droit : jusqu'où il peut aller.",
+              "Right-click: how far it can go.",
+            ],
+          },
+          {
+            nom: ["Phase", "Phase"],
+            quoi: [
+              "Le point de départ du décalage : change la couleur.",
+              "Where the shift starts: changes the colour.",
+            ],
+          },
+          {
+            nom: ["Band", "Band"],
+            quoi: [
+              "Garde le décalage vers le haut, vers le bas, ou les deux.",
+              "Keeps the upward shift, the downward one, or both.",
+            ],
+          },
+          {
+            nom: ["Anti refl", "Anti refl"],
+            quoi: [
+              "Empêche les fréquences de rebondir sous zéro : la descente reste propre.",
+              "Keeps frequencies from bouncing back below zero: the descent stays clean.",
+            ],
+          },
+          {
+            nom: ["Time", "Time"],
+            quoi: [
+              "Le temps entre deux tours.",
+              "The time between two rounds.",
+            ],
+            usage: [
+              "Clic droit : calé sur le tempo, ou libre.",
+              "Right-click: locked to the tempo, or free.",
+            ],
+          },
+          {
+            nom: ["Sync", "Sync"],
+            quoi: [
+              "Cale le temps des échos sur le tempo.",
+              "Locks the echo time to the tempo.",
+            ],
+          },
+          {
+            nom: ["Feedback", "Feedback"],
+            quoi: [
+              "Combien de tours le son fait. Haut : une spirale sans fin.",
+              "How many rounds the sound makes. High: an endless spiral.",
+            ],
+            usage: [
+              "Clic droit : Cross, chaque écho change de côté.",
+              "Right-click: Cross, each echo switches sides.",
+            ],
+          },
+          {
+            nom: ["Filter", "Filter"],
+            quoi: [
+              "Assombrit chaque tour un peu plus.",
+              "Darkens each round a little more.",
+            ],
+          },
+          {
+            nom: ["Cross", "Cross"],
+            quoi: ["Chaque écho change de côté.", "Each echo changes side."],
+          },
+          {
+            nom: ["Smear", "Smear"],
+            quoi: [
+              "Étale chaque écho jusqu'à en faire un nuage.",
+              "Spreads each echo until it becomes a cloud.",
+            ],
+          },
+          {
+            nom: ["LFO", "LFO"],
+            quoi: [
+              "Ce que le LFO de Hell fait bouger.",
+              "What Hell's LFO moves.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["il ne bouge rien.", "it moves nothing."],
+              },
+              {
+                nom: "Freq",
+                quoi: [
+                  "la hauteur du décalage, une sirène.",
+                  "the amount of shift, a siren.",
+                ],
+              },
+              {
+                nom: "Phase",
+                quoi: [
+                  "la phase, un phaser qui tourne.",
+                  "the phase, a turning phaser.",
+                ],
+              },
+              {
+                nom: "Delay",
+                quoi: [
+                  "le temps, la hauteur se tord.",
+                  "the time, the pitch bends.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["LFO rate", "LFO rate"],
+            quoi: ["La vitesse du LFO de Hell.", "The speed of Hell's LFO."],
+            usage: [
+              "Clic droit : calé sur le tempo, ou en sens contraires à gauche et à droite.",
+              "Right-click: locked to the tempo, or opposite ways left and right.",
+            ],
+          },
+          {
+            nom: ["LFO sync", "LFO sync"],
+            quoi: ["Cale ce LFO sur le tempo.", "Locks this LFO to the tempo."],
+          },
+          {
+            nom: ["LFO amt", "LFO amt"],
+            quoi: ["La force du LFO de Hell.", "The strength of Hell's LFO."],
+          },
+          {
+            nom: ["Stereo", "Stereo"],
+            quoi: [
+              "Le LFO bouge en sens contraires à gauche et à droite.",
+              "The LFO moves in opposite ways left and right.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Compresseur", "Compressor"],
+        reglages: [
+          {
+            nom: ["Comp Amount", "Comp Amount"],
+            quoi: [
+              "La dose de compression sur toute la machine.",
+              "The amount of compression on the whole machine.",
+            ],
+          },
+          {
+            nom: ["Thresh", "Thresh"],
+            quoi: [
+              "Le volume à partir duquel il serre.",
+              "The level from which it squeezes.",
+            ],
+          },
+          {
+            nom: ["Ratio", "Ratio"],
+            quoi: [
+              "Combien il serre au-dessus du seuil.",
+              "How hard it squeezes above the threshold.",
+            ],
+            usage: [
+              "Clic droit : Knee, une entrée douce ou franche.",
+              "Right-click: Knee, a soft or hard entry.",
+            ],
+          },
+          {
+            nom: ["Knee", "Knee"],
+            quoi: [
+              "Une entrée douce ou franche dans la compression.",
+              "A gentle or a firm entry into compression.",
+            ],
+          },
+          {
+            nom: ["Comp Attack", "Comp Attack"],
+            quoi: [
+              "Le temps avant de serrer. Lent : les coups claquent.",
+              "The time before it squeezes. Slow: the hits snap.",
+            ],
+          },
+          {
+            nom: ["Comp Release", "Comp Release"],
+            quoi: [
+              "Le temps pour lâcher. Auto s'adapte au son.",
+              "The time to let go. Auto adapts to the sound.",
+            ],
+          },
+          {
+            nom: ["Makeup", "Makeup"],
+            quoi: [
+              "Remonte le volume après. Auto le fait tout seul.",
+              "Brings the volume back up. Auto does it by itself.",
+            ],
+          },
+          {
+            nom: ["SC filter", "SC filter"],
+            quoi: [
+              "Le compresseur n'écoute plus les basses : le kick ne le déclenche plus seul.",
+              "The compressor stops listening to the lows: the kick no longer triggers it alone.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: [
+                  "il écoute tout, le kick aussi.",
+                  "it hears everything, the kick too.",
+                ],
+              },
+              {
+                nom: "60 Hz",
+                quoi: [
+                  "il ignore le fond du kick.",
+                  "it ignores the bottom of the kick.",
+                ],
+              },
+              {
+                nom: "120 Hz",
+                quoi: [
+                  "il n'entend presque plus le kick.",
+                  "it hardly hears the kick any more.",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Sur toute la batterie", "On the whole kit"],
+        reglages: [
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "L'attaque de toute la batterie : devant, ou adoucie.",
+              "The attack of the whole kit: up front, or softened.",
+            ],
+          },
+          {
+            nom: ["Body", "Body"],
+            quoi: [
+              "Ce qui suit chaque coup : la pièce remonte, ou tout devient sec.",
+              "What follows each hit: the room comes up, or everything turns dry.",
+            ],
+          },
+          {
+            nom: ["Clip", "Clip"],
+            quoi: [
+              "Un plafond doux sur toute la batterie : plus fort sans dépasser.",
+              "A soft ceiling on the whole kit: louder without going over.",
+            ],
+          },
+          {
+            nom: ["Low", "Low"],
+            quoi: [
+              "Le grave de toute la batterie.",
+              "The lows of the whole kit.",
+            ],
+          },
+          {
+            nom: ["Mid", "Mid"],
+            quoi: [
+              "Le milieu : creusé, le kick et les hats respirent ; monté, tout avance.",
+              "The mids: scooped, the kick and hats breathe; boosted, everything steps forward.",
+            ],
+          },
+          {
+            nom: ["Mid freq", "Mid freq"],
+            quoi: ["Où Mid agit.", "Where Mid works."],
+          },
+          {
+            nom: ["High", "High"],
+            quoi: [
+              "L'aigu de toute la batterie.",
+              "The highs of the whole kit.",
+            ],
+          },
+          {
+            nom: ["Mono bass", "Mono bass"],
+            quoi: [
+              "Sous cette fréquence, tout est au milieu : le grave tient en club.",
+              "Below this frequency everything is centred: the low end holds in a club.",
+            ],
+          },
+          {
+            nom: ["Width", "Width"],
+            quoi: ["De mono à très large.", "From mono to very wide."],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Kick et basse", "Kick and bass"],
+        [
+          "Sidechain à 40 %, Mono bass allumé.",
+          "Sidechain at 40%, Mono bass on.",
+        ],
+      ],
+      [
+        ["Rendre un pattern vivant", "Bring a pattern alive"],
+        [
+          "Swing 12 %, Vary sur les charleys, un LFO lent sur Decay.",
+          "Swing 12%, Vary on the hats, a slow LFO on Decay.",
         ],
       ],
     ],

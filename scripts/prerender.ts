@@ -3491,7 +3491,7 @@ const lignesLlms: string[] = [
   '### RTFM, the manual',
   '',
   `- [Every plugin](${ORIGINE}/en/studio/rtfm/) · [FR](${ORIGINE}/studio/rtfm/)`,
-  ...FAMILLES.map((f) => `- [${f.titre[1]} effects, the manual](${ORIGINE}/en/studio/rtfm/${f.slug}/) · [FR](${ORIGINE}/studio/rtfm/${f.slug}/)`),
+  ...FAMILLES.map((f) => `- [${f.titre[1]}${f.slug === 'samplers' ? '' : ' effects'}, the manual](${ORIGINE}/en/studio/rtfm/${f.slug}/) · [FR](${ORIGINE}/studio/rtfm/${f.slug}/)`),
   ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)} guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
   '',
   `### 7 plugin families (${nbPluginsLlms} built-in plugins)`,

@@ -51,6 +51,11 @@ export const PAGES_EFFETS = [
   "patch-fx",
   "reference",
   "radar",
+  "samplers",
+  "sampler",
+  "one-shot",
+  "cargo",
+  "drum-box",
 ] as const;
 //ms comment : True when this name has a page in the manual, a guide or an effect
 export const aSaPage = (slug: string): boolean =>

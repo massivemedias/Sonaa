@@ -2007,4 +2007,208 @@ export const REPERES: Readonly<
       },
     ],
   },
+  sampler: {
+    haut: [
+      {
+        x: 800,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des sons tout prêts", "Ready-made sounds"],
+      },
+      {
+        x: 760,
+        y: 190,
+        nom: ["L'onde", "The wave"],
+        quoi: ["Tire ses bords pour couper", "Drag its edges to trim"],
+      },
+      {
+        x: 1490,
+        y: 28,
+        nom: ["Les modes", "Modes"],
+        quoi: ["Classic, 1-Shot, Slice, Map", "Classic, 1-Shot, Slice, Map"],
+      },
+      {
+        x: 1655,
+        y: 328,
+        nom: ["Clip", "Clip"],
+        quoi: ["Les tranches deviennent des notes", "Slices become notes"],
+      },
+    ],
+    bas: [
+      {
+        x: 140,
+        y: 505,
+        nom: ["Volume", "Volume"],
+        quoi: ["Et hauteur, temps", "And pitch, time"],
+      },
+      {
+        x: 400,
+        y: 395,
+        nom: ["Les pages", "Pages"],
+        quoi: ["Huit pages de réglages", "Eight pages of settings"],
+      },
+      {
+        x: 893,
+        y: 490,
+        nom: ["Gain et Pan", "Gain and Pan"],
+        quoi: ["Les réglages du son", "The sound settings"],
+      },
+      {
+        x: 1595,
+        y: 548,
+        nom: ["Warp", "Warp"],
+        quoi: ["Cale le son sur le tempo", "Locks the sound to the tempo"],
+      },
+    ],
+  },
+  "one-shot": {
+    haut: [
+      {
+        x: 1000,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Quinze réglages tout faits", "Fifteen ready settings"],
+      },
+      {
+        x: 420,
+        y: 280,
+        nom: ["L'onde", "The wave"],
+        quoi: ["Ce que tu entends", "What you hear"],
+      },
+      {
+        x: 1160,
+        y: 230,
+        nom: ["L'effet", "The effect"],
+        quoi: ["Clique pour écouter", "Click to listen"],
+      },
+      {
+        x: 1625,
+        y: 186,
+        nom: ["Volume", "Volume"],
+        quoi: ["Volume et panoramique", "Level and pan"],
+      },
+    ],
+    bas: [
+      {
+        x: 151,
+        y: 583,
+        nom: ["Start et Length", "Start and Length"],
+        quoi: ["Le morceau joué", "The part played"],
+      },
+      {
+        x: 515,
+        y: 583,
+        nom: ["Decay", "Decay"],
+        quoi: ["La longueur du son", "How long it rings"],
+      },
+      {
+        x: 1000,
+        y: 583,
+        nom: ["Amount", "Amount"],
+        quoi: ["La force de l'effet", "Effect strength"],
+      },
+      {
+        x: 1398,
+        y: 578,
+        nom: ["Filtre", "Filter"],
+        quoi: ["Coupe les aigus ou les graves", "Cuts highs or lows"],
+      },
+    ],
+  },
+  cargo: {
+    haut: [
+      {
+        x: 230,
+        y: 160,
+        nom: ["Macros", "Macros"],
+        quoi: ["Des potards pour le kit", "Knobs for the kit"],
+      },
+      {
+        x: 600,
+        y: 24,
+        nom: ["Kits", "Kits"],
+        quoi: ["Change tout le kit", "Swaps the whole kit"],
+      },
+      {
+        x: 1030,
+        y: 130,
+        nom: ["Pads", "Pads"],
+        quoi: ["Un son par pad", "One sound per pad"],
+      },
+    ],
+    bas: [
+      {
+        x: 110,
+        y: 560,
+        nom: ["Macros", "Macros"],
+        quoi: ["Plus ou moins avec + et -", "Add or remove with + and -"],
+      },
+      {
+        x: 458,
+        y: 600,
+        nom: ["Pages", "Pages"],
+        quoi: ["Les 64 pads, de C1 à C5", "The 64 pads, C1 to C5"],
+      },
+      {
+        x: 575,
+        y: 620,
+        nom: ["Pad choisi", "Picked pad"],
+        quoi: ["Son nom est en jaune", "Its name is in yellow"],
+      },
+    ],
+  },
+  "drum-box": {
+    haut: [
+      {
+        x: 105,
+        y: 90,
+        nom: ["La piste", "The track"],
+        quoi: ["Celle qu’on règle", "The one being edited"],
+      },
+      {
+        x: 700,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Son et pattern", "Sounds and pattern"],
+      },
+      {
+        x: 1345,
+        y: 24,
+        nom: ["Seq et Clip", "Seq and Clip"],
+        quoi: ["Le séquenceur et son clip", "The sequencer and its clip"],
+      },
+      {
+        x: 2000,
+        y: 28,
+        nom: ["Les pages", "Pages"],
+        quoi: ["Source, Synth, Filter...", "Source, Synth, Filter..."],
+      },
+    ],
+    bas: [
+      {
+        x: 60,
+        y: 405,
+        nom: ["Lecture", "Play"],
+        quoi: ["Lecture et enregistrement", "Play and record"],
+      },
+      {
+        x: 460,
+        y: 455,
+        nom: ["Seize pistes", "Sixteen tracks"],
+        quoi: ["Volume, mute, solo", "Level, mute, solo"],
+      },
+      {
+        x: 780,
+        y: 565,
+        nom: ["Les pas", "Steps"],
+        quoi: ["Clique pour poser un coup", "Click to place a hit"],
+      },
+      {
+        x: 1700,
+        y: 405,
+        nom: ["Swing", "Swing"],
+        quoi: ["Et volume, filtre, sidechain", "And level, filter, sidechain"],
+      },
+    ],
+  },
 };

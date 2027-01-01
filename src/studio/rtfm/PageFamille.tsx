@@ -22,7 +22,7 @@ const MOTS = {
   debut: ["Pour commencer", "First steps"],
   reglages: ["Tous les réglages", "Every setting"],
   recettes: ["Recettes", "Recipes"],
-  effets: ["Les effets", "The effects"],
+  effets: ["Les plugins", "The plugins"],
 } as const;
 //ms comment : Above this many settings, only the first part starts open
 const LONG = 45;

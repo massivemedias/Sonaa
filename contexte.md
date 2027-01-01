@@ -721,6 +721,7 @@ que les labels aillent la chercher selon le style ».
 - 1er janv 2027 : Espace, Couleur et Dynamique en ligne (ac3ce536). Famille Outils (notes, scope, utility, patch-fx, reference, radar) prête sur la branche, pas publiée ; noms autour des faces réalignés quand une rangée en a moins de quatre.
 - 1er janv 2027 : famille Couleur (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX) écrite de la même façon, sons et faces captés ; sur la branche, pas publiée.
 - 1er janv 2027 : famille Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith) écrite de la même façon, avec flèches ; pas publiée, oui de Mika attendu.
+- 1er janv 2027 : Outils en ligne (00e46bf). Page Samplers (Sampler, One Shot, Cargo, Drum Box) écrite avec flèches, sons et mode d'emploi ; sur la branche, pas publiée, oui de Mika attendu.
 - 31 déc 2026, Claude Code : le guide de Touch dans le RTFM, en français et en anglais (170 sons, captures, 3 films) ; pas encore publié.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
