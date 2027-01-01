@@ -12258,20 +12258,20 @@
     "format": "4xFile, FLAC, EP"
    },
    {
-    "titre": "Emergency",
-    "artiste": "Structure",
-    "annee": 2020,
-    "image": "https://i.discogs.com/iA7JOn7Zk9HGCA-M_ps8_GOQShPNxZKyitL5i-Z3U0E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NzM2/NjM0LTE3NjM4NDk2/NjItNzQ2Ni5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/35736634",
-    "format": "3xFile, FLAC"
-   },
-   {
     "titre": "92 EP",
     "artiste": "Absurd",
     "annee": 2020,
     "image": "https://i.discogs.com/3JlER7j5rjXoEp3EAHRPv4rnYvgd0tQ8FGR86oLReOc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NzM2/NTQ3LTE3NjM4NDg4/NzAtNDE3NC5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/35736547",
     "format": "5xFile, FLAC, EP"
+   },
+   {
+    "titre": "Escape From New York",
+    "artiste": "D.U.K.E.",
+    "annee": 2020,
+    "image": "https://i.discogs.com/A9fvJveyk5yUSFv97e-YDszHAuZWdZ0cbc7e5ReHo2Q/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNDg5/NDQyLTE3MjM3NjMw/NjMtOTI1MS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/31489442",
+    "format": "3xFile, MP3, Maxi, 320"
    }
   ],
   "recentesLe": "2027-01-01"
@@ -17330,7 +17330,7 @@
     "format": "12\", EP, 10t"
    }
   ],
-  "recentesLe": "2026-12-25"
+  "recentesLe": "2027-01-01"
  },
  "columbia-masterworks": {
   "recentes": [
@@ -34506,12 +34506,12 @@
     "format": "15xFile, FLAC, Album"
    },
    {
-    "titre": "Guernica",
-    "artiste": "Death Pact International",
+    "titre": "The Crossing",
+    "artiste": "Shadowed Masterpiece",
     "annee": 2026,
-    "image": "https://i.discogs.com/9Umqjjr2hjuvkbDRc6bRrSk-eDkskm4UrzJAFjJQSUY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTQz/NjQzLTE3ODQ2ODg1/NDItODgzNi5qcGVn.jpeg",
-    "url": "https://www.discogs.com/release/37943643",
-    "format": "Cass, Album, S/Edition"
+    "image": "https://i.discogs.com/q6Jqs3ECcZMroD_wNejzZgySFi7bYB4K3U9ks9XAF7Y/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MDI2/NTg0LTE3ODU1MDc5/MjgtNDQzMS5qcGVn.jpeg",
+    "url": "https://www.discogs.com/release/38026584",
+    "format": "12\", S/Edition, 'Ic"
    }
   ],
   "recentesLe": "2027-01-01"
@@ -80463,7 +80463,7 @@
     "titre": "D&D",
     "artiste": "DJ Desue & Samy Deluxe",
     "annee": 2027,
-    "image": null,
+    "image": "https://i.discogs.com/iXHMNUts7Qid4gr_B-pCpkluqiix1SFA4GCE6B63xAw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NjEw/MDI1LTE3OTg4MjUw/NzQtNTAwNS5qcGVn.jpeg",
     "url": "https://www.discogs.com/release/39610025",
     "format": "4xLP, Album, Yel + Rou + Sli"
    },
