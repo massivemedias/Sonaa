@@ -13,11 +13,12 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { portLibre } from './lib/port-libre.ts';
 
 //ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 //ms comment : Port of the local static server
-const PORT = 4189;
+const PORT = await portLibre();
 //ms comment : Origin of the built site
 const ORIGINE_LOCALE = `http://127.0.0.1:${PORT}`;
 //ms comment : Public production origin
