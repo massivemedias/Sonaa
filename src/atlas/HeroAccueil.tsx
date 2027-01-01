@@ -69,6 +69,10 @@ interface Props {
   readonly enAttente?: boolean;
   //ms comment : Optional custom heading replacing the default banner title on city or family event pages
   readonly titre?: string | undefined;
+  //ms comment : Optional one-sentence summary replacing the default banner paragraph
+  readonly phrase?: string | undefined;
+  //ms comment : Marks the paragraph as the city calendar summary for readers and crawlers
+  readonly estResumeVille?: boolean | undefined;
 }
 
 /* CINQ AFFICHES, ET PAS UNE DE PLUS : c'est la largeur d'une rangee droite
@@ -89,6 +93,8 @@ export function HeroAccueil({
   onAffiche,
   enAttente = false,
   titre,
+  phrase,
+  estResumeVille = false,
 }: Props) {
   const titreAffiche = titre ?? t.heroTitre;
   return (
@@ -96,7 +102,7 @@ export function HeroAccueil({
       <AfficheDePage de="calendrier" />
       <Apparition className="hero-mots">
         <h1 className="hero-titre">{titreAffiche}</h1>
-        <p className="hero-phrase">{t.heroPhrase}</p>
+        <p className="hero-phrase" data-resume-ville={estResumeVille ? '1' : undefined}>{phrase ?? t.heroPhrase}</p>
 
         {/* SANS VILLE, UNE SEULE ACTION, ET C'EST LA BONNE. Un visiteur dont
             la ville n'est pas couverte, ou qui arrive sans reglage, voyait

@@ -255,6 +255,11 @@ jobs:
         #ms comment : Command to run
         run: npm run check:maillage
 
+      #ms comment : Step: verifies valid JSON-LD structured data and accurate llms.txt (ADR-164)
+      - name: Contrôler JSON-LD et llms.txt
+        #ms comment : Command to run
+        run: npm run check:jsonld
+
       # SONAA embarque désormais une clé publique, et une seule. Ce contrôle
       # sépare les deux cas : les motifs de secrets tiers restent interdits,
       # et surtout AUCUNE clé de service Supabase ne doit atteindre dist/ -
