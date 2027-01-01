@@ -1,6 +1,5 @@
 import { StrictMode, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/google-sans-flex/wdth.css';
 import './design/tokens.css';
 import './design/base.css';
 import './design/v2.css';

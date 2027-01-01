@@ -15,7 +15,7 @@
    s'ouvre sur demande, et se referme quand le compte est atteint. */
 
 import { useMemo, useState } from 'react';
-import { FAMILIES, STRUCTURES } from './structures.ts';
+import RESUME_STYLES from '../data/resume-styles.json';
 import { t } from '../langue/langue.ts';
 import './choix-styles.css';
 
@@ -23,16 +23,17 @@ import './choix-styles.css';
 const sansAccent = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-/** Tous les genres a plat, une fois pour toutes. */
+/** Tous les genres a plat, une fois pour toutes, depuis resume-styles.json. */
 //ms comment : Every style, in one list
-const TOUS = FAMILIES.flatMap((f, fi) =>
-  (STRUCTURES[fi]?.genres ?? []).map((g) => ({
+const TOUS = RESUME_STYLES.genres.map((g) => {
+  const familleLabel = RESUME_STYLES.familles[g.fi]?.label ?? '';
+  return {
     id: g.id,
     label: g.label,
-    famille: f.label,
-    cherche: sansAccent(`${g.label} ${f.label}`),
-  }))
-);
+    famille: familleLabel,
+    cherche: sansAccent(`${g.label} ${familleLabel}`),
+  };
+});
 
 //ms comment : Name of each style
 export const LABEL_DE_GENRE: Record<string, string> = Object.fromEntries(
@@ -51,7 +52,7 @@ export const LABEL_DE_GENRE: Record<string, string> = Object.fromEntries(
    Le meme composant sert aux deux, avec un cran de detail en moins d'un
    cote. */
 //ms comment : The families, when the detail does not help
-const FAMILLES = FAMILIES.map((f) => ({
+const FAMILLES = RESUME_STYLES.familles.map((f) => ({
   id: f.id,
   label: f.label,
   famille: '',
@@ -63,7 +64,7 @@ const FAMILLES = FAMILIES.map((f) => ({
     le meme libelle et la meme correspondance chez Resident Advisor : la
     collision est sans consequence, mais elle merite d'etre dite. */
 //ms comment : Identifiers that name a family and not a style
-export const EST_FAMILLE = new Set(FAMILIES.map((f) => f.id));
+export const EST_FAMILLE = new Set(RESUME_STYLES.familles.map((f) => f.id));
 
 /** Les libelles des genres ET des familles. Les genres d'abord : la ou un
     identifiant existe des deux cotes, le libelle est identique. */

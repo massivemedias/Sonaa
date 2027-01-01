@@ -44,8 +44,8 @@ import { PiedDePage } from './PiedDePage.tsx';
 import { Apparition } from '../design/mouvement.tsx';
 import { HeroAccueil, type AfficheHero } from './HeroAccueil.tsx';
 import { ChoixStyles, EST_FAMILLE, LABEL_DE_STYLE } from './ChoixStyles.tsx';
-import { FAMILIES, STRUCTURES } from './structures.ts';
-import { VILLES_CLUBS } from '../data/lieux-et-festivals.ts';
+import RESUME_STYLES from '../data/resume-styles.json';
+import { VILLES_CLUBS } from '../data/villes-clubs.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
 import { derniereDateSoirees, formaterDateCourte } from '../lib/resume-ville-soirees.ts';
 import { resoudreVille, type Ville } from '../lib/ville-active.ts';
@@ -154,12 +154,13 @@ function villesParPays(villes: readonly Ville[]): [string, Ville[]][] {
 }
 
 /* La famille d'un genre, pour pouvoir elargir a elle quand RA ne connait pas
-   le style precis. Calculee une fois : STRUCTURES ne bouge pas. */
+   le style precis. Calculee une fois depuis resume-styles.json (37 Ko). */
 //ms comment : Family of each style
 const FAMILLE_DE_GENRE = new Map<string, string>();
-FAMILIES.forEach((f, i) => {
-  for (const g of STRUCTURES[i]?.genres ?? []) FAMILLE_DE_GENRE.set(g.id, f.id);
-});
+for (const g of RESUME_STYLES.genres) {
+  const f = RESUME_STYLES.familles[g.fi];
+  if (f) FAMILLE_DE_GENRE.set(g.id, f.id);
+}
 
 /* CE QU'UNE PASTILLE DE SOURCE DIT, ET CE QU'ELLE NE DIT PAS. Elle nomme la
    provenance, elle ne la juge pas : « Shotgun » est un fait verifiable, pas

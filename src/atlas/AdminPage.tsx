@@ -35,6 +35,7 @@ import { toutesLesSoireesManuelles } from '../lib/soirees-manuelles.ts';
 import { toutesLesVilles } from '../lib/villes.ts';
 import { langue, t } from '../langue/langue.ts';
 import { StatsSite } from './Statistiques.tsx';
+import { SeoAdmin } from './SeoAdmin.tsx';
 import './credits.css';
 import './sets.css';
 import './admin.css';
@@ -45,7 +46,7 @@ import './admin.css';
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
 //ms comment : The tabs of the admin
-type Onglet = 'studio' | 'beta' | 'retours' | 'stats' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
+type Onglet = 'studio' | 'beta' | 'retours' | 'stats' | 'seo' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
 
 //ms comment : Tab asked by the address
 const lireOnglet = (): Onglet => {
@@ -60,6 +61,7 @@ const lireOnglet = (): Onglet => {
   if (h.startsWith('#/admin/beta')) return 'beta';
   if (h.startsWith('#/admin/retours')) return 'retours';
   if (h.startsWith('#/admin/stats')) return 'stats';
+  if (h.startsWith('#/admin/seo')) return 'seo';
   if (h.startsWith('#/admin/refresh')) return 'refresh';
   if (h.startsWith('#/admin/nouveautes')) return 'nouveautes';
   if (h.startsWith('#/admin/annonces')) return 'annonces';
@@ -88,6 +90,7 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   /* LES STATISTIQUES DU SITE, depuis le 27 octobre 2026 : voir
      Statistiques.tsx et lib/mesure.ts. */
   { id: 'stats', label: () => t.adminStats },
+  { id: 'seo', label: () => t.adminSeo },
   { id: 'sets', label: () => t.adminMixtapes },
   { id: 'soirees', label: () => t.adminSoirees },
   /* LES MISES EN AVANT PAYANTES, depuis le 27 octobre 2026 : voir
@@ -180,6 +183,7 @@ export function AdminPage() {
               {onglet === 'beta' && <BetaStudioAdmin />}
               {onglet === 'retours' && <MessagesAdmin />}
               {onglet === 'stats' && <StatsSite />}
+              {onglet === 'seo' && <SeoAdmin />}
               {onglet === 'refresh' && <RefreshAdmin />}
               {onglet === 'nouveautes' && <NouveautesAdmin />}
               {onglet === 'sets' && <Sets />}
