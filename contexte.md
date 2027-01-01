@@ -683,6 +683,8 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : les contrôles du site construit (`pied`, `mobile`, `seo langue`) prennent un port libre au lieu
+  d'un numéro fixe : deux publications lancées en même temps sur le Mac ne se bloquent plus.
 - 31 déc 2026, Claude Code : commande à 0 $ liée au compte, jours de bêta restants et décompte avant l'ouverture (ADR-164).
 - 31 déc 2026, Claude Code : 796 labels presque vides cachés aux moteurs, phrase automatique retirée de 826 fiches (ADR-161, lot 2).
 - 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits avec une vraie track indie dance, réglée sur

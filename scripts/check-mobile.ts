@@ -36,11 +36,12 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright-core';
+import { portLibre } from './lib/port-libre.ts';
 
 //ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 //ms comment : Port of the local server
-const PORT = 4188;
+const PORT = await portLibre();
 /* LE SITE EN LIGNE SUR DEMANDE : `SONAA_URL=https://sonaa.ca`. En local, la
    source des soirees refuse l'origine 127.0.0.1 et l'accueil n'a pas de
    cartes ; en ligne, elles sont mesurees avec le reste. */

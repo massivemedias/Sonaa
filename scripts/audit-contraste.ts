@@ -19,11 +19,12 @@ import { readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { portLibre } from './lib/port-libre.ts';
 
 //ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 //ms comment : Port of the local server
-const PORT = 4189;
+const PORT = await portLibre();
 /* LE SITE EN LIGNE SUR DEMANDE : `SONAA_URL=https://sonaa.ca` mesure les vraies
    cartes de soirees et de mixtapes, que le site construit sans base n'a pas. */
 //ms comment : Site to check: the built one, or the address in SONAA_URL

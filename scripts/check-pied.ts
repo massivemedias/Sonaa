@@ -36,11 +36,12 @@ import { readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { portLibre } from './lib/port-libre.ts';
 
 //ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 //ms comment : Port of the local server
-const PORT = 4187;
+const PORT = await portLibre();
 //ms comment : Widths where the header must hold on one line
 const LARGEURS_UNE_LIGNE = [1024, 1240, 1440] as const;
 //ms comment : Width where it folds
