@@ -1124,4 +1124,520 @@ export const REPERES: Readonly<
       },
     ],
   },
+  comp: {
+    haut: [
+      {
+        x: 240,
+        y: 230,
+        nom: ["Seuil", "Threshold"],
+        quoi: ["Tire le trait de chaque machine", "Drag each machine’s line"],
+      },
+      {
+        x: 660,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 750,
+        y: 260,
+        nom: ["Drive", "Drive"],
+        quoi: [
+          "Le geste de la machine choisie",
+          "The main move of the chosen machine",
+        ],
+      },
+      {
+        x: 1070,
+        y: 90,
+        nom: ["Mode", "Mode"],
+        quoi: ["La façon de saturer", "The way it saturates"],
+      },
+      {
+        x: 1567,
+        y: 180,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part compressée", "How much is compressed"],
+      },
+    ],
+    bas: [
+      {
+        x: 375,
+        y: 633,
+        nom: ["Les quatre machines", "The four machines"],
+        quoi: ["Un clic l’ouvre", "One click opens it"],
+      },
+      {
+        x: 752,
+        y: 583,
+        nom: ["Réduction", "Reduction"],
+        quoi: ["Les dB retirés", "The dB taken off"],
+      },
+      {
+        x: 1180,
+        y: 540,
+        nom: ["Boom", "Boom"],
+        quoi: ["Le grave qui résonne", "The ringing low end"],
+      },
+      {
+        x: 1500,
+        y: 470,
+        nom: ["Auto, Ceiling", "Auto, Ceiling"],
+        quoi: ["Même volume, rien au-dessus", "Same level, nothing above"],
+      },
+      {
+        x: 1567,
+        y: 574,
+        nom: ["Sidechain", "Sidechain"],
+        quoi: ["La piste écoutée", "The track it listens to"],
+      },
+    ],
+  },
+  multiband: {
+    haut: [
+      {
+        x: 282,
+        y: 217,
+        nom: ["Les bandes", "The bands"],
+        quoi: ["Tire de haut en bas", "Drag up and down"],
+      },
+      {
+        x: 690,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 888,
+        y: 215,
+        nom: ["Thresh", "Thresh"],
+        quoi: ["Le seuil de la bande", "The band’s threshold"],
+      },
+      {
+        x: 1243,
+        y: 90,
+        nom: ["Solo, Lier", "Solo, Link"],
+        quoi: ["La bande seule, ou ensemble", "The band alone, or together"],
+      },
+      {
+        x: 1437,
+        y: 215,
+        nom: ["Amount", "Amount"],
+        quoi: ["Tout doser d’un geste", "Dose everything at once"],
+      },
+    ],
+    bas: [
+      {
+        x: 347,
+        y: 400,
+        nom: ["Coupures", "Crossovers"],
+        quoi: ["Les limites des bandes", "Where the bands split"],
+      },
+      {
+        x: 520,
+        y: 492,
+        nom: ["Seuils", "Thresholds"],
+        quoi: ["Un trait par bande", "One line per band"],
+      },
+      {
+        x: 1060,
+        y: 595,
+        nom: ["Attack, Release", "Attack, Release"],
+        quoi: [
+          "Entre un minimum et un maximum",
+          "Between a minimum and a maximum",
+        ],
+      },
+      {
+        x: 1235,
+        y: 415,
+        nom: ["La courbe", "The curve"],
+        quoi: ["Ce qui entre, ce qui sort", "What goes in, what comes out"],
+      },
+      {
+        x: 1500,
+        y: 390,
+        nom: ["Parallel, Match", "Parallel, Match"],
+        quoi: ["Ajouter, ou même volume", "Add on top, or same level"],
+      },
+      {
+        x: 1600,
+        y: 626,
+        nom: ["Sidechain", "Sidechain"],
+        quoi: ["La piste écoutée", "The track it listens to"],
+      },
+    ],
+  },
+  punch: {
+    haut: [
+      {
+        x: 190,
+        y: 85,
+        nom: ["Écoute", "Listen"],
+        quoi: ["Tout, l’attaque, le corps", "All, attack, body"],
+      },
+      {
+        x: 600,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 861,
+        y: 195,
+        nom: ["Attack", "Attack"],
+        quoi: ["Le début du coup", "The start of the hit"],
+      },
+      {
+        x: 1070,
+        y: 91,
+        nom: ["Bands", "Bands"],
+        quoi: ["Trois bandes à part", "Three separate bands"],
+      },
+      {
+        x: 1560,
+        y: 91,
+        nom: ["Où", "Where"],
+        quoi: ["Stéréo, centre ou côtés", "Stereo, centre or sides"],
+      },
+    ],
+    bas: [
+      {
+        x: 140,
+        y: 450,
+        nom: ["L’onde", "Waveform"],
+        quoi: ["Ce que Punch ajoute ou enlève", "What Punch adds or removes"],
+      },
+      {
+        x: 560,
+        y: 480,
+        nom: ["Le coup", "The hit"],
+        quoi: ["Tire ses deux points", "Drag its two points"],
+      },
+      {
+        x: 861,
+        y: 492,
+        nom: ["Sustain", "Sustain"],
+        quoi: ["Ce qui suit le coup", "What follows the hit"],
+      },
+      {
+        x: 1488,
+        y: 470,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part travaillée", "How much is processed"],
+      },
+      {
+        x: 1625,
+        y: 267,
+        nom: ["Clip, Auto", "Clip, Auto"],
+        quoi: ["Rien ne dépasse, même volume", "No overs, same level"],
+      },
+    ],
+  },
+  duck: {
+    haut: [
+      {
+        x: 290,
+        y: 218,
+        nom: ["La courbe", "The curve"],
+        quoi: ["Tire ses points", "Drag its points"],
+      },
+      {
+        x: 600,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 1108,
+        y: 93,
+        nom: ["Gate", "Gate"],
+        quoi: ["Un gate au pas à la place", "A step gate instead"],
+      },
+      {
+        x: 1340,
+        y: 93,
+        nom: ["Rythme", "Rate"],
+        quoi: ["La durée d’un cycle", "The length of one cycle"],
+      },
+      {
+        x: 1560,
+        y: 24,
+        nom: ["Pages", "Pages"],
+        quoi: ["Déclencheur, bandes, phase", "Trigger, bands, phase"],
+      },
+    ],
+    bas: [
+      {
+        x: 1043,
+        y: 480,
+        nom: ["Depth", "Depth"],
+        quoi: ["Jusqu’où ça plonge", "How far it dips"],
+      },
+      {
+        x: 1180,
+        y: 285,
+        nom: ["Courbes prêtes", "Ready curves"],
+        quoi: ["Un clic la pose", "One click sets it"],
+      },
+      {
+        x: 1257,
+        y: 480,
+        nom: ["Smooth", "Smooth"],
+        quoi: ["Arrondit la courbe", "Rounds the curve"],
+      },
+      {
+        x: 1653,
+        y: 455,
+        nom: ["Flip", "Flip"],
+        quoi: ["La courbe à l’envers", "The curve upside down"],
+      },
+    ],
+  },
+  gate: {
+    haut: [
+      {
+        x: 62,
+        y: 78,
+        nom: ["Trigger", "Trigger"],
+        quoi: ["Le volume ou des notes", "Volume or notes"],
+      },
+      {
+        x: 175,
+        y: 266,
+        nom: ["Le seuil", "The threshold"],
+        quoi: ["Tire la ligne", "Drag the line"],
+      },
+      {
+        x: 580,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 1020,
+        y: 160,
+        nom: ["Les temps", "Timing"],
+        quoi: ["Tire les trois points", "Drag the three points"],
+      },
+      {
+        x: 1443,
+        y: 250,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part coupée", "How much is gated"],
+      },
+    ],
+    bas: [
+      {
+        x: 465,
+        y: 480,
+        nom: ["La porte", "The gate"],
+        quoi: ["Elle s’ouvre avec le son", "It opens with the sound"],
+      },
+      {
+        x: 688,
+        y: 360,
+        nom: ["Floor", "Floor"],
+        quoi: ["Ce qui reste, fermée", "What remains when closed"],
+      },
+      {
+        x: 770,
+        y: 590,
+        nom: ["Low, High Cut", "Low, High Cut"],
+        quoi: ["Ce que la porte écoute", "What the gate listens to"],
+      },
+      {
+        x: 1125,
+        y: 517,
+        nom: ["Attack, Hold, Release", "Attack, Hold, Release"],
+        quoi: ["Ouvrir, tenir, fermer", "Open, hold, close"],
+      },
+      {
+        x: 1188,
+        y: 628,
+        nom: ["Look", "Look"],
+        quoi: ["Ouvre un peu en avance", "Opens slightly early"],
+      },
+    ],
+  },
+  clipper: {
+    haut: [
+      {
+        x: 320,
+        y: 250,
+        nom: ["Plafond", "Ceiling line"],
+        quoi: ["Tire la ligne", "Drag the line"],
+      },
+      {
+        x: 595,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 960,
+        y: 255,
+        nom: ["La courbe", "The curve"],
+        quoi: ["Tire le coude", "Drag the knee"],
+      },
+      {
+        x: 1273,
+        y: 225,
+        nom: ["Drive", "Drive"],
+        quoi: ["Pousse dans le plafond", "Pushes into the ceiling"],
+      },
+      {
+        x: 1566,
+        y: 145,
+        nom: ["Coupé, Sortie", "Clipped, Output"],
+        quoi: ["Ce qui est enlevé", "What is cut off"],
+      },
+    ],
+    bas: [
+      {
+        x: 1273,
+        y: 500,
+        nom: ["Ceiling", "Ceiling"],
+        quoi: ["Rien ne dépasse", "Nothing goes past"],
+      },
+      {
+        x: 1566,
+        y: 413,
+        nom: ["Soft", "Soft"],
+        quoi: ["Arrondit la coupe", "Rounds the cut"],
+      },
+      {
+        x: 1566,
+        y: 590,
+        nom: ["Match, Listen", "Match, Listen"],
+        quoi: ["Même volume, ou la coupe seule", "Same level, or only the cut"],
+      },
+    ],
+  },
+  limiter: {
+    haut: [
+      {
+        x: 317,
+        y: 78,
+        nom: ["Style", "Style"],
+        quoi: ["Ce qu’il fait des attaques", "What it does to attacks"],
+      },
+      {
+        x: 540,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 811,
+        y: 343,
+        nom: ["La baisse", "Reduction"],
+        quoi: ["De combien il retient", "How much it holds back"],
+      },
+      {
+        x: 1135,
+        y: 210,
+        nom: ["Gain", "Gain"],
+        quoi: ["Pousse contre le plafond", "Pushes against the ceiling"],
+      },
+      {
+        x: 1369,
+        y: 162,
+        nom: ["Release", "Release"],
+        quoi: ["Le temps pour remonter", "Time to come back"],
+      },
+    ],
+    bas: [
+      {
+        x: 317,
+        y: 266,
+        nom: ["Le plafond", "The ceiling line"],
+        quoi: ["Au-dessus : ce qui dépassait", "Above: what went over"],
+      },
+      {
+        x: 811,
+        y: 545,
+        nom: ["Volume et crête", "Loudness and peak"],
+        quoi: ["En LUFS et en dB", "In LUFS and dB"],
+      },
+      {
+        x: 1135,
+        y: 475,
+        nom: ["Ceiling", "Ceiling"],
+        quoi: ["Rien ne le passe", "Nothing goes past"],
+      },
+      {
+        x: 1135,
+        y: 628,
+        nom: ["Match, Listen", "Match, Listen"],
+        quoi: ["Même volume, ou ce qui part", "Same level, or what is removed"],
+      },
+      {
+        x: 1369,
+        y: 517,
+        nom: ["Look, Link", "Look, Link"],
+        quoi: ["L’avance et les deux côtés", "Lookahead and both sides"],
+      },
+    ],
+  },
+  zenith: {
+    haut: [
+      {
+        x: 450,
+        y: 125,
+        nom: ["Les étages", "The modules"],
+        quoi: ["Clique pour ouvrir", "Click to open"],
+      },
+      {
+        x: 700,
+        y: 24,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 1000,
+        y: 480,
+        nom: ["Cinq gestes", "Five moves"],
+        quoi: ["Le son d’ensemble", "The overall sound"],
+      },
+      {
+        x: 1920,
+        y: 268,
+        nom: ["Les pages", "Pages"],
+        quoi: ["Master, Mesures, Reference", "Master, Meters, Reference"],
+      },
+      {
+        x: 2338,
+        y: 400,
+        nom: ["Le volume", "Loudness"],
+        quoi: ["En LUFS, face au but", "In LUFS, against the goal"],
+      },
+    ],
+    bas: [
+      {
+        x: 160,
+        y: 390,
+        nom: ["Analyser", "Analyse"],
+        quoi: ["L’assistant règle tout", "The assistant sets everything"],
+      },
+      {
+        x: 160,
+        y: 570,
+        nom: ["Style et but", "Style and goal"],
+        quoi: ["Ce qu’il doit viser", "What it should aim for"],
+      },
+      {
+        x: 1810,
+        y: 500,
+        nom: ["Les couleurs", "Tone curve"],
+        quoi: ["Le son face à la cible", "The sound against the target"],
+      },
+      {
+        x: 2310,
+        y: 635,
+        nom: ["Match, A à D", "Match, A to D"],
+        quoi: ["Comparer au même volume", "Compare at equal level"],
+      },
+    ],
+  },
 };

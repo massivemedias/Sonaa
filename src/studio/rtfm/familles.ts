@@ -326,6 +326,164 @@ export const FAMILLES: readonly Famille[] = [
       },
     ],
   },
+  {
+    slug: "dynamique",
+    titre: ["Dynamique", "Dynamics"],
+    phrase: [
+      "Huit effets qui tiennent le volume : compresser, claquer, pomper, couper, monter.",
+      "Eight effects that control level: compress, snap, pump, cut, push up.",
+    ],
+    effets: [
+      {
+        slug: "comp",
+        nom: "Comp",
+        image: [1752, 672],
+        sons: [
+          SEC,
+          son("drum-bus", "Drum Bus"),
+          son("room-crusher", "Room Crusher"),
+        ],
+        quoi: [
+          "Quatre compresseurs à la suite : nerveux, doux, batterie et colle.",
+          "Four compressors in a row: snappy, smooth, drum and glue.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Tire le seuil jusqu’à 3 à 6 dB retirés sur les coups forts : ça tient sans étouffer.",
+          "Drag the threshold to 3 to 6 dB of reduction on loud hits: it holds without choking.",
+        ],
+      },
+      {
+        slug: "multiband",
+        nom: "Multiband",
+        image: [1752, 672],
+        sons: [SEC, son("drum-bus", "Drum Bus"), son("pump", "Pump")],
+        quoi: [
+          "Cinq bandes, chacune avec son compresseur et son plancher.",
+          "Five bands, each with its own compressor and floor.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Règle les bandes un peu trop fort, puis redescends avec Amount.",
+          "Set the bands a bit too hard, then back off with Amount.",
+        ],
+      },
+      {
+        slug: "punch",
+        nom: "Punch",
+        image: [1752, 672],
+        sons: [
+          SEC,
+          son("dry-the-room", "Dry the Room"),
+          son("smashed-room", "Smashed Room"),
+        ],
+        quoi: [
+          "Façonne le début et la suite de chaque coup, quel que soit son niveau.",
+          "Shapes the start and the tail of every hit, at any level.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Écoute « Attaque » pour entendre ce que Punch prend pour un coup.",
+          "Listen to Attack to hear what Punch takes for a hit.",
+        ],
+      },
+      {
+        slug: "duck",
+        nom: "Duck",
+        image: [1760, 672],
+        sons: [
+          SEC,
+          son("pompe-disco", "Pompe disco"),
+          son("hache-en-doubles", "Hache en doubles"),
+        ],
+        quoi: [
+          "Le volume plonge en rythme : la pompe, ou la place laissée au kick.",
+          "The volume dips in rhythm: the pump, or room left for the kick.",
+        ],
+        boucle: ["Une nappe de synthé", "A synth pad"],
+        astuce: [
+          "Tire les points de la courbe : c’est elle qui fait le groove.",
+          "Drag the points of the curve: the curve makes the groove.",
+        ],
+      },
+      {
+        slug: "gate",
+        nom: "Gate",
+        image: [1560, 672],
+        sons: [
+          SEC,
+          son("drum-loop-dry", "Drum Loop Dry"),
+          son("loop-skeleton", "Loop Skeleton"),
+        ],
+        quoi: [
+          "Une porte que le volume ou des notes ouvrent.",
+          "A gate opened by the volume or by notes.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Sur une nappe tenue, choisis Notes : tu la joues en rythme au clavier.",
+          "On a held pad, pick Notes: you play it rhythmically from the keyboard.",
+        ],
+      },
+      {
+        slug: "clipper",
+        nom: "Clipper",
+        image: [1714, 672],
+        sons: [
+          SEC,
+          son("drum-bus-tight", "Drum Bus Tight"),
+          son("drum-bus-smash", "Drum Bus Smash"),
+        ],
+        quoi: [
+          "Coupe les sommets pour sonner plus fort, sans jamais passer le plafond.",
+          "Cuts the peaks to sound louder, never going past the ceiling.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Écoute ce qui est coupé : si tu reconnais le morceau, tu coupes beaucoup.",
+          "Listen to what is cut: if you recognise the track, you cut a lot.",
+        ],
+      },
+      {
+        slug: "limiter",
+        nom: "Limiter",
+        image: [1472, 672],
+        sons: [
+          SEC,
+          son("club-punch", "Club Punch"),
+          son("everything-up", "Everything Up"),
+        ],
+        quoi: [
+          "Le dernier étage : plus fort, et rien ne passe le plafond.",
+          "The last stage: louder, and nothing goes past the ceiling.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Allume Match pour juger le son sans te faire avoir par le volume.",
+          "Turn on Match to judge the sound without being fooled by level.",
+        ],
+      },
+      {
+        slug: "zenith",
+        nom: "Zenith",
+        image: [2480, 672],
+        sons: [
+          SEC,
+          son("first-light", "First Light"),
+          son("rocket-fuel", "Rocket Fuel"),
+        ],
+        quoi: [
+          "La suite de mastering : quatorze étages et un assistant qui les règle.",
+          "The mastering suite: fourteen modules and an assistant that sets them.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Fais analyser le passage le plus fort, puis baisse Intensity si c’est trop.",
+          "Analyse the loudest part, then lower Intensity if it is too much.",
+        ],
+      },
+    ],
+  },
 ];
 
 //ms comment : The family of an address: its own name, or the name of one of its effects

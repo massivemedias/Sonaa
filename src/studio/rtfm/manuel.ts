@@ -6852,4 +6852,3215 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
       ],
     ],
   },
+  comp: {
+    debut: [
+      [
+        "Allume la machine qui convient : PUNCH pour les coups, VELVET pour la douceur, DRUM pour la batterie, GLUE pour coller.",
+        "Switch on the machine you need: PUNCH for hits, VELVET for smoothness, DRUM for drums, GLUE to bind.",
+      ],
+      [
+        "Tire le trait du seuil vers le bas, dans son écran.",
+        "Drag the threshold line down, on its screen.",
+      ],
+      [
+        "Regarde la réduction : 3 à 6 dB sur les coups forts suffisent.",
+        "Watch the reduction: 3 to 6 dB on the loud hits is enough.",
+      ],
+      [
+        "Laisse Auto allumé pour juger le son, pas le volume.",
+        "Keep Auto on to judge the sound, not the volume.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Les quatre machines", "The four machines"],
+        reglages: [
+          {
+            nom: ["PUNCH", "PUNCH"],
+            quoi: [
+              "Le compresseur nerveux : il attrape les coups et leur donne du mordant. Kick, caisse claire, basse, voix.",
+              "The nervous compressor: it grabs the hits and gives them bite. Kick, snare, bass, vocals.",
+            ],
+          },
+          {
+            nom: ["VELVET", "VELVET"],
+            quoi: [
+              "Le compresseur doux, avec ses lampes : il égalise sans se faire entendre. Voix, basse, nappes.",
+              "The smooth compressor, with its tubes: it evens things out without being heard. Vocals, bass, pads.",
+            ],
+          },
+          {
+            nom: ["DRUM", "DRUM"],
+            quoi: [
+              "La machine à batterie : saturation, attaques et un grave qui résonne.",
+              "The drum machine: saturation, attacks and a low end that rings.",
+            ],
+          },
+          {
+            nom: ["GLUE", "GLUE"],
+            quoi: [
+              "Le compresseur de bus : il colle plusieurs sons ensemble. À mettre sur un groupe ou sur Main.",
+              "The bus compressor: it glues several sounds together. Put it on a group or on Main.",
+            ],
+          },
+          {
+            nom: ["Toute la chaîne", "The whole chain"],
+            quoi: [
+              "Le son avant et après les quatre machines, et tout ce qu'elles retirent ensemble.",
+              "The sound before and after the four machines, and everything they take away together.",
+            ],
+          },
+          {
+            nom: ["Réduction", "Reduction"],
+            quoi: [
+              "Combien de dB Comp retire en ce moment. Le point garde le maximum, un clic l'efface.",
+              "How many dB Comp is taking away right now. The dot holds the peak, a click clears it.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les réglages communs", "Shared settings"],
+        reglages: [
+          {
+            nom: ["Threshold", "Threshold"],
+            quoi: [
+              "Au-dessus de ce niveau, la machine baisse le son. Plus bas : elle travaille plus.",
+              "Above this level, the machine turns the sound down. Lower: it works harder.",
+            ],
+            usage: [
+              "Vise 3 à 6 dB retirés sur les coups forts : ça tient sans étouffer.",
+              "Aim for 3 to 6 dB removed on the loud hits: it holds without choking.",
+            ],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Le temps avant d'agir. Long : le coup passe et claque. Court : il est écrasé.",
+              "The time before it acts. Long: the hit gets through and snaps. Short: it gets crushed.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Le temps pour relâcher. Court : ça respire et ça pompe. Long : ça reste posé.",
+              "The time to let go. Short: it breathes and pumps. Long: it stays steady.",
+            ],
+            usage: [
+              "Cale-la pour que l'aiguille revienne juste avant le coup suivant : le groove pousse.",
+              "Set it so the level comes back just before the next hit: the groove pushes.",
+            ],
+          },
+          {
+            nom: ["Mix de la machine", "Machine mix"],
+            quoi: [
+              "Le mélange entre le son qui entre dans cette machine et celui qui en sort. À moitié : compression parallèle.",
+              "The blend between the sound entering this machine and the one leaving it. Halfway: parallel compression.",
+            ],
+          },
+          {
+            nom: ["Gain de la machine", "Machine gain"],
+            quoi: [
+              "Le volume à la sortie de cette machine, donc ce qui entre dans la suivante.",
+              "The volume at the output of this machine, so what goes into the next one.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["PUNCH", "PUNCH"],
+        reglages: [
+          {
+            nom: ["Ratio", "Ratio"],
+            quoi: [
+              "Combien elle retient ce qui dépasse. 2:1 est discret, 6:1 punche, Nuke écrase tout.",
+              "How much it holds back what goes over. 2:1 is subtle, 6:1 punches, Nuke crushes everything.",
+            ],
+            choix: [
+              {
+                nom: "1:1",
+                quoi: [
+                  "ne compresse pas, garde seulement la couleur.",
+                  "does not compress, only keeps the color.",
+                ],
+              },
+              {
+                nom: "2:1",
+                quoi: [
+                  "très doux, on l'oublie.",
+                  "very gentle, you forget it.",
+                ],
+              },
+              {
+                nom: "3:1",
+                quoi: ["doux et rond.", "soft and round."],
+              },
+              {
+                nom: "4:1",
+                quoi: ["ferme, bon partout.", "firm, good everywhere."],
+              },
+              {
+                nom: "6:1",
+                quoi: ["punche, pour la batterie.", "punchy, for drums."],
+              },
+              {
+                nom: "10:1",
+                quoi: [
+                  "serré, avec une fin qui traîne.",
+                  "tight, with a tail that lingers.",
+                ],
+              },
+              {
+                nom: "20:1",
+                quoi: ["presque un mur.", "almost a wall."],
+              },
+              {
+                nom: "Nuke",
+                quoi: [
+                  "écrase tout, la pièce remonte.",
+                  "crushes everything, the room comes up.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Couleur", "Colour"],
+            quoi: [
+              "Le grain ajouté en compressant : rien, chaud, ou sale.",
+              "The grain added while compressing: none, warm, or dirty.",
+            ],
+            choix: [
+              {
+                nom: "Clean",
+                quoi: ["aucun grain.", "no grain."],
+              },
+              {
+                nom: "Warm",
+                quoi: ["chaud et épais.", "warm and thick."],
+              },
+              {
+                nom: "Grit",
+                quoi: ["sale, il mord.", "dirty, it bites."],
+              },
+            ],
+          },
+          {
+            nom: ["Edge", "Edge"],
+            quoi: [
+              "PUNCH écoute surtout le haut médium : il calme ce qui agresse et garde le corps.",
+              "PUNCH mostly listens to the upper mids: it calms what is harsh and keeps the body.",
+            ],
+          },
+          {
+            nom: ["Slam", "Slam"],
+            quoi: [
+              "Plus le son entre fort, plus il ressort bas. Pour des batteries aplaties et sales.",
+              "The louder the sound comes in, the quieter it goes out. For flat, dirty drums.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["VELVET", "VELVET"],
+        reglages: [
+          {
+            nom: ["Ratio", "Ratio"],
+            quoi: [
+              "Combien elle retient ce qui dépasse le seuil. Plus haut : plus serré.",
+              "How much it holds back what goes over the threshold. Higher: tighter.",
+            ],
+          },
+          {
+            nom: ["Tube", "Tube"],
+            quoi: [
+              "Combien les lampes chauffent : de l'épaisseur, puis de la saturation.",
+              "How hot the tubes run: thickness first, then saturation.",
+            ],
+          },
+          {
+            nom: ["Body", "Body"],
+            quoi: [
+              "Plus ou moins de grave, après la compression.",
+              "More or less low end, after the compression.",
+            ],
+          },
+          {
+            nom: ["Air", "Air"],
+            quoi: [
+              "Plus ou moins d'aigu, après la compression. Ouvre une voix.",
+              "More or less highs, after the compression. Opens up a vocal.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["DRUM", "DRUM"],
+        reglages: [
+          {
+            nom: ["Mode", "Mode"],
+            quoi: ["La façon dont Drive sature.", "The way Drive saturates."],
+            choix: [
+              {
+                nom: "Soft",
+                quoi: ["rond.", "round."],
+              },
+              {
+                nom: "Firm",
+                quoi: ["plus franc.", "firmer."],
+              },
+              {
+                nom: "Hard",
+                quoi: [
+                  "coupe net, avec plus de grave.",
+                  "clips hard, with more low end.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Drive", "Drive"],
+            quoi: [
+              "Pousse la batterie dans la saturation. Le volume reste le même si Auto est allumé.",
+              "Pushes the drums into saturation. The volume stays the same when Auto is on.",
+            ],
+          },
+          {
+            nom: ["Crunch", "Crunch"],
+            quoi: [
+              "Croque le médium et l'aigu, sans toucher au grave.",
+              "Bites into the mids and highs, without touching the lows.",
+            ],
+          },
+          {
+            nom: ["Damp", "Damp"],
+            quoi: [
+              "Coupe l'aigu que la saturation a ajouté.",
+              "Cuts the highs that saturation added.",
+            ],
+          },
+          {
+            nom: ["Transients", "Transients"],
+            quoi: [
+              "À droite, les coups claquent plus. À gauche, ce qui traîne derrière eux disparaît.",
+              "To the right, hits snap more. To the left, what trails behind them disappears.",
+            ],
+          },
+          {
+            nom: ["Boom", "Boom"],
+            quoi: [
+              "Un grave qui résonne à chaque coup, comme une peau qu'on frappe.",
+              "A low note that rings on every hit, like a drum skin being struck.",
+            ],
+          },
+          {
+            nom: ["Boom Freq", "Boom Freq"],
+            quoi: [
+              "La note de ce grave. Accorde-la sur ton kick ou ta basse.",
+              "The note of that low end. Tune it to your kick or your bass.",
+            ],
+          },
+          {
+            nom: ["Boom Decay", "Boom Decay"],
+            quoi: [
+              "Combien de temps ce grave résonne.",
+              "How long that low end rings.",
+            ],
+          },
+          {
+            nom: ["Comp", "Comp"],
+            quoi: [
+              "Un petit compresseur à l'entrée de DRUM, déjà réglé pour la batterie.",
+              "A small compressor at the input of DRUM, already set for drums.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["GLUE", "GLUE"],
+        reglages: [
+          {
+            nom: ["Ratio", "Ratio"],
+            quoi: [
+              "Combien elle retient ce qui dépasse le seuil. Plus haut : plus serré.",
+              "How much it holds back what goes over the threshold. Higher: tighter.",
+            ],
+          },
+          {
+            nom: ["Range", "Range"],
+            quoi: [
+              "Le maximum que GLUE a le droit de retirer. À -3 dB, impossible d'écraser le mix.",
+              "The most GLUE is allowed to take away. At -3 dB, the mix cannot be crushed.",
+            ],
+          },
+          {
+            nom: ["Soft Clip", "Soft Clip"],
+            quoi: [
+              "Arrondit les sommets à la sortie de GLUE : plus fort sans dépasser.",
+              "Rounds the peaks at the output of GLUE: louder without going over.",
+            ],
+          },
+          {
+            nom: ["Release Auto", "Auto release"],
+            quoi: [
+              "La position Auto de Release : elle s'adapte au son, le classique du bus.",
+              "The Auto position of Release: it follows the sound, the bus classic.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Entrée et sortie", "In and out"],
+        reglages: [
+          {
+            nom: ["Input", "Input"],
+            quoi: [
+              "Le niveau qui entre. Plus haut : toutes les machines travaillent plus.",
+              "The input level. Higher: every machine works harder.",
+            ],
+          },
+          {
+            nom: ["Low Cut", "Low Cut"],
+            quoi: [
+              "Les compresseurs n'écoutent pas sous cette fréquence : le kick ne fait plus pomper le reste. Le son, lui, garde ses graves.",
+              "The compressors do not listen below this frequency: the kick stops pumping the rest. The sound itself keeps its lows.",
+            ],
+          },
+          {
+            nom: ["Sidechain", "Sidechain"],
+            quoi: [
+              "Ce que les compresseurs écoutent : cette piste, ou une autre.",
+              "What the compressors listen to: this track, or another one.",
+            ],
+          },
+          {
+            nom: ["Stereo Link", "Stereo Link"],
+            quoi: [
+              "À 100 %, la gauche et la droite baissent ensemble. À 0 %, chacune pour soi.",
+              "At 100 %, left and right go down together. At 0 %, each on its own.",
+            ],
+          },
+          {
+            nom: ["Auto Gain", "Auto Gain"],
+            quoi: [
+              "Rend le volume que la compression enlève. Tu compares le son, pas la force.",
+              "Gives back the volume that compression takes away. You compare the sound, not the loudness.",
+            ],
+          },
+          {
+            nom: ["Plafond", "Ceiling"],
+            quoi: [
+              "Le son ne dépasse jamais 0 dB en sortant.",
+              "The sound never goes over 0 dB on its way out.",
+            ],
+          },
+          {
+            nom: ["Qualité", "Quality"],
+            quoi: [
+              "Combien de fois plus vite Comp calcule. Plus haut : saturation plus propre dans l'aigu, plus de processeur.",
+              "How many times faster Comp computes. Higher: cleaner saturation in the highs, more CPU.",
+            ],
+          },
+          {
+            nom: ["Mix", "Mix"],
+            quoi: [
+              "Le mélange entre le son d'origine et tout Comp.",
+              "The blend between the original sound and all of Comp.",
+            ],
+          },
+          {
+            nom: ["Output", "Output"],
+            quoi: [
+              "Le volume à la sortie de Comp.",
+              "The volume at the output of Comp.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Caisse claire qui claque", "Snare that cracks"],
+        [
+          "PUNCH, 4:1, Attack long, Release court, 4 à 6 dB retirés.",
+          "PUNCH, 4:1, long Attack, short Release, 4 to 6 dB of reduction.",
+        ],
+      ],
+      [
+        ["Coller un bus", "Gluing a bus"],
+        [
+          "GLUE, 2:1, Attack 30 ms, Release Auto, 2 dB retirés.",
+          "GLUE, 2:1, Attack 30 ms, Auto Release, 2 dB of reduction.",
+        ],
+      ],
+    ],
+  },
+  multiband: {
+    debut: [
+      [
+        "Place les coupures dans les creux de ton morceau.",
+        "Put the crossovers in the dips of your track.",
+      ],
+      [
+        "Dans chaque bande, tire le seuil vers le bas jusqu'à la voir travailler.",
+        "In each band, drag the threshold down until you see it work.",
+      ],
+      [
+        "Vise 1 à 3 dB retirés sur un mix, 3 à 6 sur une batterie.",
+        "Aim for 1 to 3 dB of reduction on a mix, 3 to 6 on drums.",
+      ],
+      [
+        "Dose tout d'un geste avec Amount.",
+        "Dose everything at once with Amount.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Les bandes", "The bands"],
+        reglages: [
+          {
+            nom: ["La coupure", "Crossover"],
+            quoi: [
+              "La limite entre deux bandes. Tire-la de côté, par son trait ou par son chiffre. Elle ne passe jamais par-dessus la suivante. Double-clic : départ.",
+              "The border between two bands. Drag it sideways, by its line or its number. It never crosses the next one. Double-click: default.",
+            ],
+            usage: [
+              "Place-la dans un creux du morceau, jamais au milieu de la note de la basse.",
+              "Put it in a gap of the track, never in the middle of the bass note.",
+            ],
+          },
+          {
+            nom: ["La bande", "The band"],
+            quoi: [
+              "Allume ou éteint cette bande. Éteinte, son passage du son n'est pas touché du tout.",
+              "Turns this band on or off. Off, its part of the sound is not touched at all.",
+            ],
+          },
+          {
+            nom: ["Threshold", "Threshold"],
+            quoi: [
+              "Au-dessus de ce niveau, la bande est retenue. Plus bas : elle travaille plus. À 0 dB, elle ne retient rien.",
+              "Above this level, the band is held back. Lower: it works harder. At 0 dB, it holds nothing back.",
+            ],
+            usage: [
+              "Vise 1 à 3 dB retirés sur un mix, 3 à 6 sur une batterie.",
+              "Aim for 1 to 3 dB removed on a mix, 3 to 6 on drums.",
+            ],
+          },
+          {
+            nom: ["Ratio", "Ratio"],
+            quoi: [
+              "Combien la bande retient ce qui dépasse. 1.5:1 ne s'entend presque pas, 4:1 est ferme, inf:1 est un mur.",
+              "How much the band holds back what goes over. 1.5:1 is barely heard, 4:1 is firm, inf:1 is a wall.",
+            ],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Le temps pour retenir, choisi tout seul entre ces deux bornes : au plus court sur un gros pic, plus long sinon. Le petit trait dit où il en est. Tire un bout, ou le milieu.",
+              "The time to hold back, chosen on its own between these two ends: shortest on a big peak, longer otherwise. The small line shows where it is. Drag one end, or the middle.",
+            ],
+            usage: [
+              "Long dans le grave, pour que le kick garde son coup. Court dans l'aigu.",
+              "Long in the lows, so the kick keeps its punch. Short in the highs.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Le temps pour relâcher, choisi tout seul entre ces deux bornes : court après un pic isolé, long quand la bande est retenue depuis longtemps. Ça ne pompe pas. Tire un bout, ou le milieu.",
+              "The time to let go, chosen on its own between these two ends: short after a single peak, long when the band has been held for a while. It does not pump. Drag one end, or the middle.",
+            ],
+          },
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "Le volume de la bande, après la compression. Avec Match, tu changes l'équilibre du son, pas sa force.",
+              "The band's volume, after compression. With Match, you change the balance of the sound, not its loudness.",
+            ],
+          },
+          {
+            nom: ["Level", "Level"],
+            quoi: [
+              "En parallèle : combien de cette bande compressée s'ajoute au son d'origine. Tout en bas : rien.",
+              "In parallel: how much of this compressed band is added to the original sound. All the way down: none.",
+            ],
+          },
+          {
+            nom: ["Floor", "Floor"],
+            quoi: [
+              "Sous ce niveau, un son compte comme faible : c'est là que Lift agit.",
+              "Below this level, a sound counts as quiet: that is where Lift works.",
+            ],
+          },
+          {
+            nom: ["Lift", "Lift"],
+            quoi: [
+              "À droite, les sons faibles remontent : détails, pièce, queues. À gauche, ils descendent : moins de souffle et de pièce. Au milieu : rien.",
+              "To the right, quiet sounds come up: detail, room, tails. To the left, they go down: less noise and room. In the middle: nothing.",
+            ],
+            usage: [
+              "Un peu dans l'aigu, et les détails d'un morceau reviennent sans le rendre plus fort.",
+              "A little in the highs, and the details of a track come back without making it louder.",
+            ],
+          },
+          {
+            nom: ["Solo", "Solo"],
+            quoi: [
+              "Écoute cette bande seule. Tu peux en allumer plusieurs. Le projet ne le garde pas.",
+              "Listen to this band alone. You can turn on several. The project does not keep it.",
+            ],
+            usage: [
+              "Pour choisir une coupure : on entend tout de suite ce qui tombe du mauvais côté.",
+              "To choose a crossover: you hear at once what falls on the wrong side.",
+            ],
+          },
+          {
+            nom: ["Lier", "Link"],
+            quoi: [
+              "Les bandes liées se règlent ensemble : bouge un réglage de l'une, les autres font le même chemin et gardent leurs écarts. Clic droit : toutes, ou aucune.",
+              "Linked bands are set together: move a setting on one, the others travel the same distance and keep their offsets. Right-click: all, or none.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Ce qu'on voit", "What you see"],
+        reglages: [
+          {
+            nom: ["Le volume de la bande", "Band volume"],
+            quoi: [
+              "Tire de haut en bas pour monter ou baisser la bande. La courbe suit ce que Multiband change en ce moment, et le chiffre au-dessus dit de combien de dB.",
+              "Drag up and down to raise or lower the band. The curve follows what Multiband changes right now, and the number above says by how many dB.",
+            ],
+          },
+          {
+            nom: ["Le seuil à la souris", "Threshold by hand"],
+            quoi: [
+              "Tire de haut en bas, n'importe où dans la bande : au-dessus du trait, elle est retenue. La molette, ou Cmd et tirer, règle le Ratio. Chaque bande a sa couleur : vive, elle dépasse le seuil.",
+              "Drag up and down, anywhere in the band: above the line, it is held back. The wheel, or Cmd and drag, sets the Ratio. Each band has its color: bright, it goes over the threshold.",
+            ],
+          },
+          {
+            nom: ["La courbe", "The curve"],
+            quoi: [
+              "De gauche à droite ce qui entre, de bas en haut ce qui sort. La bille suit le son. Tire de côté pour Thresh, de haut en bas pour Ratio.",
+              "Left to right, what comes in; bottom to top, what goes out. The ball follows the sound. Drag sideways for Thresh, up and down for Ratio.",
+            ],
+          },
+          {
+            nom: ["Le plancher", "The floor"],
+            quoi: [
+              "Sous ce trait, Lift agit : la flèche dit s'il relève les sons faibles ou s'il les baisse. Tire-le de haut en bas.",
+              "Below this line, Lift works: the arrow tells whether it raises quiet sounds or lowers them. Drag it up or down.",
+            ],
+          },
+          {
+            nom: ["Le volume entendu", "Loudness"],
+            quoi: [
+              "Le volume tel que l'oreille l'entend, sur trois secondes, avant et après Multiband. Avec Match, les deux se rejoignent.",
+              "The volume the way the ear hears it, over three seconds, before and after Multiband. With Match, the two meet.",
+            ],
+          },
+          {
+            nom: ["Écouter la différence", "Listen to the difference"],
+            quoi: [
+              "N'entendre que ce que Multiband change, pour savoir ce qu'il enlève ou ajoute. Le projet ne le garde pas.",
+              "Hear only what Multiband changes, to know what it removes or adds. The project does not keep it.",
+            ],
+            usage: [
+              "Si tu reconnais le morceau en entier, tu en fais trop.",
+              "If you recognise the whole track, you are overdoing it.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le tout", "Everything"],
+        reglages: [
+          {
+            nom: ["Amount", "Amount"],
+            quoi: [
+              "Tout ce que Multiband fait, d'un seul geste. 0 % : rien. 100 % : tes réglages. 200 % : deux fois plus.",
+              "Everything Multiband does, in one move. 0%: nothing. 100%: your settings. 200%: twice as much.",
+            ],
+            usage: [
+              "Règle les bandes un peu trop fort, puis reviens ici jusqu'à ce que ce soit juste bien.",
+              "Set the bands a bit too strong, then come back here until it is just right.",
+            ],
+          },
+          {
+            nom: ["Time", "Time"],
+            quoi: [
+              "Multiplie tous les temps des cinq bandes. Plus petit : nerveux. Plus grand : posé.",
+              "Multiplies every time in all five bands. Smaller: snappy. Larger: relaxed.",
+            ],
+          },
+          {
+            nom: ["RMS", "RMS"],
+            quoi: [
+              "Ce que les bandes écoutent. À gauche, les pics : ça attrape les coups. À droite, la moyenne : ça suit le volume, plus doux.",
+              "What the bands listen to. To the left, the peaks: it catches the hits. To the right, the average: it follows the volume, gentler.",
+            ],
+          },
+          {
+            nom: ["Knee", "Knee"],
+            quoi: [
+              "La douceur du seuil. Grand : la bande commence à retenir avant, petit à petit. À 0 dB : d'un coup.",
+              "How soft the threshold is. Large: the band starts holding back earlier, little by little. At 0 dB: all at once.",
+            ],
+          },
+          {
+            nom: ["Stereo Link", "Stereo Link"],
+            quoi: [
+              "À 100 %, les deux canaux baissent ensemble et l'image ne bouge pas. À 0 %, chacun pour soi.",
+              "At 100%, both channels go down together and the image does not move. At 0%, each on its own.",
+            ],
+          },
+          {
+            nom: ["Parallel", "Parallel"],
+            quoi: [
+              "Le son d'origine reste entier, et les bandes compressées s'ajoutent par-dessus. Plus dense, sans perdre les coups. Gain devient Level.",
+              "The original sound stays whole, and the compressed bands are added on top. Denser, without losing the hits. Gain becomes Level.",
+            ],
+            usage: [
+              "Pour épaissir une batterie qui claque déjà bien.",
+              "To thicken drums that already hit well.",
+            ],
+          },
+          {
+            nom: ["Match", "Match"],
+            quoi: [
+              "Garde le même volume qu'à l'entrée, tel que l'oreille l'entend. Tu compares le son, pas sa force.",
+              "Keeps the same volume as the input, the way the ear hears it. You compare the sound, not its loudness.",
+            ],
+          },
+          {
+            nom: ["Les canaux", "Channels"],
+            quoi: [
+              "Ce que Multiband travaille : les deux côtés, le centre et les côtés à part, ou une seule de ces parties.",
+              "What Multiband works on: both sides, the centre and the sides apart, or just one of these parts.",
+            ],
+            choix: [
+              {
+                nom: "Stereo",
+                quoi: [
+                  "les deux côtés, ensemble ou non selon Link.",
+                  "both sides, together or not depending on Link.",
+                ],
+              },
+              {
+                nom: "Mid/Side",
+                quoi: [
+                  "le centre d'un côté, les côtés de l'autre. Link les garde ensemble.",
+                  "the centre on one hand, the sides on the other. Link keeps them together.",
+                ],
+              },
+              {
+                nom: "Mid",
+                quoi: [
+                  "seulement ce qui est au centre.",
+                  "only what is in the centre.",
+                ],
+              },
+              {
+                nom: "Side",
+                quoi: ["seulement les côtés.", "only the sides."],
+              },
+              {
+                nom: "Left",
+                quoi: ["seulement la gauche.", "only the left."],
+              },
+              {
+                nom: "Right",
+                quoi: ["seulement la droite.", "only the right."],
+              },
+            ],
+          },
+          {
+            nom: ["La pente", "Slope"],
+            quoi: [
+              "Comment les bandes se séparent. 12 dB : elles se fondent. 48 dB : elles se coupent net.",
+              "How the bands separate. 12 dB: they blend. 48 dB: they split cleanly.",
+            ],
+            choix: [
+              {
+                nom: "12 dB",
+                quoi: [
+                  "les bandes se fondent, c'est le plus doux.",
+                  "the bands blend, it is the softest.",
+                ],
+              },
+              {
+                nom: "24 dB",
+                quoi: [
+                  "le bon équilibre, bon partout.",
+                  "the right balance, good everywhere.",
+                ],
+              },
+              {
+                nom: "48 dB",
+                quoi: [
+                  "chaque bande est bien séparée. Pour un grave précis.",
+                  "each band is well separated. For a precise low end.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Qualité", "Quality"],
+            quoi: [
+              "Comment le son est coupé en bandes. High et Ultra : phase linéaire, le son ne bouge pas là où rien ne travaille. Live : sans retard, pour jouer.",
+              "How the sound is split into bands. High and Ultra: linear phase, the sound does not change where nothing works. Live: no delay, for playing.",
+            ],
+            choix: [
+              {
+                nom: "Live",
+                quoi: [
+                  "aucun retard, pour jouer et enregistrer.",
+                  "no delay, for playing and recording.",
+                ],
+              },
+              {
+                nom: "High",
+                quoi: [
+                  "phase linéaire : propre, avec un petit retard que Sonaa Studio compense.",
+                  "linear phase: clean, with a small delay that Sonaa Studio makes up for.",
+                ],
+              },
+              {
+                nom: "Ultra",
+                quoi: [
+                  "phase linéaire, encore plus nette dans le grave. Pour finir un morceau.",
+                  "linear phase, even sharper in the low end. For finishing a track.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Sidechain", "Sidechain"],
+            quoi: [
+              "Ce que les bandes écoutent : cette piste, ou une autre. Le kick peut creuser le grave d'une basse sans toucher au reste.",
+              "What the bands listen to: this track, or another. The kick can carve the low end of a bass without touching the rest.",
+            ],
+            usage: [
+              "Pratique sur un bus de synthés : ils se poussent seulement là où le kick passe.",
+              "Handy on a synth bus: they move aside only where the kick goes.",
+            ],
+          },
+          {
+            nom: ["Input", "Input"],
+            quoi: [
+              "Le niveau qui entre. Plus haut : les cinq bandes travaillent plus.",
+              "The level going in. Higher: all five bands work harder.",
+            ],
+          },
+          {
+            nom: ["Output", "Output"],
+            quoi: [
+              "Le volume à la sortie de Multiband.",
+              "The volume at Multiband's output.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Batterie plus dense", "Denser drums"],
+        [
+          "Parallel allumé, 4:1 sur les bandes, puis Level à ton goût.",
+          "Parallel on, 4:1 on the bands, then Level to taste.",
+        ],
+      ],
+      [
+        ["Le kick creuse la basse", "Kick ducks the bass"],
+        [
+          "Sidechain sur la piste du kick, seule la bande grave travaille.",
+          "Sidechain on the kick track, only the low band works.",
+        ],
+      ],
+    ],
+  },
+  punch: {
+    debut: [
+      [
+        "Pose Punch sur une batterie ou une percussion.",
+        "Put Punch on drums or percussion.",
+      ],
+      [
+        "Attack à droite : ça claque. À gauche : ça s'adoucit.",
+        "Attack to the right: it snaps. To the left: it softens.",
+      ],
+      [
+        "Sustain décide de la longueur derrière le coup.",
+        "Sustain sets how long the tail is.",
+      ],
+      [
+        "Allume Auto Gain pour comparer à volume égal.",
+        "Switch on Auto Gain to compare at equal volume.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Le coup", "The hit"],
+        reglages: [
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "À droite, le début de chaque coup claque plus fort. À gauche, il s'adoucit. Le reste du son ne bouge pas.",
+              "To the right, the start of each hit snaps harder. To the left, it softens. The rest of the sound stays put.",
+            ],
+            usage: [
+              "Une caisse molle qui se perd dans le mix : pousse à droite, elle passe devant.",
+              "A soft snare lost in the mix: push right, it steps forward.",
+            ],
+          },
+          {
+            nom: ["Sustain", "Sustain"],
+            quoi: [
+              "À droite, ce qui suit le coup remonte : corps, pièce, queue. À gauche, le son devient court et sec.",
+              "To the right, what follows the hit comes up: body, room, tail. To the left, the sound gets short and dry.",
+            ],
+            usage: [
+              "À gauche, une boucle trop longue devient sèche et laisse de la place à la basse.",
+              "To the left, a loop that rings too long turns dry and leaves room for the bass.",
+            ],
+          },
+          {
+            nom: ["Durée de l’attaque", "Attack length"],
+            quoi: [
+              "Combien de temps après le coup compte comme de l'attaque. Court : un clic. Long : tout l'impact.",
+              "How much time after the hit counts as attack. Short: a click. Long: the whole impact.",
+            ],
+          },
+          {
+            nom: ["Durée du sustain", "Sustain length"],
+            quoi: [
+              "Jusqu'où Sustain agit après le coup. Court : juste derrière. Long : toute la queue.",
+              "How far Sustain acts after the hit. Short: just behind it. Long: the whole tail.",
+            ],
+          },
+          {
+            nom: ["Floor", "Floor"],
+            quoi: [
+              "Sous ce niveau, Punch n'ajoute rien : le souffle et les petits bruits restent en bas.",
+              "Below this level, Punch adds nothing: hiss and small noises stay down.",
+            ],
+          },
+          {
+            nom: ["L’onde", "The waveform"],
+            quoi: [
+              "Le son qui sort, en direct. Vif, au bout des barres : ce que Punch ajoute. Pâle : ce qu'il enlève. En bas, de combien de dB, l'attaque et le sustain chacun de sa couleur.",
+              "The sound that comes out, live. Bright, at the end of the bars: what Punch adds. Pale: what it takes away. At the bottom, by how many dB, attack and sustain each in its own color.",
+            ],
+          },
+          {
+            nom: ["Le coup dessiné", "The drawn hit"],
+            quoi: [
+              "Un coup, avant en trait gris et après en couleur. Tire un point : haut et bas pour la force, de côté pour la durée. Double-clic : zéro.",
+              "One hit, before as a grey line and after in color. Drag a point: up and down for strength, sideways for length. Double-click: zero.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les trois bandes", "Three bands"],
+        reglages: [
+          {
+            nom: ["Bands", "Bands"],
+            quoi: [
+              "Coupe le son en trois bandes. Chacune ajoute ses réglages à ceux du haut : resserre le grave, ouvre l'aigu.",
+              "Splits the sound into three bands. Each adds its settings to the main ones: tighten the lows, open the highs.",
+            ],
+          },
+          {
+            nom: ["Coupure grave", "Low crossover"],
+            quoi: [
+              "La limite entre les graves et les médiums.",
+              "The border between lows and mids.",
+            ],
+          },
+          {
+            nom: ["Coupure aiguë", "High crossover"],
+            quoi: [
+              "La limite entre les médiums et les aigus.",
+              "The border between mids and highs.",
+            ],
+          },
+          {
+            nom: ["Attaque de la bande", "Band attack"],
+            quoi: [
+              "L'attaque de cette bande, en plus du grand réglage Attack.",
+              "This band's attack, on top of the main Attack setting.",
+            ],
+          },
+          {
+            nom: ["Sustain de la bande", "Band sustain"],
+            quoi: [
+              "Le sustain de cette bande, en plus du grand réglage Sustain.",
+              "This band's sustain, on top of the main Sustain setting.",
+            ],
+          },
+          {
+            nom: ["Solo", "Solo"],
+            quoi: ["Écoute cette bande seule.", "Hear this band alone."],
+          },
+        ],
+      },
+      {
+        titre: ["Où et comment", "Where and how"],
+        reglages: [
+          {
+            nom: ["Où", "Where"],
+            quoi: [
+              "Stéréo : tout le son. Mid : seulement ce qui est au centre. Side : seulement les côtés.",
+              "Stereo: the whole sound. Mid: only what is in the center. Side: only the sides.",
+            ],
+            choix: [
+              {
+                nom: "Stéréo",
+                quoi: ["tout le son.", "the whole sound."],
+              },
+              {
+                nom: "Mid",
+                quoi: [
+                  "le centre : kick, basse, voix.",
+                  "the centre: kick, bass, voice.",
+                ],
+              },
+              {
+                nom: "Side",
+                quoi: [
+                  "les côtés : largeur et réverbe.",
+                  "the sides: width and reverb.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Sidechain", "Sidechain"],
+            quoi: [
+              "Les coups viennent de cette piste, ou d'une autre : ton kick peut faire claquer une nappe.",
+              "The hits come from this track, or from another one: your kick can make a pad snap.",
+            ],
+          },
+          {
+            nom: ["Lookahead", "Lookahead"],
+            quoi: [
+              "Écoute deux millisecondes d'avance : l'attaque est prise dès son tout début. Sonaa Studio compense le retard.",
+              "Listens two milliseconds ahead: the attack is caught from its very start. Sonaa Studio compensates the delay.",
+            ],
+          },
+          {
+            nom: ["Écoute : Tout", "Listen: All"],
+            quoi: [
+              "Le son normal, tel qu'il sort.",
+              "The normal sound, as it comes out.",
+            ],
+          },
+          {
+            nom: ["Écoute : Attaque", "Listen: Attack"],
+            quoi: [
+              "Écoute seulement ce que Punch prend pour de l'attaque. Pratique pour régler sa durée.",
+              "Hear only what Punch takes as attack. Handy for setting its length.",
+            ],
+          },
+          {
+            nom: ["Écoute : Corps", "Listen: Body"],
+            quoi: [
+              "Écoute le son sans ses attaques.",
+              "Hear the sound without its attacks.",
+            ],
+          },
+          {
+            nom: ["Écoute : Différence", "Listen: Difference"],
+            quoi: [
+              "Écoute seulement ce que Punch change.",
+              "Hear only what Punch changes.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La sortie", "Output"],
+        reglages: [
+          {
+            nom: ["Clip", "Clip"],
+            quoi: [
+              "Arrondit les coups qui dépassent le plafond. Plus fort, sans crête qui sort.",
+              "Rounds off the hits that go over the ceiling. Louder, with no stray peak.",
+            ],
+          },
+          {
+            nom: ["Plafond", "Ceiling"],
+            quoi: [
+              "Le niveau que le son ne dépasse jamais quand Clip est allumé.",
+              "The level the sound never goes over when Clip is on.",
+            ],
+          },
+          {
+            nom: ["Auto Gain", "Auto Gain"],
+            quoi: [
+              "Garde le même volume qu'avant Punch. Tu compares le claquant, pas juste plus fort.",
+              "Keeps the same volume as before Punch. You compare the snap, not just louder.",
+            ],
+          },
+          {
+            nom: ["Mix", "Mix"],
+            quoi: [
+              "Le mélange entre le son d'origine et le son travaillé.",
+              "The blend between the original sound and the processed one.",
+            ],
+          },
+          {
+            nom: ["Output", "Output"],
+            quoi: ["Le volume à la sortie.", "The output volume."],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Kick qui passe devant", "Kick up front"],
+        [
+          "Attack vers la droite, Sustain un peu à gauche.",
+          "Attack to the right, Sustain a little to the left.",
+        ],
+      ],
+      [
+        ["Boucle trop roomy", "Loop with too much room"],
+        [
+          "Sustain à gauche, Attack au milieu.",
+          "Sustain to the left, Attack in the middle.",
+        ],
+      ],
+    ],
+  },
+  duck: {
+    debut: [
+      [
+        "Pose Duck sur la basse ou les nappes.",
+        "Put Duck on the bass or the pads.",
+      ],
+      [
+        "Depth dit de combien le volume plonge.",
+        "Depth sets how far the volume dips.",
+      ],
+      [
+        "Rate donne le rythme, ou allume Trigger pour suivre le kick.",
+        "Rate sets the rhythm, or turn on Trigger to follow the kick.",
+      ],
+      [
+        "Choisis une courbe prête, puis tire ses points.",
+        "Pick a ready curve, then drag its points.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["La courbe", "The curve"],
+        reglages: [
+          {
+            nom: ["Depth", "Depth"],
+            quoi: [
+              "Jusqu'où le volume descend. À 100 %, la piste disparaît sous le kick.",
+              "How far down the volume goes. At 100 %, the track disappears under the kick.",
+            ],
+            usage: [
+              "Autour de 50 %, la basse laisse passer le kick sans pomper. À fond : la pompe de la house.",
+              "Around 50%, the bass lets the kick through without pumping. All the way: the house pump.",
+            ],
+          },
+          {
+            nom: ["Smooth", "Smooth"],
+            quoi: [
+              "Arrondit la courbe pour éviter les clics sur une basse.",
+              "Rounds the curve to avoid clicks on a bass.",
+            ],
+          },
+          {
+            nom: ["Rate", "Rate"],
+            quoi: [
+              "La durée d'un cycle. Déclenché par un coup : la durée de la courbe après lui.",
+              "The length of a cycle. When triggered by a hit: the length of the curve after it.",
+            ],
+          },
+          {
+            nom: ["Flip", "Flip"],
+            quoi: [
+              "Retourne la courbe : le son monte là où il descendait.",
+              "Flips the curve: the sound rises where it fell.",
+            ],
+          },
+          {
+            nom: ["Courbes prêtes", "Ready curves"],
+            quoi: [
+              "Un clic pose cette courbe. Tu peux ensuite tirer ses points.",
+              "One click puts this curve in. You can then drag its points.",
+            ],
+          },
+          {
+            nom: ["Snap", "Snap"],
+            quoi: [
+              "Les points se collent à la grille.",
+              "Points stick to the grid.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le déclencheur", "The trigger"],
+        reglages: [
+          {
+            nom: ["Trigger", "Trigger"],
+            quoi: [
+              "Allumé : la courbe repart à chaque coup de la piste écoutée. Éteint : elle suit le tempo.",
+              "On: the curve restarts on every hit of the track listened to. Off: it follows the tempo.",
+            ],
+          },
+          {
+            nom: ["Déclenché par", "Triggered by"],
+            quoi: [
+              "Audio : les coups de la piste écoutée. MIDI : ses notes, plus précis.",
+              "Audio: the hits of the track listened to. MIDI: its notes, more precise.",
+            ],
+            choix: [
+              {
+                nom: "Audio",
+                quoi: [
+                  "les coups du son écouté.",
+                  "the hits in the sound it listens to.",
+                ],
+              },
+              {
+                nom: "MIDI",
+                quoi: [
+                  "les notes de sa piste, sans aucun raté.",
+                  "the notes of its track, never a miss.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Threshold", "Threshold"],
+            quoi: [
+              "Le niveau qu'un coup doit dépasser pour lancer la courbe.",
+              "The level a hit must go over to start the curve.",
+            ],
+          },
+          {
+            nom: ["Hold", "Hold"],
+            quoi: [
+              "Le temps minimum entre deux coups : évite qu'un seul kick compte deux fois.",
+              "The minimum time between two hits: keeps one kick from counting twice.",
+            ],
+          },
+          {
+            nom: ["SC Gain", "SC Gain"],
+            quoi: [
+              "Le niveau de ce que le déclencheur entend. Monte si des coups sont manqués.",
+              "The level of what the trigger hears. Raise it if hits are missed.",
+            ],
+          },
+          {
+            nom: ["SC Mix", "SC Mix"],
+            quoi: [
+              "Le mélange entre la piste écoutée et la tienne, pour le déclencheur seulement.",
+              "The mix between the track listened to and yours, for the trigger only.",
+            ],
+          },
+          {
+            nom: ["SC EQ", "SC EQ"],
+            quoi: [
+              "Filtre ce que le déclencheur entend, pour ne garder que le kick. Le son de ta piste ne change jamais.",
+              "Filters what the trigger hears, to keep only the kick. Your track's sound never changes.",
+            ],
+          },
+          {
+            nom: ["Filtre du déclencheur", "Trigger filter"],
+            quoi: [
+              "Ce que le déclencheur garde pour repérer les coups.",
+              "What the trigger keeps to spot the hits.",
+            ],
+          },
+          {
+            nom: ["Q", "Q"],
+            quoi: [
+              "La largeur du filtre du déclencheur.",
+              "The width of the trigger's filter.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les trois bandes", "Three bands"],
+        reglages: [
+          {
+            nom: ["Bands", "Bands"],
+            quoi: [
+              "Coupe le son en trois bandes, chacune avec sa profondeur. Creuse les graves sous le kick sans toucher aux aigus.",
+              "Splits the sound into three bands, each with its own depth. Dig out the lows under the kick without touching the highs.",
+            ],
+          },
+          {
+            nom: ["Coupure grave", "Low crossover"],
+            quoi: [
+              "La limite entre les graves et les médiums.",
+              "The border between lows and mids.",
+            ],
+          },
+          {
+            nom: ["Coupure aiguë", "High crossover"],
+            quoi: [
+              "La limite entre les médiums et les aigus.",
+              "The border between mids and highs.",
+            ],
+          },
+          {
+            nom: ["Graves", "Lows"],
+            quoi: [
+              "Combien les graves descendent. C'est là que le kick a besoin de place.",
+              "How far the lows go down. That's where the kick needs room.",
+            ],
+          },
+          {
+            nom: ["Médiums", "Mids"],
+            quoi: [
+              "Combien les médiums descendent.",
+              "How far the mids go down.",
+            ],
+          },
+          {
+            nom: ["Aigus", "Highs"],
+            quoi: [
+              "Combien les aigus descendent. Laisse-les haut pour garder l'air.",
+              "How far the highs go down. Leave them up to keep the air.",
+            ],
+          },
+          {
+            nom: ["Solo", "Solo"],
+            quoi: [
+              "Écoute cette bande seule, avec son volume.",
+              "Hear this band alone, with its volume.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le grave", "The low end"],
+        reglages: [
+          {
+            nom: ["Rotate", "Rotate"],
+            quoi: [
+              "Tourne la phase sous 120 Hz pour que la basse et le kick s'ajoutent au lieu de s'annuler. 52 ms de retard, que Sonaa Studio compense.",
+              "Turns the phase below 120 Hz so the bass and the kick add up instead of canceling out. 52 ms of delay, which Sonaa Studio compensates.",
+            ],
+          },
+          {
+            nom: ["Angle", "Angle"],
+            quoi: [
+              "De combien la phase du grave tourne. Cherche l'endroit où le grave est le plus fort.",
+              "How far the phase of the lows turns. Look for the spot where the lows are strongest.",
+            ],
+          },
+          {
+            nom: ["Match", "Match"],
+            quoi: [
+              "Écoute trois secondes de kick et de basse, puis trouve l'angle tout seul.",
+              "Listens to three seconds of kick and bass, then finds the angle by itself.",
+            ],
+          },
+          {
+            nom: ["Mono", "Mono"],
+            quoi: [
+              "Bass : le grave au centre, le reste garde sa largeur. Mono : tout au centre.",
+              "Bass: the lows in the center, the rest keeps its width. Mono: everything in the center.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: [
+                  "la largeur reste telle quelle.",
+                  "the width stays as it is.",
+                ],
+              },
+              {
+                nom: "Bass",
+                quoi: [
+                  "le grave au centre, le reste garde sa largeur.",
+                  "the lows in the centre, the rest keeps its width.",
+                ],
+              },
+              {
+                nom: "Mono",
+                quoi: ["tout au centre.", "everything in the centre."],
+              },
+            ],
+          },
+          {
+            nom: ["Mono Freq", "Mono Freq"],
+            quoi: [
+              "Sous cette fréquence, tout est au centre.",
+              "Below this frequency, everything is in the center.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Le gate au pas", "Step gate"],
+        reglages: [
+          {
+            nom: ["Gate", "Gate"],
+            quoi: [
+              "Un gate au pas, sur une mesure, à la place de la courbe. Elle est gardée.",
+              "A step gate, over one bar, instead of the curve. The curve is kept.",
+            ],
+          },
+          {
+            nom: ["Pattern", "Pattern"],
+            quoi: [
+              "Huit motifs à toi pour le gate.",
+              "Eight patterns of your own for the gate.",
+            ],
+          },
+          {
+            nom: ["Pas", "Step"],
+            quoi: ["La durée d'un pas du gate.", "The length of a gate step."],
+          },
+          {
+            nom: ["Length", "Length"],
+            quoi: [
+              "La longueur de chaque pas ouvert.",
+              "The length of each open step.",
+            ],
+          },
+          {
+            nom: ["Fade", "Fade"],
+            quoi: [
+              "Adoucit le début et la fin de chaque pas.",
+              "Softens the start and the end of each step.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["La pompe de la house", "House pumping"],
+        [
+          "Trigger éteint, Rate 1/4, Depth à fond.",
+          "Trigger off, Rate 1/4, Depth all the way.",
+        ],
+      ],
+      [
+        ["La basse laisse passer le kick", "Bass makes room for the kick"],
+        [
+          "Trigger sur la piste du kick, Depth autour de 50 %.",
+          "Trigger on the kick track, Depth around 50 %.",
+        ],
+      ],
+    ],
+  },
+  gate: {
+    debut: [
+      [
+        "Choisis ce qui ouvre la porte : le volume (Level) ou des notes (Notes).",
+        "Pick what opens the gate: volume (Level) or notes (Notes).",
+      ],
+      [
+        "Descends Threshold jusqu'à ce qu'elle s'ouvre sur les bons coups.",
+        "Lower Threshold until it opens on the right hits.",
+      ],
+      ["Règle Attack, Hold et Release.", "Set Attack, Hold and Release."],
+      ["Floor : jusqu'où elle se ferme.", "Floor: how far it closes."],
+    ],
+    groupes: [
+      {
+        titre: ["Ce qui ouvre", "What opens it"],
+        reglages: [
+          {
+            nom: ["Trigger", "Trigger"],
+            quoi: [
+              "Ce qui ouvre la porte : le volume du son, ou des notes.",
+              "What opens the gate: the level of the sound, or notes.",
+            ],
+            usage: [
+              "Notes sur une nappe tenue : elle devient un rythme que tu joues au clavier.",
+              "Notes on a held pad: it becomes a rhythm that you play on the keyboard.",
+            ],
+            choix: [
+              {
+                nom: "Level",
+                quoi: [
+                  "le volume, comme une porte classique.",
+                  "the level, like a classic gate.",
+                ],
+              },
+              {
+                nom: "Notes",
+                quoi: [
+                  "chaque note l'ouvre, celles de la piste ou d'une autre.",
+                  "each note opens it, from this track or another.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["La piste qui commande", "The driving track"],
+            quoi: [
+              "Le son, ou les notes, d'une autre piste ouvrent la porte de celle-ci.",
+              "The sound, or the notes, of another track open the gate of this one.",
+            ],
+            usage: [
+              "Des charlestons qui ouvrent une nappe : elle prend leur groove.",
+              "Hi-hats that open a pad: it takes on their groove.",
+            ],
+          },
+          {
+            nom: ["Listen", "Listen"],
+            quoi: [
+              "Fait entendre ce qui commande la porte, après Low Cut et High Cut. Pour viser juste.",
+              "Plays what controls the gate, after Low Cut and High Cut. To aim right.",
+            ],
+          },
+          {
+            nom: ["Threshold", "Threshold"],
+            quoi: [
+              "Le volume à partir duquel la porte s'ouvre. Plus haut, seuls les coups les plus forts passent.",
+              "The level from which the gate opens. Higher, only the loudest hits go through.",
+            ],
+          },
+          {
+            nom: ["Return", "Return"],
+            quoi: [
+              "De combien le son doit redescendre avant qu'elle se referme. Sans lui, un son qui tremble au seuil la fait battre.",
+              "How far the sound must fall before it closes again. Without it, a sound that wavers at the threshold makes it flutter.",
+            ],
+            usage: [
+              "3 à 6 dB pour une batterie, 10 et plus pour une fin qui traîne.",
+              "3 to 6 dB for drums, 10 and up for a long tail.",
+            ],
+          },
+          {
+            nom: ["Low Cut", "Low Cut"],
+            quoi: [
+              "Enlève les graves de ce qui commande la porte. Le son que tu entends n'est pas touché.",
+              "Takes the lows out of what controls the gate. The sound you hear is not touched.",
+            ],
+            usage: [
+              "Sur une boucle : le kick n'ouvre plus rien, les charlestons oui.",
+              "On a loop: the kick opens nothing any more, the hi-hats do.",
+            ],
+          },
+          {
+            nom: ["High Cut", "High Cut"],
+            quoi: [
+              "Enlève les aigus de ce qui commande la porte : il ne reste que le corps, un kick par exemple.",
+              "Takes the highs out of what controls the gate: only the body is left, a kick for example.",
+            ],
+          },
+          {
+            nom: ["Flip", "Flip"],
+            quoi: [
+              "À l'envers : elle se ferme quand le son passe le seuil, et laisse passer le reste.",
+              "Upside down: it closes when the sound goes over the threshold, and lets the rest through.",
+            ],
+            usage: [
+              "En écoutant le kick : un trou net à chaque coup.",
+              "While listening to the kick: a clean hole at every hit.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les temps", "Timing"],
+        reglages: [
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Le temps que met la porte à s'ouvrir. Court : le claquant reste. Long : le son arrive en fondu, comme joué à l'envers.",
+              "How long the gate takes to open. Short: the snap stays. Long: the sound fades in, as if played backwards.",
+            ],
+          },
+          {
+            nom: ["Hold", "Hold"],
+            quoi: [
+              "Le temps où elle reste ouverte une fois le son redescendu.",
+              "How long it stays open once the sound has dropped.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Le temps que met la porte à se fermer. Court : une coupe nette. Long : le son meurt tout seul.",
+              "How long the gate takes to close. Short: a clean cut. Long: the sound dies away by itself.",
+            ],
+          },
+          {
+            nom: ["Sync", "Sync"],
+            quoi: [
+              "Chaque coup ouvre la porte pour une durée en notes, même si le son est plus long ou plus court.",
+              "Each hit opens the gate for a length in notes, even if the sound is longer or shorter.",
+            ],
+          },
+          {
+            nom: ["Length", "Length"],
+            quoi: [
+              "La durée que chaque coup ouvre, en notes, au tempo de la Session.",
+              "The length each hit opens, in notes, at the tempo of the Session.",
+            ],
+            usage: [
+              "1/16 sur des noires : une nappe hachée, tout droit.",
+              "1/16 on quarter notes: a chopped pad, dead straight.",
+            ],
+          },
+          {
+            nom: ["Look", "Look"],
+            quoi: [
+              "Prend de l'avance : la porte est déjà ouverte quand le coup arrive. Il retarde la piste d'autant, rattrapé partout.",
+              "Looks ahead: the gate is already open when the hit arrives. It delays the track by as much, made up everywhere.",
+            ],
+            usage: [
+              "0 ms pour jouer en direct, 1 ms suffit pour garder un claquant.",
+              "0 ms to play live, 1 ms is enough to keep a snap.",
+            ],
+            choix: [
+              {
+                nom: "0 ms",
+                quoi: ["aucun retard.", "no delay."],
+              },
+              {
+                nom: "1 ms",
+                quoi: ["assez pour une batterie.", "enough for drums."],
+              },
+              {
+                nom: "5 ms",
+                quoi: [
+                  "pour une attaque lente sans rien perdre du coup.",
+                  "for a slow attack without losing any of the hit.",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La sortie et l'écran", "Output and screen"],
+        reglages: [
+          {
+            nom: ["Floor", "Floor"],
+            quoi: [
+              "Ce qui reste du son quand la porte est fermée. Tout en bas, le silence. Plus haut, il recule sans disparaître.",
+              "What is left of the sound when the gate is closed. All the way down, silence. Higher, it steps back without vanishing.",
+            ],
+            usage: [
+              "-10 à -20 dB pour calmer une boucle sans qu'on entende la coupe.",
+              "-10 to -20 dB to calm a loop without hearing the cut.",
+            ],
+          },
+          {
+            nom: ["Mix", "Mix"],
+            quoi: [
+              "Le mélange entre le son d'origine et le son coupé.",
+              "The blend between the original sound and the gated one.",
+            ],
+          },
+          {
+            nom: ["Output", "Output"],
+            quoi: ["Le volume à la sortie.", "The output volume."],
+          },
+          {
+            nom: ["La porte", "The gate"],
+            quoi: [
+              "Pâle : ce qui arrive. En couleur : ce qui passe. À droite, la porte s'ouvre et se ferme avec le son. Tire la ligne du seuil, les pointillés disent où elle se referme.",
+              "Pale: what arrives. In color: what gets through. On the right, the gate opens and closes with the sound. Drag the threshold line, the dots show where it closes again.",
+            ],
+          },
+          {
+            nom: ["Les trois points", "The three points"],
+            quoi: [
+              "Comment la porte s'ouvre, reste ouverte, puis se ferme. Tire les trois points : Attack, Hold, Release. Celui de Release monte et descend aussi, pour Floor.",
+              "How the gate opens, stays open, then closes. Drag the three dots: Attack, Hold, Release. The Release one also goes up and down, for Floor.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Nappe rythmée", "Rhythmic pad"],
+        [
+          "Trigger Notes, Sync allumé, Length 1/16.",
+          "Trigger Notes, Sync on, Length 1/16.",
+        ],
+      ],
+      [
+        ["Boucle plus sèche", "Drier loop"],
+        ["Floor à -15 dB, Release court.", "Floor at -15 dB, short Release."],
+      ],
+    ],
+  },
+  clipper: {
+    debut: [
+      [
+        "Pose Clipper sur la batterie ou à la fin du mix.",
+        "Put Clipper on the drums or at the end of the mix.",
+      ],
+      [
+        "Monte Drive : plus fort, sans que les sommets dépassent.",
+        "Raise Drive: louder, with no peak going over.",
+      ],
+      ["Soft arrondit la coupe.", "Soft rounds the cut."],
+      [
+        "Allume Match, puis écoute ce qui est coupé avec Listen.",
+        "Switch on Match, then hear what is cut with Listen.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["Les réglages", "Settings"],
+        reglages: [
+          {
+            nom: ["Drive", "Drive"],
+            quoi: [
+              "Pousse le son dans le plafond : plus fort, sans que les sommets dépassent.",
+              "Pushes the sound into the ceiling: louder, without the peaks going over.",
+            ],
+          },
+          {
+            nom: ["Soft", "Soft"],
+            quoi: [
+              "À 0 %, la coupe est nette et garde le claquant. Plus haut, le son s'arrondit avant le plafond, plus chaud.",
+              "At 0 %, the cut is sharp and keeps the snap. Higher, the sound rounds off before the ceiling, warmer.",
+            ],
+          },
+          {
+            nom: ["Plafond", "Ceiling"],
+            quoi: [
+              "Le niveau que le son ne dépasse pas, et à un rien près entre deux échantillons. Pour un master, -1 dB est un bon départ.",
+              "The level the sound doesn't go over, and barely ever between two samples. For a master, -1 dB is a good start.",
+            ],
+          },
+          {
+            nom: ["Match", "Match"],
+            quoi: [
+              "Baisse la sortie d'autant que Drive monte. Tu compares à volume égal, sans te faire avoir par le plus fort.",
+              "Lowers the output as much as Drive goes up. You compare at the same volume, without being fooled by the louder one.",
+            ],
+          },
+          {
+            nom: ["Listen", "Listen"],
+            quoi: [
+              "Écoute seulement ce qui est coupé. Si tu reconnais le morceau, tu coupes beaucoup.",
+              "Listen only to what is cut. If you recognize the track, you're cutting a lot.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Ce qu'on voit", "What you see"],
+        reglages: [
+          {
+            nom: ["Le niveau", "The level"],
+            quoi: [
+              "Sous la ligne, ce qui reste, de la couleur de sa force ; au-dessus, ce que le plafond coupe. Tire la ligne pour bouger le plafond, tire ailleurs pour pousser le son dedans.",
+              "Below the line, what remains, in the color of its strength; above, what the ceiling cuts. Drag the line to move the ceiling, drag elsewhere to push the sound into it.",
+            ],
+          },
+          {
+            nom: ["La courbe", "The curve"],
+            quoi: [
+              "De gauche à droite ce qui entre, de bas en haut ce qui sort. Tire le coude vers le bas pour l'arrondir.",
+              "Left to right, what goes in; bottom to top, what comes out. Drag the bend down to round it.",
+            ],
+          },
+          {
+            nom: ["Coupé, Sortie", "Clipped, Output"],
+            quoi: [
+              "Le plus gros sommet coupé et le niveau de sortie, sur les deux dernières secondes. De 1 à 3 dB, ça ne s'entend presque pas.",
+              "The biggest peak cut and the output level, over the last two seconds. From 1 to 3 dB, you can barely hear it.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Batterie plus forte", "Louder drums"],
+        [
+          "Drive 3 dB, Soft 20 %, Match allumé.",
+          "Drive 3 dB, Soft 20 %, Match on.",
+        ],
+      ],
+      [
+        ["Fin de mix", "End of the mix"],
+        [
+          "Plafond -1 dB, 1 à 3 dB coupés.",
+          "Ceiling -1 dB, 1 to 3 dB clipped.",
+        ],
+      ],
+    ],
+  },
+  limiter: {
+    debut: [
+      ["Pose Limiter en dernier sur le Main.", "Put Limiter last on the Main."],
+      [
+        "Règle Ceiling : -1 dB pour le streaming.",
+        "Set Ceiling: -1 dB for streaming.",
+      ],
+      [
+        "Monte Gain jusqu'à 2 à 4 dB de baisse sur les coups forts.",
+        "Raise Gain until the loud hits are reduced by 2 to 4 dB.",
+      ],
+      ["Éteins Match avant d'exporter.", "Turn Match off before exporting."],
+    ],
+    groupes: [
+      {
+        titre: ["Les réglages", "Settings"],
+        reglages: [
+          {
+            nom: ["Style", "Style"],
+            quoi: [
+              "Ce que le limiteur fait des attaques : les baisser avec le reste, ou les laisser toucher le plafond.",
+              "What the limiter does with attacks: lower them with the rest, or let them touch the ceiling.",
+            ],
+            usage: [
+              "Punch pour un morceau de club, Clean pour des nappes et des voix.",
+              "Punch for a club track, Clean for pads and vocals.",
+            ],
+            choix: [
+              {
+                nom: "Clean",
+                quoi: [
+                  "tout baisse ensemble, sans aucune saturation.",
+                  "everything drops together, with no saturation at all.",
+                ],
+              },
+              {
+                nom: "Punch",
+                quoi: [
+                  "les attaques touchent le plafond et s'y arrondissent, le kick garde son devant.",
+                  "attacks touch the ceiling and round off there, the kick keeps its front.",
+                ],
+              },
+              {
+                nom: "Loud",
+                quoi: [
+                  "encore plus de coups arrondis et un retour rapide : le plus fort des trois.",
+                  "even more rounded hits and a fast return: the loudest of the three.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "Pousse le son contre le plafond : tout monte, les crêtes restent où elles sont.",
+              "Pushes the sound against the ceiling: everything comes up, the peaks stay where they are.",
+            ],
+            usage: [
+              "Allume Match pour juger sans te faire avoir par le volume.",
+              "Turn on Match to judge without being fooled by the level.",
+            ],
+          },
+          {
+            nom: ["Ceiling", "Ceiling"],
+            quoi: [
+              "Le niveau que rien ne dépasse, même entre deux échantillons, là où un lecteur ou un MP3 pourrait saturer.",
+              "The level nothing goes over, even between two samples, where a player or an MP3 could clip.",
+            ],
+            usage: [
+              "-1 dB pour le streaming, -0,3 dB pour un fichier de club.",
+              "-1 dB for streaming, -0.3 dB for a club file.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Le temps que met le volume à remonter. Court : plus fort, mais la basse peut grincer. Long : plus doux, le morceau respire.",
+              "How long the level takes to come back up. Short: louder, but the bass can rasp. Long: gentler, the track breathes.",
+            ],
+          },
+          {
+            nom: ["Auto", "Auto"],
+            quoi: [
+              "Un pic isolé se rattrape vite, un long passage lentement. Release donne toujours la vitesse générale.",
+              "A single peak recovers fast, a long passage slowly. Release still sets the overall speed.",
+            ],
+          },
+          {
+            nom: ["Look", "Look"],
+            quoi: [
+              "L'avance que prend le volume pour baisser avant la crête. Courte : plus de mordant. Longue : plus propre. Le retard de la piste ne change pas.",
+              "How early the level starts to drop before the peak. Short: more bite. Long: cleaner. The delay of the track does not change.",
+            ],
+          },
+          {
+            nom: ["Link", "Link"],
+            quoi: [
+              "À 100 %, les deux côtés baissent ensemble et l'image reste en place. À 0 %, chacun pour soi : plus fort et plus large, mais elle peut bouger.",
+              "At 100 %, both sides drop together and the image stays in place. At 0 %, each on its own: louder and wider, but it can move.",
+            ],
+          },
+          {
+            nom: ["Match", "Match"],
+            quoi: [
+              "Rend à la sortie le volume que Gain a ajouté. On entend ce que le limiteur fait au son, pas qu'il est plus fort.",
+              "Takes back at the output the level that Gain added. You hear what the limiter does to the sound, not that it is louder.",
+            ],
+            usage: [
+              "Éteins-le avant d'exporter.",
+              "Turn it off before you export.",
+            ],
+          },
+          {
+            nom: ["Listen", "Listen"],
+            quoi: [
+              "Fait entendre seulement ce qui est enlevé. Des coups secs : tout va bien. De la musique : tu pousses trop.",
+              "Plays only what is taken out. Dry hits: all is well. Music: you are pushing too hard.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Ce qu'on voit", "What you see"],
+        reglages: [
+          {
+            nom: ["Le plafond", "The ceiling line"],
+            quoi: [
+              "Au-dessus de la ligne : ce qui dépassait. Suspendu en haut : de combien le volume baisse. Tire vers le haut pour pousser le son, ou prends la ligne.",
+              "Above the line: what went over. Hanging from the top: how far the level drops. Drag up to push the sound, or grab the line.",
+            ],
+            usage: [
+              "Une baisse de 2 à 4 dB sur les coups forts passe inaperçue. Au-delà, le morceau commence à respirer.",
+              "A drop of 2 to 4 dB on the loud hits goes unnoticed. Beyond that, the track starts to breathe.",
+            ],
+          },
+          {
+            nom: ["Volume et crête", "Loudness and peak"],
+            quoi: [
+              "Le volume tel qu'on l'entend, en LUFS : sur trois secondes, puis sur tout ce qui est passé. La crête, même entre deux échantillons. La plus forte baisse. Un clic repart de zéro.",
+              "The level as you hear it, in LUFS: over three seconds, then over everything that played. The peak, even between two samples. The biggest drop. A click starts over.",
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Club", "Club"],
+        [
+          "Style Punch, Ceiling -0,3 dB, Auto allumé.",
+          "Punch style, Ceiling -0.3 dB, Auto on.",
+        ],
+      ],
+      [
+        ["Streaming", "Streaming"],
+        [
+          "Style Clean, Ceiling -1 dB, vise -14 LUFS.",
+          "Clean style, Ceiling -1 dB, aim for -14 LUFS.",
+        ],
+      ],
+    ],
+  },
+  zenith: {
+    debut: [
+      [
+        "Pose Zenith en dernier sur le Main et joue le passage le plus fort.",
+        "Put Zenith last on the Main and play the loudest part.",
+      ],
+      [
+        "Choisis un style et un but de volume.",
+        "Pick a style and a loudness goal.",
+      ],
+      [
+        "Clique Analyser au milieu, puis Appliquer.",
+        "Click Analyse in the middle, then Apply.",
+      ],
+      [
+        "Ouvre un étage pour le retoucher. Cmd Z rend tes réglages.",
+        "Open a module to fine-tune it. Cmd Z brings your settings back.",
+      ],
+    ],
+    groupes: [
+      {
+        titre: ["L'assistant", "The assistant"],
+        reglages: [
+          {
+            nom: ["Analyser", "Analyse"],
+            quoi: [
+              "Écoute ton morceau, mesure tout, règle les étages et monte au volume choisi. Joue le passage le plus fort : douze secondes suffisent.",
+              "Listens to your track, measures everything, sets the stages and rises to the chosen loudness. Play the loudest passage: twelve seconds are enough.",
+            ],
+            usage: [
+              "Rien ne change avant Appliquer, et Cmd Z rend tout.",
+              "Nothing changes before Apply, and Cmd Z gives everything back.",
+            ],
+          },
+          {
+            nom: ["Appliquer", "Apply"],
+            quoi: [
+              "Pose tous les réglages trouvés par l'assistant.",
+              "Puts in all the settings the assistant found.",
+            ],
+            usage: ["Cmd Z rend les tiens.", "Cmd Z gives yours back."],
+          },
+          {
+            nom: ["Annuler", "Cancel"],
+            quoi: [
+              "Arrête l'assistant et garde tes réglages.",
+              "Stops the assistant and keeps your settings.",
+            ],
+          },
+          {
+            nom: ["Rapport", "Report"],
+            quoi: [
+              "Montre le dernier rapport de l'assistant.",
+              "Shows the assistant's last report.",
+            ],
+          },
+          {
+            nom: ["Style", "Style"],
+            quoi: [
+              "La couleur que l'assistant et Balance visent.",
+              "The colour the assistant and Balance aim for.",
+            ],
+            usage: [
+              "Reference : la cible est ton propre morceau, choisi dans l'onglet Reference.",
+              "Reference: the target is your own track, chosen in the Reference tab.",
+            ],
+            choix: [
+              {
+                nom: "Universal",
+                quoi: [
+                  "une balance neutre, pour tout ce qui n'a pas sa ligne.",
+                  "a neutral balance, for anything without its own line.",
+                ],
+              },
+              {
+                nom: "Indie Dance",
+                quoi: [
+                  "un bas rond et des médiums présents.",
+                  "a round bottom and present mids.",
+                ],
+              },
+              {
+                nom: "Minimal",
+                quoi: [
+                  "beaucoup de grave, des médiums dégagés, un haut fin.",
+                  "lots of lows, clear mids, a fine top.",
+                ],
+              },
+              {
+                nom: "Techno",
+                quoi: [
+                  "un kick large et un haut brillant.",
+                  "a wide kick and a bright top.",
+                ],
+              },
+              {
+                nom: "House",
+                quoi: [
+                  "un grave franc, des voix et des charleys devant.",
+                  "solid lows, voices and hats up front.",
+                ],
+              },
+              {
+                nom: "Electro",
+                quoi: [
+                  "des médiums et un haut mordants.",
+                  "biting mids and highs.",
+                ],
+              },
+              {
+                nom: "Disco",
+                quoi: [
+                  "une basse chaude, un milieu plein.",
+                  "a warm bass, a full middle.",
+                ],
+              },
+              {
+                nom: "Ambient",
+                quoi: [
+                  "peu d'aigu, une grande image.",
+                  "few highs, a big image.",
+                ],
+              },
+              {
+                nom: "Hip Hop",
+                quoi: [
+                  "un très gros bas, une voix claire.",
+                  "a very big bottom, a clear voice.",
+                ],
+              },
+              {
+                nom: "Pop",
+                quoi: [
+                  "une voix devant, un haut ouvert.",
+                  "a voice up front, an open top.",
+                ],
+              },
+              {
+                nom: "Rock",
+                quoi: [
+                  "un milieu épais, un grave court.",
+                  "a thick middle, short lows.",
+                ],
+              },
+              {
+                nom: "Acoustic",
+                quoi: [
+                  "peu de grave profond, un son naturel.",
+                  "little deep bass, a natural sound.",
+                ],
+              },
+              {
+                nom: "Reference",
+                quoi: [
+                  "la cible devient le morceau choisi dans Reference.",
+                  "the target becomes the track chosen in Reference.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Le but", "Goal"],
+            quoi: [
+              "Le volume que l'assistant atteint, mesuré en LUFS.",
+              "The loudness the assistant reaches, measured in LUFS.",
+            ],
+            usage: [
+              "Les plateformes ramènent tout vers -14 : au-delà, c'est pour le club ou pour le caractère.",
+              "Streaming platforms bring everything back to about -14: beyond that, it is for the club or for character.",
+            ],
+            choix: [
+              {
+                nom: "Natural",
+                quoi: [
+                  "-16 LUFS : presque rien n'est écrasé.",
+                  "-16 LUFS: almost nothing is squashed.",
+                ],
+              },
+              {
+                nom: "Streaming",
+                quoi: [
+                  "-14 LUFS : le volume des plateformes.",
+                  "-14 LUFS: the loudness of streaming platforms.",
+                ],
+              },
+              {
+                nom: "Loud",
+                quoi: [
+                  "-11 LUFS : dense, encore vivant.",
+                  "-11 LUFS: dense, still alive.",
+                ],
+              },
+              {
+                nom: "Club",
+                quoi: [
+                  "-9 LUFS : le volume des morceaux de DJ.",
+                  "-9 LUFS: the loudness of DJ tracks.",
+                ],
+              },
+              {
+                nom: "Max",
+                quoi: [
+                  "-7 LUFS : très fort, les attaques y perdent.",
+                  "-7 LUFS: very loud, attacks suffer.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Intensity", "Intensity"],
+            quoi: [
+              "Jusqu'où l'assistant a le droit d'aller vers la cible.",
+              "How far the assistant may go towards the target.",
+            ],
+            usage: [
+              "Baisse-la si ton mix est déjà comme tu l'aimes.",
+              "Lower it if your mix is already the way you like it.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["La chaîne et les écrans", "Chain and screens"],
+        reglages: [
+          {
+            nom: ["Les étages", "The modules"],
+            quoi: [
+              "Le son les traverse de gauche à droite. Clique un étage pour l'ouvrir, son voyant pour l'allumer, tire-le pour changer l'ordre. Clic droit : le reste.",
+              "The sound goes through them from left to right. Click a stage to open it, its light to turn it on, drag it to change the order. Right-click: the rest.",
+            ],
+            usage: [
+              "Un étage éteint ne touche à rien. Clic droit : écouter ce qu'il change, réglages de départ, ordre habituel.",
+              "A stage that is off touches nothing. Right-click: hear what it changes, starting settings, usual order.",
+            ],
+          },
+          {
+            nom: ["Le volume", "The loudness gauge"],
+            quoi: [
+              "Les traits en couleur : le volume à l'instant. Le trait clair : sur trois secondes, le chiffre au milieu. Le triangle est le but, les traits du dedans ce que le limiteur enlève.",
+              "The coloured marks: the loudness right now. The light mark: over three seconds, the number in the middle. The triangle is the goal, the inner marks what the limiter takes off.",
+            ],
+            usage: [
+              "Un clic remet les mesures à zéro.",
+              "A click resets the meters.",
+            ],
+          },
+          {
+            nom: ["L’écran de l’étage", "Module screen"],
+            quoi: [
+              "Il montre ce que l'étage fait au son, et se tire : de haut en bas son réglage principal, ses limites de côté.",
+              "It shows what the stage does to the sound, and can be dragged: up and down for its main setting, sideways for its limits.",
+            ],
+            usage: [
+              "Double-clic : la valeur de départ. Dans l'égaliseur, il ajoute ou enlève une bande, et la molette règle son Q.",
+              "Double-click: the starting value. In the equalizer it adds or removes a band, and the wheel sets its Q.",
+            ],
+          },
+          {
+            nom: ["Master", "Master"],
+            quoi: [
+              "Les cinq grands gestes, et ce que l'assistant raconte.",
+              "The five big moves, and what the assistant tells you.",
+            ],
+          },
+          {
+            nom: ["Mesures", "Meters"],
+            quoi: [
+              "Les couleurs du son contre la cible, le volume dans le temps, la largeur de chaque bande.",
+              "The colours of the sound against the target, loudness over time, the width of each band.",
+            ],
+          },
+          {
+            nom: ["Reference", "Reference"],
+            quoi: [
+              "Notre plugin Reference, dans Zenith : compare ton master à tes morceaux préférés, au même volume.",
+              "Our Reference plugin, inside Zenith: compare your master with your favourite tracks, at the same loudness.",
+            ],
+            usage: [
+              "Une Reference déjà sur cette piste sert aussi ici.",
+              "A Reference already on this track is used here too.",
+            ],
+          },
+          {
+            nom: ["Le deuxième écran", "Second screen"],
+            quoi: [
+              "Choisis ce qui se voit à côté : les couleurs du son contre la cible, le volume dans le temps, la largeur, ou les cinq grands gestes.",
+              "Choose what shows beside it: the colors of the sound against the target, the loudness over time, the width, or the five big gestures.",
+            ],
+            usage: [
+              "Il reste là quand tu passes d'un étage à l'autre : tu règles, et tu vois ce que ça change.",
+              "It stays there as you go from stage to stage: you adjust, and you see what it changes.",
+            ],
+          },
+          {
+            nom: ["Marche", "On/off"],
+            quoi: [
+              "Allume ou éteint cet étage. Éteint, le son passe intact.",
+              "Turns this stage on or off. Off, the sound passes untouched.",
+            ],
+          },
+          {
+            nom: ["Mix de l’étage", "Module mix"],
+            quoi: [
+              "Du son d'avant au son de l'étage.",
+              "From the sound before to the sound of the stage.",
+            ],
+            usage: [
+              "Un étage trop fort à 50 % sonne souvent juste.",
+              "A stage that is too strong often sounds right at 50%.",
+            ],
+          },
+          {
+            nom: ["Où il travaille", "Where it works"],
+            quoi: [
+              "Sur tout, sur le centre ou sur les côtés seulement.",
+              "On everything, on the centre or on the sides only.",
+            ],
+            usage: [
+              "Le centre pour la voix et le kick, les côtés pour l'air.",
+              "The centre for the voice and the kick, the sides for air.",
+            ],
+            choix: [
+              {
+                nom: "Stereo",
+                quoi: [
+                  "gauche et droite, tout le son.",
+                  "left and right, the whole sound.",
+                ],
+              },
+              {
+                nom: "Mid",
+                quoi: [
+                  "ce qui est au centre : voix, kick, basse.",
+                  "what is in the centre: voice, kick, bass.",
+                ],
+              },
+              {
+                nom: "Side",
+                quoi: [
+                  "ce qui est sur les côtés : pièces, nappes, doublages.",
+                  "what is on the sides: rooms, pads, doubles.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Écouter ce qu’il change", "Hear what it changes"],
+            quoi: [
+              "Fait entendre seulement ce que cet étage ajoute ou enlève.",
+              "Plays only what this stage adds or removes.",
+            ],
+            usage: [
+              "Si tu reconnais la voix ou le kick entiers, il travaille trop.",
+              "If you recognise the whole voice or kick, it is working too hard.",
+            ],
+          },
+          {
+            nom: ["Les mémoires", "Memories"],
+            quoi: [
+              "Quatre versions de tout le plugin. Clique pour passer de l'une à l'autre.",
+              "Four versions of the whole plugin. Click to go from one to another.",
+            ],
+            usage: [
+              "Un master par lettre, puis compare avec Match.",
+              "One master per letter, then compare with Match.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Les cinq gestes", "Five big moves"],
+        reglages: [
+          {
+            nom: ["Tone", "Tone"],
+            quoi: [
+              "Plus sombre à gauche, plus clair à droite.",
+              "Darker to the left, brighter to the right.",
+            ],
+            usage: [
+              "Allume l'égaliseur tout seul.",
+              "Turns the equalizer on by itself.",
+            ],
+          },
+          {
+            nom: ["Loudness", "Loudness"],
+            quoi: [
+              "Moins fort ou plus fort, sans jamais passer le plafond.",
+              "Quieter or louder, never going past the ceiling.",
+            ],
+            usage: [
+              "Allume le Maximizer tout seul.",
+              "Turns the Maximizer on by itself.",
+            ],
+          },
+          {
+            nom: ["Movement", "Movement"],
+            quoi: [
+              "À gauche plus tenu et collé, à droite plus d'attaque.",
+              "Tighter and more glued to the left, more attack to the right.",
+            ],
+          },
+          {
+            nom: ["Width", "Width"],
+            quoi: [
+              "Plus serré ou plus large ; le grave reste au centre.",
+              "Narrower or wider; the lows stay in the centre.",
+            ],
+          },
+          {
+            nom: ["Clearness", "Clearness"],
+            quoi: [
+              "Ouvre le son et dégage ce qui se cache.",
+              "Opens the sound and clears what is hiding.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Revive et Rebalance", "Revive and Rebalance"],
+        reglages: [
+          {
+            nom: ["Revive : Amount", "Revive: Amount"],
+            quoi: [
+              "Combien d'attaque il redonne.",
+              "How much attack it gives back.",
+            ],
+            usage: [
+              "Pour un mix arrivé déjà trop limité.",
+              "For a mix that arrived already too limited.",
+            ],
+          },
+          {
+            nom: ["Speed", "Speed"],
+            quoi: [
+              "La longueur des attaques qu'il relève.",
+              "The length of the attacks it lifts.",
+            ],
+            usage: [
+              "Court pour les charleys, long pour le kick.",
+              "Short for hats, long for the kick.",
+            ],
+          },
+          {
+            nom: ["Tone", "Tone"],
+            quoi: [
+              "Penche l'effet vers le bas ou vers le haut du son.",
+              "Tilts the effect towards the bottom or the top of the sound.",
+            ],
+          },
+          {
+            nom: ["Voice", "Voice"],
+            quoi: [
+              "Monte ou baisse ce qui ressemble à une voix, au centre.",
+              "Raises or lowers what looks like a voice, in the centre.",
+            ],
+            usage: [
+              "Deux ou trois dB suffisent, au-delà ça s'entend.",
+              "Two or three dB are enough, beyond that you hear it work.",
+            ],
+          },
+          {
+            nom: ["Bass", "Bass"],
+            quoi: [
+              "Monte ou baisse la basse et le grave tenu.",
+              "Raises or lowers the bass and held lows.",
+            ],
+          },
+          {
+            nom: ["Drums", "Drums"],
+            quoi: ["Monte ou baisse les coups.", "Raises or lowers the hits."],
+          },
+          {
+            nom: ["Rest", "Rest"],
+            quoi: [
+              "Monte ou baisse tout le reste : accords, nappes, effets.",
+              "Raises or lowers everything else: chords, pads, effects.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Equalizer", "Equalizer"],
+        reglages: [
+          {
+            nom: ["Amount", "Amount"],
+            quoi: [
+              "Dose toute la courbe d'un coup : 0 % à plat, 200 % le double.",
+              "Doses the whole curve at once: 0% flat, 200% double.",
+            ],
+            usage: [
+              "Trouve la courbe en exagérant, puis redescends.",
+              "Find the curve by exaggerating, then come back down.",
+            ],
+          },
+          {
+            nom: ["La forme", "Shape"],
+            quoi: [
+              "Ce que cette bande fait à sa fréquence.",
+              "What this band does at its frequency.",
+            ],
+            choix: [
+              {
+                nom: "Off",
+                quoi: ["la bande dort.", "the band sleeps."],
+              },
+              {
+                nom: "Bell",
+                quoi: ["une bosse ou un creux.", "a bump or a dip."],
+              },
+              {
+                nom: "Low Shelf",
+                quoi: [
+                  "tout le bas, monté ou baissé.",
+                  "all the bottom, raised or lowered.",
+                ],
+              },
+              {
+                nom: "High Shelf",
+                quoi: [
+                  "tout le haut, monté ou baissé.",
+                  "all the top, raised or lowered.",
+                ],
+              },
+              {
+                nom: "Low Cut",
+                quoi: [
+                  "enlève le bas sous la fréquence.",
+                  "removes the bottom below the frequency.",
+                ],
+              },
+              {
+                nom: "High Cut",
+                quoi: [
+                  "enlève le haut au-dessus.",
+                  "removes the top above it.",
+                ],
+              },
+              {
+                nom: "Notch",
+                quoi: [
+                  "une entaille étroite, contre une résonance.",
+                  "a narrow cut, against a resonance.",
+                ],
+              },
+              {
+                nom: "Tilt",
+                quoi: [
+                  "penche tout le son autour de la fréquence.",
+                  "tilts the whole sound around the frequency.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Freq", "Freq"],
+            quoi: ["La fréquence de la bande.", "The frequency of the band."],
+          },
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "De combien elle monte ou baisse.",
+              "How much it goes up or down.",
+            ],
+            usage: [
+              "En mastering, un dB s'entend déjà.",
+              "In mastering, one dB is already heard.",
+            ],
+          },
+          {
+            nom: ["Q", "Q"],
+            quoi: [
+              "Large à gauche, étroit à droite.",
+              "Wide to the left, narrow to the right.",
+            ],
+            usage: [
+              "Large pour colorer, étroit pour corriger.",
+              "Wide to colour, narrow to correct.",
+            ],
+          },
+          {
+            nom: ["Dynamic", "Dynamic"],
+            quoi: [
+              "La bande bouge quand le son est fort : en moins elle retient, en plus elle pousse.",
+              "The band moves when the sound is loud: below zero it holds back, above it pushes.",
+            ],
+            usage: [
+              "Un grave qui déborde seulement sur certaines notes.",
+              "Lows that overflow only on some notes.",
+            ],
+          },
+          {
+            nom: ["Threshold", "Threshold"],
+            quoi: [
+              "À partir de quel volume la bande bouge.",
+              "From which level the band moves.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Balance et Clarity", "Balance and Clarity"],
+        reglages: [
+          {
+            nom: ["Balance : Amount", "Balance: Amount"],
+            quoi: [
+              "De combien les couleurs s'approchent de la cible.",
+              "How close the colours get to the target.",
+            ],
+            usage: [
+              "Vers 30 % ça se sent sans s'entendre.",
+              "Around 30% you feel it without hearing it.",
+            ],
+          },
+          {
+            nom: ["Speed", "Speed"],
+            quoi: [
+              "En combien de temps il suit le morceau.",
+              "How quickly it follows the track.",
+            ],
+            usage: [
+              "Lent, il corrige le mix ; rapide, il corrige chaque passage.",
+              "Slow, it corrects the mix; fast, it corrects each passage.",
+            ],
+          },
+          {
+            nom: ["Smooth", "Smooth"],
+            quoi: [
+              "Des corrections larges, ou plus précises.",
+              "Broad corrections, or more precise ones.",
+            ],
+          },
+          {
+            nom: ["Ce qu’il a le droit de faire", "What it may do"],
+            quoi: [
+              "Remonter et baisser, ou baisser seulement.",
+              "Raise and lower, or only lower.",
+            ],
+            choix: [
+              {
+                nom: "Shape",
+                quoi: [
+                  "il remonte ce qui manque et baisse ce qui dépasse.",
+                  "it raises what is missing and lowers what sticks out.",
+                ],
+              },
+              {
+                nom: "Cut",
+                quoi: [
+                  "il baisse seulement, plus sûr sur un mix chargé.",
+                  "it only lowers, safer on a busy mix.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Tilt", "Tilt"],
+            quoi: [
+              "Penche la cible, plus sombre ou plus claire.",
+              "Tilts the target, darker or brighter.",
+            ],
+          },
+          {
+            nom: ["Hits", "Hits"],
+            quoi: [
+              "Laisse passer les attaques sans les corriger.",
+              "Lets attacks through without correcting them.",
+            ],
+          },
+          {
+            nom: ["Clarity : Amount", "Clarity: Amount"],
+            quoi: [
+              "Combien ce qui se cache ressort.",
+              "How much what is hiding comes out.",
+            ],
+            usage: [
+              "Monte jusqu'à l'entendre, puis baisse d'un tiers.",
+              "Raise it until you hear it, then lower it by a third.",
+            ],
+          },
+          {
+            nom: ["Tilt", "Tilt"],
+            quoi: [
+              "Penche le résultat, plus chaud ou plus clair.",
+              "Tilts the result, warmer or brighter.",
+            ],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: ["En combien de temps il réagit.", "How quickly it reacts."],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "En combien de temps il relâche.",
+              "How quickly it lets go.",
+            ],
+          },
+          {
+            nom: ["From", "From"],
+            quoi: [
+              "Sous cette fréquence il ne touche à rien.",
+              "Below this frequency it touches nothing.",
+            ],
+            usage: ["Le grave garde son poids.", "The lows keep their weight."],
+          },
+        ],
+      },
+      {
+        titre: ["Smooth, Low End et Impact", "Smooth, Low End and Impact"],
+        reglages: [
+          {
+            nom: ["Smooth : Amount", "Smooth: Amount"],
+            quoi: [
+              "De combien il baisse ce qui pique.",
+              "How much it lowers what stings.",
+            ],
+            usage: [
+              "Il ne coupe que ce qui dépasse, au moment où ça dépasse.",
+              "It only cuts what sticks out, at the moment it does.",
+            ],
+          },
+          {
+            nom: ["Sense", "Sense"],
+            quoi: [
+              "Ce qu'il prend pour une pointe : seulement les plus fines, ou les bosses aussi.",
+              "What it takes for a spike: only the thinnest, or the bumps too.",
+            ],
+          },
+          {
+            nom: ["Speed", "Speed"],
+            quoi: [
+              "Vite pour les s et les cymbales, lent pour les résonances.",
+              "Fast for s sounds and cymbals, slow for resonances.",
+            ],
+          },
+          {
+            nom: ["Low", "Low"],
+            quoi: [
+              "Il ne travaille pas sous cette fréquence.",
+              "It does not work below this frequency.",
+            ],
+          },
+          {
+            nom: ["High", "High"],
+            quoi: [
+              "Il ne travaille pas au-dessus de cette fréquence.",
+              "It does not work above this frequency.",
+            ],
+          },
+          {
+            nom: ["Freq", "Freq"],
+            quoi: [
+              "Jusqu'où va le grave que cet étage règle.",
+              "How far up the lows this stage handles go.",
+            ],
+          },
+          {
+            nom: ["Punch", "Punch"],
+            quoi: [
+              "Plus ou moins d'attaque dans le kick et la basse.",
+              "More or less attack in the kick and the bass.",
+            ],
+          },
+          {
+            nom: ["Sustain", "Sustain"],
+            quoi: [
+              "Des notes graves plus longues ou plus courtes.",
+              "Longer or shorter low notes.",
+            ],
+            usage: [
+              "Vers la gauche si le bas traîne dans la salle.",
+              "To the left if the low end drags in the room.",
+            ],
+          },
+          {
+            nom: ["Weight", "Weight"],
+            quoi: ["Le poids de tout le grave.", "The weight of all the lows."],
+          },
+          {
+            nom: ["Steady", "Steady"],
+            quoi: [
+              "Les notes trop fortes reculent, les faibles avancent.",
+              "Notes that are too loud step back, weak ones step forward.",
+            ],
+            usage: [
+              "Une basse dont certaines notes disparaissent.",
+              "A bass where some notes disappear.",
+            ],
+          },
+          {
+            nom: ["Mono", "Mono"],
+            quoi: [
+              "Sous cette fréquence, tout revient au centre.",
+              "Below this frequency, everything returns to the centre.",
+            ],
+            usage: [
+              "Entre 100 et 150 Hz pour le club et le vinyle.",
+              "Between 100 and 150 Hz for clubs and vinyl.",
+            ],
+          },
+          {
+            nom: ["Low Ear", "Low Ear"],
+            quoi: [
+              "Ajoute les harmoniques qui font deviner le grave sur un petit haut-parleur.",
+              "Adds the harmonics that let you guess the lows on a small speaker.",
+            ],
+            usage: ["Écoute sur ton téléphone.", "Listen on your phone."],
+          },
+          {
+            nom: ["Attaque par bande", "Attack per band"],
+            quoi: [
+              "Plus de claquant vers la droite, plus rond vers la gauche.",
+              "Snappier to the right, rounder to the left.",
+            ],
+          },
+          {
+            nom: ["Time", "Time"],
+            quoi: [
+              "La longueur de ce qu'il appelle une attaque.",
+              "The length of what it calls an attack.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Dynamics et Glue", "Dynamics and Glue"],
+        reglages: [
+          {
+            nom: ["Threshold", "Threshold"],
+            quoi: [
+              "Au-dessus de ce volume, la bande est retenue.",
+              "Above this level, the band is held back.",
+            ],
+            usage: [
+              "Vise un ou deux dB de moins, pas dix.",
+              "Aim for one or two dB less, not ten.",
+            ],
+          },
+          {
+            nom: ["Ratio", "Ratio"],
+            quoi: ["De combien elle est retenue.", "How much it is held back."],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Le temps laissé aux coups avant de serrer.",
+              "The time left to the hits before it squeezes.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: ["Le temps pour relâcher.", "The time to let go."],
+          },
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "Le volume de la bande après.",
+              "The level of the band afterwards.",
+            ],
+          },
+          {
+            nom: ["Knee", "Knee"],
+            quoi: [
+              "Un seuil net, ou une entrée en douceur.",
+              "A hard threshold, or a gentle entry.",
+            ],
+          },
+          {
+            nom: ["Auto Gain", "Auto Gain"],
+            quoi: [
+              "Rend à chaque bande le volume que la compression lui a pris.",
+              "Gives each band back the level compression took from it.",
+            ],
+          },
+          {
+            nom: ["Link", "Link"],
+            quoi: [
+              "Les deux côtés baissent ensemble, ou chacun pour soi.",
+              "Both sides go down together, or each on its own.",
+            ],
+          },
+          {
+            nom: ["Lift", "Lift"],
+            quoi: [
+              "Remonte aussi ce qui est faible.",
+              "Also raises what is quiet.",
+            ],
+            usage: [
+              "Un peu, pour un son plus dense sans toucher aux attaques.",
+              "A little, for a denser sound without touching the attacks.",
+            ],
+          },
+          {
+            nom: ["Glue : Threshold", "Glue: Threshold"],
+            quoi: [
+              "Au-dessus de ce volume, tout le mix est tenu ensemble.",
+              "Above this level, the whole mix is held together.",
+            ],
+            usage: [
+              "Un à trois dB sur le kick, et tout colle.",
+              "One to three dB on the kick, and everything glues.",
+            ],
+          },
+          {
+            nom: ["Ratio", "Ratio"],
+            quoi: ["De combien il retient.", "How much it holds back."],
+            usage: [
+              "2 pour coller, 4 et plus pour pomper.",
+              "2 to glue, 4 and more to pump.",
+            ],
+          },
+          {
+            nom: ["Attack", "Attack"],
+            quoi: [
+              "Lente, le kick passe ; rapide, il recule.",
+              "Slow, the kick gets through; fast, it steps back.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Cale-la pour que l'aiguille revienne avant le kick suivant.",
+              "Set it so the needle comes back before the next kick.",
+            ],
+          },
+          {
+            nom: ["Gain", "Gain"],
+            quoi: ["Rend le volume perdu.", "Gives the lost level back."],
+          },
+          {
+            nom: ["Auto Release", "Auto Release"],
+            quoi: [
+              "Relâche vite après un coup, lentement après un passage fort.",
+              "Lets go quickly after a hit, slowly after a loud passage.",
+            ],
+          },
+          {
+            nom: ["Caractère", "Character"],
+            quoi: ["La façon de serrer.", "The way it squeezes."],
+            choix: [
+              {
+                nom: "Clean",
+                quoi: [
+                  "discret, le moins de couleur.",
+                  "discreet, the least colour.",
+                ],
+              },
+              {
+                nom: "Punch",
+                quoi: [
+                  "serre net, les coups ressortent.",
+                  "squeezes hard, hits stand out.",
+                ],
+              },
+              {
+                nom: "Smooth",
+                quoi: [
+                  "entre doucement, relâche doucement.",
+                  "comes in gently, lets go gently.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Ear Cut", "Ear Cut"],
+            quoi: [
+              "Le compresseur n'écoute pas sous cette fréquence, le kick ne fait plus pomper le reste.",
+              "The compressor does not listen below this frequency, so the kick stops pumping the rest.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Exciter, Tape et Imager", "Exciter, Tape and Imager"],
+        reglages: [
+          {
+            nom: ["Le grain", "Flavour"],
+            quoi: [
+              "Le genre d'harmoniques ajoutées à cette bande.",
+              "The kind of harmonics added to this band.",
+            ],
+            choix: [
+              {
+                nom: "Warm",
+                quoi: [
+                  "doux et rond, presque invisible.",
+                  "soft and round, almost invisible.",
+                ],
+              },
+              {
+                nom: "Tape",
+                quoi: [
+                  "une bande magnétique : les crêtes s'arrondissent.",
+                  "magnetic tape: peaks get rounder.",
+                ],
+              },
+              {
+                nom: "Tube",
+                quoi: [
+                  "une lampe : le milieu épaissit.",
+                  "a tube: the middle thickens.",
+                ],
+              },
+              {
+                nom: "Triode",
+                quoi: [
+                  "une lampe plus ouverte, un brin d'octave.",
+                  "a more open tube, a touch of octave.",
+                ],
+              },
+              {
+                nom: "Retro",
+                quoi: [
+                  "un vieux transistor, le plus mordant.",
+                  "an old transistor, the most biting.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Les harmoniques", "Harmonics"],
+            quoi: ["Combien il en ajoute.", "How many it adds."],
+            usage: [
+              "Peu dans le bas, un peu plus dans le haut.",
+              "A little in the lows, a bit more in the highs.",
+            ],
+          },
+          {
+            nom: ["La vitesse", "Tape speed"],
+            quoi: ["En pouces par seconde.", "In inches per second."],
+            choix: [
+              {
+                nom: "7.5",
+                quoi: [
+                  "bas gonflé, haut adouci.",
+                  "fuller bottom, softer top.",
+                ],
+              },
+              {
+                nom: "15",
+                quoi: ["le son des studios.", "the studio sound."],
+              },
+              {
+                nom: "30",
+                quoi: [
+                  "le plus propre et le plus brillant.",
+                  "the cleanest and brightest.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Drive", "Drive"],
+            quoi: [
+              "Combien la bande est poussée.",
+              "How hard the tape is pushed.",
+            ],
+            usage: [
+              "Jusqu'à ce que les crêtes s'arrondissent, pas plus.",
+              "Until the peaks get rounder, no more.",
+            ],
+          },
+          {
+            nom: ["Bias", "Bias"],
+            quoi: [
+              "Le réglage de la machine : plus sale et brillant, ou plus doux.",
+              "How the machine is set: dirtier and brighter, or softer.",
+            ],
+          },
+          {
+            nom: ["Low", "Low"],
+            quoi: ["Le bas de la bande.", "The low end of the tape."],
+          },
+          {
+            nom: ["High", "High"],
+            quoi: ["Le haut de la bande.", "The top end of the tape."],
+          },
+          {
+            nom: ["Spread", "Spread"],
+            quoi: [
+              "Fabrique de la largeur dans un son presque mono.",
+              "Makes width in a sound that is almost mono.",
+            ],
+            usage: [
+              "Vérifie en mono : le centre ne bouge pas.",
+              "Check in mono: the centre does not move.",
+            ],
+          },
+          {
+            nom: ["Recover", "Recover"],
+            quoi: [
+              "Rend à la somme mono ce qu'une image trop large lui a pris.",
+              "Gives the mono sum back what an image too wide took from it.",
+            ],
+          },
+          {
+            nom: ["La largeur par bande", "Width per band"],
+            quoi: [
+              "Plus serrée à gauche, plus large à droite.",
+              "Narrower to the left, wider to the right.",
+            ],
+            usage: [
+              "Laisse Low au centre, ouvre High.",
+              "Leave Low in the centre, open High.",
+            ],
+          },
+          {
+            nom: ["Split 1", "Split 1"],
+            quoi: [
+              "La frontière entre Low et Low Mid, la même pour tous les étages à quatre bandes.",
+              "The border between Low and Low Mid, the same for every four-band stage.",
+            ],
+          },
+          {
+            nom: ["Split 2", "Split 2"],
+            quoi: [
+              "La frontière entre Low Mid et High Mid.",
+              "The border between Low Mid and High Mid.",
+            ],
+          },
+          {
+            nom: ["Split 3", "Split 3"],
+            quoi: [
+              "La frontière entre High Mid et High.",
+              "The border between High Mid and High.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: ["Maximizer et sortie", "Maximizer and output"],
+        reglages: [
+          {
+            nom: ["Gain", "Gain"],
+            quoi: [
+              "Pousse le son contre le plafond : c'est le volume du master.",
+              "Pushes the sound against the ceiling: this is the loudness of the master.",
+            ],
+            usage: [
+              "Arrête-toi quand le kick commence à perdre son claquant.",
+              "Stop when the kick starts losing its snap.",
+            ],
+          },
+          {
+            nom: ["Ceiling", "Ceiling"],
+            quoi: [
+              "Ce que rien ne dépasse, crêtes entre les échantillons comprises.",
+              "What nothing goes past, peaks between samples included.",
+            ],
+            usage: [
+              "-1 dB pour les plateformes, -0,3 pour un WAV de club.",
+              "-1 dB for streaming platforms, -0.3 for a club WAV.",
+            ],
+          },
+          {
+            nom: ["Release", "Release"],
+            quoi: [
+              "Le temps pour rendre le volume après une crête.",
+              "The time to give the level back after a peak.",
+            ],
+          },
+          {
+            nom: ["Le caractère", "Character"],
+            quoi: ["Comment il traite les attaques.", "How it treats attacks."],
+            choix: [
+              {
+                nom: "Clean",
+                quoi: ["le plus transparent.", "the most transparent."],
+              },
+              {
+                nom: "Punch",
+                quoi: ["laisse claquer les attaques.", "lets attacks snap."],
+              },
+              {
+                nom: "Loud",
+                quoi: [
+                  "le plus fort, le plus dense.",
+                  "the loudest, the densest.",
+                ],
+              },
+            ],
+          },
+          {
+            nom: ["Auto", "Auto"],
+            quoi: [
+              "Release s'adapte : vite après un coup, lentement après un long passage.",
+              "Release adapts: fast after a hit, slow after a long passage.",
+            ],
+          },
+          {
+            nom: ["Lift", "Lift"],
+            quoi: [
+              "Remonte les détails faibles sans toucher aux crêtes.",
+              "Raises quiet details without touching the peaks.",
+            ],
+          },
+          {
+            nom: ["Soft Clip", "Soft Clip"],
+            quoi: [
+              "Arrondit les crêtes avant le limiteur.",
+              "Rounds the peaks before the limiter.",
+            ],
+            usage: [
+              "Quelques pour cent font gagner un dB de volume.",
+              "A few percent win you one dB of loudness.",
+            ],
+          },
+          {
+            nom: ["Hits", "Hits"],
+            quoi: [
+              "Redonne du relief aux attaques avant de limiter.",
+              "Gives attacks some relief back before limiting.",
+            ],
+          },
+          {
+            nom: ["Link", "Link"],
+            quoi: [
+              "Les deux côtés baissent ensemble, ou chacun pour soi.",
+              "Both sides go down together, or each on its own.",
+            ],
+          },
+          {
+            nom: ["Input", "Input"],
+            quoi: [
+              "Le niveau avant tous les étages.",
+              "The level before all the stages.",
+            ],
+            usage: [
+              "Vise des crêtes vers -6 dB à l'entrée.",
+              "Aim for peaks around -6 dB going in.",
+            ],
+          },
+          {
+            nom: ["Output", "Output"],
+            quoi: [
+              "Le niveau après tout, plafond du Maximizer compris.",
+              "The level after everything, the Maximizer's ceiling included.",
+            ],
+            usage: [
+              "Laisse-le à zéro pour garder le plafond.",
+              "Leave it at zero to keep the ceiling.",
+            ],
+          },
+          {
+            nom: ["Match", "Match"],
+            quoi: [
+              "Ramène la sortie au volume de l'entrée, pour juger sans se faire avoir par le plus fort.",
+              "Brings the output back to the loudness of the input, so louder doesn't fool you.",
+            ],
+            usage: [
+              "Éteins-le avant d'exporter.",
+              "Turn it off before you export.",
+            ],
+          },
+          {
+            nom: ["Phase", "Phase"],
+            quoi: [
+              "Comment l'égaliseur traite le temps.",
+              "How the equalizer handles time.",
+            ],
+            usage: [
+              "Live pour mixer, Linear pour le master final.",
+              "Live for mixing, Linear for the final master.",
+            ],
+            choix: [
+              {
+                nom: "Live",
+                quoi: [
+                  "aucun retard de plus, le son le plus naturel.",
+                  "no added delay, the most natural sound.",
+                ],
+              },
+              {
+                nom: "Linear",
+                quoi: [
+                  "aucune bande ne se décale, au prix d'un retard et d'attaques un peu plus molles.",
+                  "no band shifts, at the cost of a delay and slightly softer attacks.",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    recettes: [
+      [
+        ["Master de club", "Club master"],
+        [
+          "Style Techno ou House, but Club, Analyser, puis Appliquer.",
+          "Techno or House style, Club goal, Analyse, then Apply.",
+        ],
+      ],
+      [
+        ["Comme mon morceau préféré", "Like my favourite track"],
+        [
+          "Charge-le dans l’onglet Reference, Style Reference, puis Analyser.",
+          "Load it in the Reference tab, Style Reference, then Analyse.",
+        ],
+      ],
+    ],
+  },
 };
