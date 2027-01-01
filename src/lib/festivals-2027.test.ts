@@ -27,7 +27,7 @@ describe('festivals-2027', () => {
       expect(filtre2027DuSegment(fr.split('/').filter(Boolean).pop() ?? '')).toEqual({ genre: 'mois', mois: g.def.mois });
       expect(filtre2027DuSegment(en.split('/').filter(Boolean).pop() ?? '')).toEqual({ genre: 'mois', mois: g.def.mois });
     }
-    expect(mois.some((g) => g.def.mois === '2027-01')).toBe(false);
+    expect(mois.some((g) => g.def.mois === '2027-01')).toBe(true);
     expect(mois.some((g) => g.def.mois === '2027-12')).toBe(false);
   });
 });

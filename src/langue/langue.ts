@@ -2325,6 +2325,37 @@ interface Dictionnaire {
   readonly statsMixtape: string;
   //ms comment : Text: "Statistics"
   readonly adminStats: string;
+  //ms comment : Admin SEO tab label
+  readonly adminSeo: string;
+  //ms comment : Texts for the Admin SEO screen
+  readonly seoAdmin: {
+    readonly titre: string;
+    readonly note: string;
+    readonly humains: string;
+    readonly humainsNote: (total: number) => string;
+    readonly robots: string;
+    readonly visitesStudio: string;
+    readonly vuesDetail: (vues: number) => string;
+    readonly clicsBandes: string;
+    readonly inscriptions: string;
+    readonly inscriptionsTotal: (total: number) => string;
+    readonly parSource: string;
+    readonly parSortePage: string;
+    readonly visiteursDetail: (n: number) => string;
+    readonly bandesTitre: string;
+    readonly bandesVide: string;
+    readonly colPage: string;
+    readonly colAff: string;
+    readonly colClics: string;
+    readonly colTaux: string;
+    readonly robotsTitre: string;
+    readonly robotsNote: (directes: number) => string;
+    readonly robotsVide: string;
+    readonly colVille: string;
+    readonly colPays: string;
+    readonly colVisiteurs: string;
+    readonly sortes: Readonly<Record<string, string>>;
+  };
   //ms comment : Text: "Statistics"
   readonly ongletStats: string;
   //ms comment : Text that changes with its values, such as "Lossless (...)"
@@ -4340,6 +4371,52 @@ const FR: Dictionnaire = {
   statsParMixtape: 'Par son',
   statsMixtape: 'Titre',
   adminStats: 'Statistiques',
+  adminSeo: 'SEO',
+  seoAdmin: {
+    titre: 'Suivi SEO et Sonaa Studio',
+    note: 'Construit avec les données déjà collectées par le site, sans cookie. Les visites directes depuis Singapour et les villes de centres de données sont isolées ci-dessous.',
+    humains: 'Visiteurs estimés humains',
+    humainsNote: (total) => `sur ${total} visiteurs au total`,
+    robots: 'Robots probables',
+    visitesStudio: 'Visiteurs Sonaa Studio',
+    vuesDetail: (vues) => `${vues} pages vues`,
+    clicsBandes: 'Clics bandes Studio',
+    inscriptions: 'Inscriptions bêta',
+    inscriptionsTotal: (total) => `${total} au total`,
+    parSource: 'Visites par source',
+    parSortePage: 'Visites par sorte de page',
+    visiteursDetail: (n) => `(${n} visit.)`,
+    bandesTitre: 'Bandes Sonaa Studio par sorte de page',
+    bandesVide: 'Aucun affichage mesuré sur cette période.',
+    colPage: 'Sorte de page',
+    colAff: 'Affichages',
+    colClics: 'Clics',
+    colTaux: 'Taux',
+    robotsTitre: 'Robots probables isolés',
+    robotsNote: (directes) => `${directes} sessions directes sur la période. Singapour et les villes de centres de données connues sont séparées de l’estimation humaine.`,
+    robotsVide: 'Aucune ville de centre de données détectée sur cette période.',
+    colVille: 'Ville',
+    colPays: 'Pays',
+    colVisiteurs: 'Visiteurs',
+    sortes: {
+      accueil: 'Accueil',
+      calendrier: 'Calendrier',
+      ville: 'Ville (soirées)',
+      lieux: 'Clubs et festivals',
+      club: 'Club',
+      festival: 'Festival',
+      styles: 'Styles',
+      style: 'Style',
+      labels: 'Labels',
+      label: 'Label',
+      machines: 'News et machines',
+      machine: 'Machine',
+      news: 'News',
+      studio: 'Sonaa Studio',
+      tracks: 'Tracks',
+      autres: 'Autres',
+    },
+  },
   ongletStats: 'Statistiques',
   formatSansPerte: (f) => `Sans perte (${f})`,
   ficheDuree: 'Durée',
@@ -6210,6 +6287,52 @@ const EN: Dictionnaire = {
   statsParMixtape: 'By track',
   statsMixtape: 'Title',
   adminStats: 'Statistics',
+  adminSeo: 'SEO',
+  seoAdmin: {
+    titre: 'SEO & Sonaa Studio tracking',
+    note: 'Built from existing site analytics without cookies. Direct visits from Singapore and known datacenter cities are isolated below.',
+    humains: 'Estimated human visitors',
+    humainsNote: (total) => `out of ${total} total visitors`,
+    robots: 'Probable bots',
+    visitesStudio: 'Sonaa Studio visitors',
+    vuesDetail: (vues) => `${vues} page views`,
+    clicsBandes: 'Studio strip clicks',
+    inscriptions: 'Beta signups',
+    inscriptionsTotal: (total) => `${total} total`,
+    parSource: 'Visits by source',
+    parSortePage: 'Visits by page type',
+    visiteursDetail: (n) => `(${n} visitors)`,
+    bandesTitre: 'Sonaa Studio strips by page type',
+    bandesVide: 'No strip impressions recorded in this window.',
+    colPage: 'Page type',
+    colAff: 'Impressions',
+    colClics: 'Clicks',
+    colTaux: 'CTR',
+    robotsTitre: 'Isolated probable bots',
+    robotsNote: (directes) => `${directes} direct sessions in this window. Singapore and known datacenter cities are separated from the human estimate.`,
+    robotsVide: 'No datacenter city flagged in this window.',
+    colVille: 'City',
+    colPays: 'Country',
+    colVisiteurs: 'Visitors',
+    sortes: {
+      accueil: 'Home',
+      calendrier: 'Calendar',
+      ville: 'City events',
+      lieux: 'Clubs & festivals',
+      club: 'Club',
+      festival: 'Festival',
+      styles: 'Styles',
+      style: 'Style',
+      labels: 'Labels',
+      label: 'Label',
+      machines: 'News & gear',
+      machine: 'Gear',
+      news: 'News',
+      studio: 'Sonaa Studio',
+      tracks: 'Tracks',
+      autres: 'Other',
+    },
+  },
   ongletStats: 'Statistics',
   formatSansPerte: (f) => `Lossless (${f})`,
   ficheDuree: 'Length',

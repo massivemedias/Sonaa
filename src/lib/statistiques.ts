@@ -117,6 +117,11 @@ const SERVICES: readonly [RegExp, string][] = [
   [/(^|\.)tiktok\.com$/, 'TikTok'],
   [/(^|\.)(chatgpt\.com|openai\.com)$/, 'ChatGPT'],
   [/(^|\.)claude\.ai$/, 'Claude'],
+  [/(^|\.)perplexity\.ai$/, 'Perplexity'],
+  [/(^|\.)copilot\.microsoft\.com$/, 'Copilot'],
+  [/(^|\.)gemini\.google\.com$/, 'Gemini'],
+  [/(^|\.)ecosia\.org$/, 'Ecosia'],
+  [/(^|\.)qwant\.com$/, 'Qwant'],
 ];
 
 //ms comment : Name to show for a site that sends visitors
