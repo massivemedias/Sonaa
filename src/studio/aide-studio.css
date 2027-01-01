@@ -135,6 +135,42 @@
   line-height: 0.9;
   word-spacing: -0.14em;
 }
+/*ms comment : Studio order: email of the account, cut when it is too long */
+.cmd-recu .cmd-compte {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/*ms comment : Studio order: days of beta left; in one row */
+.cmd-jours {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+  margin: 0 0 var(--espace-16);
+  font-weight: 700;
+}
+/*ms comment : Studio order: the number of days; sets its text style */
+.cmd-jours strong {
+  color: #b23a14;
+  font-family: var(--police-titre);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 0.9;
+}
+/*ms comment : Studio order: what is said once ordered or once the beta is over; sets its text style */
+.cmd-fait,
+.cmd-finie p:first-child {
+  margin: 0;
+  color: var(--ink-primary);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cmd-finie p:first-child {
+  font-family: var(--police-titre);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
 /*ms comment : Studio order: small print of the receipt; sets its text style */
 .cmd-note {
   margin: var(--espace-16) 0 0;

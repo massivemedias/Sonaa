@@ -5,23 +5,36 @@
  * paiement.. pour le coup Sonaa Studio Beta est gratuit et ce sera 0$ ». Un
  * recu, donc, comme chez un disquaire : ce qu'on emporte, le prix, le total, et
  * le bouton. AUCUNE CARTE N'EST DEMANDEE, et aucun prix a venir n'est ecrit. Le
- * vrai paiement est celui de l'ADR-151. */
+ * vrai paiement est celui de l'ADR-151.
+ *
+ * LE COMPTE ET LES JOURS QUI RESTENT depuis l'ADR-163 : « c'est relie au compte
+ * donc quoiqu'il arrive il y a un decompte » (Mika, le meme soir). */
 
 import { useEffect } from 'react';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
-import { t } from '../langue/langue.ts';
+import { langue, t } from '../langue/langue.ts';
+import { joursDeBeta, useFinBeta } from '../lib/fin-beta.ts';
 import { MENTION_VST, systemeDe } from '../lib/studio.ts';
 import { useSortieStudio } from '../lib/sortie-studio.ts';
+import { useSession } from '../lib/useSession.ts';
 import { EnTeteStudio } from './BarreStudio.tsx';
+import { Decompte } from './Decompte.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { FilAriane } from './StudioPagesSeo.tsx';
 import './aide-studio.css';
+
+//ms comment : Last day of the beta, in words; fin = end in milliseconds
+const dernierJour = (fin: number): string =>
+  new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { timeZone: 'America/Toronto', day: 'numeric', month: 'long', year: 'numeric' }).format(fin - 1);
 
 //ms comment : The order page of Sonaa Studio, free during the beta
 export function ObtenirStudio() {
   const mots = t.contact.commande;
   const sorti = useSortieStudio() !== null;
+  const { session } = useSession();
+  const fin = useFinBeta();
+  const jours = joursDeBeta(fin, Date.now());
   //ms comment : Sets the title and goes to the top
   useEffect(() => {
     document.title = mots.titreSeo;
@@ -37,6 +50,7 @@ export function ObtenirStudio() {
             <FilAriane items={[{ nom: 'SONAA', href: '#/' }, { nom: 'Sonaa Studio', href: '#/studio' }, { nom: mots.titre }]} />
             <h1>{mots.titre}</h1>
             <p>{mots.chapeau}</p>
+            <Decompte />
           </header>
         </div>
         <section className="stu-large stu-seo-corps cmd">
@@ -59,6 +73,14 @@ export function ObtenirStudio() {
                 </div>
               ))}
               <div>
+                <dt>{mots.compte}</dt>
+                <dd className="cmd-compte">{session?.user.email ?? mots.compteCree}</dd>
+              </div>
+              <div>
+                <dt>{mots.acces}</dt>
+                <dd>{mots.accesJusquau(dernierJour(fin))}</dd>
+              </div>
+              <div>
                 <dt>{mots.taxes}</dt>
                 <dd>{mots.zero}</dd>
               </div>
@@ -67,8 +89,20 @@ export function ObtenirStudio() {
                 <dd>{mots.zero}</dd>
               </div>
             </dl>
-            <GesteStudio />
-            <p className="cmd-note">{systemeDe(navigator.userAgent, navigator.maxTouchPoints) ? mots.sansCarte : `${mots.sansCarte} ${mots.surTelephone}`}</p>
+            {jours > 0 ? (
+              <>
+                <p className="cmd-jours">
+                  <strong>{jours}</strong> <span>{mots.joursRestants(jours)}</span>
+                </p>
+                <GesteStudio commande={{ bouton: mots.bouton, fait: mots.commandee }} />
+                <p className="cmd-note">{systemeDe(navigator.userAgent, navigator.maxTouchPoints) ? mots.sansCarte : `${mots.sansCarte} ${mots.surTelephone}`}</p>
+              </>
+            ) : (
+              <div className="cmd-finie">
+                <p>{mots.finieTitre}</p>
+                <p className="cmd-note">{mots.finieTexte}</p>
+              </div>
+            )}
           </div>
           <div className="cmd-suite">
             <h2>{mots.suiteTitre}</h2>

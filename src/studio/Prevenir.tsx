@@ -50,8 +50,8 @@ function FenetreBeta({ titre, onFermer, children }: { readonly titre: string; re
 //ms comment : Where the form is
 type Etat = 'saisie' | 'envoi' | 'fait' | 'adresse' | 'echec';
 
-//ms comment : The window to sign up for the beta; retour: back from Google, sign up at once
-export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFermer: () => void; readonly retour?: boolean }) {
+//ms comment : The window to sign up for the beta; onFait: called once signed up; retour: back from Google, sign up at once
+export function FenetrePrevenir({ onFermer, onFait, retour = false }: { readonly onFermer: () => void; readonly onFait?: () => void; readonly retour?: boolean }) {
   const mots = t.studioPage.fenetre;
   const { session } = useSession();
   const sorti = useSortieStudio() !== null;
@@ -81,6 +81,7 @@ export function FenetrePrevenir({ onFermer, retour = false }: { readonly onFerme
   const finir = (mot: string): void => {
     setMerci(mot);
     setEtat('fait');
+    onFait?.();
   };
   /* LE LIEN PART TOUT DE SUITE quand la beta est ouverte (ADR-160). Une panne
      ici ne defait pas l'inscription : la page du Studio a les memes paquets. */

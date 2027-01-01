@@ -37,6 +37,7 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 ## ÉTAT DE PUBLICATION (31 déc 2026)
 
+- **Commande à 0 $ liée au compte, jours de bêta restants et décompte avant l'ouverture, sur `main`** (31 déc 2026, ADR-163) : `/studio/obtenir/` montre le compte, la date de fin et les jours qui restent (`src/lib/fin-beta.ts`, lus dans la base), puis remercie une fois la bêta finie ; l'accueil, `/studio/` et la commande portent le décompte jusqu'au samedi 2 janvier, 14 h à Montréal (`src/studio/Decompte.tsx`), qui s'efface tout seul quand Mika active la bêta.
 - **Mission 5 SEO : pages à fort potentiel, tableau des 257 genres, motifs texte, festivals 2027 et guide comparatif honnête, sur `main`** (31 déc 2026, ADR-162) : `/styles/` et `/en/styles/` affichent un vrai tableau filtrable (genre, famille, année, BPM, origine sourcée) ; `src/lib/motif-texte.ts` ajoute les grilles de batterie lisibles en texte (`<pre>`) sur les 14 familles, les 30 styles majeurs et dans `CoursDuStyle.tsx` avec liens vers les festivals et soirées ; 34 pages dédiées `/festivals/2027/<pays|mois>/` (9 pays et 8 mois avec >= 5 dates vérifiées, `src/atlas/Festivals2027Page.tsx` sans MapLibre) et mention explicite `date à venir` / `date TBA` ; guide `comparatif-daw` honnête sans promesse tarifaire après la bêta (2 au 29 janv. 2027) ; titres orientés clic sur `/studio/`, `/clubs/<ville>/`, `/soirees/<ville>/`, `/festivals/` et les styles. Suite : mission 6.
 
 - **Mission 3 SEO (lot 2) : 796 labels presque vides cachés aux moteurs, sur `main`** (31 déc 2026, ADR-161, « Oui,
@@ -678,6 +679,7 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 31 déc 2026, Claude Code : commande à 0 $ liée au compte, jours de bêta restants et décompte avant l'ouverture (ADR-163).
 - 31 déc 2026, Claude Code : 796 labels presque vides cachés aux moteurs, phrase automatique retirée de 826 fiches (ADR-161, lot 2).
 - 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits avec une vraie track indie dance, réglée sur
   les mesures de six tracks du style, et le mastering montré à l'écran ; dix gestes au lieu de neuf, images neuves (ADR-158).
