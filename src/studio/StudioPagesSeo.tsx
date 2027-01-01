@@ -16,7 +16,7 @@ import { DISCORD_STUDIO, MENTION_VST } from '../lib/studio.ts';
 import { EnTeteStudio } from './BarreStudio.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, type FamilleStudio, type SlugPlugin } from './plugins.ts';
-import { aSonGuide } from './rtfm/guides.ts';
+import { aSaPage } from './rtfm/guides.ts';
 import { Ruban } from './Ruban.tsx';
 import {
   familleDuPlugin,
@@ -422,7 +422,7 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
             </figcaption>
           </figure>
 
-          {aSonGuide(slug) && (
+          {aSaPage(slug) && (
             <p className="stu-seo-action">
               <a className="stu-geste" href={`#/studio/rtfm/${slug}`}>
                 {t.rtfm.lireLeGuide(nom)}

@@ -65,7 +65,10 @@ import {
 } from '../src/studio/seo-guides.ts';
 import { RTFM_EN, RTFM_FR } from '../src/langue/rtfm.ts';
 import { chargerGuide } from '../src/studio/rtfm/charger.ts';
-import { GUIDES_RTFM, aSonGuide } from '../src/studio/rtfm/guides.ts';
+import { GUIDES_RTFM, aSaPage, aSonGuide } from '../src/studio/rtfm/guides.ts';
+import { FAMILLES } from '../src/studio/rtfm/familles.ts';
+import { MANUELS } from '../src/studio/rtfm/manuel.ts';
+import { REPERES } from '../src/studio/rtfm/reperes.ts';
 import { FAMILLES_RTFM, nomDuGuide } from '../src/studio/rtfm/registre.ts';
 import { guideEnHtml } from './lib/rtfm-html.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
@@ -1685,7 +1688,7 @@ for (const langue of ['fr', 'en'] as const) {
       corps:
         `${tete(filP)}<h1>${h(nom)}</h1>` +
         `<p>${h(slogan ? `${slogan} ${desc}` : `${desc} ${seo.pluginSousTitre(nom, nomFamille)}`)}</p>` +
-        (aSonGuide(slugP) ? `<p><a href="${prefixeStudio}/rtfm/${slugP}/">${h(rtfm.lireLeGuide(nom))}</a></p>` : '') +
+        (aSaPage(slugP) ? `<p><a href="${prefixeStudio}/rtfm/${slugP}/">${h(rtfm.lireLeGuide(nom))}</a></p>` : '') +
         `<h2>${h(seo.ficheTitre)}</h2><dl>` +
         `<dt>${h(seo.ficheFamille)}</dt><dd><a href="${prefixeStudio}/famille/${famille}/">${h(nomFamille)}</a></dd>` +
         `<dt>${h(seo.ficheSystemes)}</dt><dd>${h(seo.ficheSystemesVal)}</dd>` +
@@ -1744,13 +1747,59 @@ for (const langue of ['fr', 'en'] as const) {
           `<h3>${h(x.familles[famille])}</h3><ul>${plugins
             .filter((p) => !aSonGuide(p.slug))
             .map((p) => {
-              const vers = p.fiche ? `${prefixeStudio}/plugin/${p.fiche}/` : null;
+              const vers = aSaPage(p.slug) ? `${prefixeStudio}/rtfm/${p.slug}/` : p.fiche ? `${prefixeStudio}/plugin/${p.fiche}/` : null;
               return `<li>${vers ? `<a href="${vers}">${h(p.nom)}</a>` : h(p.nom)} : ${h((fiches.get(p.nom) ?? []).join(' '))}</li>`;
             })
             .join('')}</ul>`
       ).join(''),
     jsonld: [filAriane(filRtfm)],
   });
+  /* Les effets : la page d'une famille, puis chacun de ses effets a son adresse */
+  const L = langue === 'en' ? 1 : 0;
+  for (const f of FAMILLES) {
+    const titreF = f.titre[L];
+    const filF = [...filRtfm, { nom: titreF, href: `${prefixeStudio}/rtfm/${f.slug}/` }];
+    const page = (slugE: string, titre: string, description: string, corps: string, fil2: typeof filF): void =>
+      ecrire({
+        chemin: `${prefixeStudio}/rtfm/${slugE}/`,
+        langue: langue === 'en' ? 'en' : undefined,
+        alterne: `${autreStudio}/rtfm/${slugE}/`,
+        hash: `#/studio/rtfm/${slugE}`,
+        titre: `${titre}, RTFM | Sonaa Studio`,
+        description: couper(description, 158),
+        image: `${ORIGINE}/studio/rtfm/partage-${langue}.jpg`,
+        imageTaille: [1200, 630],
+        corps,
+        jsonld: [filAriane(fil2)],
+      });
+    page(
+      f.slug,
+      `${titreF}, ${f.effets.map((e) => e.nom).join(', ')}`,
+      f.phrase[L],
+      `${tete(filF)}<h1>${h(titreF)}</h1><p>${h(f.phrase[L])}</p><ul>${f.effets.map((e) => `<li><a href="${prefixeStudio}/rtfm/${e.slug}/">${h(e.nom)}</a> : ${h(e.quoi[L])}</li>`).join('')}</ul>`,
+      filF
+    );
+    for (const e of f.effets) {
+      const manuel = MANUELS[e.slug];
+      const reperes = REPERES[e.slug];
+      const filE = [...filF, { nom: e.nom, href: `${prefixeStudio}/rtfm/${e.slug}/` }];
+      page(
+        e.slug,
+        e.nom,
+        `${e.nom}. ${e.quoi[L]}`,
+        `${tete(filE)}<h1>${h(e.nom)}</h1><p>${h(e.quoi[L])}</p>` +
+          (manuel ? `<ol>${manuel.debut.map((d) => `<li>${h(d[L])}</li>`).join('')}</ol>` : '') +
+          `<p>${h(e.astuce[L])}</p>` +
+          (reperes ? `<ul>${[...reperes.haut, ...reperes.bas].map((r) => `<li>${h(r.nom[L])} : ${h(r.quoi[L])}</li>`).join('')}</ul>` : '') +
+          (manuel
+            ? manuel.groupes
+                .map((g) => `<h2>${h(g.titre[L])}</h2><dl>${g.reglages.map((r) => `<dt>${h(r.nom[L])}</dt><dd>${h(r.quoi[L])}${r.usage ? ` ${h(r.usage[L])}` : ''}${r.choix ? ` ${h(r.choix.map((c) => `${c.nom} : ${c.quoi[L]}`).join(' '))}` : ''}</dd>`).join('')}</dl>`)
+                .join('') + `<dl>${manuel.recettes.map(([nom, quoi]) => `<dt>${h(nom[L])}</dt><dd>${h(quoi[L])}</dd>`).join('')}</dl>`
+            : ''),
+        filE
+      );
+    }
+  }
   for (const slugG of GUIDES_RTFM) {
     const { guide, reglages } = await chargerGuide(slugG, langue);
     const nom = nomDuGuide(slugG);
@@ -3022,6 +3071,7 @@ const lignesLlms: string[] = [
   '### RTFM, the manual',
   '',
   `- [Every plugin](${ORIGINE}/en/studio/rtfm/) · [FR](${ORIGINE}/studio/rtfm/)`,
+  ...FAMILLES.map((f) => `- [${f.titre[1]} effects, the manual](${ORIGINE}/en/studio/rtfm/${f.slug}/) · [FR](${ORIGINE}/studio/rtfm/${f.slug}/)`),
   ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)}, the full guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
   '',
   '### 7 plugin families and 52 plugins',

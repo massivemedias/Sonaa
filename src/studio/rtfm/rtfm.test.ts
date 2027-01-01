@@ -7,7 +7,10 @@ import { cheminDuHash, hashDuChemin } from '../../lib/chemins.ts';
 import { cleDuPreset } from './adresses.ts';
 import { chargerGuide } from './charger.ts';
 import type { Bloc, Guide } from './modele.ts';
-import { GUIDES_RTFM } from './guides.ts';
+import { FAMILLES } from './familles.ts';
+import { GUIDES_RTFM, PAGES_EFFETS } from './guides.ts';
+import { MANUELS } from './manuel.ts';
+import { HAUT_FACE, REPERES } from './reperes.ts';
 import { PLUGINS_RTFM } from './registre.ts';
 
 //ms comment : Folder of the files of a guide
@@ -71,6 +74,30 @@ describe.each(GUIDES_RTFM)('le guide %s', (slug) => {
     expect(hashDuChemin(`/studio/rtfm/${slug}/`)).toBe(`#/studio/rtfm/${slug}`);
     expect(hashDuChemin(`/en/studio/rtfm/${slug}/`)).toBe(`#/studio/rtfm/${slug}`);
     expect(cheminDuHash(`#/studio/rtfm/${slug}/sons`)).toBe(`/studio/rtfm/${slug}/`);
+  });
+});
+
+describe('les effets', () => {
+  const effets = FAMILLES.flatMap((f) => f.effets.map((e) => ({ f, e })));
+
+  it('ont tous leur adresse, la famille comprise', () => {
+    expect([...PAGES_EFFETS].sort()).toEqual(FAMILLES.flatMap((f) => [f.slug, ...f.effets.map((e) => e.slug)]).sort());
+    for (const slug of PAGES_EFFETS) {
+      expect(hashDuChemin(`/studio/rtfm/${slug}/`)).toBe(`#/studio/rtfm/${slug}`);
+      expect(cheminDuHash(`#/studio/rtfm/${slug}`)).toBe(`/studio/rtfm/${slug}/`);
+    }
+  });
+
+  it('ont leur mode d’emploi, leurs flèches et tous leurs fichiers', () => {
+    for (const { f, e } of effets) {
+      expect(MANUELS[e.slug], e.slug).toBeDefined();
+      const r = REPERES[e.slug];
+      expect(r, e.slug).toBeDefined();
+      for (const p of [...(r?.haut ?? []), ...(r?.bas ?? [])]) expect(p.x <= e.image[0] && p.y <= HAUT_FACE, `${e.slug} ${p.nom[0]}`).toBe(true);
+      for (const s of e.sons) expect(existsSync(`${dossier(f.slug)}/sons/${e.slug}-${s.id}.mp3`), `${e.slug}-${s.id}`).toBe(true);
+      for (const l of ['fr', 'en']) expect(existsSync(`${dossier(f.slug)}/images/${e.slug}-${l}.webp`), `${e.slug}-${l}`).toBe(true);
+      expect(existsSync(`${dossier(f.slug)}/${e.slug}.svg`), `${e.slug}.svg`).toBe(true);
+    }
   });
 });
 

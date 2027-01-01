@@ -27,7 +27,7 @@
  * (scripts/generer-chemins-styles.ts). Le corpus reste dans le morceau que la
  * page des styles charge a la demande. */
 import CHEMINS_STYLES from '../data/chemins-styles.json';
-import { aSonGuide } from '../studio/rtfm/guides.ts';
+import { aSaPage } from '../studio/rtfm/guides.ts';
 import { familleEstValide, guideParId, guideParSlug, pluginDeLAdresse } from '../studio/seo-guides.ts';
 
 //ms comment : Valid event family slugs matching the 14 families without importing the corpus
@@ -225,7 +225,7 @@ export function hashDuChemin(chemin: string): string | null {
   /* LE RTFM (ADR-155) : son accueil, et une page par guide deja ecrit. */
   if (c === '/studio/rtfm/') return '#/studio/rtfm';
   const rtfm = c.match(/^\/studio\/rtfm\/([a-z0-9-]+)\/$/);
-  if (rtfm && aSonGuide(rtfm[1] ?? '')) return `#/studio/rtfm/${rtfm[1]}`;
+  if (rtfm && aSaPage(rtfm[1] ?? '')) return `#/studio/rtfm/${rtfm[1]}`;
   const studioGuide = c.match(/^\/studio\/([a-z0-9-]+)\/$/);
   if (studioGuide) {
     const g = guideParSlug(studioGuide[1] ?? '');
@@ -311,7 +311,7 @@ export function cheminDuHash(hash: string, cible: 'fr' | 'en' = 'fr'): string {
   if (pluginLu) return versLangue(`/studio/plugin/${pluginLu}/`);
   /* un chapitre est dans la page de son guide, un plugin sans guide dans l'accueil */
   const rtfm = base.match(/^#\/studio\/rtfm(?:\/([a-z0-9-]+))?(?:\/|$)/);
-  if (rtfm) return versLangue(aSonGuide(rtfm[1] ?? '') ? `/studio/rtfm/${rtfm[1]}/` : '/studio/rtfm/');
+  if (rtfm) return versLangue(aSaPage(rtfm[1] ?? '') ? `/studio/rtfm/${rtfm[1]}/` : '/studio/rtfm/');
   const studioGuide = base.match(/^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$)/);
   if (studioGuide) {
     const g = guideParId(studioGuide[1] ?? '');

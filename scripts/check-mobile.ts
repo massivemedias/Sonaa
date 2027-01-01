@@ -84,6 +84,7 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'rtfm-tandem', chemin: '/studio/rtfm/tandem/', attend: '.rtfm-dedans' },
   { nom: 'rtfm-limbo', chemin: '/studio/rtfm/limbo/', attend: '.rtfm-dedans' },
   { nom: 'rtfm-touch', chemin: '/studio/rtfm/touch/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-espace', chemin: '/studio/rtfm/espace/', attend: '.rtfm-reperes' },
 ];
 
 /* UN BUILD SANS SUPABASE, faute de `.env` (une session cloud, par exemple).

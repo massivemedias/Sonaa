@@ -17,11 +17,11 @@ import { captureDe, mesureDe } from '../plugins.ts';
 import { FilAriane, FinStudio } from '../StudioPagesSeo.tsx';
 import { Face, GrandSon, UnBloc } from './Blocs.tsx';
 import { chargerGuide, type GuideCharge } from './charger.ts';
-import { familleDe } from './familles.ts';
+import { familleDe, FAMILLES } from './familles.ts';
 import PageFamille from './PageFamille.tsx';
 import { Dessin } from './Dessins.tsx';
 import CATALOGUE from './donnees/catalogue.json';
-import { aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
+import { aSaPage, aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
 import { FAMILLES_RTFM, nomDuGuide, PLUGINS_RTFM, type PluginDuRtfm } from './registre.ts';
 import type { Chapitre } from './modele.ts';
 import { arreter } from './son.ts';
@@ -110,7 +110,11 @@ function Vignette({ p, demande }: { readonly p: PluginDuRtfm; readonly demande: 
   );
   return (
     <li id={`rtfm-${p.slug}`} data-demande={demande ? '1' : undefined}>
-      {p.fiche ? (
+      {aSaPage(p.slug) ? (
+        <a href={adresse(p.slug)} title={quoi}>
+          {face}
+        </a>
+      ) : p.fiche ? (
         <a href={`#/studio/plugin/${p.fiche}`} title={quoi}>
           {face}
         </a>
@@ -148,6 +152,16 @@ function Accueil({ demande }: { readonly demande?: PluginDuRtfm | undefined }) {
           {GUIDES_RTFM.map((slug) => (
             <Vedette key={slug} slug={slug} />
           ))}
+          <ul className="rtfm-familles-liens">
+            {FAMILLES.map((f) => (
+              <li key={f.slug}>
+                <a href={adresse(f.slug)}>
+                  <strong>{f.titre[langue === 'en' ? 1 : 0]}</strong>
+                  {f.effets.map((e) => e.nom).join(', ')}
+                </a>
+              </li>
+            ))}
+          </ul>
           <section id="rtfm-suite" className="rtfm-suite" aria-labelledby="rtfm-tous">
             <h2 id="rtfm-tous">{t.rtfm.tous}</h2>
             <p data-demande={demande ? '1' : undefined}>{demande ? t.rtfm.demande(demande.nom) : t.rtfm.tousTexte}</p>

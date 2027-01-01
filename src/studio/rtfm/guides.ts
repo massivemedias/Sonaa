@@ -8,3 +8,8 @@ export const GUIDES_RTFM = ['arp', 'backline', 'bass', 'tandem', 'limbo', 'touch
 export type SlugGuide = (typeof GUIDES_RTFM)[number];
 //ms comment : True when this plugin has its guide
 export const aSonGuide = (slug: string): slug is SlugGuide => (GUIDES_RTFM as readonly string[]).includes(slug);
+
+//ms comment : Pages of the effects: a family, then each of its effects (familles.ts, a test compares)
+export const PAGES_EFFETS = ['espace', 'reverb', 'delay', 'chorus', 'phaser', 'autopan', 'glitch', 'hydra'] as const;
+//ms comment : True when this name has a page in the manual, a guide or an effect
+export const aSaPage = (slug: string): boolean => aSonGuide(slug) || (PAGES_EFFETS as readonly string[]).includes(slug);
