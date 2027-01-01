@@ -1,10 +1,10 @@
 # Comptes Instagram à suivre avec @sonaa.ca
 
-Généré le 2026-12-06 par `npm run moissonner:instagram`. 370 comptes trouvés sur 565 clubs, salles et festivals des 20 villes de SONAA.
+Généré le 2027-01-01 par `npm run moissonner:instagram`. 384 comptes trouvés sur 635 clubs, salles et festivals des 20 villes de SONAA.
 
 Un compte neuf qui suit des centaines de comptes d'un coup se fait bloquer par Instagram. Suivre une cinquantaine de comptes par jour, ville par ville, en commençant par Montréal.
 
-## Montréal (35 sur 58)
+## Montréal (35 sur 60)
 
 - [ ] [@bardatcha](https://www.instagram.com/bardatcha/) Bar Datcha, club
 - [ ] [@cabaretberlinmtl](https://www.instagram.com/cabaretberlinmtl/) Cabaret Berlin, club
@@ -42,7 +42,7 @@ Un compte neuf qui suit des centaines de comptes d'un coup se fait bloquer par I
 - [ ] [@lefairmount](https://www.instagram.com/lefairmount/) Théâtre Fairmount, salle
 - [ ] [@usine.c](https://www.instagram.com/usine.c/) Usine C, salle
 
-Sans Instagram trouvé : Blue Room, ESC, La Voûte, Le Belmont, NWHR, Stereo, StereoBar, Velvet Speakeasy (Auberge Saint-Gabriel), Vino Disco, Atmos Fest, Fall in Bass Festival, Timeless Festival, Auditorium de Verdun, Casa del Popolo, Centre Bell, Esplanade Tranquille (Quartier des spectacles), Grand Quai du Port de Montréal, L’Escogriffe Bar Spectacle, La Sala Rossa, La Sotterenea, Le Studio TD, MTELUS, Théâtre Beanfield.
+Sans Instagram trouvé : Blue Room, Club Electric Avenue, ESC, La Voûte, Le Belmont, NWHR, Stereo, StereoBar, Velvet Speakeasy (Auberge Saint-Gabriel), Vino Disco, Atmos Fest, Fall in Bass Festival, Timeless Festival, Auditorium de Verdun, Casa del Popolo, Centre Bell, Entrepôts Dominion, Esplanade Tranquille (Quartier des spectacles), Grand Quai du Port de Montréal, L’Escogriffe Bar Spectacle, La Sala Rossa, La Sotterenea, Le Studio TD, MTELUS, Théâtre Beanfield.
 
 ## Toronto (23 sur 32)
 
@@ -92,7 +92,7 @@ Sans Instagram trouvé : Geary Avenue Warehouse Project, NØMAD, Sound Machine, 
 
 Sans Instagram trouvé : BASEMENT, Good Room, Jupiter Disco, Knockdown Center, Mansions, Public Records, Refuge, Sustain-Release, Wire Festival.
 
-## Los Angeles (23 sur 27)
+## Los Angeles (25 sur 35)
 
 - [ ] [@1720warehouse](https://www.instagram.com/1720warehouse/) 1720, club
 - [ ] [@academy__la](https://www.instagram.com/academy__la/) Academy LA, club
@@ -101,6 +101,8 @@ Sans Instagram trouvé : BASEMENT, Good Room, Jupiter Disco, Knockdown Center, M
 - [ ] [@exchangela](https://www.instagram.com/exchangela/) Exchange LA, club
 - [ ] [@level8.dtla](https://www.instagram.com/level8.dtla/) Level 8, club
 - [ ] [@losglobos](https://www.instagram.com/losglobos/) Los Globos, club
+- [ ] [@melodyloungela](https://www.instagram.com/melodyloungela/) Melody Lounge, club
+- [ ] [@patternbar](https://www.instagram.com/patternbar/) Pattern Bar, club
 - [ ] [@sound_nightclub](https://www.instagram.com/sound_nightclub/) Sound Nightclub, club
 - [ ] [@airlinerbar](https://www.instagram.com/airlinerbar/) The Airliner, club
 - [ ] [@apocalypsefest](https://www.instagram.com/apocalypsefest/) Apocalypse: Zombieland, festival
@@ -118,9 +120,9 @@ Sans Instagram trouvé : BASEMENT, Good Room, Jupiter Disco, Knockdown Center, M
 - [ ] [@thebellwetherla](https://www.instagram.com/thebellwetherla/) The Bellwether, salle
 - [ ] [@fondatheatre](https://www.instagram.com/fondatheatre/) The Fonda Theatre, salle
 
-Sans Instagram trouvé : Catch One, Club Tee Gee, Echoplex, Hollywood Palladium.
+Sans Instagram trouvé : Catch One, Club Tee Gee, General Lee’s, Gold Line, Kiss Kiss Bang Bang, Only The Wild Ones, Station1640, The Spotlight, Echoplex, Hollywood Palladium.
 
-## Chicago (18 sur 22)
+## Chicago (18 sur 29)
 
 - [ ] [@decibelchicago](https://www.instagram.com/decibelchicago/) Decibel, club
 - [ ] [@masadachicago](https://www.instagram.com/masadachicago/) Masada, club
@@ -141,7 +143,7 @@ Sans Instagram trouvé : Catch One, Club Tee Gee, Echoplex, Hollywood Palladium.
 - [ ] [@outset_chicago](https://www.instagram.com/outset_chicago/) Outset, salle
 - [ ] [@ramovachicago](https://www.instagram.com/ramovachicago/) Ramova Theatre, salle
 
-Sans Instagram trouvé : Le Nocturne, Podlasie Club, PRYSM, Subterranean.
+Sans Instagram trouvé : Arbella, Celeste, Charis Listening Bar, Dorian’s, Easy Does It, Le Nocturne, Podlasie Club, PRYSM, Sleeping Village, Sound-Bar, Subterranean.
 
 ## Miami (15 sur 24)
 
@@ -216,7 +218,7 @@ Sans Instagram trouvé : Bar Carmem, Bar do Netão, Casinha cc, Club Jerome, Cre
 
 Sans Instagram trouvé : Corsica Studios, E1, Venue MOT, Village Underground, Eastern Electrics, Junction 2, Maiden Voyage Festival, Project 6 Festival.
 
-## Paris (17 sur 25)
+## Paris (17 sur 31)
 
 - [ ] [@badaboum.paris](https://www.instagram.com/badaboum.paris/) Badaboum, club
 - [ ] [@fvtvr_paris](https://www.instagram.com/fvtvr_paris/) FVTVR, club
@@ -236,12 +238,14 @@ Sans Instagram trouvé : Corsica Studios, E1, Venue MOT, Village Underground, Ea
 - [ ] [@peacocksociety](https://www.instagram.com/peacocksociety/) Peacock Society, festival
 - [ ] [@cabaret_sauvage_paris](https://www.instagram.com/cabaret_sauvage_paris/) Cabaret Sauvage, salle
 
-Sans Instagram trouvé : Djoon, Essaim, La Gare / Le Gore, Nexus, T7, Virage, Madame Loyal, Techno Parade.
+Sans Instagram trouvé : Bambino, Djoon, Essaim, La Gare / Le Gore, La Station - Gare des Mines, Le Mazette, Nexus, Petit Bain, Phantom, Silencio, T7, Virage, Madame Loyal, Techno Parade.
 
-## Lyon (16 sur 19)
+## Lyon (18 sur 28)
 
 - [ ] [@anticlub.lyon](https://www.instagram.com/anticlub.lyon/) AntiClub, club
+- [ ] [@bambilyon](https://www.instagram.com/bambilyon/) BAMBI, club
 - [ ] [@groomlyon](https://www.instagram.com/groomlyon/) Groom, club
+- [ ] [@ambassadeclublyon](https://www.instagram.com/ambassadeclublyon/) L’Ambassade Club, club
 - [ ] [@lepetitsalonlyon](https://www.instagram.com/lepetitsalonlyon/) Le Petit Salon, club
 - [ ] [@lesucrelyon](https://www.instagram.com/lesucrelyon/) Le Sucre, club
 - [ ] [@livestation_diy_fr](https://www.instagram.com/livestation_diy_fr/) Livestation DIY, club
@@ -257,17 +261,20 @@ Sans Instagram trouvé : Djoon, Essaim, La Gare / Le Gore, Nexus, T7, Virage, Ma
 - [ ] [@sonic_lyon](https://www.instagram.com/sonic_lyon/) Le Sonic, salle
 - [ ] [@transbolyon](https://www.instagram.com/transbolyon/) Le Transbordeur, salle
 
-Sans Instagram trouvé : Azar Club, La Marquise, La Rayonne (CCO).
+Sans Instagram trouvé : Arène Club, Azar Club, F&K Bistroclub, La Maison M., La Marquise, Le Lavoir Public, Péniche Loupika, Tank, Terminal Club, La Rayonne (CCO).
 
-## Marseille (15 sur 18)
+## Marseille (18 sur 27)
 
 - [ ] [@babyclubmarseille](https://www.instagram.com/babyclubmarseille/) Baby Club, club
 - [ ] [@cabaretaleatoire](https://www.instagram.com/cabaretaleatoire/) Cabaret Aléatoire, club
 - [ ] [@danceteria_marseille](https://www.instagram.com/danceteria_marseille/) Danceteria, club
+- [ ] [@lintermediaire](https://www.instagram.com/lintermediaire/) L’Intermédiaire, club
 - [ ] [@ladamedumont](https://www.instagram.com/ladamedumont/) La Dame du Mont, club
+- [ ] [@lebaoumarseille](https://www.instagram.com/lebaoumarseille/) Le Baou, club
+- [ ] [@lebougemarseille](https://www.instagram.com/lebougemarseille/) Le Bouge, club
 - [ ] [@le_chapiteau_marseille](https://www.instagram.com/le_chapiteau_marseille/) Le Chapiteau, club
 - [ ] [@lerooftopmarseille](https://www.instagram.com/lerooftopmarseille/) Le Rooftop des Terrasses (ex-R2), club
-- [ ] [@delta_festival](https://www.instagram.com/delta_festival/) Delta Festival, festival
+- [ ] [@leviceversa.marseille](https://www.instagram.com/leviceversa.marseille/) Le Vice Versa, club
 - [ ] [@marsatac](https://www.instagram.com/marsatac/) Marsatac, festival
 - [ ] [@walkingbassfestival](https://www.instagram.com/walkingbassfestival/) The Walking Bass, festival
 - [ ] [@utopiafestival.fr](https://www.instagram.com/utopiafestival.fr/) Utopia Festival, festival
@@ -277,27 +284,32 @@ Sans Instagram trouvé : Azar Club, La Marquise, La Rayonne (CCO).
 - [ ] [@lemakeda](https://www.instagram.com/lemakeda/) Le Makeda, salle
 - [ ] [@lemolotovmarseille](https://www.instagram.com/lemolotovmarseille/) Le Molotov, salle
 
-Sans Instagram trouvé : Nido, Unité.22, Festival Le Bon Air.
+Sans Instagram trouvé : Bounce Club, Carry Nation, Le Trolleybus, Morning Club, Nido, On Air (La Friche), Petit CAB, Unité.22, Festival Le Bon Air.
 
-## Toulouse (7 sur 14)
+## Toulouse (11 sur 24)
 
+- [ ] [@afterlautre](https://www.instagram.com/afterlautre/) After L’Autre, club
 - [ ] [@interference_toulouse](https://www.instagram.com/interference_toulouse/) Interférence, club
 - [ ] [@le_bikini_toulouse](https://www.instagram.com/le_bikini_toulouse/) Le Bikini, club
 - [ ] [@lecridelamouette](https://www.instagram.com/lecridelamouette/) Le Cri de la Mouette, club
+- [ ] [@lemolokotoulouse](https://www.instagram.com/lemolokotoulouse/) Le Moloko, club
+- [ ] [@lepetitlondon](https://www.instagram.com/lepetitlondon/) Le Petit London, club
 - [ ] [@le_rexdetoulouse](https://www.instagram.com/le_rexdetoulouse/) Le Rex de Toulouse, club
+- [ ] [@obohemtoulouse](https://www.instagram.com/obohemtoulouse/) Ôbohem, club
 - [ ] [@karnagevin](https://www.instagram.com/karnagevin/) Karnage Festival, festival
 - [ ] [@leshallesdelacartoucherie](https://www.instagram.com/leshallesdelacartoucherie/) Les Halles de la Cartoucherie, salle
 - [ ] [@zenithtoulouse](https://www.instagram.com/zenithtoulouse/) Zénith Toulouse Métropole, salle
 
-Sans Instagram trouvé : Connexion Live, L’Usine à Musique, Nine Club, Poney Club Toulouse, Electro Alternativ, Les Siestes Électroniques, Le Metronum.
+Sans Instagram trouvé : Connexion Live, Downtown Factory, Espace Cobalt, L’Usine à Musique, La Cabane, La Station, Le Sing Sing, Nine Club, Pampa Club, Poney Club Toulouse, Electro Alternativ, Les Siestes Électroniques, Le Metronum.
 
-## Montpellier (24 sur 29)
+## Montpellier (25 sur 33)
 
 - [ ] [@diezewarehouse](https://www.instagram.com/diezewarehouse/) Dieze Warehouse, club
 - [ ] [@effet.mer](https://www.instagram.com/effet.mer/) Effet Mer, club
 - [ ] [@tropismemtp](https://www.instagram.com/tropismemtp/) Halle Tropisme (Club Tropisme), club
 - [ ] [@antirouillemetro](https://www.instagram.com/antirouillemetro/) L’Antirouille, club
 - [ ] [@lentrepot.montpellier](https://www.instagram.com/lentrepot.montpellier/) L’Entrepôt, club
+- [ ] [@lediscopathe](https://www.instagram.com/lediscopathe/) Le Discopathe, club
 - [ ] [@le_qg_club_montpellier](https://www.instagram.com/le_qg_club_montpellier/) Le Quartier Général (QG), club
 - [ ] [@melomane_club](https://www.instagram.com/melomane_club/) Mélomane Club, club
 - [ ] [@pailloteparadise](https://www.instagram.com/pailloteparadise/) Paillote Paradise, club
@@ -318,7 +330,7 @@ Sans Instagram trouvé : Connexion Live, L’Usine à Musique, Nine Club, Poney 
 - [ ] [@secretplacetaf](https://www.instagram.com/secretplacetaf/) Secret Place, salle
 - [ ] [@victoire2_mtp](https://www.instagram.com/victoire2_mtp/) Victoire 2, salle
 
-Sans Instagram trouvé : Heat Club, Jungle Pub, La Dune Club, PZ City Club, Zénith Sud Montpellier.
+Sans Instagram trouvé : Aperture, Boum Boum, Heat Club, Jungle Pub, La Dune Club, Le Milk Famous Club, PZ City Club, Zénith Sud Montpellier.
 
 ## Berlin (11 sur 24)
 
@@ -336,7 +348,7 @@ Sans Instagram trouvé : Heat Club, Jungle Pub, La Dune Club, PZ City Club, Zén
 
 Sans Instagram trouvé : ://about blank, Berghain / Panorama Bar, Club der Visionaere, Hoppetosse, Humboldthain Club, Lokschuppen Berlin, OHM, OXI, RSO.BERLIN (Revier Südost), Sameheads, Sisyphos, ZENNER, Berlin Atonal.
 
-## Amsterdam (30 sur 38)
+## Amsterdam (30 sur 39)
 
 - [ ] [@bret.bar](https://www.instagram.com/bret.bar/) BRET, club
 - [ ] [@volkshotel](https://www.instagram.com/volkshotel/) Canvas, club
@@ -369,11 +381,12 @@ Sans Instagram trouvé : ://about blank, Berghain / Panorama Bar, Club der Visio
 - [ ] [@melkwegamsterdam](https://www.instagram.com/melkwegamsterdam/) Melkweg, salle
 - [ ] [@paradisoadam](https://www.instagram.com/paradisoadam/) Paradiso, salle
 
-Sans Instagram trouvé : Club John Doe, Club NYX, Club RAUM, Garage Noord, Skatecafé, Awakenings Upclose, Lentekabinet (par Dekmantel), Verknipt Festival.
+Sans Instagram trouvé : Club John Doe, Club NYX, Club RAUM, Garage Noord, Skatecafé, Awakenings Upclose, Lentekabinet (par Dekmantel), Tropikali Festival, Verknipt Festival.
 
-## Bruxelles (12 sur 18)
+## Bruxelles (13 sur 26)
 
 - [ ] [@c12_bxl](https://www.instagram.com/c12_bxl/) C12, club
+- [ ] [@cafecentralbrussels](https://www.instagram.com/cafecentralbrussels/) Café Central, club
 - [ ] [@fusebrussels](https://www.instagram.com/fusebrussels/) Fuse, club
 - [ ] [@jeuxdhiver](https://www.instagram.com/jeuxdhiver/) Jeux d’Hiver, club
 - [ ] [@kioskradio](https://www.instagram.com/kioskradio/) Kiosk Radio, club
@@ -386,7 +399,7 @@ Sans Instagram trouvé : Club John Doe, Club NYX, Club RAUM, Garage Noord, Skate
 - [ ] [@botanique_bxl](https://www.instagram.com/botanique_bxl/) Le Botanique, salle
 - [ ] [@vkvaartkapoen](https://www.instagram.com/vkvaartkapoen/) VK Concerts, salle
 
-Sans Instagram trouvé : Bonnefooi, La Cabane, La Fabriek, Mirano, UMI, Zodiak.
+Sans Instagram trouvé : Bar du Matin, Bloody Louis, Bonnefooi, Brasserie Illegaal, Buda BXL, Crevette Records, Hexagon (ex-Reset), La Cabane, La Fabriek, La Vallée, Mirano, UMI, Zodiak.
 
 ## Barcelone (30 sur 48)
 
@@ -423,7 +436,7 @@ Sans Instagram trouvé : Bonnefooi, La Cabane, La Fabriek, Mirano, UMI, Zodiak.
 
 Sans Instagram trouvé : 303 Audiophile Bar, City Hall, Jamboree Dance Club, La Paloma, LAUT, Macarena Club, Nitsa Club (Sala Apolo), RED58, Slow Club, MIRA Digital Arts Festival, Mostra Festival, OFFSónar, OffWeek Festival, Primavera Sound (Primavera Bits & Warehouse), L’Auditori, Paral·lel 62, Sala Upload, Sala Wolf.
 
-## Madrid (19 sur 26)
+## Madrid (20 sur 32)
 
 - [ ] [@cafeberlinmadrid](https://www.instagram.com/cafeberlinmadrid/) berlinClub, club
 - [ ] [@cadavra.club](https://www.instagram.com/cadavra.club/) Cadavra, club
@@ -432,6 +445,7 @@ Sans Instagram trouvé : 303 Audiophile Bar, City Hall, Jamboree Dance Club, La 
 - [ ] [@lab.theclub](https://www.instagram.com/lab.theclub/) LAB theClub, club
 - [ ] [@lula.theclub](https://www.instagram.com/lula.theclub/) Lula Club, club
 - [ ] [@mondo_disko](https://www.instagram.com/mondo_disko/) Mondo Disko, club
+- [ ] [@propersoundhifi](https://www.instagram.com/propersoundhifi/) Proper Sound, club
 - [ ] [@sirocosala](https://www.instagram.com/sirocosala/) Sala Siroco, club
 - [ ] [@speckaclub](https://www.instagram.com/speckaclub/) Specka, club
 - [ ] [@teatrokapitaloficial](https://www.instagram.com/teatrokapitaloficial/) Teatro Kapital, club
@@ -445,7 +459,7 @@ Sans Instagram trouvé : 303 Audiophile Bar, City Hall, Jamboree Dance Club, La 
 - [ ] [@salalariviera](https://www.instagram.com/salalariviera/) La Riviera, salle
 - [ ] [@salaelsol](https://www.instagram.com/salaelsol/) Sala El Sol, salle
 
-Sans Instagram trouvé : Club Malasaña, Core, Fabrik, Fitz Club, Lasociaciøn, elrow Town Madrid, Sala Villanos.
+Sans Instagram trouvé : Club Malasaña, Core, Fabrik, Fitz Club, La Analógica, Lasociaciøn, Macera Club, Maravillas Club, Stardust (Sala Cool), Tempo Audiophile Club, elrow Town Madrid, Sala Villanos.
 
 ## Tokyo (22 sur 26)
 
