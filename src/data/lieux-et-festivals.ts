@@ -13121,6 +13121,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "tohu-bohu-montpellier",
+    "prochaineEdition": {"debut": "2027-07-04", "fin": "2027-07-17", "source": "https://lefestival.eu"},
     "nom": "Festival Tohu-Bohu",
     "type": "festival",
     "paysCode": "FR",
