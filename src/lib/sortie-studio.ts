@@ -22,7 +22,7 @@ export function lireSortie(x: unknown): Telechargement | null {
   return p && typeof p.version === 'string' && lien(p.mac) && lien(p.windows) ? { version: p.version, mac: p.mac, windows: p.windows } : null;
 }
 //ms comment : Asks the database; a failure keeps the last answer
-async function demander(): Promise<void> {
+export async function demanderLaSortie(): Promise<void> {
   if (!supabase || Date.now() - demandeA < REPOS) return;
   demandeA = Date.now();
   const { data, error } = await supabase.rpc('sortie_studio');
@@ -42,7 +42,7 @@ export function useSortieStudio(): Telechargement | null {
   //ms comment : Asks now, then each time the page is looked at again
   useEffect(() => {
     //ms comment : Asks without waiting
-    const encore = (): void => void demander();
+    const encore = (): void => void demanderLaSortie();
     encore();
     window.addEventListener('focus', encore);
     return () => window.removeEventListener('focus', encore);

@@ -29,6 +29,7 @@ import { Familles, RangeeDAppareils, useProgramme } from './Programme.tsx';
 import { Ruban } from './Ruban.tsx';
 import { SectionsSeoStudio, StudioFamillePage, StudioGuidePage, StudioPluginPage } from './StudioPagesSeo.tsx';
 import { familleEstValide, guideParId, pluginDeLAdresse, type GuideStudioId } from './seo-guides.ts';
+import { Decompte } from './Decompte.tsx';
 import { TitreStudio } from './TitreStudio.tsx';
 import type { FamilleStudio, SlugPlugin } from './plugins.ts';
 import './studio.css';
@@ -107,6 +108,7 @@ function Ouverture() {
             <TitreStudio niveau={1} />
             <div className="stu-mots">
               <p className="stu-phrase">{t.studioPage.phrase}</p>
+              <Decompte />
               <GesteStudio />
             </div>
           </div>

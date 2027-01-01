@@ -1,0 +1,34 @@
+/* LE DECOMPTE AVANT LA BETA : quatre nombres d'affiche, sans boite. */
+/*ms comment : Countdown: the four numbers; in one row */
+.dcp ul {
+  display: flex;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/*ms comment : Countdown: one number and its word; fixed width so nothing moves */
+.dcp li {
+  display: flex;
+  flex-direction: column;
+  min-width: 3.4rem;
+}
+/*ms comment : Countdown: the number; sets its text style */
+.dcp strong {
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 2.9rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+/*ms comment : Countdown: word under a number, and the date; sets its text style */
+.dcp span,
+.dcp-quand {
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.dcp-quand {
+  margin: var(--espace-8) 0 0;
+}

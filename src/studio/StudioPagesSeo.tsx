@@ -23,6 +23,7 @@ import {
   GUIDES_STUDIO,
   guideParId,
   guidesPourPlugin,
+  STYLES_PAR_FAMILLE_STUDIO,
   type GuideStudioId,
 } from './seo-guides.ts';
 import { TitreStudio } from './TitreStudio.tsx';
@@ -354,6 +355,15 @@ export function StudioFamillePage({ famille }: { readonly famille: FamilleStudio
             ))}
           </dl>
 
+          <h2 className="stu-seo-sous-titre">{t.studioSeo.stylesLies}</h2>
+          <p className="stu-seo-liens-rangee">
+            {STYLES_PAR_FAMILLE_STUDIO[famille].map(([chemin, nom]) => (
+              <a key={chemin} href={`${prefixe}${chemin}`}>
+                {nom}
+              </a>
+            ))}
+          </p>
+
           <h2 className="stu-seo-sous-titre">{t.studioSeo.toutesFamilles}</h2>
           <p className="stu-seo-liens-rangee">
             {FAMILLES_STUDIO.filter(([f]) => f !== famille).map(([f]) => (
@@ -459,6 +469,15 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
               <dd>{seo.ficheDispoVal}</dd>
             </div>
           </dl>
+
+          <h2 className="stu-seo-sous-titre">{seo.stylesLies}</h2>
+          <p className="stu-seo-liens-rangee">
+            {STYLES_PAR_FAMILLE_STUDIO[famille].map(([chemin, nom]) => (
+              <a key={chemin} href={`${prefixe}${chemin}`}>
+                {nom}
+              </a>
+            ))}
+          </p>
 
           <h2 className="stu-seo-sous-titre">{seo.memeFamille}</h2>
           <p className="stu-seo-liens-rangee">
