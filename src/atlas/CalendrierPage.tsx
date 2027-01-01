@@ -47,6 +47,7 @@ import { ChoixStyles, EST_FAMILLE, LABEL_DE_STYLE } from './ChoixStyles.tsx';
 import { FAMILIES, STRUCTURES } from './structures.ts';
 import { VILLES_CLUBS } from '../data/lieux-et-festivals.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
+import { derniereDateSoirees, formaterDateCourte } from '../lib/resume-ville-soirees.ts';
 import { resoudreVille, type Ville } from '../lib/ville-active.ts';
 import {
   enregistrerVilleDattache,
@@ -919,6 +920,25 @@ export function CalendrierPage() {
     }
   }, [nomVilleAffiche, familleLien, styleActif, slugLien]);
 
+  //ms comment : One-sentence factual summary of the loaded city events for readers and AI assistants
+  const resumeVille = useMemo(() => {
+    if (!nomVilleAffiche || !soirees || soirees.length === 0) return undefined;
+    const derniere = derniereDateSoirees(soirees.map((s) => s.date));
+    if (!derniere) return undefined;
+    const jusquAu = formaterDateCourte(derniere, fuseau, LOCALE);
+    const releveLe = formaterDateCourte(cleDuJour(new Date()), fuseau, LOCALE);
+    if (familleLien && styleActif === familleLien) {
+      return t.resumeFamilleSoirees(
+        LABEL_DE_STYLE[familleLien] ?? familleLien,
+        nomVilleAffiche,
+        soirees.length,
+        jusquAu,
+        releveLe
+      );
+    }
+    return t.resumeVilleSoirees(nomVilleAffiche, soirees.length, jusquAu, releveLe);
+  }, [nomVilleAffiche, soirees, fuseau, familleLien, styleActif]);
+
   //ms comment : Reads the events put forward
   useEffect(() => {
     if (!slugVille) return;
@@ -1323,6 +1343,8 @@ export function CalendrierPage() {
           <HeroAccueil
             ville={ville?.name ?? null}
             titre={titreCalendrier}
+            phrase={resumeVille}
+            estResumeVille={Boolean(resumeVille)}
             nCeSoir={nombreDe([cleDuJour(new Date())])}
             nWeekend={nombreDe(clesWeekend)}
             affiches={affichesHero}
@@ -1358,7 +1380,7 @@ export function CalendrierPage() {
           <header className="credits-head tete-affiche">
           <AfficheDePage de="calendrier" />
             <h1>{titreCalendrier ?? t.leCalendrier}</h1>
-            <p className="credits-lede intro-page">{t.ledeCalendrier}</p>
+            <p className="credits-lede intro-page" data-resume-ville={resumeVille ? '1' : undefined}>{resumeVille ?? t.ledeCalendrier}</p>
           </header>
         )}
 

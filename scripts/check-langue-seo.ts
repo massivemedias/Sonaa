@@ -396,6 +396,68 @@ try {
     }
   }
   console.log('  mission 5  tableau /styles/ et motifs texte (<pre>) presents');
+
+  // 8. Mission 7: one-sentence city event summary in pre-rendered HTML and rendered React DOM
+  if (existsSync(join(DIST, 'soirees', 'montreal-ca', 'index.html'))) {
+    for (const [chemin, mot] of [
+      ['/soirees/montreal-ca/', 'relevé le'],
+      ['/en/soirees/montreal-ca/', 'updated'],
+    ] as const) {
+      const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
+      const m = html.match(/data-resume-ville="1">([^<]+)</);
+      if (!m || !/\d/.test(m[1] ?? '') || !(m[1] ?? '').includes(mot)) {
+        erreurs.push(`${chemin} : resume ville absent ou incomplet dans le pre-rendu`);
+      }
+      const ctx = await navigateur.newContext({ locale: 'en-US', viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.goto(`${ORIGINE_LOCALE}${chemin}`, { waitUntil: 'load', timeout: 30000 });
+      await page
+        .waitForFunction(
+          'document.querySelector("main.prerendu") === null && document.querySelector("[data-resume-ville=\\"1\\"]") !== null',
+          { timeout: 25000 }
+        )
+        .catch(() => null);
+      const texteResume = ((await page.evaluate('document.querySelector("[data-resume-ville=\\"1\\"]")?.textContent ?? ""')) as string).trim();
+      if (!texteResume || !/\d/.test(texteResume) || !texteResume.includes(mot)) {
+        erreurs.push(`${chemin} : resume ville absent ou incomplet apres React ("${texteResume}")`);
+      }
+      await ctx.close();
+    }
+    console.log('  mission 7  resume ville en une phrase verifie (FR et EN)');
+  }
+
+  // 9. Mission 7: ChatGPT hash URLs always open the right page cleanly
+  const casAncres: readonly { url: string; sel: string; langAttendue?: string; h1Contient?: string; cheminAttendu?: string }[] = [
+    { url: '/#/calendrier', sel: 'main.cal' },
+    { url: '/?utm_source=chatgpt.com#/calendrier?city=montreal-ca', sel: 'main.cal', h1Contient: 'Montréal' },
+    { url: '/#/clubs', sel: 'main.lx-main', cheminAttendu: '/clubs/' },
+    { url: '/?utm_source=chatgpt.com#/clubs?city=berlin-de', sel: 'main.lx-main', cheminAttendu: '/clubs/berlin-de/', h1Contient: 'Berlin' },
+    { url: '/en/#/calendrier', sel: 'main.cal', langAttendue: 'en' },
+    { url: '/en/#/clubs', sel: 'main.lx-main', langAttendue: 'en', cheminAttendu: '/en/clubs/' },
+  ];
+  for (const cas of casAncres) {
+    const ctx = await navigateur.newContext({ locale: 'en-US', viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    await page.goto(`${ORIGINE_LOCALE}${cas.url}`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(
+      `document.querySelector("main.prerendu") === null && document.querySelector(${JSON.stringify(cas.sel)}) !== null && document.querySelector("h1") !== null && document.querySelector("h1").textContent.trim().length > 0`,
+      { timeout: 25000 }
+    );
+    const vu = (await page.evaluate(
+      '({ lang: document.documentElement.lang, path: location.pathname, h1: (document.querySelector("h1")?.textContent ?? "").trim() })'
+    )) as { lang: string; path: string; h1: string };
+    if (cas.langAttendue && vu.lang !== cas.langAttendue) {
+      erreurs.push(`ancre ${cas.url} : lang=${vu.lang}, attendu=${cas.langAttendue}`);
+    }
+    if (cas.cheminAttendu && vu.path !== cas.cheminAttendu) {
+      erreurs.push(`ancre ${cas.url} : path=${vu.path}, attendu=${cas.cheminAttendu}`);
+    }
+    if (cas.h1Contient && !vu.h1.toLowerCase().includes(cas.h1Contient.toLowerCase())) {
+      erreurs.push(`ancre ${cas.url} : h1="${vu.h1}" ne contient pas "${cas.h1Contient}"`);
+    }
+    await ctx.close();
+  }
+  console.log('  mission 7  ancres ChatGPT (#/calendrier, #/clubs, ?utm_source=) verifiees');
 } finally {
   await navigateur.close();
   arreter();
