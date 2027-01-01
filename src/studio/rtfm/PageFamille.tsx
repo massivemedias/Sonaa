@@ -10,6 +10,7 @@ import { dossierDuGuide } from "./adresses.ts";
 import { Signe } from "./Blocs.tsx";
 import type { Effet, Famille } from "./familles.ts";
 import { MANUELS, type Manuel } from "./manuel.ts";
+import { FaceReperee } from "./Reperes.tsx";
 import { arreter, basculerTon, useSon } from "./son.ts";
 import "./rtfm.css";
 
@@ -64,7 +65,7 @@ function UnGroupe({
   );
 }
 
-//ms comment : One effect: its face and sounds, then its manual
+//ms comment : One effect: its sounds, its face with arrows, then its manual
 function UnEffet({
   famille,
   effet,
@@ -122,6 +123,8 @@ function UnEffet({
               );
             })}
           </div>
+        </div>
+        <div>
           {manuel && (
             <>
               <h3>{MOTS.debut[L]}</h3>
@@ -134,16 +137,13 @@ function UnEffet({
           )}
           <p className="rtfm-effet-astuce">{effet.astuce[L]}</p>
         </div>
-        <img
-          className="rtfm-effet-face"
-          src={`${dossier}images/${effet.slug}-${langue}.webp`}
-          width={effet.image[0]}
-          height={effet.image[1]}
-          alt={effet.nom}
-          loading="lazy"
-          decoding="async"
-        />
       </div>
+      <FaceReperee
+        effet={effet.slug}
+        src={`${dossier}images/${effet.slug}-${langue}.webp`}
+        largeur={effet.image[0]}
+        nom={effet.nom}
+      />
       {manuel && (
         <>
           <h3>{MOTS.reglages[L]}</h3>

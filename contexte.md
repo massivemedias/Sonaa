@@ -700,7 +700,7 @@ que les labels aillent la chercher selon le style ».
   écouter ; publié le même jour.
 - 31 déc 2026, Claude Code : le guide de Tandem dans le RTFM, en français et en anglais ; publié le soir même.
 - 31 déc 2026, Claude Code : le guide de Limbo dans le RTFM, en français et en anglais (sons, captures, 3 films) ; pas encore publié.
-- 31 déc 2026 : RTFM des effets, une page par famille avec le mode d'emploi complet (manuel.ts, écrit par studio/rtfm/manuel.py depuis les textes d'aide de l'app). Page Espace sur la branche, avis de Mika attendu ; reste à brancher adresses, pré-rendu, tests et menu.
+- 31 déc 2026 : RTFM des effets, une page par famille avec le mode d'emploi complet (manuel.ts, écrit par studio/rtfm/manuel.py depuis les textes d'aide de l'app). Mode d'emploi d'Espace validé par Mika, qui veut des flèches sur chaque face (reperes.ts, Reperes.tsx) ; reste à brancher adresses, pré-rendu, tests et menu.
 - 31 déc 2026, Claude Code : le guide de Touch dans le RTFM, en français et en anglais (170 sons, captures, 3 films) ; pas encore publié.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).

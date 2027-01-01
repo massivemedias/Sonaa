@@ -949,7 +949,7 @@
 }
 @media (min-width: 900px) {
   .rtfm-famille .rtfm-effet-haut {
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 /*ms comment : Effects: the titles of the parts of a manual */
@@ -1031,10 +1031,6 @@
   column-gap: 2.4rem;
   margin: 0;
 }
-.rtfm-effet-face {
-  width: 100%;
-  height: auto;
-}
 .rtfm-effet h2 {
   margin: 0 0 0.3rem;
   font-size: 1.6rem;
@@ -1099,9 +1095,6 @@
   height: 30px;
   margin: 0;
 }
-.rtfm-famille .rtfm-effet-face {
-  margin: 0;
-}
 /*ms comment : Effects: the path back on one line, each mark beside its word */
 .rtfm-famille .stu-fil {
   margin: 0;
@@ -1122,4 +1115,125 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/*ms comment : Effects: the face with its arrows */
+.rtfm-famille .rtfm-reperes {
+  margin: 1.2rem 0 0;
+}
+/*ms comment : Frame of the picture and, on a wide screen, of the bands of names */
+.rtfm-reperes-cadre {
+  position: relative;
+  aspect-ratio: var(--face);
+}
+.rtfm-reperes-cadre img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rtfm-reperes-cadre svg,
+.rtfm-famille .rtfm-noms {
+  display: none;
+}
+/*ms comment : Narrow screen: numbers on the picture, the list under it */
+.rtfm-famille .rtfm-repere-numero {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin: -8.5px 0 0 -8.5px;
+  border-radius: 50%;
+  background: #f1faee;
+  color: #20160f;
+  font-size: 11px;
+  line-height: 1;
+}
+.rtfm-famille .rtfm-reperes-liste {
+  columns: 16rem;
+  column-gap: 2rem;
+  margin: 0.8rem 0 0;
+  padding-left: 2.2rem;
+  font-size: 0.92rem;
+}
+.rtfm-famille .rtfm-reperes-liste li {
+  break-inside: avoid;
+}
+.rtfm-famille .rtfm-reperes-liste strong {
+  color: #ffc857;
+}
+/*ms comment : Wide screen: the arrows and the names around the picture */
+@media (min-width: 900px) {
+  .rtfm-reperes-cadre {
+    aspect-ratio: var(--large);
+  }
+  /* The picture is 672 units high inside 672 + 2 x 130 */
+  .rtfm-reperes-cadre img {
+    top: 13.9485%;
+    bottom: auto;
+    height: 72.103%;
+  }
+  .rtfm-reperes-cadre svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .rtfm-reperes-cadre line {
+    stroke: #f1faee;
+    stroke-width: 1.6px;
+    vector-effect: non-scaling-stroke;
+  }
+  .rtfm-reperes-cadre line.rtfm-fleche-ombre {
+    stroke: #1a120c;
+    stroke-width: 4px;
+  }
+  .rtfm-reperes-cadre polygon {
+    fill: #f1faee;
+    stroke: #1a120c;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .rtfm-famille .rtfm-noms {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .rtfm-famille .rtfm-noms-haut {
+    bottom: calc(86.0515% + 4px);
+    align-items: end;
+  }
+  .rtfm-famille .rtfm-noms-bas {
+    top: calc(86.0515% + 4px);
+    align-items: start;
+  }
+  .rtfm-famille .rtfm-noms li {
+    padding: 0 0.3rem;
+  }
+  .rtfm-famille .rtfm-noms strong {
+    display: block;
+    color: #ffc857;
+    font-size: 0.92rem;
+  }
+  .rtfm-famille .rtfm-noms span {
+    display: block;
+    margin: 0;
+    font-size: 0.78rem;
+  }
+  .rtfm-famille .rtfm-repere-numero,
+  .rtfm-famille .rtfm-reperes-liste {
+    display: none;
+  }
 }
