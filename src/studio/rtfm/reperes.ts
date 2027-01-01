@@ -632,4 +632,496 @@ export const REPERES: Readonly<
       },
     ],
   },
+  filter: {
+    haut: [
+      {
+        x: 200,
+        y: 190,
+        nom: ["Les points", "The points"],
+        quoi: [
+          "Tire un point : fréquence et gain",
+          "Drag a point: frequency and gain",
+        ],
+      },
+      {
+        x: 560,
+        y: 22,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 860,
+        y: 140,
+        nom: ["Type et pente", "Type and slope"],
+        quoi: ["La forme du filtre choisi", "The shape of the chosen filter"],
+      },
+      {
+        x: 1247,
+        y: 90,
+        nom: ["LFO", "LFO"],
+        quoi: ["Quatre mouvements à relier", "Four movements to connect"],
+      },
+      {
+        x: 1672,
+        y: 160,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part filtrée", "How much is filtered"],
+      },
+    ],
+    bas: [
+      {
+        x: 500,
+        y: 400,
+        nom: ["La courbe", "The curve"],
+        quoi: ["Ce que ça fait au son", "What it does to the sound"],
+      },
+      {
+        x: 845,
+        y: 300,
+        nom: ["Freq, Res", "Freq, Res"],
+        quoi: ["Où il agit, et la bosse", "Where it acts, and the bump"],
+      },
+      {
+        x: 1110,
+        y: 582,
+        nom: ["La dynamique", "Dynamics"],
+        quoi: ["Le filtre suit le volume", "The filter follows the level"],
+      },
+      {
+        x: 1300,
+        y: 380,
+        nom: ["La forme du LFO", "LFO shape"],
+        quoi: ["Le dessin du mouvement", "The drawing of the movement"],
+      },
+      {
+        x: 1672,
+        y: 630,
+        nom: ["Clip", "Clip"],
+        quoi: ["Rien ne dépasse 0 dB", "Nothing goes past 0 dB"],
+      },
+    ],
+  },
+  disto: {
+    haut: [
+      {
+        x: 195,
+        y: 240,
+        nom: ["Entrée", "Input"],
+        quoi: ["Le niveau qui entre", "The level coming in"],
+      },
+      {
+        x: 575,
+        y: 84,
+        nom: ["Circuit", "Circuit"],
+        quoi: ["La machine qui sature", "The machine that saturates"],
+      },
+      {
+        x: 900,
+        y: 405,
+        nom: ["Caractères", "Characters"],
+        quoi: ["Six couleurs d’un clic", "Six colours in one click"],
+      },
+      {
+        x: 1290,
+        y: 300,
+        nom: ["Trois étages", "Three stages"],
+        quoi: ["L’un après l’autre", "One after the other"],
+      },
+      {
+        x: 1880,
+        y: 200,
+        nom: ["La courbe", "The curve"],
+        quoi: ["Ce que le circuit fait", "What the circuit does"],
+      },
+      {
+        x: 2280,
+        y: 240,
+        nom: ["Sortie", "Output meter"],
+        quoi: ["Le niveau qui sort", "The level going out"],
+      },
+    ],
+    bas: [
+      {
+        x: 90,
+        y: 405,
+        nom: ["Punish", "Punish"],
+        quoi: ["20 dB de plus à l’entrée", "20 dB more at the input"],
+      },
+      {
+        x: 425,
+        y: 550,
+        nom: ["Drive", "Drive"],
+        quoi: ["Combien ça sature", "How hard it saturates"],
+      },
+      {
+        x: 875,
+        y: 550,
+        nom: ["Tone", "Tone"],
+        quoi: ["Plus de grave ou d’aigu", "More low or more high"],
+      },
+      {
+        x: 1390,
+        y: 405,
+        nom: ["Filtre", "Filter"],
+        quoi: ["Un filtre par étage", "One filter per stage"],
+      },
+      {
+        x: 1800,
+        y: 560,
+        nom: ["High cut", "High cut"],
+        quoi: ["Calme ce qui pique", "Calms the harsh top"],
+      },
+      {
+        x: 2250,
+        y: 560,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part saturée", "How much is saturated"],
+      },
+    ],
+  },
+  hell: {
+    haut: [
+      {
+        x: 240,
+        y: 260,
+        nom: ["La spirale", "The spiral"],
+        quoi: ["Une flamme par écho", "One flame per echo"],
+      },
+      {
+        x: 560,
+        y: 22,
+        nom: ["Presets", "Presets"],
+        quoi: ["Des réglages tout faits", "Ready-made settings"],
+      },
+      {
+        x: 780,
+        y: 150,
+        nom: ["Shift", "Shift"],
+        quoi: ["De combien ça monte ou descend", "How far it climbs or falls"],
+      },
+      {
+        x: 1132,
+        y: 205,
+        nom: ["Sideband", "Sideband"],
+        quoi: ["Vers le haut, le bas ou les deux", "Up, down or both"],
+      },
+      {
+        x: 1560,
+        y: 26,
+        nom: ["Pages", "Pages"],
+        quoi: ["Échos, Filtres et LFO", "Echoes, Filters and LFO"],
+      },
+      {
+        x: 1618,
+        y: 270,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part d’enfer", "How much hell"],
+      },
+    ],
+    bas: [
+      {
+        x: 90,
+        y: 636,
+        nom: ["Plage", "Range"],
+        quoi: ["Jusqu’où va Shift", "How far Shift can go"],
+      },
+      {
+        x: 780,
+        y: 465,
+        nom: ["Feedback", "Feedback"],
+        quoi: ["Combien de tours", "How many passes"],
+      },
+      {
+        x: 838,
+        y: 626,
+        nom: ["Freeze", "Freeze"],
+        quoi: ["Fige la spirale", "Freezes the spiral"],
+      },
+      {
+        x: 996,
+        y: 205,
+        nom: ["Temps", "Time"],
+        quoi: ["L’écart entre les échos", "The gap between echoes"],
+      },
+      {
+        x: 1404,
+        y: 465,
+        nom: ["Width", "Width"],
+        quoi: ["La largeur des échos", "How wide the echoes are"],
+      },
+      {
+        x: 1618,
+        y: 560,
+        nom: ["Entrée, sortie", "Input, output"],
+        quoi: ["Les niveaux", "The levels"],
+      },
+    ],
+  },
+  vocoder: {
+    haut: [
+      {
+        x: 72,
+        y: 78,
+        nom: ["Carrier", "Carrier"],
+        quoi: [
+          "Le son que la voix fait parler",
+          "The sound the voice makes talk",
+        ],
+      },
+      {
+        x: 590,
+        y: 136,
+        nom: ["L’accord", "The chord"],
+        quoi: ["Note, octave, type", "Note, octave, type"],
+      },
+      {
+        x: 1062,
+        y: 92,
+        nom: ["Bands", "Bands"],
+        quoi: ["En combien de bandes", "How many bands"],
+      },
+      {
+        x: 1312,
+        y: 240,
+        nom: ["Enhance", "Enhance"],
+        quoi: ["Les mots sortent mieux", "Words come out better"],
+      },
+      {
+        x: 1508,
+        y: 236,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part vocodée", "How much is vocoded"],
+      },
+    ],
+    bas: [
+      {
+        x: 260,
+        y: 390,
+        nom: ["La bouche", "The mouth"],
+        quoi: ["Une barre par bande", "One bar per band"],
+      },
+      {
+        x: 590,
+        y: 525,
+        nom: ["Noise", "Noise"],
+        quoi: ["Du souffle pour les mots", "Breath for the words"],
+      },
+      {
+        x: 904,
+        y: 240,
+        nom: ["Formant", "Formant"],
+        quoi: ["Petite ou grande bouche", "Small or large mouth"],
+      },
+      {
+        x: 1310,
+        y: 520,
+        nom: ["Release", "Release"],
+        quoi: ["Sec ou qui traîne", "Dry or trailing"],
+      },
+      {
+        x: 1508,
+        y: 628,
+        nom: ["Freeze", "Freeze"],
+        quoi: ["Tient la voyelle", "Holds the vowel"],
+      },
+    ],
+  },
+  resonator: {
+    haut: [
+      {
+        x: 98,
+        y: 78,
+        nom: ["Body", "Body"],
+        quoi: ["Corde, tube, cloche...", "String, tube, bell..."],
+      },
+      {
+        x: 640,
+        y: 92,
+        nom: ["Play", "Play"],
+        quoi: ["Un accord ou tes notes", "A chord or your notes"],
+      },
+      {
+        x: 1020,
+        y: 220,
+        nom: ["Decay", "Decay"],
+        quoi: ["Combien de temps ça sonne", "How long it rings"],
+      },
+      {
+        x: 1360,
+        y: 172,
+        nom: ["Position", "Position"],
+        quoi: ["Où la corde est frappée", "Where the string is struck"],
+      },
+      {
+        x: 1556,
+        y: 250,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part de cordes", "How much string"],
+      },
+    ],
+    bas: [
+      {
+        x: 190,
+        y: 440,
+        nom: ["Les harmoniques", "Harmonics"],
+        quoi: ["Une corde chacune", "One string each"],
+      },
+      {
+        x: 720,
+        y: 332,
+        nom: ["Les notes", "The notes"],
+        quoi: ["Celles de l’accord", "Those of the chord"],
+      },
+      {
+        x: 1020,
+        y: 510,
+        nom: ["Damp", "Damp"],
+        quoi: ["Les aigus meurent plus vite", "Highs die sooner"],
+      },
+      {
+        x: 1224,
+        y: 362,
+        nom: ["Strike", "Strike"],
+        quoi: ["Seuls les coups excitent", "Only hits excite them"],
+      },
+      {
+        x: 1556,
+        y: 535,
+        nom: ["Output", "Output"],
+        quoi: ["Le volume de sortie", "The output level"],
+      },
+    ],
+  },
+  autoshift: {
+    haut: [
+      {
+        x: 190,
+        y: 300,
+        nom: ["Les notes", "The notes"],
+        quoi: ["Ce qui entre, ce qui sort", "What comes in, what goes out"],
+      },
+      {
+        x: 580,
+        y: 90,
+        nom: ["La gamme", "The scale"],
+        quoi: ["Les notes permises", "The allowed notes"],
+      },
+      {
+        x: 850,
+        y: 200,
+        nom: ["Semitones", "Semitones"],
+        quoi: ["Transpose", "Transposes"],
+      },
+      {
+        x: 1070,
+        y: 92,
+        nom: ["LFO", "LFO"],
+        quoi: ["Fait bouger la voix", "Moves the voice"],
+      },
+      {
+        x: 1564,
+        y: 235,
+        nom: ["Mix", "Mix"],
+        quoi: ["La part travaillée", "How much is processed"],
+      },
+    ],
+    bas: [
+      {
+        x: 190,
+        y: 642,
+        nom: ["Range", "Range"],
+        quoi: ["Grave, médium ou aigu", "Low, mid or high"],
+      },
+      {
+        x: 618,
+        y: 458,
+        nom: ["Retune", "Retune"],
+        quoi: ["Vitesse de correction", "Speed of correction"],
+      },
+      {
+        x: 786,
+        y: 390,
+        nom: ["Formant", "Formant"],
+        quoi: ["La taille de la voix", "The size of the voice"],
+      },
+      {
+        x: 1288,
+        y: 482,
+        nom: ["Vibrato", "Vibrato"],
+        quoi: ["Le tremblement de la note", "The wobble of the note"],
+      },
+      {
+        x: 1564,
+        y: 515,
+        nom: ["Output", "Output"],
+        quoi: ["Le volume de sortie", "The output level"],
+      },
+    ],
+  },
+  "backline-fx": {
+    haut: [
+      {
+        x: 100,
+        y: 130,
+        nom: ["Pédales", "Pedals"],
+        quoi: ["Clique pour ouvrir", "Click to open"],
+      },
+      {
+        x: 430,
+        y: 178,
+        nom: ["Place vide", "Empty slot"],
+        quoi: ["Le + ajoute une pédale", "The + adds a pedal"],
+      },
+      {
+        x: 828,
+        y: 90,
+        nom: ["L’ampli", "The amp"],
+        quoi: ["Clique pour en changer", "Click to change it"],
+      },
+      {
+        x: 1093,
+        y: 130,
+        nom: ["Le baffle", "The cabinet"],
+        quoi: ["Haut-parleur et micro", "Speaker and mic"],
+      },
+      {
+        x: 1500,
+        y: 120,
+        nom: ["Après l’ampli", "After the amp"],
+        quoi: ["Quatre places", "Four slots"],
+      },
+    ],
+    bas: [
+      {
+        x: 100,
+        y: 640,
+        nom: ["Accordeur", "Tuner"],
+        quoi: ["La note que tu joues", "The note you play"],
+      },
+      {
+        x: 390,
+        y: 371,
+        nom: ["Les amplis", "The amps"],
+        quoi: ["Dix, ou Direct", "Ten, or Direct"],
+      },
+      {
+        x: 861,
+        y: 465,
+        nom: ["Gain", "Gain"],
+        quoi: ["Clair ou saturé", "Clean or driven"],
+      },
+      {
+        x: 1329,
+        y: 465,
+        nom: ["Ton", "Tone"],
+        quoi: ["Graves, médiums, aigus", "Low, mid, treble"],
+      },
+      {
+        x: 1640,
+        y: 465,
+        nom: ["Volume", "Volume"],
+        quoi: ["Le niveau de l’ampli", "The level of the amp"],
+      },
+    ],
+  },
 };

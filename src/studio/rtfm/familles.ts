@@ -187,6 +187,145 @@ export const FAMILLES: readonly Famille[] = [
       },
     ],
   },
+  {
+    slug: "couleur",
+    titre: ["Couleur", "Colour"],
+    phrase: [
+      "Sept effets qui changent le timbre d’un son : filtrer, salir, faire parler.",
+      "Seven effects that change the tone of a sound: filter it, dirty it, make it talk.",
+    ],
+    effets: [
+      {
+        slug: "filter",
+        nom: "Filter EQ",
+        image: [1760, 672],
+        sons: [
+          SEC,
+          son("build-up", "Build Up"),
+          son("acid-stepper", "Acid Stepper"),
+        ],
+        quoi: [
+          "Un égaliseur et des filtres sur le même écran : tu dessines la courbe, des LFO la font bouger.",
+          "An equaliser and filters on one screen: you draw the curve, LFOs move it.",
+        ],
+        boucle: ["Une boucle de synthé", "A synth loop"],
+        astuce: [
+          "Active l’écoute au casque d’un filtre et balaie : tu trouves la bonne fréquence tout de suite.",
+          "Turn on a filter’s headphone listen and sweep: you find the right frequency at once.",
+        ],
+      },
+      {
+        slug: "disto",
+        nom: "Disto",
+        image: [2480, 672],
+        sons: [SEC, son("hot-tape", "Hot Tape"), son("trash-can", "Trash Can")],
+        quoi: [
+          "De la chaleur à la destruction : trois étages de saturation à la suite.",
+          "From warmth to destruction: three saturation stages in a row.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Laisse Auto allumé : quand tu montes Drive, tu entends la couleur, pas juste plus fort.",
+          "Keep Auto on: as you raise Drive you hear the colour, not just more level.",
+        ],
+      },
+      {
+        slug: "hell",
+        nom: "Hell",
+        image: [1752, 672],
+        sons: [
+          SEC,
+          son("slow-ascent", "Slow Ascent"),
+          son("infernal-dub", "Infernal Dub"),
+        ],
+        quoi: [
+          "Des échos qui montent ou descendent à chaque tour, en spirale.",
+          "Echoes that climb or fall on every pass, in a spiral.",
+        ],
+        boucle: ["Une boucle de synthé", "A synth loop"],
+        astuce: [
+          "Un petit Shift de quelques Hz fait tourner doucement ; un grand fait décoller.",
+          "A small Shift of a few Hz turns gently; a large one takes off.",
+        ],
+      },
+      {
+        slug: "vocoder",
+        nom: "Vocoder",
+        image: [1624, 672],
+        sons: [
+          SEC,
+          son("drums-make-chords", "Drums Make Chords"),
+          son("dark-robot", "Dark Robot"),
+        ],
+        quoi: [
+          "Prête la forme d’un son à un autre : la voix qui fait parler un synthé.",
+          "Lends the shape of one sound to another: the voice that makes a synth talk.",
+        ],
+        boucle: ["Une boucle de batterie", "A drum loop"],
+        astuce: [
+          "Les mots se comprennent mal ? Monte Noise et Enhance.",
+          "Words hard to make out? Raise Noise and Enhance.",
+        ],
+      },
+      {
+        slug: "resonator",
+        nom: "Resonator",
+        image: [1672, 672],
+        sons: [
+          SEC,
+          son("drums-play-strings", "Drums Play Strings"),
+          son("cathedral-bells", "Cathedral Bells"),
+        ],
+        quoi: [
+          "Le son frappe des cordes, des tubes ou des cloches accordés, et ils sonnent.",
+          "The sound strikes tuned strings, tubes or bells, and they ring.",
+        ],
+        boucle: ["Une boucle de percussions", "A percussion loop"],
+        astuce: [
+          "Mets Root sur la tonalité de ton morceau : tes percussions jouent l’accord.",
+          "Set Root to the key of your track: your percussion plays the chord.",
+        ],
+      },
+      {
+        slug: "autoshift",
+        nom: "Autoshift",
+        image: [1664, 672],
+        sons: [
+          SEC,
+          son("octave-down", "Octave Down"),
+          son("penta-robot", "Penta Robot"),
+        ],
+        quoi: [
+          "Corrige, transpose ou robotise la hauteur d’un son à une seule note.",
+          "Corrects, transposes or robotises the pitch of a one-note sound.",
+        ],
+        boucle: ["Une ligne de basse", "A bassline"],
+        astuce: [
+          "Retune très court : l’effet robot. Long : la correction ne s’entend pas.",
+          "Very short Retune: the robot effect. Long: you don’t hear the correction.",
+        ],
+      },
+      {
+        slug: "backline-fx",
+        nom: "Backline FX",
+        image: [1760, 672],
+        sons: [
+          SEC,
+          son("blues-drive", "Blues Drive"),
+          son("space-rack", "Space Rack"),
+        ],
+        quoi: [
+          "Un plancher de pédales, un ampli et un baffle, pour une guitare, une basse ou un synthé.",
+          "A pedalboard, an amp and a cabinet, for a guitar, a bass or a synth.",
+        ],
+        boucle: ["Une ligne de basse", "A bassline"],
+        astuce: [
+          "Essaie-le sur un synthé ou une caisse claire : les pédales ne sont pas réservées aux cordes.",
+          "Try it on a synth or a snare: the pedals are not just for strings.",
+        ],
+      },
+    ],
+  },
 ];
 
 //ms comment : The family of an address: its own name, or the name of one of its effects
