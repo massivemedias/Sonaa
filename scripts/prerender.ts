@@ -57,6 +57,14 @@ import {
   legendeMotifTexte,
   titreStyleSeo,
 } from '../src/lib/motif-texte.ts';
+import {
+  labelsVoisins,
+  machinesPourStyle,
+  stylesPourMachine,
+  type GenreMaillage,
+  type LabelMaillage,
+  type MarqueMaillage,
+} from '../src/lib/maillage.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langue/studio-seo.ts';
@@ -67,6 +75,8 @@ import { FAMILLES_STUDIO, PLUGINS, mesureDe, nomDuPlugin } from '../src/studio/p
 import {
   ANCIENS_PLUGINS,
   GUIDES_STUDIO,
+  STYLES_PAR_FAMILLE_STUDIO,
+  STYLES_STUDIO_ACCUEIL,
   cheminDuGuide,
   familleDuPlugin,
   guideParId,
@@ -337,6 +347,18 @@ function ecrire(p: Page): void {
   pages.push(p);
 }
 
+//ms comment : Appends cross-link HTML to an already written pre-rendered page and refreshes its content fingerprint
+function ajouterAuCorps(p: Page, ajout: string): void {
+  if (!ajout) return;
+  p.corps += ajout;
+  const fichier = join(DIST, p.chemin, 'index.html');
+  if (existsSync(fichier)) {
+    const html = readFileSync(fichier, 'utf8');
+    writeFileSync(fichier, html.replace('</main>', () => `${ajout}</main>`), 'utf8');
+  }
+  hashParChemin.set(p.chemin, empreinteContenu(p.titre, p.description, p.corps));
+}
+
 /* ═══ LES CARTES DE PARTAGE ═══ Mika, le 31 octobre 2026, devant l'apercu
    Facebook d'une page de soirees : « l'image est sacrement pourrie ». Voir
    scripts/lib/image-de-partage.ts. La grille de chaque carte est celle du
@@ -384,16 +406,64 @@ const styles = cheminsDesStyles();
 const INDEX_LABELS = existsSync(fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url)), 'utf8')) as EntreeLabel[])
   : [];
-//ms comment : Links to the labels of a style, the same as on its page
+//ms comment : Links to the labels of a style, skipping empty slugs and capping to 10 chosen entries
 function labelsEnLiens(g: { tracks: readonly { release?: { label?: string | null } | null }[]; labelsHistoriques: readonly string[]; labelsActuels: readonly string[] | null }): string {
   return labelsDuStyle(
     g.tracks.map((tr) => tr.release?.label),
     [...g.labelsHistoriques, ...(g.labelsActuels ?? [])],
-    INDEX_LABELS
+    INDEX_LABELS.filter((e) => Boolean(e.s && e.s.trim()))
   )
-    .map((l) => (l.entree ? `<a href="/labels/${h(l.entree.s)}/">${h(l.nom)}</a>` : h(l.nom)))
+    .slice(0, 10)
+    .map((l) => (l.entree && l.entree.s ? `<a href="/labels/${h(l.entree.s)}/">${h(l.nom)}</a>` : h(l.nom)))
     .join(', ');
 }
+
+//ms comment : Renders 5 style links for Studio pages in French or English
+function liensStylesStudioHtml(
+  liste: readonly (readonly [string, string])[],
+  langue: 'fr' | 'en',
+  titre: string
+): string {
+  const prefixe = langue === 'en' ? PREFIXE_ANGLAIS : '';
+  return `<h2>${h(titre)}</h2><ul>${liste.map(([c, nom]) => `<li><a href="${prefixe}${c}">${h(nom)}</a></li>`).join('')}</ul>`;
+}
+
+//ms comment : Renders up to 6 active clubs matching a style or family label
+function clubsDuStyleHtml(genreLabel: string, familleLabel: string, langue: 'fr' | 'en'): string {
+  const fr = langue === 'fr';
+  const L = (c: string): string => (fr ? c : `${PREFIXE_ANGLAIS}${c}`);
+  const cible = genreLabel.toLowerCase();
+  const fam = familleLabel.toLowerCase();
+  const liste = LIEUX_ET_FESTIVALS.filter(
+    (l) =>
+      l.type === 'club' &&
+      !l.inactif &&
+      Boolean(l.villeSlug) &&
+      l.styles.some((st) => st.toLowerCase() === cible || st.toLowerCase() === fam)
+  )
+    .sort((a, b) => b.capacite - a.capacite)
+    .slice(0, 6);
+  if (liste.length === 0) return '';
+  const items = liste
+    .map((c) => `<li><a href="${L(`/clubs/${c.villeSlug}/${c.id}/`)}">${h(c.nom)}</a> (${h(c.ville[langue])})</li>`)
+    .join('');
+  return `<h2>${fr ? 'Clubs où entendre ce style' : 'Clubs playing this style'}</h2><ul>${items}</ul>`;
+}
+
+//ms comment : Lightweight genre list built once for brand/machine cross-linking
+const GENRES_MAILLAGE: readonly GenreMaillage[] = FAMILIES.flatMap((f, fi) =>
+  (STRUCTURES[fi]?.genres ?? []).map((g) => ({
+    id: g.id,
+    label: g.label,
+    family: f.id,
+    chemin: `/styles/${slug(f.label)}/${slug(g.label)}/`,
+    machines: g.machines,
+  }))
+);
+//ms comment : Tool names indexed by genre ID from French lessons
+const OUTILS_PAR_GENRE: Record<string, string[]> = Object.fromEntries(
+  Object.entries(COURS).map(([id, c]) => [id, (c.outils ?? []).map((o) => o.nom)])
+);
 
 //ms comment : Address of the page of each style
 const cheminDuGenre = new Map<string, string>();
@@ -476,7 +546,7 @@ for (const s of styles) {
   const g = struct.genres[s.gl] as Genre;
   const cours = COURS[g.id];
   const artistes = ARTISTES[g.id] ?? [];
-  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 12);
+  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 8);
   /* LA FILIATION, EN LIENS : d'ou le genre vient, ce qu'il a donne. C'est
      le coeur de l'atlas et c'est ce qui relie les pages entre elles. */
   const parentLocal = g.parent >= 0 ? struct.genres[g.parent] : undefined;
@@ -549,6 +619,7 @@ for (const s of styles) {
       (fiche ? `<h2>Fiche technique</h2><ul>${fiche}</ul>` : '') +
       motifEnTexte(g.id, 'fr', g.label) +
       festivalsDuStyleHtml(g.label, famille.label, 'fr') +
+      clubsDuStyleHtml(g.label, famille.label, 'fr') +
       (artistes.length ? `<h2>Artistes du style</h2><p>${h(artistes.slice(0, 30).join(', '))}</p>` : '') +
       (cours ? `<h2>Produire ce style</h2><p>Un cours écrit pour SONAA, en français, à partir des sources citées : un point de départ, pas une recette.</p>${rubriques}` : '') +
       tutoEnTexte(g.id, 'fr') +
@@ -634,7 +705,7 @@ for (const s of styles) {
   if (!en) continue;
   const coursEn = COURS_EN[g.id];
   const artistes = ARTISTES[g.id] ?? [];
-  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 12);
+  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 8);
   const parentLocal = g.parent >= 0 ? struct.genres[g.parent] : undefined;
   const parentsEn: { label: string; href: string | null }[] = [
     ...(parentLocal ? [{ label: parentLocal.label, href: cheminDuGenre.get(parentLocal.id) ? cheminEn(cheminDuGenre.get(parentLocal.id)!) : null }] : []),
@@ -710,6 +781,7 @@ for (const s of styles) {
       (fiche ? `<h2>At a glance</h2><ul>${fiche}</ul>` : '') +
       motifEnTexte(g.id, 'en', g.label) +
       festivalsDuStyleHtml(g.label, famille.label, 'en') +
+      clubsDuStyleHtml(g.label, famille.label, 'en') +
       `<h2>Producing ${h(g.label)}</h2><p>${h(en.production)}</p>${rubriquesEn}` +
       tutoEnTexte(g.id, 'en') +
       (filiationEn ? `<h2>Lineage</h2>${filiationEn}` : '') +
@@ -1236,7 +1308,7 @@ if (sets.length > 0) {
   };
 
   const adresseDuSon = (s: Set): string => `/${s.nature === 'morceau' ? 'tracks' : 'mixtapes'}/${s.id}/`;
-  const listeDesSons = (l: readonly Set[]): string =>
+      const listeDesSons = (l: readonly Set[]): string =>
     `<ul>${l.map((s) => `<li><a href="${adresseDuSon(s)}">${h(s.titre)}</a> par ${h(s.artiste_nom ?? 'sans nom')}</li>`).join('')}</ul>`;
   const morceaux = sets.filter((s) => s.nature === 'morceau');
   const mixtapes = sets.filter((s) => s.nature !== 'morceau');
@@ -1291,6 +1363,12 @@ if (sets.length > 0) {
     const image = source && chemin ? await fabriquerImage(source, chemin, 'artistes', a.user_id) : null;
     if (image) imagesDArtistes.set(a.user_id, image);
   });
+  if (artistes.length > 0) {
+    const pageTracks = pages.find((p) => p.chemin === '/tracks/');
+    if (pageTracks) {
+      ajouterAuCorps(pageTracks, `<h2>Les artistes</h2><ul>${artistes.map((a) => `<li><a href="/artistes/${a.user_id}/">${h(a.nom)}</a></li>`).join('')}</ul>`);
+    }
+  }
   for (const a of artistes) {
     const siens = sets.filter((s) => s.user_id === a.user_id);
     const n = siens.length || a.n_sets;
@@ -1536,7 +1614,8 @@ for (const langue of ['fr', 'en'] as const) {
           `<h3><a href="${prefixeStudio}/famille/${famille}/">${h(x.familles[famille])}</a></h3>` +
           `<ul>${plugins.map(([s, nom]) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nom)}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>`
       ).join('') +
-      `<h2>${h(seo.guidesTitre)}</h2><ul><li><a href="${prefixeStudio}/rtfm/">${h(rtfm.nom)}</a> ${h(rtfm.phrase)}</li>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
+      `<h2>${h(seo.guidesTitre)}</h2><ul><li><a href="${prefixeStudio}/rtfm/">${h(rtfm.nom)}</a> ${h(rtfm.phrase)}</li><li><a href="${prefixeStudio}/${langue === 'fr' ? 'premiere-track' : 'first-track'}/">${h((langue === 'fr' ? PREMIER_MORCEAU_FR : PREMIER_MORCEAU_EN).titre)}</a></li>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
       `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>` +
       listeFaqHtml(seo.faqTitre, seo.faq) +
       `<p><a href="${prefixeStudio}/${langue === 'fr' ? 'obtenir' : 'get'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).commande.menu)}</a> · <a href="${prefixeStudio}/${langue === 'fr' ? 'aide' : 'help'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).aide.menu)}</a></p>`,
@@ -1580,6 +1659,7 @@ for (const langue of ['fr', 'en'] as const) {
       `<h2>${h(mots.aide.manuelTitre)}</h2><p>${h(mots.aide.manuelTexte)}</p>` +
       `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a></p>` +
       listeFaqHtml(mots.aide.pannesTitre, mots.aide.pannes) +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
       `<h2>${h(mots.aide.discordTitre)}</h2><p>${h(mots.aide.discordTexte)}</p><p><a href="${DISCORD_STUDIO}">${h(mots.aide.discordBouton)}</a></p>`,
     jsonld: [filAriane(filAide), schemaFaq(mots.aide.pannes)],
   });
@@ -1598,6 +1678,7 @@ for (const langue of ['fr', 'en'] as const) {
       `<h2>${h(mots.commande.recu)}</h2><p>${h(mots.commande.produit)} : ${h(mots.commande.zero)}. ${h(mots.commande.sansCarte)}</p>` +
       `<h2>${h(mots.commande.suiteTitre)}</h2><ol>${(STUDIO_SORTI ? mots.commande.suiteApres : mots.commande.suiteAvant).map((e) => `<li>${h(e)}</li>`).join('')}</ol>` +
       listeFaqHtml(mots.commande.questionsTitre, mots.commande.questions) +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
       `<p><a href="${cheminAide[langue]}">${h(mots.aide.menu)}</a></p>`,
     jsonld: [filAriane(filObtenir), appLd, schemaFaq(mots.commande.questions)],
   });
@@ -1622,6 +1703,7 @@ for (const langue of ['fr', 'en'] as const) {
       `<p><a href="/studio/premier/film-${langue}.mp4">${h(pas.film)}</a></p>` +
       `<ol>${pas.etapes.map((e) => `<li><h2>${h(e.nom)}</h2><p>${h(e.texte)}</p></li>`).join('')}</ol>` +
       listeFaqHtml(pas.suiteTitre, pas.suite) +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
       `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a> · <a href="${cheminAide[langue]}">${h(mots.aide.menu)}</a></p>`,
     jsonld: [
       filAriane(filPas),
@@ -1689,6 +1771,7 @@ for (const langue of ['fr', 'en'] as const) {
         `${tete(filF)}<h1>${h(ft.h1)}</h1><p>${h(ft.chapeau)}</p>` +
         `<ul>${plugins.map(([s, nom]) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nom)}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>` +
         listeFaqHtml(seo.faqTitre, ft.faq) +
+        liensStylesStudioHtml(STYLES_PAR_FAMILLE_STUDIO[famille], langue, seo.stylesLies) +
         `<h2>${h(seo.toutesFamilles)}</h2><ul>${FAMILLES_STUDIO.filter(([f]) => f !== famille).map(([f]) => `<li><a href="${prefixeStudio}/famille/${f}/">${h(x.familles[f])}</a></li>`).join('')}<li><a href="${chemin}">${h(seo.retourStudio)}</a></li></ul>`,
       jsonld: [
         filAriane(filF),
@@ -1742,6 +1825,7 @@ for (const langue of ['fr', 'en'] as const) {
         `<dt>${h(seo.ficheExport)}</dt><dd>${h(seo.ficheExportVal)}</dd>` +
         `<dt>${h(seo.ficheDispo)}</dt><dd>${h(seo.ficheDispoVal)}</dd>` +
         `</dl>` +
+        liensStylesStudioHtml(STYLES_PAR_FAMILLE_STUDIO[famille], langue, seo.stylesLies) +
         `<h2>${h(seo.memeFamille)}</h2><ul>${voisins.map(([s, n]) => `<li><a href="${prefixeStudio}/plugin/${s}/">${h(n)}</a></li>`).join('')}<li><a href="${chemin}">${h(seo.retourStudio)}</a></li></ul>` +
         `<h2>${h(seo.guidesLies)}</h2><ul>${guidesLies.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a></li>`).join('')}</ul>`,
       jsonld: [
@@ -1797,7 +1881,8 @@ for (const langue of ['fr', 'en'] as const) {
               return `<li>${vers ? `<a href="${vers}">${h(p.nom)}</a>` : h(p.nom)} : ${h((fiches.get(p.nom) ?? []).join(' '))}</li>`;
             })
             .join('')}</ul>`
-      ).join(''),
+      ).join('') +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies),
     jsonld: [filAriane(filRtfm)],
   });
   /* Les effets : la page d'une famille, puis chacun de ses effets a son adresse */
@@ -1861,7 +1946,7 @@ for (const langue of ['fr', 'en'] as const) {
       description: guide.description,
       image,
       imageTaille: [1200, 630],
-      corps: `${tete(filG)}${guideEnHtml(nom, guide, `/studio/rtfm/${slugG}/`, langue, reglages)}`,
+      corps: `${tete(filG)}${guideEnHtml(nom, guide, `/studio/rtfm/${slugG}/`, langue, reglages)}${liensStylesStudioHtml(STYLES_PAR_FAMILLE_STUDIO[familleDuPlugin(slugG as Parameters<typeof familleDuPlugin>[0])], langue, seo.stylesLies)}`,
       jsonld: [
         filAriane(filG),
         {
@@ -2000,7 +2085,7 @@ if (existsSync(cheminNews)) {
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
-    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/studio/">Sonaa Studio : 52 plugins et DAW gratuit</a></li><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
+    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/studio/">Sonaa Studio : 52 plugins et DAW gratuit</a></li><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/labels/demos/">Envoyer une démo aux labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="/annoncer/">Annoncer sur SONAA</a></li><li><a href="/conditions/">Conditions d’utilisation</a></li><li><a href="/confidentialite/">Politique de confidentialité</a></li><li><a href="/mentions/">Mentions légales</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
 
   ecrire({
     chemin: `${PREFIXE_ANGLAIS}/`,
@@ -2140,14 +2225,64 @@ FAMILIES.forEach((f, fi) => {
   });
 });
 
-if (FICHES_LABELS.length > 0) {
+//ms comment : Labels with a valid non-empty URL slug (prevents overwriting /labels/index.html)
+const FICHES_LABELS_VALIDES = FICHES_LABELS.filter((f) => Boolean(f.slug && f.slug.trim()));
+//ms comment : Styles associated with each label slug from corpus tracks and historical/current lists
+const stylesParLabelSlug = new Map<string, { label: string; chemin: string }[]>();
+const indexParCle = new Map<string, string>();
+for (const e of INDEX_LABELS) {
+  if (!e.s || !e.s.trim()) continue;
+  for (const k of e.k) if (k) indexParCle.set(k, e.s);
+}
+for (const s of styles) {
+  if (s.gl === null) continue;
+  const g = STRUCTURES[s.fi]?.genres[s.gl] as Genre | undefined;
+  if (!g) continue;
+  const noms = new Set<string>([
+    ...g.labelsHistoriques,
+    ...(g.labelsActuels ?? []),
+    ...g.tracks.map((tr) => tr.release?.label ?? ''),
+  ]);
+  for (const nom of noms) {
+    const cle = cleDeLabel(nom);
+    const ls = indexParCle.get(cle);
+    if (!ls) continue;
+    const liste = stylesParLabelSlug.get(ls) ?? [];
+    if (!liste.some((x) => x.chemin === s.chemin)) {
+      liste.push({ label: g.label, chemin: s.chemin });
+      stylesParLabelSlug.set(ls, liste);
+    }
+  }
+}
+//ms comment : Precomputed thin-label flag per valid label slug so directories link indexable pages cleanly
+const minceParSlug = new Map<string, boolean>();
+for (const f of FICHES_LABELS_VALIDES) {
+  const morceaux = f.cles.flatMap((k) => morceauxParCle.get(k) ?? []);
+  const resume = f.resume.fr ?? f.resume.en ?? f.profil ?? '';
+  minceParSlug.set(f.slug, (!resume && f.sorties.length === 0) || estLabelMince(f, morceaux.length));
+}
+//ms comment : Indexable labels prepared for neighbor cross-linking
+const CANDIDATS_LABELS: readonly LabelMaillage[] = FICHES_LABELS_VALIDES
+  .filter((f) => !minceParSlug.get(f.slug))
+  .map((f) => ({
+    slug: f.slug,
+    nom: f.nom,
+    pays: f.pays,
+    styles: (stylesParLabelSlug.get(f.slug) ?? []).map((x) => x.label),
+    poids: (f.sorties.length ?? 0) + (f.recentes?.length ?? 0),
+  }));
+//ms comment : Quick lookup from label slug to whether it has a pre-rendered English page
+const labelAEn = new Map<string, boolean>(FICHES_LABELS_VALIDES.map((f) => [f.slug, Boolean(f.resume.en)]));
+
+if (FICHES_LABELS_VALIDES.length > 0) {
+  const labelsIndexables = FICHES_LABELS_VALIDES.filter((f) => !minceParSlug.get(f.slug));
   ecrire({
     chemin: '/labels/',
     alterne: cheminEn('/labels/'),
     hash: '#/labels',
-    titre: `Les labels de musique électronique : ${FICHES_LABELS.length} labels, leur histoire et leurs disques · SONAA`,
-    description: `${FICHES_LABELS.length} labels de musique électronique : leur histoire, leurs disques les plus connus et leurs morceaux dans l’atlas.`,
-    corps: `${entete([{ nom: 'Labels', href: '/labels/' }])}<h1>Les labels</h1><ul>${FICHES_LABELS.map((f) => `<li><a href="/labels/${h(f.slug)}/">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
+    titre: `Les labels de musique électronique : ${labelsIndexables.length} labels, leur histoire et leurs disques · SONAA`,
+    description: `${labelsIndexables.length} labels de musique électronique : leur histoire, leurs disques les plus connus et leurs morceaux dans l’atlas.`,
+    corps: `${entete([{ nom: 'Labels', href: '/labels/' }])}<h1>Les labels</h1><p><a href="/labels/demos/">Envoyer une démo aux labels vérifiés</a>.</p><ul>${labelsIndexables.map((f) => `<li><a href="/labels/${h(f.slug)}/">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
     jsonld: [filAriane([{ nom: 'Labels', href: '/labels/' }])],
   });
   ecrire({
@@ -2155,22 +2290,40 @@ if (FICHES_LABELS.length > 0) {
     langue: 'en',
     alterne: '/labels/',
     hash: '#/labels',
-    titre: `Electronic music record labels: ${FICHES_LABELS.length} labels, history and key releases · SONAA`,
-    description: `${FICHES_LABELS.length} electronic music record labels: their history, founders, most collected Discogs releases and reference tracks in the SONAA atlas.`,
-    corps: `${enteteEn([{ nom: 'Labels', href: cheminEn('/labels/') }])}<h1>Electronic music record labels</h1><ul>${FICHES_LABELS.map((f) => `<li><a href="${f.resume.en ? cheminEn(`/labels/${h(f.slug)}/`) : `/labels/${h(f.slug)}/`}">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
+    titre: `Electronic music record labels: ${labelsIndexables.length} labels, history and key releases · SONAA`,
+    description: `${labelsIndexables.length} electronic music record labels: their history, founders, most collected Discogs releases and reference tracks in the SONAA atlas.`,
+    corps: `${enteteEn([{ nom: 'Labels', href: cheminEn('/labels/') }])}<h1>Electronic music record labels</h1><ul>${labelsIndexables.map((f) => `<li><a href="${f.resume.en ? cheminEn(`/labels/${h(f.slug)}/`) : `/labels/${h(f.slug)}/`}">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
     jsonld: [filAriane([{ nom: 'Labels', href: cheminEn('/labels/') }])],
   });
 }
 
 //ms comment : Number of label pages kept out of search engines
 let nLabelsMinces = 0;
-for (const f of FICHES_LABELS) {
+for (const f of FICHES_LABELS_VALIDES) {
   const morceaux = f.cles.flatMap((k) => morceauxParCle.get(k) ?? []);
   const lieuFr = lieuMaisonMere(f.ville, f.pays, f.quebec, 'fr');
   const lieuEn = lieuMaisonMere(f.ville, f.pays, f.quebec, 'en');
   const faits = [lieuFr, f.annee ? `fondé en ${f.annee}` : null, f.fondateurs.length > 0 ? `par ${f.fondateurs.join(', ')}` : null].filter(Boolean).join(', ');
   const resume = f.resume.fr ?? f.resume.en ?? f.profil ?? '';
   const aPageEn = Boolean(f.resume.en);
+  const stylesLabel = (stylesParLabelSlug.get(f.slug) ?? []).slice(0, 8);
+  const voisinsLbl = labelsVoisins(
+    { slug: f.slug, nom: f.nom, pays: f.pays, styles: stylesLabel.map((x) => x.label), poids: f.sorties.length },
+    CANDIDATS_LABELS,
+    7
+  );
+  const blocStylesFr = stylesLabel.length > 0
+    ? `<h2>Styles associés</h2><ul>${stylesLabel.map((st) => `<li><a href="${h(st.chemin)}">${h(st.label)}</a></li>`).join('')}</ul>`
+    : '';
+  const blocStylesEn = stylesLabel.length > 0
+    ? `<h2>Related styles</h2><ul>${stylesLabel.map((st) => `<li><a href="${h(cheminEn(st.chemin))}">${h(st.label)}</a></li>`).join('')}</ul>`
+    : '';
+  const blocVoisinsFr = voisinsLbl.length > 0
+    ? `<h2>Labels voisins</h2><ul>${voisinsLbl.map((v) => `<li><a href="/labels/${h(v.slug)}/">${h(v.nom)}</a></li>`).join('')}</ul>`
+    : '';
+  const blocVoisinsEn = voisinsLbl.length > 0
+    ? `<h2>Related labels</h2><ul>${voisinsLbl.map((v) => `<li><a href="${labelAEn.get(v.slug) ? cheminEn(`/labels/${h(v.slug)}/`) : `/labels/${h(v.slug)}/`}">${h(v.nom)}</a></li>`).join('')}</ul>`
+    : '';
   const fil = [
     { nom: 'Labels', href: '/labels/' },
     { nom: f.nom, href: `/labels/${f.slug}/` },
@@ -2211,7 +2364,7 @@ for (const f of FICHES_LABELS) {
       f.sorties.length > 0
         ? `<h2>Les sorties les plus connues</h2><ol>${f.sorties.map((s) => `<li>${h(s.artiste)}, ${h(s.titre)}${s.annee ? ` (${s.annee})` : ''}</li>`).join('')}</ol>`
         : ''
-    }<p><a href="/labels/">Tous les labels</a>${aPageEn ? ` · <a href="${cheminEn(`/labels/${f.slug}/`)}" hreflang="en">In English</a>` : ''}</p>`,
+    }${blocStylesFr}${blocVoisinsFr}<p><a href="/labels/">Tous les labels</a>${aPageEn ? ` · <a href="${cheminEn(`/labels/${f.slug}/`)}" hreflang="en">In English</a>` : ''}</p>`,
     jsonld: [filAriane(fil), orgLd],
   };
   /* UNE PAGE MINCE NE S'INDEXE PAS. Avec les petits labels, des fiches n'ont
@@ -2255,7 +2408,7 @@ for (const f of FICHES_LABELS) {
         f.sorties.length > 0
           ? `<h2>Most collected releases</h2><ol>${f.sorties.map((s) => `<li>${h(s.artiste)}, ${h(s.titre)}${s.annee ? ` (${s.annee})` : ''}</li>`).join('')}</ol>`
           : ''
-      }<p><a href="${cheminEn('/labels/')}">All record labels</a> · <a href="/labels/${f.slug}/" hreflang="fr">En français</a></p>`,
+      }${blocStylesEn}${blocVoisinsEn}<p><a href="${cheminEn('/labels/')}">All record labels</a> · <a href="/labels/${f.slug}/" hreflang="fr">En français</a></p>`,
       jsonld: [filAriane(filEn), orgLd],
       noindex: mince,
     });
@@ -2403,6 +2556,9 @@ if (actusMarques.length > 0) {
     const exemples = (machines.length > 0 ? machines.map((x) => x.p.nom) : m.produits.map((p) => p.nom)).slice(0, 4).join(', ');
     const cheminM = `/news/marques/${m.id}/`;
     const cheminMEn = cheminEn(cheminM);
+    const stylesM = stylesPourMachine(m.nom, null, m.groupe, GENRES_MAILLAGE, OUTILS_PAR_GENRE, 7);
+    const blocStylesMFr = `<h2>Styles qui utilisent ${h(m.nom)}</h2><ul>${stylesM.map((g) => `<li><a href="${h(g.chemin)}">${h(g.label)}</a></li>`).join('')}</ul>`;
+    const blocStylesMEn = `<h2>Styles using ${h(m.nom)}</h2><ul>${stylesM.map((g) => `<li><a href="${h(cheminEn(g.chemin))}">${h(g.label)}</a></li>`).join('')}</ul>`;
     ecrire({
       chemin: cheminM,
       alterne: cheminMEn,
@@ -2417,7 +2573,7 @@ if (actusMarques.length > 0) {
         machines.length > 0
           ? `<h2>Les machines</h2><ul>${machines.map((x) => `<li><a href="/news/marques/${m.id}/${x.p.id}/">${h(m.nom)} ${h(x.p.nom)}</a> (${x.actus.length})</li>`).join('')}</ul>`
           : ''
-      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/">Toutes les marques</a></p>`,
+      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}${blocStylesMFr}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/">Toutes les marques</a></p>`,
       jsonld: [filAriane(filMarque), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${m.nom} : news`, about: { '@type': 'Brand', name: m.nom, url: m.site } }],
       noindex: siennes.length < SEUIL,
     });
@@ -2436,7 +2592,7 @@ if (actusMarques.length > 0) {
         machines.length > 0
           ? `<h2>Gear and software</h2><ul>${machines.map((x) => `<li><a href="${cheminEn(`/news/marques/${m.id}/${x.p.id}/`)}">${h(m.nom)} ${h(x.p.nom)}</a> (${x.actus.length})</li>`).join('')}</ul>`
           : ''
-      }${siennes.length > 0 ? `<h2>Latest news</h2><ul>${siennes.slice(0, 40).map(ligneEn).join('')}</ul>` : ''}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminEn('/news/marques/')}">All brands</a></p>`,
+      }${siennes.length > 0 ? `<h2>Latest news</h2><ul>${siennes.slice(0, 40).map(ligneEn).join('')}</ul>` : ''}${blocStylesMEn}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminEn('/news/marques/')}">All brands</a></p>`,
       jsonld: [filAriane(filMarqueEn), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${m.nom} news`, about: { '@type': 'Brand', name: m.nom, url: m.site } }],
       noindex: siennes.length < SEUIL,
     });
@@ -2448,6 +2604,9 @@ if (actusMarques.length > 0) {
       const fil = [...filMarque, { nom: p.nom, href: cheminP }];
       const filEn = [...filMarqueEn, { nom: p.nom, href: cheminPEn }];
       const genres = (['video', 'article', 'discussion'] as const).map((g) => ({ g, liste: actus.filter((a) => a.genre === g) }));
+      const stylesP = stylesPourMachine(m.nom, p.nom, m.groupe, GENRES_MAILLAGE, OUTILS_PAR_GENRE, 7);
+      const blocStylesPFr = `<h2>Styles qui utilisent ${h(nom)}</h2><ul>${stylesP.map((g) => `<li><a href="${h(g.chemin)}">${h(g.label)}</a></li>`).join('')}</ul>`;
+      const blocStylesPEn = `<h2>Styles using ${h(nom)}</h2><ul>${stylesP.map((g) => `<li><a href="${h(cheminEn(g.chemin))}">${h(g.label)}</a></li>`).join('')}</ul>`;
       ecrire({
         chemin: cheminP,
         alterne: cheminPEn,
@@ -2464,7 +2623,7 @@ if (actusMarques.length > 0) {
             (x) =>
               `<h2>${x.g === 'video' ? 'Les vidéos' : x.g === 'article' ? 'Les articles' : 'Les discussions'}</h2><ul>${x.liste.slice(0, 30).map(ligne).join('')}</ul>`
           )
-          .join('')}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
+          .join('')}${blocStylesPFr}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
         jsonld: [filAriane(fil), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${nom} : news`, about: { '@type': 'Thing', name: nom } }],
       });
       ecrire({
@@ -2484,9 +2643,58 @@ if (actusMarques.length > 0) {
             (x) =>
               `<h2>${x.g === 'video' ? 'Videos' : x.g === 'article' ? 'Articles' : 'Discussions'}</h2><ul>${x.liste.slice(0, 30).map(ligneEn).join('')}</ul>`
           )
-          .join('')}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminMEn}">All ${h(m.nom)} news</a></p>`,
+          .join('')}${blocStylesPEn}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminMEn}">All ${h(m.nom)} news</a></p>`,
         jsonld: [filAriane(filEn), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${nom} news`, about: { '@type': 'Thing', name: nom } }],
       });
+    }
+  }
+}
+
+//ms comment : Patches emitted style pages with real emitted machine/brand links and matching city-family events
+{
+  const cheminsEmis = new Set(pages.map((p) => p.chemin));
+  const ciblesMachines: MarqueMaillage[] = [];
+  for (const m of MARQUES) {
+    if (cheminsEmis.has(`/news/marques/${m.id}/`)) {
+      ciblesMachines.push({ marqueId: m.id, marqueNom: m.nom, label: m.nom });
+    }
+    for (const p of m.produits) {
+      if (cheminsEmis.has(`/news/marques/${m.id}/${p.id}/`)) {
+        ciblesMachines.push({ marqueId: m.id, marqueNom: m.nom, produitId: p.id, produitNom: p.nom, label: `${m.nom} ${p.nom}` });
+      }
+    }
+  }
+  const pageParChemin = new Map(pages.map((p) => [p.chemin, p]));
+  for (const s of styles) {
+    if (s.gl === null) continue;
+    const famille = FAMILIES[s.fi];
+    const g = STRUCTURES[s.fi]?.genres[s.gl] as Genre | undefined;
+    if (!famille || !g) continue;
+    const outils = OUTILS_PAR_GENRE[g.id] ?? [];
+    const matchMachines = machinesPourStyle(g.machines, outils, ciblesMachines, 6);
+    const soireesFam = VILLES_CLUBS
+      .filter((v) => cheminsEmis.has(`/soirees/${v.slug}/${slug(famille.label)}/`))
+      .slice(0, 6);
+    for (const lang of ['fr', 'en'] as const) {
+      const fr = lang === 'fr';
+      const L = (c: string): string => (fr ? c : cheminEn(c));
+      const p = pageParChemin.get(L(s.chemin));
+      if (!p) continue;
+      let ajout = '';
+      if (matchMachines.length > 0) {
+        ajout += `<h2>${fr ? 'Machines et marques liées' : 'Related gear and brands'}</h2><ul>${matchMachines
+          .map((x) => {
+            const href = L(`/news/marques/${x.marqueId}/${x.produitId ? `${x.produitId}/` : ''}`);
+            return `<li><a href="${href}">${h(x.label)}</a></li>`;
+          })
+          .join('')}</ul>`;
+      }
+      if (soireesFam.length > 0) {
+        ajout += `<h2>${fr ? `Soirées ${h(famille.label.toLowerCase())} par ville` : `${h(famille.label)} nights by city`}</h2><ul>${soireesFam
+          .map((v) => `<li><a href="${L(`/soirees/${v.slug}/${slug(famille.label)}/`)}">${fr ? `Soirées ${h(famille.label.toLowerCase())} à ${h(v.nom.fr)}` : `${h(famille.label)} events in ${h(v.nom.en)}`}</a></li>`)
+          .join('')}</ul>`;
+      }
+      if (ajout) ajouterAuCorps(p, ajout);
     }
   }
 }
@@ -2771,7 +2979,7 @@ for (const f of festivalsPre) {
   const pays = paysNomMap.get(f.paysCode);
   const e = editionAVenirPre(f);
   const ePassee = f.prochaineEdition && f.prochaineEdition.fin < aujourdhui ? f.prochaineEdition : null;
-  const voisins = festivalsPre.filter((x) => x.paysCode === f.paysCode && x.id !== f.id).sort((a, b) => b.capacite - a.capacite).slice(0, 12);
+  const voisins = festivalsPre.filter((x) => x.paysCode === f.paysCode && x.id !== f.id).sort((a, b) => b.capacite - a.capacite).slice(0, 8);
   const clubsVille = f.villeSlug ? clubsPre.filter((c) => c.villeSlug === f.villeSlug).sort((a, b) => b.capacite - a.capacite).slice(0, 8) : [];
   const villeClub = f.villeSlug ? VILLES_CLUBS.find((v) => v.slug === f.villeSlug) : undefined;
   for (const langue of ['fr', 'en'] as const) {
@@ -2829,7 +3037,7 @@ for (const f of festivalsPre) {
       (f.styles.length ? `<h2>${fr ? 'Les styles' : 'Styles'}</h2><p>${stylesEnLiens(f.styles, langue)}</p>` : '') +
       (f.site ? `<p><a href="${h(f.site)}" rel="noopener">${fr ? 'Le site officiel' : 'Official website'}</a></p>` : '') +
       (clubsVille.length && villeClub
-        ? `<h2>${fr ? `Les clubs à ${h(villeClub.nom.fr)}` : `Clubs in ${h(villeClub.nom.en)}`}</h2><ul>${clubsVille.map((c) => `<li><a href="${L(cheminLieu(c))}">${h(c.nom)}</a></li>`).join('')}</ul>`
+        ? `<h2>${fr ? `Les clubs à ${h(villeClub.nom.fr)}` : `Clubs in ${h(villeClub.nom.en)}`}</h2><ul>${clubsVille.map((c) => `<li><a href="${L(cheminLieu(c))}">${h(c.nom)}</a></li>`).join('')}</ul><p><a href="${L(`/clubs/${villeClub.slug}/`)}">${fr ? `Tous les clubs à ${h(villeClub.nom.fr)}` : `All clubs in ${h(villeClub.nom.en)}`}</a>${villeClub.aCalendrier ? ` · <a href="${L(`/soirees/${villeClub.slug}/`)}">${fr ? `Soirées à ${h(villeClub.nom.fr)}` : `Events in ${h(villeClub.nom.en)}`}</a>` : ''}</p>`
         : '') +
       (voisins.length
         ? `<h2>${fr ? `Les autres festivals${pays ? ` (${h(pays.nom.fr)})` : ''}` : `Other festivals${pays ? ` in ${h(pays.nom.en)}` : ''}`}</h2><ul>${voisins.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])})</li>`).join('')}</ul>`
