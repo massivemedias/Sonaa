@@ -2810,6 +2810,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "horst-belgique",
+    "prochaineEdition": {"debut": "2027-05-06", "fin": "2027-05-08", "source": "https://www.horstartsandmusic.com"},
     "nom": "Horst Arts & Music",
     "type": "festival",
     "paysCode": "BE",
@@ -5231,6 +5232,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "seismic-austin-us",
+    "prochaineEdition": {"debut": "2027-11-12", "fin": "2027-11-14", "source": "https://www.seismicdanceevent.com"},
     "nom": "Seismic Dance Event",
     "type": "festival",
     "paysCode": "US",
@@ -5288,6 +5290,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "lightning-in-a-bottle-us",
+    "prochaineEdition": {"debut": "2027-05-26", "fin": "2027-05-30", "source": "https://www.libfestival.org"},
     "nom": "Lightning in a Bottle",
     "type": "festival",
     "paysCode": "US",
@@ -7073,6 +7076,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "electric-love-autriche",
+    "prochaineEdition": {"debut": "2027-07-08", "fin": "2027-07-10", "source": "https://www.electriclove.at"},
     "nom": "Electric Love Festival",
     "type": "festival",
     "paysCode": "AT",
@@ -7160,6 +7164,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "lovefest-serbie",
+    "prochaineEdition": {"debut": "2027-08-07", "fin": "2027-08-08", "source": "https://lovefest.rs"},
     "nom": "Lovefest",
     "type": "festival",
     "paysCode": "RS",
@@ -7562,6 +7567,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "insomnia-festival-portugal",
+    "prochaineEdition": {"debut": "2027-08-27", "fin": "2027-08-29", "source": "https://insomnia-festival.com"},
     "nom": "Insomnia Electronic Music & Arts Festival",
     "type": "festival",
     "paysCode": "PT",
@@ -7829,6 +7835,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "elektric-park-chatou",
+    "prochaineEdition": {"debut": "2027-09-03", "fin": "2027-09-04", "source": "https://www.elektricpark.com"},
     "nom": "Elektric Park Festival",
     "type": "festival",
     "paysCode": "FR",
@@ -7919,6 +7926,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ethereal-decibel-france",
+    "prochaineEdition": {"debut": "2027-07-01", "fin": "2027-07-04", "source": "https://etherealdecibel.com"},
     "nom": "Ethereal Decibel Festival",
     "type": "festival",
     "paysCode": "FR",
@@ -7949,6 +7957,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "insane-festival-apt",
+    "prochaineEdition": {"debut": "2027-05-06", "fin": "2027-05-08", "source": "https://insanefestival.com"},
     "nom": "Insane Festival",
     "type": "festival",
     "paysCode": "FR",
@@ -8221,6 +8230,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "wicked-woods-bc",
+    "prochaineEdition": {"debut": "2027-09-03", "fin": "2027-09-06", "source": "https://www.wickedwoods.ca"},
     "nom": "Wicked Woods Music Festival",
     "type": "festival",
     "paysCode": "CA",
@@ -8250,6 +8260,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "electric-love-bc",
+    "prochaineEdition": {"debut": "2027-08-05", "fin": "2027-08-08", "source": "https://electriclove.dance"},
     "nom": "Electric Love Music Festival",
     "type": "festival",
     "paysCode": "CA",
@@ -8403,6 +8414,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "antaris-project-germany",
+    "prochaineEdition": {"debut": "2027-09-16", "fin": "2027-09-19", "source": "https://www.antaris-project.de"},
     "nom": "Antaris Project",
     "type": "festival",
     "paysCode": "DE",
@@ -9549,6 +9561,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "glitch-festival-malta",
+    "prochaineEdition": {"debut": "2027-08-11", "fin": "2027-08-15", "source": "https://www.glitchfestival.com"},
     "nom": "Glitch Festival",
     "type": "festival",
     "paysCode": "MT",
@@ -9820,6 +9833,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "yaga-gathering-lithuania",
+    "prochaineEdition": {"debut": "2027-07-15", "fin": "2027-07-19", "source": "https://www.yaga.lt"},
     "nom": "Yaga Gathering",
     "type": "festival",
     "paysCode": "LT",
@@ -9972,6 +9986,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "wonderfruit-thailand",
+    "prochaineEdition": {"debut": "2027-12-02", "fin": "2027-12-06", "source": "https://wonderfruit.co"},
     "nom": "Wonderfruit",
     "type": "festival",
     "paysCode": "TH",
@@ -11183,6 +11198,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "marsatac-marseille",
+    "prochaineEdition": {"debut": "2027-06-10", "fin": "2027-06-13", "source": "https://marsatac.com"},
     "nom": "Marsatac",
     "type": "festival",
     "paysCode": "FR",
@@ -11338,6 +11354,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "les-nuits-secretes-aulnoye",
+    "prochaineEdition": {"debut": "2027-07-23", "fin": "2027-07-25", "source": "https://lesnuitssecretes.com"},
     "nom": "Les Nuits Secrètes",
     "type": "festival",
     "paysCode": "FR",
@@ -11905,6 +11922,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "bilbao-bbk-live-basoa",
+    "prochaineEdition": {"debut": "2027-07-09", "fin": "2027-07-10", "source": "https://bilbaobbklive.com"},
     "nom": "Bilbao BBK Live (Basoa & Lasai)",
     "type": "festival",
     "paysCode": "ES",
@@ -11995,6 +12013,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ostend-beach-festival",
+    "prochaineEdition": {"debut": "2027-07-09", "fin": "2027-07-11", "source": "https://ostendbeach.be"},
     "nom": "Ostend Beach Festival",
     "type": "festival",
     "paysCode": "BE",
@@ -12215,6 +12234,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "feq-electro-quebec",
+    "prochaineEdition": {"debut": "2027-07-08", "fin": "2027-07-18", "source": "https://feq.ca"},
     "nom": "FEQ Électro (Festival d’été de Québec)",
     "type": "festival",
     "paysCode": "CA",
@@ -12390,6 +12410,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "gem-and-jam-festival-arizona",
+    "prochaineEdition": {"debut": "2027-02-05", "fin": "2027-02-07", "source": "https://gemandjamfestival.com"},
     "nom": "Gem & Jam Festival",
     "type": "festival",
     "paysCode": "US",
@@ -16127,6 +16148,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ctm-festival-berlin",
+    "prochaineEdition": {"debut": "2027-01-22", "fin": "2027-01-31", "source": "https://www.ctm-festival.de"},
     "nom": "CTM Festival",
     "type": "festival",
     "paysCode": "DE",
@@ -16665,6 +16687,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "amsterdam-open-air-amsterdam",
+    "prochaineEdition": {"debut": "2027-06-05", "fin": "2027-06-06", "source": "https://www.amsterdamopenair.nl"},
     "nom": "Amsterdam Open Air",
     "type": "festival",
     "paysCode": "NL",
@@ -19487,6 +19510,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "nu-festival-tokyo",
+    "prochaineEdition": {"debut": "2027-03-13", "fin": "2027-03-14", "source": "https://nufestival.jp"},
     "nom": "NU Festival",
     "type": "festival",
     "paysCode": "JP",
@@ -22221,6 +22245,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ultra-peru-lima",
+    "prochaineEdition": {"debut": "2027-04-03", "fin": "2027-04-03", "source": "https://ultraperu.com"},
     "nom": "Ultra Peru",
     "type": "festival",
     "paysCode": "PE",
@@ -22662,6 +22687,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "bazique-festival-afrique-du-sud",
+    "prochaineEdition": {"debut": "2027-03-05", "fin": "2027-03-07", "source": "https://bazique.co.za"},
     "nom": "Bazique Festival",
     "type": "festival",
     "paysCode": "ZA",
@@ -22928,6 +22954,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "untold-dubai-eau",
+    "prochaineEdition": {"debut": "2027-03-19", "fin": "2027-03-21", "source": "https://untold.ae"},
     "nom": "UNTOLD Dubai",
     "type": "festival",
     "paysCode": "AE",
@@ -23882,6 +23909,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "rabbits-eat-lettuce-australie",
+    "prochaineEdition": {"debut": "2027-03-25", "fin": "2027-03-29", "source": "https://www.rabbitseatlettuce.com.au"},
     "nom": "Rabbits Eat Lettuce",
     "type": "festival",
     "paysCode": "AU",
@@ -24998,6 +25026,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "bonusz-budapest-hongrie",
+    "prochaineEdition": {"debut": "2027-11-19", "fin": "2027-11-20", "source": "https://bonuszfestival.hu"},
     "nom": "Bónusz Electronic Music Festival",
     "type": "festival",
     "paysCode": "HU",
@@ -25240,6 +25269,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "hospitality-on-the-beach-croatie",
+    "prochaineEdition": {"debut": "2027-06-30", "fin": "2027-07-05", "source": "https://www.hospitalityonthebeach.com"},
     "nom": "Hospitality On The Beach",
     "type": "festival",
     "paysCode": "HR",
@@ -25363,6 +25393,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "ruhr-in-love-oberhausen-allemagne",
+    "prochaineEdition": {"debut": "2027-07-03", "fin": "2027-07-03", "source": "https://www.ruhr-in-love.de"},
     "nom": "Ruhr-in-Love",
     "type": "festival",
     "paysCode": "DE",
@@ -25451,6 +25482,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "feel-festival-brandebourg-allemagne",
+    "prochaineEdition": {"debut": "2027-07-22", "fin": "2027-07-26", "source": "https://feel-festival.de"},
     "nom": "Feel Festival",
     "type": "festival",
     "paysCode": "DE",
@@ -25817,6 +25849,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "rebirth-festival-paysbas",
+    "prochaineEdition": {"debut": "2027-04-10", "fin": "2027-04-11", "source": "https://www.rebirth-festival.nl"},
     "nom": "REBiRTH Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -26270,6 +26303,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "parallel-festival-catalogne-espagne",
+    "prochaineEdition": {"debut": "2027-07-30", "fin": "2027-08-01", "source": "https://parallelfestival.com"},
     "nom": "Paral·lel Festival",
     "type": "festival",
     "paysCode": "ES",
@@ -26477,6 +26511,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sun-and-bass-sardaigne-italie",
+    "prochaineEdition": {"debut": "2027-09-04", "fin": "2027-09-11", "source": "https://sunandbass.net"},
     "nom": "SUNANDBASS",
     "type": "festival",
     "paysCode": "IT",
@@ -26598,6 +26633,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sunrise-festival-belgique",
+    "prochaineEdition": {"debut": "2027-06-24", "fin": "2027-06-27", "source": "https://www.sunrisefestival.be"},
     "nom": "Sunrise Festival Belgium",
     "type": "festival",
     "paysCode": "BE",
@@ -27168,6 +27204,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "beyond-wonderland-chicago-us",
+    "prochaineEdition": {"debut": "2027-06-10", "fin": "2027-06-13", "source": "https://chicago.beyondwonderland.com"},
     "nom": "Beyond Wonderland Chicago",
     "type": "festival",
     "paysCode": "US",
@@ -27199,6 +27236,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "elements-festival-pennsylvanie-us",
+    "prochaineEdition": {"debut": "2027-08-06", "fin": "2027-08-08", "source": "https://www.elementsfest.us"},
     "nom": "Elements Music & Arts Festival",
     "type": "festival",
     "paysCode": "US",
@@ -27375,6 +27413,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "goldrush-phoenix-arizona-us",
+    "prochaineEdition": {"debut": "2027-09-10", "fin": "2027-09-12", "source": "https://goldrushfestaz.com"},
     "nom": "Goldrush: Sonoran Skies",
     "type": "festival",
     "paysCode": "US",
@@ -27730,6 +27769,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "dancefestopia-kansas-us",
+    "prochaineEdition": {"debut": "2027-09-06", "fin": "2027-09-12", "source": "https://www.dancefestopia.com"},
     "nom": "Dancefestopia",
     "type": "festival",
     "paysCode": "US",
@@ -27848,6 +27888,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sound-haven-tennessee-us",
+    "prochaineEdition": {"debut": "2027-07-29", "fin": "2027-08-01", "source": "https://soundhavenfestival.com"},
     "nom": "Sound Haven Festival",
     "type": "festival",
     "paysCode": "US",
@@ -28298,6 +28339,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "unity-electro-fest-quebec",
+    "prochaineEdition": {"debut": "2027-09-03", "fin": "2027-09-05", "source": "https://unityelectrofest.ca"},
     "nom": "Unity Electro Fest",
     "type": "festival",
     "paysCode": "CA",
@@ -29126,6 +29168,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "electric-sky-saskatchewan",
+    "prochaineEdition": {"debut": "2027-08-20", "fin": "2027-08-23", "source": "https://electricsky.ca"},
     "nom": "Electric Sky Electronic Music & Arts Festival",
     "type": "festival",
     "paysCode": "CA",
@@ -29390,6 +29433,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "illfest-austin-texas-us",
+    "prochaineEdition": {"debut": "2027-06-04", "fin": "2027-06-06", "source": "https://www.illfest.com"},
     "nom": "ILLfest",
     "type": "festival",
     "paysCode": "US",
@@ -29977,6 +30021,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "the-5th-element-porto-rico",
+    "prochaineEdition": {"debut": "2027-01-07", "fin": "2027-01-11", "source": "https://the5thelementfestival.com"},
     "nom": "The 5th Element Festival",
     "type": "festival",
     "paysCode": "PR",
@@ -30006,6 +30051,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "sxm-festival-saint-martin",
+    "prochaineEdition": {"debut": "2027-03-17", "fin": "2027-03-21", "source": "https://www.sxmfestival.com"},
     "nom": "SXM Festival",
     "type": "festival",
     "paysCode": "SX",
@@ -30160,6 +30206,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "forbidden-forest-royaume-uni",
+    "prochaineEdition": {"debut": "2027-05-28", "fin": "2027-05-30", "source": "https://www.forbidden-forest.co.uk"},
     "nom": "Forbidden Forest",
     "type": "festival",
     "paysCode": "GB",
@@ -30348,6 +30395,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "stereoparc-rochefort-france",
+    "prochaineEdition": {"debut": "2027-07-23", "fin": "2027-07-25", "source": "https://stereoparc.com"},
     "nom": "Stéréoparc Festival",
     "type": "festival",
     "paysCode": "FR",
@@ -30378,6 +30426,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "plein-air-douai-france",
+    "prochaineEdition": {"debut": "2027-06-25", "fin": "2027-06-26", "source": "https://festivalpleinair.fr"},
     "nom": "Plein Air Festival",
     "type": "festival",
     "paysCode": "FR",
@@ -30834,6 +30883,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "paradigm-festival-groningen-pays-bas",
+    "prochaineEdition": {"debut": "2027-08-14", "fin": "2027-08-15", "source": "https://paradigmfestival.com"},
     "nom": "Paradigm Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -30864,6 +30914,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "onder-de-radar-enschede-pays-bas",
+    "prochaineEdition": {"debut": "2027-08-27", "fin": "2027-08-28", "source": "https://www.onderderadarfestival.nl"},
     "nom": "Onder De Radar Festival",
     "type": "festival",
     "paysCode": "NL",
@@ -31070,6 +31121,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "modul-air-gand-belgique",
+    "prochaineEdition": {"debut": "2027-03-28", "fin": "2027-03-28", "source": "https://www.modul-air.com"},
     "nom": "Modul’Air Festival",
     "type": "festival",
     "paysCode": "BE",
@@ -31520,6 +31572,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "bright-festival-florence-italie",
+    "prochaineEdition": {"debut": "2027-04-16", "fin": "2027-04-18", "source": "https://www.brightfestival.com"},
     "nom": "Bright Festival",
     "type": "festival",
     "paysCode": "IT",
@@ -31896,6 +31949,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "subkultfestivalen-vanersborg-suede",
+    "prochaineEdition": {"debut": "2027-07-01", "fin": "2027-07-03", "source": "https://subkultfestivalen.se"},
     "nom": "Subkultfestivalen",
     "type": "festival",
     "paysCode": "SE",
@@ -31954,6 +32008,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "palmesus-kristiansand-norvege",
+    "prochaineEdition": {"debut": "2027-06-25", "fin": "2027-06-26", "source": "https://www.palmesus.com"},
     "nom": "Palmesus",
     "type": "festival",
     "paysCode": "NO",
@@ -32567,6 +32622,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "barrakud-zrce-croatie",
+    "prochaineEdition": {"debut": "2027-08-09", "fin": "2027-08-12", "source": "https://www.barrakud.com"},
     "nom": "Barrakud Croatia",
     "type": "festival",
     "paysCode": "HR",
@@ -33001,6 +33057,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "wolfkop-weekender-citrusdal-afrique-du-sud",
+    "prochaineEdition": {"debut": "2027-01-14", "fin": "2027-01-18", "source": "https://www.wolfkopweekender.com"},
     "nom": "Wolfkop Weekender",
     "type": "festival",
     "paysCode": "ZA",
@@ -33089,6 +33146,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "kaleidoscope-festival-watamu-kenya",
+    "prochaineEdition": {"debut": "2027-03-12", "fin": "2027-03-14", "source": "https://kaleidoscope.wtf"},
     "nom": "Kaleidoscope Festival",
     "type": "festival",
     "paysCode": "KE",
@@ -34498,6 +34556,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "up-to-date-bialystok-pologne",
+    "prochaineEdition": {"debut": "2027-05-27", "fin": "2027-05-29", "source": "https://uptodate.pl"},
     "nom": "Up To Date Festival",
     "type": "festival",
     "paysCode": "PL",
@@ -34701,6 +34760,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "loa-festival-luxembourg",
+    "prochaineEdition": {"debut": "2027-05-21", "fin": "2027-05-22", "source": "https://loa.lu"},
     "nom": "LOA Festival (Luxembourg Open Air)",
     "type": "festival",
     "paysCode": "LU",
@@ -35659,6 +35719,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "honcho-campout-pennsylvanie-etats-unis",
+    "prochaineEdition": {"debut": "2027-08-11", "fin": "2027-08-16", "source": "https://honchocampout.com"},
     "nom": "Honcho Campout",
     "type": "festival",
     "paysCode": "US",
@@ -36113,6 +36174,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "memori-festival-france",
+    "prochaineEdition": {"debut": "2027-07-08", "fin": "2027-07-11", "source": "https://memori-festival.fr"},
     "nom": "Memòri Festival",
     "type": "festival",
     "paysCode": "FR",
@@ -36199,6 +36261,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "tomorrowland-thailande",
+    "prochaineEdition": {"debut": "2027-12-10", "fin": "2027-12-12", "source": "https://www.tomorrowland.com"},
     "nom": "Tomorrowland Thailand",
     "type": "festival",
     "paysCode": "TH",
