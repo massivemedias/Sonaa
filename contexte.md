@@ -68,9 +68,10 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   La fonction `prevenir-mika` est déployée et la migration `20261231100000_avis_par_resend.sql` installée (31 déc 2026,
   collée par Mika) : un vrai message d'essai est parti de bout en bout. Les billets passent encore par Cloudflare.
 - **« Ta première track » et la démo filmée** (31 déc 2026, demande de Mika, ADR-158 ; « Ton premier morceau »
-  jusqu'à midi, l'ancienne adresse marche) : `/studio/premiere-track/` et `/en/studio/first-track/`, un film de 1 min 19 par langue puis dix gestes en images,
-  mastering compris. Son refait le soir même (« extrêmement pourrie », Mika), son avis attendu. Les cinq clips du film
-  demandent une version de l'app plus récente que le paquet 1.2.1402 : en publier une avant d'ouvrir les téléchargements ;
+  jusqu'à midi, l'ancienne adresse marche) : `/studio/premiere-track/` et `/en/studio/first-track/`, un film de 1 min 28 par langue puis dix gestes en images,
+  mastering compris. La musique est celle que Mika a choisie le soir même (« Beton ! parfait ! ») ; son avis sur le film est
+  attendu. Ses cinq clips et un son sans saut demandent l'app 1.2.1499 ou plus récente, pas le paquet 1.2.1402 : en publier une avant d'ouvrir
+  les téléchargements ;
   liés depuis l'accueil du Studio, le menu Aide, la page Aide et la commande à 0 $. Tout vient de la vraie app : une face
   refaite se corrige aussi ici (sources dans `/mnt/project-files/sonaa/demo/sources/`).
 - **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
@@ -685,6 +686,8 @@ que les labels aillent la chercher selon le style ».
 
 - 31 déc 2026, Claude Code : les contrôles du site construit (`pied`, `mobile`, `seo langue`) prennent un port libre au lieu
   d'un numéro fixe : deux publications lancées en même temps sur le Mac ne se bloquent plus.
+- 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits une troisième fois avec la musique choisie par
+  Mika, sombre et hypnotique, ses cinq clips dans la banque de l'app (1.2.1491), images et textes de la page suivis (ADR-158).
 - 31 déc 2026, Claude Code : commande à 0 $ liée au compte, jours de bêta restants et décompte avant l'ouverture (ADR-164).
 - 31 déc 2026, Claude Code : 796 labels presque vides cachés aux moteurs, phrase automatique retirée de 826 fiches (ADR-161, lot 2).
 - 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits avec une vraie track indie dance, réglée sur
