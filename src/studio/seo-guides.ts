@@ -57,6 +57,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/house/', 'House'],
       ['/styles/techno/', 'Techno'],
       ['/styles/ambient/', 'Ambient'],
+      ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
+      ['/styles/disco/', 'Disco'],
     ],
   },
   {
@@ -70,6 +72,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/electro/', 'Electro'],
       ['/styles/house/', 'House'],
       ['/styles/minimal/', 'Minimal'],
+      ['/styles/techno/detroit-techno/', 'Detroit Techno'],
+      ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
     ],
   },
   {
@@ -83,6 +87,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/minimal/', 'Minimal'],
       ['/styles/house/deep-house/', 'Deep House'],
       ['/styles/techno/dub-techno/', 'Dub Techno'],
+      ['/styles/minimal/tech-house/', 'Tech House'],
+      ['/styles/ambient/', 'Ambient'],
     ],
   },
   {
@@ -98,6 +104,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/ambient/', 'Ambient'],
       ['/styles/industrial/', 'Industrial'],
       ['/styles/downtempo/', 'Downtempo'],
+      ['/styles/techno/dub-techno/', 'Dub Techno'],
+      ['/styles/ambient/idm/', 'IDM'],
     ],
   },
   {
@@ -111,6 +119,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/techno/', 'Techno'],
       ['/styles/trance/', 'Trance'],
       ['/styles/psy/', 'Psy'],
+      ['/styles/house/', 'House'],
+      ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
     ],
   },
   {
@@ -124,6 +134,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/techno/', 'Techno'],
       ['/styles/electro/', 'Electro'],
       ['/styles/breaks/', 'Breaks'],
+      ['/styles/house/chicago-house/', 'Chicago House'],
+      ['/styles/breaks/jungle/', 'Jungle'],
     ],
   },
   {
@@ -137,6 +149,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/disco/', 'Disco'],
       ['/styles/house/', 'House'],
       ['/styles/roots/', 'Roots'],
+      ['/styles/house/deep-house/', 'Deep House'],
+      ['/styles/disco/nu-disco/', 'Nu-Disco'],
     ],
   },
   {
@@ -150,6 +164,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/ambient/', 'Ambient'],
       ['/styles/psy/', 'Psy'],
       ['/styles/downtempo/', 'Downtempo'],
+      ['/styles/ambient/idm/', 'IDM'],
+      ['/styles/electro/synthwave/', 'Synthwave'],
     ],
   },
   {
@@ -163,6 +179,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/techno/', 'Techno'],
       ['/styles/house/', 'House'],
       ['/styles/house/acid-house/', 'Acid House'],
+      ['/styles/techno/detroit-techno/', 'Detroit Techno'],
+      ['/styles/minimal/tech-house/', 'Tech House'],
     ],
   },
   {
@@ -176,6 +194,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/bass/', 'Bass'],
       ['/styles/breaks/', 'Breaks'],
       ['/styles/hardcore/', 'Hardcore'],
+      ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
+      ['/styles/bass/dubstep/', 'Dubstep'],
     ],
   },
   {
@@ -189,6 +209,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/house/', 'House'],
       ['/styles/techno/', 'Techno'],
       ['/styles/disco/', 'Disco'],
+      ['/styles/house/deep-house/', 'Deep House'],
+      ['/styles/ambient/', 'Ambient'],
     ],
   },
   {
@@ -202,6 +224,8 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/trance/', 'Trance'],
       ['/styles/bass/', 'Bass'],
       ['/styles/hardcore/', 'Hardcore'],
+      ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
+      ['/styles/techno/hard-techno/', 'Hard Techno'],
     ],
   },
   {
@@ -215,9 +239,73 @@ export const GUIDES_STUDIO: readonly GuideStudioDef[] = [
       ['/styles/techno/', 'Techno'],
       ['/styles/house/', 'House'],
       ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
+      ['/styles/ambient/', 'Ambient'],
+      ['/styles/trance/', 'Trance'],
     ],
   },
 ];
+
+//ms comment : Five flagship styles linked from Studio overview, help, order and manual pages
+export const STYLES_STUDIO_ACCUEIL: readonly (readonly [string, string])[] = [
+  ['/styles/techno/detroit-techno/', 'Detroit Techno'],
+  ['/styles/house/deep-house/', 'Deep House'],
+  ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
+  ['/styles/ambient/ambient/', 'Ambient'],
+  ['/styles/house/acid-house/', 'Acid House'],
+];
+
+//ms comment : Five curated styles linked from each Studio plugin family and plugin detail page
+export const STYLES_PAR_FAMILLE_STUDIO: Readonly<Record<FamilleStudio, readonly (readonly [string, string])[]>> = {
+  synthes: [
+    ['/styles/techno/detroit-techno/', 'Detroit Techno'],
+    ['/styles/house/acid-house/', 'Acid House'],
+    ['/styles/ambient/ambient/', 'Ambient'],
+    ['/styles/electro/synthwave/', 'Synthwave'],
+    ['/styles/psy/psychedelic-trance/', 'Psychedelic Trance'],
+  ],
+  batteries: [
+    ['/styles/techno/hard-techno/', 'Hard Techno'],
+    ['/styles/house/chicago-house/', 'Chicago House'],
+    ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
+    ['/styles/breaks/jungle/', 'Jungle'],
+    ['/styles/electro/electro/', 'Electro'],
+  ],
+  platines: [
+    ['/styles/disco/disco/', 'Disco'],
+    ['/styles/disco/nu-disco/', 'Nu-Disco'],
+    ['/styles/house/deep-house/', 'Deep House'],
+    ['/styles/house/french-house/', 'French House'],
+    ['/styles/breaks/breakbeat/', 'Breakbeat'],
+  ],
+  timbre: [
+    ['/styles/techno/industrial-techno/', 'Industrial Techno'],
+    ['/styles/house/acid-house/', 'Acid House'],
+    ['/styles/industrial/ebm/', 'EBM'],
+    ['/styles/downtempo/trip-hop/', 'Trip-Hop'],
+    ['/styles/hardcore/gabber/', 'Gabber'],
+  ],
+  espace: [
+    ['/styles/techno/dub-techno/', 'Dub Techno'],
+    ['/styles/ambient/ambient/', 'Ambient'],
+    ['/styles/ambient/idm/', 'IDM'],
+    ['/styles/trance/trance/', 'Trance'],
+    ['/styles/downtempo/downtempo/', 'Downtempo'],
+  ],
+  dynamique: [
+    ['/styles/breaks/drum-and-bass/', 'Drum and Bass'],
+    ['/styles/bass/dubstep/', 'Dubstep'],
+    ['/styles/minimal/tech-house/', 'Tech House'],
+    ['/styles/house/progressive-house/', 'Progressive House'],
+    ['/styles/hardcore/hardstyle/', 'Hardstyle'],
+  ],
+  outils: [
+    ['/styles/minimal/minimal-techno/', 'Minimal Techno'],
+    ['/styles/house/deep-house/', 'Deep House'],
+    ['/styles/techno/detroit-techno/', 'Detroit Techno'],
+    ['/styles/bass/uk-garage/', 'UK Garage'],
+    ['/styles/house/afro-house/', 'Afro House'],
+  ],
+};
 
 /* LISTES LEGERES pour chemins.ts (sans charger captures.json). */
 //ms comment : Every family

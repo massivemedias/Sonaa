@@ -77,6 +77,9 @@ const CONTROLES = [
   ['langue', 'npm run check:langue --silent'],
   ['tests', 'npm test --silent'],
   ['construction', 'npm run build --silent'],
+  /* MAILLAGE INTERNE (ADR-163) : zero orpheline indexable, zero lien interne
+     casse, profondeur maximale de 4 clics depuis la racine. */
+  ['maillage', 'npm run check:maillage --silent'],
   /* LES MEMES MOTIFS DE SECRET QUE LE DEPLOIEMENT, sur le site construit,
      avant de pousser. Voir scripts/check-secrets-dist.mjs. */
   ['secrets', 'npm run check:secrets --silent'],
