@@ -140,6 +140,15 @@ const pointsTandem = (): ReactNode => {
   });
 };
 
+//ms comment : The presets of Limbo: seven in a column, one colour after another for its families
+const pointsLimbo = (): ReactNode => {
+  const toutes = [21, 15, 14, 13, 14, 11, 12, 11, 12, 11].flatMap((n, f) => Array.from({ length: n }, () => f));
+  return toutes.map((f, i) => {
+    const colonne = Math.floor(i / 7);
+    return <circle key={i} className="mo-rond" cx={n1(36 + colonne * 44)} cy={n1(60 + (i % 7) * 40)} r={15} style={{ fill: couleur(f % 7), '--rang': colonne / 2 } as CSSProperties} />;
+  });
+};
+
 //ms comment : Three guitar picks, their colours one inside the other
 const mediators = (): ReactNode =>
   ([[170, 190, 150, -14], [462, 172, 172, 6], [744, 190, 150, 20]] as const).map(([x, y, taille, angle], i) => (
@@ -240,7 +249,7 @@ const question = (): ReactNode => (
 const route = (): ReactNode => <Ruban e={12} points={[[-40, 60], ...arc(700, 120, 60, -90, 90), ...arc(200, 240, 60, 270, 90), [960, 300]]} />;
 
 //ms comment : Every drawing by name
-const DESSINS = { depart, suite, ondes, filtre, volume, boucle, echos, points, pointsBackline, pointsBass, pointsTandem, mediators, cordes, bobines, pedale, ecrase, cornet, enceintes, anneaux, potard, question, route } satisfies Record<string, () => ReactNode>;
+const DESSINS = { depart, suite, ondes, filtre, volume, boucle, echos, points, pointsBackline, pointsBass, pointsTandem, pointsLimbo, mediators, cordes, bobines, pedale, ecrase, cornet, enceintes, anneaux, potard, question, route } satisfies Record<string, () => ReactNode>;
 //ms comment : Name of a drawing
 export type NomDeDessin = keyof typeof DESSINS;
 

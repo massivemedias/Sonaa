@@ -43,6 +43,20 @@ const GUIDES: Readonly<Record<SlugGuide, (langue: Langue) => Promise<GuideCharge
     ]);
     return { guide, reglages };
   },
+  limbo: async (langue) => {
+    const [guide, reglages] = await Promise.all([
+      langue === 'fr' ? import('./limbo.fr.ts').then((m) => m.LIMBO_FR) : import('./limbo.en.ts').then((m) => m.LIMBO_EN),
+      import('./donnees/limbo.json').then((m) => m.default as unknown as GuideCharge['reglages']),
+    ]);
+    return { guide, reglages };
+  },
+  touch: async (langue) => {
+    const [guide, reglages] = await Promise.all([
+      langue === 'fr' ? import('./touch.fr.ts').then((m) => m.TOUCH_FR) : import('./touch.en.ts').then((m) => m.TOUCH_EN),
+      import('./donnees/touch.json').then((m) => m.default as unknown as GuideCharge['reglages']),
+    ]);
+    return { guide, reglages };
+  },
 };
 
 //ms comment : Loads a guide

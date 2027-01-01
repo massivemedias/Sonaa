@@ -3,7 +3,7 @@
  * qui mene a langue.ts, chaque page sous /en/ s'ouvrait en francais. */
 
 //ms comment : Plugins that have their guide
-export const GUIDES_RTFM = ['arp', 'backline', 'bass', 'tandem'] as const;
+export const GUIDES_RTFM = ['arp', 'backline', 'bass', 'tandem', 'limbo', 'touch'] as const;
 //ms comment : Name of a guide in the address
 export type SlugGuide = (typeof GUIDES_RTFM)[number];
 //ms comment : True when this plugin has its guide

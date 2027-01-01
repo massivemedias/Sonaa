@@ -84,8 +84,8 @@
 .rtfm-haut .stu-fil {
   margin: 0 0 1.4rem;
 }
-/*ms comment : Tandem: its wheels pass behind the words, so the words keep an edge of paper */
-.rtfm-haut[data-plugin='tandem'] :is(.aff-nom, .aff-slogan) {
+/*ms comment : Tandem and Limbo: their drawing or picture passes behind the words, which keep an edge */
+.rtfm-haut:is([data-plugin='tandem'], [data-plugin='limbo'], [data-plugin='touch']) :is(.aff-nom, .aff-slogan) {
   /*ms comment : outline in the colour of the poster, painted under the letters */
   -webkit-text-stroke: 0.14em var(--fond);
   paint-order: stroke fill;
