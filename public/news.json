@@ -1,6 +1,24 @@
 {
- "fait": "2027-01-01T20:00:24.428Z",
+ "fait": "2027-01-02T18:33:08.542Z",
  "articles": [
+  {
+   "source": "midnightrebels",
+   "titre": "Neil Young Made a Robot Voice Album and His Label Sued Him",
+   "lien": "https://midnightrebels.com/neil-young-trans-vocoder-album/",
+   "date": "2027-01-02T12:00:00.000Z",
+   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2027/01/neil-young-studio-1981.webp?resize=1160%2C773&ssl=1",
+   "resume": "Neil Young is the man with the acoustic guitar, the harmonica and “Heart of Gold.” He is also the man who ran his voice through a vocoder, sang about computers and made an album that owes a debt to Kraftwerk. That album…",
+   "integral": true
+  },
+  {
+   "source": "midnightrebels",
+   "titre": "A Bollywood Session Player Was Making Acid House Sounds in 1982",
+   "lien": "https://midnightrebels.com/charanjit-singh-acid-house-1982/",
+   "date": "2027-01-02T07:35:16.000Z",
+   "image": "https://midnightrebels.com/wp-content/uploads/2025/08/How-Japans-Failed-Drum-Machines-Built-the-Global-EDM-Empire-800x450.avif",
+   "resume": "In 1982, a Bollywood session musician took a set of Indian ragas, put a disco beat under them and played the whole thing on new Roland machines. The result sounds a lot like acid house. The genre did not have a name…",
+   "integral": true
+  },
   {
    "source": "gearnews",
    "titre": "Happy New Year 2027: Gearnews Wishes You a Music-Filled Year",
@@ -80,24 +98,6 @@
    "date": "2026-12-27T10:00:00.000Z",
    "image": "https://cdn.mos.cms.futurecdn.net/mJnPCkHgyjWfrvJ5TWuiZj-1920-80.jpg",
    "resume": "BEST OF 2026: Join us for our traditional look back at our favourite news and features that topped MusicRadar's charts through 2026. Stevie Wonder’s four-album run in the early ‘70s is widely considered to be one of the…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Vevo Sets March 30 as the Day Its Music Video Business Ends",
-   "lien": "https://midnightrebels.com/vevo-closing-march-30-music-videos/",
-   "date": "2026-12-26T19:46:54.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/12/windowlicker-bts-featured.webp?fit=800%2C450&ssl=1",
-   "resume": "On December 8, Vevo’s board of directors announced that the music video company will wind down, with its sales and video operations due to close fully on March 30, 2027. Vevo launched in 2009, backed by Universal Music…",
-   "integral": true
-  },
-  {
-   "source": "midnightrebels",
-   "titre": "Dance Music Marketing Now Rewards the Loudest Claim, Not the True One",
-   "lien": "https://midnightrebels.com/dj-marketing-loudest-claim-wins/",
-   "date": "2026-12-26T10:55:29.000Z",
-   "image": "https://i0.wp.com/midnightrebels.com/wp-content/uploads/2026/09/Sven-Vaths-Argy-Comment-and-the-Debate-Over-Camera-Ready-DJing.webp?fit=800%2C450&ssl=1",
-   "resume": "“Nobody did this before me” is now one of the most profitable sentences in dance music. It costs nothing to post, it takes a second to read, and it can travel further than the record it is meant to sell. Every DJ is now…",
    "integral": true
   },
   {
