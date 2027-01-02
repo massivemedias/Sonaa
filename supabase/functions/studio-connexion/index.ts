@@ -18,15 +18,20 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
-//ms comment : Which sites can ask, and the headers supabase-js really sends: without x-client-info the browser blocks the page
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+//ms comment : Allowed browser origins for the Studio auth function
+const ORIGINES = new Set(['https://sonaa.ca', 'https://www.sonaa.ca']);
+//ms comment : Builds CORS headers restricted to sonaa.ca while letting native app calls through
+const cors = (req: Request): Record<string, string> => {
+  const origine = req.headers.get('origin') ?? '';
+  return {
+    ...(ORIGINES.has(origine) ? { 'Access-Control-Allow-Origin': origine, Vary: 'Origin' } : {}),
+    'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  };
 };
 //ms comment : Makes an answer
-const json = (body: unknown, status = 200): Response =>
-  new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const json = (req: Request, body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 //ms comment : Writes bytes as a text that fits in an address
 const base64url = (o: Uint8Array): string =>
@@ -45,43 +50,46 @@ const service = createClient(URL_BASE, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
 //ms comment : Gives the app a code that is valid once
 async function autoriser(req: Request, defi: unknown): Promise<Response> {
   const jeton = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
-  if (typeof defi !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(defi)) return json({ erreur: 'defi' }, 400);
+  if (typeof defi !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(defi)) return json(req, { erreur: 'defi' }, 400);
   const { data, error } = await service.auth.getUser(jeton);
-  if (error || !data.user) return json({ erreur: 'connexion' }, 401);
-  const code = base64url(crypto.getRandomValues(new Uint8Array(32)));
+  if (error || !data.user) return json(req, { erreur: 'connexion' }, 401);
   await service.from('studio_codes').delete().lt('expire', new Date().toISOString());
+  //ms comment : Limit pending one-time codes per user to curb flooding
+  const { count } = await service.from('studio_codes').select('*', { count: 'exact', head: true }).eq('user_id', data.user.id);
+  if ((count ?? 0) >= 10) return json(req, { erreur: 'trop' }, 429);
+  const code = base64url(crypto.getRandomValues(new Uint8Array(32)));
   const pose = await service.from('studio_codes').insert({ code_hash: await empreinte(code), user_id: data.user.id, defi });
-  return pose.error ? json({ erreur: 'base' }, 500) : json({ code });
+  return pose.error ? json(req, { erreur: 'base' }, 500) : json(req, { code });
 }
 
 //ms comment : Changes that code into an access
-async function echanger(code: unknown, secret: unknown): Promise<Response> {
-  if (typeof code !== 'string' || typeof secret !== 'string' || code.length > 100 || secret.length > 200) return json({ erreur: 'code' }, 400);
+async function echanger(req: Request, code: unknown, secret: unknown): Promise<Response> {
+  if (typeof code !== 'string' || typeof secret !== 'string' || code.length > 100 || secret.length > 200) return json(req, { erreur: 'code' }, 400);
   const { data: ligne } = await service.from('studio_codes').delete().eq('code_hash', await empreinte(code)).select('user_id, defi, expire').maybeSingle();
-  if (!ligne || new Date(ligne.expire).getTime() < Date.now() || ligne.defi !== (await empreinte(secret))) return json({ erreur: 'code' }, 400);
+  if (!ligne || new Date(ligne.expire).getTime() < Date.now() || ligne.defi !== (await empreinte(secret))) return json(req, { erreur: 'code' }, 400);
   const { data: compte } = await service.auth.admin.getUserById(ligne.user_id);
   const courriel = compte.user?.email;
-  if (!courriel) return json({ erreur: 'compte' }, 400);
+  if (!courriel) return json(req, { erreur: 'compte' }, 400);
   /* Une session neuve, a part de celle du navigateur : se deconnecter du site
      ne deconnecte pas le logiciel. generateLink n'envoie aucun courriel. */
   const lien = await service.auth.admin.generateLink({ type: 'magiclink', email: courriel });
   const jeton = lien.data.properties?.hashed_token;
-  if (lien.error || !jeton) return json({ erreur: 'session' }, 500);
+  if (lien.error || !jeton) return json(req, { erreur: 'session' }, 500);
   const public_ = createClient(URL_BASE, Deno.env.get('SUPABASE_ANON_KEY') ?? '', SANS_ETAT);
   const { data, error } = await public_.auth.verifyOtp({ token_hash: jeton, type: 'magiclink' });
-  if (error || !data.session || data.session.user.id !== ligne.user_id) return json({ erreur: 'session' }, 500);
-  return json({ access_token: data.session.access_token, refresh_token: data.session.refresh_token, expires_in: data.session.expires_in, user_id: ligne.user_id });
+  if (error || !data.session || data.session.user.id !== ligne.user_id) return json(req, { erreur: 'session' }, 500);
+  return json(req, { access_token: data.session.access_token, refresh_token: data.session.refresh_token, expires_in: data.session.expires_in, user_id: ligne.user_id });
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-  if (req.method !== 'POST') return json({ erreur: 'methode' }, 405);
+  if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
+  if (req.method !== 'POST') return json(req, { erreur: 'methode' }, 405);
   try {
     const corps = (await req.json()) as Record<string, unknown>;
     if (corps.action === 'autoriser') return await autoriser(req, corps.defi);
-    if (corps.action === 'echanger') return await echanger(corps.code, corps.secret);
-    return json({ erreur: 'action' }, 400);
+    if (corps.action === 'echanger') return await echanger(req, corps.code, corps.secret);
+    return json(req, { erreur: 'action' }, 400);
   } catch {
-    return json({ erreur: 'demande' }, 400);
+    return json(req, { erreur: 'demande' }, 400);
   }
 });

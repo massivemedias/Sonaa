@@ -35,7 +35,11 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
-## ÉTAT DE PUBLICATION (1er janv. 2027)
+## ÉTAT DE PUBLICATION (2 janv. 2027)
+
+- **Bouton Refresh refait et 100 % gratuit (0 jeton IA), publié sur `main`** (2 janv. 2027) : remplacement de `scripts/refresh-ia.ts` (Claude/Anthropic) par `scripts/refresh-gratuit.ts` et `scripts/lib/refresh-gratuit.ts` (+ tests) utilisant uniquement des sources publiques gratuites (JSON-LD, texte HTML et sous-pages billets/info des sites officiels de festivals, Wikidata SPARQL trié par notoriété avec filtrage strict des doublons/rock/arènes/écoles de danse, Wikipédia et `public/lieux-decouverts.json` scoré pour la vie nocturne). Retrait de `budget` et `ANTHROPIC_API_KEY` dans `.github/workflows/refresh.yml`, ajout de `enrichir-labels-wikidata.ts` sous `labels`, lot par défaut porté à 80 festivals et garde `vitest run src/data/lieux-et-festivals.test.ts`. Interface `RefreshAdmin.tsx` refaite avec vrai bouton accent SONAA (`.sp-action.admin-refresh-bouton`), lancement en un clic sans fenêtre de coût, bouton Tout cocher / Tout décocher et mention sobre `0 jeton IA`.
+
+- **Une capture d'écran avec les messages de Sonaa Studio, sur `main`** (2 janv. 2027, demande de Mika, ADR-147) : bouton « Voir la capture » dans l'onglet Messages de l'admin. Migration `20270102000000_capture_studio.sql` à coller dans Supabase ; sans elle, les messages arrivent quand même, sans leur capture.
 
 - **Moissons enrichies : 20 nouveaux flux clubs officiels dans 11 villes et 63 nouveaux festivals 2027 datés, sur `main`** (1er janv. 2027, ADR-166) : ajout de `parserJsonLdSalle()` et `parserTribeSalle()` dans `scripts/ingerer-salles-monde.ts` (+ tests) portant l'adaptateur à 26 salles officielles HTTP 200 sans CAPTCHA (224 soirées retenues en 11 s à blanc, dont Tokyo 15, Barcelone 31, Amsterdam 22, Miami 26, Madrid 18, Toronto 19) ; ajout de `lireDatesTexteFestival()` / `lireDatesFestival()` dans `scripts/lib/dates-festival.ts` (+ tests) et du mode `--tous` dans `scripts/moissonner-dates-festivals.ts` (lot nocturne porté à 80) faisant passer les festivals avec date 2027 vérifiée de 155 à 218. `Moissons de la nuit` relancé en direct après publication.
 
@@ -775,6 +779,7 @@ est la publication.
 - 26 déc 2026, Claude Code : l'atelier de design oublie tout seul la couleur illisible (#bb8368) restée dans le navigateur de Mika sur les plugins de Dynamique. Publié.
 - 26 déc 2026, Claude Code : l'adresse de Sonaa Studio est sonaa.ca/studio, sans `#/studio` au bout, sous-pages comprises (ADR-148). Publié.
 - 26 déc 2026, Antigravity : pages Styles (`#/parcourir`, familles et fiches de genre) refondues dans le thème rétro du ruban : vraies pochettes vinyles sur les 7 bandes de couleurs (contraste AA+ vérifié), fonds d'affiche alternés cohérents entre famille et genres (`pv-hero.tete-affiche`), section éditoriale de famille en deux colonnes avec faits, et largeur de lecture confortable (`66-68ch`). Publié.
+- 2 janv. 2027, Claude Code : capture jointe aux messages de Sonaa Studio (ADR-147), migration à installer.
 - 26 déc 2026, Claude Code : onglet « Bogues du Studio » dans l'admin, pour les messages envoyés depuis Sonaa Studio (ADR-147). Publié.
 - 26 déc 2026, Claude Code : règle ajoutée en tête, chaque message dit où on en est (Fini, En cours, J'ai besoin de toi, En pause), et l'état de l'infolettre.
 - 26 déc 2026, Claude Code : infolettre complète en français puis en anglais (demande de Mika), neuf images `-en` ajoutées dans `public/infolettre/studio/`.

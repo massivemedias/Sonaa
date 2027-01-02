@@ -73,7 +73,7 @@
     "moissonner:dates-festivals": "tsx scripts/moissonner-dates-festivals.ts",
     "planifier:mac": "bash scripts/mac/planifier.sh",
     "deplanifier:mac": "bash scripts/mac/deplanifier.sh",
-    "refresh:ia": "tsx --env-file-if-exists=.env scripts/refresh-ia.ts"
+    "refresh:gratuit": "tsx --env-file-if-exists=.env scripts/refresh-gratuit.ts"
   },
   "dependencies": {
     "@fontsource-variable/big-shoulders-display": "^5.3.0",

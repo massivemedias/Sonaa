@@ -2741,12 +2741,12 @@ interface Dictionnaire {
   readonly refreshQuoi: string;
   //ms comment : Text that changes with its values, such as "Festivals (dates and new ones)"
   readonly refreshPartie: (p: 'labels' | 'artistes' | 'calendrier' | 'festivals' | 'lieux' | 'styles') => string;
-  //ms comment : Text that changes with its values, such as "This refresh will use about ... Claude tokens, roughly ... USD..."
-  readonly refreshCout: (jetons: number, dollars: number) => string;
-  //ms comment : Text: "Accept"
-  readonly refreshAccepter: string;
-  //ms comment : Text: "Cancel"
-  readonly refreshAnnuler: string;
+  //ms comment : Text stating that refresh uses free public sources only
+  readonly refreshGratuit: string;
+  //ms comment : Text: "Select all"
+  readonly refreshToutCocher: string;
+  //ms comment : Text: "Clear all"
+  readonly refreshToutDecocher: string;
   //ms comment : Text: "REFRESH"
   readonly refreshBouton: string;
   //ms comment : Text: "Refresh running"
@@ -4616,18 +4616,15 @@ const FR: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Aller chercher les nouveautés',
   refreshExplication:
-    'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, soirées des billetteries, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
+    'Le bouton lance une tâche 100 % gratuite sur GitHub : sorties et labels Discogs et Bandcamp, artistes, soirées des billetteries et sites officiels, dates des prochains festivals (JSON-LD et pages officielles), et propositions de festivals, lieux et styles depuis Wikidata, Wikipédia et les cartes publiques. Tout arrive dans une PR à relire.',
   refreshQuoi: 'Quoi rafraîchir',
   refreshPartie: (p) =>
     ({ labels: 'Labels et sorties', artistes: 'Artistes', calendrier: 'Calendrier des soirées', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh en cours',
-  refreshCout: (jetons, dollars) =>
-    jetons === 0
-      ? 'Ce refresh ne passe pas par Claude : aucun jeton, gratuit.'
-      : `Ce refresh va utiliser environ ${jetons.toLocaleString('fr-CA')} jetons Claude, soit à peu près ${dollars.toFixed(2).replace('.', ',')} $US. Plafond : 0,50 $US. La passe automatique, elle, ne coûte rien. Le compte exact sera écrit dans la PR.`,
-  refreshAccepter: 'Accepter',
-  refreshAnnuler: 'Annuler',
+  refreshGratuit: '100 % gratuit · 0 jeton IA · sources publiques uniquement',
+  refreshToutCocher: 'Tout cocher',
+  refreshToutDecocher: 'Tout décocher',
   refreshLance: 'Lancé. La passe apparaît ici dans quelques secondes, et dure de 10 à 40 minutes.',
   refreshErreur: (raison) => `Impossible de joindre le refresh : ${raison}.`,
   refreshAValider: 'À valider',
@@ -4639,7 +4636,7 @@ const FR: Dictionnaire = {
   adminNouveautes: 'Nouveautés',
   nouveautesTitre: 'Ce que le refresh propose',
   nouveautesExplication:
-    'Festivals, clubs et espaces, styles trouvés par la recherche et absents de l’atlas. Garde ou écarte chacun : tes choix sont écrits dans la PR du refresh, et ce que tu gardes sera monté en fiche complète à la session suivante.',
+    'Festivals, clubs et espaces, styles trouvés gratuitement sur Wikidata, Wikipédia et les cartes publiques, et absents de l’atlas. Garde ou écarte chacun : tes choix sont écrits dans la PR du refresh, et ce que tu gardes sera monté en fiche complète à la session suivante.',
   nouveautesAucunePr: 'Aucune PR de refresh ouverte. Lance un refresh depuis l’onglet Refresh.',
   nouveautesQuellePr: 'PR',
   nouveautesRien: 'Cette PR ne contient aucune proposition.',
@@ -6531,18 +6528,15 @@ const EN: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Fetch what is new',
   refreshExplication:
-    'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, ticketing parties, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
+    'The button starts a 100% free GitHub job: Discogs and Bandcamp releases and labels, artists, ticketing and official venue parties, upcoming festival dates (JSON-LD and official pages), and suggestions for missing festivals, venues and styles from Wikidata, Wikipedia and public maps. Everything lands in a PR to review.',
   refreshQuoi: 'What to refresh',
   refreshPartie: (p) =>
     ({ labels: 'Labels and releases', artistes: 'Artists', calendrier: 'Party calendar', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh running',
-  refreshCout: (jetons, dollars) =>
-    jetons === 0
-      ? 'This refresh does not use Claude: no tokens, free.'
-      : `This refresh will use about ${jetons.toLocaleString('en-CA')} Claude tokens, roughly ${dollars.toFixed(2)} USD. Capped at 0.50 USD. The automatic run costs nothing. The exact count will be written in the PR.`,
-  refreshAccepter: 'Accept',
-  refreshAnnuler: 'Cancel',
+  refreshGratuit: '100% free · 0 AI tokens · public sources only',
+  refreshToutCocher: 'Select all',
+  refreshToutDecocher: 'Clear all',
   refreshLance: 'Started. The run shows up here in a few seconds and takes 10 to 40 minutes.',
   refreshErreur: (raison) => `Could not reach the refresh: ${raison}.`,
   refreshAValider: 'To review',
@@ -6554,7 +6548,7 @@ const EN: Dictionnaire = {
   adminNouveautes: 'New finds',
   nouveautesTitre: 'What the refresh suggests',
   nouveautesExplication:
-    'Festivals, clubs and spaces, styles found by the search and missing from the atlas. Keep or drop each one: your choices are written into the refresh PR, and what you keep gets a full entry in the next session.',
+    'Festivals, clubs and spaces, styles found for free on Wikidata, Wikipedia and public maps, and missing from the atlas. Keep or drop each one: your choices are written into the refresh PR, and what you keep gets a full entry in the next session.',
   nouveautesAucunePr: 'No refresh PR open. Start a refresh from the Refresh tab.',
   nouveautesQuellePr: 'PR',
   nouveautesRien: 'This PR has no suggestion.',

@@ -1,5 +1,5 @@
 /* LES RETOURS DE SONAA STUDIO : ce que les gens envoient depuis le logiciel,
- * menu Aide. Voir docs/adr/ADR-147-signaler-un-bogue.md et la migration
+ * page Message des Preferences. Voir docs/adr/ADR-147-signaler-un-bogue.md et la migration
  * 20261227000000_signaler_studio.sql. La base ne rend rien a qui n'est pas de
  * la moderation. */
 
@@ -42,4 +42,19 @@ export async function reglerRetourStudio(id: string, regle: boolean): Promise<vo
   if (!supabase) return;
   const { error } = await supabase.rpc('admin_studio_regler', { le_id: id, regle });
   if (error) throw new Error(error.message);
+}
+
+//ms comment : Ids of the messages that have a picture; none when the database does not know pictures yet
+export async function listerCapturesStudio(): Promise<ReadonlySet<string>> {
+  if (!supabase) return new Set();
+  const { data, error } = await supabase.rpc('admin_studio_captures');
+  return new Set(error ? [] : ((data as string[] | null) ?? []));
+}
+
+//ms comment : Reads the picture of a message, as an address an image can show
+export async function lireCaptureStudio(id: string): Promise<string | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('admin_studio_capture', { le_id: id });
+  if (error) throw new Error(error.message);
+  return data ? `data:image/jpeg;base64,${data as string}` : null;
 }

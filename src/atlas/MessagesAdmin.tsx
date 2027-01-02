@@ -1,12 +1,12 @@
 /* LES MESSAGES, dans l'admin : ceux du bouton Contact du site (ADR-154), puis
- * ceux du menu Aide de Sonaa Studio (ADR-147).
+ * ceux de la page Message de Sonaa Studio (ADR-147).
  *
  * Ce qui reste a faire en haut, ce qui est regle dessous, pali. */
 
 import { useEffect, useState } from 'react';
 import { langue, t } from '../langue/langue.ts';
 import { listerMessages, reglerMessage, type MessageRecu } from '../lib/contact.ts';
-import { listerRetoursStudio, reglerRetourStudio, type Retour } from '../lib/retours-studio.ts';
+import { lireCaptureStudio, listerCapturesStudio, listerRetoursStudio, reglerRetourStudio, type Retour } from '../lib/retours-studio.ts';
 
 //ms comment : Writes a date
 const jour = (iso: string): string =>
@@ -104,16 +104,42 @@ function MessagesDuSite() {
   );
 }
 
+//ms comment : The picture sent with a message, read only when asked
+function Capture({ id }: { readonly id: string }) {
+  const mots = t.studioPage.retours;
+  //ms comment : Address of the picture, null while it is closed
+  const [image, setImage] = useState<string | null>(null);
+  //ms comment : Error shown to the visitor, if any
+  const [erreur, setErreur] = useState<string | null>(null);
+  //ms comment : Opens or closes the picture
+  const basculer = (): void => {
+    if (image) return setImage(null);
+    lireCaptureStudio(id).then(setImage).catch((e: unknown) => setErreur(lireErreur(e)));
+  };
+  return (
+    <>
+      <button type="button" aria-expanded={image !== null} onClick={basculer}>
+        {image ? mots.cacher : mots.capture}
+      </button>
+      {erreur && <p>{erreur}</p>}
+      {image && <img src={image} alt={mots.captureAlt} style={{ display: 'block', width: '100%', height: 'auto', marginTop: 8 }} />}
+    </>
+  );
+}
+
 //ms comment : The bugs and wishes sent from Sonaa Studio
 function RetoursStudio() {
   const mots = t.studioPage.retours;
   //ms comment : The messages, null while they load
   const [liste, setListe] = useState<Retour[] | null>(null);
+  //ms comment : Ids of the messages that have a picture
+  const [captures, setCaptures] = useState<ReadonlySet<string>>(new Set());
   //ms comment : Error shown to the visitor, if any
   const [erreur, setErreur] = useState<string | null>(null);
   //ms comment : Reads the messages
   useEffect(() => {
     listerRetoursStudio().then(setListe).catch((e: unknown) => setErreur(lireErreur(e)));
+    void listerCapturesStudio().then(setCaptures);
   }, []);
   if (erreur && !liste) return <p className="sp-aide">{erreur}</p>;
   if (!liste) return <p className="sp-aide">{t.chargement}</p>;
@@ -152,6 +178,7 @@ function RetoursStudio() {
                 <td className="admin-message">
                   <strong>{mots.genres[r.genre]}</strong>
                   <p>{r.texte}</p>
+                  {captures.has(r.id) && <Capture id={r.id} />}
                 </td>
                 <td className="admin-systeme">
                   {r.version}

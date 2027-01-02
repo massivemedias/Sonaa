@@ -113,7 +113,7 @@ export function NouveautesAdmin() {
                   </div>
                 );
               })}
-              <button type="button" className="admin-refresh-bouton" disabled={envoi} onClick={() => void enregistrer()}>
+              <button type="button" className="sp-action admin-refresh-bouton" disabled={envoi} onClick={() => void enregistrer()}>
                 {t.nouveautesEnregistrer}
               </button>
               {enregistre !== null && <p className="sp-aide">{t.nouveautesEnregistre(enregistre)}</p>}

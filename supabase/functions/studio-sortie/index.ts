@@ -12,15 +12,20 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { type Appel, envoyer, numeroDe, PAQUETS, PLUS_VIEILLE } from './envoi.ts';
 
-//ms comment : Which sites can ask, and the headers supabase-js really sends
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+//ms comment : Allowed browser origins for the Studio release admin function
+const ORIGINES = new Set(['https://sonaa.ca', 'https://www.sonaa.ca']);
+//ms comment : Builds CORS headers restricted to sonaa.ca
+const cors = (req: Request): Record<string, string> => {
+  const origine = req.headers.get('origin') ?? '';
+  return {
+    ...(ORIGINES.has(origine) ? { 'Access-Control-Allow-Origin': origine, Vary: 'Origin' } : {}),
+    'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  };
 };
 //ms comment : Makes an answer
-const json = (body: unknown, status = 200): Response =>
-  new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const json = (req: Request, body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 //ms comment : Address of the database
 const URL_BASE = Deno.env.get('SUPABASE_URL') ?? '';
@@ -96,13 +101,13 @@ async function etat() {
   };
 }
 //ms comment : Opens the downloads, then sends the email
-async function activer(): Promise<Response> {
+async function activer(req: Request): Promise<Response> {
   const e = await etat();
-  if (!e.paquets) return json({ erreur: 'paquets', etat: e }, 409);
-  if (!e.cle) return json({ erreur: 'cle', etat: e }, 409);
+  if (!e.paquets) return json(req, { erreur: 'paquets', etat: e }, 409);
+  if (!e.cle) return json(req, { erreur: 'cle', etat: e }, 409);
   const html = await laLettre();
   await poser({ ouverte_le: e.ouverte_le ?? new Date().toISOString(), version: e.mac, ...LIENS });
-  if (e.lettre === 'partie') return json({ etat: await etat() });
+  if (e.lettre === 'partie') return json(req, { etat: await etat() });
   /* un seul envoi a la fois ; coupe en route, il se reprend cinq minutes apres */
   const vieux = new Date(Date.now() - 5 * 60_000).toISOString();
   const { data: pris } = await service
@@ -112,40 +117,40 @@ async function activer(): Promise<Response> {
     .or(`lettre.in.(prete,ratee),and(lettre.eq.en_cours,lettre_le.lt.${vieux})`)
     .select('segment_id, envoi_id');
   const traces = pris?.[0];
-  if (!traces) return json({ erreur: 'en_cours', etat: await etat() }, 409);
+  if (!traces) return json(req, { erreur: 'en_cours', etat: await etat() }, 409);
   try {
     const n = await envoyer(appel, await lesGens(), { sujet: SUJET, html }, traces, poser, (ms) => new Promise((r) => setTimeout(r, ms)));
     await poser({ lettre: 'partie', lettre_le: new Date().toISOString(), lettre_gens: n });
-    return json({ etat: await etat() });
+    return json(req, { etat: await etat() });
   } catch (x) {
     await poser({ lettre: 'ratee', lettre_le: new Date().toISOString() });
-    return json({ erreur: 'lettre', detail: x instanceof Error ? x.message.slice(0, 200) : '', etat: await etat() }, 502);
+    return json(req, { erreur: 'lettre', detail: x instanceof Error ? x.message.slice(0, 200) : '', etat: await etat() }, 502);
   }
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-  if (req.method !== 'POST') return json({ erreur: 'methode' }, 405);
+  if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
+  if (req.method !== 'POST') return json(req, { erreur: 'methode' }, 405);
   try {
     const jeton = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
     const lui = createClient(URL_BASE, Deno.env.get('SUPABASE_ANON_KEY') ?? '', { ...SANS_ETAT, global: { headers: { Authorization: `Bearer ${jeton}` } } });
     const [{ data: compte }, { data: modere }] = await Promise.all([service.auth.getUser(jeton), lui.rpc('is_moderator')]);
-    if (!compte.user?.email || modere !== true) return json({ erreur: 'moderation' }, 403);
+    if (!compte.user?.email || modere !== true) return json(req, { erreur: 'moderation' }, 403);
     const { action } = (await req.json()) as { action?: unknown };
-    if (action === 'etat') return json({ etat: await etat() });
-    if (action === 'activer') return await activer();
+    if (action === 'etat') return json(req, { etat: await etat() });
+    if (action === 'activer') return await activer(req);
     if (action === 'refermer') {
       await poser({ ouverte_le: null });
-      return json({ etat: await etat() });
+      return json(req, { etat: await etat() });
     }
     if (action === 'essai') {
-      if (!CLE) return json({ erreur: 'cle' }, 409);
+      if (!CLE) return json(req, { erreur: 'cle' }, 409);
       const r = await appel('POST', '/emails', { from: 'Sonaa <bonjour@sonaa.ca>', to: [compte.user.email], subject: `Essai. ${SUJET}`, html: await laLettre('https://sonaa.ca/studio/') });
-      return r.statut < 300 ? json({ ok: true }) : json({ erreur: 'lettre', detail: String(r.corps.message ?? r.statut).slice(0, 200) }, 502);
+      return r.statut < 300 ? json(req, { ok: true }) : json(req, { erreur: 'lettre', detail: String(r.corps.message ?? r.statut).slice(0, 200) }, 502);
     }
-    return json({ erreur: 'action' }, 400);
+    return json(req, { erreur: 'action' }, 400);
   } catch (x) {
     console.error(x);
-    return json({ erreur: 'panne', detail: x instanceof Error ? x.message.slice(0, 200) : '' }, 500);
+    return json(req, { erreur: 'panne', detail: x instanceof Error ? x.message.slice(0, 200) : '' }, 500);
   }
 });
