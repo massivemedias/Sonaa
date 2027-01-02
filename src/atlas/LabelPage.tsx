@@ -28,6 +28,7 @@ import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { BandeStudio } from '../studio/BandeStudio.tsx';
+import { Encart } from './Encart.tsx';
 import { useLecteurPartage } from '../lecture/LecteurContexte.tsx';
 import { peutEcouter } from '../lib/porte-ecoute.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, estMajor, lieuMaisonMere, nomDuPays, ordreDeNotoriete, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../lib/labels.ts';
@@ -481,6 +482,7 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
         )}
       </div>
       <BandeStudio sorte="label" sujet={fiche.nom} labelSlug={ecoute ? fiche.slug : undefined} />
+      <Encart emplacement="accueil" contexte={{ page: 'label' }} />
     </article>
   );
 }
@@ -675,6 +677,7 @@ function Galerie() {
           </>
         )}
       </div>
+      <Encart emplacement="accueil" contexte={{ page: 'label' }} />
     </section>
   );
 }

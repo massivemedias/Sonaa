@@ -66,6 +66,9 @@ export interface Contexte {
   /** Le slug de la ville du calendrier. */
   //ms comment : City
   readonly ville?: string | undefined;
+  /** La sorte de page (club, festival, label) pour separer les compteurs affilies. */
+  //ms comment : Optional page kind (club, festival, label) for distinct affiliate counter IDs
+  readonly page?: 'club' | 'festival' | 'label' | undefined;
 }
 
 //ms comment : Kind of fallback affiliate insert chosen for the page
@@ -334,30 +337,34 @@ export function choisirEncartAffilie(
   }
 
   if (emplacement === 'calendrier') {
+    const suffixe = contexte.page === 'club' || contexte.page === 'festival' ? contexte.page : 'calendrier';
+    const idAmazon = `aff-amazon-${suffixe}`;
+    const idReverb = `aff-reverb-${suffixe}`;
     const requete = langueCourante === 'en' ? 'high fidelity concert earplugs' : 'bouchons oreilles concert haute fidelite';
     const amazon = lienAmazon(requete, 'machine', ids);
     const reverb = lienDAchat('DJ headphones', 'machine', ids);
     if (amazon) {
       return {
-        id: 'aff-amazon-calendrier',
+        id: idAmazon,
         sorte: 'calendrier-sorties',
         image: IMAGE_SORTIES,
-        principal: { id: 'aff-amazon-calendrier', boutique: 'amazon', url: amazon.url },
-        ...(reverb ? { secondaire: { id: 'aff-reverb-calendrier', boutique: 'reverb', url: reverb.url } } : {}),
+        principal: { id: idAmazon, boutique: 'amazon', url: amazon.url },
+        ...(reverb ? { secondaire: { id: idReverb, boutique: 'reverb', url: reverb.url } } : {}),
         avecAmazon: true,
       };
     }
     if (reverb) {
       return {
-        id: 'aff-reverb-calendrier',
+        id: idReverb,
         sorte: 'calendrier-sorties',
         image: IMAGE_SORTIES,
-        principal: { id: 'aff-reverb-calendrier', boutique: 'reverb', url: reverb.url },
+        principal: { id: idReverb, boutique: 'reverb', url: reverb.url },
         avecAmazon: false,
       };
     }
     return null;
   }
 
-  return promosAffilie('accueil-promos', 'aff-pb-accueil', 'aff-reverb-accueil', ids);
+  const suffixe = contexte.page === 'label' ? 'label' : 'accueil';
+  return promosAffilie('accueil-promos', `aff-pb-${suffixe}`, `aff-reverb-${suffixe}`, ids);
 }

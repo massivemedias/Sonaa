@@ -4,6 +4,7 @@ import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { BandeStudio } from '../studio/BandeStudio.tsx';
+import { Encart } from './Encart.tsx';
 import { ZONES_RA_PAR_VILLE, soireesPourLieu } from './soirees-du-lieu.ts';
 import { PAYS_LIEUX, VILLES_CLUBS, type LieuOuFestival } from '../data/lieux-et-festivals.ts';
 import { estEspaceALouer } from '../data/espaces-a-louer.ts';
@@ -447,6 +448,7 @@ export function FicheLieuPage({ lieu, tousLieux }: FicheLieuProps) {
           )}
 
           <BandeStudio sorte={estFestival ? 'festival' : 'club'} />
+          <Encart emplacement="calendrier" contexte={{ page: estFestival ? 'festival' : 'club' }} />
 
           <nav className="fl-retour" aria-label={t.navigationDuSite}>
             {estFestival ? (
