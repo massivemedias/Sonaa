@@ -110,6 +110,24 @@ export function Encart({ emplacement, contexte = {}, className }: Props) {
     return (
       <aside ref={racine} className={classes} aria-label={mention}>
         <div className="encart-corps">
+          <a
+            className="encart-visuel-lien"
+            href={affilie.principal.url}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            aria-label={titreAffilie(affilie)}
+            onClick={clicAction(affilie.principal.id)}
+          >
+            <img
+              className="encart-visuel"
+              src={`${import.meta.env.BASE_URL}${affilie.image}`}
+              alt=""
+              width={640}
+              height={400}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
           <div className="encart-mots">
             <p className="encart-mention">{mention}</p>
             <p className="encart-titre">{titreAffilie(affilie)}</p>

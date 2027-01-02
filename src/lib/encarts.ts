@@ -93,6 +93,8 @@ export interface EncartAffilie {
   readonly id: string;
   //ms comment : Contextual copy template kind
   readonly sorte: SorteAffilie;
+  //ms comment : Relative path under public/ for the affiliate editorial visual
+  readonly image: string;
   //ms comment : Optional tool or brand name shown in the heading
   readonly sujet?: string | undefined;
   //ms comment : Main affiliate button
@@ -209,6 +211,13 @@ export function lienMarque(e: Encart, emplacement: Emplacement): string {
   }
 }
 
+//ms comment : Editorial thumbnail path matching an affiliate ad kind and shop
+const IMAGE_PLUGINS = 'encarts/aff-plugins.webp';
+//ms comment : Editorial thumbnail path for hardware and synths
+const IMAGE_MACHINES = 'encarts/aff-machines.webp';
+//ms comment : Editorial thumbnail path for concert earplugs and DJ headphones
+const IMAGE_SORTIES = 'encarts/aff-sorties.webp';
+
 //ms comment : Fallback promos insert using Plugin Boutique deals and Reverb synths
 function promosAffilie(
   sorte: 'accueil-promos' | 'cours-promos',
@@ -222,6 +231,7 @@ function promosAffilie(
     return {
       id: idPb,
       sorte,
+      image: IMAGE_PLUGINS,
       principal: { id: idPb, boutique: 'pluginboutique', url: promos.url },
       ...(reverb ? { secondaire: { id: idReverb, boutique: 'reverb', url: reverb.url } } : {}),
       avecAmazon: false,
@@ -231,6 +241,7 @@ function promosAffilie(
     return {
       id: idReverb,
       sorte,
+      image: IMAGE_MACHINES,
       principal: { id: idReverb, boutique: 'reverb', url: reverb.url },
       avecAmazon: false,
     };
@@ -256,6 +267,7 @@ export function choisirEncartAffilie(
           return {
             id: 'aff-pb-marque',
             sorte: 'marque-plugin',
+            image: IMAGE_PLUGINS,
             sujet,
             principal: { id: 'aff-pb-marque', boutique: 'pluginboutique', url: pb.url },
             avecAmazon: false,
@@ -268,6 +280,7 @@ export function choisirEncartAffilie(
           return {
             id: 'aff-reverb-marque',
             sorte: 'marque-machine',
+            image: IMAGE_MACHINES,
             sujet,
             principal: { id: 'aff-reverb-marque', boutique: 'reverb', url: reverb.url },
             ...(amazon ? { secondaire: { id: 'aff-amazon-marque', boutique: 'amazon', url: amazon.url } } : {}),
@@ -278,6 +291,7 @@ export function choisirEncartAffilie(
           return {
             id: 'aff-amazon-marque',
             sorte: 'marque-machine',
+            image: IMAGE_MACHINES,
             sujet,
             principal: { id: 'aff-amazon-marque', boutique: 'amazon', url: amazon.url },
             avecAmazon: true,
@@ -293,10 +307,12 @@ export function choisirEncartAffilie(
       const principal = lienDAchat(contexte.outil.nom, contexte.outil.type, ids);
       const amazon = lienAmazon(contexte.outil.nom, contexte.outil.type, ids);
       if (principal) {
-        const idPrincipal = principal.boutique === 'pluginboutique' ? 'aff-pb-cours' : 'aff-reverb-cours';
+        const estPlugin = principal.boutique === 'pluginboutique';
+        const idPrincipal = estPlugin ? 'aff-pb-cours' : 'aff-reverb-cours';
         return {
           id: idPrincipal,
           sorte: 'cours-outil',
+          image: estPlugin ? IMAGE_PLUGINS : IMAGE_MACHINES,
           sujet: contexte.outil.nom,
           principal: { id: idPrincipal, boutique: principal.boutique, url: principal.url },
           ...(amazon ? { secondaire: { id: 'aff-amazon-cours', boutique: 'amazon', url: amazon.url } } : {}),
@@ -307,6 +323,7 @@ export function choisirEncartAffilie(
         return {
           id: 'aff-amazon-cours',
           sorte: 'cours-outil',
+          image: IMAGE_MACHINES,
           sujet: contexte.outil.nom,
           principal: { id: 'aff-amazon-cours', boutique: 'amazon', url: amazon.url },
           avecAmazon: true,
@@ -324,6 +341,7 @@ export function choisirEncartAffilie(
       return {
         id: 'aff-amazon-calendrier',
         sorte: 'calendrier-sorties',
+        image: IMAGE_SORTIES,
         principal: { id: 'aff-amazon-calendrier', boutique: 'amazon', url: amazon.url },
         ...(reverb ? { secondaire: { id: 'aff-reverb-calendrier', boutique: 'reverb', url: reverb.url } } : {}),
         avecAmazon: true,
@@ -333,6 +351,7 @@ export function choisirEncartAffilie(
       return {
         id: 'aff-reverb-calendrier',
         sorte: 'calendrier-sorties',
+        image: IMAGE_SORTIES,
         principal: { id: 'aff-reverb-calendrier', boutique: 'reverb', url: reverb.url },
         avecAmazon: false,
       };
