@@ -1,0 +1,363 @@
+{
+  "date": "2027-01-02",
+  "gratuit": true,
+  "sources": {
+    "festivalsVerifies": 80,
+    "datesPosees": 1,
+    "nouveauxFestivals": 15,
+    "nouveauxLieux": 10,
+    "nouveauxStyles": 10
+  },
+  "propositions": [
+    {
+      "id": "festival-sensation",
+      "categorie": "festival",
+      "nom": "Sensation",
+      "ville": null,
+      "pays": "États-Unis",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2000).",
+      "source": "https://www.sensation.com/",
+      "garde": null
+    },
+    {
+      "id": "festival-winter-music-conference",
+      "categorie": "festival",
+      "nom": "Winter Music Conference",
+      "ville": null,
+      "pays": "États-Unis",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 1985).",
+      "source": "https://wintermusicconference.com/",
+      "garde": null
+    },
+    {
+      "id": "festival-trance-energy",
+      "categorie": "festival",
+      "nom": "Trance Energy",
+      "ville": null,
+      "pays": "Pays-Bas",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 1999).",
+      "source": "https://www.trance-energy.nl/",
+      "garde": null
+    },
+    {
+      "id": "festival-printemps-de-bourges",
+      "categorie": "festival",
+      "nom": "Printemps de Bourges",
+      "ville": "Bourges",
+      "pays": "France",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 1977). Prochaine date lue : du 2027-04-20 au 2027-04-25.",
+      "source": "https://www.printemps-bourges.com/",
+      "garde": null
+    },
+    {
+      "id": "festival-empty-hills",
+      "categorie": "festival",
+      "nom": "Empty Hills",
+      "ville": "oblast de Smolensk",
+      "pays": "Russie",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2003).",
+      "source": "https://www.holmi.ru/",
+      "garde": null
+    },
+    {
+      "id": "festival-lake-parade",
+      "categorie": "festival",
+      "nom": "Lake Parade",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 1997).",
+      "source": "https://lakeparade.ch/",
+      "garde": null
+    },
+    {
+      "id": "festival-international-computer-music-conference",
+      "categorie": "festival",
+      "nom": "International Computer Music Conference",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 1974).",
+      "source": "https://www.computermusic.org/",
+      "garde": null
+    },
+    {
+      "id": "festival-half-moon-party",
+      "categorie": "festival",
+      "nom": "Half Moon Party",
+      "ville": "Ko Pha Ngan",
+      "pays": "Thaïlande",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2002).",
+      "source": "https://www.halfmoonfestival.com/",
+      "garde": null
+    },
+    {
+      "id": "festival-open-air-werden",
+      "categorie": "festival",
+      "nom": "Open Air Werden",
+      "ville": null,
+      "pays": "Allemagne",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata avec site officiel.",
+      "source": "https://pfingst-open-air.de/",
+      "garde": null
+    },
+    {
+      "id": "festival-treasure-island-music-festival",
+      "categorie": "festival",
+      "nom": "Treasure Island Music Festival",
+      "ville": null,
+      "pays": "États-Unis",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2007).",
+      "source": "https://www.treasureislandfestival.com/",
+      "garde": null
+    },
+    {
+      "id": "festival-solar-sound-festival",
+      "categorie": "festival",
+      "nom": "Solar Sound Festival",
+      "ville": "Keskusta",
+      "pays": "Finlande",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2013).",
+      "source": "https://solarsound.fi/",
+      "garde": null
+    },
+    {
+      "id": "festival-moonrise-festival",
+      "categorie": "festival",
+      "nom": "Moonrise Festival",
+      "ville": null,
+      "pays": "États-Unis",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2014).",
+      "source": "https://www.moonrisefestival.com/",
+      "garde": null
+    },
+    {
+      "id": "festival-color-fest",
+      "categorie": "festival",
+      "nom": "Color Fest",
+      "ville": "Lamezia Terme",
+      "pays": "Italie",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2013). Prochaine date lue : du 2027-08-11 au 2027-08-13.",
+      "source": "https://colorfest.it/",
+      "garde": null
+    },
+    {
+      "id": "festival-60x60",
+      "categorie": "festival",
+      "nom": "60x60",
+      "ville": null,
+      "pays": "États-Unis",
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2003).",
+      "source": "https://www.60x60.com/",
+      "garde": null
+    },
+    {
+      "id": "festival-c-o-m-a",
+      "categorie": "festival",
+      "nom": "C.O.M.A.",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Festival electronique actif repertorie sur Wikidata (cree en 2004).",
+      "source": "https://myspace.com/coma_festival/",
+      "garde": null
+    },
+    {
+      "id": "lieu-club-balattou",
+      "categorie": "lieu",
+      "nom": "Club Balattou",
+      "ville": "Montréal",
+      "pays": "Canada",
+      "pourquoi": "Lieu ou club du Quebec (Wikidata) : salle de concert et discothèque",
+      "source": "https://www.balattou.com/",
+      "garde": null
+    },
+    {
+      "id": "lieu-le-verre-bouteille",
+      "categorie": "lieu",
+      "nom": "Le Verre Bouteille",
+      "ville": "Montréal",
+      "pays": "Canada",
+      "pourquoi": "Lieu ou club du Quebec (Wikidata) : bar et salle de concert à Montréal, Canada",
+      "source": "https://verrebouteille.com/",
+      "garde": null
+    },
+    {
+      "id": "lieu-espace-saint-denis",
+      "categorie": "lieu",
+      "nom": "Espace Saint-Denis",
+      "ville": "Montréal",
+      "pays": "Canada",
+      "pourquoi": "Lieu ou club du Quebec (Wikidata) : théâtre et ancienne salle de cinéma à Montréal, Québec, Canada",
+      "source": "https://espacestdenis.com/",
+      "garde": null
+    },
+    {
+      "id": "lieu-salle-dorothee-sauras",
+      "categorie": "lieu",
+      "nom": "Salle Dorothée Sauras",
+      "ville": "Montreal",
+      "pays": "Canada",
+      "pourquoi": "Repere sur OpenStreetMap a Montreal, absent de l'atlas principal.",
+      "source": "https://www.openstreetmap.org/node/11406166432",
+      "garde": null
+    },
+    {
+      "id": "lieu-1832-gallery-club",
+      "categorie": "lieu",
+      "nom": "1832 Gallery Club",
+      "ville": "Montreal",
+      "pays": "Canada",
+      "pourquoi": "Repere sur Google Maps a Montreal (1832 Rue William, Montréal, QC H3J 1R5, Canada), absent de l'atlas principal.",
+      "source": "https://maps.google.com/?cid=5602164261862730120&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "garde": null
+    },
+    {
+      "id": "lieu-bar-courcelle",
+      "categorie": "lieu",
+      "nom": "Bar Courcelle 🇨🇦",
+      "ville": "Montreal",
+      "pays": "Canada",
+      "pourquoi": "Repere sur Google Maps a Montreal (4685 R. Notre Dame O, Montréal, QC H4C 1S7, Canada), absent de l'atlas principal.",
+      "source": "https://maps.google.com/?cid=14183860452312651373&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "garde": null
+    },
+    {
+      "id": "lieu-bar-le-mal-necessaire",
+      "categorie": "lieu",
+      "nom": "Bar Le Mal Nécessaire",
+      "ville": "Montreal",
+      "pays": "Canada",
+      "pourquoi": "Repere sur Google Maps a Montreal (1015 Rue St-Alexandre, Montreal, QC H2Z 1N9, Canada), absent de l'atlas principal.",
+      "source": "https://maps.google.com/?cid=3860187969755972448&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "garde": null
+    },
+    {
+      "id": "lieu-bar-le-stud",
+      "categorie": "lieu",
+      "nom": "Bar Le Stud",
+      "ville": "Montreal",
+      "pays": "Canada",
+      "pourquoi": "Repere sur Google Maps a Montreal (1812 Rue Sainte-Catherine E, Montréal, QC H2K 2H3, Canada), absent de l'atlas principal.",
+      "source": "https://maps.google.com/?cid=2239642383233749579&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "garde": null
+    },
+    {
+      "id": "lieu-bar-pow-pow",
+      "categorie": "lieu",
+      "nom": "BAR POW POW",
+      "ville": "Montreal",
+      "pays": "Canada",
+      "pourquoi": "Repere sur Google Maps a Montreal (4459 R. Saint-Denis, Montréal, QC H2J 2L2, Canada), absent de l'atlas principal.",
+      "source": "https://maps.google.com/?cid=6270703439084999966&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "garde": null
+    },
+    {
+      "id": "lieu-bootlegger-cocktail-bar-cuisine-montreal",
+      "categorie": "lieu",
+      "nom": "Bootlegger Cocktail Bar & Cuisine Montréal",
+      "ville": "Montreal",
+      "pays": "Canada",
+      "pourquoi": "Repere sur Google Maps a Montreal (3481 Boul. Saint-Laurent 2eme Etage, Montreal, QC H2X 2T6, Canada), absent de l'atlas principal.",
+      "source": "https://maps.google.com/?cid=12514715738296177170&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "garde": null
+    },
+    {
+      "id": "style-chiptune",
+      "categorie": "style",
+      "nom": "chiptune",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : style of synthesized electronic music",
+      "source": "https://en.wikipedia.org/wiki/Chiptune",
+      "garde": null
+    },
+    {
+      "id": "style-hardbass",
+      "categorie": "style",
+      "nom": "hardbass",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : genre musical",
+      "source": "https://en.wikipedia.org/wiki/Hardbass",
+      "garde": null
+    },
+    {
+      "id": "style-tropical-house",
+      "categorie": "style",
+      "nom": "tropical house",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : genre musical",
+      "source": "https://en.wikipedia.org/wiki/Tropical_house",
+      "garde": null
+    },
+    {
+      "id": "style-nightcore",
+      "categorie": "style",
+      "nom": "nightcore",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : genre de musique",
+      "source": "https://en.wikipedia.org/wiki/Nightcore",
+      "garde": null
+    },
+    {
+      "id": "style-kwaito",
+      "categorie": "style",
+      "nom": "kwaito",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : est un genre musical ayant émergé à Johannesbourg, en Afrique du Sud, pendant les années 1990",
+      "source": "https://en.wikipedia.org/wiki/Kwaito",
+      "garde": null
+    },
+    {
+      "id": "style-electro-swing",
+      "categorie": "style",
+      "nom": "electro swing",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : music genre",
+      "source": "https://en.wikipedia.org/wiki/Electro_swing",
+      "garde": null
+    },
+    {
+      "id": "style-synth-punk",
+      "categorie": "style",
+      "nom": "synth-punk",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : genre musical",
+      "source": "https://en.wikipedia.org/wiki/Synth-punk",
+      "garde": null
+    },
+    {
+      "id": "style-indietronica",
+      "categorie": "style",
+      "nom": "indietronica",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : genre of music",
+      "source": "https://en.wikipedia.org/wiki/Indietronica",
+      "garde": null
+    },
+    {
+      "id": "style-q-pop",
+      "categorie": "style",
+      "nom": "Q-pop",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : musique pop éléctronique du Kazakhstan",
+      "source": "https://en.wikipedia.org/wiki/Q-pop",
+      "garde": null
+    },
+    {
+      "id": "style-funky-house",
+      "categorie": "style",
+      "nom": "funky house",
+      "ville": null,
+      "pays": null,
+      "pourquoi": "Sous-genre electronique (Wikidata/Wikipedia) : subgenre of house music",
+      "source": "https://en.wikipedia.org/wiki/Funky_house",
+      "garde": null
+    }
+  ]
+}

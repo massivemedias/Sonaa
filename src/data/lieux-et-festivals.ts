@@ -33262,6 +33262,7 @@ export const TOUS_LIEUX_ET_FESTIVALS: readonly LieuOuFestival[] = [
   },
   {
     "id": "mdlbeast-balad-beast-djeddah-arabie-saoudite",
+    "prochaineEdition": {"debut": "2027-01-01", "fin": "2027-01-02", "source": "https://mdlbeast.com/events/beast-house"},
     "nom": "MDLBEAST Balad Beast",
     "type": "festival",
     "paysCode": "SA",
