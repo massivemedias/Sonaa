@@ -76,10 +76,13 @@ import {
 import type { Ville } from '../lib/ville-active.ts';
 import { suisJeModerateur } from '../lib/proposals.ts';
 import { PiedDePage } from './PiedDePage.tsx';
+import { Motif } from '../studio/Motifs.tsx';
 
 import { t } from '../langue/langue.ts';
 import { FaIcon } from './FaIcon.tsx';
-import { faHeadphones, faCalendarPlus, faChartColumn, faUser, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
+import { faHeadphones, faCalendarPlus, faChartColumn, faUser } from '@fortawesome/free-solid-svg-icons';
+import '../studio/affiches.css';
+import '../design/formulaire-retro.css';
 import './credits.css';
 import './sets.css';
 import './profil.css';
@@ -652,109 +655,134 @@ export function ProfilPage() {
       {onglet === 'compte' && (
       <div className="pf-grille">
       {/* ── L'identite publique ── */}
-      <section className="sets-bloc pf-carte">
-        <h2>{t.identitePublique}</h2>
-        <div className="sp-champs">
-          <label className="sp-label">
-            {t.nomDArtiste}
-            <input
-              type="text"
-              maxLength={60}
-              value={nom}
-              onChange={(e) => setNom(e.target.value)}
-              placeholder={t.nomDArtistePlaceholder}
-            />
-          </label>
-          <label className="sp-label">
-            {t.lieuPublic}
-            <input type="text" maxLength={80} value={lieu} onChange={(e) => setLieu(e.target.value)} placeholder={t.lieuExemple} />
-            <span className="pf-aide-champ">{t.lieuPublicAide}</span>
-          </label>
-          <label className="sp-label">
-            <span className="pf-label-ligne">
-              {t.presentation}
-              <span className="pf-compteur">{bio.length} / 600</span>
-            </span>
-            {/* SIX LIGNES ET NON TROIS. La biographie de Mika en fait sept :
-                a trois lignes on ecrivait dans une meurtriere, en relisant
-                par un tiers a la fois. Six montrent presque tout d'un coup,
-                et la zone reste redimensionnable pour le reste. */}
-            <textarea
-              maxLength={600}
-              rows={6}
-              value={bio}
-              onChange={(e) => setBio(e.target.value)}
-            />
-          </label>
-          <button className="sp-action" onClick={() => void enregistrerProfil()}>
-            {artiste ? t.enregistrer : t.creerMonProfil}
-          </button>
-          {messageProfil && <p className="sp-message">{messageProfil}</p>}
+      <section className="fr-feuille fr-feuille-compacte">
+        <div className="fr-entete-compacte">
+          <h2 className="fr-titre">{t.identitePublique}</h2>
+        </div>
+        <div className="fr-corps">
+          <div className="fr-champs fr-champs-egaux">
+            <div className="fr-champ">
+              <label className="fr-label" htmlFor="pf-nom">
+                {t.nomDArtiste}
+              </label>
+              <input
+                id="pf-nom"
+                className="fr-entree"
+                type="text"
+                maxLength={60}
+                value={nom}
+                onChange={(e) => setNom(e.target.value)}
+                placeholder={t.nomDArtistePlaceholder}
+              />
+            </div>
+            <div className="fr-champ">
+              <label className="fr-label" htmlFor="pf-lieu">
+                {t.lieuPublic}
+              </label>
+              <input id="pf-lieu" className="fr-entree" type="text" maxLength={80} value={lieu} onChange={(e) => setLieu(e.target.value)} placeholder={t.lieuExemple} />
+              <span className="fr-aide">{t.lieuPublicAide}</span>
+            </div>
+            <div className="fr-champ fr-plein">
+              <label className="fr-label" htmlFor="pf-bio">
+                <span>{t.presentation}</span>
+                <span className="fr-compteur">{bio.length} / 600</span>
+              </label>
+              {/* SIX LIGNES ET NON TROIS. La biographie de Mika en fait sept :
+                  a trois lignes on ecrivait dans une meurtriere, en relisant
+                  par un tiers a la fois. Six montrent presque tout d'un coup,
+                  et la zone reste redimensionnable pour le reste. */}
+              <textarea
+                id="pf-bio"
+                className="fr-entree"
+                maxLength={600}
+                rows={6}
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+              />
+            </div>
+            <div className="fr-actions">
+              <button type="button" className="fr-soumettre" onClick={() => void enregistrerProfil()}>
+                {artiste ? t.enregistrer : t.creerMonProfil}
+              </button>
+              {messageProfil && <span className="fr-note-sombre" role="status">{messageProfil}</span>}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── La ville d'attache ── */}
-      <section className="sets-bloc pf-carte">
-        <h2>{t.votreVille}</h2>
-        <p className="sp-aide">{t.villeAide}</p>
-        <SelecteurVille
-          villes={villes}
-          choisie={villeAttache}
-          onChoisir={choisirVilleDattache}
-          etiquette={t.villeEtiquette}
-          enDessous={
-            <div className="sp-ville-pied">
-              {villeAttache ? (
-                <>
-                  <span className="sp-aide">{t.villeActuellement(villeAttache.name)}</span>
-                  <button className="sp-action sp-action-sobre" onClick={effacerVilleDattache}>
-                    {t.retirerMaVille}
-                  </button>
-                </>
-              ) : (
-                <span className="sp-aide">{t.aucuneVilleEnregistree}</span>
-              )}
-            </div>
-          }
-        />
-        {messageVille && <p className="sp-message">{messageVille}</p>}
+      <section className="fr-feuille fr-feuille-compacte">
+        <div className="fr-entete-compacte">
+          <h2 className="fr-titre">{t.votreVille}</h2>
+        </div>
+        <div className="fr-corps">
+          <p className="fr-note-sombre">{t.villeAide}</p>
+          <SelecteurVille
+            villes={villes}
+            choisie={villeAttache}
+            onChoisir={choisirVilleDattache}
+            etiquette={t.villeEtiquette}
+            enDessous={
+              <div className="sp-ville-pied">
+                {villeAttache ? (
+                  <>
+                    <span className="fr-aide">{t.villeActuellement(villeAttache.name)}</span>
+                    <button type="button" className="fr-secondaire" onClick={effacerVilleDattache}>
+                      {t.retirerMaVille}
+                    </button>
+                  </>
+                ) : (
+                  <span className="fr-aide">{t.aucuneVilleEnregistree}</span>
+                )}
+              </div>
+            }
+          />
+          {messageVille && <p className="fr-note-sombre" role="status">{messageVille}</p>}
+        </div>
       </section>
 
       {/* ── La banniere et les reseaux ── */}
-      <section className="sets-bloc pf-carte pf-carte-large">
-        <h2>{t.mesReseaux}</h2>
-        <p className="sp-aide">{t.mesReseauxAide}</p>
-        <div className="pf-banniere-bloc">
-          <span className="pf-label-titre">{t.banniere}</span>
-          <ZoneDepot className="pf-banniere" accept={FORMATS_IMAGE} onFichier={(f) => void changerBanniere(f)}>
-            {urlAvatar(banniere) ? <img src={urlAvatar(banniere) ?? ''} alt="" /> : null}
-            <span className={banniere ? 'pf-banniere-voile' : 'pf-banniere-voile pf-banniere-vide'}>{t.deposerOuCliquer}</span>
-          </ZoneDepot>
-          <span className="pf-aide-champ">{t.banniereAide}</span>
+      <section className="fr-feuille fr-feuille-compacte pf-carte-large">
+        <div className="fr-entete-compacte">
+          <h2 className="fr-titre">{t.mesReseaux}</h2>
         </div>
-        <div className="pf-reseaux">
-          {RESEAUX.map((r) => (
-            <label key={r.id} className="pf-reseau">
-              <FaIcon icon={r.icone} className="pf-reseau-icone" />
-              <span className="pf-reseau-nom">{r.nom}</span>
-              <input
-                type="text"
-                inputMode="url"
-                autoComplete="off"
-                spellCheck={false}
-                maxLength={300}
-                value={liens[r.id] ?? ''}
-                onChange={(e) => setLiens((x) => ({ ...x, [r.id]: e.target.value }))}
-                placeholder={r.id === 'site' ? t.siteExemple : r.id === 'ra' ? t.raExemple : t.identifiantExemple}
-                aria-label={r.nom}
-              />
-            </label>
-          ))}
+        <div className="fr-corps">
+          <p className="fr-note-sombre">{t.mesReseauxAide}</p>
+          <div className="pf-banniere-bloc">
+            <span className="fr-label">{t.banniere}</span>
+            <ZoneDepot className="pf-banniere" accept={FORMATS_IMAGE} onFichier={(f) => void changerBanniere(f)}>
+              {urlAvatar(banniere) ? <img src={urlAvatar(banniere) ?? ''} alt="" /> : null}
+              <span className={banniere ? 'pf-banniere-voile' : 'pf-banniere-voile pf-banniere-vide'}>{t.deposerOuCliquer}</span>
+            </ZoneDepot>
+            <span className="fr-aide">{t.banniereAide}</span>
+          </div>
+          <div className="fr-champs fr-champs-egaux">
+            {RESEAUX.map((r) => (
+              <label key={r.id} className="fr-reseau-ligne">
+                <FaIcon icon={r.icone} />
+                <span>{r.nom}</span>
+                <input
+                  className="fr-entree"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="off"
+                  spellCheck={false}
+                  maxLength={300}
+                  value={liens[r.id] ?? ''}
+                  onChange={(e) => setLiens((x) => ({ ...x, [r.id]: e.target.value }))}
+                  placeholder={r.id === 'site' ? t.siteExemple : r.id === 'ra' ? t.raExemple : t.identifiantExemple}
+                  aria-label={r.nom}
+                />
+              </label>
+            ))}
+            <div className="fr-actions">
+              <button type="button" className="fr-soumettre" onClick={() => void enregistrerReseaux()}>
+                {t.enregistrer}
+              </button>
+              {messageReseaux && <span className="fr-note-sombre" role="status">{messageReseaux}</span>}
+            </div>
+          </div>
         </div>
-        <button className="sp-action" onClick={() => void enregistrerReseaux()}>
-          {t.enregistrer}
-        </button>
-        {messageReseaux && <p className="sp-message">{messageReseaux}</p>}
       </section>
       </div>
       )}
@@ -770,112 +798,115 @@ export function ProfilPage() {
       {onglet === 'sets' && (
       <>
       {/* ── Deposer ── */}
-      <section className="sets-bloc pf-carte pf-depot">
-        <h2>{t.deposerUneMixtape}</h2>
-        {/* LA REGLE DU SITE, AVANT LE FICHIER. Mika, le 18 octobre 2026,
-            apres un set de trap : « preciser que c'est juste pour la musique
-            electronique, tout autre style qui reste en dehors de l'atlas sera
-            supprime ». Le style devient obligatoire plus bas. */}
-        <p className="pf-regle">
-          <FaIcon icon={faCircleInfo} className="pf-regle-icone" />
-          <span>{t.regleElectronique}</span>
-        </p>
-        <p className="sp-aide">{t.limitesDepot(mo(TAILLE_MAX))}</p>
-        {/* LA PLACE RESTANTE SE DIT AVANT, PAS APRES UN REFUS. Quelqu'un qui
-            depose un fichier d'un gigaoctet met plusieurs minutes a
-            l'envoyer : apprendre a la fin qu'il n'y avait pas la place est le
-            genre de chose qui fait fermer l'onglet. */}
-        {stockage && (
-          <p className="sp-aide">
-            {stockage.plafond === null
-              ? t.stockageSansLimite(mo(stockage.utilise))
-              : t.stockageUtilise(mo(stockage.utilise), mo(stockage.plafond))}
-          </p>
-        )}
+      <section className="affiches fr-feuille pf-depot-feuille">
+        <div className="fr-grille-page">
+          <div className="aff fr-affiche" data-fond="nuit" data-vue="true">
+            <h2 className="fr-titre">{t.deposerUneMixtape}</h2>
+            <p className="fr-chapo">{t.regleElectronique}</p>
+            <ol className="fr-points">
+              <li>{t.limitesDepot(mo(TAILLE_MAX))}</li>
+              {stockage && (
+                <li>
+                  {stockage.plafond === null
+                    ? t.stockageSansLimite(mo(stockage.utilise))
+                    : t.stockageUtilise(mo(stockage.utilise), mo(stockage.plafond))}
+                </li>
+              )}
+            </ol>
+            <Motif nom="decks" haut />
+          </div>
+          <div className="fr-corps">
+            <div className="fr-champs">
+              <div className="fr-plein">
+                <ZoneDepot className="fr-depot" accept={FORMATS_AUDIO} onFichier={(f) => choisirFichier(f)} disabled={occupe}>
+                  <span className="fr-depot-titre">{fichier ? fichier.name : t.deposerLeFichier}</span>
+                  <span className="fr-aide">
+                    {fichier
+                      ? `${mo(fichier.size)}${estSansPerte(fichier.name) ? ` · ${t.sansPerte}` : ''}`
+                      : t.formatsAcceptes}
+                  </span>
+                </ZoneDepot>
+              </div>
 
-        <div className="sp-formulaire">
-        <ZoneDepot accept={FORMATS_AUDIO} onFichier={(f) => choisirFichier(f)} disabled={occupe}>
-          <p className="zd-titre">{fichier ? fichier.name : t.deposerLeFichier}</p>
-          <p className="zd-aide">
-            {fichier
-              ? `${mo(fichier.size)}${estSansPerte(fichier.name) ? ` · ${t.sansPerte}` : ''}`
-              : t.formatsAcceptes}
-          </p>
-        </ZoneDepot>
+              <div className="fr-champ fr-plein">
+                <label className="fr-label" htmlFor="pf-set-titre">
+                  {t.titreDeLaMixtape}
+                </label>
+                <input
+                  id="pf-set-titre"
+                  className="fr-entree"
+                  type="text"
+                  maxLength={120}
+                  value={titre}
+                  onChange={(e) => setTitre(e.target.value)}
+                />
+              </div>
+              {/* LE GENRE EST CE QUI RELIE LES DEUX MOITIES DU SITE. */}
+              <div className="fr-plein">
+                <ChampPochette
+                  apercu={pochette?.apercu ?? null}
+                  titre={titre}
+                  artiste={nom}
+                  occupe={occupe}
+                  onFichier={(f) => void choisirPochette(f)}
+                  onDessin={(f) => prendrePochette(f, f.size)}
+                  onRetirer={() => {
+                    if (pochette) URL.revokeObjectURL(pochette.apercu);
+                    setPochette(null);
+                  }}
+                />
+              </div>
 
-        <label className="sp-label">
-          {t.titreDeLaMixtape}
-          <input
-            type="text"
-            maxLength={120}
-            value={titre}
-            onChange={(e) => setTitre(e.target.value)}
-          />
-        </label>
-        {/* LE GENRE EST CE QUI RELIE LES DEUX MOITIES DU SITE.
+              <div className="fr-plein">
+                <ChoixDuSon nature={nature} onNature={setNature} publique={publique} onPublique={setPublique} />
+              </div>
 
-            Un set sans genre reste un fichier de plus dans une liste. Le meme
-            set range sous « Dub Techno » apparait sur la page du genre, sous
-            les morceaux qui l'ont fait. Aucune plateforme generaliste ne peut
-            faire cela, parce qu'aucune ne porte les 219 fiches.
+              <div className="fr-plein">
+                <ChoixStyles choisis={genres} onChange={setGenres} max={GENRES_MAX} />
+                {genres.length === 0 && fichier && <p className="pf-requis">{t.styleRequis}</p>}
+              </div>
 
-            Une liste deroulante native et non un champ de recherche : 219
-            entrees groupees par famille tiennent dans un selecteur, le
-            navigateur y cherche deja au clavier, et sur telephone il ouvre la
-            roue du systeme, qui se manipule mieux que tout ce qu'on
-            dessinerait. */}
-        {/* LA POCHETTE. Meme zone de depot que le fichier audio : glisser une
-            image dessus la remplace, cliquer ouvre le selecteur. */}
-        <ChampPochette
-          apercu={pochette?.apercu ?? null}
-          titre={titre}
-          artiste={nom}
-          occupe={occupe}
-          onFichier={(f) => void choisirPochette(f)}
-          onDessin={(f) => prendrePochette(f, f.size)}
-          onRetirer={() => {
-            if (pochette) URL.revokeObjectURL(pochette.apercu);
-            setPochette(null);
-          }}
-        />
+              <div className="fr-champ fr-plein">
+                <label className="fr-label" htmlFor="pf-set-description">
+                  {t.descriptionFacultative}
+                </label>
+                <textarea
+                  id="pf-set-description"
+                  className="fr-entree"
+                  maxLength={2000}
+                  rows={5}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                />
+              </div>
 
-        <ChoixDuSon nature={nature} onNature={setNature} publique={publique} onPublique={setPublique} />
+              <label className="fr-case fr-plein">
+                <input type="checkbox" checked={droits} onChange={(e) => setDroits(e.target.checked)} />
+                <span>{t.droitsSurLeSon}</span>
+              </label>
 
-        <ChoixStyles choisis={genres} onChange={setGenres} max={GENRES_MAX} />
-        {genres.length === 0 && fichier && <p className="pf-requis">{t.styleRequis}</p>}
-
-        <label className="sp-label">
-          {t.descriptionFacultative}
-          <textarea
-            maxLength={2000}
-            rows={5}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-        </label>
-
-        <label className="sp-case">
-          <input type="checkbox" checked={droits} onChange={(e) => setDroits(e.target.checked)} />
-          <span>{t.droitsSurLeSon}</span>
-        </label>
-
-        <button
-          className="sp-action"
-          disabled={!nature || !droits || !fichier || !titre.trim() || genres.length === 0 || occupe}
-          onClick={() => void deposer()}
-        >
-          {etape === 'onde'
-            ? t.etapeOnde
-            : etape === 'envoi'
-              ? avancement === null
-                ? t.etapeEnvoi
-                : t.etapeEnvoiPourcent(avancement)
-              : etape === 'ligne'
-                ? t.etapeLigne
-                : t.deposer}
-        </button>
+              <div className="fr-actions">
+                <button
+                  type="button"
+                  className="fr-soumettre"
+                  disabled={!nature || !droits || !fichier || !titre.trim() || genres.length === 0 || occupe}
+                  onClick={() => void deposer()}
+                >
+                  {etape === 'onde'
+                    ? t.etapeOnde
+                    : etape === 'envoi'
+                      ? avancement === null
+                        ? t.etapeEnvoi
+                        : t.etapeEnvoiPourcent(avancement)
+                      : etape === 'ligne'
+                        ? t.etapeLigne
+                        : t.deposer}
+                </button>
+                {messageDepot && <span className="fr-note-sombre" role="status">{messageDepot}</span>}
+              </div>
+            </div>
+          </div>
         </div>
-        {messageDepot && <p className="sp-message">{messageDepot}</p>}
       </section>
 
       {/* ── Mes sets ── */}

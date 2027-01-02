@@ -29,6 +29,7 @@ import { ajouterSoiree, lireSoireeDuLien, type SoireeLueReponse, type SoireeManu
 import { compresserPochette, deposerPochette, urlPochette } from '../lib/sets.ts';
 import { instantLocal } from '../lib/heure-locale.ts';
 import { t } from '../langue/langue.ts';
+import '../design/formulaire-retro.css';
 import './formulaire-soiree.css';
 
 //ms comment : What this component receives
@@ -248,200 +249,206 @@ export function FormulaireSoiree({ villeInitiale, onAjoutee, onAnnuler }: Props)
   const manque = (v: string): boolean => lue && !v.trim();
 
   return (
-    <div className="fs">
-      <form
-        ref={formLien}
-        className="fs-lien"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void lire();
-        }}
-      >
-        <label className="fs-lien-etiquette" htmlFor={idLien}>
-          {t.collerLeLien}
-        </label>
-        <div className="fs-lien-rangee">
-          <input
-            id={idLien}
-            type="url"
-            inputMode="url"
-            value={lienColle}
-            placeholder="https://www.facebook.com/events/…"
-            onChange={(e) => setLienColle(e.target.value)}
-            onPaste={(e) => {
-              /* COLLER SUFFIT : la lecture part toute seule, on ne demande
-                 pas un second geste a qui vient de dire ce qu'il voulait. */
-              const colle = e.clipboardData.getData('text').trim();
-              if (/^https?:\/\//.test(colle)) {
-                e.preventDefault();
-                setLienColle(colle);
-                window.setTimeout(() => formLien.current?.requestSubmit(), 0);
-              }
+    <div className="fr-feuille fr-feuille-compacte">
+      <div className="fr-corps">
+        <div className="fs">
+          <form
+            ref={formLien}
+            className="fs-lien"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void lire();
             }}
-          />
-          <button type="submit" className="fs-principal" disabled={!lienColle.trim() || lecture.k === 'lecture'}>
-            {lecture.k === 'lecture' ? t.lectureDeLaPage : t.remplir}
-          </button>
-        </div>
-        <p className="fs-aide">{t.lienAide}</p>
-        {!ficheOuverte && (
-          <button type="button" className="fs-lien-main" onClick={() => setFicheOuverte(true)}>
-            {t.remplirALaMain}
-          </button>
-        )}
-      </form>
-
-      {ficheOuverte && (
-        <form
-          className="fs-fiche"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void enregistrer();
-          }}
-        >
-          {bilan && (
-            <p className="fs-bilan" data-ton={bilan.ton} role="status">
-              {bilan.texte}
-            </p>
-          )}
-
-          <div className="fs-grille">
-            {/* L'AFFICHE A GAUCHE, EN GRAND : c'est ce qui dit le plus vite si
-                la lecture a pris la bonne soiree. */}
-            <div className="fs-affiche">
-              {affiche ? (
-                <img className="fs-affiche-image" src={affiche.apercu} alt="" />
-              ) : (
-                <span className="fs-affiche-vide" aria-hidden="true" />
-              )}
-              <div className="fs-affiche-actions">
-                <label className="fs-secondaire">
-                  {affiche ? t.changerLAffiche : t.choisirUneAffiche}
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    hidden
-                    onChange={(e) => choisirAffiche(e.target.files?.[0] ?? null)}
-                  />
-                </label>
-                {affiche && (
-                  <button type="button" className="fs-lien-discret" onClick={() => setAffiche(null)}>
-                    {t.retirerLAffiche}
-                  </button>
-                )}
-              </div>
+          >
+            <label className="fr-label" htmlFor={idLien}>
+              {t.collerLeLien}
+            </label>
+            <div className="fs-lien-rangee">
+              <input
+                id={idLien}
+                className="fr-entree"
+                type="url"
+                inputMode="url"
+                value={lienColle}
+                placeholder="https://www.facebook.com/events/…"
+                onChange={(e) => setLienColle(e.target.value)}
+                onPaste={(e) => {
+                  /* COLLER SUFFIT : la lecture part toute seule, on ne demande
+                     pas un second geste a qui vient de dire ce qu'il voulait. */
+                  const colle = e.clipboardData.getData('text').trim();
+                  if (/^https?:\/\//.test(colle)) {
+                    e.preventDefault();
+                    setLienColle(colle);
+                    window.setTimeout(() => formLien.current?.requestSubmit(), 0);
+                  }
+                }}
+              />
+              <button type="submit" className="fr-soumettre" disabled={!lienColle.trim() || lecture.k === 'lecture'}>
+                {lecture.k === 'lecture' ? t.lectureDeLaPage : t.remplir}
+              </button>
             </div>
+            <p className="fr-aide">{t.lienAide}</p>
+            {!ficheOuverte && (
+              <button type="button" className="fr-lien-texte fs-lien-main" onClick={() => setFicheOuverte(true)}>
+                {t.remplirALaMain}
+              </button>
+            )}
+          </form>
 
-            <div className="fs-champs">
-              <label className="fs-champ fs-champ-titre">
-                <span>{t.titreLibelle}</span>
-                <input type="text" value={form.titre} maxLength={200} required onChange={champ('titre')} />
-              </label>
-
-              <div className="fs-deux">
-                <label className="fs-champ">
-                  <span>{t.dateLibelle}</span>
-                  <input type="date" value={form.jour} required onChange={champ('jour')} />
-                </label>
-                <label className="fs-champ" data-manque={manque(form.heure)}>
-                  <span>
-                    {t.heureLibelle}
-                    {manque(form.heure) && <em>{t.aCompleter}</em>}
-                  </span>
-                  <input type="time" value={form.heure} required onChange={champ('heure')} />
-                </label>
-              </div>
-              {manque(form.heure) && <p className="fs-note">{t.heureAVerifier}</p>}
-
-              <div className="fs-deux">
-                <label className="fs-champ">
-                  <span>{t.villeLibelle}</span>
-                  <select
-                    value={ville?.id ?? ''}
-                    onChange={(e) => setVille(villes.find((v) => v.id === e.target.value) ?? null)}
-                  >
-                    {villes.map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="fs-champ" data-manque={manque(form.lieu)}>
-                  <span>
-                    {t.salleLibelle}
-                    {manque(form.lieu) && <em>{t.aCompleter}</em>}
-                  </span>
-                  <input type="text" value={form.lieu} maxLength={120} onChange={champ('lieu')} />
-                </label>
-              </div>
-
-              <label className="fs-champ">
-                <span>{t.adresseLibelle}</span>
-                <input type="text" value={form.adresse} maxLength={200} onChange={champ('adresse')} />
-              </label>
-
-              <label className="fs-champ">
-                <span>{t.artistesSepares}</span>
-                <input type="text" value={form.artistes} onChange={champ('artistes')} />
-              </label>
-
-              <label className="fs-champ">
-                <span>{t.stylesSepares}</span>
-                <input type="text" value={form.genres} onChange={champ('genres')} />
-              </label>
-
-              <label className="fs-champ">
-                <span>{t.lienBillets}</span>
-                <input type="url" inputMode="url" value={form.lien} onChange={champ('lien')} />
-              </label>
-
-              <label className="fs-champ">
-                <span>{t.annonceLibelle}</span>
-                <textarea value={form.description} rows={4} maxLength={2000} onChange={champ('description')} />
-              </label>
-
-              <details className="fs-details" open={details} onToggle={(e) => setDetails((e.target as HTMLDetailsElement).open)}>
-                <summary>{t.prixEtOrganisateur}</summary>
-                <div className="fs-deux">
-                  <label className="fs-champ">
-                    <span>{t.prixLibelle}</span>
-                    <input type="text" value={form.prix} maxLength={80} onChange={champ('prix')} />
-                  </label>
-                  <label className="fs-champ">
-                    <span>{t.organisateurLibelle}</span>
-                    <input type="text" value={form.organisateur} maxLength={160} onChange={champ('organisateur')} />
-                  </label>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div className="fs-pied">
-            <button type="submit" className="fs-principal" disabled={occupe}>
-              {occupe ? t.enregistrementEnCours : t.ajouterLaSoiree}
-            </button>
-            <button
-              type="button"
-              className="fs-secondaire"
-              onClick={() => {
-                setFicheOuverte(false);
-                setForm({ ...VIDE });
-                setAffiche(null);
-                setLecture({ k: 'repos' });
-                onAnnuler?.();
+          {ficheOuverte && (
+            <form
+              className="fs-fiche"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void enregistrer();
               }}
             >
-              {t.annuler}
-            </button>
-          </div>
-          {message && (
-            <p className="fs-message" role="status">
-              {message}
-            </p>
+              {bilan && (
+                <p className="fs-bilan" data-ton={bilan.ton} role="status">
+                  {bilan.texte}
+                </p>
+              )}
+
+              <div className="fs-grille">
+                {/* L'AFFICHE A GAUCHE, EN GRAND : c'est ce qui dit le plus vite si
+                    la lecture a pris la bonne soiree. */}
+                <div className="fs-affiche">
+                  {affiche ? (
+                    <img className="fs-affiche-image" src={affiche.apercu} alt="" />
+                  ) : (
+                    <span className="fs-affiche-vide" aria-hidden="true" />
+                  )}
+                  <div className="fs-affiche-actions">
+                    <label className="fr-secondaire">
+                      {affiche ? t.changerLAffiche : t.choisirUneAffiche}
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                        onChange={(e) => choisirAffiche(e.target.files?.[0] ?? null)}
+                      />
+                    </label>
+                    {affiche && (
+                      <button type="button" className="fr-lien-texte" onClick={() => setAffiche(null)}>
+                        {t.retirerLAffiche}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="fs-champs">
+                  <label className="fr-champ">
+                    <span className="fr-label">{t.titreLibelle}</span>
+                    <input className="fr-entree" type="text" value={form.titre} maxLength={200} required onChange={champ('titre')} />
+                  </label>
+
+                  <div className="fs-deux">
+                    <label className="fr-champ">
+                      <span className="fr-label">{t.dateLibelle}</span>
+                      <input className="fr-entree" type="date" value={form.jour} required onChange={champ('jour')} />
+                    </label>
+                    <label className="fr-champ" data-manque={manque(form.heure)}>
+                      <span className="fr-label">
+                        {t.heureLibelle}
+                        {manque(form.heure) && <em className="fs-manque">{t.aCompleter}</em>}
+                      </span>
+                      <input className="fr-entree" type="time" value={form.heure} required onChange={champ('heure')} />
+                    </label>
+                  </div>
+                  {manque(form.heure) && <p className="fs-note">{t.heureAVerifier}</p>}
+
+                  <div className="fs-deux">
+                    <label className="fr-champ">
+                      <span className="fr-label">{t.villeLibelle}</span>
+                      <select
+                        className="fr-entree"
+                        value={ville?.id ?? ''}
+                        onChange={(e) => setVille(villes.find((v) => v.id === e.target.value) ?? null)}
+                      >
+                        {villes.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="fr-champ" data-manque={manque(form.lieu)}>
+                      <span className="fr-label">
+                        {t.salleLibelle}
+                        {manque(form.lieu) && <em className="fs-manque">{t.aCompleter}</em>}
+                      </span>
+                      <input className="fr-entree" type="text" value={form.lieu} maxLength={120} onChange={champ('lieu')} />
+                    </label>
+                  </div>
+
+                  <label className="fr-champ">
+                    <span className="fr-label">{t.adresseLibelle}</span>
+                    <input className="fr-entree" type="text" value={form.adresse} maxLength={200} onChange={champ('adresse')} />
+                  </label>
+
+                  <label className="fr-champ">
+                    <span className="fr-label">{t.artistesSepares}</span>
+                    <input className="fr-entree" type="text" value={form.artistes} onChange={champ('artistes')} />
+                  </label>
+
+                  <label className="fr-champ">
+                    <span className="fr-label">{t.stylesSepares}</span>
+                    <input className="fr-entree" type="text" value={form.genres} onChange={champ('genres')} />
+                  </label>
+
+                  <label className="fr-champ">
+                    <span className="fr-label">{t.lienBillets}</span>
+                    <input className="fr-entree" type="url" inputMode="url" value={form.lien} onChange={champ('lien')} />
+                  </label>
+
+                  <label className="fr-champ">
+                    <span className="fr-label">{t.annonceLibelle}</span>
+                    <textarea className="fr-entree" value={form.description} rows={4} maxLength={2000} onChange={champ('description')} />
+                  </label>
+
+                  <details className="fs-details" open={details} onToggle={(e) => setDetails((e.target as HTMLDetailsElement).open)}>
+                    <summary>{t.prixEtOrganisateur}</summary>
+                    <div className="fs-deux">
+                      <label className="fr-champ">
+                        <span className="fr-label">{t.prixLibelle}</span>
+                        <input className="fr-entree" type="text" value={form.prix} maxLength={80} onChange={champ('prix')} />
+                      </label>
+                      <label className="fr-champ">
+                        <span className="fr-label">{t.organisateurLibelle}</span>
+                        <input className="fr-entree" type="text" value={form.organisateur} maxLength={160} onChange={champ('organisateur')} />
+                      </label>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <div className="fr-actions">
+                <button type="submit" className="fr-soumettre" disabled={occupe}>
+                  {occupe ? t.enregistrementEnCours : t.ajouterLaSoiree}
+                </button>
+                <button
+                  type="button"
+                  className="fr-secondaire"
+                  onClick={() => {
+                    setFicheOuverte(false);
+                    setForm({ ...VIDE });
+                    setAffiche(null);
+                    setLecture({ k: 'repos' });
+                    onAnnuler?.();
+                  }}
+                >
+                  {t.annuler}
+                </button>
+              </div>
+              {message && (
+                <p className="fr-erreur" role="status">
+                  {message}
+                </p>
+              )}
+            </form>
           )}
-        </form>
-      )}
+        </div>
+      </div>
     </div>
   );
 }

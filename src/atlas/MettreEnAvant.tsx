@@ -12,6 +12,7 @@ import type { Soiree } from '../lib/agenda.ts';
 import type { Ville } from '../lib/ville-active.ts';
 import { demanderMise, devisMise, prixLisible, type Devis } from '../lib/mise-en-avant.ts';
 import { langue, t } from '../langue/langue.ts';
+import '../design/formulaire-retro.css';
 
 //ms comment : Way of writing dates and numbers
 const LOCALE = langue === 'fr' ? 'fr-CA' : 'en-CA';
@@ -83,47 +84,59 @@ export function MettreEnAvant({ soiree, ville }: { soiree: Soiree; ville: Ville 
   };
 
   return (
-    <section className="mav" aria-label={t.miseTitre}>
-      <h4>{t.miseTitre}</h4>
-      {devis === null ? (
-        <p className="mav-note">{t.chargement}</p>
-      ) : devis === 'echec' ? (
-        <p className="mav-note">{t.miseEchec}</p>
-      ) : !d ? (
-        <p className="mav-note">{t.miseTropTard}</p>
-      ) : etat === 'recue' ? (
-        <p className="mav-merci" role="status">
-          {t.miseRecue(courriel)}
-        </p>
-      ) : (
-        <>
-          <p className="mav-texte">{t.miseExplication(ville.name, jusqua)}</p>
-          <p className="mav-prix">{t.misePrix(prix, d.jours)}</p>
-          <form className="mav-form" onSubmit={(e) => void envoyer(e)}>
-            <label>
-              <span>{t.miseNom}</span>
-              <input type="text" required maxLength={120} autoComplete="organization" value={nom} onChange={(e) => setNom(e.target.value)} />
-            </label>
-            <label>
-              <span>{t.miseCourriel}</span>
-              <input type="email" required maxLength={200} autoComplete="email" value={courriel} onChange={(e) => setCourriel(e.target.value)} />
-            </label>
-            <label>
-              <span>{t.miseMessage}</span>
-              <textarea rows={2} maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} />
-            </label>
-            <button type="submit" className="mav-envoyer" disabled={etat === 'envoi' || etat === 'paiement'}>
-              {etat === 'envoi' ? t.miseEnvoi : etat === 'paiement' ? t.miseVersPaiement : devis.paiement ? t.misePayer(prix) : t.miseEnvoyer}
-            </button>
-            {etat === 'echec' && (
-              <p className="mav-note" role="alert">
-                {t.miseEchec}
-              </p>
-            )}
-            <p className="mav-conditions">{devis.paiement ? t.miseConditionsPaiement : t.miseConditionsDemande}</p>
-          </form>
-        </>
-      )}
+    <section className="fr-feuille fr-feuille-compacte mav" aria-label={t.miseTitre}>
+      <div className="fr-entete-compacte">
+        <h4 className="fr-titre">{t.miseTitre}</h4>
+      </div>
+      <div className="fr-corps">
+        {devis === null ? (
+          <p className="fr-note-sombre">{t.chargement}</p>
+        ) : devis === 'echec' ? (
+          <p className="fr-erreur">{t.miseEchec}</p>
+        ) : !d ? (
+          <p className="fr-note-sombre">{t.miseTropTard}</p>
+        ) : etat === 'recue' ? (
+          <p className="fr-merci-texte" role="status">
+            {t.miseRecue(courriel)}
+          </p>
+        ) : (
+          <>
+            <p className="fr-intro">{t.miseExplication(ville.name, jusqua)}</p>
+            <p className="fr-note-sombre">{t.misePrix(prix, d.jours)}</p>
+            <form className="fr-champs fr-champs-egaux" onSubmit={(e) => void envoyer(e)}>
+              <div className="fr-champ">
+                <label className="fr-label" htmlFor="mav-nom">
+                  {t.miseNom}
+                </label>
+                <input id="mav-nom" className="fr-entree" type="text" required maxLength={120} autoComplete="organization" value={nom} onChange={(e) => setNom(e.target.value)} />
+              </div>
+              <div className="fr-champ">
+                <label className="fr-label" htmlFor="mav-courriel">
+                  {t.miseCourriel}
+                </label>
+                <input id="mav-courriel" className="fr-entree" type="email" required maxLength={200} autoComplete="email" value={courriel} onChange={(e) => setCourriel(e.target.value)} />
+              </div>
+              <div className="fr-champ fr-plein">
+                <label className="fr-label" htmlFor="mav-message">
+                  {t.miseMessage}
+                </label>
+                <textarea id="mav-message" className="fr-entree" rows={2} maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} />
+              </div>
+              <div className="fr-actions">
+                <button type="submit" className="fr-soumettre" disabled={etat === 'envoi' || etat === 'paiement'}>
+                  {etat === 'envoi' ? t.miseEnvoi : etat === 'paiement' ? t.miseVersPaiement : devis.paiement ? t.misePayer(prix) : t.miseEnvoyer}
+                </button>
+                {etat === 'echec' && (
+                  <span className="fr-erreur" role="alert">
+                    {t.miseEchec}
+                  </span>
+                )}
+              </div>
+              <p className="fr-aide fr-plein">{devis.paiement ? t.miseConditionsPaiement : t.miseConditionsDemande}</p>
+            </form>
+          </>
+        )}
+      </div>
     </section>
   );
 }

@@ -77,14 +77,27 @@
   unicode-range: U+100-130, U+132-148, U+14A-151, U+154-15F, U+162-177, U+179-17E, U+18F, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+237, U+1E62-1E65, U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+20BA;
 }
 
-/* Titan One : les noms des sept familles, sur le ruban de Sonaa Studio. */
-/*ms comment : Loads the font Titan One from our own files */
+/* Fredoka (SemiBold 600, OFL) : la police des titres du site, choisie par
+   Mika le 1er janvier 2027 sur une planche de six (plus lisible que Titan One).
+   Declaree sur 100 900 pour eviter le faux gras navigateur et garder le meme
+   poids sur les titres declares a 400. */
+/*ms comment : Loads the font Fredoka (latin) from our own files */
 @font-face {
-  font-family: 'Titan One';
-  src: url('../../public/fonts/titan-one.woff2') format('woff2');
+  font-family: 'Fredoka';
+  src: url('../../public/fonts/fredoka-latin.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/*ms comment : Loads the Central European letters of Fredoka from our own files */
+@font-face {
+  font-family: 'Fredoka Ext';
+  src: url('../../public/fonts/fredoka-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* Fraunces italique : les petits textes des bandes de l'accueil. Mika, le
@@ -170,7 +183,7 @@
   /*ms comment : main font of the site */
   --police: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   /*ms comment : font of the titles */
-  --police-titre: 'Titan One', 'Caprasimo', 'Sonaa Titre Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
+  --police-titre: 'Fredoka', 'Fredoka Ext', 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   /*ms comment : font of numbers and codes */
   --police-mono: 'Google Sans', 'Google Sans Ext', system-ui, -apple-system, sans-serif;
   /*ms comment : letter spacing of numbers and codes */
@@ -1014,7 +1027,7 @@
 }
 
 /* LES NOMS DES SEPT FAMILLES DE SONAA STUDIO ET LES SEPT PORTES DE L'ACCUEIL :
-   Titan One (ADR-143, etendue a tout le site le 29 decembre 2026).
+   Fredoka (choisie le 1er janvier 2027, remplace Titan One).
    Clair sur les deux oranges, brun fonce ensuite. */
 :root[data-theme='retro'] :is(.stu-famille-nom, .ac-porte-nom) {
   /*ms comment : size of the logo name in the band */
