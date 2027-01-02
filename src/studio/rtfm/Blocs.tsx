@@ -342,6 +342,28 @@ function TousLesReglages({ bloc, reglages }: { readonly bloc: BlocDe<'reglages'>
   );
 }
 
+//ms comment : One thing to do: its steps and its sounds, with the real screen beside them
+function Comment({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'comment'> }) {
+  return (
+    <article className="rtfm-comment">
+      <div>
+        <h3>{bloc.titre}</h3>
+        {bloc.pas.length > 0 && (
+          <ol>
+            {bloc.pas.map(([quoi, comment]) => (
+              <li key={quoi}>
+                <strong>{quoi}</strong> {comment}
+              </li>
+            ))}
+          </ol>
+        )}
+        {bloc.sons.length > 0 && <Sons slug={slug} bloc={{ type: 'sons', titre: '', sons: bloc.sons }} />}
+      </div>
+      <img src={`${dossierDuGuide(slug)}images/${bloc.src}-${langue}.webp`} width={bloc.mesure[0]} height={bloc.mesure[1]} loading="lazy" alt={bloc.alt} />
+    </article>
+  );
+}
+
 //ms comment : Shows a block
 export function UnBloc({ slug, bloc, reglages, vers }: { readonly slug: string; readonly bloc: Bloc; readonly reglages: Reglages; readonly vers: VersChapitre }) {
   switch (bloc.type) {
@@ -377,6 +399,8 @@ export function UnBloc({ slug, bloc, reglages, vers }: { readonly slug: string; 
       );
     case 'astuce':
       return <p className="rtfm-astuce">{bloc.texte}</p>;
+    case 'comment':
+      return <Comment slug={slug} bloc={bloc} />;
     /* au pied de l'affiche : Face */
     case 'image':
     case 'film':

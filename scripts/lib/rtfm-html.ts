@@ -29,6 +29,8 @@ function blocEnHtml(b: Bloc, dossier: string, langue: 'fr' | 'en', reglages: Rea
       return paires(b.items);
     case 'astuce':
       return `<p>${h(b.texte)}</p>`;
+    case 'comment':
+      return `<h3>${h(b.titre)}</h3><img src="${dossier}images/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy"><ol>${b.pas.map(([a, c]) => `<li><strong>${h(a)}</strong> ${h(c)}</li>`).join('')}</ol>${paires(b.sons.map((s) => [s.nom, s.mot ?? '']))}`;
     case 'visite':
       return `<img src="${dossier}images/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy">${paires(b.zones.map((z) => [z.nom, z.texte]))}`;
     case 'tuto':

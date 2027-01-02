@@ -85,9 +85,17 @@
   margin: 0 0 1.4rem;
 }
 /*ms comment : Tandem and Limbo: their drawing or picture passes behind the words, which keep an edge */
-.rtfm-haut:is([data-plugin='tandem'], [data-plugin='limbo'], [data-plugin='touch']) :is(.aff-nom, .aff-slogan) {
+.rtfm-haut:is([data-plugin='tandem'], [data-plugin='limbo'], [data-plugin='touch'], [data-plugin='wave']) :is(.aff-nom, .aff-slogan) {
   /*ms comment : outline in the colour of the poster, painted under the letters */
   -webkit-text-stroke: 0.14em var(--fond);
+  paint-order: stroke fill;
+}
+/*ms comment : Wave: its curves pass right behind the sentence, which gets full ink and the same edge */
+.rtfm-haut[data-plugin='wave'] .aff-detail {
+  color: var(--encre);
+  font-weight: 500;
+  /*ms comment : outline in the colour of the poster, painted under the letters */
+  -webkit-text-stroke: 0.4em var(--fond);
   paint-order: stroke fill;
 }
 /*ms comment : Guide: the sound to try first */
@@ -1268,7 +1276,7 @@
 }
 
 /*ms comment : one tutorial: its steps, and its picture beside them on a wide screen */
-.rtfm-tuto {
+article.rtfm-tuto {
   display: grid;
   gap: 16px 40px;
   align-items: start;
@@ -1276,22 +1284,68 @@
   border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 }
 /*ms comment : name of a tutorial */
-.rtfm-tuto h4 {
+article.rtfm-tuto h4 {
   margin: 0 0 8px;
   font-size: 1.1rem;
 }
 /*ms comment : picture of the app for a tutorial, never larger than it is */
-.rtfm-tuto img {
+article.rtfm-tuto img {
   width: 100%;
   height: auto;
 }
 /*ms comment : without a picture the steps keep a readable line */
-.rtfm-tuto > div {
+article.rtfm-tuto > div {
   max-width: 72ch;
 }
 /*ms comment : steps and picture side by side */
 @media (min-width: 900px) {
-  .rtfm-tuto[data-image] {
+  article.rtfm-tuto[data-image] {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
+}
+
+/*ms comment : guide: one thing to do, its words then the real screen under them */
+.rtfm-dedans > .rtfm-comment {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 1.2rem 3rem;
+  align-items: center;
+  width: 100%;
+  padding-right: var(--marge, 0);
+}
+/*ms comment : its title, like the ones above a row of sounds */
+.rtfm-comment h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--police-affiche);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+/*ms comment : its steps, numbered */
+.rtfm-comment ol {
+  margin: 0 0 1rem;
+  padding-left: 1.3em;
+  line-height: 1.5;
+}
+/*ms comment : no empty title over its sounds */
+.rtfm-comment .rtfm-sons h3:empty {
+  display: none;
+}
+/*ms comment : its picture, never cut */
+.rtfm-comment img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 1000px) {
+  /*ms comment : words on the left, screen on the right */
+  .rtfm-dedans > .rtfm-comment {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+/*ms comment : a guide with many chapters keeps them on one line */
+.rtfm-sommaire:has(li:nth-child(18)) a {
+  font-size: clamp(0.72rem, 0.95vw, 0.9rem);
+}
+.rtfm-sommaire:has(li:nth-child(18)) ol {
+  gap: clamp(0.35rem, 2vw - 21px, 1.5rem);
 }

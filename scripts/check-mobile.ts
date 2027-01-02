@@ -85,6 +85,7 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'rtfm-tandem', chemin: '/studio/rtfm/tandem/', attend: '.rtfm-dedans' },
   { nom: 'rtfm-limbo', chemin: '/studio/rtfm/limbo/', attend: '.rtfm-dedans' },
   { nom: 'rtfm-touch', chemin: '/studio/rtfm/touch/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-wave', chemin: '/studio/rtfm/wave/', attend: '.rtfm-dedans' },
   { nom: 'rtfm-espace', chemin: '/studio/rtfm/espace/', attend: '.rtfm-reperes' },
   { nom: 'rtfm-couleur', chemin: '/studio/rtfm/couleur/', attend: '.rtfm-reperes' },
   { nom: 'rtfm-dynamique', chemin: '/studio/rtfm/dynamique/', attend: '.rtfm-reperes' },

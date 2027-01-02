@@ -17,7 +17,7 @@ import { PLUGINS_RTFM } from './registre.ts';
 const dossier = (slug: string): string => `public/studio/rtfm/${slug}`;
 //ms comment : Sounds asked by a block
 const sonsDe = (b: Bloc): string[] => {
-  if (b.type === 'sons') return b.sons.map((s) => s.id);
+  if (b.type === 'sons' || b.type === 'comment') return b.sons.map((s) => s.id);
   if (b.type === 'tuto') return b.pas.map((p) => p.son);
   if (b.type === 'presets') return b.familles.flatMap((f) => f.sons.map(cleDuPreset));
   if (b.type === 'faces') return b.items.map((f) => f.son);
@@ -28,7 +28,7 @@ const sons = (g: Guide): string[] => [g.vedette.id, ...g.chapitres.flatMap((c) =
 //ms comment : Pictures and films of a guide, without the language
 const vues = (g: Guide): string[] =>
   g.chapitres.flatMap((c) =>
-    c.blocs.flatMap((b) => (b.type === 'image' || b.type === 'visite' ? [`images/${b.src}`] : b.type === 'film' ? [`films/${b.src}`] : b.type === 'faces' ? b.items.map((f) => `images/${f.src}`) : []))
+    c.blocs.flatMap((b) => (b.type === 'image' || b.type === 'visite' || b.type === 'comment' ? [`images/${b.src}`] : b.type === 'film' ? [`films/${b.src}`] : b.type === 'faces' ? b.items.map((f) => `images/${f.src}`) : []))
   );
 
 it('montre la face de chaque plugin qui attend son guide, dans les deux langues, et aucune de trop', () => {
@@ -110,7 +110,7 @@ describe('l’accueil du RTFM', () => {
 
   it('accueille le lien d’un plugin sans guide', () => {
     expect(hashDuChemin('/studio/rtfm/')).toBe('#/studio/rtfm');
-    expect(cheminDuHash('#/studio/rtfm/wave')).toBe('/studio/rtfm/');
+    expect(cheminDuHash('#/studio/rtfm/vintage')).toBe('/studio/rtfm/');
     expect(hashDuChemin('/studio/rtfm/inexistant/')).toBeNull();
   });
 });

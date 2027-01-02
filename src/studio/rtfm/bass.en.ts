@@ -148,7 +148,10 @@ export const BASS_EN: Guide = {
         { type: 'film', src: 'acid', alt: 'The 303BT face: the sixteen steps light up one after another', mesure: [1600, 864] },
         {
           type: 'texte',
-          p: ['Roll replays the held note over 16 or 32 steps, on the Session clock. Duck dips under every kick.'],
+          p: [
+            'This film shows the 303BT style: only it has this keyboard and these sixteen keys. Pick it in the first menu of the bar; every other style has its own face.',
+            'Roll replays the held note over 16 or 32 steps, on the Session clock. Duck dips under every kick.',
+          ],
         },
         {
           type: 'sons',

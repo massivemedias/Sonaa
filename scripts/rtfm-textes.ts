@@ -30,6 +30,11 @@ for (const [fr, en] of [
   ['Le volume de A avant les filtres.', 'The level of A before the filters.'],
   ['Le volume de B avant les filtres. Tout en bas, il se tait.', 'The level of B before the filters. All the way down, it is silent.'],
   ['Combien de notes à la fois.', 'How many notes at once.'],
+  ["Combien de notes, combien de copies, et comment on glisse de l'une à l'autre.", 'How many notes, how many copies, and how you slide from one to the next.'],
+  ['des matières qui bougent toutes seules.', 'materials that move on their own.'],
+  ['pianos électriques, orgues, cloches.', 'electric pianos, organs, bells.'],
+  ['des cordes, des cuivres, des voix.', 'strings, brass, voices.'],
+  ['des coups secs, du bois et du métal.', 'dry hits, wood and metal.'],
   ["Combien de copies de chaque oscillateur. Plus il y en a, plus c'est épais.", 'How many copies of each oscillator. The more there are, the thicker it gets.'],
 ] as const) if (!anglais.has(fr)) anglais.set(fr, en);
 //ms comment : Texts without an English version, told at the end

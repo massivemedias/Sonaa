@@ -148,7 +148,10 @@ export const BASS_FR: Guide = {
         { type: 'film', src: 'acid', alt: 'La face 303BT : les seize pas s’allument l’un après l’autre', mesure: [1600, 864] },
         {
           type: 'texte',
-          p: ['Roll rejoue la note tenue en 16 ou 32 pas, à l’heure de la Session. Duck creuse sous chaque kick.'],
+          p: [
+            'Ce film montre le style 303BT : lui seul a ce clavier et ces seize touches. Choisis-le dans le premier menu de la barre ; chaque autre style a sa propre face.',
+            'Roll rejoue la note tenue en 16 ou 32 pas, à l’heure de la Session. Duck creuse sous chaque kick.',
+          ],
         },
         {
           type: 'sons',

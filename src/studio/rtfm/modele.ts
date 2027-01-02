@@ -54,6 +54,7 @@ export type Bloc =
   | { readonly type: 'sons'; readonly titre: string; readonly sons: readonly SonDuGuide[] }
   | { readonly type: 'gestes'; readonly items: readonly (readonly [string, string])[] }
   | { readonly type: 'astuce'; readonly texte: string }
+  | { readonly type: 'comment'; readonly titre: string; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number]; readonly pas: readonly (readonly [string, string])[]; readonly sons: readonly SonDuGuide[] }
   | { readonly type: 'visite'; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number]; readonly zones: readonly Zone[] }
   | { readonly type: 'tuto'; readonly pas: readonly { readonly son: string; readonly titre: string; readonly texte: string; readonly regle: string }[] }
   | { readonly type: 'presets'; readonly familles: readonly { readonly nom: string; readonly mot: string; readonly sons: readonly string[] }[] }

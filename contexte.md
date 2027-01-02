@@ -92,7 +92,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika).
   Celui de Backline aussi (206 sons, dont les 77 presets, 5 images, 3 films), le 31 déc 2026. Celui de Bass est en ligne (343 sons, les 21 faces en images,
   3 films). Celui de Tandem est en ligne. Ceux de Limbo (212 sons) et de Touch
-  (170 sons) sont écrits sur la branche, avis de Mika attendu avant de publier. Un guide est fait des mêmes
+  (170 sons) sont en ligne. Celui de Wave (2 janv 2027, 327 sons, 4 films, cinq « Comment faire » en images) est sur la
+  branche, avis de Mika attendu avant de publier ; restent Vintage et Patch. Un guide est fait des mêmes
   affiches que `/studio/`, une par chapitre (Mika, le même jour : « fais quelque chose comme la page d'accueil de
   studio ») : un grand nom, un ruban dessiné, le vrai écran, sans jouet, avec le vrai logo du plugin (`logo.svg`, copié
   de l'app). Les colonnes de texte serrées et les lettres cursives sont refusées. Les
@@ -745,6 +746,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 2 janv 2027, Claude Code : le guide de Wave dans le RTFM, en français et en anglais, avec des « Comment faire » en images (bloc `comment`) ; celui de Bass dit que son film montre le style 303BT ; pas encore publié.
 - 30 déc 2026, Claude Code : images de l'infolettre « Quoi de neuf » mises en ligne (`public/infolettre/nouveautes/`), courriel préparé dans Resend.
 - 29 déc 2026, Claude Code : petits textes des bandes de l'accueil en Fraunces italique (choix de Mika devant cinq
   polices en images). Publié.
