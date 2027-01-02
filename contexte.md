@@ -93,8 +93,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   Celui de Backline aussi (206 sons, dont les 77 presets, 5 images, 3 films), le 31 déc 2026. Celui de Bass est en ligne (343 sons, les 21 faces en images,
   3 films). Celui de Tandem est en ligne. Ceux de Limbo (212 sons) et de Touch
   (170 sons) sont en ligne. Celui de Wave (2 janv 2027, 327 sons, 4 films, cinq « Comment faire » en images) est en ligne.
-  Celui de Vintage (2 janv 2027, 574 sons, une affiche par machine, 458 presets, cinq « Comment faire ») est sur la
-  branche, avis de Mika attendu avant de publier. Celui de Patch aussi (2 janv 2027, 158 sons, 3 films, les 81 modules, 53 presets,
+  Celui de Vintage (2 janv 2027, 574 sons, une affiche par machine, 458 presets, cinq « Comment faire ») est en
+  ligne. Celui de Patch aussi (2 janv 2027, 158 sons, 3 films, les 81 modules, 53 presets,
   cinq « Comment faire ») : chaque synthé a maintenant son guide. Un guide est fait des mêmes
   affiches que `/studio/`, une par chapitre (Mika, le même jour : « fais quelque chose comme la page d'accueil de
   studio ») : un grand nom, un ruban dessiné, le vrai écran, sans jouet, avec le vrai logo du plugin (`logo.svg`, copié
@@ -750,8 +750,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 2 janv 2027, Claude Code : le guide de Patch dans le RTFM, en français et en anglais ; les réglages y portent le nom de leur module (`scripts/rtfm-textes.ts`) ; pas encore publié.
-- 2 janv 2027, Claude Code : le guide de Vintage dans le RTFM, en français et en anglais ; les noms des réglages que l'aide de l'app laisse à la façade sont dans `scripts/rtfm-textes.ts` ; pas encore publié.
+- 2 janv 2027, Claude Code : le guide de Patch dans le RTFM, en français et en anglais ; les réglages y portent le nom de leur module (`scripts/rtfm-textes.ts`) ; en ligne (7fd714ee).
+- 2 janv 2027, Claude Code : le guide de Vintage dans le RTFM, en français et en anglais ; les noms des réglages que l'aide de l'app laisse à la façade sont dans `scripts/rtfm-textes.ts` ; en ligne (7fd714ee).
 - 2 janv 2027, Claude Code : le guide de Wave dans le RTFM, en français et en anglais, avec des « Comment faire » en images (bloc `comment`) ; celui de Bass dit que son film montre le style 303BT ; en ligne.
 - 30 déc 2026, Claude Code : images de l'infolettre « Quoi de neuf » mises en ligne (`public/infolettre/nouveautes/`), courriel préparé dans Resend.
 - 29 déc 2026, Claude Code : petits textes des bandes de l'accueil en Fraunces italique (choix de Mika devant cinq
