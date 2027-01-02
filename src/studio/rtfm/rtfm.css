@@ -1374,3 +1374,42 @@ article.rtfm-tuto > div {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
+
+/*ms comment : The PDF manual, at the top of the home: its name, three languages, its weight */
+.rtfm-livres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-12) var(--espace-16);
+  margin-top: var(--espace-16);
+  color: var(--encre-affiche);
+}
+/*ms comment : The three languages side by side */
+.rtfm-livres ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/*ms comment : One language, a flat amber block with dark words */
+:root .rtfm-livres a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  background: var(--ruban-3, #ffc658);
+  color: #211710;
+  font-weight: 700;
+  text-decoration: none;
+}
+/*ms comment : The same under the mouse or the keyboard */
+:root .rtfm-livres a:is(:hover, :focus-visible) {
+  background: #f1faee;
+}
+/*ms comment : The weight, quieter */
+.rtfm-livres span {
+  color: var(--douce-affiche);
+  font-size: 0.9rem;
+}

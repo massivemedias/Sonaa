@@ -35,6 +35,13 @@ const ACCUEIL = '#/studio/rtfm';
 //ms comment : Address of a guide
 const adresse = (slug: string): string => `${ACCUEIL}/${slug}`;
 
+//ms comment : The printed manual: language code, its name in its own language, its file
+const LIVRES = [
+  ['fr', 'Français', 'sonaa-studio-manuel-fr.pdf'],
+  ['en', 'English', 'sonaa-studio-manual-en.pdf'],
+  ['es', 'Español', 'sonaa-studio-manual-es.pdf'],
+] as const;
+
 //ms comment : Goes to a place of the page, gently
 const descendre = (id: string, doux: boolean): void => {
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -146,6 +153,19 @@ function Accueil({ demande }: { readonly demande?: PluginDuRtfm | undefined }) {
             <Fil />
             <h1 lang="en">{t.rtfm.nom}</h1>
             <p>{t.rtfm.phrase}</p>
+            <div className="rtfm-livres">
+              <strong id="rtfm-livres">{t.rtfm.livre}</strong>
+              <ul aria-labelledby="rtfm-livres">
+                {LIVRES.map(([code, nom, fichier]) => (
+                  <li key={code}>
+                    <a href={`${import.meta.env.BASE_URL}studio/rtfm/${fichier}`} download={fichier} lang={code} hrefLang={code}>
+                      {nom}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <span>{t.rtfm.livrePoids}</span>
+            </div>
           </header>
         </div>
         <div className="stu-large rtfm-accueil">

@@ -11,6 +11,10 @@ export interface TexteRtfm {
   readonly description: string;
   //ms comment : Sentence under the big title
   readonly phrase: string;
+  //ms comment : Text: "The whole manual in one PDF", before its three languages
+  readonly livre: string;
+  //ms comment : Text: "250 pages, 19 MB", after the languages
+  readonly livrePoids: string;
   //ms comment : Text: "Open the Arp guide"
   readonly ouvrir: (nom: string) => string;
   //ms comment : Text: "Coming next"
@@ -48,6 +52,8 @@ export const RTFM_FR: TexteRtfm = {
   titreSeo: 'RTFM, le mode d’emploi de Sonaa Studio, plugin par plugin · SONAA',
   description: 'Les guides des plugins de Sonaa Studio : on écoute, on essaie, on comprend. Sons, images, tutoriels et réglages expliqués.',
   phrase: 'Le mode d’emploi de Sonaa Studio. On écoute, on essaie, on comprend.',
+  livre: 'Tout le manuel en PDF',
+  livrePoids: '250 pages, 19 Mo',
   ouvrir: (nom) => `Ouvrir le guide ${de(nom)}`,
   tous: 'Les prochains',
   tousTexte: 'Un guide à la fois. En attendant, touche un plugin pour voir ce qu’il fait.',
@@ -69,6 +75,8 @@ export const RTFM_EN: TexteRtfm = {
   titreSeo: 'RTFM, the Sonaa Studio manual, plugin by plugin · SONAA',
   description: 'The guides to the Sonaa Studio plugins: listen, try, get it. Sounds, pictures, tutorials and every setting explained.',
   phrase: 'The Sonaa Studio manual. Listen, try, get it.',
+  livre: 'The whole manual as a PDF',
+  livrePoids: '250 pages, 19 MB',
   ouvrir: (nom) => `Open the ${nom} guide`,
   tous: 'Coming next',
   tousTexte: 'One guide at a time. Until then, tap a plugin to see what it does.',

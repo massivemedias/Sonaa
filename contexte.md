@@ -105,6 +105,8 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   de l'app). Les colonnes de texte serrées et les lettres cursives sont refusées. Les
   autres plugins y ont leur place, leurs guides restent à écrire. La note personnelle est un brouillon, avis de Mika
   attendu. Code : `src/studio/rtfm/`, médias : `public/studio/rtfm/`.
+  Le même contenu en livre : trois PDF dans `public/studio/rtfm/`, liés en haut de l'accueil (`LIVRES`, RtfmPage.tsx). Un
+  guide qui change demande de les refaire (script hors dépôt, `studio/rtfm/livre/` des fichiers du projet).
 - **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
   l'admin. Un clic ouvre les téléchargements sur le site et envoie le courriel de sortie aux membres et à la liste
   d'attente. En ligne, fermé. Il attend deux choses : un paquet 1.2.1372 ou plus récent (« publie » de Mika) et la clé
@@ -754,6 +756,7 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 2 janv 2027, Claude Code : le manuel entier en PDF (français, anglais, espagnol, 250 pages, 19 Mo chacun), à télécharger en haut du RTFM ; fait des guides et de l'aide de l'app par un script hors dépôt ; sur la branche, attend le oui de Mika.
 - 2 janv 2027, Claude Code : le guide de Patch dans le RTFM, en français et en anglais ; les réglages y portent le nom de leur module (`scripts/rtfm-textes.ts`) ; en ligne (7fd714ee).
 - 2 janv 2027, Claude Code : le guide de Vintage dans le RTFM, en français et en anglais ; les noms des réglages que l'aide de l'app laisse à la façade sont dans `scripts/rtfm-textes.ts` ; en ligne (7fd714ee).
 - 2 janv 2027, Claude Code : le guide de Wave dans le RTFM, en français et en anglais, avec des « Comment faire » en images (bloc `comment`) ; celui de Bass dit que son film montre le style 303BT ; en ligne.
