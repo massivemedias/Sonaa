@@ -326,7 +326,7 @@ function TousLesReglages({ bloc, reglages }: { readonly bloc: BlocDe<'reglages'>
                       <ul>
                         {x.choix.map((c) => (
                           <li key={c.nom}>
-                            <strong>{c.nom}</strong> {c[langue]}
+                            <strong>{langue === 'en' ? (c.nomEn ?? c.nom) : c.nom}</strong> {c[langue]}
                           </li>
                         ))}
                       </ul>

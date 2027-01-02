@@ -54,7 +54,7 @@ function UnGroupe({
                 <ul>
                   {r.choix.map((c) => (
                     <li key={c.nom}>
-                      <b>{c.nom}</b> {c.quoi[L]}
+                      <b>{L === 1 ? (c.nomEn ?? c.nom) : c.nom}</b> {c.quoi[L]}
                     </li>
                   ))}
                 </ul>

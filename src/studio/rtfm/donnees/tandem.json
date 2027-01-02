@@ -828,21 +828,25 @@
    },
    {
     "nom": "Nappes",
+    "nomEn": "Pads",
     "fr": "de longs accords qui respirent.",
     "en": "long chords that breathe."
    },
    {
     "nom": "Cordes",
+    "nomEn": "Strings",
     "fr": "des archets, des ensembles, un pizzicato.",
     "en": "bows, ensembles, a pizzicato."
    },
    {
     "nom": "Cuivres",
+    "nomEn": "Brass",
     "fr": "ils gonflent, puis ils claquent.",
     "en": "they swell, then they snap."
    },
    {
     "nom": "Claviers",
+    "nomEn": "Keys",
     "fr": "pianos électriques, orgues, clavinets.",
     "en": "electric pianos, organs, clavinets."
    },
@@ -858,21 +862,25 @@
    },
    {
     "nom": "Percussions",
+    "nomEn": "Percussion",
     "fr": "kicks, caisses, claps, métal : tout se retaille dans Frappe.",
     "en": "kicks, snares, claps, metal: reshape them all in Hit."
    },
    {
     "nom": "Cloches",
+    "nomEn": "Bells",
     "fr": "du verre, du bronze, une boîte à musique.",
     "en": "glass, bronze, a music box."
    },
    {
     "nom": "Séquences",
+    "nomEn": "Sequences",
     "fr": "des sons courts, faits pour une suite de notes.",
     "en": "short sounds, made for a string of notes."
    },
    {
     "nom": "Effets",
+    "nomEn": "Effects",
     "fr": "montées, chutes, machines, fantômes.",
     "en": "risers, falls, machines, ghosts."
    }

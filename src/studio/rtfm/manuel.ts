@@ -14,7 +14,7 @@ export interface Reglage {
   //ms comment : When to use it
   readonly usage?: Deux;
   //ms comment : What each of its choices changes
-  readonly choix?: readonly { readonly nom: string; readonly quoi: Deux }[];
+  readonly choix?: readonly { readonly nom: string; readonly nomEn?: string; readonly quoi: Deux }[];
 }
 
 //ms comment : The manual of one effect
@@ -3703,6 +3703,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Série",
+                nomEn: "Serial",
                 quoi: [
                   "l'un après l'autre, comme un égaliseur.",
                   "one after the other, like an EQ.",
@@ -3710,6 +3711,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Parallèle",
+                nomEn: "Parallel",
                 quoi: [
                   "chacun part du son d'origine, puis on additionne.",
                   "each starts from the original sound, then they add up.",
@@ -3717,6 +3719,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Paires",
+                nomEn: "Pairs",
                 quoi: [
                   "deux par deux, puis additionnées.",
                   "two by two, then added.",
@@ -3777,6 +3780,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Bande",
+                nomEn: "Band",
                 quoi: [
                   "seulement le son autour de ce filtre.",
                   "only the sound around this filter.",
@@ -3899,6 +3903,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Niveau",
+                nomEn: "Level",
                 quoi: [
                   "il suit le volume, en continu.",
                   "it follows the volume, continuously.",
@@ -3906,6 +3911,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Attaques",
+                nomEn: "Transients",
                 quoi: [
                   "il ne bouge que sur les coups.",
                   "it only moves on the hits.",
@@ -4504,6 +4510,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Série",
+                nomEn: "Serial",
                 quoi: [
                   "un étage après l'autre, de plus en plus sale.",
                   "one stage after another, dirtier and dirtier.",
@@ -4511,6 +4518,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Parallèle",
+                nomEn: "Parallel",
                 quoi: [
                   "trois saturations côte à côte, puis mélangées.",
                   "three saturations side by side, then mixed.",
@@ -4518,6 +4526,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Bandes",
+                nomEn: "Bands",
                 quoi: [
                   "grave, médium, aigu : chacun sa saturation.",
                   "low, mid, high: each its own saturation.",
@@ -4532,6 +4541,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Boucle",
+                nomEn: "Loop",
                 quoi: [
                   "le troisième étage tourne dans le retour.",
                   "the third stage turns inside the feedback.",
@@ -4748,6 +4758,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Temps",
+                nomEn: "Time",
                 quoi: ["en millisecondes, libre.", "in milliseconds, free."],
               },
               {
@@ -7819,6 +7830,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Stéréo",
+                nomEn: "Stereo",
                 quoi: ["tout le son.", "the whole sound."],
               },
               {
@@ -10557,6 +10569,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Libre",
+                nomEn: "Free",
                 quoi: [
                   "l'image défile, rien ne la tient.",
                   "the picture runs, nothing holds it.",
@@ -10578,6 +10591,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Seuil",
+                nomEn: "Threshold",
                 quoi: [
                   "chaque coup lance une nouvelle image.",
                   "each hit starts a new picture.",
@@ -10666,6 +10680,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Bandes",
+                nomEn: "Bands",
                 quoi: [
                   "graves, médiums, aigus, une couleur chacun.",
                   "lows, mids, highs, one colour each.",
@@ -10729,10 +10744,12 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Stéréo",
+                nomEn: "Stereo",
                 quoi: ["la largeur et la phase.", "width and phase."],
               },
               {
                 nom: "Anneau",
+                nomEn: "Ring",
                 quoi: [
                   "l'onde enroulée sur elle-même.",
                   "the wave rolled up on itself.",
@@ -10754,10 +10771,12 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Courbe",
+                nomEn: "Curve",
                 quoi: ["le spectre du moment.", "the spectrum right now."],
               },
               {
                 nom: "Sonogramme",
+                nomEn: "Sonogram",
                 quoi: [
                   "le spectre qui défile dans le temps.",
                   "the spectrum scrolling through time.",
@@ -10765,6 +10784,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Les deux",
+                nomEn: "Both",
                 quoi: [
                   "la courbe, et son passé dessous.",
                   "the curve, with its past below.",
@@ -10802,10 +10822,12 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Onde",
+                nomEn: "Wave",
                 quoi: ["des vagues qui s'éloignent.", "waves moving away."],
               },
               {
                 nom: "Spectre",
+                nomEn: "Spectrum",
                 quoi: [
                   "des montagnes : les graves à gauche.",
                   "mountains: lows on the left.",
@@ -12656,14 +12678,17 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Cible",
+                nomEn: "Target",
                 quoi: ["", ""],
               },
               {
                 nom: "Réf",
+                nomEn: "Ref",
                 quoi: ["", ""],
               },
               {
                 nom: "Égal",
+                nomEn: "Even",
                 quoi: ["", ""],
               },
             ],
@@ -12757,18 +12782,22 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Libre",
+                nomEn: "Free",
                 quoi: ["", ""],
               },
               {
                 nom: "Synchro",
+                nomEn: "Sync",
                 quoi: ["", ""],
               },
               {
                 nom: "Repère",
+                nomEn: "Marker",
                 quoi: ["", ""],
               },
               {
                 nom: "Manuel",
+                nomEn: "Manual",
                 quoi: ["", ""],
               },
             ],
@@ -12820,6 +12849,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Libre",
+                nomEn: "Free",
                 quoi: ["", ""],
               },
             ],
@@ -12854,6 +12884,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Stéréo",
+                nomEn: "Stereo",
                 quoi: ["", ""],
               },
               {
@@ -12862,22 +12893,27 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
               },
               {
                 nom: "Gauche",
+                nomEn: "Left",
                 quoi: ["", ""],
               },
               {
                 nom: "Droite",
+                nomEn: "Right",
                 quoi: ["", ""],
               },
               {
                 nom: "Côtés",
+                nomEn: "Sides",
                 quoi: ["", ""],
               },
               {
                 nom: "Inversé",
+                nomEn: "Swapped",
                 quoi: ["", ""],
               },
               {
                 nom: "Différence",
+                nomEn: "Difference",
                 quoi: ["", ""],
               },
             ],
@@ -13081,10 +13117,12 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Bruit rose",
+                nomEn: "Pink noise",
                 quoi: ["", ""],
               },
               {
                 nom: "Balayage",
+                nomEn: "Sweep",
                 quoi: ["", ""],
               },
             ],
@@ -13179,10 +13217,12 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Plat",
+                nomEn: "Flat",
                 quoi: ["", ""],
               },
               {
                 nom: "Doux",
+                nomEn: "Soft",
                 quoi: ["", ""],
               },
               {
@@ -13872,7 +13912,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             ],
           },
           {
-            nom: ["Courbe", "Courbe"],
+            nom: ["Courbe", "Curve"],
             quoi: [
               "Tire le point : de côté pour la fréquence, en hauteur pour la résonance.",
               "Drag the point: sideways for the frequency, up for the resonance.",
@@ -15252,6 +15292,7 @@ export const MANUELS: Readonly<Record<string, Manuel>> = {
             choix: [
               {
                 nom: "Aucun",
+                nomEn: "None",
                 quoi: ["rien ne coupe ce pad.", "nothing cuts this pad."],
               },
               {

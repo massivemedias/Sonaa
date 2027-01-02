@@ -108,8 +108,8 @@ export interface Reglage {
   readonly fr: readonly string[];
   //ms comment : English title, text and use
   readonly en: readonly string[];
-  //ms comment : What each choice does
-  readonly choix?: readonly { readonly nom: string; readonly fr: string; readonly en: string }[];
+  //ms comment : What each choice does; nomEn is its English name when the app translates it
+  readonly choix?: readonly { readonly nom: string; readonly nomEn?: string; readonly fr: string; readonly en: string }[];
 }
 
 //ms comment : A whole guide

@@ -766,7 +766,8 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
-- 2 janv 2027, Claude Code : le manuel entier en PDF (français, anglais, espagnol, 250 pages, 19 Mo chacun), à télécharger en haut du RTFM ; fait des guides et de l'aide de l'app par un script hors dépôt ; sur la branche, attend le oui de Mika.
+- 2 janv 2027, Claude Code : le manuel entier en PDF (français, anglais, espagnol, 250 pages, 19 Mo chacun), à télécharger en haut du RTFM ; fait des guides et de l'aide de l'app par un script hors dépôt ; en ligne.
+- 2 janv 2027, Claude Code : les noms de familles et de choix restés en français dans les PDF anglais et espagnol, et dans les guides web anglais (`nomEn`), prennent la traduction de l'app ; PDF refaits ; sur la branche, attend le oui de Mika.
 - 2 janv 2027, Claude Code : le guide de Patch dans le RTFM, en français et en anglais ; les réglages y portent le nom de leur module (`scripts/rtfm-textes.ts`) ; en ligne (7fd714ee).
 - 2 janv 2027, Claude Code : le guide de Vintage dans le RTFM, en français et en anglais ; les noms des réglages que l'aide de l'app laisse à la façade sont dans `scripts/rtfm-textes.ts` ; en ligne (7fd714ee).
 - 2 janv 2027, Claude Code : le guide de Wave dans le RTFM, en français et en anglais, avec des « Comment faire » en images (bloc `comment`) ; celui de Bass dit que son film montre le style 303BT ; en ligne.

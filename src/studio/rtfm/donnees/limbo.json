@@ -466,31 +466,37 @@
   "choix": [
    {
     "nom": "Libre",
+    "nomEn": "Free",
     "fr": "va d'un trait jusqu'au bout, même si tu lâches.",
     "en": "goes straight to the end, even if you let go."
    },
    {
     "nom": "Tenue",
+    "nomEn": "Held",
     "fr": "attend au repère, finit quand tu lâches.",
     "en": "waits at the marker, finishes when you let go."
    },
    {
     "nom": "Boucle",
+    "nomEn": "Loop",
     "fr": "tourne entre les deux crochets.",
     "en": "goes round between the two brackets."
    },
    {
     "nom": "Relance",
+    "nomEn": "Repeat",
     "fr": "repart du début tous les tant de temps.",
     "en": "starts over every so many beats."
    },
    {
     "nom": "Contrôle",
+    "nomEn": "Control",
     "fr": "c'est ta main qui la parcourt : une molette, une macro.",
     "en": "your hand moves through it: a wheel, a macro."
    },
    {
     "nom": "Lien",
+    "nomEn": "Linked",
     "fr": "copie une autre enveloppe, plus vite ou plus fort.",
     "en": "copies another envelope, faster or stronger."
    }
@@ -762,11 +768,13 @@
   "choix": [
    {
     "nom": "Début",
+    "nomEn": "Start",
     "fr": "l'onde quand Position est à zéro.",
     "en": "the wave when Position is at zero."
    },
    {
     "nom": "Fin",
+    "nomEn": "End",
     "fr": "l'onde quand Position est au bout.",
     "en": "the wave when Position is at the end."
    }

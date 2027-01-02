@@ -470,16 +470,19 @@
   "choix": [
    {
     "nom": "Hypnotique",
+    "nomEn": "Hypnotic",
     "fr": "notes longues et liées, un petit motif qui tourne sans fin.",
     "en": "long, tied notes, a small pattern that turns forever."
    },
    {
     "nom": "Pulsé",
+    "nomEn": "Pulsed",
     "fr": "notes courtes et des silences, ça rebondit entre les kicks.",
     "en": "short notes and gaps, it bounces between the kicks."
    },
    {
     "nom": "Roulant",
+    "nomEn": "Rolling",
     "fr": "presque pas de silence, ça roule sur seize pas.",
     "en": "almost no gaps, it rolls over sixteen steps."
    }

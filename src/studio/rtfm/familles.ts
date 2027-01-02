@@ -182,7 +182,7 @@ export const FAMILLES: readonly Famille[] = [
         boucle: ["Une boucle de batterie", "A drum loop"],
         astuce: [
           "Pars d’un preset, puis touche Hasard sur une seule place à la fois.",
-          "Start from a preset, then press Hasard on one slot at a time.",
+          "Start from a preset, then press Random on one slot at a time.",
         ],
       },
     ],

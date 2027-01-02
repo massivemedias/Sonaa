@@ -253,7 +253,7 @@ const titreDe = (plugin: string, id: string, titre: string): string => titre || 
 
 for (const plugin of plugins) {
   //ms comment : Settings of this plugin, by their first name in the app
-  const reglages: Record<string, { fr: string[]; en: string[]; choix?: { nom: string; fr: string; en: string }[] }> = {};
+  const reglages: Record<string, { fr: string[]; en: string[]; choix?: { nom: string; nomEn?: string | undefined; fr: string; en: string }[] }> = {};
   //ms comment : Lines of the help, the settings before their choices: a choice can be written first
   const toutes = readFileSync(join(depot, 'src/ui/HelpText.inc'), 'utf8').split('\n');
   //ms comment : True when a line tells a choice and not a setting
@@ -269,7 +269,7 @@ for (const plugin of plugins) {
     else {
       const cle = reglages[id] ? id : reglages[id.replace(/\d$/, '?')] ? id.replace(/\d$/, '?') : id;
       const r = reglages[cle];
-      if (r && !r.choix?.some((c) => c.nom === choix)) (r.choix ??= []).push({ nom: choix, fr: titre, en: enAnglais(titre) });
+      if (r && !r.choix?.some((c) => c.nom === choix)) (r.choix ??= []).push({ nom: choix, ...((anglais.get(choix) ?? choix) === choix ? {} : { nomEn: anglais.get(choix) }), fr: titre, en: enAnglais(titre) });
     }
   }
   if (plugin === 'Patch') parModule(reglages);

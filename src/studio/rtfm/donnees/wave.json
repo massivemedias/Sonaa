@@ -1020,6 +1020,7 @@
    },
    {
     "nom": "Nappes",
+    "nomEn": "Pads",
     "fr": "de longs accords qui respirent.",
     "en": "long chords that breathe."
    },
@@ -1030,6 +1031,7 @@
    },
    {
     "nom": "Séquences",
+    "nomEn": "Sequences",
     "fr": "des sons courts, faits pour une suite de notes.",
     "en": "short sounds, made for a string of notes."
    },
@@ -1040,21 +1042,25 @@
    },
    {
     "nom": "Claviers",
+    "nomEn": "Keys",
     "fr": "pianos électriques, orgues, cloches.",
     "en": "electric pianos, organs, bells."
    },
    {
     "nom": "Orchestre",
+    "nomEn": "Orchestra",
     "fr": "des cordes, des cuivres, des voix.",
     "en": "strings, brass, voices."
    },
    {
     "nom": "Percussions",
+    "nomEn": "Percussion",
     "fr": "des coups secs, du bois et du métal.",
     "en": "dry hits, wood and metal."
    },
    {
     "nom": "Effets",
+    "nomEn": "Effects",
     "fr": "montées, chutes, machines, fantômes.",
     "en": "risers, falls, machines, ghosts."
    }

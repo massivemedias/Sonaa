@@ -28,16 +28,19 @@
    },
    {
     "nom": "En ordre",
+    "nomEn": "In order",
     "fr": "les sons de la suite, l'un après l'autre.",
     "en": "the sounds of the sequence, one after the other."
    },
    {
     "nom": "Au hasard",
+    "nomEn": "Random",
     "fr": "chaque son une fois avant de revenir, dans le même ordre à chaque écoute.",
     "en": "each sound once before it comes back, in the same order at every playback."
    },
    {
     "nom": "Choisi",
+    "nomEn": "Picked",
     "fr": "le son que tu cliques. Avec Record, ou une courbe Son dans le clip, tu écris où il change.",
     "en": "the sound you click. With Record, or a Sound curve in the clip, you write where it changes."
    }
