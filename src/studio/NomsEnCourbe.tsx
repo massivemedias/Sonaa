@@ -55,7 +55,7 @@ function relever(liste: HTMLUListElement): readonly Bande[] {
     const fin = x - rayon + (Math.PI / 2) * rayon + (y - rayon) - barre - epaisseur / 2;
 
     const noms = FAMILLES_STUDIO[rang]?.[1] ?? [];
-    let corps = Math.min(21, epaisseur * 0.36);
+    let corps = Math.min(15, epaisseur * 0.26);
     pinceau.font = `500 100px ${getComputedStyle(li).fontFamily}`;
     const larges = noms.map(([, nom]) => pinceau.measureText(nom).width / 100);
     const total = larges.reduce((a, b) => a + b, 0) + AIR * (noms.length - 1);
