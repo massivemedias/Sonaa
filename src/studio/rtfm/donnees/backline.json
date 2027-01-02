@@ -1,0 +1,2133 @@
+{
+ "plancher": {
+  "fr": [
+   "Le plancher",
+   "Six pédales avant l'ampli, quatre après. Clique une place vide pour choisir une pédale.",
+   "Les saturations et les wahs vont d'habitude devant, les échos et les reverbs derrière."
+  ],
+  "en": [
+   "The Pedalboard",
+   "Six pedals before the amp, four after. Click an empty place to choose a pedal.",
+   "Drives and wahs usually go in front, echoes and reverbs behind."
+  ]
+ },
+ "source": {
+  "fr": [
+   "L'instrument",
+   "Ce que tu joues : une guitare, une basse, un clavier, un synthé, ou ton propre son. Clique pour l'ouvrir.",
+   "Tout ce qui suit sur le ruban le traite, pédale après pédale."
+  ],
+  "en": [
+   "The Instrument",
+   "What you play: a guitar, a bass, a keyboard, a synth, or your own sound. Click to open it.",
+   "Everything after it on the ribbon shapes it, pedal by pedal."
+  ]
+ },
+ "onglet-instrument": {
+  "fr": [
+   "Instrument",
+   "Choisir ce que tu joues, et ses six potards."
+  ],
+  "en": [
+   "Instrument",
+   "Choose what you play, and its six knobs."
+  ]
+ },
+ "onglet-jeu": {
+  "fr": [
+   "Jeu",
+   "Un manche à jouer à la souris, les accords d'une seule touche, et comment les notes s'enchaînent."
+  ],
+  "en": [
+   "Play",
+   "A neck to play with the mouse, chords from a single key, and how notes follow each other."
+  ]
+ },
+ "onglet-sample": {
+  "fr": [
+   "Sample",
+   "Un son à toi à la place de l'instrument, ou un des vingt-huit riffs, basses et notes de la librairie.",
+   "Il passe dans les mêmes pédales et le même ampli."
+  ],
+  "en": [
+   "Sample",
+   "A sound of yours instead of the instrument, or one of the twenty-eight riffs, basses and notes of the library.",
+   "It goes through the same pedals and the same amp."
+  ]
+ },
+ "ton-sample": {
+  "fr": [
+   "Ton sample",
+   "Ouvre la page du son déposé, et le joue à la place de l'instrument."
+  ],
+  "en": [
+   "Your Sample",
+   "Opens the page of the dropped sound, and plays it instead of the instrument."
+  ]
+ },
+ "src": {
+  "fr": [
+   "Ce qui joue",
+   "L'instrument choisi, ou le son que tu as déposé. Changer ne perd ni l'un ni l'autre."
+  ],
+  "en": [
+   "What's playing",
+   "The chosen instrument, or the sound you dropped. Switching loses neither."
+  ],
+  "choix": [
+   {
+    "nom": "Synth",
+    "fr": "la guitare, la basse, le clavier ou le synthé.",
+    "en": "the guitar, the bass, the keyboard or the synth."
+   },
+   {
+    "nom": "Sample",
+    "fr": "ton son.",
+    "en": "your sound."
+   }
+  ]
+ },
+ "model": {
+  "fr": [
+   "Les instruments",
+   "Vingt instruments, tous calculés ici : une corde, une lame ou une onde, jamais un enregistrement.",
+   "Choisir une guitare règle aussi ses six potards."
+  ],
+  "en": [
+   "The Instruments",
+   "Twenty instruments, all computed here: a string, a reed or a wave, never a recording.",
+   "Choosing a guitar also sets its six knobs."
+  ]
+ },
+ "i:single-coil": {
+  "fr": [
+   "Single Coil",
+   "Une guitare claire et fine, un peu métallique.",
+   "Funk, arpèges, clean avec un chorus."
+  ],
+  "en": [
+   "Single Coil",
+   "A clear, thin guitar, a little metallic.",
+   "Funk, arpeggios, clean with a chorus."
+  ]
+ },
+ "i:twin-coil": {
+  "fr": [
+   "Twin Coil",
+   "Une guitare plus grasse, plus chaude.",
+   "Rock, saturations."
+  ],
+  "en": [
+   "Twin Coil",
+   "A fatter, warmer guitar.",
+   "Rock, drives."
+  ]
+ },
+ "i:hollow-body": {
+  "fr": [
+   "Hollow Body",
+   "Une caisse creuse, ronde et feutrée.",
+   "Jazz, lignes douces."
+  ],
+  "en": [
+   "Hollow Body",
+   "A hollow body, round and soft.",
+   "Jazz, soft lines."
+  ]
+ },
+ "i:baritone": {
+  "fr": [
+   "Baritone",
+   "Une guitare accordée une quarte plus bas.",
+   "Riffs graves, western, drones."
+  ],
+  "en": [
+   "Baritone",
+   "A guitar tuned a fourth lower.",
+   "Low riffs, western, drones."
+  ]
+ },
+ "i:twelve": {
+  "fr": [
+   "Twelve",
+   "Douze cordes : chaque note doublée, à l'octave en bas.",
+   "Accords ouverts qui brillent."
+  ],
+  "en": [
+   "Twelve",
+   "Twelve strings: every note doubled, at the octave for the low ones.",
+   "Open chords that shine."
+  ]
+ },
+ "i:acoustic": {
+  "fr": [
+   "Acoustic",
+   "Une guitare folk, cordes d'acier et caisse en bois.",
+   "Sans ampli, avec une Room."
+  ],
+  "en": [
+   "Acoustic",
+   "A folk guitar, steel strings and a wooden body.",
+   "Without an amp, with a Room."
+  ]
+ },
+ "i:nylon": {
+  "fr": [
+   "Nylon",
+   "Une guitare classique, douce au doigt."
+  ],
+  "en": [
+   "Nylon",
+   "A classical guitar, soft under the fingers."
+  ]
+ },
+ "i:endless": {
+  "fr": [
+   "Endless",
+   "Une guitare dont la note ne meurt pas, comme jouée à l'archet.",
+   "Nappes, mélodies longues."
+  ],
+  "en": [
+   "Endless",
+   "A guitar whose note never dies, as if bowed.",
+   "Pads, long melodies."
+  ]
+ },
+ "i:finger-bass": {
+  "fr": [
+   "Finger Bass",
+   "Une basse jouée aux doigts, ronde."
+  ],
+  "en": [
+   "Finger Bass",
+   "A bass played with the fingers, round."
+  ]
+ },
+ "i:pick-bass": {
+  "fr": [
+   "Pick Bass",
+   "Une basse au médiator, qui mord.",
+   "Rock, indie, lignes en croches."
+  ],
+  "en": [
+   "Pick Bass",
+   "A bass played with a pick, it bites.",
+   "Rock, indie, eighth-note lines."
+  ]
+ },
+ "i:slap-bass": {
+  "fr": [
+   "Slap Bass",
+   "Le pouce frappe, la corde claque sur les frettes.",
+   "Funk. Joue fort pour qu'elle claque."
+  ],
+  "en": [
+   "Slap Bass",
+   "The thumb strikes, the string snaps on the frets.",
+   "Funk. Play hard to make it snap."
+  ]
+ },
+ "i:fretless": {
+  "fr": [
+   "Fretless",
+   "Une basse sans frettes, qui chante.",
+   "En Legato, avec un peu de Glide."
+  ],
+  "en": [
+   "Fretless",
+   "A bass without frets, it sings.",
+   "In Legato, with a little Glide."
+  ]
+ },
+ "i:tine-piano": {
+  "fr": [
+   "Tine Piano",
+   "Un piano électrique à tiges, doux comme une cloche.",
+   "Avec un Tremolo ou un Chorus."
+  ],
+  "en": [
+   "Tine Piano",
+   "An electric piano with tines, soft as a bell.",
+   "With a Tremolo or a Chorus."
+  ]
+ },
+ "i:reed-piano": {
+  "fr": [
+   "Reed Piano",
+   "Un piano électrique à lames, plus nasal, il grogne quand on joue fort."
+  ],
+  "en": [
+   "Reed Piano",
+   "An electric piano with reeds, more nasal, it growls when played hard."
+  ]
+ },
+ "i:clav": {
+  "fr": [
+   "Clav",
+   "Un clavier dont les touches pincent une corde.",
+   "Funk, avec un Auto Wah."
+  ],
+  "en": [
+   "Clav",
+   "A keyboard whose keys pinch a string.",
+   "Funk, with an Auto Wah."
+  ]
+ },
+ "i:organ": {
+  "fr": [
+   "Organ",
+   "Un orgue à tirettes.",
+   "Avec Rotary et un ampli qui sature."
+  ],
+  "en": [
+   "Organ",
+   "An organ with drawbars.",
+   "With Rotary and an amp that overdrives."
+  ]
+ },
+ "i:wide-saw": {
+  "fr": [
+   "Wide Saw",
+   "Un mur de dents de scie, très large.",
+   "Dans un ampli, il devient énorme."
+  ],
+  "en": [
+   "Wide Saw",
+   "A wall of saws, very wide.",
+   "Through an amp, it becomes huge."
+  ]
+ },
+ "i:pulse": {
+  "fr": [
+   "Pulse",
+   "Une onde carrée dont la largeur bouge.",
+   "Basses, vieux jeux vidéo."
+  ],
+  "en": [
+   "Pulse",
+   "A square wave whose width moves.",
+   "Basses, old video games."
+  ]
+ },
+ "i:sync-lead": {
+  "fr": [
+   "Sync Lead",
+   "Un lead qui déchire."
+  ],
+  "en": [
+   "Sync Lead",
+   "A lead that tears through."
+  ]
+ },
+ "i:strings": {
+  "fr": [
+   "Strings",
+   "Un ensemble de cordes de synthé."
+  ],
+  "en": [
+   "Strings",
+   "A synth string ensemble."
+  ]
+ },
+ "attack": {
+  "fr": [
+   "Attaque",
+   "Comment la note est lancée : au doigt en bas, au médiator dur en haut.",
+   "Joue plus fort pour l'entendre aussi. Son nom change avec l'instrument."
+  ],
+  "en": [
+   "Attack",
+   "How the note starts: with a finger at the bottom, with a hard pick at the top.",
+   "Play harder to hear it too. Its name changes with the instrument."
+  ]
+ },
+ "place": {
+  "fr": [
+   "Où l'on joue",
+   "Sur une corde : près du chevalet, sec et brillant ; vers le manche, rond. Son nom change avec l'instrument."
+  ],
+  "en": [
+   "Where You Play",
+   "On a string: near the bridge, dry and bright; towards the neck, round. Its name changes with the instrument."
+  ]
+ },
+ "pickup": {
+  "fr": [
+   "Le micro de la guitare",
+   "Sur une guitare : le micro du chevalet, mordant, ou celui du manche, chaud. Son nom change avec l'instrument."
+  ],
+  "en": [
+   "The Guitar's Pickup",
+   "On a guitar: the bridge pickup, biting, or the neck pickup, warm. Its name changes with the instrument."
+  ]
+ },
+ "sustain": {
+  "fr": [
+   "Sustain",
+   "Combien de temps la note dure.",
+   "Avec une saturation derrière, elle dure encore plus."
+  ],
+  "en": [
+   "Sustain",
+   "How long the note lasts.",
+   "With a drive after it, it lasts even longer."
+  ]
+ },
+ "mute": {
+  "fr": [
+   "Mute",
+   "La paume posée sur les cordes : des notes courtes et étouffées.",
+   "Riffs serrés, basses qui roulent."
+  ],
+  "en": [
+   "Mute",
+   "The palm resting on the strings: short, muffled notes.",
+   "Tight riffs, rolling basses."
+  ]
+ },
+ "tone": {
+  "fr": [
+   "Tone",
+   "Le potard de tonalité : tout ouvert à droite, sombre à gauche."
+  ],
+  "en": [
+   "Tone",
+   "The tone knob: wide open on the right, dark on the left."
+  ]
+ },
+ "chord": {
+  "fr": [
+   "Accords",
+   "Une touche joue un accord entier, placé comme sur un vrai manche.",
+   "Power dans un ampli saturé, Minor 7 dans un son clair."
+  ],
+  "en": [
+   "Chords",
+   "One key plays a whole chord, placed as on a real neck.",
+   "Power through a driven amp, Minor 7 on a clean sound."
+  ],
+  "choix": [
+   {
+    "nom": "Note",
+    "fr": "une seule note.",
+    "en": "a single note."
+   },
+   {
+    "nom": "Octave",
+    "fr": "la note et son octave.",
+    "en": "the note and its octave."
+   },
+   {
+    "nom": "Power",
+    "fr": "la note, sa quinte et son octave : le rock.",
+    "en": "the note, its fifth and its octave: rock."
+   },
+   {
+    "nom": "Major",
+    "fr": "l'accord majeur, joyeux.",
+    "en": "the major chord, happy."
+   },
+   {
+    "nom": "Minor",
+    "fr": "l'accord mineur, sombre.",
+    "en": "the minor chord, dark."
+   },
+   {
+    "nom": "Sus 2",
+    "fr": "ouvert, ni gai ni triste.",
+    "en": "open, neither happy nor sad."
+   },
+   {
+    "nom": "Sus 4",
+    "fr": "tendu, il veut se résoudre.",
+    "en": "tense, it wants to resolve."
+   },
+   {
+    "nom": "Seventh",
+    "fr": "la septième : blues.",
+    "en": "the seventh: blues."
+   },
+   {
+    "nom": "Minor 7",
+    "fr": "la mineure septième : douce, soul.",
+    "en": "the minor seventh: soft, soul."
+   }
+  ]
+ },
+ "strum": {
+  "fr": [
+   "Strum",
+   "Le temps que met la main à passer sur les cordes d'un accord.",
+   "À zéro, toutes ensemble. Vers le haut, l'accord s'égrène."
+  ],
+  "en": [
+   "Strum",
+   "The time the hand takes to cross the strings of a chord.",
+   "At zero, all together. Higher, the chord unfolds."
+  ]
+ },
+ "voice": {
+  "fr": [
+   "Les voix",
+   "Poly : les notes se superposent. Mono : une à la fois. Legato : une note liée ne relance pas la corde."
+  ],
+  "en": [
+   "The voices",
+   "Poly: notes overlap. Mono: one at a time. Legato: a tied note does not strike the string again."
+  ],
+  "choix": [
+   {
+    "nom": "Poly",
+    "fr": "plusieurs notes à la fois.",
+    "en": "several notes at once."
+   },
+   {
+    "nom": "Mono",
+    "fr": "une note à la fois.",
+    "en": "one note at a time."
+   },
+   {
+    "nom": "Legato",
+    "fr": "une note à la fois, liée à celle d'avant.",
+    "en": "one note at a time, tied to the one before."
+   }
+  ]
+ },
+ "glide": {
+  "fr": [
+   "Glide",
+   "Le doigt glisse d'une note à l'autre. En Mono et en Legato."
+  ],
+  "en": [
+   "Glide",
+   "The finger slides from one note to the next. In Mono and Legato."
+  ]
+ },
+ "vib": {
+  "fr": [
+   "Vibrato",
+   "Le doigt tremble quand la note est tenue. La molette en ajoute."
+  ],
+  "en": [
+   "Vibrato",
+   "The finger shakes while the note is held. The mod wheel adds more."
+  ]
+ },
+ "tune": {
+  "fr": [
+   "Tune",
+   "Tout l'instrument plus haut ou plus bas, en demi-tons.",
+   "Un ton plus bas pour un riff plus lourd."
+  ],
+  "en": [
+   "Tune",
+   "The whole instrument higher or lower, in semitones.",
+   "A tone lower for a heavier riff."
+  ]
+ },
+ "vel": {
+  "fr": [
+   "Velocity",
+   "Combien la force de ton jeu change le volume et l'attaque."
+  ],
+  "en": [
+   "Velocity",
+   "How much the strength of your playing changes the volume and the attack."
+  ]
+ },
+ "manche": {
+  "fr": [
+   "Le manche",
+   "Clique une corde pour la jouer, glisse sur les autres pour gratter. Les notes qui sonnent s'allument, celles de ton clavier aussi.",
+   "La corde grave est en bas."
+  ],
+  "en": [
+   "The Neck",
+   "Click a string to play it, drag across the others to strum. Notes that sound light up, those of your keyboard too.",
+   "The low string is at the bottom."
+  ]
+ },
+ "onde": {
+  "fr": [
+   "Ton son",
+   "Dépose ici un fichier, du Finder ou du navigateur. Clique pour l'écouter, tire ses bords pour n'en garder qu'un morceau.",
+   "Les notes de ton clavier le jouent à la bonne hauteur."
+  ],
+  "en": [
+   "Your sound",
+   "Drop a file here, from the Finder or the browser. Click to hear it, drag its edges to keep only a part of it.",
+   "The notes of your keyboard play it at the right pitch."
+  ]
+ },
+ "sons": {
+  "fr": [
+   "Les sons de la librairie",
+   "Des riffs, des basses et des notes de guitare. Un clic en charge un.",
+   "Une boucle suit le tempo de la Session, une note se joue au clavier."
+  ],
+  "en": [
+   "The Sounds of the Library",
+   "Riffs, basses and guitar notes. A click loads one.",
+   "A loop follows the tempo of the Session, a note is played with the keys."
+  ]
+ },
+ "play": {
+  "fr": [
+   "Lecture",
+   "Comment le son se joue."
+  ],
+  "en": [
+   "Playback",
+   "How the sound plays."
+  ],
+  "choix": [
+   {
+    "nom": "Keys",
+    "fr": "au clavier : la hauteur suit la touche, la note dure tant qu'on la tient.",
+    "en": "with the keys: the pitch follows the key, the note lasts as long as it is held."
+   },
+   {
+    "nom": "Shot",
+    "fr": "en entier à chaque touche.",
+    "en": "whole, at every key."
+   },
+   {
+    "nom": "Loop",
+    "fr": "en boucle avec la Session, à son tempo.",
+    "en": "looped with the Session, at its tempo."
+   }
+  ]
+ },
+ "start": {
+  "fr": [
+   "Start",
+   "Où le son commence."
+  ],
+  "en": [
+   "Start",
+   "Where the sound starts."
+  ]
+ },
+ "end": {
+  "fr": [
+   "End",
+   "Où le son finit."
+  ],
+  "en": [
+   "End",
+   "Where the sound ends."
+  ]
+ },
+ "retirer-son": {
+  "fr": [
+   "Retirer",
+   "Enlève le son et revient à l'instrument. Cmd Z le rend."
+  ],
+  "en": [
+   "Remove",
+   "Removes the sound and goes back to the instrument. Cmd Z brings it back."
+  ]
+ },
+ "dessin": {
+  "fr": [
+   "La pédale ouverte",
+   "Un clic l'allume ou la coupe."
+  ],
+  "en": [
+   "The Open Pedal",
+   "A click turns it on or off."
+  ]
+ },
+ "etagere": {
+  "fr": [
+   "Les pédales",
+   "Quarante-six pédales par famille. Un clic en pose une dans la place ouverte.",
+   "Annuler rend celle d'avant."
+  ],
+  "en": [
+   "The pedals",
+   "Forty-six pedals by family. A click puts one in the open place.",
+   "Undo brings the previous one back."
+  ]
+ },
+ "tete": {
+  "fr": [
+   "L'ampli",
+   "Il donne le grain et la réponse sous les doigts. Clique pour l'ouvrir et en changer.",
+   "Direct : pas d'ampli, tes pédales seules."
+  ],
+  "en": [
+   "The Amp",
+   "It gives the grit and the feel under your fingers. Click to open it and change it.",
+   "Direct: no amp, your pedals alone."
+  ]
+ },
+ "baffle": {
+  "fr": [
+   "Le baffle",
+   "Le haut-parleur et le micro devant. Clique pour l'ouvrir.",
+   "Sans baffle, un ampli saturé grésille."
+  ],
+  "en": [
+   "The Cabinet",
+   "The speaker, and the microphone in front. Click to open it.",
+   "Without a cabinet, a driven amp fizzes."
+  ]
+ },
+ "micro": {
+  "fr": [
+   "Le micro",
+   "Tire-le : de côté, du centre du cône vers le bord, plus doux ; vers le bas, plus loin.",
+   "Près du centre pour percer dans un mix, vers le bord pour adoucir une saturation."
+  ],
+  "en": [
+   "The Microphone",
+   "Drag it: sideways, from the centre of the cone to its edge, softer; down, farther away.",
+   "Near the centre to cut through a mix, toward the edge to soften a distortion."
+  ]
+ },
+ "s*.type": {
+  "fr": [
+   "Changer de pédale",
+   "Toutes les pédales par famille, pour remplacer celle-ci."
+  ],
+  "en": [
+   "Change the Pedal",
+   "All the pedals by family, to replace this one."
+  ]
+ },
+ "retirer": {
+  "fr": [
+   "Retirer",
+   "Vide cette place. Cmd Z rend la pédale."
+  ],
+  "en": [
+   "Remove",
+   "Empties this place. Cmd Z brings the pedal back."
+  ]
+ },
+ "accorder": {
+  "fr": [
+   "Accordeur",
+   "Montre la note que tu joues, avant tous les effets."
+  ],
+  "en": [
+   "Tuner",
+   "Shows the note you play, before all the effects."
+  ]
+ },
+ "accordeur": {
+  "fr": [
+   "Accordeur",
+   "Joue une corde à vide : la note, et l'aiguille au milieu quand elle est juste.",
+   "À gauche elle est trop basse, à droite trop haute."
+  ],
+  "en": [
+   "Tuner",
+   "Play an open string: the note, and the needle in the middle when it is in tune.",
+   "To the left it is too low, to the right too high."
+  ]
+ },
+ "muet": {
+  "fr": [
+   "Couper le son",
+   "Le silence pendant que tu t'accordes. Quitter l'accordeur rend le son."
+  ],
+  "en": [
+   "Mute",
+   "Silence while you tune. Leaving the tuner brings the sound back."
+  ]
+ },
+ "s*.on": {
+  "fr": [
+   "Marche",
+   "Allume ou coupe cette pédale sans la perdre."
+  ],
+  "en": [
+   "On",
+   "Turns this pedal on or off without losing it."
+  ]
+ },
+ "s*.a": {
+  "fr": [
+   "Premier potard",
+   "Son nom change avec la pédale : sa valeur est écrite dessous.",
+   "Double-clic : la valeur de départ."
+  ],
+  "en": [
+   "First knob",
+   "Its name changes with the pedal: its value is written below.",
+   "Double-click: the starting value."
+  ]
+ },
+ "s*.b": {
+  "fr": [
+   "Deuxième potard",
+   "Son nom change avec la pédale."
+  ],
+  "en": [
+   "Second knob",
+   "Its name changes with the pedal."
+  ]
+ },
+ "s*.c": {
+  "fr": [
+   "Troisième potard",
+   "Son nom change avec la pédale."
+  ],
+  "en": [
+   "Third knob",
+   "Its name changes with the pedal."
+  ]
+ },
+ "s*.d": {
+  "fr": [
+   "Quatrième potard",
+   "Son nom change avec la pédale."
+  ],
+  "en": [
+   "Fourth knob",
+   "Its name changes with the pedal."
+  ]
+ },
+ "gain": {
+  "fr": [
+   "Gain",
+   "Combien l'ampli est poussé : clair en bas, saturé en haut.",
+   "Joue moins fort et le son se nettoie, comme sur un vrai."
+  ],
+  "en": [
+   "Gain",
+   "How hard the amp is pushed: clean at the bottom, driven at the top.",
+   "Play softer and the sound cleans up, like on a real one."
+  ]
+ },
+ "bass": {
+  "fr": [
+   "Bass",
+   "Les graves de l'ampli.",
+   "Avec beaucoup de Gain, moins de graves garde les notes nettes."
+  ],
+  "en": [
+   "Bass",
+   "The lows of the amp.",
+   "With a lot of Gain, less bass keeps the notes tight."
+  ]
+ },
+ "mid": {
+  "fr": [
+   "Mid",
+   "Les médiums, là où vit une guitare.",
+   "Vers le bas pour une rythmique lourde, vers le haut pour un solo."
+  ],
+  "en": [
+   "Mid",
+   "The mids, where a guitar lives.",
+   "Down for a heavy rhythm, up for a solo."
+  ]
+ },
+ "treble": {
+  "fr": [
+   "Treble",
+   "Les aigus de l'ampli."
+  ],
+  "en": [
+   "Treble",
+   "The highs of the amp."
+  ]
+ },
+ "presence": {
+  "fr": [
+   "Presence",
+   "Le brillant tout en haut, après la puissance."
+  ],
+  "en": [
+   "Presence",
+   "The brightness at the very top, after the power stage."
+  ]
+ },
+ "volume": {
+  "fr": [
+   "Volume",
+   "Le niveau de l'ampli seul, sans changer sa saturation."
+  ],
+  "en": [
+   "Volume",
+   "The level of the amp alone, without changing its drive."
+  ]
+ },
+ "mic": {
+  "fr": [
+   "Mic",
+   "La place du micro : au centre du cône, clair ; au bord, sombre."
+  ],
+  "en": [
+   "Mic",
+   "Where the microphone sits: at the centre of the cone, bright; at the edge, dark."
+  ]
+ },
+ "dist": {
+  "fr": [
+   "Distance",
+   "Le micro s'éloigne : moins de graves, un peu du sol."
+  ],
+  "en": [
+   "Distance",
+   "The microphone moves away: less bass, a little of the floor."
+  ]
+ },
+ "room": {
+  "fr": [
+   "Room",
+   "La pièce autour du baffle, en stéréo."
+  ],
+  "en": [
+   "Room",
+   "The room around the cabinet, in stereo."
+  ]
+ },
+ "input": {
+  "fr": [
+   "Input",
+   "Le niveau de ta guitare avant tout le reste.",
+   "Trop faible, les saturations dorment ; trop fort, rien ne reste clair."
+  ],
+  "en": [
+   "Input",
+   "The level of your guitar before everything else.",
+   "Too low, the drives sleep; too high, nothing stays clean."
+  ]
+ },
+ "gate": {
+  "fr": [
+   "Gate",
+   "Coupe le souffle entre les notes, avant tout le reste. À zéro, éteint.",
+   "Monte-le juste assez pour que le silence soit propre."
+  ],
+  "en": [
+   "Gate",
+   "Cuts the hiss between notes, before everything else. At zero, off.",
+   "Raise it just enough for a clean silence."
+  ]
+ },
+ "out": {
+  "fr": [
+   "Output",
+   "Le niveau à la sortie du plugin."
+  ],
+  "en": [
+   "Output",
+   "The level at the output of the plugin."
+  ]
+ },
+ "p:gate": {
+  "fr": [
+   "Gate",
+   "Coupe le souffle sous un certain volume.",
+   "Devant une grosse saturation."
+  ],
+  "en": [
+   "Gate",
+   "Cuts the hiss below a certain volume.",
+   "In front of a big distortion."
+  ]
+ },
+ "p:squeeze": {
+  "fr": [
+   "Squeeze",
+   "Un compresseur : les notes durent et sont égales.",
+   "Funk propre, basse régulière."
+  ],
+  "en": [
+   "Squeeze",
+   "A compressor: notes last and stay even.",
+   "Clean funk, steady bass."
+  ]
+ },
+ "p:boost": {
+  "fr": [
+   "Boost",
+   "Plus de volume, pour pousser l'ampli.",
+   "Pour un solo."
+  ],
+  "en": [
+   "Boost",
+   "More volume, to push the amp.",
+   "For a solo."
+  ]
+ },
+ "p:overdrive": {
+  "fr": [
+   "Overdrive",
+   "Une saturation douce avec des médiums en avant.",
+   "Seule pour le blues, ou devant un ampli déjà saturé pour le resserrer."
+  ],
+  "en": [
+   "Overdrive",
+   "A soft drive with the mids forward.",
+   "Alone for blues, or in front of a driven amp to tighten it."
+  ],
+  "choix": [
+   {
+    "nom": "Smooth",
+    "fr": "douce, les médiums en avant.",
+    "en": "gentle, mids forward."
+   },
+   {
+    "nom": "Uneven",
+    "fr": "l'onde penche : plus d'harmoniques, plus de mordant.",
+    "en": "the wave leans: more harmonics, more bite."
+   },
+   {
+    "nom": "Germanium",
+    "fr": "vieille et chaude, un peu bouchée.",
+    "en": "old and warm, a little muffled."
+   },
+   {
+    "nom": "Open",
+    "fr": "claire, large, presque un ampli.",
+    "en": "clear, wide, almost an amp."
+   }
+  ]
+ },
+ "p:distortion": {
+  "fr": [
+   "Distortion",
+   "Une saturation franche et serrée.",
+   "Rock et métal."
+  ],
+  "en": [
+   "Distortion",
+   "A frank, tight distortion.",
+   "Rock and metal."
+  ],
+  "choix": [
+   {
+    "nom": "Classic",
+    "fr": "franche et serrée.",
+    "en": "direct and tight."
+   },
+   {
+    "nom": "Scooped",
+    "fr": "les médiums creusés, un mur.",
+    "en": "scooped mids, a wall."
+   },
+   {
+    "nom": "Red",
+    "fr": "plus de gain, et des médiums qui percent.",
+    "en": "more gain, and mids that cut through."
+   },
+   {
+    "nom": "Broken",
+    "fr": "elle craque en éclats.",
+    "en": "it cracks into shards."
+   }
+  ]
+ },
+ "p:fuzz": {
+  "fr": [
+   "Fuzz",
+   "Un transistor affamé : gros, sale, il crache quand la note meurt.",
+   "Rock garage."
+  ],
+  "en": [
+   "Fuzz",
+   "A starved transistor: big, dirty, it sputters as the note dies.",
+   "Garage rock."
+  ],
+  "choix": [
+   {
+    "nom": "Silicon",
+    "fr": "serré et brillant.",
+    "en": "tight and bright."
+   },
+   {
+    "nom": "Germanium",
+    "fr": "rond, il se nettoie quand tu joues doux.",
+    "en": "round, it cleans up when you play softly."
+   },
+   {
+    "nom": "Ripped",
+    "fr": "déchiré, un bout d'octave au-dessus.",
+    "en": "ripped, a bit of octave above."
+   },
+   {
+    "nom": "Dirty",
+    "fr": "plein de parasites.",
+    "en": "full of static."
+   }
+  ]
+ },
+ "p:sustain-fuzz": {
+  "fr": [
+   "Sustain Fuzz",
+   "Un mur gras qui tient longtemps, les médiums creusés.",
+   "Longs solos, accords énormes."
+  ],
+  "en": [
+   "Sustain Fuzz",
+   "A thick wall that sustains, with scooped mids.",
+   "Long solos, huge chords."
+  ],
+  "choix": [
+   {
+    "nom": "Classic",
+    "fr": "gras, les médiums creusés.",
+    "en": "fat, scooped mids."
+   },
+   {
+    "nom": "Bright",
+    "fr": "l'aigu devant, il coupe.",
+    "en": "treble up front, it cuts."
+   },
+   {
+    "nom": "Mid Wall",
+    "fr": "les médiums reviennent : il passe dans un mix.",
+    "en": "the mids are back: it sits in a mix."
+   },
+   {
+    "nom": "Doom",
+    "fr": "énorme et lent, tout en grave.",
+    "en": "huge and slow, all low end."
+   }
+  ]
+ },
+ "p:octave-fuzz": {
+  "fr": [
+   "Octave Fuzz",
+   "Un fuzz qui ajoute l'octave du dessus.",
+   "Notes seules, haut sur le manche."
+  ],
+  "en": [
+   "Octave Fuzz",
+   "A fuzz that adds the octave above.",
+   "Single notes, high on the neck."
+  ],
+  "choix": [
+   {
+    "nom": "Up",
+    "fr": "l'octave du dessus, nette.",
+    "en": "the octave above, clean."
+   },
+   {
+    "nom": "Folded",
+    "fr": "l'onde se replie : métallique.",
+    "en": "the wave folds: metallic."
+   },
+   {
+    "nom": "Sine",
+    "fr": "ronde, presque une cloche.",
+    "en": "round, almost a bell."
+   },
+   {
+    "nom": "Fractal",
+    "fr": "se brise en morceaux de plus en plus petits.",
+    "en": "breaks into smaller and smaller pieces."
+   }
+  ]
+ },
+ "p:tube": {
+  "fr": [
+   "Tube",
+   "Une lampe qui chauffe, de la chaleur au grain.",
+   "Pour épaissir sans salir."
+  ],
+  "en": [
+   "Tube",
+   "A tube heating up, from warmth to grit.",
+   "To thicken without dirtying."
+  ],
+  "choix": [
+   {
+    "nom": "Triode",
+    "fr": "douce et ronde.",
+    "en": "soft and round."
+   },
+   {
+    "nom": "Pentode",
+    "fr": "plus raide, plus de mordant.",
+    "en": "stiffer, more bite."
+   },
+   {
+    "nom": "Preamp",
+    "fr": "un préampli poussé, les médiums creusés.",
+    "en": "a pushed preamp, scooped mids."
+   },
+   {
+    "nom": "Iron",
+    "fr": "un gros transformateur : du grave épais.",
+    "en": "a big transformer: thick lows."
+   }
+  ]
+ },
+ "p:bass-drive": {
+  "fr": [
+   "Bass Drive",
+   "Sature une basse et garde son grave propre à côté.",
+   "Blend dose les deux."
+  ],
+  "en": [
+   "Bass Drive",
+   "Drives a bass and keeps its clean low end beside.",
+   "Blend sets how much of each."
+  ],
+  "choix": [
+   {
+    "nom": "Tube",
+    "fr": "chaud, il épaissit.",
+    "en": "warm, it thickens."
+   },
+   {
+    "nom": "Fuzz",
+    "fr": "un fuzz au-dessus du grave propre.",
+    "en": "a fuzz above the clean lows."
+   },
+   {
+    "nom": "Grind",
+    "fr": "un grincement de cordes, tout en haut.",
+    "en": "a grind of strings, right at the top."
+   },
+   {
+    "nom": "Folded",
+    "fr": "replié, presque un synthé.",
+    "en": "folded, almost a synth."
+   }
+  ]
+ },
+ "p:crush": {
+  "fr": [
+   "Crush",
+   "Moins de bits, moins d'échantillons : un son de vieille console."
+  ],
+  "en": [
+   "Crush",
+   "Fewer bits, fewer samples: the sound of an old game console."
+  ],
+  "choix": [
+   {
+    "nom": "Digital",
+    "fr": "des marches nettes.",
+    "en": "clean steps."
+   },
+   {
+    "nom": "Companded",
+    "fr": "les sons faibles gardent leur détail : vieux sampler.",
+    "en": "quiet sounds keep their detail: old sampler."
+   },
+   {
+    "nom": "Hiss",
+    "fr": "les marches se fondent dans un souffle.",
+    "en": "the steps melt into hiss."
+   },
+   {
+    "nom": "Wrapped",
+    "fr": "ce qui déborde revient par l'autre bout.",
+    "en": "what overflows comes back at the other end."
+   }
+  ]
+ },
+ "p:metal": {
+  "fr": [
+   "Metal",
+   "Trois étages de gain l'un dans l'autre, et un médium à placer où tu veux.",
+   "Riffs lourds, accordages graves. Mid en bas creuse, en haut chante."
+  ],
+  "en": [
+   "Metal",
+   "Three stages of gain, one into the next, and a mid you place where you want.",
+   "Heavy riffs, low tunings. Mid down scoops, up sings."
+  ],
+  "choix": [
+   {
+    "nom": "Modern",
+    "fr": "serré, plein de grave.",
+    "en": "tight, full of low end."
+   },
+   {
+    "nom": "Vintage",
+    "fr": "moins de gain, plus rond.",
+    "en": "less gain, rounder."
+   },
+   {
+    "nom": "Tight",
+    "fr": "le grave coupé net avant le gain : palm mutes.",
+    "en": "lows cut sharp before the gain: palm mutes."
+   },
+   {
+    "nom": "Raw",
+    "fr": "sans filtre, tout l'aigu dehors.",
+    "en": "unfiltered, all the treble out."
+   }
+  ]
+ },
+ "p:chainsaw": {
+  "fr": [
+   "Chainsaw",
+   "Un mur qui ronge : une saturation énorme, et deux bosses de médiums qui scient.",
+   "Low et High à fond : c'est le son."
+  ],
+  "en": [
+   "Chainsaw",
+   "A wall that gnaws: a huge distortion, and two humps in the mids that saw.",
+   "Low and High all the way up: that is the sound."
+  ],
+  "choix": [
+   {
+    "nom": "Buzzsaw",
+    "fr": "la scie, celle du death metal.",
+    "en": "the saw, the death metal one."
+   },
+   {
+    "nom": "Rust",
+    "fr": "plus sombre, rouillée.",
+    "en": "darker, rusty."
+   },
+   {
+    "nom": "Swarm",
+    "fr": "un essaim : fin, haché, tout en aigus.",
+    "en": "a swarm: thin, choppy, all treble."
+   },
+   {
+    "nom": "Engine",
+    "fr": "un gros moteur, en bas.",
+    "en": "a big engine, down low."
+   }
+  ]
+ },
+ "p:gravel": {
+  "fr": [
+   "Gravel",
+   "Un circuit trop lent pour le gain qu'on lui demande : les attaques deviennent du gravier.",
+   "Basses de synthé et guitares graves."
+  ],
+  "en": [
+   "Gravel",
+   "A circuit too slow for the gain asked of it: attacks turn into gravel.",
+   "Synth basses and low guitars."
+  ],
+  "choix": [
+   {
+    "nom": "Stone",
+    "fr": "dure et mate.",
+    "en": "hard and dull."
+   },
+   {
+    "nom": "Loose",
+    "fr": "plus ouverte, elle respire.",
+    "en": "more open, it breathes."
+   },
+   {
+    "nom": "Turbo",
+    "fr": "plus vite, plus de médiums, plus de rage.",
+    "en": "faster, more mids, more rage."
+   },
+   {
+    "nom": "Mud",
+    "fr": "épaisse et lente, de la boue.",
+    "en": "thick and slow, mud."
+   }
+  ]
+ },
+ "p:velcro": {
+  "fr": [
+   "Velcro",
+   "Un fuzz à la pile presque morte : il se déchire, se ferme d'un coup, et siffle quand la note faiblit.",
+   "Starve décide quand il se ferme, Squeal combien il siffle."
+  ],
+  "en": [
+   "Velcro",
+   "A fuzz on a nearly dead battery: it rips, shuts at once, and squeals as the note fades.",
+   "Starve decides when it shuts, Squeal how much it whistles."
+  ],
+  "choix": [
+   {
+    "nom": "Zip",
+    "fr": "sec, il s'arrête net.",
+    "en": "dry, it stops dead."
+   },
+   {
+    "nom": "Rip",
+    "fr": "une octave au-dessus, comme du tissu qu'on arrache.",
+    "en": "an octave above, like cloth being torn."
+   },
+   {
+    "nom": "Stutter",
+    "fr": "il bégaie, plus vite quand la note meurt.",
+    "en": "it stutters, faster as the note dies."
+   },
+   {
+    "nom": "Bug",
+    "fr": "un insecte dont la hauteur suit ta force.",
+    "en": "an insect whose pitch follows how hard you play."
+   }
+  ]
+ },
+ "p:folder": {
+  "fr": [
+   "Folder",
+   "L'onde ne s'écrase pas au plafond, elle se replie dessous : des harmoniques qui bougent avec ton jeu.",
+   "Notes seules et synthés. Relie Fold à un LFO."
+  ],
+  "en": [
+   "Folder",
+   "The wave is not crushed at the ceiling, it folds back under it: harmonics that move with your playing.",
+   "Single notes and synths. Link Fold to an LFO."
+  ],
+  "choix": [
+   {
+    "nom": "Sine",
+    "fr": "des plis ronds.",
+    "en": "round folds."
+   },
+   {
+    "nom": "Triangle",
+    "fr": "des plis raides, plus brillants.",
+    "en": "sharp folds, brighter."
+   },
+   {
+    "nom": "Cascade",
+    "fr": "des plis dans les plis : le plus riche.",
+    "en": "folds within folds: the richest."
+   },
+   {
+    "nom": "Wrap",
+    "fr": "ce qui sort en haut revient en bas.",
+    "en": "what leaves at the top comes back at the bottom."
+   }
+  ]
+ },
+ "p:tri-band": {
+  "fr": [
+   "Tri Band",
+   "Le grave, le milieu et l'aigu saturent chacun de leur côté.",
+   "Un accord reste lisible même à fond. Low plus bas pour garder une basse propre."
+  ],
+  "en": [
+   "Tri Band",
+   "Lows, mids and highs each distort on their own.",
+   "A chord stays readable even flat out. Keep Low down for a clean bass."
+  ],
+  "choix": [
+   {
+    "nom": "Warm",
+    "fr": "trois lampes.",
+    "en": "three tubes."
+   },
+   {
+    "nom": "Hard",
+    "fr": "trois murs droits.",
+    "en": "three straight walls."
+   },
+   {
+    "nom": "Folded",
+    "fr": "le milieu et l'aigu se replient.",
+    "en": "mids and highs fold."
+   },
+   {
+    "nom": "Split",
+    "fr": "le grave propre, une octave au milieu, un aigu brisé.",
+    "en": "clean lows, an octave in the mids, broken highs."
+   }
+  ]
+ },
+ "p:meltdown": {
+  "fr": [
+   "Meltdown",
+   "Un ampli qui s'effondre sur l'attaque, gonfle, puis part en larsen à la note de Howl.",
+   "Tiens une note et tourne Howl. Le larsen s'arrête avec ton jeu."
+  ],
+  "en": [
+   "Meltdown",
+   "An amp that collapses on the attack, swells, then feeds back at the note of Howl.",
+   "Hold a note and turn Howl. The feedback stops with your playing."
+  ],
+  "choix": [
+   {
+    "nom": "Howl",
+    "fr": "le larsen tient à sa note.",
+    "en": "the feedback holds its note."
+   },
+   {
+    "nom": "Collapse",
+    "fr": "l'ampli s'écroule à chaque attaque, puis remonte.",
+    "en": "the amp caves in at each attack, then climbs back."
+   },
+   {
+    "nom": "Octave",
+    "fr": "le larsen saute une octave plus haut.",
+    "en": "the feedback jumps an octave up."
+   },
+   {
+    "nom": "Siren",
+    "fr": "sa note glisse avec ta force.",
+    "en": "its note slides with how hard you play."
+   }
+  ]
+ },
+ "p:torn": {
+  "fr": [
+   "Torn",
+   "Un haut-parleur déchiré : il pousse bien, revient mal, et le papier vibre.",
+   "Guitares usées, voix, batteries."
+  ],
+  "en": [
+   "Torn",
+   "A torn speaker: it pushes well, comes back badly, and the paper buzzes.",
+   "Worn guitars, voices, drums."
+  ],
+  "choix": [
+   {
+    "nom": "Paper",
+    "fr": "un cône fendu, qui bat.",
+    "en": "a split cone, flapping."
+   },
+   {
+    "nom": "Tin",
+    "fr": "une petite enceinte en métal qui résonne.",
+    "en": "a small metal speaker that rings."
+   },
+   {
+    "nom": "Holes",
+    "fr": "le son se coupe par moments.",
+    "en": "the sound drops out at times."
+   },
+   {
+    "nom": "Blown",
+    "fr": "mort : il ne reste que le milieu et le bruit.",
+    "en": "dead: only the mids and the noise are left."
+   }
+  ]
+ },
+ "p:square": {
+  "fr": [
+   "Square",
+   "Ta note devient une onde carrée, avec l'octave du dessous et celle du dessus.",
+   "Une note à la fois. Une guitare sonne comme un vieux jeu vidéo."
+  ],
+  "en": [
+   "Square",
+   "Your note becomes a square wave, with the octave below and the one above.",
+   "One note at a time. A guitar sounds like an old video game."
+  ],
+  "choix": [
+   {
+    "nom": "Square",
+    "fr": "un carré plein.",
+    "en": "a full square."
+   },
+   {
+    "nom": "Spike",
+    "fr": "des pointes : fin et nerveux.",
+    "en": "spikes: thin and nervous."
+   },
+   {
+    "nom": "Deep",
+    "fr": "deux octaves plus bas.",
+    "en": "two octaves lower."
+   },
+   {
+    "nom": "Cross",
+    "fr": "l'octave et la note se multiplient.",
+    "en": "the octave and the note multiply."
+   }
+  ]
+ },
+ "p:mangler": {
+  "fr": [
+   "Mangler",
+   "Le son devient des nombres, et les nombres sont mélangés.",
+   "Le plus méchant de tous. Dry en garde un peu de propre."
+  ],
+  "en": [
+   "Mangler",
+   "The sound becomes numbers, and the numbers are scrambled.",
+   "The nastiest of all. Dry keeps some of it clean."
+  ],
+  "choix": [
+   {
+    "nom": "Flip",
+    "fr": "des chiffres se retournent.",
+    "en": "digits flip over."
+   },
+   {
+    "nom": "Mask",
+    "fr": "des chiffres manquent.",
+    "en": "digits go missing."
+   },
+   {
+    "nom": "Shift",
+    "fr": "tout est décalé : l'attaque revient ailleurs.",
+    "en": "everything is shifted: the attack comes back elsewhere."
+   },
+   {
+    "nom": "Cross",
+    "fr": "chaque nombre se mélange avec celui d'avant.",
+    "en": "each number is mixed with the one before."
+   }
+  ]
+ },
+ "circuit": {
+  "fr": [
+   "Circuit",
+   "Quatre façons de saturer dans la même pédale. Le dessin est la vraie onde de chacune.",
+   "Change-le pendant que ça joue : les volumes sont égaux."
+  ],
+  "en": [
+   "Circuit",
+   "Four ways to distort in the same pedal. The drawing is the real wave of each one.",
+   "Change it while it plays: the levels are matched."
+  ]
+ },
+ "s*.tight": {
+  "fr": [
+   "Tight",
+   "Enlève du grave avant la saturation.",
+   "Des notes graves nettes et serrées. À zéro, tout passe."
+  ],
+  "en": [
+   "Tight",
+   "Removes low end before the distortion.",
+   "Clean, tight low notes. At zero, everything goes through."
+  ]
+ },
+ "s*.bell": {
+  "fr": [
+   "Mid EQ",
+   "Creuse ou pousse les médiums après la saturation.",
+   "Vers le haut, la guitare passe devant ; vers le bas, elle fait un mur."
+  ],
+  "en": [
+   "Mid EQ",
+   "Scoops or lifts the mids after the distortion.",
+   "Up, the guitar steps forward; down, it makes a wall."
+  ]
+ },
+ "s*.shut": {
+  "fr": [
+   "Gate",
+   "Ferme la pédale entre les notes. À zéro, éteint.",
+   "Des silences nets même à plein gain."
+  ],
+  "en": [
+   "Gate",
+   "Shuts the pedal between notes. At zero, off.",
+   "Clean silences even at full gain."
+  ]
+ },
+ "s*.dry": {
+  "fr": [
+   "Dry",
+   "Remet un peu du son d'avant, sans saturation.",
+   "Pour une basse : le grave reste plein sous la saleté."
+  ],
+  "en": [
+   "Dry",
+   "Brings back some of the sound from before, undistorted.",
+   "For a bass: the lows stay full under the dirt."
+  ]
+ },
+ "p:wah": {
+  "fr": [
+   "Wah",
+   "La pédale qu'on bouge au pied. Move la bouge toute seule.",
+   "Automatise Pedal, ou relie-lui un modulateur."
+  ],
+  "en": [
+   "Wah",
+   "The pedal you rock with your foot. Move rocks it by itself.",
+   "Automate Pedal, or map a modulator to it."
+  ]
+ },
+ "p:auto-wah": {
+  "fr": [
+   "Auto Wah",
+   "Un wah qui s'ouvre quand tu joues fort.",
+   "Funk, et basse aussi."
+  ],
+  "en": [
+   "Auto Wah",
+   "A wah that opens when you play hard.",
+   "Funk, and bass too."
+  ]
+ },
+ "p:eq": {
+  "fr": [
+   "EQ",
+   "Quatre bandes pour creuser ou pousser.",
+   "Après l'ampli, pour caler le son dans le mix."
+  ],
+  "en": [
+   "EQ",
+   "Four bands to cut or push.",
+   "After the amp, to fit the sound in the mix."
+  ]
+ },
+ "p:talk": {
+  "fr": [
+   "Talk",
+   "La guitare dit des voyelles."
+  ],
+  "en": [
+   "Talk",
+   "The guitar speaks vowels."
+  ]
+ },
+ "p:octaver": {
+  "fr": [
+   "Octaver",
+   "Une et deux octaves plus bas, comme une basse avec toi.",
+   "Une note à la fois."
+  ],
+  "en": [
+   "Octaver",
+   "One and two octaves down, like a bass player with you.",
+   "One note at a time."
+  ]
+ },
+ "p:pitch": {
+  "fr": [
+   "Pitch",
+   "Une deuxième note à l'intervalle choisi.",
+   "+7 pour des quintes, +12 pour l'octave."
+  ],
+  "en": [
+   "Pitch",
+   "A second note at the chosen interval.",
+   "+7 for fifths, +12 for the octave."
+  ]
+ },
+ "p:detune": {
+  "fr": [
+   "Detune",
+   "Deux copies un peu fausses, à gauche et à droite.",
+   "Pour élargir un son clair."
+  ],
+  "en": [
+   "Detune",
+   "Two slightly detuned copies, left and right.",
+   "To widen a clean sound."
+  ]
+ },
+ "p:chorus": {
+  "fr": [
+   "Chorus",
+   "Des copies qui ondulent : plus large, plus liquide.",
+   "Arpèges clairs."
+  ],
+  "en": [
+   "Chorus",
+   "Copies that sway: wider, more liquid.",
+   "Clean arpeggios."
+  ]
+ },
+ "p:flanger": {
+  "fr": [
+   "Flanger",
+   "Un peigne qui balaie, comme un avion qui passe."
+  ],
+  "en": [
+   "Flanger",
+   "A comb that sweeps, like a plane passing by."
+  ]
+ },
+ "p:phaser": {
+  "fr": [
+   "Phaser",
+   "Des creux qui voyagent dans le son.",
+   "Lent et profond pour planer."
+  ],
+  "en": [
+   "Phaser",
+   "Notches that travel through the sound.",
+   "Slow and deep to float."
+  ]
+ },
+ "p:tremolo": {
+  "fr": [
+   "Tremolo",
+   "Le volume qui bat. Sync le cale au tempo."
+  ],
+  "en": [
+   "Tremolo",
+   "The volume pulsing. Sync locks it to the tempo."
+  ]
+ },
+ "p:vibrato": {
+  "fr": [
+   "Vibrato",
+   "La hauteur qui ondule."
+  ],
+  "en": [
+   "Vibrato",
+   "The pitch swaying."
+  ]
+ },
+ "p:vibe": {
+  "fr": [
+   "Vibe",
+   "Un phaser ancien, qui boite un peu.",
+   "Rock des années soixante."
+  ],
+  "en": [
+   "Vibe",
+   "An old phaser with a slight limp.",
+   "Sixties rock."
+  ]
+ },
+ "p:rotary": {
+  "fr": [
+   "Rotary",
+   "Un haut-parleur qui tourne, comme derrière un orgue.",
+   "Speed passe de lent à rapide."
+  ],
+  "en": [
+   "Rotary",
+   "A spinning speaker, like behind an organ.",
+   "Speed goes from slow to fast."
+  ]
+ },
+ "p:ring": {
+  "fr": [
+   "Ring",
+   "Le son multiplié par une note : cloches et robots."
+  ],
+  "en": [
+   "Ring",
+   "The sound multiplied by a note: bells and robots."
+  ]
+ },
+ "p:delay": {
+  "fr": [
+   "Delay",
+   "Des échos nets. Sync les cale au tempo."
+  ],
+  "en": [
+   "Delay",
+   "Clean echoes. Sync locks them to the tempo."
+  ]
+ },
+ "p:tape-echo": {
+  "fr": [
+   "Tape Echo",
+   "Un écho à bande : il s'use et il flotte."
+  ],
+  "en": [
+   "Tape Echo",
+   "A tape echo: it wears out and it drifts."
+  ]
+ },
+ "p:analog-echo": {
+  "fr": [
+   "Analog Echo",
+   "Un écho sombre, qui se fond derrière."
+  ],
+  "en": [
+   "Analog Echo",
+   "A dark echo that melts behind."
+  ]
+ },
+ "p:ping-pong": {
+  "fr": [
+   "Ping Pong",
+   "Les échos rebondissent de gauche à droite."
+  ],
+  "en": [
+   "Ping Pong",
+   "The echoes bounce from left to right."
+  ]
+ },
+ "p:reverse": {
+  "fr": [
+   "Reverse",
+   "Chaque morceau revient à l'envers.",
+   "Avec une reverb derrière."
+  ],
+  "en": [
+   "Reverse",
+   "Each piece comes back in reverse.",
+   "With a reverb behind it."
+  ]
+ },
+ "p:spring": {
+  "fr": [
+   "Spring",
+   "Le ressort au fond d'un vieil ampli."
+  ],
+  "en": [
+   "Spring",
+   "The spring inside an old amp."
+  ]
+ },
+ "p:room": {
+  "fr": [
+   "Room",
+   "Une pièce, courte et naturelle."
+  ],
+  "en": [
+   "Room",
+   "A room, short and natural."
+  ]
+ },
+ "p:hall": {
+  "fr": [
+   "Hall",
+   "Une grande salle."
+  ],
+  "en": [
+   "Hall",
+   "A large hall."
+  ]
+ },
+ "p:shimmer": {
+  "fr": [
+   "Shimmer",
+   "Une reverb qui monte à l'octave, comme un choeur.",
+   "Nappes de guitare."
+  ],
+  "en": [
+   "Shimmer",
+   "A reverb rising an octave, like a choir.",
+   "Guitar pads."
+  ]
+ },
+ "p:freeze": {
+  "fr": [
+   "Freeze",
+   "Attrape le dernier instant et le tient. Monte Hold, joue par-dessus.",
+   "Automatise Hold."
+  ],
+  "en": [
+   "Freeze",
+   "Grabs the last moment and holds it. Raise Hold, play on top.",
+   "Automate Hold."
+  ]
+ },
+ "a:direct": {
+  "fr": [
+   "Direct",
+   "Pas d'ampli : le son passe tel quel."
+  ],
+  "en": [
+   "Direct",
+   "No amp: the sound passes as it is."
+  ]
+ },
+ "a:glass": {
+  "fr": [
+   "Glass",
+   "Clair et brillant, américain.",
+   "Funk, arpèges, ambiant."
+  ],
+  "en": [
+   "Glass",
+   "Clean and bright, American.",
+   "Funk, arpeggios, ambient."
+  ]
+ },
+ "a:jangle": {
+  "fr": [
+   "Jangle",
+   "Clair qui accroche, anglais, des aigus qui sonnent.",
+   "Accords ouverts."
+  ],
+  "en": [
+   "Jangle",
+   "Clean with some bite, British, ringing highs.",
+   "Open chords."
+  ]
+ },
+ "a:tweed": {
+  "fr": [
+   "Tweed",
+   "Petit et vieux, il cède dès qu'on joue fort.",
+   "Blues."
+  ],
+  "en": [
+   "Tweed",
+   "Small and old, it breaks up as soon as you dig in.",
+   "Blues."
+  ]
+ },
+ "a:crunch": {
+  "fr": [
+   "Crunch",
+   "Le rock classique : ça mord sans noyer."
+  ],
+  "en": [
+   "Crunch",
+   "Classic rock: it bites without drowning."
+  ]
+ },
+ "a:lead": {
+  "fr": [
+   "Lead",
+   "Long et chantant, des médiums épais.",
+   "Solos."
+  ],
+  "en": [
+   "Lead",
+   "Long and singing, with thick mids.",
+   "Solos."
+  ]
+ },
+ "a:stack": {
+  "fr": [
+   "Stack",
+   "Beaucoup de gain, serré, les médiums creusés.",
+   "Métal."
+  ],
+  "en": [
+   "Stack",
+   "A lot of gain, tight, scooped mids.",
+   "Metal."
+  ]
+ },
+ "a:wall": {
+  "fr": [
+   "Wall",
+   "Le plus lourd et le plus net.",
+   "Accordages graves."
+  ],
+  "en": [
+   "Wall",
+   "The heaviest and the tightest.",
+   "Low tunings."
+  ]
+ },
+ "a:bass-tube": {
+  "fr": [
+   "Bass Tube",
+   "Une grosse tête à lampes pour basse, chaude.",
+   "Rock."
+  ],
+  "en": [
+   "Bass Tube",
+   "A big, warm tube head for bass.",
+   "Rock."
+  ]
+ },
+ "a:bass-punch": {
+  "fr": [
+   "Bass Punch",
+   "Une tête de basse moderne, propre et rapide.",
+   "Funk, slap."
+  ],
+  "en": [
+   "Bass Punch",
+   "A modern bass head, clean and fast.",
+   "Funk, slap."
+  ]
+ },
+ "a:bass-round": {
+  "fr": [
+   "Bass Round",
+   "Une basse ronde et feutrée.",
+   "Soul."
+  ],
+  "en": [
+   "Bass Round",
+   "A round, muffled bass.",
+   "Soul."
+  ]
+ },
+ "b:no-cab": {
+  "fr": [
+   "No Cab",
+   "Pas de baffle : le son brut de l'ampli.",
+   "Pour un son de synthé, ou ton propre baffle derrière."
+  ],
+  "en": [
+   "No Cab",
+   "No cabinet: the raw sound of the amp.",
+   "For a synth, or your own cabinet behind it."
+  ]
+ },
+ "b:1x10": {
+  "fr": [
+   "1x10",
+   "Petit, serré, médium."
+  ],
+  "en": [
+   "1x10",
+   "Small, tight, in the mids."
+  ]
+ },
+ "b:1x12-open": {
+  "fr": [
+   "1x12 Open",
+   "Ouvert à l'arrière : aéré.",
+   "Sons clairs."
+  ],
+  "en": [
+   "1x12 Open",
+   "Open at the back: airy.",
+   "Clean sounds."
+  ]
+ },
+ "b:2x12": {
+  "fr": [
+   "2x12",
+   "Large et équilibré."
+  ],
+  "en": [
+   "2x12",
+   "Wide and balanced."
+  ]
+ },
+ "b:4x12": {
+  "fr": [
+   "4x12",
+   "Le gros baffle du rock, il pousse dans le bas."
+  ],
+  "en": [
+   "4x12",
+   "The big rock cabinet, it pushes the lows."
+  ]
+ },
+ "b:4x12-modern": {
+  "fr": [
+   "4x12 Modern",
+   "Plus grave et plus creusé.",
+   "Métal."
+  ],
+  "en": [
+   "4x12 Modern",
+   "Deeper and more scooped.",
+   "Metal."
+  ]
+ },
+ "b:1x15-bass": {
+  "fr": [
+   "1x15 Bass",
+   "Un seul grand cône, rond."
+  ],
+  "en": [
+   "1x15 Bass",
+   "A single big cone, round."
+  ]
+ },
+ "b:4x10-bass": {
+  "fr": [
+   "4x10 Bass",
+   "Rapide et précis.",
+   "Slap, médiator."
+  ],
+  "en": [
+   "4x10 Bass",
+   "Fast and precise.",
+   "Slap, pick."
+  ]
+ },
+ "b:8x10-bass": {
+  "fr": [
+   "8x10 Bass",
+   "Le frigo : énorme.",
+   "Rock."
+  ],
+  "en": [
+   "8x10 Bass",
+   "The fridge: enormous.",
+   "Rock."
+  ]
+ }
+}

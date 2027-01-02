@@ -78,10 +78,10 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ink-primary);
+  color: var(--fr-brun, var(--ink-primary));
   font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -149,7 +149,7 @@
   display: grid;
   gap: var(--espace-16);
   padding-top: var(--espace-24);
-  border-top: 1px solid var(--filet);
+  border-top: 1px solid rgb(33 23 16 / 0.2);
 }
 /* LE BILAN DE LA LECTURE DU LIEN : une phrase, sans l'aplat teinte qui en
    faisait une alerte (ADR-125). */
@@ -159,15 +159,16 @@
   padding: 0;
   border-radius: 0;
   background: none;
-  color: var(--ink-primary);
+  color: var(--fr-brun, var(--ink-primary));
   font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.45;
 }
 .fs-bilan[data-ton='attention'] {
   background: none;
   /* Pas de filet a gauche : Mika deteste ce crochet (14 novembre 2026,
      DESIGN.md, section 10). */
-  color: var(--accent);
+  color: var(--fr-faute, var(--accent));
 }
 
 /*ms comment : Party form: grid; laid out as a grid */
@@ -202,10 +203,10 @@
   width: 100%;
   max-width: 220px;
   aspect-ratio: 4 / 5;
-  border-radius: var(--rayon-affiche);
+  border-radius: 0;
   object-fit: cover;
-  background: none;
-  border: 1px dashed var(--filet-fort);
+  background: var(--fr-papier, none);
+  border: 2px dashed rgb(33 23 16 / 0.35);
 }
 /*ms comment : Party form: poster actions; in one row */
 .fs-affiche-actions {
@@ -289,21 +290,30 @@
 .fs-note {
   margin: calc(-1 * var(--espace-8)) 0 0;
   font-size: 0.8125rem;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--fr-faute, var(--accent));
+}
+
+/*ms comment : Party form: missing field tag on cream paper */
+.fs-manque {
+  color: var(--fr-faute, var(--accent));
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 /*ms comment : Party form: details; sets its spacing */
 .fs-details {
-  border-top: 1px solid var(--filet);
+  border-top: 1px solid rgb(33 23 16 / 0.2);
   padding-top: var(--espace-12);
 }
 .fs-details summary {
   min-height: 32px;
   display: flex;
   align-items: center;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--fr-brun, var(--ink-primary));
   cursor: pointer;
 }
 .fs-details[open] summary {

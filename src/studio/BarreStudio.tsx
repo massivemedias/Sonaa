@@ -51,7 +51,12 @@ const MOTS: readonly Mot[] = [
     nom: 'RTFM',
     colonnes: [{ liens: [{ href: '#/studio/rtfm', nom: t.rtfm.retour }, ...GUIDES_RTFM.map((s) => ({ href: `#/studio/rtfm/${s}`, nom: nomDuGuide(s) }))] }],
   },
-  { id: 'aide', href: '#/studio/aide', nom: t.contact.aide.menu, colonnes: [] },
+  {
+    id: 'aide',
+    href: '#/studio/aide',
+    nom: t.contact.aide.menu,
+    colonnes: [{ liens: [{ href: '#/studio/morceau', nom: t.premierMorceau.menu }, { href: '#/studio/aide', nom: t.contact.aide.installer }] }],
+  },
 ];
 //ms comment : The order page, at the end of the bar
 const OBTENIR: Lien = { href: '#/studio/obtenir', nom: t.contact.commande.menu };
@@ -60,6 +65,7 @@ const OBTENIR: Lien = { href: '#/studio/obtenir', nom: t.contact.commande.menu }
 const motDe = (hash: string): string => {
   const [, page = '', nom = ''] = /^#\/studio\/([a-z]+)(?:\/([a-z0-9-]+))?/.exec(hash) ?? [];
   if (page === '') return 'studio';
+  if (page === 'morceau') return 'aide';
   if (page !== 'famille' && page !== 'plugin') return page;
   const famille = page === 'famille' ? nom : FAMILLES_STUDIO.find(([, p]) => p.some(([s]) => s === nom))?.[0];
   return EFFETS.some((f) => f === famille) ? 'effets' : (famille ?? '');

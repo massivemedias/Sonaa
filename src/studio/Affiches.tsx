@@ -33,7 +33,7 @@ const ecouter = (suite: () => void): (() => void) => {
 };
 /** Assez large pour deux affiches cote a cote. */
 //ms comment : Whether two posters fit side by side
-const useMurLarge = (): boolean => useSyncExternalStore(ecouter, () => window.matchMedia(LARGE).matches);
+export const useMurLarge = (): boolean => useSyncExternalStore(ecouter, () => window.matchMedia(LARGE).matches);
 
 //ms comment : What a poster needs
 interface Affiche {
@@ -57,7 +57,7 @@ interface Affiche {
    (31 decembre 2026). Loin de l'ecran, le dessin est entier et ne coute rien.
    La marge est d'un demi-ecran : l'animation est en place avant qu'on la voie. */
 //ms comment : Marks a poster while it is within half a screen of the window
-const guetterLaPresence = (el: HTMLElement): (() => void) => {
+export const guetterLaPresence = (el: HTMLElement): (() => void) => {
   const guet = new IntersectionObserver((liste) => {
     el.toggleAttribute('data-pres', liste[liste.length - 1]?.isIntersecting ?? false);
   }, { rootMargin: '50% 0px' });
@@ -202,6 +202,7 @@ export function MurDAffiches() {
         <Affiche nom="vintage" fond="creme" image="vintage" />
         <Affiche nom="arp" fond="brun" image="arp-grand" />
         <Affiche nom="patch" fond="nuit" image="patch-grand" />
+        <Affiche nom="backline" fond="creme" image="backline-grand" seule />
       </Famille>
       <Famille cle="batteries" bande={2}>
         <Affiche nom="drum-box" fond="brun" image="drum-box-grand" seule />
@@ -214,11 +215,13 @@ export function MurDAffiches() {
         <Affiche nom="editor" fond="creme" image="editor-grand" />
       </Famille>
       <Famille cle="effets" bande={6}>
+        <Affiche nom="hydra" fond="creme" image="hydra-grand" seule />
         <Affiche nom="filter" fond="sapin" image="filter-grand" />
         <Affiche nom="disto" fond="brun" image="disto-grand" />
         <Affiche nom="reverb" fond="nuit" image="reverb-grand" seule />
         <Affiche nom="comp" fond="creme" image="comp-grand" />
         <Affiche nom="hell" fond="brun" image="hell-grand" />
+        <Affiche nom="zenith" fond="sapin" image="zenith-grand" seule />
       </Famille>
       <Habits />
     </div>

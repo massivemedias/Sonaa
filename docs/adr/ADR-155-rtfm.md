@@ -46,3 +46,48 @@ Mika, devant la page de Sonaa Studio : « je ne vois pas le menu, c'est censé �
 
 Remplacé le même jour par ADR-156 : le RTFM est rangé dans le menu de Sonaa Studio, il n'a plus de barre à lui, n'est
 plus dans le menu de sonaa.ca, et son accueil est fait d'images.
+
+## Suite : une page à lire
+
+Mika, le 31 décembre 2026 à 12 h 33, devant le guide d'Arp : « plus fin », « trop grossier comme une présentation
+PowerPoint », « moins interactif aussi ». Sur la carte, il choisit « Une page calme à lire, avec les images et les sons
+à écouter, sans jouet ». Un guide est donc un mode d'emploi imprimé, et les suivants feront pareil :
+
+- Plus d'affiche en haut, plus d'aplats du ruban, plus de grosses lettres dans la page : le nom du plugin, son logo,
+  puis des lignes de deux colonnes (un nom, ce qu'il fait) séparées par un filet.
+- Le petit Arp jouable, la face à cliquer, l'escalier du tutoriel et la recherche de réglages sont retirés. La face est
+  une image numérotée avec sa légende ; les réglages s'ouvrent par groupe.
+- Il ne reste que les sons à cliquer. Un film est une image fixe tant qu'on ne demande pas « Voir et écouter », et
+  s'arrête quand il sort de l'écran. Rien ne bouge seul.
+- Une police à elle, à 12 h 42, devant les grosses lettres rondes (« trouve quelque chose de plus interessant que
+  cette font ») : Sansita Swashed pour le nom, les titres, le slogan et la note, fine et à boucles. Licence OFL, servie
+  par nous (`public/fonts/`). Des lettres en lignes pour le nom du plugin ont duré dix minutes : refusées.
+- L'accueil du RTFM ne change pas.
+
+## Suite : le vrai logo, et tout à l'écran sur ordinateur
+
+Mika, le 31 décembre 2026 à 12 h 54, devant un nom en lettres rayées et un escalier dessiné pour la page : « attention met
+toujours le vrai logo du synth », « je veux pas que ce soit trop scrollable pendant des heures », « je veux le max
+d'infos quand on est en desktop ». Pour tous les guides :
+
+- Le nom d'un plugin est toujours à côté de son dessin à lui, `public/studio/rtfm/<slug>/logo.svg`, copié forme pour
+  forme et couleur pour couleur d'`Emblem.cpp` dans l'app. Jamais un dessin inventé. Un test refuse un guide sans logo.
+- À partir de 1100 px : toute la largeur (1720 px, 2400 sur un très grand écran, barres et pied compris), le sommaire en
+  une ligne qui reste sous le menu, les chapitres deux par deux (trois au-delà de 1900 px), des lignes de 28 px. Le
+  guide d'Arp passe de 17 à 6 écrans. La visite, les presets et les réglages prennent toute la largeur.
+- Pas de grande fin « Sonaa Studio » sous un guide sur ordinateur : la barre mène déjà à la bêta.
+- Sous 1100 px, une colonne et des cibles de 44 px, comme avant.
+
+## Suite : des affiches, comme la page de Studio
+
+Mika, le 31 décembre 2026 à 13 h 13, devant la page à lire en colonnes et en lettres cursives : « non c'est horrible »,
+« c'est le bordel meme le logo », « fait quelque chose comme la page d'accueil de studio quand tu presente les plugins ».
+Ceci remplace le dessin des deux suites d'avant ; restent les sons à cliquer sans jouet et le vrai logo.
+
+- Un guide est une suite d'affiches, celles de `/studio/` (`affiches.css`, `Motif`) : le plugin en grand, puis une par
+  chapitre, son nom, une phrase, un ruban dessiné, ce qu'il y a à savoir, et le vrai écran au pied.
+- Chaque guide dit ses affiches dans `<plugin>.commun.ts` (`ARP_AFFICHE` : le fond, le dessin, pleine largeur ou deux par
+  deux). Les dessins sont dans `src/studio/rtfm/Dessins.tsx`. Un test refuse un chapitre sans affiche.
+- Le sommaire est une bande claire qui reste sous le menu, avec le vrai logo du plugin.
+- La page est plus longue que celle en colonnes, 12 écrans au lieu de 6 sur un ordinateur de 1440 points.
+- Sansita Swashed est retirée du dépôt : les titres reprennent la police des affiches.

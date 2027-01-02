@@ -39,9 +39,16 @@ import {
 import { FaIcon } from './FaIcon.tsx';
 import { SiteNav } from './SiteNav.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
+import { MotifTexteBloc } from './MotifTexteBloc.tsx';
+import { TableauGenres } from './TableauGenres.tsx';
+import { FAMILLE_MOTIF_ID, TOP_30_STYLES, titreStyleSeo } from '../lib/motif-texte.ts';
+import { LIEUX_ET_FESTIVALS } from '../data/lieux-et-festivals.ts';
+import { cheminDansLangue } from '../lib/chemins.ts';
 import { ContributeActions } from './ContributeActions.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
 import { artistesDuGenre, moissonFaiteLe } from '../lib/artistes.ts';
 import { ancreDuSet, setsDunGenre, type SetDJ } from '../lib/sets.ts';
 import { contributionsActives } from '../lib/config.ts';
@@ -369,6 +376,20 @@ export function ParcourirView() {
   const descriptionFamille = familleEn?.description ?? familleCourante?.description ?? null;
   const articleFamille = familleEn?.article ?? familleCourante?.article ?? [];
 
+  //ms comment : Updates document.title to match pre-rendered HTML when browsing root, family and style pages
+  useEffect(() => {
+    if (niveau.k === 'genre' && genreCourant) {
+      poserTitrePage(
+        titreStyleSeo(genreCourant.label, genreCourant.bpmRange, langue, TOP_30_STYLES.has(genreCourant.id))
+      );
+    } else if (niveau.k === 'famille' && familleCourante) {
+      const nb = STRUCTURES[niveau.fi]?.genres.length ?? 0;
+      poserTitrePage(t.stylesFamilleTitreSeo(familleCourante.label, nb));
+    } else {
+      poserTitrePage(t.stylesIndexTitreSeo);
+    }
+  }, [niveau, genreCourant, familleCourante]);
+
   /* --- Rendu ------------------------------------------------------------- */
 
   const enTete = (
@@ -448,7 +469,7 @@ export function ParcourirView() {
                 dans une phrase, pas dans une case. */}
             <header className="pv-page-tete tete-affiche" data-titre="long">
               <AfficheDePage de="styles" />
-              <h1 className="pv-page-titre">{t.accueilStylesTitre(TOUS.length, FAMILIES.length)}</h1>
+              <h1 className="pv-page-titre">{t.stylesIndexH1}</h1>
               <p className="pv-page-chapeau">
                 {t.stylesChapeau(N_MORCEAUX.toLocaleString(langue === 'fr' ? 'fr-CA' : 'en-CA'))}
               </p>
@@ -498,6 +519,7 @@ export function ParcourirView() {
                 );
               })}
             </div>
+            <TableauGenres />
           </>
         )}
 
@@ -597,6 +619,10 @@ export function ParcourirView() {
               </section>
             )}
 
+            {FAMILLE_MOTIF_ID[familleCourante.id] && (
+              <MotifTexteBloc genreId={FAMILLE_MOTIF_ID[familleCourante.id]!} label={familleCourante.label} />
+            )}
+
             {/* L'ARTICLE DE LA FAMILLE, sous la description qui l'annonce.
 
                 Meme rendu que celui d'un genre, volontairement : c'est la
@@ -631,6 +657,8 @@ export function ParcourirView() {
             allerFamille={() => aller({ k: 'famille', fi: niveau.fi })}
           />
         )}
+
+        <BandeStudio sorte="style" sujet={niveau.k === 'genre' ? genreCourant?.label : familleCourante?.label} />
 
         {/* LE PIED DE PAGE MANQUAIT ICI, ET SEULEMENT ICI.
 
@@ -1189,6 +1217,38 @@ function PageGenre({ genre, famille, lecture, jouer, basculer, allerFamille }: P
           filiationDebattue={genre.confidence === 'debated'}
         />
       )}
+
+      {TOP_30_STYLES.has(genre.id) && <MotifTexteBloc genreId={genre.id} label={genre.label} />}
+
+      {(() => {
+        const cible = genre.label.toLowerCase();
+        const fam = famille.label.toLowerCase();
+        const fests = LIEUX_ET_FESTIVALS.filter(
+          (l) =>
+            l.type === 'festival' &&
+            !l.inactif &&
+            l.styles.some((s) => s.toLowerCase() === cible || s.toLowerCase() === fam)
+        )
+          .sort((a, b) => b.capacite - a.capacite)
+          .slice(0, 6);
+        if (fests.length === 0) return null;
+        return (
+          <section className="pv-festivals-lies">
+            <h3 className="pv-motif-titre">{t.styleFestivalsTitre}</h3>
+            <ul>
+              {fests.map((f) => (
+                <li key={f.id}>
+                  <a href={cheminDansLangue(`/festivals/${f.id}/`, langue)}>{f.nom}</a> ({f.ville[langue]},{' '}
+                  {f.prochaineEdition?.debut ? f.prochaineEdition.debut.slice(0, 4) : t.dateAVenir})
+                </li>
+              ))}
+            </ul>
+            <p>
+              <a href={cheminDansLangue('/soirees/', langue)}>{t.styleSoireesLien}</a>
+            </p>
+          </section>
+        );
+      })()}
 
       {/* CE QUE LA COMMUNAUTE A DEPOSE DANS CE STYLE.
 

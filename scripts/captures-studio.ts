@@ -75,13 +75,14 @@ await Promise.all(
    captures.json, que la page lit pour garder leur place. */
 //ms comment : Raw captures of the plugins
 const NOMS = existsSync(`${dossier}/plugins`) ? readdirSync(`${dossier}/plugins`).filter((f) => f.endsWith('.png')) : [];
-/* VINTAGE ET BASS SONT COUPES A GAUCHE : cette partie de leur face porte le nom
-   de machines, des marques ecrites a l'envers, qui n'ont pas leur place dans
-   une page publique. Le reste est montre tel quel. */
-//ms comment : How many pixels to cut on the left, by plugin
-const COUPE: Record<string, number> = { vintage: 284, bass: 366 };
-//ms comment : How many pixels to cut at the bottom, by plugin: a bar cut in two by the left cut
-const PIED: Record<string, number> = { bass: 56 };
+/* VINTAGE EST MONTRE DE PRES : a gauche, dans la barre et sur la plaque de sa
+   face, le nom de la machine est une marque ecrite a l'envers, qui n'a pas sa
+   place dans une page publique. On garde trois grandes cases du panneau et sa
+   main gauche, telles quelles. */
+//ms comment : The part of a face that is kept, in pixels of the PNG, by plugin
+const CADRE: Record<string, { readonly left: number; readonly top: number; readonly width: number; readonly height: number }> = {
+  vintage: { left: 281, top: 50, width: 1376, height: 562 },
+};
 /* LE THEME DE CHAQUE AFFICHE : celui qui ressort sur son fond (Affiches.tsx).
    Ses captures ne servent qu'a elle. */
 //ms comment : Theme of the app used on each poster
@@ -92,6 +93,7 @@ const AFFICHES: Record<string, string> = {
   kick: 'ruban', snare: 'ruban', hat: 'ruban', clap: 'ruban', tom: 'ruban', cymbal: 'ruban', bell: 'ruban', perc: 'ruban',
   'decks-grand': 'ruban', 'sampler-grand': 'retrocreme', 'editor-grand': 'retronuit',
   'filter-grand': 'retrocreme', 'disto-grand': 'retronuit', 'reverb-grand': 'retrocreme', 'comp-grand': 'ruban', 'hell-grand': 'retrocreme',
+  'backline-grand': 'ruban', 'hydra-grand': 'retronuit', 'zenith-grand': 'retrocreme',
 };
 //ms comment : Size of each picture written
 const mesures: Record<string, [number, number]> = {};
@@ -107,11 +109,10 @@ const preparer = async (fichier: string): Promise<void> => {
   ];
   if (sorties.length === 0) return;
   const image = sharp(`${dossier}/plugins/${fichier}`);
-  const { width = 0, height: haut = 0 } = await image.metadata();
-  const height = haut - (PIED[nom] ?? 0);
-  const gauche = COUPE[nom] ?? 0;
-  mesures[nom] = [Math.round((width - gauche) / 2), Math.round(height / 2)];
-  const prete = image.extract({ left: gauche, top: 0, width: width - gauche, height }).resize({ width: LARGEUR_MAX, withoutEnlargement: true });
+  const { width = 0, height = 0 } = await image.metadata();
+  const cadre = CADRE[nom] ?? { left: 0, top: 0, width, height };
+  mesures[nom] = [Math.round(cadre.width / 2), Math.round(cadre.height / 2)];
+  const prete = image.extract(cadre).resize({ width: LARGEUR_MAX, withoutEnlargement: true });
   await Promise.all(sorties.map((sortie) => prete.clone().webp({ quality: 74, effort: 4 }).toFile(`${SORTIE}${sortie}.webp`)));
 };
 for (let i = 0; i < NOMS.length; i += 8) await Promise.all(NOMS.slice(i, i + 8).map(preparer));

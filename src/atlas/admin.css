@@ -327,8 +327,8 @@
   margin-top: var(--espace-32);
 }
 
-/* L'ONGLET REFRESH (28 novembre 2026) : voir RefreshAdmin.tsx. Des cases sur
-   une ligne, sans cadre, et un bouton plein en capitales. Aucune boite. */
+/* L'ONGLET REFRESH (28 novembre 2026, refonte gratuite 1er janvier 2027) :
+   des cases sans cadre et un bouton franc a l'accent, sans boite ni pilule. */
 /*ms comment : Admin: refresh parts; in one row */
 .admin-refresh-parties {
   display: flex;
@@ -339,6 +339,9 @@
   border: 0;
 }
 .admin-refresh-parties legend {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
   margin-bottom: var(--espace-8);
   padding: 0;
   font-family: var(--police-mono);
@@ -348,6 +351,18 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+/*ms comment : Admin: select-all toggle inside refresh legend */
+.admin-refresh-tout {
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: var(--chasse-mono);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.admin-refresh-tout:hover {
+  color: var(--accent-jaune);
+}
 .admin-refresh-parties label {
   display: inline-flex;
   align-items: center;
@@ -355,15 +370,46 @@
   min-height: 2.75rem;
   cursor: pointer;
 }
-/*ms comment : Admin: refresh button, inside the admin box; sets its size */
+.admin-refresh-parties input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+/*ms comment : Admin: refresh action row with primary button and free note */
+.admin-refresh-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+  margin-top: var(--espace-8);
+}
+/*ms comment : Admin: refresh primary accent button */
 .admin .admin-refresh-bouton {
   min-height: 3rem;
-  padding: 0 var(--espace-32);
-  border-radius: 0;
+  padding-inline: var(--espace-32);
+  border-color: var(--accent);
+  border-radius: var(--rayon-carte);
   font-family: var(--police-mono);
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+.admin .admin-refresh-bouton:hover:not(:disabled) {
+  border-color: var(--accent-jaune);
+}
+.admin .admin-refresh-bouton:disabled {
+  cursor: not-allowed;
+}
+/*ms comment : Admin: plain inline note showing zero AI cost */
+.admin-refresh-gratuit {
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: var(--chasse-mono);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
 }
 /*ms comment : Admin: refresh list; sets its spacing */
 .admin-refresh-liste {
@@ -388,15 +434,4 @@
   min-height: 2.75rem;
   margin-right: var(--espace-16);
   cursor: pointer;
-}
-/*ms comment : Admin: refresh confirm button; in one row */
-.admin-refresh-confirmer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-16);
-}
-.admin-refresh-confirmer p {
-  flex-basis: 100%;
-  margin: 0;
 }

@@ -36,11 +36,12 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright-core';
+import { portLibre } from './lib/port-libre.ts';
 
 //ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 //ms comment : Port of the local server
-const PORT = 4188;
+const PORT = await portLibre();
 /* LE SITE EN LIGNE SUR DEMANDE : `SONAA_URL=https://sonaa.ca`. En local, la
    source des soirees refuse l'origine 127.0.0.1 et l'accueil n'a pas de
    cartes ; en ligne, elles sont mesurees avec le reste. */
@@ -78,7 +79,20 @@ const PAGES: readonly { chemin: string; attend: string; nom: string }[] = [
   { nom: 'studio', chemin: '/studio/', attend: '.stu-familles' },
   /* Le RTFM (ADR-155) : son accueil et un guide entier. */
   { nom: 'rtfm', chemin: '/studio/rtfm/', attend: '.rtfm-tete' },
-  { nom: 'rtfm-arp', chemin: '/studio/rtfm/arp/', attend: '.rtfm-corps' },
+  { nom: 'rtfm-arp', chemin: '/studio/rtfm/arp/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-backline', chemin: '/studio/rtfm/backline/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-bass', chemin: '/studio/rtfm/bass/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-tandem', chemin: '/studio/rtfm/tandem/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-limbo', chemin: '/studio/rtfm/limbo/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-touch', chemin: '/studio/rtfm/touch/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-wave', chemin: '/studio/rtfm/wave/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-vintage', chemin: '/studio/rtfm/vintage/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-patch', chemin: '/studio/rtfm/patch/', attend: '.rtfm-dedans' },
+  { nom: 'rtfm-espace', chemin: '/studio/rtfm/espace/', attend: '.rtfm-reperes' },
+  { nom: 'rtfm-couleur', chemin: '/studio/rtfm/couleur/', attend: '.rtfm-reperes' },
+  { nom: 'rtfm-dynamique', chemin: '/studio/rtfm/dynamique/', attend: '.rtfm-reperes' },
+  { nom: 'rtfm-outils', chemin: '/studio/rtfm/outils/', attend: '.rtfm-reperes' },
+  { nom: 'rtfm-samplers', chemin: '/studio/rtfm/samplers/', attend: '.rtfm-reperes' },
 ];
 
 /* UN BUILD SANS SUPABASE, faute de `.env` (une session cloud, par exemple).

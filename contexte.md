@@ -35,39 +35,95 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 - Caches npm, uv et pip dans `_Dependances/caches`, donc dans Drive.
 - Ici : `npm ci` puis `npm run publier` depuis un terminal zsh, sans préfixe de PATH. Les anciens `.outils.nosync/node`, `.node_modules.nosync` et le cache npm local sont supprimés ; `.outils.nosync/deploy-main` (clone de déploiement) est conservé.
 
-## ÉTAT DE PUBLICATION (31 déc 2026)
+## ÉTAT DE PUBLICATION (2 janv. 2027)
+
+- **Formulaires rétro SONAA sans bordure autour des champs, sur `main`** (2 janv. 2027) : nouvelle feuille partagée `src/design/formulaire-retro.css` (ruban 7 couleurs, affiche bleu nuit avec motif, feuille crème `#f0dfb9`, champs ivoire `#fdf8ea` sans bordure autour des inputs, selects et textareas, zéro crochet à gauche), appliquée à tous les formulaires utilisateurs : Radar et Déposer une démo (`RadarLabels.tsx`, `DemosPage.tsx`), Annoncer (`AnnoncerPage.tsx`), Profil et Déposer/Modifier un son (`ProfilPage.tsx`, `ModifierSet.tsx`, `profil.css`), Ajouter une soirée (`FormulaireSoiree.tsx`, `formulaire-soiree.css`), Mise en avant (`MettreEnAvant.tsx`), Commentaires (`MixtapeSociale.tsx`), Contributions (`contribute.css`), Billetterie (`billetterie.css`) et Contact/Prévenir (`prevenir.css`).
+
+- **Police des titres Fredoka à la place de Titan One, sur `main`** (2 janv. 2027) : remplacement de `public/fonts/titan-one*` par `public/fonts/fredoka-*` (`src/design/retro.css`, `src/atlas/lieux.css`).
+
+- **Encarts affiliés ciblés en repli des encarts vides, sur `main`** (2 janv. 2027) : lorsque `ENCARTS` n'a aucun annonceur direct actif pour la page, `<Encart />` affiche un encart partenaire sobre ciblé par page via Plugin Boutique, Reverb (Awin) et Amazon.ca (`choisirEncartAffilie` dans `src/lib/encarts.ts`, `lienPromosPluginBoutique` dans `src/lib/affiliation.ts`), avec trois photos éditoriales sombres (`public/encarts/aff-plugins.webp`, `aff-machines.webp`, `aff-sorties.webp`), suppression de la double ligne au contact de `BandeStudio`, mention d'affiliation (incluant Amazon quand applicable), lien inline vers `#/annoncer` et mesure sans cookie dans `mesure_encarts` (`aff-pb-*`, `aff-reverb-*`, `aff-amazon-*`).
+
+- **Bouton Refresh refait et 100 % gratuit (0 jeton IA), publié sur `main`** (2 janv. 2027) : remplacement de `scripts/refresh-ia.ts` (Claude/Anthropic) par `scripts/refresh-gratuit.ts` et `scripts/lib/refresh-gratuit.ts` (+ tests) utilisant uniquement des sources publiques gratuites (JSON-LD, texte HTML et sous-pages billets/info des sites officiels de festivals, Wikidata SPARQL trié par notoriété avec filtrage strict des doublons/rock/arènes/écoles de danse, Wikipédia et `public/lieux-decouverts.json` scoré pour la vie nocturne). Retrait de `budget` et `ANTHROPIC_API_KEY` dans `.github/workflows/refresh.yml`, ajout de `enrichir-labels-wikidata.ts` sous `labels`, lot par défaut porté à 80 festivals et garde `vitest run src/data/lieux-et-festivals.test.ts`. Interface `RefreshAdmin.tsx` refaite avec vrai bouton accent SONAA (`.sp-action.admin-refresh-bouton`), lancement en un clic sans fenêtre de coût, bouton Tout cocher / Tout décocher et mention sobre `0 jeton IA`.
+
+- **Une capture d'écran avec les messages de Sonaa Studio, sur `main`** (2 janv. 2027, demande de Mika, ADR-147) : bouton « Voir la capture » dans l'onglet Messages de l'admin. Migration `20270102000000_capture_studio.sql` à coller dans Supabase ; sans elle, les messages arrivent quand même, sans leur capture.
+
+- **Moissons enrichies : 20 nouveaux flux clubs officiels dans 11 villes et 63 nouveaux festivals 2027 datés, sur `main`** (1er janv. 2027, ADR-166) : ajout de `parserJsonLdSalle()` et `parserTribeSalle()` dans `scripts/ingerer-salles-monde.ts` (+ tests) portant l'adaptateur à 26 salles officielles HTTP 200 sans CAPTCHA (224 soirées retenues en 11 s à blanc, dont Tokyo 15, Barcelone 31, Amsterdam 22, Miami 26, Madrid 18, Toronto 19) ; ajout de `lireDatesTexteFestival()` / `lireDatesFestival()` dans `scripts/lib/dates-festival.ts` (+ tests) et du mode `--tous` dans `scripts/moissonner-dates-festivals.ts` (lot nocturne porté à 80) faisant passer les festivals avec date 2027 vérifiée de 155 à 218. `Moissons de la nuit` relancé en direct après publication.
+
+- **Mission 8 SEO : vitesse mobile (MapLibre et corpus sortis des chemins critiques), écran admin `#/admin/seo`, `docs/seo-suivi.md` et `docs/liens-a-demander.md`, sur `main`** (1er janv. 2027, ADR-165) : séparation de `src/atlas/AtlasLieux.tsx` (chargé à la demande depuis `LieuxPage.tsx`, retirant MapLibre des fiches clubs et festivals), extraction de `src/data/villes-clubs.ts` et passage à `resume-styles.json` dans `CalendrierPage.tsx` et `ChoixStyles.tsx`, retrait de l'import CSS inutilisé `google-sans-flex`, `preconnect` vers le worker dans `index.html` et chargement différé de `LectureArticle` dans `NewsPage.tsx` ; nouvel onglet admin `#/admin/seo` (`src/atlas/SeoAdmin.tsx` + `src/lib/seo-admin.ts` + tests) sans migration ni changement worker (sources dont Perplexity/Copilot/Gemini/Ecosia/Qwant, sortes de pages, tunnel bandes Studio et inscriptions bêta, isolement des robots probables Singapour/centres de données) ; ajout de `docs/seo-suivi.md` (ligne de départ 31 déc. 2026 + Lighthouse avant) et `docs/liens-a-demander.md` (30 sites réels, rien envoyé). Programme SEO 8/8 terminé.
+
+- **Mission 7 SEO : assistants IA (ChatGPT), résumé ville daté, `llms.txt` court et exact, JSON-LD assaini et ancres `#/calendrier` / `#/clubs` vérifiées, sur `main`** (31 déc 2026, ADR-164) : ajout de `src/lib/resume-ville-soirees.ts` (+ tests) et des clés FR/EN dans `src/langue/langue.ts` pour afficher en tête et en HTML pré-rendu une phrase exacte (nombre de soirées, date la plus lointaine, date du relevé) sur les pages de villes et de familles de soirées (`CalendrierPage`, `HeroAccueil`, `prerender.ts`) ; `llms.txt` condensé et dynamique (52 plugins, bêta du 2 janv. au 2 févr. 2027, état `STUDIO_SORTI`, 0 « $0 », vrais comptes de villes/clubs/festivals/labels, liens vérifiés) ; JSON-LD assaini (`SCHEMA_ORG` sur `/en/`, `PUBLISHER_ORG` inline, `availabilityEnds: '2027-01-29'`, `finEvenement()`, retrait des `sameAs` / `image` vides) ; normalisation des barres finales sur `#/calendrier/` et `#/clubs/` dans `src/lib/chemins.ts` (+ tests) ; nouveau contrôle bloquant `scripts/check-jsonld.ts` (`npm run check:jsonld`) dans `scripts/publier.mjs` et `deploy.yml`, et vérifications Playwright ajoutées dans `scripts/check-langue-seo.ts`. Suite : mission 8.
+
+- **Commande à 0 $ liée au compte, jours de bêta restants et décompte avant l'ouverture, sur `main`** (31 déc 2026, ADR-164) : `/studio/obtenir/` montre le compte, la date de fin et les jours qui restent (`src/lib/fin-beta.ts`, lus dans la base), puis remercie une fois la bêta finie ; l'accueil, `/studio/` et la commande portent le décompte jusqu'au samedi 2 janvier, 14 h à Montréal (`src/studio/Decompte.tsx`), qui s'efface tout seul quand Mika active la bêta.
+- **Mission 6 SEO : maillage interne complet, 0 orpheline, 0 lien cassé et contrôle pré-publication, sur `main`** (31 déc 2026, ADR-163) : correction du slug vide du label `трип` qui écrasait `/labels/` et `/en/labels/` (1 436 orphelines + 8 liens cassés corrigés) ; annuaires labels alignés sur les fiches indexables + lien `/labels/demos/` ; ajout de `src/lib/maillage.ts` (`stylesPourMachine`, `machinesPourStyle`, `labelsVoisins`) ; maillage croisé styles <-> labels / festivals / clubs / machines / soirées / Studio, festivals -> clubs et calendrier de la ville, labels -> styles et labels voisins, marques/machines -> 5 à 8 styles + VST3/CLAP/AU, et 5 styles précis sur chaque page Studio (React + pré-rendu) ; nouveau contrôle bloquant `scripts/check-maillage.ts` (`npm run check:maillage`) ajouté à `npm run publier` et `deploy.yml` (0 orpheline, 0 lien cassé, <= 4 clics depuis `/`). Suite : mission 7.
+
+- **Mission 5 SEO : pages à fort potentiel, tableau des 257 genres, motifs texte, festivals 2027 et guide comparatif honnête, sur `main`** (31 déc 2026, ADR-162) : `/styles/` et `/en/styles/` affichent un vrai tableau filtrable (genre, famille, année, BPM, origine sourcée) ; `src/lib/motif-texte.ts` ajoute les grilles de batterie lisibles en texte (`<pre>`) sur les 14 familles, les 30 styles majeurs et dans `CoursDuStyle.tsx` avec liens vers les festivals et soirées ; 34 pages dédiées `/festivals/2027/<pays|mois>/` (9 pays et 8 mois avec >= 5 dates vérifiées, `src/atlas/Festivals2027Page.tsx` sans MapLibre) et mention explicite `date à venir` / `date TBA` ; guide `comparatif-daw` honnête sans promesse tarifaire après la bêta (2 janv. au 2 févr. 2027) ; titres orientés clic sur `/studio/`, `/clubs/<ville>/`, `/soirees/<ville>/`, `/festivals/` et les styles. Suite : mission 6.
+
+- **Mission 3 SEO (lot 2) : 796 labels presque vides cachés aux moteurs, sur `main`** (31 déc 2026, ADR-161, « Oui,
+  cache-les » de Mika) : `noindex, follow` en français et en anglais, règle dans `scripts/lib/labels-minces.ts`. Une fiche
+  revient toute seule dès qu'elle a un vrai texte ou trois sorties. Phrase automatique « Tech House, House, Deep House »
+  retirée de 826 fiches. Suite : mission 5.
+
+- **Mission 3 SEO (lot 1) : ménage de l'index, sitemaps découpés, `lastmod` réel et IndexNow incrémental, sur `main`** (31 déc 2026, ADR-161) : `scripts/lib/sitemaps.ts` (+ tests) découpe `sitemap.xml` en index `<sitemapindex>` vers 8 sitemaps par sorte de page (`studio`, `styles`, `festivals`, `clubs`, `soirees`, `labels`, `machines`, `autres`), garde la vraie date `<lastmod>` par empreinte SHA-1 (`sitemap-empreintes.json`) et limite `indexnow.json` aux adresses vraiment nouvelles ou modifiées (`.github/workflows/deploy.yml` n'envoie rien si la liste est vide). `scripts/prerender.ts` garde vivantes les soirées manuelles passées (90 derniers jours, `noindex` + `canonical` vers la ville), les lieux/festivals `inactif: true` (`noindex` + `canonical` parent) et affiche « Édition terminée » sur les festivals passés (`FicheLieuPage.tsx` + `langue.ts`). `scripts/mesurer-pages-minces.ts` (`npm run audit:seo`) mesure le texte propre, les liens internes cassés et les labels minces. Le lot des labels vides : voir le lot 2 au-dessus.
+
+- **Le lien de la bêta part aussi après l'ouverture, sur `main`** (31 déc 2026, ADR-160, demande de Mika) : la fonction `studio-lien` envoie la lettre de sortie à qui s'inscrit une fois la bêta ouverte, une seule fois par adresse, 80 par jour (migration `20261231190000_lien_studio.sql`). Avant l'ouverture, rien ne part. Sur le calendrier, la bande de Sonaa Studio passe au milieu de la liste, après huit soirées au plus. Si l'agenda met plus de six secondes à répondre, elle se montre en bas de la page en attendant (sinon le contrôle « seo langue » ne la trouve pas).
+
+- **Mission 4 SEO : une bande sobre Sonaa Studio sur chaque page de contenu, sur `main`** (31 déc 2026, ADR-159) : nouveau composant `src/studio/BandeStudio.tsx` (+ `bande-studio.css`), posé en un seul exemplaire sur `CalendrierPage`, `LieuxPage`, `FicheLieuPage`, `ParcourirView` (avec retrait de l'ancien bloc statique de `CoursDuStyle`), `LabelPage`, `MarquesNews` et `NewsPage`. Texte contextuel FR/EN dans `src/langue/langue.ts`, état en direct via `useSortieStudio()` et `etatDuStudio()`, action téléphone « Reçois le lien sur ton ordinateur » ouvrant `src/studio/Prevenir.tsx` (`estMobile()` dans `src/lib/studio.ts`), et mesure sans cookie par sorte de page via `mesurerBandeStudio()` / `cibleMesureStudio()` dans `src/lib/mesure.ts` (branchée sur `mesurerEncart` / `mesure_encarts`, visible dans l'onglet Annonces de l'admin sans redéployer le worker ni migrer la base). Liste des 52 plugins intacte. `scripts/check-langue-seo.ts` vérifie la présence d'exactement 1 `.bande-studio` par page de contenu et l'ouverture de `FenetrePrevenir` sur iPhone.
+
+- **Mission 2 SEO : pages dédiées lieux, festivals, villes et familles de soirées, sur `main`** (31 déc 2026, ADR-157) : `LieuxPage` rend désormais `src/atlas/FicheLieuPage.tsx` (sans monter MapLibre ni `lieux-decouverts.json`) dès que l'adresse vise un club (`?lieu=`) ou un festival (`?festival=`), avec son propre `<h1>`, titre, faits, description, prochaine édition sourcée, styles reliés, prochaines soirées, 5 à 10 voisins utiles et liens retour vers la ville et l'atlas complet. `AtlasLieux` affiche le `<h1>` et le titre propres à la ville ou aux festivals et ajoute le lien « Voir la fiche ». `src/lib/chemins.ts` conserve `?famille=` sur `/soirees/<ville>/<famille>/` (`FAMILLES_SOIREES_SLUGS`) et `CalendrierPage` / `HeroAccueil` affichent le `<h1>` et le titre de la ville ou de la famille sans modifier les préférences sauvegardées ; `ParcourirView` met à jour `document.title` au changement de niveau. `scripts/check-langue-seo.ts` vérifie en plus la parité du `<h1>`, la paire `soirees-famille`, l'absence de `.lx-plan` et l'unicité de `/clubs/toronto-ca/rhythm-toronto/`, `/clubs/berlin-de/berghain-berlin/`, `/clubs/berlin-de/tresor-berlin/`, `/festivals/sonus-croatie/` et `/festivals/ade-amsterdam-pays-bas/`. La validation des doublons dans Google Search Console peut maintenant être demandée.
 
 - **Mission 1 SEO : chaque adresse de contenu impose sa langue, sur `main`** (31 déc 2026, ADR-153) : corrige le défaut Search Console où `/studio/plugin/bass/` (et les autres adresses françaises) s'affichait en anglais pour Googlebot. `langueDeLAdresse(chemin, hash)` impose `fr` ou `en` sur toute adresse de contenu (seule la racine nue `/` suit le navigateur, le choix manuel garde la priorité). `cheminDansLangue()` et `cheminDuHash(hash, cible)` gardent `/en/` pendant la navigation anglaise et font basculer `choisirLangue()` vers la jumelle. `src/atlas/AvisLangue.tsx` affiche un bandeau discret vers la jumelle sans redirection quand la langue de l'adresse diffère de celle du navigateur. `src/lib/seo-tete.ts` préserve le `<title>` pré-rendu au premier chargement et synchronise `canonical`, `og:url`, `hreflang` et `lang`. Contrôle Playwright `scripts/check-langue-seo.ts` (`npm run check:langue-seo`) ajouté à `npm run publier`. Validation des doublons Search Console à demander seulement après la mission 2.
 
 - **Contact, Aide et commande à 0 $** (31 déc 2026, demande de Mika, ADR-154) : « Contact » en premier dans le pied de
   page, une fenêtre pour écrire sans compte, les messages dans l'onglet « Messages » de l'admin (`#/admin/retours`) avec
-  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). En ligne.
-  Reste à appliquer la migration `20261231090000_messages_site.sql` (Supabase demande un oui de Mika à l'écran) : d'ici là,
-  la fenêtre propose d'envoyer le message depuis sa propre boîte. Le vrai paiement est sur une autre branche (ADR-151) et
-  attend le prix.
-- **Les courriels de la passerelle ne partent pas** (vu le 31 déc 2026) : `sonaa-sets` répond 502, « could not find domain
-  config of sending domain ». Avis d'inscription, de message et billets : à activer pour sonaa.ca chez Cloudflare, avec
-  l'accord de Mika.
+  ceux du logiciel, une page Aide (`/studio/aide/`) et une commande à 0 $ (`/studio/obtenir/`). En ligne, base comprise :
+  la migration `20261231090000_messages_site.sql` est installée depuis le 31 déc 2026 à midi (collée par Mika, ne pas la
+  rejouer). Le vrai paiement est sur une autre branche (ADR-151) ; le prix est choisi, la vente reste éteinte.
+- **Avis à Mika par Resend** (31 déc 2026, « Oui » de Mika, ADR-154) : la passerelle Cloudflare répond 502 pour sonaa.ca.
+  La fonction `prevenir-mika` est déployée et la migration `20261231100000_avis_par_resend.sql` installée (31 déc 2026,
+  collée par Mika) : un vrai message d'essai est parti de bout en bout. Les billets passent encore par Cloudflare.
+- **« Ta première track » et la démo filmée** (31 déc 2026, demande de Mika, ADR-158 ; « Ton premier morceau »
+  jusqu'à midi, l'ancienne adresse marche) : `/studio/premiere-track/` et `/en/studio/first-track/`, un film de 1 min 28 par langue puis dix gestes en images,
+  mastering compris. La musique est celle que Mika a choisie le soir même (« Beton ! parfait ! ») ; son avis sur le film est
+  attendu. Ses cinq clips et un son sans saut demandent l'app 1.2.1499 ou plus récente, pas le paquet 1.2.1402 : en publier une avant d'ouvrir
+  les téléchargements ;
+  liés depuis l'accueil du Studio, le menu Aide, la page Aide et la commande à 0 $. Tout vient de la vraie app : une face
+  refaite se corrige aussi ici (sources dans `/mnt/project-files/sonaa/demo/sources/`).
 - **Sonaa Studio est un sous-site, avec son propre menu** (31 déc 2026, demande de Mika, ADR-156) : une barre à lui sous
   celle de sonaa.ca, sur toutes ses pages (Synthés, Batteries, Platines, Effets, RTFM, Aide, Obtenir la bêta). RTFM ne
   va plus jamais dans le menu de sonaa.ca. L'accueil du RTFM est refait en images. Code : `src/studio/BarreStudio.tsx`.
+- **Trois affiches de plus sur `/studio/`** (31 déc 2026) : Hydra, Zenith et Backline ont leur affiche plein écran, chacune son
+  motif (`src/studio/Motifs.tsx`) : 21 affiches de plugin. Backline ferme les synthés, Hydra ouvre les effets, Zenith les ferme.
+- **52 plugins sur le site** (31 déc 2026, demande de Mika) : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont
+  leur page, leur image et leur phrase, en français et en anglais. Seul Channel Mixer n'a pas de page (il est déjà sur
+  chaque piste), il reste nommé dans le RTFM. L'adresse `46-plugins-synthes-effets-integres` garde son nombre : elle est
+  indexée. Un plugin de plus : `src/studio/plugins.ts`, `seo-guides.ts`, `src/langue/studio-page.ts`, `studio-seo.ts`.
 - **Le RTFM, un guide par plugin de Sonaa Studio** (31 déc 2026, demande de Mika, ADR-155) : `/studio/rtfm/`, Read The
   Fuckin' Manual !, un site dans le site, en français et en anglais, avec son fil d'Ariane. Le guide d'Arp
-  est complet (109 sons, 9 images, 3 films, un petit Arp jouable, tutoriels, histoire, versions, note de Mika). Les
+  est complet (109 sons, 5 images, 3 films, tutoriel, histoire, versions, note de Mika).
+  Celui de Backline aussi (206 sons, dont les 77 presets, 5 images, 3 films), le 31 déc 2026. Celui de Bass est en ligne (343 sons, les 21 faces en images,
+  3 films). Celui de Tandem est en ligne. Ceux de Limbo (212 sons) et de Touch
+  (170 sons) sont en ligne. Celui de Wave (2 janv 2027, 327 sons, 4 films, cinq « Comment faire » en images) est en ligne.
+  Celui de Vintage (2 janv 2027, 574 sons, une affiche par machine, 458 presets, cinq « Comment faire ») est sur la
+  branche, avis de Mika attendu avant de publier. Celui de Patch aussi (2 janv 2027, 158 sons, 3 films, les 81 modules, 53 presets,
+  cinq « Comment faire ») : chaque synthé a maintenant son guide. Un guide est fait des mêmes
+  affiches que `/studio/`, une par chapitre (Mika, le même jour : « fais quelque chose comme la page d'accueil de
+  studio ») : un grand nom, un ruban dessiné, le vrai écran, sans jouet, avec le vrai logo du plugin (`logo.svg`, copié
+  de l'app). Les colonnes de texte serrées et les lettres cursives sont refusées. Les
   autres plugins y ont leur place, leurs guides restent à écrire. La note personnelle est un brouillon, avis de Mika
   attendu. Code : `src/studio/rtfm/`, médias : `public/studio/rtfm/`.
 - **Bouton « Activer la bêta »** (30 déc 2026, demande de Mika, ADR-152) : en haut de l'onglet « Bêta du Studio » de
   l'admin. Un clic ouvre les téléchargements sur le site et envoie le courriel de sortie aux membres et à la liste
   d'attente. En ligne, fermé. Il attend deux choses : un paquet 1.2.1372 ou plus récent (« publie » de Mika) et la clé
   `RESEND_API_KEY` posée par Mika dans les secrets de Supabase.
-- **Bêta de Sonaa Studio du 2 au 29 janvier 2027 et son interrupteur** (30 déc 2026, demande de Mika, ADR-150) : onglet
+- **Bêta de Sonaa Studio du 2 janvier au 2 février 2027 et son interrupteur** (30 déc 2026, demande de Mika, ADR-150) : onglet
   « Bêta du Studio » de l'admin (`#/admin/beta`) pour éteindre l'app à distance (tout le monde, vieilles versions, une
   personne), changer la date de fin, le message et le bouton. En ligne le 30 déc 2026, base comprise.
-- **Vendre Sonaa Studio le 29 janvier 2027** (30 déc 2026, demande de Mika, ADR-151) : page `#/studio/licence`, règles de
+- **Vendre Sonaa Studio le 2 février 2027** (30 déc 2026, demande de Mika, ADR-151) : page `#/studio/licence`, règles de
   la vente et licences offertes sous l'onglet « Bêta du Studio » de l'admin, fonction `studio-licence`, passerelle
   `api/studio/*`. Écrit et essayé en local seulement : vente fermée, prix pas décidé, aucun paiement réel essayé. Depuis
   le 31 déc : prix en CAD, USD et EUR selon le pays, et rembourser retire l'accès d'un seul geste. À
   installer avec l'accord de Mika : migration `20261231120000_vente_studio.sql`, fonction, passerelle (à la main).
+  (2 janvier 2027 : page d’achat refaite en reçu, avec rabais, paiement chez Stripe, téléchargements et ordinateurs ; sur la branche, rien en ligne.)
 - **« S'inscrire à la bêta » crée le compte SONAA et met sur la liste d'attente, sur `main`** (29 déc 2026, demande de
   Mika, ADR-149) : courriel et mot de passe, ou Google ; un clic pour qui est déjà connecté. « Se connecter » en haut du
   site ne met toujours personne sur la liste. Code : `src/studio/Prevenir.tsx`, `src/lib/prevenir.ts`,
@@ -92,7 +148,7 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
   (`worker/src/`) changeront au prochain déploiement du worker, qui se fait à la main. La phrase d'accord de
   « Me prévenir » change, donc sa version aussi (`ACCORD`, `src/lib/prevenir.ts`).
 - **Sonaa Studio, le logiciel de sonaa.ca, sur `main`** (29 déc 2026, demande de Mika : « une totale adéquation avec
-  sonaa.ca.. pour tout ») : captures des 46 plugins et des fenêtres refaites sur la 1.2.1294 (`scripts/captures-studio.ts`,
+  sonaa.ca.. pour tout ») : captures des 46 plugins et des fenêtres refaites sur la 1.2.1446 le 31 déc (`scripts/captures-studio.ts`,
   FR et EN), textes périmés corrigés (Bass, Sampler, Wave, Filter EQ...), Repeat devient Glitch (l'ancienne adresse y
   mène), batteries rangées à leur vraie largeur, images de partage refaites. Chaque page de style mène à ses clips dans
   l'app ; l'app, elle, naît aux couleurs du site et ouvre ses pages (menu Aide, À propos, clic droit d'un style).
@@ -157,7 +213,7 @@ Jamais de bloc `=== POUR MIKA ===` (Mika, 29 déc 2026) : écris toute question 
 
 - **Une affiche par plugin et la liste d'attente du Studio publiées sur `main`** (26 déc 2026, demandes de
   Mika, ADR-141) : l'accueil ne garde que l'essentiel du Studio (nom, sortie, une image, « En savoir plus »).
-  Sur `/studio/`, 18 plugins ont chacun leur affiche (figure, couleurs, nom en
+  Sur `/studio/`, 18 plugins (21 depuis le 31 déc) ont chacun leur affiche (figure, couleurs, nom en
   grand, vraie face), captures refaites en 1.1.833 avec les nouveaux Rétro du logiciel et la nouvelle Drum Box. « Me prévenir à la
   sortie » ouvre une petite fenêtre avec un champ courriel ; la liste est dans l'admin, « Liste du Studio »,
   avec le lien de désabonnement de chacun. Aucun envoi sans l'accord de Mika ; les membres du site n'ont pas
@@ -651,6 +707,48 @@ que les labels aillent la chercher selon le style ».
 
 ## JOURNAL DES MISSIONS
 
+- 2 janv 2027, Claude Code : la bêta du Studio finit le 2 février 2027 au lieu du 29 janvier (Mika : « ben plutôt 2 février ») :
+  base, pages, données structurées, `llms.txt` et courriel de sortie ; la 1.2.1522 déjà publiée suit la base (ADR-150).
+- 31 déc 2026, Claude Code : les contrôles du site construit (`pied`, `mobile`, `seo langue`) prennent un port libre au lieu
+  d'un numéro fixe : deux publications lancées en même temps sur le Mac ne se bloquent plus.
+- 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits une troisième fois avec la musique choisie par
+  Mika, sombre et hypnotique, ses cinq clips dans la banque de l'app (1.2.1491), images et textes de la page suivis (ADR-158).
+- 31 déc 2026, Claude Code : commande à 0 $ liée au compte, jours de bêta restants et décompte avant l'ouverture (ADR-164).
+- 31 déc 2026, Claude Code : 796 labels presque vides cachés aux moteurs, phrase automatique retirée de 826 fiches (ADR-161, lot 2).
+- 31 déc 2026, Claude Code : les deux films de « Ta première track » refaits avec une vraie track indie dance, réglée sur
+  les mesures de six tracks du style, et le mastering montré à l'écran ; dix gestes au lieu de neuf, images neuves (ADR-158).
+- 31 déc 2026, Claude Code : le guide d'Arp refait en quinze affiches, comme les plugins sur `/studio/`, chacune son
+  ruban (`src/studio/rtfm/Dessins.tsx`) ; la page serrée en lettres cursives est retirée, sa police aussi (ADR-155).
+- 31 déc 2026, Claude Code : le serveur Discord « Sonaa Studio » créé, son lien sur la page Aide et au bas de `/studio/`
+  (`DISCORD_STUDIO` dans `src/lib/studio.ts`), en français et en anglais.
+- 31 déc 2026, Claude Code : « Ton premier morceau » devient « Ta première track » (page, menus, adresse, film) ; messages
+  du site et avis par courriel installés dans la base et essayés de bout en bout.
+- 31 déc 2026, Claude Code : le guide d'Arp porte le vrai logo d'Arp et tient en 6 écrans sur ordinateur au lieu de 17,
+  chapitres côte à côte (ADR-155).
+- 31 déc 2026, Claude Code : le guide d'Arp refait en page à lire, plus fine et sans jouet (ADR-155, « Suite : une page à
+  lire ») ; nouvelles polices, Monoton et Sansita Swashed ; sons, images et
+  films gardés, en français et en anglais.
+- 31 déc 2026, Claude Code : grandes affiches de Hydra (des cous et leurs têtes), Zenith (le spectre autour d'un cadran) et
+  Backline (une guitare dans le ruban) sur `/studio/`, slogans et captures en français et en anglais.
+- 31 déc 2026, Claude Code : Hydra, Backline, Backline FX, Zenith, Reference et Radar ont leur page (« chaque plugin doit
+  avoir sa place », Mika) : 52 plugins partout, textes et images en français et en anglais, images de partage refaites.
+- 31 déc 2026, Claude Code : le guide de Backline dans le RTFM, en français et en anglais, neuf rubans dessinés de plus ;
+  la barre des chapitres d'un guide ne dépasse plus de l'écran à 1280 points de large.
+- 31 déc 2026, Claude Code : le guide de Bass dans le RTFM, en français et en anglais, avec une grille de ses 21 faces à
+  écouter ; publié le même jour.
+- 31 déc 2026, Claude Code : le guide de Tandem dans le RTFM, en français et en anglais ; publié le soir même.
+- 31 déc 2026, Claude Code : le guide de Limbo dans le RTFM, en français et en anglais (sons, captures, 3 films) ; pas encore publié.
+- 31 déc 2026 : RTFM des effets, une page par famille avec le mode d'emploi complet (manuel.ts, écrit par studio/rtfm/manuel.py depuis les textes d'aide de l'app). Mode d'emploi d'Espace validé par Mika, qui veut des flèches sur chaque face (reperes.ts, Reperes.tsx). Branchée (adresses, pré-rendu, accueil, tests), pas encore publiée.
+- 1er janv 2027 : Espace, Couleur et Dynamique en ligne (ac3ce536). Famille Outils (notes, scope, utility, patch-fx, reference, radar) prête sur la branche, pas publiée ; noms autour des faces réalignés quand une rangée en a moins de quatre.
+- 1er janv 2027 : famille Couleur (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX) écrite de la même façon, sons et faces captés ; sur la branche, pas publiée.
+- 1er janv 2027 : famille Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith) écrite de la même façon, avec flèches ; pas publiée, oui de Mika attendu.
+- 1er janv 2027 : Outils en ligne (00e46bf). Page Samplers (Sampler, One Shot, Cargo, Drum Box) écrite avec flèches, sons et mode d'emploi ; sur la branche, pas publiée, oui de Mika attendu.
+- 2 janv 2027 : « un peu plus complet, slice etc, comment faire » : 18 tutos pas à pas ajoutés à la page Samplers (tutos.ts, images tuto-*), pas publiés.
+- 31 déc 2026, Claude Code : le guide de Touch dans le RTFM, en français et en anglais (170 sons, captures, 3 films) ; pas encore publié.
+- 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
+  anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).
+- 31 déc 2026, Claude Code : toutes les images de Sonaa Studio refaites sur la 1.2.1446 (« attention on a évolué ! », Mika) :
+  46 plugins, fenêtres, affiches, RTFM ; textes accordés (21 styles de Bass, 8 machines de Vintage, 28 circuits, batteries).
 - 31 déc 2026, Claude Code : Sonaa Studio a son propre menu sur toutes ses pages, RTFM quitte celui de sonaa.ca, et
   l'accueil du RTFM montre les vraies faces des plugins (ADR-156).
 - 31 déc 2026, Claude Code : le menu du RTFM se voit, ses sept familles en mots dans sa barre ; un lien RTFM sur `/studio/`
@@ -668,6 +766,9 @@ que les labels aillent la chercher selon le style ».
 Le plus récent en haut. Une ligne par mission : la date, l'auteur, ce qui a changé, où en
 est la publication.
 
+- 2 janv 2027, Claude Code : le guide de Patch dans le RTFM, en français et en anglais ; les réglages y portent le nom de leur module (`scripts/rtfm-textes.ts`) ; pas encore publié.
+- 2 janv 2027, Claude Code : le guide de Vintage dans le RTFM, en français et en anglais ; les noms des réglages que l'aide de l'app laisse à la façade sont dans `scripts/rtfm-textes.ts` ; pas encore publié.
+- 2 janv 2027, Claude Code : le guide de Wave dans le RTFM, en français et en anglais, avec des « Comment faire » en images (bloc `comment`) ; celui de Bass dit que son film montre le style 303BT ; en ligne.
 - 30 déc 2026, Claude Code : images de l'infolettre « Quoi de neuf » mises en ligne (`public/infolettre/nouveautes/`), courriel préparé dans Resend.
 - 31 déc 2026, Claude Code : vente du Studio, sur la branche seulement : trois monnaies, bouton « Rembourser » qui retire l'accès (ADR-151).
 - 29 déc 2026, Claude Code : petits textes des bandes de l'accueil en Fraunces italique (choix de Mika devant cinq
@@ -691,6 +792,7 @@ est la publication.
 - 26 déc 2026, Claude Code : l'atelier de design oublie tout seul la couleur illisible (#bb8368) restée dans le navigateur de Mika sur les plugins de Dynamique. Publié.
 - 26 déc 2026, Claude Code : l'adresse de Sonaa Studio est sonaa.ca/studio, sans `#/studio` au bout, sous-pages comprises (ADR-148). Publié.
 - 26 déc 2026, Antigravity : pages Styles (`#/parcourir`, familles et fiches de genre) refondues dans le thème rétro du ruban : vraies pochettes vinyles sur les 7 bandes de couleurs (contraste AA+ vérifié), fonds d'affiche alternés cohérents entre famille et genres (`pv-hero.tete-affiche`), section éditoriale de famille en deux colonnes avec faits, et largeur de lecture confortable (`66-68ch`). Publié.
+- 2 janv. 2027, Claude Code : capture jointe aux messages de Sonaa Studio (ADR-147), migration à installer.
 - 26 déc 2026, Claude Code : onglet « Bogues du Studio » dans l'admin, pour les messages envoyés depuis Sonaa Studio (ADR-147). Publié.
 - 26 déc 2026, Claude Code : règle ajoutée en tête, chaque message dit où on en est (Fini, En cours, J'ai besoin de toi, En pause), et l'état de l'infolettre.
 - 26 déc 2026, Claude Code : infolettre complète en français puis en anglais (demande de Mika), neuf images `-en` ajoutées dans `public/infolettre/studio/`.

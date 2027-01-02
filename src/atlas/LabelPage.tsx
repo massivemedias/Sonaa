@@ -27,6 +27,7 @@ import { faPause, faPlay } from '@fortawesome/free-solid-svg-icons';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { useLecteurPartage } from '../lecture/LecteurContexte.tsx';
 import { peutEcouter } from '../lib/porte-ecoute.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, estMajor, lieuMaisonMere, nomDuPays, ordreDeNotoriete, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../lib/labels.ts';
@@ -479,6 +480,7 @@ function Fiche({ fiche, style }: { fiche: FicheLabel; style: string | null }) {
           </aside>
         )}
       </div>
+      <BandeStudio sorte="label" sujet={fiche.nom} labelSlug={ecoute ? fiche.slug : undefined} />
     </article>
   );
 }
@@ -630,6 +632,8 @@ function Galerie() {
         </div>
 
       <CarteLabels toutes={ENTREES} entrees={liste} filtreActif={Boolean(terme || pays)} slugCible={slugCible} />
+
+      <BandeStudio sorte="label" />
 
       {uneVue && UNE.length > 0 && (
         <div className="lbg-section">

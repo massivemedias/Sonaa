@@ -44,3 +44,16 @@ aidé, à moitié prix pour les autres testeurs, avec un essai de 14 jours pour 
    `wrangler secret put STRIPE_WEBHOOK_STUDIO`, tapé par Mika.
 4. Un achat réel, puis son remboursement.
 5. Prix et ouverture dans l'admin, `VENTE_STUDIO` à vrai.
+
+## Changement du 2 janvier 2027 (Mika)
+
+Ceci remplace ce qui est dit plus haut sur la date et les testeurs.
+
+- La vente ouvre a la fin de la beta, le 2 fevrier 2027, et non le 29 janvier.
+- Moitie prix pour tous ceux qui ont ouvert la beta avant sa fin. L'app est
+  offerte seulement aux personnes que Mika choisit dans l'admin.
+- On paie une fois, l'app est a soi, les versions 1.x sont comprises. Une 2.0
+  sera payante, a prix reduit pour ceux qui ont deja l'app.
+- La page `#/studio/licence` prend le recu de la commande (ADR-164) : prix,
+  rabais, monnaie, total, paiement chez Stripe ; une fois paye, le meme recu
+  donne les fichiers, les etapes pour ouvrir l'app et les ordinateurs relies.

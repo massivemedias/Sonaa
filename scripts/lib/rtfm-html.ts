@@ -21,16 +21,18 @@ function blocEnHtml(b: Bloc, dossier: string, langue: 'fr' | 'en', reglages: Rea
       return `<img src="${dossier}images/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy">`;
     case 'film':
       return `<img src="${dossier}films/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy">`;
+    case 'faces':
+      return b.items.map((f) => `<img src="${dossier}images/${f.src}-${langue}.webp" alt="${h(f.nom)}" width="2480" height="672" loading="lazy"><h3>${h(f.nom)}</h3><p>${h(f.mot)} ${h(f.ecoute)}</p>`).join('');
     case 'sons':
       return `<h3>${h(b.titre)}</h3>${paires(b.sons.map((s) => [s.nom, s.mot ?? '']))}`;
     case 'gestes':
       return paires(b.items);
     case 'astuce':
       return `<p>${h(b.texte)}</p>`;
-    case 'jouet':
-      return `<ol>${x.jouet.liste.map(([a, c]) => `<li><strong>${h(a)}</strong> ${h(c)}</li>`).join('')}</ol>`;
+    case 'comment':
+      return `<h3>${h(b.titre)}</h3><img src="${dossier}images/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy"><ol>${b.pas.map(([a, c]) => `<li><strong>${h(a)}</strong> ${h(c)}</li>`).join('')}</ol>${paires(b.sons.map((s) => [s.nom, s.mot ?? '']))}`;
     case 'visite':
-      return paires(b.zones.map((z) => [z.nom, z.texte]));
+      return `<img src="${dossier}images/${b.src}-${langue}.webp" alt="${h(b.alt)}" width="${b.mesure[0]}" height="${b.mesure[1]}" loading="lazy">${paires(b.zones.map((z) => [z.nom, z.texte]))}`;
     case 'tuto':
       return `<ol>${b.pas.map((p) => `<li><strong>${h(p.titre)}</strong> ${h(p.texte)} ${h(x.dansLApp)} : ${h(p.regle)}</li>`).join('')}</ol>`;
     case 'presets':
@@ -62,4 +64,4 @@ function blocEnHtml(b: Bloc, dossier: string, langue: 'fr' | 'en', reglages: Rea
 //ms comment : The whole guide, under its title
 export const guideEnHtml = (nom: string, guide: Guide, dossier: string, langue: 'fr' | 'en', reglages: Readonly<Record<string, Reglage>>): string =>
   `<h1>${h(nom)}</h1><p>${h(guide.slogan)}</p><p>${h(guide.phrase)}</p>` +
-  guide.chapitres.map((c) => `<h2>${h(c.titre)}</h2>${c.blocs.map((b) => blocEnHtml(b, dossier, langue, reglages)).join('')}`).join('');
+  guide.chapitres.map((c) => `<h2>${h(c.titre)}</h2><p>${h(c.slogan)}</p>${c.blocs.map((b) => blocEnHtml(b, dossier, langue, reglages)).join('')}`).join('');

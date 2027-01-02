@@ -29,6 +29,7 @@ import { Familles, RangeeDAppareils, useProgramme } from './Programme.tsx';
 import { Ruban } from './Ruban.tsx';
 import { SectionsSeoStudio, StudioFamillePage, StudioGuidePage, StudioPluginPage } from './StudioPagesSeo.tsx';
 import { familleEstValide, guideParId, pluginDeLAdresse, type GuideStudioId } from './seo-guides.ts';
+import { Decompte } from './Decompte.tsx';
 import { TitreStudio } from './TitreStudio.tsx';
 import type { FamilleStudio, SlugPlugin } from './plugins.ts';
 import './studio.css';
@@ -59,6 +60,8 @@ const LicenceStudio = lazy(() => import('./LicenceStudio.tsx').then((m) => ({ de
 const AideStudio = lazy(() => import('./AideStudio.tsx').then((m) => ({ default: m.AideStudio })));
 //ms comment : The order page, loaded when needed
 const ObtenirStudio = lazy(() => import('./ObtenirStudio.tsx').then((m) => ({ default: m.ObtenirStudio })));
+//ms comment : The page of the first track, loaded when needed
+const PremierMorceau = lazy(() => import('./PremierMorceau.tsx').then((m) => ({ default: m.PremierMorceau })));
 /* LE MODE D'EMPLOI, READ THE FUCKIN' MANUAL : #/studio/rtfm (ADR-155). */
 //ms comment : The manual, loaded when needed
 const RtfmPage = lazy(() => import('./rtfm/RtfmPage.tsx'));
@@ -68,6 +71,7 @@ type SousRouteStudio =
   | { readonly genre: 'principal' }
   | { readonly genre: 'aide' }
   | { readonly genre: 'obtenir' }
+  | { readonly genre: 'morceau' }
   | { readonly genre: 'connexion' }
   | { readonly genre: 'licence' }
   | { readonly genre: 'rtfm'; readonly slug?: string | undefined; readonly chapitre?: string | undefined }
@@ -82,6 +86,7 @@ const lireSousRoute = (): SousRouteStudio => {
   if (hash.startsWith('#/studio/licence')) return { genre: 'licence' };
   if (/^#\/studio\/aide(?:\/|$|\?)/.test(hash)) return { genre: 'aide' };
   if (/^#\/studio\/obtenir(?:\/|$|\?)/.test(hash)) return { genre: 'obtenir' };
+  if (/^#\/studio\/morceau(?:\/|$|\?)/.test(hash)) return { genre: 'morceau' };
   const rtfm = /^#\/studio\/rtfm(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?(?:\/|$|\?)/.exec(hash);
   if (rtfm) return { genre: 'rtfm', slug: rtfm[1], chapitre: rtfm[2] };
   const guide = /^#\/studio\/guide\/([a-z0-9-]+)(?:\/|$|\?)/.exec(hash)?.[1];
@@ -108,12 +113,8 @@ function Ouverture() {
             <TitreStudio niveau={1} />
             <div className="stu-mots">
               <p className="stu-phrase">{t.studioPage.phrase}</p>
-              <div className="stu-actions">
-                <GesteStudio />
-                <a className="stu-manuel" href="#/studio/rtfm" lang="en">
-                  {t.rtfm.nom}
-                </a>
-              </div>
+              <Decompte />
+              <GesteStudio />
             </div>
           </div>
           <Familles programme={programme} />
@@ -151,8 +152,8 @@ export function StudioPage() {
       </Suspense>
     );
   }
-  if (vue.genre === 'aide' || vue.genre === 'obtenir') {
-    return <Suspense fallback={null}>{vue.genre === 'aide' ? <AideStudio /> : <ObtenirStudio />}</Suspense>;
+  if (vue.genre === 'aide' || vue.genre === 'obtenir' || vue.genre === 'morceau') {
+    return <Suspense fallback={null}>{vue.genre === 'aide' ? <AideStudio /> : vue.genre === 'obtenir' ? <ObtenirStudio /> : <PremierMorceau />}</Suspense>;
   }
   if (vue.genre === 'rtfm') {
     return (
@@ -190,9 +191,14 @@ function PageDuStudio() {
   //ms comment : Key to leave the list, null for none
   const [stop, setStop] = useState(jetonDuStop);
   const sorti = useSortieStudio() !== null;
-  //ms comment : Sets the title, again when the downloads open
+  //ms comment : Sets the answer-first title, again when the downloads open
   useEffect(() => {
-    poserTitrePage(`${NOM_STUDIO}, ${etatDuStudio(langue, sorti)} · SONAA`);
+    const etat = etatDuStudio(langue, sorti);
+    poserTitrePage(
+      langue === 'en'
+        ? `Free DAW for Mac & Windows: ${NOM_STUDIO} (${etat}) · SONAA`
+        : `DAW gratuit Mac et Windows : ${NOM_STUDIO} (${etat}) · SONAA`
+    );
   }, [sorti]);
   //ms comment : Follows the address
   useEffect(() => {

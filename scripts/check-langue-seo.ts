@@ -13,11 +13,12 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { portLibre } from './lib/port-libre.ts';
 
 //ms comment : Folder of the built site
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 //ms comment : Port of the local static server
-const PORT = 4189;
+const PORT = await portLibre();
 //ms comment : Origin of the built site
 const ORIGINE_LOCALE = `http://127.0.0.1:${PORT}`;
 //ms comment : Public production origin
@@ -56,7 +57,12 @@ const PAIRES_SOIREES: { fr: string; en: string } = existsSync(join(DIST, 'soiree
   ? { fr: '/soirees/montreal-ca/', en: '/en/soirees/montreal-ca/' }
   : { fr: '/soirees/', en: '/en/soirees/' };
 
-//ms comment : Ten FR/EN pairs covering every content type on the site
+//ms comment : Optional 11th pair covering city + event-family pages when present in dist
+const PAIRES_SOIREES_FAMILLE: readonly PaireSeo[] = existsSync(join(DIST, 'soirees', 'montreal-ca', 'techno', 'index.html'))
+  ? [{ nom: 'soirees-famille', fr: '/soirees/montreal-ca/techno/', en: '/en/soirees/montreal-ca/techno/', h1Traduit: true }]
+  : [];
+
+//ms comment : FR/EN pairs covering every content type on the site
 const PAIRES: readonly PaireSeo[] = [
   { nom: 'style', fr: '/styles/techno/dub-techno/', en: '/en/styles/techno/dub-techno/', h1Traduit: false },
   { nom: 'famille', fr: '/styles/techno/', en: '/en/styles/techno/', h1Traduit: false },
@@ -65,9 +71,26 @@ const PAIRES: readonly PaireSeo[] = [
   { nom: 'club', fr: '/clubs/berlin-de/berghain-berlin/', en: '/en/clubs/berlin-de/berghain-berlin/', h1Traduit: false },
   { nom: 'ville', fr: '/clubs/berlin-de/', en: '/en/clubs/berlin-de/', h1Traduit: true },
   { nom: 'soirees', fr: PAIRES_SOIREES.fr, en: PAIRES_SOIREES.en, h1Traduit: true },
+  ...PAIRES_SOIREES_FAMILLE,
   { nom: 'machine', fr: '/news/marques/elektron/analog-rytm/', en: '/en/news/marques/elektron/analog-rytm/', h1Traduit: false },
   { nom: 'plugin', fr: '/studio/plugin/bass/', en: '/en/studio/plugin/bass/', h1Traduit: false },
   { nom: 'guide', fr: '/studio/daw-gratuit-mac-windows/', en: '/en/studio/free-daw-mac-windows/', h1Traduit: true },
+  { nom: 'styles-idx', fr: '/styles/', en: '/en/styles/', h1Traduit: true },
+  { nom: 'comparatif', fr: '/studio/comparatif-daw-gratuit/', en: '/en/studio/best-free-daw-comparison/', h1Traduit: true },
+  { nom: 'fest-2027', fr: '/festivals/2027/juillet/', en: '/en/festivals/2027/july/', h1Traduit: true },
+];
+
+//ms comment : Dedicated club pages verified for unique title, h1, body text and absence of full Atlas
+const CLUBS_UNIQUES: readonly string[] = [
+  '/clubs/toronto-ca/rhythm-toronto/',
+  '/clubs/berlin-de/berghain-berlin/',
+  '/clubs/berlin-de/tresor-berlin/',
+];
+
+//ms comment : Dedicated festival pages verified for unique title, h1, body text and absence of full Atlas
+const FESTIVALS_UNIQUES: readonly string[] = [
+  '/festivals/sonus-croatie/',
+  '/festivals/ade-amsterdam-pays-bas/',
 ];
 
 //ms comment : Starts a static server for dist and returns its stop function
@@ -104,16 +127,19 @@ interface MetaAttendue {
   readonly ogLocale: string;
   readonly altFr: string;
   readonly altEn: string;
+  //ms comment : Pre-rendered H1 text stripped of HTML tags
+  readonly h1: string;
 }
 
 //ms comment : Decodes basic HTML entities used by prerender.ts
 const decoderEntites = (s: string): string =>
-  s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
 
-//ms comment : Reads expected head metadata from the pre-rendered index.html
+//ms comment : Reads expected head metadata and pre-rendered H1 from index.html
 function lireMetaAttendue(chemin: string): MetaAttendue {
   const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
   const attr = (motif: RegExp): string => decoderEntites((html.match(motif)?.[1] ?? '').trim());
+  const h1Brut = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
   return {
     lang: attr(/<html[^>]*lang="([^"]+)"/),
     title: attr(/<title>([^<]+)<\/title>/),
@@ -124,6 +150,7 @@ function lireMetaAttendue(chemin: string): MetaAttendue {
     ogLocale: attr(/<meta\s+property="og:locale"\s+content="([^"]*)"/),
     altFr: attr(/<link\s+rel="alternate"\s+hreflang="fr"\s+href="([^"]*)"/),
     altEn: attr(/<link\s+rel="alternate"\s+hreflang="en"\s+href="([^"]*)"/),
+    h1: decoderEntites(h1Brut.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(),
   };
 }
 
@@ -141,6 +168,12 @@ interface MesurePage {
   readonly altEn: string;
   readonly h1: string;
   readonly avisHref: string | null;
+  //ms comment : Normalized text content inside the main element
+  readonly mainText: string;
+  //ms comment : True when the full Atlas map/grid container is mounted
+  readonly aAtlasPlan: boolean;
+  //ms comment : Number of inline Sonaa Studio strips rendered on the page
+  readonly nbBandesStudio: number;
 }
 
 //ms comment : Launches Chrome with Playwright, falling back to bundled Chromium
@@ -156,7 +189,8 @@ async function ouvrirNavigateur() {
 async function mesurerPage(
   navigateur: Awaited<ReturnType<typeof ouvrirNavigateur>>,
   chemin: string,
-  locale: string
+  locale: string,
+  attendBande = false
 ): Promise<MesurePage> {
   const contexte = await navigateur.newContext({ locale, viewport: { width: 1280, height: 800 } });
   const page = await contexte.newPage();
@@ -166,6 +200,21 @@ async function mesurerPage(
       'document.querySelector("main.prerendu") === null && document.querySelector("h1") !== null && document.querySelector("h1").textContent.trim().length > 0',
       { timeout: 25000 }
     );
+    // The calendar moves its strip once its nights are loaded: wait until it has stood still for 1.5 s, the count is still judged below
+    if (attendBande) {
+      await page
+        .waitForFunction(
+          `(() => {
+            const pret = document.querySelectorAll('.bande-studio').length === 1 && document.querySelector('.cal-attente') === null;
+            if (!pret) { window.__bandeDepuis = undefined; return false; }
+            window.__bandeDepuis ??= performance.now();
+            return performance.now() - window.__bandeDepuis > 1500;
+          })()`,
+          undefined,
+          { timeout: 20000, polling: 100 }
+        )
+        .catch(() => null);
+    }
     await page.waitForTimeout(300);
     return (await page.evaluate(`(() => {
       const m = (sel, attr = 'content') => document.head.querySelector(sel)?.getAttribute(attr) ?? '';
@@ -184,6 +233,9 @@ async function mesurerPage(
         altEn: m('link[rel="alternate"][hreflang="en"]', 'href'),
         h1: (document.querySelector('h1')?.textContent ?? '').replace(/\\s+/g, ' ').trim(),
         avisHref: visible ? avis.getAttribute('href') : null,
+        mainText: (document.querySelector('main')?.textContent ?? '').replace(/\\s+/g, ' ').trim(),
+        aAtlasPlan: document.querySelector('.lx-plan') !== null,
+        nbBandesStudio: document.querySelectorAll('.bande-studio').length,
       };
     })()`)) as MesurePage;
   } finally {
@@ -200,8 +252,10 @@ try {
   for (const paire of PAIRES) {
     const attendueFr = lireMetaAttendue(paire.fr);
     const attendueEn = lireMetaAttendue(paire.en);
-    const fr = await mesurerPage(navigateur, paire.fr, 'en-US');
-    const en = await mesurerPage(navigateur, paire.en, 'en-US');
+    //ms comment : Whether this kind of page carries the Sonaa Studio strip
+    const avecBande = paire.nom !== 'plugin' && paire.nom !== 'guide' && paire.nom !== 'comparatif';
+    const fr = await mesurerPage(navigateur, paire.fr, 'en-US', avecBande);
+    const en = await mesurerPage(navigateur, paire.en, 'en-US', avecBande);
 
     for (const [label, attendu, vu, jumelle] of [
       [`${paire.nom} (fr)`, attendueFr, fr, paire.en],
@@ -218,7 +272,13 @@ try {
       if (vu.altFr !== attendu.altFr) erreurs.push(`${label} : hreflang fr=${vu.altFr}, attendu=${attendu.altFr}`);
       if (vu.altEn !== attendu.altEn) erreurs.push(`${label} : hreflang en=${vu.altEn}, attendu=${attendu.altEn}`);
       if (!vu.h1) erreurs.push(`${label} : h1 vide apres rendu`);
+      else if (attendu.h1 && vu.h1.toLowerCase() !== attendu.h1.toLowerCase()) {
+        erreurs.push(`${label} : h1="${vu.h1}", attendu="${attendu.h1}"`);
+      }
       if (jumelle && vu.avisHref !== jumelle) erreurs.push(`${label} : avis langue=${vu.avisHref}, attendu=${jumelle}`);
+      if (avecBande && vu.nbBandesStudio !== 1) {
+        erreurs.push(`${label} : ${vu.nbBandesStudio} bande(s) .bande-studio, attendu=1`);
+      }
     }
     if (paire.h1Traduit && fr.h1 === en.h1) {
       erreurs.push(`${paire.nom} : h1 identique en FR et EN ("${fr.h1}")`);
@@ -263,6 +323,142 @@ try {
     }
     await ctx.close();
   }
+
+  // 5. Verify dedicated venue and festival pages are distinct and never mount the full Atlas
+  for (const [groupe, chemins] of [
+    ['clubs', CLUBS_UNIQUES],
+    ['festivals', FESTIVALS_UNIQUES],
+  ] as const) {
+    const mesures: { chemin: string; vu: MesurePage; attendu: MetaAttendue }[] = [];
+    for (const c of chemins) {
+      if (!existsSync(join(DIST, c, 'index.html'))) {
+        erreurs.push(`${groupe} : ${c} absent de dist/`);
+        continue;
+      }
+      const attendu = lireMetaAttendue(c);
+      const vu = await mesurerPage(navigateur, c, 'en-US');
+      mesures.push({ chemin: c, vu, attendu });
+      if (vu.aAtlasPlan) erreurs.push(`${groupe} ${c} : .lx-plan present (l'atlas complet ne doit pas etre rendu)`);
+      if (vu.h1.toLowerCase() !== attendu.h1.toLowerCase()) {
+        erreurs.push(`${groupe} ${c} : h1="${vu.h1}", attendu="${attendu.h1}"`);
+      }
+      if (!vu.mainText.toLowerCase().includes(attendu.h1.toLowerCase())) {
+        erreurs.push(`${groupe} ${c} : le texte principal ne contient pas le nom "${attendu.h1}"`);
+      }
+      // Check that the rendered body carries content beyond the heading (snippet from description)
+      const descPropre = attendu.description.replace(/^.*?\.\s*/, '').trim();
+      const extrait = (descPropre.length >= 24 ? descPropre : attendu.description).slice(0, 28).toLowerCase();
+      if (extrait.length >= 12 && !vu.mainText.toLowerCase().includes(extrait)) {
+        erreurs.push(`${groupe} ${c} : le texte principal ne contient pas "${extrait}"`);
+      }
+    }
+    const titresUniques = new Set(mesures.map((m) => m.vu.title));
+    const h1Uniques = new Set(mesures.map((m) => m.vu.h1));
+    const textesUniques = new Set(mesures.map((m) => m.vu.mainText));
+    if (titresUniques.size !== mesures.length) erreurs.push(`${groupe} : titres en double (${titresUniques.size}/${mesures.length})`);
+    if (h1Uniques.size !== mesures.length) erreurs.push(`${groupe} : h1 en double (${h1Uniques.size}/${mesures.length})`);
+    if (textesUniques.size !== mesures.length) erreurs.push(`${groupe} : textes principaux identiques (${textesUniques.size}/${mesures.length})`);
+    console.log(`  ${groupe.padEnd(10)} ${mesures.length} fiches distinctes sans .lx-plan`);
+  }
+
+  // 6. Mobile iPhone check: calendar shows one strip with the email-link button that opens the existing dialog
+  {
+    const ctx = await navigateur.newContext({
+      locale: 'fr-CA',
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1',
+    });
+    const page = await ctx.newPage();
+    await page.goto(`${ORIGINE_LOCALE}${PAIRES_SOIREES.fr}`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction('document.querySelector("main.prerendu") === null && document.querySelector(".bande-studio") !== null', { timeout: 25000 });
+    const btn = page.locator('.bande-studio button.bs-action');
+    const texteBtn = ((await btn.textContent()) ?? '').trim();
+    if (texteBtn !== 'Reçois le lien sur ton ordinateur') {
+      erreurs.push(`mobile bande-studio : bouton="${texteBtn}", attendu="Reçois le lien sur ton ordinateur"`);
+    }
+    await btn.click();
+    await page.waitForSelector('dialog.prv[open]', { timeout: 10000 });
+    console.log('  mobile     bande-studio -> bouton iPhone ouvre FenetrePrevenir');
+    await ctx.close();
+  }
+
+  // 7. Mission 5 structural checks: 257-genre table on /styles/ and readable <pre> drum pattern on Drum and Bass
+  for (const chemin of ['/styles/', '/en/styles/']) {
+    const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
+    if (!html.includes('<table>') || !html.includes('<tr><td>')) {
+      erreurs.push(`${chemin} : tableau HTML des genres absent du pre-rendu`);
+    }
+  }
+  for (const chemin of ['/en/styles/breaks/drum-and-bass/', '/en/styles/techno/', '/en/styles/house/']) {
+    const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
+    if (!html.includes('<pre>')) {
+      erreurs.push(`${chemin} : motif rythmique texte (<pre>) absent du pre-rendu`);
+    }
+  }
+  console.log('  mission 5  tableau /styles/ et motifs texte (<pre>) presents');
+
+  // 8. Mission 7: one-sentence city event summary in pre-rendered HTML and rendered React DOM
+  if (existsSync(join(DIST, 'soirees', 'montreal-ca', 'index.html'))) {
+    for (const [chemin, mot] of [
+      ['/soirees/montreal-ca/', 'relevé le'],
+      ['/en/soirees/montreal-ca/', 'updated'],
+    ] as const) {
+      const html = readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
+      const m = html.match(/data-resume-ville="1">([^<]+)</);
+      if (!m || !/\d/.test(m[1] ?? '') || !(m[1] ?? '').includes(mot)) {
+        erreurs.push(`${chemin} : resume ville absent ou incomplet dans le pre-rendu`);
+      }
+      const ctx = await navigateur.newContext({ locale: 'en-US', viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.goto(`${ORIGINE_LOCALE}${chemin}`, { waitUntil: 'load', timeout: 30000 });
+      await page
+        .waitForFunction(
+          'document.querySelector("main.prerendu") === null && document.querySelector("[data-resume-ville=\\"1\\"]") !== null',
+          { timeout: 25000 }
+        )
+        .catch(() => null);
+      const texteResume = ((await page.evaluate('document.querySelector("[data-resume-ville=\\"1\\"]")?.textContent ?? ""')) as string).trim();
+      if (!texteResume || !/\d/.test(texteResume) || !texteResume.includes(mot)) {
+        erreurs.push(`${chemin} : resume ville absent ou incomplet apres React ("${texteResume}")`);
+      }
+      await ctx.close();
+    }
+    console.log('  mission 7  resume ville en une phrase verifie (FR et EN)');
+  }
+
+  // 9. Mission 7: ChatGPT hash URLs always open the right page cleanly
+  const casAncres: readonly { url: string; sel: string; langAttendue?: string; h1Contient?: string; cheminAttendu?: string }[] = [
+    { url: '/#/calendrier', sel: 'main.cal' },
+    { url: '/?utm_source=chatgpt.com#/calendrier?city=montreal-ca', sel: 'main.cal', h1Contient: 'Montréal' },
+    { url: '/#/clubs', sel: 'main.lx-main', cheminAttendu: '/clubs/' },
+    { url: '/?utm_source=chatgpt.com#/clubs?city=berlin-de', sel: 'main.lx-main', cheminAttendu: '/clubs/berlin-de/', h1Contient: 'Berlin' },
+    { url: '/en/#/calendrier', sel: 'main.cal', langAttendue: 'en' },
+    { url: '/en/#/clubs', sel: 'main.lx-main', langAttendue: 'en', cheminAttendu: '/en/clubs/' },
+  ];
+  for (const cas of casAncres) {
+    const ctx = await navigateur.newContext({ locale: 'en-US', viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    await page.goto(`${ORIGINE_LOCALE}${cas.url}`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(
+      `document.querySelector("main.prerendu") === null && document.querySelector(${JSON.stringify(cas.sel)}) !== null && document.querySelector("h1") !== null && document.querySelector("h1").textContent.trim().length > 0`,
+      { timeout: 25000 }
+    );
+    const vu = (await page.evaluate(
+      '({ lang: document.documentElement.lang, path: location.pathname, h1: (document.querySelector("h1")?.textContent ?? "").trim() })'
+    )) as { lang: string; path: string; h1: string };
+    if (cas.langAttendue && vu.lang !== cas.langAttendue) {
+      erreurs.push(`ancre ${cas.url} : lang=${vu.lang}, attendu=${cas.langAttendue}`);
+    }
+    if (cas.cheminAttendu && vu.path !== cas.cheminAttendu) {
+      erreurs.push(`ancre ${cas.url} : path=${vu.path}, attendu=${cas.cheminAttendu}`);
+    }
+    if (cas.h1Contient && !vu.h1.toLowerCase().includes(cas.h1Contient.toLowerCase())) {
+      erreurs.push(`ancre ${cas.url} : h1="${vu.h1}" ne contient pas "${cas.h1Contient}"`);
+    }
+    await ctx.close();
+  }
+  console.log('  mission 7  ancres ChatGPT (#/calendrier, #/clubs, ?utm_source=) verifiees');
 } finally {
   await navigateur.close();
   arreter();
@@ -274,4 +470,4 @@ if (erreurs.length > 0) {
   process.exit(1);
 }
 
-console.log(`\nLangue SEO : ${PAIRES.length} paires FR/EN, avis de langue, racine et navigation /en/ conformes.`);
+console.log(`\nLangue SEO : ${PAIRES.length} paires FR/EN, fiches clubs/festivals dediees, bandes Studio, avis de langue, racine et navigation /en/ conformes.`);

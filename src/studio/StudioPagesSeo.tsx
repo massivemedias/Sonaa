@@ -1,4 +1,4 @@
-/* PAGES SEO DE SONAA STUDIO : 12 guides, 7 familles et 46 fiches plugins.
+/* PAGES SEO DE SONAA STUDIO : 12 guides, 7 familles et 52 fiches plugins.
  * Voir docs/adr/ADR-146-seo-complet-sonaa-studio.md.
  *
  * Meme grammaire visuelle que le site (ADR-142) : en-tete en affiche
@@ -12,17 +12,18 @@ import { BoutonContact } from '../atlas/BoutonContact.tsx';
 import { AfficheDePage, type FigureDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
-import { MENTION_VST } from '../lib/studio.ts';
+import { DISCORD_STUDIO, MENTION_VST } from '../lib/studio.ts';
 import { EnTeteStudio } from './BarreStudio.tsx';
 import { GesteStudio } from './GesteStudio.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, type FamilleStudio, type SlugPlugin } from './plugins.ts';
-import { aSonGuide } from './rtfm/guides.ts';
+import { aSaPage } from './rtfm/guides.ts';
 import { Ruban } from './Ruban.tsx';
 import {
   familleDuPlugin,
   GUIDES_STUDIO,
   guideParId,
   guidesPourPlugin,
+  STYLES_PAR_FAMILLE_STUDIO,
   type GuideStudioId,
 } from './seo-guides.ts';
 import { TitreStudio } from './TitreStudio.tsx';
@@ -161,6 +162,9 @@ export function SectionsSeoStudio() {
         </div>
         <div className="stu-gestes">
           <BoutonContact className="stu-savoir">{t.contact.aide.ecrireBouton}</BoutonContact>
+          <a className="stu-savoir" href={DISCORD_STUDIO} target="_blank" rel="noopener noreferrer">
+            {t.contact.aide.discordBouton}
+          </a>
           <a className="stu-savoir" href="#/studio/aide">
             {t.contact.aide.menu}
           </a>
@@ -351,6 +355,15 @@ export function StudioFamillePage({ famille }: { readonly famille: FamilleStudio
             ))}
           </dl>
 
+          <h2 className="stu-seo-sous-titre">{t.studioSeo.stylesLies}</h2>
+          <p className="stu-seo-liens-rangee">
+            {STYLES_PAR_FAMILLE_STUDIO[famille].map(([chemin, nom]) => (
+              <a key={chemin} href={`${prefixe}${chemin}`}>
+                {nom}
+              </a>
+            ))}
+          </p>
+
           <h2 className="stu-seo-sous-titre">{t.studioSeo.toutesFamilles}</h2>
           <p className="stu-seo-liens-rangee">
             {FAMILLES_STUDIO.filter(([f]) => f !== famille).map(([f]) => (
@@ -419,7 +432,7 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
             </figcaption>
           </figure>
 
-          {aSonGuide(slug) && (
+          {aSaPage(slug) && (
             <p className="stu-seo-action">
               <a className="stu-geste" href={`#/studio/rtfm/${slug}`}>
                 {t.rtfm.lireLeGuide(nom)}
@@ -456,6 +469,15 @@ export function StudioPluginPage({ slug }: { readonly slug: SlugPlugin }) {
               <dd>{seo.ficheDispoVal}</dd>
             </div>
           </dl>
+
+          <h2 className="stu-seo-sous-titre">{seo.stylesLies}</h2>
+          <p className="stu-seo-liens-rangee">
+            {STYLES_PAR_FAMILLE_STUDIO[famille].map(([chemin, nom]) => (
+              <a key={chemin} href={`${prefixe}${chemin}`}>
+                {nom}
+              </a>
+            ))}
+          </p>
 
           <h2 className="stu-seo-sous-titre">{seo.memeFamille}</h2>
           <p className="stu-seo-liens-rangee">

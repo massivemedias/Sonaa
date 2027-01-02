@@ -40,17 +40,17 @@ body:has(.stu) .entete-site {
 .stu-tete {
   max-width: 47rem;
 }
-/*ms comment : Studio page: words; in one row */
+/*ms comment : Studio page: words; stacked in a column */
 .stu-mots {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espace-16) var(--espace-32);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-16);
   margin-top: clamp(16px, 2.6vh, 28px);
 }
 /*ms comment : Studio page: sentence; sets its text style */
 .stu-phrase {
-  max-width: 27rem;
+  max-width: 36rem;
   margin: 0;
   color: var(--ink-secondary);
   font-size: 1.1rem;
@@ -112,39 +112,8 @@ body:has(.stu) .entete-site {
   line-height: 1.45;
 }
 
-/*ms comment : Studio page: the main button, and the manual under it */
-.stu-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--espace-8);
-}
-/*ms comment : Studio page: link to the manual */
-.stu-manuel {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-family: var(--police-titre);
-  font-size: 1.05rem;
-  line-height: 1.1;
-  text-decoration: none;
-}
-.stu-manuel:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
 /* LES DEUX GESTES DE L'ACCUEIL, sous la phrase : le premier est plein, le second
    n'a que son trait. */
-/*ms comment : Studio page: words, variant "gestures"; stacked in a column */
-.stu-mots:has(> .stu-gestes) {
-  flex-direction: column;
-  align-items: flex-start;
-}
-.stu-mots:has(> .stu-gestes) > .stu-phrase {
-  max-width: 36rem;
-}
 .stu-gestes {
   display: flex;
   flex-wrap: wrap;
@@ -405,13 +374,6 @@ button.stu-nom:focus-visible {
 }
 
 @media (max-width: 899px) {
-  .stu-actions {
-    align-items: flex-start;
-  }
-  .stu-mots {
-    flex-direction: column;
-    align-items: flex-start;
-  }
   .stu-famille {
     flex-direction: column;
     align-items: flex-start;

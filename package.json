@@ -53,6 +53,9 @@
     "ingerer:shotgun": "tsx scripts/ingerer-shotgun.ts",
     "check:langue": "tsx scripts/check-langue.ts",
     "check:langue-seo": "tsx scripts/check-langue-seo.ts",
+    "check:maillage": "tsx scripts/check-maillage.ts",
+    "check:jsonld": "tsx scripts/check-jsonld.ts",
+    "audit:seo": "tsx scripts/mesurer-pages-minces.ts",
     "moissonner:artistes": "tsx scripts/moissonner-artistes.ts",
     "deriver:artistes": "tsx scripts/deriver-artistes.ts",
     "moissonner:news": "tsx scripts/moissonner-news.ts",
@@ -70,7 +73,7 @@
     "moissonner:dates-festivals": "tsx scripts/moissonner-dates-festivals.ts",
     "planifier:mac": "bash scripts/mac/planifier.sh",
     "deplanifier:mac": "bash scripts/mac/deplanifier.sh",
-    "refresh:ia": "tsx --env-file-if-exists=.env scripts/refresh-ia.ts"
+    "refresh:gratuit": "tsx --env-file-if-exists=.env scripts/refresh-gratuit.ts"
   },
   "dependencies": {
     "@fontsource-variable/big-shoulders-display": "^5.3.0",

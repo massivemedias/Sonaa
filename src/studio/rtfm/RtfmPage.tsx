@@ -11,15 +11,22 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Mous
 import { AfficheDePage } from '../../design/AfficheDePage.tsx';
 import { langue, t } from '../../langue/langue.ts';
 import { EnTeteStudio } from '../BarreStudio.tsx';
+import { guetterLaPresence, useMurLarge } from '../Affiches.tsx';
+import { Motif } from '../Motifs.tsx';
 import { captureDe, mesureDe } from '../plugins.ts';
 import { FilAriane, FinStudio } from '../StudioPagesSeo.tsx';
-import { GrandSon, UnBloc } from './Blocs.tsx';
+import { Face, GrandSon, UnBloc } from './Blocs.tsx';
 import { chargerGuide, type GuideCharge } from './charger.ts';
+import { familleDe, FAMILLES } from './familles.ts';
+import PageFamille from './PageFamille.tsx';
+import { Dessin } from './Dessins.tsx';
 import CATALOGUE from './donnees/catalogue.json';
-import { aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
+import { aSaPage, aSonGuide, GUIDES_RTFM, type SlugGuide } from './guides.ts';
 import { FAMILLES_RTFM, nomDuGuide, PLUGINS_RTFM, type PluginDuRtfm } from './registre.ts';
+import type { Chapitre } from './modele.ts';
 import { arreter } from './son.ts';
 import './rtfm.css';
+import { dossierDuGuide } from './adresses.ts';
 
 //ms comment : What each plugin is and what it is for, by its name
 const FICHES = new Map(CATALOGUE.map((p) => [p.nom, p[langue]]));
@@ -70,7 +77,10 @@ function Vedette({ slug }: { readonly slug: SlugGuide }) {
         <img src={captureDe(slug)} {...mesureDe(slug)} alt="" />
       </a>
       <div>
-        <h2 id={`rtfm-v-${slug}`}>{nom}</h2>
+        <h2 id={`rtfm-v-${slug}`}>
+          <img src={`${dossierDuGuide(slug)}logo.svg`} width={48} height={48} alt="" />
+          {nom}
+        </h2>
         <p>{guide?.slogan}</p>
         <a className="stu-geste" href={adresse(slug)}>
           {t.rtfm.ouvrir(nom)}
@@ -88,23 +98,23 @@ function Vedette({ slug }: { readonly slug: SlugGuide }) {
   );
 }
 
-//ms comment : The drums with a tall and narrow face, shown whole and side by side
-const PETITS: ReadonlySet<string> = new Set(['hat', 'clap', 'tom', 'cymbal', 'bell', 'perc']);
-
 //ms comment : A plugin whose guide is not written yet: its face and its name
 function Vignette({ p, demande }: { readonly p: PluginDuRtfm; readonly demande: boolean }) {
   const quoi = FICHES.get(p.nom)?.[0];
-  const petit = PETITS.has(p.slug);
   //ms comment : The face, at half the size of its file
   const face = (
     <>
-      <img src={`${import.meta.env.BASE_URL}studio/rtfm/faces/${p.slug}-${langue}.webp`} {...(petit ? { width: 120, height: 165 } : { width: 280, height: 108 })} alt="" loading="lazy" />
+      <img src={`${import.meta.env.BASE_URL}studio/rtfm/faces/${p.slug}-${langue}.webp`} width={280} height={108} alt="" loading="lazy" />
       <span>{p.nom}</span>
     </>
   );
   return (
-    <li id={`rtfm-${p.slug}`} data-petit={petit ? '1' : undefined} data-demande={demande ? '1' : undefined}>
-      {p.fiche ? (
+    <li id={`rtfm-${p.slug}`} data-demande={demande ? '1' : undefined}>
+      {aSaPage(p.slug) ? (
+        <a href={adresse(p.slug)} title={quoi}>
+          {face}
+        </a>
+      ) : p.fiche ? (
         <a href={`#/studio/plugin/${p.fiche}`} title={quoi}>
           {face}
         </a>
@@ -142,6 +152,16 @@ function Accueil({ demande }: { readonly demande?: PluginDuRtfm | undefined }) {
           {GUIDES_RTFM.map((slug) => (
             <Vedette key={slug} slug={slug} />
           ))}
+          <ul className="rtfm-familles-liens">
+            {FAMILLES.map((f) => (
+              <li key={f.slug}>
+                <a href={adresse(f.slug)}>
+                  <strong>{f.titre[langue === 'en' ? 1 : 0]}</strong>
+                  {f.effets.map((e) => e.nom).join(', ')}
+                </a>
+              </li>
+            ))}
+          </ul>
           <section id="rtfm-suite" className="rtfm-suite" aria-labelledby="rtfm-tous">
             <h2 id="rtfm-tous">{t.rtfm.tous}</h2>
             <p data-demande={demande ? '1' : undefined}>{demande ? t.rtfm.demande(demande.nom) : t.rtfm.tousTexte}</p>
@@ -188,6 +208,93 @@ function useChapitre(charge: GuideCharge | null): string {
     return () => guet.disconnect();
   }, [charge]);
   return ici;
+}
+
+//ms comment : Letters of a title, for the size of the big words; capitals are wider
+const lettres = (mots: string): CSSProperties => ({ '--lettres': mots.length * (mots === mots.toUpperCase() ? 1.15 : 1) }) as CSSProperties;
+
+/** L'affiche du plugin, la meme que sur la page du Studio, avec son vrai logo. */
+//ms comment : The poster at the top of a guide
+function AfficheDuHaut({ slug, guide }: { readonly slug: SlugGuide; readonly guide: GuideCharge['guide'] }) {
+  const mur = useMurLarge();
+  //ms comment : The element of the poster
+  const boite = useRef<HTMLElement>(null);
+  //ms comment : Draws the ribbon only near the screen
+  useEffect(() => (boite.current ? guetterLaPresence(boite.current) : undefined), []);
+  const { motif, capture, fond } = guide.affiche;
+  const nom = nomDuGuide(slug);
+  const dessin = <Motif nom={motif} haut={!mur} />;
+  const face = (
+    <div className="aff-face">
+      <img src={`${import.meta.env.BASE_URL}studio/affiches/${capture}-${langue}.webp`} alt="" {...mesureDe(capture)} decoding="async" />
+    </div>
+  );
+  return (
+    <header ref={boite} className={`rtfm-tete rtfm-haut aff${mur ? ' aff-large' : ''}`} data-fond={fond} data-plugin={slug} style={lettres(nom)}>
+      {mur && dessin}
+      <div className="aff-mots">
+        <Fil slug={slug} />
+        <h1 className="aff-nom">{nom}</h1>
+        <p className="aff-slogan">{guide.slogan}</p>
+        <p className="aff-detail">{guide.phrase}</p>
+        <div className="rtfm-premier">
+          <GrandSon slug={slug} son={guide.vedette} />
+        </div>
+      </div>
+      {mur ? face : (
+        <div className="aff-scene">
+          {dessin}
+          {face}
+        </div>
+      )}
+    </header>
+  );
+}
+
+/** Un chapitre, une affiche : son grand mot, sa phrase, son dessin, ce qu'il y a
+    a savoir, et le plugin qui sort par le bord. */
+//ms comment : The poster of a chapter
+function AfficheDuChapitre({ slug, charge, chapitre, vers }: { readonly slug: SlugGuide; readonly charge: GuideCharge; readonly chapitre: Chapitre; readonly vers: (id: string) => string }) {
+  //ms comment : The element of the poster
+  const boite = useRef<HTMLElement>(null);
+  //ms comment : Draws the ribbon only near the screen
+  useEffect(() => (boite.current ? guetterLaPresence(boite.current) : undefined), []);
+  const { fond = 'brun', dessin, seule = false } = charge.guide.affiche.chapitres[chapitre.id] ?? {};
+  /* la premiere phrase va sous le slogan, comme sur les affiches du Studio */
+  const suite = chapitre.blocs.filter((b) => b.type !== 'image' && b.type !== 'film');
+  const [premier, ...reste] = suite;
+  const phrase = premier?.type === 'texte' ? premier.p : [];
+  return (
+    <section
+      ref={boite}
+      id={`rtfm-${chapitre.id}`}
+      className="aff rtfm-affiche"
+      data-fond={fond}
+      data-seule={seule || undefined}
+      data-dessin={dessin}
+      aria-labelledby={`rtfm-t-${chapitre.id}`}
+      style={lettres(chapitre.titre)}
+    >
+      <div className="aff-mots">
+        <h2 id={`rtfm-t-${chapitre.id}`} className="aff-nom">
+          {chapitre.titre}
+        </h2>
+        <p className="aff-slogan">{chapitre.slogan}</p>
+        {phrase.map((p) => (
+          <p key={p} className="aff-detail">
+            {p}
+          </p>
+        ))}
+      </div>
+      {dessin && <Dessin nom={dessin} />}
+      <div className="rtfm-dedans">
+        {(phrase.length ? reste : suite).map((b, i) => (
+          <UnBloc vers={vers} key={i} slug={slug} bloc={b} reglages={charge.reglages} />
+        ))}
+      </div>
+      <Face slug={slug} blocs={chapitre.blocs} />
+    </section>
+  );
 }
 
 //ms comment : The guide of a plugin
@@ -246,54 +353,44 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
           </details>
         )}
       </EnTeteStudio>
-      <main className="stu stu-seo rtfm" onClick={auClic}>
-        <div className="stu-seo-tete-cadre">
-          <header className="tete-affiche rtfm-tete" data-fond="sapin">
-            <AfficheDePage de="escalier" />
-            <Fil slug={slug} />
-            <h1>{nomDuGuide(slug)}</h1>
-            {guide && (
-              <>
-                <p className="rtfm-slogan">{guide.slogan}</p>
-                <p>{guide.phrase}</p>
-                <div className="rtfm-gestes-tete">
-                  <GrandSon slug={slug} son={guide.vedette} />
-                  <span>{guide.vedette.mot}</span>
-                </div>
-              </>
-            )}
-          </header>
-        </div>
-        <div className="stu-large rtfm-guide" aria-busy={!guide}>
-          {guide && charge && (
+      <main className="stu stu-seo rtfm rtfm-lecture" onClick={auClic}>
+        <div className="affiches" aria-busy={!guide}>
+          {guide && charge ? (
             <>
-              <nav className="rtfm-sommaire" aria-label={t.rtfm.chapitres}>
-                <ol>
-                  {guide.chapitres.map((c, i) => (
-                    <li key={c.id} style={{ '--n': i } as CSSProperties}>
-                      <a href={vers(c.id)} aria-current={ici === c.id ? 'location' : undefined}>
-                        {c.court}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-              <div className="rtfm-corps">
-                {guide.chapitres.map((c) => (
-                  <section key={c.id} id={`rtfm-${c.id}`} className="rtfm-chapitre" aria-labelledby={`rtfm-t-${c.id}`}>
-                    <h2 id={`rtfm-t-${c.id}`}>{c.titre}</h2>
-                    {c.blocs.map((b, i) => (
-                      <UnBloc vers={vers} key={i} slug={slug} bloc={b} reglages={charge.reglages} />
+              <AfficheDuHaut slug={slug} guide={guide} />
+              <nav className="aff-bande rtfm-sommaire" aria-label={t.rtfm.chapitres}>
+                <div className="stu-large">
+                  <img src={`${dossierDuGuide(slug)}logo.svg`} width={30} height={30} alt="" />
+                  <span>{nomDuGuide(slug)}</span>
+                  <ol>
+                    {guide.chapitres.filter((c) => !c.sous).map((c) => (
+                      <li key={c.id}>
+                        <a href={vers(c.id)} aria-current={ici === c.id ? 'location' : undefined}>
+                          {c.court}
+                        </a>
+                      </li>
                     ))}
-                  </section>
+                  </ol>
+                </div>
+              </nav>
+              <div className="aff-mur">
+                {guide.chapitres.map((c) => (
+                  <AfficheDuChapitre vers={vers} key={c.id} slug={slug} charge={charge} chapitre={c} />
                 ))}
-                <p className="rtfm-retour">
-                  <a className="stu-geste" href={ACCUEIL}>
-                    {t.rtfm.retour}
-                  </a>
-                </p>
               </div>
+              <p className="stu-large rtfm-retour">
+                <a className="rtfm-lien" href={ACCUEIL}>
+                  {t.rtfm.retour}
+                </a>
+              </p>
             </>
+          ) : (
+            <header className="rtfm-tete rtfm-haut aff aff-large" data-fond="brun" style={lettres(nomDuGuide(slug))}>
+              <div className="aff-mots">
+                <Fil slug={slug} />
+                <h1 className="aff-nom">{nomDuGuide(slug)}</h1>
+              </div>
+            </header>
           )}
         </div>
         <FinStudio />
@@ -304,6 +401,9 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
 
 //ms comment : The manual: its home, or the guide of a plugin
 export default function RtfmPage({ slug, chapitre }: { readonly slug?: string | undefined; readonly chapitre?: string | undefined }) {
+  //ms comment : The family of effects of this address, if any
+  const famille = slug ? familleDe(slug) : undefined;
+  if (famille) return <PageFamille famille={famille} effet={slug === famille.slug ? undefined : slug} />;
   if (slug && aSonGuide(slug)) return <PageDuGuide key={slug} slug={slug} chapitre={chapitre} />;
   return <Accueil demande={PLUGINS_RTFM.find((p) => p.slug === slug)} />;
 }

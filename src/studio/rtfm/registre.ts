@@ -7,15 +7,7 @@ import type { SlugGuide } from './guides.ts';
 
 //ms comment : Plugins of the app without a page on the site yet
 const SANS_FICHE: Readonly<Partial<Record<FamilleStudio, readonly (readonly [string, string])[]>>> = {
-  synthes: [['backline', 'Backline']],
-  timbre: [['backline-fx', 'Backline FX']],
-  espace: [['hydra', 'Hydra']],
-  dynamique: [['zenith', 'Zenith']],
-  outils: [
-    ['channel-mixer', 'Channel Mixer'],
-    ['reference', 'Reference'],
-    ['radar', 'Radar'],
-  ],
+  outils: [['channel-mixer', 'Channel Mixer']],
 };
 
 //ms comment : One plugin in the list

@@ -1,0 +1,3012 @@
+{
+ "bend": {
+  "fr": [
+   "Bend Range",
+   "De combien de demi-tons la molette de hauteur plie la note.",
+   "2 pour un petit accent, 12 pour une plongée d'une octave."
+  ],
+  "en": [
+   "Bend Range",
+   "How many semitones the pitch wheel bends the note.",
+   "2 for a small accent, 12 for a dive of an octave."
+  ]
+ },
+ "benddown": {
+  "fr": [
+   "Bend Down",
+   "De combien de demi-tons la note descend, molette tirée en bas. La montée a son réglage à elle."
+  ],
+  "en": [
+   "Bend Down",
+   "How many semitones the note goes down with the wheel pulled back. Going up has its own setting."
+  ]
+ },
+ "bendto": {
+  "fr": [
+   "Bend To",
+   "Ce que plie la molette de hauteur.",
+   "Osc 2 avec Sync allumé : la molette fait crier le son."
+  ],
+  "en": [
+   "Bend To",
+   "What the pitch wheel bends.",
+   "Osc 2 with Sync on: the wheel makes the sound scream."
+  ],
+  "choix": [
+   {
+    "nom": "Both",
+    "fr": "les deux oscillateurs.",
+    "en": "both oscillators."
+   },
+   {
+    "nom": "Osc 2",
+    "fr": "le deuxième seul.",
+    "en": "only the second one."
+   }
+  ]
+ },
+ "bendstep": {
+  "fr": [
+   "Bend Step",
+   "La molette de hauteur avance par marches de tant de demi-tons. À zéro, elle glisse."
+  ],
+  "en": [
+   "Bend Step",
+   "The pitch wheel moves in steps of that many semitones. At zero, it slides."
+  ]
+ },
+ "priority": {
+  "fr": [
+   "Priority",
+   "Plusieurs touches tenues, une seule note : laquelle gagne.",
+   "Low : la plus grave tient, les autres ne sonnent que quand tu la lâches. C'est le jeu des vieilles machines."
+  ],
+  "en": [
+   "Priority",
+   "Several keys held, only one note: which one wins.",
+   "Low: the lowest one holds, the others only sound when you let it go. That is how old machines play."
+  ],
+  "choix": [
+   {
+    "nom": "Last",
+    "fr": "la dernière touche jouée.",
+    "en": "the last key played."
+   },
+   {
+    "nom": "Low",
+    "fr": "la plus grave.",
+    "en": "the lowest one."
+   },
+   {
+    "nom": "High",
+    "fr": "la plus aiguë.",
+    "en": "the highest one."
+   }
+  ]
+ },
+ "octave": {
+  "fr": [
+   "Octave",
+   "Décale tout le clavier vers le bas ou vers le haut."
+  ],
+  "en": [
+   "Octave",
+   "Moves the whole keyboard down or up."
+  ],
+  "choix": [
+   {
+    "nom": "Down",
+    "fr": "une octave plus bas.",
+    "en": "one octave down."
+   },
+   {
+    "nom": "Up",
+    "fr": "une octave plus haut.",
+    "en": "one octave higher."
+   },
+   {
+    "nom": "Normal",
+    "fr": "la note jouée.",
+    "en": "the note you play."
+   },
+   {
+    "nom": "2 Down",
+    "fr": "deux octaves plus bas.",
+    "en": "two octaves lower."
+   },
+   {
+    "nom": "2 Up",
+    "fr": "deux octaves plus haut.",
+    "en": "two octaves higher."
+   }
+  ]
+ },
+ "assign": {
+  "fr": [
+   "Assign",
+   "Comment les six voix se partagent les notes."
+  ],
+  "en": [
+   "Assign",
+   "How the six voices share the notes."
+  ],
+  "choix": [
+   {
+    "nom": "Poly 1",
+    "fr": "chacune son tour : la fin des notes d'avant reste.",
+    "en": "each one in turn: the tails of earlier notes stay."
+   },
+   {
+    "nom": "Poly 2",
+    "fr": "toujours les premières libres : la fin des notes d'avant est coupée.",
+    "en": "always the first free ones: the tails of earlier notes are cut."
+   }
+  ]
+ },
+ "open": {
+  "fr": [
+   "Hold",
+   "Garde le son ouvert sans tenir de touche.",
+   "Pour un drone, ou pour tourner les potards à deux mains."
+  ],
+  "en": [
+   "Hold",
+   "Keeps the sound open without holding a key.",
+   "For a drone, or to turn the knobs with both hands."
+  ],
+  "choix": [
+   {
+    "nom": "Keyboard",
+    "fr": "le clavier, comme d'habitude.",
+    "en": "the keyboard, as usual."
+   },
+   {
+    "nom": "Off",
+    "fr": "la note s'arrête avec la touche.",
+    "en": "the note stops with the key."
+   },
+   {
+    "nom": "On",
+    "fr": "le son reste ouvert.",
+    "en": "the sound stays open."
+   }
+  ]
+ },
+ "voyage open": {
+  "fr": [
+   "Env Gate",
+   "Ce qui ouvre les enveloppes : le clavier, ou rien, et la machine sonne sans arrêt."
+  ],
+  "en": [
+   "Env Gate",
+   "What opens the envelopes: the keyboard, or nothing, and the machine never stops."
+  ]
+ },
+ "poles2": {
+  "fr": [
+   "Poles 2",
+   "La pente du deuxième filtre, celui de droite."
+  ],
+  "en": [
+   "Poles 2",
+   "The slope of the second filter, the right one."
+  ],
+  "choix": [
+   {
+    "nom": "Same",
+    "fr": "la même que le premier, comme sur la vraie.",
+    "en": "the same as the first one, as on the real one."
+   }
+  ]
+ },
+ "smooth": {
+  "fr": [
+   "Smooth Random",
+   "Le hasard glisse d'une valeur à l'autre au lieu de sauter."
+  ],
+  "en": [
+   "Smooth Random",
+   "The random values slide from one to the next instead of jumping."
+  ]
+ },
+ "chord": {
+  "fr": [
+   "Chord",
+   "Une seule touche joue tout un accord, au-dessus de la note.",
+   "Les stabs de house : un accord, une seule touche, et le même dessin partout."
+  ],
+  "en": [
+   "Chord",
+   "One key plays a whole chord, above the note.",
+   "House stabs: one chord, one key, the same shape everywhere."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "une touche, une note.",
+    "en": "one key, one note."
+   },
+   {
+    "nom": "Octave",
+    "fr": "la note et son octave.",
+    "en": "the note and its octave."
+   },
+   {
+    "nom": "Fifth",
+    "fr": "la note et sa quinte : solide, ni triste ni gai.",
+    "en": "the note and its fifth: solid, neither sad nor happy."
+   },
+   {
+    "nom": "Minor",
+    "fr": "trois notes, sombre.",
+    "en": "three notes, dark."
+   },
+   {
+    "nom": "Major",
+    "fr": "trois notes, clair.",
+    "en": "three notes, bright."
+   },
+   {
+    "nom": "Sus 4",
+    "fr": "suspendu, il attend la suite.",
+    "en": "suspended, waiting for what comes next."
+   },
+   {
+    "nom": "Minor 7",
+    "fr": "mineur et doux, très house.",
+    "en": "minor and soft, very house."
+   },
+   {
+    "nom": "Major 7",
+    "fr": "majeur et rêveur.",
+    "en": "major and dreamy."
+   },
+   {
+    "nom": "Seventh",
+    "fr": "tendu, un goût de blues.",
+    "en": "tense, a taste of blues."
+   },
+   {
+    "nom": "Minor 9",
+    "fr": "mineur et large, les grandes nappes.",
+    "en": "minor and wide, the big pads."
+   }
+  ]
+ },
+ "pressfilter": {
+  "fr": [
+   "Press > Filter",
+   "Appuyer plus fort sur une touche tenue ouvre le filtre."
+  ],
+  "en": [
+   "Press > Filter",
+   "Pressing harder on a held key opens the filter."
+  ]
+ },
+ "presslfo": {
+  "fr": [
+   "Press > LFO",
+   "Appuyer plus fort sur une touche tenue fait entrer le LFO."
+  ],
+  "en": [
+   "Press > LFO",
+   "Pressing harder on a held key brings in the LFO."
+  ]
+ },
+ "scale1": {
+  "fr": [
+   "La gamme, note par note",
+   "Accorde cette note seule, à toutes les octaves, jusqu'à un demi-ton plus haut ou plus bas.",
+   "Tout à zéro : l'accord habituel. Un mi à -50 : une couleur d'Orient."
+  ],
+  "en": [
+   "The scale, note by note",
+   "Tunes this note alone, in every octave, up to a semitone higher or lower.",
+   "All at zero: the usual tuning. An E at -50: an oriental colour."
+  ]
+ },
+ "ecoute-piste": {
+  "fr": [
+   "L'entrée du son",
+   "La vraie avait une prise pour un son de dehors. Ici, choisis une piste : son son entre dans la machine.",
+   "Une batterie dans le filtre, ou une voix qui joue la note."
+  ],
+  "en": [
+   "The sound input",
+   "The real one had a socket for an outside sound. Here, choose a track: its sound goes into the machine.",
+   "A drum kit through the filter, or a voice that plays the note."
+  ]
+ },
+ "panneau:0": {
+  "fr": [
+   "La façade",
+   "Le panneau du devant : les oscillateurs, le filtre, les enveloppes."
+  ],
+  "en": [
+   "The front panel",
+   "The front panel: oscillators, filter, envelopes."
+  ]
+ },
+ "panneau:1": {
+  "fr": [
+   "Le deuxième panneau",
+   "Le reste de la machine : la main gauche, ses menus ou ses câbles.",
+   "Tire le panneau du bas plus haut, ou agrandis : les deux se montrent ensemble."
+  ],
+  "en": [
+   "The second panel",
+   "The rest of the machine: the left hand, its menus or its cables.",
+   "Pull the bottom panel up, or enlarge: both show at once."
+  ]
+ },
+ "algorithmes": {
+  "fr": [
+   "Les 32 algorithmes",
+   "Tous les branchements de la vraie, en petit. Un clic prend celui-là."
+  ],
+  "en": [
+   "The 32 algorithms",
+   "Every routing of the real one, in small. A click takes it."
+  ]
+ },
+ "portaby": {
+  "fr": [
+   "Portamento",
+   "Quand la note glisse vers la suivante."
+  ],
+  "en": [
+   "Portamento",
+   "When the note glides to the next one."
+  ],
+  "choix": [
+   {
+    "nom": "Full Time",
+    "fr": "à chaque note.",
+    "en": "at every note."
+   },
+   {
+    "nom": "Fingered",
+    "fr": "seulement si la touche d'avant est encore tenue.",
+    "en": "only if the previous key is still held."
+   }
+  ]
+ },
+ "gliss": {
+  "fr": [
+   "Glissando",
+   "Le glissement passe par chaque demi-ton, comme un doigt sur un piano."
+  ],
+  "en": [
+   "Glissando",
+   "The glide goes through every semitone, like a finger along a piano."
+  ]
+ },
+ "whrange": {
+  "fr": [
+   "Wheel",
+   "La force de ce que fait la molette de modulation, de 0 à 99."
+  ],
+  "en": [
+   "Wheel",
+   "How much the modulation wheel does, from 0 to 99."
+  ]
+ },
+ "whpitch": {
+  "fr": [
+   "Wheel > Pitch",
+   "La molette de modulation fait entrer le LFO dans la hauteur : le vibrato."
+  ],
+  "en": [
+   "Wheel > Pitch",
+   "The modulation wheel brings the LFO into the pitch: vibrato."
+  ]
+ },
+ "whamp": {
+  "fr": [
+   "Wheel > Amp",
+   "La molette de modulation fait battre le timbre et le volume avec le LFO."
+  ],
+  "en": [
+   "Wheel > Amp",
+   "The modulation wheel makes the tone and the volume pulse with the LFO."
+  ]
+ },
+ "whbias": {
+  "fr": [
+   "Wheel > EG Bias",
+   "La molette de modulation ouvre directement le son : plus fort, plus brillant."
+  ],
+  "en": [
+   "Wheel > EG Bias",
+   "The modulation wheel opens the sound directly: louder, brighter."
+  ]
+ },
+ "ftrange": {
+  "fr": [
+   "Foot",
+   "La force de ce que fait la pédale, de 0 à 99."
+  ],
+  "en": [
+   "Foot",
+   "How much the foot pedal does, from 0 to 99."
+  ]
+ },
+ "ftpitch": {
+  "fr": [
+   "Foot > Pitch",
+   "La pédale fait entrer le LFO dans la hauteur : le vibrato."
+  ],
+  "en": [
+   "Foot > Pitch",
+   "The foot pedal brings the LFO into the pitch: vibrato."
+  ]
+ },
+ "ftamp": {
+  "fr": [
+   "Foot > Amp",
+   "La pédale fait battre le timbre et le volume avec le LFO."
+  ],
+  "en": [
+   "Foot > Amp",
+   "The foot pedal makes the tone and the volume pulse with the LFO."
+  ]
+ },
+ "ftbias": {
+  "fr": [
+   "Foot > EG Bias",
+   "La pédale ouvre directement le son : plus fort, plus brillant."
+  ],
+  "en": [
+   "Foot > EG Bias",
+   "The foot pedal opens the sound directly: louder, brighter."
+  ]
+ },
+ "brrange": {
+  "fr": [
+   "Breath",
+   "La force de ce que fait le contrôleur de souffle, de 0 à 99."
+  ],
+  "en": [
+   "Breath",
+   "How much the breath controller does, from 0 to 99."
+  ]
+ },
+ "brpitch": {
+  "fr": [
+   "Breath > Pitch",
+   "Le contrôleur de souffle fait entrer le LFO dans la hauteur : le vibrato."
+  ],
+  "en": [
+   "Breath > Pitch",
+   "The breath controller brings the LFO into the pitch: vibrato."
+  ]
+ },
+ "bramp": {
+  "fr": [
+   "Breath > Amp",
+   "Le contrôleur de souffle fait battre le timbre et le volume avec le LFO."
+  ],
+  "en": [
+   "Breath > Amp",
+   "The breath controller makes the tone and the volume pulse with the LFO."
+  ]
+ },
+ "brbias": {
+  "fr": [
+   "Breath > EG Bias",
+   "Le contrôleur de souffle ouvre directement le son : plus fort, plus brillant."
+  ],
+  "en": [
+   "Breath > EG Bias",
+   "The breath controller opens the sound directly: louder, brighter."
+  ]
+ },
+ "atrange": {
+  "fr": [
+   "Touch",
+   "La force de ce que fait la pression du doigt, de 0 à 99."
+  ],
+  "en": [
+   "Touch",
+   "How much finger pressure does, from 0 to 99."
+  ]
+ },
+ "atpitch": {
+  "fr": [
+   "Touch > Pitch",
+   "La pression du doigt fait entrer le LFO dans la hauteur : le vibrato."
+  ],
+  "en": [
+   "Touch > Pitch",
+   "Finger pressure brings the LFO into the pitch: vibrato."
+  ]
+ },
+ "atamp": {
+  "fr": [
+   "Touch > Amp",
+   "La pression du doigt fait battre le timbre et le volume avec le LFO."
+  ],
+  "en": [
+   "Touch > Amp",
+   "Finger pressure makes the tone and the volume pulse with the LFO."
+  ]
+ },
+ "atbias": {
+  "fr": [
+   "Touch > EG Bias",
+   "La pression du doigt ouvre directement le son : plus fort, plus brillant."
+  ],
+  "en": [
+   "Touch > EG Bias",
+   "Finger pressure opens the sound directly: louder, brighter."
+  ]
+ },
+ "freqeg": {
+  "fr": [
+   "Freq EG1",
+   "La première enveloppe tire la hauteur des deux oscillateurs. Un câble dans Freq la remplace.",
+   "Un peu, très court : le coup de langue des basses. Beaucoup : un tir de laser."
+  ],
+  "en": [
+   "Freq EG1",
+   "The first envelope pulls the pitch of both oscillators. A cable into Freq replaces it.",
+   "A little, very short: the bite of a bass. A lot: a laser shot."
+  ]
+ },
+ "hres": {
+  "fr": [
+   "HP Peak",
+   "Fait ressortir ce qui est juste à la coupure du passe-haut. Tout en haut, il crie."
+  ],
+  "en": [
+   "HP Peak",
+   "Brings out what sits right at the high-pass cutoff. At the top, it screams."
+  ]
+ },
+ "hmg": {
+  "fr": [
+   "HP MG",
+   "Combien le LFO fait bouger le passe-haut. Un câble dans Total le remplace."
+  ],
+  "en": [
+   "HP MG",
+   "How much the LFO moves the high-pass. A cable into Total replaces it."
+  ]
+ },
+ "heg": {
+  "fr": [
+   "HP EG2",
+   "Combien la deuxième enveloppe ouvre le passe-haut."
+  ],
+  "en": [
+   "HP EG2",
+   "How much the second envelope opens the high-pass."
+  ]
+ },
+ "lshape": {
+  "fr": [
+   "MG Wave",
+   "La forme du LFO, d'une rampe à l'autre, le triangle au milieu. Sa sortie carrée change de largeur en même temps."
+  ],
+  "en": [
+   "MG Wave",
+   "The shape of the LFO, from one ramp to the other, the triangle in the middle. Its square output changes width with it."
+  ]
+ },
+ "fdelay": {
+  "fr": [
+   "EG1 Delay",
+   "La première enveloppe attend avant de partir."
+  ],
+  "en": [
+   "EG1 Delay",
+   "The first envelope waits before it starts."
+  ]
+ },
+ "hold": {
+  "fr": [
+   "EG2 Hold",
+   "La note reste tenue ce temps-là après la touche, puis s'éteint."
+  ],
+  "en": [
+   "EG2 Hold",
+   "The note is held for that long after the key, then dies away."
+  ]
+ },
+ "espin": {
+  "fr": [
+   "Signal Level",
+   "Le volume du son de dehors, avant que la machine l'écoute."
+  ],
+  "en": [
+   "Signal Level",
+   "The volume of the outside sound, before the machine listens to it."
+  ]
+ },
+ "esplow": {
+  "fr": [
+   "Low Cut",
+   "Enlève les graves du son de dehors, pour que la machine suive mieux sa note."
+  ],
+  "en": [
+   "Low Cut",
+   "Removes the lows of the outside sound, so the machine follows its note better."
+  ]
+ },
+ "esphigh": {
+  "fr": [
+   "High Cut",
+   "Enlève les aigus du son de dehors, pour que la machine suive mieux sa note."
+  ],
+  "en": [
+   "High Cut",
+   "Removes the highs of the outside sound, so the machine follows its note better."
+  ]
+ },
+ "espcv": {
+  "fr": [
+   "CV Adjust",
+   "Accorde la hauteur trouvée dans le son de dehors sur celle des oscillateurs."
+  ],
+  "en": [
+   "CV Adjust",
+   "Tunes the pitch found in the outside sound to the oscillators."
+  ]
+ },
+ "espthr": {
+  "fr": [
+   "Threshold",
+   "À partir de quelle force le son de dehors déclenche une note."
+  ],
+  "en": [
+   "Threshold",
+   "How loud the outside sound must be to trigger a note."
+  ]
+ },
+ "press": {
+  "fr": [
+   "Switch",
+   "Un bouton à brancher où tu veux. Seul, il ne fait rien : tire un câble depuis la prise Switch."
+  ],
+  "en": [
+   "Switch",
+   "A button to plug wherever you want. On its own it does nothing: pull a cable from the Switch socket."
+  ]
+ },
+ "semi wheel": {
+  "fr": [
+   "Wheel",
+   "La molette de contrôle, au repos au milieu. Seule, elle ne fait rien : tire un câble depuis la prise Wheel."
+  ],
+  "en": [
+   "Wheel",
+   "The control wheel, resting in the middle. On its own it does nothing: pull a cable from the Wheel socket."
+  ]
+ },
+ "semi fa": {
+  "fr": [
+   "EG1 Attack",
+   "Le temps que met la première enveloppe à monter. Elle mène la hauteur, avec Freq EG1."
+  ],
+  "en": [
+   "EG1 Attack",
+   "How long the first envelope takes to rise. It drives the pitch, through Freq EG1."
+  ]
+ },
+ "semi fr": {
+  "fr": [
+   "EG1 Release",
+   "Le temps que met la première enveloppe à redescendre, une fois la touche relâchée."
+  ],
+  "en": [
+   "EG1 Release",
+   "How long the first envelope takes to fall once the key is released."
+  ]
+ },
+ "semi aa": {
+  "fr": [
+   "EG2 Attack",
+   "Le temps que mettent la note et les filtres à s'ouvrir."
+  ],
+  "en": [
+   "EG2 Attack",
+   "How long the note and the filters take to open."
+  ]
+ },
+ "semi hpf": {
+  "fr": [
+   "HP Cutoff",
+   "Le passe-haut, avant le passe-bas : il enlève les graves. Avec Peak, il chante lui aussi.",
+   "Les deux filtres rapprochés, les deux Peak hauts : le son qui a fait la réputation de cette machine."
+  ],
+  "en": [
+   "HP Cutoff",
+   "The high-pass, before the low-pass: it removes the lows. With Peak, it sings too.",
+   "Both filters close together, both Peaks high: the sound this machine is known for."
+  ]
+ },
+ "jtotal": {
+  "fr": [
+   "Total",
+   "Remplace le LFO partout où il bouge le son : hauteur et filtres. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "Total",
+   "Replaces the LFO wherever it moves the sound: pitch and filters. Pull a cable here, or click to choose."
+  ]
+ },
+ "jfreq": {
+  "fr": [
+   "Freq",
+   "Ce qui tire la hauteur à la place de la première enveloppe. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "Freq",
+   "What pulls the pitch instead of the first envelope. Pull a cable here, or click to choose."
+  ]
+ },
+ "jext": {
+  "fr": [
+   "Ext In",
+   "Un son qui entre dans les filtres, avec les oscillateurs. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "Ext In",
+   "A sound that goes into the filters with the oscillators. Pull a cable here, or click to choose."
+  ]
+ },
+ "jhigh": {
+  "fr": [
+   "HP Cut",
+   "Ce qui bouge la coupure du passe-haut. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "HP Cut",
+   "What moves the high-pass cutoff. Pull a cable here, or click to choose."
+  ]
+ },
+ "jlow": {
+  "fr": [
+   "LP Cut",
+   "Ce qui bouge la coupure du passe-bas. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "LP Cut",
+   "What moves the low-pass cutoff. Pull a cable here, or click to choose."
+  ]
+ },
+ "jgain": {
+  "fr": [
+   "Gain",
+   "Ouvre le volume en plus de l'enveloppe. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "Gain",
+   "Opens the volume on top of the envelope. Pull a cable here, or click to choose."
+  ]
+ },
+ "jclock": {
+  "fr": [
+   "Clock",
+   "L'horloge de Sample and Hold : à chaque coup, une nouvelle valeur. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "Clock",
+   "The clock of Sample and Hold: a new value at each tick. Pull a cable here, or click to choose."
+  ]
+ },
+ "jcontrol": {
+  "fr": [
+   "Control",
+   "Ce qui ouvre le petit VCA de la baie. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "Control",
+   "What opens the small VCA of the bay. Pull a cable here, or click to choose."
+  ]
+ },
+ "jtrig1": {
+  "fr": [
+   "EG1 Trg",
+   "Ce qui relance la première enveloppe seule. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "EG1 Trg",
+   "What restarts the first envelope alone. Pull a cable here, or click to choose."
+  ]
+ },
+ "jtrig": {
+  "fr": [
+   "Trig In",
+   "Ce qui relance les deux enveloppes à la place du clavier. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "Trig In",
+   "What restarts both envelopes instead of the keyboard. Pull a cable here, or click to choose."
+  ]
+ },
+ "jcv": {
+  "fr": [
+   "VCOs",
+   "La hauteur des deux oscillateurs, à la place du clavier. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "VCOs",
+   "The pitch of both oscillators, instead of the keyboard. Pull a cable here, or click to choose."
+  ]
+ },
+ "jcv2": {
+  "fr": [
+   "VCO 2",
+   "La hauteur du deuxième oscillateur seul. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "VCO 2",
+   "The pitch of the second oscillator alone. Pull a cable here, or click to choose."
+  ]
+ },
+ "jsh": {
+  "fr": [
+   "S/H In",
+   "Ce que Sample and Hold attrape à chaque coup d'horloge. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "S/H In",
+   "What Sample and Hold catches at each clock tick. Pull a cable here, or click to choose."
+  ]
+ },
+ "jvca": {
+  "fr": [
+   "VCA In",
+   "Ce qui passe dans le petit VCA de la baie. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "VCA In",
+   "What goes through the small VCA of the bay. Pull a cable here, or click to choose."
+  ]
+ },
+ "jsignal": {
+  "fr": [
+   "ESP In",
+   "Le son de dehors que la machine écoute, à la place de la piste choisie. Tire un câble jusqu'ici, ou clique pour choisir."
+  ],
+  "en": [
+   "ESP In",
+   "The outside sound the machine listens to, instead of the chosen track. Pull a cable here, or click to choose."
+  ]
+ },
+ "sortie-1": {
+  "fr": [
+   "MG Triangle",
+   "En sortie : le LFO, dans la forme choisie par MG Wave. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "MG Triangle",
+   "Output: the LFO, in the shape set by MG Wave. Pull a cable to a socket."
+  ]
+ },
+ "sortie-2": {
+  "fr": [
+   "MG Pulse",
+   "En sortie : le LFO en tout ou rien. Dans Trig, il rejoue la note sans arrêt. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "MG Pulse",
+   "Output: the LFO, on or off. Into Trig, it replays the note forever. Pull a cable to a socket."
+  ]
+ },
+ "sortie-3": {
+  "fr": [
+   "EG1",
+   "En sortie : la première enveloppe. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "EG1",
+   "Output: the first envelope. Pull a cable to a socket."
+  ]
+ },
+ "sortie-4": {
+  "fr": [
+   "EG1 Rev",
+   "En sortie : la première enveloppe, à l'envers. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "EG1 Rev",
+   "Output: the first envelope, upside down. Pull a cable to a socket."
+  ]
+ },
+ "sortie-5": {
+  "fr": [
+   "EG2 Rev",
+   "En sortie : la deuxième enveloppe, à l'envers. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "EG2 Rev",
+   "Output: the second envelope, upside down. Pull a cable to a socket."
+  ]
+ },
+ "sortie-6": {
+  "fr": [
+   "Key CV",
+   "En sortie : la hauteur de la note jouée. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Key CV",
+   "Output: the pitch of the note you play. Pull a cable to a socket."
+  ]
+ },
+ "sortie-7": {
+  "fr": [
+   "Key Trig",
+   "En sortie : un départ à chaque touche. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Key Trig",
+   "Output: a start at every key. Pull a cable to a socket."
+  ]
+ },
+ "sortie-8": {
+  "fr": [
+   "S/H",
+   "En sortie : la valeur gardée par Sample and Hold : des marches au hasard. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "S/H",
+   "Output: the value held by Sample and Hold: random steps. Pull a cable to a socket."
+  ]
+ },
+ "sortie-9": {
+  "fr": [
+   "VCA",
+   "En sortie : ce qui sort du petit VCA de la baie. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "VCA",
+   "Output: what comes out of the small VCA of the bay. Pull a cable to a socket."
+  ]
+ },
+ "sortie-10": {
+  "fr": [
+   "Pink",
+   "En sortie : le souffle rose, grave et doux. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Pink",
+   "Output: pink noise, low and soft. Pull a cable to a socket."
+  ]
+ },
+ "sortie-11": {
+  "fr": [
+   "White",
+   "En sortie : le souffle blanc, brillant. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "White",
+   "Output: white noise, bright. Pull a cable to a socket."
+  ]
+ },
+ "sortie-12": {
+  "fr": [
+   "Wheel",
+   "En sortie : la molette de contrôle. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Wheel",
+   "Output: the control wheel. Pull a cable to a socket."
+  ]
+ },
+ "sortie-13": {
+  "fr": [
+   "Switch",
+   "En sortie : le bouton à côté de la molette. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Switch",
+   "Output: the button next to the wheel. Pull a cable to a socket."
+  ]
+ },
+ "sortie-14": {
+  "fr": [
+   "Phones",
+   "En sortie : la sortie casque. Dans Ext Signal, le son revient, grossit, puis grogne. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Phones",
+   "Output: the headphone output. Into Ext Signal, the sound comes back, swells, then growls. Pull a cable to a socket."
+  ]
+ },
+ "sortie-15": {
+  "fr": [
+   "Signal Out",
+   "En sortie : le son de la machine. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Signal Out",
+   "Output: the sound of the machine. Pull a cable to a socket."
+  ]
+ },
+ "sortie-16": {
+  "fr": [
+   "ESP Amp",
+   "En sortie : le son de dehors, amplifié. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "ESP Amp",
+   "Output: the outside sound, amplified. Pull a cable to a socket."
+  ]
+ },
+ "sortie-17": {
+  "fr": [
+   "ESP Band",
+   "En sortie : le son de dehors, entre Low Cut et High Cut. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "ESP Band",
+   "Output: the outside sound, between Low Cut and High Cut. Pull a cable to a socket."
+  ]
+ },
+ "sortie-18": {
+  "fr": [
+   "ESP CV",
+   "En sortie : la note trouvée dans le son de dehors. Dans VCO 1+2 CV, la machine la joue. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "ESP CV",
+   "Output: the note found in the outside sound. Into VCO 1+2 CV, the machine plays it. Pull a cable to a socket."
+  ]
+ },
+ "sortie-19": {
+  "fr": [
+   "ESP Env",
+   "En sortie : la force du son de dehors. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "ESP Env",
+   "Output: the loudness of the outside sound. Pull a cable to a socket."
+  ]
+ },
+ "sortie-20": {
+  "fr": [
+   "ESP Trig",
+   "En sortie : un départ quand le son de dehors passe Threshold. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "ESP Trig",
+   "Output: a start when the outside sound goes over Threshold. Pull a cable to a socket."
+  ]
+ },
+ "sortie-21": {
+  "fr": [
+   "Track",
+   "En sortie : la piste choisie à côté. Tire un câble jusqu'à une prise."
+  ],
+  "en": [
+   "Track",
+   "Output: the track chosen beside it. Pull a cable to a socket."
+  ]
+ },
+ "ext": {
+  "fr": [
+   "External",
+   "Le volume de la piste choisie à côté, mélangée aux oscillateurs avant le filtre."
+  ],
+  "en": [
+   "External",
+   "The volume of the track chosen beside it, mixed with the oscillators before the filter."
+  ]
+ },
+ "o1fine": {
+  "fr": [
+   "VCO 1 Fine",
+   "Désaccorde un peu le premier oscillateur : les deux battent l'un contre l'autre."
+  ],
+  "en": [
+   "VCO 1 Fine",
+   "Detunes the first oscillator a little: the two beat against each other."
+  ]
+ },
+ "o1low": {
+  "fr": [
+   "VCO 1 LF",
+   "Le premier oscillateur descend si bas qu'il devient un LFO, et ne suit plus le clavier."
+  ],
+  "en": [
+   "VCO 1 LF",
+   "The first oscillator goes so low that it becomes an LFO, and no longer follows the keyboard."
+  ]
+ },
+ "fm1a": {
+  "fr": [
+   "FM",
+   "Combien la source choisie dessous fait bouger la hauteur de cet oscillateur.",
+   "Un rien donne un vibrato, beaucoup une sirène."
+  ],
+  "en": [
+   "FM",
+   "How much the source chosen below moves the pitch of this oscillator.",
+   "A touch gives a vibrato, a lot gives a siren."
+  ]
+ },
+ "fm1asrc": {
+  "fr": [
+   "FM From",
+   "Ce qui fait bouger la hauteur de cet oscillateur."
+  ],
+  "en": [
+   "FM From",
+   "What moves the pitch of this oscillator."
+  ],
+  "choix": [
+   {
+    "nom": "LFO Square",
+    "fr": "le LFO, entre deux positions : une trille.",
+    "en": "the LFO, between two positions: a trill."
+   }
+  ]
+ },
+ "pw1by": {
+  "fr": [
+   "PW Mod",
+   "Combien la source choisie dessous fait bouger la largeur de l'impulsion."
+  ],
+  "en": [
+   "PW Mod",
+   "How much the source chosen below moves the pulse width."
+  ]
+ },
+ "pw1src": {
+  "fr": [
+   "PW From",
+   "Ce qui fait bouger la largeur de l'impulsion."
+  ],
+  "en": [
+   "PW From",
+   "What moves the pulse width."
+  ]
+ },
+ "sh1": {
+  "fr": [
+   "S/H 1, S/H 2",
+   "Combien de cette source entre dans le mélange que Sample and Hold attrape.",
+   "Du souffle : des notes au hasard. Une scie lente : un escalier qui monte."
+  ],
+  "en": [
+   "S/H 1, S/H 2",
+   "How much of this source goes into the mix that Sample and Hold catches.",
+   "Noise: random notes. A slow saw: a rising staircase."
+  ]
+ },
+ "sh1src": {
+  "fr": [
+   "S/H From",
+   "Ce qui entre dans ce côté du mélange."
+  ],
+  "en": [
+   "S/H From",
+   "What goes into this side of the mix."
+  ],
+  "choix": [
+   {
+    "nom": "VCO 1 Saw",
+    "fr": "la scie du premier oscillateur.",
+    "en": "the saw of the first oscillator."
+   },
+   {
+    "nom": "VCO 1 Square",
+    "fr": "le carré du premier oscillateur.",
+    "en": "the square of the first oscillator."
+   }
+  ]
+ },
+ "shtrig": {
+  "fr": [
+   "S/H Trigger",
+   "Quand Sample and Hold attrape une nouvelle valeur."
+  ],
+  "en": [
+   "S/H Trigger",
+   "When Sample and Hold catches a new value."
+  ],
+  "choix": [
+   {
+    "nom": "LFO",
+    "fr": "à chaque tour du LFO.",
+    "en": "at each turn of the LFO."
+   },
+   {
+    "nom": "Keyboard",
+    "fr": "à chaque touche.",
+    "en": "at each key."
+   }
+  ]
+ },
+ "lag": {
+  "fr": [
+   "Output Lag",
+   "Arrondit les marches de Sample and Hold : les sauts deviennent des glissades."
+  ],
+  "en": [
+   "Output Lag",
+   "Rounds the steps of Sample and Hold: the jumps become slides."
+  ]
+ },
+ "mixsrc": {
+  "fr": [
+   "Noise / Ring From",
+   "Ce que dose le premier curseur du mélange."
+  ],
+  "en": [
+   "Noise / Ring From",
+   "What the first slider of the mixer feeds."
+  ],
+  "choix": [
+   {
+    "nom": "Noise",
+    "fr": "le souffle.",
+    "en": "noise."
+   },
+   {
+    "nom": "Ring",
+    "fr": "les deux oscillateurs multipliés : du métal.",
+    "en": "both oscillators multiplied: metal."
+   }
+  ]
+ },
+ "duo noise": {
+  "fr": [
+   "Noise / Ring",
+   "Le volume du souffle, ou de Ring, selon le choix à côté."
+  ],
+  "en": [
+   "Noise / Ring",
+   "The volume of the noise, or of Ring, depending on the choice beside it."
+  ]
+ },
+ "duo fkey": {
+  "fr": [
+   "VCF Mod 1",
+   "Combien le clavier, ou le mélange de Sample and Hold, ouvre le filtre."
+  ],
+  "en": [
+   "VCF Mod 1",
+   "How much the keyboard, or the Sample and Hold mix, opens the filter."
+  ]
+ },
+ "duo flfo": {
+  "fr": [
+   "VCF Mod 2",
+   "Combien Sample and Hold, ou le LFO, ouvre et ferme le filtre."
+  ],
+  "en": [
+   "VCF Mod 2",
+   "How much Sample and Hold, or the LFO, opens and closes the filter."
+  ]
+ },
+ "duo fenv": {
+  "fr": [
+   "VCF Mod 3",
+   "Combien l'enveloppe choisie dessous ouvre le filtre à chaque note."
+  ],
+  "en": [
+   "VCF Mod 3",
+   "How much the envelope chosen below opens the filter at each note."
+  ]
+ },
+ "fkeysrc": {
+  "fr": [
+   "VCF Mod From",
+   "Ce qui bouge le filtre avec ce curseur."
+  ],
+  "en": [
+   "VCF Mod From",
+   "What moves the filter with this slider."
+  ],
+  "choix": [
+   {
+    "nom": "Keyboard",
+    "fr": "le clavier.",
+    "en": "the keyboard."
+   }
+  ]
+ },
+ "vcagain": {
+  "fr": [
+   "VCA Gain",
+   "Laisse passer le son sans arrêt, sans touche.",
+   "Pour un drone, ou une piste qui traverse le filtre."
+  ],
+  "en": [
+   "VCA Gain",
+   "Lets the sound through all the time, without a key.",
+   "For a drone, or a track going through the filter."
+  ]
+ },
+ "vcaenv": {
+  "fr": [
+   "VCA Env",
+   "Combien l'enveloppe choisie dessous ouvre le volume."
+  ],
+  "en": [
+   "VCA Env",
+   "How much the envelope chosen below opens the volume."
+  ]
+ },
+ "vcasrc": {
+  "fr": [
+   "VCA Env From",
+   "Laquelle des deux enveloppes mène le volume."
+  ],
+  "en": [
+   "VCA Env From",
+   "Which of the two envelopes drives the volume."
+  ]
+ },
+ "repeat": {
+  "fr": [
+   "ADSR Gate",
+   "Ce qui relance la grande enveloppe : la touche, ou le LFO."
+  ],
+  "en": [
+   "ADSR Gate",
+   "What restarts the big envelope: the key, or the LFO."
+  ]
+ },
+ "repeatar": {
+  "fr": [
+   "AR Gate",
+   "Ce qui relance la petite enveloppe : la touche, ou le LFO."
+  ],
+  "en": [
+   "AR Gate",
+   "What restarts the small envelope: the key, or the LFO."
+  ]
+ },
+ "auto": {
+  "fr": [
+   "Repeat",
+   "Avec LFO Repeat : le LFO relance les enveloppes tant qu'une touche est tenue, ou sans arrêt."
+  ],
+  "en": [
+   "Repeat",
+   "With LFO Repeat: the LFO restarts the envelopes while a key is held, or forever."
+  ],
+  "choix": [
+   {
+    "nom": "Keyboard",
+    "fr": "tant qu'une touche est tenue.",
+    "en": "while a key is held."
+   },
+   {
+    "nom": "Auto",
+    "fr": "sans arrêt, sans touche.",
+    "en": "all the time, without a key."
+   }
+  ]
+ },
+ "pedal": {
+  "fr": [
+   "Pedal",
+   "La position de la pédale. Celle de ton contrôleur s'y ajoute."
+  ],
+  "en": [
+   "Pedal",
+   "The position of the pedal. The one of your controller adds to it."
+  ]
+ },
+ "pedalon": {
+  "fr": [
+   "Pedal On",
+   "Branche la pédale : elle prend la place de S/H Mixer sur la hauteur et sur le filtre."
+  ],
+  "en": [
+   "Pedal On",
+   "Plugs the pedal in: it takes the place of S/H Mixer on the pitch and on the filter."
+  ]
+ },
+ "drive": {
+  "fr": [
+   "Drive",
+   "Pousse le son dans le filtre : plus épais, plus rude, et la résonance se tasse."
+  ],
+  "en": [
+   "Drive",
+   "Pushes the sound into the filter: thicker, rougher, and the resonance sits back."
+  ]
+ },
+ "duo wheel": {
+  "fr": [
+   "Wheel",
+   "Ajoute du vibrato aux deux oscillateurs. La molette de ton clavier s'y ajoute."
+  ],
+  "en": [
+   "Wheel",
+   "Adds vibrato to both oscillators. The wheel of your keyboard adds to it."
+  ]
+ },
+ "duo hpf": {
+  "fr": [
+   "HPF",
+   "Le passe-haut, après le filtre : il enlève les graves."
+  ],
+  "en": [
+   "HPF",
+   "The high-pass, after the filter: it removes the lows."
+  ]
+ },
+ "duo fa": {
+  "fr": [
+   "ADSR Attack",
+   "Le temps que met la grande enveloppe à monter."
+  ],
+  "en": [
+   "ADSR Attack",
+   "How long the big envelope takes to rise."
+  ]
+ },
+ "duo fd": {
+  "fr": [
+   "ADSR Decay",
+   "Le temps pour descendre du sommet jusqu'à Sustain."
+  ],
+  "en": [
+   "ADSR Decay",
+   "The time to fall from the peak to Sustain."
+  ]
+ },
+ "duo fs": {
+  "fr": [
+   "ADSR Sustain",
+   "Le niveau gardé tant que la touche reste enfoncée."
+  ],
+  "en": [
+   "ADSR Sustain",
+   "The level kept while the key stays down."
+  ]
+ },
+ "duo fr": {
+  "fr": [
+   "ADSR Release",
+   "Le temps que met la grande enveloppe à s'éteindre une fois la touche relâchée."
+  ],
+  "en": [
+   "ADSR Release",
+   "How long the big envelope takes to die away once the key is released."
+  ]
+ },
+ "duo aa": {
+  "fr": [
+   "AR Attack",
+   "Le temps que met la petite enveloppe à monter. Elle reste en haut tant que tu tiens la touche."
+  ],
+  "en": [
+   "AR Attack",
+   "How long the small envelope takes to rise. It stays up while you hold the key."
+  ]
+ },
+ "duo ar": {
+  "fr": [
+   "AR Release",
+   "Le temps que met la petite enveloppe à s'éteindre une fois la touche relâchée."
+  ],
+  "en": [
+   "AR Release",
+   "How long the small envelope takes to die away once the key is released."
+  ]
+ },
+ "machine": {
+  "fr": [
+   "Machine",
+   "Choisis l'instrument. Chacun a le panneau du vrai, ses oscillateurs, son filtre et ses propres sons. Les flèches passent au voisin, un clic montre les huit.",
+   "Change sans crainte : chacun retrouve ses réglages quand tu reviens."
+  ],
+  "en": [
+   "Machine",
+   "Pick the instrument. Each one has the panel of the real thing, its oscillators, its filter and its own sounds. The arrows move to the next one, a click shows all eight.",
+   "Switch freely: each one finds its settings again when you come back."
+  ],
+  "choix": [
+   {
+    "nom": "02SM",
+    "fr": "deux oscillateurs, deux filtres qui crient et une baie de câbles à tirer. Une note à la fois, sauvage.",
+    "en": "two oscillators, two screaming filters and a patch bay with cables to pull. One note at a time, wild."
+   },
+   {
+    "nom": "YESSYDO",
+    "fr": "deux oscillateurs, Sample and Hold et une forêt de curseurs. Deux notes à la fois : leads coupants, basses funk.",
+    "en": "two oscillators, Sample and Hold and a forest of sliders. Two notes at a time: cutting leads, funk basses."
+   },
+   {
+    "nom": "GOOMINIM",
+    "fr": "trois oscillateurs et un filtre en échelle, une note à la fois. Les grosses basses, les leads qui percent.",
+    "en": "three oscillators and a ladder filter, one note at a time. Big basses, leads that cut through."
+   },
+   {
+    "nom": "REGAYOV",
+    "fr": "des ondes qui se fondent l'une dans l'autre et deux filtres, un par oreille. Basses larges, sons qui bougent.",
+    "en": "waves that melt into one another and two filters, one per ear. Wide basses, sounds that move."
+   },
+   {
+    "nom": "601ONUJ",
+    "fr": "un seul oscillateur, juste et doux, avec un sub. Six voix pour les nappes et les accords.",
+    "en": "a single oscillator, steady and soft, with a sub. Six voices for pads and chords."
+   },
+   {
+    "nom": "5TEHPORP",
+    "fr": "deux oscillateurs qui se tordent l'un l'autre. Cinq voix : cuivres, sync qui crie, cordes sombres.",
+    "en": "two oscillators that bend each other. Five voices: brass, screaming sync, dark strings."
+   },
+   {
+    "nom": "AXBO",
+    "fr": "deux oscillateurs, un filtre ouvert et clair. Huit voix un peu fausses : cuivres énormes, nappes larges.",
+    "en": "two oscillators and an open, clear filter. Eight slightly loose voices: huge brass, wide pads."
+   },
+   {
+    "nom": "7XD",
+    "fr": "six sinus qui se tordent, sans filtre. Pianos électriques, cloches, basses sèches.",
+    "en": "six sines bending each other, no filter. Electric pianos, bells, dry basses."
+   }
+  ]
+ },
+ "sons": {
+  "fr": [
+   "Les sons",
+   "D'origine : les réglages publiés avec la vraie machine. Sonaa : les nôtres, puis les tiens. Un clic en charge un.",
+   "Tu as les banques d'origine de 601ONUJ, de 5TEHPORP ou de 7XD ? Glisse le fichier .syx ici : ses sons s'ajoutent."
+  ],
+  "en": [
+   "The sounds",
+   "Original: the settings published with the real machine. Sonaa: ours, then yours. One click loads one.",
+   "Do you have original banks for 601ONUJ, 5TEHPORP or 7XD? Drop the .syx file here: its sounds are added."
+  ]
+ },
+ "volume": {
+  "fr": [
+   "Volume",
+   "Le volume de tout l'instrument. Les presets sont déjà au même niveau."
+  ],
+  "en": [
+   "Volume",
+   "The volume of the whole instrument. The presets are already at the same level."
+  ]
+ },
+ "vel": {
+  "fr": [
+   "Velocity",
+   "Combien la force de la frappe change le volume.",
+   "La plupart de ces machines l'ignoraient : à 0 %, tu retrouves l'original."
+  ],
+  "en": [
+   "Velocity",
+   "How much the strength of the hit changes the volume.",
+   "Most of these machines ignored it: at 0 %, you get the original."
+  ]
+ },
+ "velf": {
+  "fr": [
+   "Vel > Filter",
+   "Jouer fort ouvre le filtre, jouer doucement le ferme."
+  ],
+  "en": [
+   "Vel > Filter",
+   "Playing hard opens the filter, playing softly closes it."
+  ]
+ },
+ "age": {
+  "fr": [
+   "Age",
+   "Les défauts de la vraie machine. Sur les analogiques, chaque voix est un peu fausse et dérive lentement. Sur 7XD, c'est le grain de sa sortie numérique.",
+   "25 % : une machine bien réglée. 100 % : elle sort du grenier."
+  ],
+  "en": [
+   "Age",
+   "The flaws of the real machine. On the analogue ones, each voice is slightly off and drifts slowly. On 7XD, it is the grain of its digital output.",
+   "25 %: a well-tuned machine. 100 %: straight out of the attic."
+  ]
+ },
+ "wheel": {
+  "fr": [
+   "Wheel",
+   "La molette de modulation, posée ici. Celle de ton clavier s'y ajoute. Ce qu'elle bouge se choisit sur le panneau."
+  ],
+  "en": [
+   "Wheel",
+   "The modulation wheel, set here. The one on your keyboard adds to it. What it moves is chosen on the panel."
+  ]
+ },
+ "glide": {
+  "fr": [
+   "Glide",
+   "Le temps pour glisser d'une note à la suivante. Au minimum, il n'y a pas de glissement.",
+   "60 à 120 ms : une basse qui coule. Plus long : un lead qui chante."
+  ],
+  "en": [
+   "Glide",
+   "The time to slide from one note to the next. At minimum, there is no slide.",
+   "60 to 120 ms: a bass that flows. Longer: a lead that sings."
+  ]
+ },
+ "voices": {
+  "fr": [
+   "Voices",
+   "Combien de notes sonnent en même temps. Avec Unison, combien de voix s'empilent sur une seule note.",
+   "Chaque machine part avec le nombre de voix de la vraie."
+  ],
+  "en": [
+   "Voices",
+   "How many notes sound at once. With Unison, how many voices stack on a single note.",
+   "Each machine starts with the real one's number of voices."
+  ]
+ },
+ "unison": {
+  "fr": [
+   "Unison",
+   "Toutes les voix jouent la même note. Énorme, et une seule note à la fois."
+  ],
+  "en": [
+   "Unison",
+   "All the voices play the same note. Huge, and one note at a time."
+  ]
+ },
+ "detune": {
+  "fr": [
+   "Detune",
+   "L'écart entre les voix empilées par Unison.",
+   "Autour de 30 %, c'est large et juste. Au-delà, ça frotte."
+  ],
+  "en": [
+   "Detune",
+   "The gap between the voices stacked by Unison.",
+   "Around 30 %, it is wide and in tune. Beyond that, it rubs."
+  ]
+ },
+ "spread": {
+  "fr": [
+   "Spread",
+   "Range les voix de gauche à droite. À zéro, tout est au centre.",
+   "Laisse les basses à zéro."
+  ],
+  "en": [
+   "Spread",
+   "Places the voices from left to right. At zero, everything is in the centre.",
+   "Keep basses at zero."
+  ]
+ },
+ "legato": {
+  "fr": [
+   "Legato",
+   "Une seule note à la fois. Celle qui touche la précédente continue le même souffle, sans refaire l'attaque."
+  ],
+  "en": [
+   "Legato",
+   "One note at a time. A note that touches the previous one carries on in the same breath, with no new attack."
+  ]
+ },
+ "o?oct": {
+  "fr": [
+   "Range, Octave, Scale",
+   "L'octave de l'oscillateur, en pieds, comme sur les orgues : 8' est la note jouée, 16' une octave dessous, 4' une octave dessus.",
+   "Deux oscillateurs à une octave l'un de l'autre : la basse la plus sûre du monde."
+  ],
+  "en": [
+   "Range, Octave, Scale",
+   "The oscillator's octave, in feet, as on organs: 8' is the note you play, 16' an octave below, 4' an octave above.",
+   "Two oscillators an octave apart: the safest bass in the world."
+  ]
+ },
+ "o1semi": {
+  "fr": [
+   "Osc 1 Freq",
+   "La hauteur de cet oscillateur, en demi-tons."
+  ],
+  "en": [
+   "Osc 1 Freq",
+   "This oscillator's pitch, in semitones."
+  ]
+ },
+ "o2semi": {
+  "fr": [
+   "Osc 2 Tune",
+   "La hauteur de cet oscillateur contre le premier. Tout près, ça bat et ça épaissit. À une quinte, 7 demi-tons, le son devient un accord.",
+   "3 à 8 centièmes suffisent à le rendre vivant."
+  ],
+  "en": [
+   "Osc 2 Tune",
+   "This oscillator's pitch against the first one. Very close, it beats and thickens. A fifth apart, 7 semitones, the sound becomes a chord.",
+   "3 to 8 cents are enough to bring it to life."
+  ]
+ },
+ "o2fine": {
+  "fr": [
+   "Osc 2 Detune",
+   "Désaccorde un peu le deuxième oscillateur : les deux battent l'un contre l'autre.",
+   "3 à 8 centièmes suffisent à le rendre vivant."
+  ],
+  "en": [
+   "Osc 2 Detune",
+   "Slightly detunes the second oscillator: the two beat against each other.",
+   "3 to 8 cents are enough to bring it to life."
+  ]
+ },
+ "o?wave": {
+  "fr": [
+   "Wave",
+   "L'onde de cet oscillateur : son timbre avant le filtre. Sur REGAYOV, elle glisse sans cran, du triangle à une impulsion très fine."
+  ],
+  "en": [
+   "Wave",
+   "This oscillator's wave: its tone before the filter. On REGAYOV it glides with no steps, from triangle to a very thin pulse."
+  ]
+ },
+ "o?saw": {
+  "fr": [
+   "Saw",
+   "La scie : pleine et brillante, toutes les harmoniques. Elle s'ajoute aux autres ondes allumées."
+  ],
+  "en": [
+   "Saw",
+   "The saw: full and bright, every harmonic. It adds to the other waves that are on."
+  ]
+ },
+ "o?pulse": {
+  "fr": [
+   "Pulse",
+   "L'impulsion : creuse quand elle est carrée, nasale quand elle est fine. Elle s'ajoute aux autres ondes allumées."
+  ],
+  "en": [
+   "Pulse",
+   "The pulse: hollow when square, nasal when thin. It adds to the other waves that are on."
+  ]
+ },
+ "o2tri": {
+  "fr": [
+   "Triangle",
+   "Le triangle : doux, presque une flûte. Le meilleur choix pour moduler l'autre oscillateur."
+  ],
+  "en": [
+   "Triangle",
+   "The triangle: soft, almost a flute. The best choice to modulate the other oscillator."
+  ]
+ },
+ "o?pw": {
+  "fr": [
+   "Pulse Width",
+   "Carrée, l'impulsion sonne creux ; plus fine, elle devient nasale. Sur 601ONUJ, c'est aussi la force du mouvement quand PWM suit le LFO.",
+   "Une largeur qui bouge lentement donne l'ampleur d'un ensemble de cordes avec un seul oscillateur."
+  ],
+  "en": [
+   "Pulse Width",
+   "Square, the pulse sounds hollow; thinner, it turns nasal. On 601ONUJ, it is also the amount of movement when PWM follows the LFO.",
+   "A slowly moving width gives a single oscillator the breadth of a string section."
+  ]
+ },
+ "pwmode": {
+  "fr": [
+   "PWM By",
+   "Qui bouge la largeur de l'impulsion : le LFO, ou ta main."
+  ],
+  "en": [
+   "PWM By",
+   "What moves the pulse width: the LFO, or your hand."
+  ],
+  "choix": [
+   {
+    "nom": "LFO",
+    "fr": "la largeur bouge toute seule, à la vitesse du LFO.",
+    "en": "the width moves by itself, at the LFO's speed."
+   },
+   {
+    "nom": "Man",
+    "fr": "elle reste où tu la poses.",
+    "en": "it stays where you put it."
+   }
+  ]
+ },
+ "o?level": {
+  "fr": [
+   "Osc Level",
+   "Le volume de cet oscillateur avant le filtre.",
+   "Pousser les trois à fond sature le filtre : c'est une partie du son."
+  ],
+  "en": [
+   "Osc Level",
+   "This oscillator's volume before the filter.",
+   "Pushing all three to the top overdrives the filter: that is part of the sound."
+  ]
+ },
+ "o2lo": {
+  "fr": [
+   "Low",
+   "L'oscillateur descend si bas qu'on ne l'entend plus : il devient un LFO, pour faire bouger le reste."
+  ],
+  "en": [
+   "Low",
+   "The oscillator drops so low you no longer hear it: it becomes an LFO, to move everything else."
+  ]
+ },
+ "o2key": {
+  "fr": [
+   "Key",
+   "Allumé, cet oscillateur suit le clavier. Éteint, il garde la même hauteur pour toutes les notes : un bourdon, ou un LFO."
+  ],
+  "en": [
+   "Key",
+   "On, this oscillator follows the keyboard. Off, it keeps the same pitch for every note: a drone, or an LFO."
+  ]
+ },
+ "sync": {
+  "fr": [
+   "Sync",
+   "Un oscillateur force l'autre à recommencer son onde avec lui. Change la hauteur de celui qui suit : le timbre crie, la note reste.",
+   "Fais bouger la hauteur avec une enveloppe : c'est le lead qui déchire."
+  ],
+  "en": [
+   "Sync",
+   "One oscillator forces the other to restart its wave with it. Change the follower's pitch: the tone screams, the note stays.",
+   "Move the pitch with an envelope: that is the tearing lead."
+  ]
+ },
+ "fm": {
+  "fr": [
+   "FM 3-1",
+   "L'oscillateur 3 tord le premier, à toute vitesse : des cloches, du métal, des grognements."
+  ],
+  "en": [
+   "FM 3-1",
+   "Oscillator 3 bends the first one, at full speed: bells, metal, growls."
+  ]
+ },
+ "sub": {
+  "fr": [
+   "Sub",
+   "Un carré une octave sous la note, toujours en place avec elle.",
+   "Tout ce qui manque de poids se règle ici."
+  ],
+  "en": [
+   "Sub",
+   "A square one octave below the note, always locked to it.",
+   "Anything lacking weight is fixed here."
+  ]
+ },
+ "noise": {
+  "fr": [
+   "Noise",
+   "Le volume du souffle : du vent, une caisse claire, l'air autour d'une nappe."
+  ],
+  "en": [
+   "Noise",
+   "The volume of the hiss: wind, a snare, the air around a pad."
+  ]
+ },
+ "color": {
+  "fr": [
+   "Couleur du souffle",
+   "Blanc : brillant. Rose : plus grave et plus doux."
+  ],
+  "en": [
+   "Noise colour",
+   "White: bright. Pink: lower and softer."
+  ],
+  "choix": [
+   {
+    "nom": "White",
+    "fr": "brillant, un vrai souffle.",
+    "en": "bright, a true hiss."
+   },
+   {
+    "nom": "Pink",
+    "fr": "plus grave, plus doux.",
+    "en": "lower, softer."
+   }
+  ]
+ },
+ "feedback": {
+  "fr": [
+   "Feedback",
+   "Renvoie la sortie à l'entrée. Sur GOOMINIM, le son épaissit puis grogne. Sur 7XD, un opérateur se tord lui-même, du brillant jusqu'au bruit.",
+   "Sur GOOMINIM, c'est le vieux truc du câble branché du casque à l'entrée."
+  ],
+  "en": [
+   "Feedback",
+   "Sends the output back to the input. On GOOMINIM, the sound thickens then growls. On 7XD, an operator bends itself, from bright to noise.",
+   "On GOOMINIM, it is the old trick of plugging the headphone output into the input."
+  ]
+ },
+ "lrate": {
+  "fr": [
+   "LFO Rate",
+   "La vitesse du LFO, ce qui fait bouger le reste.",
+   "0,3 Hz pour une nappe qui respire, 5 à 6 Hz pour un vibrato."
+  ],
+  "en": [
+   "LFO Rate",
+   "The speed of the LFO, the thing that moves everything else.",
+   "0.3 Hz for a pad that breathes, 5 to 6 Hz for a vibrato."
+  ]
+ },
+ "ldelay": {
+  "fr": [
+   "LFO Delay",
+   "Le LFO attend, puis arrive peu à peu après le début de la note.",
+   "Un vibrato qui arrive en retard sonne tout de suite plus humain."
+  ],
+  "en": [
+   "LFO Delay",
+   "The LFO waits, then fades in after the note starts.",
+   "A vibrato that comes in late instantly sounds more human."
+  ]
+ },
+ "lpitch": {
+  "fr": [
+   "LFO Pitch",
+   "Combien le LFO fait bouger la hauteur : du vibrato léger à la sirène."
+  ],
+  "en": [
+   "LFO Pitch",
+   "How far the LFO moves the pitch: from a light vibrato to a siren."
+  ]
+ },
+ "lsaw": {
+  "fr": [
+   "LFO Saw, Triangle, Square",
+   "La forme du LFO. Tu peux en allumer plusieurs : elles s'additionnent."
+  ],
+  "en": [
+   "LFO Saw, Triangle, Square",
+   "The shape of the LFO. You can switch several on: they add up."
+  ]
+ },
+ "lwave": {
+  "fr": [
+   "LFO Wave",
+   "La forme du mouvement : lisse, en rampe, en marches ou au hasard."
+  ],
+  "en": [
+   "LFO Wave",
+   "The shape of the movement: smooth, ramped, stepped or random."
+  ],
+  "choix": [
+   {
+    "nom": "Sine",
+    "fr": "lisse, un vibrato naturel.",
+    "en": "smooth, a natural vibrato."
+   },
+   {
+    "nom": "Triangle",
+    "fr": "régulier, un aller-retour.",
+    "en": "even, back and forth."
+   },
+   {
+    "nom": "Saw Down",
+    "fr": "part d'un coup, puis redescend.",
+    "en": "jumps up, then falls."
+   },
+   {
+    "nom": "Saw Up",
+    "fr": "monte peu à peu, puis retombe d'un coup.",
+    "en": "rises slowly, then drops."
+   },
+   {
+    "nom": "Square",
+    "fr": "deux hauteurs, l'une puis l'autre : une trille.",
+    "en": "two pitches, one then the other: a trill."
+   },
+   {
+    "nom": "S/H",
+    "fr": "une valeur au hasard à chaque tour, façon ordinateur de vieux film.",
+    "en": "a random value every cycle, like a computer in an old film."
+   }
+  ]
+ },
+ "lamount": {
+  "fr": [
+   "LFO Amount",
+   "La force du LFO. La molette de ton clavier s'y ajoute."
+  ],
+  "en": [
+   "LFO Amount",
+   "The strength of the LFO. Your keyboard's wheel adds to it."
+  ]
+ },
+ "lnoise": {
+  "fr": [
+   "LFO / Noise",
+   "Du LFO au souffle : à droite, le mouvement devient un tremblement au hasard."
+  ],
+  "en": [
+   "LFO / Noise",
+   "From LFO to noise: to the right, the movement becomes a random tremble."
+  ]
+ },
+ "lpwm": {
+  "fr": [
+   "LFO PWM",
+   "Combien le LFO fait bouger la largeur des impulsions."
+  ],
+  "en": [
+   "LFO PWM",
+   "How far the LFO moves the width of the pulses."
+  ]
+ },
+ "toa": {
+  "fr": [
+   "> Freq",
+   "Le LFO bouge la hauteur de cet oscillateur : du vibrato à la sirène."
+  ],
+  "en": [
+   "> Freq",
+   "The LFO moves this oscillator's pitch: from vibrato to siren."
+  ]
+ },
+ "topwa": {
+  "fr": [
+   "> PW",
+   "Le LFO bouge la largeur de l'impulsion de cet oscillateur."
+  ],
+  "en": [
+   "> PW",
+   "The LFO moves this oscillator's pulse width."
+  ]
+ },
+ "tofilter": {
+  "fr": [
+   "> Filter",
+   "Le LFO ouvre et ferme le filtre."
+  ],
+  "en": [
+   "> Filter",
+   "The LFO opens and closes the filter."
+  ]
+ },
+ "tolevel": {
+  "fr": [
+   "> Volume",
+   "Le LFO fait battre le volume : un tremolo."
+  ],
+  "en": [
+   "> Volume",
+   "The LFO makes the volume beat: a tremolo."
+  ]
+ },
+ "pmenv": {
+  "fr": [
+   "Poly Filter Env",
+   "Poly Mod : l'enveloppe du filtre, envoyée aux trois cibles allumées à côté. Chaque note a la sienne.",
+   "Avec Sync et Freq A : le lead qui déchire à chaque note."
+  ],
+  "en": [
+   "Poly Filter Env",
+   "Poly Mod: the filter envelope, sent to the three targets lit next to it. Every note has its own.",
+   "With Sync and Freq A: the lead that tears on every note."
+  ]
+ },
+ "pmosc": {
+  "fr": [
+   "Poly Osc B",
+   "Poly Mod : l'oscillateur B module A à toute vitesse, en plus de s'entendre. Le son devient métallique, puis des cloches."
+  ],
+  "en": [
+   "Poly Osc B",
+   "Poly Mod: oscillator B modulates A at full speed, as well as being heard. The sound turns metallic, then bell-like."
+  ]
+ },
+ "pmfreq": {
+  "fr": [
+   "Poly > Freq A, PW A, Filter",
+   "Ce que Poly Mod fait bouger. Les trois peuvent être allumés ensemble."
+  ],
+  "en": [
+   "Poly > Freq A, PW A, Filter",
+   "What Poly Mod moves. All three can be on together."
+  ]
+ },
+ "hpf": {
+  "fr": [
+   "HPF",
+   "Le passe-haut, à quatre positions. Tout en bas, il gonfle les graves ; ensuite il les enlève, de plus en plus.",
+   "Une nappe à 1 ou 2 laisse la place au kick sans rien toucher d'autre."
+  ],
+  "en": [
+   "HPF",
+   "The high-pass, with four positions. At the bottom it boosts the lows; then it removes them, more and more.",
+   "A pad on 1 or 2 leaves room for the kick without touching anything else."
+  ],
+  "choix": [
+   {
+    "nom": "Bass",
+    "fr": "gonfle les graves, pour les basses.",
+    "en": "boosts the lows, for basses."
+   },
+   {
+    "nom": "Flat",
+    "fr": "ne change rien.",
+    "en": "changes nothing."
+   },
+   {
+    "nom": "1",
+    "fr": "enlève le grave sous 240 Hz.",
+    "en": "removes the lows below 240 Hz."
+   },
+   {
+    "nom": "2",
+    "fr": "enlève tout sous 720 Hz : fin et léger.",
+    "en": "removes everything below 720 Hz: thin and light."
+   }
+  ]
+ },
+ "cutoff": {
+  "fr": [
+   "Cutoff",
+   "Où le filtre coupe les aigus. C'est lui, plus que tout le reste, qui fait le caractère de la machine.",
+   "Ouvre-le doucement pendant toute une montée."
+  ],
+  "en": [
+   "Cutoff",
+   "Where the filter cuts the highs. More than anything else, it makes the machine's character.",
+   "Open it slowly all through a build-up."
+  ]
+ },
+ "res": {
+  "fr": [
+   "Resonance, Emphasis",
+   "Fait ressortir ce qui est juste à la coupure, au prix d'un peu de grave. Tout en haut, le filtre se met à chanter, sauf sur AXBO."
+  ],
+  "en": [
+   "Resonance, Emphasis",
+   "Brings out what sits right at the cutoff, at the cost of some low end. At the top, the filter starts to sing, except on AXBO."
+  ]
+ },
+ "fenv": {
+  "fr": [
+   "Env Amount, Contour",
+   "Combien l'enveloppe ouvre le filtre à chaque note. Si le réglage passe sous zéro, elle le ferme.",
+   "Coupure basse, enveloppe forte et Decay court : une basse qui rebondit."
+  ],
+  "en": [
+   "Env Amount, Contour",
+   "How far the envelope opens the filter on every note. If the setting goes below zero, it closes it.",
+   "Low cutoff, strong envelope and short Decay: a bass that bounces."
+  ]
+ },
+ "fpol": {
+  "fr": [
+   "Env Polarity",
+   "Le sens de l'enveloppe : elle ouvre le filtre, ou elle le ferme."
+  ],
+  "en": [
+   "Env Polarity",
+   "The envelope's direction: it opens the filter, or closes it."
+  ],
+  "choix": [
+   {
+    "nom": "+",
+    "fr": "elle l'ouvre, puis il se referme.",
+    "en": "it opens it, then it closes again."
+   },
+   {
+    "nom": "-",
+    "fr": "elle le ferme, puis il se rouvre : une aspiration.",
+    "en": "it closes it, then it opens again: a sucking sound."
+   }
+  ]
+ },
+ "flfo": {
+  "fr": [
+   "LFO > Filter",
+   "Combien le LFO ouvre et ferme le filtre."
+  ],
+  "en": [
+   "LFO > Filter",
+   "How far the LFO opens and closes the filter."
+  ]
+ },
+ "fkey": {
+  "fr": [
+   "Key Track",
+   "Le filtre s'ouvre avec les notes aiguës, pour que le timbre reste le même sur tout le clavier.",
+   "Plein suivi et résonance à fond : le filtre se joue comme un oscillateur."
+  ],
+  "en": [
+   "Key Track",
+   "The filter opens with high notes, so the tone stays the same all over the keyboard.",
+   "Full tracking and full resonance: you can play the filter like an oscillator."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "la même coupure pour toutes les notes.",
+    "en": "the same cutoff for every note."
+   },
+   {
+    "nom": "Half",
+    "fr": "elle monte deux fois moins vite que la note.",
+    "en": "it rises half as fast as the note."
+   },
+   {
+    "nom": "Full",
+    "fr": "elle monte avec la note : le timbre ne change pas.",
+    "en": "it rises with the note: the tone does not change."
+   }
+  ]
+ },
+ "key1": {
+  "fr": [
+   "Key 1, Key 2",
+   "Le filtre suit le clavier : un tiers avec Key 1, deux tiers avec Key 2, complètement avec les deux."
+  ],
+  "en": [
+   "Key 1, Key 2",
+   "The filter follows the keyboard: one third with Key 1, two thirds with Key 2, fully with both."
+  ]
+ },
+ "frev": {
+  "fr": [
+   "Revision",
+   "Les époques de la même machine : son filtre a changé en route."
+  ],
+  "en": [
+   "Revision",
+   "The eras of the same machine: its filter changed along the way."
+  ],
+  "choix": [
+   {
+    "nom": "Rev 1/2",
+    "fr": "la première époque : plus ronde, plus épaisse.",
+    "en": "the first era: rounder, thicker."
+   },
+   {
+    "nom": "Rev 3",
+    "fr": "la plus courante : plus nette et plus mordante.",
+    "en": "the most common one: crisper, with more bite."
+   }
+  ]
+ },
+ "fmode": {
+  "fr": [
+   "Filter Mode",
+   "Deux filtres de front : deux passe-bas, un pour chaque côté, ou un passe-haut suivi d'un passe-bas."
+  ],
+  "en": [
+   "Filter Mode",
+   "Two filters together: two low-passes, one for each side, or a high-pass followed by a low-pass."
+  ],
+  "choix": [
+   {
+    "nom": "Dual Low",
+    "fr": "deux passe-bas, un à gauche, un à droite.",
+    "en": "two low-passes, one left, one right."
+   },
+   {
+    "nom": "High Low",
+    "fr": "un passe-haut puis un passe-bas : il ne reste que le milieu.",
+    "en": "a high-pass then a low-pass: only the middle is left."
+   }
+  ]
+ },
+ "space": {
+  "fr": [
+   "Spacing",
+   "L'écart entre les deux filtres. Au centre, ils coupent au même endroit ; écartés, la gauche et la droite n'ont plus la même couleur."
+  ],
+  "en": [
+   "Spacing",
+   "The gap between the two filters. In the centre, they cut at the same spot; apart, left and right no longer have the same colour."
+  ]
+ },
+ "poles": {
+  "fr": [
+   "Poles",
+   "La pente du filtre. Peu de pôles : plus d'air, plus clair. Quatre : plus rond, plus sombre."
+  ],
+  "en": [
+   "Poles",
+   "The filter's slope. Few poles: more air, brighter. Four: rounder, darker."
+  ],
+  "choix": [
+   {
+    "nom": "2 P",
+    "fr": "la pente douce : claire et large.",
+    "en": "the gentle slope: bright and wide."
+   },
+   {
+    "nom": "4 P",
+    "fr": "la pente raide : plus sombre, plus ronde.",
+    "en": "the steep slope: darker, rounder."
+   }
+  ]
+ },
+ "fa": {
+  "fr": [
+   "Filter Attack",
+   "Le temps que met le filtre à s'ouvrir au début de la note."
+  ],
+  "en": [
+   "Filter Attack",
+   "The time the filter takes to open at the start of the note."
+  ]
+ },
+ "fd": {
+  "fr": [
+   "Filter Decay",
+   "Le temps que met le filtre à redescendre jusqu'à Sustain.",
+   "Court : un coup de doigt. Long : la note se ferme en soupirant."
+  ],
+  "en": [
+   "Filter Decay",
+   "The time the filter takes to fall back to Sustain.",
+   "Short: a finger pluck. Long: the note closes with a sigh."
+  ]
+ },
+ "fs": {
+  "fr": [
+   "Filter Sustain",
+   "L'ouverture que garde le filtre tant que la touche est tenue."
+  ],
+  "en": [
+   "Filter Sustain",
+   "How open the filter stays while the key is held."
+  ]
+ },
+ "fr": {
+  "fr": [
+   "Filter Release",
+   "Le temps que met le filtre à se refermer une fois la touche relâchée."
+  ],
+  "en": [
+   "Filter Release",
+   "The time the filter takes to close once the key is released."
+  ]
+ },
+ "aa": {
+  "fr": [
+   "Attack",
+   "Le temps que met la note à arriver.",
+   "Au plus court, elle claque. À une demi-seconde, elle entre comme une nappe."
+  ],
+  "en": [
+   "Attack",
+   "How long the note takes to arrive.",
+   "At its shortest, it snaps. At half a second, it enters like a pad."
+  ]
+ },
+ "ad": {
+  "fr": [
+   "Decay",
+   "Le temps pour descendre du sommet jusqu'à Sustain."
+  ],
+  "en": [
+   "Decay",
+   "The time to fall from the peak to Sustain."
+  ]
+ },
+ "as": {
+  "fr": [
+   "Sustain",
+   "Le niveau gardé tant que la touche reste enfoncée."
+  ],
+  "en": [
+   "Sustain",
+   "The level kept while the key stays down."
+  ]
+ },
+ "ar": {
+  "fr": [
+   "Release",
+   "Le temps pour s'éteindre une fois la touche relâchée."
+  ],
+  "en": [
+   "Release",
+   "The time to die away once the key is released."
+  ]
+ },
+ "tail": {
+  "fr": [
+   "Decay",
+   "Allumé, la note relâchée s'éteint au temps de Decay. Éteint, elle s'arrête net. La vraie n'avait pas de Release."
+  ],
+  "en": [
+   "Decay",
+   "On, a released note fades over the Decay time. Off, it stops dead. The real one had no Release."
+  ]
+ },
+ "gate": {
+  "fr": [
+   "VCA",
+   "Ce qui commande le volume : l'enveloppe, ou simplement la touche."
+  ],
+  "en": [
+   "VCA",
+   "What drives the volume: the envelope, or simply the key."
+  ],
+  "choix": [
+   {
+    "nom": "Env",
+    "fr": "l'enveloppe, avec son attaque et sa fin.",
+    "en": "the envelope, with its attack and its tail."
+   },
+   {
+    "nom": "Gate",
+    "fr": "tout ou rien, le temps de la touche : comme un orgue.",
+    "en": "all or nothing, for as long as the key is down: like an organ."
+   }
+  ]
+ },
+ "level": {
+  "fr": [
+   "VCA Level",
+   "Le volume du son avant la sortie. La vraie machine le gardait avec chaque preset."
+  ],
+  "en": [
+   "VCA Level",
+   "The sound's volume before the output. The real machine stored it with every preset."
+  ]
+ },
+ "m1src": {
+  "fr": [
+   "Wheel Source",
+   "Ce qui part de la molette : un LFO, l'oscillateur 3, du hasard, du souffle, ou une valeur fixe."
+  ],
+  "en": [
+   "Wheel Source",
+   "What the wheel sends: an LFO, oscillator 3, random steps, noise, or a fixed value."
+  ]
+ },
+ "m2src": {
+  "fr": [
+   "Mod Source",
+   "Un deuxième mouvement, toujours là, sans molette. Choisis d'où il vient."
+  ],
+  "en": [
+   "Mod Source",
+   "A second movement, always there, with no wheel. Choose where it comes from."
+  ]
+ },
+ "m?dst": {
+  "fr": [
+   "To",
+   "Ce que ce mouvement fait bouger."
+  ],
+  "en": [
+   "To",
+   "What this movement moves."
+  ],
+  "choix": [
+   {
+    "nom": "Pitch",
+    "fr": "la hauteur de tous les oscillateurs.",
+    "en": "the pitch of all the oscillators."
+   },
+   {
+    "nom": "Osc 2",
+    "fr": "la hauteur de l'oscillateur 2 seul. Avec Sync, le son déchire.",
+    "en": "the pitch of oscillator 2 alone. With Sync, the sound tears."
+   },
+   {
+    "nom": "Osc 3",
+    "fr": "la hauteur de l'oscillateur 3 seul.",
+    "en": "the pitch of oscillator 3 alone."
+   },
+   {
+    "nom": "Filter",
+    "fr": "la coupure des deux filtres.",
+    "en": "the cutoff of both filters."
+   },
+   {
+    "nom": "Wave",
+    "fr": "la forme des trois ondes.",
+    "en": "the shape of the three waves."
+   },
+   {
+    "nom": "Rate",
+    "fr": "la vitesse du LFO lui-même.",
+    "en": "the speed of the LFO itself."
+   }
+  ]
+ },
+ "m?by": {
+  "fr": [
+   "By",
+   "Ce qui dose ce mouvement : toujours, avec l'enveloppe, avec la force de la frappe ou avec la pression du doigt."
+  ],
+  "en": [
+   "By",
+   "What scales this movement: always on, with the envelope, with how hard you play or with finger pressure."
+  ],
+  "choix": [
+   {
+    "nom": "On",
+    "fr": "toujours à fond.",
+    "en": "always at full."
+   },
+   {
+    "nom": "Filter Env",
+    "fr": "il suit l'enveloppe du filtre.",
+    "en": "it follows the filter envelope."
+   },
+   {
+    "nom": "Velocity",
+    "fr": "plus tu frappes fort, plus il bouge.",
+    "en": "the harder you play, the more it moves."
+   },
+   {
+    "nom": "Pressure",
+    "fr": "il vient quand tu appuies sur la touche tenue.",
+    "en": "it comes when you press down on the held key."
+   }
+  ]
+ },
+ "m?amt": {
+  "fr": [
+   "Amount",
+   "La force de ce mouvement. Celui de la molette ne s'entend que si elle est levée."
+  ],
+  "en": [
+   "Amount",
+   "The strength of this movement. The wheel's one is only heard when the wheel is up."
+  ]
+ },
+ "modmix": {
+  "fr": [
+   "Mod Mix",
+   "Le dosage entre les deux sources choisies à côté. La molette de modulation envoie ce mélange aux oscillateurs ou au filtre."
+  ],
+  "en": [
+   "Mod Mix",
+   "The balance between the two sources chosen beside it. The modulation wheel sends this mix to the oscillators or the filter."
+  ]
+ },
+ "oscmod": {
+  "fr": [
+   "Osc Mod",
+   "La molette fait bouger la hauteur des oscillateurs."
+  ],
+  "en": [
+   "Osc Mod",
+   "The wheel moves the oscillators' pitch."
+  ]
+ },
+ "filtermod": {
+  "fr": [
+   "Filter Mod",
+   "La molette fait bouger le filtre."
+  ],
+  "en": [
+   "Filter Mod",
+   "The wheel moves the filter."
+  ]
+ },
+ "envb": {
+  "fr": [
+   "Env > Osc 2",
+   "L'enveloppe du filtre tire aussi la hauteur de l'oscillateur 2, selon Mod.",
+   "Avec Sync allumé : le grand déchirement des cuivres des années 80."
+  ],
+  "en": [
+   "Env > Osc 2",
+   "The filter envelope also pulls oscillator 2's pitch, by the Mod amount.",
+   "With Sync on: the big tearing brass of the 80s."
+  ]
+ },
+ "lamp": {
+  "fr": [
+   "LFO Amp",
+   "Combien le LFO fait battre les opérateurs qui l'acceptent, avec leur réglage Amp Mod."
+  ],
+  "en": [
+   "LFO Amp",
+   "How much the LFO pulses the operators that accept it, through their Amp Mod setting."
+  ]
+ },
+ "lsens": {
+  "fr": [
+   "Pitch Sens",
+   "L'étendue du vibrato : à 0 rien, à 7 une octave entière."
+  ],
+  "en": [
+   "Pitch Sens",
+   "The range of the vibrato: 0 is nothing, 7 is a full octave."
+  ]
+ },
+ "lsync": {
+  "fr": [
+   "LFO Key Sync",
+   "Allumé, le LFO repart à chaque note. Éteint, il tourne librement."
+  ],
+  "en": [
+   "LFO Key Sync",
+   "On, the LFO restarts with every note. Off, it runs freely."
+  ]
+ },
+ "alg": {
+  "fr": [
+   "Algorithme",
+   "Ceux du bas s'entendent, ceux du dessus les tordent. Clique un opérateur pour le régler, tire-le pour son niveau. Les flèches changent de branchement.",
+   "Beaucoup de colonnes : un orgue, un piano. Une longue pile : du métal, des cris."
+  ],
+  "en": [
+   "Algorithm",
+   "The bottom ones are heard, the ones above bend them. Click an operator to edit it, drag it for its level. The arrows change the wiring.",
+   "Many columns: an organ, a piano. One tall stack: metal, screams."
+  ]
+ },
+ "opsync": {
+  "fr": [
+   "Osc Key Sync",
+   "Allumé, les six ondes repartent du même point à chaque note : l'attaque est toujours pareille."
+  ],
+  "en": [
+   "Osc Key Sync",
+   "On, the six waves restart from the same point on every note: the attack is always the same."
+  ]
+ },
+ "shift": {
+  "fr": [
+   "Transpose",
+   "Monte ou descend tout le son, en demi-tons."
+  ],
+  "en": [
+   "Transpose",
+   "Moves the whole sound up or down, in semitones."
+  ]
+ },
+ "op?coarse": {
+  "fr": [
+   "Coarse",
+   "Le rapport avec la note jouée : 1 est la note, 2 l'octave, 3 une quinte plus haut. C'est lui qui décide entre une corde, une cloche et du métal.",
+   "Un modulateur à 14 sur une porteuse à 1 : le tintement des pianos électriques."
+  ],
+  "en": [
+   "Coarse",
+   "The ratio to the note you play: 1 is the note, 2 the octave, 3 a fifth higher. It decides between a string, a bell and metal.",
+   "A modulator at 14 on a carrier at 1: the tine of electric pianos."
+  ]
+ },
+ "op?fine": {
+  "fr": [
+   "Fine",
+   "Entre deux rapports : des sons moins justes, plus métalliques."
+  ],
+  "en": [
+   "Fine",
+   "Between two ratios: less in tune, more metallic sounds."
+  ]
+ },
+ "op?detune": {
+  "fr": [
+   "Detune",
+   "Désaccorde très légèrement cet opérateur."
+  ],
+  "en": [
+   "Detune",
+   "Detunes this operator very slightly."
+  ]
+ },
+ "op?fixed": {
+  "fr": [
+   "Fixed",
+   "La hauteur ne suit plus le clavier : elle reste à la fréquence choisie. Pour les percussions et les coups de marteau."
+  ],
+  "en": [
+   "Fixed",
+   "The pitch stops following the keyboard: it stays at the chosen frequency. For percussion and hammer knocks."
+  ]
+ },
+ "op?level": {
+  "fr": [
+   "Output",
+   "En bas du schéma : son volume. Au-dessus : la force avec laquelle il tord l'autre, donc la brillance."
+  ],
+  "en": [
+   "Output",
+   "At the bottom of the diagram: its volume. Above: how hard it bends the other one, so the brightness."
+  ]
+ },
+ "op?vel": {
+  "fr": [
+   "Velocity",
+   "Combien la force de la frappe change le niveau de cet opérateur.",
+   "Sur un modulateur, jouer fort rend le son plus brillant : c'est ce qui fait un vrai piano."
+  ],
+  "en": [
+   "Velocity",
+   "How much the strength of your touch changes this operator's level.",
+   "On a modulator, playing hard makes the sound brighter: that is what makes a real piano."
+  ]
+ },
+ "op?am": {
+  "fr": [
+   "Amp Mod",
+   "Combien cet opérateur obéit au LFO, pour battre ou faire onduler le timbre."
+  ],
+  "en": [
+   "Amp Mod",
+   "How much this operator follows the LFO, to pulse or to ripple the tone."
+  ]
+ },
+ "op?ratekey": {
+  "fr": [
+   "Rate Key",
+   "Les notes aiguës ont des enveloppes plus courtes que les graves, comme sur un piano."
+  ],
+  "en": [
+   "Rate Key",
+   "High notes get shorter envelopes than low ones, as on a piano."
+  ]
+ },
+ "op?r?": {
+  "fr": [
+   "Rate 1-4",
+   "La vitesse de cette étape. 99 est immédiat, 0 dure presque une minute."
+  ],
+  "en": [
+   "Rate 1-4",
+   "The speed of this stage. 99 is immediate, 0 takes almost a minute."
+  ]
+ },
+ "op?l?": {
+  "fr": [
+   "Level 1-4",
+   "Le niveau atteint à la fin de cette étape."
+  ],
+  "en": [
+   "Level 1-4",
+   "The level reached at the end of this stage."
+  ]
+ },
+ "op?break": {
+  "fr": [
+   "Volume selon la touche",
+   "Cet opérateur devient plus fort ou plus faible de chaque côté d'une touche. Tire le point pour la choisir, puis la courbe à gauche ou à droite.",
+   "Baisse un modulateur dans l'aigu : le haut du clavier ne pique plus."
+  ],
+  "en": [
+   "Volume by key",
+   "This operator gets louder or softer on either side of a key. Drag the point to choose it, then the curve on the left or right.",
+   "Lower a modulator in the highs: the top of the keyboard stops stinging."
+  ]
+ },
+ "pr?": {
+  "fr": [
+   "Enveloppe de hauteur",
+   "La hauteur de toute la note au fil du temps : quatre vitesses, quatre niveaux. Au milieu, 50, la note est juste. Tire les points.",
+   "Un départ juste au-dessus de 50 : le petit coup de langue des cuivres."
+  ],
+  "en": [
+   "Pitch envelope",
+   "The pitch of the whole note over time: four speeds, four levels. In the middle, 50, the note is in tune. Drag the points.",
+   "A start just above 50: the little tongued attack of brass."
+  ]
+ },
+ "enveloppe-operateur": {
+  "fr": [
+   "Enveloppe de l'opérateur",
+   "Quatre vitesses et quatre niveaux. La note suit les trois premiers points, reste sur le troisième, puis part vers le dernier quand tu lâches la touche. Tire les points : de côté la vitesse, de haut en bas le niveau."
+  ],
+  "en": [
+   "Operator envelope",
+   "Four speeds and four levels. The note follows the first three points, stays on the third, then heads for the last when you release the key. Drag the points: sideways for speed, up and down for level."
+  ]
+ },
+ "cases": {
+  "fr": [
+   "Les six opérateurs",
+   "Chacun est une onde pure : son numéro, son rapport avec la note et son niveau. En vert ceux qu'on entend, en orange ceux qui les tordent. Un clic le règle à droite, tirer change son niveau et son rapport."
+  ],
+  "en": [
+   "The six operators",
+   "Each one is a pure wave: its number, its ratio to the note and its level. In green the ones you hear, in orange the ones that bend them. A click sets it on the right, dragging changes its level and its ratio."
+  ]
+ },
+ "matrice": {
+  "fr": [
+   "L'écran",
+   "Le nom du son. Dès que tu tournes un réglage, il s'écrit ici avec sa valeur."
+  ],
+  "en": [
+   "The screen",
+   "The name of the sound. As soon as you turn a control, it is written here with its value."
+  ]
+ },
+ "surface": {
+  "fr": [
+   "La surface",
+   "Pose le doigt et tire : de côté Cutoff, de haut en bas Resonance. Deux réglages d'un seul geste."
+  ],
+  "en": [
+   "The surface",
+   "Put your finger down and drag: sideways Cutoff, up and down Resonance. Two controls in one gesture."
+  ]
+ },
+ "etagere": {
+  "fr": [
+   "Les huit machines",
+   "Un clic prend la machine et referme l'étagère."
+  ],
+  "en": [
+   "The eight machines",
+   "One click takes the machine and closes the shelf."
+  ]
+ },
+ "touches": {
+  "fr": [
+   "Le clavier",
+   "Joue à la souris : plus bas sur la touche, plus fort. À gauche, la molette de hauteur et celle de modulation. Ce que joue la piste allume les touches."
+  ],
+  "en": [
+   "The keyboard",
+   "Play with the mouse: the lower on the key, the louder. On the left, the pitch wheel and the modulation wheel. What the track plays lights the keys."
+  ]
+ },
+ "tune": {
+  "fr": [
+   "Tune",
+   "Accorde toute la machine, un peu plus bas ou un peu plus haut.",
+   "Pour suivre un vieux disque qui ne tombe pas juste."
+  ],
+  "en": [
+   "Tune",
+   "Tunes the whole machine, a little lower or a little higher.",
+   "To follow an old record that is not quite in tune."
+  ]
+ },
+ "on1": {
+  "fr": [
+   "Osc On",
+   "Allume ou coupe cet oscillateur dans le mélange, sans toucher à son volume."
+  ],
+  "en": [
+   "Osc On",
+   "Turns this oscillator on or off in the mix, without touching its volume."
+  ]
+ },
+ "onfeed": {
+  "fr": [
+   "Feedback On",
+   "Allume ou coupe le retour de la sortie vers l'entrée."
+  ],
+  "en": [
+   "Feedback On",
+   "Turns the feedback from output to input on or off."
+  ]
+ },
+ "onnoise": {
+  "fr": [
+   "Noise On",
+   "Allume ou coupe le souffle, sans toucher à son volume."
+  ],
+  "en": [
+   "Noise On",
+   "Turns the noise on or off, without touching its volume."
+  ]
+ },
+ "glideon": {
+  "fr": [
+   "Glide",
+   "Allume ou coupe le glissement d'une note à l'autre, sans toucher à son temps."
+  ],
+  "en": [
+   "Glide",
+   "Turns the slide from one note to the next on or off, without touching its time."
+  ]
+ },
+ "relon": {
+  "fr": [
+   "Release",
+   "Allumé, la note finit au temps de Release. Éteint, elle s'arrête presque net."
+  ],
+  "en": [
+   "Release",
+   "On, the note ends over the Release time. Off, it stops almost at once."
+  ]
+ },
+ "moda": {
+  "fr": [
+   "Mod Source 1",
+   "Ce qui se trouve à gauche de Mod Mix."
+  ],
+  "en": [
+   "Mod Source 1",
+   "What sits on the left of Mod Mix."
+  ],
+  "choix": [
+   {
+    "nom": "Osc 3",
+    "fr": "l'oscillateur 3 : un LFO de plus, ou du métal s'il va vite.",
+    "en": "oscillator 3: one more LFO, or metal when it runs fast."
+   },
+   {
+    "nom": "Filter Env",
+    "fr": "l'enveloppe du filtre : chaque note plie la hauteur.",
+    "en": "the filter envelope: each note bends the pitch."
+   }
+  ]
+ },
+ "modb": {
+  "fr": [
+   "Mod Source 2",
+   "Ce qui se trouve à droite de Mod Mix."
+  ],
+  "en": [
+   "Mod Source 2",
+   "What sits on the right of Mod Mix."
+  ],
+  "choix": [
+   {
+    "nom": "Noise",
+    "fr": "le souffle : la note devient rauque.",
+    "en": "the noise: the note turns hoarse."
+   },
+   {
+    "nom": "LFO",
+    "fr": "le LFO : vibrato ou trille, selon son onde.",
+    "en": "the LFO: vibrato or trill, depending on its wave."
+   }
+  ]
+ },
+ "chorus": {
+  "fr": [
+   "Chorus",
+   "Deux copies un peu désaccordées, une par oreille. C'est lui qui fait les grandes nappes de cette machine."
+  ],
+  "en": [
+   "Chorus",
+   "Two slightly detuned copies, one per ear. This is what makes the huge pads of this machine."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "le son nu, au milieu.",
+    "en": "the bare sound, in the middle."
+   },
+   {
+    "nom": "I",
+    "fr": "lent et large.",
+    "en": "slow and wide."
+   },
+   {
+    "nom": "II",
+    "fr": "plus rapide, plus marqué.",
+    "en": "faster, more pronounced."
+   }
+  ]
+ },
+ "bendp": {
+  "fr": [
+   "Bend DCO",
+   "Combien la molette de hauteur plie la note."
+  ],
+  "en": [
+   "Bend DCO",
+   "How far the pitch wheel bends the note."
+  ]
+ },
+ "bendf": {
+  "fr": [
+   "Bend VCF",
+   "Combien la molette de hauteur ouvre et ferme le filtre."
+  ],
+  "en": [
+   "Bend VCF",
+   "How far the pitch wheel opens and closes the filter."
+  ]
+ },
+ "bendl": {
+  "fr": [
+   "Bend LFO",
+   "Combien la molette de modulation fait entrer le LFO dans la hauteur."
+  ],
+  "en": [
+   "Bend LFO",
+   "How much the modulation wheel brings the LFO into the pitch."
+  ]
+ },
+ "a440": {
+  "fr": [
+   "A-440",
+   "Un la qui sonne sans arrêt, pour accorder la machine sur le reste. Coupe-le ensuite."
+  ],
+  "en": [
+   "A-440",
+   "An A that never stops, to tune the machine to the rest. Turn it off afterwards."
+  ]
+ }
+}

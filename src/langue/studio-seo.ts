@@ -1,5 +1,5 @@
 /* TEXTES SEO DE SONAA STUDIO : FAQ principale, 12 guides, 7 familles et
- * gabarits des 46 fiches plugins, en francais et en anglais (ADR-146).
+ * gabarits des 52 fiches plugins, en francais et en anglais (ADR-146).
  *
  * Chaque fait correspond au logiciel reel tel que decrit dans
  * src/langue/studio-page.ts et src/lib/studio.ts. */
@@ -41,16 +41,16 @@ interface TexteGuide {
 
 //ms comment : The texts of a family of plugins
 interface TexteFamille {
-  //ms comment : Text: "8 built-in synths in Sonaa Studio: Limbo, Wave, Bass, Touch, Tandem..."
+  //ms comment : Text: "9 built-in synths in Sonaa Studio: Limbo, Wave, Bass, Touch, Tandem..."
   readonly titreSeo: string;
-  //ms comment : Text: "Explore all eight synthesizers inside Sonaa Studio: wavetables, FM..."
+  //ms comment : Text: "Explore all nine synthesizers inside Sonaa Studio: wavetables, FM..."
   readonly description: string;
-  //ms comment : Text: "The 8 synths of Sonaa Studio"
+  //ms comment : Text: "The 9 synths of Sonaa Studio"
   readonly h1: string;
-  //ms comment : Text: "Eight focused synths, from ten-minute evolving drones to instant club..."
+  //ms comment : Text: "Nine focused synths, from ten-minute evolving drones to instant club..."
   readonly chapeau: string;
   //ms comment : List of texts, the first one is "Which synths support MPE?"
-  readonly faq: readonly [QuestionReponse, QuestionReponse];
+  readonly faq: readonly QuestionReponse[];
 }
 
 //ms comment : Every text of the guides, families and plugins
@@ -59,7 +59,7 @@ export interface StudioSeoDict {
   readonly faqTitre: string;
   //ms comment : List of texts, the first one is "Is Sonaa Studio free?"
   readonly faq: readonly QuestionReponse[];
-  //ms comment : Text: "Seven families and all 46 plugins"
+  //ms comment : Text: "Seven families and all 52 plugins"
   readonly explorerTitre: string;
   //ms comment : Text: "Every family and every plugin has its own page with its real..."
   readonly explorerTexte: string;
@@ -125,7 +125,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   faq: [
     {
       q: 'Sonaa Studio est-il gratuit ?',
-      r: 'Oui. La bêta publique de Sonaa Studio se télécharge directement et gratuitement dès le 2 janvier 2027 sur Mac et Windows. Un compte SONAA gratuit se relie une seule fois à la première ouverture.',
+      r: 'La bêta publique de Sonaa Studio est gratuite du 2 janvier au 2 février 2027 sur Mac et Windows. Un compte SONAA gratuit se relie une seule fois à la première ouverture. Le tarif après la bêta n’est pas encore décidé.',
     },
     {
       q: 'Sur quels ordinateurs Sonaa Studio fonctionne-t-il ?',
@@ -133,11 +133,11 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     {
       q: 'Peut-on charger ses propres plugins VST3, CLAP et Audio Units ?',
-      r: 'Oui. En plus de ses 46 instruments et effets intégrés, Sonaa Studio charge les plugins VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac. Tes synthés et boîtes à rythmes externes se synchronisent en MIDI.',
+      r: 'Oui. En plus de ses 52 instruments et effets intégrés, Sonaa Studio charge les plugins VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac. Tes synthés et boîtes à rythmes externes se synchronisent en MIDI.',
     },
     {
       q: 'Combien d’instruments et d’effets sont intégrés ?',
-      r: 'Quarante-six plugins faits maison, rangés en sept familles : huit synthés, dix batteries, cinq modules de platines et d’échantillonnage, six effets de timbre, six d’espace, sept de dynamique et quatre outils.',
+      r: 'Cinquante-deux plugins faits maison, rangés en sept familles : neuf synthés, dix batteries, cinq modules de platines et d’échantillonnage, sept effets de timbre, sept d’espace, huit de dynamique et six outils.',
     },
     {
       q: 'Quelle est la différence entre les vues Live et Track ?',
@@ -156,7 +156,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       r: 'Sonaa Studio est traduit en français, anglais et espagnol. Quatre habits Rétro changent l’apparence complète de la session sans arrêter la musique : Brun et ruban, Bleu nuit, Crème et Vert sapin.',
     },
   ],
-  explorerTitre: 'Les sept familles et les 46 plugins',
+  explorerTitre: 'Les sept familles et les 52 plugins',
   explorerTexte: 'Chaque famille et chaque plugin a sa fiche détaillée avec sa vraie interface et sa place dans le studio.',
   guidesTitre: 'Guides Sonaa Studio',
   guidesTexte: 'Tout savoir sur la production, les formats de plugins, les batteries, les platines et la compatibilité Mac et Windows.',
@@ -179,20 +179,20 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
   ficheLangues: 'Langues et thèmes',
   ficheLanguesVal: 'Français, anglais et espagnol, quatre thèmes Rétro',
   ficheDispo: 'Disponibilité',
-  ficheDispoVal: 'Bêta gratuite le 2 janvier 2027 sur Mac et Windows',
+  ficheDispoVal: 'Bêta gratuite du 2 janvier au 2 février 2027 sur Mac et Windows',
   pluginTitreSeo: (nom, famille) => `${nom} : plugin ${famille.toLowerCase()} de Sonaa Studio · SONAA`,
-  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) dans Sonaa Studio : ${desc} Inclus dans la bêta gratuite sur Mac et Windows le 2 janvier 2027.`,
+  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) dans Sonaa Studio : ${desc} Inclus dans la bêta gratuite sur Mac et Windows du 2 janvier au 2 février 2027.`,
   pluginSousTitre: (nom, famille) => `${nom} fait partie de la famille ${famille} de Sonaa Studio.`,
   guides: {
     'daw-gratuit': {
-      titreSeo: 'Sonaa Studio : DAW gratuit sur Mac et Windows (bêta 2 janvier 2027) · SONAA',
-      description: 'Découvre Sonaa Studio, un DAW gratuit en bêta le 2 janvier 2027 sur Mac et Windows : 46 plugins intégrés, VST3, CLAP, Audio Units, clips et arrangement.',
-      h1: 'Un DAW gratuit sur Mac et Windows, dans une seule fenêtre',
-      chapeau: 'Sonaa Studio sort en bêta gratuite le 2 janvier 2027. Tu lances une session complète dès la première minute avec 46 instruments et effets intégrés, 301 sons et boucles, et tes propres plugins VST3, CLAP et Audio Units.',
+      titreSeo: 'DAW gratuit Mac et Windows, bêta jusqu’au 2 févr. 2027 · SONAA',
+      description: 'Découvre Sonaa Studio, en bêta gratuite du 2 janvier au 2 février 2027 sur Mac et Windows : 52 plugins intégrés, VST3, CLAP, Audio Units, clips et arrangement.',
+      h1: 'Un DAW gratuit pendant la bêta, dans une seule fenêtre',
+      chapeau: 'Sonaa Studio ouvre sa bêta publique gratuite du 2 janvier au 2 février 2027. Tu lances une session complète dès la première minute avec 52 instruments et effets intégrés, 329 sons et boucles, et tes propres plugins VST3, CLAP et Audio Units.',
       sections: [
         {
           titre: 'Tout ce qu’il faut pour produire sans rien acheter de plus',
-          texte: 'Contrairement à une version d’essai bridée, la bêta de Sonaa Studio réunit les huit synthés, la boîte à rythmes Drum Box, le kit modulaire Cargo, les platines Decks et les vingt-trois effets dans la même installation. Les 301 sons et boucles inclus sont tous joués par les instruments du logiciel.',
+          texte: 'Contrairement à une version d’essai bridée, la bêta de Sonaa Studio réunit les neuf synthés, la boîte à rythmes Drum Box, le kit modulaire Cargo, les platines Decks et les vingt-huit effets dans la même installation. Les 329 sons et boucles inclus sont tous joués par les instruments du logiciel.',
         },
         {
           titre: 'Du premier clip au fichier final',
@@ -204,14 +204,14 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'Faut-il payer pendant la bêta ?', r: 'Non, la bêta du 2 janvier 2027 est entièrement gratuite sur Mac et Windows.' },
+        { q: 'Faut-il payer pendant la bêta ?', r: 'Non, la bêta du 2 janvier au 2 février 2027 est entièrement gratuite sur Mac et Windows. Le tarif après la bêta n’est pas encore décidé.' },
         { q: 'L’export audio est-il bloqué ?', r: 'Non, tu exportes tes morceaux en WAV, AIFF et FLAC, en stéréo ou piste par piste.' },
         { q: 'Le logiciel marche-t-il sans Internet ?', r: 'Oui, une fois ton compte SONAA relié la première fois, Sonaa Studio s’ouvre sans connexion.' },
       ],
     },
     'logiciel-electro': {
-      titreSeo: 'Logiciel de musique électronique tout-en-un : Sonaa Studio · SONAA',
-      description: 'Un logiciel pensé pour la musique électronique : 46 plugins maison, clips prêts pour les 257 styles de l’atlas SONAA, MIDI matériel et export sans perte.',
+      titreSeo: 'Logiciel MAO gratuit pour musique électronique : Sonaa Studio · SONAA',
+      description: 'Un logiciel pensé pour la musique électronique : 52 plugins maison, clips prêts pour les 257 styles de l’atlas SONAA, MIDI matériel et export sans perte.',
       h1: 'Le logiciel conçu pour la musique électronique',
       chapeau: 'Des nappes de dix minutes aux kicks de club taillés à la synthèse, Sonaa Studio a été bâti pour écrire, arranger, mixer et publier des morceaux électroniques sans se perdre dans dix fenêtres.',
       sections: [
@@ -250,45 +250,45 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Automatisation et modulation à portée de souris',
-          texte: 'Chaque réglage des vingt-trois effets peut suivre un LFO, une enveloppe ou le signal d’une autre piste. La courbe affichée à l’écran correspond toujours exactement à ce que tu entends.',
+          texte: 'Chaque réglage des vingt-huit effets peut suivre un LFO, une enveloppe ou le signal d’une autre piste. La courbe affichée à l’écran correspond toujours exactement à ce que tu entends.',
         },
       ],
       faq: [
         { q: 'La musique s’arrête-t-elle quand on passe de Live à Track ?', r: 'Non, la touche Tab bascule instantanément d’une vue à l’autre sans couper la lecture.' },
-        { q: 'Y a-t-il des clips fournis de base ?', r: 'Oui, 301 sons et boucles ainsi que des clips couvrant les 257 styles de l’atlas SONAA.' },
+        { q: 'Y a-t-il des clips fournis de base ?', r: 'Oui, 329 sons et boucles ainsi que des clips couvrant les 257 styles de l’atlas SONAA.' },
         { q: 'Peut-on enregistrer des prises audio ou MIDI ?', r: 'Oui, la vue Track gère tes prises et ton automation sur la durée complète du morceau.' },
       ],
     },
     'plugins-integres': {
-      titreSeo: '46 plugins intégrés : synthés, batteries, platines et effets · SONAA',
-      description: 'Tour complet des 46 plugins inclus dans Sonaa Studio : 8 synthés, 10 batteries, 5 outils de platines et sampling, et 23 effets graphiques.',
-      h1: '46 instruments et effets faits maison, livrés de série',
+      titreSeo: '52 plugins intégrés : synthés, batteries, platines et effets · SONAA',
+      description: 'Tour complet des 52 plugins inclus dans Sonaa Studio : 9 synthés, 10 batteries, 5 outils de platines et sampling, et 28 effets graphiques.',
+      h1: '52 instruments et effets faits maison, livrés de série',
       chapeau: 'Pas de collection disparate à installer un par un : chaque plugin de Sonaa Studio partage la même grammaire visuelle, les quatre thèmes Rétro et une modulation directe sur chaque réglage.',
       sections: [
         {
-          titre: 'Huit synthés et dix pièces de batterie',
-          texte: 'De Limbo (drones évolutifs) à Patch (synthèse modulaire avec visuels audio-réactifs), en passant par Wave, Bass, Touch, Tandem, Vintage et Arp, la section synthé couvre tout le spectre. Côté rythme, Drum Box et Cargo s’accompagnent de huit synthétiseurs de percussions dédiés.',
+          titre: 'Neuf synthés et dix pièces de batterie',
+          texte: 'De Limbo (drones évolutifs) à Patch (synthèse modulaire avec visuels audio-réactifs), en passant par Wave, Bass, Touch, Tandem, Vintage, Arp et Backline (guitares, basses et claviers), la section synthé couvre tout le spectre. Côté rythme, Drum Box et Cargo s’accompagnent de huit synthétiseurs de percussions dédiés.',
         },
         {
           titre: 'Cinq outils de platines et d’échantillonnage',
           texte: 'Decks intègre deux platines et un mixer dans une piste. Editor découpe les quatre voix d’un titre entier au tempo. Sampler, One Shot et Tuner complètent la boîte à outils pour les samples et tes playlists.',
         },
         {
-          titre: 'Vingt-trois effets dessinés pour être tirés à la souris',
-          texte: 'Timbre (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Espace (Reverb, Delay, Chorus, Phaser, Autopan, Glitch), Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) et Outils (Notes, Scope, Utility, Patch FX) fonctionnent tous en prise directe.',
+          titre: 'Vingt-huit effets dessinés pour être tirés à la souris',
+          texte: 'Timbre (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX), Espace (Reverb, Delay, Chorus, Phaser, Autopan, Glitch, Hydra), Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith) et Outils (Notes, Scope, Utility, Patch FX, Reference, Radar) fonctionnent tous en prise directe.',
         },
       ],
       faq: [
-        { q: 'Les 46 plugins sont-ils tous inclus gratuitement ?', r: 'Oui, ils sont tous fournis avec la bêta gratuite de Sonaa Studio le 2 janvier 2027.' },
+        { q: 'Les 52 plugins sont-ils tous inclus gratuitement ?', r: 'Oui, ils sont tous fournis avec la bêta gratuite de Sonaa Studio le 2 janvier 2027.' },
         { q: 'Peut-on moduler leurs réglages ?', r: 'Oui, chaque réglage d’effet peut suivre un LFO, une enveloppe ou une autre piste.' },
         { q: 'Les instruments utilisent-ils des samples imposés ?', r: 'Les huit pièces de batterie (Kick, Snare, Hat, Clap, Tom, Cymbal, Bell, Perc) fonctionnent par synthèse, sans aucun sample.' },
       ],
     },
     'vst3-clap-au': {
       titreSeo: 'DAW compatible VST3, CLAP et Audio Units : Sonaa Studio · SONAA',
-      description: 'Utilise tes plugins VST3, CLAP et Audio Units (sur Mac) dans Sonaa Studio, aux côtés des 46 plugins maison et de tes synthés matériels en MIDI.',
+      description: 'Utilise tes plugins VST3, CLAP et Audio Units (sur Mac) dans Sonaa Studio, aux côtés des 52 plugins maison et de tes synthés matériels en MIDI.',
       h1: 'Tes plugins VST3, CLAP et Audio Units, chez eux dans Sonaa Studio',
-      chapeau: 'Ne repars pas de zéro : Sonaa Studio accueille tes instruments et effets VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac, dans les mêmes pistes que ses 46 plugins intégrés.',
+      chapeau: 'Ne repars pas de zéro : Sonaa Studio accueille tes instruments et effets VST3 et CLAP sur Mac et Windows, ainsi que les Audio Units sur Mac, dans les mêmes pistes que ses 52 plugins intégrés.',
       sections: [
         {
           titre: 'Formats modernes et standards du studio',
@@ -363,7 +363,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       titreSeo: 'Synthés MPE et synthèse modulaire dans un DAW : Wave, Touch et Patch · SONAA',
       description: 'Exploite ton clavier MPE avec Wave, Tandem et Touch, sculpte des drones avec Limbo et câble tes propres instruments et visuels dans Patch.',
       h1: 'Synthés MPE, drones évolutifs et atelier modulaire',
-      chapeau: 'De la prise en main immédiate au patch expérimental, les huit synthés de Sonaa Studio couvrent la synthèse soustractive, les tables d’ondes, la FM, les grains, le MPE et la création modulaire.',
+      chapeau: 'De la prise en main immédiate au patch expérimental, les neuf synthés de Sonaa Studio couvrent la synthèse soustractive, les tables d’ondes, la FM, les grains, le MPE et la création modulaire.',
       sections: [
         {
           titre: 'Expression par doigt avec Wave, Tandem et Touch',
@@ -375,7 +375,7 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
         {
           titre: 'Limbo, Vintage, Bass et Arp',
-          texte: 'Limbo fait évoluer nappes et drones pendant des minutes. Vintage regroupe six synthés d’époque. Bass livre vingt styles de basses prêts en un clic, et Arp transforme un accord tenu en séquence complète.',
+          texte: 'Limbo fait évoluer nappes et drones pendant des minutes. Vintage regroupe huit synthés d’époque. Bass livre vingt et un styles de basses prêts en un clic, et Arp transforme un accord tenu en séquence complète.',
         },
       ],
       faq: [
@@ -386,17 +386,17 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
     },
     'techno-house': {
       titreSeo: 'Produire de la techno et de la house avec Sonaa Studio · SONAA',
-      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 20 styles, Duck pour le sidechain, Filter EQ 24 filtres et clips pour tous les sous-genres techno et house.',
+      description: 'Kicks synthétisés, Drum Box 16 pistes, Bass 21 styles, Duck pour le sidechain, Filter EQ 24 filtres et clips pour tous les sous-genres techno et house.',
       h1: 'Produire de la techno et de la house, du premier groove au club',
       chapeau: 'Des grooves hypnotiques de minimal et dub techno aux basses acides et house de Chicago, Sonaa Studio rassemble dans une seule fenêtre les outils exacts de la culture club.',
       sections: [
         {
           titre: 'Construire un kick et une basse qui respirent',
-          texte: 'Kick bâtit ta grosse caisse en quatre couches, et tu dessines sa hauteur et son volume sur l’onde. Pose Bass juste derrière (vingt styles prêts en un clic) et laisse Duck effacer le grave sous chaque frappe selon la courbe que tu dessines.',
+          texte: 'Kick bâtit ta grosse caisse en quatre couches, et tu dessines sa hauteur et son volume sur l’onde. Pose Bass juste derrière (vingt et un styles prêts en un clic) et laisse Duck effacer le grave sous chaque frappe selon la courbe que tu dessines.',
         },
         {
           titre: 'Faire bouger la texture sur huit minutes',
-          texte: 'Filter EQ propose 24 filtres, quatre LFO et trois modes de phase pour animer un accord ou un charley. Disto empile trois étages et 22 circuits, de la saturation douce au signal industriel. Delay et Reverb donnent l’espace.',
+          texte: 'Filter EQ propose 24 filtres, quatre LFO et trois modes de phase pour animer un accord ou un charley. Disto empile trois étages et 28 circuits, de la saturation douce au signal industriel. Delay et Reverb donnent l’espace.',
         },
         {
           titre: 'Partir d’un vrai motif de l’atlas',
@@ -417,11 +417,11 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       sections: [
         {
           titre: 'Trancher les breaks et jouer les basses',
-          texte: 'Découpe une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combine Drum Box et Cargo pour des couches modernes. Bass fournit vingt styles de graves jusqu’au dubstep.',
+          texte: 'Découpe une boucle de batterie en tranches dans Sampler pour la réarranger au clavier, ou combine Drum Box et Cargo pour des couches modernes. Bass fournit vingt et un styles de graves jusqu’au dubstep.',
         },
         {
           titre: 'Sculpter le punch et la saturation',
-          texte: 'Disto passe de la lampe tiède à la destruction sonore sur 22 circuits et trois étages. Punch règle exactement l’attaque et la queue de tes percussions, tandis que Hell empile un écho qui change de hauteur à chaque tour.',
+          texte: 'Disto passe de la lampe tiède à la destruction sonore sur 28 circuits et trois étages. Punch règle exactement l’attaque et la queue de tes percussions, tandis que Hell empile un écho qui change de hauteur à chaque tour.',
         },
         {
           titre: 'Tenir le mix avec précision',
@@ -435,10 +435,10 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
     },
     'daw-mac': {
-      titreSeo: 'DAW gratuit pour Mac Apple Silicon et Intel (macOS 11+) · SONAA',
-      description: 'Sonaa Studio tourne sur Mac Apple Silicon et Intel dès macOS 11. Bêta gratuite le 2 janvier 2027, avec Audio Units, VST3, CLAP et 46 plugins intégrés.',
+      titreSeo: 'DAW gratuit sur Mac (Apple Silicon, Intel et Audio Units) · SONAA',
+      description: 'Sonaa Studio tourne sur Mac Apple Silicon et Intel dès macOS 11. Bêta gratuite du 2 janvier au 2 février 2027, avec Audio Units, VST3, CLAP et 52 plugins intégrés.',
       h1: 'Sonaa Studio sur Mac : Apple Silicon, Intel et Audio Units',
-      chapeau: 'Conçu pour tourner nativement sur Mac Apple Silicon comme sur Mac Intel dès macOS 11, Sonaa Studio combine ses 46 plugins intégrés avec tes Audio Units, VST3 et CLAP.',
+      chapeau: 'Conçu pour tourner nativement sur Mac Apple Silicon comme sur Mac Intel dès macOS 11, Sonaa Studio combine ses 52 plugins intégrés avec tes Audio Units, VST3 et CLAP.',
       sections: [
         {
           titre: 'Compatibilité macOS étendue',
@@ -456,18 +456,18 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       faq: [
         { q: 'Quelle version de macOS faut-il ?', r: 'macOS 11 ou plus récent, sur Mac Apple Silicon ou Intel.' },
         { q: 'Les Audio Units (AU) fonctionnent-ils ?', r: 'Oui, Sonaa Studio supporte Audio Units sur Mac en plus de VST3 et CLAP.' },
-        { q: 'Puis-je ouvrir une session créée sur Mac sous Windows ?', r: 'Oui, Sonaa Studio tourne sur Mac et Windows avec les mêmes 46 plugins intégrés.' },
+        { q: 'Puis-je ouvrir une session créée sur Mac sous Windows ?', r: 'Oui, Sonaa Studio tourne sur Mac et Windows avec les mêmes 52 plugins intégrés.' },
       ],
     },
     'daw-windows': {
-      titreSeo: 'DAW gratuit pour Windows (bêta 2 janvier 2027) : Sonaa Studio · SONAA',
-      description: 'Un DAW gratuit sur PC Windows avec 46 plugins intégrés, VST3, CLAP, synthés MPE, boîte à rythmes 64 pas, platines Decks et export WAV, AIFF et FLAC.',
-      h1: 'Sonaa Studio sur Windows : un studio électronique complet et gratuit',
-      chapeau: 'La bêta gratuite de Sonaa Studio sort sur PC Windows le même jour que sur Mac, le 2 janvier 2027, avec les mêmes 46 instruments et effets, tes plugins VST3 et CLAP et l’export sans perte.',
+      titreSeo: 'DAW gratuit sur Windows (52 plugins, VST3 et CLAP) · SONAA',
+      description: 'Sonaa Studio sur PC Windows en bêta gratuite du 2 janvier au 2 février 2027 : 52 plugins intégrés, VST3, CLAP, synthés MPE, boîte à rythmes 64 pas, platines Decks et export sans perte.',
+      h1: 'Sonaa Studio sur Windows : un studio électronique complet en bêta gratuite',
+      chapeau: 'La bêta gratuite de Sonaa Studio sort sur PC Windows le même jour que sur Mac, du 2 janvier au 2 février 2027, avec les mêmes 52 instruments et effets, tes plugins VST3 et CLAP et l’export sans perte.',
       sections: [
         {
-          titre: 'Même logiciel, mêmes 46 plugins dès le jour 1',
-          texte: 'Aucune fonction réservée à un seul système : la version Windows embarque Live et Track, les huit synthés, Drum Box, Cargo, Decks, Editor, les vingt-trois effets, les 301 sons et boucles et les 257 clips de l’atlas.',
+          titre: 'Même logiciel, mêmes 52 plugins dès le jour 1',
+          texte: 'Aucune fonction réservée à un seul système : la version Windows embarque Live et Track, les neuf synthés, Drum Box, Cargo, Decks, Editor, les vingt-huit effets, les 329 sons et boucles et les 257 clips de l’atlas.',
         },
         {
           titre: 'VST3, CLAP et matériel MIDI',
@@ -479,21 +479,46 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'La version Windows sort-elle le même jour que la version Mac ?', r: 'Oui, la bêta gratuite sort le 2 janvier 2027 sur Mac et Windows.' },
+        { q: 'La version Windows sort-elle le même jour que la version Mac ?', r: 'Oui, la bêta gratuite se tient du 2 janvier au 2 février 2027 sur Mac et Windows.' },
         { q: 'Quels plugins externes fonctionnent sur Windows ?', r: 'Les formats VST3 et CLAP sont pris en charge sur Windows.' },
-        { q: 'Faut-il payer pour exporter en WAV ou FLAC ?', r: 'Non, les exports WAV, AIFF et FLAC (mix complet ou pistes séparées) sont inclus.' },
+        { q: 'Faut-il payer pour exporter en WAV ou FLAC ?', r: 'Non, les exports WAV, AIFF et FLAC (mix complet ou pistes séparées) sont inclus dans la bêta.' },
+      ],
+    },
+    'comparatif-daw': {
+      titreSeo: 'Comparatif honnête des DAW gratuits : Sonaa Studio et alternatives · SONAA',
+      description: 'Ce que Sonaa Studio fait et ne fait pas face à GarageBand, Waveform Free, LMMS, Ardour, Ableton Live, FL Studio, Reaper et Bitwig.',
+      h1: 'Comparer honnêtement les DAW gratuits et leurs alternatives',
+      chapeau: 'Aucun logiciel n’est le meilleur pour tout le monde. Cette page explique clairement ce que fait Sonaa Studio, ce qu’il ne fait pas, et quand un autre DAW sera plus adapté à ta pratique.',
+      sections: [
+        {
+          titre: 'Ce que fait Sonaa Studio',
+          texte: 'Sonaa Studio rassemble dans une seule fenêtre 52 instruments et effets faits maison, les vues Live et Track (basculables avec Tab), les platines Decks, l’éditeur de stems Editor, les clips des 257 styles de l’atlas, les plugins VST3, CLAP et Audio Units (Mac), le MIDI matériel et l’export WAV, AIFF et FLAC. La bêta publique est gratuite du 2 janvier au 2 février 2027 sur Mac et Windows ; la suite tarifaire n’est pas encore décidée.',
+        },
+        {
+          titre: 'Ce que Sonaa Studio ne fait pas',
+          texte: 'Sonaa Studio n’a pas de timeline vidéo pour la musique à l’image, pas d’éditeur de partitions, pas de mixage surround ni Dolby Atmos, pas de version Linux et pas d’application mobile. Il ne remplace pas un studio de post-production ou un outil d’enregistrement orchestral lourd.',
+        },
+        {
+          titre: 'Quand choisir une autre solution',
+          texte: 'GarageBand convient très bien pour démarrer vite sur Mac ou iPad avec des instruments acoustiques. Waveform Free et Ardour répondent bien aux projets multi-pistes généraux ou sous Linux. LMMS offre un flux gratuit et open source orienté motifs. Pour des écosystèmes établis à grande échelle, Ableton Live, FL Studio, Bitwig Studio et Reaper couvrent des besoins très larges, chacun avec sa logique et son modèle de licence.',
+        },
+      ],
+      faq: [
+        { q: 'Sonaa Studio restera-t-il gratuit après la bêta ?', r: 'Rien n’est décidé. La bêta publique est gratuite du 2 janvier au 2 février 2027 sur Mac et Windows, sans promesse sur le tarif futur.' },
+        { q: 'Quel logiciel choisir pour enregistrer un groupe ou du son à l’image ?', r: 'Un outil pensé pour l’audio multi-pistes classique ou la vidéo, comme Ardour, Reaper ou GarageBand, sera mieux équipé pour ces tâches.' },
+        { q: 'Peut-on garder ses plugins VST3, CLAP ou Audio Units ?', r: 'Oui, Sonaa Studio ouvre VST3 et CLAP sur Mac et Windows, ainsi qu’Audio Units sur Mac, à côté de ses 52 plugins intégrés.' },
       ],
     },
   },
   familles: {
     synthes: {
-      titreSeo: 'Les 8 synthés de Sonaa Studio : Limbo, Wave, Bass, Touch, Tandem, Vintage, Arp, Patch · SONAA',
-      description: 'Découvre les huit synthétiseurs intégrés de Sonaa Studio : tables d’ondes, FM, grains, MPE, basses prêtes en un clic, synthés d’époque et atelier modulaire.',
-      h1: 'Les 8 synthés de Sonaa Studio',
-      chapeau: 'Huit synthés complémentaires, du drone de dix minutes à la basse immédiate. Wave, Tandem et Touch lisent le MPE : chaque doigt a son geste.',
+      titreSeo: 'Les 9 synthés de Sonaa Studio : Limbo, Wave, Bass, Touch, Tandem, Vintage, Arp, Patch, Backline · SONAA',
+      description: 'Découvre les neuf synthétiseurs intégrés de Sonaa Studio : tables d’ondes, FM, grains, MPE, basses prêtes en un clic, synthés d’époque, guitares et atelier modulaire.',
+      h1: 'Les 9 synthés de Sonaa Studio',
+      chapeau: 'Neuf synthés complémentaires, du drone de dix minutes à la basse immédiate. Wave, Tandem et Touch lisent le MPE : chaque doigt a son geste.',
       faq: [
         { q: 'Quels synthés supportent le MPE ?', r: 'Wave, Tandem et Touch sont compatibles avec les claviers MPE.' },
-        { q: 'Quel synthé choisir pour débuter rapidement ?', r: 'Tandem se règle en six gestes, de sombre à brillant ou de mince à gros, et Bass propose vingt styles de basses prêts en un clic.' },
+        { q: 'Quel synthé choisir pour débuter rapidement ?', r: 'Tandem se règle en six gestes, de sombre à brillant ou de mince à gros, et Bass propose vingt et un styles de basses prêts en un clic.' },
       ],
     },
     batteries: {
@@ -517,19 +542,19 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
     },
     timbre: {
-      titreSeo: 'Effets de timbre de Sonaa Studio : Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift · SONAA',
-      description: 'Six effets de sculpture sonore intégrés : égaliseur animé 24 filtres, saturation 22 circuits, écho de hauteur, vocoder, résonateur et correction de voix.',
-      h1: 'Les 6 effets de timbre',
+      titreSeo: 'Effets de timbre de Sonaa Studio : Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX · SONAA',
+      description: 'Sept effets de sculpture sonore intégrés : égaliseur animé 24 filtres, saturation 28 circuits, écho de hauteur, vocoder, résonateur, correction de voix, pédales et amplis.',
+      h1: 'Les 7 effets de timbre',
       chapeau: 'De l’égalisation chirurgicale en phase linéaire à la destruction sonore : chaque courbe se tire à la souris et chaque réglage suit un LFO, une enveloppe ou une autre piste.',
       faq: [
-        { q: 'Combien de filtres et de circuits offrent Filter EQ et Disto ?', r: 'Filter EQ aligne 24 filtres, quatre LFO et trois modes de phase. Disto réunit trois étages et 22 circuits.' },
+        { q: 'Combien de filtres et de circuits offrent Filter EQ et Disto ?', r: 'Filter EQ aligne 24 filtres, quatre LFO et trois modes de phase. Disto réunit trois étages et 28 circuits.' },
         { q: 'Autoshift sert-il uniquement aux voix robotiques ?', r: 'Non, il rend une voix juste, la transpose ou la pousse franchement vers l’effet robot.' },
       ],
     },
     espace: {
-      titreSeo: 'Effets d’espace de Sonaa Studio : Reverb, Delay, Chorus, Phaser, Autopan, Glitch · SONAA',
-      description: 'Reverb (avec gated reverb), échos de bande Delay, 6 chorus, phaser et flanger, panoramique rythmique, et Glitch pour découper le son en rythme.',
-      h1: 'Les 6 effets d’espace',
+      titreSeo: 'Effets d’espace de Sonaa Studio : Reverb, Delay, Chorus, Phaser, Autopan, Glitch, Hydra · SONAA',
+      description: 'Reverb (avec gated reverb), échos de bande Delay, 6 chorus, phaser et flanger, panoramique rythmique, Glitch pour découper le son et Hydra pour enchaîner dix effets en rythme.',
+      h1: 'Les 7 effets d’espace',
       chapeau: 'Place tes sons dans une petite pièce ou une cathédrale, fige un écho de bande calé au tempo, ou pose des blocs sur la grille de Glitch pour couper, répéter et tordre le son.',
       faq: [
         { q: 'Reverb inclut-il une gated reverb ?', r: 'Oui, en plus des espaces allant de la petite pièce à la cathédrale.' },
@@ -537,23 +562,26 @@ export const STUDIO_SEO_FR: StudioSeoDict = {
       ],
     },
     dynamique: {
-      titreSeo: 'Effets de dynamique de Sonaa Studio : Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter · SONAA',
-      description: 'Sept processeurs de dynamique : quatre compresseurs en série, multibande cinq bandes, transient shaper, sidechain Duck, gate, clipper et limiteur.',
-      h1: 'Les 7 effets de dynamique',
+      titreSeo: 'Effets de dynamique de Sonaa Studio : Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith · SONAA',
+      description: 'Huit processeurs de dynamique : quatre compresseurs en série, multibande cinq bandes, transient shaper, sidechain Duck, gate, clipper, limiteur et mastering Zenith.',
+      h1: 'Les 8 effets de dynamique',
       chapeau: 'Contrôle l’impact, le groove et le niveau final avec des courbes lisibles à l’écran : exactement ce qui s’affiche est ce que tu entends.',
       faq: [
         { q: 'Quel plugin utiliser pour le sidechain ?', r: 'Duck efface la basse sous le kick selon la courbe que tu dessines.' },
+        { q: 'Zenith fait-il le mastering tout seul ?', r: 'Il écoute ton morceau douze secondes, propose le réglage de ses quatorze étages et explique chacun. Rien ne change avant que tu cliques sur Appliquer.' },
         { q: 'Peut-on combiner plusieurs compresseurs dans Comp ?', r: 'Oui, Comp aligne quatre compresseurs à la suite, chacun avec son caractère.' },
       ],
     },
     outils: {
-      titreSeo: 'Outils de Sonaa Studio : Notes, Scope, Utility et Patch FX · SONAA',
-      description: 'Quatre outils essentiels intégrés : accords et gammes MIDI, analyseur visuel Scope, utilitaire stéréo/phase/mono et atelier d’effets modulaires Patch FX.',
-      h1: 'Les 4 outils essentiels',
-      chapeau: 'Ce qui accompagne chaque piste et chaque mix : générer des accords, voir son signal sous tous les angles, mettre le grave en mono et bâtir tes propres effets modulaires.',
+      titreSeo: 'Outils de Sonaa Studio : Notes, Scope, Utility, Patch FX, Reference et Radar · SONAA',
+      description: 'Six outils essentiels intégrés : accords et gammes MIDI, analyseur Scope, utilitaire stéréo, phase et mono, atelier Patch FX, comparaison Reference et mesure de pièce Radar.',
+      h1: 'Les 6 outils essentiels',
+      chapeau: 'Ce qui accompagne chaque piste et chaque mix : générer des accords, voir son signal sous tous les angles, mettre le grave en mono, bâtir tes propres effets, comparer ton mix et mesurer ta pièce.',
       faq: [
         { q: 'Que montre Scope ?', r: 'L’onde, le cercle, le spectre et le relief de ce que tu entends.' },
         { q: 'À quoi sert Patch FX ?', r: 'C’est le même atelier modulaire que Patch, dédié à la fabrication d’effets audio.' },
+        { q: 'Comment comparer mon mix à un morceau connu ?', r: 'Glisse le morceau dans Reference : il se joue au même volume que ton mix, avec leur écart de timbre, de largeur et de niveau.' },
+        { q: 'Que faut-il pour mesurer sa pièce avec Radar ?', r: 'Un micro branché à ta carte son. Radar joue un bruit rose ou un balayage, écoute, et montre les bosses et les creux de ta pièce.' },
       ],
     },
   },
@@ -565,7 +593,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
   faq: [
     {
       q: 'Is Sonaa Studio free?',
-      r: 'Yes. The public beta of Sonaa Studio downloads directly for free starting January 2, 2027 for Mac and Windows. You link a free SONAA account once on first launch.',
+      r: 'The public beta of Sonaa Studio is free from January 2 to February 2, 2027 on Mac and Windows. You link a free SONAA account once on first launch. Pricing after the beta is not decided yet.',
     },
     {
       q: 'Which computers can run Sonaa Studio?',
@@ -573,11 +601,11 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
     },
     {
       q: 'Can I load my own VST3, CLAP and Audio Units plugins?',
-      r: 'Yes. Alongside its 46 built-in instruments and effects, Sonaa Studio hosts VST3 and CLAP plugins on Mac and Windows, plus Audio Units on Mac. Hardware synths and drum machines sync over MIDI.',
+      r: 'Yes. Alongside its 52 built-in instruments and effects, Sonaa Studio hosts VST3 and CLAP plugins on Mac and Windows, plus Audio Units on Mac. Hardware synths and drum machines sync over MIDI.',
     },
     {
       q: 'How many built-in instruments and effects are included?',
-      r: 'Forty-six in-house plugins organized in seven families: eight synths, ten drum plugins, five deck and sampling tools, six tone effects, six space effects, seven dynamics processors and four utility tools.',
+      r: 'Fifty-two in-house plugins organized in seven families: nine synths, ten drum plugins, five deck and sampling tools, seven tone effects, seven space effects, eight dynamics processors and six utility tools.',
     },
     {
       q: 'What is the difference between Live and Track views?',
@@ -596,7 +624,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       r: 'Sonaa Studio comes in English, French and Spanish. Four Retro themes change the look of the entire session without stopping the music: Brown and ribbon, Night blue, Cream and Fir green.',
     },
   ],
-  explorerTitre: 'Seven families and all 46 plugins',
+  explorerTitre: 'Seven families and all 52 plugins',
   explorerTexte: 'Every family and every plugin has its own page with its real interface and its role inside the studio.',
   guidesTitre: 'Sonaa Studio guides',
   guidesTexte: 'Everything about electronic music production, plugin formats, drums, decks, and Mac or Windows compatibility.',
@@ -619,20 +647,20 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
   ficheLangues: 'Languages and themes',
   ficheLanguesVal: 'English, French and Spanish, four Retro themes',
   ficheDispo: 'Availability',
-  ficheDispoVal: 'Free beta on January 2, 2027 for Mac and Windows',
+  ficheDispoVal: 'Free beta from January 2 to February 2, 2027 on Mac and Windows',
   pluginTitreSeo: (nom, famille) => `${nom}: ${famille.toLowerCase()} plugin in Sonaa Studio · SONAA`,
-  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) in Sonaa Studio: ${desc} Included in the free Mac and Windows beta on January 2, 2027.`,
+  pluginDescription: (nom, desc, famille) => `${nom} (${famille}) in Sonaa Studio: ${desc} Included in the free Mac and Windows beta (January 2 to 29, 2027).`,
   pluginSousTitre: (nom, famille) => `${nom} is part of the ${famille} family in Sonaa Studio.`,
   guides: {
     'daw-gratuit': {
-      titreSeo: 'Sonaa Studio: free DAW for Mac and Windows (beta Jan 2, 2027) · SONAA',
-      description: 'Meet Sonaa Studio, a free DAW entering beta on January 2, 2027 for Mac and Windows: 46 built-in plugins, VST3, CLAP, Audio Units, clips and arrangement.',
-      h1: 'A free DAW for Mac and Windows in a single window',
-      chapeau: 'Sonaa Studio launches its free beta on January 2, 2027. Open a full session right away with 46 built-in instruments and effects, 301 sounds and loops, and support for your VST3, CLAP and Audio Units plugins.',
+      titreSeo: 'Free DAW walkthrough (Mac & Windows beta): Sonaa Studio · SONAA',
+      description: 'Walk through Sonaa Studio, in free public beta from January 2 to February 2, 2027 for Mac and Windows: 52 built-in plugins, VST3, CLAP, Audio Units, clips and arrangement.',
+      h1: 'Inside Sonaa Studio: free public beta in a single window',
+      chapeau: 'Sonaa Studio runs its free public beta from January 2 to February 2, 2027. Open a full session right away with 52 built-in instruments and effects, 329 sounds and loops, and support for your VST3, CLAP and Audio Units plugins.',
       sections: [
         {
           titre: 'Everything you need to finish a track',
-          texte: 'Instead of a stripped-down trial, the beta ships with all eight synths, Drum Box, Cargo, Decks and twenty-three effects inside one install. All 301 included sounds and loops are played by Sonaa Studio’s own instruments.',
+          texte: 'Instead of a stripped-down trial, the beta ships with all nine synths, Drum Box, Cargo, Decks and twenty-eight effects inside one install. All 329 included sounds and loops are played by Sonaa Studio’s own instruments.',
         },
         {
           titre: 'From first clip to final export',
@@ -644,14 +672,14 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'Does the beta cost anything?', r: 'No, the January 2, 2027 beta is completely free on Mac and Windows.' },
+        { q: 'Does the beta cost anything?', r: 'No, the public beta from January 2 to February 2, 2027 is free on Mac and Windows. Pricing after the beta is not decided yet.' },
         { q: 'Is audio export restricted?', r: 'No, you can export WAV, AIFF and FLAC as a single mix or track by track.' },
         { q: 'Can I use it offline?', r: 'Yes, once your SONAA account is linked on first launch, it opens without Internet.' },
       ],
     },
     'logiciel-electro': {
-      titreSeo: 'All-in-one electronic music production software: Sonaa Studio · SONAA',
-      description: 'Built for electronic music: 46 in-house plugins, clips for all 257 atlas styles, hardware MIDI sync, and lossless WAV, AIFF and FLAC export.',
+      titreSeo: 'Electronic music production software: Sonaa Studio · SONAA',
+      description: 'Built for electronic music: 52 in-house plugins, clips for all 257 atlas styles, hardware MIDI sync, and lossless WAV, AIFF and FLAC export.',
       h1: 'Software built for electronic music production',
       chapeau: 'From ten-minute evolving drones to club kicks made from scratch, Sonaa Studio keeps sketching, arranging, mixing and publishing inside one focused window.',
       sections: [
@@ -690,45 +718,45 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Direct modulation on every effect',
-          texte: 'Every control across the twenty-three effects can follow an LFO, an envelope or another track. The curve drawn on screen always matches what you hear.',
+          texte: 'Every control across the twenty-eight effects can follow an LFO, an envelope or another track. The curve drawn on screen always matches what you hear.',
         },
       ],
       faq: [
         { q: 'Does audio stop when switching between Live and Track?', r: 'No, Tab switches instantly while playback keeps running.' },
-        { q: 'Are starter clips included?', r: 'Yes, 301 sounds and loops plus clips covering all 257 styles of the SONAA atlas.' },
+        { q: 'Are starter clips included?', r: 'Yes, 329 sounds and loops plus clips covering all 257 styles of the SONAA atlas.' },
         { q: 'Can I record takes and automation?', r: 'Yes, Track view supports takes and full timeline automation.' },
       ],
     },
     'plugins-integres': {
-      titreSeo: '46 built-in synths, drums, decks and effects · Sonaa Studio · SONAA',
-      description: 'Full breakdown of the 46 plugins inside Sonaa Studio: 8 synths, 10 drum plugins, 5 deck and sampling tools, and 23 visual effects.',
-      h1: '46 in-house instruments and effects included by default',
+      titreSeo: '52 built-in synths, drums, decks and effects · Sonaa Studio · SONAA',
+      description: 'Full breakdown of the 52 plugins inside Sonaa Studio: 9 synths, 10 drum plugins, 5 deck and sampling tools, and 28 visual effects.',
+      h1: '52 in-house instruments and effects included by default',
       chapeau: 'No scattered installers to maintain: every plugin in Sonaa Studio shares the same visual clarity, the four Retro themes, and direct modulation on every parameter.',
       sections: [
         {
-          titre: 'Eight synths and ten drum instruments',
-          texte: 'From Limbo’s evolving drones to Patch’s modular audio-reactive playground, alongside Wave, Bass, Touch, Tandem, Vintage and Arp, the synth lineup covers every role. Drum Box and Cargo sit next to eight synthesized drum pieces.',
+          titre: 'Nine synths and ten drum instruments',
+          texte: 'From Limbo’s evolving drones to Patch’s modular audio-reactive playground, alongside Wave, Bass, Touch, Tandem, Vintage, Arp and Backline (guitars, basses and keys), the synth lineup covers every role. Drum Box and Cargo sit next to eight synthesized drum pieces.',
         },
         {
           titre: 'Five deck and sampling plugins',
           texte: 'Decks embeds two turntables and a mixer inside a track. Editor splits a whole song into four stems locked to tempo. Sampler, One Shot and Tuner round out sampling and playback.',
         },
         {
-          titre: 'Twenty-three hands-on effects',
-          texte: 'Tone (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift), Space (Reverb, Delay, Chorus, Phaser, Autopan, Glitch), Dynamics (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter) and Tools (Notes, Scope, Utility, Patch FX) all respond directly to mouse drag.',
+          titre: 'Twenty-eight hands-on effects',
+          texte: 'Tone (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX), Space (Reverb, Delay, Chorus, Phaser, Autopan, Glitch, Hydra), Dynamics (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith) and Tools (Notes, Scope, Utility, Patch FX, Reference, Radar) all respond directly to mouse drag.',
         },
       ],
       faq: [
-        { q: 'Are all 46 plugins included for free?', r: 'Yes, all 46 come bundled in the free beta on January 2, 2027.' },
+        { q: 'Are all 52 plugins included for free?', r: 'Yes, all 52 come bundled in the free beta on January 2, 2027.' },
         { q: 'Can I modulate effect controls?', r: 'Yes, any effect setting can follow an LFO, an envelope or another track.' },
         { q: 'Do the drum pieces rely on samples?', r: 'No, Kick, Snare, Hat, Clap, Tom, Cymbal, Bell and Perc are fully synthesized without samples.' },
       ],
     },
     'vst3-clap-au': {
       titreSeo: 'VST3, CLAP and Audio Units DAW: Sonaa Studio · SONAA',
-      description: 'Run your VST3, CLAP and Audio Units (Mac) plugins in Sonaa Studio alongside 46 built-in instruments and effects plus hardware MIDI.',
+      description: 'Run your VST3, CLAP and Audio Units (Mac) plugins in Sonaa Studio alongside 52 built-in instruments and effects plus hardware MIDI.',
       h1: 'Bring your VST3, CLAP and Audio Units plugins into Sonaa Studio',
-      chapeau: 'Keep the tools you already love: Sonaa Studio loads VST3 and CLAP plugins on Mac and Windows, plus Audio Units on Mac, right next to its 46 built-in plugins.',
+      chapeau: 'Keep the tools you already love: Sonaa Studio loads VST3 and CLAP plugins on Mac and Windows, plus Audio Units on Mac, right next to its 52 built-in plugins.',
       sections: [
         {
           titre: 'Open and industry-standard formats',
@@ -803,7 +831,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       titreSeo: 'MPE synths and modular DAW: Wave, Touch and Patch · SONAA',
       description: 'Play expressively with MPE on Wave, Tandem and Touch, shape evolving drones in Limbo, and wire instruments plus reactive visuals in Patch.',
       h1: 'MPE synthesis, evolving drones and modular design',
-      chapeau: 'From instant analog-style patches to experimental modular rigs, Sonaa Studio’s eight synths span subtractive, wavetable, FM, granular, MPE and modular synthesis.',
+      chapeau: 'From instant analog-style patches to experimental modular rigs, Sonaa Studio’s nine synths span subtractive, wavetable, FM, granular, MPE and modular synthesis.',
       sections: [
         {
           titre: 'Per-finger expression on Wave, Tandem and Touch',
@@ -815,7 +843,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Limbo, Vintage, Bass and Arp',
-          texte: 'Limbo creates pads and drones that drift for minutes. Vintage gathers six classic-era synths. Bass ships twenty instant bass styles, and Arp turns any held chord into a full sequence.',
+          texte: 'Limbo creates pads and drones that drift for minutes. Vintage gathers eight classic-era synths. Bass ships twenty-one instant bass styles, and Arp turns any held chord into a full sequence.',
         },
       ],
       faq: [
@@ -826,17 +854,17 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
     },
     'techno-house': {
       titreSeo: 'Producing techno and house with Sonaa Studio · SONAA',
-      description: 'Synthesized kicks, 16-track Drum Box, 20-style Bass, Duck sidechain, 24-filter equalizer and style clips for techno and house production.',
+      description: 'Synthesized kicks, 16-track Drum Box, 21-style Bass, Duck sidechain, 24-filter equalizer and style clips for techno and house production.',
       h1: 'Produce techno and house from first groove to club master',
       chapeau: 'From hypnotic minimal and dub techno to classic house and acid basslines, Sonaa Studio puts core club production tools inside one uncluttered window.',
       sections: [
         {
           titre: 'Kick and bass that lock together',
-          texte: 'Build your kick in four layers in Kick, and draw its pitch and volume right on the wave. Pair it with Bass (twenty ready-made styles) and let Duck carve space underneath using a custom curve.',
+          texte: 'Build your kick in four layers in Kick, and draw its pitch and volume right on the wave. Pair it with Bass (twenty-one ready-made styles) and let Duck carve space underneath using a custom curve.',
         },
         {
           titre: 'Keep long arrangements alive',
-          texte: 'Filter EQ packs 24 filters, four LFOs and three phase modes to keep chords and hats moving. Disto stacks three stages and 22 circuits from warm drive to harsh grit, backed by Delay and Reverb.',
+          texte: 'Filter EQ packs 24 filters, four LFOs and three phase modes to keep chords and hats moving. Disto stacks three stages and 28 circuits from warm drive to harsh grit, backed by Delay and Reverb.',
         },
         {
           titre: 'Start from authentic atlas grooves',
@@ -857,11 +885,11 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       sections: [
         {
           titre: 'Slice breakbeats and dial in subs',
-          texte: 'Cut any drum loop into playable slices with Sampler, or layer hits across Drum Box and Cargo. Bass offers twenty low-end styles stretching up to dubstep.',
+          texte: 'Cut any drum loop into playable slices with Sampler, or layer hits across Drum Box and Cargo. Bass offers twenty-one low-end styles stretching up to dubstep.',
         },
         {
           titre: 'Push grit and transient snap',
-          texte: 'Disto moves from warm tube saturation to wrecked harmonics across three stages and 22 circuits. Punch dials attack and tail while Hell delivers pitch-shifting echoes.',
+          texte: 'Disto moves from warm tube saturation to wrecked harmonics across three stages and 28 circuits. Punch dials attack and tail while Hell delivers pitch-shifting echoes.',
         },
         {
           titre: 'Keep headroom under control',
@@ -875,10 +903,10 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
     },
     'daw-mac': {
-      titreSeo: 'Free DAW for Apple Silicon and Intel Mac (macOS 11+) · SONAA',
-      description: 'Sonaa Studio runs on Apple Silicon and Intel Macs (macOS 11+). Free beta launching January 2, 2027 with Audio Units, VST3, CLAP and 46 built-in plugins.',
+      titreSeo: 'Free DAW for Mac (Apple Silicon & Intel, AU/VST3/CLAP) · SONAA',
+      description: 'Sonaa Studio runs on Apple Silicon and Intel Macs (macOS 11+). Free beta from January 2 to 29, 2027 with Audio Units, VST3, CLAP and 52 built-in plugins.',
       h1: 'Sonaa Studio for Mac: Apple Silicon, Intel and Audio Units',
-      chapeau: 'Built for both Apple Silicon and Intel Macs running macOS 11 or later, Sonaa Studio pairs 46 built-in plugins with your Audio Units, VST3 and CLAP collection.',
+      chapeau: 'Built for both Apple Silicon and Intel Macs running macOS 11 or later, Sonaa Studio pairs 52 built-in plugins with your Audio Units, VST3 and CLAP collection.',
       sections: [
         {
           titre: 'Wide macOS support',
@@ -886,7 +914,7 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
         {
           titre: 'Audio Units, VST3 and CLAP together',
-          texte: 'On Mac, Sonaa Studio hosts all three major plugin formats so your existing libraries sit right next to the 46 built-in synths, drums and effects.',
+          texte: 'On Mac, Sonaa Studio hosts all three major plugin formats so your existing libraries sit right next to the 52 built-in synths, drums and effects.',
         },
         {
           titre: 'Studio-ready and offline-capable',
@@ -896,18 +924,18 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       faq: [
         { q: 'Which macOS version is required?', r: 'macOS 11 or later on Apple Silicon or Intel Macs.' },
         { q: 'Are Audio Units (AU) supported?', r: 'Yes, alongside VST3 and CLAP on Mac.' },
-        { q: 'Are Mac sessions compatible with Windows?', r: 'Yes, both platforms run the exact same 46 built-in plugins.' },
+        { q: 'Are Mac sessions compatible with Windows?', r: 'Yes, both platforms run the exact same 52 built-in plugins.' },
       ],
     },
     'daw-windows': {
-      titreSeo: 'Free DAW for Windows (beta January 2, 2027): Sonaa Studio · SONAA',
-      description: 'A free Windows DAW with 46 built-in plugins, VST3, CLAP, MPE synths, 64-step Drum Box, Decks DJ turntables and lossless WAV, AIFF and FLAC export.',
-      h1: 'Sonaa Studio for Windows: a complete free electronic studio',
-      chapeau: 'The free beta lands on Windows PC on the exact same day as Mac, January 2, 2027, bringing all 46 built-in instruments and effects, VST3 and CLAP hosting, and lossless export.',
+      titreSeo: 'Free DAW for Windows (52 plugins, VST3 & CLAP) · SONAA',
+      description: 'Sonaa Studio on Windows PC in free beta from January 2 to 29, 2027: 52 built-in plugins, VST3, CLAP, MPE synths, 64-step Drum Box, Decks DJ turntables and lossless export.',
+      h1: 'Sonaa Studio for Windows: a complete electronic studio in free beta',
+      chapeau: 'The free beta lands on Windows PC on the exact same dates as Mac, January 2 to February 2, 2027, bringing all 52 built-in instruments and effects, VST3 and CLAP hosting, and lossless export.',
       sections: [
         {
           titre: 'Full feature parity from day one',
-          texte: 'Nothing is held back: the Windows version ships Live and Track views, all eight synths, Drum Box, Cargo, Decks, Editor, twenty-three effects, 301 sounds and loops, and all 257 atlas clips.',
+          texte: 'Nothing is held back: the Windows version ships Live and Track views, all nine synths, Drum Box, Cargo, Decks, Editor, twenty-eight effects, 329 sounds and loops, and all 257 atlas clips.',
         },
         {
           titre: 'VST3, CLAP and hardware MIDI',
@@ -919,21 +947,46 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
         },
       ],
       faq: [
-        { q: 'Does Windows launch the same day as Mac?', r: 'Yes, the free beta launches on January 2, 2027 for both Mac and Windows.' },
+        { q: 'Does Windows launch the same day as Mac?', r: 'Yes, the free beta runs from January 2 to February 2, 2027 on both Mac and Windows.' },
         { q: 'Which plugin formats run on Windows?', r: 'VST3 and CLAP are supported on Windows.' },
-        { q: 'Is lossless export free?', r: 'Yes, WAV, AIFF and FLAC export (stereo or stems) is included.' },
+        { q: 'Is lossless export included in the beta?', r: 'Yes, WAV, AIFF and FLAC export (stereo or stems) is included during the beta.' },
+      ],
+    },
+    'comparatif-daw': {
+      titreSeo: 'Free DAWs compared honestly: Sonaa Studio vs alternatives · SONAA',
+      description: 'What Sonaa Studio does and does not do compared with GarageBand, Waveform Free, LMMS, Ardour, Ableton Live, FL Studio, Reaper and Bitwig.',
+      h1: 'An honest comparison of free DAWs and alternatives',
+      chapeau: 'No single DAW fits every musician. This guide states clearly what Sonaa Studio does, what it does not do, and where other DAWs make more sense.',
+      sections: [
+        {
+          titre: 'What Sonaa Studio does',
+          texte: 'Sonaa Studio combines 52 built-in instruments and effects, Live and Track views (switched with Tab), Decks turntables, Editor stem splitting, clips for all 257 atlas styles, VST3, CLAP and Audio Units (Mac) hosting, hardware MIDI, and WAV, AIFF and FLAC export inside one window. Its public beta is free from January 2 to February 2, 2027 on Mac and Windows; pricing after the beta is not decided yet.',
+        },
+        {
+          titre: 'What Sonaa Studio does not do',
+          texte: 'Sonaa Studio has no video timeline for film scoring, no sheet-music notation editor, no surround or Dolby Atmos mixing, no Linux build and no mobile app. It is built for electronic music production rather than post-production or orchestral scoring.',
+        },
+        {
+          titre: 'Where other DAWs fit better',
+          texte: 'GarageBand is a smooth starting point on Mac and iPad with acoustic instruments. Waveform Free and Ardour handle general multitrack recording well, including on Linux for Ardour. LMMS suits open-source pattern workflows. Established tools such as Ableton Live, FL Studio, Bitwig Studio and Reaper cover broad ecosystems, each with its own workflow and licensing model.',
+        },
+      ],
+      faq: [
+        { q: 'Will Sonaa Studio stay free after the beta?', r: 'Nothing is decided yet. The public beta is free from January 2 to February 2, 2027 on Mac and Windows, with no promise on future pricing.' },
+        { q: 'Which DAW works better for live bands or scoring to picture?', r: 'A general multitrack or video-capable DAW such as Ardour, Reaper or GarageBand is better suited for recording acoustic bands or scoring video.' },
+        { q: 'Can I keep using my VST3, CLAP or Audio Units plugins?', r: 'Yes, Sonaa Studio loads VST3 and CLAP on Mac and Windows, plus Audio Units on Mac, alongside its 52 built-in plugins.' },
       ],
     },
   },
   familles: {
     synthes: {
-      titreSeo: '8 built-in synths in Sonaa Studio: Limbo, Wave, Bass, Touch, Tandem, Vintage, Arp, Patch · SONAA',
-      description: 'Explore all eight synthesizers inside Sonaa Studio: wavetables, FM, granular, MPE, one-click bass styles, vintage emulations and modular visuals.',
-      h1: 'The 8 synths of Sonaa Studio',
-      chapeau: 'Eight focused synths, from ten-minute evolving drones to instant club basses. Wave, Tandem and Touch support MPE for per-finger expression.',
+      titreSeo: '9 built-in synths in Sonaa Studio: Limbo, Wave, Bass, Touch, Tandem, Vintage, Arp, Patch, Backline · SONAA',
+      description: 'Explore all nine synthesizers inside Sonaa Studio: wavetables, FM, granular, MPE, one-click bass styles, vintage emulations, guitars and modular visuals.',
+      h1: 'The 9 synths of Sonaa Studio',
+      chapeau: 'Nine focused synths, from ten-minute evolving drones to instant club basses. Wave, Tandem and Touch support MPE for per-finger expression.',
       faq: [
         { q: 'Which synths support MPE?', r: 'Wave, Tandem and Touch all read MPE keyboards.' },
-        { q: 'Which synth is fastest for dialing in a sound?', r: 'Tandem is shaped with six gestures, from dark to bright or thin to big, and Bass delivers twenty styles in one click.' },
+        { q: 'Which synth is fastest for dialing in a sound?', r: 'Tandem is shaped with six gestures, from dark to bright or thin to big, and Bass delivers twenty-one styles in one click.' },
       ],
     },
     batteries: {
@@ -957,19 +1010,19 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
     },
     timbre: {
-      titreSeo: 'Tone effects in Sonaa Studio: Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift · SONAA',
-      description: 'Six tone-shaping effects: 24-filter animated EQ, 22-circuit distortion, pitch-shifting echo, vocoder, resonator and vocal tuning.',
-      h1: 'The 6 tone effects',
+      titreSeo: 'Tone effects in Sonaa Studio: Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX · SONAA',
+      description: 'Seven tone-shaping effects: 24-filter animated EQ, 28-circuit distortion, pitch-shifting echo, vocoder, resonator, vocal tuning, pedals and amps.',
+      h1: 'The 7 tone effects',
       chapeau: 'From surgical phase-aware filtering to wrecked harmonics: every curve drags directly with the mouse and follows LFOs, envelopes or other tracks.',
       faq: [
-        { q: 'How many filters and circuits do Filter EQ and Disto include?', r: 'Filter EQ packs 24 filters, four LFOs and three phase modes. Disto offers three stages and 22 circuits.' },
+        { q: 'How many filters and circuits do Filter EQ and Disto include?', r: 'Filter EQ packs 24 filters, four LFOs and three phase modes. Disto offers three stages and 28 circuits.' },
         { q: 'Can Autoshift do subtle tuning as well as robot voices?', r: 'Yes, it keeps a voice in tune, transposes it, or pushes it into full robotic territory.' },
       ],
     },
     espace: {
-      titreSeo: 'Space effects in Sonaa Studio: Reverb, Delay, Chorus, Phaser, Autopan, Glitch · SONAA',
-      description: 'Reverb (including gated reverb), tempo-synced tape Delay, six chorus machines, phaser/flanger, tempo autopan, and Glitch to chop sound in time.',
-      h1: 'The 6 space effects',
+      titreSeo: 'Space effects in Sonaa Studio: Reverb, Delay, Chorus, Phaser, Autopan, Glitch, Hydra · SONAA',
+      description: 'Reverb (including gated reverb), tempo-synced tape Delay, six chorus machines, phaser/flanger, tempo autopan, Glitch to chop sound and Hydra to run ten effects in time.',
+      h1: 'The 7 space effects',
       chapeau: 'Move sounds from tight rooms to cathedrals, freeze tempo-synced tape echoes, or drop blocks on the Glitch grid to cut, repeat and bend the sound.',
       faq: [
         { q: 'Does Reverb include gated reverb?', r: 'Yes, alongside rooms ranging from tight spaces to cathedrals.' },
@@ -977,23 +1030,26 @@ export const STUDIO_SEO_EN: StudioSeoDict = {
       ],
     },
     dynamique: {
-      titreSeo: 'Dynamics effects in Sonaa Studio: Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter · SONAA',
-      description: 'Seven dynamics processors: four compressors in series, 5-band multiband, transient shaper, Duck sidechain, gate, clipper and ceiling limiter.',
-      h1: 'The 7 dynamics effects',
+      titreSeo: 'Dynamics effects in Sonaa Studio: Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith · SONAA',
+      description: 'Eight dynamics processors: four compressors in series, 5-band multiband, transient shaper, Duck sidechain, gate, clipper, limiter and Zenith mastering.',
+      h1: 'The 8 dynamics effects',
       chapeau: 'Shape impact, groove and final loudness with responsive curves where what you see on screen is exactly what you hear.',
       faq: [
         { q: 'Which plugin handles sidechain ducking?', r: 'Duck pulls the bass aside under the kick along the exact curve you draw.' },
+        { q: 'Does Zenith master a track on its own?', r: 'It listens to your track for twelve seconds, suggests a setting for its fourteen stages and explains each one. Nothing changes until you click Apply.' },
         { q: 'How many compressors live inside Comp?', r: 'Four compressors in a row, each with its own character.' },
       ],
     },
     outils: {
-      titreSeo: 'Essential tools in Sonaa Studio: Notes, Scope, Utility and Patch FX · SONAA',
-      description: 'Four everyday tools: MIDI chords and scales, visual Scope analyzer, stereo/phase/mono Utility and modular effect workshop Patch FX.',
-      h1: 'The 4 essential tools',
-      chapeau: 'The backbone of every track and mix: build chords, inspect audio visually, keep bass mono and patch your own custom effects.',
+      titreSeo: 'Essential tools in Sonaa Studio: Notes, Scope, Utility, Patch FX, Reference and Radar · SONAA',
+      description: 'Six everyday tools: MIDI chords and scales, Scope analyzer, stereo, phase and mono Utility, Patch FX workshop, Reference comparison and Radar room measurement.',
+      h1: 'The 6 essential tools',
+      chapeau: 'The backbone of every track and mix: build chords, inspect audio visually, keep bass mono, patch your own effects, compare your mix and measure your room.',
       faq: [
         { q: 'What does Scope display?', r: 'Wave, circle, spectrum and relief views of what you hear.' },
         { q: 'What is Patch FX?', r: 'The same modular workshop as Patch, built specifically for creating audio effects.' },
+        { q: 'How do I compare my mix with a track I know?', r: 'Drop the track into Reference: it plays at the same volume as your mix and shows the gap in tone, width and level.' },
+        { q: 'What do I need to measure my room with Radar?', r: 'A microphone plugged into your audio interface. Radar plays pink noise or a sweep, listens, and shows the peaks and dips of your room.' },
       ],
     },
   },

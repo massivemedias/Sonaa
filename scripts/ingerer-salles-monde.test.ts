@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   dateFrVersIso,
   parserBikini,
+  parserJsonLdSalle,
   parserLaMachine,
   parserLaRayonne,
   parserLeSucre,
   parserPetitBain,
+  parserTribeSalle,
   parserTropisme,
 } from './ingerer-salles-monde.ts';
 
@@ -50,5 +52,29 @@ describe('ingerer-salles-monde', () => {
 
     const trop = `<div class="box-agenda date_1799000000"><div class="sub-date">ven. 8 janv. de 20h00 à 00h00</div><div class="sub-titre">Club Tropisme Techno</div><span class="sub-tag">#club</span><div class="sub-abstract"><p>Soiree DJ set house</p></div><a href="/agenda/club-tropisme-techno"></a></div>`;
     expect(parserTropisme(trop, NOW)).toHaveLength(1);
+  });
+
+  it('extrait les evenements JSON-LD et WordPress Tribe generiques', () => {
+    const ldHtml = `<script type="application/ld+json">${JSON.stringify({
+      '@graph': [
+        { '@type': 'MusicEvent', name: 'Klubnacht Techno', description: 'House and techno all night', startDate: '2027-01-16T23:00:00+01:00', endDate: '2027-01-17T07:00:00+01:00', url: '/klubnacht', performer: [{ name: 'DJ Test' }], offers: { price: '20' } },
+        { '@type': 'Event', name: 'Stand-up Comedy Night', startDate: '2027-01-18T20:00:00+01:00' },
+      ],
+    })}</script>`;
+    const resLd = parserJsonLdSalle(ldHtml, { villeSlug: 'amsterdam-nl', idSalle: 'lofi', lieu: 'Lofi', adresse: 'Basisweg 63', urlBase: 'https://lofi.amsterdam', fuseauOffset: '+01:00', genresDefaut: ['House'], filtrerElectro: true }, NOW);
+    expect(resLd).toHaveLength(1);
+    expect(resLd[0]?.titre).toBe('Klubnacht Techno');
+    expect(resLd[0]?.artistes).toEqual(['DJ Test']);
+    expect(resLd[0]?.lien).toBe('https://lofi.amsterdam/klubnacht');
+
+    const tribeJson = JSON.stringify({
+      events: [
+        { id: 42, title: 'Techno Showcase', start_date: '2027-01-20 23:00:00', end_date: '2027-01-21 05:00:00', url: 'https://vent-tokyo.net/ev/42', cost: '¥3000', categories: [{ name: 'Techno' }] },
+      ],
+    });
+    const resTribe = parserTribeSalle(tribeJson, { villeSlug: 'tokyo-jp', idSalle: 'vent-tokyo', lieu: 'VENT', adresse: 'Tokyo', urlBase: 'https://vent-tokyo.net', fuseauOffset: '+09:00', genresDefaut: ['Techno'], filtrerElectro: false }, NOW);
+    expect(resTribe).toHaveLength(1);
+    expect(resTribe[0]?.debut).toBe('2027-01-20T23:00:00+09:00');
+    expect(resTribe[0]?.prix).toBe('¥3000');
   });
 });

@@ -3,7 +3,7 @@
  *
  * Mika, le 26 decembre 2026 : « sur la page d'accueil ya trop d'informations
  * sur Sonaa Studio, il faut un bouton en savoir plus et a ce moment la on tombe
- * sur la page de presentation de l'app ». Ses ecrans, ses 46 plugins et ses
+ * sur la page de presentation de l'app ». Ses ecrans, ses 52 plugins et ses
  * affiches ne vivent donc que sur #/studio (ADR-141).
  *
  * UN SEUL THEME, LA FENETRE TELLE QU'ELLE EST : la meme session coupee en

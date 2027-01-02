@@ -28,6 +28,7 @@ import { STUDIO_PAGE_EN, STUDIO_PAGE_FR, type TexteStudioPage } from './studio-p
 import { RTFM_EN, RTFM_FR, type TexteRtfm } from './rtfm.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type StudioSeoDict } from './studio-seo.ts';
 import { CONTACT_EN, CONTACT_FR, type TexteContact } from './contact.ts';
+import { PREMIER_MORCEAU_EN, PREMIER_MORCEAU_FR, type TextePremierMorceau } from './premier-morceau.ts';
 
 //ms comment : Languages of the site
 export type Langue = 'fr' | 'en';
@@ -864,6 +865,8 @@ interface Dictionnaire {
   readonly studioSeo: StudioSeoDict;
   //ms comment : Contact window, help page and order page of Sonaa Studio
   readonly contact: TexteContact;
+  //ms comment : Texts of the page that leads to a first track
+  readonly premierMorceau: TextePremierMorceau;
   /** Le mode d'emploi de Sonaa Studio (rtfm.ts, ADR-155). */
   //ms comment : Words of the manual of Sonaa Studio
   readonly rtfm: TexteRtfm;
@@ -2322,6 +2325,37 @@ interface Dictionnaire {
   readonly statsMixtape: string;
   //ms comment : Text: "Statistics"
   readonly adminStats: string;
+  //ms comment : Admin SEO tab label
+  readonly adminSeo: string;
+  //ms comment : Texts for the Admin SEO screen
+  readonly seoAdmin: {
+    readonly titre: string;
+    readonly note: string;
+    readonly humains: string;
+    readonly humainsNote: (total: number) => string;
+    readonly robots: string;
+    readonly visitesStudio: string;
+    readonly vuesDetail: (vues: number) => string;
+    readonly clicsBandes: string;
+    readonly inscriptions: string;
+    readonly inscriptionsTotal: (total: number) => string;
+    readonly parSource: string;
+    readonly parSortePage: string;
+    readonly visiteursDetail: (n: number) => string;
+    readonly bandesTitre: string;
+    readonly bandesVide: string;
+    readonly colPage: string;
+    readonly colAff: string;
+    readonly colClics: string;
+    readonly colTaux: string;
+    readonly robotsTitre: string;
+    readonly robotsNote: (directes: number) => string;
+    readonly robotsVide: string;
+    readonly colVille: string;
+    readonly colPays: string;
+    readonly colVisiteurs: string;
+    readonly sortes: Readonly<Record<string, string>>;
+  };
   //ms comment : Text: "Statistics"
   readonly ongletStats: string;
   //ms comment : Text that changes with its values, such as "Lossless (...)"
@@ -2707,12 +2741,12 @@ interface Dictionnaire {
   readonly refreshQuoi: string;
   //ms comment : Text that changes with its values, such as "Festivals (dates and new ones)"
   readonly refreshPartie: (p: 'labels' | 'artistes' | 'calendrier' | 'festivals' | 'lieux' | 'styles') => string;
-  //ms comment : Text that changes with its values, such as "This refresh will use about ... Claude tokens, roughly ... USD..."
-  readonly refreshCout: (jetons: number, dollars: number) => string;
-  //ms comment : Text: "Accept"
-  readonly refreshAccepter: string;
-  //ms comment : Text: "Cancel"
-  readonly refreshAnnuler: string;
+  //ms comment : Text stating that refresh uses free public sources only
+  readonly refreshGratuit: string;
+  //ms comment : Text: "Select all"
+  readonly refreshToutCocher: string;
+  //ms comment : Text: "Clear all"
+  readonly refreshToutDecocher: string;
   //ms comment : Text: "REFRESH"
   readonly refreshBouton: string;
   //ms comment : Text: "Refresh running"
@@ -2928,7 +2962,7 @@ interface Dictionnaire {
   //ms comment : Text that changes with its values, such as "... style..."
   readonly accueilNStyles: (n: number) => string;
   /* L'ANNONCE DE SONAA STUDIO, voir src/accueil/AnnonceStudio.tsx. */
-  //ms comment : Text: "46 instruments and effects"
+  //ms comment : Text: "52 instruments and effects"
   readonly studioPorte: string;
   //ms comment : Text: "Tell me when it's out"
   readonly studioPrevenir: string;
@@ -3309,6 +3343,158 @@ interface Dictionnaire {
   readonly avisLangueLien: string;
   //ms comment : Label for the dismiss button of the language notice bar
   readonly avisLangueFermer: string;
+  //ms comment : Accessibility label for the contextual Sonaa Studio strip
+  readonly bandeStudioRegion: string;
+  //ms comment : Primary desktop CTA when downloads are not open yet
+  readonly bandeStudioDecouvrir: string;
+  //ms comment : Primary desktop CTA once beta downloads are open
+  readonly bandeStudioEssayer: string;
+  //ms comment : Primary phone CTA opening the existing email-link dialog
+  readonly bandeStudioMobileBouton: string;
+  //ms comment : Secondary label page CTA leading to demo submission
+  readonly bandeStudioEnvoyerDemo: string;
+  //ms comment : Contextual strip heading on style, family and index pages
+  readonly bandeStudioStyleTitre: (nom?: string) => string;
+  //ms comment : Supporting sentence on style pages
+  readonly bandeStudioStyleTexte: string;
+  //ms comment : Contextual strip heading on event, club and festival pages
+  readonly bandeStudioSoireesTitre: string;
+  //ms comment : Supporting sentence on calendar and city pages
+  readonly bandeStudioCalendrierTexte: string;
+  //ms comment : Supporting sentence on dedicated club pages
+  readonly bandeStudioClubTexte: string;
+  //ms comment : Supporting sentence on dedicated festival pages
+  readonly bandeStudioFestivalTexte: string;
+  //ms comment : Contextual strip heading on brand and gear pages
+  readonly bandeStudioMachineTitre: string;
+  //ms comment : Supporting sentence on brand and gear pages
+  readonly bandeStudioMachineTexte: (nom?: string) => string;
+  //ms comment : Contextual strip heading on label pages
+  readonly bandeStudioLabelTitre: string;
+  //ms comment : Supporting sentence on label pages
+  readonly bandeStudioLabelTexte: (nom?: string) => string;
+  //ms comment : Contextual strip heading on the News feed
+  readonly bandeStudioNewsTitre: string;
+  //ms comment : Supporting sentence on the News feed
+  readonly bandeStudioNewsTexte: string;
+  //ms comment : Heading for styles list on a dedicated venue or festival page
+  readonly ficheLieuStylesTitre: string;
+  //ms comment : Heading for the next edition block on a festival page
+  readonly ficheLieuProchaineEditionTitre: string;
+  //ms comment : Link text pointing to the announcement source of a festival edition
+  readonly ficheLieuSourceAnnonce: string;
+  //ms comment : Heading for neighboring clubs in the same city
+  readonly ficheLieuAutresClubs: (ville: string) => string;
+  //ms comment : Heading for festivals hosted in the same city
+  readonly ficheLieuFestivalsVille: (ville: string) => string;
+  //ms comment : Heading for other festivals in the same country
+  readonly ficheLieuAutresFestivals: (pays: string) => string;
+  //ms comment : Heading for clubs in the festival host city
+  readonly ficheLieuClubsVille: (ville: string) => string;
+  //ms comment : Link back to all clubs in a city
+  readonly ficheLieuTousClubsVille: (ville: string) => string;
+  //ms comment : Link back to the festivals index
+  readonly ficheLieuTousFestivals: string;
+  //ms comment : Link back to the full interactive Atlas
+  readonly ficheLieuAtlasComplet: string;
+  //ms comment : Link to open a venue or festival dedicated page from the Atlas
+  readonly ficheLieuVoirFiche: string;
+  //ms comment : Breadcrumb label for the clubs index
+  readonly ficheLieuFilClubs: string;
+  //ms comment : Breadcrumb label for the festivals index
+  readonly ficheLieuFilFestivals: string;
+  //ms comment : Heading shown when a festival dated edition has already passed
+  readonly ficheLieuEditionTermineeTitre: string;
+  //ms comment : Sentence shown when a festival dated edition has ended
+  readonly ficheLieuEditionTermineeTexte: (nom: string, annee: string) => string;
+  //ms comment : Sentence describing the next dated festival edition
+  readonly ficheLieuProchaineEditionTexte: (nom: string, annee: string, debut: string, fin: string, ville: string) => string;
+  //ms comment : Phrase indicating the usual month of an annual festival
+  readonly ficheLieuChaqueAnnee: (mois: string) => string;
+  //ms comment : Heading for upcoming events at a named venue
+  readonly ficheLieuProchainesSoireesAu: (nom: string) => string;
+  //ms comment : Dynamic H1 for a city clubs page
+  readonly clubsVilleTitre: (ville: string) => string;
+  //ms comment : Dynamic document title for a city clubs page
+  readonly clubsVilleTitreSeo: (ville: string, n: number) => string;
+  //ms comment : Dynamic H1 for the festivals index view
+  readonly festivalsIndexTitre: string;
+  //ms comment : Dynamic H1 for a city events calendar page
+  readonly soireesVilleH1: (ville: string) => string;
+  //ms comment : Dynamic H1 for a city and style family events page
+  readonly soireesFamilleH1: (famille: string, ville: string) => string;
+  //ms comment : Dynamic document title for a city events page
+  readonly soireesVilleTitreSeo: (ville: string) => string;
+  //ms comment : Dynamic document title for a city and style family events page
+  readonly soireesFamilleTitreSeo: (famille: string, ville: string) => string;
+  //ms comment : One-sentence city calendar summary with event count, furthest date, and harvest date
+  readonly resumeVilleSoirees: (ville: string, n: number, jusquAu: string, releveLe: string) => string;
+  //ms comment : One-sentence city and style-family calendar summary with event count, furthest date, and harvest date
+  readonly resumeFamilleSoirees: (famille: string, ville: string, n: number, jusquAu: string, releveLe: string) => string;
+  //ms comment : Formatted festival capacity label
+  readonly lieuCapacitePersonnes: (n: number) => string;
+  //ms comment : Document title for a club or concert venue dedicated page
+  readonly ficheLieuTitreClub: (nom: string, nature: string, ville: string) => string;
+  //ms comment : Document title for a festival page without announced upcoming dates
+  readonly ficheLieuTitreFestival: (nom: string, ville: string) => string;
+  //ms comment : Document title for a festival page with announced upcoming dates
+  readonly ficheLieuTitreFestivalDate: (nom: string, annee: string, ville: string) => string;
+  //ms comment : Lowercase nature label for a club
+  readonly ficheLieuNatureClub: string;
+  //ms comment : Lowercase nature label for a concert venue
+  readonly ficheLieuNatureSalle: string;
+  //ms comment : Link text to the clubs atlas root
+  readonly ficheLieuTousLesClubs: string;
+  //ms comment : SEO document title for the styles index page
+  readonly stylesIndexTitreSeo: string;
+  //ms comment : SEO document title for a style family page
+  readonly stylesFamilleTitreSeo: (famille: string, nb: number) => string;
+  //ms comment : H1 heading for the styles index page
+  readonly stylesIndexH1: string;
+  //ms comment : Heading for the full 257-genre comparison table
+  readonly stylesTableauTitre: string;
+  //ms comment : Placeholder for the genre table filter input
+  readonly stylesTableauFiltre: string;
+  //ms comment : Table column label for genre name
+  readonly stylesColGenre: string;
+  //ms comment : Table column label for family name
+  readonly stylesColFamille: string;
+  //ms comment : Table column label for emergence year
+  readonly stylesColAnnee: string;
+  //ms comment : Table column label for BPM range
+  readonly stylesColBpm: string;
+  //ms comment : Table column label for short origin
+  readonly stylesColOrigine: string;
+  //ms comment : Heading for the readable text drum pattern block
+  readonly motifBatterieTitre: string;
+  //ms comment : Button text to play a style drum pattern
+  readonly motifEcouter: string;
+  //ms comment : Button text to stop a style drum pattern
+  readonly motifArreter: string;
+  //ms comment : Heading for festivals featuring the current style
+  readonly styleFestivalsTitre: string;
+  //ms comment : Link text pointing from a style page to upcoming events
+  readonly styleSoireesLien: string;
+  //ms comment : Label for festivals whose next edition date is not yet announced
+  readonly dateAVenir: string;
+  //ms comment : Heading for 2027 festivals grouped by country
+  readonly festivals2027ParPays: string;
+  //ms comment : Heading for 2027 festivals grouped by month
+  readonly festivals2027ParMois: string;
+  //ms comment : SEO title for a 2027 country festivals page
+  readonly festivals2027TitrePays: (pays: string, n: number) => string;
+  //ms comment : SEO title for a 2027 month festivals page
+  readonly festivals2027TitreMois: (mois: string, n: number) => string;
+  //ms comment : H1 for a 2027 country festivals page
+  readonly festivals2027H1Pays: (pays: string) => string;
+  //ms comment : H1 for a 2027 month festivals page
+  readonly festivals2027H1Mois: (mois: string) => string;
+  //ms comment : Section heading for verified 2027 festival dates
+  readonly festivals2027DatesVerifiees: string;
+  //ms comment : Section heading for festivals awaiting 2027 date announcements
+  readonly festivals2027AutresPays: string;
+  //ms comment : SEO title for the festivals index page
+  readonly festivalsIndexTitreSeo: (n: number) => string;
   //ms comment : Text: "Account & tools"
   readonly menuSectionEspace: string;
   //ms comment : Text: "Legal information"
@@ -3322,6 +3508,27 @@ interface Dictionnaire {
   readonly encartLibreTexte: string;
   //ms comment : Text: "Advertise on SONAA"
   readonly encartLibreLien: string;
+  //ms comment : Partner pick label with shop name
+  readonly encartAffilieMention: (boutique: string) => string;
+  //ms comment : Short affiliate disclosure sentence for fallback ads
+  readonly encartAffilieAvis: string;
+  //ms comment : Inline link label to rent the ad slot directly
+  readonly encartAnnoncerIci: string;
+  //ms comment : Headings for affiliate ads without a dynamic subject
+  readonly encartAffilieTitre: Record<'accueil-promos' | 'cours-promos' | 'calendrier-sorties', string>;
+  //ms comment : Headings for affiliate ads mentioning a specific tool or brand
+  readonly encartAffilieTitreSujet: Record<'cours-outil' | 'marque-plugin' | 'marque-machine', (sujet: string) => string>;
+  //ms comment : Short supporting copy for each affiliate ad kind
+  readonly encartAffilieTexte: Record<
+    'accueil-promos' | 'cours-outil' | 'cours-promos' | 'marque-plugin' | 'marque-machine' | 'calendrier-sorties',
+    string
+  >;
+  //ms comment : Primary CTA button label for an affiliate shop
+  readonly encartAffilieBouton: (boutique: string) => string;
+  //ms comment : Secondary link labels pointing to each affiliate shop
+  readonly encartAffilieSecondaire: Record<'reverb' | 'amazon' | 'pluginboutique', string>;
+  //ms comment : Secondary link label for DJ headphones on Reverb
+  readonly encartAffilieSecondaireDj: string;
   //ms comment : Texts of the tickets
   readonly bil: DictBillets;
   //ms comment : Text: "Advertise on SONAA"
@@ -3430,6 +3637,7 @@ const FR: Dictionnaire = {
   studioPage: STUDIO_PAGE_FR,
   studioSeo: STUDIO_SEO_FR,
   contact: CONTACT_FR,
+  premierMorceau: PREMIER_MORCEAU_FR,
   rtfm: RTFM_FR,
   parcourir: 'Parcourir',
   revenir: 'Revenir',
@@ -4184,6 +4392,52 @@ const FR: Dictionnaire = {
   statsParMixtape: 'Par son',
   statsMixtape: 'Titre',
   adminStats: 'Statistiques',
+  adminSeo: 'SEO',
+  seoAdmin: {
+    titre: 'Suivi SEO et Sonaa Studio',
+    note: 'Construit avec les données déjà collectées par le site, sans cookie. Les visites directes depuis Singapour et les villes de centres de données sont isolées ci-dessous.',
+    humains: 'Visiteurs estimés humains',
+    humainsNote: (total) => `sur ${total} visiteurs au total`,
+    robots: 'Robots probables',
+    visitesStudio: 'Visiteurs Sonaa Studio',
+    vuesDetail: (vues) => `${vues} pages vues`,
+    clicsBandes: 'Clics bandes Studio',
+    inscriptions: 'Inscriptions bêta',
+    inscriptionsTotal: (total) => `${total} au total`,
+    parSource: 'Visites par source',
+    parSortePage: 'Visites par sorte de page',
+    visiteursDetail: (n) => `(${n} visit.)`,
+    bandesTitre: 'Bandes Sonaa Studio par sorte de page',
+    bandesVide: 'Aucun affichage mesuré sur cette période.',
+    colPage: 'Sorte de page',
+    colAff: 'Affichages',
+    colClics: 'Clics',
+    colTaux: 'Taux',
+    robotsTitre: 'Robots probables isolés',
+    robotsNote: (directes) => `${directes} sessions directes sur la période. Singapour et les villes de centres de données connues sont séparées de l’estimation humaine.`,
+    robotsVide: 'Aucune ville de centre de données détectée sur cette période.',
+    colVille: 'Ville',
+    colPays: 'Pays',
+    colVisiteurs: 'Visiteurs',
+    sortes: {
+      accueil: 'Accueil',
+      calendrier: 'Calendrier',
+      ville: 'Ville (soirées)',
+      lieux: 'Clubs et festivals',
+      club: 'Club',
+      festival: 'Festival',
+      styles: 'Styles',
+      style: 'Style',
+      labels: 'Labels',
+      label: 'Label',
+      machines: 'News et machines',
+      machine: 'Machine',
+      news: 'News',
+      studio: 'Sonaa Studio',
+      tracks: 'Tracks',
+      autres: 'Autres',
+    },
+  },
   ongletStats: 'Statistiques',
   formatSansPerte: (f) => `Sans perte (${f})`,
   ficheDuree: 'Durée',
@@ -4383,18 +4637,15 @@ const FR: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Aller chercher les nouveautés',
   refreshExplication:
-    'Le bouton lance une tâche sur GitHub : sorties et labels Discogs et Bandcamp, artistes, soirées des billetteries, dates des prochains festivals, et propositions de festivals, lieux et styles absents. Tout arrive dans une PR à relire. Rien ne part en ligne avant que tu la fusionnes et lances la publication.',
+    'Le bouton lance une tâche 100 % gratuite sur GitHub : sorties et labels Discogs et Bandcamp, artistes, soirées des billetteries et sites officiels, dates des prochains festivals (JSON-LD et pages officielles), et propositions de festivals, lieux et styles depuis Wikidata, Wikipédia et les cartes publiques. Tout arrive dans une PR à relire.',
   refreshQuoi: 'Quoi rafraîchir',
   refreshPartie: (p) =>
     ({ labels: 'Labels et sorties', artistes: 'Artistes', calendrier: 'Calendrier des soirées', festivals: 'Festivals (dates et nouveaux)', lieux: 'Clubs et espaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh en cours',
-  refreshCout: (jetons, dollars) =>
-    jetons === 0
-      ? 'Ce refresh ne passe pas par Claude : aucun jeton, gratuit.'
-      : `Ce refresh va utiliser environ ${jetons.toLocaleString('fr-CA')} jetons Claude, soit à peu près ${dollars.toFixed(2).replace('.', ',')} $US. Plafond : 0,50 $US. La passe automatique, elle, ne coûte rien. Le compte exact sera écrit dans la PR.`,
-  refreshAccepter: 'Accepter',
-  refreshAnnuler: 'Annuler',
+  refreshGratuit: '100 % gratuit · 0 jeton IA · sources publiques uniquement',
+  refreshToutCocher: 'Tout cocher',
+  refreshToutDecocher: 'Tout décocher',
   refreshLance: 'Lancé. La passe apparaît ici dans quelques secondes, et dure de 10 à 40 minutes.',
   refreshErreur: (raison) => `Impossible de joindre le refresh : ${raison}.`,
   refreshAValider: 'À valider',
@@ -4406,7 +4657,7 @@ const FR: Dictionnaire = {
   adminNouveautes: 'Nouveautés',
   nouveautesTitre: 'Ce que le refresh propose',
   nouveautesExplication:
-    'Festivals, clubs et espaces, styles trouvés par la recherche et absents de l’atlas. Garde ou écarte chacun : tes choix sont écrits dans la PR du refresh, et ce que tu gardes sera monté en fiche complète à la session suivante.',
+    'Festivals, clubs et espaces, styles trouvés gratuitement sur Wikidata, Wikipédia et les cartes publiques, et absents de l’atlas. Garde ou écarte chacun : tes choix sont écrits dans la PR du refresh, et ce que tu gardes sera monté en fiche complète à la session suivante.',
   nouveautesAucunePr: 'Aucune PR de refresh ouverte. Lance un refresh depuis l’onglet Refresh.',
   nouveautesQuellePr: 'PR',
   nouveautesRien: 'Cette PR ne contient aucune proposition.',
@@ -4525,7 +4776,7 @@ const FR: Dictionnaire = {
   accueilPorteAtlas: (n) => `Les clubs de ${n} villes`,
   accueilMixtapesTitre: 'Tracks',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
-  studioPorte: '46 instruments et effets',
+  studioPorte: '52 instruments et effets',
   studioPrevenir: 'S’inscrire à la bêta',
   studioPrevenirSujet: 'Sonaa Studio, inscription à la bêta',
   studioTelecharger: { mac: 'Télécharger pour Mac', windows: 'Télécharger pour Windows' },
@@ -4749,12 +5000,135 @@ const FR: Dictionnaire = {
   avisLangueTexte: 'This page is in French.',
   avisLangueLien: 'Read this page in English',
   avisLangueFermer: 'Close language notice',
+  bandeStudioRegion: 'Sonaa Studio',
+  bandeStudioDecouvrir: 'Découvrir Sonaa Studio',
+  bandeStudioEssayer: 'Essayer Sonaa Studio',
+  bandeStudioMobileBouton: 'Reçois le lien sur ton ordinateur',
+  bandeStudioEnvoyerDemo: 'Envoie ta démo',
+  bandeStudioStyleTitre: (nom) =>
+    nom
+      ? `Fais ta propre boucle de ${nom} : les clips sont déjà dans Sonaa Studio`
+      : 'Fais ta propre boucle : les clips des 257 styles sont déjà dans Sonaa Studio',
+  bandeStudioStyleTexte: 'Des clips prêts à jouer dans ce style, avec leurs instruments et effets sur Mac et Windows.',
+  bandeStudioSoireesTitre: 'Tu produis aussi ?',
+  bandeStudioCalendrierTexte: 'Compose tes propres morceaux dans Sonaa Studio, notre app pour Mac et Windows.',
+  bandeStudioClubTexte: 'Prépare tes prochains morceaux pour le club dans Sonaa Studio, sur Mac et Windows.',
+  bandeStudioFestivalTexte: 'Entre deux festivals, compose tes propres morceaux dans Sonaa Studio, sur Mac et Windows.',
+  bandeStudioMachineTitre: 'Branche-la dans Sonaa Studio',
+  bandeStudioMachineTexte: (nom) =>
+    nom
+      ? `Pilote ${nom}, tes machines MIDI et tes plugins VST3, CLAP ou Audio Units dans Sonaa Studio.`
+      : 'Pilote tes machines MIDI et tes plugins VST3, CLAP ou Audio Units dans Sonaa Studio.',
+  bandeStudioLabelTitre: 'Envoie ta démo',
+  bandeStudioLabelTexte: (nom) =>
+    nom
+      ? `Finalise ta track dans Sonaa Studio, puis envoie ta démo à ${nom} et aux labels ouverts sur SONAA.`
+      : 'Finalise ta track dans Sonaa Studio, puis envoie ta démo aux labels ouverts sur SONAA.',
+  bandeStudioNewsTitre: 'Passe de l’actu à la prod',
+  bandeStudioNewsTexte: 'Teste tes idées dans Sonaa Studio, notre app de production pour Mac et Windows.',
+  ficheLieuStylesTitre: 'Les styles',
+  ficheLieuProchaineEditionTitre: 'Prochaine édition',
+  ficheLieuSourceAnnonce: 'Source de l’annonce',
+  ficheLieuAutresClubs: (ville) => `Les autres clubs à ${ville}`,
+  ficheLieuFestivalsVille: (ville) => `Les festivals à ${ville}`,
+  ficheLieuAutresFestivals: (pays) => (pays ? `Les autres festivals (${pays})` : 'Les autres festivals'),
+  ficheLieuClubsVille: (ville) => `Les clubs à ${ville}`,
+  ficheLieuTousClubsVille: (ville) => `Tous les clubs à ${ville}`,
+  ficheLieuTousFestivals: 'Tous les festivals',
+  ficheLieuAtlasComplet: 'Ouvrir l’atlas complet et la carte',
+  ficheLieuVoirFiche: 'Voir la fiche',
+  ficheLieuFilClubs: 'Clubs',
+  ficheLieuFilFestivals: 'Festivals',
+  ficheLieuEditionTermineeTitre: 'Édition terminée',
+  ficheLieuEditionTermineeTexte: (nom, annee) =>
+    `L’édition ${annee} de ${nom} est terminée. La prochaine édition sera ajoutée dès son annonce officielle.`,
+  ficheLieuProchaineEditionTexte: (nom, annee, debut, fin, ville) =>
+    debut === fin
+      ? `${nom} ${annee} a lieu le ${debut} à ${ville}.`
+      : `${nom} ${annee} a lieu du ${debut} au ${fin} à ${ville}.`,
+  ficheLieuChaqueAnnee: (mois) => `chaque année en ${mois.toLowerCase()}`,
+  ficheLieuProchainesSoireesAu: (nom) => `Les prochaines soirées au ${nom}`,
+  clubsVilleTitre: (ville) => `Les clubs de musique électronique à ${ville}`,
+  clubsVilleTitreSeo: (ville, n) => `Clubs techno et électro à ${ville} : ${n} adresses · SONAA`,
+  festivalsIndexTitre: 'Festivals techno et électroniques 2027',
+  soireesVilleH1: (ville) => `Soirées électroniques à ${ville}`,
+  soireesFamilleH1: (famille, ville) => `Soirées ${famille.toLowerCase()} à ${ville}`,
+  soireesVilleTitreSeo: (ville) => `Soirées électro à ${ville} : dates à venir · SONAA`,
+  soireesFamilleTitreSeo: (famille, ville) => `Soirée ${famille.toLowerCase()} ${ville} : dates à venir · SONAA`,
+  resumeVilleSoirees: (ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 soirée électronique à venir à ${ville} (${jusquAu}), relevé le ${releveLe}.`
+      : `${n} soirées électroniques à venir à ${ville} jusqu’au ${jusquAu}, relevé le ${releveLe}.`,
+  resumeFamilleSoirees: (famille, ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 soirée ${famille.toLowerCase()} à venir à ${ville} (${jusquAu}), relevé le ${releveLe}.`
+      : `${n} soirées ${famille.toLowerCase()} à venir à ${ville} jusqu’au ${jusquAu}, relevé le ${releveLe}.`,
+  lieuCapacitePersonnes: (n) => `${n.toLocaleString('fr-CA')} personnes`,
+  ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} à ${ville} · SONAA`,
+  ficheLieuTitreFestival: (nom, ville) => `${nom} : festival électronique à ${ville} · SONAA`,
+  ficheLieuTitreFestivalDate: (nom, annee, ville) => `${nom} ${annee} (${ville}) : dates et infos · SONAA`,
+  ficheLieuNatureClub: 'club',
+  ficheLieuNatureSalle: 'salle de concert',
+  ficheLieuTousLesClubs: 'Tous les clubs',
+  stylesIndexTitreSeo: 'Genres de musique électronique : 257 styles, années, BPM et origines · SONAA',
+  stylesFamilleTitreSeo: (famille, nb) => `${famille} : les ${nb} genres, leur histoire et comment les produire · SONAA`,
+  stylesIndexH1: 'Genres de musique électronique',
+  stylesTableauTitre: 'Tableau complet des 257 genres',
+  stylesTableauFiltre: 'Filtrer un genre, une famille ou une ville...',
+  stylesColGenre: 'Genre',
+  stylesColFamille: 'Famille',
+  stylesColAnnee: 'Année',
+  stylesColBpm: 'BPM',
+  stylesColOrigine: 'Origine',
+  motifBatterieTitre: 'Motif de batterie (drum pattern)',
+  motifEcouter: 'Écouter le motif',
+  motifArreter: 'Arrêter',
+  styleFestivalsTitre: 'Festivals qui jouent ce style',
+  styleSoireesLien: 'Voir les soirées à venir',
+  dateAVenir: 'date à venir',
+  festivals2027ParPays: 'Festivals 2027 par pays',
+  festivals2027ParMois: 'Festivals 2027 par mois',
+  festivals2027TitrePays: (pays, n) => `Festivals techno et électroniques 2027 (${pays}) : ${n} dates vérifiées · SONAA`,
+  festivals2027TitreMois: (mois, n) => `Festivals techno et électroniques en ${mois.toLowerCase()} : ${n} dates vérifiées · SONAA`,
+  festivals2027H1Pays: (pays) => `Festivals électroniques 2027 : ${pays}`,
+  festivals2027H1Mois: (mois) => `Festivals électroniques en ${mois.toLowerCase()}`,
+  festivals2027DatesVerifiees: 'Dates 2027 vérifiées',
+  festivals2027AutresPays: 'Autres festivals du pays (date à venir)',
+  festivalsIndexTitreSeo: (n) => `Festivals techno et électroniques 2027 : ${n} dates vérifiées · SONAA`,
   menuSectionEspace: 'Espace & outils',
   menuSectionLegal: 'Informations légales',
   encartMention: (annonceur) => `Annonce · ${annonceur}`,
   encartLibreMention: 'Espace à louer',
   encartLibreTexte: 'Ton magasin, ton label ou ta soirée ici, devant celles et ceux qui produisent, mixent et sortent.',
   encartLibreLien: 'Annoncer sur SONAA',
+  encartAffilieMention: (boutique) => `Sélection partenaire · ${boutique}`,
+  encartAffilieAvis: 'Lien d’affiliation : un achat rapporte une petite commission à SONAA, sans frais pour toi.',
+  encartAnnoncerIci: 'Annoncer ici',
+  encartAffilieTitre: {
+    'accueil-promos': 'Offres plugins et synthés pour produire',
+    'cours-promos': 'Plugins et synthés pour passer au son',
+    'calendrier-sorties': 'Protège tes oreilles avant la soirée',
+  },
+  encartAffilieTitreSujet: {
+    'cours-outil': (sujet) => `Trouver ${sujet}`,
+    'marque-plugin': (sujet) => `Les plugins ${sujet}`,
+    'marque-machine': (sujet) => `Trouver du matériel ${sujet}`,
+  },
+  encartAffilieTexte: {
+    'accueil-promos': 'Les promos du moment sur les instruments virtuels, effets et banques de sons.',
+    'cours-outil': 'Compare les offres neuves ou d’occasion pour équiper ton setup.',
+    'cours-promos': 'Instruments virtuels, effets et banques de sons en promo pour tes prochains morceaux.',
+    'marque-plugin': 'Découvre les licences, mises à jour et promotions disponibles chez Plugin Boutique.',
+    'marque-machine': 'Parcours les offres neuves et d’occasion pour cette marque et ses modèles.',
+    'calendrier-sorties': 'Bouchons d’oreilles haute fidélité pour profiter du sound system sans y laisser ton audition.',
+  },
+  encartAffilieBouton: (boutique) => `Voir chez ${boutique}`,
+  encartAffilieSecondaire: {
+    reverb: 'Voir aussi sur Reverb',
+    amazon: 'Voir aussi sur Amazon',
+    pluginboutique: 'Voir aussi sur Plugin Boutique',
+  },
+  encartAffilieSecondaireDj: 'Casques DJ sur Reverb',
   bil: {
     titre: 'Billets',
     ficheAcheter: 'Billets sur SONAA',
@@ -5200,6 +5574,7 @@ const EN: Dictionnaire = {
   studioPage: STUDIO_PAGE_EN,
   studioSeo: STUDIO_SEO_EN,
   contact: CONTACT_EN,
+  premierMorceau: PREMIER_MORCEAU_EN,
   rtfm: RTFM_EN,
   parcourir: 'Browse',
   revenir: 'Back',
@@ -5958,6 +6333,52 @@ const EN: Dictionnaire = {
   statsParMixtape: 'By track',
   statsMixtape: 'Title',
   adminStats: 'Statistics',
+  adminSeo: 'SEO',
+  seoAdmin: {
+    titre: 'SEO & Sonaa Studio tracking',
+    note: 'Built from existing site analytics without cookies. Direct visits from Singapore and known datacenter cities are isolated below.',
+    humains: 'Estimated human visitors',
+    humainsNote: (total) => `out of ${total} total visitors`,
+    robots: 'Probable bots',
+    visitesStudio: 'Sonaa Studio visitors',
+    vuesDetail: (vues) => `${vues} page views`,
+    clicsBandes: 'Studio strip clicks',
+    inscriptions: 'Beta signups',
+    inscriptionsTotal: (total) => `${total} total`,
+    parSource: 'Visits by source',
+    parSortePage: 'Visits by page type',
+    visiteursDetail: (n) => `(${n} visitors)`,
+    bandesTitre: 'Sonaa Studio strips by page type',
+    bandesVide: 'No strip impressions recorded in this window.',
+    colPage: 'Page type',
+    colAff: 'Impressions',
+    colClics: 'Clicks',
+    colTaux: 'CTR',
+    robotsTitre: 'Isolated probable bots',
+    robotsNote: (directes) => `${directes} direct sessions in this window. Singapore and known datacenter cities are separated from the human estimate.`,
+    robotsVide: 'No datacenter city flagged in this window.',
+    colVille: 'City',
+    colPays: 'Country',
+    colVisiteurs: 'Visitors',
+    sortes: {
+      accueil: 'Home',
+      calendrier: 'Calendar',
+      ville: 'City events',
+      lieux: 'Clubs & festivals',
+      club: 'Club',
+      festival: 'Festival',
+      styles: 'Styles',
+      style: 'Style',
+      labels: 'Labels',
+      label: 'Label',
+      machines: 'News & gear',
+      machine: 'Gear',
+      news: 'News',
+      studio: 'Sonaa Studio',
+      tracks: 'Tracks',
+      autres: 'Other',
+    },
+  },
   ongletStats: 'Statistics',
   formatSansPerte: (f) => `Lossless (${f})`,
   ficheDuree: 'Length',
@@ -6156,18 +6577,15 @@ const EN: Dictionnaire = {
   adminRefresh: 'Refresh',
   refreshTitre: 'Fetch what is new',
   refreshExplication:
-    'The button starts a GitHub job: Discogs and Bandcamp releases and labels, artists, ticketing parties, upcoming festival dates, and suggestions for missing festivals, venues and styles. Everything lands in a PR to review. Nothing goes live until you merge it and publish.',
+    'The button starts a 100% free GitHub job: Discogs and Bandcamp releases and labels, artists, ticketing and official venue parties, upcoming festival dates (JSON-LD and official pages), and suggestions for missing festivals, venues and styles from Wikidata, Wikipedia and public maps. Everything lands in a PR to review.',
   refreshQuoi: 'What to refresh',
   refreshPartie: (p) =>
     ({ labels: 'Labels and releases', artistes: 'Artists', calendrier: 'Party calendar', festivals: 'Festivals (dates and new ones)', lieux: 'Clubs and spaces', styles: 'Styles' })[p],
   refreshBouton: 'REFRESH',
   refreshEnCours: 'Refresh running',
-  refreshCout: (jetons, dollars) =>
-    jetons === 0
-      ? 'This refresh does not use Claude: no tokens, free.'
-      : `This refresh will use about ${jetons.toLocaleString('en-CA')} Claude tokens, roughly ${dollars.toFixed(2)} USD. Capped at 0.50 USD. The automatic run costs nothing. The exact count will be written in the PR.`,
-  refreshAccepter: 'Accept',
-  refreshAnnuler: 'Cancel',
+  refreshGratuit: '100% free · 0 AI tokens · public sources only',
+  refreshToutCocher: 'Select all',
+  refreshToutDecocher: 'Clear all',
   refreshLance: 'Started. The run shows up here in a few seconds and takes 10 to 40 minutes.',
   refreshErreur: (raison) => `Could not reach the refresh: ${raison}.`,
   refreshAValider: 'To review',
@@ -6179,7 +6597,7 @@ const EN: Dictionnaire = {
   adminNouveautes: 'New finds',
   nouveautesTitre: 'What the refresh suggests',
   nouveautesExplication:
-    'Festivals, clubs and spaces, styles found by the search and missing from the atlas. Keep or drop each one: your choices are written into the refresh PR, and what you keep gets a full entry in the next session.',
+    'Festivals, clubs and spaces, styles found for free on Wikidata, Wikipedia and public maps, and missing from the atlas. Keep or drop each one: your choices are written into the refresh PR, and what you keep gets a full entry in the next session.',
   nouveautesAucunePr: 'No refresh PR open. Start a refresh from the Refresh tab.',
   nouveautesQuellePr: 'PR',
   nouveautesRien: 'This PR has no suggestion.',
@@ -6298,7 +6716,7 @@ const EN: Dictionnaire = {
   accueilPorteAtlas: (n) => `Clubs in ${n} cities`,
   accueilMixtapesTitre: 'Tracks',
   accueilNStyles: (n) => `${n} style${n > 1 ? 's' : ''}`,
-  studioPorte: '46 instruments and effects',
+  studioPorte: '52 instruments and effects',
   studioPrevenir: 'Sign up for the beta',
   studioPrevenirSujet: 'Sonaa Studio, beta sign-up',
   studioTelecharger: { mac: 'Download for Mac', windows: 'Download for Windows' },
@@ -6516,12 +6934,135 @@ const EN: Dictionnaire = {
   avisLangueTexte: 'Cette page est en anglais.',
   avisLangueLien: 'Lire cette page en français',
   avisLangueFermer: 'Fermer cet avis',
+  bandeStudioRegion: 'Sonaa Studio',
+  bandeStudioDecouvrir: 'Discover Sonaa Studio',
+  bandeStudioEssayer: 'Try Sonaa Studio',
+  bandeStudioMobileBouton: 'Get the link on your computer',
+  bandeStudioEnvoyerDemo: 'Send your demo',
+  bandeStudioStyleTitre: (nom) =>
+    nom
+      ? `Make your own ${nom} loop: the clips are already in Sonaa Studio`
+      : 'Make your own loop: clips for all 257 styles are already in Sonaa Studio',
+  bandeStudioStyleTexte: 'Ready-to-play clips in this style, with instruments and effects for Mac and Windows.',
+  bandeStudioSoireesTitre: 'Do you produce too?',
+  bandeStudioCalendrierTexte: 'Write your own tracks in Sonaa Studio, our app for Mac and Windows.',
+  bandeStudioClubTexte: 'Build your next club tracks in Sonaa Studio, for Mac and Windows.',
+  bandeStudioFestivalTexte: 'Between festivals, write your own tracks in Sonaa Studio, for Mac and Windows.',
+  bandeStudioMachineTitre: 'Plug it into Sonaa Studio',
+  bandeStudioMachineTexte: (nom) =>
+    nom
+      ? `Run ${nom}, your MIDI gear and VST3, CLAP or Audio Units plugins inside Sonaa Studio.`
+      : 'Run your MIDI gear and VST3, CLAP or Audio Units plugins inside Sonaa Studio.',
+  bandeStudioLabelTitre: 'Send your demo',
+  bandeStudioLabelTexte: (nom) =>
+    nom
+      ? `Finish your track in Sonaa Studio, then send your demo to ${nom} and open labels on SONAA.`
+      : 'Finish your track in Sonaa Studio, then send your demo to open labels on SONAA.',
+  bandeStudioNewsTitre: 'Go from reading to producing',
+  bandeStudioNewsTexte: 'Try your ideas in Sonaa Studio, our production app for Mac and Windows.',
+  ficheLieuStylesTitre: 'Styles',
+  ficheLieuProchaineEditionTitre: 'Next edition',
+  ficheLieuSourceAnnonce: 'Announcement source',
+  ficheLieuAutresClubs: (ville) => `Other clubs in ${ville}`,
+  ficheLieuFestivalsVille: (ville) => `Festivals in ${ville}`,
+  ficheLieuAutresFestivals: (pays) => (pays ? `Other festivals in ${pays}` : 'Other festivals'),
+  ficheLieuClubsVille: (ville) => `Clubs in ${ville}`,
+  ficheLieuTousClubsVille: (ville) => `All clubs in ${ville}`,
+  ficheLieuTousFestivals: 'All festivals',
+  ficheLieuAtlasComplet: 'Open the full atlas and map',
+  ficheLieuVoirFiche: 'View venue page',
+  ficheLieuFilClubs: 'Clubs',
+  ficheLieuFilFestivals: 'Festivals',
+  ficheLieuEditionTermineeTitre: 'Past edition',
+  ficheLieuEditionTermineeTexte: (nom, annee) =>
+    `The ${annee} edition of ${nom} has ended. The next edition will be listed as soon as it is officially announced.`,
+  ficheLieuProchaineEditionTexte: (nom, annee, debut, fin, ville) =>
+    debut === fin
+      ? `${nom} ${annee} takes place on ${debut} in ${ville}.`
+      : `${nom} ${annee} takes place from ${debut} to ${fin} in ${ville}.`,
+  ficheLieuChaqueAnnee: (mois) => `every year in ${mois}`,
+  ficheLieuProchainesSoireesAu: (nom) => `Upcoming nights at ${nom}`,
+  clubsVilleTitre: (ville) => `Electronic music clubs in ${ville}`,
+  clubsVilleTitreSeo: (ville, n) => `${ville} clubs: ${n} techno, house & electronic venues · SONAA`,
+  festivalsIndexTitre: 'Techno & electronic music festivals 2027',
+  soireesVilleH1: (ville) => `Electronic music events in ${ville}`,
+  soireesFamilleH1: (famille, ville) => `${famille} events in ${ville}`,
+  soireesVilleTitreSeo: (ville) => `${ville} electronic & EDM events: upcoming nights · SONAA`,
+  soireesFamilleTitreSeo: (famille, ville) => `${famille} events in ${ville}: upcoming nights · SONAA`,
+  resumeVilleSoirees: (ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 upcoming electronic music event in ${ville} (${jusquAu}), updated ${releveLe}.`
+      : `${n} upcoming electronic music events in ${ville} through ${jusquAu}, updated ${releveLe}.`,
+  resumeFamilleSoirees: (famille, ville, n, jusquAu, releveLe) =>
+    n === 1
+      ? `1 upcoming ${famille.toLowerCase()} event in ${ville} (${jusquAu}), updated ${releveLe}.`
+      : `${n} upcoming ${famille.toLowerCase()} events in ${ville} through ${jusquAu}, updated ${releveLe}.`,
+  lieuCapacitePersonnes: (n) => `${n.toLocaleString('en-CA')} capacity`,
+  ficheLieuTitreClub: (nom, nature, ville) => `${nom}, ${nature} in ${ville} · SONAA`,
+  ficheLieuTitreFestival: (nom, ville) => `${nom}: electronic festival in ${ville} · SONAA`,
+  ficheLieuTitreFestivalDate: (nom, annee, ville) => `${nom} ${annee} (${ville}): dates and info · SONAA`,
+  ficheLieuNatureClub: 'club',
+  ficheLieuNatureSalle: 'concert venue',
+  ficheLieuTousLesClubs: 'All clubs',
+  stylesIndexTitreSeo: 'Electronic music genres: 257 styles, years, BPM & origins · SONAA',
+  stylesFamilleTitreSeo: (famille, nb) => `${famille}: ${nb} genres, their history and how to produce them · SONAA`,
+  stylesIndexH1: 'Electronic music genres',
+  stylesTableauTitre: 'All 257 genres at a glance',
+  stylesTableauFiltre: 'Filter by genre, family or city...',
+  stylesColGenre: 'Genre',
+  stylesColFamille: 'Family',
+  stylesColAnnee: 'Year',
+  stylesColBpm: 'BPM',
+  stylesColOrigine: 'Origin',
+  motifBatterieTitre: 'Drum pattern',
+  motifEcouter: 'Play pattern',
+  motifArreter: 'Stop',
+  styleFestivalsTitre: 'Festivals featuring this style',
+  styleSoireesLien: 'Browse upcoming events',
+  dateAVenir: 'date TBA',
+  festivals2027ParPays: '2027 festivals by country',
+  festivals2027ParMois: '2027 festivals by month',
+  festivals2027TitrePays: (pays, n) => `Techno & electronic festivals 2027 (${pays}): ${n} verified dates · SONAA`,
+  festivals2027TitreMois: (mois, n) => `Techno & electronic festivals in ${mois}: ${n} verified dates · SONAA`,
+  festivals2027H1Pays: (pays) => `Electronic festivals 2027: ${pays}`,
+  festivals2027H1Mois: (mois) => `Electronic festivals in ${mois}`,
+  festivals2027DatesVerifiees: 'Verified 2027 dates',
+  festivals2027AutresPays: 'More festivals in this country (date TBA)',
+  festivalsIndexTitreSeo: (n) => `Techno & electronic music festivals 2027: ${n} verified dates · SONAA`,
   menuSectionEspace: 'Account & tools',
   menuSectionLegal: 'Legal information',
   encartMention: (annonceur) => `Ad · ${annonceur}`,
   encartLibreMention: 'Ad space available',
   encartLibreTexte: 'Your shop, label or party here, in front of the people who produce, mix and go out.',
   encartLibreLien: 'Advertise on SONAA',
+  encartAffilieMention: (boutique) => `Partner pick · ${boutique}`,
+  encartAffilieAvis: 'Affiliate link: a purchase earns SONAA a small commission, at no extra cost to you.',
+  encartAnnoncerIci: 'Advertise here',
+  encartAffilieTitre: {
+    'accueil-promos': 'Plugin and synth deals for producers',
+    'cours-promos': 'Plugins and synths to build the sound',
+    'calendrier-sorties': 'Protect your ears before the night out',
+  },
+  encartAffilieTitreSujet: {
+    'cours-outil': (sujet) => `Find ${sujet}`,
+    'marque-plugin': (sujet) => `${sujet} plugins`,
+    'marque-machine': (sujet) => `Find ${sujet} gear`,
+  },
+  encartAffilieTexte: {
+    'accueil-promos': 'Current deals on virtual instruments, effects and sound packs.',
+    'cours-outil': 'Compare new and used listings to round out your setup.',
+    'cours-promos': 'Virtual instruments, effects and sound packs currently on offer for your tracks.',
+    'marque-plugin': 'Browse licences, upgrades and current deals at Plugin Boutique.',
+    'marque-machine': 'Browse new and used listings for this brand and its gear.',
+    'calendrier-sorties': 'High-fidelity concert earplugs to enjoy the sound system without ringing ears.',
+  },
+  encartAffilieBouton: (boutique) => `Shop at ${boutique}`,
+  encartAffilieSecondaire: {
+    reverb: 'Also on Reverb',
+    amazon: 'Also on Amazon',
+    pluginboutique: 'Also on Plugin Boutique',
+  },
+  encartAffilieSecondaireDj: 'DJ headphones on Reverb',
   bil: {
     titre: 'Tickets',
     ficheAcheter: 'Tickets on SONAA',

@@ -8,21 +8,20 @@
 #   - labels     : Discogs (un vingt-huitieme des labels, les nouveaux du
 #                  corpus) et les dernieres sorties (Bandcamp, Discogs) ;
 #   - artistes   : ceux du calendrier, des sets et des recherches manquees ;
-#   - festivals  : la prochaine edition d'un lot de festivals (posee), et les
-#                  festivals absents (proposes), par recherche web ;
-#   - lieux      : les clubs et espaces de Montreal absents (proposes), les
-#                  boites de nuit des 20 villes vues sur OpenStreetMap et
-#                  Google Places (posees sur main par lieux.yml), et
-#                  le compte Instagram des lieux des 20 villes (pose) ;
-#   - styles     : les styles absents de l'atlas (proposes) ;
+#   - festivals  : la prochaine edition d'un lot de festivals (posee depuis
+#                  le JSON-LD et le texte officiel), et les festivals absents
+#                  (proposes depuis Wikidata) ;
+#   - lieux      : les clubs et espaces de Montreal absents (proposes depuis
+#                  Wikidata et les cartes publiques), les boites de nuit des
+#                  20 villes (posees sur main par lieux.yml), et le compte
+#                  Instagram des lieux des 20 villes (pose) ;
+#   - styles     : les styles absents de l'atlas (proposes depuis Wikidata et
+#                  Wikipedia) ;
 #   - calendrier : les soirees des billetteries, versees en base (pas de PR).
 #
-# Festivals, lieux et styles passent par scripts/refresh-ia.ts. Depuis le
-# 9 decembre 2026 (« ca va me couter vraiment trop cher ») :
-#   - LA PASSE AUTOMATIQUE (cron) NE DEPENSE AUCUN JETON : elle lit les dates
-#     des festivals dans le JSON-LD de leur site, gratuitement ;
-#   - le bouton REFRESH ajoute Claude Haiku 5.5 sur le reste, plafonne a
-#     0,50 $ (entree budget). Avant : ~750 000 jetons Opus, ~4,30 $.
+# 100 % GRATUIT (1er janvier 2027) : toutes les parties passent par
+# scripts/refresh-gratuit.ts et des sources publiques gratuites. Zero jeton
+# IA, zero cle Anthropic, zero cout par passe.
 #
 # LE DEPOT DOIT PERMETTRE AUX ACTIONS D'OUVRIR UNE PR (Settings, Actions,
 # General, « Allow GitHub Actions to create and approve pull requests »).
@@ -60,15 +59,7 @@ on:
         #ms comment : Kind of value
         type: string
         #ms comment : Value when nothing is chosen
-        default: '30'
-      #ms comment : Most US dollars Claude may spend, 0 for none
-      budget:
-        #ms comment : Text shown in GitHub
-        description: 'Plafond en dollars US pour Claude (0 = aucun jeton)'
-        #ms comment : Kind of value
-        type: string
-        #ms comment : Value when nothing is chosen
-        default: '0.5'
+        default: '80'
 
 #ms comment : What this robot may do in GitHub
 permissions:
@@ -99,10 +90,7 @@ jobs:
       #ms comment : What to refresh
       PARTIES: ${{ inputs.parties || 'labels,artistes,calendrier,festivals,lieux,styles' }}
       #ms comment : How many festivals to search
-      COMBIEN: ${{ inputs.combien || '30' }}
-      # Le cron n'a pas d'entrees : budget 0, donc aucun jeton.
-      #ms comment : Most dollars Claude may spend
-      BUDGET: ${{ inputs.budget || '0' }}
+      COMBIEN: ${{ inputs.combien || '80' }}
       #ms comment : Address of the database
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       #ms comment : Public key of the database
@@ -115,8 +103,6 @@ jobs:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       #ms comment : Key of the Ticketmaster service
       TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
-      #ms comment : Key of the Claude service
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     #ms comment : Steps, one after the other
     steps:
       #ms comment : Step: gets the code of the site
@@ -149,6 +135,15 @@ jobs:
         continue-on-error: true
         #ms comment : Command to run
         run: npm run moissonner:labels -- --tranche
+
+      #ms comment : Step: enriches missing label cities and map coordinates from Wikidata for free
+      - name: Villes des labels (Wikidata)
+        #ms comment : Only in this case
+        if: contains(env.PARTIES, 'labels')
+        #ms comment : If this step fails, the next ones still run
+        continue-on-error: true
+        #ms comment : Command to run
+        run: npx tsx scripts/enrichir-labels-wikidata.ts
 
       #ms comment : Step: gets the latest releases of the labels
       - name: Dernieres sorties des labels
@@ -255,9 +250,9 @@ jobs:
         #ms comment : Command to run
         run: npm run moissonner:instagram
 
-      # ── Festivals, lieux et styles : site d'abord, Claude ensuite ────
-      #ms comment : Step: remembers which festivals were searched, to not pay twice
-      - name: Festivals deja cherches (pour ne pas repayer)
+      # ── Festivals, lieux et styles : 100 % gratuit (0 jeton IA) ─────
+      #ms comment : Step: remembers which festivals were already checked recently
+      - name: Festivals deja cherches
         #ms comment : Ready-made GitHub tool used by this step
         uses: actions/cache@v4
         #ms comment : Settings of this step
@@ -270,14 +265,16 @@ jobs:
           restore-keys: |
             refresh-deja-
 
-      #ms comment : Step: asks Claude to look for what is missing, within the budget
-      - name: Recherche (festivals, lieux, styles)
+      #ms comment : Step: looks for dates and new festivals, venues and styles using free public sources
+      - name: Recherche gratuite (festivals, lieux, styles)
+        #ms comment : Only in this case
+        if: contains(env.PARTIES, 'festivals') || contains(env.PARTIES, 'lieux') || contains(env.PARTIES, 'styles')
         #ms comment : If this step fails, the next ones still run
         continue-on-error: true
         #ms comment : Command to run
         run: |
-          if [ "$BUDGET" = "0" ]; then IA=non; else IA=oui; fi
-          npm run refresh:ia -- --parties="$PARTIES" --combien="$COMBIEN" --ia="$IA" --budget="$BUDGET"
+          npm run refresh:gratuit -- --parties="$PARTIES" --combien="$COMBIEN"
+          npx vitest run src/data/lieux-et-festivals.test.ts || git checkout -- src/data/lieux-et-festivals.ts
 
       # ── La PR ────────────────────────────────────────────────────────
       #ms comment : Step: opens a pull request with the changes, to be read before going online

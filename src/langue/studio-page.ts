@@ -21,11 +21,13 @@ interface Chapitre {
 
 //ms comment : Every text of the Sonaa Studio page
 export interface TexteStudioPage {
-  //ms comment : Text: "An electronic music studio in a single window: 46 instruments and..."
+  //ms comment : Text: "An electronic music studio in a single window: 52 instruments and..."
   readonly phrase: string;
+  //ms comment : Countdown before the beta opens
+  readonly decompte: { readonly titre: string; readonly quand: string; readonly toutDeSuite: string; readonly unites: readonly string[] };
   //ms comment : Text: "Menu", the list of the bar on a narrow screen
   readonly menu: string;
-  //ms comment : Text: "The 46 Sonaa Studio plugins"
+  //ms comment : Text: "The 52 Sonaa Studio plugins"
   readonly programme: string;
   //ms comment : Name of each family of plugins
   readonly familles: Record<FamilleStudio, string>;
@@ -64,6 +66,15 @@ export interface TexteStudioPage {
     readonly merciDeja: (adresse: string) => string;
     /** Pour qui est deja connecte : un clic suffit. */
     readonly dejaConnecte: (adresse: string) => string;
+    /** Une fois la beta ouverte (ADR-160). */
+    //ms comment : Text above the form once the beta is open
+    readonly texteOuvert: string;
+    //ms comment : Text for someone signed in, once the beta is open
+    readonly dejaConnecteOuvert: (adresse: string) => string;
+    //ms comment : Said when the links left by email
+    readonly lienParti: (adresse: string) => string;
+    //ms comment : Said when the email could not leave
+    readonly lienRate: string;
     readonly erreurAdresse: string;
     readonly erreurReseau: string;
     readonly fermer: string;
@@ -157,8 +168,18 @@ export interface TexteStudioPage {
     readonly panne: string;
     readonly essai: (jour: string) => string;
     readonly sans: (jours: number) => string;
-    readonly moitie: (prix: string) => string;
-    readonly comprend: (postes: number) => string;
+    readonly aToi: string;
+    readonly rabais: string;
+    readonly payer: string;
+    readonly ouverture: string;
+    readonly connecter: string;
+    readonly chezStripe: string;
+    readonly pourquoiCompte: string;
+    readonly ouvrirTitre: string;
+    readonly etapesAchat: readonly string[];
+    readonly etapesOuvrir: readonly string[];
+    readonly lignes: (postes: number) => readonly (readonly [string, string])[];
+    readonly questions: readonly (readonly [string, string])[];
     readonly postes: (n: number, max: number) => string;
   };
   /** La vente, dans l'admin (ADR-151). */
@@ -205,6 +226,9 @@ export interface TexteStudioPage {
     readonly recu: string;
     readonly regler: string;
     readonly rouvrir: string;
+    readonly capture: string;
+    readonly cacher: string;
+    readonly captureAlt: string;
     readonly sujet: string;
     readonly genres: { readonly bogue: string; readonly changement: string };
   };
@@ -226,11 +250,17 @@ export interface TexteStudioPage {
 
 //ms comment : The French texts
 export const STUDIO_PAGE_FR: TexteStudioPage = {
+  decompte: {
+    titre: 'Avant l’ouverture de la bêta',
+    quand: 'Ouverture samedi 2 janvier, 14\u00a0h à Montréal, 20\u00a0h à Paris.',
+    toutDeSuite: 'Ça ouvre d’une minute à l’autre. Reste ici, le téléchargement arrive tout seul.',
+    unites: ['jours', 'heures', 'min', 's'],
+  },
   phrase:
-    'Un studio de musique électronique dans une seule fenêtre\u00a0: 46 instruments et effets faits maison, ' +
+    'Un studio de musique électronique dans une seule fenêtre\u00a0: 52 instruments et effets faits maison, ' +
     'des clips pour chaque style de l’atlas, et de la place pour tes plugins.',
   menu: 'Menu',
-  programme: 'Les 46 plugins de Sonaa Studio',
+  programme: 'Les 52 plugins de Sonaa Studio',
   familles: {
     synthes: 'Synthés',
     batteries: 'Batteries',
@@ -246,7 +276,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   plugins: {
     limbo: 'Des nappes et des drones qui changent pendant des minutes.',
     wave: 'Tables d’ondes, FM, samples et grains\u00a0: quatre oscillateurs et 245 tables.',
-    bass: 'Vingt styles de basses, du sub au dubstep, chacun avec sa propre face. Un clic, et le son est prêt.',
+    bass: 'Vingt et un styles de basses, du sub au dubstep, chacun avec sa propre face. Un clic, et le son est prêt.',
     touch: 'Chaque doigt a son propre son. Fait pour les claviers MPE, il se joue aussi sans.',
     'drum-box': 'Seize pistes, vingt-six machines de synthèse à marier à tes samples, 64 pas et huit effets.',
     cargo: 'Soixante-quatre pads, et dans chacun un instrument et ses effets.',
@@ -254,10 +284,10 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     arp: 'Tiens un accord\u00a0: il en fait une suite, avec son synthé et ses effets.',
     patch: 'Relie des modules et fabrique ton instrument, jusqu’aux images qui bougent avec le son.',
     tandem: 'Le synthé de tous les jours\u00a0: deux oscillateurs, deux filtres, et six gestes pour tout changer.',
-    vintage: 'Six synthés d’époque, chacun avec sa façade, ses vrais boutons et ses filtres.',
+    vintage: 'Huit synthés d’époque, chacun avec sa façade, ses vrais boutons et ses filtres.',
     filter: 'Un égaliseur qui bouge\u00a0: 24 filtres, quatre LFO et trois façons de traiter la phase.',
-    disto: 'Trois étages et 22 circuits, de la lampe tiède au signal en ruine.',
-    reverb: 'De la petite pièce à la cathédrale, et une gated reverb pour les caisses.',
+    disto: 'Trois étages et 28 circuits, de la lampe tiède au signal en ruine.',
+    reverb: 'De la petite pièce à la cathédrale, douze lieux en convolution, et une gated reverb pour les caisses.',
     sampler: 'Un son joué au clavier, d’un coup ou coupé en tranches, ou plusieurs répartis sur les touches. Et huit effets.',
     comp: 'Quatre compresseurs à la suite, chacun avec son caractère.',
     hell: 'Un écho qui change de hauteur à chaque tour.',
@@ -271,12 +301,12 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     duck: 'La basse s’efface sous le kick, selon la courbe que tu dessines.',
     kick: 'Une grosse caisse en quatre couches, sa hauteur et son volume dessinés sur l’onde.',
     snare: 'Une caisse claire que l’on voit jouer, avec sa gated reverb.',
-    hat: 'Des charleys, blancs, roses ou métalliques.',
-    clap: 'Des mains plus ou moins ensemble, et leur salle.',
-    tom: 'Des toms qui tombent, de la peau au laser.',
-    cymbal: 'Crash, ride et splash, du métal qui tient.',
-    bell: 'Cloches, claves et cowbells.',
-    perc: 'Des percussions FM, du bongo au zap.',
+    hat: 'Cinq métaux à faire claquer, du bronze au numérique, avec leur gated reverb.',
+    clap: 'Cinq façons de frapper, de deux paumes à toute une foule, avec leur gated reverb.',
+    tom: 'Huit fûts, de l’érable au taiko\u00a0: tu choisis où tombe la baguette.',
+    cymbal: 'Six cymbales, de la splash au gong, et une queue qui se règle.',
+    bell: 'Huit objets qui sonnent, de la cowbell à l’enclume.',
+    perc: 'Huit moteurs\u00a0: bois, peau, métal, corde, shaker, FM, zap et bruit.',
     'one-shot': 'Un son, une frappe, et neuf effets dans sa lecture.',
     tuner: 'Tes playlists, écoutées dans une piste.',
     chorus: 'Six machines, du chorus discret au haut-parleur qui tourne.',
@@ -290,6 +320,12 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     scope: 'L’onde, le cercle, le spectre et le relief de ce que tu entends.',
     utility: 'Largeur, phase, gain, basses en mono\u00a0: ce qu’il faut partout.',
     'patch-fx': 'Le même atelier que Patch, pour fabriquer un effet.',
+    backline: 'Vingt guitares, basses, claviers et synthés à jouer au clavier, à travers tes pédales et ton ampli.',
+    'backline-fx': 'Quarante-six pédales, dix amplis et huit baffles, pour une guitare, une voix ou un synthé.',
+    hydra: 'Dix effets à la suite, parmi soixante-sept, et chacun bouge avec ses pas et ses courbes.',
+    zenith: 'Le mastering\u00a0: il écoute douze secondes, règle ses quatorze étages et te dit pourquoi.',
+    reference: 'Ton mix à côté des morceaux que tu admires, au même volume, avec des conseils.',
+    radar: 'Un micro, un bruit rose, et tu vois ce que ta pièce fait à ton son.',
   },
   slogans: {
     limbo: 'Un accord, et dix minutes de voyage.',
@@ -310,6 +346,9 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     reverb: 'Plus grand que la pièce.',
     hell: 'Chaque tour tombe plus bas.',
     comp: 'Serre fort, ça tient.',
+    backline: 'Joue de la guitare, sans guitare.',
+    hydra: 'Un son entre, dix têtes le croquent.',
+    zenith: 'Ton morceau, prêt à sortir.',
   },
   pieces: { titre: 'Et huit pièces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell et Perc, sans un seul sample.' },
   habits: {
@@ -333,6 +372,11 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     merciDeja: (adresse) =>
       `Tu as déjà un compte SONAA, c’est lui qui ouvrira le logiciel. Le jour de la sortie, un courriel part vers ${adresse}.`,
     dejaConnecte: (adresse) => `Ton compte SONAA est déjà prêt. Un clic, et le lien de la bêta gratuite part vers ${adresse} le 2 janvier.`,
+    texteOuvert: 'Elle est ouverte et gratuite, sur Mac et Windows. Le lien arrive dans ta boîte, et ton compte SONAA ouvre l’app.',
+    dejaConnecteOuvert: (adresse) => `Ton compte SONAA est déjà prêt. Un clic, et le lien de la bêta gratuite part vers ${adresse}.`,
+    lienParti: (adresse) =>
+      `Le lien est parti vers ${adresse}. Ouvre-le sur ton ordinateur. S’il n’arrive pas, regarde dans tes indésirables, ou va sur sonaa.ca/studio depuis ton ordinateur.`,
+    lienRate: 'Tu es sur la liste, mais le courriel n’est pas parti. Va sur sonaa.ca/studio depuis ton ordinateur, le lien y est.',
     erreurAdresse: 'Cette adresse ne semble pas complète.',
     erreurReseau: 'Ça n’a pas marché. Réessaie dans un instant, ou écris à bonjour@sonaa.ca.',
     fermer: 'Fermer',
@@ -416,19 +460,47 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     titre: 'Ta licence de Sonaa Studio',
     fermee: 'Sonaa Studio n’est pas encore en vente.',
     achat: 'Sonaa Studio est à toi pour toujours.',
-    cadeau: 'Sonaa Studio est à toi pour toujours. Merci pour ton aide pendant la bêta.',
+    cadeau: 'Sonaa Studio est à toi pour toujours. C’est un cadeau.',
     essai: (jour) => `Ton essai gratuit va jusqu’au ${jour}.`,
     essaiFini: 'Ton essai gratuit est fini. Tes projets s’ouvrent, s’enregistrent et s’exportent toujours.',
     sans: (jours) => `Essaie-le gratuitement pendant ${jours} jours, ou achète-le une fois pour toutes.`,
-    moitie: (prix) => `Moitié prix parce que tu as essayé la bêta (${prix} pour les autres).`,
-    comprend: (postes) => `Un seul paiement, pas d’abonnement, sur ${postes} de tes ordinateurs, Mac ou Windows.`,
+    aToi: 'C’est à toi',
+    rabais: 'Merci d’avoir fait la bêta',
+    payer: 'Payer',
+    ouverture: 'Ouverture du paiement',
+    connecter: 'Se connecter pour acheter',
+    chezStripe: 'Le paiement s’ouvre chez Stripe. Ta carte ne passe jamais par SONAA.',
+    pourquoiCompte: 'Ta licence est rangée dans ton compte SONAA, gratuit.',
+    ouvrirTitre: 'Ouvre Sonaa Studio',
+    etapesAchat: [
+      'Tu te connectes à ton compte SONAA.',
+      'Tu paies une seule fois, chez Stripe.',
+      'Tu télécharges l’app pour ton Mac ou ton PC et tu l’installes.',
+      'Au premier lancement, ton navigateur s’ouvre, tu te connectes, et l’app s’ouvre.',
+    ],
+    etapesOuvrir: [
+      'Télécharge l’app pour ton ordinateur et installe-la. Si tu l’as déjà, garde-la et mets-la à jour.',
+      'Lance-la\u00a0: ton navigateur s’ouvre.',
+      'Connecte-toi avec ce compte. L’app voit ta licence et s’ouvre.',
+    ],
+    lignes: (postes) => [
+      ['Paiement', 'Une seule fois'],
+      ['Mises à jour 1.x', 'Comprises'],
+      ['Mac et Windows', `${postes} ordinateurs`],
+    ],
+    questions: [
+      ['C’est un abonnement\u00a0?', 'Non. Tu paies une fois, et l’app est à toi.'],
+      ['Et une version 2.0\u00a0?', 'Elle sera payante, à prix réduit si tu as déjà l’app. Ta version continue de marcher.'],
+      ['Il faut Internet\u00a0?', 'Pour la relier à ton compte, puis au moins une fois tous les 35 jours.'],
+      ['Mes projets de la bêta\u00a0?', 'Ils s’ouvrent tels quels.'],
+    ],
     acheter: 'Acheter Sonaa Studio',
     postes: (n, max) => `${n} de tes ${max} ordinateurs`,
     postesAide: 'Un ordinateur s’ajoute tout seul quand tu y ouvres Sonaa Studio.',
     ordinateur: 'Ordinateur',
     retirer: 'Retirer',
     retirerSur: 'Retirer cet ordinateur\u00a0? Sonaa Studio s’y arrêtera dans les 35 jours.',
-    merci: 'Merci\u00a0! Retourne dans Sonaa Studio, il s’ouvre tout seul.',
+    merci: 'Merci\u00a0! Ton paiement est passé.',
     pasPaye: 'Le paiement n’est pas passé. Rien n’a été pris.',
     panne: 'Impossible pour l’instant. Réessaie dans un moment.',
   },
@@ -466,13 +538,16 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   },
   retours: {
     compte: (n) => (n === 0 ? 'Tout est réglé' : n === 1 ? '1 message à régler' : `${n} messages à régler`),
-    vide: 'Aucun message pour l’instant. Ils arrivent depuis Sonaa Studio, menu Aide.',
+    vide: 'Aucun message pour l’instant. Ils arrivent depuis Sonaa Studio, page Message des Préférences.',
     message: 'Message',
     version: 'Version et ordinateur',
     auteur: 'De',
     recu: 'Reçu le',
     regler: 'Réglé',
     rouvrir: 'Rouvrir',
+    capture: 'Voir la capture',
+    cacher: 'Cacher la capture',
+    captureAlt: 'Capture d’écran jointe au message',
     sujet: 'Ton message sur Sonaa Studio',
     genres: { bogue: 'Bogue', changement: 'Changement' },
   },
@@ -485,7 +560,7 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   synthes: {
     titre: 'Synthés',
     texte:
-      'Huit synthés, du drone qui évolue pendant dix minutes à la basse prête en un clic. ' +
+      'Neuf synthés, du drone qui évolue pendant dix minutes à la basse prête en un clic. ' +
       'Wave, Tandem et Touch lisent le MPE\u00a0: chaque doigt a son geste.',
   },
   batteries: {
@@ -503,14 +578,14 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   effets: {
     titre: 'Effets',
     texte:
-      'Vingt-trois effets où tout se tire à la souris, et où la courbe à l’écran est celle qu’on entend. ' +
+      'Vingt-huit effets où tout se tire à la souris, et où la courbe à l’écran est celle qu’on entend. ' +
       'Chaque réglage peut suivre un LFO, une enveloppe ou une autre piste.',
   },
   boiteTitre: 'Dans la boîte',
   boite: [
     ['Ordinateur', 'Mac Apple ou Intel (macOS 11 et plus), ou PC sous Windows 10 ou 11.'],
     ['Tes plugins', 'VST3 et CLAP, et Audio Units sur Mac.'],
-    ['Sons', '301 sons et boucles, tous joués par les instruments de Sonaa Studio.'],
+    ['Sons', '329 sons et boucles, tous joués par les instruments de Sonaa Studio.'],
     ['Clips', 'Les 257 styles de l’atlas, de la batterie à l’ambiance, à glisser dans une piste.'],
     ['Machines', 'Tes synthés et boîtes à rythmes jouent en MIDI, calés sur la session.'],
     ['Export', 'WAV, AIFF et FLAC, en un fichier ou piste par piste.'],
@@ -520,11 +595,17 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
 
 //ms comment : The English texts
 export const STUDIO_PAGE_EN: TexteStudioPage = {
+  decompte: {
+    titre: 'Until the beta opens',
+    quand: 'Opening Saturday January 2, 2 pm in Montreal, 8 pm in Paris.',
+    toutDeSuite: 'Opening any minute now. Stay here, the download shows up by itself.',
+    unites: ['days', 'hours', 'min', 's'],
+  },
   phrase:
-    'An electronic music studio in a single window: 46 instruments and effects of our own, ' +
+    'An electronic music studio in a single window: 52 instruments and effects of our own, ' +
     'clips for every style in the atlas, and room for your plugins.',
   menu: 'Menu',
-  programme: 'The 46 Sonaa Studio plugins',
+  programme: 'The 52 Sonaa Studio plugins',
   familles: {
     synthes: 'Synths',
     batteries: 'Drums',
@@ -540,7 +621,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   plugins: {
     limbo: 'Pads and drones that keep changing for minutes.',
     wave: 'Wavetables, FM, samples and grains: four oscillators and 245 tables.',
-    bass: 'Twenty bass styles, from sub to dubstep, each with a panel of its own. One click and the sound is ready.',
+    bass: 'Twenty-one bass styles, from sub to dubstep, each with a panel of its own. One click and the sound is ready.',
     touch: 'Every finger gets its own sound. Made for MPE keyboards, playable without one.',
     'drum-box': 'Sixteen tracks, twenty-six synth engines to blend with your samples, 64 steps and eight effects.',
     cargo: 'Sixty-four pads, each with its own instrument and effects.',
@@ -548,10 +629,10 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     arp: 'Hold a chord and it turns it into a sequence, with its own synth and effects.',
     patch: 'Wire modules together and build your own instrument, right up to visuals that move with the sound.',
     tandem: 'The everyday synth: two oscillators, two filters, and six gestures that change everything.',
-    vintage: 'Six synths from another era, each with its own front panel, real knobs and filters.',
+    vintage: 'Eight synths from another era, each with its own front panel, real knobs and filters.',
     filter: 'An equalizer that moves: 24 filters, four LFOs and three phase modes.',
-    disto: 'Three stages and 22 circuits, from a warm tube to a ruined signal.',
-    reverb: 'From a small room to a cathedral, plus a gated reverb for snares.',
+    disto: 'Three stages and 28 circuits, from a warm tube to a ruined signal.',
+    reverb: 'From a small room to a cathedral, twelve convolution spaces, plus a gated reverb for snares.',
     sampler: 'One sound played on the keys, in one shot or cut into slices, or several spread across the keys. Plus eight effects.',
     comp: 'Four compressors in a row, each with its own character.',
     hell: 'An echo that shifts pitch on every pass.',
@@ -565,12 +646,12 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     duck: 'The bass steps aside for the kick, along the curve you draw.',
     kick: 'A kick in four layers, its pitch and volume drawn right on the wave.',
     snare: 'A snare you can watch being played, with its own gated reverb.',
-    hat: 'Hi-hats, white, pink or metallic.',
-    clap: 'Hands more or less together, and the room around them.',
-    tom: 'Falling toms, from skin to laser.',
-    cymbal: 'Crash, ride and splash, metal that holds.',
-    bell: 'Bells, claves and cowbells.',
-    perc: 'FM percussion, from bongo to zap.',
+    hat: 'Five metals to snap shut, from bronze to digital, with their own gated reverb.',
+    clap: 'Five ways to clap, from two palms to a whole crowd, with their own gated reverb.',
+    tom: 'Eight shells, from maple to taiko, and you choose where the stick lands.',
+    cymbal: 'Six cymbals, from splash to gong, with a tail you can shape.',
+    bell: 'Eight things that ring, from cowbell to anvil.',
+    perc: 'Eight engines: wood, skin, metal, string, shaker, FM, zap and noise.',
     'one-shot': 'One sound, one hit, and nine effects in its playback.',
     tuner: 'Your playlists, played inside a track.',
     chorus: 'Six machines, from a discreet chorus to a spinning speaker.',
@@ -584,6 +665,12 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     scope: 'The wave, circle, spectrum and relief of what you hear.',
     utility: 'Width, phase, gain, mono bass: what every track needs.',
     'patch-fx': 'The same workshop as Patch, for building an effect.',
+    backline: 'Twenty guitars, basses, keys and synths to play from a keyboard, through your pedals and your amp.',
+    'backline-fx': 'Forty-six pedals, ten amps and eight cabinets, for a guitar, a voice or a synth.',
+    hydra: 'Ten effects in a row, out of sixty-seven, each one moving with its own steps and curves.',
+    zenith: 'Mastering: it listens for twelve seconds, sets its fourteen stages and tells you why.',
+    reference: 'Your mix next to the tracks you admire, at the same volume, with advice.',
+    radar: 'One microphone, some pink noise, and you see what your room does to your sound.',
   },
   slogans: {
     limbo: 'One chord, and ten minutes of travel.',
@@ -604,6 +691,9 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     reverb: 'Bigger than the room.',
     hell: 'Every pass falls lower.',
     comp: 'Squeeze hard, it holds.',
+    backline: 'Play guitar. No guitar needed.',
+    hydra: 'One sound in, ten heads bite.',
+    zenith: 'Your track, ready to go out.',
   },
   pieces: { titre: 'Plus eight pieces', texte: 'Kick, Snare, Hat, Clap, Tom, Cymbal, Bell and Perc, without a single sample.' },
   habits: {
@@ -627,6 +717,11 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     merciDeja: (adresse) =>
       `You already have a SONAA account, and it will open the app. On release day, an email goes out to ${adresse}.`,
     dejaConnecte: (adresse) => `Your SONAA account is ready. One click, and the free beta link goes out to ${adresse} on January 2.`,
+    texteOuvert: 'It is open and free, on Mac and Windows. The link lands in your inbox, and your SONAA account opens the app.',
+    dejaConnecteOuvert: (adresse) => `Your SONAA account is ready. One click, and the free beta link goes out to ${adresse}.`,
+    lienParti: (adresse) =>
+      `The link is on its way to ${adresse}. Open it on your computer. If it doesn’t show up, check your spam folder, or go to sonaa.ca/studio on your computer.`,
+    lienRate: 'You’re on the list, but the email didn’t leave. Go to sonaa.ca/studio on your computer, the link is there.',
     erreurAdresse: 'This address looks incomplete.',
     erreurReseau: 'That didn’t work. Try again in a moment, or write to bonjour@sonaa.ca.',
     fermer: 'Close',
@@ -710,19 +805,47 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     titre: 'Your Sonaa Studio licence',
     fermee: 'Sonaa Studio is not on sale yet.',
     achat: 'Sonaa Studio is yours for good.',
-    cadeau: 'Sonaa Studio is yours for good. Thank you for your help during the beta.',
+    cadeau: 'Sonaa Studio is yours for good. It is a gift.',
     essai: (jour) => `Your free trial runs until ${jour}.`,
     essaiFini: 'Your free trial is over. Your projects still open, save and export.',
     sans: (jours) => `Try it free for ${jours} days, or buy it once and for all.`,
-    moitie: (prix) => `Half price because you tried the beta (${prix} for everybody else).`,
-    comprend: (postes) => `One payment, no subscription, on ${postes} of your computers, Mac or Windows.`,
+    aToi: 'It is yours',
+    rabais: 'Thank you for doing the beta',
+    payer: 'Pay',
+    ouverture: 'Opening the payment',
+    connecter: 'Sign in to buy',
+    chezStripe: 'The payment opens at Stripe. Your card never goes through SONAA.',
+    pourquoiCompte: 'Your licence is kept in your SONAA account, which is free.',
+    ouvrirTitre: 'Open Sonaa Studio',
+    etapesAchat: [
+      'You sign in to your SONAA account.',
+      'You pay once, at Stripe.',
+      'You download the app for your Mac or your PC and install it.',
+      'The first time, your browser opens, you sign in, and the app opens.',
+    ],
+    etapesOuvrir: [
+      'Download the app for your computer and install it. If you already have it, keep it and update it.',
+      'Start it: your browser opens.',
+      'Sign in with this account. The app sees your licence and opens.',
+    ],
+    lignes: (postes) => [
+      ['Payment', 'Only once'],
+      ['1.x updates', 'Included'],
+      ['Mac and Windows', `${postes} computers`],
+    ],
+    questions: [
+      ['Is it a subscription?', 'No. You pay once, and the app is yours.'],
+      ['What about a version 2.0?', 'It will be paid, at a lower price if you already own the app. Your version keeps working.'],
+      ['Do I need the Internet?', 'To connect it to your account, then at least once every 35 days.'],
+      ['My projects from the beta?', 'They open as they are.'],
+    ],
     acheter: 'Buy Sonaa Studio',
     postes: (n, max) => `${n} of your ${max} computers`,
     postesAide: 'A computer adds itself when you open Sonaa Studio on it.',
     ordinateur: 'Computer',
     retirer: 'Remove',
     retirerSur: 'Remove this computer? Sonaa Studio will stop there within 35 days.',
-    merci: 'Thank you! Go back to Sonaa Studio, it opens by itself.',
+    merci: 'Thank you! Your payment went through.',
     pasPaye: 'The payment did not go through. Nothing was taken.',
     panne: 'Not possible right now. Try again in a moment.',
   },
@@ -760,13 +883,16 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   },
   retours: {
     compte: (n) => (n === 0 ? 'Everything is sorted' : n === 1 ? '1 message to sort' : `${n} messages to sort`),
-    vide: 'No messages yet. They come from Sonaa Studio, Help menu.',
+    vide: 'No messages yet. They come from Sonaa Studio, Message page of Preferences.',
     message: 'Message',
     version: 'Version and computer',
     auteur: 'From',
     recu: 'Received',
     regler: 'Sorted',
     rouvrir: 'Reopen',
+    capture: 'See the screenshot',
+    cacher: 'Hide the screenshot',
+    captureAlt: 'Screenshot sent with the message',
     sujet: 'Your message about Sonaa Studio',
     genres: { bogue: 'Bug', changement: 'Change' },
   },
@@ -779,7 +905,7 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   synthes: {
     titre: 'Synths',
     texte:
-      'Eight synths, from a drone that evolves for ten minutes to a bass that is ready in one click. ' +
+      'Nine synths, from a drone that evolves for ten minutes to a bass that is ready in one click. ' +
       'Wave, Tandem and Touch read MPE: every finger has its own gesture.',
   },
   batteries: {
@@ -797,14 +923,14 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   effets: {
     titre: 'Effects',
     texte:
-      'Twenty-three effects where everything drags with the mouse, and the curve on screen is the one you hear. ' +
+      'Twenty-eight effects where everything drags with the mouse, and the curve on screen is the one you hear. ' +
       'Any setting can follow an LFO, an envelope or another track.',
   },
   boiteTitre: 'In the box',
   boite: [
     ['Computer', 'Apple or Intel Mac (macOS 11 and later), or a PC with Windows 10 or 11.'],
     ['Your plugins', 'VST3 and CLAP, plus Audio Units on Mac.'],
-    ['Sounds', '301 sounds and loops, all played by Sonaa Studio’s own instruments.'],
+    ['Sounds', '329 sounds and loops, all played by Sonaa Studio’s own instruments.'],
     ['Clips', 'All 257 styles of the atlas, from drums to ambience, ready to drop into a track.'],
     ['Hardware', 'Your synths and drum machines play over MIDI, in time with the session.'],
     ['Export', 'WAV, AIFF and FLAC, as one file or track by track.'],

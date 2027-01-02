@@ -40,14 +40,19 @@
  * reste la une.
  */
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, createContext, lazy, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { Apparition } from '../design/mouvement.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
-import { LectureArticle } from './LectureArticle.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { ColonneLecture, type ArticleVoisin } from './ColonneLecture.tsx';
 import { lireVueMarques, MarquesNews, VuesNews } from './MarquesNews.tsx';
+
+//ms comment : Article reader loaded lazily so brand/machine pages stay light on mobile
+const LectureArticle = lazy(() =>
+  import('./LectureArticle.tsx').then((module) => ({ default: module.LectureArticle }))
+);
 import { SOURCES, type Categorie } from '../data/news-sources.ts';
 import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
 import { poserTitrePage } from '../lib/seo-tete.ts';
@@ -533,13 +538,15 @@ export function NewsPage() {
                   de droite les occupe, et elle passe sous l'article sur
                   telephone. Voir ColonneLecture.tsx et news.css. */}
               <div className="lecture-grille">
-                <LectureArticle
-                  url={urlEnLecture}
-                  titre={a ? titreDe(a) : null}
-                  source={a ? (PAR_SOURCE.get(a.source)?.nom ?? null) : null}
-                  image={a?.image ?? null}
-                  idSource={a?.source ?? null}
-                />
+                <Suspense fallback={null}>
+                  <LectureArticle
+                    url={urlEnLecture}
+                    titre={a ? titreDe(a) : null}
+                    source={a ? (PAR_SOURCE.get(a.source)?.nom ?? null) : null}
+                    image={a?.image ?? null}
+                    idSource={a?.source ?? null}
+                  />
+                </Suspense>
                 <ColonneLecture voisins={voisins(livre?.articles ?? [], urlEnLecture)} />
               </div>
               {/* LA LECTURE NE S'ARRETE PAS AU DERNIER PARAGRAPHE : le
@@ -680,6 +687,8 @@ export function NewsPage() {
 
         <FilMagazine titre={null} articles={resteDuFil} fin={t.newsToutLu} />
         {livre && <p className="news-note">{t.newsMisesAJour(ilYa(livre.fait, maintenant))}</p>}
+
+        <BandeStudio sorte="news" />
 
         <section className="news-sources" aria-labelledby="news-sources-titre">
           <h2 id="news-sources-titre">{t.lesSources}</h2>

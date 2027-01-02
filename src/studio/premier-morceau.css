@@ -1,0 +1,70 @@
+/* TA PREMIERE TRACK (ADR-158). Le film, puis une rangee par geste : le
+ * chiffre et les mots a gauche, l'image a droite, un filet entre deux. */
+
+/*ms comment : First track: the film, at the width of the page */
+.pmo-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface-plate);
+}
+/*ms comment : First track: the list of steps; counts them */
+.pmo-etapes {
+  margin: var(--espace-48) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: geste;
+}
+/*ms comment : First track: one step, words then picture; laid out as a grid */
+.pmo-etapes li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: var(--espace-32) var(--espace-48);
+  padding-block: var(--espace-32);
+  border-top: 1px solid var(--filet-fort);
+  counter-increment: geste;
+}
+/*ms comment : First track: number and words of a step; laid out as a grid */
+.pmo-mots {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 1fr);
+  align-items: baseline;
+}
+.pmo-mots::before {
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: clamp(3rem, 4.9vw, 4.4rem);
+  line-height: 0.9;
+  content: counter(geste);
+}
+.pmo-mots h2 {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: clamp(1.6rem, 2.45vw, 2.2rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.pmo-mots p {
+  grid-column: 2;
+  max-width: 34rem;
+  margin: var(--espace-12) 0 0;
+  color: var(--ink-secondary);
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+/*ms comment : First track: picture of a step; sets its size */
+.pmo-etapes img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 899px) {
+  .pmo-etapes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espace-16);
+  }
+  .pmo-mots {
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+  }
+}

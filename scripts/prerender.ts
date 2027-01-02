@@ -32,22 +32,52 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { TAILLE_CARTE, fabriquerCarte } from './lib/image-de-partage.ts';
+import {
+  calculerLastmodEtDiff,
+  construireIndexNow,
+  construireSitemaps,
+  empreinteContenu,
+  type TableEmpreintes,
+} from './lib/sitemaps.ts';
 import { fileURLToPath } from 'node:url';
 import { FAMILIES, STRUCTURES, type Genre } from '../src/atlas/structures.ts';
 import { ORIGINE, PREFIXE_ANGLAIS, ancreSuperflue, cheminsDesStyles, slug } from '../src/lib/chemins.ts';
+import { derniereDateSoirees, formaterDateCourte } from '../src/lib/resume-ville-soirees.ts';
 import { ranger, vocabulaire } from '../src/lib/correspondance-styles.ts';
 import { MARCHAND_ACTIF } from '../src/config.ts';
+import { estLabelMince } from './lib/labels-minces.ts';
 import { actuSansReeditions, avecSortiesVerifiees, cleDeLabel, labelsDuStyle, lieuMaisonMere, type ActuDuLabel, type EntreeLabel, type FicheLabel, type SortiesVerifieesDuLabel } from '../src/lib/labels.ts';
 import { LIEUX_ET_FESTIVALS, PAYS_LIEUX, VILLES_CLUBS } from '../src/data/lieux-et-festivals.ts';
+import { moisFestivals2027, paysFestivals2027 } from '../src/lib/festivals-2027.ts';
+import { cheminFestival2027 } from '../src/lib/festivals-2027-chemins.ts';
+import {
+  FAMILLE_MOTIF_ID,
+  TOP_30_STYLES,
+  extraireOrigineCourte,
+  formaterMotifTexte,
+  legendeMotifTexte,
+  titreStyleSeo,
+} from '../src/lib/motif-texte.ts';
+import {
+  labelsVoisins,
+  machinesPourStyle,
+  stylesPourMachine,
+  type GenreMaillage,
+  type LabelMaillage,
+  type MarqueMaillage,
+} from '../src/lib/maillage.ts';
 import { MARQUES, type GroupeMarque } from '../src/data/marques.ts';
 import { STUDIO_PAGE_EN, STUDIO_PAGE_FR } from '../src/langue/studio-page.ts';
 import { STUDIO_SEO_EN, STUDIO_SEO_FR, type QuestionReponse } from '../src/langue/studio-seo.ts';
 import { CONTACT_EN, CONTACT_FR } from '../src/langue/contact.ts';
-import { etatDuStudio } from '../src/lib/studio.ts';
+import { PREMIER_MORCEAU_EN, PREMIER_MORCEAU_FR } from '../src/langue/premier-morceau.ts';
+import { DISCORD_STUDIO, etatDuStudio } from '../src/lib/studio.ts';
 import { FAMILLES_STUDIO, PLUGINS, mesureDe, nomDuPlugin } from '../src/studio/plugins.ts';
 import {
   ANCIENS_PLUGINS,
   GUIDES_STUDIO,
+  STYLES_PAR_FAMILLE_STUDIO,
+  STYLES_STUDIO_ACCUEIL,
   cheminDuGuide,
   familleDuPlugin,
   guideParId,
@@ -56,7 +86,10 @@ import {
 } from '../src/studio/seo-guides.ts';
 import { RTFM_EN, RTFM_FR } from '../src/langue/rtfm.ts';
 import { chargerGuide } from '../src/studio/rtfm/charger.ts';
-import { GUIDES_RTFM, aSonGuide } from '../src/studio/rtfm/guides.ts';
+import { GUIDES_RTFM, aSaPage, aSonGuide } from '../src/studio/rtfm/guides.ts';
+import { FAMILLES } from '../src/studio/rtfm/familles.ts';
+import { MANUELS } from '../src/studio/rtfm/manuel.ts';
+import { REPERES } from '../src/studio/rtfm/reperes.ts';
 import { FAMILLES_RTFM, nomDuGuide } from '../src/studio/rtfm/registre.ts';
 import { guideEnHtml } from './lib/rtfm-html.ts';
 import type { Motif } from '../src/lib/rythmes.ts';
@@ -81,20 +114,61 @@ const RYTHMES = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/rythm
    un point pour un silence, par groupes d'un temps. « acid house drum
    pattern » est une recherche que les gens font. */
 //ms comment : Writes a drum pattern as text, because search engines cannot read the canvas
-function motifEnTexte(id: string, langue: 'fr' | 'en'): string {
+function motifEnTexte(id: string, langue: 'fr' | 'en', nomAffiche?: string): string {
   const m = RYTHMES[id];
   if (!m) return '';
-  const parTemps = m.pas === 12 ? 3 : 4;
-  const largeur = Math.max(...m.pistes.map((p) => p[langue].length));
-  const lignes = m.pistes.map((p) => {
-    const cases = p.pas.map((v) => (v === 2 ? 'X' : v === 1 ? 'x' : '.'));
-    const groupes: string[] = [];
-    for (let i = 0; i < cases.length; i += parTemps) groupes.push(cases.slice(i, i + parTemps).join(''));
-    return `${p[langue].padEnd(largeur)}  ${groupes.join(' ')}`;
-  });
-  const titre = langue === 'fr' ? 'Le motif rythmique' : 'The drum pattern';
+  const grille = formaterMotifTexte(m, langue);
+  const legende = legendeMotifTexte(langue);
+  const titre = nomAffiche
+    ? langue === 'fr'
+      ? `${nomAffiche} : motif de batterie (drum pattern)`
+      : `${nomAffiche} drum pattern`
+    : langue === 'fr'
+      ? 'Le motif rythmique (drum pattern)'
+      : 'The drum pattern';
   const mesure = langue === 'fr' ? 'mesure' : 'bar';
-  return `<h2>${titre}</h2><p>${m.bpm} BPM, ${mesure} ${h(m.mesure)}${langue === 'fr' ? ' :' : ':'} ${h(m.resume[langue].toLowerCase())}. ${h(m.racine[langue])}</p><pre>${h(lignes.join('\n'))}</pre>`;
+  return `<h2>${h(titre)}</h2><p>${m.bpm} BPM, ${mesure} ${h(m.mesure)}${langue === 'fr' ? ' :' : ':'} ${h(m.resume[langue].toLowerCase())}. ${h(m.racine[langue])}</p><pre>${h(grille)}</pre><p>${h(legende)}</p>`;
+}
+
+//ms comment : Renders a full HTML table of all 257 genres for /styles/ and /en/styles/
+function tableauGenresHtml(langue: 'fr' | 'en'): string {
+  const fr = langue === 'fr';
+  const L = (c: string): string => (fr ? c : cheminEn(c));
+  const lignes = FAMILIES.flatMap((f, fi) =>
+    (STRUCTURES[fi]?.genres ?? []).map((g) => {
+      const cGenre = L(cheminDuGenre.get(g.id) ?? '/styles/');
+      const cFam = L(`/styles/${slug(f.label)}/`);
+      const origine = extraireOrigineCourte(RYTHMES[g.id]?.racine?.[langue]);
+      const bpm = g.bpmRange ? `${g.bpmRange[0]}-${g.bpmRange[1]}` : '-';
+      const annee = g.annee > 0 ? String(g.annee) : '-';
+      return `<tr><td><a href="${cGenre}">${h(g.label)}</a></td><td><a href="${cFam}">${h(f.label)}</a></td><td>${annee}</td><td>${bpm}</td><td>${h(origine)}</td></tr>`;
+    })
+  ).join('');
+  return `<h2>${fr ? `Tableau complet des ${NB_GENRES} genres` : `All ${NB_GENRES} genres at a glance`}</h2><table><thead><tr><th>${fr ? 'Genre' : 'Genre'}</th><th>${fr ? 'Famille' : 'Family'}</th><th>${fr ? 'Année' : 'Year'}</th><th>BPM</th><th>${fr ? 'Origine' : 'Origin'}</th></tr></thead><tbody>${lignes}</tbody></table>`;
+}
+
+//ms comment : Renders related festivals matching a genre or family label
+function festivalsDuStyleHtml(genreLabel: string, familleLabel: string, langue: 'fr' | 'en'): string {
+  const fr = langue === 'fr';
+  const L = (c: string): string => (fr ? c : cheminEn(c));
+  const cible = genreLabel.toLowerCase();
+  const fam = familleLabel.toLowerCase();
+  const liste = LIEUX_ET_FESTIVALS.filter(
+    (l) =>
+      l.type === 'festival' &&
+      !l.inactif &&
+      l.styles.some((st) => st.toLowerCase() === cible || st.toLowerCase() === fam)
+  )
+    .sort((a, b) => b.capacite - a.capacite)
+    .slice(0, 6);
+  if (liste.length === 0) return '';
+  const items = liste
+    .map((f) => {
+      const quand = f.prochaineEdition?.debut ? f.prochaineEdition.debut.slice(0, 4) : fr ? 'date à venir' : 'date TBA';
+      return `<li><a href="${L(`/festivals/${f.id}/`)}">${h(f.nom)}</a> (${h(f.ville[langue])}, ${quand})</li>`;
+    })
+    .join('');
+  return `<h2>${fr ? 'Festivals qui jouent ce style' : 'Festivals featuring this style'}</h2><ul>${items}</ul><p><a href="${L('/soirees/')}">${fr ? 'Voir les soirées à venir' : 'Browse upcoming events'}</a></p>`;
 }
 /* LE TUTO DES SONS, EN TEXTE (ADR-132) : les memes gestes et les memes
    reglages que sur la page, sans les sons. */
@@ -195,6 +269,8 @@ interface Page {
 
 //ms comment : Every page already written
 const pages: Page[] = [];
+//ms comment : Content fingerprint recorded for each written path
+const hashParChemin = new Map<string, string>();
 
 //ms comment : Writes one page on the disk, with its title, its picture and its text
 function ecrire(p: Page): void {
@@ -268,7 +344,20 @@ function ecrire(p: Page): void {
   const dossier = join(DIST, p.chemin);
   mkdirSync(dossier, { recursive: true });
   writeFileSync(join(dossier, 'index.html'), html, 'utf8');
+  hashParChemin.set(p.chemin, empreinteContenu(p.titre, p.description, p.corps));
   pages.push(p);
+}
+
+//ms comment : Appends cross-link HTML to an already written pre-rendered page and refreshes its content fingerprint
+function ajouterAuCorps(p: Page, ajout: string): void {
+  if (!ajout) return;
+  p.corps += ajout;
+  const fichier = join(DIST, p.chemin, 'index.html');
+  if (existsSync(fichier)) {
+    const html = readFileSync(fichier, 'utf8');
+    writeFileSync(fichier, html.replace('</main>', () => `${ajout}</main>`), 'utf8');
+  }
+  hashParChemin.set(p.chemin, empreinteContenu(p.titre, p.description, p.corps));
 }
 
 /* ═══ LES CARTES DE PARTAGE ═══ Mika, le 31 octobre 2026, devant l'apercu
@@ -318,16 +407,64 @@ const styles = cheminsDesStyles();
 const INDEX_LABELS = existsSync(fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url)))
   ? (JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/labels-index.json', import.meta.url)), 'utf8')) as EntreeLabel[])
   : [];
-//ms comment : Links to the labels of a style, the same as on its page
+//ms comment : Links to the labels of a style, skipping empty slugs and capping to 10 chosen entries
 function labelsEnLiens(g: { tracks: readonly { release?: { label?: string | null } | null }[]; labelsHistoriques: readonly string[]; labelsActuels: readonly string[] | null }): string {
   return labelsDuStyle(
     g.tracks.map((tr) => tr.release?.label),
     [...g.labelsHistoriques, ...(g.labelsActuels ?? [])],
-    INDEX_LABELS
+    INDEX_LABELS.filter((e) => Boolean(e.s && e.s.trim()))
   )
-    .map((l) => (l.entree ? `<a href="/labels/${h(l.entree.s)}/">${h(l.nom)}</a>` : h(l.nom)))
+    .slice(0, 10)
+    .map((l) => (l.entree && l.entree.s ? `<a href="/labels/${h(l.entree.s)}/">${h(l.nom)}</a>` : h(l.nom)))
     .join(', ');
 }
+
+//ms comment : Renders 5 style links for Studio pages in French or English
+function liensStylesStudioHtml(
+  liste: readonly (readonly [string, string])[],
+  langue: 'fr' | 'en',
+  titre: string
+): string {
+  const prefixe = langue === 'en' ? PREFIXE_ANGLAIS : '';
+  return `<h2>${h(titre)}</h2><ul>${liste.map(([c, nom]) => `<li><a href="${prefixe}${c}">${h(nom)}</a></li>`).join('')}</ul>`;
+}
+
+//ms comment : Renders up to 6 active clubs matching a style or family label
+function clubsDuStyleHtml(genreLabel: string, familleLabel: string, langue: 'fr' | 'en'): string {
+  const fr = langue === 'fr';
+  const L = (c: string): string => (fr ? c : `${PREFIXE_ANGLAIS}${c}`);
+  const cible = genreLabel.toLowerCase();
+  const fam = familleLabel.toLowerCase();
+  const liste = LIEUX_ET_FESTIVALS.filter(
+    (l) =>
+      l.type === 'club' &&
+      !l.inactif &&
+      Boolean(l.villeSlug) &&
+      l.styles.some((st) => st.toLowerCase() === cible || st.toLowerCase() === fam)
+  )
+    .sort((a, b) => b.capacite - a.capacite)
+    .slice(0, 6);
+  if (liste.length === 0) return '';
+  const items = liste
+    .map((c) => `<li><a href="${L(`/clubs/${c.villeSlug}/${c.id}/`)}">${h(c.nom)}</a> (${h(c.ville[langue])})</li>`)
+    .join('');
+  return `<h2>${fr ? 'Clubs où entendre ce style' : 'Clubs playing this style'}</h2><ul>${items}</ul>`;
+}
+
+//ms comment : Lightweight genre list built once for brand/machine cross-linking
+const GENRES_MAILLAGE: readonly GenreMaillage[] = FAMILIES.flatMap((f, fi) =>
+  (STRUCTURES[fi]?.genres ?? []).map((g) => ({
+    id: g.id,
+    label: g.label,
+    family: f.id,
+    chemin: `/styles/${slug(f.label)}/${slug(g.label)}/`,
+    machines: g.machines,
+  }))
+);
+//ms comment : Tool names indexed by genre ID from French lessons
+const OUTILS_PAR_GENRE: Record<string, string[]> = Object.fromEntries(
+  Object.entries(COURS).map(([id, c]) => [id, (c.outils ?? []).map((o) => o.nom)])
+);
 
 //ms comment : Address of the page of each style
 const cheminDuGenre = new Map<string, string>();
@@ -373,20 +510,13 @@ const carteDeStyle = (langue: 'fr' | 'en', cle: string): { image?: string; image
 ecrire({
   chemin: '/styles/',
   hash: '#/parcourir',
-  titre: `Les styles de musique électronique : ${NB_GENRES} genres, 14 familles · SONAA`,
+  alterne: `${PREFIXE_ANGLAIS}/styles/`,
+  titre: `Genres de musique électronique : ${NB_GENRES} styles, années, BPM et origines · SONAA`,
   description:
-    `Un atlas généalogique des musiques électroniques : ${NB_GENRES} genres classés en 14 familles, avec pour chacun son histoire, ses morceaux de référence, ses machines et un cours de production.`,
-  /* LA LISTE DES QUATORZE FAMILLES RESTE DANS LE HTML STATIQUE, en liens
-     simples : c'est ce que lit un moteur, et c'est ce que voit quelqu'un qui
-     arrive avant que le bundle soit la. Le nuage de bulles s'y substitue a
-     l'hydratation. Voir NuageFamilles.tsx.
-
-     LE LIEN VERS L'INDEX A PLAT EST PARTI d'ici aussi, le 22 septembre
-     2026 : Mika ne veut plus aucun lien visible vers lui depuis cette page.
-     La route `#/index` reste servie par l'application. */
-  corps: `${entete([{ nom: 'Atlas', href: '/styles/' }])}<h1>Les styles de musique électronique</h1><p>${NB_GENRES} genres, 14 familles, écrits et vérifiés à la main.</p><ul>${FAMILIES.map(
+    `Les ${NB_GENRES} genres de musique électronique classés en 14 familles : tableau complet avec année, BPM, origine, morceaux de référence et motifs de batterie.`,
+  corps: `${entete([{ nom: 'Atlas', href: '/styles/' }])}<h1>Genres de musique électronique</h1><p>${NB_GENRES} genres, 14 familles, écrits et vérifiés à la main.</p><ul>${FAMILIES.map(
     (f, fi) => `<li><a href="/styles/${slug(f.label)}/">${h(f.label)}</a> : ${STRUCTURES[fi]?.genres.length ?? 0} genres</li>`
-  ).join('')}</ul>`,
+  ).join('')}</ul>${tableauGenresHtml('fr')}`,
   jsonld: [filAriane([{ nom: 'Atlas', href: '/styles/' }])],
 });
 
@@ -407,7 +537,7 @@ for (const s of styles) {
       ...carteDeStyle('fr', `famille:${famille.id}`),
       titre: `${famille.label} : les ${struct.genres.length} genres, leur histoire et comment les produire · SONAA`,
       description: couper(desc || `La famille ${famille.label} de la musique électronique : ${struct.genres.length} genres, avec leur histoire, leurs morceaux et un cours de production pour chacun.`, 158),
-      corps: `${entete([{ nom: 'Atlas', href: '/styles/' }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1>${desc ? `<p>${h(desc)}</p>` : ''}<h2>Les genres</h2><ul>${struct.genres
+      corps: `${entete([{ nom: 'Atlas', href: '/styles/' }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1>${desc ? `<p>${h(desc)}</p>` : ''}${FAMILLE_MOTIF_ID[famille.id] ? motifEnTexte(FAMILLE_MOTIF_ID[famille.id]!, 'fr', famille.label) : ''}<h2>Les genres</h2><ul>${struct.genres
         .map((g) => `<li><a href="${cheminDuGenre.get(g.id) ?? '#'}">${h(g.label)}</a>${g.annee > 0 ? ` (${g.annee})` : ''}${g.description ? ` : ${h(couper(g.description, 160))}` : ''}</li>`)
         .join('')}</ul>`,
       jsonld: [filAriane([{ nom: 'Atlas', href: '/styles/' }, { nom: famille.label, href: cheminFamille }])],
@@ -417,7 +547,7 @@ for (const s of styles) {
   const g = struct.genres[s.gl] as Genre;
   const cours = COURS[g.id];
   const artistes = ARTISTES[g.id] ?? [];
-  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 12);
+  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 8);
   /* LA FILIATION, EN LIENS : d'ou le genre vient, ce qu'il a donne. C'est
      le coeur de l'atlas et c'est ce qui relie les pages entre elles. */
   const parentLocal = g.parent >= 0 ? struct.genres[g.parent] : undefined;
@@ -446,7 +576,7 @@ for (const s of styles) {
   const faqLd = questions.length
     ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) }
     : null;
-  const titre = `${g.label} : histoire, morceaux de référence et cours de production · SONAA`;
+  const titre = titreStyleSeo(g.label, g.bpmRange, 'fr', TOP_30_STYLES.has(g.id));
   const description = couper(g.description || `${g.label}, un genre de la famille ${famille.label}.`, 158);
   const brut = g.tracks.find((t) => t.cover)?.cover;
   const cover = brut ? (brut.startsWith('http') ? brut : `${ORIGINE}/${brut.replace(/^\/+/, '')}`) : undefined;
@@ -488,7 +618,9 @@ for (const s of styles) {
       (g.description ? `<p>${h(g.description)}</p>` : '') +
       (g.tracks.length ? `<h2>${g.tracks.length} morceaux de référence</h2><ol>${g.tracks.map((t) => `<li>${h(t.artist)} : ${h(t.title)}${t.year ? ` (${t.year})` : ''}</li>`).join('')}</ol>` : '') +
       (fiche ? `<h2>Fiche technique</h2><ul>${fiche}</ul>` : '') +
-      motifEnTexte(g.id, 'fr') +
+      motifEnTexte(g.id, 'fr', g.label) +
+      festivalsDuStyleHtml(g.label, famille.label, 'fr') +
+      clubsDuStyleHtml(g.label, famille.label, 'fr') +
       (artistes.length ? `<h2>Artistes du style</h2><p>${h(artistes.slice(0, 30).join(', '))}</p>` : '') +
       (cours ? `<h2>Produire ce style</h2><p>Un cours écrit pour SONAA, en français, à partir des sources citées : un point de départ, pas une recette.</p>${rubriques}` : '') +
       tutoEnTexte(g.id, 'fr') +
@@ -540,11 +672,11 @@ ecrire({
   hash: '#/parcourir',
   langue: 'en',
   alterne: '/styles/',
-  titre: `Electronic music styles: ${NB_GENRES} genres in 14 families · SONAA`,
-  description: `A family tree of electronic music: ${NB_GENRES} genres in 14 families, each with its history, reference tracks, machines and a production guide.`,
-  corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }])}<h1>Electronic music styles</h1><p>${NB_GENRES} genres, 14 families, written and checked by hand.</p><ul>${FAMILIES.map(
+  titre: `Electronic music genres: ${NB_GENRES} styles, years, BPM & origins · SONAA`,
+  description: `All ${NB_GENRES} electronic music genres across 14 families: full table with emergence year, BPM, origin, key tracks and drum patterns.`,
+  corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }])}<h1>Electronic music genres</h1><p>${NB_GENRES} genres, 14 families, written and checked by hand.</p><ul>${FAMILIES.map(
     (f, fi) => `<li><a href="${cheminEn(`/styles/${slug(f.label)}/`)}">${h(f.label)}</a>: ${STRUCTURES[fi]?.genres.length ?? 0} genres</li>`
-  ).join('')}</ul>`,
+  ).join('')}</ul>${tableauGenresHtml('en')}`,
   jsonld: [filAriane([{ nom: 'Atlas', href: cheminEn('/styles/') }])],
 });
 
@@ -562,7 +694,7 @@ for (const s of styles) {
       titre: `${famille.label}: ${struct.genres.length} genres, their history and how to produce them · SONAA`,
       ...carteDeStyle('en', `famille:${famille.id}`),
       description: `The ${famille.label} family of electronic music: ${struct.genres.length} genres, each with its history, reference tracks and a production guide.`,
-      corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1><h2>The genres</h2><ul>${struct.genres
+      corps: `${enteteEn([{ nom: 'Atlas', href: cheminEn('/styles/') }, { nom: famille.label, href: cheminFamille }])}<h1>${h(famille.label)}</h1>${FAMILLE_MOTIF_ID[famille.id] ? motifEnTexte(FAMILLE_MOTIF_ID[famille.id]!, 'en', famille.label) : ''}<h2>The genres</h2><ul>${struct.genres
         .map((g) => `<li><a href="${cheminEn(cheminDuGenre.get(g.id) ?? '/styles/')}">${h(g.label)}</a>${g.annee > 0 ? ` (${g.annee})` : ''}${EN[g.id] ? `: ${h(couper(EN[g.id]?.description ?? '', 160))}` : ''}</li>`)
         .join('')}</ul>`,
       jsonld: [filAriane([{ nom: 'Atlas', href: cheminEn('/styles/') }, { nom: famille.label, href: cheminFamille }])],
@@ -574,7 +706,7 @@ for (const s of styles) {
   if (!en) continue;
   const coursEn = COURS_EN[g.id];
   const artistes = ARTISTES[g.id] ?? [];
-  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 12);
+  const voisins = struct.genres.filter((x) => x.id !== g.id).slice(0, 8);
   const parentLocal = g.parent >= 0 ? struct.genres[g.parent] : undefined;
   const parentsEn: { label: string; href: string | null }[] = [
     ...(parentLocal ? [{ label: parentLocal.label, href: cheminDuGenre.get(parentLocal.id) ? cheminEn(cheminDuGenre.get(parentLocal.id)!) : null }] : []),
@@ -594,7 +726,7 @@ for (const s of styles) {
     (enfantsEn.length ? `<h3>Led to</h3><ul>${enfantsEn.map((x) => `<li>${lienEn({ label: x.label, href: cheminDuGenre.get(x.id) ? cheminEn(cheminDuGenre.get(x.id)!) : null })}</li>`).join('')}</ul>` : '');
   const brut = g.tracks.find((t) => t.cover)?.cover;
   const cover = brut ? (brut.startsWith('http') ? brut : `${ORIGINE}/${brut.replace(/^\/+/, '')}`) : undefined;
-  const titre = `${g.label}: history, key tracks and production guide · SONAA`;
+  const titre = titreStyleSeo(g.label, g.bpmRange, 'en', TOP_30_STYLES.has(g.id));
   const description = couper(en.description, 158);
   const fiche = [
     g.bpmRange ? `<li>Tempo: ${g.bpmRange[0]} to ${g.bpmRange[1]} BPM</li>` : '',
@@ -648,7 +780,9 @@ for (const s of styles) {
       `<p>${h(en.description)}</p>` +
       (g.tracks.length ? `<h2>${g.tracks.length} reference tracks</h2><ol>${g.tracks.map((t) => `<li>${h(t.artist)}: ${h(t.title)}${t.year ? ` (${t.year})` : ''}</li>`).join('')}</ol>` : '') +
       (fiche ? `<h2>At a glance</h2><ul>${fiche}</ul>` : '') +
-      motifEnTexte(g.id, 'en') +
+      motifEnTexte(g.id, 'en', g.label) +
+      festivalsDuStyleHtml(g.label, famille.label, 'en') +
+      clubsDuStyleHtml(g.label, famille.label, 'en') +
       `<h2>Producing ${h(g.label)}</h2><p>${h(en.production)}</p>${rubriquesEn}` +
       tutoEnTexte(g.id, 'en') +
       (filiationEn ? `<h2>Lineage</h2>${filiationEn}` : '') +
@@ -768,6 +902,17 @@ for (let depart = 0; depart < 10000; depart += 1000) {
 //ms comment : The same events, marked as ours
 const soireesManuelles = soireesManuellesBrutes.map((s): Soiree => ({ ...s, manuelle: true }));
 
+//ms comment : Past manual events from the last 90 days kept alive with noindex and canonical to their city
+const ilYa90Jours = new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
+const soireesPasseesManuelles: Soiree[] = [];
+for (let depart = 0; depart < 2000; depart += 1000) {
+  const tranche = await lire<Soiree>(
+    `soirees_manuelles?select=id,titre,debut,fin,lieu,adresse,lien,affiche,artistes,genres,organisateur,description,ville_id,prix,created_at&publiee=eq.true&debut=gte.${ilYa90Jours}&debut=lt.${new Date().toISOString()}&order=debut.desc,id.asc&limit=1000&offset=${depart}`
+  );
+  soireesPasseesManuelles.push(...tranche.map((s): Soiree => ({ ...s, manuelle: true })));
+  if (tranche.length < 1000) break;
+}
+
 /* LES SOIREES DE RESIDENT ADVISOR, VILLE PAR VILLE. Sans elles, seules les
    villes qui ont une ligne dans soirees_manuelles recevaient une page
    /soirees/<ville>/, et dix-neuf villes actives sur vingt-trois restaient
@@ -882,6 +1027,13 @@ const prixLisible = (p: string | null): number | null => {
 };
 //ms comment : Supposed end of an event: six hours later
 const finPresumee = (debut: string): string => new Date(new Date(aFuseau(debut) ? debut : `${debut}Z`).getTime() + 6 * 3600 * 1000).toISOString();
+//ms comment : Uses the announced end date only when it is valid and not before startDate
+const finEvenement = (debut: string, fin: string | null): string => {
+  if (!fin) return finPresumee(debut);
+  const td = new Date(aFuseau(debut) ? debut : `${debut}Z`).getTime();
+  const tf = new Date(aFuseau(fin) ? fin : `${fin}Z`).getTime();
+  return !Number.isNaN(td) && !Number.isNaN(tf) && tf >= td ? fin : finPresumee(debut);
+};
 //ms comment : An event in the format Google expects
 const evenementDe = (s: Soiree, v: Ville, cheminVille: string): unknown => {
   const prix = prixLisible(s.prix);
@@ -891,7 +1043,7 @@ const evenementDe = (s: Soiree, v: Ville, cheminVille: string): unknown => {
     '@type': 'MusicEvent',
     name: s.titre,
     startDate: s.debut,
-    endDate: s.fin ?? finPresumee(s.debut),
+    endDate: finEvenement(s.debut, s.fin),
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     location: { '@type': 'Place', name: s.lieu ?? v.name, address: s.adresse ?? `${v.name}, ${v.country_code}` },
@@ -989,19 +1141,32 @@ if (soirees.length > 0) {
     const liensFamillesEn = famillesIci.length
       ? `<h2>By style</h2><ul>${famillesIci.map((f) => `<li><a href="${cheminVilleEn}${slug(f.label)}/">${h(f.label)} events in ${h(v.name)}</a>: ${parFamille.get(f.id)?.length ?? 0}</li>`).join('')}</ul>`
       : '';
+    const releveFr = formaterDateCourte(aujourdhui, v.timezone, 'fr-CA');
+    const releveEn = formaterDateCourte(aujourdhui, v.timezone, 'en-CA');
     for (const f of famillesIci) {
       const sous = parFamille.get(f.id) ?? [];
       const cheminFamille = `${cheminVille}${slug(f.label)}/`;
       const cheminFamilleEn = cheminEn(cheminFamille);
+      const derniereFam = derniereDateSoirees(sous.map((s) => s.debut));
+      const jusquAuFamFr = derniereFam ? formaterDateCourte(derniereFam, v.timezone, 'fr-CA') : releveFr;
+      const jusquAuFamEn = derniereFam ? formaterDateCourte(derniereFam, v.timezone, 'en-CA') : releveEn;
+      const resumeFamFr =
+        sous.length === 1
+          ? `1 soirée ${f.label.toLowerCase()} à venir à ${v.name} (${jusquAuFamFr}), relevé le ${releveFr}.`
+          : `${sous.length} soirées ${f.label.toLowerCase()} à venir à ${v.name} jusqu’au ${jusquAuFamFr}, relevé le ${releveFr}.`;
+      const resumeFamEn =
+        sous.length === 1
+          ? `1 upcoming ${f.label.toLowerCase()} event in ${v.name} (${jusquAuFamEn}), updated ${releveEn}.`
+          : `${sous.length} upcoming ${f.label.toLowerCase()} events in ${v.name} through ${jusquAuFamEn}, updated ${releveEn}.`;
       ecrire({
         chemin: cheminFamille,
         alterne: cheminFamilleEn,
-        hash: `#/calendrier?city=${v.slug}`,
-        titre: `Soirées ${f.label.toLowerCase()} à ${v.name} : ${sous.length} dates à venir · SONAA`,
+        hash: `#/calendrier?city=${v.slug}&famille=${f.id}`,
+        titre: `Soirée ${f.label.toLowerCase()} ${v.name} : ${sous.length} dates à venir · SONAA`,
         description: `${sous.length} soirées ${f.label.toLowerCase()} à ${v.name} dans les 60 prochains jours, avec la salle, l’heure, les artistes et les billets. Relevé chaque jour.`,
         image: cartesVille.fr ?? sous.find((s) => s.affiche)?.affiche ?? undefined,
         imageTaille: cartesVille.fr ? TAILLE_CARTE : undefined,
-        corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }, { nom: f.label, href: cheminFamille }])}<h1>Soirées ${h(f.label.toLowerCase())} à ${h(v.name)}</h1><p>${sous.length} dates à venir. <a href="/styles/${slug(f.label)}/">Ce qu’est la ${h(f.label.toLowerCase())}</a>, et ses genres.</p><ul>${sous
+        corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }, { nom: f.label, href: cheminFamille }])}<h1>Soirées ${h(f.label.toLowerCase())} à ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeFamFr)}</p><p><a href="/styles/${slug(f.label)}/">Ce qu’est la ${h(f.label.toLowerCase())}</a>, et ses genres.</p><ul>${sous
           .map((s) => ligneSoireeFr(s, v, cheminVille))
           .join('')}</ul><p><a href="${cheminVille}">Toutes les soirées à ${h(v.name)}</a> · <a href="${cheminFamilleEn}" hreflang="en">In English</a></p>`,
         jsonld: [filAriane([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }, { nom: f.label, href: cheminFamille }]), ...sous.slice(0, 50).map((s) => evenementDe(s, v, cheminVille))],
@@ -1010,27 +1175,38 @@ if (soirees.length > 0) {
         chemin: cheminFamilleEn,
         langue: 'en',
         alterne: cheminFamille,
-        hash: `#/calendrier?city=${v.slug}`,
+        hash: `#/calendrier?city=${v.slug}&famille=${f.id}`,
         titre: `${f.label} events in ${v.name}: ${sous.length} upcoming nights · SONAA`,
         description: `${sous.length} upcoming ${f.label.toLowerCase()} events and club nights in ${v.name} over the next 60 days, with venues, hours, lineups and tickets. Updated daily.`,
         image: cartesVille.en ?? sous.find((s) => s.affiche)?.affiche ?? undefined,
         imageTaille: cartesVille.en ? TAILLE_CARTE : undefined,
-        corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }, { nom: f.label, href: cheminFamilleEn }])}<h1>${h(f.label)} events in ${h(v.name)}</h1><p>${sous.length} upcoming dates. <a href="${cheminEn(`/styles/${slug(f.label)}/`)}">Explore ${h(f.label)}</a> and its subgenres.</p><ul>${sous
+        corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }, { nom: f.label, href: cheminFamilleEn }])}<h1>${h(f.label)} events in ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeFamEn)}</p><p><a href="${cheminEn(`/styles/${slug(f.label)}/`)}">Explore ${h(f.label)}</a> and its subgenres.</p><ul>${sous
           .map((s) => ligneSoireeEn(s, v, cheminVille))
           .join('')}</ul><p><a href="${cheminVilleEn}">All events in ${h(v.name)}</a> · <a href="${cheminFamille}" hreflang="fr">En français</a></p>`,
         jsonld: [filAriane([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }, { nom: f.label, href: cheminFamilleEn }]), ...sous.slice(0, 50).map((s) => evenementDe(s, v, cheminVille))],
       });
     }
     const evenement = (s: Soiree): unknown => evenementDe(s, v, cheminVille);
+    const derniereVille = derniereDateSoirees(liste.map((s) => s.debut));
+    const jusquAuVilleFr = derniereVille ? formaterDateCourte(derniereVille, v.timezone, 'fr-CA') : releveFr;
+    const jusquAuVilleEn = derniereVille ? formaterDateCourte(derniereVille, v.timezone, 'en-CA') : releveEn;
+    const resumeVilleFr =
+      liste.length === 1
+        ? `1 soirée électronique à venir à ${v.name} (${jusquAuVilleFr}), relevé le ${releveFr}.`
+        : `${liste.length} soirées électroniques à venir à ${v.name} jusqu’au ${jusquAuVilleFr}, relevé le ${releveFr}.`;
+    const resumeVilleEn =
+      liste.length === 1
+        ? `1 upcoming electronic music event in ${v.name} (${jusquAuVilleEn}), updated ${releveEn}.`
+        : `${liste.length} upcoming electronic music events in ${v.name} through ${jusquAuVilleEn}, updated ${releveEn}.`;
     ecrire({
       chemin: cheminVille,
       alterne: cheminVilleEn,
       image: cartesVille.fr ?? undefined,
       imageTaille: cartesVille.fr ? TAILLE_CARTE : undefined,
       hash: `#/calendrier?city=${v.slug}`,
-      titre: `Soirées électroniques à ${v.name} : le calendrier des prochains jours · SONAA`,
+      titre: `Soirées électro à ${v.name} : ${liste.length} dates à venir · SONAA`,
       description: `${liste.length} soirées de musique électronique à ${v.name} dans les 60 prochains jours : techno, house, drum and bass, avec la salle, l’heure et les billets.`,
-      corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }])}<h1>Soirées électroniques à ${h(v.name)}</h1><p>${liste.length} soirées à venir, relevées chaque jour.</p>${liensFamilles}<h2>Toutes les dates</h2><ul>${liste
+      corps: `${entete([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }])}<h1>Soirées électroniques à ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeVilleFr)}</p>${liensFamilles}<h2>Toutes les dates</h2><ul>${liste
         .map((s) => ligneSoireeFr(s, v, cheminVille))
         .join('')}</ul><p>${VILLES_CLUBS.some((c) => c.slug === v.slug) ? `<a href="/clubs/${v.slug}/">Les clubs de ${h(v.name)}</a> · ` : ''}<a href="${cheminVilleEn}" hreflang="en">Electronic music events in ${h(v.name)} (English)</a></p>`,
       jsonld: [filAriane([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }]), ...liste.slice(0, 50).map(evenement)],
@@ -1042,9 +1218,9 @@ if (soirees.length > 0) {
       image: cartesVille.en ?? undefined,
       imageTaille: cartesVille.en ? TAILLE_CARTE : undefined,
       hash: `#/calendrier?city=${v.slug}`,
-      titre: `Electronic music events in ${v.name}: tonight and upcoming club nights · SONAA`,
+      titre: `${v.name} electronic & EDM events: ${liste.length} upcoming nights · SONAA`,
       description: `${liste.length} upcoming electronic music events in ${v.name} over the next 60 days: techno, house, drum and bass, trance, with venues, hours and tickets.`,
-      corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }])}<h1>Electronic music events in ${h(v.name)}</h1><p>${liste.length} upcoming nights, updated daily.</p>${liensFamillesEn}<h2>All upcoming dates</h2><ul>${liste
+      corps: `${enteteEn([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }])}<h1>Electronic music events in ${h(v.name)}</h1><p class="cal-resume-ville" data-resume-ville="1">${h(resumeVilleEn)}</p>${liensFamillesEn}<h2>All upcoming dates</h2><ul>${liste
         .map((s) => ligneSoireeEn(s, v, cheminVille))
         .join('')}</ul><p>${VILLES_CLUBS.some((c) => c.slug === v.slug) ? `<a href="${cheminEn(`/clubs/${v.slug}/`)}">Clubs in ${h(v.name)}</a> · ` : ''}<a href="${cheminVille}" hreflang="fr">Soirées électroniques à ${h(v.name)} (français)</a></p>`,
       jsonld: [filAriane([{ nom: 'Events', href: cheminEn('/soirees/') }, { nom: v.name, href: cheminVilleEn }]), ...liste.slice(0, 50).map(evenement)],
@@ -1069,6 +1245,26 @@ if (soirees.length > 0) {
       });
     }
   }
+}
+
+//ms comment : Ended manual events redirect softly to their city calendar via canonical + noindex
+for (const s of soireesPasseesManuelles) {
+  const v = villesConnues.find((x) => x.id === s.ville_id);
+  if (!v) continue;
+  const cheminVille = `/soirees/${v.slug}/`;
+  const quand = quandLisible(s.debut, v.timezone);
+  ecrire({
+    chemin: `${cheminVille}${s.id}/`,
+    hash: `#/calendrier?city=${v.slug}`,
+    canonique: cheminVille,
+    noindex: true,
+    titre: `${s.titre} (terminée) · ${v.name} · SONAA`,
+    description: couper(`Cette soirée (${quand}) est terminée. Découvre les prochaines soirées électroniques à ${v.name}.`, 158),
+    corps:
+      `${entete([{ nom: 'Soirées', href: cheminVille }, { nom: v.name, href: cheminVille }, { nom: s.titre, href: `${cheminVille}${s.id}/` }])}<h1>${h(s.titre)}</h1>` +
+      `<p>Cette soirée est terminée (${h(quand)}). <a href="${cheminVille}">Découvre les prochaines soirées à ${h(v.name)}</a>.</p>`,
+    jsonld: [filAriane([{ nom: 'Soirées', href: '/soirees/' }, { nom: v.name, href: cheminVille }])],
+  });
 }
 
 //ms comment : Mixes and tracks put online by the members
@@ -1144,7 +1340,7 @@ if (sets.length > 0) {
   };
 
   const adresseDuSon = (s: Set): string => `/${s.nature === 'morceau' ? 'tracks' : 'mixtapes'}/${s.id}/`;
-  const listeDesSons = (l: readonly Set[]): string =>
+      const listeDesSons = (l: readonly Set[]): string =>
     `<ul>${l.map((s) => `<li><a href="${adresseDuSon(s)}">${h(s.titre)}</a> par ${h(s.artiste_nom ?? 'sans nom')}</li>`).join('')}</ul>`;
   const morceaux = sets.filter((s) => s.nature === 'morceau');
   const mixtapes = sets.filter((s) => s.nature !== 'morceau');
@@ -1199,6 +1395,12 @@ if (sets.length > 0) {
     const image = source && chemin ? await fabriquerImage(source, chemin, 'artistes', a.user_id) : null;
     if (image) imagesDArtistes.set(a.user_id, image);
   });
+  if (artistes.length > 0) {
+    const pageTracks = pages.find((p) => p.chemin === '/tracks/');
+    if (pageTracks) {
+      ajouterAuCorps(pageTracks, `<h2>Les artistes</h2><ul>${artistes.map((a) => `<li><a href="/artistes/${a.user_id}/">${h(a.nom)}</a></li>`).join('')}</ul>`);
+    }
+  }
   for (const a of artistes) {
     const siens = sets.filter((s) => s.user_id === a.user_id);
     const n = siens.length || a.n_sets;
@@ -1334,13 +1536,33 @@ ecrire({
 });
 
 /* ═══ SONAA STUDIO ═══ La page du logiciel (ADR-136), dans les deux langues :
-   les 46 plugins, chacun avec sa phrase, sortent des textes de la page. Le
+   les 52 plugins, chacun avec sa phrase, sortent des textes de la page. Le
    nom affiche est celui de `PLUGINS`. */
 //ms comment : Plugins of Sonaa Studio
 const nomsStudio = PLUGINS;
 
 //ms comment : What each plugin is, in the words of the app
 const CATALOGUE_RTFM = JSON.parse(readFileSync(fileURLToPath(new URL('../src/studio/rtfm/donnees/catalogue.json', import.meta.url)), 'utf8')) as { nom: string; fr: string[]; en: string[] }[];
+
+//ms comment : Shared Organization schema for SONAA, embedded on pages referencing it
+const SCHEMA_ORG = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${ORIGINE}/#org`,
+  name: 'SONAA',
+  url: `${ORIGINE}/`,
+  logo: `${ORIGINE}/brand/sonaa-logo.png`,
+  foundingLocation: 'Montréal',
+  founder: { '@type': 'Person', name: 'Michael Sanchez', alternateName: 'Maudite Machine' },
+  sameAs: ['https://www.instagram.com/sonaa.ca/', 'https://github.com/massivemedias/Sonaa'],
+};
+//ms comment : Compact inline publisher reference so standalone SoftwareApplication nodes never dangle
+const PUBLISHER_ORG = {
+  '@type': 'Organization',
+  '@id': `${ORIGINE}/#org`,
+  name: 'SONAA',
+  url: `${ORIGINE}/`,
+};
 
 //ms comment : Sonaa Studio in the format of the search engines
 const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
@@ -1363,22 +1585,23 @@ const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
     image: `${ORIGINE}/studio/partage-${langue}.jpg`,
     screenshot: `${ORIGINE}/studio/partage-${langue}.jpg`,
     featureList: [
-      langue === 'fr' ? '46 instruments et effets intégrés en 7 familles' : '46 built-in instruments and effects across 7 families',
+      langue === 'fr' ? '52 instruments et effets intégrés en 7 familles' : '52 built-in instruments and effects across 7 families',
       langue === 'fr' ? 'Plugins externes VST3, CLAP et Audio Units sur Mac' : 'VST3, CLAP and Audio Units (Mac) third-party plugins',
       langue === 'fr' ? 'Vues Live (clips) et Track (arrangement) sans coupure' : 'Seamless Live (clip) and Track (arrangement) views',
       langue === 'fr' ? 'Support MPE sur Wave, Tandem et Touch' : 'MPE support on Wave, Tandem and Touch',
       langue === 'fr' ? 'Boîte à rythmes 16 pistes / 64 pas et Cargo 64 pads' : '16-track 64-step Drum Box and 64-pad Cargo',
       langue === 'fr' ? 'Deux platines DJ Decks et séparation 4 voix Editor' : 'Decks dual turntables and 4-stem Editor',
-      langue === 'fr' ? 'Clips pour les 257 styles de l’atlas et 301 sons/boucles' : 'Clips for all 257 atlas styles and 301 sounds and loops',
+      langue === 'fr' ? 'Clips pour les 257 styles de l’atlas et 329 sons/boucles' : 'Clips for all 257 atlas styles and 329 sounds and loops',
       langue === 'fr' ? 'Export WAV, AIFF et FLAC, publication vers sonaa.ca/tracks/' : 'WAV, AIFF and FLAC export plus direct publish to sonaa.ca/tracks/',
     ],
-    publisher: { '@id': `${ORIGINE}/#org` },
+    publisher: PUBLISHER_ORG,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'CAD',
-      availability: 'https://schema.org/PreOrder',
+      availability: STUDIO_SORTI ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
       availabilityStarts: '2027-01-02',
+      availabilityEnds: '2027-02-02',
     },
   };
 };
@@ -1431,7 +1654,7 @@ for (const langue of ['fr', 'en'] as const) {
     langue: langue === 'en' ? 'en' : undefined,
     alterne: langue === 'fr' ? cheminEn('/studio/') : '/studio/',
     hash: '#/studio',
-    titre: `Sonaa Studio, ${etat} · SONAA`,
+    titre: langue === 'en' ? `Free DAW for Mac & Windows: Sonaa Studio (${etat}) · SONAA` : `DAW gratuit Mac et Windows : Sonaa Studio (${etat}) · SONAA`,
     description: x.phrase,
     image: `${ORIGINE}/studio/partage-${langue}.jpg`,
     imageTaille: [1200, 630],
@@ -1444,7 +1667,8 @@ for (const langue of ['fr', 'en'] as const) {
           `<h3><a href="${prefixeStudio}/famille/${famille}/">${h(x.familles[famille])}</a></h3>` +
           `<ul>${plugins.map(([s, nom]) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nom)}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>`
       ).join('') +
-      `<h2>${h(seo.guidesTitre)}</h2><ul><li><a href="${prefixeStudio}/rtfm/">${h(rtfm.nom)}</a> ${h(rtfm.phrase)}</li>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
+      `<h2>${h(seo.guidesTitre)}</h2><ul><li><a href="${prefixeStudio}/rtfm/">${h(rtfm.nom)}</a> ${h(rtfm.phrase)}</li><li><a href="${prefixeStudio}/${langue === 'fr' ? 'premiere-track' : 'first-track'}/">${h((langue === 'fr' ? PREMIER_MORCEAU_FR : PREMIER_MORCEAU_EN).titre)}</a></li>${GUIDES_STUDIO.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a> : ${h(seo.guides[g.id].description)}</li>`).join('')}</ul>` +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
       `<h2>${h(x.boiteTitre)}</h2><ul>${x.boite.map(([quoi, detail]) => `<li><strong>${h(quoi)}</strong> ${h(detail)}</li>`).join('')}</ul>` +
       listeFaqHtml(seo.faqTitre, seo.faq) +
       `<p><a href="${prefixeStudio}/${langue === 'fr' ? 'obtenir' : 'get'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).commande.menu)}</a> · <a href="${prefixeStudio}/${langue === 'fr' ? 'aide' : 'help'}/">${h((langue === 'fr' ? CONTACT_FR : CONTACT_EN).aide.menu)}</a></p>`,
@@ -1487,7 +1711,9 @@ for (const langue of ['fr', 'en'] as const) {
       mots.aide.etapes.map((s) => `<h3>${h(s.nom)}</h3><ol>${s.suite.map((e) => `<li>${h(e)}</li>`).join('')}</ol>`).join('') +
       `<h2>${h(mots.aide.manuelTitre)}</h2><p>${h(mots.aide.manuelTexte)}</p>` +
       `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a></p>` +
-      listeFaqHtml(mots.aide.pannesTitre, mots.aide.pannes),
+      listeFaqHtml(mots.aide.pannesTitre, mots.aide.pannes) +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
+      `<h2>${h(mots.aide.discordTitre)}</h2><p>${h(mots.aide.discordTexte)}</p><p><a href="${DISCORD_STUDIO}">${h(mots.aide.discordBouton)}</a></p>`,
     jsonld: [filAriane(filAide), schemaFaq(mots.aide.pannes)],
   });
   const filObtenir = [...fil, { nom: mots.commande.titre, href: cheminObtenir[langue] }];
@@ -1505,9 +1731,52 @@ for (const langue of ['fr', 'en'] as const) {
       `<h2>${h(mots.commande.recu)}</h2><p>${h(mots.commande.produit)} : ${h(mots.commande.zero)}. ${h(mots.commande.sansCarte)}</p>` +
       `<h2>${h(mots.commande.suiteTitre)}</h2><ol>${(STUDIO_SORTI ? mots.commande.suiteApres : mots.commande.suiteAvant).map((e) => `<li>${h(e)}</li>`).join('')}</ol>` +
       listeFaqHtml(mots.commande.questionsTitre, mots.commande.questions) +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
       `<p><a href="${cheminAide[langue]}">${h(mots.aide.menu)}</a></p>`,
     jsonld: [filAriane(filObtenir), appLd, schemaFaq(mots.commande.questions)],
   });
+
+  /* Ta premiere track et la demo filmee (ADR-158) */
+  const pas = langue === 'fr' ? PREMIER_MORCEAU_FR : PREMIER_MORCEAU_EN;
+  const cheminPas = { fr: '/studio/premiere-track/', en: cheminEn('/studio/first-track/') };
+  const filPas = [...fil, { nom: pas.titre, href: cheminPas[langue] }];
+  const film = `${ORIGINE}/studio/premier/film-${langue}`;
+  //ms comment : The page that leads to a first track, film included
+  const pagePas: Page = {
+    chemin: cheminPas[langue],
+    langue: langue === 'en' ? 'en' : undefined,
+    alterne: cheminPas[autre],
+    hash: '#/studio/morceau',
+    titre: pas.titreSeo,
+    description: pas.film,
+    image: `${film}.jpg`,
+    imageTaille: [1200, 675],
+    corps:
+      `${tete(filPas)}<h1>${h(pas.titre)}</h1><p>${h(pas.chapeau)}</p>` +
+      `<p><a href="/studio/premier/film-${langue}.mp4">${h(pas.film)}</a></p>` +
+      `<ol>${pas.etapes.map((e) => `<li><h2>${h(e.nom)}</h2><p>${h(e.texte)}</p></li>`).join('')}</ol>` +
+      listeFaqHtml(pas.suiteTitre, pas.suite) +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies) +
+      `<p><a href="${prefixeStudio}/rtfm/">${h(mots.aide.manuelBouton)}</a> · <a href="${cheminAide[langue]}">${h(mots.aide.menu)}</a></p>`,
+    jsonld: [
+      filAriane(filPas),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: pas.titreSeo.replace(' · SONAA', ''),
+        description: pas.film,
+        thumbnailUrl: [`${film}.jpg`],
+        uploadDate: '2026-12-31T12:00:00-05:00',
+        duration: 'PT1M28S',
+        contentUrl: `${film}.mp4`,
+        inLanguage: langue,
+      },
+    ],
+  };
+  ecrire(pagePas);
+  /* Son adresse du premier jour (« ton premier morceau ») a ete donnee : elle
+     sert la meme page et dit, par un canonique, ou est la bonne. */
+  if (langue === 'fr') ecrire({ ...pagePas, chemin: '/studio/premier-morceau/', canonique: cheminPas.fr, alterne: undefined });
 
   /* 12 guides SEO par langue (24 pages) */
   for (const g of GUIDES_STUDIO) {
@@ -1555,6 +1824,7 @@ for (const langue of ['fr', 'en'] as const) {
         `${tete(filF)}<h1>${h(ft.h1)}</h1><p>${h(ft.chapeau)}</p>` +
         `<ul>${plugins.map(([s, nom]) => `<li><a href="${prefixeStudio}/plugin/${s}/"><strong>${h(nom)}</strong></a> : ${h(x.plugins[s])}</li>`).join('')}</ul>` +
         listeFaqHtml(seo.faqTitre, ft.faq) +
+        liensStylesStudioHtml(STYLES_PAR_FAMILLE_STUDIO[famille], langue, seo.stylesLies) +
         `<h2>${h(seo.toutesFamilles)}</h2><ul>${FAMILLES_STUDIO.filter(([f]) => f !== famille).map(([f]) => `<li><a href="${prefixeStudio}/famille/${f}/">${h(x.familles[f])}</a></li>`).join('')}<li><a href="${chemin}">${h(seo.retourStudio)}</a></li></ul>`,
       jsonld: [
         filAriane(filF),
@@ -1576,7 +1846,7 @@ for (const langue of ['fr', 'en'] as const) {
     });
   }
 
-  /* 46 fiches plugins par langue (92 pages) */
+  /* 52 fiches plugins par langue (104 pages) */
   for (const [slugP, nom] of nomsStudio) {
     const famille = familleDuPlugin(slugP);
     const nomFamille = x.familles[famille];
@@ -1600,7 +1870,7 @@ for (const langue of ['fr', 'en'] as const) {
       corps:
         `${tete(filP)}<h1>${h(nom)}</h1>` +
         `<p>${h(slogan ? `${slogan} ${desc}` : `${desc} ${seo.pluginSousTitre(nom, nomFamille)}`)}</p>` +
-        (aSonGuide(slugP) ? `<p><a href="${prefixeStudio}/rtfm/${slugP}/">${h(rtfm.lireLeGuide(nom))}</a></p>` : '') +
+        (aSaPage(slugP) ? `<p><a href="${prefixeStudio}/rtfm/${slugP}/">${h(rtfm.lireLeGuide(nom))}</a></p>` : '') +
         `<h2>${h(seo.ficheTitre)}</h2><dl>` +
         `<dt>${h(seo.ficheFamille)}</dt><dd><a href="${prefixeStudio}/famille/${famille}/">${h(nomFamille)}</a></dd>` +
         `<dt>${h(seo.ficheSystemes)}</dt><dd>${h(seo.ficheSystemesVal)}</dd>` +
@@ -1608,6 +1878,7 @@ for (const langue of ['fr', 'en'] as const) {
         `<dt>${h(seo.ficheExport)}</dt><dd>${h(seo.ficheExportVal)}</dd>` +
         `<dt>${h(seo.ficheDispo)}</dt><dd>${h(seo.ficheDispoVal)}</dd>` +
         `</dl>` +
+        liensStylesStudioHtml(STYLES_PAR_FAMILLE_STUDIO[famille], langue, seo.stylesLies) +
         `<h2>${h(seo.memeFamille)}</h2><ul>${voisins.map(([s, n]) => `<li><a href="${prefixeStudio}/plugin/${s}/">${h(n)}</a></li>`).join('')}<li><a href="${chemin}">${h(seo.retourStudio)}</a></li></ul>` +
         `<h2>${h(seo.guidesLies)}</h2><ul>${guidesLies.map((g) => `<li><a href="${cheminDuGuide(g, langue)}">${h(seo.guides[g.id].h1)}</a></li>`).join('')}</ul>`,
       jsonld: [
@@ -1622,13 +1893,14 @@ for (const langue of ['fr', 'en'] as const) {
           description: desc,
           image: `${ORIGINE}/studio/plugins/${slugP}-retro-${langue}.webp`,
           isPartOf: { '@id': `${ORIGINE}/studio/#app` },
-          publisher: { '@id': `${ORIGINE}/#org` },
+          publisher: PUBLISHER_ORG,
           offers: {
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'CAD',
-            availability: 'https://schema.org/PreOrder',
+            availability: STUDIO_SORTI ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
             availabilityStarts: '2027-01-02',
+            availabilityEnds: '2027-02-02',
           },
         },
       ],
@@ -1642,6 +1914,7 @@ for (const langue of ['fr', 'en'] as const) {
   /* LE RTFM (ADR-155) : son accueil, puis chaque guide deja ecrit. */
   const autreStudio = langue === 'fr' ? cheminEn('/studio') : '/studio';
   const filRtfm = [...fil, { nom: 'RTFM', href: `${prefixeStudio}/rtfm/` }];
+  //ms comment : The family pages are linked from the manual's home, so no page is more than four clicks away
   const fiches = new Map(CATALOGUE_RTFM.map((p) => [p.nom, p[langue]]));
   ecrire({
     chemin: `${prefixeStudio}/rtfm/`,
@@ -1653,19 +1926,66 @@ for (const langue of ['fr', 'en'] as const) {
     image: `${ORIGINE}/studio/rtfm/partage-${langue}.jpg`,
     imageTaille: [1200, 630],
     corps:
-      `${tete(filRtfm)}<h1>${h(rtfm.nom)}</h1><p>${h(rtfm.phrase)}</p>${GUIDES_RTFM.map((slug) => `<h2><a href="${prefixeStudio}/rtfm/${slug}/">${h(nomDuGuide(slug))}</a></h2><p>${h((fiches.get(nomDuGuide(slug)) ?? []).join(' '))}</p>`).join('')}<h2>${h(rtfm.tous)}</h2><p>${h(rtfm.tousTexte)}</p>` +
+      `${tete(filRtfm)}<h1>${h(rtfm.nom)}</h1><p>${h(rtfm.phrase)}</p>${GUIDES_RTFM.map((slug) => `<h2><a href="${prefixeStudio}/rtfm/${slug}/">${h(nomDuGuide(slug))}</a></h2><p>${h((fiches.get(nomDuGuide(slug)) ?? []).join(' '))}</p>`).join('')}<ul>${FAMILLES.map((f) => `<li><a href="${prefixeStudio}/rtfm/${f.slug}/">${h(f.titre[langue === 'en' ? 1 : 0])}</a> : ${h(f.phrase[langue === 'en' ? 1 : 0])}</li>`).join('')}</ul><h2>${h(rtfm.tous)}</h2><p>${h(rtfm.tousTexte)}</p>` +
       FAMILLES_RTFM.map(
         ([famille, plugins]) =>
           `<h3>${h(x.familles[famille])}</h3><ul>${plugins
             .filter((p) => !aSonGuide(p.slug))
             .map((p) => {
-              const vers = p.fiche ? `${prefixeStudio}/plugin/${p.fiche}/` : null;
+              const vers = aSaPage(p.slug) ? `${prefixeStudio}/rtfm/${p.slug}/` : p.fiche ? `${prefixeStudio}/plugin/${p.fiche}/` : null;
               return `<li>${vers ? `<a href="${vers}">${h(p.nom)}</a>` : h(p.nom)} : ${h((fiches.get(p.nom) ?? []).join(' '))}</li>`;
             })
             .join('')}</ul>`
-      ).join(''),
+      ).join('') +
+      liensStylesStudioHtml(STYLES_STUDIO_ACCUEIL, langue, seo.stylesLies),
     jsonld: [filAriane(filRtfm)],
   });
+  /* Les effets : la page d'une famille, puis chacun de ses effets a son adresse */
+  const L = langue === 'en' ? 1 : 0;
+  for (const f of FAMILLES) {
+    const titreF = f.titre[L];
+    const filF = [...filRtfm, { nom: titreF, href: `${prefixeStudio}/rtfm/${f.slug}/` }];
+    const page = (slugE: string, titre: string, description: string, corps: string, fil2: typeof filF): void =>
+      ecrire({
+        chemin: `${prefixeStudio}/rtfm/${slugE}/`,
+        langue: langue === 'en' ? 'en' : undefined,
+        alterne: `${autreStudio}/rtfm/${slugE}/`,
+        hash: `#/studio/rtfm/${slugE}`,
+        titre: `${titre}, RTFM | Sonaa Studio`,
+        description: couper(description, 158),
+        image: `${ORIGINE}/studio/rtfm/partage-${langue}.jpg`,
+        imageTaille: [1200, 630],
+        corps,
+        jsonld: [filAriane(fil2)],
+      });
+    page(
+      f.slug,
+      `${titreF}, ${f.effets.map((e) => e.nom).join(', ')}`,
+      f.phrase[L],
+      `${tete(filF)}<h1>${h(titreF)}</h1><p>${h(f.phrase[L])}</p><ul>${f.effets.map((e) => `<li><a href="${prefixeStudio}/rtfm/${e.slug}/">${h(e.nom)}</a> : ${h(e.quoi[L])}</li>`).join('')}</ul>`,
+      filF
+    );
+    for (const e of f.effets) {
+      const manuel = MANUELS[e.slug];
+      const reperes = REPERES[e.slug];
+      const filE = [...filF, { nom: e.nom, href: `${prefixeStudio}/rtfm/${e.slug}/` }];
+      page(
+        e.slug,
+        e.nom,
+        `${e.nom}. ${e.quoi[L]}`,
+        `${tete(filE)}<h1>${h(e.nom)}</h1><p>${h(e.quoi[L])}</p>` +
+          (manuel ? `<ol>${manuel.debut.map((d) => `<li>${h(d[L])}</li>`).join('')}</ol>` : '') +
+          `<p>${h(e.astuce[L])}</p>` +
+          (reperes ? `<ul>${[...reperes.haut, ...reperes.bas].map((r) => `<li>${h(r.nom[L])} : ${h(r.quoi[L])}</li>`).join('')}</ul>` : '') +
+          (manuel
+            ? manuel.groupes
+                .map((g) => `<h2>${h(g.titre[L])}</h2><dl>${g.reglages.map((r) => `<dt>${h(r.nom[L])}</dt><dd>${h(r.quoi[L])}${r.usage ? ` ${h(r.usage[L])}` : ''}${r.choix ? ` ${h(r.choix.map((c) => `${c.nom} : ${c.quoi[L]}`).join(' '))}` : ''}</dd>`).join('')}</dl>`)
+                .join('') + `<dl>${manuel.recettes.map(([nom, quoi]) => `<dt>${h(nom[L])}</dt><dd>${h(quoi[L])}</dd>`).join('')}</dl>`
+            : ''),
+        filE
+      );
+    }
+  }
   for (const slugG of GUIDES_RTFM) {
     const { guide, reglages } = await chargerGuide(slugG, langue);
     const nom = nomDuGuide(slugG);
@@ -1681,7 +2001,7 @@ for (const langue of ['fr', 'en'] as const) {
       description: guide.description,
       image,
       imageTaille: [1200, 630],
-      corps: `${tete(filG)}${guideEnHtml(nom, guide, `/studio/rtfm/${slugG}/`, langue, reglages)}`,
+      corps: `${tete(filG)}${guideEnHtml(nom, guide, `/studio/rtfm/${slugG}/`, langue, reglages)}${liensStylesStudioHtml(STYLES_PAR_FAMILLE_STUDIO[familleDuPlugin(slugG as Parameters<typeof familleDuPlugin>[0])], langue, seo.stylesLies)}`,
       jsonld: [
         filAriane(filG),
         {
@@ -1820,7 +2140,7 @@ if (existsSync(cheminNews)) {
     (prochaines
       ? `<h2>Les prochaines soirées à ${h(montreal?.name ?? '')}</h2><ul>${prochaines}</ul><p><a href="/soirees/${montreal?.slug ?? ''}/">Tout le calendrier de ${h(montreal?.name ?? '')}</a></p>`
       : '') +
-    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/studio/">Sonaa Studio : 46 plugins et DAW gratuit</a></li><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
+    `<h2>Les soirées ailleurs</h2><ul>${villes}</ul><h2>Les styles</h2><ul><li><a href="/styles/">Tous les styles</a></li>${familles}</ul><h2>Et aussi</h2><ul><li><a href="/studio/">Sonaa Studio : 52 plugins et DAW gratuit</a></li><li><a href="/clubs/">Les clubs par ville</a></li><li><a href="/festivals/">Les festivals de musique électronique</a></li><li><a href="/labels/">Les labels</a></li><li><a href="/labels/demos/">Envoyer une démo aux labels</a></li><li><a href="/tracks/">Tracks : les morceaux et les mixtapes des artistes</a></li><li><a href="/news/">Les news</a></li><li><a href="/news/marques/">Les news par marque et par machine</a></li><li><a href="/annoncer/">Annoncer sur SONAA</a></li><li><a href="/conditions/">Conditions d’utilisation</a></li><li><a href="/confidentialite/">Politique de confidentialité</a></li><li><a href="/mentions/">Mentions légales</a></li><li><a href="${PREFIXE_ANGLAIS}/" hreflang="en">SONAA in English</a></li></ul>`;
 
   ecrire({
     chemin: `${PREFIXE_ANGLAIS}/`,
@@ -1828,14 +2148,14 @@ if (existsSync(cheminNews)) {
     alterne: '/',
     hash: '',
     titre: `Sonaa Studio & SONAA · Electronic music DAW, events calendar and atlas of ${NB_GENRES} styles`,
-    description: `Sonaa Studio, free beta on January 2, 2027 for Mac and Windows (46 built-in plugins, VST3, CLAP, Audio Units). Plus electronic events and the atlas of ${NB_GENRES} genres.`,
+    description: `Sonaa Studio, free beta on January 2, 2027 for Mac and Windows (52 built-in plugins, VST3, CLAP, Audio Units). Plus electronic events and the atlas of ${NB_GENRES} genres.`,
     corps:
       studioEnTete('en') +
       `<h2>Where to tonight?</h2><p>Electronic music events in your city, and everything to understand what you hear: the history of ${NB_GENRES} electronic music styles, record labels and studio gear news.</p>` +
       (prochainesEn
         ? `<h2>Upcoming events in ${h(montreal?.name ?? '')}</h2><ul>${prochainesEn}</ul><p><a href="${cheminEn(`/soirees/${montreal?.slug ?? ''}/`)}">Full calendar for ${h(montreal?.name ?? '')}</a></p>`
         : '') +
-      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/studio/')}">Sonaa Studio: 46 plugins and free DAW</a></li><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/tracks/">Tracks: originals and mixtapes by artists</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
+      `<h2>Events in other cities</h2><ul>${villesEn}</ul><h2>Electronic music styles</h2><ul><li><a href="${cheminEn('/styles/')}">All ${NB_GENRES} styles</a></li>${famillesEn}</ul><h2>More on SONAA</h2><ul><li><a href="${cheminEn('/studio/')}">Sonaa Studio: 52 plugins and free DAW</a></li><li><a href="${cheminEn('/clubs/')}">Clubs by city</a></li><li><a href="${cheminEn('/festivals/')}">Electronic music festivals</a></li><li><a href="${cheminEn('/labels/')}">Record labels</a></li><li><a href="/tracks/">Tracks: originals and mixtapes by artists</a></li><li><a href="${cheminEn('/news/')}">Electronic music news</a></li><li><a href="${cheminEn('/news/marques/')}">News by synth brand and machine</a></li><li><a href="/" hreflang="fr">SONAA en français</a></li></ul>`,
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -1847,6 +2167,7 @@ if (existsSync(cheminNews)) {
         description: `Sonaa Studio (free DAW beta January 2, 2027), electronic music events calendar and genealogical atlas of ${NB_GENRES} electronic music styles, with a production course for each style.`,
         publisher: { '@id': `${ORIGINE}/#org` },
       },
+      SCHEMA_ORG,
       schemaStudioApp('en'),
     ],
   });
@@ -1960,14 +2281,64 @@ FAMILIES.forEach((f, fi) => {
   });
 });
 
-if (FICHES_LABELS.length > 0) {
+//ms comment : Labels with a valid non-empty URL slug (prevents overwriting /labels/index.html)
+const FICHES_LABELS_VALIDES = FICHES_LABELS.filter((f) => Boolean(f.slug && f.slug.trim()));
+//ms comment : Styles associated with each label slug from corpus tracks and historical/current lists
+const stylesParLabelSlug = new Map<string, { label: string; chemin: string }[]>();
+const indexParCle = new Map<string, string>();
+for (const e of INDEX_LABELS) {
+  if (!e.s || !e.s.trim()) continue;
+  for (const k of e.k) if (k) indexParCle.set(k, e.s);
+}
+for (const s of styles) {
+  if (s.gl === null) continue;
+  const g = STRUCTURES[s.fi]?.genres[s.gl] as Genre | undefined;
+  if (!g) continue;
+  const noms = new Set<string>([
+    ...g.labelsHistoriques,
+    ...(g.labelsActuels ?? []),
+    ...g.tracks.map((tr) => tr.release?.label ?? ''),
+  ]);
+  for (const nom of noms) {
+    const cle = cleDeLabel(nom);
+    const ls = indexParCle.get(cle);
+    if (!ls) continue;
+    const liste = stylesParLabelSlug.get(ls) ?? [];
+    if (!liste.some((x) => x.chemin === s.chemin)) {
+      liste.push({ label: g.label, chemin: s.chemin });
+      stylesParLabelSlug.set(ls, liste);
+    }
+  }
+}
+//ms comment : Precomputed thin-label flag per valid label slug so directories link indexable pages cleanly
+const minceParSlug = new Map<string, boolean>();
+for (const f of FICHES_LABELS_VALIDES) {
+  const morceaux = f.cles.flatMap((k) => morceauxParCle.get(k) ?? []);
+  const resume = f.resume.fr ?? f.resume.en ?? f.profil ?? '';
+  minceParSlug.set(f.slug, (!resume && f.sorties.length === 0) || estLabelMince(f, morceaux.length));
+}
+//ms comment : Indexable labels prepared for neighbor cross-linking
+const CANDIDATS_LABELS: readonly LabelMaillage[] = FICHES_LABELS_VALIDES
+  .filter((f) => !minceParSlug.get(f.slug))
+  .map((f) => ({
+    slug: f.slug,
+    nom: f.nom,
+    pays: f.pays,
+    styles: (stylesParLabelSlug.get(f.slug) ?? []).map((x) => x.label),
+    poids: (f.sorties.length ?? 0) + (f.recentes?.length ?? 0),
+  }));
+//ms comment : Quick lookup from label slug to whether it has a pre-rendered English page
+const labelAEn = new Map<string, boolean>(FICHES_LABELS_VALIDES.map((f) => [f.slug, Boolean(f.resume.en)]));
+
+if (FICHES_LABELS_VALIDES.length > 0) {
+  const labelsIndexables = FICHES_LABELS_VALIDES.filter((f) => !minceParSlug.get(f.slug));
   ecrire({
     chemin: '/labels/',
     alterne: cheminEn('/labels/'),
     hash: '#/labels',
-    titre: `Les labels de musique électronique : ${FICHES_LABELS.length} labels, leur histoire et leurs disques · SONAA`,
-    description: `${FICHES_LABELS.length} labels de musique électronique : leur histoire, leurs disques les plus connus et leurs morceaux dans l’atlas.`,
-    corps: `${entete([{ nom: 'Labels', href: '/labels/' }])}<h1>Les labels</h1><ul>${FICHES_LABELS.map((f) => `<li><a href="/labels/${h(f.slug)}/">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
+    titre: `Les labels de musique électronique : ${labelsIndexables.length} labels, leur histoire et leurs disques · SONAA`,
+    description: `${labelsIndexables.length} labels de musique électronique : leur histoire, leurs disques les plus connus et leurs morceaux dans l’atlas.`,
+    corps: `${entete([{ nom: 'Labels', href: '/labels/' }])}<h1>Les labels</h1><p><a href="/labels/demos/">Envoyer une démo aux labels vérifiés</a>.</p><ul>${labelsIndexables.map((f) => `<li><a href="/labels/${h(f.slug)}/">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
     jsonld: [filAriane([{ nom: 'Labels', href: '/labels/' }])],
   });
   ecrire({
@@ -1975,25 +2346,46 @@ if (FICHES_LABELS.length > 0) {
     langue: 'en',
     alterne: '/labels/',
     hash: '#/labels',
-    titre: `Electronic music record labels: ${FICHES_LABELS.length} labels, history and key releases · SONAA`,
-    description: `${FICHES_LABELS.length} electronic music record labels: their history, founders, most collected Discogs releases and reference tracks in the SONAA atlas.`,
-    corps: `${enteteEn([{ nom: 'Labels', href: cheminEn('/labels/') }])}<h1>Electronic music record labels</h1><ul>${FICHES_LABELS.map((f) => `<li><a href="${f.resume.en ? cheminEn(`/labels/${h(f.slug)}/`) : `/labels/${h(f.slug)}/`}">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
+    titre: `Electronic music record labels: ${labelsIndexables.length} labels, history and key releases · SONAA`,
+    description: `${labelsIndexables.length} electronic music record labels: their history, founders, most collected Discogs releases and reference tracks in the SONAA atlas.`,
+    corps: `${enteteEn([{ nom: 'Labels', href: cheminEn('/labels/') }])}<h1>Electronic music record labels</h1><ul>${labelsIndexables.map((f) => `<li><a href="${f.resume.en ? cheminEn(`/labels/${h(f.slug)}/`) : `/labels/${h(f.slug)}/`}">${h(f.nom)}</a>${f.pays ? `, ${h(f.pays)}` : ''}${f.annee ? `, ${f.annee}` : ''}</li>`).join('')}</ul>`,
     jsonld: [filAriane([{ nom: 'Labels', href: cheminEn('/labels/') }])],
   });
 }
 
-for (const f of FICHES_LABELS) {
+//ms comment : Number of label pages kept out of search engines
+let nLabelsMinces = 0;
+for (const f of FICHES_LABELS_VALIDES) {
   const morceaux = f.cles.flatMap((k) => morceauxParCle.get(k) ?? []);
   const lieuFr = lieuMaisonMere(f.ville, f.pays, f.quebec, 'fr');
   const lieuEn = lieuMaisonMere(f.ville, f.pays, f.quebec, 'en');
   const faits = [lieuFr, f.annee ? `fondé en ${f.annee}` : null, f.fondateurs.length > 0 ? `par ${f.fondateurs.join(', ')}` : null].filter(Boolean).join(', ');
   const resume = f.resume.fr ?? f.resume.en ?? f.profil ?? '';
   const aPageEn = Boolean(f.resume.en);
+  const stylesLabel = (stylesParLabelSlug.get(f.slug) ?? []).slice(0, 8);
+  const voisinsLbl = labelsVoisins(
+    { slug: f.slug, nom: f.nom, pays: f.pays, styles: stylesLabel.map((x) => x.label), poids: f.sorties.length },
+    CANDIDATS_LABELS,
+    7
+  );
+  const blocStylesFr = stylesLabel.length > 0
+    ? `<h2>Styles associés</h2><ul>${stylesLabel.map((st) => `<li><a href="${h(st.chemin)}">${h(st.label)}</a></li>`).join('')}</ul>`
+    : '';
+  const blocStylesEn = stylesLabel.length > 0
+    ? `<h2>Related styles</h2><ul>${stylesLabel.map((st) => `<li><a href="${h(cheminEn(st.chemin))}">${h(st.label)}</a></li>`).join('')}</ul>`
+    : '';
+  const blocVoisinsFr = voisinsLbl.length > 0
+    ? `<h2>Labels voisins</h2><ul>${voisinsLbl.map((v) => `<li><a href="/labels/${h(v.slug)}/">${h(v.nom)}</a></li>`).join('')}</ul>`
+    : '';
+  const blocVoisinsEn = voisinsLbl.length > 0
+    ? `<h2>Related labels</h2><ul>${voisinsLbl.map((v) => `<li><a href="${labelAEn.get(v.slug) ? cheminEn(`/labels/${h(v.slug)}/`) : `/labels/${h(v.slug)}/`}">${h(v.nom)}</a></li>`).join('')}</ul>`
+    : '';
   const fil = [
     { nom: 'Labels', href: '/labels/' },
     { nom: f.nom, href: `/labels/${f.slug}/` },
   ];
   const premiere = resume.split(/(?<=\.)\s/)[0] ?? '';
+  const memeAsLabel = [f.wiki.fr, f.wiki.en, f.discogs].filter(Boolean);
   const orgLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -2001,7 +2393,7 @@ for (const f of FICHES_LABELS) {
     ...(f.annee ? { foundingDate: String(f.annee) } : {}),
     ...(f.fondateurs.length > 0 ? { founder: f.fondateurs.map((n) => ({ '@type': 'Person', name: n })) } : {}),
     ...(f.site ? { url: f.site } : {}),
-    sameAs: [f.wiki.fr, f.wiki.en, f.discogs].filter(Boolean),
+    ...(memeAsLabel.length > 0 ? { sameAs: memeAsLabel } : {}),
   };
   const page = {
     chemin: `/labels/${f.slug}/`,
@@ -2029,14 +2421,20 @@ for (const f of FICHES_LABELS) {
       f.sorties.length > 0
         ? `<h2>Les sorties les plus connues</h2><ol>${f.sorties.map((s) => `<li>${h(s.artiste)}, ${h(s.titre)}${s.annee ? ` (${s.annee})` : ''}</li>`).join('')}</ol>`
         : ''
-    }<p><a href="/labels/">Tous les labels</a>${aPageEn ? ` · <a href="${cheminEn(`/labels/${f.slug}/`)}" hreflang="en">In English</a>` : ''}</p>`,
+    }${blocStylesFr}${blocVoisinsFr}<p><a href="/labels/">Tous les labels</a>${aPageEn ? ` · <a href="${cheminEn(`/labels/${f.slug}/`)}" hreflang="en">In English</a>` : ''}</p>`,
     jsonld: [filAriane(fil), orgLd],
   };
   /* UNE PAGE MINCE NE S'INDEXE PAS. Avec les petits labels, des fiches n'ont
      ni presentation ni sortie connue : un nom et un morceau. Elles restent
      servies, mais un moteur qui en lirait sept cents jugerait le site sur
      elles. */
-  ecrire({ ...page, noindex: !resume && f.sorties.length === 0 });
+  /* Mika, le 31 decembre 2026 (« Oui, cache-les ») : pareil pour celles qui
+     n'ont qu'une phrase de gabarit. La regle est dans lib/labels-minces.ts ;
+     une fiche revient toute seule des qu'elle a un vrai texte ou des sorties. */
+  //ms comment : True when search engines must skip this label, in both languages
+  const mince = (!resume && f.sorties.length === 0) || estLabelMince(f, morceaux.length);
+  if (mince) nLabelsMinces++;
+  ecrire({ ...page, noindex: mince });
   if (aPageEn && f.resume.en) {
     const faitsEn = [lieuEn, f.annee ? `founded in ${f.annee}` : null, f.fondateurs.length > 0 ? `by ${f.fondateurs.join(', ')}` : null].filter(Boolean).join(', ');
     const filEn = [
@@ -2067,8 +2465,9 @@ for (const f of FICHES_LABELS) {
         f.sorties.length > 0
           ? `<h2>Most collected releases</h2><ol>${f.sorties.map((s) => `<li>${h(s.artiste)}, ${h(s.titre)}${s.annee ? ` (${s.annee})` : ''}</li>`).join('')}</ol>`
           : ''
-      }<p><a href="${cheminEn('/labels/')}">All record labels</a> · <a href="/labels/${f.slug}/" hreflang="fr">En français</a></p>`,
+      }${blocStylesEn}${blocVoisinsEn}<p><a href="${cheminEn('/labels/')}">All record labels</a> · <a href="/labels/${f.slug}/" hreflang="fr">En français</a></p>`,
       jsonld: [filAriane(filEn), orgLd],
+      noindex: mince,
     });
   }
   /* LA FICHE SEULE, A COTE DE SA PAGE. Avec plus de mille labels, le fichier
@@ -2214,6 +2613,9 @@ if (actusMarques.length > 0) {
     const exemples = (machines.length > 0 ? machines.map((x) => x.p.nom) : m.produits.map((p) => p.nom)).slice(0, 4).join(', ');
     const cheminM = `/news/marques/${m.id}/`;
     const cheminMEn = cheminEn(cheminM);
+    const stylesM = stylesPourMachine(m.nom, null, m.groupe, GENRES_MAILLAGE, OUTILS_PAR_GENRE, 7);
+    const blocStylesMFr = `<h2>Styles qui utilisent ${h(m.nom)}</h2><ul>${stylesM.map((g) => `<li><a href="${h(g.chemin)}">${h(g.label)}</a></li>`).join('')}</ul>`;
+    const blocStylesMEn = `<h2>Styles using ${h(m.nom)}</h2><ul>${stylesM.map((g) => `<li><a href="${h(cheminEn(g.chemin))}">${h(g.label)}</a></li>`).join('')}</ul>`;
     ecrire({
       chemin: cheminM,
       alterne: cheminMEn,
@@ -2228,7 +2630,7 @@ if (actusMarques.length > 0) {
         machines.length > 0
           ? `<h2>Les machines</h2><ul>${machines.map((x) => `<li><a href="/news/marques/${m.id}/${x.p.id}/">${h(m.nom)} ${h(x.p.nom)}</a> (${x.actus.length})</li>`).join('')}</ul>`
           : ''
-      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/">Toutes les marques</a></p>`,
+      }${siennes.length > 0 ? `<h2>Les dernières news</h2><ul>${siennes.slice(0, 40).map(ligne).join('')}</ul>` : ''}${blocStylesMFr}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/">Toutes les marques</a></p>`,
       jsonld: [filAriane(filMarque), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${m.nom} : news`, about: { '@type': 'Brand', name: m.nom, url: m.site } }],
       noindex: siennes.length < SEUIL,
     });
@@ -2247,7 +2649,7 @@ if (actusMarques.length > 0) {
         machines.length > 0
           ? `<h2>Gear and software</h2><ul>${machines.map((x) => `<li><a href="${cheminEn(`/news/marques/${m.id}/${x.p.id}/`)}">${h(m.nom)} ${h(x.p.nom)}</a> (${x.actus.length})</li>`).join('')}</ul>`
           : ''
-      }${siennes.length > 0 ? `<h2>Latest news</h2><ul>${siennes.slice(0, 40).map(ligneEn).join('')}</ul>` : ''}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminEn('/news/marques/')}">All brands</a></p>`,
+      }${siennes.length > 0 ? `<h2>Latest news</h2><ul>${siennes.slice(0, 40).map(ligneEn).join('')}</ul>` : ''}${blocStylesMEn}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminEn('/news/marques/')}">All brands</a></p>`,
       jsonld: [filAriane(filMarqueEn), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${m.nom} news`, about: { '@type': 'Brand', name: m.nom, url: m.site } }],
       noindex: siennes.length < SEUIL,
     });
@@ -2259,6 +2661,9 @@ if (actusMarques.length > 0) {
       const fil = [...filMarque, { nom: p.nom, href: cheminP }];
       const filEn = [...filMarqueEn, { nom: p.nom, href: cheminPEn }];
       const genres = (['video', 'article', 'discussion'] as const).map((g) => ({ g, liste: actus.filter((a) => a.genre === g) }));
+      const stylesP = stylesPourMachine(m.nom, p.nom, m.groupe, GENRES_MAILLAGE, OUTILS_PAR_GENRE, 7);
+      const blocStylesPFr = `<h2>Styles qui utilisent ${h(nom)}</h2><ul>${stylesP.map((g) => `<li><a href="${h(g.chemin)}">${h(g.label)}</a></li>`).join('')}</ul>`;
+      const blocStylesPEn = `<h2>Styles using ${h(nom)}</h2><ul>${stylesP.map((g) => `<li><a href="${h(cheminEn(g.chemin))}">${h(g.label)}</a></li>`).join('')}</ul>`;
       ecrire({
         chemin: cheminP,
         alterne: cheminPEn,
@@ -2269,13 +2674,13 @@ if (actusMarques.length > 0) {
           158
         ),
         image: actus.find((a) => a.image)?.image ?? undefined,
-        corps: `${entete(fil)}<h1>${h(nom)} : les news</h1><p>Les articles, les vidéos et les discussions qui parlent ${h(de(nom))}, rassemblés deux fois par jour.</p>${genres
+        corps: `${entete(fil)}<h1>${h(nom)}</h1><p>Les articles, les vidéos et les discussions qui parlent ${h(de(nom))}, rassemblés deux fois par jour.</p>${genres
           .filter((x) => x.liste.length > 0)
           .map(
             (x) =>
               `<h2>${x.g === 'video' ? 'Les vidéos' : x.g === 'article' ? 'Les articles' : 'Les discussions'}</h2><ul>${x.liste.slice(0, 30).map(ligne).join('')}</ul>`
           )
-          .join('')}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
+          .join('')}${blocStylesPFr}<p>Utilise tes plugins et machines MIDI dans <a href="/studio/">Sonaa Studio</a> : <a href="/studio/daw-vst3-clap-audio-units/">VST3, CLAP et Audio Units</a>.</p><p><a href="/news/marques/${m.id}/">Toutes les news ${h(m.nom)}</a></p>`,
         jsonld: [filAriane(fil), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${nom} : news`, about: { '@type': 'Thing', name: nom } }],
       });
       ecrire({
@@ -2289,15 +2694,64 @@ if (actusMarques.length > 0) {
           158
         ),
         image: actus.find((a) => a.image)?.image ?? undefined,
-        corps: `${enteteEn(filEn)}<h1>${h(nom)} news</h1><p>Articles, videos and community discussions about ${h(nom)}, updated twice daily.</p>${genres
+        corps: `${enteteEn(filEn)}<h1>${h(nom)}</h1><p>Articles, videos and community discussions about ${h(nom)}, updated twice daily.</p>${genres
           .filter((x) => x.liste.length > 0)
           .map(
             (x) =>
               `<h2>${x.g === 'video' ? 'Videos' : x.g === 'article' ? 'Articles' : 'Discussions'}</h2><ul>${x.liste.slice(0, 30).map(ligneEn).join('')}</ul>`
           )
-          .join('')}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminMEn}">All ${h(m.nom)} news</a></p>`,
+          .join('')}${blocStylesPEn}<p>Run your plugins and MIDI gear inside <a href="${cheminEn('/studio/')}">Sonaa Studio</a>: <a href="${cheminEn('/studio/vst3-clap-au-daw/')}">VST3, CLAP and Audio Units</a>.</p><p><a href="${cheminMEn}">All ${h(m.nom)} news</a></p>`,
         jsonld: [filAriane(filEn), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${nom} news`, about: { '@type': 'Thing', name: nom } }],
       });
+    }
+  }
+}
+
+//ms comment : Patches emitted style pages with real emitted machine/brand links and matching city-family events
+{
+  const cheminsEmis = new Set(pages.map((p) => p.chemin));
+  const ciblesMachines: MarqueMaillage[] = [];
+  for (const m of MARQUES) {
+    if (cheminsEmis.has(`/news/marques/${m.id}/`)) {
+      ciblesMachines.push({ marqueId: m.id, marqueNom: m.nom, label: m.nom });
+    }
+    for (const p of m.produits) {
+      if (cheminsEmis.has(`/news/marques/${m.id}/${p.id}/`)) {
+        ciblesMachines.push({ marqueId: m.id, marqueNom: m.nom, produitId: p.id, produitNom: p.nom, label: `${m.nom} ${p.nom}` });
+      }
+    }
+  }
+  const pageParChemin = new Map(pages.map((p) => [p.chemin, p]));
+  for (const s of styles) {
+    if (s.gl === null) continue;
+    const famille = FAMILIES[s.fi];
+    const g = STRUCTURES[s.fi]?.genres[s.gl] as Genre | undefined;
+    if (!famille || !g) continue;
+    const outils = OUTILS_PAR_GENRE[g.id] ?? [];
+    const matchMachines = machinesPourStyle(g.machines, outils, ciblesMachines, 6);
+    const soireesFam = VILLES_CLUBS
+      .filter((v) => cheminsEmis.has(`/soirees/${v.slug}/${slug(famille.label)}/`))
+      .slice(0, 6);
+    for (const lang of ['fr', 'en'] as const) {
+      const fr = lang === 'fr';
+      const L = (c: string): string => (fr ? c : cheminEn(c));
+      const p = pageParChemin.get(L(s.chemin));
+      if (!p) continue;
+      let ajout = '';
+      if (matchMachines.length > 0) {
+        ajout += `<h2>${fr ? 'Machines et marques liées' : 'Related gear and brands'}</h2><ul>${matchMachines
+          .map((x) => {
+            const href = L(`/news/marques/${x.marqueId}/${x.produitId ? `${x.produitId}/` : ''}`);
+            return `<li><a href="${href}">${h(x.label)}</a></li>`;
+          })
+          .join('')}</ul>`;
+      }
+      if (soireesFam.length > 0) {
+        ajout += `<h2>${fr ? `Soirées ${h(famille.label.toLowerCase())} par ville` : `${h(famille.label)} nights by city`}</h2><ul>${soireesFam
+          .map((v) => `<li><a href="${L(`/soirees/${v.slug}/${slug(famille.label)}/`)}">${fr ? `Soirées ${h(famille.label.toLowerCase())} à ${h(v.nom.fr)}` : `${h(famille.label)} events in ${h(v.nom.en)}`}</a></li>`)
+          .join('')}</ul>`;
+      }
+      if (ajout) ajouterAuCorps(p, ajout);
     }
   }
 }
@@ -2434,7 +2888,7 @@ for (const v of VILLES_CLUBS) {
     chemin: cheminFr,
     alterne: cheminAn,
     hash: `#/clubs?city=${v.slug}`,
-    titre: `Clubs de musique électronique à ${v.nom.fr} : les ${clubs.length} adresses de référence · SONAA`,
+    titre: `Clubs techno et électro à ${v.nom.fr} : ${clubs.length} adresses · SONAA`,
     description: couper(
       `Les ${clubs.length} clubs${salles.length ? ` et ${salles.length} salles` : ''} de musique électronique à ${v.nom.fr}${tete ? ` : ${tete}` : ''}${styles.length ? `, en ${styles.join(', ').toLowerCase()}` : ''}, avec capacité, histoire et prochaines soirées.`,
       158
@@ -2466,7 +2920,7 @@ for (const v of VILLES_CLUBS) {
     langue: 'en',
     alterne: cheminFr,
     hash: `#/clubs?city=${v.slug}`,
-    titre: `Electronic music clubs in ${v.nom.en}: the ${clubs.length} essential venues · SONAA`,
+    titre: `${v.nom.en} clubs: ${clubs.length} techno, house & electronic venues · SONAA`,
     description: couper(
       `The ${clubs.length} electronic music clubs${salles.length ? ` and ${salles.length} concert venues` : ''} in ${v.nom.en}${tete ? `: ${tete}` : ''}${styles.length ? `, for ${styles.join(', ').toLowerCase()}` : ''}, with capacity, history and upcoming nights.`,
       158
@@ -2574,14 +3028,15 @@ const festivalLd = (f: (typeof festivalsPre)[number], langue: 'fr' | 'en'): unkn
     ...(f.site ? { sameAs: f.site } : {}),
     ...(f.capacite ? { maximumAttendeeCapacity: f.capacite } : {}),
     organizer: { '@type': 'Organization', name: f.nom, ...(f.site ? { url: f.site } : {}) },
-    image: [REPLI[langue]].filter(Boolean),
+    ...(REPLI[langue] ? { image: [REPLI[langue]] } : {}),
   };
 };
 
 for (const f of festivalsPre) {
   const pays = paysNomMap.get(f.paysCode);
   const e = editionAVenirPre(f);
-  const voisins = festivalsPre.filter((x) => x.paysCode === f.paysCode && x.id !== f.id).sort((a, b) => b.capacite - a.capacite).slice(0, 12);
+  const ePassee = f.prochaineEdition && f.prochaineEdition.fin < aujourdhui ? f.prochaineEdition : null;
+  const voisins = festivalsPre.filter((x) => x.paysCode === f.paysCode && x.id !== f.id).sort((a, b) => b.capacite - a.capacite).slice(0, 8);
   const clubsVille = f.villeSlug ? clubsPre.filter((c) => c.villeSlug === f.villeSlug).sort((a, b) => b.capacite - a.capacite).slice(0, 8) : [];
   const villeClub = f.villeSlug ? VILLES_CLUBS.find((v) => v.slug === f.villeSlug) : undefined;
   for (const langue of ['fr', 'en'] as const) {
@@ -2598,8 +3053,8 @@ for (const f of festivalsPre) {
         ? `du ${jourLisible(e.debut, loc)} au ${jourLisible(e.fin, loc)}`
         : `from ${jourLisible(e.debut, loc)} to ${jourLisible(e.fin, loc)}`
       : f.mois
-        ? fr ? `chaque année en ${f.mois.fr.toLowerCase()}` : `every year in ${f.mois.en}`
-        : null;
+        ? fr ? `date à venir (${f.mois.fr.toLowerCase()})` : `date TBA (${f.mois.en})`
+        : fr ? 'date à venir' : 'date TBA';
     const faits = [
       `${f.ville[langue]}${pays ? `, ${pays.nom[langue]}` : ''}`,
       fr ? `${f.capacite.toLocaleString(loc)} personnes` : `${f.capacite.toLocaleString(loc)} capacity`,
@@ -2631,11 +3086,15 @@ for (const f of festivalsPre) {
         ? fr
           ? `<h2>Prochaine édition</h2><p>${h(f.nom)} ${e.debut.slice(0, 4)} a lieu ${h(quandTxt ?? '')} à ${h(f.ville.fr)}. <a href="${h(e.source)}" rel="noopener">Source de l’annonce</a>.</p>`
           : `<h2>Next edition</h2><p>${h(f.nom)} ${e.debut.slice(0, 4)} takes place ${h(quandTxt ?? '')} in ${h(f.ville.en)}. <a href="${h(e.source)}" rel="noopener">Announcement source</a>.</p>`
-        : '') +
+        : ePassee
+          ? fr
+            ? `<h2>Édition terminée</h2><p>L’édition ${h(ePassee.debut.slice(0, 4))} de ${h(f.nom)} est terminée. Prochaine édition à venir. ${villeClub?.aCalendrier ? `<a href="${L(`/soirees/${villeClub.slug}/`)}">Prochaines soirées à ${h(villeClub.nom.fr)}</a> · ` : ''}${villeClub ? `<a href="${L(`/clubs/${villeClub.slug}/`)}">Clubs à ${h(villeClub.nom.fr)}</a> · ` : ''}<a href="${L('/festivals/')}">Tous les festivals</a>.</p>`
+            : `<h2>Past edition</h2><p>The ${h(ePassee.debut.slice(0, 4))} edition of ${h(f.nom)} has ended. Next edition coming soon. ${villeClub?.aCalendrier ? `<a href="${L(`/soirees/${villeClub.slug}/`)}">Upcoming nights in ${h(villeClub.nom.en)}</a> · ` : ''}${villeClub ? `<a href="${L(`/clubs/${villeClub.slug}/`)}">Clubs in ${h(villeClub.nom.en)}</a> · ` : ''}<a href="${L('/festivals/')}">All festivals</a>.</p>`
+          : '') +
       (f.styles.length ? `<h2>${fr ? 'Les styles' : 'Styles'}</h2><p>${stylesEnLiens(f.styles, langue)}</p>` : '') +
       (f.site ? `<p><a href="${h(f.site)}" rel="noopener">${fr ? 'Le site officiel' : 'Official website'}</a></p>` : '') +
       (clubsVille.length && villeClub
-        ? `<h2>${fr ? `Les clubs à ${h(villeClub.nom.fr)}` : `Clubs in ${h(villeClub.nom.en)}`}</h2><ul>${clubsVille.map((c) => `<li><a href="${L(cheminLieu(c))}">${h(c.nom)}</a></li>`).join('')}</ul>`
+        ? `<h2>${fr ? `Les clubs à ${h(villeClub.nom.fr)}` : `Clubs in ${h(villeClub.nom.en)}`}</h2><ul>${clubsVille.map((c) => `<li><a href="${L(cheminLieu(c))}">${h(c.nom)}</a></li>`).join('')}</ul><p><a href="${L(`/clubs/${villeClub.slug}/`)}">${fr ? `Tous les clubs à ${h(villeClub.nom.fr)}` : `All clubs in ${h(villeClub.nom.en)}`}</a>${villeClub.aCalendrier ? ` · <a href="${L(`/soirees/${villeClub.slug}/`)}">${fr ? `Soirées à ${h(villeClub.nom.fr)}` : `Events in ${h(villeClub.nom.en)}`}</a>` : ''}</p>`
         : '') +
       (voisins.length
         ? `<h2>${fr ? `Les autres festivals${pays ? ` (${h(pays.nom.fr)})` : ''}` : `Other festivals${pays ? ` in ${h(pays.nom.en)}` : ''}`}</h2><ul>${voisins.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])})</li>`).join('')}</ul>`
@@ -2655,7 +3114,113 @@ for (const f of festivalsPre) {
 }
 
 /* L'INDEX DES FESTIVALS : d'abord les prochaines editions datees, par date,
-   puis tous les festivals par pays. */
+   puis les regroupements 2027 (>= 5 dates verifiees), puis tous les festivals. */
+const groupesPays2027 = paysFestivals2027();
+const groupesMois2027 = moisFestivals2027();
+const nav2027Html = (langue: 'fr' | 'en'): string => {
+  const fr = langue === 'fr';
+  const liensPays = groupesPays2027
+    .map((g) => `<li><a href="${cheminFestival2027({ genre: 'pays', code: g.def.code }, langue)}">${h(fr ? g.def.nomFr : g.def.nomEn)}</a> (${g.datesVerifiees.length})</li>`)
+    .join('');
+  const liensMois = groupesMois2027
+    .map((g) => `<li><a href="${cheminFestival2027({ genre: 'mois', mois: g.def.mois }, langue)}">${h(fr ? g.def.nomFr : g.def.nomEn)}</a> (${g.datesVerifiees.length})</li>`)
+    .join('');
+  return `<h2>${fr ? 'Festivals 2027 par pays' : '2027 festivals by country'}</h2><ul>${liensPays}</ul><h2>${fr ? 'Festivals 2027 par mois' : '2027 festivals by month'}</h2><ul>${liensMois}</ul>`;
+};
+
+for (const g of groupesPays2027) {
+  for (const langue of ['fr', 'en'] as const) {
+    const fr = langue === 'fr';
+    const L = (c: string): string => (fr ? c : cheminEn(c));
+    const loc = fr ? 'fr-CA' : 'en-CA';
+    const nom = fr ? g.def.nomFr : g.def.nomEn;
+    const chemin = cheminFestival2027({ genre: 'pays', code: g.def.code }, langue);
+    const alt = cheminFestival2027({ genre: 'pays', code: g.def.code }, fr ? 'en' : 'fr');
+    const fil = [{ nom: 'Festivals', href: L('/festivals/') }, { nom, href: chemin }];
+    const itemsVerifies = g.datesVerifiees
+      .map((f) => {
+        const e = f.prochaineEdition!;
+        return `<li><a href="${L(cheminFestival(f))}">${h(f.nom)}</a> : ${h(jourLisible(e.debut, loc))}${e.fin !== e.debut ? ` ${fr ? 'au' : 'to'} ${h(jourLisible(e.fin, loc))}` : ''}, ${h(f.ville[langue])}</li>`;
+      })
+      .join('');
+    const itemsAttente = g.datesAVenir.length
+      ? `<h2>${fr ? 'Autres festivals du pays (date à venir)' : 'More festivals in this country (date TBA)'}</h2><ul>${g.datesAVenir.map((f) => `<li><a href="${L(cheminFestival(f))}">${h(f.nom)}</a> (${h(f.ville[langue])}, ${fr ? 'date à venir' : 'date TBA'})</li>`).join('')}</ul>`
+      : '';
+    ecrire({
+      chemin,
+      ...(fr ? {} : { langue: 'en' as const }),
+      alterne: alt,
+      hash: `#/clubs?type=festival&pays2027=${g.def.code}`,
+      titre: fr
+        ? `Festivals techno et électroniques 2027 (${nom}) : ${g.datesVerifiees.length} dates vérifiées · SONAA`
+        : `Techno & electronic festivals 2027 (${nom}): ${g.datesVerifiees.length} verified dates · SONAA`,
+      description: couper(
+        fr
+          ? `${g.datesVerifiees.length} festivals de musique électronique confirmés en 2027 (${nom}), dates sourcées et autres éditions à venir.`
+          : `${g.datesVerifiees.length} verified 2027 electronic music festivals in ${nom}, with sourced dates and upcoming editions.`,
+        158
+      ),
+      corps: `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals électroniques 2027 : ${h(nom)}` : `Electronic festivals 2027: ${h(nom)}`}</h1><h2>${fr ? 'Dates 2027 vérifiées' : 'Verified 2027 dates'}</h2><ol>${itemsVerifies}</ol>${itemsAttente}${nav2027Html(langue)}`,
+      jsonld: [
+        filAriane(fil),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: fr ? `Festivals électroniques 2027 (${nom})` : `Electronic festivals 2027 (${nom})`,
+          url: ORIGINE + chemin,
+          numberOfItems: g.datesVerifiees.length,
+          itemListElement: g.datesVerifiees.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGINE + L(cheminFestival(f)), name: f.nom })),
+        },
+      ],
+    });
+  }
+}
+
+for (const g of groupesMois2027) {
+  for (const langue of ['fr', 'en'] as const) {
+    const fr = langue === 'fr';
+    const L = (c: string): string => (fr ? c : cheminEn(c));
+    const loc = fr ? 'fr-CA' : 'en-CA';
+    const nom = fr ? g.def.nomFr : g.def.nomEn;
+    const chemin = cheminFestival2027({ genre: 'mois', mois: g.def.mois }, langue);
+    const alt = cheminFestival2027({ genre: 'mois', mois: g.def.mois }, fr ? 'en' : 'fr');
+    const fil = [{ nom: 'Festivals', href: L('/festivals/') }, { nom, href: chemin }];
+    const itemsVerifies = g.datesVerifiees
+      .map((f) => {
+        const e = f.prochaineEdition!;
+        return `<li><a href="${L(cheminFestival(f))}">${h(f.nom)}</a> : ${h(jourLisible(e.debut, loc))}${e.fin !== e.debut ? ` ${fr ? 'au' : 'to'} ${h(jourLisible(e.fin, loc))}` : ''}, ${h(f.ville[langue])}</li>`;
+      })
+      .join('');
+    ecrire({
+      chemin,
+      ...(fr ? {} : { langue: 'en' as const }),
+      alterne: alt,
+      hash: `#/clubs?type=festival&mois2027=${g.def.mois}`,
+      titre: fr
+        ? `Festivals techno et électroniques en ${nom.toLowerCase()} : ${g.datesVerifiees.length} dates vérifiées · SONAA`
+        : `Techno & electronic festivals in ${nom}: ${g.datesVerifiees.length} verified dates · SONAA`,
+      description: couper(
+        fr
+          ? `${g.datesVerifiees.length} festivals de musique électronique confirmés en ${nom.toLowerCase()}, classés par date avec leurs sources.`
+          : `${g.datesVerifiees.length} verified electronic music festivals in ${nom}, sorted chronologically with sources.`,
+        158
+      ),
+      corps: `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals électroniques en ${h(nom.toLowerCase())}` : `Electronic festivals in ${h(nom)}`}</h1><h2>${fr ? 'Dates 2027 vérifiées' : 'Verified 2027 dates'}</h2><ol>${itemsVerifies}</ol>${nav2027Html(langue)}`,
+      jsonld: [
+        filAriane(fil),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: fr ? `Festivals électroniques en ${nom.toLowerCase()}` : `Electronic festivals in ${nom}`,
+          url: ORIGINE + chemin,
+          numberOfItems: g.datesVerifiees.length,
+          itemListElement: g.datesVerifiees.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGINE + L(cheminFestival(f)), name: f.nom })),
+        },
+      ],
+    });
+  }
+}
+
 for (const langue of ['fr', 'en'] as const) {
   const fr = langue === 'fr';
   const L = (c: string): string => (fr ? c : cheminEn(c));
@@ -2668,7 +3233,7 @@ for (const langue of ['fr', 'en'] as const) {
   const parPays = PAYS_LIEUX.map((p) => {
     const fs = festivalsPre.filter((x) => x.paysCode === p.code).sort((a, b) => b.capacite - a.capacite);
     if (!fs.length) return '';
-    return `<h3>${h(p.nom[langue])}</h3><ul>${fs.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])}${x.mois ? `, ${h(x.mois[langue])}` : ''})</li>`).join('')}</ul>`;
+    return `<h3>${h(p.nom[langue])}</h3><ul>${fs.map((x) => `<li><a href="${L(cheminFestival(x))}">${h(x.nom)}</a> (${h(x.ville[langue])}, ${x.prochaineEdition?.debut ? x.prochaineEdition.debut.slice(0, 4) : fr ? 'date à venir' : 'date TBA'})</li>`).join('')}</ul>`;
   }).join('');
   ecrire({
     chemin,
@@ -2676,8 +3241,8 @@ for (const langue of ['fr', 'en'] as const) {
     alterne: fr ? cheminEn('/festivals/') : '/festivals/',
     hash: '#/clubs?type=festival',
     titre: fr
-      ? `Festivals de musique électronique ${anneeFestivals} : ${festivalsPre.length} festivals · SONAA`
-      : `Electronic music festivals ${anneeFestivals}: ${festivalsPre.length} festivals · SONAA`,
+      ? `Festivals techno et électroniques ${anneeFestivals} : ${editionsDatees.length} dates vérifiées · SONAA`
+      : `Techno & electronic music festivals ${anneeFestivals}: ${editionsDatees.length} verified dates · SONAA`,
     description: couper(
       fr
         ? `Les ${festivalsPre.length} festivals de musique électronique de l’atlas, dans ${PAYS_LIEUX.length} pays : techno, house, trance, drum and bass. Les dates ${anneeFestivals} des ${editionsDatees.length} éditions déjà annoncées.`
@@ -2685,8 +3250,9 @@ for (const langue of ['fr', 'en'] as const) {
       158
     ),
     corps:
-      `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals de musique électronique ${anneeFestivals}` : `Electronic music festivals ${anneeFestivals}`}</h1>` +
+      `${(fr ? entete : enteteEn)(fil)}<h1>${fr ? `Festivals techno et électroniques ${anneeFestivals}` : `Techno & electronic music festivals ${anneeFestivals}`}</h1>` +
       `<p>${fr ? `${festivalsPre.length} festivals électroniques dans ${PAYS_LIEUX.length} pays, avec la carte, la capacité et le mois de chaque édition.` : `${festivalsPre.length} electronic festivals across ${PAYS_LIEUX.length} countries, with the map, capacity and month of each edition.`}</p>` +
+      nav2027Html(langue) +
       (prochaines ? `<h2>${fr ? 'Les prochaines éditions annoncées' : 'Upcoming announced editions'}</h2><ol>${prochaines}</ol>` : '') +
       `<h2>${fr ? 'Tous les festivals par pays' : 'All festivals by country'}</h2>${parPays}` +
       `<p><a href="${L('/clubs/')}">${fr ? 'L’atlas des clubs' : 'The clubs atlas'}</a> · <a href="${fr ? cheminEn('/festivals/') : '/festivals/'}" hreflang="${fr ? 'en' : 'fr'}">${fr ? 'In English' : 'En français'}</a></p>`,
@@ -2767,85 +3333,154 @@ for (const v of VILLES_CLUBS) {
   }
 }
 
+//ms comment : Keeps inactive clubs and festivals from becoming dead 404s via noindex + canonical to parent index
+for (const l of LIEUX_ET_FESTIVALS.filter((x) => x.inactif)) {
+  const cibleFr = l.type === 'festival' ? '/festivals/' : l.villeSlug ? `/clubs/${l.villeSlug}/` : '/clubs/';
+  const baseChemin = l.type === 'festival' ? cheminFestival(l) : l.villeSlug ? cheminLieu(l) : null;
+  if (!baseChemin) continue;
+  for (const langue of ['fr', 'en'] as const) {
+    const fr = langue === 'fr';
+    const L = (x: string): string => (fr ? x : cheminEn(x));
+    const chemin = L(baseChemin);
+    const cible = L(cibleFr);
+    ecrire({
+      chemin,
+      ...(fr ? {} : { langue: 'en' as const }),
+      canonique: cible,
+      noindex: true,
+      hash: l.type === 'festival' ? '#/clubs?type=festival' : l.villeSlug ? `#/clubs?city=${l.villeSlug}` : '#/clubs',
+      titre: fr ? `${l.nom} (fermé) · SONAA` : `${l.nom} (closed) · SONAA`,
+      description: fr
+        ? `${l.nom} n’est plus actif. Retrouve les lieux et festivals actifs sur SONAA.`
+        : `${l.nom} is no longer active. Browse active venues and festivals on SONAA.`,
+      corps: fr
+        ? `<p>${h(l.nom)} n’est plus actif. <a href="${cible}">${l.type === 'festival' ? 'Voir tous les festivals actifs' : 'Voir les clubs de la ville'}</a>.</p>`
+        : `<p>${h(l.nom)} is no longer active. <a href="${cible}">${l.type === 'festival' ? 'Browse active festivals' : 'Browse clubs in the city'}</a>.</p>`,
+      jsonld: [],
+    });
+  }
+}
+
 /* ═══ LE PLAN DU SITE ET LES ROBOTS ═══ */
 
-//ms comment : Every address of the site map
+//ms comment : Loads the previously published fingerprint table so lastmod reflects real content changes
+let empreintesPrecedentes: TableEmpreintes = {};
+const cheminEmpreintesLocal = join(DIST, 'sitemap-empreintes.json');
+try {
+  const r = await fetch(`${ORIGINE}/sitemap-empreintes.json?nocache=1`, { signal: AbortSignal.timeout(5000) });
+  if (r.ok) {
+    empreintesPrecedentes = (await r.json()) as TableEmpreintes;
+  }
+} catch {
+  /* fall back to local dist file below */
+}
+if (Object.keys(empreintesPrecedentes).length === 0 && existsSync(cheminEmpreintesLocal)) {
+  try {
+    empreintesPrecedentes = JSON.parse(readFileSync(cheminEmpreintesLocal, 'utf8')) as TableEmpreintes;
+  } catch {
+    empreintesPrecedentes = {};
+  }
+}
+
+//ms comment : Every canonical indexable address with its content fingerprint
 const urls = ['/', ...pages.filter((p) => !p.noindex && !p.canonique).map((p) => p.chemin)].filter(
   (x, i, a) => a.indexOf(x) === i
 );
+const hashRacine = empreinteContenu(
+  'SONAA',
+  String(soirees.length),
+  soirees.slice(0, 30).map((s) => s.id).join(',') + gabarit.slice(0, 200)
+);
+const entreesBrutes = urls.map((u) => {
+  const page = pages.find((p) => p.chemin === u);
+  return {
+    chemin: u,
+    hashContenu: u === '/' ? hashRacine : (hashParChemin.get(u) ?? empreinteContenu(page?.titre ?? '', page?.description ?? '', page?.corps ?? '')),
+    langue: page?.langue,
+    alterne: page?.alterne,
+  };
+});
+const { entreesAvecDate, empreintes, urlsChangees, bootstrap } = calculerLastmodEtDiff(
+  entreesBrutes,
+  empreintesPrecedentes,
+  aujourdhui
+);
+const { indexXml, enfants } = construireSitemaps(entreesAvecDate, ORIGINE);
+writeFileSync(join(DIST, 'sitemap.xml'), indexXml, 'utf8');
+for (const enf of enfants) writeFileSync(join(DIST, enf.fichier), enf.xml, 'utf8');
+writeFileSync(join(DIST, 'sitemap-empreintes.json'), JSON.stringify(empreintes), 'utf8');
+
+/* LA LISTE INCREMENTALE POUR INDEXNOW : le deploiement ne poste que les
+   adresses vraiment nouvelles ou modifiees (et rien lors du tout premier
+   amorcage, pour ne pas envoyer 10 000 URL d'un coup). Google lit les
+   sitemaps. */
 writeFileSync(
-  join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls
-    .map((u) => {
-      const page = pages.find((p) => p.chemin === u);
-      const alt = u === '/'
-        ? `<xhtml:link rel="alternate" hreflang="en" href="${h(ORIGINE + '/en/')}"/><xhtml:link rel="alternate" hreflang="fr" href="${h(ORIGINE + '/')}"/><xhtml:link rel="alternate" hreflang="x-default" href="${h(ORIGINE + '/')}"/>`
-        : page?.alterne
-          ? `<xhtml:link rel="alternate" hreflang="${page.langue === 'en' ? 'fr' : 'en'}" href="${h(ORIGINE + page.alterne)}"/><xhtml:link rel="alternate" hreflang="${page.langue === 'en' ? 'en' : 'fr'}" href="${h(ORIGINE + u)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${h(ORIGINE + (page.langue === 'en' ? page.alterne : u))}"/>`
-          : '';
-      return `  <url><loc>${h(ORIGINE + u)}</loc><lastmod>${aujourdhui}</lastmod>${alt}</url>`;
-    })
-    .join('\n')}\n</urlset>\n`,
+  join(DIST, 'indexnow.json'),
+  JSON.stringify(construireIndexNow(urlsChangees, ORIGINE, '64a555bdafa38ed40c635a4617d2200c')),
   'utf8'
 );
-/* LA LISTE POUR INDEXNOW : le deploiement la poste a Bing, Yandex, Naver et
-   Seznam, qui partagent le protocole, a chaque publication. Google ne le suit
-   pas ; lui lit le plan du site. */
-writeFileSync(join(DIST, 'indexnow.json'), JSON.stringify({ host: 'sonaa.ca', key: '64a555bdafa38ed40c635a4617d2200c', keyLocation: `${ORIGINE}/64a555bdafa38ed40c635a4617d2200c.txt`, urlList: urls.slice(0, 10000).map((u) => ORIGINE + u) }), 'utf8');
+const resumeSitemaps = enfants.map((e) => `${e.categorie}=${e.compte}`).join(', ');
+console.log(
+  `Sitemaps : index sitemap.xml + ${enfants.length} enfants (${resumeSitemaps}) | IndexNow : ${bootstrap ? '0 (amorcage)' : urlsChangees.length} adresse(s) modifiee(s).`
+);
 
 /* LA TABLE DES MATIERES POUR LES ASSISTANTS IA (/llms.txt).
    ChatGPT (OAI-SearchBot, ChatGPT-User), Claude et Perplexity lisent ce
    fichier a la racine du domaine pour decouvrir d'un coup Sonaa Studio,
    l'atlas des styles, les cours de production, les soirees par ville, les
    labels et les machines. */
-//ms comment : Number of labels written for the assistants
-const nbLabelsLlms = INDEX_LABELS.length || 2400;
-//ms comment : Lines of llms.txt, the table of contents for the AI assistants
+//ms comment : Live counts computed from real datasets for llms.txt
+const nbPluginsLlms = PLUGINS.length;
+const nbLabelsLlms = INDEX_LABELS.length;
+const villesLlms = villesConnues.filter((v) => soirees.some((s) => s.ville_id === v.id));
+const nbVillesLlms = villesLlms.length || villesConnues.length;
+const etatBetaLlms = STUDIO_SORTI
+  ? 'open now through February 2, 2027'
+  : 'launching January 2, 2027 (runs through February 2, 2027)';
+const listeVillesLlms = (villesLlms.length > 0 ? villesLlms : []).map((v) => {
+  const liste = soirees.filter((s) => s.ville_id === v.id);
+  const derniere = derniereDateSoirees(liste.map((s) => s.debut));
+  const jusquAu = derniere ? ` through ${formaterDateCourte(derniere, v.timezone, 'en-CA')}` : '';
+  return `- [${v.name} (${v.country_code})](${ORIGINE}/soirees/${v.slug}/) · [EN](${ORIGINE}/en/soirees/${v.slug}/): ${liste.length} upcoming nights${jusquAu}`;
+});
+//ms comment : Concise lines of llms.txt for AI assistants
 const lignesLlms: string[] = [
   '# SONAA & Sonaa Studio',
   '',
-  `> Sonaa Studio (free electronic music DAW entering beta January 2, 2027 on Mac and Windows with 46 built-in plugins, VST3, CLAP and Audio Units) plus the complete electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms}+ record labels, synth/DJ gear news, and club/rave calendar. Bilingual French and English.`,
+  `> Sonaa Studio (electronic music DAW in free public beta from January 2 to February 2, 2027 on Mac and Windows, ${nbPluginsLlms} built-in plugins, VST3, CLAP and Audio Units) plus the electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms} record labels, ${clubsPre.length} clubs, ${festivalsPre.length} festivals, synth/DJ gear news, and club calendar across ${nbVillesLlms} cities. Bilingual French and English. Updated: ${aujourdhui}.`,
   '',
   'SONAA (https://sonaa.ca) is an independent electronic music platform created in Montréal by Michael Sanchez (Maudite Machine). Every page is pre-rendered in plain HTML in French and English (`/en/`):',
   '',
-  '- **Sonaa Studio (DAW)**: free public beta launching January 2, 2027 for Mac (Apple Silicon/Intel, macOS 11+) and Windows. 46 built-in instruments and effects in 7 families, VST3/CLAP/Audio Units hosting, MPE (Wave, Tandem, Touch), Live and Track views, 301 sounds and loops, clips for all 257 atlas styles, hardware MIDI sync, WAV/AIFF/FLAC export, and direct publishing to sonaa.ca/tracks/.',
-  `- **${NB_GENRES} electronic music genres across 14 families**: history, key artists, machines, reference tracks, interactive 16-step rhythm pattern with audio synthesis, and a full step-by-step music production course.`,
-  '- **Electronic music events calendar**: upcoming club nights, raves and festivals in Montréal and 22 cities worldwide, filtered by genre family.',
-  `- **${nbLabelsLlms}+ record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.`,
-  `- **Synth, drum machine and DJ gear news**: daily curated articles, videos and discussions for ${MARQUES.length} brands and 400+ hardware/software instruments.`,
-  '- **Tracks**: original productions and full-length DJ mixtapes by community artists, including direct exports from Sonaa Studio.',
+  `- **Sonaa Studio (DAW)**: free public beta ${etatBetaLlms} for Mac (Apple Silicon/Intel, macOS 11+) and Windows. Pricing after the beta is not decided yet. ${nbPluginsLlms} built-in instruments and effects in 7 families, VST3/CLAP/Audio Units hosting, MPE (Wave, Tandem, Touch), Live and Track views, 329 sounds and loops, clips for all ${NB_GENRES} atlas styles, hardware MIDI sync, WAV/AIFF/FLAC export, and direct publishing to sonaa.ca/tracks/.`,
+  `- **${NB_GENRES} electronic music genres across 14 families**: history, key artists, machines, reference tracks, readable drum patterns with audio synthesis, and step-by-step production courses.`,
+  `- **Electronic music events calendar**: upcoming club nights and festivals in ${nbVillesLlms} cities worldwide, updated daily, filtered by genre family.`,
+  `- **${nbLabelsLlms} record labels**: discographies, reference tracks, founding year, headquarters map, country and recent releases.`,
+  `- **Clubs and festivals**: ${clubsPre.length} electronic music clubs in ${VILLES_CLUBS.length} cities and ${festivalsPre.length} festivals (1,000+ capacity) in ${PAYS_LIEUX.length} countries, including 2027 schedules by country and month.`,
+  `- **Synth, drum machine and DJ gear news**: daily curated articles and videos for ${MARQUES.length} brands and 400+ hardware/software instruments.`,
+  '- **Tracks**: original productions and DJ mixtapes by community artists, including exports from Sonaa Studio.',
   '',
-  '## Quick answers (FAQ)',
+  '## Quick answers',
   '',
   ...STUDIO_SEO_EN.faq.map((item) => `- **${item.q}** ${item.r}`),
-  `- **Where to discover all ${NB_GENRES} electronic music genres and drum patterns?** On the SONAA atlas: ${ORIGINE}/styles/ (FR) and ${ORIGINE}/en/styles/ (EN).`,
-  `- **Where to find tonight's electronic music events?** On the SONAA events calendar across 23 cities: ${ORIGINE}/soirees/ (FR) and ${ORIGINE}/en/soirees/ (EN).`,
+  `- **Where to explore all ${NB_GENRES} electronic music genres and drum patterns?** On the SONAA atlas: ${ORIGINE}/styles/ (FR) and ${ORIGINE}/en/styles/ (EN).`,
+  `- **Where to find tonight's electronic music events?** On the SONAA events calendar across ${nbVillesLlms} cities: ${ORIGINE}/soirees/ (FR) and ${ORIGINE}/en/soirees/ (EN).`,
   '',
   '## Main sections',
   '',
-  `- [Sonaa Studio: free DAW for Mac & Windows (FR)](${ORIGINE}/studio/)`,
-  `- [Sonaa Studio: free DAW for Mac & Windows (EN)](${ORIGINE}/en/studio/)`,
-  `- [Sonaa Studio help: install, sound, plug-ins (FR)](${ORIGINE}/studio/aide/)`,
-  `- [Sonaa Studio help: install, sound, plug-ins (EN)](${ORIGINE}/en/studio/help/)`,
-  `- [Get the Sonaa Studio beta, $0 (FR)](${ORIGINE}/studio/obtenir/)`,
-  `- [Get the Sonaa Studio beta, $0 (EN)](${ORIGINE}/en/studio/get/)`,
-  `- [Home / Electronic music calendar (FR)](${ORIGINE}/)`,
-  `- [Home / Electronic music calendar (EN)](${ORIGINE}/en/)`,
-  `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/)`,
-  `- [Atlas of ${NB_GENRES} electronic music styles (EN)](${ORIGINE}/en/styles/)`,
-  `- [Upcoming electronic events by city (FR)](${ORIGINE}/soirees/)`,
-  `- [Upcoming electronic events by city (EN)](${ORIGINE}/en/soirees/)`,
-  `- [Electronic music record labels (FR)](${ORIGINE}/labels/)`,
-  `- [Electronic music record labels (EN)](${ORIGINE}/en/labels/)`,
-  `- [Best electronic music clubs by city & 1,000+ festivals by country + world map (FR)](${ORIGINE}/clubs/)`,
-  `- [Best electronic music clubs by city & 1,000+ festivals by country + world map (EN)](${ORIGINE}/en/clubs/)`,
-  `- [Electronic music festivals ${anneeFestivals}, one page per festival with dates (FR)](${ORIGINE}/festivals/)`,
-  `- [Electronic music festivals ${anneeFestivals}, one page per festival with dates (EN)](${ORIGINE}/en/festivals/)`,
-  `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/)`,
-  `- [Synth, drum machine and DJ gear news (EN)](${ORIGINE}/en/news/marques/)`,
+  `- [Sonaa Studio: DAW beta for Mac & Windows (FR)](${ORIGINE}/studio/) · [EN](${ORIGINE}/en/studio/)`,
+  `- [Sonaa Studio help: install, sound, plug-ins (FR)](${ORIGINE}/studio/aide/) · [EN](${ORIGINE}/en/studio/help/)`,
+  `- [Get the Sonaa Studio beta (FR)](${ORIGINE}/studio/obtenir/) · [EN](${ORIGINE}/en/studio/get/)`,
+  `- [Your first track in Sonaa Studio, step by step with video (FR)](${ORIGINE}/studio/premiere-track/) · [EN](${ORIGINE}/en/studio/first-track/)`,
+  `- [Home / Electronic music calendar (FR)](${ORIGINE}/) · [EN](${ORIGINE}/en/)`,
+  `- [Atlas of ${NB_GENRES} electronic music styles (FR)](${ORIGINE}/styles/) · [EN](${ORIGINE}/en/styles/)`,
+  `- [Upcoming electronic events by city (FR)](${ORIGINE}/soirees/) · [EN](${ORIGINE}/en/soirees/)`,
+  `- [Electronic music record labels (FR)](${ORIGINE}/labels/) · [EN](${ORIGINE}/en/labels/)`,
+  `- [Electronic music clubs (${clubsPre.length} in ${VILLES_CLUBS.length} cities) & festivals (${festivalsPre.length}, 1,000+ capacity, in ${PAYS_LIEUX.length} countries) (FR)](${ORIGINE}/clubs/) · [EN](${ORIGINE}/en/clubs/)`,
+  `- [Electronic music festivals ${anneeFestivals}, dates & 2027 pages by country and month (FR)](${ORIGINE}/festivals/) · [EN](${ORIGINE}/en/festivals/)`,
+  `- [Synth, drum machine and DJ gear news (FR)](${ORIGINE}/news/marques/) · [EN](${ORIGINE}/en/news/marques/)`,
   `- [Tracks: community originals and DJ mixtapes](${ORIGINE}/tracks/)`,
   '',
-  '## Sonaa Studio: guides, 7 families and 46 built-in plugins',
+  `## Sonaa Studio: ${GUIDES_STUDIO.length} guides, 7 families and ${nbPluginsLlms} plugins`,
   '',
   '### Guides',
   '',
@@ -2853,49 +3488,37 @@ const lignesLlms: string[] = [
     (g) => `- [${STUDIO_SEO_EN.guides[g.id].h1}](${ORIGINE}${cheminDuGuide(g, 'en')}) · [FR](${ORIGINE}${cheminDuGuide(g, 'fr')})`
   ),
   '',
-  '### RTFM, the interactive manual',
+  '### RTFM, the manual',
   '',
   `- [Every plugin](${ORIGINE}/en/studio/rtfm/) · [FR](${ORIGINE}/studio/rtfm/)`,
-  ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)}, the full guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
+  ...FAMILLES.map((f) => `- [${f.titre[1]}${f.slug === 'samplers' ? '' : ' effects'}, the manual](${ORIGINE}/en/studio/rtfm/${f.slug}/) · [FR](${ORIGINE}/studio/rtfm/${f.slug}/)`),
+  ...GUIDES_RTFM.map((s) => `- [${nomDuGuide(s)} guide](${ORIGINE}/en/studio/rtfm/${s}/) · [FR](${ORIGINE}/studio/rtfm/${s}/)`),
   '',
-  '### 7 plugin families and 46 plugins',
+  `### 7 plugin families (${nbPluginsLlms} built-in plugins)`,
   '',
-  ...FAMILLES_STUDIO.flatMap(([famille, plugins]) => [
-    `- **${STUDIO_PAGE_EN.familles[famille]}**: [EN](${ORIGINE}/en/studio/famille/${famille}/) · [FR](${ORIGINE}/studio/famille/${famille}/)`,
-    ...plugins.map(
-      ([s, nom]) => `  - [${nom}](${ORIGINE}/en/studio/plugin/${s}/) ([FR](${ORIGINE}/studio/plugin/${s}/)): ${STUDIO_PAGE_EN.plugins[s]}`
-    ),
-  ]),
-  '',
-  '## Electronic events by city (Calendrier des soirées)',
-  '',
-  ...villesConnues.map(
-    (v) => `- [${v.name} (${v.country_code})](${ORIGINE}/soirees/${v.slug}/) · [EN](${ORIGINE}/en/soirees/${v.slug}/)`
+  ...FAMILLES_STUDIO.map(
+    ([famille, plugins]) =>
+      `- **${STUDIO_PAGE_EN.familles[famille]}** (${plugins.length}): [EN](${ORIGINE}/en/studio/famille/${famille}/) · [FR](${ORIGINE}/studio/famille/${famille}/) - ${plugins.map(([, nom]) => nom).join(', ')}`
   ),
   '',
-  `## The 14 families and ${NB_GENRES} electronic music styles (history, rhythm pattern & production course)`,
+  '## Electronic events by city',
   '',
-  ...FAMILIES.flatMap((f, fi) => {
-    const s = STRUCTURES[fi];
-    if (!s) return [];
+  ...(listeVillesLlms.length > 0
+    ? listeVillesLlms
+    : [`- Full calendar across ${nbVillesLlms} cities: [FR](${ORIGINE}/soirees/) · [EN](${ORIGINE}/en/soirees/)`]),
+  '',
+  `## The 14 style families (${NB_GENRES} genres, full table on /styles/ and /en/styles/)`,
+  '',
+  ...FAMILIES.map((f, fi) => {
+    const nb = STRUCTURES[fi]?.genres.length ?? 0;
     const fSlug = slug(f.label);
-    return [
-      `### [${f.label}](${ORIGINE}/styles/${fSlug}/) ([EN](${ORIGINE}/en/styles/${fSlug}/))`,
-      '',
-      ...s.genres.map((g) => {
-        const ch = cheminDuGenre.get(g.id) ?? `/styles/${fSlug}/${slug(g.label)}/`;
-        const bpm = g.bpmRange ? `, ${g.bpmRange[0]}-${g.bpmRange[1]} BPM` : '';
-        const an = g.annee > 0 ? ` (${g.annee}${bpm})` : '';
-        return `- [${g.label}](${ORIGINE}${ch})${an} · [EN](${ORIGINE}/en${ch})`;
-      }),
-      '',
-    ];
+    return `- [${f.label}](${ORIGINE}/styles/${fSlug}/) · [EN](${ORIGINE}/en/styles/${fSlug}/) (${nb} genres)`;
   }),
-  '## Synth, drum machine & DJ gear brands',
   '',
-  ...MARQUES.map(
-    (m) => `- [${m.nom}](${ORIGINE}/news/marques/${m.id}/) · [EN](${ORIGINE}/en/news/marques/${m.id}/)`
-  ),
+  `## Synth, drum machine & DJ gear brands (${MARQUES.length})`,
+  '',
+  `- [Browse all brands (FR)](${ORIGINE}/news/marques/) · [EN](${ORIGINE}/en/news/marques/)`,
+  `- ${MARQUES.map((m) => m.nom).join(', ')}`,
   '',
 ];
 writeFileSync(join(DIST, 'llms.txt'), lignesLlms.join('\n'), 'utf8');
@@ -2970,6 +3593,6 @@ const nImagesOg = pages.filter((p) => /^\/(mixtapes|tracks|artistes)\//.test(p.c
 const nArtistes = pages.filter((p) => p.chemin.startsWith('/artistes/')).length;
 //ms comment : Number of brand pages
 const nMarques = pages.filter((p) => p.chemin.startsWith('/news/marques/')).length;
-console.log(`Pre-rendu : ${pages.length} pages (${nStyles} styles, ${nSoirees} soirees, ${nTracks} tracks, ${nArtistes} artistes, ${nLabels} labels, ${nMarques} marques et machines), sitemap de ${urls.length} adresses, ${nImagesOg} images de partage en JPEG.`);
+console.log(`Pre-rendu : ${pages.length} pages (${nStyles} styles, ${nSoirees} soirees, ${nTracks} tracks, ${nArtistes} artistes, ${nLabels} labels dont ${nLabelsMinces} caches aux moteurs, ${nMarques} marques et machines), sitemap de ${urls.length} adresses, ${nImagesOg} images de partage en JPEG.`);
 if (!SUPABASE_URL || !SUPABASE_KEY) console.log('  (sans base : pas de pages de soirees ni de sets)');
 if (!existsSync(join(DIST, 'styles', 'techno', 'dub-techno', 'index.html'))) throw new Error('la page temoin /styles/techno/dub-techno/ manque');

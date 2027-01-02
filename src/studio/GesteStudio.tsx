@@ -44,12 +44,17 @@ function Telecharger({ paquets }: { readonly paquets: Telechargement }) {
   );
 }
 
-//ms comment : The main button: download, or be told of the release
-export function GesteStudio() {
+/* SUR LA PAGE DE COMMANDE (ADR-164), le compte vient d'abord, meme une fois la
+   beta ouverte, et les fichiers ensuite. Ailleurs, les fichiers partent tout de
+   suite, comme Mika l'a voulu le 26 decembre 2026. */
+//ms comment : The main button: download, or be told of the release; commande: words of the order button, on the order page only
+export function GesteStudio({ commande }: { readonly commande?: { readonly bouton: string; readonly fait: string } }) {
   //ms comment : True when the small window is open
   const [ouverte, setOuverte] = useState(false);
   //ms comment : True when the visitor comes back from Google to finish the sign-up
   const [retour, setRetour] = useState(false);
+  //ms comment : True once the order is placed
+  const [fait, setFait] = useState(false);
   const { session, chargement } = useSession();
   const paquets = useSortieStudio();
   /* LE RETOUR DE GOOGLE (ADR-149) : la page a ete quittee, la fenetre se
@@ -57,13 +62,11 @@ export function GesteStudio() {
      ne s'ouvre. Le premier bouton de la page qui lit la marque l'efface. */
   //ms comment : Opens the window again after Google
   useEffect(() => {
-    if (chargement || paquets || !reprendreBeta() || !session) return;
+    if (chargement || (paquets && !commande) || !reprendreBeta() || !session) return;
     setRetour(true);
     setOuverte(true);
-  }, [chargement, session, paquets]);
-  if (paquets) {
-    return <Telecharger paquets={paquets} />;
-  }
+  }, [chargement, session, paquets, commande]);
+  if (paquets && !commande) return <Telecharger paquets={paquets} />;
   /* SANS BASE (un build local sans ses variables), l'ancien courriel. */
   if (!contributionsActives) {
     return (
@@ -74,13 +77,22 @@ export function GesteStudio() {
   }
   return (
     <>
-      <button type="button" className="stu-geste" aria-haspopup="dialog" onClick={() => setOuverte(true)}>
-        {t.studioPrevenir}
-      </button>
+      {paquets && (session || fait) ? (
+        <Telecharger paquets={paquets} />
+      ) : commande && fait ? (
+        <p className="cmd-fait" role="status">
+          {commande.fait}
+        </p>
+      ) : (
+        <button type="button" className="stu-geste" aria-haspopup="dialog" onClick={() => setOuverte(true)}>
+          {commande?.bouton ?? t.studioPrevenir}
+        </button>
+      )}
       {ouverte && (
         <Suspense fallback={null}>
           <FenetrePrevenir
             retour={retour}
+            onFait={() => setFait(true)}
             onFermer={() => {
               setOuverte(false);
               setRetour(false);

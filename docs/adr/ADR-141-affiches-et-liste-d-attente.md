@@ -31,7 +31,7 @@ montre quatre entières, chacune avec son nom.
 ## Les affiches
 
 - **Un plugin, une affiche** (`src/studio/Affiches.tsx`), bord à bord, comme sur
-  un mur : 18 plugins, les huit batteries à l'unité sur une seule, et les quatre
+  un mur : 21 plugins (18 au départ, Hydra, Zenith et Backline le 31 décembre 2026), les huit batteries à l'unité sur une seule, et les quatre
   thèmes Rétro du logiciel sur la dernière. Elles remplacent les rangées de
   captures de `/studio/`.
 - **Ce qui les sépare d'un coup d'œil** : une figure à chacun, dessinée avec le

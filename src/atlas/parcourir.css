@@ -1788,3 +1788,155 @@ a.pv-label:focus-visible {
 .pv-grille-genres .pv-tuile.pv-tuile-genre:focus-visible .pv-tuile-detail {
   color: oklch(0.78 var(--chroma-moyenne) var(--teinte, 60));
 }
+
+/*ms comment : Filterable 257-genre comparison table on the styles index page (ADR-162) */
+.pv-tableau-section {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--filet-fort);
+}
+
+/*ms comment : Header row pairing the table title and search filter */
+.pv-tableau-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+
+/*ms comment : Section heading above the genres table */
+.pv-tableau-titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.65rem;
+  color: var(--encre-vive);
+}
+
+/*ms comment : Search input filtering the 257-genre table */
+.pv-tableau-filtre {
+  box-sizing: border-box;
+  min-width: min(320px, 100%);
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--filet-fort);
+  background: transparent;
+  color: var(--encre-vive);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+/*ms comment : Scrollable table container preventing mobile horizontal overflow */
+.pv-tableau-cadre {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/*ms comment : Clean editorial genre table using horizontal dividers only */
+.pv-tableau-genres {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.pv-tableau-genres th {
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--filet-fort);
+  color: var(--encre-douce);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pv-tableau-genres td {
+  padding: 2px 12px 2px 0;
+  border-bottom: 1px solid var(--filet);
+  color: var(--encre-vive);
+  vertical-align: middle;
+}
+
+.pv-tableau-genres a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--encre-vive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pv-tableau-genres a:hover {
+  color: var(--accent);
+}
+
+/*ms comment : Readable plain-text drum pattern block on top styles and families (ADR-162) */
+.pv-motif-bloc {
+  margin: 28px 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--filet-fort);
+  border-bottom: 1px solid var(--filet);
+}
+
+/*ms comment : Heading for the plain-text drum pattern block */
+.pv-motif-titre {
+  margin: 0 0 6px;
+  font-family: var(--police-titre);
+  font-size: 1.2rem;
+  color: var(--encre-vive);
+}
+
+/*ms comment : Short BPM and bar summary above the step grid */
+.pv-motif-resume {
+  margin: 0 0 12px;
+  color: var(--encre-douce);
+  font-size: 0.92rem;
+}
+
+/*ms comment : Scrollable container keeping the monospace pattern intact on small screens */
+.pv-motif-cadre {
+  overflow-x: auto;
+}
+
+/*ms comment : Aligned monospace step grid */
+.pv-motif-pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--encre-vive);
+  white-space: pre;
+}
+
+/*ms comment : Step symbol legend under the grid */
+.pv-motif-legende {
+  margin: 10px 0 0;
+  color: var(--encre-douce);
+  font-size: 0.82rem;
+}
+
+/*ms comment : Related festivals cross-link section inside a style page */
+.pv-festivals-lies {
+  margin: 28px 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--filet-fort);
+}
+
+.pv-festivals-lies ul {
+  margin: 10px 0 12px;
+  padding-left: 18px;
+  line-height: 1.65;
+}
+
+.pv-festivals-lies a {
+  color: var(--encre-vive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pv-festivals-lies a:hover {
+  color: var(--accent);
+}
+

@@ -37,14 +37,17 @@
  * dans le Worker.
  */
 
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { Apparition } from '../design/mouvement.tsx';
 import { HeroAccueil, type AfficheHero } from './HeroAccueil.tsx';
 import { ChoixStyles, EST_FAMILLE, LABEL_DE_STYLE } from './ChoixStyles.tsx';
-import { FAMILIES, STRUCTURES } from './structures.ts';
+import RESUME_STYLES from '../data/resume-styles.json';
+import { VILLES_CLUBS } from '../data/villes-clubs.ts';
+import { poserTitrePage } from '../lib/seo-tete.ts';
+import { derniereDateSoirees, formaterDateCourte } from '../lib/resume-ville-soirees.ts';
 import { resoudreVille, type Ville } from '../lib/ville-active.ts';
 import {
   enregistrerVilleDattache,
@@ -68,6 +71,7 @@ import { AjouterSoiree } from './AjouterSoiree.tsx';
 import { PartageSoiree } from './PartageSoiree.tsx';
 import { MettreEnAvant } from './MettreEnAvant.tsx';
 import { BoutonBillets } from './BoutonBillets.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 import { confirmerMise, enAvantDabord, misesEnAvant, sessionDeLAdresse } from '../lib/mise-en-avant.ts';
 import { useSession } from '../lib/useSession.ts';
 import { parametreDuLien, useParametreDuLien } from '../lib/parametre.ts';
@@ -150,12 +154,13 @@ function villesParPays(villes: readonly Ville[]): [string, Ville[]][] {
 }
 
 /* La famille d'un genre, pour pouvoir elargir a elle quand RA ne connait pas
-   le style precis. Calculee une fois : STRUCTURES ne bouge pas. */
+   le style precis. Calculee une fois depuis resume-styles.json (37 Ko). */
 //ms comment : Family of each style
 const FAMILLE_DE_GENRE = new Map<string, string>();
-FAMILIES.forEach((f, i) => {
-  for (const g of STRUCTURES[i]?.genres ?? []) FAMILLE_DE_GENRE.set(g.id, f.id);
-});
+for (const g of RESUME_STYLES.genres) {
+  const f = RESUME_STYLES.familles[g.fi];
+  if (f) FAMILLE_DE_GENRE.set(g.id, f.id);
+}
 
 /* CE QU'UNE PASTILLE DE SOURCE DIT, ET CE QU'ELLE NE DIT PAS. Elle nomme la
    provenance, elle ne la juge pas : « Shotgun » est un fait verifiable, pas
@@ -521,6 +526,11 @@ function troisEnTete(liste: readonly Soiree[], vedettes: ReadonlySet<string>): S
     .slice(0, 3);
 }
 
+//ms comment : How many events of the first day come before the Sonaa Studio strip
+const AVANT_LA_BANDE = 8;
+//ms comment : Time in ms after which the strip shows at the foot of the page, when the events are still not there
+const ATTENTE_DE_LA_BANDE = 6000;
+
 //ms comment : The calendar page
 export function CalendrierPage() {
   //ms comment : Cities read from the database
@@ -542,10 +552,18 @@ export function CalendrierPage() {
   //ms comment : True when the city is known
   const [prete, setPrete] = useState(false);
 
+  //ms comment : Event family requested by the URL anchor, read once
+  const [familleLien] = useState<string | null>(() => {
+    const h = window.location.hash;
+    const i = h.indexOf('?');
+    if (i < 0) return null;
+    const f = new URLSearchParams(h.slice(i + 1)).get('famille');
+    return f && EST_FAMILLE.has(f) ? f : null;
+  });
   //ms comment : Styles followed by the visitor
   const [styles, setStyles] = useState<string[]>(() => stylesSuivis());
   //ms comment : Style used as a filter
-  const [styleActif, setStyleActif] = useState<string | null>(null);
+  const [styleActif, setStyleActif] = useState<string | null>(() => familleLien);
   //ms comment : Period shown
   const [vue, setVue] = useState<Vue>(() => parametreDuLien('quand', QUANDS) ?? 'aujourdhui');
   //ms comment : Text typed in the search
@@ -875,6 +893,53 @@ export function CalendrierPage() {
   useEffect(charger, [charger]);
 
   const slugVille = ville?.slug ?? null;
+  //ms comment : City name available synchronously on first render for city event pages
+  const nomVilleAffiche =
+    ville?.name ??
+    (slugVille || slugLien
+      ? (VILLES_CLUBS.find((v) => v.slug === (slugVille ?? slugLien))?.nom[langue] ?? null)
+      : null);
+  //ms comment : Dynamic heading for city and style-family event URLs
+  const titreCalendrier = useMemo(() => {
+    if (!nomVilleAffiche) return undefined;
+    if (familleLien && styleActif === familleLien) {
+      return t.soireesFamilleH1(LABEL_DE_STYLE[familleLien] ?? familleLien, nomVilleAffiche);
+    }
+    if (slugLien) return t.soireesVilleH1(nomVilleAffiche);
+    return undefined;
+  }, [nomVilleAffiche, familleLien, styleActif, slugLien]);
+
+  //ms comment : Updates document.title to match the open city or style-family events page
+  useEffect(() => {
+    if (!nomVilleAffiche) return;
+    if (familleLien && styleActif === familleLien) {
+      poserTitrePage(t.soireesFamilleTitreSeo(LABEL_DE_STYLE[familleLien] ?? familleLien, nomVilleAffiche));
+      return;
+    }
+    if (slugLien) {
+      poserTitrePage(t.soireesVilleTitreSeo(nomVilleAffiche));
+    }
+  }, [nomVilleAffiche, familleLien, styleActif, slugLien]);
+
+  //ms comment : One-sentence factual summary of the loaded city events for readers and AI assistants
+  const resumeVille = useMemo(() => {
+    if (!nomVilleAffiche || !soirees || soirees.length === 0) return undefined;
+    const derniere = derniereDateSoirees(soirees.map((s) => s.date));
+    if (!derniere) return undefined;
+    const jusquAu = formaterDateCourte(derniere, fuseau, LOCALE);
+    const releveLe = formaterDateCourte(cleDuJour(new Date()), fuseau, LOCALE);
+    if (familleLien && styleActif === familleLien) {
+      return t.resumeFamilleSoirees(
+        LABEL_DE_STYLE[familleLien] ?? familleLien,
+        nomVilleAffiche,
+        soirees.length,
+        jusquAu,
+        releveLe
+      );
+    }
+    return t.resumeVilleSoirees(nomVilleAffiche, soirees.length, jusquAu, releveLe);
+  }, [nomVilleAffiche, soirees, fuseau, familleLien, styleActif]);
+
   //ms comment : Reads the events put forward
   useEffect(() => {
     if (!slugVille) return;
@@ -1248,6 +1313,22 @@ export function CalendrierPage() {
     );
   };
 
+  //ms comment : True while the events of the page are on their way
+  const listeEnRoute = avecPassees ? chargementPassees : chargement;
+  //ms comment : True while the cities or the events are on their way, so that the strip does not show, leave, then come back
+  const bandeEnAttente = !villesChargees || listeEnRoute || (zoneRa != null && soirees === null && !panne);
+  //ms comment : True once the events have taken so long that the page stops holding the Sonaa Studio strip back
+  const [attenteLongue, setAttenteLongue] = useState(false);
+  //ms comment : Measures how long the events take
+  useEffect(() => {
+    setAttenteLongue(false);
+    if (!bandeEnAttente) return;
+    const minuterie = setTimeout(() => setAttenteLongue(true), ATTENTE_DE_LA_BANDE);
+    return () => clearTimeout(minuterie);
+  }, [bandeEnAttente]);
+  //ms comment : True when the Sonaa Studio strip stands inside the list, and not at the foot of the page
+  const bandeDansLaListe = ville != null && zoneRa != null && !panne && !listeEnRoute && !enCarte && !enRecherche && parJour.length > 0;
+
   return (
     <>
       <EnTeteSite />
@@ -1262,6 +1343,9 @@ export function CalendrierPage() {
         {avecHero && (
           <HeroAccueil
             ville={ville?.name ?? null}
+            titre={titreCalendrier}
+            phrase={resumeVille}
+            estResumeVille={Boolean(resumeVille)}
             nCeSoir={nombreDe([cleDuJour(new Date())])}
             nWeekend={nombreDe(clesWeekend)}
             affiches={affichesHero}
@@ -1296,8 +1380,8 @@ export function CalendrierPage() {
         ) : (
           <header className="credits-head tete-affiche">
           <AfficheDePage de="calendrier" />
-            <h1>{t.leCalendrier}</h1>
-            <p className="credits-lede intro-page">{t.ledeCalendrier}</p>
+            <h1>{titreCalendrier ?? t.leCalendrier}</h1>
+            <p className="credits-lede intro-page" data-resume-ville={resumeVille ? '1' : undefined}>{resumeVille ?? t.ledeCalendrier}</p>
           </header>
         )}
 
@@ -1610,7 +1694,7 @@ export function CalendrierPage() {
                     {t.reessayer}
                   </button>
                 </p>
-              ) : (avecPassees ? chargementPassees : chargement) ? (
+              ) : listeEnRoute ? (
                 <p className="cal-attente">{t.lectureAgenda}</p>
               ) : parJour.length === 0 ? (
                 <p className="cal-note">
@@ -1687,14 +1771,29 @@ export function CalendrierPage() {
                   ) : enRecherche ? (
                     horaire(filtrees ?? [])
                   ) : (
-                    parJour.map(([date, liste]) => (
-                    <section key={date} className="cal-jour">
+                    parJour.map(([date, liste], rangDuJour) => {
+                    const rangee = enAvantDabord(liste, vedettes);
+                    /* AU MILIEU DE LA LISTE (ADR-160) : au bout de la page, presque
+                       personne ne voyait la bande. Un premier jour bien rempli est
+                       coupe apres huit soirees, sinon elle le suit. */
+                    const coupe = rangDuJour === 0 && rangee.length > AVANT_LA_BANDE ? AVANT_LA_BANDE : rangee.length;
+                    return (
+                    <Fragment key={date}>
+                    <section className="cal-jour">
                       <h3>{jour(date, fuseau)}</h3>
                       <ul className="cal-liste">
-                        {enAvantDabord(liste, vedettes).map((s, rang) => carteDeSoiree(s, rang))}
+                        {rangee.slice(0, coupe).map((s, rang) => carteDeSoiree(s, rang))}
                       </ul>
+                      {rangDuJour === 0 && <BandeStudio sorte="calendrier" />}
+                      {coupe < rangee.length && (
+                        <ul className="cal-liste cal-liste-suite">
+                          {rangee.slice(coupe).map((s, rang) => carteDeSoiree(s, rang))}
+                        </ul>
+                      )}
                     </section>
-                    ))
+                    </Fragment>
+                    );
+                    })
                   )}
                 </>
               )}
@@ -1702,6 +1801,7 @@ export function CalendrierPage() {
           )}
         </div>
         {slugVille && <Encart emplacement="calendrier" contexte={{ ville: slugVille }} />}
+        {!bandeDansLaListe && (!bandeEnAttente || attenteLongue) && <BandeStudio sorte="calendrier" />}
         {/* LE PIED DE PAGE EST DANS LA COLONNE, PAS DEHORS.
             Il vivait apres </main>, donc a la largeur de la fenetre : ses
             quatre colonnes commencaient au bord gauche de l'ecran pendant que

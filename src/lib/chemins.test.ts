@@ -43,7 +43,13 @@ describe('hashDuChemin', () => {
     expect(hashDuChemin('/soirees/montreal-ca/')).toBe('#/calendrier?city=montreal-ca');
     expect(hashDuChemin('/clubs/berlin-de/')).toBe('#/clubs?city=berlin-de');
     expect(hashDuChemin('/en/clubs/berlin-de/')).toBe('#/clubs?city=berlin-de');
-    expect(hashDuChemin('/soirees/montreal-ca/techno/')).toBe('#/calendrier?city=montreal-ca');
+    expect(hashDuChemin('/festivals/2027/pays-bas/')).toBe('#/clubs?type=festival&pays2027=NL');
+    expect(hashDuChemin('/en/festivals/2027/july/')).toBe('#/clubs?type=festival&mois2027=2027-07');
+    expect(cheminDansLangue('/festivals/2027/pays-bas/', 'en')).toBe('/en/festivals/2027/netherlands/');
+    expect(cheminDansLangue('/en/festivals/2027/july/', 'fr')).toBe('/festivals/2027/juillet/');
+    expect(cheminDuHash('#/clubs?type=festival&pays2027=NL', 'en')).toBe('/en/festivals/2027/netherlands/');
+    expect(cheminDuHash('#/clubs?type=festival&mois2027=2027-07', 'fr')).toBe('/festivals/2027/juillet/');
+    expect(hashDuChemin('/soirees/montreal-ca/techno/')).toBe('#/calendrier?city=montreal-ca&famille=techno');
     expect(hashDuChemin('/soirees/')).toBe('#/calendrier');
     expect(hashDuChemin('/emplois/montreal-ca/')).toBe('#/');
     expect(hashDuChemin('/en/emplois/montreal-ca/')).toBe('#/');
@@ -145,6 +151,13 @@ describe('cheminDuHash', () => {
     expect(hashDuChemin('/studio/aide/')).toBe('#/studio/aide');
     expect(hashDuChemin('/en/studio/help/')).toBe('#/studio/aide');
     expect(hashDuChemin('/en/studio/get/')).toBe('#/studio/obtenir');
+    expect(hashDuChemin('/studio/premiere-track/')).toBe('#/studio/morceau');
+    expect(hashDuChemin('/studio/premier-morceau/')).toBe('#/studio/morceau');
+    expect(cheminDuHash('#/studio/morceau')).toBe('/studio/premiere-track/');
+    expect(hashDuChemin('/en/studio/first-track/')).toBe('#/studio/morceau');
+    expect(cheminDuHash('#/studio/morceau', 'en')).toBe('/en/studio/first-track/');
+    expect(cheminDansLangue('/studio/premiere-track/', 'en')).toBe('/en/studio/first-track/');
+    expect(cheminDansLangue('/studio/premier-morceau/', 'en')).toBe('/en/studio/first-track/');
     expect(cheminDuHash('#/studio/obtenir')).toBe('/studio/obtenir/');
     expect(cheminAligne('#/studio/aide', '/en/studio/help/')).toBe('/en/studio/help/');
     expect(ancreSuperflue('#/studio/aide', '/en/studio/help/')).toBe(true);
@@ -159,8 +172,16 @@ describe('cheminDuHash', () => {
 
   it('rend la racine pour le calendrier et pour une ancre sans page', () => {
     expect(cheminDuHash('#/calendrier?city=montreal-ca')).toBe('/');
+    expect(cheminDuHash('#/calendrier?city=montreal-ca&famille=techno')).toBe('/soirees/montreal-ca/techno/');
+    expect(cheminDuHash('#/calendrier?city=montreal-ca&famille=techno', 'en')).toBe('/en/soirees/montreal-ca/techno/');
     expect(cheminDuHash('#/clubs?city=berlin-de')).toBe('/clubs/berlin-de/');
     expect(cheminDuHash('#/clubs')).toBe('/clubs/');
+    expect(cheminDuHash('#/calendrier/')).toBe('/');
+    expect(cheminDuHash('#/calendrier/?city=montreal-ca&famille=techno')).toBe('/soirees/montreal-ca/techno/');
+    expect(cheminDuHash('#/calendrier/?city=berlin-de', 'en')).toBe('/en/soirees/berlin-de/');
+    expect(cheminDuHash('#/clubs/')).toBe('/clubs/');
+    expect(cheminDuHash('#/clubs/?city=berlin-de')).toBe('/clubs/berlin-de/');
+    expect(cheminDuHash('#/clubs/?type=festival')).toBe('/festivals/');
     expect(cheminDuHash('#/profil/xyz')).toBe('/');
     expect(cheminDuHash('')).toBe('/');
   });

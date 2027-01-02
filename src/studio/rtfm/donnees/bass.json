@@ -1,0 +1,2821 @@
+{
+ "suite": {
+  "fr": [
+   "Suite de sons",
+   "Les sons qui se relaient pendant que la Session joue. + ajoute celui des potards, un clic le reprend pour le retoucher, clic droit pour le retirer.",
+   "Choisis Dark Disco, +, puis Deep House, + : la basse change à chaque mesure."
+  ],
+  "en": [
+   "Sound sequence",
+   "The sounds that take turns while the Session plays. + adds the one on the knobs, a click brings it back to edit it, right-click to remove it.",
+   "Pick Dark Disco, +, then Deep House, +: the bass changes every bar."
+  ]
+ },
+ "vary": {
+  "fr": [
+   "Varier",
+   "Fait changer le son pendant que la Session joue, avec les sons de la suite. À l'arrêt, tu entends tes potards."
+  ],
+  "en": [
+   "Vary",
+   "Changes the sound while the Session plays, using the sounds of the sequence. When stopped, you hear your knobs."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "le son des potards, tout le temps.",
+    "en": "the knobs' sound, all the time."
+   },
+   {
+    "nom": "En ordre",
+    "fr": "les sons de la suite, l'un après l'autre.",
+    "en": "the sounds of the sequence, one after the other."
+   },
+   {
+    "nom": "Au hasard",
+    "fr": "chaque son une fois avant de revenir, dans le même ordre à chaque écoute.",
+    "en": "each sound once before it comes back, in the same order at every playback."
+   },
+   {
+    "nom": "Choisi",
+    "fr": "le son que tu cliques. Avec Record, ou une courbe Son dans le clip, tu écris où il change.",
+    "en": "the sound you click. With Record, or a Sound curve in the clip, you write where it changes."
+   }
+  ]
+ },
+ "each": {
+  "fr": [
+   "Chaque",
+   "Quand le son change. Note : à chaque note du clip."
+  ],
+  "en": [
+   "Every",
+   "When the sound changes. Note: on every note of the clip."
+  ]
+ },
+ "scene": {
+  "fr": [
+   "Son",
+   "Quel son de la suite jouer quand Varier est sur Choisi."
+  ],
+  "en": [
+   "Sound",
+   "Which sound of the sequence plays when Vary is on Picked."
+  ]
+ },
+ "styles": {
+  "fr": [
+   "Style",
+   "Choisis ta musique : la face change, avec les réglages qui comptent pour elle, et un son est prêt. Le même style, rechoisi, passe au son suivant.",
+   "Essaie les sons pendant que ton kick tourne : une basse se choisit avec lui, jamais seule."
+  ],
+  "en": [
+   "Style",
+   "Pick your music: the face changes, with the settings that matter for it, and a sound is ready. Pick the same style again for its next sound.",
+   "Try the sounds while your kick is running: a bass is chosen with it, never on its own."
+  ],
+  "choix": [
+   {
+    "nom": "Dark Disco",
+    "fr": "lourd et hypnotique, des octaves qui galopent entre 105 et 118 BPM.",
+    "en": "heavy and hypnotic, octaves galloping between 105 and 118 BPM."
+   },
+   {
+    "nom": "Indie Dance",
+    "fr": "une basse qui a du grain, jouée comme dans un groupe.",
+    "en": "a gritty bass, played like in a band."
+   },
+   {
+    "nom": "Minimal",
+    "fr": "court et sec, beaucoup de vide autour.",
+    "en": "short and dry, plenty of space around it."
+   },
+   {
+    "nom": "Italo",
+    "fr": "les octaves de séquenceur, brillantes et droites.",
+    "en": "sequencer octaves, bright and straight."
+   },
+   {
+    "nom": "303BT",
+    "fr": "le filtre qui couine et les notes qui glissent.",
+    "en": "the squelching filter and the sliding notes."
+   },
+   {
+    "nom": "Deep House",
+    "fr": "rond et chaud, ou un orgue qui rebondit.",
+    "en": "round and warm, or a bouncing organ."
+   },
+   {
+    "nom": "Tech House",
+    "fr": "un rebond court qui pousse contre le kick.",
+    "en": "a short bounce that pushes against the kick."
+   },
+   {
+    "nom": "Techno",
+    "fr": "un grondement continu derrière le kick.",
+    "en": "a continuous rumble behind the kick."
+   },
+   {
+    "nom": "Psy",
+    "fr": "trois doubles croches entre deux kicks, nettes et rapides.",
+    "en": "three sixteenths between two kicks, crisp and fast."
+   },
+   {
+    "nom": "Dubstep",
+    "fr": "le Wobble et les voyelles, à demi-vitesse.",
+    "en": "the Wobble and the vowels, at half speed."
+   },
+   {
+    "nom": "Drum & Bass",
+    "fr": "la Reese qui gronde, ou un sub tout nu.",
+    "en": "the rumbling Reese, or a bare sub."
+   },
+   {
+    "nom": "Garage",
+    "fr": "boisé et sautillant, avec des trous.",
+    "en": "woody and skipping, with gaps."
+   },
+   {
+    "nom": "Trap 808",
+    "fr": "une longue note qui claque, puis qui glisse.",
+    "en": "a long note that snaps, then slides."
+   },
+   {
+    "nom": "Infra",
+    "fr": "presque rien que du sub, à sentir dans le corps.",
+    "en": "almost nothing but sub, to feel in your body."
+   },
+   {
+    "nom": "SURUAT",
+    "fr": "une note au pied, énorme, qui remplit la salle.",
+    "en": "a foot-pedal note, huge, that fills the room."
+   },
+   {
+    "nom": "REGAYOV",
+    "fr": "crémeux et large, un filtre qui chante sous les doigts.",
+    "en": "creamy and wide, a filter that sings under your fingers."
+   },
+   {
+    "nom": "Sub",
+    "fr": "un sinus seul, et tout ce qui le façonne.",
+    "en": "a lone sine, and everything that shapes it."
+   },
+   {
+    "nom": "GOOMINIM",
+    "fr": "trois ondes dans un seul filtre : gros, chaud, jamais deux notes pareilles.",
+    "en": "three waves in one filter: big, warm, never two notes alike."
+   },
+   {
+    "nom": "Electro",
+    "fr": "sec et robotique, des trous et des accents.",
+    "en": "dry and robotic, gaps and accents."
+   },
+   {
+    "nom": "Funk",
+    "fr": "élastique et bavard, le filtre fait le doigt.",
+    "en": "rubbery and chatty, the filter plays the finger."
+   },
+   {
+    "nom": "601ONUJ",
+    "fr": "large et nocturne, une ou deux ondes et leur chorus.",
+    "en": "wide and nocturnal, one or two waves and their chorus."
+   }
+  ]
+ },
+ "ecran": {
+  "fr": [
+   "Le son de la basse",
+   "Ce qui sort, du grave à gauche à l'aigu à droite. À gauche du trait jaune, le sub ; à droite, la machine et la courbe de son filtre. Tire les deux points et le trait."
+  ],
+  "en": [
+   "The sound of the bass",
+   "What comes out, from lows on the left to highs on the right. Left of the yellow line, the sub; right of it, the machine and its filter curve. Drag the two points and the line."
+  ]
+ },
+ "point-sub": {
+  "fr": [
+   "Volume du sub",
+   "Tire-le vers le haut ou le bas : le volume du sub, sans rien changer au reste."
+  ],
+  "en": [
+   "Sub volume",
+   "Drag it up or down: the sub's volume, with nothing else changing."
+  ]
+ },
+ "point-filtre": {
+  "fr": [
+   "Le filtre",
+   "De gauche à droite, Cutoff : où l'aigu s'arrête. De haut en bas, Res : l'accent sur cet endroit."
+  ],
+  "en": [
+   "The filter",
+   "Left to right, Cutoff: where the highs stop. Up and down, Res: the emphasis at that spot."
+  ]
+ },
+ "trait": {
+  "fr": [
+   "Split",
+   "Là où le sub laisse la place à la machine. Dessous, tout est au centre et rien ne se mélange : le grave n'a qu'une source.",
+   "Autour de 90 à 120 Hz. Plus haut, le sub prend du corps et la machine s'allège."
+  ],
+  "en": [
+   "Split",
+   "Where the sub hands over to the machine. Below it, everything is centred and nothing mixes: the lows have a single source.",
+   "Around 90 to 120 Hz. Higher, the sub gets fuller and the machine lighter."
+  ]
+ },
+ "pas": {
+  "fr": [
+   "Les pas",
+   "Un clic pose une note, un autre l'enlève. Garde le clic : de haut en bas sa hauteur, de côté sa longueur. Clic droit : tout le reste.",
+   "Laisse vides les pas du kick, un sur quatre : c'est ça qui fait rouler une basse."
+  ],
+  "en": [
+   "The steps",
+   "A click adds a note, another removes it. Hold it: up and down for pitch, sideways for length. Right-click: everything else.",
+   "Leave the kick's steps empty, one in four: that is what makes a bass roll."
+  ]
+ },
+ "bout": {
+  "fr": [
+   "Longueur",
+   "Où la suite recommence, de 1 à 32 pas. Tire ce bord.",
+   "12 pas contre un kick à quatre temps : la ligne se décale à chaque mesure, très hypnotique."
+  ],
+  "en": [
+   "Length",
+   "Where the sequence starts over, from 1 to 32 steps. Drag this edge.",
+   "12 steps against a four-beat kick: the line shifts every bar, very hypnotic."
+  ]
+ },
+ "kick": {
+  "fr": [
+   "Écoute le kick",
+   "Ce qui fait s'effacer la basse : chaque temps de la Session, ou les vrais coups d'une autre piste. Duck dit combien.",
+   "Choisis ta piste de kick dès que son motif n'est plus un coup par temps."
+  ],
+  "en": [
+   "Listens to the kick",
+   "What makes the bass step back: every beat of the Session, or the real hits of another track. Duck sets how much.",
+   "Choose your kick track as soon as its pattern isn't one hit per beat."
+  ]
+ },
+ "machine": {
+  "fr": [
+   "Machine",
+   "L'instrument qui fait le corps du son, avec son onde et son filtre à lui. Le sub, dessous, ne change pas."
+  ],
+  "en": [
+   "Machine",
+   "The instrument that makes the body of the sound, with its own wave and filter. The sub below doesn't change."
+  ],
+  "choix": [
+   {
+    "nom": "Ladder",
+    "fr": "large et rond, le grand classique des basses analogiques.",
+    "en": "wide and round, the great classic of analog basses."
+   },
+   {
+    "nom": "Pedal",
+    "fr": "deux ondes qui battent lentement : du poids, même très bas.",
+    "en": "two waves beating slowly: weight, even very low down."
+   },
+   {
+    "nom": "Patch",
+    "fr": "sec et nerveux. Pousse Res : il crie.",
+    "en": "dry and edgy. Push Res: it screams."
+   },
+   {
+    "nom": "303BT",
+    "fr": "le filtre qui couine, fait pour glisser d'un pas à l'autre.",
+    "en": "the squelching filter, made to slide from step to step."
+   },
+   {
+    "nom": "Saw",
+    "fr": "droit et précis, il garde son mordant à toute vitesse.",
+    "en": "straight and precise, it keeps its bite at any speed."
+   },
+   {
+    "nom": "Reese",
+    "fr": "trois ondes désaccordées qui grondent et se déplacent.",
+    "en": "three detuned waves that rumble and shift."
+   },
+   {
+    "nom": "Rubber",
+    "fr": "élastique, presque une basse jouée au doigt.",
+    "en": "elastic, almost a finger-played bass."
+   },
+   {
+    "nom": "Digital",
+    "fr": "net et boisé, le rebond d'un orgue de garage.",
+    "en": "clean and woody, the bounce of a garage organ."
+   },
+   {
+    "nom": "Organ",
+    "fr": "des tirettes et un petit choc au départ, très house.",
+    "en": "drawbars and a small knock at the start, very house."
+   },
+   {
+    "nom": "Growl",
+    "fr": "une bouche qui parle. Color choisit la voyelle, Wobble la fait bouger.",
+    "en": "a talking mouth. Color picks the vowel, Wobble makes it move."
+   },
+   {
+    "nom": "String",
+    "fr": "une vraie corde pincée, qui perd ses aigus toute seule.",
+    "en": "a real plucked string that loses its highs by itself."
+   },
+   {
+    "nom": "SURUAT",
+    "fr": "la basse au pied : deux ondes serrées, un filtre épais, énorme avec une seule note.",
+    "en": "the foot-pedal bass: two tight waves, a thick filter, huge on a single note."
+   },
+   {
+    "nom": "REGAYOV",
+    "fr": "trois ondes et deux filtres côte à côte : large, crémeux, vivant.",
+    "en": "three waves and two filters side by side: wide, creamy, alive."
+   },
+   {
+    "nom": "GOOMINIM",
+    "fr": "le grand ancêtre : tout entre fort dans le filtre, et le grave vient de ses ondes. Le sub s'éteint avec elle.",
+    "en": "the great ancestor: everything hits the filter hard, and the lows come from its own waves. The sub turns off with it."
+   },
+   {
+    "nom": "601ONUJ",
+    "fr": "une scie, un carré et un sous-oscillateur dans un filtre soyeux, avec son chorus.",
+    "en": "a saw, a square and a sub-oscillator in a silky filter, with its chorus."
+   }
+  ]
+ },
+ "color": {
+  "fr": [
+   "Color",
+   "Le timbre de la machine, avant son filtre. Selon elle : du doux au brillant, du plein au fin, ou de « ou » à « i »."
+  ],
+  "en": [
+   "Color",
+   "The machine's timbre, before its filter. Depending on it: from soft to bright, from full to thin, or from \"oo\" to \"ee\"."
+  ]
+ },
+ "drive": {
+  "fr": [
+   "Drive",
+   "Salit la machine et lui ajoute des harmoniques. Le sub reste propre.",
+   "C'est lui qui fait entendre ta basse sur un téléphone ou un petit portable."
+  ],
+  "en": [
+   "Drive",
+   "Dirties the machine and adds harmonics to it. The sub stays clean.",
+   "This is what makes your bass heard on a phone or a small laptop."
+  ]
+ },
+ "dirt": {
+  "fr": [
+   "Dirt",
+   "La façon de salir. Drive dit combien."
+  ],
+  "en": [
+   "Dirt",
+   "The way it gets dirty. Drive sets how much."
+  ],
+  "choix": [
+   {
+    "nom": "Warm",
+    "fr": "rond, il épaissit sans agresser.",
+    "en": "round, it thickens without harshness."
+   },
+   {
+    "nom": "Hard",
+    "fr": "il écrase les sommets, sec et présent.",
+    "en": "it flattens the peaks, dry and present."
+   },
+   {
+    "nom": "Fold",
+    "fr": "les sommets se replient : métallique et criard.",
+    "en": "the peaks fold over: metallic and piercing."
+   },
+   {
+    "nom": "Fuzz",
+    "fr": "une pédale déchirée, tout devant.",
+    "en": "a torn pedal, right up front."
+   }
+  ]
+ },
+ "wob": {
+  "fr": [
+   "Wobble",
+   "Le filtre s'ouvre et se ferme en rythme, à la vitesse choisie à côté. À zéro, il ne bouge pas.",
+   "À fond avec Growl : la basse dubstep. À 15 % et très lent : une basse qui respire."
+  ],
+  "en": [
+   "Wobble",
+   "The filter opens and closes in rhythm, at the speed chosen next to it. At zero, it does not move.",
+   "Full with Growl: dubstep bass. At 15% and very slow: a bass that breathes."
+  ]
+ },
+ "wobdiv": {
+  "fr": [
+   "Vitesse du Wobble",
+   "La durée d'un aller-retour du filtre, calée sur le tempo.",
+   "Change-la d'une note à l'autre par l'automation : la phrase dubstep est là."
+  ],
+  "en": [
+   "Wobble rate",
+   "How long the filter takes to go there and back, locked to the tempo.",
+   "Change it from one note to the next with automation: that's the dubstep phrase."
+  ]
+ },
+ "width": {
+  "fr": [
+   "Width",
+   "Élargit le haut de la basse, à gauche et à droite. Le grave reste toujours au centre.",
+   "En mono, rien ne disparaît : tu peux monter sans crainte pour le club."
+  ],
+  "en": [
+   "Width",
+   "Widens the top of the bass, left and right. The lows always stay centred.",
+   "In mono, nothing disappears: you can push it without fear for the club."
+  ]
+ },
+ "body": {
+  "fr": [
+   "Level",
+   "Le volume de la machine. Celui du sub se règle à part."
+  ],
+  "en": [
+   "Level",
+   "The machine's volume. The sub's is set separately."
+  ]
+ },
+ "cut": {
+  "fr": [
+   "Cutoff",
+   "Où l'aigu s'arrête. Fermé, la basse est ronde et cachée ; ouvert, elle mord. Les notes hautes l'ouvrent un peu.",
+   "C'est le geste d'un morceau : ouvre-le doucement pendant toute une montée."
+  ],
+  "en": [
+   "Cutoff",
+   "Where the highs stop. Closed, the bass is round and tucked away; open, it bites. Higher notes open it a little.",
+   "This is the move of a track: open it slowly through a whole build-up."
+  ]
+ },
+ "res": {
+  "fr": [
+   "Res",
+   "L'accent à l'endroit de la coupure. Haut, le filtre chante sa propre note."
+  ],
+  "en": [
+   "Res",
+   "The emphasis right at the cutoff. High, the filter sings its own note."
+  ]
+ },
+ "env": {
+  "fr": [
+   "Env",
+   "Combien chaque note ouvre le filtre avant qu'il se referme. En négatif, elle le ferme.",
+   "Coupure basse, Env haut et Decay court : une basse qui rebondit."
+  ],
+  "en": [
+   "Env",
+   "How far each note opens the filter before it closes again. Negative, it closes it.",
+   "Low cutoff, high Env and short Decay: a bass that bounces."
+  ]
+ },
+ "envd": {
+  "fr": [
+   "Env Decay",
+   "Le temps que met le filtre à se refermer.",
+   "Court : un coup de doigt. Long : la note se ferme en soupirant."
+  ],
+  "en": [
+   "Env Decay",
+   "The time the filter takes to close again.",
+   "Short: a finger pluck. Long: the note closes with a sigh."
+  ]
+ },
+ "sub": {
+  "fr": [
+   "Sub",
+   "Une onde pure, tout en bas : on la sent plus qu'on ne l'entend. Même volume sur toutes les notes, toujours au centre, jamais salie.",
+   "Dans tes écouteurs il semble faible : règle-le en regardant l'écran, pas à l'oreille seule."
+  ],
+  "en": [
+   "Sub",
+   "A pure wave right at the bottom: you feel it more than you hear it. Same volume on every note, always centred, never dirtied.",
+   "On earphones it seems weak: set it by watching the screen, not by ear alone."
+  ]
+ },
+ "shape": {
+  "fr": [
+   "Shape",
+   "Du rond au carré : ajoute au sub les harmoniques que les petites enceintes savent jouer.",
+   "Autour de 20 %, le sub se devine partout sans perdre sa rondeur."
+  ],
+  "en": [
+   "Shape",
+   "From round to square: gives the sub the harmonics that small speakers can play.",
+   "Around 20 %, you can sense the sub everywhere and it stays round."
+  ]
+ },
+ "oct": {
+  "fr": [
+   "Octave",
+   "Descend le sub sous la note jouée. Il ne passe jamais sous 26 Hz : trop bas, il remonte d'une octave."
+  ],
+  "en": [
+   "Octave",
+   "Drops the sub below the note you play. It never goes under 26 Hz: too low, it moves back up an octave."
+  ],
+  "choix": [
+   {
+    "nom": "0",
+    "fr": "la note que tu joues.",
+    "en": "the note you play."
+   },
+   {
+    "nom": "-1",
+    "fr": "une octave dessous.",
+    "en": "one octave below."
+   },
+   {
+    "nom": "-2",
+    "fr": "deux octaves dessous.",
+    "en": "two octaves below."
+   }
+  ]
+ },
+ "punch": {
+  "fr": [
+   "Punch",
+   "La note tombe de très haut au tout début, comme un kick : elle claque.",
+   "Un peu : une attaque nette. Beaucoup : une 808."
+  ],
+  "en": [
+   "Punch",
+   "The note drops from very high at the very start, like a kick: it snaps.",
+   "A little: a crisp attack. A lot: an 808."
+  ]
+ },
+ "ptime": {
+  "fr": [
+   "Punch Time",
+   "Le temps de cette chute. Court : un clic. Long : un coup de tom."
+  ],
+  "en": [
+   "Punch Time",
+   "How long that drop takes. Short: a click. Long: a tom hit."
+  ]
+ },
+ "a": {
+  "fr": [
+   "Attack",
+   "Le temps que met la note à arriver. Le sub et la machine montent ensemble.",
+   "1 ms claque. 10 ms laisse passer le clic du kick."
+  ],
+  "en": [
+   "Attack",
+   "The time the note takes to arrive. The sub and the machine rise together.",
+   "1 ms snaps. 10 ms lets the kick's click through."
+  ]
+ },
+ "d": {
+  "fr": [
+   "Decay",
+   "Le temps pour descendre jusqu'à Sustain, touche tenue.",
+   "Avec Sustain tout en bas, c'est lui qui fait la longueur de la note."
+  ],
+  "en": [
+   "Decay",
+   "The time to come down to Sustain while the key is held.",
+   "With Sustain all the way down, this sets the length of the note."
+  ]
+ },
+ "s": {
+  "fr": [
+   "Sustain",
+   "Le niveau gardé tant que la touche reste enfoncée.",
+   "Tout en bas : la note s'éteint seule. Tout en haut : elle tient comme un orgue."
+  ],
+  "en": [
+   "Sustain",
+   "The level kept while the key stays down.",
+   "All the way down: the note dies on its own. All the way up: it holds like an organ."
+  ]
+ },
+ "r": {
+  "fr": [
+   "Release",
+   "Le temps pour s'éteindre une fois la touche relâchée.",
+   "Garde-le court : deux basses qui se chevauchent brouillent tout le bas."
+  ],
+  "en": [
+   "Release",
+   "The time to die away once the key is released.",
+   "Keep it short: two overlapping bass notes blur the whole low end."
+  ]
+ },
+ "glide": {
+  "fr": [
+   "Glide",
+   "Le temps pour glisser d'une note à la suivante quand elles se touchent.",
+   "60 à 120 ms : une ligne qui coule. 300 ms et plus : les descentes d'une 808."
+  ],
+  "en": [
+   "Glide",
+   "The time to slide from one note to the next when they touch.",
+   "60 to 120 ms: a flowing line. 300 ms and more: the dives of an 808."
+  ]
+ },
+ "legato": {
+  "fr": [
+   "Legato",
+   "Allumé : une note qui touche la précédente ne refait pas l'attaque, elle continue le même souffle."
+  ],
+  "en": [
+   "Legato",
+   "On: a note that touches the previous one doesn't restart the attack, it carries on in the same breath."
+  ]
+ },
+ "vel": {
+  "fr": [
+   "Velocity",
+   "Combien la force de la frappe change le volume et l'ouverture du filtre."
+  ],
+  "en": [
+   "Velocity",
+   "How much the strength of the hit changes the volume and the filter opening."
+  ]
+ },
+ "hold": {
+  "fr": [
+   "Hold",
+   "Les notes que tu joues continuent quand tu lâches les touches. La suivante les remplace. Un clip n'est pas concerné."
+  ],
+  "en": [
+   "Hold",
+   "The notes you play go on when you release the keys. The next one replaces them. A clip isn't affected."
+  ]
+ },
+ "roll": {
+  "fr": [
+   "Roll",
+   "Allumé : tiens une note, il la rejoue en suivant les pas, à l'heure de la Session. Éteint : ta note sonne telle quelle.",
+   "Un clip d'une seule note longue suffit : change-la, toute la ligne suit."
+  ],
+  "en": [
+   "Roll",
+   "On: hold a note and it replays it along the steps, in time with the Session. Off: your note sounds as it is.",
+   "A clip with a single long note is enough: change it and the whole line follows."
+  ]
+ },
+ "div": {
+  "fr": [
+   "Vitesse de Roll",
+   "La durée d'un pas.",
+   "1/16 : la basse qui roule. 1/16 T : le galop de la psy."
+  ],
+  "en": [
+   "Roll rate",
+   "The length of a step.",
+   "1/16: the rolling bass. 1/16 T: the psy gallop."
+  ]
+ },
+ "gate": {
+  "fr": [
+   "Gate",
+   "La longueur de chaque pas. Court : ça trotte. Long : les notes se touchent."
+  ],
+  "en": [
+   "Gate",
+   "The length of each step. Short: it trots. Long: the notes touch."
+  ]
+ },
+ "accent": {
+  "fr": [
+   "Accent",
+   "L'écart entre un pas accentué et les autres : plus fort et plus ouvert."
+  ],
+  "en": [
+   "Accent",
+   "The gap between an accented step and the others: louder and more open."
+  ]
+ },
+ "duck": {
+  "fr": [
+   "Duck",
+   "La basse s'efface à chaque kick, puis revient. Jusqu'à disparaître, à 100 %.",
+   "Autour de 50 %, le kick passe sans qu'on entende de pompe. À 100 %, tout le bas lui appartient."
+  ],
+  "en": [
+   "Duck",
+   "The bass steps back on every kick, then returns. It disappears entirely at 100 %.",
+   "Around 50 %, the kick gets through with no audible pumping. At 100 %, the whole low end belongs to it."
+  ]
+ },
+ "recover": {
+  "fr": [
+   "Recover",
+   "Le temps que met la basse à revenir après le kick.",
+   "Aussi long que ton kick : 120 ms pour un kick sec, 250 pour un kick rond."
+  ],
+  "en": [
+   "Recover",
+   "The time the bass takes to come back after the kick.",
+   "As long as your kick: 120 ms for a dry kick, 250 for a round one."
+  ]
+ },
+ "vol": {
+  "fr": [
+   "Volume",
+   "Le volume de tout l'instrument. Les presets sont déjà au même niveau."
+  ],
+  "en": [
+   "Volume",
+   "The volume of the whole instrument. The presets are already at the same level."
+  ]
+ },
+ "case0": {
+  "fr": [
+   "Ligne",
+   "La ligne de basse : seize ou trente-deux pas que ta note tenue déroule. Roll l'allume, un clic l'ouvre."
+  ],
+  "en": [
+   "Line",
+   "The bassline: sixteen or thirty-two steps your held note plays out. Roll turns it on, a click opens it."
+  ]
+ },
+ "case1": {
+  "fr": [
+   "Sub",
+   "Le grave pur, à part de tout le reste. Le knob règle son volume, un clic ouvre tout ce qui le façonne."
+  ],
+  "en": [
+   "Sub",
+   "The pure low end, apart from everything else. The knob sets its volume, a click opens everything that shapes it."
+  ]
+ },
+ "case2": {
+  "fr": [
+   "Osc 1",
+   "La machine qui fait le corps du son. Le knob règle son timbre, un clic les montre toutes."
+  ],
+  "en": [
+   "Osc 1",
+   "The machine that makes the body of the sound. The knob sets its tone, a click shows them all."
+  ]
+ },
+ "case3": {
+  "fr": [
+   "Osc 2",
+   "Une deuxième onde à côté de la machine : plus grosse, désaccordée ou en harmonie. Un clic ouvre la troisième, FM, Sync et le souffle."
+  ],
+  "en": [
+   "Osc 2",
+   "A second wave next to the machine: bigger, detuned or in harmony. A click opens the third one, FM, Sync and noise."
+  ]
+ },
+ "case4": {
+  "fr": [
+   "Filtre",
+   "Où l'aigu s'arrête. Un clic ouvre les onze filtres et leur enveloppe."
+  ],
+  "en": [
+   "Filter",
+   "Where the highs stop. A click opens the eleven filters and their envelope."
+  ]
+ },
+ "case5": {
+  "fr": [
+   "Ampli",
+   "Comment la note naît, tient et s'éteint. Le knob règle sa longueur, un clic ouvre le reste."
+  ],
+  "en": [
+   "Amp",
+   "How the note starts, holds and fades. The knob sets its length, a click opens the rest."
+  ]
+ },
+ "case6": {
+  "fr": [
+   "Grain",
+   "Salit la machine et lui donne des harmoniques. Le sub reste propre. Un clic ouvre la forme, Feedback et la largeur."
+  ],
+  "en": [
+   "Grain",
+   "Dirties the machine and gives it harmonics. The sub stays clean. A click opens the shape, Feedback and the width."
+  ]
+ },
+ "case7": {
+  "fr": [
+   "LFO",
+   "Une vague qui bouge le filtre en rythme. Un clic l'ouvre aussi au timbre et à la hauteur."
+  ],
+  "en": [
+   "LFO",
+   "A wave that moves the filter in rhythm. A click also opens it to tone and pitch."
+  ]
+ },
+ "case8": {
+  "fr": [
+   "Kick",
+   "La basse s'efface sous le kick, puis revient. Un clic ouvre qui elle écoute et sa vitesse."
+  ],
+  "en": [
+   "Kick",
+   "The bass ducks under the kick, then comes back. A click opens what it listens to and its speed."
+  ]
+ },
+ "point-tight": {
+  "fr": [
+   "Tight",
+   "Tire-le de gauche à droite : dessous, l'infra s'enlève. De haut en bas, Boost."
+  ],
+  "en": [
+   "Tight",
+   "Drag it left or right: below it, the rumble goes. Up or down, Boost."
+  ]
+ },
+ "trait-mono": {
+  "fr": [
+   "Mono",
+   "Sous ce trait, tout reste au centre. Tire-le."
+  ],
+  "en": [
+   "Mono",
+   "Below this line, everything stays in the center. Drag it."
+  ]
+ },
+ "ecran-sub": {
+  "fr": [
+   "Le grave, à la loupe",
+   "Le sub et ses harmoniques, sous les courbes de Tight et de Split. Chaque point et chaque trait se tire.",
+   "Écoute le sub seul le temps de le régler, puis remets tout."
+  ],
+  "en": [
+   "The low end, up close",
+   "The sub and its harmonics, under the Tight and Split curves. Every point and every line can be dragged.",
+   "Listen to the sub alone while you set it, then bring everything back."
+  ]
+ },
+ "ecran-osc": {
+  "fr": [
+   "L'onde de la machine",
+   "La vraie, prise au moteur. Tire-la : de côté Color, de haut en bas le volume."
+  ],
+  "en": [
+   "The machine's wave",
+   "The real one, taken from the engine. Drag it: sideways for Color, up and down for volume."
+  ]
+ },
+ "ecran-osc2": {
+  "fr": [
+   "L'onde d'Osc 2",
+   "Tire-la : de côté, elle passe du rond au creux ; de haut en bas, son volume."
+  ],
+  "en": [
+   "Osc 2's wave",
+   "Drag it: sideways it goes from round to hollow; up and down, its volume."
+  ]
+ },
+ "ecran-env": {
+  "fr": [
+   "L'enveloppe du filtre",
+   "Le chemin de la coupure pendant une note. Tire ses points."
+  ],
+  "en": [
+   "The filter envelope",
+   "The path of the cutoff during a note. Drag its points."
+  ]
+ },
+ "ecran-ampli": {
+  "fr": [
+   "L'enveloppe du son",
+   "La vie d'une note, de la frappe au silence. Tire ses points."
+  ],
+  "en": [
+   "The sound's envelope",
+   "The life of a note, from strike to silence. Drag its points."
+  ]
+ },
+ "ecran-sub-env": {
+  "fr": [
+   "L'enveloppe du sub",
+   "Celle du sub seul, quand il vit à part. Tire ses points."
+  ],
+  "en": [
+   "The sub's envelope",
+   "The sub's own, when it lives apart. Drag its points."
+  ]
+ },
+ "ecran-grain": {
+  "fr": [
+   "La forme de la saleté",
+   "Ce que Drive fait du son : l'onde d'avant en pâle, celle d'après en clair. Tire de haut en bas."
+  ],
+  "en": [
+   "The shape of the dirt",
+   "What Drive does to the sound: the wave before in pale, after in bright. Drag up or down."
+  ]
+ },
+ "ecran-lfo": {
+  "fr": [
+   "La vague",
+   "Le chemin que suit le LFO. Tire-la : de haut en bas Wobble, de côté sa vitesse."
+  ],
+  "en": [
+   "The wave",
+   "The path the LFO follows. Drag it: up and down for Wobble, sideways for its speed."
+  ]
+ },
+ "ecran-kick": {
+  "fr": [
+   "Le creux du kick",
+   "La place que la basse laisse à chaque coup. Tire-le : de haut en bas Duck, de côté Recover."
+  ],
+  "en": [
+   "The kick's dip",
+   "The room the bass leaves for each hit. Drag it: up and down for Duck, sideways for Recover."
+  ]
+ },
+ "pas-accent": {
+  "fr": [
+   "Accent du pas",
+   "Un clic : ce pas frappe plus fort et ouvre le filtre. Accent dit combien.",
+   "Deux ou trois par mesure, jamais tous : c'est l'écart qui danse."
+  ],
+  "en": [
+   "Step accent",
+   "A click: this step hits harder and opens the filter. Accent sets how much.",
+   "Two or three per bar, never all: the difference is what dances."
+  ]
+ },
+ "pas-slide": {
+  "fr": [
+   "Slide du pas",
+   "Un clic : la note d'avant glisse jusqu'à celle-ci, sans refaire l'attaque. Glide dit en combien de temps."
+  ],
+  "en": [
+   "Step slide",
+   "A click: the previous note slides into this one without a new attack. Glide sets how long it takes."
+  ]
+ },
+ "ecoute": {
+  "fr": [
+   "Écouter",
+   "Fais entendre le sub seul, ou la machine seule, le temps de régler. Le projet ne le garde pas."
+  ],
+  "en": [
+   "Listen",
+   "Hear the sub alone, or the machine alone, while you set things up. The project does not keep it."
+  ]
+ },
+ "hasard": {
+  "fr": [
+   "Hasard",
+   "Tire une ligne neuve, dans le rythme du style et les notes de la gamme. Annuler rend l'ancienne.",
+   "Clique jusqu'à ce que ta tête bouge, puis corrige un ou deux pas."
+  ],
+  "en": [
+   "Random",
+   "Draws a new line, in the rhythm of the style and the notes of the scale. Undo brings the old one back.",
+   "Click until your head moves, then fix one or two steps."
+  ]
+ },
+ "clip": {
+  "fr": [
+   "Clip",
+   "Glisse la ligne dans une case de la Session : elle devient un clip à toi. Un clic la prend sous la souris."
+  ],
+  "en": [
+   "Clip",
+   "Drag the line into a Session slot: it becomes your own clip. A click picks it up under the mouse."
+  ]
+ },
+ "long": {
+  "fr": [
+   "32 pas",
+   "Une deuxième mesure : la ligne peut répondre à la première."
+  ],
+  "en": [
+   "32 steps",
+   "A second bar: the line can answer the first one."
+  ]
+ },
+ "scale": {
+  "fr": [
+   "Gamme",
+   "Les notes que les pas peuvent prendre, autour de celle que tu tiens. Le Hasard y reste aussi."
+  ],
+  "en": [
+   "Scale",
+   "The notes the steps can take, around the one you hold. Random stays inside it too."
+  ],
+  "choix": [
+   {
+    "nom": "Chromatic",
+    "fr": "toutes les notes.",
+    "en": "every note."
+   },
+   {
+    "nom": "Minor",
+    "fr": "sombre, la plus courante.",
+    "en": "dark, the most common."
+   },
+   {
+    "nom": "Phrygian",
+    "fr": "un demi-ton au-dessus de la tonique : menaçant.",
+    "en": "a semitone above the root: menacing."
+   },
+   {
+    "nom": "Dorian",
+    "fr": "mineur, mais qui sourit un peu.",
+    "en": "minor, with a little smile."
+   },
+   {
+    "nom": "Harmonic",
+    "fr": "mineur avec un parfum d'Orient.",
+    "en": "minor with an Eastern flavor."
+   },
+   {
+    "nom": "Major",
+    "fr": "clair et franc.",
+    "en": "bright and frank."
+   },
+   {
+    "nom": "Blues",
+    "fr": "six notes qui traînent, avec la note bleue.",
+    "en": "six lazy notes, with the blue one."
+   },
+   {
+    "nom": "Fifths",
+    "fr": "tonique, quinte et octave : jamais une fausse note.",
+    "en": "root, fifth and octave: never a wrong note."
+   }
+  ]
+ },
+ "o1oct": {
+  "fr": [
+   "Octave",
+   "La hauteur de la machine face à la note jouée. Le sub ne bouge pas."
+  ],
+  "en": [
+   "Octave",
+   "The machine's pitch against the note you play. The sub does not move."
+  ]
+ },
+ "o2": {
+  "fr": [
+   "Osc 2",
+   "Le volume de la deuxième onde. Tout en bas, elle n'existe pas.",
+   "Les deux au même volume : le son double de taille."
+  ],
+  "en": [
+   "Osc 2",
+   "The volume of the second wave. All the way down, it does not exist.",
+   "Both at the same volume: the sound doubles in size."
+  ]
+ },
+ "o2shape": {
+  "fr": [
+   "Shape",
+   "L'onde, sans marche entre deux : triangle, scie, carré, puis une impulsion de plus en plus fine."
+  ],
+  "en": [
+   "Shape",
+   "The wave, with no steps in between: triangle, saw, square, then a thinner and thinner pulse."
+  ]
+ },
+ "o2oct": {
+  "fr": [
+   "Octave",
+   "La hauteur de cette onde face à la machine, d'octave en octave. LO : cinq octaves dessous, une onde si lente qu'on en compte les tours."
+  ],
+  "en": [
+   "Octave",
+   "The pitch of this wave against the machine, octave by octave. LO: five octaves down, a wave so slow you can count its turns."
+  ]
+ },
+ "o2semi": {
+  "fr": [
+   "Semi",
+   "La même chose en demi-tons.",
+   "+7 donne une quinte : une note tenue sonne déjà comme un riff."
+  ],
+  "en": [
+   "Semi",
+   "The same in semitones.",
+   "+7 gives a fifth: one held note already sounds like a riff."
+  ]
+ },
+ "beat": {
+  "fr": [
+   "Beat",
+   "Le battement entre les deux ondes, compté par seconde : le même sur toutes les notes, même très bas.",
+   "Autour de 0,5 Hz, une nappe de pédale qui respire. À 4 Hz, ça gronde."
+  ],
+  "en": [
+   "Beat",
+   "The beating between the two waves, counted per second: the same on every note, even very low.",
+   "Around 0.5 Hz, a breathing pedal tone. At 4 Hz, it growls."
+  ]
+ },
+ "fm": {
+  "fr": [
+   "FM",
+   "Osc 2 secoue la hauteur de la machine : de la vibration à la ferraille."
+  ],
+  "en": [
+   "FM",
+   "Osc 2 shakes the machine's pitch: from a buzz to scrap metal."
+  ]
+ },
+ "sync": {
+  "fr": [
+   "Sync",
+   "Osc 2 repart à chaque tour de la machine : même note, un timbre qui déchire quand tu changes sa hauteur."
+  ],
+  "en": [
+   "Sync",
+   "Osc 2 restarts with every cycle of the machine: same note, a tearing tone when you change its pitch."
+  ]
+ },
+ "noise": {
+  "fr": [
+   "Noise",
+   "Un souffle qui passe par le filtre avec le reste.",
+   "Un rien suffit : l'attaque a de la peau."
+  ],
+  "en": [
+   "Noise",
+   "A hiss that goes through the filter with the rest.",
+   "A touch is enough: the attack gets some skin."
+  ]
+ },
+ "ftype": {
+  "fr": [
+   "Filtre",
+   "Celui de la machine, ou l'un des dix autres : des échelles rondes, des filtres qui crient, une bouche. N'importe lequel va sur n'importe quelle machine."
+  ],
+  "en": [
+   "Filter",
+   "The one of the machine, or one of ten others: round ladders, filters that scream, a mouth. Any of them goes on any machine."
+  ],
+  "choix": [
+   {
+    "nom": "Machine",
+    "fr": "celui avec lequel elle est née.",
+    "en": "the one it was born with."
+   },
+   {
+    "nom": "SURUAT",
+    "fr": "une échelle de transistors qui sature et s'arrondit quand on la pousse.",
+    "en": "a transistor ladder that saturates and rounds off when pushed."
+   },
+   {
+    "nom": "REGAYOV",
+    "fr": "deux échelles, une par côté. Space les écarte.",
+    "en": "two ladders, one per side. Space moves them apart."
+   },
+   {
+    "nom": "REGAYOV HP",
+    "fr": "une échelle derrière un passe-haut : seule la tranche entre les deux passe.",
+    "en": "a ladder behind a high-pass: only the slice between the two gets through."
+   },
+   {
+    "nom": "GOOMINIM",
+    "fr": "l'échelle d'origine : elle garde son poids, plie en douceur et chante à partir de 75 % de Res.",
+    "en": "the original ladder: it keeps its weight, bends softly and sings from 75% Res."
+   },
+   {
+    "nom": "601ONUJ",
+    "fr": "24 dB doux et soyeux, qui chante sans déchirer.",
+    "en": "24 dB, soft and silky, singing without tearing."
+   },
+   {
+    "nom": "303BT",
+    "fr": "celui qui couine : il s'accroche à la note et glisse avec elle.",
+    "en": "the one that squeals: it grabs the note and slides with it."
+   },
+   {
+    "nom": "Scream",
+    "fr": "il sature de l'intérieur dès que Res monte, et il crie.",
+    "en": "it saturates from the inside as soon as Res goes up, and it screams."
+   },
+   {
+    "nom": "Steep 48",
+    "fr": "48 dB par octave : une falaise. Le son s'arrête net, parfait pour cacher une Reese.",
+    "en": "48 dB per octave: a cliff. The sound stops dead, perfect to hide a Reese."
+   },
+   {
+    "nom": "Comb",
+    "fr": "des dents accordées à Cutoff : un tuyau, du métal, une corde.",
+    "en": "teeth tuned to Cutoff: a pipe, metal, a string."
+   },
+   {
+    "nom": "Vowel",
+    "fr": "une bouche : Cutoff va de « ou » à « i ».",
+    "en": "a mouth: Cutoff goes from \"oo\" to \"ee\"."
+   }
+  ]
+ },
+ "slope": {
+  "fr": [
+   "Slope",
+   "La raideur de la coupure, en dB par octave.",
+   "24 : rond et profond. 12 ou 6 : l'attaque ressort. BP : le grave part aussi, il ne reste que le milieu."
+  ],
+  "en": [
+   "Slope",
+   "How steep the cutoff is, in dB per octave.",
+   "24: round and deep. 12 or 6: the attack stands out. BP: the lows go too, only the middle is left."
+  ]
+ },
+ "space": {
+  "fr": [
+   "Space",
+   "L'écart entre les deux filtres, en demi-tons. Deux bosses au lieu d'une : le son dit une voyelle."
+  ],
+  "en": [
+   "Space",
+   "The gap between the two filters, in semitones. Two bumps instead of one: the sound speaks a vowel."
+  ]
+ },
+ "keep": {
+  "fr": [
+   "Keep",
+   "Une grande résonance vide le grave, c'est le défaut connu de ce filtre. Keep le lui rend.",
+   "À zéro, comme la vraie machine. Autour de 50 %, elle chante sans maigrir."
+  ],
+  "en": [
+   "Keep",
+   "High resonance hollows out the lows, this filter's known flaw. Keep gives them back.",
+   "At zero, like the real machine. Around 50%, it sings without getting thin."
+  ]
+ },
+ "push": {
+  "fr": [
+   "Push",
+   "Pousse le son dans le filtre : il se tasse, s'épaissit et mord avant même Drive."
+  ],
+  "en": [
+   "Push",
+   "Pushes the sound into the filter: it packs, thickens and bites even before Drive."
+  ]
+ },
+ "ffm": {
+  "fr": [
+   "FM",
+   "La machine elle-même fait trembler la coupure, à la vitesse de la note : rugueux, nasillard."
+  ],
+  "en": [
+   "FM",
+   "The machine itself shakes the cutoff at the speed of the note: rough, nasal."
+  ]
+ },
+ "key": {
+  "fr": [
+   "Key",
+   "Combien le filtre suit la hauteur de la note. À fond, chaque note a le même éclat."
+  ],
+  "en": [
+   "Key",
+   "How much the filter follows the pitch of the note. Full, every note is equally bright."
+  ]
+ },
+ "fa": {
+  "fr": [
+   "Attack",
+   "Le temps que met le filtre à s'ouvrir.",
+   "50 ms et plus : la basse gonfle au lieu de frapper."
+  ],
+  "en": [
+   "Attack",
+   "How long the filter takes to open.",
+   "50 ms and up: the bass swells instead of hitting."
+  ]
+ },
+ "fs": {
+  "fr": [
+   "Sustain",
+   "Où le filtre reste ouvert tant que la touche est tenue."
+  ],
+  "en": [
+   "Sustain",
+   "Where the filter stays open while the key is held."
+  ]
+ },
+ "fr": {
+  "fr": [
+   "Release",
+   "Le temps que met le filtre à se refermer une fois la touche lâchée."
+  ],
+  "en": [
+   "Release",
+   "How long the filter takes to close once the key is released."
+  ]
+ },
+ "harm": {
+  "fr": [
+   "Harm",
+   "Ajoute au sub ses harmoniques, accordées à la note. L'oreille devine le grave même là où l'enceinte ne le joue pas.",
+   "Monte-le jusqu'à suivre la ligne sur ton téléphone, pas plus."
+  ],
+  "en": [
+   "Harm",
+   "Adds its harmonics to the sub, in tune with the note. The ear guesses the low end even where the speaker cannot play it.",
+   "Raise it until you can follow the line on your phone, no more."
+  ]
+ },
+ "tone": {
+  "fr": [
+   "Tone",
+   "Quelles harmoniques : à gauche les paires, rondes et pleines ; à droite les impaires, creuses et boisées."
+  ],
+  "en": [
+   "Tone",
+   "Which harmonics: left the even ones, round and full; right the odd ones, hollow and woody."
+  ]
+ },
+ "hwide": {
+  "fr": [
+   "Wide",
+   "Élargit les harmoniques du sub, jamais le sub lui-même. En mono, rien ne se perd."
+  ],
+  "en": [
+   "Wide",
+   "Widens the sub's harmonics, never the sub itself. In mono, nothing is lost."
+  ]
+ },
+ "phase": {
+  "fr": [
+   "Phase",
+   "Où l'onde du sub commence à chaque note : à 0 elle monte en douceur, à 90 elle part d'un coup.",
+   "Tourne-la contre ton kick et garde l'endroit où le bas est le plus fort."
+  ],
+  "en": [
+   "Phase",
+   "Where the sub wave starts on each note: at 0 it rises gently, at 90 it starts at once.",
+   "Turn it against your kick and keep the spot where the low end is strongest."
+  ]
+ },
+ "ear": {
+  "fr": [
+   "Ear",
+   "L'oreille perd les notes les plus graves. Ear les remonte et baisse un peu les autres : toute la ligne a le même poids."
+  ],
+  "en": [
+   "Ear",
+   "The ear loses the lowest notes. Ear lifts them and lowers the others a little: the whole line weighs the same."
+  ]
+ },
+ "subenv": {
+  "fr": [
+   "Sub à part",
+   "Allumé : le sub a son enveloppe à lui. La machine peut claquer pendant qu'il tient."
+  ],
+  "en": [
+   "Own sub",
+   "On: the sub has its own envelope. The machine can snap while it holds."
+  ]
+ },
+ "sa": {
+  "fr": [
+   "Attack",
+   "Le temps que met le sub à arriver.",
+   "10 à 20 ms : le clic du kick passe devant."
+  ],
+  "en": [
+   "Attack",
+   "How long the sub takes to arrive.",
+   "10 to 20 ms: the kick's click goes first."
+  ]
+ },
+ "sd": {
+  "fr": [
+   "Decay",
+   "Le temps que met le sub à descendre jusqu'à Sustain."
+  ],
+  "en": [
+   "Decay",
+   "How long the sub takes to fall to Sustain."
+  ]
+ },
+ "ss": {
+  "fr": [
+   "Sustain",
+   "Le niveau du sub tant que la touche est tenue."
+  ],
+  "en": [
+   "Sustain",
+   "The sub's level while the key is held."
+  ]
+ },
+ "sr": {
+  "fr": [
+   "Release",
+   "Le temps que met le sub à s'éteindre une fois la touche lâchée."
+  ],
+  "en": [
+   "Release",
+   "How long the sub takes to fade once the key is released."
+  ]
+ },
+ "tight": {
+  "fr": [
+   "Tight",
+   "Enlève tout ce qui traîne sous cette fréquence. Tout à gauche, il est éteint.",
+   "Vers 30 Hz : le caisson respire et la basse paraît plus forte."
+  ],
+  "en": [
+   "Tight",
+   "Removes everything that rumbles below this frequency. All the way left, it is off.",
+   "Around 30 Hz: the subwoofer breathes and the bass seems louder."
+  ]
+ },
+ "boost": {
+  "fr": [
+   "Boost",
+   "Une bosse juste au-dessus de Tight : le grave se resserre et cogne au même endroit.",
+   "Mets Tight un peu sous ta note la plus grave, puis monte."
+  ],
+  "en": [
+   "Boost",
+   "A bump just above Tight: the low end tightens and hits in one place.",
+   "Set Tight a little below your lowest note, then raise it."
+  ]
+ },
+ "mono": {
+  "fr": [
+   "Mono",
+   "Sous cette fréquence, tout reste au centre, quoi que fassent Width et Wide.",
+   "Un vinyle ou un club : reste au-dessus de 150 Hz."
+  ],
+  "en": [
+   "Mono",
+   "Below this frequency, everything stays in the center, whatever Width and Wide do.",
+   "Vinyl or a club: stay above 150 Hz."
+  ]
+ },
+ "press": {
+  "fr": [
+   "Press",
+   "Serre toute la basse : les notes fortes et les faibles se rejoignent, le volume reste."
+  ],
+  "en": [
+   "Press",
+   "Squeezes the whole bass: loud and soft notes meet, the volume stays."
+  ]
+ },
+ "lfoshape": {
+  "fr": [
+   "Vague",
+   "Le dessin que suit le filtre à chaque tour."
+  ],
+  "en": [
+   "Wave",
+   "The shape the filter follows on every turn."
+  ],
+  "choix": [
+   {
+    "nom": "Sine",
+    "fr": "un aller-retour rond.",
+    "en": "a round trip, smooth."
+   },
+   {
+    "nom": "Triangle",
+    "fr": "un aller-retour droit, au même pas.",
+    "en": "a straight trip at an even pace."
+   },
+   {
+    "nom": "Down",
+    "fr": "ouvert d'un coup, puis il se ferme : ça pique.",
+    "en": "open at once, then it closes: it plucks."
+   },
+   {
+    "nom": "Up",
+    "fr": "il s'ouvre lentement et tombe : à l'envers.",
+    "en": "it opens slowly and drops: reversed."
+   },
+   {
+    "nom": "Square",
+    "fr": "ouvert, fermé, sans rien entre les deux.",
+    "en": "open, closed, nothing in between."
+   },
+   {
+    "nom": "Random",
+    "fr": "un endroit différent à chaque tour.",
+    "en": "a different place on every turn."
+   }
+  ]
+ },
+ "lfocolor": {
+  "fr": [
+   "Color",
+   "La vague bouge aussi le timbre de la machine, dans un sens ou dans l'autre.",
+   "Avec Growl, c'est la voyelle qui change."
+  ],
+  "en": [
+   "Color",
+   "The wave also moves the machine's tone, one way or the other.",
+   "With Growl, the vowel changes."
+  ]
+ },
+ "lfopitch": {
+  "fr": [
+   "Pitch",
+   "La vague fait bouger la hauteur : un vibrato, ou une sirène. Le sub reste juste."
+  ],
+  "en": [
+   "Pitch",
+   "The wave moves the pitch: a vibrato, or a siren. The sub stays in tune."
+  ]
+ },
+ "feed": {
+  "fr": [
+   "Feedback",
+   "Ce qui sort revient devant le filtre, saturé au passage : le grave s'épaissit et la bosse de Res s'arrondit.",
+   "Un peu, la basse prend du corps. Beaucoup, elle gronde et déborde, comme une vieille machine branchée sur elle-même."
+  ],
+  "en": [
+   "Feedback",
+   "What comes out goes back in front of the filter, saturated on the way: the lows thicken and the Res bump rounds off.",
+   "A little gives the bass body. A lot makes it growl and spill over, like an old machine plugged into itself."
+  ]
+ },
+ "drift": {
+  "fr": [
+   "Drift",
+   "Les ondes et le filtre s'égarent un peu, chacun à son pas. Aucune note ne sort deux fois pareille.",
+   "Autour de 25 % : on n'entend rien bouger, mais la ligne a l'air vivante."
+  ],
+  "en": [
+   "Drift",
+   "The waves and the filter wander a little, each at its own pace. No note comes out the same twice.",
+   "Around 25%: you hear nothing move, yet the line feels alive."
+  ]
+ },
+ "flow": {
+  "fr": [
+   "Flow",
+   "Allumé : chaque note repart d'où en est la précédente, au lieu de repartir de zéro. Des notes serrées se gonflent.",
+   "Monte Attack ou Release, puis joue vite : l'accent grandit tout seul."
+  ],
+  "en": [
+   "Flow",
+   "On: each note starts from where the last one is, instead of from zero. Tight notes swell.",
+   "Raise Attack or Release, then play fast: the accent grows by itself."
+  ]
+ },
+ "o3": {
+  "fr": [
+   "Osc 3",
+   "Le volume de la troisième onde. Tout en bas, elle n'existe pas.",
+   "Une octave sous les deux autres : la basse gagne son socle sans toucher au sub."
+  ],
+  "en": [
+   "Osc 3",
+   "The third wave's volume. All the way down, it does not exist.",
+   "One octave below the other two: the bass gains its foundation without touching the sub."
+  ]
+ },
+ "o3shape": {
+  "fr": [
+   "Shape",
+   "L'onde, sans marche entre deux : triangle, scie, carré, puis une impulsion de plus en plus fine."
+  ],
+  "en": [
+   "Shape",
+   "The wave, with no steps in between: triangle, saw, square, then a thinner and thinner pulse."
+  ]
+ },
+ "o3oct": {
+  "fr": [
+   "Octave",
+   "La hauteur de cette onde face à la machine, d'octave en octave. LO : cinq octaves dessous, une onde si lente qu'on en compte les tours."
+  ],
+  "en": [
+   "Octave",
+   "The pitch of this wave against the machine, octave by octave. LO: five octaves down, a wave so slow you can count its turns."
+  ]
+ },
+ "o3semi": {
+  "fr": [
+   "Semi",
+   "La même chose en demi-tons.",
+   "+7 donne une quinte : une note tenue sonne déjà comme un riff."
+  ],
+  "en": [
+   "Semi",
+   "The same in semitones.",
+   "+7 gives a fifth: one held note already sounds like a riff."
+  ]
+ },
+ "o3beat": {
+  "fr": [
+   "Beat",
+   "Le battement face à la machine, vers le bas cette fois : avec Osc 2 vers le haut, le son bouge des deux côtés."
+  ],
+  "en": [
+   "Beat",
+   "The beating against the machine, downward this time: with Osc 2 going up, the sound moves both ways."
+  ]
+ },
+ "prio": {
+  "fr": [
+   "Priority",
+   "Quelle touche gagne quand tu en tiens plusieurs : la dernière, la plus haute ou la plus basse.",
+   "Tiens une basse et pique au-dessus : avec High, le riff passe devant, puis la basse revient."
+  ],
+  "en": [
+   "Priority",
+   "Which key wins when you hold several: the last one, the highest or the lowest.",
+   "Hold a bass note and tap above it: with High, the riff comes first, then the bass returns."
+  ],
+  "choix": [
+   {
+    "nom": "Last",
+    "fr": "la dernière touche jouée.",
+    "en": "the last key played."
+   },
+   {
+    "nom": "High",
+    "fr": "la plus haute des touches tenues.",
+    "en": "the highest of the held keys."
+   },
+   {
+    "nom": "Low",
+    "fr": "la plus basse, comme les vieux monophoniques.",
+    "en": "the lowest, like old monophonic synths."
+   }
+  ]
+ },
+ "return": {
+  "fr": [
+   "Return",
+   "Allumé : quand tu lâches une touche et qu'une autre est encore tenue, la note qui revient refait son attaque. Éteint, elle reprend sans attaque.",
+   "Éteint : tes trilles gardent un seul souffle."
+  ],
+  "en": [
+   "Return",
+   "On: when you let go of a key while another is still held, the note that comes back plays its attack again. Off, it carries on without one.",
+   "Off: your trills keep a single breath."
+  ]
+ },
+ "always": {
+  "fr": [
+   "Always",
+   "Allumé : Glide glisse entre toutes les notes, même séparées. Éteint, seulement entre celles qui se touchent.",
+   "La ligne ne marche plus, elle coule, même jouée très court."
+  ],
+  "en": [
+   "Always",
+   "On: Glide slides between all notes, even separate ones. Off, only between notes that touch.",
+   "The line stops walking and flows, even when played very short."
+  ]
+ },
+ "rate": {
+  "fr": [
+   "Rate",
+   "Allumé : le glissé va toujours à la même vitesse, donc un grand saut prend plus de temps, et Glide est le temps d'une octave. Éteint, tous les glissés durent pareil.",
+   "Les petits pas restent nets, les grands sauts se font entendre."
+  ],
+  "en": [
+   "Rate",
+   "On: the slide always moves at the same speed, so a big jump takes longer, and Glide is the time for one octave. Off, every slide lasts the same.",
+   "Small steps stay clear, big jumps make themselves heard."
+  ]
+ },
+ "gated": {
+  "fr": [
+   "Gated",
+   "Allumé : le glissé s'arrête où il est quand tu lâches la note. Éteint, il finit son chemin pendant la chute.",
+   "Avec un long Release, la note meurt entre deux hauteurs au lieu d'arriver."
+  ],
+  "en": [
+   "Gated",
+   "On: the slide stops where it is when you release the note. Off, it finishes its way during the release.",
+   "With a long Release, the note dies between two pitches instead of arriving."
+  ]
+ },
+ "bend": {
+  "fr": [
+   "Bend",
+   "De combien la molette de hauteur tire la note, en demi-tons.",
+   "2 : les petites inflexions. 12 : un plongeon d'une octave."
+  ],
+  "en": [
+   "Bend",
+   "How far the pitch wheel pulls the note, in semitones.",
+   "2: small inflections. 12: a one-octave dive."
+  ]
+ },
+ "bendc": {
+  "fr": [
+   "Curve",
+   "La réponse de la molette de hauteur : tout en bas elle est égale partout, tout en haut elle est fine au départ et rapide au bout.",
+   "Plus fine au départ, elle fait trembler une note sans la fausser."
+  ],
+  "en": [
+   "Curve",
+   "How the pitch wheel responds: at the bottom it is even throughout, at the top it is fine at first and fast at the end.",
+   "Finer at first, it makes a note quiver without putting it out of tune."
+  ]
+ },
+ "mpitch": {
+  "fr": [
+   "Pitch",
+   "De combien Osc 3, ou le souffle, fait bouger la hauteur.",
+   "Osc 3 autour de 5 Hz et un rien de Pitch : le vibrato des vieilles basses. Plus vite et plus fort : des cloches."
+  ],
+  "en": [
+   "Pitch",
+   "How much Osc 3, or the noise, moves the pitch.",
+   "Osc 3 around 5 Hz and a touch of Pitch: the vibrato of old basses. Faster and stronger: bells."
+  ]
+ },
+ "mcut": {
+  "fr": [
+   "Cutoff",
+   "De combien Osc 3, ou le souffle, ouvre et ferme le filtre.",
+   "Osc 3 lent : le filtre respire. À la hauteur de la note : il se met à râper."
+  ],
+  "en": [
+   "Cutoff",
+   "How much Osc 3, or the noise, opens and closes the filter.",
+   "Osc 3 slow: the filter breathes. At the pitch of the note: it starts to rasp."
+  ]
+ },
+ "mmix": {
+  "fr": [
+   "Mix",
+   "Ce qui fait bouger : Osc 3 tout en bas, le souffle tout en haut, les deux entre les deux.",
+   "Un peu de souffle sur Cutoff : une note tenue se salit comme une bande usée."
+  ],
+  "en": [
+   "Mix",
+   "What does the moving: Osc 3 at the bottom, noise at the top, both in between.",
+   "A little noise on Cutoff: a held note gets dirty like a worn tape."
+  ]
+ },
+ "wheel": {
+  "fr": [
+   "Wheel",
+   "La part laissée à la molette de modulation. Tout en bas, Pitch et Cutoff agissent tout le temps. Tout en haut, rien ne bouge tant que tu ne la montes pas.",
+   "À 100 %, tu amènes le vibrato à la main, à la fin des notes longues."
+  ],
+  "en": [
+   "Wheel",
+   "How much is left to the modulation wheel. At the bottom, Pitch and Cutoff act all the time. At the top, nothing moves until you raise it.",
+   "At 100 %, you bring in the vibrato by hand, at the end of long notes."
+  ]
+ },
+ "wheelc": {
+  "fr": [
+   "Curve",
+   "La réponse de la molette de modulation : égale partout, ou fine au départ et rapide au bout.",
+   "Plus fine au départ, elle dose mieux un petit vibrato."
+  ],
+  "en": [
+   "Curve",
+   "How the modulation wheel responds: even throughout, or fine at first and fast at the end.",
+   "Finer at first, it doses a small vibrato better."
+  ]
+ },
+ "o3key": {
+  "fr": [
+   "Key",
+   "Allumé : Osc 3 suit les notes. Éteint, il tourne toujours à la même vitesse, celle de Rate, et Pitch ne le bouge pas.",
+   "Éteins-le pour t'en servir de vibrato : baisse son volume, monte Pitch."
+  ],
+  "en": [
+   "Key",
+   "On: Osc 3 follows the notes. Off, it always runs at the same speed, set by Rate, and Pitch does not move it.",
+   "Turn it off to use it as vibrato: lower its volume, raise Pitch."
+  ]
+ },
+ "o3hz": {
+  "fr": [
+   "Rate",
+   "La vitesse d'Osc 3 quand il ne suit plus les notes : d'un tour en vingt secondes à une vraie note.",
+   "3 à 7 Hz : un vibrato. Sous 1 Hz : une marée. Au-dessus de 60 : un grain métallique."
+  ],
+  "en": [
+   "Rate",
+   "The speed of Osc 3 when it no longer follows the notes: from one turn in twenty seconds to a real pitch.",
+   "3 to 7 Hz: a vibrato. Below 1 Hz: a tide. Above 60: a metallic grain."
+  ]
+ },
+ "o3back": {
+  "fr": [
+   "Reverse",
+   "L'onde d'Osc 3 à l'envers : la scie descend au lieu de monter.",
+   "À l'oreille seule, rien ne change. Mêlée aux autres ondes, ou lente sur Cutoff, elle retombe au lieu de grimper."
+  ],
+  "en": [
+   "Reverse",
+   "The Osc 3 wave reversed: the saw falls instead of rising.",
+   "On its own, you hear no change. Mixed with the other waves, or slow on Cutoff, it drops instead of climbing."
+  ]
+ },
+ "tune": {
+  "fr": [
+   "Tune",
+   "Toute la basse plus haut ou plus bas, en demi-tons, le sub compris.",
+   "Transpose la ligne sans toucher au clip."
+  ],
+  "en": [
+   "Tune",
+   "The whole bass higher or lower, in semitones, sub included.",
+   "Transpose the line without touching the clip."
+  ]
+ },
+ "fine": {
+  "fr": [
+   "Fine",
+   "La même chose en centièmes de demi-ton.",
+   "Pour t'accorder à un sample qui n'est pas juste."
+  ],
+  "en": [
+   "Fine",
+   "The same in hundredths of a semitone.",
+   "To tune to a sample that is slightly off."
+  ]
+ },
+ "octoff": {
+  "fr": [
+   "Octaves",
+   "Chaque onde devient un peu fausse dès qu'elle change d'octave, comme les sélecteurs des vieilles machines.",
+   "Les octaves ne se fondent plus en une seule onde : elles battent lentement."
+  ],
+  "en": [
+   "Octaves",
+   "Each wave goes slightly out of tune as soon as it changes octave, like the selectors of old machines.",
+   "Octaves no longer melt into a single wave: they beat slowly."
+  ]
+ },
+ "keyoff": {
+  "fr": [
+   "Keys",
+   "Les ondes s'écartent un peu plus à mesure que tu descends, comme un vieux clavier mal réglé.",
+   "Le grave bat et s'élargit, l'aigu reste serré."
+  ],
+  "en": [
+   "Keys",
+   "The waves drift a little further apart as you go down, like an old keyboard out of adjustment.",
+   "The lows beat and widen, the highs stay tight."
+  ]
+ },
+ "exact": {
+  "fr": [
+   "Exact",
+   "L'onde qui, elle, reste juste quand Keys fausse les autres.",
+   "1 : la première garde l'accord avec ton sub et le reste du morceau."
+  ],
+  "en": [
+   "Exact",
+   "The wave that stays in tune while Keys detunes the others.",
+   "1: the first one stays in tune with your sub and the rest of the track."
+  ],
+  "choix": [
+   {
+    "nom": "None",
+    "fr": "aucune : les trois s'écartent.",
+    "en": "none: all three drift apart."
+   },
+   {
+    "nom": "1",
+    "fr": "la première, celle de la machine.",
+    "en": "the first one, the machine's own."
+   },
+   {
+    "nom": "3",
+    "fr": "Osc 3.",
+    "en": "Osc 3."
+   }
+  ]
+ },
+ "pink": {
+  "fr": [
+   "Pink",
+   "Allumé : le souffle est plus sombre, avec plus de grave que d'aigu. Éteint, il siffle.",
+   "Un souffle rose se glisse sous la note au lieu de passer devant."
+  ],
+  "en": [
+   "Pink",
+   "On: the noise is darker, with more lows than highs. Off, it hisses.",
+   "Pink noise slips under the note instead of sitting in front."
+  ]
+ },
+ "load": {
+  "fr": [
+   "Load",
+   "Pousse les ondes et le souffle plus fort dans le filtre, qui sature de l'intérieur. Le volume monte avec.",
+   "Avec les filtres en échelle, le son s'épaissit et Res se tasse. Baisse Volume pour comparer."
+  ],
+  "en": [
+   "Load",
+   "Pushes the waves and the noise harder into the filter, which saturates from within. The volume rises with it.",
+   "With the ladder filters, the sound thickens and Res settles down. Lower Volume to compare."
+  ]
+ },
+ "leak": {
+  "fr": [
+   "Leak",
+   "Les ondes et le souffle passent un rien, même éteints, comme dans une vraie machine.",
+   "Presque inaudible seul. Avec Load ou Feedback, le son cesse d'être trop propre."
+  ],
+  "en": [
+   "Leak",
+   "The waves and the noise bleed through a touch, even when off, like in a real machine.",
+   "Almost inaudible alone. With Load or Feedback, the sound stops being too clean."
+  ]
+ },
+ "hot": {
+  "fr": [
+   "Hot",
+   "Allumé : Feedback sature bien plus fort, jusqu'à étrangler la note. Éteint, il réchauffe.",
+   "Une basse qui grogne et crache, comme un ampli à bout de souffle."
+  ],
+  "en": [
+   "Hot",
+   "On: Feedback saturates much harder, until it chokes the note. Off, it warms.",
+   "A bass that growls and spits, like an amp on its last breath."
+  ]
+ },
+ "even": {
+  "fr": [
+   "Even",
+   "Pour le filtre GOOMINIM : Res monte d'un pas égal, au lieu d'attendre les trois quarts de sa course.",
+   "Plus facile à doser à la main ou en automation. Éteint, c'est la course d'origine."
+  ],
+  "en": [
+   "Even",
+   "For the GOOMINIM filter: Res rises evenly, instead of waiting for three quarters of its travel.",
+   "Easier to dose by hand or with automation. Off, it is the original travel."
+  ]
+ },
+ "o1": {
+  "fr": [
+   "Osc 1",
+   "Le volume de la première onde, celle de la machine. Level, à côté, porte toute la machine.",
+   "Coupe-la pour n'entendre qu'Osc 2, Osc 3 ou le souffle dans son filtre."
+  ],
+  "en": [
+   "Osc 1",
+   "The volume of the first wave, the machine's own. Level, next to it, sets the whole machine.",
+   "Cut it to hear only Osc 2, Osc 3 or the noise through its filter."
+  ]
+ },
+ "volet": {
+  "fr": [
+   "Les feuilles",
+   "À gauche, ce qu'on tourne tous les jours. Les autres ont le reste de cette partie."
+  ],
+  "en": [
+   "The pages",
+   "On the left, what you turn every day. The others hold the rest of this part."
+  ]
+ },
+ "vue": {
+  "fr": [
+   "Style ou Tout",
+   "Style : la face du style choisi, avec ce qui compte pour lui. Tout : le plugin entier, avec tous ses réglages.",
+   "Le son est le même des deux côtés : passe de l'un à l'autre autant que tu veux."
+  ],
+  "en": [
+   "Style or All",
+   "Style: the face of the chosen style, with what matters for it. All: the whole plugin, with every setting.",
+   "The sound is the same on both sides: switch as often as you like."
+  ]
+ },
+ "roll-barre": {
+  "fr": [
+   "Roll",
+   "Allumé, la note tenue se rejoue en suivant les pas. Éteint, tu joues comme sur n'importe quel synthé.",
+   "Tiens une seule note : la ligne entière suit ta main."
+  ],
+  "en": [
+   "Roll",
+   "On, the held note replays following the steps. Off, you play as on any synth.",
+   "Hold a single note: the whole line follows your hand."
+  ]
+ },
+ "arp": {
+  "fr": [
+   "Arp",
+   "Tiens plusieurs notes : il les joue l'une après l'autre, dans cet ordre. Les pas gardent leur rythme, leurs accents et leurs glissades.",
+   "Trois notes tenues et Up : la ligne est faite."
+  ],
+  "en": [
+   "Arp",
+   "Hold several notes: it plays them one after another, in this order. The steps keep their rhythm, accents and slides.",
+   "Three held notes and Up: the line is done."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "les pas gardent leurs propres notes.",
+    "en": "the steps keep their own notes."
+   },
+   {
+    "nom": "Up",
+    "fr": "de la plus basse à la plus haute.",
+    "en": "from lowest to highest."
+   },
+   {
+    "nom": "Down",
+    "fr": "de la plus haute à la plus basse.",
+    "en": "from highest to lowest."
+   },
+   {
+    "nom": "Up Down",
+    "fr": "elle monte, puis elle redescend.",
+    "en": "it goes up, then back down."
+   },
+   {
+    "nom": "Played",
+    "fr": "dans l'ordre où tu les as prises.",
+    "en": "in the order you played them."
+   },
+   {
+    "nom": "Random",
+    "fr": "au hasard, mais toujours parmi celles que tu tiens.",
+    "en": "at random, but always among the ones you hold."
+   }
+  ]
+ },
+ "arpoct": {
+  "fr": [
+   "Octaves de l'arpège",
+   "Sur combien d'octaves l'arpège monte avant de recommencer."
+  ],
+  "en": [
+   "Arpeggio octaves",
+   "How many octaves the arpeggio climbs before starting over."
+  ]
+ },
+ "sweep": {
+  "fr": [
+   "Sweep",
+   "Plus les accents se suivent, plus le filtre s'ouvre haut, comme si la machine s'échauffait.",
+   "Quatre accents d'affilée et la ligne se met à crier toute seule."
+  ],
+  "en": [
+   "Sweep",
+   "The more accents in a row, the higher the filter opens, as if the machine were heating up.",
+   "Four accents in a row and the line starts screaming by itself."
+  ]
+ },
+ "chorus": {
+  "fr": [
+   "Chorus",
+   "Deux copies qui flottent autour du son et l'élargissent. Le sub reste au centre.",
+   "I pour respirer, II pour nager."
+  ],
+  "en": [
+   "Chorus",
+   "Two copies floating around the sound and widening it. The sub stays in the center.",
+   "I to breathe, II to swim."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "le son nu.",
+    "en": "the bare sound."
+   },
+   {
+    "nom": "I",
+    "fr": "lent et doux.",
+    "en": "slow and soft."
+   },
+   {
+    "nom": "II",
+    "fr": "plus rapide, plus large.",
+    "en": "faster, wider."
+   }
+  ]
+ },
+ "hpf": {
+  "fr": [
+   "HPF",
+   "Enlève le grave de la machine, ou le gonfle avec Boost. Le sub, lui, ne bouge pas.",
+   "1 ou 2 quand le sub fait déjà tout le travail en bas."
+  ],
+  "en": [
+   "HPF",
+   "Removes the machine's low end, or swells it with Boost. The sub does not move.",
+   "1 or 2 when the sub already does all the work down low."
+  ],
+  "choix": [
+   {
+    "nom": "Off",
+    "fr": "rien n'est coupé.",
+    "en": "nothing is cut."
+   },
+   {
+    "nom": "Boost",
+    "fr": "le bas de la machine gonfle.",
+    "en": "the machine's low end swells."
+   },
+   {
+    "nom": "1",
+    "fr": "coupe sous 90 Hz environ.",
+    "en": "cuts below about 90 Hz."
+   },
+   {
+    "nom": "2",
+    "fr": "coupe plus haut, vers 200 Hz.",
+    "en": "cuts higher, around 200 Hz."
+   }
+  ]
+ },
+ "saw": {
+  "fr": [
+   "Saw et Pulse",
+   "Les deux ondes de cette machine. Elles s'additionnent quand les deux sont allumées."
+  ],
+  "en": [
+   "Saw and Pulse",
+   "This machine's two waves. They add up when both are on."
+  ]
+ },
+ "dsub": {
+  "fr": [
+   "Sub Osc",
+   "Un carré une octave dessous, qui passe dans le filtre avec les autres ondes.",
+   "C'est lui qui donne du ventre sans sonner comme un sub à part."
+  ],
+  "en": [
+   "Sub Osc",
+   "A square one octave below, going through the filter with the other waves.",
+   "It gives body without sounding like a separate sub."
+  ]
+ },
+ "bar16": {
+  "fr": [
+   "Tirette",
+   "Tire-la vers le bas : ce tuyau de l'orgue s'entend. 16' est le plus grave, 2' le plus aigu.",
+   "16' et 8' à fond, un peu de 5 1/3' : l'orgue des clubs."
+  ],
+  "en": [
+   "Drawbar",
+   "Pull it down: this organ pipe is heard. 16' is the lowest, 2' the highest.",
+   "16' and 8' all the way, a little 5 1/3': the club organ."
+  ]
+ },
+ "click": {
+  "fr": [
+   "Click",
+   "Un petit choc de bruit au début de chaque note.",
+   "Il fait lire la note sur un petit haut-parleur."
+  ],
+  "en": [
+   "Click",
+   "A small knock of noise at the start of each note.",
+   "It makes the note readable on a small speaker."
+  ]
+ },
+ "rumble": {
+  "fr": [
+   "Rumble",
+   "Une pièce sombre derrière la basse, au centre, qui gronde entre les kicks.",
+   "Avec Duck haut : le grondement remonte juste après chaque kick."
+  ],
+  "en": [
+   "Rumble",
+   "A dark room behind the bass, in the center, rumbling between the kicks.",
+   "With Duck up high, the rumble swells right after each kick."
+  ]
+ },
+ "rtail": {
+  "fr": [
+   "Tail",
+   "Combien de temps le grondement continue.",
+   "Autour d'un temps, il remplit le trou sans toucher au kick suivant."
+  ],
+  "en": [
+   "Tail",
+   "How long the rumble goes on.",
+   "Around one beat, it fills the gap without touching the next kick."
+  ]
+ },
+ "ghost": {
+  "fr": [
+   "Ghost",
+   "Les pas vides rejouent la note, très bas. À zéro, ils se taisent.",
+   "Vers 20 %, on ne l'entend pas, on le sent : ça roule."
+  ],
+  "en": [
+   "Ghost",
+   "Empty steps replay the note, very quietly. At zero, they stay silent.",
+   "Around 20 %, you don't hear it, you feel it: it rolls."
+  ]
+ },
+ "mute": {
+  "fr": [
+   "Mute",
+   "La paume posée sur les cordes : plus court, plus mat."
+  ],
+  "en": [
+   "Mute",
+   "The palm resting on the strings: shorter, duller."
+  ]
+ },
+ "pick": {
+  "fr": [
+   "Pick",
+   "Où la corde est pincée : près du chevalet, ça claque ; au milieu, c'est rond."
+  ],
+  "en": [
+   "Pick",
+   "Where the string is plucked: near the bridge it snaps, in the middle it is round."
+  ]
+ },
+ "touch": {
+  "fr": [
+   "Touch",
+   "Combien la force du jeu ouvre le filtre.",
+   "À fond, une note effleurée est sombre et une note frappée claque."
+  ],
+  "en": [
+   "Touch",
+   "How much your playing force opens the filter.",
+   "All the way up, a light note is dark and a hard one snaps."
+  ]
+ },
+ "crush": {
+  "fr": [
+   "Crush",
+   "Taille le son en marches d'escalier, comme une vieille console de jeu."
+  ],
+  "en": [
+   "Crush",
+   "Cuts the sound into stair steps, like an old game console."
+  ]
+ },
+ "scoop": {
+  "fr": [
+   "Scoop",
+   "Creuse le milieu du son, là où vivent la caisse et les voix.",
+   "Monte-le jusqu'à ce que ta caisse passe devant."
+  ],
+  "en": [
+   "Scoop",
+   "Hollows out the middle of the sound, where the snare and vocals live.",
+   "Turn it up until your snare comes forward."
+  ]
+ },
+ "echo": {
+  "fr": [
+   "Echo",
+   "Le volume de l'écho. Le sub n'y passe pas, le grave reste net."
+  ],
+  "en": [
+   "Echo",
+   "The echo volume. The sub stays out of it, so the low end stays clean."
+  ]
+ },
+ "echodiv": {
+  "fr": [
+   "Temps de l'écho",
+   "L'espace entre deux répétitions, calé sur la Session.",
+   "1/8 D contre des doubles croches : l'écho tombe toujours entre les notes."
+  ],
+  "en": [
+   "Echo time",
+   "The space between two repeats, locked to the Session.",
+   "1/8 D against sixteenths: the echo always falls between the notes."
+  ]
+ },
+ "echofb": {
+  "fr": [
+   "Repeats",
+   "Combien de fois l'écho revient."
+  ],
+  "en": [
+   "Repeats",
+   "How many times the echo comes back."
+  ]
+ },
+ "n2": {
+  "fr": [
+   "Force de la note",
+   "La force de cette note après le kick. La première est souvent plus basse, pour laisser finir le kick.",
+   "70, 85, 100 : la basse prend son élan vers le kick suivant."
+  ],
+  "en": [
+   "Note force",
+   "How hard this note hits after the kick. The first is often lower, to let the kick finish.",
+   "70, 85, 100: the bass builds momentum toward the next kick."
+  ]
+ },
+ "rise": {
+  "fr": [
+   "Rise",
+   "Le filtre s'ouvre, ou se ferme, d'une note à l'autre entre deux kicks."
+  ],
+  "en": [
+   "Rise",
+   "The filter opens, or closes, from one note to the next between two kicks."
+  ]
+ },
+ "pedales": {
+  "fr": [
+   "Les pédales",
+   "Treize pédales, une octave. Clique pour jouer, ou regarde celle qui sonne.",
+   "Une seule note, tenue longtemps : c'est pour ça qu'elle est faite."
+  ],
+  "en": [
+   "The pedals",
+   "Thirteen pedals, one octave. Click to play, or watch the one that sounds.",
+   "A single note, held for a long time: that is what it is made for."
+  ]
+ },
+ "clavier303": {
+  "fr": [
+   "Écrire une note",
+   "Choisis un pas, appuie sur une touche : la note est écrite et le pas suivant arrive.",
+   "Tape la mélodie sans regarder, puis ajoute accents et glissades."
+  ],
+  "en": [
+   "Write a note",
+   "Pick a step, press a key: the note is written and the next step comes up.",
+   "Tap the melody without looking, then add accents and slides."
+  ]
+ },
+ "pas303": {
+  "fr": [
+   "Un pas",
+   "Clique pour le choisir. Le voyant rouge suit la lecture, le point est un accent, la vague une glissade."
+  ],
+  "en": [
+   "A step",
+   "Click to select it. The red light follows playback, the dot is an accent, the wave a slide."
+  ]
+ },
+ "bas303": {
+  "fr": [
+   "Octave du pas",
+   "Descend ou monte la note de ce pas d'une octave.",
+   "Une octave sautée au bon endroit fait toute la ligne."
+  ],
+  "en": [
+   "Step octave",
+   "Moves this step's note down or up an octave.",
+   "One octave jump in the right place makes the whole line."
+  ]
+ },
+ "accent303": {
+  "fr": [
+   "Accent du pas",
+   "Ce pas frappe plus fort et ouvre le filtre. Accent, en haut, dit combien."
+  ],
+  "en": [
+   "Step accent",
+   "This step hits harder and opens the filter. Accent, at the top, says how much."
+  ]
+ },
+ "slide303": {
+  "fr": [
+   "Slide du pas",
+   "La note d'avant glisse jusqu'à celle-ci, sans refaire l'attaque."
+  ],
+  "en": [
+   "Step slide",
+   "The previous note slides into this one, with no new attack."
+  ]
+ },
+ "tenue303": {
+  "fr": [
+   "Tenue et Silence",
+   "Tenue prolonge la note d'avant. Silence vide le pas.",
+   "Les trous comptent autant que les notes."
+  ],
+  "en": [
+   "Held and Rest",
+   "Held extends the previous note. Rest empties the step.",
+   "The gaps matter as much as the notes."
+  ]
+ },
+ "avance303": {
+  "fr": [
+   "Avancer, reculer",
+   "Passe au pas suivant ou au précédent, sans rien écrire."
+  ],
+  "en": [
+   "Forward, back",
+   "Goes to the next or previous step, writing nothing."
+  ]
+ },
+ "vider": {
+  "fr": [
+   "Vider",
+   "Efface tous les pas. Annuler les rend."
+  ],
+  "en": [
+   "Clear",
+   "Erases every step. Undo brings them back."
+  ]
+ },
+ "rythmes": {
+  "fr": [
+   "Les rythmes du style",
+   "Un clic change les pas et garde ton son.",
+   "Trouve d'abord ton son, puis essaie-les tous pendant que ça tourne."
+  ],
+  "en": [
+   "The style's rhythms",
+   "One click changes the steps and keeps your sound.",
+   "Find your sound first, then try them all while it runs."
+  ]
+ },
+ "notes-psy": {
+  "fr": [
+   "La note de la basse",
+   "Clique pour l'entendre, avec sa fréquence. De E à A, le grave est puissant sans disparaître.",
+   "Choisis-la avant d'écrire le morceau : elle décide de tout le bas."
+  ],
+  "en": [
+   "The bass note",
+   "Click to hear it, with its frequency. From E to A, the low end is powerful without vanishing.",
+   "Choose it before writing the track: it decides the whole low end."
+  ]
+ },
+ "temps-psy": {
+  "fr": [
+   "Un temps en gros plan",
+   "Le kick, puis les trois notes de basse. Tire une note de haut en bas : sa force. Tire le dernier point de côté : leur longueur.",
+   "Raccourcis jusqu'à ce que chaque note se détache, puis baisse la première."
+  ],
+  "en": [
+   "One beat, close up",
+   "The kick, then the three bass notes. Drag a note up or down: its force. Drag the last point sideways: their length.",
+   "Shorten until each note stands apart, then lower the first."
+  ]
+ },
+ "coups": {
+  "fr": [
+   "Trois coups",
+   "Joue la basse doucement, normalement ou en slap, pour entendre ce que fait Touch."
+  ],
+  "en": [
+   "Three hits",
+   "Plays the bass softly, normally or slapped, to hear what Touch does."
+  ]
+ },
+ "anneau": {
+  "fr": [
+   "La boucle",
+   "Les pas en rond. Un clic pose ou enlève une note, tirer vers le dehors la monte, clic droit : un accent.",
+   "Peu de notes, bien placées : écoute le vide."
+  ],
+  "en": [
+   "The loop",
+   "The steps in a circle. A click adds or removes a note, dragging outward raises it, right-click: an accent.",
+   "Few notes, well placed: listen to the space."
+  ]
+ },
+ "octaves": {
+  "fr": [
+   "Les octaves",
+   "Un clic pose une note sur cette hauteur, un deuxième l'accentue, un troisième l'enlève. Garde le clic pour en poser plusieurs."
+  ],
+  "en": [
+   "The octaves",
+   "A click places a note at this height, a second accents it, a third removes it. Hold the click to place several."
+  ]
+ },
+ "vitesses": {
+  "fr": [
+   "Vitesse du Wobble",
+   "Un clic change la vitesse tout de suite, même pendant que ça joue.",
+   "Change-la à chaque mesure : c'est tout le jeu."
+  ],
+  "en": [
+   "Wobble rate",
+   "A click changes the speed right away, even while playing.",
+   "Change it every bar: that is the whole game."
+  ]
+ },
+ "boum": {
+  "fr": [
+   "La frappe et la queue",
+   "Le point de gauche : la force et la durée du coup. Celui de droite : combien de temps la note traîne."
+  ],
+  "en": [
+   "The hit and the tail",
+   "Left point: the force and length of the hit. Right point: how long the note lingers."
+  ]
+ },
+ "ecran-echo": {
+  "fr": [
+   "L'écho",
+   "Le coup, puis ses retours dans la mesure. Tire : de haut en bas le volume, de côté le nombre de retours."
+  ],
+  "en": [
+   "The echo",
+   "The hit, then its repeats across the bar. Drag: up and down for volume, sideways for the number of repeats."
+  ]
+ },
+ "ecran-corde": {
+  "fr": [
+   "La corde",
+   "Tire de côté : où on la pince. De haut en bas : la paume qui l'étouffe."
+  ],
+  "en": [
+   "The string",
+   "Drag sideways: where it is plucked. Up and down: the palm muting it."
+  ]
+ },
+ "ecran-rumble": {
+  "fr": [
+   "Le grondement",
+   "Les kicks, et ce qui gronde entre eux. Tire : de haut en bas Rumble, de côté Tail."
+  ],
+  "en": [
+   "The rumble",
+   "The kicks, and what rumbles between them. Drag: up and down Rumble, sideways Tail."
+  ]
+ },
+ "ecran-reese": {
+  "fr": [
+   "Trois scies",
+   "Elles glissent l'une contre l'autre, et c'est ce glissement qui gronde. Tire : de côté leur écart, de haut en bas leur largeur."
+  ],
+  "en": [
+   "Three saws",
+   "They slide against each other, and that sliding is the growl. Drag: sideways their spread, up and down their width."
+  ]
+ },
+ "ecran-scoop": {
+  "fr": [
+   "Le creux du milieu",
+   "Tire vers le haut ou le bas : Scoop."
+  ],
+  "en": [
+   "The middle dip",
+   "Drag up or down: Scoop."
+  ]
+ },
+ "ecran-crush": {
+  "fr": [
+   "Les marches",
+   "L'onde, et ce que Crush en fait. Tire : de haut en bas Crush, de côté Color."
+  ],
+  "en": [
+   "The steps",
+   "The wave, and what Crush does to it. Drag: up and down Crush, sideways Color."
+  ]
+ },
+ "ecran-touch": {
+  "fr": [
+   "Du doigt au slap",
+   "Cinq forces de jeu, cinq ouvertures du filtre. Tire : de haut en bas Touch, de côté Cutoff."
+  ],
+  "en": [
+   "From finger to slap",
+   "Five playing forces, five filter openings. Drag: up and down Touch, sideways Cutoff."
+  ]
+ },
+ "surface": {
+  "fr": [
+   "La surface",
+   "De côté Cutoff, de haut en bas Res : un doigt tient tout le filtre.",
+   "Enregistre ce geste pendant une montée."
+  ],
+  "en": [
+   "The surface",
+   "Sideways Cutoff, up and down Res: one finger holds the whole filter.",
+   "Record this gesture during a build-up."
+  ]
+ },
+ "presets": {
+  "fr": [
+   "Son",
+   "Tous les sons, rangés par style de musique. En choisir un ouvre la face de son style.",
+   "Les flèches restent dans le style : fais-les défiler pendant que ton kick tourne."
+  ],
+  "en": [
+   "Sound",
+   "Every sound, sorted by music style. Picking one opens the face of its style.",
+   "The arrows stay in the style: step through them while your kick is playing."
+  ]
+ },
+ "notch": {
+  "fr": [
+   "Notch",
+   "Trois trous qui montent et descendent dans le son, pas au même endroit à gauche et à droite. Le sub n'y passe pas.",
+   "Sur une Reese : elle roule et se tord sans que tu touches à rien, c'est le son neuro."
+  ],
+  "en": [
+   "Notch",
+   "Three holes that travel up and down the sound, not at the same place left and right. The sub stays out of it.",
+   "On a Reese: it rolls and twists by itself, that is the neuro sound."
+  ]
+ },
+ "notchdiv": {
+  "fr": [
+   "Vitesse de Notch",
+   "La durée d'un aller-retour des trous, calée sur la Session.",
+   "Plus long que ta ligne, il ne passe jamais deux fois au même endroit."
+  ],
+  "en": [
+   "Notch speed",
+   "How long the holes take to go and come back, locked to the Session.",
+   "Longer than your line, it never crosses the same spot twice."
+  ]
+ },
+ "notchhz": {
+  "fr": [
+   "Freq",
+   "Où se promène le premier trou. Les deux autres le suivent, plus haut."
+  ],
+  "en": [
+   "Freq",
+   "Where the first hole wanders. The other two follow it, higher up."
+  ]
+ },
+ "squash": {
+  "fr": [
+   "Squash",
+   "Trois bandes serrées à fond : les détails remontent, les sommets se couchent. Le sub garde sa force.",
+   "Dès 30 %, une basse timide vient se coller devant. Avec Growl ou Vowel, chaque souffle s'entend."
+  ],
+  "en": [
+   "Squash",
+   "Three bands squeezed hard: details come up, peaks lie down. The sub keeps its strength.",
+   "From 30%, a shy bass steps right to the front. With Growl or Vowel you hear every breath."
+  ]
+ },
+ "focus": {
+  "fr": [
+   "Focus",
+   "Grossit un endroit du son avant le filtre, comme une loupe : Drive et le filtre mordent là d'abord.",
+   "Tourne Freq jusqu'à ce que la basse se mette à parler, puis redescends Focus."
+  ],
+  "en": [
+   "Focus",
+   "Magnifies one spot of the sound before the filter, like a lens: Drive and the filter bite there first.",
+   "Turn Freq until the bass starts to talk, then bring Focus back down."
+  ]
+ },
+ "focushz": {
+  "fr": [
+   "Freq de Focus",
+   "L'endroit que Focus grossit.",
+   "300 Hz : du bois. 900 Hz : une voix. 2 kHz et plus : les dents."
+  ],
+  "en": [
+   "Focus freq",
+   "The spot that Focus magnifies.",
+   "300 Hz: wood. 900 Hz: a voice. 2 kHz and up: teeth."
+  ]
+ },
+ "swarm": {
+  "fr": [
+   "Swarm",
+   "Quatre scies de plus autour de la machine, un peu fausses et bien écartées. Le grave reste seul au centre.",
+   "Autour de 30 %, la basse remplit la salle sans perdre son dessin."
+  ],
+  "en": [
+   "Swarm",
+   "Four more saws around the machine, slightly out of tune and spread wide. The low end stays alone in the centre.",
+   "Around 30%, the bass fills the room without losing its shape."
+  ]
+ },
+ "detune": {
+  "fr": [
+   "Detune",
+   "L'écart entre les scies de Swarm. Serré, elles flottent ; large, elles se battent."
+  ],
+  "en": [
+   "Detune",
+   "The gap between Swarm's saws. Tight, they float; wide, they fight."
+  ]
+ },
+ "from": {
+  "fr": [
+   "From",
+   "D'où vient la note, en demi-tons : elle part de là et rejoint sa hauteur.",
+   "+12 et 100 ms : elle claque comme un tom. -12 et 400 ms : elle se lève."
+  ],
+  "en": [
+   "From",
+   "Where the note comes from, in semitones: it starts there and joins its pitch.",
+   "+12 and 100 ms: it snaps like a tom. -12 and 400 ms: it rises."
+  ]
+ },
+ "fromt": {
+  "fr": [
+   "Temps de From",
+   "Le temps que met la note à rejoindre sa hauteur."
+  ],
+  "en": [
+   "From time",
+   "How long the note takes to reach its pitch."
+  ]
+ },
+ "fall": {
+  "fr": [
+   "Fall",
+   "Où la note tombe tant que tu la tiens, en demi-tons. À zéro, elle reste en place.",
+   "-12 sur une longue 808 : la chute que tout le monde attend avant le drop."
+  ],
+  "en": [
+   "Fall",
+   "Where the note falls while you hold it, in semitones. At zero it stays put.",
+   "-12 on a long 808: the fall everyone waits for before the drop."
+  ]
+ },
+ "fallt": {
+  "fr": [
+   "Temps de Fall",
+   "Le temps que dure cette chute."
+  ],
+  "en": [
+   "Fall time",
+   "How long that fall lasts."
+  ]
+ },
+ "ecran-plongeon": {
+  "fr": [
+   "Le chemin de la note",
+   "La hauteur de la note, d'où elle vient jusqu'où elle tombe. Tire le premier point pour From, le deuxième pour Fall ; de côté, leur temps."
+  ],
+  "en": [
+   "The path of the note",
+   "The pitch of the note, from where it comes to where it falls. Drag the first point for From, the second for Fall; sideways, their time."
+  ]
+ },
+ "beat1": {
+  "fr": [
+   "Un temps de la phrase",
+   "Chaque temps de la mesure a sa vitesse de Wobble. Un clic passe à la suivante, tirer de haut en bas choisit, clic droit : la liste.",
+   "Lent, lent, vite, très vite : la phrase dubstep est écrite en quatre clics."
+  ],
+  "en": [
+   "One beat of the phrase",
+   "Each beat of the bar has its own Wobble speed. A click goes to the next one, dragging up or down chooses, right-click: the list.",
+   "Slow, slow, fast, very fast: the dubstep phrase is written in four clicks."
+  ],
+  "choix": [
+   {
+    "nom": "Rate",
+    "fr": "la vitesse de Wobble, comme si la phrase n'existait pas.",
+    "en": "the Wobble speed, as if there were no phrase."
+   },
+   {
+    "nom": "Open",
+    "fr": "le filtre reste ouvert pendant tout ce temps.",
+    "en": "the filter stays open for that whole beat."
+   }
+  ]
+ },
+ "heat": {
+  "fr": [
+   "Heat",
+   "Tout passe dans un ampli poussé, sub et machine ensemble, au même volume. Un peu : du poids. Beaucoup : le haut-parleur se déchire.",
+   "10 à 20 % : la basse s'entend enfin sur un téléphone."
+  ],
+  "en": [
+   "Heat",
+   "Everything goes through a driven amp, sub and machine together, at the same loudness. A little: weight. A lot: the speaker tears.",
+   "10 to 20%: at last you hear the bass on a phone."
+  ]
+ },
+ "room": {
+  "fr": [
+   "Room",
+   "Une pièce autour de la machine. Le sub n'y entre pas : le grave reste sec et au centre.",
+   "Avec une note courte, 20 % suffisent : le vide autour se met à vivre."
+  ],
+  "en": [
+   "Room",
+   "A room around the machine. The sub never enters it: the low end stays dry and centred.",
+   "With a short note, 20% is enough: the space around it comes alive."
+  ]
+ },
+ "chop": {
+  "fr": [
+   "Chop",
+   "La vague de Wobble coupe aussi le volume de la machine : elle hache au lieu de se fermer.",
+   "Avec Square et 1/16 : une mitraillette. Le sub, lui, tient toujours."
+  ],
+  "en": [
+   "Chop",
+   "The Wobble wave also cuts the volume of the machine: it chops instead of closing.",
+   "With Square and 1/16: a machine gun. The sub still holds."
+  ]
+ },
+ "ecran-bouche": {
+  "fr": [
+   "La bouche",
+   "Ce que dit le filtre Vowel : fermée sur « ou », ouverte sur « a », étirée sur « i ». Tire de côté : Cutoff. De haut en bas : Res.",
+   "Laisse Wobble bouger la bouche : la basse parle."
+  ],
+  "en": [
+   "The mouth",
+   "What the Vowel filter says: closed on \"oo\", open on \"ah\", stretched on \"ee\". Drag sideways: Cutoff. Up and down: Res.",
+   "Let Wobble move the mouth: the bass talks."
+  ]
+ }
+}

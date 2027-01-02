@@ -1,0 +1,67 @@
+/* L'ACHAT DE SONAA STUDIO (ADR-151) : ce que le recu de la commande
+ * (aide-studio.css) n'a pas. Ni carte, ni crochet, ni ombre. */
+
+/*ms comment : Licence: what was just done, on the receipt; sets its text style */
+.lic-mot {
+  margin: 0 0 var(--espace-16);
+  color: #b23a14;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+/*ms comment : Licence: line of the discount; sets its colour */
+.cmd-recu dl > .lic-rabais {
+  color: #b23a14;
+  font-weight: 700;
+}
+/*ms comment : Licence: total with its currency, smaller than the 0 of the beta */
+.cmd-recu .lic-total dd {
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+}
+/*ms comment : Licence: list of currencies on the paper; sets its colours */
+:root:root[data-theme='retro'] body .cmd-recu .lic-devise {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid #211710;
+  border-radius: 0;
+  background: #f0dfb9;
+  color: #211710;
+  font: inherit;
+}
+/*ms comment : Licence: the two files, one above the other; stacked in a column */
+.lic-fichiers {
+  display: grid;
+  gap: var(--espace-12);
+}
+/*ms comment : Licence: computers in use; sets its spacing */
+.lic-postes {
+  margin: var(--espace-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lic-postes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--espace-16);
+  border-top: 1px solid var(--filet-fort);
+  color: var(--ink-secondary);
+}
+.lic-postes strong {
+  color: var(--ink-primary);
+}
+.lic-postes button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/*ms comment : Licence: how a computer gets in the list; sets its text style */
+.lic-aide {
+  margin: var(--espace-12) 0 var(--espace-24);
+  color: var(--ink-secondary);
+}

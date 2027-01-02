@@ -17,6 +17,9 @@ import { EMPLACEMENTS } from '../lib/encarts.ts';
 import { deposerDemande, statsPubliques, type StatsPubliques } from '../lib/annonces.ts';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
+import { Motif } from '../studio/Motifs.tsx';
+import '../studio/affiches.css';
+import '../design/formulaire-retro.css';
 import './credits.css';
 import './annoncer.css';
 
@@ -78,33 +81,62 @@ function Formulaire() {
       () => setEtat('erreur'),
     );
   };
-  if (etat === 'envoye') return <p className="an-merci" role="status">{t.annoncerEnvoye}</p>;
   return (
-    <form className="an-form" onSubmit={envoyer}>
-      <label className="an-champ">
-        <span>{t.annoncerNom}</span>
-        <input name="nom" required maxLength={120} autoComplete="name" />
-      </label>
-      <label className="an-champ">
-        <span>{t.annoncerEntreprise}</span>
-        <input name="entreprise" maxLength={120} autoComplete="organization" />
-      </label>
-      <label className="an-champ">
-        <span>{t.annoncerCourriel}</span>
-        <input name="courriel" type="email" required maxLength={200} autoComplete="email" />
-      </label>
-      <label className="an-champ an-large">
-        <span>{t.annoncerMessage}</span>
-        <textarea name="message" required maxLength={2000} rows={4} />
-      </label>
-      <input className="an-piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <p className="an-actions">
-        <button type="submit" className="an-envoyer" disabled={etat === 'envoi'}>
-          {etat === 'envoi' ? t.annoncerEnvoi : t.annoncerEnvoyer}
-        </button>
-        {etat === 'erreur' && <span className="an-erreur" role="alert">{t.annoncerErreur}</span>}
-      </p>
-    </form>
+    <section id="annoncer-ecrire" className="affiches fr-feuille">
+      <div className="fr-grille-page">
+        <div className="aff fr-affiche" data-fond="nuit" data-vue="true">
+          <h2 className="fr-titre">{t.annoncerFormTitre}</h2>
+          <Motif nom="limbo" haut />
+        </div>
+        <div className="fr-corps">
+          {etat === 'envoye' ? (
+            <div className="fr-merci-bloc">
+              <p className="fr-merci-texte" role="status">
+                {t.annoncerEnvoye}
+              </p>
+            </div>
+          ) : (
+            <form className="fr-champs fr-champs-egaux" onSubmit={envoyer}>
+              <div className="fr-champ">
+                <label className="fr-label" htmlFor="annoncer-nom">
+                  {t.annoncerNom}
+                </label>
+                <input id="annoncer-nom" className="fr-entree" name="nom" required maxLength={120} autoComplete="name" />
+              </div>
+              <div className="fr-champ">
+                <label className="fr-label" htmlFor="annoncer-entreprise">
+                  {t.annoncerEntreprise}
+                </label>
+                <input id="annoncer-entreprise" className="fr-entree" name="entreprise" maxLength={120} autoComplete="organization" />
+              </div>
+              <div className="fr-champ fr-plein">
+                <label className="fr-label" htmlFor="annoncer-courriel">
+                  {t.annoncerCourriel}
+                </label>
+                <input id="annoncer-courriel" className="fr-entree" name="courriel" type="email" required maxLength={200} autoComplete="email" />
+              </div>
+              <div className="fr-champ fr-plein">
+                <label className="fr-label" htmlFor="annoncer-message">
+                  {t.annoncerMessage}
+                </label>
+                <textarea id="annoncer-message" className="fr-entree" name="message" required maxLength={2000} rows={4} />
+              </div>
+              <input className="an-piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <div className="fr-actions">
+                <button type="submit" className="fr-soumettre" disabled={etat === 'envoi'}>
+                  {etat === 'envoi' ? t.annoncerEnvoi : t.annoncerEnvoyer}
+                </button>
+                {etat === 'erreur' && (
+                  <span className="fr-erreur" role="alert">
+                    {t.annoncerErreur}
+                  </span>
+                )}
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -156,11 +188,8 @@ export function AnnoncerPage() {
             <h2>{t.annoncerTarifTitre}</h2>
             <p>{t.annoncerTarifCorps}</p>
           </section>
-          <section id="annoncer-ecrire">
-            <h2>{t.annoncerFormTitre}</h2>
-            <Formulaire />
-          </section>
         </div>
+        <Formulaire />
         <PiedDePage />
       </main>
     </>

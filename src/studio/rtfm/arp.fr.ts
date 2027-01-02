@@ -1,21 +1,23 @@
 /* LE GUIDE D'ARP, en francais. Le modele : modele.ts. Les textes des reglages
  * viennent de l'app (donnees/arp.json), jamais recopies ici. */
 
-import { ARP_PRESETS, ARP_REGLAGES } from './arp.commun.ts';
+import { ARP_AFFICHE, ARP_PRESETS, ARP_REGLAGES } from './arp.commun.ts';
 import type { Guide } from './modele.ts';
 
 //ms comment : The guide of Arp, in French
 export const ARP_FR: Guide = {
   titreSeo: 'Arp, le guide complet : séquenceur, synthé et effets · RTFM Sonaa Studio',
-  description: 'Apprends Arp en jouant : un mini Arp dans la page, 70 presets à écouter, des animations, un tutoriel pas à pas et tous les réglages expliqués.',
+  description: 'Le mode d’emploi complet d’Arp : 70 presets à écouter, des images annotées, un tutoriel pas à pas et tous les réglages expliqués.',
+  affiche: ARP_AFFICHE,
   slogan: 'Tu tiens un accord. Il joue la ligne.',
   phrase: 'Un séquenceur, un synthé et ses effets, dans une seule fenêtre.',
   vedette: { id: 'p-hypno-seq', nom: 'Écouter Hypno Seq', mot: 'Le son qui arrive avec Arp.' },
   chapitres: [
     {
       id: 'debut',
-      court: 'En 30 secondes',
-      titre: 'En 30 secondes',
+      court: '30 secondes',
+      titre: '30 secondes',
+      slogan: 'Et ça joue déjà.',
       blocs: [
         {
           type: 'pas',
@@ -30,32 +32,27 @@ export const ARP_FR: Guide = {
       ],
     },
     {
-      id: 'jouer',
-      court: 'Joue avec',
-      titre: 'Joue avec, ici',
-      blocs: [
-        { type: 'texte', p: ['Un petit Arp, dans ta page. Six missions. Rien à installer.'] },
-        { type: 'jouet' },
-      ],
-    },
-    {
       id: 'visite',
       court: 'La visite',
       titre: 'La visite',
+      slogan: 'Huit cases autour d’un écran.',
       blocs: [
-        { type: 'texte', p: ['Huit cases autour d’un écran. Clique une case, comme dans l’app : son détail s’ouvre au milieu.'] },
+        { type: 'texte', p: ['Dans l’app, clique une case : son détail s’ouvre au milieu.'] },
         {
           type: 'visite',
+          src: 'sequence',
+          alt: 'La face d’Arp, ses huit cases et l’onglet Effets, numérotés de 1 à 9',
+          mesure: [2200, 672],
           zones: [
-            { image: 'sequence', nom: 'Séquence', texte: 'Les notes. Seize pas, un accord, et six pistes pour les faire vivre.', chapitre: 'sequence', place: [0.6, 9, 21.6, 21] },
-            { image: 'osc1', nom: 'Osc 1', texte: 'La première onde. Le caractère du son vient d’abord d’ici.', chapitre: 'ondes', place: [0.6, 31.5, 21.2, 21.3] },
-            { image: 'osc2', nom: 'Osc 2', texte: 'La deuxième onde. Un peu désaccordée, elle élargit. Une quinte plus haut, elle durcit.', chapitre: 'ondes', place: [0.6, 54.4, 21.2, 21.2] },
-            { image: 'sub', nom: 'Sub et bruit', texte: 'Du grave dessous, du souffle dessus.', chapitre: 'ondes', place: [0.6, 77, 21.2, 21.3] },
-            { image: 'filtre', nom: 'Filtre', texte: 'Il coupe les aigus et les rend. C’est lui qui fait bouger la ligne.', chapitre: 'filtre', place: [78.3, 9, 21.2, 21] },
-            { image: 'ampli', nom: 'Ampli', texte: 'Le volume de chaque note : sèche, ronde ou tenue.', chapitre: 'ampli', place: [78.3, 31.5, 21.2, 21.3] },
-            { image: 'lfo', nom: 'LFO', texte: 'Dix mains invisibles qui tournent les réglages pour toi.', chapitre: 'lfo', place: [78.3, 54.4, 21.2, 21.2] },
-            { image: 'voix', nom: 'Les voix', texte: 'Une note ou plusieurs, qui glissent ou qui s’empilent.', chapitre: 'ampli', place: [78.3, 77, 21.2, 21.3] },
-            { image: 'effets', nom: 'Effets', texte: 'L’autre onglet. Douze effets, dont quatre vrais plugins de Sonaa Studio.', chapitre: 'effets', place: [94.1, 0, 5.4, 7.6] },
+            { nom: 'Séquence', texte: 'Les notes. Seize pas, un accord, et six pistes pour les faire vivre.', chapitre: 'sequence', repere: [16.4, 12.4] },
+            { nom: 'Osc 1', texte: 'La première onde. Le caractère du son vient d’abord d’ici.', chapitre: 'ondes', repere: [16.4, 35] },
+            { nom: 'Osc 2', texte: 'La deuxième onde. Un peu désaccordée, elle élargit. Une quinte plus haut, elle durcit.', chapitre: 'ondes', repere: [16.4, 57.7] },
+            { nom: 'Sub et bruit', texte: 'Du grave dessous, du souffle dessus.', chapitre: 'ondes', repere: [16.4, 80.4] },
+            { nom: 'Filtre', texte: 'Il coupe les aigus et les rend. C’est lui qui fait bouger la ligne.', chapitre: 'filtre', repere: [94.1, 12.4] },
+            { nom: 'Ampli', texte: 'Le volume de chaque note : sèche, ronde ou tenue.', chapitre: 'ampli', repere: [94.1, 35] },
+            { nom: 'LFO', texte: 'Dix mains invisibles qui tournent les réglages pour toi.', chapitre: 'lfo', repere: [94.1, 57.7] },
+            { nom: 'Les voix', texte: 'Une note ou plusieurs, qui glissent ou qui s’empilent.', chapitre: 'ampli', repere: [94.1, 80.4] },
+            { nom: 'Effets', texte: 'L’autre onglet. Douze effets, dont quatre vrais plugins de Sonaa Studio.', chapitre: 'effets', repere: [98.9, -0.5] },
           ],
         },
       ],
@@ -64,8 +61,10 @@ export const ARP_FR: Guide = {
       id: 'sequence',
       court: 'Séquence',
       titre: 'La séquence',
+      slogan: 'Seize pas, et ça tourne.',
       blocs: [
         { type: 'film', src: 'sequence', alt: 'La séquence d’Arp joue Hypno Seq, les pas s’allument un par un', mesure: [1600, 490] },
+        { type: 'texte', p: ['Tiens un accord : Arp le joue note par note, seize pas à la fois.'] },
         {
           type: 'gestes',
           items: [
@@ -79,7 +78,7 @@ export const ARP_FR: Guide = {
         { type: 'texte', p: ['Au-dessus des notes, six pistes. Elles changent la même mélodie sans toucher aux notes. Écoute : c’est toujours la même suite.'] },
         {
           type: 'sons',
-          titre: 'La même suite, six fois',
+          titre: 'La même suite, six pistes',
           sons: [
             { id: 'piste-sans', nom: 'Rien', mot: 'Droite. Correcte. Un peu morte.' },
             { id: 'piste-accent', nom: 'Accent', mot: 'Certains pas tapent plus fort.' },
@@ -104,9 +103,10 @@ export const ARP_FR: Guide = {
       id: 'ondes',
       court: 'Les ondes',
       titre: 'Les ondes',
+      slogan: 'Change-la, c’est un autre instrument.',
       blocs: [
         { type: 'image', src: 'osc1', alt: 'La page Osc 1 d’Arp : l’onde, le registre, les demi-tons, Fine, Phase, Ring', mesure: [2200, 672] },
-        { type: 'texte', p: ['Tout part d’une onde. Change-la, et c’est un autre instrument.'] },
+        { type: 'texte', p: ['Tout part d’une onde. Écoute la même ligne, six fois.'] },
         {
           type: 'sons',
           titre: 'Six ondes, la même ligne',
@@ -144,9 +144,10 @@ export const ARP_FR: Guide = {
       id: 'filtre',
       court: 'Le filtre',
       titre: 'Le filtre',
+      slogan: 'Une porte pour les aigus.',
       blocs: [
         { type: 'film', src: 'filtre', alt: 'Le filtre d’Arp s’ouvre et se ferme pendant que la ligne joue', mesure: [1600, 490] },
-        { type: 'texte', p: ['Une porte pour les aigus. Fermée, la ligne est loin. Ouverte, elle est devant toi. Tire le point : de côté la coupure, vers le haut la résonance.'] },
+        { type: 'texte', p: ['Fermée, la ligne est loin. Ouverte, elle est devant toi. Tire le point : de côté la coupure, vers le haut la résonance.'] },
         {
           type: 'sons',
           titre: 'Cutoff',
@@ -188,8 +189,9 @@ export const ARP_FR: Guide = {
     },
     {
       id: 'ampli',
-      court: 'Ampli et voix',
-      titre: 'L’ampli et les voix',
+      court: 'L’ampli',
+      titre: 'L’ampli',
+      slogan: 'Un coup sec, ou une nappe.',
       blocs: [
         { type: 'image', src: 'ampli', alt: 'La page Ampli d’Arp : l’enveloppe du volume et ses quatre réglages', mesure: [2200, 672] },
         {
@@ -201,7 +203,6 @@ export const ARP_FR: Guide = {
             ['Bass Mono', 'Le grave reste au centre. Indispensable sur un gros système.'],
           ],
         },
-        { type: 'image', src: 'voix', alt: 'La page Les voix d’Arp : Poly, Mono, Legato, Unison, Stack, Glide', mesure: [2200, 672] },
         {
           type: 'sons',
           titre: 'Une voix, ou sept',
@@ -217,9 +218,10 @@ export const ARP_FR: Guide = {
       id: 'lfo',
       court: 'Les LFO',
       titre: 'Dix LFO',
+      slogan: 'Dix mains qui tournent les réglages.',
       blocs: [
         { type: 'film', src: 'lfo', alt: 'Un LFO d’Arp dessine un papillon de Lorenz et bouge le filtre', mesure: [1600, 490] },
-        { type: 'texte', p: ['Un LFO tourne un réglage à ta place. Il y en a dix, et ils atteignent tout : le synthé, les effets, et même les autres LFO. 32 liens en tout.'] },
+        { type: 'texte', p: ['Un LFO bouge un réglage à ta place. Il atteint tout : le synthé, les effets, même les autres LFO. 32 liens en tout.'] },
         {
           type: 'pas',
           items: [
@@ -244,9 +246,10 @@ export const ARP_FR: Guide = {
       id: 'effets',
       court: 'Les effets',
       titre: 'Les effets',
+      slogan: 'Douze, dont quatre vrais plugins.',
       blocs: [
         { type: 'image', src: 'effets', alt: 'L’onglet Effets d’Arp : la liste à gauche, la face de Disto à droite', mesure: [2780, 672] },
-        { type: 'texte', p: ['Douze effets à gauche. Tire une case pour doser, clique son nom pour l’ouvrir. Disto, Hell, Delay et Reverb sont les vrais plugins de Sonaa Studio, entiers.'] },
+        { type: 'texte', p: ['Tire une case pour doser, clique son nom pour l’ouvrir. Disto, Hell, Delay et Reverb sont les vrais plugins de Sonaa Studio, entiers.'] },
         {
           type: 'gestes',
           items: [
@@ -261,10 +264,11 @@ export const ARP_FR: Guide = {
     },
     {
       id: 'tuto',
-      court: 'Fabrique ta ligne',
-      titre: 'Fabrique ta ligne, en six pas',
+      court: 'Ta ligne',
+      titre: 'Ta ligne',
+      slogan: 'D’une onde nue à un morceau, en six pas.',
       blocs: [
-        { type: 'texte', p: ['On part d’une onde nue. On finit avec une ligne qui tient un morceau. Écoute chaque pas, puis fais-le dans l’app.'] },
+        { type: 'texte', p: ['Écoute chaque pas, puis fais-le dans l’app.'] },
         {
           type: 'tuto',
           pas: [
@@ -282,9 +286,10 @@ export const ARP_FR: Guide = {
     {
       id: 'sons',
       court: '70 presets',
-      titre: '70 presets, tous à écouter',
+      titre: '70 presets',
+      slogan: 'Clique, écoute.',
       blocs: [
-        { type: 'texte', p: ['Clique, écoute. Le suivant part tout seul. Chaque preset a sa propre suite et son propre son.'] },
+        { type: 'texte', p: ['Le suivant part tout seul. Chaque preset a sa propre suite et son propre son.'] },
         {
           type: 'presets',
           familles: [
@@ -301,7 +306,8 @@ export const ARP_FR: Guide = {
     {
       id: 'cousins',
       court: 'Ses cousins',
-      titre: 'Tu connais déjà ses cousins',
+      titre: 'Ses cousins',
+      slogan: 'Tu les connais déjà.',
       blocs: [
         {
           type: 'cousins',
@@ -318,29 +324,10 @@ export const ARP_FR: Guide = {
       ],
     },
     {
-      id: 'reglages',
-      court: 'Tous les réglages',
-      titre: 'Tous les réglages',
-      blocs: [
-        { type: 'texte', p: ['Les mêmes mots que dans l’app. Tape un nom pour le trouver.'] },
-        {
-          type: 'reglages',
-          groupes: [
-            { nom: 'Séquence', ids: ARP_REGLAGES.sequence },
-            { nom: 'Ondes, sub et bruit', ids: ARP_REGLAGES.ondes },
-            { nom: 'Filtre', ids: ARP_REGLAGES.filtre },
-            { nom: 'Enveloppes et ampli', ids: ARP_REGLAGES.ampli },
-            { nom: 'Les voix', ids: ARP_REGLAGES.voix },
-            { nom: 'LFO', ids: ARP_REGLAGES.lfo },
-            { nom: 'Effets', ids: ARP_REGLAGES.effets },
-          ],
-        },
-      ],
-    },
-    {
       id: 'coince',
       court: 'Ça coince ?',
       titre: 'Ça coince ?',
+      slogan: 'Souvent, c’est un détail.',
       blocs: [
         {
           type: 'questions',
@@ -357,9 +344,31 @@ export const ARP_FR: Guide = {
       ],
     },
     {
+      id: 'reglages',
+      court: 'Réglages',
+      titre: 'Réglages',
+      slogan: 'Tous, avec les mots de l’app.',
+      blocs: [
+        { type: 'texte', p: ['Clique un groupe pour l’ouvrir.'] },
+        {
+          type: 'reglages',
+          groupes: [
+            { nom: 'Séquence', ids: ARP_REGLAGES.sequence },
+            { nom: 'Ondes, sub et bruit', ids: ARP_REGLAGES.ondes },
+            { nom: 'Filtre', ids: ARP_REGLAGES.filtre },
+            { nom: 'Enveloppes et ampli', ids: ARP_REGLAGES.ampli },
+            { nom: 'Les voix', ids: ARP_REGLAGES.voix },
+            { nom: 'LFO', ids: ARP_REGLAGES.lfo },
+            { nom: 'Effets', ids: ARP_REGLAGES.effets },
+          ],
+        },
+      ],
+    },
+    {
       id: 'histoire',
       court: 'Son histoire',
       titre: 'Son histoire',
+      slogan: 'D’un plugin à part à celui-ci.',
       blocs: [
         {
           type: 'texte',
@@ -381,6 +390,14 @@ export const ARP_FR: Guide = {
             ['24 décembre 2026', '0.1.404', 'Arp entre dans Sonaa Studio. Le même son que MM‑ARP, au bit près.'],
           ],
         },
+      ],
+    },
+    {
+      id: 'mot',
+      court: 'Un mot',
+      titre: 'Un mot',
+      slogan: 'de celui qui l’a voulu.',
+      blocs: [
         {
           type: 'note',
           p: [

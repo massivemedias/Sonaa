@@ -67,6 +67,9 @@ export interface TexteContact {
     readonly ecrireTitre: string;
     readonly ecrireTexte: string;
     readonly ecrireBouton: string;
+    readonly discordTitre: string;
+    readonly discordTexte: string;
+    readonly discordBouton: string;
   };
   //ms comment : Texts of the order page, free during the beta
   readonly commande: {
@@ -81,6 +84,15 @@ export interface TexteContact {
     readonly taxes: string;
     readonly total: string;
     readonly zero: string;
+    readonly compte: string;
+    readonly compteCree: string;
+    readonly acces: string;
+    readonly accesJusquau: (jour: string) => string;
+    readonly joursRestants: (n: number) => string;
+    readonly bouton: string;
+    readonly commandee: string;
+    readonly finieTitre: string;
+    readonly finieTexte: string;
     readonly sansCarte: string;
     readonly surTelephone: string;
     readonly suiteTitre: string;
@@ -125,7 +137,7 @@ export const CONTACT_FR: TexteContact = {
     echec: 'Ton message n’est pas parti, mais il est toujours là.',
   },
   secours: 'L’envoyer depuis ta boîte courriel',
-  fin: { titre: 'Une question\u00a0?', texte: 'L’aide répond aux plus fréquentes. Pour le reste, écris-nous.' },
+  fin: { titre: 'Une question\u00a0?', texte: 'L’aide répond aux plus fréquentes. Pour le reste, écris-nous ou passe sur Discord.' },
   admin: {
     onglet: 'Messages',
     titre: 'Depuis le site',
@@ -177,6 +189,9 @@ export const CONTACT_FR: TexteContact = {
     ecrireTitre: 'Pas trouvé\u00a0?',
     ecrireTexte: 'Un message par problème, c’est plus facile à suivre.',
     ecrireBouton: 'Nous écrire',
+    discordTitre: 'Discord',
+    discordTexte: 'Pour parler aux autres, faire écouter tes tracks, demander un coup de main ou proposer une idée. En français et en anglais.',
+    discordBouton: 'Rejoindre le Discord',
   },
   commande: {
     menu: 'Obtenir la bêta',
@@ -186,8 +201,8 @@ export const CONTACT_FR: TexteContact = {
     recu: 'Ta commande',
     produit: 'Sonaa Studio, version bêta',
     lignes: [
-      ['46 instruments et effets', 'Compris'],
-      ['301 sons et boucles', 'Compris'],
+      ['52 instruments et effets', 'Compris'],
+      ['329 sons et boucles', 'Compris'],
       ['Clips des 257 styles', 'Compris'],
       ['Mises à jour de la bêta', 'Comprises'],
     ],
@@ -195,19 +210,33 @@ export const CONTACT_FR: TexteContact = {
     taxes: 'Taxes',
     total: 'Total',
     zero: '0\u00a0$',
+    compte: 'Ton compte',
+    compteCree: 'Créé avec la commande',
+    acces: 'Ton accès',
+    accesJusquau: (jour) => `Jusqu’au ${jour}`,
+    joursRestants: (n) => (n === 1 ? 'jour de bêta restant' : 'jours de bêta restants'),
+    bouton: 'Commander pour 0\u00a0$',
+    commandee: 'C’est commandé. Le lien arrive dans ta boîte dès l’ouverture, samedi 2 janvier à 14\u00a0h, heure de Montréal.',
+    finieTitre: 'Merci d’avoir participé à cette bêta\u00a0!',
+    finieTexte: 'Elle est finie. Tes projets s’ouvrent, s’enregistrent et s’exportent toujours.',
     sansCarte: 'Aucune carte demandée.',
     surTelephone: 'Sonaa Studio s’installe sur un ordinateur\u00a0: ouvre sonaa.ca/studio/ sur ton Mac ou ton PC.',
     suiteTitre: 'Comment ça se passe',
     suiteAvant: [
-      'Tu t’inscris\u00a0: ça crée ton compte SONAA, gratuit lui aussi.',
+      'Tu commandes\u00a0: ça crée ton compte SONAA, gratuit lui aussi.',
       'Le 2 janvier, le lien arrive dans ta boîte.',
       'Tu installes, tu ouvres, et ton compte relie le logiciel.',
     ],
-    suiteApres: ['Tu télécharges le fichier de ton ordinateur.', 'Tu l’installes, puis tu ouvres Sonaa Studio.', 'Ton compte SONAA, gratuit lui aussi, relie le logiciel. Une seule fois.'],
+    suiteApres: [
+      'Tu commandes\u00a0: ça crée ton compte SONAA, gratuit lui aussi.',
+      'Tu télécharges le fichier de ton ordinateur et tu l’installes.',
+      'Tu ouvres Sonaa Studio, et ton compte le relie. Une seule fois.',
+      'Le logiciel te dit combien de jours il te reste.',
+    ],
     questionsTitre: 'Avant de dire oui',
     questions: [
       { q: 'Pourquoi c’est gratuit\u00a0?', r: 'C’est une bêta\u00a0: tu fais ta musique, et tu nous dis ce qui coince.' },
-      { q: 'Jusqu’à quand\u00a0?', r: 'La bêta est prévue jusqu’au 29 janvier 2027.' },
+      { q: 'Jusqu’à quand\u00a0?', r: 'La bêta est prévue jusqu’au 2 février 2027.' },
       { q: 'Et après\u00a0?', r: 'Tes projets s’ouvrent, s’enregistrent et s’exportent toujours. Un projet neuf demandera la nouvelle version, qui pourrait être payante.' },
       { q: 'Est-ce que je serai facturé tout seul\u00a0?', r: 'Non. On ne te demande aucune carte, donc rien ne peut partir sans toi.' },
       { q: 'Quel ordinateur\u00a0?', r: 'Un Mac Apple ou Intel avec macOS 11 ou plus, ou un PC sous Windows 10 ou 11.' },
@@ -249,7 +278,7 @@ export const CONTACT_EN: TexteContact = {
     echec: 'Your message was not sent, but it is still here.',
   },
   secours: 'Send it from your mail app',
-  fin: { titre: 'A question?', texte: 'The help page answers the usual ones. For the rest, write to us.' },
+  fin: { titre: 'A question?', texte: 'The help page answers the usual ones. For the rest, write to us or drop by Discord.' },
   admin: {
     onglet: 'Messages',
     titre: 'From the site',
@@ -301,6 +330,9 @@ export const CONTACT_EN: TexteContact = {
     ecrireTitre: 'Didn’t find it?',
     ecrireTexte: 'One message per problem is easier to follow.',
     ecrireBouton: 'Write to us',
+    discordTitre: 'Discord',
+    discordTexte: 'To talk with other users, share your tracks, ask for a hand or suggest an idea. In English and in French.',
+    discordBouton: 'Join the Discord',
   },
   commande: {
     menu: 'Get the beta',
@@ -310,8 +342,8 @@ export const CONTACT_EN: TexteContact = {
     recu: 'Your order',
     produit: 'Sonaa Studio, beta version',
     lignes: [
-      ['46 instruments and effects', 'Included'],
-      ['301 sounds and loops', 'Included'],
+      ['52 instruments and effects', 'Included'],
+      ['329 sounds and loops', 'Included'],
       ['Clips for the 257 styles', 'Included'],
       ['Beta updates', 'Included'],
     ],
@@ -319,15 +351,29 @@ export const CONTACT_EN: TexteContact = {
     taxes: 'Taxes',
     total: 'Total',
     zero: '$0',
+    compte: 'Your account',
+    compteCree: 'Created with the order',
+    acces: 'Your access',
+    accesJusquau: (jour) => `Until ${jour}`,
+    joursRestants: (n) => (n === 1 ? 'day of beta left' : 'days of beta left'),
+    bouton: 'Order for $0',
+    commandee: 'It is ordered. The link lands in your inbox at the opening, Saturday January 2 at 2 pm, Montreal time.',
+    finieTitre: 'Thank you for taking part in this beta!',
+    finieTexte: 'It is over. Your projects still open, save and export.',
     sansCarte: 'No card needed.',
     surTelephone: 'Sonaa Studio installs on a computer: open sonaa.ca/en/studio/ on your Mac or PC.',
     suiteTitre: 'How it goes',
-    suiteAvant: ['You sign up: it creates your SONAA account, free as well.', 'On January 2, the link lands in your inbox.', 'You install, you open, and your account connects the app.'],
-    suiteApres: ['You download the file for your computer.', 'You install it, then open Sonaa Studio.', 'Your SONAA account, free as well, connects the app. Just once.'],
+    suiteAvant: ['You order: it creates your SONAA account, free as well.', 'On January 2, the link lands in your inbox.', 'You install, you open, and your account connects the app.'],
+    suiteApres: [
+      'You order: it creates your SONAA account, free as well.',
+      'You download the file for your computer and install it.',
+      'You open Sonaa Studio, and your account connects it. Just once.',
+      'The app tells you how many days you have left.',
+    ],
     questionsTitre: 'Before you say yes',
     questions: [
       { q: 'Why is it free?', r: 'It is a beta: you make your music, and you tell us what gets stuck.' },
-      { q: 'Until when?', r: 'The beta is planned until January 29, 2027.' },
+      { q: 'Until when?', r: 'The beta is planned until February 2, 2027.' },
       { q: 'And then?', r: 'Your projects still open, save and export. A new project will need the new version, which may not be free.' },
       { q: 'Will I be charged automatically?', r: 'No. We never ask for a card, so nothing can be charged without you.' },
       { q: 'Which computer?', r: 'An Apple or Intel Mac with macOS 11 or later, or a PC with Windows 10 or 11.' },

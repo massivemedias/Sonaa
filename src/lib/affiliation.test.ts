@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { IDENTIFIANTS, lienAmazon, lienDAchat, liensDAchat, typeDuGroupe } from './affiliation.ts';
+import {
+  IDENTIFIANTS,
+  lienAmazon,
+  lienDAchat,
+  lienPromosPluginBoutique,
+  liensDAchat,
+  typeDuGroupe,
+} from './affiliation.ts';
 
 //ms comment : Partner identifiers for the tests
 const IDS = { pluginboutique: 'pb123', awinEditeur: '9999', awinReverb: '67144', amazon: 'sonaa-20' };
@@ -58,5 +65,13 @@ describe('liens d achat', () => {
     expect(typeDuGroupe('logiciels')).toBe('plugin');
     expect(typeDuGroupe('synthes')).toBe('machine');
     expect(typeDuGroupe('dj')).toBe('machine');
+  });
+
+  it('construit le lien des promotions Plugin Boutique quand l identifiant est present', () => {
+    expect(lienPromosPluginBoutique(IDS)).toEqual({
+      boutique: 'pluginboutique',
+      url: 'https://www.pluginboutique.com/deals?a_aid=pb123',
+    });
+    expect(lienPromosPluginBoutique({ ...IDS, pluginboutique: '' })).toBeNull();
   });
 });

@@ -1,6 +1,11 @@
 /* SA LICENCE DE SONAA STUDIO : #/studio/licence. Voir
  * docs/adr/ADR-151-vendre-sonaa-studio.md.
  *
+ * LE RECU DE LA COMMANDE A 0 $, AVEC UN PRIX (Mika, 2 janvier 2027 :
+ * « dailleurs faudrait faire l'interface de paiement »). Meme papier que
+ * ObtenirStudio.tsx ; la carte se tape chez Stripe, jamais ici. Paye, le recu
+ * devient les telechargements.
+ *
  * Une seule page pour acheter, voir ce qu'on a et liberer un ordinateur. Le
  * logiciel l'ouvre quand l'essai est fini ou qu'il y a trop d'ordinateurs.
  *
@@ -8,19 +13,40 @@
  * retour, la page reprend ici les paiements en attente. */
 
 import { useCallback, useEffect, useState } from 'react';
-import { EnTeteSite } from '../atlas/EnTeteSite.tsx';
 import { PiedDePage } from '../atlas/PiedDePage.tsx';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { langue, t } from '../langue/langue.ts';
 import { confirmerAchat, lireMaLicence, lireMonnaie, ouvrirAchat, prixEcrit, retirerPoste, sessionDuRetour, type MaLicence, type Poste } from '../lib/licence-studio.ts';
 import { DEVISES, deviseValide, type Devise } from '../lib/achat-studio.ts';
+import { useSortieStudio } from '../lib/sortie-studio.ts';
+import { MENTION_VST, systemeDe, type Systeme } from '../lib/studio.ts';
 import { useSession } from '../lib/useSession.ts';
-import '../atlas/credits.css';
-import '../atlas/admin.css';
-import '../atlas/sets.css';
+import { EnTeteStudio } from './BarreStudio.tsx';
+import { FilAriane } from './StudioPagesSeo.tsx';
+import './aide-studio.css';
+import './licence-studio.css';
 
 //ms comment : Writes a day
 const jour = (iso: string): string => new Intl.DateTimeFormat(langue === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+
+//ms comment : Opens the window to sign in
+const seConnecter = (): void => void window.dispatchEvent(new Event('sonaa:connexion'));
+
+//ms comment : The two files to download, the one of this computer first
+function Fichiers() {
+  const paquets = useSortieStudio();
+  if (!paquets) return null;
+  const ordre: readonly Systeme[] = systemeDe(navigator.userAgent, navigator.maxTouchPoints) === 'windows' ? ['windows', 'mac'] : ['mac', 'windows'];
+  return (
+    <div className="lic-fichiers">
+      {ordre.map((s) => (
+        <a key={s} className="stu-geste" href={paquets[s]}>
+          {t.studioTelecharger[s]}
+        </a>
+      ))}
+    </div>
+  );
+}
 
 //ms comment : The page of the licence
 export function LicenceStudio() {
@@ -113,82 +139,141 @@ export function LicenceStudio() {
           : mots.sans(ma.essai_jours);
   const prix = aVendre && devise ? ((ma.mon_prix ?? ma.prix)?.[devise] ?? null) : null;
   const normal = (devise && ma?.prix?.[devise]) ?? null;
+  const rabais = prix !== null && normal !== null && prix < normal ? normal - prix : 0;
+  const titre = ma?.genre ? mots.titre : mots.acheter;
   return (
     <>
-      <EnTeteSite />
-      <main className="credits sets-page">
-        <header className="tete-affiche" data-fond="nuit" data-titre="long">
-          <AfficheDePage de="profil" />
-          <h1>{mots.titre}</h1>
-          <p>{phrase}</p>
-        </header>
-        {mot && (
-          <p className="sp-aide" role="status">
-            {mot}
-          </p>
-        )}
-        {prix !== null && ma && devise && (
-          <section className="sets-bloc">
-            <h2>{prixEcrit(prix, devise, langue)}</h2>
-            <div className="sp-champs">
-            <p className="sp-aide">
-              {normal !== null && prix < normal && `${mots.moitie(prixEcrit(normal, devise, langue))} `}
-              {mots.comprend(ma.postes_max)}
-            </p>
-            <label className="sp-label">
-              {t.studioPage.vente.devise}
-              <select value={devise} onChange={(e) => deviseValide(e.target.value) && setDevise(e.target.value)}>
-                {DEVISES.map((d) => (
-                  <option key={d} value={d}>
-                    {t.studioPage.vente[d]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {session ? (
-              <button type="button" className="sp-action" disabled={occupe} onClick={() => void acheter()}>
-                {mots.acheter}
+      <EnTeteStudio />
+      <main className="stu stu-seo">
+        <div className="stu-seo-tete-cadre">
+          <header className="tete-affiche" data-fond="nuit" data-titre="long">
+            <AfficheDePage de="mixtapes" />
+            <FilAriane items={[{ nom: 'SONAA', href: '#/' }, { nom: 'Sonaa Studio', href: '#/studio' }, { nom: titre }]} />
+            <h1>{titre}</h1>
+            <p>{phrase}</p>
+          </header>
+        </div>
+        <section className="stu-large stu-seo-corps cmd">
+          <div className="cmd-recu" aria-labelledby="lic-recu" role="group">
+            <div className="cmd-bandes" aria-hidden="true">
+              {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                <i key={n} />
+              ))}
+            </div>
+            <h2 id="lic-recu">{ma?.genre ? mots.aToi : t.contact.commande.recu}</h2>
+            {mot && (
+              <p className="lic-mot" role="status">
+                {mot}
+              </p>
+            )}
+            <dl>
+              <div className="cmd-produit">
+                <dt>Sonaa Studio</dt>
+                <dd>{normal !== null && prix !== null && devise ? prixEcrit(normal, devise, langue) : ''}</dd>
+              </div>
+              {rabais > 0 && devise && (
+                <div className="lic-rabais">
+                  <dt>{mots.rabais}</dt>
+                  <dd>{`\u2212\u00a0${prixEcrit(rabais, devise, langue)}`}</dd>
+                </div>
+              )}
+              {mots.lignes(ma?.postes_max ?? 3).map(([quoi, combien]) => (
+                <div key={quoi}>
+                  <dt>{quoi}</dt>
+                  <dd>{combien}</dd>
+                </div>
+              ))}
+              {session && (
+                <div>
+                  <dt>{t.contact.commande.compte}</dt>
+                  <dd className="cmd-compte">{session.user.email}</dd>
+                </div>
+              )}
+              {prix !== null && devise && (
+                <>
+                  <div>
+                    <dt>
+                      <label htmlFor="lic-devise">{t.studioPage.vente.devise}</label>
+                    </dt>
+                    <dd>
+                      <select id="lic-devise" className="lic-devise" value={devise} onChange={(e) => deviseValide(e.target.value) && setDevise(e.target.value)}>
+                        {DEVISES.map((d) => (
+                          <option key={d} value={d}>
+                            {t.studioPage.vente[d]}
+                          </option>
+                        ))}
+                      </select>
+                    </dd>
+                  </div>
+                  <div className="cmd-total lic-total">
+                    <dt>{t.contact.commande.total}</dt>
+                    <dd>{prixEcrit(prix, devise, langue)}</dd>
+                  </div>
+                </>
+              )}
+            </dl>
+            {ma?.genre ? (
+              <Fichiers />
+            ) : session && prix !== null ? (
+              <button type="button" className="stu-geste" disabled={occupe} onClick={() => void acheter()}>
+                {occupe ? mots.ouverture : mots.payer}
               </button>
             ) : (
-              <button type="button" className="sp-action" onClick={() => window.dispatchEvent(new Event('sonaa:connexion'))}>
-                {t.seConnecter}
-              </button>
+              !session &&
+              !chargement && (
+                <button type="button" className="stu-geste" onClick={seConnecter}>
+                  {prix !== null ? mots.connecter : t.seConnecter}
+                </button>
+              )
             )}
-            </div>
-          </section>
-        )}
-        {!session && !chargement && !aVendre && (
-          <div className="sp-modif-actions">
-            <button type="button" className="sp-action" onClick={() => window.dispatchEvent(new Event('sonaa:connexion'))}>
-              {t.seConnecter}
-            </button>
+            {prix !== null && <p className="cmd-note">{session ? mots.chezStripe : mots.pourquoiCompte}</p>}
           </div>
-        )}
-        {ma?.genre && (
-          <section className="sets-bloc">
-            <h2>{mots.postes(ma.postes.length, ma.postes_max)}</h2>
-            <p className="sp-aide">{mots.postesAide}</p>
-            {ma.postes.length > 0 && (
-              <div className="admin-defile">
-                <table className="admin-table">
-                  <tbody>
-                    {ma.postes.map((p) => (
-                      <tr key={p.poste}>
-                        <td>{p.nom || mots.ordinateur}</td>
-                        <td>{jour(p.vu_le)}</td>
-                        <td>
-                          <button type="button" onClick={() => void retirer(p)}>
-                            {mots.retirer}
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+          <div className="cmd-suite">
+            <h2>{ma?.genre ? mots.ouvrirTitre : t.contact.commande.suiteTitre}</h2>
+            <ol className="aid-etapes">
+              {(ma?.genre ? mots.etapesOuvrir : mots.etapesAchat).map((e) => (
+                <li key={e}>{e}</li>
+              ))}
+            </ol>
+            {ma?.genre ? (
+              <>
+                <h2 className="cmd-questions">{mots.postes(ma.postes.length, ma.postes_max)}</h2>
+                <ul className="lic-postes">
+                  {ma.postes.map((p) => (
+                    <li key={p.poste}>
+                      <strong>{p.nom || mots.ordinateur}</strong>
+                      <span>{jour(p.vu_le)}</span>
+                      <button type="button" onClick={() => void retirer(p)}>
+                        {mots.retirer}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="lic-aide">{mots.postesAide}</p>
+              </>
+            ) : (
+              <>
+                <h2 className="cmd-questions">{t.contact.commande.questionsTitre}</h2>
+                <dl className="stu-boite">
+                  {mots.questions.map(([q, r]) => (
+                    <div key={q}>
+                      <dt>{q}</dt>
+                      <dd>{r}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
             )}
-          </section>
-        )}
+            <p className="stu-seo-liens-rangee">
+              <a href="#/studio/morceau">{t.premierMorceau.menu}</a>
+              <a href="#/studio/aide">{t.contact.aide.menu}</a>
+              <a href="#/studio">{t.studioSeo.retourStudio}</a>
+            </p>
+          </div>
+        </section>
+        <p className="stu-large stu-mention" lang="en">
+          {MENTION_VST}
+        </p>
         <PiedDePage />
       </main>
     </>

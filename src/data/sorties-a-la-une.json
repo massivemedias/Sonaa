@@ -12,16 +12,6 @@
    "slug": "warp-records"
   },
   {
-   "titre": "I Am Your Darkness",
-   "artiste": "Suicide Commando",
-   "annee": 2026,
-   "image": "https://i.discogs.com/y7BXid-kG1DNJCGDV60Gbr22tYEkQcTHzUCksG7m6zA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MjI5/MTQ5LTE3OTYzNzcz/NTAtODk2MS5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39229149",
-   "format": "5xFile, FLAC, EP, 16-",
-   "label": "Out Of Line",
-   "slug": "out-of-line"
-  },
-  {
    "titre": "Nights Like This",
    "artiste": "Above & Beyond",
    "annee": 2026,
@@ -152,24 +142,14 @@
    "slug": "monstercat"
   },
   {
-   "titre": "Distance In Static",
-   "artiste": "Bonobo",
-   "annee": 2026,
-   "image": "https://i.discogs.com/jafcKlv2ad9XhuXIjhWzQ7c6k1ZEZ__lkNFLwaJbv5M/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDky/NTY3LTE3OTc3OTM3/NzgtMjQ3Ni5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/39492567",
-   "format": "2xLP, Album, Ltd, Blu",
+   "titre": "Live From 805",
+   "artiste": "Fcukers",
+   "annee": 2027,
+   "image": "https://i.discogs.com/V9S4pFAW8WLjPPdfEC01WeVWCuGKENTyfeC47z8VAg4/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTMw/OTkzLTE3OTgzODI2/MzktNjQ1Mi5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39530993",
+   "format": "LP, Album, Ltd, Num, Red",
    "label": "Ninja Tune",
    "slug": "ninja-tune"
-  },
-  {
-   "titre": "Collabs 3000 2025 EP",
-   "artiste": "Chris Liebing / Speedy J",
-   "annee": 2025,
-   "image": "https://i.discogs.com/PImxYbZF0otJP5gml4l6cHCfHyyuase9kLqz8vK3_OA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NjM0/MzYxLTE3NjMwNjkz/OTctOTgwNC5qcGVn.jpeg",
-   "url": "https://www.discogs.com/release/35634361",
-   "format": "4xFile, WAV, EP, 24b",
-   "label": "NovaMute",
-   "slug": "novamute"
   },
   {
    "titre": "Music For Two Films About Water",
@@ -180,6 +160,26 @@
    "format": "CD, Album",
    "label": "Kranky",
    "slug": "kranky"
+  },
+  {
+   "titre": "Stamina",
+   "artiste": "Leyo & Thierry Ganz",
+   "annee": 2026,
+   "image": "https://i.discogs.com/00-047C782rrVqXbrcYuf1D98vlqBkHxaUFNpHI10d0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDMz/MzI4LTE3OTcyODk2/NDAtMjUyNS5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/39433328",
+   "format": "File, FLAC",
+   "label": "Defected",
+   "slug": "defected"
+  },
+  {
+   "titre": "Torn",
+   "artiste": "Cobrah",
+   "annee": 2026,
+   "image": "https://i.discogs.com/hJPzsXg2XR-gvaPwR1qG2c9DfBFQkmMRj_mgxXD5ZzE/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTY5/MjEyLTE3ODU0MTE0/OTktMTI3Ni5qcGVn.jpeg",
+   "url": "https://www.discogs.com/release/37969212",
+   "format": "LP, Album, Ltd, Num, Bei",
+   "label": "Big Beat",
+   "slug": "big-beat"
   }
  ]
 }

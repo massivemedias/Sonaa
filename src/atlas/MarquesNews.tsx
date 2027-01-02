@@ -55,6 +55,7 @@ import { annoncerLecture } from '../lib/lecture-set.ts';
 import { langue, t } from '../langue/langue.ts';
 import './marques.css';
 import { Encart } from './Encart.tsx';
+import { BandeStudio } from '../studio/BandeStudio.tsx';
 
 /* ═══ LES ADRESSES ═══ */
 
@@ -312,6 +313,7 @@ function Annuaire({ suivis }: { suivis: EtatSuivis }) {
           </section>
         );
       })}
+      <BandeStudio sorte="machine" />
     </section>
   );
 }
@@ -408,7 +410,10 @@ function PageMarque({
         ))}
       </nav>
 
-      <Encart emplacement="marque" contexte={{ marque: m.id }} />
+      <Encart
+        emplacement="marque"
+        contexte={{ marque: m.id, marqueNom: pr ? `${m.nom} ${pr.nom}` : m.nom, groupe: m.groupe }}
+      />
 
       <OngletsGenre genre={genre} onGenre={setGenre} />
 
@@ -417,6 +422,7 @@ function PageMarque({
       ) : (
         <ListeActus key={`${cle}/${genre}`} filtre={{ ...filtre, genre }} onVideo={onVideo} />
       )}
+      <BandeStudio sorte="machine" sujet={pr ? `${m.nom} ${pr.nom}` : m.nom} />
     </section>
   );
 }

@@ -20,6 +20,11 @@
  * demande le meme compte a sa premiere ouverture. Ce fichier ne cache rien :
  * l'adresse des paquets reste publique, c'est le logiciel qui tient la porte. */
 
+/** Le serveur Discord de Sonaa Studio (Mika, 31 decembre 2026 : « une communaute
+    discord.. pourquoi pas »). Une invitation sans fin et sans limite. */
+//ms comment : Address that opens the Discord server of Sonaa Studio
+export const DISCORD_STUDIO = 'https://discord.gg/GsSf8RemAb';
+
 //ms comment : Systems that Sonaa Studio runs on
 export type Systeme = 'mac' | 'windows';
 //ms comment : Files to download
@@ -31,6 +36,10 @@ export interface Telechargement {
   //ms comment : Address of the Windows file
   readonly windows: string;
 }
+
+//ms comment : True on phones and tablets where the desktop app cannot be installed
+export const estMobile = (agent: string, doigts = 0): boolean =>
+  /iPhone|iPad|iPod|Android|Mobile/i.test(agent) || (/Macintosh/i.test(agent) && doigts >= 2);
 
 /** Le systeme du visiteur, pour lui montrer d'abord le bon paquet. Nul sur un
     telephone, une tablette ou Linux : les deux paquets y sont proposes. */
