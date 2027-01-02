@@ -414,27 +414,61 @@
 
 /* ── La carte ────────────────────────────────────────────────────────── */
 
-/*ms comment : Venues: card section; sets its spacing */
+/*ms comment : Venues: framed retro atlas sheet with seven-colour top ribbon */
 .lx-carte-section {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  padding-top: 14px;
+  border: 1px solid var(--st-bord);
+  border-radius: 0;
+  overflow: clip;
+  background-color: var(--st-fenetre);
+  background-image: linear-gradient(
+    180deg,
+    var(--ruban-1) 0 calc(100% / 7),
+    var(--ruban-2) 0 calc(200% / 7),
+    var(--ruban-3) 0 calc(300% / 7),
+    var(--ruban-4) 0 calc(400% / 7),
+    var(--ruban-5) 0 calc(500% / 7),
+    var(--ruban-6) 0 calc(600% / 7),
+    var(--ruban-7) 0
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 14px;
 }
 
-/*ms comment : Venues: card bar; in one row */
+/*ms comment : Venues: petrol retro header strip above the map canvas */
 .lx-carte-barre {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
-  padding: 0 0 6px;
+  gap: 8px 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--st-bord);
+  background: #16303b;
 }
 
-/* La legende repetait les onglets du haut, qui montrent deja le carre, le
-   losange et le petit carre : elle part, et les boutons de zone tiennent
-   sur une ligne au-dessus de la carte. */
-/*ms comment : Venues: caption; hidden */
+/*ms comment : Venues: retro legend strip displayed below the map canvas */
+.lx-carte-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--st-bord);
+  background: var(--st-fenetre);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+
+/*ms comment : Venues: caption row inside the map footer */
 .lx-legende {
-  display: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
 }
 
 /*ms comment : Venues: caption item; in one row */
@@ -442,31 +476,32 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  font-variant-numeric: tabular-nums;
 }
 
 /*ms comment : Venues: zones card; in one row */
 .lx-zones-carte {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 14px;
+  gap: 2px;
 }
 
-/*ms comment : Venues: view world; plain unboxed shortcut text */
+/*ms comment : Venues: view world; button dimensions inside the zone rail */
 .lx-vue-monde {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  padding: 0 8px;
+  padding: 0 10px;
   border: 0;
   background: transparent;
-  color: var(--encre-effacee);
+  color: var(--encre-douce);
   font: inherit;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: color 120ms ease;
+  transition: background 120ms ease, color 120ms ease;
 }
 
 .lx-vue-monde:hover {
@@ -482,14 +517,14 @@
   color: var(--accent);
 }
 
-/*ms comment : Venues: card envelope; sets its size */
+/*ms comment : Venues: card envelope; petrol ocean fallback matching map tiles */
 .lx-carte-enveloppe {
   position: relative;
   width: 100%;
   height: clamp(300px, 45vh, 440px);
-  border-radius: var(--rayon-carte);
+  border-radius: 0;
   overflow: hidden;
-  background: var(--creux);
+  background: #16303b;
 }
 
 /*ms comment : Venues: card canvas; sets its size */
@@ -519,12 +554,12 @@
   cursor: pointer;
 }
 
-/*ms comment : Venues: map pin heart; sets its size */
+/*ms comment : Venues: map pin heart; dark rim for clean separation on retro map */
 .lx-pin-coeur {
   width: 11px;
   height: 11px;
   border-radius: 1px;
-  outline: 2px solid var(--creux);
+  outline: 2px solid #150e09;
   transition: scale 120ms ease, box-shadow 120ms ease;
 }
 
@@ -577,11 +612,9 @@
 .lx-tailles-salle {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 14px;
+  gap: 4px 14px;
   font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--encre-effacee);
+  color: var(--encre-douce);
 }
 
 /*ms comment : Venues: map pin heart, inside the map pin space; sets its background */
@@ -600,7 +633,7 @@
 }
 
 /* La fiche posee sur la carte : un aplat, un filet de couleur en tete. */
-/*ms comment : Venues: sheet card; placed over its parent */
+/*ms comment : Venues: flat retro floating sheet card over the map */
 .lx-fiche-carte {
   position: absolute;
   left: 12px;
@@ -610,11 +643,11 @@
   max-height: calc(100% - 24px);
   overflow-y: auto;
   padding: 14px 16px;
-  border: 1px solid var(--filet-fort);
+  border: 1px solid var(--st-bord);
   border-top: 3px solid var(--lx-club);
-  border-radius: var(--rayon-carte);
-  background: var(--fond);
-  box-shadow: 0 14px 34px oklch(0 0 0 / 0.6);
+  border-radius: 0;
+  background: var(--st-case);
+  box-shadow: none;
 }
 
 /*ms comment : Venues: sheet card, variant "badge festival"; sets its text style */
@@ -691,14 +724,14 @@
   cursor: pointer;
 }
 
-/*ms comment : Venues: sheet name; crisp extra-bold Google Sans Flex */
+/*ms comment : Venues: sheet name in Fredoka display font */
 .lx-fiche-nom {
   margin: 0 0 4px;
-  font-family: var(--lx-police-forte);
-  font-size: 1.38rem;
-  font-weight: 880;
+  font-family: var(--police-titre);
+  font-size: 1.45rem;
+  font-weight: 400;
   letter-spacing: -0.015em;
-  line-height: 1.18;
+  line-height: 1.12;
   color: var(--encre-vive);
 }
 
@@ -1377,10 +1410,10 @@
     margin-bottom: 0;
   }
 
-  /* A hauteur d'ecran, moins l'en-tete du site et la barre de la carte. */
+  /*ms comment : Desktop map height adjusted for top ribbon, zone strip and bottom legend */
   .lx-carte-enveloppe {
-    height: calc(100dvh - var(--entete-h) - 92px);
-    min-height: 420px;
+    height: calc(100dvh - var(--entete-h) - 168px);
+    min-height: 360px;
   }
 }
 
@@ -1450,6 +1483,8 @@
   .lx-carte-section {
     position: relative;
     margin: 4px -14px 8px;
+    border-right: 0;
+    border-left: 0;
   }
 
   .lx-carte-enveloppe {
@@ -1460,7 +1495,7 @@
      « rechercher dans cette zone » d'une application de cartes. */
   .lx-carte-barre {
     position: absolute;
-    top: 10px;
+    top: 24px;
     left: 50%;
     z-index: 3;
     translate: -50% 0;
@@ -1479,13 +1514,13 @@
     padding: 0 14px;
     border: 1px solid var(--accent);
     border-radius: var(--rayon-carte);
-    background: var(--fond);
+    background: var(--st-fenetre);
     white-space: nowrap;
   }
 
   .lx-carte-agrandir {
     position: absolute;
-    top: 10px;
+    top: 24px;
     left: 10px;
     z-index: 3;
     display: inline-flex;
@@ -1496,8 +1531,8 @@
     padding: 0;
     cursor: pointer;
     border: 1px solid var(--filet-fort);
-    border-radius: var(--rayon-pilule);
-    background: var(--fond);
+    border-radius: 4px;
+    background: var(--st-fenetre);
     color: var(--encre);
   }
 
@@ -1509,10 +1544,12 @@
     inset: 0;
     z-index: 40;
     margin: 0;
+    padding-top: 0;
     border: 0;
     display: flex;
     flex-direction: column;
-    background: var(--creux);
+    background: var(--st-fenetre);
+    background-image: none;
   }
 
   .lx-carte-section.est-plein-ecran .lx-carte-barre,
@@ -1523,6 +1560,10 @@
   .lx-carte-section.est-plein-ecran .lx-carte-enveloppe {
     flex: 1;
     height: auto;
+  }
+
+  .lx-carte-section.est-plein-ecran .lx-carte-pied {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
   }
 
   .lx-pin {

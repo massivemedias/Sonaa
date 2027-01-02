@@ -442,23 +442,87 @@
   color: #1c1008;
 }
 
+/*ms comment : Atlas venues page palette and retro map sheet in cream mode */
+:root[data-theme='retro'][data-mode='clair'] .page-lieux {
+  --lx-club: #ad3212;
+  --lx-festival: #f0781f;
+  --lx-salle: #237c7f;
+  --lx-salle-petite: #e0a94a;
+  --lx-salle-moyenne: #f0781f;
+  --lx-salle-grande: #237c7f;
+  --lx-espace: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] .lx-carte-section {
+  background-color: #dcc697;
+  border-color: #b89c6c;
+}
+:root[data-theme='retro'][data-mode='clair'] .lx-carte-barre {
+  background: #f6e8c9;
+  border-bottom-color: #c2a673;
+}
+@media (max-width: 900px) {
+  :root[data-theme='retro'][data-mode='clair'] .lx-carte-barre {
+    background: transparent;
+    border-bottom: 0;
+  }
+  :root:root[data-theme='retro'][data-mode='clair'] body .lx-carte-barre .lx-zones-carte > .lx-chercher-zone,
+  :root[data-theme='retro'][data-mode='clair'] .lx-carte-agrandir {
+    background: #fbf2dd;
+    border-color: #b89c6c;
+    color: #33200f;
+  }
+  :root:root[data-theme='retro'][data-mode='clair'] body .lx-carte-barre .lx-zones-carte > .lx-chercher-zone[aria-pressed='true'] {
+    background: #ad3212;
+    border-color: #ad3212;
+    color: #fbf2dd;
+  }
+}
+:root[data-theme='retro'][data-mode='clair'] body .lx-carte-barre .lx-zones-carte {
+  background: #dcc697;
+  border-color: #b89c6c;
+}
+@media (max-width: 900px) {
+  :root[data-theme='retro'][data-mode='clair'] body .lx-carte-barre .lx-zones-carte {
+    background: transparent;
+    border: 0;
+  }
+}
+:root[data-theme='retro'][data-mode='clair'] .lx-carte-enveloppe {
+  background: #bdd4d1;
+}
+:root[data-theme='retro'][data-mode='clair'] .lx-carte-pied {
+  background: #dcc697;
+  border-top-color: #c2a673;
+  color: #33200f;
+}
+:root[data-theme='retro'][data-mode='clair'] .lx-pin-coeur {
+  outline-color: #fbf2dd;
+}
+:root[data-theme='retro'][data-mode='clair'] .lx-fiche-carte {
+  background: #f6e8c9;
+  border-color: #b89c6c;
+}
+:root[data-theme='retro'][data-mode='clair'] .lx-carte-section.est-plein-ecran {
+  background: #dcc697;
+}
+
 /*ms comment : MapLibre zoom controls in warm ivory with dark icons */
 :root[data-theme='retro'][data-mode='clair'] .maplibregl-ctrl-group,
-:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group {
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-cadre, .lx-carte-enveloppe) .maplibregl-ctrl-group {
   border-color: #b89c6c;
   background: #fbf2dd;
 }
 :root[data-theme='retro'][data-mode='clair'] .maplibregl-ctrl-icon,
-:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-icon {
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-cadre, .lx-carte-enveloppe) .maplibregl-ctrl-icon {
   filter: none;
 }
-:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group button + button {
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-cadre, .lx-carte-enveloppe) .maplibregl-ctrl-group button + button {
   border-top-color: #c2a673;
 }
-:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group button:hover {
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-cadre, .lx-carte-enveloppe) .maplibregl-ctrl-group button:hover {
   background: #ad3212;
 }
-:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group button:hover .maplibregl-ctrl-icon {
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-cadre, .lx-carte-enveloppe) .maplibregl-ctrl-group button:hover .maplibregl-ctrl-icon {
   filter: invert(1);
 }
 

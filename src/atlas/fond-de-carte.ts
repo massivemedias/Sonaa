@@ -163,7 +163,92 @@ const VILLES_MASQUEES = /^(place_city|place_city_large|place_town|place_village|
 const retoucheDe = (id: string, p: Plan): Record<string, unknown> | null =>
   retouches(p)[id] ?? (PLACES.test(id) ? { 'text-color': p.nomDeLieu, 'text-halo-color': p.terre } : null);
 
-//ms comment : Puts our colours and optional world-map label rules on the map
+//ms comment : Name of the shared retro world graticule GeoJSON source
+const GRILLE_SOURCE_ID = 'sonaa-grille-src';
+
+//ms comment : Builds a GeoJSON graticule with meridians, parallels and the equator
+function graticuleGeoJson() {
+  const features: Array<{
+    type: 'Feature';
+    geometry: { type: 'LineString'; coordinates: [number, number][] };
+    properties: { equateur: boolean };
+  }> = [];
+  for (let lng = -150; lng <= 150; lng += 30) {
+    const coords: [number, number][] = [];
+    for (let lat = -75; lat <= 80; lat += 5) coords.push([lng, lat]);
+    features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { equateur: false } });
+  }
+  for (const lat of [-60, -30, 0, 30, 60]) {
+    const coords: [number, number][] = [];
+    for (let lng = -180; lng <= 180; lng += 10) coords.push([lng, lat]);
+    features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { equateur: lat === 0 } });
+  }
+  return { type: 'FeatureCollection' as const, features };
+}
+
+//ms comment : Adds a live-themed retro graticule and dashed equator under place labels
+export function installerGraticule(carte: CarteGL, options?: { readonly maxZoom?: number }): () => void {
+  if (!carte.getSource(GRILLE_SOURCE_ID)) {
+    const tc = teintesCarteRetro();
+    const avantCouche = carte.getStyle()?.layers?.find((l) => l.id.startsWith('place_'))?.id;
+    const maxzoom = options?.maxZoom;
+
+    carte.addSource(GRILLE_SOURCE_ID, {
+      type: 'geojson',
+      data: graticuleGeoJson(),
+    });
+    carte.addLayer(
+      {
+        id: 'sonaa-grille',
+        type: 'line',
+        source: GRILLE_SOURCE_ID,
+        ...(maxzoom !== undefined ? { maxzoom } : {}),
+        filter: ['==', ['get', 'equateur'], false],
+        paint: {
+          'line-color': tc.grille,
+          'line-opacity': tc.grilleOpacite,
+          'line-width': 0.8,
+        },
+      },
+      avantCouche
+    );
+    carte.addLayer(
+      {
+        id: 'sonaa-equateur',
+        type: 'line',
+        source: GRILLE_SOURCE_ID,
+        ...(maxzoom !== undefined ? { maxzoom } : {}),
+        filter: ['==', ['get', 'equateur'], true],
+        paint: {
+          'line-color': tc.equateur,
+          'line-opacity': tc.equateurOpacite,
+          'line-width': 1,
+          'line-dasharray': [4, 4],
+        },
+      },
+      avantCouche
+    );
+  }
+
+  //ms comment : Repaints the shared graticule immediately on dark/cream theme switch
+  const surMode = (): void => {
+    const tc = teintesCarteRetro();
+    if (carte.getLayer('sonaa-grille')) {
+      carte.setPaintProperty('sonaa-grille', 'line-color', tc.grille);
+      carte.setPaintProperty('sonaa-grille', 'line-opacity', tc.grilleOpacite);
+    }
+    if (carte.getLayer('sonaa-equateur')) {
+      carte.setPaintProperty('sonaa-equateur', 'line-color', tc.equateur);
+      carte.setPaintProperty('sonaa-equateur', 'line-opacity', tc.equateurOpacite);
+    }
+  };
+  window.addEventListener(EVENEMENT_MODE, surMode);
+  const nettoyer = (): void => window.removeEventListener(EVENEMENT_MODE, surMode);
+  carte.once('remove', nettoyer);
+  return nettoyer;
+}
+
+//ms comment : Puts our colours and clean single-language country labels on the map
 function retoucher(style: StyleSpecification, vueMonde = false, p: Plan = planActuel()): StyleSpecification {
   const champPays = ['coalesce', ['get', langue === 'en' ? 'name:en' : 'name:fr'], ['get', 'name:latin'], ['get', 'name']];
   return {
@@ -172,7 +257,7 @@ function retoucher(style: StyleSpecification, vueMonde = false, p: Plan = planAc
       if (vueMonde && VILLES_MASQUEES.test(couche.id) && couche.type === 'symbol') {
         return { ...couche, layout: { ...couche.layout, visibility: 'none' } } as typeof couche;
       }
-      if (vueMonde && PAYS_OU_ETAT.test(couche.id) && couche.type === 'symbol') {
+      if (PAYS_OU_ETAT.test(couche.id) && couche.type === 'symbol') {
         return {
           ...couche,
           layout: {
@@ -196,14 +281,14 @@ function retoucher(style: StyleSpecification, vueMonde = false, p: Plan = planAc
 }
 
 //ms comment : Reapplies base map paint properties in place when switching between dark and cream modes
-function repaindreCarte(m: CarteGL, vueMonde: boolean): void {
+function repaindreCarte(m: CarteGL): void {
   const style = m.getStyle();
   if (!style?.layers) return;
   const p = planActuel();
   for (const couche of style.layers) {
-    if (couche.id.startsWith('lbc-')) continue;
+    if (couche.id.startsWith('lbc-') || couche.id.startsWith('sonaa-')) continue;
     let props: Record<string, unknown> | null = null;
-    if (vueMonde && PAYS_OU_ETAT.test(couche.id) && couche.type === 'symbol') {
+    if (PAYS_OU_ETAT.test(couche.id) && couche.type === 'symbol') {
       props = {
         'text-color': p.nomPays,
         'text-halo-color': p.terre,
@@ -367,7 +452,7 @@ export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 
   m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   laisserDefiler(m);
   //ms comment : Updates base map paint immediately when user toggles dark/cream mode
-  const surMode = (): void => repaindreCarte(m, vueMonde);
+  const surMode = (): void => repaindreCarte(m);
   window.addEventListener(EVENEMENT_MODE, surMode);
   m.once('remove', () => window.removeEventListener(EVENEMENT_MODE, surMode));
   return m;

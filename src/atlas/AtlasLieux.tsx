@@ -19,7 +19,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
-import { creerCarte } from './fond-de-carte.ts';
+import { creerCarte, installerGraticule } from './fond-de-carte.ts';
 import {
   LIEUX_ET_FESTIVALS,
   PAYS_LIEUX,
@@ -772,6 +772,12 @@ export function AtlasLieux() {
       carte = creerCarte(conteneur, [20, 15], 1.2);
       carte.setRenderWorldCopies(false);
       carte.setMinZoom(0.35);
+      //ms comment : Adds retro graticule and equator fading out at city zoom
+      const poserGrille = (): void => {
+        if (carte) installerGraticule(carte, { maxZoom: 6.5 });
+      };
+      carte.on('load', poserGrille);
+      if (carte.isStyleLoaded()) poserGrille();
       mouvementProgrammatiqueRef.current = true;
       carte.once('moveend', () => {
         mouvementProgrammatiqueRef.current = false;
@@ -1416,40 +1422,6 @@ export function AtlasLieux() {
           aria-label={t.clubsCarteMondiale}
         >
           <div className="lx-carte-barre">
-            <div className="lx-legende">
-              <span className="lx-legende-item">
-                <span className="lx-puce lx-puce-club" aria-hidden="true" />
-                {t.lieuNClubs(lieuxFiltres.filter((x) => x.type === 'club' && !x.estSalle).length)}
-              </span>
-              <span className="lx-legende-item">
-                <span className="lx-puce lx-puce-festival" aria-hidden="true" />
-                {t.lieuNFestivals(lieuxFiltres.filter((x) => x.type === 'festival').length)}
-              </span>
-              <span className="lx-legende-item">
-                <span className="lx-puce lx-puce-salle" aria-hidden="true" />
-                {t.lieuNSallesSeules(lieuxFiltres.filter(estSalleDeSpectacle).length)}
-              </span>
-              <span className="lx-legende-item">
-                <span className="lx-puce lx-puce-espace" aria-hidden="true" />
-                {t.lieuNEspaces(lieuxFiltres.filter(estEspaceALouer).length)}
-              </span>
-            </div>
-            {filtreType === 'salle' && (
-              <div className="lx-tailles-salle">
-                <span className="lx-legende-item">
-                  <span className="lx-puce lx-puce-taille lx-puce-taille-petite" aria-hidden="true" />
-                  {t.lieuSalleTaillePetite}
-                </span>
-                <span className="lx-legende-item">
-                  <span className="lx-puce lx-puce-taille lx-puce-taille-moyenne" aria-hidden="true" />
-                  {t.lieuSalleTailleMoyenne}
-                </span>
-                <span className="lx-legende-item">
-                  <span className="lx-puce lx-puce-taille lx-puce-taille-grande" aria-hidden="true" />
-                  {t.lieuSalleTailleGrande}
-                </span>
-              </div>
-            )}
             <div className="lx-zones-carte">
               <button
                 type="button"
@@ -1602,6 +1574,43 @@ export function AtlasLieux() {
                   )}
                 </div>
               </aside>
+            )}
+          </div>
+
+          <div className="lx-carte-pied">
+            <div className="lx-legende">
+              <span className="lx-legende-item">
+                <span className="lx-puce lx-puce-club" aria-hidden="true" />
+                {t.lieuNClubs(lieuxFiltres.filter((x) => x.type === 'club' && !x.estSalle).length)}
+              </span>
+              <span className="lx-legende-item">
+                <span className="lx-puce lx-puce-festival" aria-hidden="true" />
+                {t.lieuNFestivals(lieuxFiltres.filter((x) => x.type === 'festival').length)}
+              </span>
+              <span className="lx-legende-item">
+                <span className="lx-puce lx-puce-salle" aria-hidden="true" />
+                {t.lieuNSallesSeules(lieuxFiltres.filter(estSalleDeSpectacle).length)}
+              </span>
+              <span className="lx-legende-item">
+                <span className="lx-puce lx-puce-espace" aria-hidden="true" />
+                {t.lieuNEspaces(lieuxFiltres.filter(estEspaceALouer).length)}
+              </span>
+            </div>
+            {filtreType === 'salle' && (
+              <div className="lx-tailles-salle">
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-petite" aria-hidden="true" />
+                  {t.lieuSalleTaillePetite}
+                </span>
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-moyenne" aria-hidden="true" />
+                  {t.lieuSalleTailleMoyenne}
+                </span>
+                <span className="lx-legende-item">
+                  <span className="lx-puce lx-puce-taille lx-puce-taille-grande" aria-hidden="true" />
+                  {t.lieuSalleTailleGrande}
+                </span>
+              </div>
             )}
           </div>
         </section>

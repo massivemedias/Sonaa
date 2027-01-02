@@ -22,7 +22,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ExpressionSpecification, GeoJSONSource, LngLatBoundsLike, Map as CarteGL } from 'maplibre-gl';
-import { creerCarte, teintesCarteRetro, type TeintesCarteRetro } from './fond-de-carte.ts';
+import { creerCarte, installerGraticule, teintesCarteRetro, type TeintesCarteRetro } from './fond-de-carte.ts';
 import { EVENEMENT_MODE } from '../lib/theme.ts';
 import { LogoLabel } from './LogoLabel.tsx';
 import { nomDuPays, type EntreeLabel } from '../lib/labels.ts';
@@ -54,32 +54,10 @@ const CADRES_ZONES: Record<Exclude<ZoneCarte, 'montreal'>, LngLatBoundsLike> = {
 
 //ms comment : Name of the layer of the cities
 const SOURCE_ID = 'villes-des-labels';
-//ms comment : Name of the layer holding the retro world graticule
-const GRILLE_SOURCE_ID = 'lbc-grille-src';
 
 //ms comment : Four-step colour tier for a label count (1-4, 5-29, 30-149, 150+)
 const palierDe = (n: number): '1' | '2' | '3' | '4' =>
   n >= 150 ? '4' : n >= 30 ? '3' : n >= 5 ? '2' : '1';
-
-//ms comment : Builds a GeoJSON graticule with meridians, parallels and the equator
-function graticuleGeoJson() {
-  const features: Array<{
-    type: 'Feature';
-    geometry: { type: 'LineString'; coordinates: [number, number][] };
-    properties: { equateur: boolean };
-  }> = [];
-  for (let lng = -150; lng <= 150; lng += 30) {
-    const coords: [number, number][] = [];
-    for (let lat = -75; lat <= 80; lat += 5) coords.push([lng, lat]);
-    features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { equateur: false } });
-  }
-  for (const lat of [-60, -30, 0, 30, 60]) {
-    const coords: [number, number][] = [];
-    for (let lng = -180; lng <= 180; lng += 10) coords.push([lng, lat]);
-    features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { equateur: lat === 0 } });
-  }
-  return { type: 'FeatureCollection' as const, features };
-}
 
 //ms comment : MapLibre colour expression matching the four-step retro ribbon scale
 const couleurParTotal = (prop: 'total' | 'n', tc: TeintesCarteRetro): ExpressionSpecification => [
@@ -263,41 +241,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
       });
 
       const tc = teintesCarteRetro();
-      const avantCouche = carte.getStyle()?.layers?.find((l) => l.id.startsWith('place_'))?.id;
-
-      carte.addSource(GRILLE_SOURCE_ID, {
-        type: 'geojson',
-        data: graticuleGeoJson(),
-      });
-      carte.addLayer(
-        {
-          id: 'lbc-grille',
-          type: 'line',
-          source: GRILLE_SOURCE_ID,
-          filter: ['==', ['get', 'equateur'], false],
-          paint: {
-            'line-color': tc.grille,
-            'line-opacity': tc.grilleOpacite,
-            'line-width': 0.8,
-          },
-        },
-        avantCouche
-      );
-      carte.addLayer(
-        {
-          id: 'lbc-equateur',
-          type: 'line',
-          source: GRILLE_SOURCE_ID,
-          filter: ['==', ['get', 'equateur'], true],
-          paint: {
-            'line-color': tc.equateur,
-            'line-opacity': tc.equateurOpacite,
-            'line-width': 1,
-            'line-dasharray': [4, 4],
-          },
-        },
-        avantCouche
-      );
+      installerGraticule(carte);
 
       /* Outer vinyl-groove ring around major hubs (30+ labels). */
       carte.addLayer({
@@ -466,10 +410,6 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
       ): void => {
         if (carte?.getLayer(id)) carte.setPaintProperty(id, prop, val);
       };
-      maj('lbc-grille', 'line-color', tc.grille);
-      maj('lbc-grille', 'line-opacity', tc.grilleOpacite);
-      maj('lbc-equateur', 'line-color', tc.equateur);
-      maj('lbc-equateur', 'line-opacity', tc.equateurOpacite);
       maj('lbc-grappes-anneau', 'circle-stroke-color', tc.anneau);
       maj('lbc-grappes', 'circle-color', couleurParTotal('total', tc));
       maj('lbc-grappes', 'circle-stroke-color', tc.bordDisque);
