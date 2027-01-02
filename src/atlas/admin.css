@@ -520,3 +520,178 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+
+/* SONAA RETRO ADMIN : ruban 7 couleurs, cartes plates, champs sans bordure,
+   boutons carres et tableaux nets, en sombre comme en creme clair. */
+/*ms comment : Admin: two-column grid for Studio beta form */
+.admin-beta-grille {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+/*ms comment : Admin: field spanning the full form width */
+.admin-champ-plein {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .admin-beta-grille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*ms comment : Admin retro: flat card with seven-colour ribbon on top */
+:root[data-theme='retro'] .admin-contenu .sets-bloc {
+  margin: 0 0 var(--espace-24);
+  padding: 30px 26px 24px;
+  border: 1px solid var(--filet);
+  border-radius: 0;
+  background-color: var(--st-case);
+  background-image: linear-gradient(
+    90deg,
+    var(--ruban-1) 0 calc(100% / 7),
+    var(--ruban-2) 0 calc(200% / 7),
+    var(--ruban-3) 0 calc(300% / 7),
+    var(--ruban-4) 0 calc(400% / 7),
+    var(--ruban-5) 0 calc(500% / 7),
+    var(--ruban-6) 0 calc(600% / 7),
+    var(--ruban-7) 0
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 7px;
+}
+@media (max-width: 640px) {
+  :root[data-theme='retro'] .admin-contenu .sets-bloc {
+    padding: 24px 16px 20px;
+  }
+}
+:root[data-theme='retro'] .admin-contenu .sets-bloc > h2 {
+  margin: 0 0 var(--espace-16);
+  padding-bottom: var(--espace-12);
+  border-bottom: 1px solid var(--filet);
+  color: var(--ink-primary);
+  font-family: var(--police-titre);
+  font-size: 1.55rem;
+  font-stretch: normal;
+  font-weight: 400;
+  line-height: 1.1;
+}
+:root[data-theme='retro'] .admin-contenu .sp-aide {
+  max-width: 68ch;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+/*ms comment : Admin retro: form labels and borderless inputs */
+:root[data-theme='retro'][data-mode='clair'] .admin input {
+  color-scheme: light;
+}
+:root[data-theme='retro'] .admin .sp-label {
+  gap: 6px;
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+:root:root[data-theme='retro'] body .admin :is(.sp-label input, .sp-label textarea, .sp-label select, .admin-suivi-outils input[type='search'], .admin-suivi-tri select, .rj-style select, .fs-champ input, .fs-champ textarea, .fs-champ select):not([type='checkbox'], [type='radio'], [type='range'], [type='color']) {
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--st-puits);
+  color: var(--ink-primary);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+:root:root[data-theme='retro'] body .admin :is(.sp-label input, .sp-label textarea, .sp-label select, .admin-suivi-outils input[type='search'], .admin-suivi-tri select, .rj-style select, .fs-champ input, .fs-champ textarea, .fs-champ select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+/*ms comment : Admin retro: flat square buttons across all tabs */
+:root:root[data-theme='retro'] body .admin-contenu :is(.sp-item-actions button, .admin-mise-gestes button, .admin-table button, .st-periode-choix) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--st-bouton);
+  color: var(--ink-primary);
+  font-family: var(--police);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+:root:root[data-theme='retro'] body .admin-contenu :is(.sp-item-actions button, .admin-mise-gestes button, .admin-table button, .st-periode-choix):hover:not(:disabled) {
+  background: var(--st-survol);
+  color: var(--ink-primary);
+}
+:root:root[data-theme='retro'] body .admin-contenu :is(.sp-action:not(.sp-action-sobre), .admin-refresh-bouton, .st-periode-choix[aria-selected='true']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-family: var(--police);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+:root:root[data-theme='retro'] body .admin-contenu :is(.sp-action:not(.sp-action-sobre), .admin-refresh-bouton, .st-periode-choix[aria-selected='true']):hover:not(:disabled) {
+  background: var(--st-allume-clair);
+  color: var(--sur-accent);
+}
+:root:root[data-theme='retro'] body .admin-contenu .admin-table button {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 0.78rem;
+}
+@media (max-width: 899px) {
+  :root:root[data-theme='retro'] body .admin-contenu :is(.sp-item-actions button, .admin-mise-gestes button, .admin-table button, .st-periode-choix) {
+    min-height: 44px;
+  }
+}
+
+/*ms comment : Admin retro: tables, telemetry summary and stats tiles */
+:root[data-theme='retro'] .admin-table th {
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--filet-fort);
+  color: var(--accent);
+}
+:root[data-theme='retro'] .admin-table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--filet);
+}
+:root[data-theme='retro'] .admin-table tbody tr:hover {
+  background: color-mix(in oklab, var(--accent) 6%, transparent);
+}
+:root[data-theme='retro'] .admin .admin-suivi-resume {
+  padding: 14px 18px;
+  border: 0;
+  background: var(--st-puits);
+}
+:root[data-theme='retro'] .admin .admin-suivi-resume dd {
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+:root[data-theme='retro'] .admin :is(.st-tuile, .st-figure) {
+  border: 1px solid var(--filet);
+  border-radius: 0;
+  background: var(--st-case);
+}
+:root[data-theme='retro'] .admin .st-tuile-valeur {
+  font-family: var(--police-titre);
+  font-weight: 400;
+}

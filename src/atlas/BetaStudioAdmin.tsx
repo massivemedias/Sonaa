@@ -86,8 +86,14 @@ export function BetaStudioAdmin() {
     }
   };
   //ms comment : One text field of the form
-  const champ = (nom: 'message_fr' | 'message_en' | 'bouton_fr' | 'bouton_en' | 'lien', libelle: string, max: number, exemple: string) => (
-    <label className="sp-label">
+  const champ = (
+    nom: 'message_fr' | 'message_en' | 'bouton_fr' | 'bouton_en' | 'lien',
+    libelle: string,
+    max: number,
+    exemple: string,
+    plein = false
+  ) => (
+    <label className={plein ? 'sp-label admin-champ-plein' : 'sp-label'}>
       {libelle}
       <input type="text" maxLength={max} placeholder={exemple} value={brouillon[nom]} onChange={(e) => setBrouillon({ ...brouillon, [nom]: e.target.value })} />
     </label>
@@ -111,7 +117,7 @@ export function BetaStudioAdmin() {
               {mot}
             </p>
           )}
-          <form className="sp-champs" style={{ width: '100%' }} onSubmit={envoyer}>
+          <form className="sp-champs admin-beta-grille" onSubmit={envoyer}>
             <label className="sp-label">
               {mots.dernierJour}
               <input type="date" required value={jour} onChange={(e) => setJour(e.target.value)} />
@@ -124,10 +130,12 @@ export function BetaStudioAdmin() {
             {champ('message_en', mots.messageEn, 90, 'Thank you, the beta is over.')}
             {champ('bouton_fr', mots.boutonFr, 30, 'Voir la nouvelle version')}
             {champ('bouton_en', mots.boutonEn, 30, 'See the new version')}
-            {champ('lien', mots.lien, 300, 'https://sonaa.ca/studio/')}
-            <button type="submit" className="sp-action">
-              {mots.enregistrer}
-            </button>
+            {champ('lien', mots.lien, 300, 'https://sonaa.ca/studio/', true)}
+            <div className="admin-champ-plein sp-item-actions">
+              <button type="submit" className="sp-action">
+                {mots.enregistrer}
+              </button>
+            </div>
           </form>
         </div>
       </section>
