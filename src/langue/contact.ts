@@ -236,7 +236,7 @@ export const CONTACT_FR: TexteContact = {
     questionsTitre: 'Avant de dire oui',
     questions: [
       { q: 'Pourquoi c’est gratuit\u00a0?', r: 'C’est une bêta\u00a0: tu fais ta musique, et tu nous dis ce qui coince.' },
-      { q: 'Jusqu’à quand\u00a0?', r: 'La bêta est prévue jusqu’au 29 janvier 2027.' },
+      { q: 'Jusqu’à quand\u00a0?', r: 'La bêta est prévue jusqu’au 2 février 2027.' },
       { q: 'Et après\u00a0?', r: 'Tes projets s’ouvrent, s’enregistrent et s’exportent toujours. Un projet neuf demandera la nouvelle version, qui pourrait être payante.' },
       { q: 'Est-ce que je serai facturé tout seul\u00a0?', r: 'Non. On ne te demande aucune carte, donc rien ne peut partir sans toi.' },
       { q: 'Quel ordinateur\u00a0?', r: 'Un Mac Apple ou Intel avec macOS 11 ou plus, ou un PC sous Windows 10 ou 11.' },
@@ -373,7 +373,7 @@ export const CONTACT_EN: TexteContact = {
     questionsTitre: 'Before you say yes',
     questions: [
       { q: 'Why is it free?', r: 'It is a beta: you make your music, and you tell us what gets stuck.' },
-      { q: 'Until when?', r: 'The beta is planned until January 29, 2027.' },
+      { q: 'Until when?', r: 'The beta is planned until February 2, 2027.' },
       { q: 'And then?', r: 'Your projects still open, save and export. A new project will need the new version, which may not be free.' },
       { q: 'Will I be charged automatically?', r: 'No. We never ask for a card, so nothing can be charged without you.' },
       { q: 'Which computer?', r: 'An Apple or Intel Mac with macOS 11 or later, or a PC with Windows 10 or 11.' },

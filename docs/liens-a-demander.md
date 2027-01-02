@@ -1,6 +1,6 @@
 # 30 liens pertinents à demander pour sonaa.ca et Sonaa Studio
 
-Rien n'est envoyé automatiquement : Mika envoie lui-même les messages qu'il souhaite. Aucun prix n'est mentionné et aucune promesse de gratuité après la bêta publique (2 au 29 janvier 2027, Mac et Windows).
+Rien n'est envoyé automatiquement : Mika envoie lui-même les messages qu'il souhaite. Aucun prix n'est mentionné et aucune promesse de gratuité après la bêta publique (2 janvier au 2 février 2027, Mac et Windows).
 
 ## Annuaires de logiciels audio et sites de matériel (8)
 
@@ -64,12 +64,12 @@ Rien n'est envoyé automatiquement : Mika envoie lui-même les messages qu'il so
 12. **Audiofanzine**
     - Adresse : https://fr.audiofanzine.com/
     - Pourquoi : plus grand site francophone de MAO, fort levier sur `daw gratuit` et `logiciel mao gratuit`.
-    - Message (FR) : Salut l'équipe Audiofanzine, je lance la bêta publique gratuite de Sonaa Studio du 2 au 29 janvier 2027 sur Mac et Windows (52 plugins intégrés, VST3/CLAP/AU, sync MIDI matériel). Fiche complète : https://sonaa.ca/studio/
+    - Message (FR) : Salut l'équipe Audiofanzine, je lance la bêta publique gratuite de Sonaa Studio du 2 janvier au 2 février 2027 sur Mac et Windows (52 plugins intégrés, VST3/CLAP/AU, sync MIDI matériel). Fiche complète : https://sonaa.ca/studio/
 
 13. **Les Sondiers**
     - Adresse : https://lessondiers.com/
     - Pourquoi : média francophone indépendant très suivi par les home-studistes.
-    - Message (FR) : Salut Les Sondiers, je lance Sonaa Studio depuis Montréal en bêta publique gratuite du 2 au 29 janvier 2027 (Mac et Windows, 52 instruments et effets intégrés). Si ça vous dit d'y jeter un oeil : https://sonaa.ca/studio/
+    - Message (FR) : Salut Les Sondiers, je lance Sonaa Studio depuis Montréal en bêta publique gratuite du 2 janvier au 2 février 2027 (Mac et Windows, 52 instruments et effets intégrés). Si ça vous dit d'y jeter un oeil : https://sonaa.ca/studio/
 
 14. **Sound On Sound (News)**
     - Adresse : https://www.soundonsound.com/
@@ -81,7 +81,7 @@ Rien n'est envoyé automatiquement : Mika envoie lui-même les messages qu'il so
 15. **Le Canal Auditif**
     - Adresse : https://lecanalauditif.ca/
     - Pourquoi : média musical québécois reconnu avec une audience locale forte.
-    - Message (FR) : Salut l'équipe, je développe à Montréal SONAA (calendrier des soirées électro, atlas de 257 styles et labels d'ici) et son app Sonaa Studio en bêta publique gratuite du 2 au 29 janvier 2027 : https://sonaa.ca/studio/
+    - Message (FR) : Salut l'équipe, je développe à Montréal SONAA (calendrier des soirées électro, atlas de 257 styles et labels d'ici) et son app Sonaa Studio en bêta publique gratuite du 2 janvier au 2 février 2027 : https://sonaa.ca/studio/
 
 16. **Sors-tu.ca**
     - Adresse : https://sorstu.ca/
@@ -91,17 +91,17 @@ Rien n'est envoyé automatiquement : Mika envoie lui-même les messages qu'il so
 17. **Pan M 360**
     - Adresse : https://panm360.com/
     - Pourquoi : magazine musical québécois indépendant couvrant la création et la technologie.
-    - Message (FR) : Bonjour Pan M 360, je lance à Montréal la bêta publique gratuite de Sonaa Studio (2 au 29 janvier 2027, Mac et Windows), couplée à un atlas francophone de 257 styles électroniques : https://sonaa.ca/
+    - Message (FR) : Bonjour Pan M 360, je lance à Montréal la bêta publique gratuite de Sonaa Studio (2 janvier au 2 février 2027, Mac et Windows), couplée à un atlas francophone de 257 styles électroniques : https://sonaa.ca/
 
 18. **Trax Magazine**
     - Adresse : https://www.traxmag.com/
     - Pourquoi : lectorat électronique francophone très proche des sujets clubs, festivals et production.
-    - Message (FR) : Salut la rédaction de Trax, on publie sur sonaa.ca un atlas de 257 styles électroniques (motifs de batterie et guides de prod), les agendas clubs de 20 villes et Sonaa Studio en bêta gratuite du 2 au 29 janvier 2027 : https://sonaa.ca/styles/
+    - Message (FR) : Salut la rédaction de Trax, on publie sur sonaa.ca un atlas de 257 styles électroniques (motifs de batterie et guides de prod), les agendas clubs de 20 villes et Sonaa Studio en bêta gratuite du 2 janvier au 2 février 2027 : https://sonaa.ca/styles/
 
 19. **Tsugi**
     - Adresse : https://www.tsugi.fr/
     - Pourquoi : média de référence musiques électroniques et matériel en France.
-    - Message (FR) : Salut l'équipe Tsugi, petit projet indépendant bilingue de Montréal : atlas des 257 styles électroniques, calendrier clubs France/Canada et bêta publique gratuite de Sonaa Studio du 2 au 29 janvier 2027 : https://sonaa.ca/studio/
+    - Message (FR) : Salut l'équipe Tsugi, petit projet indépendant bilingue de Montréal : atlas des 257 styles électroniques, calendrier clubs France/Canada et bêta publique gratuite de Sonaa Studio du 2 janvier au 2 février 2027 : https://sonaa.ca/studio/
 
 ## Clubs déjà présents sur sonaa.ca (5)
 

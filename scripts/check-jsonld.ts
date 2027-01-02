@@ -170,8 +170,8 @@ for (const fichier of fichiersHtml) {
           (typeof pub['@id'] === 'string' && idsPage.has(pub['@id'])));
       if (!pubOk) noter(`${rel} : SoftwareApplication sans publisher resolu`);
       const offers = n['offers'];
-      if (!estObjet(offers) || offers['availabilityEnds'] !== '2027-01-29') {
-        noter(`${rel} : SoftwareApplication offers.availabilityEnds attendu "2027-01-29"`);
+      if (!estObjet(offers) || offers['availabilityEnds'] !== '2027-02-02') {
+        noter(`${rel} : SoftwareApplication offers.availabilityEnds attendu "2027-02-02"`);
       }
     }
 
@@ -219,7 +219,7 @@ if (!existsSync(cheminLlms)) {
   if (lignesLlms > 220) noter(`llms.txt trop long (${lignesLlms} lignes, max 220)`);
   if (!llms.includes('52')) noter('llms.txt doit mentionner 52 plugins');
   if (!llms.includes('January 2')) noter('llms.txt doit mentionner January 2');
-  if (!llms.includes('January 29, 2027')) noter('llms.txt doit mentionner January 29, 2027');
+  if (!llms.includes('February 2, 2027')) noter('llms.txt doit mentionner February 2, 2027');
   if (llms.includes('$0')) noter('llms.txt ne doit pas contenir "$0"');
   if (/46\s+(?:plugins|built-in)/i.test(llms)) noter('llms.txt mentionne encore 46 plugins');
   if (/dark disco/i.test(llms)) noter('llms.txt contient "dark disco"');
