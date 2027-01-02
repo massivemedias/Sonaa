@@ -12,6 +12,7 @@ export const GUIDES_RTFM = [
   "touch",
   "wave",
   "vintage",
+  "patch",
 ] as const;
 //ms comment : Name of a guide in the address
 export type SlugGuide = (typeof GUIDES_RTFM)[number];

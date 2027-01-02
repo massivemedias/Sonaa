@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<!--ms comment : the real emblem of Patch, same shapes and colours as Emblem.cpp in Sonaa Studio -->
+<mask id="t"><rect width="32" height="32" fill="#fff"/><circle cx="7" cy="8" r="2" fill="#000"/><circle cx="25" cy="11" r="2" fill="#000"/><circle cx="7" cy="25" r="1.8" fill="#000"/><circle cx="25" cy="25" r="1.8" fill="#000"/></mask>
+<g mask="url(#t)">
+<g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#ffc857" d="M7 9C8 27 24 27 25 13"/>
+<path stroke="#2a9d8f" d="M7 25C14 9 18 5 25 24"/>
+</g>
+<circle cx="7" cy="8" r="5" fill="#ff7a00"/>
+<circle cx="25" cy="11" r="5" fill="#f1faee"/>
+<circle cx="7" cy="25" r="4.5" fill="#a9b572"/>
+<circle cx="25" cy="25" r="4.5" fill="#c8431b"/>
+</g>
+</svg>

@@ -110,7 +110,7 @@ describe('l’accueil du RTFM', () => {
 
   it('accueille le lien d’un plugin sans guide', () => {
     expect(hashDuChemin('/studio/rtfm/')).toBe('#/studio/rtfm');
-    expect(cheminDuHash('#/studio/rtfm/patch')).toBe('/studio/rtfm/');
+    expect(cheminDuHash('#/studio/rtfm/decks')).toBe('/studio/rtfm/');
     expect(hashDuChemin('/studio/rtfm/inexistant/')).toBeNull();
   });
 });

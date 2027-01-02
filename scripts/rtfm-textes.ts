@@ -48,6 +48,22 @@ const enAnglais = (fr: string): string => {
 //ms comment : Name in the address: Filter EQ is filter-eq
 const enSlug = (nom: string): string => nom.toLowerCase().replaceAll(' ', '-');
 
+//ms comment : In Patch, says the module in front of each setting, and what each module is before its advice
+const parModule = (reglages: Record<string, { fr: string[]; en: string[] }>): void => {
+  const code = ['Model', 'MoreModules', 'Picture'].map((f) => readFileSync(join(depot, `src/patch/${f}.cpp`), 'utf8')).join('\n');
+  for (const [, id = '', nom = '', quoi = ''] of code.matchAll(/put \(t\w+, \{ "(\w+)", "([^"]+)", fam\w+[\s\S]*?"([^"]*)" \}\);/g)) {
+    for (const [cle, r] of Object.entries(reglages)) {
+      if (cle === id) {
+        r.fr[1] = `${quoi} ${r.fr[1]}`;
+        r.en[1] = `${enAnglais(quoi)} ${r.en[1]}`;
+      } else if (cle.startsWith(`${id}.`)) {
+        r.fr[0] = `${nom} : ${r.fr[0]}`;
+        r.en[0] = `${nom}: ${r.en[0]}`;
+      }
+    }
+  }
+};
+
 //ms comment : The code that holds the card of each plugin
 const fiches = readFileSync(join(depot, 'src/ui/PluginCards.cpp'), 'utf8');
 //ms comment : Every plugin: its name, what it is, when to use it
@@ -256,6 +272,7 @@ for (const plugin of plugins) {
       if (r && !r.choix?.some((c) => c.nom === choix)) (r.choix ??= []).push({ nom: choix, fr: titre, en: enAnglais(titre) });
     }
   }
+  if (plugin === 'Patch') parModule(reglages);
   writeFileSync(join(SORTIE, `${enSlug(plugin)}.json`), `${JSON.stringify(reglages, null, 1)}\n`);
 }
 console.log(`${catalogue.length} plugins, ${plugins.join(', ')}${oublies.length ? `, sans anglais : ${oublies.join(' / ')}` : ''}`);
