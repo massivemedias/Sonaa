@@ -148,7 +148,22 @@ describe('encarts', () => {
     expect(calEn?.principal.url).toContain('earplugs');
     expect(calEn?.avecAmazon).toBe(true);
 
-    for (const e of [accueil, coursPlugin, coursMachine, coursSansOutil, marquePlugin, marqueMachine, calFr, calEn]) {
+    const club = choisirEncartAffilie('calendrier', { page: 'club' }, 'fr', IDS);
+    expect(club?.id).toBe('aff-amazon-club');
+    expect(club?.secondaire?.id).toBe('aff-reverb-club');
+    expect(club?.image).toBe('encarts/aff-sorties.webp');
+
+    const festival = choisirEncartAffilie('calendrier', { page: 'festival' }, 'fr', IDS);
+    expect(festival?.id).toBe('aff-amazon-festival');
+    expect(festival?.secondaire?.id).toBe('aff-reverb-festival');
+    expect(festival?.image).toBe('encarts/aff-sorties.webp');
+
+    const label = choisirEncartAffilie('accueil', { page: 'label' }, 'fr', IDS);
+    expect(label?.id).toBe('aff-pb-label');
+    expect(label?.secondaire?.id).toBe('aff-reverb-label');
+    expect(label?.image).toBe('encarts/aff-plugins.webp');
+
+    for (const e of [accueil, coursPlugin, coursMachine, coursSansOutil, marquePlugin, marqueMachine, calFr, calEn, club, festival, label]) {
       expect(e).not.toBeNull();
       expect(e?.id).toMatch(ID_VALIDE);
       expect(e?.id.startsWith('studio-')).toBe(false);

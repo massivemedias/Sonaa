@@ -44,7 +44,7 @@ function titreAffilie(a: EncartAffilie): string {
 
 //ms comment : An advert, chosen for its place
 export function Encart({ emplacement, contexte = {}, className }: Props) {
-  const { style, outil, marque, marqueNom, groupe, ville } = contexte;
+  const { style, outil, marque, marqueNom, groupe, ville, page } = contexte;
   const outilNom = outil?.nom;
   const outilType = outil?.type;
   //ms comment : The direct advert chosen, if any
@@ -66,10 +66,11 @@ export function Encart({ emplacement, contexte = {}, className }: Props) {
               marqueNom,
               groupe,
               ville,
+              page,
             },
             langue,
           ),
-    [encart, emplacement, style, outilNom, outilType, marque, marqueNom, groupe, ville],
+    [encart, emplacement, style, outilNom, outilType, marque, marqueNom, groupe, ville, page],
   );
   const id = encart?.id ?? affilie?.id ?? ENCART_MAISON;
   //ms comment : The element of the advert
@@ -90,7 +91,7 @@ export function Encart({ emplacement, contexte = {}, className }: Props) {
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, [id, emplacement, style, outilNom, outilType, marque, marqueNom, groupe, ville]);
+  }, [id, emplacement, style, outilNom, outilType, marque, marqueNom, groupe, ville, page]);
 
   //ms comment : Counts a click on the current insert
   const clic = () => mesurerEncart(id, emplacement, 'clic');

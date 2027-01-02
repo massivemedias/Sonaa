@@ -4,6 +4,7 @@ import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
 import { BandeStudio } from '../studio/BandeStudio.tsx';
+import { Encart } from './Encart.tsx';
 import { cheminDansLangue } from '../lib/chemins.ts';
 import { moisFestivals2027, paysFestivals2027 } from '../lib/festivals-2027.ts';
 import { cheminFestival2027, type FiltreFestivals2027 } from '../lib/festivals-2027-chemins.ts';
@@ -163,6 +164,7 @@ export function Festivals2027Page({ filtre }: Props) {
           </section>
 
           <BandeStudio sorte="festival" sujet={nom} />
+          <Encart emplacement="calendrier" contexte={{ page: 'festival' }} />
         </div>
       </main>
       <PiedDePage />
