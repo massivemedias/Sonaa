@@ -1,0 +1,824 @@
+/* LE FORMULAIRE RETRO SONAA : un ruban de sept couleurs en haut, une colonne
+ * d'affiche bleu nuit avec un motif geometrique, et une feuille creme pour
+ * ecrire. Meme grammaire que Prevenir.tsx et Contact.tsx (affiches.css et
+ * prevenir.css), mais posee dans la page, reutilisable par tous les
+ * formulaires du site. Zero crochet a gauche, zero pilule, zero ombre portee,
+ * zero bordure autour des champs texte. */
+
+/*ms comment : Retro form sheet: outer box with the seven-colour ribbon on top */
+.fr-feuille {
+  /*ms comment : archival cream background of the form side */
+  --fr-creme: #f0dfb9;
+  /*ms comment : lighter warm ivory paper inside fields */
+  --fr-papier: #fdf8ea;
+  /*ms comment : deep brown ink and borders */
+  --fr-brun: #211710;
+  /*ms comment : quieter brown ink for helper text */
+  --fr-doux: #59422f;
+  /*ms comment : rust red hover colour on the main button */
+  --fr-rouille: #c8431b;
+  /*ms comment : error ink on cream paper */
+  --fr-faute: #9a2c0c;
+  /*ms comment : teal focus outline */
+  --fr-petrole: #1d6f66;
+  width: 100%;
+  max-width: 1080px;
+  box-sizing: border-box;
+  padding-top: 21px;
+  border: 1px solid var(--st-bord);
+  border-radius: 0;
+  overflow: clip;
+  background-color: var(--st-fenetre);
+  background-image: linear-gradient(
+    180deg,
+    var(--ruban-1) 0 calc(100% / 7),
+    var(--ruban-2) 0 calc(200% / 7),
+    var(--ruban-3) 0 calc(300% / 7),
+    var(--ruban-4) 0 calc(400% / 7),
+    var(--ruban-5) 0 calc(500% / 7),
+    var(--ruban-6) 0 calc(600% / 7),
+    var(--ruban-7) 0
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 21px;
+}
+
+/*ms comment : Retro form sheet: compact full-width variant with slim ribbon */
+.fr-feuille-compacte {
+  max-width: none;
+  padding-top: 14px;
+  background-size: 100% 14px;
+}
+
+/*ms comment : Retro form sheet: compact dark header strip */
+.fr-entete-compacte {
+  padding: 20px 28px 18px;
+  background: #16303b;
+  color: #f1faee;
+}
+.fr-entete-compacte .fr-titre {
+  font-size: var(--titre-intertitre);
+}
+.fr-entete-compacte .fr-chapo {
+  margin-top: 8px;
+  font-size: 0.92rem;
+}
+
+/*ms comment : Retro form sheet: two-column layout */
+.fr-grille-page {
+  display: grid;
+  grid-template-columns: minmax(280px, 350px) minmax(0, 1fr);
+}
+
+/*ms comment : Retro form sheet: left poster column */
+.fr-affiche {
+  min-height: 460px;
+  padding: 34px 28px 230px;
+  justify-content: flex-start;
+}
+
+/*ms comment : Retro form sheet: motif pinned to the bottom of the poster */
+.fr-affiche .mo {
+  top: auto;
+  bottom: 0;
+  height: 220px;
+}
+
+/*ms comment : Retro form sheet: display title on the poster */
+.fr-titre {
+  margin: 0;
+  color: #f1faee;
+  font-family: var(--police-titre);
+  font-size: clamp(1.9rem, 2.7vw, 2.45rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+/*ms comment : Retro form sheet: italic lead under the title */
+.fr-chapo {
+  margin: 16px 0 0;
+  color: var(--ruban-3);
+  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/*ms comment : Retro form sheet: numbered explanation list */
+.fr-points {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fr-pt;
+}
+.fr-points li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid rgb(241 250 238 / 0.18);
+  color: var(--doux);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  counter-increment: fr-pt;
+}
+.fr-points li::before {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--ruban-3);
+  color: #211710;
+  content: '0' counter(fr-pt);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/*ms comment : Retro form sheet: cream writing panel */
+.fr-corps {
+  display: flex;
+  min-width: 0;
+  padding: 36px 40px 34px;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--fr-creme);
+  color: var(--fr-brun);
+}
+.fr-feuille-compacte .fr-corps {
+  padding: 26px 28px 24px;
+  justify-content: flex-start;
+}
+
+/*ms comment : Retro form sheet: short intro text inside the cream panel */
+.fr-intro {
+  max-width: 44ch;
+  margin: 0 0 20px;
+  color: var(--fr-brun);
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/*ms comment : Retro form sheet: grid of form fields */
+.fr-champs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/*ms comment : Retro form sheet: equal two-column grid variant */
+.fr-champs-egaux {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/*ms comment : Retro form sheet: item spanning both columns */
+.fr-plein {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/*ms comment : Retro form sheet: single field wrapper */
+.fr-champ {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/*ms comment : Retro form sheet: field label row */
+.fr-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 6px;
+  color: var(--fr-brun);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/*ms comment : Retro form sheet: count next to a label */
+.fr-compteur {
+  color: var(--fr-doux);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/*ms comment : Retro form sheet: borderless ivory text input and select */
+.fr-entree,
+:root[data-theme='retro'] body .fr-feuille .fr-corps :is(input, select, textarea).fr-entree {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--fr-papier);
+  color: var(--fr-brun);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+/*ms comment : Retro form sheet: borderless multi-line text input */
+textarea.fr-entree,
+:root[data-theme='retro'] body .fr-feuille .fr-corps textarea.fr-entree {
+  height: auto;
+  min-height: 98px;
+  padding: 11px 13px;
+  line-height: 1.48;
+  resize: vertical;
+}
+/*ms comment : Retro form sheet: borderless dropdown with brown chevron */
+select.fr-entree {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23211710' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 15px 15px;
+  cursor: pointer;
+}
+select.fr-entree option {
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+}
+
+/*ms comment : Retro form sheet: placeholder ink on cream paper */
+:root[data-theme='retro'] body .fr-entree::placeholder {
+  color: #7a624b;
+}
+
+/*ms comment : Retro form sheet: keyboard focus ring without border */
+:root[data-theme='retro'] body .fr-entree:focus-visible {
+  outline: 3px solid var(--fr-petrole);
+  outline-offset: 0;
+}
+
+/*ms comment : Retro form sheet: helper line under a field */
+.fr-aide {
+  display: block;
+  margin-top: 6px;
+  color: var(--fr-doux);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/*ms comment : Retro form sheet: status or note text on cream background */
+.fr-note-sombre {
+  margin: 0;
+  color: var(--fr-doux);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/*ms comment : Retro form sheet: grouped options separated by a thin top rule */
+.fr-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid rgb(33 23 16 / 0.2);
+}
+.fr-groupe legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--fr-brun);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/*ms comment : Retro form sheet: checkbox or radio line on cream background */
+.fr-case {
+  display: flex;
+  min-height: 36px;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--fr-brun);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.fr-case input {
+  flex: none;
+  margin-top: 3px;
+  accent-color: var(--fr-brun);
+}
+.fr-case .fr-aide {
+  margin-top: 2px;
+}
+
+/*ms comment : Retro form sheet: drop zone on cream paper */
+.fr-depot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 18px;
+  border: 2px dashed rgb(33 23 16 / 0.42);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+  text-align: center;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.fr-depot input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.fr-depot:hover,
+.fr-depot:focus-within,
+.fr-depot.zd-survol {
+  border-style: solid;
+  border-color: var(--fr-brun);
+  background: var(--ruban-3);
+}
+.fr-depot-titre {
+  color: var(--fr-brun);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+/*ms comment : Retro form sheet: selected label banner */
+.fr-choisi {
+  display: flex;
+  min-height: 48px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 13px;
+  border: 2px solid var(--fr-brun);
+  background: var(--ruban-3);
+  color: var(--fr-brun);
+  font-weight: 700;
+}
+
+/*ms comment : Retro form sheet: button to change the selected label */
+.fr-changer {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fr-changer:hover {
+  background: var(--fr-brun);
+  color: #f1faee;
+}
+
+/*ms comment : Retro form sheet: directory suggestions row */
+.fr-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/*ms comment : Retro form sheet: single suggestion button */
+.fr-suggestion {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fr-suggestion:hover {
+  background: var(--ruban-3);
+}
+
+/*ms comment : Retro form sheet: open list of style toggles */
+.fr-styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*ms comment : Retro form sheet: single style toggle button */
+.fr-puce {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 2px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.fr-puce:hover:not(:disabled):not([aria-pressed='true']) {
+  background: #e7d19f;
+}
+.fr-puce[aria-pressed='true'] {
+  background: var(--fr-brun);
+  color: var(--ruban-3);
+}
+.fr-puce[aria-pressed='true']:hover:not(:disabled) {
+  background: #3a2719;
+  color: #f1faee;
+}
+.fr-puce:focus-visible {
+  outline: 3px solid var(--fr-petrole);
+  outline-offset: 2px;
+}
+.fr-puce:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/*ms comment : Retro form sheet: submit row at the bottom */
+.fr-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(33 23 16 / 0.22);
+}
+
+/*ms comment : Retro form sheet: primary submit button */
+.fr-soumettre {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--fr-brun);
+  color: #f1faee;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+.fr-soumettre:hover:not(:disabled) {
+  background: var(--fr-rouille);
+}
+.fr-soumettre:focus-visible {
+  outline: 3px solid var(--fr-petrole);
+  outline-offset: 2px;
+}
+.fr-soumettre:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/*ms comment : Retro form sheet: secondary outline button */
+.fr-secondaire {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border: 2px solid var(--fr-brun);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fr-brun);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.fr-secondaire:hover:not(:disabled) {
+  background: var(--fr-brun);
+  color: #f1faee;
+}
+.fr-secondaire:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/*ms comment : Retro form sheet: underlined text action on cream */
+.fr-lien-texte {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fr-brun);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.fr-lien-texte:hover {
+  color: var(--fr-rouille);
+}
+
+/*ms comment : Retro form sheet: inline error text */
+.fr-erreur {
+  color: var(--fr-faute);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/*ms comment : Retro form sheet: confirmation state container */
+.fr-merci-bloc {
+  padding: 12px 0;
+}
+
+/*ms comment : Retro form sheet: confirmation title */
+.fr-merci-titre {
+  margin: 0 0 10px;
+  color: var(--fr-brun);
+  font-family: var(--police-titre);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/*ms comment : Retro form sheet: confirmation paragraph */
+.fr-merci-texte {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--fr-brun);
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/*ms comment : Retro form sheet: network row icon and label on cream */
+.fr-reseau-ligne {
+  display: grid;
+  grid-template-columns: 18px 7.2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  color: var(--fr-brun);
+}
+.fr-reseau-ligne svg {
+  width: 17px;
+  height: 17px;
+  color: var(--fr-doux);
+}
+.fr-reseau-ligne > span {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* ═══ COMPOSANTS PARTAGES POSES SUR LA FEUILLE CREME ═══ */
+
+/*ms comment : Embedded style picker text colours on cream */
+.fr-corps .cs-titre {
+  color: var(--fr-brun);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.fr-corps .cs-compte {
+  color: var(--fr-doux);
+}
+/*ms comment : Embedded style picker open button */
+:root[data-theme='retro'] body .fr-corps .cs-ouvrir {
+  border: 2px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+}
+:root[data-theme='retro'] body .fr-corps .cs-ouvrir:hover {
+  background: #e7d19f;
+}
+/*ms comment : Embedded style picker panel */
+.fr-corps .cs-panneau {
+  border: 2px solid var(--fr-brun);
+  border-radius: 0;
+  background: #e8d5a8;
+}
+/*ms comment : Embedded style picker search field without border */
+:root[data-theme='retro'] body .fr-feuille .fr-corps input.cs-recherche {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--fr-papier);
+  color: var(--fr-brun);
+}
+:root[data-theme='retro'] body .fr-feuille .fr-corps input.cs-recherche:focus-visible {
+  outline: 3px solid var(--fr-petrole);
+  outline-offset: 0;
+}
+/*ms comment : Embedded style picker family headings */
+.fr-corps .cs-famille {
+  color: var(--fr-doux);
+}
+/*ms comment : Embedded style picker option buttons */
+:root[data-theme='retro'] body .fr-corps .cs-genres button {
+  border: 1.5px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+}
+:root[data-theme='retro'] body .fr-corps .cs-genres button[data-pris='true'] {
+  border-color: var(--fr-brun);
+  background: var(--fr-brun);
+  color: var(--ruban-3);
+}
+:root[data-theme='retro'] body .fr-corps .sp-styles button {
+  border: 1.5px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-brun);
+  color: var(--ruban-3);
+}
+
+/*ms comment : Embedded demo player housed in a dark espresso deck */
+.fr-corps .dm-fichier {
+  padding: 14px 16px;
+  background: var(--fr-brun);
+  color: #f1faee;
+}
+.fr-corps .dm-fichier-nom {
+  color: #f1faee;
+}
+.fr-corps .dm-fichier .em-aide,
+.fr-corps .dm-fichier .em-date {
+  color: #d9c9b2;
+  opacity: 1;
+}
+.fr-corps .dm-fichier .em-lien {
+  color: var(--ruban-3);
+}
+
+/*ms comment : Embedded upload zones, radio groups, cover picker, and city picker */
+.fr-corps .zd:not(.fr-depot) {
+  border: 2px dashed rgb(33 23 16 / 0.42);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+}
+.fr-corps .zd-titre {
+  color: var(--fr-brun);
+  font-weight: 700;
+}
+.fr-corps .zd-aide {
+  color: var(--fr-doux);
+}
+.fr-corps .sp-radios {
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid rgb(33 23 16 / 0.2);
+}
+.fr-corps .sp-radios + .sp-radios {
+  margin-top: 14px;
+}
+.fr-corps .sp-radios legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--fr-brun);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.fr-corps .sp-case {
+  color: var(--fr-brun);
+}
+.fr-corps .sp-case strong {
+  color: var(--fr-brun);
+}
+.fr-corps .sp-case input {
+  accent-color: var(--fr-brun);
+}
+.fr-corps .sp-pochette-champ .sp-label {
+  color: var(--fr-brun);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+:root[data-theme='retro'] body .fr-corps .sp-pochette-gestes .sp-action {
+  border: 2px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+}
+.fr-corps .sp-pochette-gestes .sp-lien {
+  color: var(--fr-brun);
+}
+.fr-corps .sv-etiquette {
+  margin-top: 14px;
+  color: var(--fr-brun);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+:root[data-theme='retro'] body .fr-feuille .fr-corps input.sv-champ {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--fr-papier);
+  color: var(--fr-brun);
+}
+:root[data-theme='retro'] body .fr-feuille .fr-corps input.sv-champ::placeholder {
+  color: #7a624b;
+}
+:root[data-theme='retro'] body .fr-feuille .fr-corps input.sv-champ:focus-visible {
+  outline: 3px solid var(--fr-petrole);
+  outline-offset: 0;
+}
+.fr-corps .sv-liste {
+  border: 2px solid var(--fr-brun);
+  border-radius: 0;
+  background: var(--fr-papier);
+  color: var(--fr-brun);
+}
+.fr-corps .sv-situation,
+.fr-corps .sv-rien {
+  color: var(--fr-doux);
+}
+.fr-corps .sp-aide {
+  color: var(--fr-doux);
+}
+.fr-corps .sp-message {
+  color: var(--fr-brun);
+  font-weight: 700;
+}
+.fr-corps .pf-requis {
+  color: var(--fr-faute);
+  font-weight: 700;
+}
+.fr-corps .pf-banniere-voile.pf-banniere-vide {
+  color: var(--fr-doux);
+}
+.fr-corps .pf-aide-champ {
+  color: var(--fr-doux);
+}
+
+@media (max-width: 899px) {
+  .fr-grille-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fr-affiche {
+    min-height: 0;
+    padding: 24px 20px 120px;
+  }
+  .fr-affiche .mo {
+    top: auto;
+    bottom: 0;
+    left: 32%;
+    width: 68%;
+    height: 118px;
+  }
+  .fr-corps {
+    padding: 24px 20px 26px;
+  }
+  .fr-puce,
+  .fr-suggestion,
+  .fr-changer,
+  .fr-soumettre,
+  .fr-secondaire,
+  .fr-lien-texte {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 639px) {
+  .fr-champs,
+  .fr-champs-egaux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fr-entete-compacte {
+    padding: 18px 18px 14px;
+  }
+  .fr-feuille-compacte .fr-corps {
+    padding: 20px 18px;
+  }
+  .fr-reseau-ligne {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+  .fr-reseau-ligne > span {
+    display: none;
+  }
+  .fr-soumettre {
+    width: 100%;
+  }
+}

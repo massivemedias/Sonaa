@@ -1,9 +1,20 @@
 /* L'ENCART : sur le fond, sous un filet, sans cadre. Voir Encart.tsx. */
 /*ms comment : Ad insert: outer box; sets its spacing */
 .encart {
-  margin: var(--espace-32) 0;
-  padding-top: var(--espace-12);
+  margin: var(--espace-24) 0;
+  padding: var(--espace-24) 0 0;
   border-top: 1px solid var(--filet);
+}
+/*ms comment : Collapse top rule when immediately following a BandeStudio strip */
+.bande-studio + .encart,
+.cal .credits-body:has(.cal-jour:last-child > .bande-studio:last-child) + .encart {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: var(--espace-16);
+}
+/*ms comment : Tighten gap when a BandeStudio strip follows an ad insert */
+.encart + .bande-studio {
+  margin-top: 0;
 }
 /*ms comment : Ad insert: mention; sets its text style */
 .encart-mention {
@@ -60,11 +71,32 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 28px;
+  gap: 16px 24px;
+}
+/*ms comment : Editorial thumbnail link inside the affiliate insert */
+.encart-visuel-lien {
+  display: block;
+  flex: 0 0 auto;
+  width: 168px;
+  min-height: 44px;
+  min-width: 44px;
+  overflow: hidden;
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon-carte);
+  text-decoration: none;
+}
+/*ms comment : Editorial thumbnail picture inside the affiliate insert */
+.encart-visuel {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 /*ms comment : Affiliate ad reading column */
 .encart-mots {
-  flex: 1 1 320px;
+  flex: 1 1 240px;
+  min-width: 0;
   max-width: 62ch;
 }
 /*ms comment : Affiliate ad headline */
@@ -148,6 +180,10 @@
   align-items: flex-start;
   gap: 14px;
 }
+/*ms comment : Fill narrow course column width with the thumbnail */
+.encart-cours .encart-visuel-lien {
+  width: 100%;
+}
 /*ms comment : Prevent flex-basis from reserving tall vertical space in narrow column */
 .encart-cours .encart-mots {
   flex: none;
@@ -165,6 +201,10 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+  /*ms comment : Fill phone width with the editorial thumbnail */
+  .encart-visuel-lien {
+    width: 100%;
   }
   /*ms comment : Reset flex-basis when stacked on phones */
   .encart-mots {

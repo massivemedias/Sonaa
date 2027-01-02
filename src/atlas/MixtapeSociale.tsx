@@ -43,6 +43,7 @@ import {
 import { chercherDansLeSet, jouerLeSet, useLectureSet } from '../lib/lecture-set.ts';
 import { adresseCourte, liensAffiches } from '../lib/reseaux.ts';
 import { langue, t } from '../langue/langue.ts';
+import '../design/formulaire-retro.css';
 import './mixtape.css';
 
 //ms comment : The window that makes a video, loaded only when opened
@@ -289,36 +290,43 @@ export function Commentaires({ set }: { set: SetDJ }) {
       </h2>
 
       {session ? (
-        <form
-          className="mx-ecrire"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void envoyer();
-          }}
-        >
-          <textarea
-            value={texte}
-            onChange={(e) => setTexte(e.target.value)}
-            maxLength={1000}
-            rows={3}
-            placeholder={t.ecrireUnCommentaire}
-            aria-label={t.ecrireUnCommentaire}
-          />
-          <div className="mx-ecrire-pied">
-            {position !== null ? (
-              <label className="mx-au-moment">
-                <input type="checkbox" checked={auMoment} onChange={(e) => setAuMoment(e.target.checked)} />
-                {t.aCetInstant(mmss(position))}
-              </label>
-            ) : (
-              <span className="mx-aide">{t.commentaireAstuceInstant}</span>
-            )}
-            <button type="submit" className="mx-envoyer" disabled={envoi || !texte.trim()}>
-              {t.publierCommentaire}
-            </button>
+        <div className="fr-feuille fr-feuille-compacte">
+          <div className="fr-corps">
+            <form
+              className="fr-champs"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void envoyer();
+              }}
+            >
+              <div className="fr-champ fr-plein">
+                <textarea
+                  className="fr-entree"
+                  value={texte}
+                  onChange={(e) => setTexte(e.target.value)}
+                  maxLength={1000}
+                  rows={3}
+                  placeholder={t.ecrireUnCommentaire}
+                  aria-label={t.ecrireUnCommentaire}
+                />
+              </div>
+              <div className="fr-actions">
+                <button type="submit" className="fr-soumettre" disabled={envoi || !texte.trim()}>
+                  {t.publierCommentaire}
+                </button>
+                {position !== null ? (
+                  <label className="fr-case">
+                    <input type="checkbox" checked={auMoment} onChange={(e) => setAuMoment(e.target.checked)} />
+                    <span>{t.aCetInstant(mmss(position))}</span>
+                  </label>
+                ) : (
+                  <span className="fr-aide">{t.commentaireAstuceInstant}</span>
+                )}
+                {message && <span className="fr-erreur" role="alert">{message}</span>}
+              </div>
+            </form>
           </div>
-          {message && <p className="mx-erreur">{message}</p>}
-        </form>
+        </div>
       ) : (
         <div className="mx-invitation">
           <p>{t.compteRequisMixtape}</p>

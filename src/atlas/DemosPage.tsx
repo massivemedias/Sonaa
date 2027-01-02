@@ -32,6 +32,9 @@ import { DemandeConnexion, jourDemo, messageErreur, nomsDeStyles } from './Demos
 import { ZoneDepot } from './ZoneDepot.tsx';
 import { DemoLecteur } from './DemoLecteur.tsx';
 import { RadarLabels } from './RadarLabels.tsx';
+import { Motif } from '../studio/Motifs.tsx';
+import '../studio/affiches.css';
+import '../design/formulaire-retro.css';
 import './annoncer.css';
 import './demos-structure.css';
 import './demos.css';
@@ -157,16 +160,35 @@ function Deposer() {
   const ondeLue = useMemo(() => lireOnde(fichier?.onde), [fichier]);
 
   if (chargement) return <p className="em-vide">{t.demos.chargement}</p>;
+
+  //ms comment : Left poster column shared by every state of the demo form
+  const affiche = (
+    <div className="aff fr-affiche" data-fond="nuit" data-vue="true">
+      <h2 className="fr-titre">{t.demos.ongletDeposer}</h2>
+      <ol className="fr-points">
+        {t.demos.commentCaMarche.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ol>
+      <Motif nom="wave" haut />
+    </div>
+  );
+
   if (!session) {
     return (
-      <>
-        <ol className="dm-etapes">
-          {t.demos.commentCaMarche.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ol>
-        <DemandeConnexion texte={t.demos.connexionArtiste} />
-      </>
+      <section className="affiches fr-feuille">
+        <div className="fr-grille-page">
+          {affiche}
+          <div className="fr-corps">
+            <p className="fr-intro">{t.demos.connexionArtiste}</p>
+            <div className="fr-actions">
+              <button type="button" className="fr-soumettre" onClick={() => window.dispatchEvent(new Event('sonaa:connexion'))}>
+                {t.demos.seConnecter}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     );
   }
 
@@ -244,133 +266,154 @@ function Deposer() {
 
   if (etat === 'envoyee') {
     return (
-      <div className="em-vide">
-        <p className="an-merci" role="status">
-          {t.demos.envoyee}
-        </p>
-        {refuses.length > 0 && <p className="an-erreur">{t.demos.refuses(refuses.join(', '))}</p>}
-        <p className="em-portes">
-          <a className="an-envoyer em-porte" href="#/labels/demos/miennes">
-            {t.demos.voirMiennes}
-          </a>
-          <button type="button" className="em-lien" onClick={() => setEtat('saisie')}>
-            {t.demos.deposerUne}
-          </button>
-        </p>
-      </div>
+      <section className="affiches fr-feuille">
+        <div className="fr-grille-page">
+          {affiche}
+          <div className="fr-corps">
+            <div className="fr-merci-bloc">
+              <p className="fr-merci-texte" role="status">
+                {t.demos.envoyee}
+              </p>
+              {refuses.length > 0 && <p className="fr-erreur">{t.demos.refuses(refuses.join(', '))}</p>}
+            </div>
+            <div className="fr-actions">
+              <a className="fr-soumettre" href="#/labels/demos/miennes">
+                {t.demos.voirMiennes}
+              </a>
+              <button type="button" className="fr-secondaire" onClick={() => setEtat('saisie')}>
+                {t.demos.deposerUne}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     );
   }
 
   return (
-    <>
-      <ol className="dm-etapes">
-        {t.demos.commentCaMarche.map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ol>
-      <form className="an-form dm-form" onSubmit={envoyer}>
-        <div className="an-large">
-          {fichier ? (
-            <div className="dm-fichier">
-              <p className="dm-fichier-nom">
-                <span>{fichier.f.name}</span>
-                <span className="em-date">{`${(fichier.f.size / 1048576).toFixed(1)} ${t.uniteMo}`}</span>
-                <button type="button" className="em-lien" onClick={() => setFichier(null)} disabled={etat === 'envoi'}>
-                  {t.demos.changerFichier}
-                </button>
-              </p>
-              <DemoLecteur src={fichier.url} onde={ondeLue} duree={fichier.duree ?? 0} extrait={extrait} onPlacer={setExtrait} />
-              <p className="em-aide">{t.demos.extraitAide}</p>
+    <section className="affiches fr-feuille">
+      <div className="fr-grille-page">
+        {affiche}
+        <div className="fr-corps">
+          <form className="fr-champs fr-champs-egaux" onSubmit={envoyer}>
+            <div className="fr-plein">
+              {fichier ? (
+                <div className="dm-fichier">
+                  <p className="dm-fichier-nom">
+                    <span>{fichier.f.name}</span>
+                    <span className="em-date">{`${(fichier.f.size / 1048576).toFixed(1)} ${t.uniteMo}`}</span>
+                    <button type="button" className="em-lien" onClick={() => setFichier(null)} disabled={etat === 'envoi'}>
+                      {t.demos.changerFichier}
+                    </button>
+                  </p>
+                  <DemoLecteur src={fichier.url} onde={ondeLue} duree={fichier.duree ?? 0} extrait={extrait} onPlacer={setExtrait} />
+                  <p className="em-aide">{t.demos.extraitAide}</p>
+                </div>
+              ) : (
+                <ZoneDepot accept={FORMATS_AUDIO} onFichier={(f) => void choisir(f)} className="fr-depot">
+                  <span className="fr-depot-titre">{t.demos.zone}</span>
+                  <span className="fr-aide">{t.demos.zoneFormats}</span>
+                </ZoneDepot>
+              )}
             </div>
-          ) : (
-            <ZoneDepot accept={FORMATS_AUDIO} onFichier={(f) => void choisir(f)} className="dm-zone">
-              <span className="dm-zone-texte">{t.demos.zone}</span>
-              <span className="em-aide">{t.demos.zoneFormats}</span>
-            </ZoneDepot>
-          )}
-        </div>
-        <label className="an-champ">
-          <span>{t.demos.champTitre}</span>
-          <input name="titre" required maxLength={120} defaultValue="" />
-        </label>
-        <label className="an-champ">
-          <span>{t.demos.champArtiste}</span>
-          <input name="artiste" required maxLength={80} value={artiste} onChange={(e) => setArtiste(e.target.value)} />
-        </label>
-        <div className="an-champ an-large">
-          <ChoixStyles choisis={styles} onChange={setStyles} max={STYLES_DEMO_MAX} titre={t.demos.champStyles} />
-        </div>
-        <label className="an-champ">
-          <span>{t.demos.champBpm}</span>
-          <input name="bpm" type="number" inputMode="numeric" min={40} max={300} step={1} />
-        </label>
-        <label className="an-champ">
-          <span>{t.demos.champTonalite}</span>
-          <select name="tonalite" defaultValue="">
-            <option value="">{t.demos.tonaliteInconnue}</option>
-            {TONALITES.map((k) => (
-              <option key={k} value={k}>
-                {k}
-              </option>
-            ))}
-          </select>
-          <small className="em-aide">{t.demos.aideTonalite}</small>
-        </label>
-        <label className="an-champ an-large">
-          <span>{t.demos.champDescription}</span>
-          <textarea name="description" maxLength={1500} rows={4} />
-          <small className="em-aide">{t.demos.aideDescription}</small>
-        </label>
-        <label className="an-champ an-large">
-          <span>{t.demos.champContact}</span>
-          <input name="contact" required minLength={3} maxLength={300} defaultValue={session.user.email ?? ''} />
-          <small className="em-aide">{t.demos.aideContact}</small>
-        </label>
-        <fieldset className="em-groupe an-large an-champ dm-destinations">
-          <legend>{t.demos.destinations}</legend>
-          <label className="em-case">
-            <input type="checkbox" checked={radar} onChange={(e) => setRadar(e.target.checked)} />
-            <span>
-              <strong>{t.demos.auRadar}</strong> <span className="em-aide">{t.demos.auRadarAide}</span>
-            </span>
-          </label>
-          <p className="dm-sous-titre">{t.demos.enPrive}</p>
-          {ouverts.length === 0 ? (
-            <p className="em-aide">{t.demos.aucunLabelOuvert}</p>
-          ) : (
-            ouverts.map((o) => (
-              <label key={o.label_slug} className="em-case">
-                <input type="checkbox" checked={prives.includes(o.label_slug)} onChange={() => basculerPrive(o.label_slug)} />
+            <div className="fr-champ">
+              <label className="fr-label" htmlFor="demo-titre">
+                {t.demos.champTitre}
+              </label>
+              <input id="demo-titre" className="fr-entree" name="titre" required maxLength={120} defaultValue="" />
+            </div>
+            <div className="fr-champ">
+              <label className="fr-label" htmlFor="demo-artiste">
+                {t.demos.champArtiste}
+              </label>
+              <input id="demo-artiste" className="fr-entree" name="artiste" required maxLength={80} value={artiste} onChange={(e) => setArtiste(e.target.value)} />
+            </div>
+            <div className="fr-champ fr-plein">
+              <ChoixStyles choisis={styles} onChange={setStyles} max={STYLES_DEMO_MAX} titre={t.demos.champStyles} />
+            </div>
+            <div className="fr-champ">
+              <label className="fr-label" htmlFor="demo-bpm">
+                {t.demos.champBpm}
+              </label>
+              <input id="demo-bpm" className="fr-entree" name="bpm" type="number" inputMode="numeric" min={40} max={300} step={1} />
+            </div>
+            <div className="fr-champ">
+              <label className="fr-label" htmlFor="demo-tonalite">
+                {t.demos.champTonalite}
+              </label>
+              <select id="demo-tonalite" className="fr-entree" name="tonalite" defaultValue="">
+                <option value="">{t.demos.tonaliteInconnue}</option>
+                {TONALITES.map((k) => (
+                  <option key={k} value={k}>
+                    {k}
+                  </option>
+                ))}
+              </select>
+              <small className="fr-aide">{t.demos.aideTonalite}</small>
+            </div>
+            <div className="fr-champ fr-plein">
+              <label className="fr-label" htmlFor="demo-description">
+                {t.demos.champDescription}
+              </label>
+              <textarea id="demo-description" className="fr-entree" name="description" maxLength={1500} rows={4} />
+              <small className="fr-aide">{t.demos.aideDescription}</small>
+            </div>
+            <div className="fr-champ fr-plein">
+              <label className="fr-label" htmlFor="demo-contact">
+                {t.demos.champContact}
+              </label>
+              <input id="demo-contact" className="fr-entree" name="contact" required minLength={3} maxLength={300} defaultValue={session.user.email ?? ''} />
+              <small className="fr-aide">{t.demos.aideContact}</small>
+            </div>
+            <fieldset className="fr-groupe fr-plein">
+              <legend>{t.demos.destinations}</legend>
+              <label className="fr-case">
+                <input type="checkbox" checked={radar} onChange={(e) => setRadar(e.target.checked)} />
                 <span>
-                  <strong>{o.label_nom}</strong>
-                  {o.styles.length > 0 && <span className="em-aide"> {nomsDeStyles(o.styles)}</span>}
+                  <strong>{t.demos.auRadar}</strong> <span className="fr-aide">{t.demos.auRadarAide}</span>
                 </span>
               </label>
-            ))
-          )}
-          {prives.length > 0 && (
-            <label className="an-champ">
-              <span>{t.demos.champMessage}</span>
-              <textarea name="message" maxLength={600} rows={2} />
+              <p className="fr-aide">{t.demos.enPrive}</p>
+              {ouverts.length === 0 ? (
+                <p className="fr-aide">{t.demos.aucunLabelOuvert}</p>
+              ) : (
+                ouverts.map((o) => (
+                  <label key={o.label_slug} className="fr-case">
+                    <input type="checkbox" checked={prives.includes(o.label_slug)} onChange={() => basculerPrive(o.label_slug)} />
+                    <span>
+                      <strong>{o.label_nom}</strong>
+                      {o.styles.length > 0 && <span className="fr-aide"> {nomsDeStyles(o.styles)}</span>}
+                    </span>
+                  </label>
+                ))
+              )}
+              {prives.length > 0 && (
+                <div className="fr-champ">
+                  <label className="fr-label" htmlFor="demo-message">
+                    {t.demos.champMessage}
+                  </label>
+                  <textarea id="demo-message" className="fr-entree" name="message" maxLength={600} rows={2} />
+                </div>
+              )}
+            </fieldset>
+            <label className="fr-case fr-plein">
+              <input type="checkbox" required />
+              <span>{t.demos.droits}</span>
             </label>
-          )}
-        </fieldset>
-        <label className="em-case an-large">
-          <input type="checkbox" required />
-          <span>{t.demos.droits}</span>
-        </label>
-        <p className="an-actions">
-          <button type="submit" className="an-envoyer" disabled={etat === 'envoi'}>
-            {etat === 'envoi' ? t.demos.envoi(pourcent) : t.demos.envoyer}
-          </button>
-          {probleme && (
-            <span className="an-erreur" role="alert">
-              {probleme}
-            </span>
-          )}
-        </p>
-      </form>
-    </>
+            <div className="fr-actions">
+              <button type="submit" className="fr-soumettre" disabled={etat === 'envoi'}>
+                {etat === 'envoi' ? t.demos.envoi(pourcent) : t.demos.envoyer}
+              </button>
+              {probleme && (
+                <span className="fr-erreur" role="alert">
+                  {probleme}
+                </span>
+              )}
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   );
 }
 

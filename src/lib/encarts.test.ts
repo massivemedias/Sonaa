@@ -84,6 +84,7 @@ describe('encarts', () => {
   it('propose des encarts affilies cibles sur chaque emplacement quand aucun annonceur direct n est actif', () => {
     const accueil = choisirEncartAffilie('accueil', {}, 'fr', IDS);
     expect(accueil?.sorte).toBe('accueil-promos');
+    expect(accueil?.image).toBe('encarts/aff-plugins.webp');
     expect(accueil?.principal.boutique).toBe('pluginboutique');
     expect(accueil?.principal.url).toContain('pluginboutique.com/deals?a_aid=pb123');
     expect(accueil?.secondaire?.boutique).toBe('reverb');
@@ -91,6 +92,7 @@ describe('encarts', () => {
 
     const coursPlugin = choisirEncartAffilie('cours', { outil: { nom: 'Xfer Serum', type: 'plugin' } }, 'fr', IDS);
     expect(coursPlugin?.sorte).toBe('cours-outil');
+    expect(coursPlugin?.image).toBe('encarts/aff-plugins.webp');
     expect(coursPlugin?.sujet).toBe('Xfer Serum');
     expect(coursPlugin?.principal.boutique).toBe('pluginboutique');
     expect(coursPlugin?.secondaire).toBeUndefined();
@@ -98,12 +100,14 @@ describe('encarts', () => {
 
     const coursMachine = choisirEncartAffilie('cours', { outil: { nom: 'Roland TR-909', type: 'machine' } }, 'fr', IDS);
     expect(coursMachine?.sorte).toBe('cours-outil');
+    expect(coursMachine?.image).toBe('encarts/aff-machines.webp');
     expect(coursMachine?.principal.boutique).toBe('reverb');
     expect(coursMachine?.secondaire?.boutique).toBe('amazon');
     expect(coursMachine?.avecAmazon).toBe(true);
 
     const coursSansOutil = choisirEncartAffilie('cours', { style: 'techno' }, 'fr', IDS);
     expect(coursSansOutil?.sorte).toBe('cours-promos');
+    expect(coursSansOutil?.image).toBe('encarts/aff-plugins.webp');
     expect(coursSansOutil?.principal.boutique).toBe('pluginboutique');
     expect(coursSansOutil?.secondaire?.boutique).toBe('reverb');
     expect(coursSansOutil?.avecAmazon).toBe(false);
@@ -115,6 +119,7 @@ describe('encarts', () => {
       IDS,
     );
     expect(marquePlugin?.sorte).toBe('marque-plugin');
+    expect(marquePlugin?.image).toBe('encarts/aff-plugins.webp');
     expect(marquePlugin?.principal.boutique).toBe('pluginboutique');
     expect(marquePlugin?.avecAmazon).toBe(false);
 
@@ -125,18 +130,21 @@ describe('encarts', () => {
       IDS,
     );
     expect(marqueMachine?.sorte).toBe('marque-machine');
+    expect(marqueMachine?.image).toBe('encarts/aff-machines.webp');
     expect(marqueMachine?.principal.boutique).toBe('reverb');
     expect(marqueMachine?.secondaire?.boutique).toBe('amazon');
     expect(marqueMachine?.avecAmazon).toBe(true);
 
     const calFr = choisirEncartAffilie('calendrier', { ville: 'montreal' }, 'fr', IDS);
     expect(calFr?.sorte).toBe('calendrier-sorties');
+    expect(calFr?.image).toBe('encarts/aff-sorties.webp');
     expect(calFr?.principal.boutique).toBe('amazon');
     expect(calFr?.principal.url).toContain('bouchons');
     expect(calFr?.secondaire?.boutique).toBe('reverb');
     expect(calFr?.avecAmazon).toBe(true);
 
     const calEn = choisirEncartAffilie('calendrier', { ville: 'montreal' }, 'en', IDS);
+    expect(calEn?.image).toBe('encarts/aff-sorties.webp');
     expect(calEn?.principal.url).toContain('earplugs');
     expect(calEn?.avecAmazon).toBe(true);
 

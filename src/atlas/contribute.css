@@ -17,53 +17,73 @@
   background: var(--rideau-72);
 }
 
-/*ms comment : Contribute: box; stacked in a column */
+/*ms comment : Contribute: box; stacked in a column, retro cream sheet with ribbon */
 .contrib-boite {
   width: min(34rem, 100%);
   max-height: 92dvh;
   display: flex;
   flex-direction: column;
-  background: var(--surface-raised);
-  border: var(--rule-width) solid var(--rule-hairline);
-  border-radius: var(--rayon-carte);
+  padding-top: 14px;
+  overflow: hidden;
+  border: 1px solid var(--st-bord);
+  border-radius: 0;
+  background-color: var(--st-fenetre);
+  background-image: linear-gradient(
+    180deg,
+    var(--ruban-1) 0 calc(100% / 7),
+    var(--ruban-2) 0 calc(200% / 7),
+    var(--ruban-3) 0 calc(300% / 7),
+    var(--ruban-4) 0 calc(400% / 7),
+    var(--ruban-5) 0 calc(500% / 7),
+    var(--ruban-6) 0 calc(600% / 7),
+    var(--ruban-7) 0
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 14px;
   font-family: var(--font-ui);
-  color: var(--ink-primary);
-  box-shadow: var(--ombre-flottante);
+  color: #211710;
 }
 
 /*ms comment : Contribute: head; sets its spacing */
 .contrib-tete {
   padding: var(--espace-16) var(--espace-24);
-  border-bottom: var(--rule-width) solid var(--rule-hairline);
+  background: #16303b;
+  color: #f1faee;
 }
 
 .contrib-tete h2 {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: var(--weight-genre);
-  letter-spacing: var(--serrage);
+  font-family: var(--police-titre);
+  font-size: var(--titre-intertitre);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #f1faee;
 }
 
 /*ms comment : Contribute: genre; sets its text style */
 .contrib-genre {
   margin: var(--espace-4) 0 0;
-  font-size: 0.8rem;
-  font-weight: var(--weight-data);
-  color: var(--ink-secondary);
+  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ruban-3);
 }
 
 /*ms comment : Contribute: body; scrolls */
 .contrib-corps {
-  padding: var(--espace-16) var(--espace-24) var(--espace-24);
+  padding: var(--espace-24);
   overflow-y: auto;
+  background: #f0dfb9;
+  color: #211710;
 }
 
 /*ms comment : Contribute: intro; sets its text style */
 .contrib-intro {
   margin: 0 0 var(--espace-16);
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #59422f;
 }
 
 /*ms comment : Contribute: field; sets its spacing */
@@ -77,81 +97,83 @@
   justify-content: space-between;
   align-items: baseline;
   gap: var(--espace-8);
-  margin-bottom: var(--espace-4);
-  font-size: 0.78rem;
-  font-weight: var(--weight-track);
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #211710;
 }
 
 .contrib-champ em {
   font-style: normal;
-  font-weight: var(--weight-data);
-  font-size: 0.72rem;
-  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.74rem;
+  color: #59422f;
 }
 
 .contrib-champ input,
 .contrib-champ select,
-.contrib-champ textarea {
+.contrib-champ textarea,
+:root[data-theme='retro'] body .contrib-boite .contrib-champ :is(input, select, textarea) {
   width: 100%;
-  padding: var(--espace-8);
+  box-sizing: border-box;
+  padding: 10px 12px;
   font-family: inherit;
-  font-size: 0.88rem;
-  color: var(--ink-primary);
-  background: var(--surface-margin);
-  border: var(--rule-width) solid var(--rule-hairline);
-  border-radius: var(--rayon-carte);
+  font-size: 0.96rem;
+  color: #211710;
+  background: #fdf8ea;
+  border: 0;
+  border-radius: 0;
   resize: vertical;
 }
 
-.contrib-champ input:focus-visible,
-.contrib-champ select:focus-visible,
-.contrib-champ textarea:focus-visible {
-  outline: 2px solid var(--ink-secondary);
-  outline-offset: 1px;
+:root[data-theme='retro'] body .contrib-boite .contrib-champ :is(input, select, textarea):focus-visible {
+  outline: 3px solid #1d6f66;
+  outline-offset: 0;
 }
 
-.contrib-champ input::placeholder,
-.contrib-champ textarea::placeholder {
-  color: var(--encre-effacee-2);
+:root[data-theme='retro'] body .contrib-boite .contrib-champ :is(input, textarea)::placeholder {
+  color: #7a624b;
 }
 
 /*ms comment : Contribute: note; sets its text style */
 .contrib-note {
   margin: 0 0 var(--espace-16);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   line-height: 1.5;
-  color: var(--ink-secondary);
+  color: #59422f;
 }
 
 /*ms comment : Contribute: sign-in; sets its spacing */
 .contrib-connexion {
   margin-top: var(--espace-16);
   padding-top: var(--espace-16);
-  border-top: var(--rule-width) solid var(--rule-hairline);
+  border-top: 1px solid rgb(33 23 16 / 0.2);
 }
 
 /*ms comment : Contribute: error; sets its spacing */
 .contrib-erreur {
   margin: 0 0 var(--espace-16);
   padding: var(--espace-8) var(--espace-12);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: oklch(var(--lt-88) 0.09 25);
-  background: oklch(var(--lt-28) 0.06 25 / 0.35);
-  /* Pas de filet a gauche : Mika deteste ce crochet (14 novembre 2026,
-     DESIGN.md, section 10). */
-  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #9a2c0c;
+  background: #fdf8ea;
+  border-radius: 0;
 }
 
 /*ms comment : Contribute: success; sets its text style */
 .contrib-succes {
   margin: 0 0 var(--espace-12);
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #211710;
 }
 
 .contrib-succes a {
-  color: var(--ink-primary);
+  color: #211710;
+  text-decoration: underline;
 }
 
 /*ms comment : Contribute: footer; in one row */
@@ -163,27 +185,31 @@
 }
 
 /*ms comment : Contribute: main; sets its spacing */
-.contrib-primaire,
-.contrib-secondaire {
-  padding: var(--espace-8) var(--espace-16);
+:root[data-theme='retro'] body .contrib-boite :is(.contrib-primaire, .contrib-secondaire) {
+  min-height: 44px;
+  padding: 0 20px;
   font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: var(--weight-track);
-  border-radius: var(--rayon-carte);
-  border: var(--rule-width) solid var(--filet-fort);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 0;
   cursor: pointer;
 }
-/* LE GESTE PRINCIPAL EN JAUNE, comme partout ailleurs : il etait blanc
-   (ADR-125). */
-.contrib-primaire {
-  color: var(--sur-accent);
-  background: var(--accent);
-  border-color: var(--accent);
+:root[data-theme='retro'] body .contrib-boite .contrib-primaire {
+  border: 0;
+  color: #f1faee;
+  background: #211710;
 }
-
-.contrib-secondaire {
-  color: var(--ink-secondary);
+:root[data-theme='retro'] body .contrib-boite .contrib-primaire:hover:not(:disabled) {
+  background: #c8431b;
+}
+:root[data-theme='retro'] body .contrib-boite .contrib-secondaire {
+  border: 2px solid #211710;
+  color: #211710;
   background: transparent;
+}
+:root[data-theme='retro'] body .contrib-boite .contrib-secondaire:hover:not(:disabled) {
+  color: #f1faee;
+  background: #211710;
 }
 
 .contrib-primaire:disabled,

@@ -99,65 +99,83 @@
   border-top: 1px solid var(--filet-fort);
   font-size: 1.125rem;
 }
-/*ms comment : Ticketing: fields; laid out as a grid */
+/*ms comment : Ticketing: fields; retro archival cream sheet with slim ribbon */
 .bil-champs,
 .bil-grille {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--espace-16) var(--espace-24);
+  gap: 16px 20px;
   margin: var(--espace-16) 0;
+  padding: 28px 24px 22px;
+  border: 1px solid var(--st-bord);
+  border-radius: 0;
+  background-color: #f0dfb9;
+  background-image: linear-gradient(
+    180deg,
+    var(--ruban-1) 0 calc(100% / 7),
+    var(--ruban-2) 0 calc(200% / 7),
+    var(--ruban-3) 0 calc(300% / 7),
+    var(--ruban-4) 0 calc(400% / 7),
+    var(--ruban-5) 0 calc(500% / 7),
+    var(--ruban-6) 0 calc(600% / 7),
+    var(--ruban-7) 0
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 10px;
+  color: #211710;
 }
 /*ms comment : Ticketing: fields, its labels; stacked in a column */
 .bil-champs label,
 .bil-champ {
   display: flex;
   flex-direction: column;
-  gap: var(--espace-4);
-  color: var(--ink-secondary);
-  font-size: 0.75rem;
+  gap: 6px;
+  color: #211710;
+  font-size: 0.84rem;
+  font-weight: 700;
 }
-.bil-champ small {
-  color: var(--ink-secondary);
+.bil-champ small,
+.bil-champs small {
+  color: #59422f;
+  font-weight: 500;
 }
 /*ms comment : Ticketing: wide; sets its place */
 .bil-large {
   grid-column: 1 / -1;
 }
-.bil-champs input,
-.bil-champs textarea,
-.bil-champs select,
-.bil-champ input,
-.bil-champ textarea,
-.bil-champ select {
-  padding: var(--espace-8) 0;
+:root[data-theme='retro'] body :is(.bil-champs, .bil-champ) :is(input, textarea, select):not([type='checkbox'], [type='radio']) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
   border: 0;
-  border-bottom: 1px solid var(--filet-fort);
   border-radius: 0;
-  background: transparent;
-  color: var(--ink-primary);
+  background: #fdf8ea;
+  color: #211710;
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.96rem;
+  font-weight: 500;
 }
-.bil-champs input:focus-visible,
-.bil-champs textarea:focus-visible,
-.bil-champs select:focus-visible,
-.bil-champ input:focus-visible,
-.bil-champ textarea:focus-visible,
-.bil-champ select:focus-visible {
-  outline: none;
-  border-bottom-color: var(--accent-jaune);
+:root[data-theme='retro'] body :is(.bil-champs, .bil-champ) :is(input, textarea, select)::placeholder {
+  color: #7a624b;
 }
-/*ms comment : Ticketing: button; sets its size */
-.bil-bouton {
+:root[data-theme='retro'] body :is(.bil-champs, .bil-champ) :is(input, textarea, select):focus-visible {
+  outline: 3px solid #1d6f66;
+  outline-offset: 0;
+}
+/*ms comment : Ticketing: button; retro espresso button with rust hover */
+:root[data-theme='retro'] body .bil-bouton {
   min-height: 48px;
-  padding: 0 var(--espace-24);
-  border: 1px solid var(--accent-jaune);
-  border-radius: var(--rayon-carte);
-  background: var(--accent-jaune);
-  color: #000;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: #211710;
+  color: #f1faee;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+:root[data-theme='retro'] body .bil-bouton:hover:not(:disabled) {
+  background: #c8431b;
 }
 .bil-bouton:disabled {
   opacity: 0.5;

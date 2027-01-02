@@ -167,7 +167,7 @@
   color: var(--accent);
 }
 
-/*ms comment : Venues: modes; unboxed Titan One words like News views */
+/*ms comment : Venues: modes; unboxed title-font words like News views */
 .lx-modes {
   display: flex;
   flex-wrap: wrap;

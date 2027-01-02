@@ -29,6 +29,7 @@ import { ChoixStyles } from './ChoixStyles.tsx';
 import { ChampPochette } from '../pochette/ChampPochette.tsx';
 import { ChoixDuSon } from './ChoixDuSon.tsx';
 import { t } from '../langue/langue.ts';
+import '../design/formulaire-retro.css';
 
 //ms comment : What this component receives
 interface Props {
@@ -138,70 +139,92 @@ export function ModifierSet({ set, artiste, onFini, onAnnuler }: Props) {
   };
 
   return (
-    <div className="sp-modif sp-formulaire">
-      <label className="sp-label">
-        {t.titreDeLaMixtape}
-        <input
-          type="text"
-          maxLength={120}
-          value={titre}
-          onChange={(e) => setTitre(e.target.value)}
-        />
-      </label>
+    <div className="fr-feuille fr-feuille-compacte sp-modif">
+      <div className="fr-corps">
+        <div className="fr-champs">
+          <div className="fr-champ fr-plein">
+            <label className="fr-label" htmlFor={`modif-titre-${set.id}`}>
+              {t.titreDeLaMixtape}
+            </label>
+            <input
+              id={`modif-titre-${set.id}`}
+              className="fr-entree"
+              type="text"
+              maxLength={120}
+              value={titre}
+              onChange={(e) => setTitre(e.target.value)}
+            />
+          </div>
 
-      <ChampPochette
-        apercu={apercuCourant}
-        titre={titre}
-        artiste={artiste}
-        occupe={occupe}
-        onFichier={(f) => void choisirPochette(f)}
-        onDessin={prendrePochette}
-        onRetirer={() => {
-          if (pochette) URL.revokeObjectURL(pochette.apercu);
-          setPochette(null);
-          setPochetteRetiree(true);
-        }}
-      />
+          <div className="fr-plein">
+            <ChampPochette
+              apercu={apercuCourant}
+              titre={titre}
+              artiste={artiste}
+              occupe={occupe}
+              onFichier={(f) => void choisirPochette(f)}
+              onDessin={prendrePochette}
+              onRetirer={() => {
+                if (pochette) URL.revokeObjectURL(pochette.apercu);
+                setPochette(null);
+                setPochetteRetiree(true);
+              }}
+            />
+          </div>
 
-      <ChoixDuSon nature={nature} onNature={setNature} />
+          <div className="fr-plein">
+            <ChoixDuSon nature={nature} onNature={setNature} />
+          </div>
 
-      <ChoixStyles choisis={genres} onChange={setGenres} max={GENRES_MAX} />
+          <div className="fr-plein">
+            <ChoixStyles choisis={genres} onChange={setGenres} max={GENRES_MAX} />
+          </div>
 
-      <label className="sp-label">
-        {t.descriptionFacultative}
-        <textarea
-          maxLength={2000}
-          rows={5}
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-      </label>
+          <div className="fr-champ fr-plein">
+            <label className="fr-label" htmlFor={`modif-desc-${set.id}`}>
+              {t.descriptionFacultative}
+            </label>
+            <textarea
+              id={`modif-desc-${set.id}`}
+              className="fr-entree"
+              maxLength={2000}
+              rows={5}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </div>
 
-      {/* LA TRACKLIST, une ligne par morceau ; un temps en tete de ligne
-          devient un lien vers cet instant sur la page de la mixtape. */}
-      <label className="sp-label">
-        {t.tracklistFacultative}
-        <textarea
-          maxLength={6000}
-          rows={8}
-          value={tracklist}
-          onChange={(e) => setTracklist(e.target.value)}
-          placeholder={t.tracklistExemple}
-        />
-        <span className="sp-aide">{t.tracklistAide}</span>
-      </label>
+          {/* LA TRACKLIST, une ligne par morceau ; un temps en tete de ligne
+              devient un lien vers cet instant sur la page de la mixtape. */}
+          <div className="fr-champ fr-plein">
+            <label className="fr-label" htmlFor={`modif-tracks-${set.id}`}>
+              {t.tracklistFacultative}
+            </label>
+            <textarea
+              id={`modif-tracks-${set.id}`}
+              className="fr-entree"
+              maxLength={6000}
+              rows={8}
+              value={tracklist}
+              onChange={(e) => setTracklist(e.target.value)}
+              placeholder={t.tracklistExemple}
+            />
+            <span className="fr-aide">{t.tracklistAide}</span>
+          </div>
 
-      <div className="sp-modif-actions">
-        <button className="sp-action" disabled={!change || occupe} onClick={() => void enregistrer()}>
-          {occupe ? t.etapeLigne : t.enregistrer}
-        </button>
-        <button className="sp-lien" onClick={onAnnuler}>
-          {t.annuler}
-        </button>
-        {change && !occupe && <span className="sp-aide">{t.changementsNonEnregistres}</span>}
+          <div className="fr-actions">
+            <button type="button" className="fr-soumettre" disabled={!change || occupe} onClick={() => void enregistrer()}>
+              {occupe ? t.etapeLigne : t.enregistrer}
+            </button>
+            <button type="button" className="fr-secondaire" onClick={onAnnuler}>
+              {t.annuler}
+            </button>
+            {change && !occupe && <span className="fr-aide">{t.changementsNonEnregistres}</span>}
+          </div>
+
+          {message && <p className="fr-erreur fr-plein" role="alert">{message}</p>}
+        </div>
       </div>
-
-      {message && <p className="sp-message">{message}</p>}
     </div>
   );
 }

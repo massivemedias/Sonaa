@@ -132,11 +132,16 @@
 
 /* ═══ LES CARTES ═══ Deux colonnes pour le compte sur un grand ecran :
    l'identite et la ville se lisent cote a cote. */
+/*ms comment : Profile: demo/set upload sheet spacing */
+.pf-depot-feuille {
+  margin-top: var(--espace-16);
+}
 /*ms comment : Profile: grid; laid out as a grid */
 .pf-grille {
   display: grid;
   gap: var(--espace-16);
   align-items: start;
+  margin-top: var(--espace-16);
 }
 @media (min-width: 900px) {
   .pf-grille {

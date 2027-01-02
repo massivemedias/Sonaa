@@ -34,8 +34,11 @@ import {
 import { FAMILIES, STRUCTURES } from './structures.ts';
 import { ChoixStyles, LABEL_DE_GENRE } from './ChoixStyles.tsx';
 import { DemoLecteur } from './DemoLecteur.tsx';
-import { DemandeConnexion, jourDemo, messageErreur, nomsDeStyles } from './DemosCommun.tsx';
+import { jourDemo, messageErreur, nomsDeStyles } from './DemosCommun.tsx';
+import { Motif } from '../studio/Motifs.tsx';
 import INDEX from '../data/labels-index.json';
+import '../studio/affiches.css';
+import '../design/formulaire-retro.css';
 
 //ms comment : Every label, in short
 const ENTREES = INDEX as readonly EntreeLabel[];
@@ -101,10 +104,27 @@ export function RadarLabels() {
   if (chargement) return <p className="em-vide">{t.demos.chargement}</p>;
   if (!session) {
     return (
-      <>
-        {intro}
-        <DemandeConnexion texte={t.demos.connexionLabel} />
-      </>
+      <section className="affiches fr-feuille">
+        <div className="fr-grille-page">
+          <div className="aff fr-affiche" data-fond="nuit" data-vue="true">
+            <h2 className="fr-titre">{t.demos.ongletRadar}</h2>
+            <ol className="fr-points">
+              {t.demos.radarIntro.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ol>
+            <Motif nom="zenith" haut />
+          </div>
+          <div className="fr-corps">
+            <p className="fr-intro">{t.demos.connexionLabel}</p>
+            <div className="fr-actions">
+              <button type="button" className="fr-soumettre" onClick={() => window.dispatchEvent(new Event('sonaa:connexion'))}>
+                {t.demos.seConnecter}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     );
   }
   if (erreur) return <p className="em-vide">{t.demos.erreurLecture}</p>;
@@ -117,7 +137,7 @@ export function RadarLabels() {
 
   return (
     <>
-      {!courant && intro}
+      {!courant && comptes.length > 0 && intro}
       {verifies.length > 1 && (
         <div className="em-categories" role="group" aria-label={t.demos.mesLabels}>
           {verifies.map((c) => (
@@ -151,7 +171,7 @@ export function RadarLabels() {
       )}
 
       {comptes.length === 0 || demandeOuverte ? (
-        <Demande deja={comptes} recharger={recharger} />
+        <Demande deja={comptes} recharger={recharger} montrerIntro={!courant && comptes.length === 0} />
       ) : (
         <p>
           <button type="button" className="em-lien" onClick={() => setDemandeOuverte(true)}>
@@ -437,8 +457,8 @@ function LigneRadar({ demo, compte }: { demo: DemoRadar; compte: CompteLabel }) 
 
 /* ═══ LA DEMANDE DE COMPTE LABEL ═══ */
 
-//ms comment : The form to ask for a label account
-function Demande({ deja, recharger }: { deja: readonly CompteLabel[]; recharger: () => void }) {
+//ms comment : The form to ask for a label account; montrerIntro = show radar steps inside the poster column
+function Demande({ deja, recharger, montrerIntro }: { deja: readonly CompteLabel[]; recharger: () => void; montrerIntro: boolean }) {
   //ms comment : Words typed in the search
   const [terme, setTerme] = useState('');
   //ms comment : Label chosen
@@ -449,6 +469,13 @@ function Demande({ deja, recharger }: { deja: readonly CompteLabel[]; recharger:
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'envoyee'>('saisie');
   //ms comment : Problem shown to the visitor, if any
   const [probleme, setProbleme] = useState<string | null>(null);
+  //ms comment : True when the label has reached the maximum number of styles
+  const plein = styles.length >= STYLES_LABEL_MAX;
+
+  //ms comment : Adds or removes a style family from the selection
+  const basculerStyle = (id: string): void => {
+    setStyles((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < STYLES_LABEL_MAX ? [...prev, id] : prev));
+  };
 
   //ms comment : Labels that match what is typed
   const suggestions = useMemo(() => {
@@ -486,76 +513,124 @@ function Demande({ deja, recharger }: { deja: readonly CompteLabel[]; recharger:
     );
   };
 
-  if (etat === 'envoyee') {
-    return (
-      <p className="an-merci" role="status">
-        {t.demos.demandeEnvoyee}
-      </p>
-    );
-  }
-
   return (
-    <section className="em-miennes">
-      <h2>{t.demos.demandeTitre}</h2>
-      <p className="em-note">{t.demos.demandeIntro}</p>
-      <form className="an-form" onSubmit={envoyer}>
-        <div className="an-champ an-large">
-          {label ? (
-            <p className="dm-fichier-nom">
-              <span>{t.demos.champLabel}</span>
-              <strong>{label.nom}</strong>
-              <button type="button" className="em-lien" onClick={() => setLabel(null)}>
-                {t.demos.changerLabel}
-              </button>
-            </p>
+    <section className="affiches fr-feuille">
+      <div className="fr-grille-page">
+        <div className="aff fr-affiche" data-fond="nuit" data-vue="true">
+          <h2 className="fr-titre">{t.demos.demandeTitre}</h2>
+          <p className="fr-chapo">{t.demos.demandeIntro}</p>
+          {montrerIntro && (
+            <ol className="fr-points">
+              {t.demos.radarIntro.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ol>
+          )}
+          <Motif nom="zenith" haut />
+        </div>
+        <div className="fr-corps">
+          {etat === 'envoyee' ? (
+            <div className="fr-merci-bloc" role="status">
+              <p className="fr-merci-texte">{t.demos.demandeEnvoyee}</p>
+            </div>
           ) : (
-            <>
-              <label className="an-champ">
-                <span>{t.demos.champLabel}</span>
-                <input value={terme} onChange={(e) => setTerme(e.target.value)} maxLength={120} autoComplete="organization" />
-              </label>
-              <small className="em-aide">{t.demos.aideLabel}</small>
-              {(suggestions.length > 0 || slugLibre) && (
-                <div className="em-categories dm-suggestions">
-                  {suggestions.map((s) => (
-                    <button key={s.s} type="button" className="em-cat" onClick={() => setLabel({ slug: s.s, nom: s.n })}>
-                      {s.n}
-                    </button>
-                  ))}
-                  {slugLibre && !suggestions.some((s) => cleDeLabel(s.n) === cleDeLabel(libre)) && (
-                    <button type="button" className="em-cat" onClick={() => setLabel({ slug: slugLibre, nom: libre })}>
-                      {t.demos.labelHorsAnnuaire(libre)}
-                    </button>
-                  )}
+            <form className="fr-champs" onSubmit={envoyer}>
+              <div className="fr-champ">
+                {label ? (
+                  <>
+                    <span className="fr-label">{t.demos.champLabel}</span>
+                    <div className="fr-choisi">
+                      <strong>{label.nom}</strong>
+                      <button type="button" className="fr-changer" onClick={() => setLabel(null)}>
+                        {t.demos.changerLabel}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <label className="fr-label" htmlFor="radar-label">
+                      {t.demos.champLabel}
+                    </label>
+                    <input
+                      id="radar-label"
+                      className="fr-entree"
+                      value={terme}
+                      onChange={(e) => setTerme(e.target.value)}
+                      maxLength={120}
+                      autoComplete="organization"
+                    />
+                    <small className="fr-aide">{t.demos.aideLabel}</small>
+                    {(suggestions.length > 0 || slugLibre) && (
+                      <div className="fr-suggestions">
+                        {suggestions.map((s) => (
+                          <button key={s.s} type="button" className="fr-suggestion" onClick={() => setLabel({ slug: s.s, nom: s.n })}>
+                            {s.n}
+                          </button>
+                        ))}
+                        {slugLibre && !suggestions.some((s) => cleDeLabel(s.n) === cleDeLabel(libre)) && (
+                          <button type="button" className="fr-suggestion" onClick={() => setLabel({ slug: slugLibre, nom: libre })}>
+                            {t.demos.labelHorsAnnuaire(libre)}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+              <div className="fr-champ">
+                <label className="fr-label" htmlFor="radar-role">
+                  {t.demos.champRole}
+                </label>
+                <input id="radar-role" className="fr-entree" name="role" maxLength={80} />
+                <small className="fr-aide">{t.demos.aideRole}</small>
+              </div>
+              <div className="fr-champ fr-plein">
+                <label className="fr-label" htmlFor="radar-preuve">
+                  {t.demos.champPreuve}
+                </label>
+                <textarea id="radar-preuve" className="fr-entree" name="preuve" required minLength={3} maxLength={600} rows={3} />
+                <small className="fr-aide">{t.demos.aidePreuve}</small>
+              </div>
+              <div className="fr-champ fr-plein">
+                <div className="fr-label">
+                  <span>{t.demos.champStylesLabel}</span>
+                  <span className="fr-compteur">
+                    {styles.length} / {STYLES_LABEL_MAX}
+                  </span>
                 </div>
-              )}
-            </>
+                <ul className="fr-styles">
+                  {FAMILIES.map((f) => {
+                    const pris = styles.includes(f.id);
+                    return (
+                      <li key={f.id}>
+                        <button
+                          type="button"
+                          className="fr-puce"
+                          aria-pressed={pris}
+                          disabled={plein && !pris}
+                          onClick={() => basculerStyle(f.id)}
+                        >
+                          {f.label}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <div className="fr-actions">
+                <button type="submit" className="fr-soumettre" disabled={etat === 'envoi'}>
+                  {t.demos.demander}
+                </button>
+                {probleme && (
+                  <span className="fr-erreur" role="alert">
+                    {probleme}
+                  </span>
+                )}
+              </div>
+            </form>
           )}
         </div>
-        <label className="an-champ">
-          <span>{t.demos.champRole}</span>
-          <input name="role" maxLength={80} />
-          <small className="em-aide">{t.demos.aideRole}</small>
-        </label>
-        <label className="an-champ an-large">
-          <span>{t.demos.champPreuve}</span>
-          <textarea name="preuve" required minLength={3} maxLength={600} rows={3} />
-          <small className="em-aide">{t.demos.aidePreuve}</small>
-        </label>
-        <div className="an-champ an-large">
-          <ChoixStyles choisis={styles} onChange={setStyles} max={STYLES_LABEL_MAX} famillesSeulement titre={t.demos.champStylesLabel} />
-        </div>
-        <p className="an-actions">
-          <button type="submit" className="an-envoyer" disabled={etat === 'envoi'}>
-            {t.demos.demander}
-          </button>
-          {probleme && (
-            <span className="an-erreur" role="alert">
-              {probleme}
-            </span>
-          )}
-        </p>
-      </form>
+      </div>
     </section>
   );
 }
