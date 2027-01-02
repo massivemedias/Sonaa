@@ -19,7 +19,7 @@ const dossier = (slug: string): string => `public/studio/rtfm/${slug}`;
 const sonsDe = (b: Bloc): string[] => {
   if (b.type === 'sons' || b.type === 'comment') return b.sons.map((s) => s.id);
   if (b.type === 'tuto') return b.pas.map((p) => p.son);
-  if (b.type === 'presets') return b.familles.flatMap((f) => f.sons.map(cleDuPreset));
+  if (b.type === 'presets') return b.familles.flatMap((f) => f.sons.map((n) => cleDuPreset(n, f.cle)));
   if (b.type === 'faces') return b.items.map((f) => f.son);
   return [];
 };
@@ -110,7 +110,7 @@ describe('l’accueil du RTFM', () => {
 
   it('accueille le lien d’un plugin sans guide', () => {
     expect(hashDuChemin('/studio/rtfm/')).toBe('#/studio/rtfm');
-    expect(cheminDuHash('#/studio/rtfm/vintage')).toBe('/studio/rtfm/');
+    expect(cheminDuHash('#/studio/rtfm/patch')).toBe('/studio/rtfm/');
     expect(hashDuChemin('/studio/rtfm/inexistant/')).toBeNull();
   });
 });

@@ -1349,3 +1349,28 @@ article.rtfm-tuto > div {
 .rtfm-sommaire:has(li:nth-child(18)) ol {
   gap: clamp(0.35rem, 2vw - 21px, 1.5rem);
 }
+
+/*ms comment : Guide of several machines: one row per list of presets, its names side by side */
+.rtfm-dedans .rtfm-presets[data-large] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/*ms comment : Guide of several machines: the names of a list, in columns */
+.rtfm-presets[data-large] dd {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  column-gap: 1.2rem;
+  margin: 0.4rem 0 0;
+}
+/*ms comment : Guide of several machines: how many sounds, beside the name of the list */
+.rtfm-presets[data-large] dt span {
+  display: inline;
+  margin-left: 0.6rem;
+}
+@media (min-width: 1000px) {
+  .rtfm-affiche[data-seule] .rtfm-presets[data-large] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rtfm-presets[data-large] dd {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}

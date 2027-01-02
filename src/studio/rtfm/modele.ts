@@ -57,7 +57,7 @@ export type Bloc =
   | { readonly type: 'comment'; readonly titre: string; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number]; readonly pas: readonly (readonly [string, string])[]; readonly sons: readonly SonDuGuide[] }
   | { readonly type: 'visite'; readonly src: string; readonly alt: string; readonly mesure: readonly [number, number]; readonly zones: readonly Zone[] }
   | { readonly type: 'tuto'; readonly pas: readonly { readonly son: string; readonly titre: string; readonly texte: string; readonly regle: string }[] }
-  | { readonly type: 'presets'; readonly familles: readonly { readonly nom: string; readonly mot: string; readonly sons: readonly string[] }[] }
+  | { readonly type: 'presets'; readonly familles: readonly { readonly nom: string; readonly mot: string; readonly cle?: string; readonly sons: readonly string[] }[] }
   | { readonly type: 'cousins'; readonly items: readonly { readonly nom: string; readonly pareil: string; readonly ici: string }[]; readonly mention: string }
   | { readonly type: 'reglages'; readonly groupes: readonly { readonly nom: string; readonly ids: readonly string[] }[] }
   | { readonly type: 'questions'; readonly items: readonly (readonly [string, string])[] }
@@ -94,6 +94,8 @@ export interface Chapitre {
   readonly court: string;
   //ms comment : Its title, short: it is the big word of its poster
   readonly titre: string;
+  //ms comment : Part of the chapter before: out of the bar, still in the phone menu
+  readonly sous?: boolean;
   //ms comment : The sentence under it
   readonly slogan: string;
   //ms comment : What it holds

@@ -210,8 +210,8 @@ function useChapitre(charge: GuideCharge | null): string {
   return ici;
 }
 
-//ms comment : Letters of a title, for the size of the big words
-const lettres = (mots: string): CSSProperties => ({ '--lettres': mots.length }) as CSSProperties;
+//ms comment : Letters of a title, for the size of the big words; capitals are wider
+const lettres = (mots: string): CSSProperties => ({ '--lettres': mots.length * (mots === mots.toUpperCase() ? 1.15 : 1) }) as CSSProperties;
 
 /** L'affiche du plugin, la meme que sur la page du Studio, avec son vrai logo. */
 //ms comment : The poster at the top of a guide
@@ -363,7 +363,7 @@ function PageDuGuide({ slug, chapitre }: { readonly slug: SlugGuide; readonly ch
                   <img src={`${dossierDuGuide(slug)}logo.svg`} width={30} height={30} alt="" />
                   <span>{nomDuGuide(slug)}</span>
                   <ol>
-                    {guide.chapitres.map((c) => (
+                    {guide.chapitres.filter((c) => !c.sous).map((c) => (
                       <li key={c.id}>
                         <a href={vers(c.id)} aria-current={ici === c.id ? 'location' : undefined}>
                           {c.court}

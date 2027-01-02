@@ -143,9 +143,9 @@ function Faces({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'f
 //ms comment : Every preset, by family
 function Presets({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<'presets'> }) {
   const s = useSon();
-  const file = useMemo(() => bloc.familles.flatMap((f) => f.sons).map((nom) => ({ id: cleDuPreset(nom), url: `${dossierDuGuide(slug)}sons/${cleDuPreset(nom)}.mp3` })), [slug, bloc]);
+  const file = useMemo(() => bloc.familles.flatMap((f) => f.sons.map((nom) => cleDuPreset(nom, f.cle))).map((id) => ({ id, url: `${dossierDuGuide(slug)}sons/${id}.mp3` })), [slug, bloc]);
   return (
-    <dl className="rtfm-presets">
+    <dl className="rtfm-presets" data-large={bloc.familles.some((f) => f.cle) || undefined}>
       {bloc.familles.map((f) => (
         <div key={f.nom}>
           <dt>
@@ -154,7 +154,7 @@ function Presets({ slug, bloc }: { readonly slug: string; readonly bloc: BlocDe<
           </dt>
           <dd>
             {f.sons.map((nom) => {
-              const id = cleDuPreset(nom);
+              const id = cleDuPreset(nom, f.cle);
               const joue = s.id === id;
               return (
                 <button key={nom} type="button" aria-pressed={joue} onClick={() => basculerPreset(file, file.findIndex((x) => x.id === id))}>

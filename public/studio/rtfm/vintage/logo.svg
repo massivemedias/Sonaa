@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<!--ms comment : the real emblem of Vintage, same shapes and colours as Emblem.cpp in Sonaa Studio -->
+<path fill="#ff7a00" d="M30.5 30.5V1.5A29 29 0 0 0 1.5 30.5Z"/>
+<path fill="#ffa031" d="M30.5 30.5V7A23.5 23.5 0 0 0 7 30.5Z"/>
+<path fill="#f1faee" d="M30.5 30.5V12.5A18 18 0 0 0 12.5 30.5Z"/>
+<path fill="#a9b572" d="M30.5 30.5V18A12.5 12.5 0 0 0 18 30.5Z"/>
+<path fill="#2a9d8f" d="M30.5 30.5V23.5A7 7 0 0 0 23.5 30.5Z"/>
+</svg>
