@@ -8,15 +8,20 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
-//ms comment : Which sites can ask, and the headers supabase-js really sends
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+//ms comment : Allowed browser origins for the Studio link function
+const ORIGINES = new Set(['https://sonaa.ca', 'https://www.sonaa.ca']);
+//ms comment : Builds CORS headers restricted to sonaa.ca
+const cors = (req: Request): Record<string, string> => {
+  const origine = req.headers.get('origin') ?? '';
+  return {
+    ...(ORIGINES.has(origine) ? { 'Access-Control-Allow-Origin': origine, Vary: 'Origin' } : {}),
+    'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  };
 };
 //ms comment : Makes an answer
-const json = (body: unknown, status = 200): Response =>
-  new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const json = (req: Request, body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'content-type': 'application/json', 'cache-control': 'no-store' } });
 //ms comment : The database, with every right
 const service = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '', {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -60,28 +65,28 @@ async function envoyer(adresse: string, s: Suite): Promise<void> {
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-  if (req.method !== 'POST') return json({ erreur: 'methode' }, 405);
+  if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
+  if (req.method !== 'POST') return json(req, { erreur: 'methode' }, 405);
   try {
     const { adresse } = (await req.json()) as { adresse?: unknown };
-    if (typeof adresse !== 'string' || adresse.length > 254) return json({ erreur: 'adresse' }, 400);
+    if (typeof adresse !== 'string' || adresse.length > 254) return json(req, { erreur: 'adresse' }, 400);
     const { data, error } = await service.rpc('prendre_lien_studio', { adresse });
     if (error) throw new Error(error.message);
     const s = (data as Suite[])[0];
-    if (!s || s.suite === 'ferme') return json({ lien: 'ferme' });
-    if (s.suite === 'plein') return json({ lien: 'rate' });
+    if (!s || s.suite === 'ferme') return json(req, { lien: 'ferme' });
+    if (s.suite === 'plein') return json(req, { lien: 'rate' });
     if (s.suite === 'envoyer') {
       try {
         await envoyer(adresse.trim(), s);
       } catch (x) {
         console.error(x);
         await service.rpc('rendre_lien_studio', { le_jeton: s.jeton });
-        return json({ lien: 'rate' });
+        return json(req, { lien: 'rate' });
       }
     }
-    return json({ lien: 'parti' });
+    return json(req, { lien: 'parti' });
   } catch (x) {
     console.error(x);
-    return json({ lien: 'rate' });
+    return json(req, { lien: 'rate' });
   }
 });
