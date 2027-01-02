@@ -15,7 +15,8 @@
 import { Map as CarteGL, NavigationControl, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Point } from '../lib/carte.ts';
-import { t } from '../langue/langue.ts';
+import { langue, t } from '../langue/langue.ts';
+import { EVENEMENT_MODE, modeEstClair } from '../lib/theme.ts';
 
 /* LE DESSIN DES TUILES TOURNE DANS UN WORKER que MapLibre cherche a cote de
    son propre fichier. Vite renomme et regroupe tout : on lui donne donc
@@ -59,6 +60,12 @@ interface Plan {
   readonly autoroute: string;
   //ms comment : Railways
   readonly rail: string;
+  //ms comment : Country borders
+  readonly frontierePays: string;
+  //ms comment : State or province borders
+  readonly frontiereEtat: string;
+  //ms comment : Names of countries
+  readonly nomPays: string;
   //ms comment : Names of the streets
   readonly nomDeRue: string;
   //ms comment : Names of the highways
@@ -68,31 +75,61 @@ interface Plan {
   //ms comment : Names of the places
   readonly nomDeLieu: string;
 }
-/* Le brun et le blanc casse de Sonaa Studio. */
-//ms comment : The colours used: brown and off-white
+/* Le brun et le bleu petrole de l'univers retro sombre SONAA. */
+//ms comment : Dark brown and petrol ocean palette for the dark retro map
 const PLAN: Plan = {
-  terre: '#1a120c',
-  eau: '#13232a',
-  parc: '#1c1a0f',
-  quartier: '#1e150e',
-  bati: '#271c14',
-  sentier: '#32251b',
-  rue: '#392b20',
-  bord: '#0f0a06',
-  avenue: '#4e3c2d',
-  autoroute: '#5f4a38',
-  rail: '#31241a',
-  nomDeRue: '#aea596',
-  nomDAutoroute: '#cfcfc1',
-  nomDeLEau: '#7d7265',
+  terre: '#281d14',
+  eau: '#16303b',
+  parc: '#242516',
+  quartier: '#2d2117',
+  bati: '#36271c',
+  sentier: '#3a2b20',
+  rue: '#463527',
+  bord: '#150e09',
+  avenue: '#5c4635',
+  autoroute: '#725742',
+  rail: '#382a1f',
+  frontierePays: '#6b533d',
+  frontiereEtat: '#4a3829',
+  nomPays: '#a6927a',
+  nomDeRue: '#b9b2a3',
+  nomDAutoroute: '#d5d6c8',
+  nomDeLEau: '#588597',
   nomDeLieu: '#f1faee',
 };
+
+//ms comment : Warm cream paper and soft petrol ocean palette for the light retro map
+const PLAN_CLAIR: Plan = {
+  terre: '#ead7b0',
+  eau: '#bdd4d1',
+  parc: '#d7e0bc',
+  quartier: '#e3cfa6',
+  bati: '#d8c194',
+  sentier: '#d1b98c',
+  rue: '#fbf2dd',
+  bord: '#c2a673',
+  avenue: '#f6e8c9',
+  autoroute: '#e0a94a',
+  rail: '#c2a673',
+  frontierePays: '#9e8258',
+  frontiereEtat: '#bea377',
+  nomPays: '#6b5236',
+  nomDeRue: '#5c442b',
+  nomDAutoroute: '#33200f',
+  nomDeLEau: '#47767b',
+  nomDeLieu: '#33200f',
+};
+
+//ms comment : Returns the map base palette matching the current theme mode
+export const planActuel = (): Plan => (modeEstClair() ? PLAN_CLAIR : PLAN);
 
 //ms comment : Changes to make to each layer of the map
 const retouches = (p: Plan): Record<string, Record<string, unknown>> => ({
   background: { 'background-color': p.terre },
   water: { 'fill-color': p.eau },
   waterway: { 'line-color': p.eau },
+  landcover_ice_shelf: { 'fill-color': p.terre, 'fill-opacity': 1 },
+  landcover_glacier: { 'fill-color': p.terre, 'fill-opacity': 0.9 },
   landuse_park: { 'fill-color': p.parc },
   landcover_wood: { 'fill-color': p.parc },
   landuse_residential: { 'fill-color': p.quartier },
@@ -108,26 +145,87 @@ const retouches = (p: Plan): Record<string, Record<string, unknown>> => ({
   railway: { 'line-color': p.rail },
   railway_minor: { 'line-color': p.rail },
   railway_transit: { 'line-color': p.rail },
+  'boundary_country_z0-4': { 'line-color': p.frontierePays, 'line-opacity': 0.85 },
+  'boundary_country_z5-': { 'line-color': p.frontierePays, 'line-opacity': 0.85 },
+  boundary_state: { 'line-color': p.frontiereEtat, 'line-opacity': 0.65 },
   highway_name_other: { 'text-color': p.nomDeRue, 'text-halo-color': p.terre, 'text-halo-width': 1.2 },
   highway_name_motorway: { 'text-color': p.nomDAutoroute },
   water_name: { 'text-color': p.nomDeLEau },
 });
 //ms comment : Layers that hold the names of places
 const PLACES = /^place_/;
+//ms comment : Country and state label layers simplified in world view
+const PAYS_OU_ETAT = /^(place_country_major|place_country_minor|place_country_other|place_state)$/;
+//ms comment : Settlement label layers hidden in world view so only SONAA cities appear
+const VILLES_MASQUEES = /^(place_city|place_city_large|place_town|place_village|place_suburb|place_other)$/;
 
 //ms comment : Change to make to a layer, or null
 const retoucheDe = (id: string, p: Plan): Record<string, unknown> | null =>
   retouches(p)[id] ?? (PLACES.test(id) ? { 'text-color': p.nomDeLieu, 'text-halo-color': p.terre } : null);
 
-//ms comment : Puts our colours on the map
-function retoucher(style: StyleSpecification): StyleSpecification {
+//ms comment : Puts our colours and optional world-map label rules on the map
+function retoucher(style: StyleSpecification, vueMonde = false, p: Plan = planActuel()): StyleSpecification {
+  const champPays = ['coalesce', ['get', langue === 'en' ? 'name:en' : 'name:fr'], ['get', 'name:latin'], ['get', 'name']];
   return {
     ...style,
     layers: style.layers.map((couche) => {
-      const r = retoucheDe(couche.id, PLAN);
+      if (vueMonde && VILLES_MASQUEES.test(couche.id) && couche.type === 'symbol') {
+        return { ...couche, layout: { ...couche.layout, visibility: 'none' } } as typeof couche;
+      }
+      if (vueMonde && PAYS_OU_ETAT.test(couche.id) && couche.type === 'symbol') {
+        return {
+          ...couche,
+          layout: {
+            ...couche.layout,
+            'text-field': champPays,
+            'text-letter-spacing': 0.14,
+          },
+          paint: {
+            ...couche.paint,
+            'text-color': p.nomPays,
+            'text-halo-color': p.terre,
+            'text-halo-width': 1.6,
+            'text-opacity': 0.82,
+          },
+        } as typeof couche;
+      }
+      const r = retoucheDe(couche.id, p);
       return r && 'paint' in couche ? ({ ...couche, paint: { ...couche.paint, ...r } } as typeof couche) : couche;
     }),
   };
+}
+
+//ms comment : Reapplies base map paint properties in place when switching between dark and cream modes
+function repaindreCarte(m: CarteGL, vueMonde: boolean): void {
+  const style = m.getStyle();
+  if (!style?.layers) return;
+  const p = planActuel();
+  for (const couche of style.layers) {
+    if (couche.id.startsWith('lbc-')) continue;
+    let props: Record<string, unknown> | null = null;
+    if (vueMonde && PAYS_OU_ETAT.test(couche.id) && couche.type === 'symbol') {
+      props = {
+        'text-color': p.nomPays,
+        'text-halo-color': p.terre,
+        'text-halo-width': 1.6,
+        'text-opacity': 0.82,
+      };
+    } else {
+      props = retoucheDe(couche.id, p);
+    }
+    if (!props) continue;
+    for (const [k, v] of Object.entries(props)) {
+      try {
+        m.setPaintProperty(
+          couche.id,
+          k as Parameters<CarteGL['setPaintProperty']>[1],
+          v as Parameters<CarteGL['setPaintProperty']>[2]
+        );
+      } catch {
+        /* ignore paint keys unsupported by a specific layer version */
+      }
+    }
+  }
 }
 
 /* CE QU'ON POSE SUR LE PLAN. MapLibre ne lit pas les variables CSS : les
@@ -147,7 +245,84 @@ interface Teintes {
   readonly terre: string;
 }
 //ms comment : Those colours
-export const TEINTES_POSEES: Teintes = { accent: '#ffc857', surAccent: '#080605', bord: '#080503', encre: '#f1faee', terre: '#1a120c' };
+export const TEINTES_POSEES: Teintes = { accent: '#ffc857', surAccent: '#080605', bord: '#150e09', encre: '#f1faee', terre: '#281d14' };
+
+//ms comment : Four-step retro ribbon scale and graticule colours for the world labels map (dark default)
+export const TEINTES_CARTE_RETRO = {
+  palier1: '#2a9d8f',
+  palier2: '#ffc857',
+  palier3: '#ffa031',
+  palier4: '#ff7a00',
+  anneau: '#f0dfb9',
+  encreSombre: '#150e09',
+  grille: '#f0dfb9',
+  equateur: '#ffc857',
+} as const;
+
+//ms comment : Mode-aware world labels map palette for dark brown and cream themes
+export interface TeintesCarteRetro {
+  readonly palier1: string;
+  readonly palier2: string;
+  readonly palier3: string;
+  readonly palier4: string;
+  readonly anneau: string;
+  readonly bordDisque: string;
+  readonly encre1: string;
+  readonly encre23: string;
+  readonly encre4: string;
+  readonly grille: string;
+  readonly grilleOpacite: number;
+  readonly equateur: string;
+  readonly equateurOpacite: number;
+  readonly nomVille: string;
+  readonly haloVille: string;
+}
+
+//ms comment : Returns retro world map overlay colours for dark or cream mode
+export function teintesCarteRetro(clair = modeEstClair()): TeintesCarteRetro {
+  if (clair) {
+    return {
+      palier1: '#237c7f',
+      palier2: '#e0a94a',
+      palier3: '#f0781f',
+      palier4: '#c23a17',
+      anneau: '#33200f',
+      bordDisque: '#fbf2dd',
+      encre1: '#fbf2dd',
+      encre23: '#1c1008',
+      encre4: '#fbf2dd',
+      grille: '#6b5236',
+      grilleOpacite: 0.16,
+      equateur: '#c23a17',
+      equateurOpacite: 0.34,
+      nomVille: '#1c1008',
+      haloVille: '#ead7b0',
+    };
+  }
+  return {
+    palier1: '#2a9d8f',
+    palier2: '#ffc857',
+    palier3: '#ffa031',
+    palier4: '#ff7a00',
+    anneau: '#f0dfb9',
+    bordDisque: '#150e09',
+    encre1: '#150e09',
+    encre23: '#150e09',
+    encre4: '#150e09',
+    grille: '#f0dfb9',
+    grilleOpacite: 0.1,
+    equateur: '#ffc857',
+    equateurOpacite: 0.24,
+    nomVille: '#f1faee',
+    haloVille: '#150e09',
+  };
+}
+
+//ms comment : Extra options accepted when building a map instance
+export interface OptionsCarte {
+  //ms comment : Hides default city labels and forces single-language country names
+  readonly vueMonde?: boolean;
+}
 
 /** [latitude, longitude] devient [longitude, latitude], l'ordre de MapLibre. */
 //ms comment : Turns latitude and longitude into the order the map wants
@@ -157,7 +332,7 @@ export const lngLat = (p: Point): [number, number] => [p[1], p[0]];
 /** Une carte dans la matiere du site : rues sombres, zoom au pincement,
     pas de rotation, commandes de zoom en haut a droite. */
 //ms comment : Makes a map that looks like the site
-export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 12): CarteGL {
+export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 12, options?: OptionsCarte): CarteGL {
   const m = new CarteGL({
     container: conteneur,
     style: { version: 8, sources: {}, layers: [] },
@@ -186,10 +361,15 @@ export function creerCarte(conteneur: HTMLElement, centre: Point | null, zoom = 
       'CooperativeGesturesHandler.MobileHelpText': t.carteAideDoigts,
     },
   });
-  m.setStyle(STYLE, { diff: false, transformStyle: (_avant, apres) => retoucher(apres) });
+  const vueMonde = Boolean(options?.vueMonde);
+  m.setStyle(STYLE, { diff: false, transformStyle: (_avant, apres) => retoucher(apres, vueMonde, planActuel()) });
   m.touchZoomRotate.disableRotation();
   m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   laisserDefiler(m);
+  //ms comment : Updates base map paint immediately when user toggles dark/cream mode
+  const surMode = (): void => repaindreCarte(m, vueMonde);
+  window.addEventListener(EVENEMENT_MODE, surMode);
+  m.once('remove', () => window.removeEventListener(EVENEMENT_MODE, surMode));
   return m;
 }
 

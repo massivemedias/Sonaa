@@ -22,7 +22,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ExpressionSpecification, GeoJSONSource, LngLatBoundsLike, Map as CarteGL } from 'maplibre-gl';
-import { creerCarte, TEINTES_POSEES } from './fond-de-carte.ts';
+import { creerCarte, teintesCarteRetro, type TeintesCarteRetro } from './fond-de-carte.ts';
+import { EVENEMENT_MODE } from '../lib/theme.ts';
 import { LogoLabel } from './LogoLabel.tsx';
 import { nomDuPays, type EntreeLabel } from '../lib/labels.ts';
 import { lieuxDesLabels, type LieuDeLabels } from '../lib/villes-des-labels.ts';
@@ -53,6 +54,56 @@ const CADRES_ZONES: Record<Exclude<ZoneCarte, 'montreal'>, LngLatBoundsLike> = {
 
 //ms comment : Name of the layer of the cities
 const SOURCE_ID = 'villes-des-labels';
+//ms comment : Name of the layer holding the retro world graticule
+const GRILLE_SOURCE_ID = 'lbc-grille-src';
+
+//ms comment : Four-step colour tier for a label count (1-4, 5-29, 30-149, 150+)
+const palierDe = (n: number): '1' | '2' | '3' | '4' =>
+  n >= 150 ? '4' : n >= 30 ? '3' : n >= 5 ? '2' : '1';
+
+//ms comment : Builds a GeoJSON graticule with meridians, parallels and the equator
+function graticuleGeoJson() {
+  const features: Array<{
+    type: 'Feature';
+    geometry: { type: 'LineString'; coordinates: [number, number][] };
+    properties: { equateur: boolean };
+  }> = [];
+  for (let lng = -150; lng <= 150; lng += 30) {
+    const coords: [number, number][] = [];
+    for (let lat = -75; lat <= 80; lat += 5) coords.push([lng, lat]);
+    features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { equateur: false } });
+  }
+  for (const lat of [-60, -30, 0, 30, 60]) {
+    const coords: [number, number][] = [];
+    for (let lng = -180; lng <= 180; lng += 10) coords.push([lng, lat]);
+    features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { equateur: lat === 0 } });
+  }
+  return { type: 'FeatureCollection' as const, features };
+}
+
+//ms comment : MapLibre colour expression matching the four-step retro ribbon scale
+const couleurParTotal = (prop: 'total' | 'n', tc: TeintesCarteRetro): ExpressionSpecification => [
+  'step',
+  ['get', prop],
+  tc.palier1,
+  5,
+  tc.palier2,
+  30,
+  tc.palier3,
+  150,
+  tc.palier4,
+];
+
+//ms comment : MapLibre text colour expression keeping AA+ contrast on every cluster tier
+const encreParTotal = (prop: 'total' | 'n', tc: TeintesCarteRetro): ExpressionSpecification => [
+  'step',
+  ['get', prop],
+  tc.encre1,
+  5,
+  tc.encre23,
+  150,
+  tc.encre4,
+];
 
 /* LE ZOOM D'UNE VILLE. A 7,5, une agglomeration remplit le cadre : c'est la
    que la carte devient la liste. Elle ne zoome pas plus pres, il n'y a pas
@@ -181,7 +232,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
 
     let carte: CarteGL | null = null;
     try {
-      carte = creerCarte(el, [22, -12], 1.45);
+      carte = creerCarte(el, [22, -12], 1.45, { vueMonde: true });
       carte.setRenderWorldCopies(false);
       carte.setMinZoom(0.6);
       carte.setMaxZoom(ZOOM_LISTE);
@@ -211,7 +262,58 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
         clusterProperties: { total: ['+', ['get', 'n']] },
       });
 
-      const teintes = TEINTES_POSEES;
+      const tc = teintesCarteRetro();
+      const avantCouche = carte.getStyle()?.layers?.find((l) => l.id.startsWith('place_'))?.id;
+
+      carte.addSource(GRILLE_SOURCE_ID, {
+        type: 'geojson',
+        data: graticuleGeoJson(),
+      });
+      carte.addLayer(
+        {
+          id: 'lbc-grille',
+          type: 'line',
+          source: GRILLE_SOURCE_ID,
+          filter: ['==', ['get', 'equateur'], false],
+          paint: {
+            'line-color': tc.grille,
+            'line-opacity': tc.grilleOpacite,
+            'line-width': 0.8,
+          },
+        },
+        avantCouche
+      );
+      carte.addLayer(
+        {
+          id: 'lbc-equateur',
+          type: 'line',
+          source: GRILLE_SOURCE_ID,
+          filter: ['==', ['get', 'equateur'], true],
+          paint: {
+            'line-color': tc.equateur,
+            'line-opacity': tc.equateurOpacite,
+            'line-width': 1,
+            'line-dasharray': [4, 4],
+          },
+        },
+        avantCouche
+      );
+
+      /* Outer vinyl-groove ring around major hubs (30+ labels). */
+      carte.addLayer({
+        id: 'lbc-grappes-anneau',
+        type: 'circle',
+        source: SOURCE_ID,
+        filter: ['all', ['has', 'point_count'], ['>=', ['get', 'total'], 30]],
+        paint: {
+          'circle-color': 'transparent',
+          'circle-radius': ['step', ['get', 'total'], 20, 50, 27, 200, 32],
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': tc.anneau,
+          'circle-stroke-opacity': 0.52,
+        },
+      });
+
       /* A l'echelle du monde, les villes proches se regroupent : le chiffre
          est la somme de leurs labels. */
       carte.addLayer({
@@ -220,10 +322,10 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
         source: SOURCE_ID,
         filter: ['has', 'point_count'],
         paint: {
-          'circle-color': teintes.accent,
+          'circle-color': couleurParTotal('total', tc),
           'circle-radius': ['step', ['get', 'total'], 15, 10, 18, 50, 22, 200, 27],
-          'circle-stroke-width': 2,
-          'circle-stroke-color': teintes.bord,
+          'circle-stroke-width': 2.2,
+          'circle-stroke-color': tc.bordDisque,
         },
       });
       carte.addLayer({
@@ -238,7 +340,20 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           'text-allow-overlap': true,
           'text-ignore-placement': true,
         },
-        paint: { 'text-color': teintes.surAccent },
+        paint: { 'text-color': encreParTotal('total', tc) },
+      });
+      carte.addLayer({
+        id: 'lbc-villes-anneau',
+        type: 'circle',
+        source: SOURCE_ID,
+        filter: ['all', ['!', ['has', 'point_count']], ['>=', ['get', 'n'], 30]],
+        paint: {
+          'circle-color': 'transparent',
+          'circle-radius': ['step', ['get', 'n'], 19, 30, 23, 100, 27],
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': tc.anneau,
+          'circle-stroke-opacity': 0.52,
+        },
       });
       carte.addLayer({
         id: 'lbc-villes',
@@ -246,10 +361,10 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
         source: SOURCE_ID,
         filter: ['!', ['has', 'point_count']],
         paint: {
-          'circle-color': teintes.accent,
+          'circle-color': couleurParTotal('n', tc),
           'circle-radius': RAYON_VILLE,
-          'circle-stroke-width': 2,
-          'circle-stroke-color': teintes.bord,
+          'circle-stroke-width': 2.2,
+          'circle-stroke-color': tc.bordDisque,
         },
       });
       carte.addLayer({
@@ -264,7 +379,7 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           'text-allow-overlap': true,
           'text-ignore-placement': true,
         },
-        paint: { 'text-color': teintes.surAccent },
+        paint: { 'text-color': encreParTotal('n', tc) },
       });
       /* Le nom de la ville a cote de son point. Les grandes villes passent
          d'abord quand deux noms se chevauchent. */
@@ -283,9 +398,9 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           'symbol-sort-key': ['*', -1, ['get', 'n']],
         },
         paint: {
-          'text-color': teintes.encre,
-          'text-halo-color': teintes.bord,
-          'text-halo-width': 1.5,
+          'text-color': tc.nomVille,
+          'text-halo-color': tc.haloVille,
+          'text-halo-width': 2,
         },
       });
 
@@ -340,7 +455,36 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
     carte.on('load', installerCouches);
     if (carte.isStyleLoaded()) installerCouches();
 
+    //ms comment : Repaints custom label layers when user switches dark/cream theme
+    const surMode = (): void => {
+      if (!carte || !preteRef.current) return;
+      const tc = teintesCarteRetro();
+      const maj = (
+        id: string,
+        prop: Parameters<CarteGL['setPaintProperty']>[1],
+        val: Parameters<CarteGL['setPaintProperty']>[2]
+      ): void => {
+        if (carte?.getLayer(id)) carte.setPaintProperty(id, prop, val);
+      };
+      maj('lbc-grille', 'line-color', tc.grille);
+      maj('lbc-grille', 'line-opacity', tc.grilleOpacite);
+      maj('lbc-equateur', 'line-color', tc.equateur);
+      maj('lbc-equateur', 'line-opacity', tc.equateurOpacite);
+      maj('lbc-grappes-anneau', 'circle-stroke-color', tc.anneau);
+      maj('lbc-grappes', 'circle-color', couleurParTotal('total', tc));
+      maj('lbc-grappes', 'circle-stroke-color', tc.bordDisque);
+      maj('lbc-grappes-n', 'text-color', encreParTotal('total', tc));
+      maj('lbc-villes-anneau', 'circle-stroke-color', tc.anneau);
+      maj('lbc-villes', 'circle-color', couleurParTotal('n', tc));
+      maj('lbc-villes', 'circle-stroke-color', tc.bordDisque);
+      maj('lbc-villes-n', 'text-color', encreParTotal('n', tc));
+      maj('lbc-villes-noms', 'text-color', tc.nomVille);
+      maj('lbc-villes-noms', 'text-halo-color', tc.haloVille);
+    };
+    window.addEventListener(EVENEMENT_MODE, surMode);
+
     return () => {
+      window.removeEventListener(EVENEMENT_MODE, surMode);
       preteRef.current = false;
       carte?.remove();
       carteRef.current = null;
@@ -447,16 +591,29 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
   };
 
   const villesMontrees = indexComplet ? villes : villes.slice(0, VILLES_EN_TETE);
-  //ms comment : One place in the list of places
-  const ligneDeLieu = (l: LieuDeLabels) => (
-    <li key={l.id}>
-      <button type="button" className="lbc-ville" onClick={() => ouvrir(l)}>
-        <span className="lbc-ville-nom">{nomDuLieu(l)}</span>
-        {l.ville && <span className="lbc-ville-pays">{regionDuLieu(l)}</span>}
-        <span className="lbc-ville-n">{l.labels.length}</span>
-      </button>
-    </li>
-  );
+  const maxLabels = villes[0]?.labels.length ?? 1;
+  //ms comment : One place in the list of places, with retro rank square and proportion bar
+  const ligneDeLieu = (l: LieuDeLabels, rang?: number) => {
+    const palier = palierDe(l.labels.length);
+    const largeur = Math.max(6, Math.round((l.labels.length / maxLabels) * 100));
+    return (
+      <li key={l.id}>
+        <button type="button" className="lbc-ville" onClick={() => ouvrir(l)}>
+          <span className="lbc-ville-rang" data-palier={palier} aria-hidden="true">
+            {rang !== undefined ? String(rang + 1).padStart(2, '0') : '--'}
+          </span>
+          <span className="lbc-ville-info">
+            <span className="lbc-ville-nom">{nomDuLieu(l)}</span>
+            {l.ville && <span className="lbc-ville-pays">{regionDuLieu(l)}</span>}
+            <span className="lbc-ville-jauge" aria-hidden="true">
+              <span data-palier={palier} style={{ width: `${largeur}%` }} />
+            </span>
+          </span>
+          <span className="lbc-ville-n">{l.labels.length}</span>
+        </button>
+      </li>
+    );
+  };
 
   return (
     <div ref={blocRef} className="lbg-section lbc-bloc">
@@ -490,13 +647,39 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
 
       {/* La carte reste montee pendant la liste : la rouvrir ne recharge rien. */}
       <div className="lbc-corps" hidden={lieuChoisi !== null}>
-        <div ref={conteneurRef} className="lbc-cadre" />
+        <div className="lbc-carte-col">
+          <div ref={conteneurRef} className="lbc-cadre" />
+          <div className="lbc-legende" aria-label={t.labelsCarteLegende}>
+            <span className="lbc-legende-titre">{t.labelsCarteLegende}</span>
+            <ul className="lbc-legende-paliers">
+              <li>
+                <span className="lbc-legende-puce" data-palier="1" aria-hidden="true" />
+                <span>1-4</span>
+              </li>
+              <li>
+                <span className="lbc-legende-puce" data-palier="2" aria-hidden="true" />
+                <span>5-29</span>
+              </li>
+              <li>
+                <span className="lbc-legende-puce" data-palier="3" aria-hidden="true" />
+                <span>30-149</span>
+              </li>
+              <li>
+                <span className="lbc-legende-puce" data-palier="4" aria-hidden="true" />
+                <span>150+</span>
+              </li>
+            </ul>
+          </div>
+        </div>
         <div className="lbc-panneau">
-          <h3 className="lbc-index-titre">{t.labelsCarteVilles}</h3>
+          <div className="lbc-panneau-tete">
+            <h3 className="lbc-index-titre">{t.labelsCarteVilles}</h3>
+            <span className="lbc-index-total">{villes.length}</span>
+          </div>
           {villes.length === 0 && sansVille.length === 0 ? (
-            <p className="lb-note">{t.labelsAucun}</p>
+            <p className="lb-note lbc-vide">{t.labelsAucun}</p>
           ) : (
-            <ol className="lbc-villes">{villesMontrees.map(ligneDeLieu)}</ol>
+            <ol className="lbc-villes">{villesMontrees.map((l, i) => ligneDeLieu(l, i))}</ol>
           )}
           {!indexComplet && villes.length > VILLES_EN_TETE && (
             <button type="button" className="lbc-tout" onClick={() => setIndexComplet(true)}>
@@ -505,8 +688,11 @@ export function CarteLabels({ toutes, entrees, filtreActif, slugCible }: PropsCa
           )}
           {(indexComplet || villes.length <= VILLES_EN_TETE) && sansVille.length > 0 && (
             <>
-              <h3 className="lbc-index-titre">{t.labelsCarteSansVille}</h3>
-              <ol className="lbc-villes">{sansVille.map(ligneDeLieu)}</ol>
+              <div className="lbc-panneau-tete lbc-panneau-tete-suite">
+                <h3 className="lbc-index-titre">{t.labelsCarteSansVille}</h3>
+                <span className="lbc-index-total">{sansVille.length}</span>
+              </div>
+              <ol className="lbc-villes">{sansVille.map((l) => ligneDeLieu(l))}</ol>
             </>
           )}
         </div>

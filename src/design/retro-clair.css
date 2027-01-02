@@ -1,0 +1,561 @@
+/*ms comment : Retro cream light theme matching Sonaa Studio retrocreme palette */
+
+/*ms comment : Cream paper palette tokens overriding dark retro tokens when html[data-mode='clair'] */
+:root[data-theme='retro'][data-mode='clair'] {
+  /*ms comment : Sonaa Studio cream chrome background */
+  --st-fenetre: #c9a970;
+  /*ms comment : Sonaa Studio cream panel background */
+  --st-panneau: #ead7b0;
+  /*ms comment : Sonaa Studio raised cream card */
+  --st-leve: #f6e8c9;
+  /*ms comment : Sonaa Studio bright ivory input well */
+  --st-puits: #fbf2dd;
+  /*ms comment : Sonaa Studio cream box surface */
+  --st-case: #f6e8c9;
+  /*ms comment : Sonaa Studio muted beige button */
+  --st-bouton: #dcc697;
+  /*ms comment : Sonaa Studio hovered button */
+  --st-survol: #c2a874;
+  /*ms comment : Sonaa Studio warm tan border */
+  --st-bord: #b89c6c;
+  /*ms comment : Sonaa Studio petrol teal value accent */
+  --st-petrole: #1b6264;
+  /*ms comment : Sonaa Studio hovered vermilion accent */
+  --st-allume-clair: #c23a17;
+
+  /*ms comment : sunken background */
+  --creux: #dcc697;
+  /*ms comment : sunken background, step 2 */
+  --creux-2: #c9a970;
+  /*ms comment : sunken background, step 3 */
+  --creux-3: #e4d0a6;
+  /*ms comment : main cream page background */
+  --fond: #ead7b0;
+  /*ms comment : plate background */
+  --plaque: #f6e8c9;
+  /*ms comment : plate background, step 2 */
+  --plaque-2: #ead7b0;
+  /*ms comment : plate background, step 3 */
+  --plaque-3: #fbf2dd;
+  /*ms comment : raised surface */
+  --leve: #f6e8c9;
+  /*ms comment : raised surface, step 2 */
+  --leve-2: #fbf2dd;
+  /*ms comment : raised surface, step 3 */
+  --leve-3: #dcc697;
+  /*ms comment : raised surface, step 4 */
+  --leve-4: #c2a874;
+  /*ms comment : faintest rule */
+  --filet-fantome: #dfc99b;
+  /*ms comment : faintest rule, step 2 */
+  --filet-fantome-2: #d6be8e;
+  /*ms comment : rule */
+  --filet: #c2a673;
+  /*ms comment : rule, step 2 */
+  --filet-2: #c2a673;
+  /*ms comment : rule, step 3 */
+  --filet-3: #b89c6c;
+  /*ms comment : strong rule */
+  --filet-fort: #b0935f;
+  /*ms comment : strong rule, step 2 */
+  --filet-fort-2: #94794f;
+
+  /*ms comment : faded ink */
+  --encre-effacee: #6b5236;
+  /*ms comment : faded ink, step 2 */
+  --encre-effacee-2: #664d32;
+  /*ms comment : faded ink, step 3 */
+  --encre-effacee-3: #634a2f;
+  /*ms comment : third-level ink */
+  --encre-tierce: #60482e;
+  /*ms comment : third-level ink, step 2 */
+  --encre-tierce-2: #5e462c;
+  /*ms comment : third-level ink, step 3 */
+  --encre-tierce-3: #5c442b;
+  /*ms comment : soft ink */
+  --encre-douce: #5c442b;
+  /*ms comment : soft ink, step 2 */
+  --encre-douce-2: #573f27;
+  /*ms comment : soft ink, step 3 */
+  --encre-douce-3: #523b24;
+  /*ms comment : medium ink */
+  --encre-moyenne: #4a341e;
+  /*ms comment : medium ink, step 2 */
+  --encre-moyenne-2: #44301b;
+  /*ms comment : medium ink, step 3 */
+  --encre-moyenne-3: #3e2b18;
+  /*ms comment : strong ink */
+  --encre-forte: #382412;
+  /*ms comment : strong ink, step 2 */
+  --encre-forte-2: #352210;
+  /*ms comment : strong ink, step 3 */
+  --encre-forte-3: #33200f;
+  /*ms comment : strong ink, step 4 */
+  --encre-forte-4: #2c1b0c;
+  /*ms comment : primary espresso ink */
+  --encre: #33200f;
+  /*ms comment : primary ink, step 2 */
+  --encre-2: #33200f;
+  /*ms comment : primary ink, step 3 */
+  --encre-3: #33200f;
+  /*ms comment : primary ink, step 4 */
+  --encre-4: #2b1a0c;
+  /*ms comment : primary ink, step 5 */
+  --encre-5: #241509;
+  /*ms comment : brightest (darkest) ink */
+  --encre-vive: #1c1008;
+  /*ms comment : brightest ink, step 2 */
+  --encre-vive-2: #1c1008;
+  /*ms comment : brightest ink, step 3 */
+  --encre-vive-3: #1c1008;
+  /*ms comment : secondary text colour */
+  --ink-secondary: #5c442b;
+
+  /*ms comment : warm brown veil at 2 % opacity */
+  --voile-02: rgb(51 32 15 / 0.02);
+  /*ms comment : warm brown veil at 2.5 % opacity */
+  --voile-025: rgb(51 32 15 / 0.025);
+  /*ms comment : warm brown veil at 3 % opacity */
+  --voile-03: rgb(51 32 15 / 0.03);
+  /*ms comment : warm brown veil at 4 % opacity */
+  --voile-04: rgb(51 32 15 / 0.04);
+  /*ms comment : warm brown veil at 5 % opacity */
+  --voile-05: rgb(51 32 15 / 0.05);
+  /*ms comment : warm brown veil at 6 % opacity */
+  --voile-06: rgb(51 32 15 / 0.06);
+  /*ms comment : warm brown veil at 7 % opacity */
+  --voile-07: rgb(51 32 15 / 0.07);
+  /*ms comment : warm brown veil at 8 % opacity */
+  --voile-08: rgb(51 32 15 / 0.08);
+  /*ms comment : warm brown veil at 9 % opacity */
+  --voile-09: rgb(51 32 15 / 0.09);
+  /*ms comment : warm brown veil at 10 % opacity */
+  --voile-1: rgb(51 32 15 / 0.1);
+  /*ms comment : warm brown veil at 12 % opacity */
+  --voile-12: rgb(51 32 15 / 0.12);
+  /*ms comment : warm brown veil at 14 % opacity */
+  --voile-14: rgb(51 32 15 / 0.14);
+  /*ms comment : warm brown veil at 16 % opacity */
+  --voile-16: rgb(51 32 15 / 0.16);
+  /*ms comment : warm brown veil at 18 % opacity */
+  --voile-18: rgb(51 32 15 / 0.18);
+  /*ms comment : warm brown veil at 24 % opacity */
+  --voile-24: rgb(51 32 15 / 0.24);
+  /*ms comment : warm brown veil at 28 % opacity */
+  --voile-28: rgb(51 32 15 / 0.28);
+  /*ms comment : warm brown veil at 30 % opacity */
+  --voile-3: rgb(51 32 15 / 0.3);
+  /*ms comment : warm brown veil at 32 % opacity */
+  --voile-32: rgb(51 32 15 / 0.32);
+  /*ms comment : warm brown veil at 34 % opacity */
+  --voile-34: rgb(51 32 15 / 0.34);
+  /*ms comment : warm brown veil at 35 % opacity */
+  --voile-35: rgb(51 32 15 / 0.35);
+  /*ms comment : warm brown veil at 38 % opacity */
+  --voile-38: rgb(51 32 15 / 0.38);
+  /*ms comment : warm brown veil at 40 % opacity */
+  --voile-4: rgb(51 32 15 / 0.4);
+  /*ms comment : warm brown veil at 42 % opacity */
+  --voile-42: rgb(51 32 15 / 0.42);
+  /*ms comment : warm brown veil at 45 % opacity */
+  --voile-45: rgb(51 32 15 / 0.45);
+  /*ms comment : warm brown veil at 50 % opacity */
+  --voile-5: rgb(51 32 15 / 0.5);
+  /*ms comment : warm brown veil at 60 % opacity */
+  --voile-6: rgb(51 32 15 / 0.6);
+  /*ms comment : warm brown veil at 68 % opacity */
+  --voile-68: rgb(51 32 15 / 0.68);
+  /*ms comment : warm brown veil at 70 % opacity */
+  --voile-7: rgb(51 32 15 / 0.7);
+  /*ms comment : warm brown veil at 72 % opacity */
+  --voile-72: rgb(51 32 15 / 0.72);
+  /*ms comment : warm brown veil at 75 % opacity */
+  --voile-75: rgb(51 32 15 / 0.75);
+  /*ms comment : warm brown veil at 78 % opacity */
+  --voile-78: rgb(51 32 15 / 0.78);
+  /*ms comment : warm brown veil at 82 % opacity */
+  --voile-82: rgb(51 32 15 / 0.82);
+  /*ms comment : warm brown veil at 84 % opacity */
+  --voile-84: rgb(51 32 15 / 0.84);
+  /*ms comment : warm brown veil at 85 % opacity */
+  --voile-85: rgb(51 32 15 / 0.85);
+  /*ms comment : warm brown veil at 86 % opacity */
+  --voile-86: rgb(51 32 15 / 0.86);
+  /*ms comment : warm brown veil at 92 % opacity */
+  --voile-92: rgb(51 32 15 / 0.92);
+
+  /*ms comment : dark curtain at 35 % opacity */
+  --rideau-35: rgb(28 16 8 / 0.35);
+  /*ms comment : dark curtain at 45 % opacity */
+  --rideau-45: rgb(28 16 8 / 0.45);
+  /*ms comment : dark curtain at 50 % opacity */
+  --rideau-5: rgb(28 16 8 / 0.5);
+  /*ms comment : dark curtain at 55 % opacity */
+  --rideau-55: rgb(28 16 8 / 0.55);
+  /*ms comment : dark curtain at 60 % opacity */
+  --rideau-6: rgb(28 16 8 / 0.6);
+  /*ms comment : dark curtain at 66 % opacity */
+  --rideau-66: rgb(28 16 8 / 0.66);
+  /*ms comment : dark curtain at 70 % opacity */
+  --rideau-7: rgb(28 16 8 / 0.7);
+  /*ms comment : dark curtain at 72 % opacity */
+  --rideau-72: rgb(28 16 8 / 0.72);
+  /*ms comment : dark curtain at 75 % opacity */
+  --rideau-75: rgb(28 16 8 / 0.75);
+  /*ms comment : dark curtain at 80 % opacity */
+  --rideau-8: rgb(28 16 8 / 0.8);
+  /*ms comment : dark curtain at 85 % opacity */
+  --rideau-85: rgb(28 16 8 / 0.85);
+  /*ms comment : dark curtain at 95 % opacity */
+  --rideau-95: rgb(28 16 8 / 0.92);
+
+  /*ms comment : panel background, 88 % opaque in cream mode */
+  --panneau-88: #f6e8c9;
+  /*ms comment : panel background, 90 % opaque in cream mode */
+  --panneau-9: #f6e8c9;
+  /*ms comment : panel background, 94 % opaque in cream mode */
+  --panneau-94: #f6e8c9;
+  /*ms comment : panel background, 96 % opaque in cream mode */
+  --panneau-96: #f6e8c9;
+  /*ms comment : panel background, 97 % opaque in cream mode */
+  --panneau-97: #f6e8c9;
+  /*ms comment : panel background, 98 % opaque in cream mode */
+  --panneau-98: #f6e8c9;
+
+  /*ms comment : main vermilion accent verified AA+ on cream surfaces */
+  --accent: #ad3212;
+  /*ms comment : warm ivory text on vermilion accent */
+  --sur-accent: #fbf2dd;
+  /*ms comment : see-through accent behind a chosen item */
+  --accent-voile: rgb(173 50 18 / 0.14);
+  /*ms comment : hovered vermilion accent */
+  --accent-jaune: #c23a17;
+  /*ms comment : track colour 1 of 5 */
+  --piste-1: #ad3212;
+  /*ms comment : track colour 2 of 5 */
+  --piste-2: #1b6264;
+  /*ms comment : track colour 3 of 5 */
+  --piste-3: #c96818;
+  /*ms comment : track colour 4 of 5 */
+  --piste-4: #5a7239;
+  /*ms comment : track colour 5 of 5 */
+  --piste-5: #33200f;
+  /*ms comment : warm brown used by shadows */
+  --noir: 51 32 15;
+  /*ms comment : unplayed waveform colour */
+  --onde-a-venir: #b0935f;
+  /*ms comment : hovered waveform colour */
+  --onde-survolee: #6b5236;
+
+  /*ms comment : header menu background */
+  --menu-fond: #c9a970;
+  /*ms comment : flat bar background */
+  --verre-fond: #c9a970;
+  /*ms comment : flat bar background on hover */
+  --verre-fond-survol: #c2a874;
+  /*ms comment : thin outline of a floating bar */
+  --verre-filet: 0 0 0 1px #b0935f;
+  /*ms comment : solid fallback background */
+  --verre-opaque: #c9a970;
+  /*ms comment : flat outline of floating panels */
+  --ombre-flottante: 0 0 0 1px #b0935f;
+  /*ms comment : flat outline of bottom bar */
+  --ombre-flottante-haut: 0 0 0 1px #b0935f;
+}
+
+/*ms comment : Fine warm paper grain laid across the cream page background */
+:root[data-theme='retro'][data-mode='clair'] body {
+  background-color: #ead7b0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.14 0 0 0 0 0.04 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/*ms comment : White transparent logos darkened to espresso ink on cream headers */
+:root[data-theme='retro'][data-mode='clair'] :is(.entete-logo, .pv-logo, .credits-head, .hm-logo, .chrono-logo, .index-logo) > img {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(32%) saturate(1250%) hue-rotate(352deg) brightness(94%) contrast(94%);
+}
+
+/*ms comment : Header navigation links on the warm tan top bar */
+:root[data-theme='retro'][data-mode='clair'] body .sitenav-lien,
+:root[data-theme='retro'][data-mode='clair'] body .sitenav-sous-lien,
+:root[data-theme='retro'][data-mode='clair'] .authb .authb-bouton:not([data-open='1']) {
+  color: #33200f;
+}
+:root[data-theme='retro'][data-mode='clair'] body .sitenav-lien:hover,
+:root[data-theme='retro'][data-mode='clair'] body .sitenav-sous-lien:is(:hover, :focus-visible),
+:root[data-theme='retro'][data-mode='clair'] .authb .authb-bouton:not([data-open='1']):hover {
+  color: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] body .sitenav-lien:is([data-current='true'], [aria-current='page']) {
+  color: #1c1008;
+  font-weight: 700;
+}
+:root[data-theme='retro'][data-mode='clair'] .choixlangue-bouton {
+  color: #4a321b;
+}
+:root[data-theme='retro'][data-mode='clair'] .choixlangue-bouton[data-actif='true'] {
+  color: #1c1008;
+  text-decoration-color: #ad3212;
+}
+:root[data-theme='retro'][data-mode='clair'] .choixlangue-barre {
+  background: #94794f;
+}
+
+/*ms comment : Footer styled as warm tan Studio bottom bar */
+:root[data-theme='retro'][data-mode='clair'] .pied {
+  background-color: #c9a970;
+  color: #33200f;
+  box-shadow: 0 0 0 100vmax #c9a970;
+}
+:root[data-theme='retro'][data-mode='clair'] .pied :is(a, button) {
+  color: #33200f;
+}
+:root[data-theme='retro'][data-mode='clair'] .pied :is(p, span, small) {
+  color: #4a321b;
+}
+:root[data-theme='retro'][data-mode='clair'] .pied a:hover {
+  color: #1c1008;
+}
+
+/*ms comment : Brown chevron arrows for selects and darker placeholders */
+:root[data-theme='retro'][data-mode='clair'] body :is(.lx-select, .lbg-pays) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2333200f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6'/%3E%3C/svg%3E");
+}
+:root[data-theme='retro'][data-mode='clair'] body :is(input, select, textarea)::placeholder {
+  color: #7a624b;
+}
+
+/*ms comment : Default poster headers adapt to cream; petrol/sapin posters keep light ink */
+:root[data-theme='retro'][data-mode='clair'] .tete-affiche:not([data-fond='nuit'], [data-fond='sapin']) {
+  --fond-affiche: #f6e8c9;
+  --encre-affiche: #1c1008;
+  --douce-affiche: #5c442b;
+}
+:root[data-theme='retro'][data-mode='clair'] .tete-affiche:is([data-fond='nuit'], [data-fond='sapin']) {
+  --encre-vive: #f1faee;
+  --ink-primary: #f1faee;
+  --ink-secondary: #cbd8c6;
+  --accent: #ffc857;
+}
+:root[data-theme='retro'][data-mode='clair'] .tete-affiche:is([data-fond='nuit'], [data-fond='sapin']) :is(h1, h2, .lb-nom, .lx-titre, .lb-demos a) {
+  color: #f1faee;
+}
+:root[data-theme='retro'][data-mode='clair'] .tete-affiche:is([data-fond='nuit'], [data-fond='sapin']) .lb-demos a {
+  text-decoration-color: #ffc857;
+}
+:root[data-theme='retro'][data-mode='clair'] .tete-affiche:is([data-fond='nuit'], [data-fond='sapin']) .lb-demos a:hover {
+  color: #ffc857;
+}
+
+/*ms comment : Labels directory toolbar and retro world atlas sheet in cream mode */
+:root[data-theme='retro'][data-mode='clair'] .lbg-outils {
+  background: #dcc697;
+  border-color: #b89c6c;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-bloc {
+  background-color: #dcc697;
+  border-color: #b89c6c;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-entete {
+  background: #f6e8c9;
+  border-bottom-color: #c2a673;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-titres .lb-titre {
+  color: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-titres .lb-note {
+  color: #5c442b;
+}
+:root[data-theme='retro'][data-mode='clair'] body .lbc-entete .lbc-zones {
+  background: #dcc697;
+  border-color: #b89c6c;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-corps {
+  background: #c2a673;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-carte-col, .lbc-cadre) {
+  background: #bdd4d1;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-legende {
+  background: #dcc697;
+  border-top-color: #c2a673;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-legende-titre {
+  color: #4a321b;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='1'] {
+  background: #237c7f;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='2'] {
+  background: #e0a94a;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='3'] {
+  background: #f0781f;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='4'] {
+  background: #c23a17;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-ville-rang[data-palier='1'],
+:root[data-theme='retro'][data-mode='clair'] .lbc-ville-rang[data-palier='4'] {
+  color: #fbf2dd;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-ville-rang[data-palier='2'],
+:root[data-theme='retro'][data-mode='clair'] .lbc-ville-rang[data-palier='3'] {
+  color: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-panneau {
+  background: #f6e8c9;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-panneau-tete {
+  background: #dcc697;
+  border-bottom-color: #c2a673;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-panneau-tete-suite {
+  border-top-color: #c2a673;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-index-titre {
+  color: #4a321b;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-index-total {
+  background: #fbf2dd;
+  color: #ad3212;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-ville:hover {
+  background: #fbf2dd;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-ville-jauge {
+  background: #e4d0a6;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-liste {
+  background: #f6e8c9;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-lieu-nom {
+  color: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-lieu-faits {
+  color: #ad3212;
+}
+:root[data-theme='retro'][data-mode='clair'] .lb-logo {
+  background: #fbf2dd;
+}
+:root[data-theme='retro'][data-mode='clair'] .lb-logo-monogramme {
+  color: #1c1008;
+}
+
+/*ms comment : MapLibre zoom controls in warm ivory with dark icons */
+:root[data-theme='retro'][data-mode='clair'] .maplibregl-ctrl-group,
+:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group {
+  border-color: #b89c6c;
+  background: #fbf2dd;
+}
+:root[data-theme='retro'][data-mode='clair'] .maplibregl-ctrl-icon,
+:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-icon {
+  filter: none;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group button + button {
+  border-top-color: #c2a673;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group button:hover {
+  background: #ad3212;
+}
+:root[data-theme='retro'][data-mode='clair'] .lbc-cadre .maplibregl-ctrl-group button:hover .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+
+/*ms comment : Inline Studio banner adapted to cream theme */
+:root[data-theme='retro'][data-mode='clair'] .bande-studio {
+  background: #f6e8c9;
+  border-color: #b89c6c;
+  border-top: 3px solid #ad3212;
+}
+
+/*ms comment : Keep dark ink on bright ribbon-coloured family cards, tiles, heatmaps and calendar blocks */
+:root[data-theme='retro'][data-mode='clair'] .ac-famille :is(.ac-famille-nom, .ac-famille-n),
+:root[data-theme='retro'][data-mode='clair'] .pv-tuile-famille :is(.pv-tuile-nom, .pv-tuile-detail),
+:root[data-theme='retro'][data-mode='clair'] .chrono-genre,
+:root[data-theme='retro'][data-mode='clair'] .chrono-genre *,
+:root[data-theme='retro'][data-mode='clair'] .hm-pave,
+:root[data-theme='retro'][data-mode='clair'] .cal-gen,
+:root[data-theme='retro'][data-mode='clair'] .cal-gen .cal-gen-jour {
+  color: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] .pv-mot-titre {
+  color: color-mix(in oklab, var(--clip) 48%, #1c1008);
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.pv-machine, .pv-resultat-famille) {
+  background: color-mix(in oklab, var(--clip) 24%, #fbf2dd);
+  color: color-mix(in oklab, var(--clip) 36%, #1c1008);
+}
+:root[data-theme='retro'][data-mode='clair'] .chrono-column-header {
+  background: color-mix(in oklab, var(--clip) 22%, #fbf2dd);
+  color: color-mix(in oklab, var(--clip) 38%, #1c1008);
+}
+/*ms comment : Home and Studio ribbon bands keep dark ink on light bands and light ink on band 7 */
+:root[data-theme='retro'][data-mode='clair'] :is(.ac-portes, .stu-familles) > li:nth-child(-n+6) {
+  --encre-bande: #1c1008;
+  --nom-encre: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.ac-portes, .stu-familles) > li:nth-child(7) {
+  --encre-bande: #f1faee;
+  --nom-encre: #f1faee;
+}
+:root[data-theme='retro'][data-mode='clair'] .ac-defile-rang-2 .ac-defile-nom {
+  color: #6b5236;
+}
+:root[data-theme='retro'][data-mode='clair'] .pv-famille-edito-titre {
+  color: #ad3212;
+}
+:root[data-theme='retro'][data-mode='clair'] .stu {
+  --stu-nuit: #c9a970;
+}
+:root[data-theme='retro'][data-mode='clair'] body .stt-titre {
+  color: #1c1008;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.mx-profil-mots h1 span, .mx-profil-lieu span) {
+  background: #f6e8c9;
+  color: #1c1008;
+}
+
+/*ms comment : Mobile hamburger menu in warm cream palette */
+:root[data-theme='retro'][data-mode='clair'] .sonaa-mmenu {
+  border-top-color: #b89c6c;
+  background: #ead7b0;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.sonaa-mm-pages, .sonaa-mm-foot) {
+  border-top-color: #c2a673;
+}
+:root[data-theme='retro'][data-mode='clair'] .sonaa-mm-page {
+  border-bottom-color: #c2a673;
+  color: #33200f;
+}
+:root[data-theme='retro'][data-mode='clair'] .sonaa-mm-page[data-active='1'] {
+  color: #ad3212;
+}
+:root[data-theme='retro'][data-mode='clair'] .sonaa-mm-pill {
+  border-color: #b89c6c;
+  background: #dcc697;
+  color: #33200f;
+}
+:root[data-theme='retro'][data-mode='clair'] .sonaa-mm-top .choixlangue {
+  border-color: #b89c6c;
+  background: #dcc697;
+}
+:root[data-theme='retro'][data-mode='clair'] .sonaa-mm-top .choixlangue-barre {
+  background: #b0935f;
+}
+:root[data-theme='retro'][data-mode='clair'] .sonaa-burger-bars i {
+  background: #33200f;
+}
+:root[data-theme='retro'][data-mode='clair'] .sonaa-burger[data-open='1'] .sonaa-burger-bars i {
+  background: #fbf2dd;
+}
+:root[data-theme='retro'][data-mode='clair'] :is(.sonaa-mm-kicker, .sonaa-mm-legal-lien) {
+  color: #5c442b;
+}
+:root[data-theme='retro'][data-mode='clair'] .authb-loupe {
+  color: #33200f;
+}
+:root[data-theme='retro'][data-mode='clair'] .cal-quand-survol {
+  background: #f6e8c9;
+  color: #1c1008;
+}

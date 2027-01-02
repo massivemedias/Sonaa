@@ -1,0 +1,86 @@
+/*ms comment : Two split swatch buttons for dark brown and cream Retro modes */
+
+/*ms comment : Swatch group container aligned in the header or mobile menu */
+.choixtheme {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/*ms comment : Single theme swatch button */
+.choixtheme-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  padding: var(--espace-4) 3px;
+  border: 0;
+  background: none;
+  color: var(--ink-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+/*ms comment : Split two-tone square showing ground and accent of its theme */
+.choixtheme-case {
+  display: block;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--filet-fort);
+  border-radius: 3px;
+  background: linear-gradient(var(--case-fond) 62%, var(--case-allume) 62%);
+}
+.choixtheme-bouton[data-de='sombre'] {
+  --case-fond: #211710;
+  --case-allume: #ffc857;
+}
+.choixtheme-bouton[data-de='clair'] {
+  --case-fond: #ead7b0;
+  --case-allume: #df5320;
+}
+
+/*ms comment : Active mode is marked with an outer ink outline rather than colour */
+.choixtheme-bouton:hover .choixtheme-case {
+  border-color: var(--encre-vive);
+}
+.choixtheme-bouton[aria-pressed='true'] .choixtheme-case {
+  border-color: var(--encre-vive);
+  outline: 1.5px solid var(--encre-vive);
+  outline-offset: 1px;
+}
+.choixtheme-bouton:focus-visible .choixtheme-case {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/*ms comment : Labels stay hidden on desktop header to save horizontal space */
+.choixtheme-mot {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  /*ms comment : Moves theme choice into the hamburger menu on phones */
+  .authb > .choixtheme {
+    display: none;
+  }
+  .choixtheme-bouton {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--espace-8);
+  }
+  .choixtheme-mot {
+    display: inline;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .choixtheme-bouton[aria-pressed='true'] {
+    color: var(--encre-vive);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1239px) {
+  /*ms comment : Avoids crowding the style detail header when back button is visible */
+  body:has(.pv-retour) .authb > .choixtheme {
+    display: none;
+  }
+}

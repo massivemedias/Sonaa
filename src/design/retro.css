@@ -510,7 +510,7 @@
   .ac-titre, .ac-section-titre, .ac-ecoute-titre, .ac-porte-nom, .ac-famille-nom, .ac-defile-nom, .stu-famille-nom, .stu-chapitre-titre, .stt-titre,
   .hero-titre, .credits-head h1, .news-manchette h1, .news-manchette-titre, .sp-tete-set h1, .sp-tete-artiste h1,
   .index-head h1, .sets-page > h1, .cal-jour h3, .cal-tete-courte h2, .sonaa-mm-label,
-  .cal-carte-intertitre, .lx-titre, .pv-tete-titre, .pv-hero-nom, .pv-tuile-nom, .lb-nom, .cal-gen-jour,
+  .cal-carte-intertitre, .lx-titre, .pv-tete-titre, .pv-hero-nom, .pv-tuile-nom, .lb-nom, .lbg .lb-titre, .lbc-lieu-nom, .cal-gen-jour,
   .lx-bloc-titre, .lx-groupe-titre),
 :root[data-theme='retro'] body .nst-mot {
   font-weight: 400;
@@ -655,7 +655,7 @@
   display: none;
 }
 /*ms comment : News: the filters and the kinds are one single bar */
-:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) {
+:root[data-theme='retro'] body :is(.news-filtres, .mq-genres, .lbg-tri, .lbc-zones) {
   width: fit-content;
   max-width: 100%;
   gap: 2px;
@@ -664,14 +664,30 @@
   border-radius: calc(var(--rayon-carte) + 3px);
   background: var(--st-bouton);
 }
+@media (max-width: 639px) {
+  /*ms comment : Labels sort rail stretches full width on narrow phones */
+  :root[data-theme='retro'] body .lbg-tri {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  :root:root[data-theme='retro'] body .lbg-tri > button {
+    flex: 1 1 0;
+    white-space: nowrap;
+  }
+}
+/*ms comment : Labels map header: darker segmented rail on petrol background */
+:root[data-theme='retro'] body .lbc-entete .lbc-zones {
+  background: rgb(15 10 6 / 0.55);
+}
 /*ms comment : News: a choice inside the bar has no box of its own */
-:root:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) > button {
+:root:root[data-theme='retro'] body :is(.news-filtres, .mq-genres, .lbg-tri, .lbc-zones) > button {
   min-height: var(--bt-haut);
   padding-inline: 12px;
   border-color: transparent;
 }
 /*ms comment : News: only the chosen one is filled */
-:root:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) > button[aria-selected='false']:not(:hover, .news-filtre-actif) {
+:root:root[data-theme='retro'] body :is(.news-filtres, .mq-genres) > button[aria-selected='false']:not(:hover, .news-filtre-actif),
+:root:root[data-theme='retro'] body :is(.lbg-tri, .lbc-zones) > button[aria-pressed='false']:not(:hover) {
   background: transparent;
 }
 /*ms comment : News: views on the left, filters on the right, wrapping on a phone */
@@ -753,6 +769,11 @@
 :root[data-theme='retro'] body .lx-recherche-boite .lx-recherche {
   padding-left: 40px;
   padding-right: 36px;
+}
+/*ms comment : Labels search field room for magnifying icon and clear button */
+:root[data-theme='retro'] body .lbg-chercher-boite .lbg-chercher {
+  padding-left: 40px;
+  padding-right: 40px;
 }
 :root[data-theme='retro'] body .lx-bascule-soirees {
   border-color: var(--st-bord);
@@ -1669,13 +1690,16 @@
 }
 
 /* Un label sans logo : ses initiales sur un aplat de sa teinte. */
-/*ms comment : Label page: logo */
+/*ms comment : Label page: logo on warm archival cream plaque */
 :root[data-theme='retro'] .lb-logo {
+  background: #f2ead9;
   box-shadow: none;
 }
 :root[data-theme='retro'] .lb-logo-monogramme {
   background: var(--clip);
   color: var(--sur-accent);
+  font-family: var(--police-titre);
+  font-weight: 400;
 }
 
 /* ═══ LE CALENDRIER ET LES CARTES ═══ */
@@ -1703,10 +1727,10 @@
     transform: none;
   }
 }
-/*ms comment : Label page: logo, inside the card; moves or scales it */
+/*ms comment : Label page: logo, inside the card; keeps flat retro look */
 :root[data-theme='retro'] :is(.lbg-carte a:hover, .lbg-carte a:focus-visible) .lb-logo {
   transform: none;
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: none;
 }
 
 /* ═══ CLUBS ET FESTIVALS ═══ Les trois sortes de lieux gardent chacune leur
@@ -1731,10 +1755,27 @@
   background: var(--st-leve);
 }
 
-/* Les cartes : un brun sous les rues, et les commandes en boutons. */
-/*ms comment : Label map: frame; sets its background */
+/* Les cartes : un bleu petrole sous les continents, et les commandes en boutons retro. */
+/*ms comment : Label map: frame background matching retro petrol ocean */
 :root[data-theme='retro'] .lbc-cadre {
+  background: #16303b;
+}
+/*ms comment : Label map: zoom control buttons in retro espresso style */
+:root[data-theme='retro'] .lbc-cadre .maplibregl-ctrl-group {
+  overflow: hidden;
+  border: 1px solid var(--filet-fort);
+  border-radius: 4px;
   background: var(--st-fenetre);
+  box-shadow: none;
+}
+:root[data-theme='retro'] .lbc-cadre .maplibregl-ctrl-group button + button {
+  border-top-color: var(--filet-fort);
+}
+:root[data-theme='retro'] .lbc-cadre .maplibregl-ctrl-group button:hover {
+  background: var(--accent);
+}
+:root[data-theme='retro'] .lbc-cadre .maplibregl-ctrl-group button:hover .maplibregl-ctrl-icon {
+  filter: none;
 }
 /*ms comment : Map library: control icon */
 :root[data-theme='retro'] .maplibregl-ctrl-icon {

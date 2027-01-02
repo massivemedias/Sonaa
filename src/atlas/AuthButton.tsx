@@ -43,6 +43,7 @@ import { monPseudonyme, suisJeModerateur } from '../lib/proposals.ts';
 import { monArtiste, urlAvatar } from '../lib/sets.ts';
 import { t } from '../langue/langue.ts';
 import { ChoixLangue } from './ChoixLangue.tsx';
+import { ChoixTheme } from './ChoixTheme.tsx';
 import { MenuHamburger } from './MenuHamburger.tsx';
 import { FaIcon } from './FaIcon.tsx';
 import {
@@ -574,6 +575,7 @@ export function AuthButton() {
       >
         <FaIcon icon={faMagnifyingGlass} />
       </button>
+      <ChoixTheme />
       <ChoixLangue />
       {connecte && confirmation && (
         <p className="authb-confirmation" role="status">{confirmation}</p>

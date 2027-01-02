@@ -1746,8 +1746,26 @@ interface Dictionnaire {
   readonly menuEspaces: string;
   //ms comment : Text: "Listen to everything"
   readonly menuEcouter: string;
+  //ms comment : Text: "Appearance"
+  readonly choixDuTheme: string;
+  //ms comment : Text: "Dark"
+  readonly themeSombre: string;
+  //ms comment : Text: "Cream"
+  readonly themeClair: string;
+  //ms comment : Text: "Switch to dark Retro theme"
+  readonly themeSombreAide: string;
+  //ms comment : Text: "Switch to cream Retro theme"
+  readonly themeClairAide: string;
   //ms comment : Text: "Search a label"
   readonly labelsChercher: string;
+  //ms comment : Text: "Clear search"
+  readonly labelsEffacerRecherche: string;
+  //ms comment : Text: "Labels per city"
+  readonly labelsCarteLegende: string;
+  //ms comment : Text that changes with its values, such as "... label... shown"
+  readonly labelsFiltreResultats: (n: number) => string;
+  //ms comment : Text: "Show all"
+  readonly labelsReinitialiser: string;
   //ms comment : Text: "Best known"
   readonly labelsTriConnus: string;
   //ms comment : Text: "A to Z"
@@ -4086,7 +4104,16 @@ const FR: Dictionnaire = {
   menuSalles: 'Salles de spectacle',
   menuEspaces: 'Espaces à louer',
   menuEcouter: 'Tout écouter',
+  choixDuTheme: 'Apparence',
+  themeSombre: 'Sombre',
+  themeClair: 'Crème',
+  themeSombreAide: 'Passer au thème Rétro sombre',
+  themeClairAide: 'Passer au thème Rétro crème',
   labelsChercher: 'Chercher un label',
+  labelsEffacerRecherche: 'Effacer la recherche',
+  labelsCarteLegende: 'Labels par ville',
+  labelsFiltreResultats: (n) => `${n.toLocaleString('fr-CA')} label${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}`,
+  labelsReinitialiser: 'Tout afficher',
   labelsTriConnus: 'Les plus connus',
   labelsTriAlpha: 'De A à Z',
   labelsTousPays: 'Tous les pays',
@@ -6034,7 +6061,16 @@ const EN: Dictionnaire = {
   menuSalles: 'Concert venues',
   menuEspaces: 'Spaces for rent',
   menuEcouter: 'Listen to everything',
+  choixDuTheme: 'Appearance',
+  themeSombre: 'Dark',
+  themeClair: 'Cream',
+  themeSombreAide: 'Switch to dark Retro theme',
+  themeClairAide: 'Switch to cream Retro theme',
   labelsChercher: 'Search a label',
+  labelsEffacerRecherche: 'Clear search',
+  labelsCarteLegende: 'Labels per city',
+  labelsFiltreResultats: (n) => `${n.toLocaleString('en-CA')} label${n === 1 ? '' : 's'} shown`,
+  labelsReinitialiser: 'Show all',
   labelsTriConnus: 'Best known',
   labelsTriAlpha: 'A to Z',
   labelsTousPays: 'All countries',
