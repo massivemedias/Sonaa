@@ -995,28 +995,15 @@ a.lb-source {
 }
 
 /* ═══ LA CARTE MONDIALE DES MAISONS MERES (RETRO SONAA) ═══ */
-/*ms comment : Label map: framed retro atlas sheet with seven-colour top ribbon */
+/*ms comment : Label map: framed retro atlas sheet */
 .lbc-bloc {
   display: grid;
   gap: 0;
   scroll-margin-top: 72px;
-  padding-top: 14px;
   border: 1px solid var(--st-bord);
   border-radius: 0;
   overflow: clip;
   background-color: var(--st-fenetre);
-  background-image: linear-gradient(
-    180deg,
-    var(--ruban-1) 0 calc(100% / 7),
-    var(--ruban-2) 0 calc(200% / 7),
-    var(--ruban-3) 0 calc(300% / 7),
-    var(--ruban-4) 0 calc(400% / 7),
-    var(--ruban-5) 0 calc(500% / 7),
-    var(--ruban-6) 0 calc(600% / 7),
-    var(--ruban-7) 0
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 14px;
 }
 /*ms comment : Label map: deep petrol header strip matching SONAA retro posters */
 .lbc-entete {

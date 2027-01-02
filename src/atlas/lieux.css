@@ -414,26 +414,13 @@
 
 /* ── La carte ────────────────────────────────────────────────────────── */
 
-/*ms comment : Venues: framed retro atlas sheet with seven-colour top ribbon */
+/*ms comment : Venues: framed retro atlas sheet */
 .lx-carte-section {
   margin-bottom: 12px;
-  padding-top: 14px;
   border: 1px solid var(--st-bord);
   border-radius: 0;
   overflow: clip;
   background-color: var(--st-fenetre);
-  background-image: linear-gradient(
-    180deg,
-    var(--ruban-1) 0 calc(100% / 7),
-    var(--ruban-2) 0 calc(200% / 7),
-    var(--ruban-3) 0 calc(300% / 7),
-    var(--ruban-4) 0 calc(400% / 7),
-    var(--ruban-5) 0 calc(500% / 7),
-    var(--ruban-6) 0 calc(600% / 7),
-    var(--ruban-7) 0
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 14px;
 }
 
 /*ms comment : Venues: petrol retro header strip above the map canvas */
@@ -1410,9 +1397,9 @@
     margin-bottom: 0;
   }
 
-  /*ms comment : Desktop map height adjusted for top ribbon, zone strip and bottom legend */
+  /*ms comment : Desktop map height adjusted for zone strip and bottom legend */
   .lx-carte-enveloppe {
-    height: calc(100dvh - var(--entete-h) - 168px);
+    height: calc(100dvh - var(--entete-h) - 154px);
     min-height: 360px;
   }
 }
@@ -1495,7 +1482,7 @@
      « rechercher dans cette zone » d'une application de cartes. */
   .lx-carte-barre {
     position: absolute;
-    top: 24px;
+    top: 10px;
     left: 50%;
     z-index: 3;
     translate: -50% 0;
@@ -1520,7 +1507,7 @@
 
   .lx-carte-agrandir {
     position: absolute;
-    top: 24px;
+    top: 10px;
     left: 10px;
     z-index: 3;
     display: inline-flex;
@@ -1544,12 +1531,10 @@
     inset: 0;
     z-index: 40;
     margin: 0;
-    padding-top: 0;
     border: 0;
     display: flex;
     flex-direction: column;
     background: var(--st-fenetre);
-    background-image: none;
   }
 
   .lx-carte-section.est-plein-ecran .lx-carte-barre,
