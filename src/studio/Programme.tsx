@@ -6,10 +6,26 @@
  * l'autre (ADR-136) ; `useProgramme` tient le plugin choisi pour les deux. */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react';
-import { t } from '../langue/langue.ts';
+import { langue, t } from '../langue/langue.ts';
 import { NomsEnCourbe, useBandes, type GestesDuNom } from './NomsEnCourbe.tsx';
 import { captureDe, FAMILLES_STUDIO, mesureDe, nomDuPlugin, PLUGINS, type FamilleStudio, type SlugPlugin } from './plugins.ts';
+import catalogue from './rtfm/donnees/catalogue.json';
+import { aSaPage } from './rtfm/guides.ts';
+import { familleDuPlugin } from './seo-guides.ts';
 import './studio.css';
+
+//ms comment : Maps plugin slugs whose entry in catalogue.json uses a different slug
+const SLUG_CATALOGUE: Partial<Record<SlugPlugin, string>> = { filter: 'filter-eq' };
+//ms comment : Returns the "what it is" and "what it is for" copy for a plugin
+const ficheCatalogue = (slug: SlugPlugin): readonly [quoi: string, sert: string] => {
+  const cle = SLUG_CATALOGUE[slug] ?? slug;
+  const entree = catalogue.find((c) => c.slug === cle);
+  if (entree) {
+    const textes = langue === 'en' ? entree.en : entree.fr;
+    return [textes[0] ?? t.studioPage.plugins[slug], textes[1] ?? ''];
+  }
+  return [t.studioPage.plugins[slug], ''];
+};
 
 /* AU TELEPHONE LE RUBAN RESTE UN RUBAN : sept bandes minces, un nom chacune. Un
    appui en ouvre une sur ses plugins et referme l'autre (Mika, le 26 decembre
@@ -27,7 +43,7 @@ const useGrandEcran = (): boolean => useSyncExternalStore(ecouterLaLargeur, () =
 //ms comment : Whether the visitor asked for no movement
 const sansMouvement = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-//ms comment : What the row of plugins and the names share
+//ms comment : What the single plugin showcase and the names share
 interface Programme {
   //ms comment : What is chosen
   readonly choisi: SlugPlugin;
@@ -35,70 +51,22 @@ interface Programme {
   readonly choisir: (slug: SlugPlugin, montrer?: boolean) => void;
   //ms comment : Goes to the next or the previous one
   readonly pas: (n: number) => void;
-  //ms comment : Follows the row while it moves
-  readonly suivre: () => void;
-  //ms comment : Called when a finger touches the row
-  readonly lacher: () => void;
-  //ms comment : Channel
-  readonly chaine: RefObject<HTMLUListElement | null>;
-  //ms comment : Element of each plugin
-  readonly cases: RefObject<Map<SlugPlugin, HTMLLIElement>>;
+  //ms comment : Showcase panel element
+  readonly panneau: RefObject<HTMLDivElement | null>;
 }
 
-//ms comment : Prepares the row and its names
+//ms comment : Prepares the single plugin showcase and its names
 export function useProgramme(): Programme {
   //ms comment : Plugin chosen
   const [choisi, setChoisi] = useState<SlugPlugin>('limbo');
-  //ms comment : The row
-  const chaine = useRef<HTMLUListElement>(null);
-  //ms comment : Element of each plugin
-  const cases = useRef(new Map<SlugPlugin, HTMLLIElement>());
-  /* Pendant qu'elle va chercher un plugin, la rangee en croise d'autres : ils
-     n'allument pas leur nom. D'un bout a l'autre, le trajet prend le temps que
-     le navigateur veut : c'est l'arrivee qui y met fin, ou la main du visiteur,
-     ou quatre secondes. */
-  //ms comment : Time until which the row moves by itself
-  const enRoute = useRef(0);
-  //ms comment : Place where it is going
-  const cible = useRef(0);
+  //ms comment : The showcase panel
+  const panneau = useRef<HTMLDivElement>(null);
 
-  //ms comment : Chooses a plugin and brings it into view
+  //ms comment : Chooses a plugin immediately without scrolling a carousel
   const choisir = useCallback((slug: SlugPlugin, montrer = false) => {
     setChoisi(slug);
-    const liste = chaine.current;
-    const place = cases.current.get(slug);
-    if (!liste || !place) return;
-    const premiere = cases.current.get(PLUGINS[0]?.[0] ?? 'limbo');
-    cible.current = Math.min(place.offsetLeft - (premiere?.offsetLeft ?? 0), liste.scrollWidth - liste.clientWidth);
-    enRoute.current = Date.now() + 4000;
-    liste.scrollTo({ left: cible.current, behavior: sansMouvement() ? 'auto' : 'smooth' });
-    if (montrer) liste.scrollIntoView({ block: 'nearest', behavior: sansMouvement() ? 'auto' : 'smooth' });
+    if (montrer) panneau.current?.scrollIntoView({ block: 'nearest', behavior: sansMouvement() ? 'auto' : 'smooth' });
   }, []);
-
-  /* LE NOM ALLUME SUIT LA RANGEE. Le repere va du bord gauche, au depart, au
-     bord droit, au bout : chaque plugin a son tour, meme les derniers. */
-  //ms comment : Lights the name of the plugin that is in view
-  const suivre = (): void => {
-    const liste = chaine.current;
-    if (!liste) return;
-    if (Date.now() < enRoute.current) {
-      if (Math.abs(liste.scrollLeft - cible.current) < 2) enRoute.current = Date.now() + 150;
-      return;
-    }
-    const course = liste.scrollWidth - liste.clientWidth;
-    const repere = liste.scrollLeft + liste.clientWidth * (course > 0 ? liste.scrollLeft / course : 0);
-    let trouve: SlugPlugin = 'limbo';
-    for (const [slug] of PLUGINS) {
-      const place = cases.current.get(slug);
-      if (place && place.offsetLeft <= repere) trouve = slug;
-    }
-    setChoisi(trouve);
-  };
-
-  //ms comment : The visitor takes control of the row
-  const lacher = (): void => {
-    enRoute.current = 0;
-  };
 
   const rang = PLUGINS.findIndex(([slug]) => slug === choisi);
   //ms comment : Goes to the next or the previous plugin
@@ -107,7 +75,7 @@ export function useProgramme(): Programme {
     if (suivant) choisir(suivant[0]);
   };
 
-  return { choisi, choisir, pas, suivre, lacher, chaine, cases };
+  return { choisi, choisir, pas, panneau };
 }
 
 /** Les sept familles : en Retro, les sept bandes d'un ruban. Les plugins d'une
@@ -201,50 +169,64 @@ export function Familles({ programme: { choisi, choisir } }: { readonly programm
   );
 }
 
-/** La rangee d'appareils : elle se voit des l'ouverture de la page. */
-//ms comment : The row of plugins
+/** La fiche du plugin choisi : un seul appareil affiche avec ce qu'il est et a quoi il sert. */
+//ms comment : The single selected plugin showcase
 export function RangeeDAppareils({ programme }: { readonly programme: Programme }) {
-  const { choisi, pas, suivre, lacher, chaine, cases } = programme;
+  const { choisi, pas, panneau } = programme;
+  const nom = nomDuPlugin(choisi);
+  const famille = familleDuPlugin(choisi);
+  const [quoi, sert] = ficheCatalogue(choisi);
   return (
-    <div className="stu-rangee">
-      <div className="stu-large stu-legende">
-        <p aria-live="polite">
-          <strong>{nomDuPlugin(choisi)}</strong> {t.studioPage.plugins[choisi]}
-        </p>
-        <div className="stu-fleches">
-          <button type="button" aria-label={t.studioPage.precedent} onClick={() => pas(-1)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 5 8 12l7 7" />
-            </svg>
-          </button>
-          <button type="button" aria-label={t.studioPage.suivant} onClick={() => pas(1)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m9 5 7 7-7 7" />
-            </svg>
-          </button>
+    <div className="stu-rangee" ref={panneau} aria-label={t.studioPage.rangee}>
+      <div className="stu-large stu-apercu">
+        <div className="stu-legende">
+          <div className="stu-apercu-tete">
+            <span className="stu-apercu-famille">{t.studioPage.familles[famille]}</span>
+            <h3 className="stu-apercu-nom" aria-live="polite">
+              {nom}
+            </h3>
+          </div>
+          <div className="stu-fleches">
+            <button type="button" aria-label={t.studioPage.precedent} onClick={() => pas(-1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5 8 12l7 7" />
+              </svg>
+            </button>
+            <button type="button" aria-label={t.studioPage.suivant} onClick={() => pas(1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div className="stu-apercu-details">
+          <div className="stu-apercu-col">
+            <span className="stu-apercu-etiquette">{t.studioPage.fiche.quoi}</span>
+            <p>{quoi}</p>
+          </div>
+          {sert && (
+            <div className="stu-apercu-col">
+              <span className="stu-apercu-etiquette">{t.studioPage.fiche.sert}</span>
+              <p>{sert}</p>
+            </div>
+          )}
+          <div className="stu-apercu-liens">
+            <a href={`#/studio/plugin/${choisi}`}>{t.studioPage.fiche.voirFiche}</a>
+            {aSaPage(choisi) && <a href={`#/studio/rtfm/${choisi}`}>{t.studioPage.fiche.voirManuel}</a>}
+          </div>
+        </div>
+        <div className="stu-apercu-visuel">
+          <img
+            key={choisi}
+            src={captureDe(choisi)}
+            alt={`${nom}. ${quoi}`}
+            {...mesureDe(choisi)}
+            loading="eager"
+            decoding="async"
+            draggable={false}
+          />
         </div>
       </div>
-      <ul
-        className="stu-chaine"
-        ref={chaine}
-        onScroll={suivre}
-        onWheel={lacher}
-        onPointerDown={lacher}
-        tabIndex={0}
-        aria-label={t.studioPage.rangee}
-      >
-        {PLUGINS.map(([slug, nom], i) => (
-          <li
-            key={slug}
-            ref={(n) => {
-              if (n) cases.current.set(slug, n);
-              else cases.current.delete(slug);
-            }}
-          >
-            <img src={captureDe(slug)} alt={`${nom}. ${t.studioPage.plugins[slug]}`} {...mesureDe(slug)} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

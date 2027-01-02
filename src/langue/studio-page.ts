@@ -37,6 +37,13 @@ export interface TexteStudioPage {
   readonly precedent: string;
   //ms comment : Text: "Next plugin"
   readonly suivant: string;
+  //ms comment : Labels of the single plugin showcase under the ribbon
+  readonly fiche: {
+    readonly quoi: string;
+    readonly sert: string;
+    readonly voirFiche: string;
+    readonly voirManuel: string;
+  };
   //ms comment : What each plugin does
   readonly plugins: Record<SlugPlugin, string>;
   /** La phrase de son affiche : elle vend, `plugins` explique. */
@@ -272,6 +279,12 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   rangee: 'Les plugins, à leur vraie taille',
   precedent: 'Plugin précédent',
   suivant: 'Plugin suivant',
+  fiche: {
+    quoi: 'C’est quoi',
+    sert: 'À quoi ça sert',
+    voirFiche: 'Voir la fiche',
+    voirManuel: 'Mode d’emploi',
+  },
   plugins: {
     limbo: 'Des nappes et des drones qui changent pendant des minutes.',
     wave: 'Tables d’ondes, FM, samples et grains\u00a0: quatre oscillateurs et 245 tables.',
@@ -599,6 +612,12 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   rangee: 'The plugins, at their real size',
   precedent: 'Previous plugin',
   suivant: 'Next plugin',
+  fiche: {
+    quoi: 'What it is',
+    sert: 'What it’s for',
+    voirFiche: 'Full page',
+    voirManuel: 'Manual',
+  },
   plugins: {
     limbo: 'Pads and drones that keep changing for minutes.',
     wave: 'Wavetables, FM, samples and grains: four oscillators and 245 tables.',
