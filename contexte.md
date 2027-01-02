@@ -722,6 +722,7 @@ que les labels aillent la chercher selon le style ».
 - 1er janv 2027 : famille Couleur (Filter EQ, Disto, Hell, Vocoder, Resonator, Autoshift, Backline FX) écrite de la même façon, sons et faces captés ; sur la branche, pas publiée.
 - 1er janv 2027 : famille Dynamique (Comp, Multiband, Punch, Duck, Gate, Clipper, Limiter, Zenith) écrite de la même façon, avec flèches ; pas publiée, oui de Mika attendu.
 - 1er janv 2027 : Outils en ligne (00e46bf). Page Samplers (Sampler, One Shot, Cargo, Drum Box) écrite avec flèches, sons et mode d'emploi ; sur la branche, pas publiée, oui de Mika attendu.
+- 2 janv 2027 : « un peu plus complet, slice etc, comment faire » : 18 tutos pas à pas ajoutés à la page Samplers (tutos.ts, images tuto-*), pas publiés.
 - 31 déc 2026, Claude Code : le guide de Touch dans le RTFM, en français et en anglais (170 sons, captures, 3 films) ; pas encore publié.
 - 31 déc 2026, Claude Code : page « Ton premier morceau » et démo en une minute de Sonaa Studio, en français et en
   anglais (ADR-158) ; les avis à Mika passent par Resend (ADR-154, migration à installer).

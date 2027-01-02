@@ -1266,3 +1266,32 @@
   color: #ffc857;
   font-size: 1.5rem;
 }
+
+/*ms comment : one tutorial: its steps, and its picture beside them on a wide screen */
+.rtfm-tuto {
+  display: grid;
+  gap: 16px 40px;
+  align-items: start;
+  padding: 20px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+/*ms comment : name of a tutorial */
+.rtfm-tuto h4 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+/*ms comment : picture of the app for a tutorial, never larger than it is */
+.rtfm-tuto img {
+  width: 100%;
+  height: auto;
+}
+/*ms comment : without a picture the steps keep a readable line */
+.rtfm-tuto > div {
+  max-width: 72ch;
+}
+/*ms comment : steps and picture side by side */
+@media (min-width: 900px) {
+  .rtfm-tuto[data-image] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

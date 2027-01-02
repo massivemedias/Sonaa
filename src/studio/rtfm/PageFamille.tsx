@@ -13,6 +13,7 @@ import { MANUELS, type Manuel } from "./manuel.ts";
 import { FaceReperee } from "./Reperes.tsx";
 import { arreter, basculerTon, useSon } from "./son.ts";
 import "./rtfm.css";
+import { TUTOS } from "./tutos.ts";
 
 //ms comment : 0 for French, 1 for English
 const L = langue === "en" ? 1 : 0;
@@ -22,6 +23,7 @@ const MOTS = {
   debut: ["Pour commencer", "First steps"],
   reglages: ["Tous les réglages", "Every setting"],
   recettes: ["Recettes", "Recipes"],
+  tutos: ["Comment faire", "How to"],
   effets: ["Les plugins", "The plugins"],
 } as const;
 //ms comment : Above this many settings, only the first part starts open
@@ -146,6 +148,36 @@ function UnEffet({
         largeur={effet.image[0]}
         nom={effet.nom}
       />
+      {TUTOS[effet.slug] && (
+        <>
+          <h3>{MOTS.tutos[L]}</h3>
+          {TUTOS[effet.slug]?.map((tuto) => (
+            <article
+              key={tuto.titre[0]}
+              className="rtfm-tuto"
+              data-image={tuto.image ? "1" : undefined}
+            >
+              <div>
+                <h4>{tuto.titre[L]}</h4>
+                <ol>
+                  {tuto.pas.map((p) => (
+                    <li key={p[0]}>{p[L]}</li>
+                  ))}
+                </ol>
+              </div>
+              {tuto.image && (
+                <img
+                  src={`${dossier}images/${tuto.image[0]}-${langue}.webp`}
+                  width={tuto.image[1]}
+                  height={336}
+                  loading="lazy"
+                  alt={`${effet.nom}, ${tuto.titre[L]}`}
+                />
+              )}
+            </article>
+          ))}
+        </>
+      )}
       {manuel && (
         <>
           <h3>{MOTS.reglages[L]}</h3>
