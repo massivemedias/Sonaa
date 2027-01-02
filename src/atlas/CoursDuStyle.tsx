@@ -383,6 +383,16 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
     return { photos, autres };
   }, [cours]);
 
+  //ms comment : Featured monetizable tool of the course for the contextual affiliate insert
+  const outilVedette = useMemo(() => {
+    const tous = [...outils.photos, ...outils.autres];
+    const logiciel = tous.find(
+      (o) => o.achats.length > 0 && (o.type === "plugin" || o.type === "daw" || o.type === "samples"),
+    );
+    const choisi = logiciel ?? tous.find((o) => o.achats.length > 0);
+    return choisi ? { nom: choisi.nom, type: choisi.type } : undefined;
+  }, [outils]);
+
   if (cours === "chargement")
     return <p className="pv-cours-note">{t.chargement}</p>;
   const avecLesSons = STYLES_AVEC_TUTO.has(genreId);
@@ -509,7 +519,7 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
         <div className="cours">
           <aside className="cours-planche">
             {machines}
-            <Encart emplacement="cours" contexte={{ style: genreId }} />
+            <Encart emplacement="cours" contexte={{ style: genreId, outil: outilVedette }} />
           </aside>
           <div className="cours-texte">
             {apres.map(([titre, texte], i) => (
@@ -532,7 +542,7 @@ export function CoursDuStyle({ genreId, tuto = [] }: Props) {
             <GrilleRythmique pistes={motif} bpm={bpm} />
           )}
           {machines}
-          <Encart emplacement="cours" contexte={{ style: genreId }} />
+          <Encart emplacement="cours" contexte={{ style: genreId, outil: outilVedette }} />
         </aside>
       )}
 

@@ -54,14 +54,125 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/*ms comment : Affiliate ad row aligning copy and flat actions */
+.encart-corps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+/*ms comment : Affiliate ad reading column */
+.encart-mots {
+  flex: 1 1 320px;
+  max-width: 62ch;
+}
+/*ms comment : Affiliate ad headline */
+.encart-titre {
+  margin: 0 0 6px;
+  font-family: var(--police);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--encre);
+}
+/*ms comment : Affiliate ad supporting copy */
+.encart-texte {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--encre-douce);
+}
+/*ms comment : Affiliate ad action links row */
+.encart-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+/*ms comment : Primary flat square button for the main affiliate shop */
+.encart.encart-affilie .encart-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border: 0;
+  background: var(--accent);
+  color: var(--fond);
+  font-family: var(--police);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+/*ms comment : Secondary text link inside the affiliate insert */
+.encart.encart-affilie .encart-secondaire {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 0;
+  color: var(--encre);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/*ms comment : Hover color for secondary affiliate link */
+.encart.encart-affilie .encart-secondaire:hover,
+.encart.encart-affilie .encart-secondaire:focus-visible {
+  color: var(--accent);
+}
+/*ms comment : Affiliate disclosure and inline advertise link */
+.encart-avis {
+  margin: var(--espace-12) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+/*ms comment : Inline advertise link inside disclosure sentence */
+.encart.encart-affilie .encart-avis a {
+  color: var(--accent-jaune);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 /* Dans la colonne des machines d'un cours, l'encart suit leur largeur. */
 /*ms comment : Ad insert: course; sets its spacing */
 .encart-cours {
   margin: var(--espace-24) 0 0;
+}
+/*ms comment : Stack affiliate ad vertically inside narrow course side column */
+.encart-cours .encart-corps {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+/*ms comment : Prevent flex-basis from reserving tall vertical space in narrow column */
+.encart-cours .encart-mots {
+  flex: none;
+  width: 100%;
 }
 /* Sur l'accueil, l'encart prend la colonne des sections. */
 /*ms comment : Home page: insert; sets its size */
 .ac-encart {
   width: min(calc(100% - 2 * var(--marge-page)), calc(var(--largeur-page) - 2 * var(--marge-page)));
   margin: clamp(48px, 8vh, 96px) auto 0;
+}
+@media (max-width: 720px) {
+  /*ms comment : Stack affiliate copy and links on phones */
+  .encart-corps {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  /*ms comment : Reset flex-basis when stacked on phones */
+  .encart-mots {
+    flex: none;
+    width: 100%;
+  }
+  /*ms comment : Full width row for action links on phones */
+  .encart-gestes {
+    width: 100%;
+  }
 }
