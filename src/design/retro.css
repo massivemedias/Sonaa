@@ -552,7 +552,7 @@
   .search-track-bouton, .search-style-lien, .search-vide-bouton, .sp-avatar-bouton, .sp-item-actions button,
   .sp-action, .ls-bouton, .ts-etapes button, .ts-choix button, .ts-voie button, .ts-suivant, .ts-jouer,
   .bil-compteur button, .bil-bouton, .bil-bouton-discret, .bil-onglets button, .em-onglet, .em-cat,
-  .pf-onglet, .st-periode-choix, .fs-principal, .fs-secondaire, .an-envoyer, .aj-principal, .mav-envoyer,
+  .st-periode-choix, .fs-principal, .fs-secondaire, .an-envoyer, .aj-principal, .mav-envoyer,
   .hm-retour, .hm-zoom-reset, .lecture-suite-bouton, .tr-lien, .stu-geste, .stu-savoir) {
   display: inline-flex;
   align-items: center;
@@ -584,8 +584,8 @@
 :root:root[data-theme='retro'] body :is(.prop-vote, .hm-retour, .search-back, .ls-bouton, .bil-compteur button) {
   padding-inline: 0;
 }
-/*ms comment : Admin: menu, variant "tab", variant "next button"; sets its place */
-:root:root[data-theme='retro'] body :is(.admin-menu .pf-onglet, .ts-suivant) {
+/*ms comment : Quiz: next button; aligns its content left */
+:root:root[data-theme='retro'] body .ts-suivant {
   justify-content: flex-start;
 }
 /* Au telephone la carte ne montre pas ses raccourcis de region. */

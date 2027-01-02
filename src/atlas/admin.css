@@ -13,55 +13,46 @@
     align-items: start;
     margin-top: var(--espace-16);
   }
-  /* UNE COLONNE D'ENTREES SUR FILETS (ADR-125) : elle etait une boite de
-     verre, l'entree courante en aplat jaune. L'entree courante passe a
-     l'accent, precedee d'un petit carre ; jamais un trait colle a gauche. */
+  /* UNE COLONNE DE SIMPLES MOTS, sans case ni filet (Mika, 2 janvier 2027). */
   /*ms comment : Admin: menu; stays in view while scrolling, stacked in a column */
   .admin-menu {
     position: sticky;
     top: calc(var(--entete-h) + var(--espace-24));
     flex-direction: column;
     flex-wrap: nowrap;
-    gap: 0;
+    gap: 2px;
     margin: 0;
     padding: 0;
     border: 0;
-    border-top: 1px solid var(--filet-fort);
     border-radius: 0;
     background: none;
   }
-  /*ms comment : Profile: tab, inside the menu; sets its size */
+  /*ms comment : Profile: tab, inside the admin menu; plain words without box */
   .admin-menu .pf-onglet {
     gap: var(--espace-8);
     width: 100%;
-    min-height: 2.75rem;
+    min-height: 2.35rem;
     padding: 0;
     border: 0;
-    border-bottom: 1px solid var(--filet);
     border-radius: 0;
+    background: none;
     justify-content: flex-start;
     color: var(--ink-secondary);
-    font-family: var(--police-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: var(--chasse-mono);
-    text-transform: uppercase;
+    font-family: var(--police);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .admin-menu .pf-onglet:hover {
     background: none;
     color: var(--ink-primary);
   }
   .admin-menu .pf-onglet[aria-current='page'] {
-    border-bottom-color: var(--filet);
+    border: 0;
     background: none;
     color: var(--accent);
-  }
-  .admin-menu .pf-onglet[aria-current='page']::before {
-    content: '';
-    flex: none;
-    width: 7px;
-    height: 7px;
-    background: var(--accent);
+    font-weight: 700;
   }
   /*ms comment : Admin: content */
   .admin-contenu {
