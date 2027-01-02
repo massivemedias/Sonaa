@@ -15,34 +15,6 @@ export const PARTIES_REFRESH = ['labels', 'artistes', 'calendrier', 'festivals',
 //ms comment : One of those parts
 export type PartieRefresh = (typeof PARTIES_REFRESH)[number];
 
-/* CE QU'UNE PASSE VA COUTER, AFFICHE AVANT LE BOUTON ACCEPTER (2 decembre
-   2026). Seules les parties qui passent par Claude coutent des jetons :
-   labels, artistes et calendrier lisent des sources gratuites. Les chiffres
-   sont une estimation par le haut (recherche web comprise, Claude Haiku 5.5
-   depuis le 9 decembre 2026 ; avant, Opus 5.5 coutait ~4,30 $ la passe) ;
-   le compte reel de chaque passe est ecrit dans le rapport de sa PR, et c'est
-   lui qui doit corriger ces valeurs. */
-//ms comment : What each part costs
-const COUT: Readonly<Record<PartieRefresh, { readonly jetons: number; readonly dollars: number }>> = {
-  labels: { jetons: 0, dollars: 0 },
-  artistes: { jetons: 0, dollars: 0 },
-  calendrier: { jetons: 0, dollars: 0 },
-  festivals: { jetons: 250_000, dollars: 0.15 },
-  lieux: { jetons: 120_000, dollars: 0.08 },
-  styles: { jetons: 120_000, dollars: 0.08 },
-};
-
-//ms comment : Adds up what an update will cost
-export function estimerRefresh(parties: Iterable<PartieRefresh>): { jetons: number; dollars: number } {
-  let jetons = 0;
-  let dollars = 0;
-  for (const p of parties) {
-    jetons += COUT[p].jetons;
-    dollars += COUT[p].dollars;
-  }
-  return { jetons, dollars };
-}
-
 //ms comment : One run of the update
 export interface PasseRefresh {
   //ms comment : Unique identifier
@@ -99,9 +71,9 @@ export async function lancerRefresh(parties: readonly PartieRefresh[]): Promise<
   if (!r.ok) throw await lireErreur(r);
 }
 
-/* L'ONGLET NOUVEAUTES : les propositions de la recherche (festivals, lieux,
-   styles) d'une PR de refresh, et ce que Mika en garde. Voir
-   scripts/refresh-ia.ts pour leur forme. */
+/* L'ONGLET NOUVEAUTES : les propositions de la recherche gratuite (festivals,
+   lieux, styles) d'une PR de refresh, et ce que Mika en garde. Voir
+   scripts/refresh-gratuit.ts pour leur forme. */
 //ms comment : Something new found by an update
 export interface Proposition {
   //ms comment : Unique identifier
