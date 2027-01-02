@@ -1601,7 +1601,7 @@ const schemaStudioApp = (langue: 'fr' | 'en'): unknown => {
       priceCurrency: 'CAD',
       availability: STUDIO_SORTI ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
       availabilityStarts: '2027-01-02',
-      availabilityEnds: '2027-01-29',
+      availabilityEnds: '2027-02-02',
     },
   };
 };
@@ -1900,7 +1900,7 @@ for (const langue of ['fr', 'en'] as const) {
             priceCurrency: 'CAD',
             availability: STUDIO_SORTI ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
             availabilityStarts: '2027-01-02',
-            availabilityEnds: '2027-01-29',
+            availabilityEnds: '2027-02-02',
           },
         },
       ],
@@ -3435,8 +3435,8 @@ const nbLabelsLlms = INDEX_LABELS.length;
 const villesLlms = villesConnues.filter((v) => soirees.some((s) => s.ville_id === v.id));
 const nbVillesLlms = villesLlms.length || villesConnues.length;
 const etatBetaLlms = STUDIO_SORTI
-  ? 'open now through January 29, 2027'
-  : 'launching January 2, 2027 (runs through January 29, 2027)';
+  ? 'open now through February 2, 2027'
+  : 'launching January 2, 2027 (runs through February 2, 2027)';
 const listeVillesLlms = (villesLlms.length > 0 ? villesLlms : []).map((v) => {
   const liste = soirees.filter((s) => s.ville_id === v.id);
   const derniere = derniereDateSoirees(liste.map((s) => s.debut));
@@ -3447,7 +3447,7 @@ const listeVillesLlms = (villesLlms.length > 0 ? villesLlms : []).map((v) => {
 const lignesLlms: string[] = [
   '# SONAA & Sonaa Studio',
   '',
-  `> Sonaa Studio (electronic music DAW in free public beta from January 2 to January 29, 2027 on Mac and Windows, ${nbPluginsLlms} built-in plugins, VST3, CLAP and Audio Units) plus the electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms} record labels, ${clubsPre.length} clubs, ${festivalsPre.length} festivals, synth/DJ gear news, and club calendar across ${nbVillesLlms} cities. Bilingual French and English. Updated: ${aujourdhui}.`,
+  `> Sonaa Studio (electronic music DAW in free public beta from January 2 to February 2, 2027 on Mac and Windows, ${nbPluginsLlms} built-in plugins, VST3, CLAP and Audio Units) plus the electronic music atlas (${NB_GENRES} styles, courses, drum patterns), ${nbLabelsLlms} record labels, ${clubsPre.length} clubs, ${festivalsPre.length} festivals, synth/DJ gear news, and club calendar across ${nbVillesLlms} cities. Bilingual French and English. Updated: ${aujourdhui}.`,
   '',
   'SONAA (https://sonaa.ca) is an independent electronic music platform created in Montréal by Michael Sanchez (Maudite Machine). Every page is pre-rendered in plain HTML in French and English (`/en/`):',
   '',

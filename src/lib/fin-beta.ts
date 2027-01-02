@@ -16,8 +16,8 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY ?? '';
 const JOUR = 86_400_000;
 //ms comment : First day of the beta, midnight in Montreal
 const DEBUT = Date.parse('2027-01-02T05:00:00Z');
-//ms comment : End used until the database answers: midnight in Montreal after January 29
-export const FIN_PREVUE = Date.parse('2027-01-30T05:00:00Z');
+//ms comment : End used until the database answers: midnight in Montreal after February 2
+export const FIN_PREVUE = Date.parse('2027-02-03T05:00:00Z');
 
 /** Les jours d'acces qui restent, aujourd'hui compris ; zero une fois finie.
     Avant l'ouverture, la duree entiere : rien ne s'use tant que rien n'est la. */
