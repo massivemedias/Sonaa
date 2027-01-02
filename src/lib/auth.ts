@@ -573,6 +573,56 @@ export async function creerCompte(email: string, motDePasse: string, identite?: 
   return { ok: true };
 }
 
+//ms comment : Returns true when the user has already completed the profile prompt
+export function profilDejaComplete(meta?: Record<string, unknown> | null): boolean {
+  return Boolean(meta && meta['profil_complete'] === true);
+}
+
+//ms comment : Required and optional fields collected by the quick post-login completion form
+export interface ProfilCompletion {
+  //ms comment : Given name
+  readonly prenom: string;
+  //ms comment : Family name
+  readonly nom: string;
+  //ms comment : Selected city id from the villes table
+  readonly villeId: string;
+  //ms comment : Optional artist or DJ name
+  readonly nomArtiste?: string;
+}
+
+//ms comment : Saves first name, last name, city, and optional artist name for the signed-in member
+export async function completerProfil(donnees: ProfilCompletion): Promise<ResultatEnvoi> {
+  if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
+  const p = donnees.prenom.trim();
+  const n = donnees.nom.trim();
+  const villeId = donnees.villeId.trim();
+  const artiste = (donnees.nomArtiste ?? '').trim();
+  if (!p || !n || p.length > 80 || n.length > 80) {
+    return { ok: false, limiteAtteinte: false, message: t.identiteRequise };
+  }
+  if (!villeId) {
+    return { ok: false, limiteAtteinte: false, message: t.villeRequise };
+  }
+  const { data, error } = await supabase.auth.updateUser({
+    data: { first_name: p, last_name: n, full_name: `${p} ${n}`, profil_complete: true },
+  });
+  if (error) return { ok: false, limiteAtteinte: false, message: error.message };
+  const uid = data.user?.id;
+  if (!uid) return { ok: false, limiteAtteinte: false, message: t.connexionEchouee };
+  const { error: errProfil } = await supabase
+    .from('profiles')
+    .upsert({ user_id: uid, prenom: p, nom: n, home_city_id: villeId }, { onConflict: 'user_id' });
+  if (errProfil) return { ok: false, limiteAtteinte: false, message: errProfil.message };
+  if (artiste && artiste.length <= 80) {
+    const { error: errArtiste } = await supabase
+      .from('artistes')
+      .upsert({ user_id: uid, nom: artiste }, { onConflict: 'user_id' });
+    if (errArtiste) return { ok: false, limiteAtteinte: false, message: errArtiste.message };
+    window.dispatchEvent(new Event('sonaa:profil-modifie'));
+  }
+  return { ok: true };
+}
+
 //ms comment : Saves first and last name on the signed-in user metadata and profile row
 export async function enregistrerIdentite(prenom: string, nom: string): Promise<ResultatEnvoi> {
   if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
