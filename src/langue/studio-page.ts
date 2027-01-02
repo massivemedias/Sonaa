@@ -161,6 +161,9 @@ export interface TexteStudioPage {
     readonly recu: string;
     readonly regler: string;
     readonly rouvrir: string;
+    readonly capture: string;
+    readonly cacher: string;
+    readonly captureAlt: string;
     readonly sujet: string;
     readonly genres: { readonly bogue: string; readonly changement: string };
   };
@@ -390,13 +393,16 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
   },
   retours: {
     compte: (n) => (n === 0 ? 'Tout est réglé' : n === 1 ? '1 message à régler' : `${n} messages à régler`),
-    vide: 'Aucun message pour l’instant. Ils arrivent depuis Sonaa Studio, menu Aide.',
+    vide: 'Aucun message pour l’instant. Ils arrivent depuis Sonaa Studio, page Message des Préférences.',
     message: 'Message',
     version: 'Version et ordinateur',
     auteur: 'De',
     recu: 'Reçu le',
     regler: 'Réglé',
     rouvrir: 'Rouvrir',
+    capture: 'Voir la capture',
+    cacher: 'Cacher la capture',
+    captureAlt: 'Capture d’écran jointe au message',
     sujet: 'Ton message sur Sonaa Studio',
     genres: { bogue: 'Bogue', changement: 'Changement' },
   },
@@ -652,13 +658,16 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
   },
   retours: {
     compte: (n) => (n === 0 ? 'Everything is sorted' : n === 1 ? '1 message to sort' : `${n} messages to sort`),
-    vide: 'No messages yet. They come from Sonaa Studio, Help menu.',
+    vide: 'No messages yet. They come from Sonaa Studio, Message page of Preferences.',
     message: 'Message',
     version: 'Version and computer',
     auteur: 'From',
     recu: 'Received',
     regler: 'Sorted',
     rouvrir: 'Reopen',
+    capture: 'See the screenshot',
+    cacher: 'Hide the screenshot',
+    captureAlt: 'Screenshot sent with the message',
     sujet: 'Your message about Sonaa Studio',
     genres: { bogue: 'Bug', changement: 'Change' },
   },
