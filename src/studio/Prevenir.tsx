@@ -57,6 +57,10 @@ export function FenetrePrevenir({ onFermer, onFait, retour = false }: { readonly
   const sorti = useSortieStudio() !== null;
   //ms comment : Email typed
   const [adresse, setAdresse] = useState('');
+  //ms comment : First name typed
+  const [prenom, setPrenom] = useState('');
+  //ms comment : Last name typed
+  const [nom, setNom] = useState('');
   //ms comment : Password typed
   const [motDePasse, setMotDePasse] = useState('');
   //ms comment : Hidden field that only robots fill
@@ -110,6 +114,9 @@ export function FenetrePrevenir({ onFermer, onFait, retour = false }: { readonly
   //ms comment : Sends the form
   const envoyer = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
+    const p = prenom.trim();
+    const n = nom.trim();
+    if (!p || !n) return rater(t.identiteRequise);
     const propre = adresse.trim();
     if (!ADRESSE.test(propre)) return rater(mots.erreurAdresse);
     if (motDePasse.length < MOT_DE_PASSE_MIN) return rater(t.motDePasseTropCourt(MOT_DE_PASSE_MIN));
@@ -118,7 +125,7 @@ export function FenetrePrevenir({ onFermer, onFait, retour = false }: { readonly
     parFormulaire.current = true;
     setFaute(null);
     setEtat('envoi');
-    const r = await import('../lib/prevenir.ts').then((m) => m.inscrireALaBeta(propre, motDePasse, langue)).catch(() => ({ etat: 'echec' }) as const);
+    const r = await import('../lib/prevenir.ts').then((m) => m.inscrireALaBeta(propre, motDePasse, langue, { prenom: p, nom: n })).catch(() => ({ etat: 'echec' }) as const);
     if (r.etat === 'fait') return finirAvecLeLien(propre, r.compte === 'deja' ? mots.merciDeja(propre) : mots.merciTexte(propre));
     parFormulaire.current = false;
     rater(r.etat === 'adresse' ? mots.erreurAdresse : (('message' in r && r.message) || mots.erreurReseau));
@@ -165,6 +172,49 @@ export function FenetrePrevenir({ onFermer, onFait, retour = false }: { readonly
     <FenetreBeta titre={mots.titre} onFermer={onFermer}>
       <p>{sorti ? mots.texteOuvert : mots.texte}</p>
       <form onSubmit={(e) => void envoyer(e)} noValidate>
+        <div className="prv-nom-ligne">
+          <div>
+            <label htmlFor={`${champ}-prenom`}>{t.prenom}</label>
+            <div className="prv-ligne">
+              <input
+                id={`${champ}-prenom`}
+                className="prv-champ"
+                type="text"
+                name="given-name"
+                autoComplete="given-name"
+                autoFocus
+                maxLength={80}
+                required
+                value={prenom}
+                aria-describedby={`${champ}-faute`}
+                onChange={(e) => {
+                  setPrenom(e.target.value);
+                  setFaute(null);
+                }}
+              />
+            </div>
+          </div>
+          <div>
+            <label htmlFor={`${champ}-nom`}>{t.nomFamille}</label>
+            <div className="prv-ligne">
+              <input
+                id={`${champ}-nom`}
+                className="prv-champ"
+                type="text"
+                name="family-name"
+                autoComplete="family-name"
+                maxLength={80}
+                required
+                value={nom}
+                aria-describedby={`${champ}-faute`}
+                onChange={(e) => {
+                  setNom(e.target.value);
+                  setFaute(null);
+                }}
+              />
+            </div>
+          </div>
+        </div>
         <label htmlFor={champ}>{mots.adresse}</label>
         <div className="prv-ligne">
           <input
@@ -174,7 +224,6 @@ export function FenetrePrevenir({ onFermer, onFait, retour = false }: { readonly
             name="email"
             autoComplete="email"
             inputMode="email"
-            autoFocus
             maxLength={254}
             value={adresse}
             aria-describedby={`${champ}-faute ${champ}-accord`}

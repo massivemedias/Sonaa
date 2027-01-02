@@ -11,7 +11,7 @@
  * deux : il remplace parfois la route entiere, il la garde parfois. */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { echecDansLAdresse, memoriserIntention, phraseDeLEchec, reprendreIntention } from './auth.ts';
+import { echecDansLAdresse, lireIdentite, memoriserIntention, phraseDeLEchec, reprendreIntention } from './auth.ts';
 import { t } from '../langue/langue.ts';
 
 //ms comment : Checks how a sign in error is read in the address
@@ -154,5 +154,42 @@ describe('intention mise de cote', () => {
   it('ignore une intention sans date, donc ecrite par une version anterieure', () => {
     localStorage.setItem('sonaa-intention-contribution', JSON.stringify({ route: '#/calendrier' }));
     expect(reprendreIntention()).toBeNull();
+  });
+});
+
+//ms comment : Checks how first and last names are extracted from auth metadata
+describe('lireIdentite', () => {
+  it('lit les champs vides comme incomplets', () => {
+    expect(lireIdentite(null)).toEqual({ prenom: '', nom: '', complete: false });
+    expect(lireIdentite({})).toEqual({ prenom: '', nom: '', complete: false });
+  });
+
+  it('lit first_name et last_name', () => {
+    expect(lireIdentite({ first_name: 'Alice', last_name: 'Tremblay' })).toEqual({
+      prenom: 'Alice',
+      nom: 'Tremblay',
+      complete: true,
+    });
+  });
+
+  it('lit given_name et family_name de Google', () => {
+    expect(lireIdentite({ given_name: 'Bob', family_name: 'Gagnon' })).toEqual({
+      prenom: 'Bob',
+      nom: 'Gagnon',
+      complete: true,
+    });
+  });
+
+  it('decoupe full_name et detecte un nom incomplet', () => {
+    expect(lireIdentite({ full_name: 'Chloé Martin Bouchard' })).toEqual({
+      prenom: 'Chloé',
+      nom: 'Martin Bouchard',
+      complete: true,
+    });
+    expect(lireIdentite({ name: 'Mika' })).toEqual({
+      prenom: 'Mika',
+      nom: '',
+      complete: false,
+    });
   });
 });

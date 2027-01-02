@@ -67,6 +67,30 @@ begin
   exception when others then
     r := r || 'anon s ajoute moderateur : REFUSE' || chr(10);
   end;
+  begin
+    select count(*) into n from public.studio_appareils;
+    r := r || format('anon lit studio_appareils : %s ligne(s), FAILLE%s', n, chr(10));
+  exception when others then
+    r := r || 'anon lit studio_appareils : REFUSE' || chr(10);
+  end;
+  begin
+    select count(*) into n from public.studio_sessions;
+    r := r || format('anon lit studio_sessions : %s ligne(s), FAILLE%s', n, chr(10));
+  exception when others then
+    r := r || 'anon lit studio_sessions : REFUSE' || chr(10);
+  end;
+  begin
+    insert into public.studio_appareils (user_id, poste) values (faux_uid, 'poste-anonyme');
+    r := r || 'anon ECRIT studio_appareils : ACCEPTE, FAILLE' || chr(10);
+  exception when others then
+    r := r || 'anon ecrit studio_appareils : REFUSE' || chr(10);
+  end;
+  begin
+    insert into public.studio_sessions (id, user_id, poste) values ('00000000-0000-0000-0000-0000000000fe', faux_uid, 'poste-anonyme');
+    r := r || 'anon ECRIT studio_sessions : ACCEPTE, FAILLE' || chr(10);
+  exception when others then
+    r := r || 'anon ecrit studio_sessions : REFUSE' || chr(10);
+  end;
   reset role;
 
   -- ── LE COMPTE ORDINAIRE, connecté mais non modérateur ───────────────────
@@ -79,6 +103,45 @@ begin
     r := r || format('ordinaire lit profiles : %s ligne(s)%s', n, chr(10));
   exception when others then
     r := r || format('ordinaire lit profiles : REFUSE (%s)%s', sqlerrm, chr(10));
+  end;
+  begin
+    select count(*) into n from public.studio_appareils;
+    r := r || format('ordinaire lit studio_appareils : %s ligne(s), FAILLE%s', n, chr(10));
+  exception when others then
+    r := r || 'ordinaire lit studio_appareils : REFUSE' || chr(10);
+  end;
+  begin
+    select count(*) into n from public.studio_sessions;
+    r := r || format('ordinaire lit studio_sessions : %s ligne(s), FAILLE%s', n, chr(10));
+  exception when others then
+    r := r || 'ordinaire lit studio_sessions : REFUSE' || chr(10);
+  end;
+  begin
+    insert into public.studio_appareils (user_id, poste) values (faux_uid, 'poste-ordinaire');
+    r := r || 'ordinaire ECRIT studio_appareils : ACCEPTE, FAILLE' || chr(10);
+  exception when others then
+    r := r || 'ordinaire ecrit studio_appareils : REFUSE' || chr(10);
+  end;
+  begin
+    insert into public.studio_sessions (id, user_id, poste) values ('00000000-0000-0000-0000-0000000000fd', faux_uid, 'poste-ordinaire');
+    r := r || 'ordinaire ECRIT studio_sessions : ACCEPTE, FAILLE' || chr(10);
+  exception when others then
+    r := r || 'ordinaire ecrit studio_sessions : REFUSE' || chr(10);
+  end;
+  begin
+    select count(*) into n from public.admin_studio_suivi();
+    r := r || format('ordinaire appelle admin_studio_suivi : %s ligne(s)%s', n, chr(10));
+  exception when others then
+    r := r || format('ordinaire appelle admin_studio_suivi : REFUSE (%s)%s', sqlerrm, chr(10));
+  end;
+  begin
+    if public.admin_studio_suivi_utilisateur(faux_uid) is null then
+      r := r || 'ordinaire appelle admin_studio_suivi_utilisateur : null' || chr(10);
+    else
+      r := r || 'ordinaire appelle admin_studio_suivi_utilisateur : ACCEPTE, FAILLE' || chr(10);
+    end if;
+  exception when others then
+    r := r || format('ordinaire appelle admin_studio_suivi_utilisateur : REFUSE (%s)%s', sqlerrm, chr(10));
   end;
   begin
     select count(*) into n from public.stats_membres();

@@ -95,6 +95,18 @@
 .prv-ligne {
   display: flex;
 }
+/*ms comment : Notify-me sheet: two-column row for first and last name */
+.prv-nom-ligne {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+@media (max-width: 520px) {
+  .prv-nom-ligne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /*ms comment : Notify-me sheet: name of the second field, after a line; sets its spacing */
 .prv-ligne + label {
   margin-top: 1rem;

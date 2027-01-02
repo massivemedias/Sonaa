@@ -435,3 +435,97 @@
   margin-right: var(--espace-16);
   cursor: pointer;
 }
+
+/*ms comment : Admin: Studio telemetry summary row on hairlines */
+.admin-suivi-resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-16) var(--espace-32);
+  margin: var(--espace-16) 0;
+  padding: var(--espace-12) 0;
+  border-top: 1px solid var(--filet-fort);
+  border-bottom: 1px solid var(--filet);
+}
+.admin-suivi-resume dt {
+  font-family: var(--police-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: var(--chasse-mono);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.admin-suivi-resume dd {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/*ms comment : Admin: Studio telemetry search and sort toolbar */
+.admin-suivi-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-12) var(--espace-24);
+  margin: 0 0 var(--espace-16);
+}
+.admin-suivi-outils input[type='search'] {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  padding: var(--espace-8);
+  border: 0;
+  border-bottom: 1px solid var(--filet-fort);
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+}
+/*ms comment : Admin: Studio telemetry sort select wrapper */
+.admin-suivi-tri {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  letter-spacing: var(--chasse-mono);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.admin-suivi-tri select {
+  padding: var(--espace-4) var(--espace-8);
+  border: 0;
+  border-bottom: 1px solid var(--filet-fort);
+  background: var(--fond);
+  color: var(--ink-primary);
+  font: inherit;
+  text-transform: none;
+}
+/*ms comment : Admin: Studio telemetry secondary line under cell values */
+.admin-suivi-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+}
+/*ms comment : Admin: Studio telemetry crash warning text */
+.admin-suivi-alerte {
+  color: var(--accent);
+  font-weight: 700;
+}
+/*ms comment : Admin: Studio telemetry expanded detail row */
+.admin-suivi-detail-ligne > td {
+  padding: var(--espace-16) var(--espace-8);
+  white-space: normal;
+}
+/*ms comment : Admin: Studio telemetry expanded detail stack */
+.admin-suivi-detail {
+  display: grid;
+  gap: var(--espace-16);
+}
+.admin-suivi-detail h3 {
+  margin: 0;
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: var(--chasse-mono);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}

@@ -462,6 +462,46 @@ export async function seDeconnecter(): Promise<void> {
 //ms comment : Shortest password allowed
 export const MOT_DE_PASSE_MIN = 8;
 
+//ms comment : First and last name captured on sign-up or right after sign-in
+export interface Identite {
+  //ms comment : Given name
+  readonly prenom: string;
+  //ms comment : Family name
+  readonly nom: string;
+}
+
+//ms comment : Resolved identity state extracted from auth user metadata
+export interface EtatIdentite {
+  //ms comment : Given name found, empty when missing
+  readonly prenom: string;
+  //ms comment : Family name found, empty when missing
+  readonly nom: string;
+  //ms comment : True when both first and last names are present
+  readonly complete: boolean;
+}
+
+//ms comment : Extracts first and last name from auth user metadata
+export function lireIdentite(meta?: Record<string, unknown> | null): EtatIdentite {
+  const m = meta ?? {};
+  //ms comment : Reads a trimmed string field from metadata
+  const champ = (k: string): string => (typeof m[k] === 'string' ? m[k].trim() : '');
+  let prenom = champ('first_name') || champ('given_name');
+  let nom = champ('last_name') || champ('family_name');
+  if (!prenom || !nom) {
+    const complet = champ('full_name') || champ('name');
+    if (complet) {
+      const parts = complet.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        if (!prenom) prenom = parts[0] ?? '';
+        if (!nom) nom = parts.slice(1).join(' ');
+      } else if (parts.length === 1 && !prenom) {
+        prenom = parts[0] ?? '';
+      }
+    }
+  }
+  return { prenom, nom, complete: prenom.length > 0 && nom.length > 0 };
+}
+
 //ms comment : Whether an email looks right
 const adresseValide = (email: string): boolean => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
 
@@ -487,14 +527,23 @@ export async function connexionMotDePasse(email: string, motDePasse: string): Pr
 /** Cree le compte et ouvre la session dans la foulee. Une adresse deja
     prise est dite comme telle, avec la sortie : se connecter, ou redemander
     un mot de passe. */
-//ms comment : Creates an account and signs in
-export async function creerCompte(email: string, motDePasse: string): Promise<ResultatEnvoi> {
+//ms comment : Creates an account and signs in, optionally saving first and last name
+export async function creerCompte(email: string, motDePasse: string, identite?: Identite): Promise<ResultatEnvoi> {
   if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
+  const prenom = identite?.prenom.trim() ?? '';
+  const nom = identite?.nom.trim() ?? '';
+  if (identite && (!prenom || !nom || prenom.length > 80 || nom.length > 80)) {
+    return { ok: false, limiteAtteinte: false, message: t.identiteRequise };
+  }
   if (!adresseValide(email)) return { ok: false, limiteAtteinte: false, message: t.adresseInvalide };
   if (motDePasse.length < MOT_DE_PASSE_MIN) {
     return { ok: false, limiteAtteinte: false, message: t.motDePasseTropCourt(MOT_DE_PASSE_MIN) };
   }
-  const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: motDePasse });
+  const { data, error } = await supabase.auth.signUp({
+    email: email.trim(),
+    password: motDePasse,
+    ...(identite ? { options: { data: { first_name: prenom, last_name: nom, full_name: `${prenom} ${nom}` } } } : {}),
+  });
   if (error) {
     const code = (error as { code?: string }).code ?? '';
     if (code === 'user_already_exists' || /already registered/i.test(error.message)) {
@@ -514,6 +563,35 @@ export async function creerCompte(email: string, motDePasse: string): Promise<Re
     return { ok: false, limiteAtteinte: false, message: t.compteExiste };
   }
   if (!data.session) return { ok: false, limiteAtteinte: false, message: t.confirmationPartie };
+  if (identite && data.user?.id) {
+    try {
+      await supabase.from('profiles').upsert({ user_id: data.user.id, prenom, nom }, { onConflict: 'user_id' });
+    } catch {
+      /* ignore si la migration profiles.prenom/nom n'est pas encore appliquee */
+    }
+  }
+  return { ok: true };
+}
+
+//ms comment : Saves first and last name on the signed-in user metadata and profile row
+export async function enregistrerIdentite(prenom: string, nom: string): Promise<ResultatEnvoi> {
+  if (!supabase) return { ok: false, limiteAtteinte: false, message: t.serviceIndisponible };
+  const p = prenom.trim();
+  const n = nom.trim();
+  if (!p || !n || p.length > 80 || n.length > 80) {
+    return { ok: false, limiteAtteinte: false, message: t.identiteRequise };
+  }
+  const { data, error } = await supabase.auth.updateUser({
+    data: { first_name: p, last_name: n, full_name: `${p} ${n}` },
+  });
+  if (error) return { ok: false, limiteAtteinte: false, message: error.message };
+  if (data.user?.id) {
+    try {
+      await supabase.from('profiles').upsert({ user_id: data.user.id, prenom: p, nom: n }, { onConflict: 'user_id' });
+    } catch {
+      /* ignore si la migration profiles.prenom/nom n'est pas encore appliquee */
+    }
+  }
   return { ok: true };
 }
 

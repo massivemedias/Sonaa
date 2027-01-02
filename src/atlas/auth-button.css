@@ -613,6 +613,23 @@
   gap: var(--espace-4);
   margin-top: var(--espace-8);
 }
+/*ms comment : Account button: two-column row for first and last name */
+.authb-nom-ligne {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-8);
+}
+/*ms comment : Account button: one field inside the name row */
+.authb-nom-champ {
+  display: grid;
+  gap: var(--espace-4);
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .authb-nom-ligne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 /*ms comment : Account button: link, inside the panel; sets its background */
 .authb-panneau form .authb-lien {

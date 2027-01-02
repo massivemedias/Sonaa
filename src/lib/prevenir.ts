@@ -6,7 +6,7 @@
  * quelqu'un envoie son adresse, jamais avec la page. */
 
 import { t } from '../langue/langue.ts';
-import { connexionMotDePasse, creerCompte } from './auth.ts';
+import { connexionMotDePasse, creerCompte, enregistrerIdentite, type Identite } from './auth.ts';
 import { supabase } from './supabase.ts';
 
 /* LA VERSION DE LA PHRASE D'ACCORD (`fenetre.accord`, src/langue/studio-page.ts),
@@ -52,13 +52,16 @@ export type Inscription =
    son compte est une reussite, meme avec un autre mot de passe : la personne
    est sur la liste, et elle a le compte qu'il lui faut. */
 //ms comment : Joins the waiting list and creates the account, in one go
-export async function inscrireALaBeta(adresse: string, motDePasse: string, langue: 'fr' | 'en'): Promise<Inscription> {
+export async function inscrireALaBeta(adresse: string, motDePasse: string, langue: 'fr' | 'en', identite?: Identite): Promise<Inscription> {
   const liste = await inscrireAuStudio(adresse, langue);
   if (liste !== 'fait') return { etat: liste };
-  const compte = await creerCompte(adresse, motDePasse);
+  const compte = identite ? await creerCompte(adresse, motDePasse, identite) : await creerCompte(adresse, motDePasse);
   if (compte.ok) return { etat: 'fait', compte: 'cree' };
   if (compte.message !== t.compteExiste) return { etat: 'echec', message: compte.message };
-  await connexionMotDePasse(adresse, motDePasse);
+  const entree = await connexionMotDePasse(adresse, motDePasse);
+  if (entree.ok && identite?.prenom.trim() && identite?.nom.trim()) {
+    await enregistrerIdentite(identite.prenom, identite.nom).catch(() => undefined);
+  }
   return { etat: 'fait', compte: 'deja' };
 }
 

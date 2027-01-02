@@ -30,6 +30,8 @@ export interface TesteurBeta {
   readonly user_id: string;
   //ms comment : Email address
   readonly courriel: string;
+  //ms comment : Resolved full name, if known
+  readonly nom_complet?: string | null;
   //ms comment : Last build number used
   readonly version: number;
   //ms comment : Last time the app was open

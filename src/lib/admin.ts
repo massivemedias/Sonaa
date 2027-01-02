@@ -37,6 +37,12 @@ export interface Membre {
   /** Son pays, code ISO a deux lettres, ou null. */
   //ms comment : Country
   readonly pays: string | null;
+  //ms comment : First name, if known
+  readonly prenom: string | null;
+  //ms comment : Last name, if known
+  readonly nom_famille: string | null;
+  //ms comment : Resolved full name, if known
+  readonly nom_complet: string | null;
 }
 
 //ms comment : A sound, as the admin sees it

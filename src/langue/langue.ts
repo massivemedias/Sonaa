@@ -1978,6 +1978,18 @@ interface Dictionnaire {
   readonly lienParti: string;
   //ms comment : Text: "Your email"
   readonly tonAdresse: string;
+  //ms comment : Field label for first name
+  readonly prenom: string;
+  //ms comment : Field label for last name
+  readonly nomFamille: string;
+  //ms comment : Error shown when first or last name is missing
+  readonly identiteRequise: string;
+  //ms comment : Title of the quick post-login identity prompt
+  readonly identiteTitre: string;
+  //ms comment : Explanation inside the quick post-login identity prompt
+  readonly identiteTexte: string;
+  //ms comment : Generic continue button label
+  readonly continuer: string;
   //ms comment : Text: "Sending..."
   readonly envoiEnCours: string;
   //ms comment : Text: "Send me a link"
@@ -2058,6 +2070,8 @@ interface Dictionnaire {
   readonly adminMoyen: string;
   //ms comment : Text: "Artist"
   readonly adminArtiste: string;
+  //ms comment : Admin column header for resolved full name
+  readonly adminNomComplet: string;
   //ms comment : Text that changes with its values, such as "... track..., ... public"
   readonly adminNMixtapes: (n: number, publies: number) => string;
   //ms comment : Text that changes with its values, such as "... event..."
@@ -4190,6 +4204,12 @@ const FR: Dictionnaire = {
   lienParti:
     'Un lien de connexion vient de partir. Ouvre-le depuis ce navigateur, tu reviendras exactement ici.',
   tonAdresse: 'Ton adresse',
+  prenom: 'Prénom',
+  nomFamille: 'Nom',
+  identiteRequise: 'Indique ton prénom et ton nom.',
+  identiteTitre: 'Un dernier détail',
+  identiteTexte: 'Indique ton prénom et ton nom pour compléter ton compte et faciliter le support.',
+  continuer: 'Continuer',
   envoiEnCours: 'Envoi…',
   recevoirLien: 'Recevoir un lien',
   serviceIndisponible: 'La connexion n’est pas disponible ici.',
@@ -4204,7 +4224,7 @@ const FR: Dictionnaire = {
   motDePasse: 'Mot de passe',
   creerUnCompte: 'Créer un compte',
   creerMonCompte: 'Créer mon compte',
-  creerCompteUsage: 'Une adresse courriel et un mot de passe d’au moins 8 caractères, c’est tout. Aucun courriel à confirmer.',
+  creerCompteUsage: 'Ton prénom, ton nom, ton courriel et un mot de passe d’au moins 8 caractères, c’est tout. Aucun courriel à confirmer.',
   usageInscription: 'Un compte pour écouter les sets, garder tes écoutes, proposer des morceaux et voter.',
   ouAvecTonCourriel: 'ou avec ton courriel',
   compteCree: 'Compte créé, tu es connecté.',
@@ -4230,6 +4250,7 @@ const FR: Dictionnaire = {
   adminDerniereConnexion: 'Dernière connexion',
   adminMoyen: 'Connexion',
   adminArtiste: 'Artiste',
+  adminNomComplet: 'Prénom et nom',
   adminNMixtapes: (n, publies) => `${n} son${n > 1 ? 's' : ''}, dont ${publies} public${publies > 1 ? 's' : ''}`,
   adminNSoirees: (n) => `${n} soirée${n > 1 ? 's' : ''}`,
   adminJamais: 'jamais',
@@ -6131,6 +6152,12 @@ const EN: Dictionnaire = {
   lienParti:
     'A sign-in link is on its way. Open it from this browser and you will come back right here.',
   tonAdresse: 'Your email',
+  prenom: 'First name',
+  nomFamille: 'Last name',
+  identiteRequise: 'Please enter your first and last name.',
+  identiteTitre: 'One quick detail',
+  identiteTexte: 'Enter your first and last name to complete your account and help with support.',
+  continuer: 'Continue',
   envoiEnCours: 'Sending…',
   recevoirLien: 'Send me a link',
   serviceIndisponible: 'Sign-in is not available here.',
@@ -6145,7 +6172,7 @@ const EN: Dictionnaire = {
   motDePasse: 'Password',
   creerUnCompte: 'Create an account',
   creerMonCompte: 'Create my account',
-  creerCompteUsage: 'An email address and a password of at least 8 characters, that is all. No email to confirm.',
+  creerCompteUsage: 'Your name, email address and a password of at least 8 characters, that is all. No email to confirm.',
   usageInscription: 'An account to play the sets, keep your listens, suggest tracks and vote.',
   ouAvecTonCourriel: 'or with your email',
   compteCree: 'Account created, you are signed in.',
@@ -6171,6 +6198,7 @@ const EN: Dictionnaire = {
   adminDerniereConnexion: 'Last sign-in',
   adminMoyen: 'Sign-in',
   adminArtiste: 'Artist',
+  adminNomComplet: 'Full name',
   adminNMixtapes: (n, publies) => `${n} track${n === 1 ? '' : 's'}, ${publies} public`,
   adminNSoirees: (n) => `${n} event${n === 1 ? '' : 's'}`,
   adminJamais: 'never',

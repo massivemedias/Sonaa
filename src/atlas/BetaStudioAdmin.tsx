@@ -139,6 +139,7 @@ export function BetaStudioAdmin() {
               <thead>
                 <tr>
                   <th>{t.tonAdresse}</th>
+                  <th>{t.adminNomComplet}</th>
                   <th>{mots.version}</th>
                   <th>{mots.vu}</th>
                   <th>{mots.retours}</th>
@@ -149,6 +150,7 @@ export function BetaStudioAdmin() {
                 {gens.map((g) => (
                   <tr key={g.user_id} className={g.coupe_le ? 'admin-regle' : undefined}>
                     <td>{g.courriel}</td>
+                    <td>{g.nom_complet ?? '·'}</td>
                     <td>1.2.{g.version}</td>
                     <td>{moment(g.vu_le)}</td>
                     <td>{g.retours}</td>

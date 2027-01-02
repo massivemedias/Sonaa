@@ -31,7 +31,9 @@ import {
   connexionMotDePasse,
   creerCompte,
   demanderNouveauMotDePasse,
+  enregistrerIdentite,
   envoyerLienMagique,
+  lireIdentite,
   lireRetourDeConnexion,
   memoriserIntention,
   seDeconnecter
@@ -140,6 +142,14 @@ export function AuthButton() {
   const [moderateur, setModerateur] = useState(false);
   //ms comment : Email typed
   const [email, setEmail] = useState('');
+  //ms comment : First name typed
+  const [prenom, setPrenom] = useState('');
+  //ms comment : Last name typed
+  const [nom, setNom] = useState('');
+  //ms comment : Sending state for the quick post-login identity form
+  const [identiteEnvoi, setIdentiteEnvoi] = useState<'repos' | 'envoi'>('repos');
+  //ms comment : Error message for the quick post-login identity form
+  const [identiteErreur, setIdentiteErreur] = useState<string | null>(null);
   //ms comment : Password typed
   const [motDePasse, setMotDePasse] = useState('');
   //ms comment : Where the sending is: idle, sending or sent
@@ -168,6 +178,16 @@ export function AuthButton() {
   const formulaire = useRef<HTMLFormElement | null>(null);
 
   const connecte = session !== null;
+  const identite = connecte ? lireIdentite(session?.user.user_metadata) : null;
+  const manqueIdentite = Boolean(connecte && !chargement && identite && !identite.complete && mode !== 'nouveau');
+
+  //ms comment : Prefills known partial name when the quick identity prompt appears
+  useEffect(() => {
+    if (!manqueIdentite || !identite) return;
+    setIdentiteErreur(null);
+    setPrenom((avant) => (avant.trim() ? avant : identite.prenom));
+    setNom((avant) => (avant.trim() ? avant : identite.nom));
+  }, [manqueIdentite, identite?.prenom, identite?.nom]);
 
   //ms comment : Remembers that an account was used here
   useEffect(() => {
@@ -373,23 +393,55 @@ export function AuthButton() {
          deja les regles (adresse, huit signes) : on lui fait montrer ce qui
          manque, comme au bouton d'envoi. */
       if (formulaire.current && !formulaire.current.reportValidity()) return;
+      if (creer && (!prenom.trim() || !nom.trim())) {
+        setMessage(t.identiteRequise);
+        return;
+      }
       if (!email.trim() || !motDePasse) {
         setMessage(t.motDePasseTropCourt(MOT_DE_PASSE_MIN));
         return;
       }
       setEnvoi('envoi');
       setMessage(null);
-      const r = creer ? await creerCompte(email, motDePasse) : await connexionMotDePasse(email, motDePasse);
+      const r = creer
+        ? await creerCompte(email, motDePasse, { prenom: prenom.trim(), nom: nom.trim() })
+        : await connexionMotDePasse(email, motDePasse);
       setEnvoi('repos');
       if (r.ok) {
         setMotDePasse('');
+        if (creer) {
+          setPrenom('');
+          setNom('');
+        }
         setOuvert(false);
         setMode('mdp');
         setConfirmation(creer ? t.compteCree : null);
         window.setTimeout(() => setConfirmation(null), 6000);
       } else setMessage(r.message);
     },
-    [email, motDePasse]
+    [email, motDePasse, prenom, nom]
+  );
+
+  //ms comment : Saves first and last name from the quick post-login prompt
+  const parIdentite = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!prenom.trim() || !nom.trim()) {
+        setIdentiteErreur(t.identiteRequise);
+        return;
+      }
+      setIdentiteEnvoi('envoi');
+      setIdentiteErreur(null);
+      const r = await enregistrerIdentite(prenom, nom);
+      setIdentiteEnvoi('repos');
+      if (r.ok) {
+        setPrenom('');
+        setNom('');
+      } else {
+        setIdentiteErreur(r.message);
+      }
+    },
+    [prenom, nom]
   );
 
   //ms comment : Sends the email for a forgotten password
@@ -751,6 +803,32 @@ export function AuthButton() {
                 {mode === 'creer' && (
                   <form ref={formulaire} className="authb-creation" onSubmit={(e) => { e.preventDefault(); void parMotDePasse(true); }}>
                     {message && <p className="authb-message" role="alert">{message}</p>}
+                    <div className="authb-nom-ligne">
+                      <div className="authb-nom-champ">
+                        <label htmlFor="authb-prenom">{t.prenom}</label>
+                        <input
+                          id="authb-prenom"
+                          type="text"
+                          value={prenom}
+                          onChange={(e) => setPrenom(e.target.value)}
+                          autoComplete="given-name"
+                          maxLength={80}
+                          required
+                        />
+                      </div>
+                      <div className="authb-nom-champ">
+                        <label htmlFor="authb-nom">{t.nomFamille}</label>
+                        <input
+                          id="authb-nom"
+                          type="text"
+                          value={nom}
+                          onChange={(e) => setNom(e.target.value)}
+                          autoComplete="family-name"
+                          maxLength={80}
+                          required
+                        />
+                      </div>
+                    </div>
                     <label htmlFor="authb-email">{t.tonAdresse}</label>
                     <input
                       id="authb-email"
@@ -833,6 +911,54 @@ export function AuthButton() {
             {/* LA LIGNE SUR LES DONNÉES EST UNE PROMESSE, pas une mention
                 légale : elle dit ce que le site fait, et le site le tient. */}
             <p className="authb-donnees">{t.promesseDonnees}</p>
+          </div>
+        </div>
+      )}
+
+      {manqueIdentite && (
+        <div className="authb-voile">
+          <div className="authb-panneau" role="dialog" aria-modal="true" aria-label={t.identiteTitre}>
+            <h2>{t.identiteTitre}</h2>
+            <p className="authb-usage">{t.identiteTexte}</p>
+            <form onSubmit={(e) => void parIdentite(e)}>
+              <div className="authb-nom-ligne">
+                <div className="authb-nom-champ">
+                  <label htmlFor="authb-id-prenom">{t.prenom}</label>
+                  <input
+                    id="authb-id-prenom"
+                    type="text"
+                    value={prenom}
+                    onChange={(e) => {
+                      setPrenom(e.target.value);
+                      setIdentiteErreur(null);
+                    }}
+                    autoComplete="given-name"
+                    autoFocus
+                    maxLength={80}
+                    required
+                  />
+                </div>
+                <div className="authb-nom-champ">
+                  <label htmlFor="authb-id-nom">{t.nomFamille}</label>
+                  <input
+                    id="authb-id-nom"
+                    type="text"
+                    value={nom}
+                    onChange={(e) => {
+                      setNom(e.target.value);
+                      setIdentiteErreur(null);
+                    }}
+                    autoComplete="family-name"
+                    maxLength={80}
+                    required
+                  />
+                </div>
+              </div>
+              {identiteErreur && <p className="authb-message" role="alert">{identiteErreur}</p>}
+              <button type="submit" className="authb-principal" disabled={identiteEnvoi === 'envoi'}>
+                {identiteEnvoi === 'envoi' ? t.envoiEnCours : t.continuer}
+              </button>
+            </form>
           </div>
         </div>
       )}

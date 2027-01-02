@@ -167,6 +167,70 @@ export interface TexteStudioPage {
     readonly sujet: string;
     readonly genres: { readonly bogue: string; readonly changement: string };
   };
+  /** Le suivi technique et d'utilisation de Sonaa Studio, dans l'admin. */
+  //ms comment : Texts of the Studio telemetry view, in the admin
+  readonly suivi: {
+    readonly onglet: string;
+    readonly titre: string;
+    readonly intro: string;
+    readonly recherche: string;
+    readonly trierPar: string;
+    readonly vide: string;
+    readonly details: string;
+    readonly fermer: string;
+    readonly retours: (n: number) => string;
+    readonly appareils: (n: number) => string;
+    readonly moyenne: (d: string) => string;
+    readonly plantages: (n: number) => string;
+    readonly xruns: (n: number) => string;
+    readonly resume: {
+      readonly utilisateurs: string;
+      readonly sessions: string;
+      readonly duree: string;
+      readonly plantages: string;
+      readonly xruns: string;
+      readonly exports: string;
+      readonly publications: string;
+    };
+    readonly tris: {
+      readonly activite: string;
+      readonly duree: string;
+      readonly sessions: string;
+      readonly plantages: string;
+    };
+    readonly colonnes: {
+      readonly utilisateur: string;
+      readonly appareil: string;
+      readonly version: string;
+      readonly sessions: string;
+      readonly duree: string;
+      readonly stabilite: string;
+      readonly vu: string;
+    };
+    readonly detail: {
+      readonly appareils: string;
+      readonly sessions: string;
+      readonly modele: string;
+      readonly os: string;
+      readonly cpu: string;
+      readonly ecran: string;
+      readonly audio: string;
+      readonly plugins: string;
+      readonly version: string;
+      readonly langue: string;
+      readonly vu: string;
+      readonly debut: string;
+      readonly duree: string;
+      readonly xruns: string;
+      readonly activite: string;
+      readonly etat: string;
+    };
+    readonly etats: {
+      readonly normale: string;
+      readonly plantage: string;
+      readonly enCours: string;
+    };
+  };
   //ms comment : Texts of the chapter about the views
   readonly vues: Chapitre;
   //ms comment : Texts of the chapter about the synths
@@ -405,6 +469,68 @@ export const STUDIO_PAGE_FR: TexteStudioPage = {
     captureAlt: 'Capture d’écran jointe au message',
     sujet: 'Ton message sur Sonaa Studio',
     genres: { bogue: 'Bogue', changement: 'Changement' },
+  },
+  suivi: {
+    onglet: 'Suivi Studio',
+    titre: 'Suivi par utilisateur',
+    intro: 'Appareils, ouvertures, durée, coupures audio et plantages envoyés par Sonaa Studio (désactivable dans Préférences, onglet Mise à jour).',
+    recherche: 'Filtrer par courriel, artiste, OS ou version',
+    trierPar: 'Trier par',
+    vide: 'Aucune donnée reçue pour le moment.',
+    details: 'Détails',
+    fermer: 'Fermer',
+    retours: (n) => (n === 0 ? '0 message' : n === 1 ? '1 message' : `${n} messages`),
+    appareils: (n) => `${n} appareils`,
+    moyenne: (d) => `moy. ${d}`,
+    plantages: (n) => (n === 0 ? '0 plantage' : n === 1 ? '1 plantage' : `${n} plantages`),
+    xruns: (n) => (n === 1 ? '1 coupure' : `${n} coupures`),
+    resume: {
+      utilisateurs: 'Utilisateurs',
+      sessions: 'Ouvertures',
+      duree: 'Temps total',
+      plantages: 'Plantages',
+      xruns: 'Coupures',
+      exports: 'Exports',
+      publications: 'Publications',
+    },
+    tris: {
+      activite: 'Dernière activité',
+      duree: 'Temps total',
+      sessions: 'Ouvertures',
+      plantages: 'Plantages',
+    },
+    colonnes: {
+      utilisateur: 'Utilisateur',
+      appareil: 'Appareil',
+      version: 'Version',
+      sessions: 'Ouvertures',
+      duree: 'Durée',
+      stabilite: 'Stabilité',
+      vu: 'Vu',
+    },
+    detail: {
+      appareils: 'Appareils enregistrés',
+      sessions: 'Dernières sessions',
+      modele: 'Modèle',
+      os: 'Système',
+      cpu: 'CPU et RAM',
+      ecran: 'Écran',
+      audio: 'Audio',
+      plugins: 'Plugins tiers',
+      version: 'Version',
+      langue: 'Langue et thème',
+      vu: 'Dernière vue',
+      debut: 'Début',
+      duree: 'Durée',
+      xruns: 'Coupures',
+      activite: 'Exp. / Pub.',
+      etat: 'État',
+    },
+    etats: {
+      normale: 'Normale',
+      plantage: 'Plantage',
+      enCours: 'En cours',
+    },
   },
   vues: {
     titre: 'Live et Track',
@@ -670,6 +796,68 @@ export const STUDIO_PAGE_EN: TexteStudioPage = {
     captureAlt: 'Screenshot sent with the message',
     sujet: 'Your message about Sonaa Studio',
     genres: { bogue: 'Bug', changement: 'Change' },
+  },
+  suivi: {
+    onglet: 'Studio Telemetry',
+    titre: 'Per-user telemetry',
+    intro: 'Devices, launches, usage time, audio dropouts and crashes sent by Sonaa Studio (opt-out in Preferences, Updates tab).',
+    recherche: 'Filter by email, artist, OS or version',
+    trierPar: 'Sort by',
+    vide: 'No telemetry received yet.',
+    details: 'Details',
+    fermer: 'Close',
+    retours: (n) => (n === 0 ? '0 messages' : n === 1 ? '1 message' : `${n} messages`),
+    appareils: (n) => `${n} devices`,
+    moyenne: (d) => `avg ${d}`,
+    plantages: (n) => (n === 0 ? '0 crashes' : n === 1 ? '1 crash' : `${n} crashes`),
+    xruns: (n) => (n === 1 ? '1 dropout' : `${n} dropouts`),
+    resume: {
+      utilisateurs: 'Users',
+      sessions: 'Launches',
+      duree: 'Total time',
+      plantages: 'Crashes',
+      xruns: 'Dropouts',
+      exports: 'Exports',
+      publications: 'Publications',
+    },
+    tris: {
+      activite: 'Last seen',
+      duree: 'Total time',
+      sessions: 'Launches',
+      plantages: 'Crashes',
+    },
+    colonnes: {
+      utilisateur: 'User',
+      appareil: 'Device',
+      version: 'Version',
+      sessions: 'Launches',
+      duree: 'Time',
+      stabilite: 'Stability',
+      vu: 'Last seen',
+    },
+    detail: {
+      appareils: 'Registered devices',
+      sessions: 'Latest sessions',
+      modele: 'Model',
+      os: 'OS',
+      cpu: 'CPU and RAM',
+      ecran: 'Display',
+      audio: 'Audio',
+      plugins: '3rd-party plugins',
+      version: 'Version',
+      langue: 'Lang and theme',
+      vu: 'Last seen',
+      debut: 'Started',
+      duree: 'Duration',
+      xruns: 'Dropouts',
+      activite: 'Exp. / Pub.',
+      etat: 'Status',
+    },
+    etats: {
+      normale: 'Normal',
+      plantage: 'Crash',
+      enCours: 'Active',
+    },
   },
   vues: {
     titre: 'Live and Track',

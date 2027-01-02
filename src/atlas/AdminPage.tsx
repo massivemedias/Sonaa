@@ -24,6 +24,7 @@ import { DemosAdmin, LabelsAdmin } from './DemosAdmin.tsx';
 import { RefreshAdmin } from './RefreshAdmin.tsx';
 import { AttenteStudioAdmin } from './AttenteStudioAdmin.tsx';
 import { BetaStudioAdmin } from './BetaStudioAdmin.tsx';
+import { SuiviStudioAdmin } from './SuiviStudioAdmin.tsx';
 import { MessagesAdmin } from './MessagesAdmin.tsx';
 import { NouveautesAdmin } from './NouveautesAdmin.tsx';
 import { CommentsModeration } from './CommentsModeration.tsx';
@@ -46,7 +47,7 @@ import './admin.css';
 const ReelDuJeudi = lazy(() => import('./ReelDuJeudi.tsx').then((m) => ({ default: m.ReelDuJeudi })));
 
 //ms comment : The tabs of the admin
-type Onglet = 'studio' | 'beta' | 'retours' | 'stats' | 'seo' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
+type Onglet = 'studio' | 'beta' | 'suivi' | 'retours' | 'stats' | 'seo' | 'membres' | 'sets' | 'soirees' | 'mises' | 'reel' | 'commentaires' | 'artistes' | 'refresh' | 'nouveautes' | 'annonces' | 'labels' | 'demos';
 
 //ms comment : Tab asked by the address
 const lireOnglet = (): Onglet => {
@@ -59,6 +60,7 @@ const lireOnglet = (): Onglet => {
   if (h.startsWith('#/admin/artistes')) return 'artistes';
   if (h.startsWith('#/admin/studio')) return 'studio';
   if (h.startsWith('#/admin/beta')) return 'beta';
+  if (h.startsWith('#/admin/suivi')) return 'suivi';
   if (h.startsWith('#/admin/retours')) return 'retours';
   if (h.startsWith('#/admin/stats')) return 'stats';
   if (h.startsWith('#/admin/seo')) return 'seo';
@@ -77,6 +79,8 @@ const ONGLETS: readonly { id: Onglet; label: () => string }[] = [
   { id: 'studio', label: () => t.studioPage.attente.onglet },
   /* LA FIN DE LA BETA ET SON INTERRUPTEUR (ADR-150). */
   { id: 'beta', label: () => t.studioPage.beta.onglet },
+  /* LE SUIVI TECHNIQUE ET D'UTILISATION par utilisateur (ADR-167). */
+  { id: 'suivi', label: () => t.studioPage.suivi.onglet },
   /* CE QUE LES GENS SIGNALENT depuis le logiciel (ADR-147). */
   { id: 'retours', label: () => t.contact.admin.onglet },
   /* LE BOUTON REFRESH, depuis le 28 novembre 2026 : voir RefreshAdmin.tsx. */
@@ -181,6 +185,7 @@ export function AdminPage() {
               {onglet === 'membres' && <Membres />}
               {onglet === 'studio' && <AttenteStudioAdmin />}
               {onglet === 'beta' && <BetaStudioAdmin />}
+              {onglet === 'suivi' && <SuiviStudioAdmin />}
               {onglet === 'retours' && <MessagesAdmin />}
               {onglet === 'stats' && <StatsSite />}
               {onglet === 'seo' && <SeoAdmin />}
@@ -242,6 +247,7 @@ function Membres() {
           <thead>
             <tr>
               <th>{t.tonAdresse}</th>
+              <th>{t.adminNomComplet}</th>
               <th>{t.adminArtiste}</th>
               <th>{t.villeLibelle}</th>
               <th>{t.adminInscritLe}</th>
@@ -258,6 +264,7 @@ function Membres() {
                   {m.courriel}
                   {m.moderateur && <span className="admin-etiquette">{t.moderationMenu}</span>}
                 </td>
+                <td>{m.nom_complet ?? '·'}</td>
                 <td>{m.artiste_nom ? <a href={`#/mixtapes/a/${m.user_id}`}>{m.artiste_nom}</a> : '·'}</td>
                 {/* La ville choisie dans la liste ou le profil, ou celle d'une soiree que la personne a deposee */}
                 <td>{m.ville ? `${m.ville}${m.pays ? `, ${m.pays}` : ''}` : (villesSoirees.get(m.user_id) ?? '·')}</td>
