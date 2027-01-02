@@ -472,7 +472,34 @@ a.lb-source {
 /* SUR LA GALERIE, la rangee prend toute la largeur. */
 /*ms comment : Label grid: recent; sets its place */
 .lbg-recentes {
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+}
+/*ms comment : Label grid: recent vinyl sleeve card */
+.lbg-recentes .lb-recente {
+  overflow: hidden;
+  border: 1px solid var(--st-bord);
+  border-radius: var(--rayon-carte);
+  background: var(--st-case);
+  transition: transform 160ms ease, border-color 140ms ease;
+}
+.lbg-recentes .lb-recente:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.lbg-recentes .lb-recente a {
+  gap: 0;
+  height: 100%;
+}
+.lbg-recentes .lb-recente img,
+.lbg-recentes .lb-recente .lb-sortie-vide {
+  border-radius: 0;
+  margin-bottom: 0;
+}
+/*ms comment : Label grid: recent sleeve footer text container */
+.lb-recente-pied {
+  display: grid;
+  gap: 2px;
+  padding: 10px 11px 12px;
 }
 @media (max-width: 720px) {
   .lb-recentes {
@@ -628,28 +655,92 @@ a.lb-source {
 .lbg-tete {
   gap: var(--espace-12);
 }
-/*ms comment : Label grid: tools; in one row */
+/*ms comment : Label grid: retro espresso tools rail */
 .lbg-outils {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.8fr) auto auto minmax(180px, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--st-bord);
+  background: var(--st-fenetre);
+}
+/*ms comment : Label grid: search box wrapping icon, input and clear button */
+.lbg-chercher-boite {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/*ms comment : Label grid: magnifying glass icon inside search field */
+.lbg-chercher-icone {
+  position: absolute;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  pointer-events: none;
+}
+/*ms comment : Label grid: clear button inside search field */
+.lbg-chercher-effacer {
+  position: absolute;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--encre-douce);
+  cursor: pointer;
+}
+.lbg-chercher-effacer:hover {
+  color: var(--encre);
+}
+.lbg-chercher-effacer svg {
+  width: 14px;
+  height: 14px;
+}
+/*ms comment : Label grid: active filter summary line under tools rail */
+.lbg-filtre-etat {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-8) var(--espace-32);
   align-items: center;
-  margin-top: var(--espace-16);
+  gap: 8px 16px;
+  margin-top: -16px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
 }
-/* L'INTERTITRE DE L'INDEX DES LABELS, comme ceux des autres pages : capitales
-   d'affiche sous un filet (ADR-125). Sur la fiche d'un label, le petit
-   libelle reste. */
+/*ms comment : Label grid: discreet reset link for active filters */
+.lbg-filtre-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lbg-filtre-reset:hover {
+  color: var(--accent-jaune);
+}
+/* L'INTERTITRE DE L'INDEX DES LABELS : Fredoka net sous un filet discret. */
 /*ms comment : Label page: title, inside the section; sets its spacing */
 .lbg .lbg-section > .lb-titre {
   margin: 0 0 var(--espace-24);
   padding-top: var(--espace-24);
   border-top: 1px solid var(--filet-fort);
   font-family: var(--police-titre);
-  font-stretch: 62%;
-  font-weight: 850;
   font-size: var(--titre-intertitre);
-  line-height: 0.9;
-  letter-spacing: 0.005em;
+  line-height: 1.05;
   color: var(--encre-vive);
 }
 /* DES CHAMPS A SIMPLE TRAIT ET DES MOTS SOULIGNES, comme les outils de
@@ -701,8 +792,8 @@ a.lb-source {
   color: var(--accent);
 }
 .lbg-chercher {
-  flex: 1 1 16rem;
-  max-width: 26rem;
+  width: 100%;
+  min-width: 0;
 }
 .lbg-chercher:focus-visible,
 .lbg-pays:focus-visible,
@@ -769,49 +860,99 @@ a.lb-source {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: var(--espace-24);
 }
-/*ms comment : Label grid: card, its links; laid out as a grid */
+/*ms comment : Label grid: flat retro card shell */
+.lbg-carte {
+  --bande-fond: var(--st-case);
+  --bande-encre: var(--ink-primary);
+  --bande-douce: var(--ink-secondary);
+  --bande-compte: var(--accent);
+  overflow: hidden;
+  border: 1px solid var(--st-bord);
+  border-radius: var(--rayon-carte);
+  background: var(--st-case);
+  transition: transform 160ms ease, border-color 140ms ease;
+}
+.lbg-carte:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.lbg-carte-une[data-bande='1'] { --bande-fond: var(--ruban-1); --bande-encre: #211710; --bande-douce: #2f2015; --bande-compte: #150e09; }
+.lbg-carte-une[data-bande='2'] { --bande-fond: var(--ruban-2); --bande-encre: #211710; --bande-douce: #2f2015; --bande-compte: #150e09; }
+.lbg-carte-une[data-bande='3'] { --bande-fond: var(--ruban-3); --bande-encre: #211710; --bande-douce: #2f2015; --bande-compte: #150e09; }
+.lbg-carte-une[data-bande='4'] { --bande-fond: var(--ruban-4); --bande-encre: #211710; --bande-douce: #423326; --bande-compte: #16303b; }
+.lbg-carte-une[data-bande='5'] { --bande-fond: var(--ruban-5); --bande-encre: #211710; --bande-douce: #2d251b; --bande-compte: #150e09; }
+.lbg-carte-une[data-bande='6'] { --bande-fond: var(--ruban-6); --bande-encre: #211710; --bande-douce: #162e2b; --bande-compte: #150e09; }
+.lbg-carte-une[data-bande='7'] { --bande-fond: var(--ruban-7); --bande-encre: #f1faee; --bande-douce: #c6d3cd; --bande-compte: var(--ruban-3); }
+/*ms comment : Label grid: card, its links; laid out as a flex column */
 .lbg-carte a {
-  display: grid;
-  gap: 2px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   color: inherit;
   text-decoration: none;
 }
-/*ms comment : Label page: logo, inside the card; sets its spacing */
+/*ms comment : Label page: logo, inside the card; square top edge inside card shell */
 .lbg-carte .lb-logo {
-  margin-bottom: var(--espace-8);
-  transition: transform 260ms var(--motion-ease), box-shadow 260ms ease;
-}
-.lbg-carte a:hover .lb-logo,
-.lbg-carte a:focus-visible .lb-logo {
-  transform: translateY(-4px);
-  box-shadow:
-    0 18px 40px -22px color-mix(in oklch, var(--accent) 80%, transparent),
-    inset 0 0 0 2px var(--accent);
+  border-radius: 0;
+  transition: transform 220ms ease;
 }
 .lbg-carte a:focus-visible {
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/*ms comment : Label grid: printed footer strip below the logo */
+.lbg-carte-pied {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  background: var(--bande-fond);
 }
 /*ms comment : Label grid: name; sets its text style */
 .lbg-nom {
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--ink-primary);
+  color: var(--bande-encre);
 }
-/*ms comment : Label grid: name, inside the featured card; sets its text style */
+/*ms comment : Label grid: name, inside the featured card; sets its Fredoka display font */
 .lbg-carte-une .lbg-nom {
-  font-size: 1.125rem;
+  font-family: var(--police-titre);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.15;
 }
 /*ms comment : Label grid: facts; sets its text style */
 .lbg-faits {
   font-size: 0.75rem;
-  color: var(--ink-secondary);
+  color: var(--bande-douce);
 }
 /*ms comment : Label grid: count; sets its text style */
 .lbg-compte {
   font-size: 0.75rem;
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--bande-compte);
+  font-weight: 700;
+}
+@media (max-width: 959px) {
+  .lbg-outils {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lbg-chercher-boite {
+    grid-column: 1 / -1;
+  }
+  .lbg-tri {
+    justify-self: start;
+  }
+  .lbg-qc,
+  .lbg-pays {
+    width: 100%;
+  }
+}
+@media (max-width: 639px) {
+  .lbg-outils {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 520px) {
   .lbg-grille {
@@ -820,9 +961,6 @@ a.lb-source {
   .lbg-grille-une {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .lbg-chercher {
-    max-width: none;
-  }
 }
 @media (max-width: 899px) {
   .lbg-tri button {
@@ -830,6 +968,8 @@ a.lb-source {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .lbg-carte,
+  .lbg-recentes .lb-recente,
   .lbg-carte .lb-logo {
     transition: none;
   }
@@ -854,170 +994,292 @@ a.lb-source {
   font-size: var(--titre-rangee);
 }
 
-/* ═══ LA CARTE MONDIALE DES MAISONS MERES (ADR-125) ═══ */
-/*ms comment : Label map: block; laid out as a grid */
+/* ═══ LA CARTE MONDIALE DES MAISONS MERES (RETRO SONAA) ═══ */
+/*ms comment : Label map: framed retro atlas sheet with seven-colour top ribbon */
 .lbc-bloc {
   display: grid;
-  gap: var(--espace-12);
+  gap: 0;
   scroll-margin-top: 72px;
+  padding-top: 14px;
+  border: 1px solid var(--st-bord);
+  border-radius: 0;
+  overflow: clip;
+  background-color: var(--st-fenetre);
+  background-image: linear-gradient(
+    180deg,
+    var(--ruban-1) 0 calc(100% / 7),
+    var(--ruban-2) 0 calc(200% / 7),
+    var(--ruban-3) 0 calc(300% / 7),
+    var(--ruban-4) 0 calc(400% / 7),
+    var(--ruban-5) 0 calc(500% / 7),
+    var(--ruban-6) 0 calc(600% / 7),
+    var(--ruban-7) 0
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 14px;
 }
-/*ms comment : Label map: header; in one row */
+/*ms comment : Label map: deep petrol header strip matching SONAA retro posters */
 .lbc-entete {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--espace-12) var(--espace-24);
+  gap: 16px 24px;
+  padding: 22px 26px 20px;
+  border-bottom: 1px solid var(--st-bord);
+  background: #16303b;
 }
 /*ms comment : Label map: titles; laid out as a grid */
 .lbc-titres {
   display: grid;
-  gap: var(--espace-4);
+  gap: 6px;
   min-width: 0;
 }
+/*ms comment : Label map: main Fredoka heading inside petrol header */
 .lbc-titres .lb-titre {
   margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--police-titre);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: #f1faee;
+}
+.lbc-titres .lb-note {
+  max-width: 68ch;
+  font-size: 0.9rem;
+  color: #d9c9b2;
 }
 /*ms comment : Label map: zones; in one row */
 .lbc-zones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--espace-20, 20px);
+  gap: 2px;
 }
-/*ms comment : Label map: zone; sets its size */
+/*ms comment : Label map: zone button base dimensions */
 .lbc-zone {
   min-height: 44px;
   min-width: 44px;
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: var(--ink-secondary);
-  font-family: var(--police-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: var(--chasse-mono);
-  text-transform: uppercase;
   cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease;
-}
-.lbc-zone:hover {
-  color: var(--ink-primary);
-}
-.lbc-zone[aria-pressed='true'] {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
 }
 /* LA CARTE A GAUCHE, L'INDEX DES VILLES A DROITE ; sur un telephone,
    l'index passe sous la carte. Une ville ouverte remplace les deux par sa
-   liste. Aucune boite : des filets entre les rangees, et rien colle au bord
-   gauche (DESIGN.md, section 10). */
-/*ms comment : Label map: body; laid out as a grid */
+   liste. Zero crochet a gauche : 1 px de fond entre les deux colonnes. */
+/*ms comment : Label map: two-column body separated by a 1px dark seam */
 .lbc-corps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: 1px solid var(--filet-fort);
-  border-bottom: 1px solid var(--filet-fort);
+  gap: 1px;
+  background: var(--st-bord);
 }
 .lbc-corps[hidden] {
   display: none;
 }
+/*ms comment : Label map: left column holding map canvas and legend bar */
+.lbc-carte-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #16303b;
+}
 /*ms comment : Label map: frame; sets its background */
 .lbc-cadre {
   width: 100%;
-  height: 480px;
-  background: #121212;
+  height: 500px;
+  background: #16303b;
 }
-/*ms comment : Label map: panel; scrolls */
+/*ms comment : Label map: bottom legend strip showing the four-step ribbon scale */
+.lbc-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--st-bord);
+  background: var(--st-fenetre);
+}
+/*ms comment : Label map: legend title */
+.lbc-legende-titre {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+/*ms comment : Label map: legend tier list */
+.lbc-legende-paliers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+.lbc-legende-paliers li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/*ms comment : Label map: square legend swatch coloured by tier */
+.lbc-legende-puce {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--st-bord);
+  border-radius: 2px;
+}
+/*ms comment : Four-step retro colour mapping for legend swatches, rank badges and gauges */
+:is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='1'] {
+  background: #2a9d8f;
+}
+:is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='2'] {
+  background: #ffc857;
+}
+:is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='3'] {
+  background: #ffa031;
+}
+:is(.lbc-legende-puce, .lbc-ville-rang, .lbc-ville-jauge > span)[data-palier='4'] {
+  background: #ff7a00;
+}
+/*ms comment : Label map: right city ranking panel */
 .lbc-panneau {
   position: relative;
   box-sizing: border-box;
   min-width: 0;
   max-height: 34rem;
   overflow-y: auto;
-  padding: var(--espace-16) 0 var(--espace-24);
-  border-top: 1px solid var(--filet-fort);
+  padding: 0;
+  background: var(--st-case);
   scrollbar-width: thin;
 }
 @media (min-width: 960px) {
   .lbc-corps {
     grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
-    column-gap: var(--espace-24);
   }
   .lbc-panneau {
-    height: 480px;
+    height: 541px;
     max-height: none;
-    border-top: 0;
     overscroll-behavior: contain;
   }
 }
-
-/* L'index des villes : le nom, le pays dessous, le nombre de labels a droite. */
+/*ms comment : Label map: sticky panel heading row with total badge */
+.lbc-panneau-tete {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--st-bord);
+  background: var(--st-fenetre);
+}
+.lbc-panneau-tete-suite {
+  border-top: 1px solid var(--st-bord);
+}
 /*ms comment : Label map: index title; sets its text style */
 .lbc-index-titre {
-  margin: 0 0 var(--espace-8);
-  font-family: var(--police-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: var(--chasse-mono);
-  text-transform: uppercase;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--ink-secondary);
 }
-/*ms comment : Label map: index title, inside the cities; sets its spacing */
-.lbc-villes + .lbc-index-titre,
-.lbc-tout + .lbc-index-titre {
-  margin-top: var(--espace-24);
+/*ms comment : Label map: total cities badge */
+.lbc-index-total {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--st-bouton);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
-/*ms comment : Label map: cities; sets its spacing */
+/*ms comment : Label map: empty message padding inside panel */
+.lbc-vide {
+  padding: 18px;
+}
+/*ms comment : Label map: cities and open city labels list */
 .lbc-villes,
 .lbc-labels {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--filet-fort);
 }
-/*ms comment : Label map: city; laid out as a grid */
+/*ms comment : Label map: city row with rank square, info bar and count */
 .lbc-ville {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'nom n'
-    'pays n';
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: var(--espace-12);
+  column-gap: 12px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 48px;
-  padding: var(--espace-8) var(--espace-4) var(--espace-8) 0;
+  min-height: 58px;
+  padding: 10px 18px;
   border: 0;
-  border-bottom: 1px solid var(--filet-fort);
+  border-bottom: 1px solid var(--filet);
   border-radius: 0;
-  background: none;
+  background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: background 120ms ease;
+}
+.lbc-ville:hover {
+  background: var(--st-leve);
+}
+/*ms comment : Label map: square retro rank badge coloured by tier */
+.lbc-ville-rang {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: #150e09;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+/*ms comment : Label map: city name, region and proportion gauge wrapper */
+.lbc-ville-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 /*ms comment : Label map: city name; sets its text style */
 .lbc-ville-nom {
-  grid-area: nom;
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--ink-primary);
-  transition: color 160ms ease;
+  transition: color 140ms ease;
 }
 /*ms comment : Label map: city country; sets its text style */
 .lbc-ville-pays {
-  grid-area: pays;
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
+/*ms comment : Label map: flat proportional bar under city region */
+.lbc-ville-jauge {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 4px;
+  background: var(--st-fenetre);
+  overflow: hidden;
+}
+.lbc-ville-jauge > span {
+  display: block;
+  height: 100%;
+}
 /*ms comment : Label map: city count; sets its text style */
 .lbc-ville-n {
-  grid-area: n;
-  font-family: var(--police-mono);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
@@ -1030,74 +1292,53 @@ a.lb-source {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-/*ms comment : Label map: everything; sets its size */
-.lbc-tout,
+/*ms comment : Label map: button to expand all cities inside panel footer */
+.lbc-tout {
+  width: calc(100% - 32px);
+  min-height: 44px;
+  margin: 14px 16px 18px;
+  cursor: pointer;
+}
+/*ms comment : Label map: back-to-map button inside open city list */
 .lbc-retour {
   min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  font-family: var(--police-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: var(--chasse-mono);
-  text-transform: uppercase;
   cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease;
-}
-.lbc-tout {
-  margin-top: var(--espace-8);
-  color: var(--ink-primary);
-}
-.lbc-retour {
-  color: var(--ink-secondary);
-}
-.lbc-tout:hover,
-.lbc-retour:hover {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
-}
-.lbc-tout:focus-visible,
-.lbc-retour:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
 }
 
-/* LA LISTE D'UNE VILLE, a la place de la carte : son nom en capitales
-   d'affiche, puis ses labels en colonnes, du plus connu au moins connu. */
-/*ms comment : Label map: list; sets its spacing */
+/* LA LISTE D'UNE VILLE, a la place de la carte : Fredoka lumineux, sous-titre Fraunces italique. */
+/*ms comment : Label map: open city labels list container */
 .lbc-liste {
-  padding: var(--espace-8) 0 var(--espace-24);
-  border-top: 1px solid var(--filet-fort);
+  padding: 24px 26px 28px;
+  border-top: 0;
+  background: var(--st-case);
 }
 .lbc-labels {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   column-gap: var(--espace-32);
+  border-top: 1px solid var(--filet-fort);
 }
 .lbc-labels li {
   scroll-margin-top: 96px;
 }
-/*ms comment : Label map: venue name; sets its text style */
+/*ms comment : Label map: venue name; sets its Fredoka text style */
 .lbc-lieu-nom {
-  margin: var(--espace-8) 0 0;
+  margin: 14px 0 0;
   font-family: var(--police-titre);
-  font-stretch: 62%;
-  font-weight: 850;
-  font-size: var(--titre-intertitre);
-  line-height: 0.9;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  font-size: var(--titre-section);
+  font-weight: 400;
+  line-height: 1;
   color: var(--encre-vive);
   overflow-wrap: anywhere;
 }
-/*ms comment : Label map: venue facts; sets its text style */
+/*ms comment : Label map: venue facts in Fraunces italic accent */
 .lbc-lieu-faits {
-  margin: var(--espace-8) 0 var(--espace-16);
-  font-size: 0.8125rem;
-  color: var(--ink-secondary);
+  margin: 8px 0 20px;
+  font-family: 'Fraunces', 'Fraunces Ext', Georgia, serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ruban-3);
 }
 .lbc-labels a {
   display: grid;
@@ -1147,11 +1388,18 @@ a.lb-source {
   color: var(--accent);
 }
 @media (max-width: 640px) {
+  .lbc-entete {
+    padding: 18px 16px 16px;
+  }
   .lbc-cadre {
     height: 360px;
   }
+  .lbc-liste {
+    padding: 18px 16px 22px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
+  .lbc-ville,
   .lbc-ville-nom,
   .lbc-label-nom {
     transition: none;

@@ -23,7 +23,7 @@ import { FAMILIES, STRUCTURES, type Track } from './structures.ts';
 import { ProceduralCover } from './ProceduralCover.tsx';
 import { LogoLabel } from './LogoLabel.tsx';
 import { FaIcon } from './FaIcon.tsx';
-import { faPause, faPlay } from '@fortawesome/free-solid-svg-icons';
+import { faMagnifyingGlass, faPause, faPlay, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { AfficheDePage } from '../design/AfficheDePage.tsx';
 import { EnTeteSite } from './EnTeteSite.tsx';
 import { PiedDePage } from './PiedDePage.tsx';
@@ -569,16 +569,18 @@ function Galerie() {
     return () => o.disconnect();
   }, [combien, reste.length]);
 
-  //ms comment : The card of a label
-  const carte = (e: EntreeLabel, grande: boolean) => {
+  //ms comment : The card of a label, with retro ribbon band index on featured cards
+  const carte = (e: EntreeLabel, grande: boolean, rang = 0) => {
     const lieu = lieuMaisonMere(e.v, e.p, e.q === 1, langue);
     return (
-      <li key={e.s} className={grande ? 'lbg-carte lbg-carte-une' : 'lbg-carte'}>
+      <li key={e.s} className={grande ? 'lbg-carte lbg-carte-une' : 'lbg-carte'} data-bande={grande ? String((rang % 7) + 1) : undefined}>
         <a href={`#/labels/${e.s}`}>
           <LogoLabel nom={e.n} url={e.l} />
-          <span className="lbg-nom">{e.n}</span>
-          <span className="lbg-faits">{[lieu, e.a].filter(Boolean).join(' · ')}</span>
-          {e.c > 0 && <span className="lbg-compte">{t.labelResultat(e.c)}</span>}
+          <span className="lbg-carte-pied">
+            <span className="lbg-nom">{e.n}</span>
+            <span className="lbg-faits">{[lieu, e.a].filter(Boolean).join(' · ')}</span>
+            {e.c > 0 && <span className="lbg-compte">{t.labelResultat(e.c)}</span>}
+          </span>
         </a>
       </li>
     );
@@ -596,14 +598,22 @@ function Galerie() {
         </p>
       </header>
         <div className="lbg-outils">
-          <input
-            type="search"
-            className="lbg-chercher"
-            placeholder={t.labelsChercher}
-            aria-label={t.labelsChercher}
-            value={terme}
-            onChange={(e) => setTerme(e.target.value)}
-          />
+          <div className="lbg-chercher-boite">
+            <FaIcon icon={faMagnifyingGlass} className="lbg-chercher-icone" aria-hidden="true" />
+            <input
+              type="search"
+              className="lbg-chercher"
+              placeholder={t.labelsChercher}
+              aria-label={t.labelsChercher}
+              value={terme}
+              onChange={(e) => setTerme(e.target.value)}
+            />
+            {terme && (
+              <button type="button" className="lbg-chercher-effacer" aria-label={t.labelsEffacerRecherche} onClick={() => setTerme('')}>
+                <FaIcon icon={faXmark} aria-hidden="true" />
+              </button>
+            )}
+          </div>
           <div className="lbg-tri" role="group">
             <button type="button" aria-pressed={tri === 'connus'} onClick={() => setTri('connus')}>
               {t.labelsTriConnus}
@@ -633,6 +643,22 @@ function Galerie() {
           </select>
         </div>
 
+      {(terme || pays) && (
+        <div className="lbg-filtre-etat" aria-live="polite">
+          <span>{t.labelsFiltreResultats(liste.length)}</span>
+          <button
+            type="button"
+            className="lbg-filtre-reset"
+            onClick={() => {
+              setTerme('');
+              setPays('');
+            }}
+          >
+            {t.labelsReinitialiser}
+          </button>
+        </div>
+      )}
+
       <CarteLabels toutes={ENTREES} entrees={liste} filtreActif={Boolean(terme || pays)} slugCible={slugCible} />
 
       <BandeStudio sorte="label" />
@@ -645,9 +671,11 @@ function Galerie() {
               <li key={s.url} className="lb-recente">
                 <a href={`#/labels/${s.slug}`}>
                   {s.image ? <img src={s.image} alt="" loading="lazy" /> : <span className="lb-sortie-vide" aria-hidden="true" />}
-                  <span className="lb-recente-titre">{s.titre}</span>
-                  <span className="lb-recente-artiste">{s.artiste}</span>
-                  <span className="lb-recente-label">{s.label}</span>
+                  <span className="lb-recente-pied">
+                    <span className="lb-recente-titre">{s.titre}</span>
+                    <span className="lb-recente-artiste">{s.artiste}</span>
+                    <span className="lb-recente-label">{s.label}</span>
+                  </span>
                 </a>
               </li>
             ))}
@@ -657,7 +685,7 @@ function Galerie() {
       {aLaUne.length > 0 && (
         <div className="lbg-section">
           <h2 className="lb-titre">{t.labelsALaUne}</h2>
-          <ul className="lbg-grille lbg-grille-une">{aLaUne.map((e) => carte(e, true))}</ul>
+          <ul className="lbg-grille lbg-grille-une">{aLaUne.map((e, i) => carte(e, true, i))}</ul>
         </div>
       )}
       {uneVue && quebecLabels.length > 0 && (

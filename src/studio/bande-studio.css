@@ -1,6 +1,6 @@
 /*ms comment : Flat editorial inline strip introducing Sonaa Studio on content pages (ADR-159) */
 
-/*ms comment : Inline hairline-bounded strip placed in normal document flow */
+/*ms comment : Retro espresso framed strip placed in normal document flow */
 .bande-studio {
   display: flex;
   flex-wrap: wrap;
@@ -8,9 +8,10 @@
   justify-content: space-between;
   gap: 16px 28px;
   margin: 40px 0 0;
-  padding: 24px 0;
-  border-top: 1px solid var(--filet);
-  border-bottom: 1px solid var(--filet);
+  padding: 22px 26px;
+  border: 1px solid var(--st-bord);
+  border-top: 3px solid var(--accent);
+  background: var(--st-case);
 }
 
 /*ms comment : Reading column holding status, heading and concise description */
@@ -27,13 +28,13 @@
   color: var(--accent);
 }
 
-/*ms comment : Contextual strip heading */
+/*ms comment : Contextual strip heading in Fredoka display font */
 .bs-titre {
   margin: 0 0 6px;
-  font-family: var(--police);
-  font-weight: 800;
-  font-size: 1.15rem;
-  line-height: 1.25;
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: var(--titre-rangee);
+  line-height: 1.1;
   color: var(--encre);
 }
 
@@ -53,7 +54,7 @@
   gap: 12px 20px;
 }
 
-/*ms comment : Primary flat square button matching the site accent */
+/*ms comment : Primary retro button matching the site accent */
 .bs-action {
   display: inline-flex;
   align-items: center;
@@ -61,15 +62,20 @@
   min-height: 44px;
   min-width: 44px;
   padding: 10px 18px;
-  border: 0;
+  border: 1px solid var(--st-bord);
+  border-radius: var(--rayon-carte);
   background: var(--accent);
-  color: var(--fond);
+  color: var(--sur-accent);
   font-family: var(--police);
   font-weight: 700;
   font-size: 0.9rem;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  transition: background 120ms ease;
+}
+.bs-action:hover {
+  background: var(--accent-jaune);
 }
 
 /*ms comment : Secondary text link with comfortable touch target */
@@ -111,8 +117,9 @@
 /*ms comment : Strip heading inside the calendar list */
 .credits-body .bs-titre {
   margin: 0 0 6px;
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: var(--titre-rangee);
   color: var(--encre);
 }
 
@@ -126,8 +133,8 @@
 /*ms comment : Strip button inside the calendar list */
 .credits-body .bs-action,
 .credits-body .bs-action:hover {
-  border: 0;
-  color: var(--fond);
+  border: 1px solid var(--st-bord);
+  color: var(--sur-accent);
   text-decoration: none;
 }
 

@@ -11,7 +11,7 @@
  * deux : il remplace parfois la route entiere, il la garde parfois. */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { echecDansLAdresse, lireIdentite, memoriserIntention, phraseDeLEchec, reprendreIntention } from './auth.ts';
+import { echecDansLAdresse, lireIdentite, memoriserIntention, phraseDeLEchec, profilDejaComplete, reprendreIntention } from './auth.ts';
 import { t } from '../langue/langue.ts';
 
 //ms comment : Checks how a sign in error is read in the address
@@ -191,5 +191,16 @@ describe('lireIdentite', () => {
       nom: '',
       complete: false,
     });
+  });
+});
+
+//ms comment : Checks how the completed profile flag is read from auth metadata
+describe('profilDejaComplete', () => {
+  it('reconnait uniquement profil_complete a true', () => {
+    expect(profilDejaComplete(null)).toBe(false);
+    expect(profilDejaComplete({})).toBe(false);
+    expect(profilDejaComplete({ profil_complete: false })).toBe(false);
+    expect(profilDejaComplete({ profil_complete: 'true' })).toBe(false);
+    expect(profilDejaComplete({ profil_complete: true })).toBe(true);
   });
 });

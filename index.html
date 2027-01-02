@@ -27,6 +27,18 @@
          le porte ; il n'y a plus de choix. -->
     <!--ms comment : Colour of the browser bar on a phone -->
     <meta name="theme-color" content="#150e09" />
+    <!--ms comment : Applies saved cream light theme before first paint to avoid flashing dark -->
+    <script>
+      try {
+        if (localStorage.getItem('sonaa-mode') === 'clair') {
+          document.documentElement.setAttribute('data-mode', 'clair');
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', '#c9a970');
+          var cs = document.querySelector('meta[name="color-scheme"]');
+          if (cs) cs.setAttribute('content', 'light');
+        }
+      } catch (e) {}
+    </script>
 
     <!-- AUCUNE IMAGE CASSEE NE S'AFFICHE, NULLE PART. Mika, le 30 septembre
          2026 : « je ne veux jamais voir ce genre de chose ». Toute image qui
@@ -88,6 +100,14 @@
       html {
         background: #211710;
         color: #b9b2a3;
+      }
+      /*ms comment : light cream colours before styles load */
+      html[data-mode='clair'] {
+        background: #ead7b0;
+        color: #33200f;
+      }
+      html[data-mode='clair'] img[src='/brand/sonaa-logo.png'] {
+        filter: brightness(0) saturate(100%) invert(12%) sepia(32%) saturate(1250%) hue-rotate(352deg) brightness(94%) contrast(94%);
       }
     </style>
 

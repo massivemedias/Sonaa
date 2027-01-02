@@ -28,21 +28,26 @@ import {
   connexionOAuth,
   fournisseursActifs,
   type FournisseurOAuth,
+  completerProfil,
   connexionMotDePasse,
   creerCompte,
   demanderNouveauMotDePasse,
-  enregistrerIdentite,
   envoyerLienMagique,
   lireIdentite,
   lireRetourDeConnexion,
   memoriserIntention,
+  profilDejaComplete,
   seDeconnecter
 } from '../lib/auth.ts';
 import { EVENEMENT_CONNEXION, MOTIF_ECOUTE } from '../lib/porte-ecoute.ts';
 import { monPseudonyme, suisJeModerateur } from '../lib/proposals.ts';
 import { monArtiste, urlAvatar } from '../lib/sets.ts';
+import { toutesLesVilles, villeDattache } from '../lib/villes.ts';
+import type { Ville } from '../lib/ville-active.ts';
+import { SelecteurVille } from './SelecteurVille.tsx';
 import { t } from '../langue/langue.ts';
 import { ChoixLangue } from './ChoixLangue.tsx';
+import { ChoixTheme } from './ChoixTheme.tsx';
 import { MenuHamburger } from './MenuHamburger.tsx';
 import { FaIcon } from './FaIcon.tsx';
 import {
@@ -150,6 +155,14 @@ export function AuthButton() {
   const [identiteEnvoi, setIdentiteEnvoi] = useState<'repos' | 'envoi'>('repos');
   //ms comment : Error message for the quick post-login identity form
   const [identiteErreur, setIdentiteErreur] = useState<string | null>(null);
+  //ms comment : Existing home city id for the signed-in user (undefined while unchecked)
+  const [villeExistante, setVilleExistante] = useState<string | null | undefined>(undefined);
+  //ms comment : Cached cities loaded only when the completion popup opens
+  const [villes, setVilles] = useState<readonly Ville[]>([]);
+  //ms comment : City chosen in the completion popup
+  const [villeChoisie, setVilleChoisie] = useState<Ville | null>(null);
+  //ms comment : Optional artist or DJ name typed in the completion popup
+  const [nomArtiste, setNomArtiste] = useState('');
   //ms comment : Password typed
   const [motDePasse, setMotDePasse] = useState('');
   //ms comment : Where the sending is: idle, sending or sent
@@ -178,16 +191,68 @@ export function AuthButton() {
   const formulaire = useRef<HTMLFormElement | null>(null);
 
   const connecte = session !== null;
+  const userId = session?.user.id ?? null;
   const identite = connecte ? lireIdentite(session?.user.user_metadata) : null;
-  const manqueIdentite = Boolean(connecte && !chargement && identite && !identite.complete && mode !== 'nouveau');
+  const dejaComplet = Boolean(
+    identite?.complete &&
+      (profilDejaComplete(session?.user.user_metadata) || (typeof villeExistante === 'string' && villeExistante !== '')),
+  );
+  const pretVerif = villeExistante !== undefined || Boolean(identite && !identite.complete);
+  const manqueIdentite = Boolean(connecte && !chargement && mode !== 'nouveau' && pretVerif && !dejaComplet);
 
-  //ms comment : Prefills known partial name when the quick identity prompt appears
+  //ms comment : Checks whether the signed-in member already saved a city and artist name
+  useEffect(() => {
+    if (!userId) {
+      setVilleExistante(undefined);
+      setVilleChoisie(null);
+      setNomArtiste('');
+      return;
+    }
+    if (identite?.complete && profilDejaComplete(session?.user.user_metadata)) {
+      setVilleExistante('ok');
+      return;
+    }
+    let vivant = true;
+    void Promise.all([villeDattache(), monArtiste()])
+      .then(([villeId, artiste]) => {
+        if (!vivant) return;
+        setVilleExistante(villeId ?? null);
+        if (artiste?.nom) setNomArtiste((avant) => (avant.trim() ? avant : artiste.nom));
+      })
+      .catch(() => {
+        if (vivant) setVilleExistante(null);
+      });
+    return () => {
+      vivant = false;
+    };
+  }, [userId, identite?.complete, session?.user.user_metadata]);
+
+  //ms comment : Prefills known name and loads cities lazily when the quick profile popup opens
   useEffect(() => {
     if (!manqueIdentite || !identite) return;
     setIdentiteErreur(null);
     setPrenom((avant) => (avant.trim() ? avant : identite.prenom));
     setNom((avant) => (avant.trim() ? avant : identite.nom));
-  }, [manqueIdentite, identite?.prenom, identite?.nom]);
+    if (villes.length === 0) {
+      let vivant = true;
+      void toutesLesVilles()
+        .then((liste) => {
+          if (vivant) setVilles(liste);
+        })
+        .catch(() => undefined);
+      return () => {
+        vivant = false;
+      };
+    }
+    return undefined;
+  }, [manqueIdentite, identite?.prenom, identite?.nom, villes.length]);
+
+  //ms comment : Preselects the member's saved city once the cities list is loaded
+  useEffect(() => {
+    if (!manqueIdentite || villeChoisie !== null || !villeExistante || villeExistante === 'ok' || villes.length === 0) return;
+    const trouvee = villes.find((v) => v.id === villeExistante);
+    if (trouvee) setVilleChoisie(trouvee);
+  }, [manqueIdentite, villeChoisie, villeExistante, villes]);
 
   //ms comment : Remembers that an account was used here
   useEffect(() => {
@@ -422,7 +487,7 @@ export function AuthButton() {
     [email, motDePasse, prenom, nom]
   );
 
-  //ms comment : Saves first and last name from the quick post-login prompt
+  //ms comment : Saves first name, last name, city, and optional artist name from the quick popup
   const parIdentite = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
@@ -430,18 +495,30 @@ export function AuthButton() {
         setIdentiteErreur(t.identiteRequise);
         return;
       }
+      if (!villeChoisie) {
+        setIdentiteErreur(t.villeRequise);
+        return;
+      }
       setIdentiteEnvoi('envoi');
       setIdentiteErreur(null);
-      const r = await enregistrerIdentite(prenom, nom);
+      const r = await completerProfil({
+        prenom,
+        nom,
+        villeId: villeChoisie.id,
+        nomArtiste,
+      });
       setIdentiteEnvoi('repos');
       if (r.ok) {
+        setVilleExistante(villeChoisie.id);
         setPrenom('');
         setNom('');
+        setNomArtiste('');
+        setVilleChoisie(null);
       } else {
         setIdentiteErreur(r.message);
       }
     },
-    [prenom, nom]
+    [prenom, nom, villeChoisie, nomArtiste]
   );
 
   //ms comment : Sends the email for a forgotten password
@@ -574,6 +651,7 @@ export function AuthButton() {
       >
         <FaIcon icon={faMagnifyingGlass} />
       </button>
+      <ChoixTheme />
       <ChoixLangue />
       {connecte && confirmation && (
         <p className="authb-confirmation" role="status">{confirmation}</p>
@@ -954,6 +1032,29 @@ export function AuthButton() {
                   />
                 </div>
               </div>
+              <div className="authb-ville">
+                <SelecteurVille
+                  villes={villes}
+                  choisie={villeChoisie}
+                  onChoisir={(v) => {
+                    setVilleChoisie(v);
+                    setIdentiteErreur(null);
+                  }}
+                  etiquette={t.villeLibelle}
+                />
+              </div>
+              <label htmlFor="authb-id-artiste">{t.nomArtisteFacultatif}</label>
+              <input
+                id="authb-id-artiste"
+                type="text"
+                value={nomArtiste}
+                onChange={(e) => {
+                  setNomArtiste(e.target.value);
+                  setIdentiteErreur(null);
+                }}
+                placeholder={t.exempleArtiste}
+                maxLength={80}
+              />
               {identiteErreur && <p className="authb-message" role="alert">{identiteErreur}</p>}
               <button type="submit" className="authb-principal" disabled={identiteEnvoi === 'envoi'}>
                 {identiteEnvoi === 'envoi' ? t.envoiEnCours : t.continuer}
