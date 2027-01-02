@@ -10,5 +10,9 @@ import RESUME_STYLES from '../data/resume-styles.json';
     plus ancien, ou de son premier genre a defaut. */
 //ms comment : Cover that stands for a family
 export function pochetteDeLaFamille(fi: number): string | null {
-  return RESUME_STYLES.familles[fi]?.pochette ?? null;
+  const p = RESUME_STYLES.familles[fi]?.pochette;
+  if (!p) return null;
+  if (p.startsWith('/') || p.startsWith('http://') || p.startsWith('https://')) return p;
+  const base = import.meta.env?.BASE_URL ?? '/';
+  return `${base}${p}`;
 }
