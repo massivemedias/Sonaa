@@ -24,6 +24,16 @@
  * POUR AJOUTER UN ANNONCEUR : une entree dans ENCARTS, son image dans
  * public/encarts/, puis `npm run publier`. Rien d'autre. */
 
+import {
+  IDENTIFIANTS,
+  lienAmazon,
+  lienDAchat,
+  lienPromosPluginBoutique,
+  typeDuGroupe,
+  type Boutique,
+  type Identifiants,
+} from './affiliation.ts';
+
 //ms comment : Places where an advertisement can be
 export type Emplacement = 'accueil' | 'cours' | 'marque' | 'calendrier';
 
@@ -36,12 +46,61 @@ export interface Contexte {
   /** L'identifiant du style d'un cours (darkdisco, acidhouse...). */
   //ms comment : Style
   readonly style?: string | undefined;
+  /** L'outil vedette d'un cours de production. */
+  //ms comment : Featured tool of a production course
+  readonly outil?: {
+    //ms comment : Name of the tool
+    readonly nom: string;
+    //ms comment : Kind of tool (plugin, daw, samples, machine, materiel)
+    readonly type: string;
+  } | undefined;
   /** L'identifiant d'une marque des news (moog, elektron...). */
   //ms comment : Brand
   readonly marque?: string | undefined;
+  /** Le nom affiche de la marque ou du modele sur une page de marque. */
+  //ms comment : Display name of the brand or product
+  readonly marqueNom?: string | undefined;
+  /** Le groupe de la marque des news (synthes, plugins, logiciels, dj...). */
+  //ms comment : Category group of the brand
+  readonly groupe?: string | undefined;
   /** Le slug de la ville du calendrier. */
   //ms comment : City
   readonly ville?: string | undefined;
+}
+
+//ms comment : Kind of fallback affiliate insert chosen for the page
+export type SorteAffilie =
+  | 'accueil-promos'
+  | 'cours-outil'
+  | 'cours-promos'
+  | 'marque-plugin'
+  | 'marque-machine'
+  | 'calendrier-sorties';
+
+//ms comment : One affiliate link button inside a fallback insert
+export interface ActionAffilie {
+  //ms comment : Measurement identifier for click tracking
+  readonly id: string;
+  //ms comment : Shop that pays the commission
+  readonly boutique: Boutique;
+  //ms comment : Affiliate destination URL
+  readonly url: string;
+}
+
+//ms comment : Fallback affiliate advertisement displayed when no direct contract is active
+export interface EncartAffilie {
+  //ms comment : Measurement identifier for impression tracking
+  readonly id: string;
+  //ms comment : Contextual copy template kind
+  readonly sorte: SorteAffilie;
+  //ms comment : Optional tool or brand name shown in the heading
+  readonly sujet?: string | undefined;
+  //ms comment : Main affiliate button
+  readonly principal: ActionAffilie;
+  //ms comment : Optional secondary affiliate link
+  readonly secondaire?: ActionAffilie | undefined;
+  //ms comment : True when at least one link points to Amazon
+  readonly avecAmazon: boolean;
 }
 
 //ms comment : An advertisement
@@ -148,4 +207,138 @@ export function lienMarque(e: Encart, emplacement: Emplacement): string {
   } catch {
     return e.lien;
   }
+}
+
+//ms comment : Fallback promos insert using Plugin Boutique deals and Reverb synths
+function promosAffilie(
+  sorte: 'accueil-promos' | 'cours-promos',
+  idPb: string,
+  idReverb: string,
+  ids: Identifiants,
+): EncartAffilie | null {
+  const promos = lienPromosPluginBoutique(ids);
+  const reverb = lienDAchat('synthesizer', 'machine', ids);
+  if (promos) {
+    return {
+      id: idPb,
+      sorte,
+      principal: { id: idPb, boutique: 'pluginboutique', url: promos.url },
+      ...(reverb ? { secondaire: { id: idReverb, boutique: 'reverb', url: reverb.url } } : {}),
+      avecAmazon: false,
+    };
+  }
+  if (reverb) {
+    return {
+      id: idReverb,
+      sorte,
+      principal: { id: idReverb, boutique: 'reverb', url: reverb.url },
+      avecAmazon: false,
+    };
+  }
+  return null;
+}
+
+/** Un encart affilie cible sur le contexte de la page, quand aucun
+    annonceur direct n'est en cours. Null si aucun identifiant n'est configure. */
+//ms comment : Picks a contextual affiliate fallback advert, or null
+export function choisirEncartAffilie(
+  emplacement: Emplacement,
+  contexte: Contexte,
+  langueCourante: 'fr' | 'en' = 'fr',
+  ids: Identifiants = IDENTIFIANTS,
+): EncartAffilie | null {
+  if (emplacement === 'marque') {
+    const sujet = (contexte.marqueNom ?? contexte.marque ?? '').trim();
+    if (sujet) {
+      if (contexte.groupe && typeDuGroupe(contexte.groupe) === 'plugin') {
+        const pb = lienDAchat(sujet, 'plugin', ids);
+        if (pb) {
+          return {
+            id: 'aff-pb-marque',
+            sorte: 'marque-plugin',
+            sujet,
+            principal: { id: 'aff-pb-marque', boutique: 'pluginboutique', url: pb.url },
+            avecAmazon: false,
+          };
+        }
+      } else {
+        const reverb = lienDAchat(sujet, 'machine', ids);
+        const amazon = lienAmazon(sujet, 'machine', ids);
+        if (reverb) {
+          return {
+            id: 'aff-reverb-marque',
+            sorte: 'marque-machine',
+            sujet,
+            principal: { id: 'aff-reverb-marque', boutique: 'reverb', url: reverb.url },
+            ...(amazon ? { secondaire: { id: 'aff-amazon-marque', boutique: 'amazon', url: amazon.url } } : {}),
+            avecAmazon: amazon !== null,
+          };
+        }
+        if (amazon) {
+          return {
+            id: 'aff-amazon-marque',
+            sorte: 'marque-machine',
+            sujet,
+            principal: { id: 'aff-amazon-marque', boutique: 'amazon', url: amazon.url },
+            avecAmazon: true,
+          };
+        }
+      }
+    }
+    return promosAffilie('accueil-promos', 'aff-pb-marque', 'aff-reverb-marque', ids);
+  }
+
+  if (emplacement === 'cours') {
+    if (contexte.outil) {
+      const principal = lienDAchat(contexte.outil.nom, contexte.outil.type, ids);
+      const amazon = lienAmazon(contexte.outil.nom, contexte.outil.type, ids);
+      if (principal) {
+        const idPrincipal = principal.boutique === 'pluginboutique' ? 'aff-pb-cours' : 'aff-reverb-cours';
+        return {
+          id: idPrincipal,
+          sorte: 'cours-outil',
+          sujet: contexte.outil.nom,
+          principal: { id: idPrincipal, boutique: principal.boutique, url: principal.url },
+          ...(amazon ? { secondaire: { id: 'aff-amazon-cours', boutique: 'amazon', url: amazon.url } } : {}),
+          avecAmazon: amazon !== null,
+        };
+      }
+      if (amazon) {
+        return {
+          id: 'aff-amazon-cours',
+          sorte: 'cours-outil',
+          sujet: contexte.outil.nom,
+          principal: { id: 'aff-amazon-cours', boutique: 'amazon', url: amazon.url },
+          avecAmazon: true,
+        };
+      }
+    }
+    return promosAffilie('cours-promos', 'aff-pb-cours', 'aff-reverb-cours', ids);
+  }
+
+  if (emplacement === 'calendrier') {
+    const requete = langueCourante === 'en' ? 'high fidelity concert earplugs' : 'bouchons oreilles concert haute fidelite';
+    const amazon = lienAmazon(requete, 'machine', ids);
+    const reverb = lienDAchat('DJ headphones', 'machine', ids);
+    if (amazon) {
+      return {
+        id: 'aff-amazon-calendrier',
+        sorte: 'calendrier-sorties',
+        principal: { id: 'aff-amazon-calendrier', boutique: 'amazon', url: amazon.url },
+        ...(reverb ? { secondaire: { id: 'aff-reverb-calendrier', boutique: 'reverb', url: reverb.url } } : {}),
+        avecAmazon: true,
+      };
+    }
+    if (reverb) {
+      return {
+        id: 'aff-reverb-calendrier',
+        sorte: 'calendrier-sorties',
+        principal: { id: 'aff-reverb-calendrier', boutique: 'reverb', url: reverb.url },
+        avecAmazon: false,
+      };
+    }
+    return null;
+  }
+
+  return promosAffilie('accueil-promos', 'aff-pb-accueil', 'aff-reverb-accueil', ids);
 }

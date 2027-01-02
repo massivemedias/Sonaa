@@ -3508,6 +3508,27 @@ interface Dictionnaire {
   readonly encartLibreTexte: string;
   //ms comment : Text: "Advertise on SONAA"
   readonly encartLibreLien: string;
+  //ms comment : Partner pick label with shop name
+  readonly encartAffilieMention: (boutique: string) => string;
+  //ms comment : Short affiliate disclosure sentence for fallback ads
+  readonly encartAffilieAvis: string;
+  //ms comment : Inline link label to rent the ad slot directly
+  readonly encartAnnoncerIci: string;
+  //ms comment : Headings for affiliate ads without a dynamic subject
+  readonly encartAffilieTitre: Record<'accueil-promos' | 'cours-promos' | 'calendrier-sorties', string>;
+  //ms comment : Headings for affiliate ads mentioning a specific tool or brand
+  readonly encartAffilieTitreSujet: Record<'cours-outil' | 'marque-plugin' | 'marque-machine', (sujet: string) => string>;
+  //ms comment : Short supporting copy for each affiliate ad kind
+  readonly encartAffilieTexte: Record<
+    'accueil-promos' | 'cours-outil' | 'cours-promos' | 'marque-plugin' | 'marque-machine' | 'calendrier-sorties',
+    string
+  >;
+  //ms comment : Primary CTA button label for an affiliate shop
+  readonly encartAffilieBouton: (boutique: string) => string;
+  //ms comment : Secondary link labels pointing to each affiliate shop
+  readonly encartAffilieSecondaire: Record<'reverb' | 'amazon' | 'pluginboutique', string>;
+  //ms comment : Secondary link label for DJ headphones on Reverb
+  readonly encartAffilieSecondaireDj: string;
   //ms comment : Texts of the tickets
   readonly bil: DictBillets;
   //ms comment : Text: "Advertise on SONAA"
@@ -5080,6 +5101,34 @@ const FR: Dictionnaire = {
   encartLibreMention: 'Espace à louer',
   encartLibreTexte: 'Ton magasin, ton label ou ta soirée ici, devant celles et ceux qui produisent, mixent et sortent.',
   encartLibreLien: 'Annoncer sur SONAA',
+  encartAffilieMention: (boutique) => `Sélection partenaire · ${boutique}`,
+  encartAffilieAvis: 'Lien d’affiliation : un achat rapporte une petite commission à SONAA, sans frais pour toi.',
+  encartAnnoncerIci: 'Annoncer ici',
+  encartAffilieTitre: {
+    'accueil-promos': 'Offres plugins et synthés pour produire',
+    'cours-promos': 'Plugins et synthés pour passer au son',
+    'calendrier-sorties': 'Protège tes oreilles avant la soirée',
+  },
+  encartAffilieTitreSujet: {
+    'cours-outil': (sujet) => `Trouver ${sujet}`,
+    'marque-plugin': (sujet) => `Les plugins ${sujet}`,
+    'marque-machine': (sujet) => `Trouver du matériel ${sujet}`,
+  },
+  encartAffilieTexte: {
+    'accueil-promos': 'Les promos du moment sur les instruments virtuels, effets et banques de sons.',
+    'cours-outil': 'Compare les offres neuves ou d’occasion pour équiper ton setup.',
+    'cours-promos': 'Instruments virtuels, effets et banques de sons en promo pour tes prochains morceaux.',
+    'marque-plugin': 'Découvre les licences, mises à jour et promotions disponibles chez Plugin Boutique.',
+    'marque-machine': 'Parcours les offres neuves et d’occasion pour cette marque et ses modèles.',
+    'calendrier-sorties': 'Bouchons d’oreilles haute fidélité pour profiter du sound system sans y laisser ton audition.',
+  },
+  encartAffilieBouton: (boutique) => `Voir chez ${boutique}`,
+  encartAffilieSecondaire: {
+    reverb: 'Voir aussi sur Reverb',
+    amazon: 'Voir aussi sur Amazon',
+    pluginboutique: 'Voir aussi sur Plugin Boutique',
+  },
+  encartAffilieSecondaireDj: 'Casques DJ sur Reverb',
   bil: {
     titre: 'Billets',
     ficheAcheter: 'Billets sur SONAA',
@@ -6986,6 +7035,34 @@ const EN: Dictionnaire = {
   encartLibreMention: 'Ad space available',
   encartLibreTexte: 'Your shop, label or party here, in front of the people who produce, mix and go out.',
   encartLibreLien: 'Advertise on SONAA',
+  encartAffilieMention: (boutique) => `Partner pick · ${boutique}`,
+  encartAffilieAvis: 'Affiliate link: a purchase earns SONAA a small commission, at no extra cost to you.',
+  encartAnnoncerIci: 'Advertise here',
+  encartAffilieTitre: {
+    'accueil-promos': 'Plugin and synth deals for producers',
+    'cours-promos': 'Plugins and synths to build the sound',
+    'calendrier-sorties': 'Protect your ears before the night out',
+  },
+  encartAffilieTitreSujet: {
+    'cours-outil': (sujet) => `Find ${sujet}`,
+    'marque-plugin': (sujet) => `${sujet} plugins`,
+    'marque-machine': (sujet) => `Find ${sujet} gear`,
+  },
+  encartAffilieTexte: {
+    'accueil-promos': 'Current deals on virtual instruments, effects and sound packs.',
+    'cours-outil': 'Compare new and used listings to round out your setup.',
+    'cours-promos': 'Virtual instruments, effects and sound packs currently on offer for your tracks.',
+    'marque-plugin': 'Browse licences, upgrades and current deals at Plugin Boutique.',
+    'marque-machine': 'Browse new and used listings for this brand and its gear.',
+    'calendrier-sorties': 'High-fidelity concert earplugs to enjoy the sound system without ringing ears.',
+  },
+  encartAffilieBouton: (boutique) => `Shop at ${boutique}`,
+  encartAffilieSecondaire: {
+    reverb: 'Also on Reverb',
+    amazon: 'Also on Amazon',
+    pluginboutique: 'Also on Plugin Boutique',
+  },
+  encartAffilieSecondaireDj: 'DJ headphones on Reverb',
   bil: {
     titre: 'Tickets',
     ficheAcheter: 'Tickets on SONAA',

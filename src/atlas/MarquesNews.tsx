@@ -410,7 +410,10 @@ function PageMarque({
         ))}
       </nav>
 
-      <Encart emplacement="marque" contexte={{ marque: m.id }} />
+      <Encart
+        emplacement="marque"
+        contexte={{ marque: m.id, marqueNom: pr ? `${m.nom} ${pr.nom}` : m.nom, groupe: m.groupe }}
+      />
 
       <OngletsGenre genre={genre} onGenre={setGenre} />
 

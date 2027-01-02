@@ -106,6 +106,16 @@ export function liensDAchat(nom: string, type: string, ids: Identifiants = IDENT
   return [lienDAchat(nom, type, ids), lienAmazon(nom, type, ids)].filter((l): l is LienDAchat => l !== null);
 }
 
+/** La page des promotions Plugin Boutique, marquee avec l'identifiant d'affilie. */
+//ms comment : Plugin Boutique deals page link with affiliate id, or null
+export function lienPromosPluginBoutique(ids: Identifiants = IDENTIFIANTS): LienDAchat | null {
+  if (!ids.pluginboutique) return null;
+  return {
+    boutique: 'pluginboutique',
+    url: `https://www.pluginboutique.com/deals?a_aid=${encodeURIComponent(ids.pluginboutique)}`,
+  };
+}
+
 /** Le type d'outil d'une marque des news : les editeurs de plugins et de
     logiciels vendent des plugins, les autres des machines. */
 //ms comment : Whether a group of brands sells plugins or machines
