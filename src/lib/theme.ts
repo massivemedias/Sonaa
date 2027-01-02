@@ -11,7 +11,7 @@ export const EVENEMENT_MODE = 'sonaa:mode';
 const CLE_MODE = 'sonaa-mode';
 
 //ms comment : Reads the active mode from the DOM or saved preference, defaulting to dark
-export function lireModeTheme(): ModeTheme {
+function lireModeTheme(): ModeTheme {
   if (typeof document !== 'undefined' && document.documentElement.dataset.mode === 'clair') {
     return 'clair';
   }
@@ -26,7 +26,7 @@ export function lireModeTheme(): ModeTheme {
 export const modeEstClair = (): boolean => lireModeTheme() === 'clair';
 
 //ms comment : Updates html[data-mode] and browser chrome metadata for the selected mode
-export function appliquerModeTheme(mode: ModeTheme): void {
+function appliquerModeTheme(mode: ModeTheme): void {
   if (typeof document === 'undefined') return;
   if (mode === 'clair') document.documentElement.dataset.mode = 'clair';
   else delete document.documentElement.dataset.mode;

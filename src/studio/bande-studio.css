@@ -33,7 +33,7 @@
   margin: 0 0 6px;
   font-family: var(--police-titre);
   font-weight: 400;
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-size: var(--titre-rangee);
   line-height: 1.1;
   color: var(--encre);
 }
@@ -119,7 +119,7 @@
   margin: 0 0 6px;
   font-family: var(--police-titre);
   font-weight: 400;
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-size: var(--titre-rangee);
   color: var(--encre);
 }
 

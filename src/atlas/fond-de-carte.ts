@@ -121,7 +121,7 @@ const PLAN_CLAIR: Plan = {
 };
 
 //ms comment : Returns the map base palette matching the current theme mode
-export const planActuel = (): Plan => (modeEstClair() ? PLAN_CLAIR : PLAN);
+const planActuel = (): Plan => (modeEstClair() ? PLAN_CLAIR : PLAN);
 
 //ms comment : Changes to make to each layer of the map
 const retouches = (p: Plan): Record<string, Record<string, unknown>> => ({
