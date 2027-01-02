@@ -15,7 +15,7 @@
  * elle ne se maintient pas a la main, elle se regenere. Si un genre change de
  * nom, la table suit sans que personne y pense. */
 
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FAMILIES, STRUCTURES } from '../src/atlas/structures.ts';
 import { slug } from '../src/lib/chemins.ts';
@@ -25,10 +25,33 @@ const SORTIE = fileURLToPath(new URL('../src/data/chemins-styles.json', import.m
 //ms comment : Light summary of families and styles, for the home page and small player
 const SORTIE_RESUME = fileURLToPath(new URL('../src/data/resume-styles.json', import.meta.url));
 
-/** La pochette qui represente une famille : celle de son genre majeur le
-    plus ancien qui en a une, ou de son premier genre a defaut. */
+//ms comment : Hand-picked cover for each family, verified in public/covers
+const POCHETTES_FAMILLES: Readonly<Record<string, string>> = {
+  disco: 'covers/pG8TyIEAqps.jpg',
+  house: 'covers/yKHGv6Es610.jpg',
+  techno: 'covers/YT4qqZHN8no.jpg',
+  minimal: 'covers/wu3dSwwlsGc.jpg',
+  trance: 'covers/0csxphA17bY.jpg',
+  psy: 'covers/iIsVzSMRw8E.jpg',
+  industrial: 'covers/ao-Sahfy7Hg.jpg',
+  roots: 'covers/-HBMvmJQzcY.jpg',
+  breaks: 'covers/wmin5WkOuPw.jpg',
+  bass: 'covers/8k_f2QK77ew.jpg',
+  electro: 'covers/qvqDBXrk_N8.jpg',
+  hardcore: 'covers/BL5xh-wt3Vc.jpg',
+  ambient: 'covers/LKZ3fGR2SDY.jpg',
+  downtempo: 'covers/N7m86aMNjlQ.jpg',
+};
+
+/** La pochette qui represente une famille : le choix editorial s'il existe
+    sur disque, sinon celle de son genre majeur le plus ancien qui en a une,
+    ou de son premier genre a defaut. */
 //ms comment : Cover that stands for a family
 function pochetteDeLaFamille(fi: number): string | null {
+  const choisie = POCHETTES_FAMILLES[FAMILIES[fi]?.id ?? ''];
+  if (choisie && existsSync(fileURLToPath(new URL(`../public/${choisie}`, import.meta.url)))) {
+    return choisie;
+  }
   const genres = STRUCTURES[fi]?.genres ?? [];
   const majeurs = genres.filter((g) => g.major);
   for (const g of [...majeurs, ...genres]) {
