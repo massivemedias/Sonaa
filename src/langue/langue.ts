@@ -2002,6 +2002,12 @@ interface Dictionnaire {
   readonly nomFamille: string;
   //ms comment : Error shown when first or last name is missing
   readonly identiteRequise: string;
+  //ms comment : Error shown when no city is chosen in the profile prompt
+  readonly villeRequise: string;
+  //ms comment : Optional artist or DJ name field label
+  readonly nomArtisteFacultatif: string;
+  //ms comment : Example placeholder for artist or DJ name
+  readonly exempleArtiste: string;
   //ms comment : Title of the quick post-login identity prompt
   readonly identiteTitre: string;
   //ms comment : Explanation inside the quick post-login identity prompt
@@ -4234,8 +4240,11 @@ const FR: Dictionnaire = {
   prenom: 'Prénom',
   nomFamille: 'Nom',
   identiteRequise: 'Indique ton prénom et ton nom.',
-  identiteTitre: 'Un dernier détail',
-  identiteTexte: 'Indique ton prénom et ton nom pour compléter ton compte et faciliter le support.',
+  villeRequise: 'Choisis ta ville dans la liste.',
+  nomArtisteFacultatif: 'Nom d’artiste ou DJ (facultatif)',
+  exempleArtiste: 'Ex. DJ Nova',
+  identiteTitre: 'Complète ton profil',
+  identiteTexte: 'Ton prénom, ton nom et ta ville pour personnaliser ton compte et faciliter le support.',
   continuer: 'Continuer',
   envoiEnCours: 'Envoi…',
   recevoirLien: 'Recevoir un lien',
@@ -6191,8 +6200,11 @@ const EN: Dictionnaire = {
   prenom: 'First name',
   nomFamille: 'Last name',
   identiteRequise: 'Please enter your first and last name.',
-  identiteTitre: 'One quick detail',
-  identiteTexte: 'Enter your first and last name to complete your account and help with support.',
+  villeRequise: 'Please choose your city from the list.',
+  nomArtisteFacultatif: 'Artist or DJ name (optional)',
+  exempleArtiste: 'e.g. DJ Nova',
+  identiteTitre: 'Complete your profile',
+  identiteTexte: 'Your first name, last name and city to personalize your account and help with support.',
   continuer: 'Continue',
   envoiEnCours: 'Sending…',
   recevoirLien: 'Send me a link',

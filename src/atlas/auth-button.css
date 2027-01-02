@@ -630,6 +630,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/*ms comment : Account button: city picker wrapper inside the quick profile popup */
+.authb-ville .sv {
+  max-width: none;
+}
+/*ms comment : Account button: keeps the city dropdown inside the scrolling dialog */
+.authb-ville .sv-liste {
+  position: static;
+  max-height: 11rem;
+}
 
 /*ms comment : Account button: link, inside the panel; sets its background */
 .authb-panneau form .authb-lien {
